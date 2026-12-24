@@ -62,9 +62,9 @@ func _input(e: InputEvent) -> void:
 		ended = true
 		back.call()
 	elif e.is_action_pressed("g_down") or e.is_action_pressed("g_up"):
-		row = posmod(row + (1 if e.is_action_pressed("g_down") else -1), LIST.size() + 1)
+		row = Nudge.along(row, 1 if e.is_action_pressed("g_down") else -1, LIST.size() + 1)
 		_moved()
-	elif e.is_action_pressed("g_left") or e.is_action_pressed("g_right"):
+	elif (e.is_action_pressed("g_left") or e.is_action_pressed("g_right")) and not Nudge.again:
 		hand = 1 - hand
 		_moved()
 	elif e.is_action_pressed("g_use"):

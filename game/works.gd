@@ -4,6 +4,8 @@ class_name Works
 
 ## Walt's list. The score is which job was picked, or less than nothing.
 class List extends Mini:
+	func own_way() -> bool: return true
+
 	var ids: Array = []
 	var at := 0
 
@@ -24,8 +26,8 @@ class List extends Mini:
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
-		if e.is_action_pressed("g_down"): at = (at + 1) % ids.size(); Sound.play("tick", -14.0)
-		elif e.is_action_pressed("g_up"): at = (at + ids.size() - 1) % ids.size(); Sound.play("tick", -14.0)
+		if e.is_action_pressed("g_down"): at = Nudge.along(at, 1, ids.size()); Sound.play("tick", -14.0)
+		elif e.is_action_pressed("g_up"): at = Nudge.along(at, -1, ids.size()); Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(-1.0)
 		elif e is InputEventMouseMotion:
 			for i in ids.size():
@@ -277,6 +279,8 @@ class Dive extends Mini:
 
 ## The breakfast counter. Four things to hand, one on each side of you. Everybody wants theirs in the order they said it.
 class Rush extends Mini:
+	func way_words() -> String: return "that'll do"
+
 	const FOOD := [["Pie", "e8a050"], ["Coffee", "8a5a3a"], ["Eggs", "ffd040"], ["Toast", "d89a5a"]] # up, right, down, left
 	const WHO := ["Leon", "Doris", "Sol", "Imani", "Burt", "Flo", "Reggie", "Vera", "Dotty", "June", "Gil", "Lou", "Pim", "Mavis", "Aldo", "Nell", "Otis", "Walt", "Kit"]
 	const YES := ["\"You're a love.\"", "\"That was QUICK.\"", "\"It's looking at me. Perfect.\"", "\"Just how my mother never did it.\"", "\"Oh, it's still singing!\""]
@@ -447,6 +451,8 @@ class Rush extends Mini:
 
 ## Everybody who comes back: who they are, how far they've got, and what they wrote last. `who` is made by Regulars.board(), and `more` is who's on the other side.
 class Guests extends Mini:
+	func own_way() -> bool: return true
+
 	var at := 0
 	var side := 0
 	var cols: int: # one more across when there'd be one row too many down

@@ -107,9 +107,9 @@ func _input(e: InputEvent) -> void:
 		Sound.play("pick", -10.0)
 		ended = true
 		_out()
-	elif e.is_action_pressed("g_right") or e.is_action_pressed("g_left"): at = at ^ 1
-	elif e.is_action_pressed("g_down"): at = (at + 2) % MANY
-	elif e.is_action_pressed("g_up"): at = (at + MANY - 2) % MANY
+	elif (e.is_action_pressed("g_right") or e.is_action_pressed("g_left")) and not Nudge.again: at = at ^ 1
+	elif e.is_action_pressed("g_down"): at = Nudge.along(at / 2, 1, MANY / 2) * 2 + at % 2
+	elif e.is_action_pressed("g_up"): at = Nudge.along(at / 2, -1, MANY / 2) * 2 + at % 2
 	elif e is InputEventMouseMotion:
 		for i in MANY: if cell(i).has_point(e.position): at = i
 		return

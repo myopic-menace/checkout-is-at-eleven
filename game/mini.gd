@@ -70,6 +70,11 @@ func auto() -> void:
 	end(1.0)
 
 
+## Whether it's got its own way of being left, and says so. For the rest there's the back button, which stops and offers to skip it.
+func own_way() -> bool: return page_only
+func way_words() -> String: return "stop or skip"
+
+
 func step(_dt: float) -> void:
 	pass
 
@@ -209,6 +214,7 @@ class Timing extends Mini:
 
 class Menu extends Mini:
 	## `rows` is a list of [label, what to do, whether left and right change it, a few words about it]. The last two can be left out.
+	## With a 2 there, holding left or right goes on changing it. That's for things there are a lot of, like loudness.
 	## A label may be a Callable, for rows that show a value.
 	var at_ := 0
 	var rows: Array = []
@@ -244,10 +250,10 @@ class Menu extends Mini:
 		if ended or not is_visible_in_tree() or get_index() != get_parent().get_child_count() - 1:
 			return
 		if e.is_action_pressed("g_down"):
-			at_ = (at_ + 1) % rows.size()
+			at_ = Nudge.along(at_, 1, rows.size())
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_up"):
-			at_ = (at_ + rows.size() - 1) % rows.size()
+			at_ = Nudge.along(at_, -1, rows.size())
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
