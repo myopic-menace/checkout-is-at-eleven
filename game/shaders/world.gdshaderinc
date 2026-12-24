@@ -8,6 +8,8 @@ global uniform vec3 player_at;
 global uniform float open_sky;
 global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 global uniform float snow;
+global uniform float indoors; // 1 while you're in a building, and in between on the way through the door
+global uniform vec4 home_rect; // that building: x, z, and the far corner
 global uniform vec4 far_off; // the dark past the edge of the map, and whether things fade into it
 instance uniform float dry = 0.0; // people shake it off
 instance uniform vec4 flash : source_color = vec4(0.0);
@@ -18,6 +20,19 @@ float hash(vec2 p) {
 	p = fract(p * vec2(0.1031, 0.1030) + 0.137);
 	p += dot(p, p.yx + 33.33);
 	return fract((p.x + p.y) * p.y * 7.31);
+}
+
+// 1 for what's in the building you're in, however high up. The outside of its walls doesn't count.
+float at_home() {
+	vec2 p = world_at.xz + world_n.xz * 0.2;
+	float edge = world_at.y > 0.03 ? 0.12 : 0.0; // the tops of the walls, but none of the grass
+	return step(home_rect.x - edge, p.x) * step(home_rect.y - edge, p.y) * step(p.x, home_rect.z + edge) * step(p.y, home_rect.w + edge);
+}
+
+// From inside, the outside is held back: a little of it through the window, close by, and the rest only just there.
+float held_back(float sees) {
+	float near = 1.0 - smoothstep(3.5, 11.0, length(world_at.xz - player_at.xz));
+	return mix(0.10, 0.46, smoothstep(0.45, 1.0, sees) * near);
 }
 
 vec3 pattern(int k, vec3 c, vec2 uv) {

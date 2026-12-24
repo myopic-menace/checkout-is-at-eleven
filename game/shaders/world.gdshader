@@ -24,7 +24,10 @@ void fragment() {
 		c = mix(c, white, clamp(lie, 0.0, 1.0) * snow);
 	}
 	float seen = sight(at);
+	float away = indoors > 0.0 && world_at.y < 500.0 ? indoors * (1.0 - at_home()) : 0.0;
+	float dim = away > 0.0 ? held_back(seen) : 1.0;
 	if (world_at.y > 2.62) seen = max(seen, open_sky);
+	seen = mix(seen, dim, away);
 	if (world_at.y > 500.0) seen = 1.0; // portraits live far above the world
 	c = mix(c, flash.rgb, flash.a);
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
