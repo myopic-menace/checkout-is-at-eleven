@@ -99,6 +99,18 @@ func _open(g: Game, what: String) -> void:
 		"hint": # the first thing it would tell you here
 			for k in 6: await get_tree().process_frame
 		"spot": g.play(Small.Spot.new({"lines": ["He's doing the walk."]}))
+		"ask":
+			Settings.big = true
+			Settings.apply()
+			g.ui.toast("Feather duster", "It's ticklish. Ask anybody.", UI.AMBER)
+			g.ui.say("Harlan", "I've got to be in Tucson by... I've got to be somewhere by something. Haven't I?")
+			g.ui.ask(["You're sitting down.", "When did you last taste one?", "Tucson's shut.", "Hold on. I'll need to look that up, and it's a very long book, and I've only the one pair of glasses."])
+			for k in 30: await get_tree().process_frame
+		"bigbag":
+			Settings.big = true
+			Settings.apply()
+			G.keeps = Keeps.ALL.keys()
+			g.bag(3)
 		"note":
 			g.say("You", "You press the bacon. It sighs, all forty feet of it, and lies down across the coffee.", "*")
 			for k in 30: await get_tree().process_frame
