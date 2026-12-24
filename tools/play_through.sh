@@ -26,6 +26,12 @@ parts=(
   "day10 --from=ten --until=elevens"
   "day11 --from=elevens --until=twelve"
   "day12 --from=twelve"
+  "repairs --from=rest --repairs" # everything on Walt's list
+  "cabins1 --from=rest --cabins=4 --only=light,tuesday,general,fog" # every visit, and one more
+  "cabins2 --from=rest --cabins=4 --only=traffic,umbrella,echo,snowman"
+  "regulars1 --from=rest --regulars --only=breakfast,dog,laundry,luggage"
+  "regulars2 --from=rest --regulars --only=phones,opera,tide,train"
+  "regulars3 --from=rest --regulars --only=jelly,mountain,gameshow,roller"
   "rounds1 --from=rest --rounds=5 --seed=4" # every day after the story is different
   "rounds2 --from=rest --rounds=5 --seed=5"
   "mash1 --from=rest --rounds=3 --seed=3 --mash=1" # two dreams in one room

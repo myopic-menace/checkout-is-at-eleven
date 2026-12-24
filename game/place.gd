@@ -244,7 +244,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		n.scale = Vector3.ONE * float(use["s"])
 	_still.add_child(n)
 	var s: Vector3 = n.get_meta("size")
-	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "d_num", "d_keys", "d_leak", "d_ajar"]:
+	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "d_num", "d_keys", "d_leak", "d_ajar", "m_guests", "m_review", "m_boards", "m_porch", "m_winbox"]:
 		n.set_meta("wall", true)
 	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
 		block(n.position, s * float(use.get("s", 1.0)), turn, n)
@@ -701,6 +701,7 @@ func nearest_free(p: Vector3) -> Vector3:
 
 func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	var out := PackedVector3Array()
+	if grid.is_point_solid(cell(a)): out.append(a) # tight up against something: it has to step out first, not cut the corner
 	for q in grid.get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true):
 		out.append(Vector3(q.x, 0, q.y))
 	return out
