@@ -197,9 +197,9 @@ func begin(old_one: bool) -> void:
 
 
 ## Saved, wherever you're standing.
-func _keep() -> void:
+func _keep() -> bool:
 	if you and place and G.place == "town" and not story.now.has("live"): G.at = [you.position.x, 0, you.position.z]
-	G.save()
+	return G.save()
 
 
 static var tame := false # a test that presses anything at all, and mustn't shut the game
@@ -239,13 +239,28 @@ func pause(why := "It'll wait for you.") -> void:
 	if not midway:
 		rows.append(["To the title", func() -> void:
 			out.call()
-			_keep()
-			_leave_place()
-			title(), 0, "It's saved on the way."])
+			_kept_or(func() -> void:
+				_leave_place()
+				title()), 0, "It's saved on the way."])
 	rows.append(["Stop for today", func() -> void:
-		if not midway: _keep()
-		leave(), 0, "Saves, and shuts the game." if not midway else "Next time starts from just before this bit."])
+		if midway: leave()
+		else:
+			close_top()
+			get_tree().paused = false
+			_kept_or(leave), 0, "Saves, and shuts the game." if not midway else "Next time starts from just before this bit."])
 	_over(Mini.Menu.new({"head": "On your break", "sub": why, "rows": rows, "back": out}))
+
+
+## Saves, and then does that. If it couldn't be saved, they hear about it first.
+func _kept_or(then: Callable) -> void:
+	if _keep():
+		then.call()
+		return
+	Sound.play("bad")
+	get_tree().paused = true
+	var out := func() -> void: get_tree().paused = false; close_top()
+	_over(Mini.Menu.new({"head": "It wouldn't save", "sub": "There might be no room left on the disk. The last time it did save is still there.", "back": out,
+		"rows": [["Try again", func() -> void: out.call(); _kept_or(then)], ["Carry on playing", out], ["Go anyway", func() -> void: out.call(); then.call(), 0, "You'd start from the last time it saved."]]}))
 
 
 ## A page that goes on while everything else has stopped.

@@ -14,21 +14,13 @@ static func box(k: String) -> Dictionary:
 
 
 static func _load() -> void:
-	all = {"v": 1}
-	for from: String in [path, path + ".bak"]:
-		var j := JSON.new()
-		if FileAccess.file_exists(from) and j.parse(FileAccess.get_file_as_string(from)) == OK and j.data is Dictionary and j.data.has("v"):
-			all = j.data
-			return
+	all = Disk.best(path, func(d: Dictionary) -> bool: return d.has("v"))
+	if all.is_empty(): all = {"v": 1}
 
 
-static func save() -> void:
-	var f := FileAccess.open(path + ".new", FileAccess.WRITE)
-	if f == null: return
-	f.store_string(JSON.stringify(all))
-	f.close()
-	if FileAccess.file_exists(path): DirAccess.rename_absolute(path, path + ".bak")
-	DirAccess.rename_absolute(path + ".new", path)
+static func save() -> bool:
+	all["when"] = int(Time.get_unix_time_from_system())
+	return Disk.put(path, all)
 
 
 ## Which dreams there've been, in any game there is.
