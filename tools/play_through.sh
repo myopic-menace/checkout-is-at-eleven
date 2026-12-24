@@ -19,9 +19,14 @@ parts=(
   "day3 --from=three --until=after"
   "day4 --from=after --until=five"
   "day5 --from=five --until=six"
-  "day6 --from=six"
+  "day6 --from=six --until=seven"
+  "day7 --from=seven --until=eight"
+  "day8 --from=eight --until=nine"
+  "day9 --from=nine"
   "rounds1 --from=rest --rounds=5 --seed=4" # every day after the story is different
   "rounds2 --from=rest --rounds=5 --seed=5"
+  "mash1 --from=rest --rounds=3 --seed=3 --mash=1" # two dreams in one room
+  "mash2 --from=rest --rounds=3 --seed=8 --mash=10"
 )
 rm -f build/robot-*
 for q in "${parts[@]}"; do

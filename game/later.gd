@@ -171,7 +171,7 @@ func _boxes() -> void:
 	var t := s.town
 	for i in 3:
 		if t.p.things.has("ear%d" % i): continue
-		t.add("valve", [24.0, 58.0, 84.0][i], [33.0, 48.4, 26.0][i], 30, {}, {"id": "ear%d" % i, "name": "A listening box", "solid": true, "look": "DO NOT TOUCH, it says. DO LISTEN."})
+		t.add("valve", [24.0, 47.0, 84.0][i], [33.0, 48.4, 26.0][i], 30, {}, {"id": "ear%d" % i, "name": "A listening box", "solid": true, "look": "DO NOT TOUCH, it says. DO LISTEN."})
 		t.p.things["ear%d" % i].reach = 1.8
 
 
@@ -190,10 +190,18 @@ func _list5(_id: String) -> void:
 func _light(_id: String) -> void:
 	g.cam(Vector3(90, 2, 30), 30.0)
 	await g.talk(["It's only a small moon. It weighs about as much as a melon. It got left in a pocket, probably.", "You hang it on the end of the last fence post, where the road stops."])
+	hang_moon()
 	Sound.play("chime")
 	Sound.play("whale", -12.0, 1.2)
 	await g.talk(["It doesn't do anything, for a second. Then it sort of clears its throat.", "It goes right out across the Gap. It goes over the far mesas, and the ones past that. There are places out there that have never been lit up before, and they look quite shy about it.", ["Lou", "Well, look at that. You can see all the way to where the map stops."], "And a long way past where the map stops, for as long as it takes to be sure that you saw it, something lifts up one hand, and waves."])
 	g.cam_back()
+
+
+## The moon the cart had, on the last post.
+func hang_moon() -> void:
+	if s.town.p.things.has("ourmoon"): return
+	s.town.add("d_littlemoon", 92.0, 38.0, 60, {}, {"y": 1.5, "s": 1.5, "id": "ourmoon", "name": "The moon", "look": "It's ours. It's only a small one. It's doing its best, and it's plenty.", "free": true})
+	s.town.p.things["ourmoon"].at = Vector3(90.6, 0, 37.6)
 
 
 func _hall8(_id: String) -> void:

@@ -55,7 +55,7 @@ func build() -> void:
 	for i in 34:
 		var x := 3.0 + fmod(i * 27.7, 92.0)
 		var z := 3.0 + fmod(i * 19.1, 60.0)
-		if p.ground_c(x, z) and Vector2(x, z).distance_to(Vector2(88, 58)) > 6.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.16})
+		if p.ground_c(x, z) and Vector2(x, z).distance_to(Vector2(88, 58)) > 6.0 and Vector2(x, z).distance_to(Vector2(58, 10)) > 9.5 and Vector2(x, z).distance_to(Vector2(27, 40)) > 6.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.16})
 	for i in 7: add("lamppost", [92, 74, 60, 40, 14, 42, 74][i], [54, 45, 62, 42, 48, 28, 28][i], 0, {}, {"solid": true})
 	bed(90.0, 26.4, 200, "4a8a4a", true)
 	sock(94.0, 40.0)
@@ -131,7 +131,7 @@ func _hit(_id: String) -> void:
 	if g.robot:
 		var aim := _aim(i)
 		way = ((aim - b.position) * Vector3(1, 0, 1)).normalized()
-		power = clampf((aim - b.position).length() / 24.0 + 0.1, 0.12, 1.0)
+		power = clampf(((aim - b.position).length() * 1.2 - 3.0) / 19.0, 0.0, 1.0)
 	else: power = await g.play(Small.Swing.new({"head": ["The first", "The second", "The third"][i]}))
 	_hits += 1
 	_from = b.position
@@ -139,18 +139,27 @@ func _hit(_id: String) -> void:
 	Sound.play("bonk", -4.0, 1.5)
 	await _roll(way * (4.0 + power * 19.0), i)
 	if (b.position * Vector3(1, 0, 1)).distance_to(hole[1]) < 0.4: await _in(i)
+	elif not _reachable(b.position):
+		g.bark("It's right in the bushes. The bushes hand it back.")
+		_put(_from)
+
+
+## Whether somebody could walk up to it.
+func _reachable(at_: Vector3) -> bool:
+	var way := p.path(you(), at_)
+	return not way.is_empty() and way[-1].distance_to(at_ * Vector3(1, 0, 1)) < 1.2
 
 
 ## Where a robot would hit it to: as far along the way there as can be seen.
 func _aim(i: int) -> Vector3:
 	var hole: Array = HOLES[i]
-	var to: Vector3 = hole[1] if hole[2].is_empty() or _through else hole[2][0]
+	var to: Vector3 = hole[1] if hole[2].is_empty() or _through else hole[2][0] - Vector3(0, 0, 1.6)
 	var b := node("ball").position * Vector3(1, 0, 1)
 	var way := p.path(b, to)
 	var best := to
 	for q in way:
 		var ok := true
-		for k in 20:
+		for k in 18:
 			var at_ := b.lerp(q, k / 20.0)
 			if p.hits(at_, 0.5) or p.floor_at(at_) < -0.1: ok = false
 		if ok: best = q

@@ -501,14 +501,21 @@ class Choir extends Mini:
 			var on := glow if lit == i else 0.0
 			var hot := Color.from_hsv([0.12, 0.5, 0.75, 0.94][i], 0.45, 0.7 + on * 0.3)
 			if on > 0.0: draw_circle(at, 92 + on * 26.0, Color(hot, 0.25 * on))
+			var name_: String = o.get("who", ["", "", "", ""])[i]
+			middle(at + Vector2(0, 104), name_, 22, UI.TEXT if on > 0.0 else UI.DIM, Kit.bold)
+			var face := Art.pic("face-%s-wow" % name_.to_lower()) if on > 0.3 else null
+			if face == null: face = Art.pic("face-" + name_.to_lower())
+			if face: # somebody from town
+				var r := 74.0 + on * 10.0
+				draw_texture_rect(face, Rect2(at - Vector2(r, r + 4), Vector2(r, r) * 2), false, Color(1, 1, 1).lerp(Color(0.62, 0.58, 0.7), 1.0 - on))
+				draw_rect(Rect2(at - Vector2(r, r + 4), Vector2(r, r) * 2), hot, false, 3.0 + on * 4.0)
+				continue
 			var pts := PackedVector2Array() # a mountain
 			for q: Vector2 in [Vector2(-104, 74), Vector2(-76, 4), Vector2(-52, -14), Vector2(-26, -70), Vector2(4, -84), Vector2(30, -62), Vector2(58, -8), Vector2(82, 10), Vector2(106, 74)]: pts.append(at + q)
 			draw_colored_polygon(pts, Color("5a4a58").lerp(hot, 0.25 + on * 0.75))
 			draw_colored_polygon(PackedVector2Array([at + Vector2(-26, -70), at + Vector2(4, -84), at + Vector2(30, -62), at + Vector2(12, -50), at + Vector2(-6, -58)]), Color("f4f0f8"))
 			for x: float in [-20.0, 20.0]: draw_arc(at + Vector2(x, -14), 10, 0.2, PI - 0.2, 10, UI.BACK, 4)
 			draw_circle(at + Vector2(0, 22), 7.0 + on * 17.0, UI.BACK)
-			var name_: String = o.get("who", ["", "", "", ""])[i]
-			middle(at + Vector2(0, 104), name_, 22, UI.TEXT if on > 0.0 else UI.DIM, Kit.bold)
 		var mine := showing >= line.size()
 		for i in line.size(): draw_circle(Vector2(c.x + (i - (line.size() - 1) / 2.0) * 30, c.y + 4), 9, UI.TEAL if mine and i < got else UI.AMBER if not mine and i <= showing else Color(1, 1, 1, 0.2))
 		middle(Vector2(c.x, c.y - 24), "Ooh. Not quite. Listen again." if wrong > 0.0 or showing < -0.9 else "Now you" if mine else "Listen", 28, UI.PINK if wrong > 0.0 else UI.TEAL if mine else UI.AMBER, Kit.bold)
