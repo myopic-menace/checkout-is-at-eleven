@@ -35,6 +35,9 @@ func _ready() -> void:
 			G.hour = st.get("hour", G.hour)
 		if f.size() > 4: G.hour = f[4].to_float()
 		g.towns = {}
+		G.flags["choices"] = {}
+		if a.ends_with("=loose"): # everything that's been left on a pillow, out in the street
+			for key: String in Strays.ALL: G.flags.choices[key] = ["loose", 1]
 		g.busy = 0
 		g.robot = Node.new() # no waiting about
 		var spot: Variant = f[2]
@@ -64,6 +67,7 @@ func _open(g: Game, what: String) -> void:
 	Controls.pad = true
 	g.robot = null # nobody plays it by itself
 	match what:
+		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2":
 			G.keeps = Keeps.ALL.keys()
 			g.bag(what.right(1).to_int())

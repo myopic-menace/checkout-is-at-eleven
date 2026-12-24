@@ -145,6 +145,7 @@ func tuck(back: Callable) -> void:
 	await g.play(Small.Bed.new({"who": guest}))
 	G.done("dream_" + key)
 	Sound.play("win")
+	await s.strays.choose(key)
 	G.hour = 11.0
 	await g.ui.fade(1.0, 0.8, Color("fff4dc"))
 	g.stage.watch = null

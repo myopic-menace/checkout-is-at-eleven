@@ -24,6 +24,7 @@ var town: Town
 var days: Days
 var week: Week
 var later: Later
+var strays: Strays
 var rounds: Rounds
 var running := false
 var _seen_lines := {}
@@ -38,6 +39,8 @@ func _init() -> void:
 	week.s = self
 	later = Later.new()
 	later.s = self
+	strays = Strays.new()
+	strays.s = self
 	rounds = Rounds.new()
 	rounds.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new()]:
@@ -63,6 +66,7 @@ func make(which: String) -> Place:
 	days.g = g
 	week.g = g
 	later.g = g
+	strays.g = g
 	rounds.g = g
 	if which.begins_with("dream_"):
 		var d: Dream = dreams[which.trim_prefix("dream_")]
@@ -81,6 +85,7 @@ func start() -> void:
 	days.g = g
 	week.g = g
 	later.g = g
+	strays.g = g
 	rounds.g = g
 	for d: Dream in dreams.values(): d.g = g
 	if rounds.on(): rounds.add_steps()
@@ -235,6 +240,7 @@ func tick(dt: float) -> void:
 		town.tick(dt)
 		week.tick(dt)
 		later.tick(dt)
+		if G.place == "town": strays.tick()
 	rounds.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
 	if now.has("live") and g.busy == 0:
