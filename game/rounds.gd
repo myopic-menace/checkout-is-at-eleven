@@ -105,7 +105,7 @@ func deal() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
 	var keys: Array = GUESTS.keys()
-	if g.robot and g.robot.only != "": keys = g.robot.only.split(",") # it's been told which ones to look at
+	if g.robot and g.robot.only != "" and g.robot.visits == 0 and not g.robot.regulars: keys = g.robot.only.split(",") # it's been told which ones to look at
 	var last: Array = G.flags.get("last_rooms", [])
 	var out := []
 	var rooms := []

@@ -34,7 +34,7 @@ var _new := {} # everything it remembers, as it was before anybody had set foot 
 func _forget() -> void:
 	var first := _new.is_empty()
 	for q: Dictionary in get_property_list():
-		if not int(q.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE or q.name in ["g", "s", "p", "key", "room", "guest", "called", "lines", "fixes", "_new"]: continue
+		if not int(q.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE or q.name in ["g", "s", "p", "key", "room", "guest", "called", "lines", "fixes", "ch", "titles", "stand", "_new"]: continue
 		var is_: Variant = _new.get(q.name) if not first else get(q.name)
 		if is_ is Array or is_ is Dictionary: is_ = is_.duplicate(true)
 		if first: _new[q.name] = is_
