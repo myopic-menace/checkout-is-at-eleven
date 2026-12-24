@@ -34,6 +34,7 @@ var regulars: Regulars # and who comes back
 var between: Between # and what goes on between them
 var manner: Manner # what sort of a place it's got to be
 var running := false
+var goes := 0 # how many times somebody has stopped and gone back to the title
 var _seen_lines := {}
 
 
@@ -129,8 +130,10 @@ func start() -> void:
 	var st: Dictionary = steps[n]
 	var spot: Variant = st.get("spot", "in")
 	if G.at.size() == 3 and G.place == st.get("place", "town"): spot = Vector3(G.at[0], 0, G.at[2])
+	var mine := goes
 	if n > 0: # the first morning has an entrance of its own
 		await g.go(st.get("place", "town"), spot, 45.0)
+		if goes != mine: return # they were out of the door again before the lights were up
 	await begin_step()
 	rounds.day.pay()
 	await rounds.sandbox.welcome()
@@ -138,6 +141,7 @@ func start() -> void:
 
 func stop() -> void:
 	running = false
+	goes += 1
 	rounds.bell.clean()
 	now = {}
 
@@ -156,7 +160,9 @@ func begin_step() -> void:
 	if now.has("day"): G.day = now.day
 	if now.has("hour"): G.hour = now.hour
 	if g.place and G.place != now.get("place", "town"): # a story that has moved on, or a spoiled save
+		var mine := goes
 		await g.go(now.get("place", "town"), now.get("spot", "in"))
+		if goes != mine: return
 	if g.place:
 		G.at = [g.you.position.x, 0, g.you.position.z]
 		G.save()

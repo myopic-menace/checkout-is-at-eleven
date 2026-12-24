@@ -201,6 +201,7 @@ func dress() -> void:
 	var l := all() if about() else []
 	if _sign() == _sig: return
 	_sig = _sign()
+	for q: Array in _shy.duplicate(): if not is_instance_valid(q[0]) or q[0] in _nodes: _solid(q)
 	for n: Variant in _nodes: if is_instance_valid(n): n.queue_free()
 	_nodes = []
 	_run = []
@@ -220,7 +221,49 @@ func _put(p: Place, kind: String, at: Vector3, turn: float, o: Dictionary, size:
 	var n := p.put(kind, at.x, at.z, turn, o, {"free": true, "s": size, "y": y})
 	n.set_meta("always", true)
 	_nodes.append(n)
+	shy(p, n)
 	return n
+
+
+## None of it's solid, so it gets out of the way, and shuffles back when you've gone by.
+## Each is [what, its line in Place.stood, where it lives, how much room it wants, where it'd stand with everybody about]
+var _shy: Array = []
+
+
+func shy(p: Place, n: Node3D) -> void:
+	if p.stood.is_empty() or p.stood[-1][1] != n.position: return # it's flat, or it's up a wall
+	_shy.append([n, p.stood[-1], n.position, minf(1.6, maxf(p.stood[-1][3].x, p.stood[-1][3].y) * 0.5) + 0.35, n.position])
+
+
+func _solid(q: Array) -> void:
+	_shy.erase(q)
+	s.town.p.stood.erase(q[1])
+
+
+func _shuffle(dt: float) -> void:
+	var folk: Array = s.town.p.folk.values().filter(func(f: Variant) -> bool: return is_instance_valid(f) and f.visible)
+	for i in _shy.size():
+		var q: Array = _shy[i]
+		if not is_instance_valid(q[0]): continue
+		if (Engine.get_process_frames() + i) % 24 == 0:
+			q[4] = q[2]
+			for f: Node3D in folk: q[4] = _clear_of(q[4], f.position, q[3])
+		var to := _clear_of(q[4], g.you.position, q[3])
+		if q[0].position.distance_squared_to(to) < 0.0001: continue
+		q[0].position = q[0].position.lerp(to, 1.0 - exp(-dt * 12.0))
+		q[1][1] = q[0].position
+
+
+static func _clear_of(at: Vector3, who: Vector3, room: float) -> Vector3:
+	var d := (at - who) * Vector3(1, 0, 1)
+	if d.length() >= room: return at
+	return at + (d.normalized() if d.length() > 0.05 else Vector3.RIGHT) * (room - d.length())
+
+
+## Where somebody usually stands, at one time of day or another.
+func _somebodys(at: Vector3) -> bool:
+	if not putting().is_empty() and s.town.p.folk.values().any(func(f: Variant) -> bool: return is_instance_valid(f) and f.visible and f.position.distance_to(at) < 1.3): return true # and there's a job on, so nobody's going anywhere
+	return Town.SPOTS.values().any(func(q: Dictionary) -> bool: return q.values().any(func(l: Array) -> bool: return l.size() > 1 and Vector2(l[0] - at.x, l[1] - at.z).length() < 1.3))
 
 
 ## Somewhere to put a thing, in one of the places it's got to. Always the same ones, so a saved game looks as it did.
@@ -229,7 +272,7 @@ func _spot(rng: RandomNumberGenerator, area: int, taken: Array, apart := 2.4) ->
 	var a: Array = AREAS[area]
 	for i in 80:
 		var at: Vector3 = a[1] + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * float(a[2])
-		if p.room_of(at) >= 0 or p.hits(at, 0.6) or taken.any(func(q: Vector3) -> bool: return q.distance_to(at) < apart * (1.0 - i / 100.0)): continue
+		if p.room_of(at) >= 0 or p.hits(at, 0.6) or _somebodys(at) or taken.any(func(q: Vector3) -> bool: return q.distance_to(at) < apart * (1.0 - i / 100.0)): continue
 		var way := p.path(p.spots.street, at)
 		if way.is_empty() or way[-1].distance_to(at) > 0.6: continue
 		taken.append(at)
@@ -263,6 +306,7 @@ func _creature(p: Place, q: Dictionary, i: int, at: Vector3) -> Node3D:
 	var keys := whose(q)
 	var w: Array = Mash.MIND[keys[i % keys.size()]].run
 	var n := _put(p, w[1], at, i * 60, _made(w, i), float(w[3]))
+	if not _shy.is_empty() and _shy[-1][0] == n: _solid(_shy[-1]) # it's never in one place
 	if keys.size() > 1:
 		var v: Array = Mash.MIND[keys[(i + 1) % 2]].run
 		var hat := Kit.prop(v[1], _made(v, i))
@@ -358,6 +402,7 @@ func tick(dt: float) -> void:
 	if G.place != "town" or g.place != s.town.p:
 		_in = ""
 		return
+	_shuffle(dt)
 	for q: Array in _run.duplicate():
 		var i := _run.find(q)
 		if not is_instance_valid(q[0]): continue

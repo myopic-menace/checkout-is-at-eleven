@@ -149,6 +149,7 @@ func open_up() -> void:
 	G.step_id = "rest"
 	G.day = Days.DONE
 	G.hour = 9.0
+	G.save()
 
 
 func welcome() -> void:
@@ -213,6 +214,7 @@ func dress() -> void:
 	var now := str(rules()) + str(on()) + str(p.get_instance_id()) + str(whim().get("done", ""))
 	if now == _for: return
 	_for = now
+	for q: Array in r.loose._shy.duplicate(): if not is_instance_valid(q[0]) or q[0] in _nodes: r.loose._solid(q)
 	for n: Variant in _nodes: if is_instance_valid(n): n.queue_free()
 	_nodes = []
 	for id: String in p.things.keys(): if id.begins_with("sand_"): p.things.erase(id)
@@ -229,6 +231,7 @@ func dress() -> void:
 			var n := s.town.add("d_sheep", at.x, at.z, i * 67, {"n": 0, "hat": i % 4}, {"id": "sand_sheep%d" % i, "name": "A sheep", "free": true, "look": ["Baa.", "It's reading the menu. It's got as far as \"grass\".", "It's on its lunch.", "It'd like to speak to whoever's in charge of the gate.", "It was here first. It's got a photograph.", "It's counting you.", "Its name's Kevin. It's got it on a badge.", "It says it's with the coach party."][i % 8]})
 			n.set_meta("always", true)
 			_nodes.append(n)
+			r.loose.shy(p, n)
 
 
 func guests(here: Dictionary) -> void:

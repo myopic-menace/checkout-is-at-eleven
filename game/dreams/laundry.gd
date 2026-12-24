@@ -40,7 +40,7 @@ func build() -> void:
 	for i in 6: add("d_washer", 13 + i * 8.6, 6, 0, {"c": cs[i], "n": i, "w": ["f0e0d0", "d8e8f0", "f0d0dc"][i % 3]}, {"id": "drum%d" % i, "name": ["Mars", "Jupiter", "Neptune", "Somewhere nobody's named", "Uranus. She's heard them all", "Venus"][i], "s": 2.2})
 	for i in 4: add("d_washer", 5, 13 + i * 8.0, 90, {"c": cs[(i + 2) % 6], "n": i + 3, "w": ["d8f0e0", "f0e0d0", "d8e8f0"][i % 3]}, {"s": 2.0, "solid": true})
 	for i in 6: p.things["drum%d" % i].reach = 5.0
-	add("d_line", LINE.x, LINE.y, 0, {"bare": 1}, {"id": "line", "name": "The washing line", "s": 1.5}); p.things["line"].reach = 6.0
+	add("d_line", LINE.x, LINE.y, 0, {"bare": 1}, {"id": "line", "name": "The clothesline", "s": 1.5}); p.things["line"].reach = 6.0
 	for i in 7: add("d_star", LINE.x - 8.2 + i * 2.7, LINE.y + 0.2, 20, {"c": "ffe08a", "s": 1.8}, {"id": "pegged%d" % i, "name": "A star", "y": 4.0 + absf(i - 3) * 0.2}).visible = false
 	who("Professor Abara", 48, 36, 45)
 	being("The Moon", 27, 36, 45, 1.2)
@@ -158,7 +158,7 @@ func _moon(_id: String) -> void:
 	node("bigmoon").visible = true
 	grow(node("bigmoon"), 1.0, 0.8)
 	await g.wait(1.6)
-	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the washing. I'll be lighting you now."]])
+	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the laundry. I'll be lighting you now."]])
 	g.cam_back()
 	await g.talk([["Professor Abara", "Everything's up. Everything's in order. And I still feel I've left something in the machine."]])
 

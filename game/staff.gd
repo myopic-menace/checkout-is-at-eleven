@@ -28,7 +28,7 @@ func steps() -> Array:
 		{"id": "walt2", "goal": "See how Walt is", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
 		{"id": "list7", "goal": "Go and see Otis", "sub": "Number seven. He says it isn't asking for anything. He's read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
 		{"id": "pegs", "goal": "Peg out the big one", "sub": "It's a pillowcase. It was a marquee. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Peg it", "do": _peg},
-		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean washing, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
+		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall10", "place": "hall", "goal": "Say thank you to Room 11", "at": "door11", "verb": "Say thank you", "do": _hall10},
 		# ------------------------------------------------ day eleven
 		{"id": "elevens", "goal": "See what Maureen's got for you", "at": "@Maureen", "day": 11, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day eleven", "It had to happen"), "do": _elevens},
@@ -110,8 +110,8 @@ func _walt(_id: String) -> void:
 
 
 func _list7(_id: String) -> void:
-	await g.talk([["Otis", "It isn't a want. All the other ones are wants."], "\"7. IS THERE ANY WASHING I COULD HELP WITH. I'VE ONLY BEEN LYING HERE.\"", ["Otis", "It's EMBARRASSED."], ["You", "It wants to be useful."], ["Otis", "It's holding up FOUR COUNTIES."], ["You", "I don't think anybody's ever told it."],
-		["Otis", "Well, what's it going to... it's the size of a... what washing have we got that's THAT size?"], "Out of the window, by the pool, there's Doris. She's got a marquee, and she's looking for the corners."])
+	await g.talk([["Otis", "It isn't a want. All the other ones are wants."], "\"7. IS THERE ANY LAUNDRY I COULD HELP WITH. I'VE ONLY BEEN LYING HERE.\"", ["Otis", "It's EMBARRASSED."], ["You", "It wants to be useful."], ["Otis", "It's holding up FOUR COUNTIES."], ["You", "I don't think anybody's ever told it."],
+		["Otis", "Well, what's it going to... it's the size of a... what laundry have we got that's THAT size?"], "Out of the window, by the pool, there's Doris. She's got a marquee, and she's looking for the corners."])
 
 
 func _line() -> void:
@@ -164,7 +164,7 @@ func _hall10(_id: String) -> void:
 # ---------------------------------------------------------------- day eleven
 
 func _elevens(_id: String) -> void:
-	await g.talk([["Maureen", "There's a FINGERPRINT on my pool."], ["You", "It was helping with the washing."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it FENCED."], "She's got a calendar out. She looks at the day. She turns it round, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
+	await g.talk([["Maureen", "There's a FINGERPRINT on my pool."], ["You", "It was helping with the laundry."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it FENCED."], "She's got a calendar out. She looks at the day. She turns it round, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
 		["Maureen", "I've not got my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging HIMSELF. And the doctor's in 4, and she told me she's only going in to take READINGS. She had her pajamas on, love. They've got needles on them."]])
 
 
@@ -323,7 +323,7 @@ func _hall12(_id: String) -> void:
 
 func news() -> Array:
 	return {10: ["THE YAWNER. Hushed edition.", "TOWN GOES TO BED. First time since records began. (The records were kept by somebody who was up.)", "PILLOW ON LOAN \"SETTLING IN\".", "Situations vacant: somebody to listen all night. No longer required."],
-		11: ["THE YAWNER. All the ones.", "FINGER HELPS WITH WASHING. \"Lovely nail,\" say onlookers.", "COULD YOU HOLD UP A TOWN? Take our quiz.", "Weather: tingling, from the left."],
+		11: ["THE YAWNER. All the ones.", "FINGER HELPS WITH LAUNDRY. \"Lovely nail,\" say onlookers.", "COULD YOU HOLD UP A TOWN? Take our quiz.", "Weather: tingling, from the left."],
 		12: ["THE YAWNER. Eighteen inches to the west.", "MAIN STREET WIGGLES. Nobody spills.", "DINER UNSTAFFED. Man makes own trifle, wins prize, gives it to himself.", "Letters: \"Sir, when's lunch?\" We've had eleven of these. One's nine feet tall."]}[G.day]
 
 
