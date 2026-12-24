@@ -13,7 +13,7 @@ var _hour: Node3D
 var _sec: Node3D
 const MID := Vector3(46, 0, 34)
 const R := 25.0
-const DOCK := Vector3(58.5, 0, 55.7)
+const DOCK := Vector3(62.6, 0, 52.7) # clear of the five, so it can be seen
 
 
 func _init() -> void:

@@ -248,7 +248,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		n.set_meta("wall", true)
 	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
 		block(n.position, s * float(use.get("s", 1.0)), turn, n)
-	if s.x > 0.3 and s.z > 0.3 and s.y > 0.3 and use.get("y", 0.0) < 0.3 and not n.has_meta("wall"): stood.append([kind, n.position, turn, Vector2(s.x, s.z) * float(use.get("s", 1.0))])
+	if s.x > 0.3 and s.z > 0.3 and s.y > 0.3 and use.get("y", 0.0) < 0.3 and not n.has_meta("wall"): stood.append([kind, n.position, turn, Vector2(s.x, s.z) * float(use.get("s", 1.0)), n, s.y * float(use.get("s", 1.0))])
 	if use.has("id"):
 		add_thing(use["id"], n, use.get("name", kind.capitalize()), use.get("look", ""), use.get("reach", 0.75 + maxf(s.x, s.z) * 0.5))
 	return n
@@ -792,7 +792,30 @@ func tick(dt: float, at: Vector3) -> void:
 	for n: String in folk:
 		var p: Person = folk[n]
 		if things.has("@" + n): things["@" + n]["at"] = p.position
+		_give_way(p, at)
 		p.visible = seen(p.position) or p.has_meta("always")
+	_was_at = at
+
+
+const ROOM := 0.66 # how close anybody'll stand to anybody
+var _was_at := Vector3.ZERO
+
+## Nobody's ever in the way, and nobody's ever walked through: they step to one side, and back again when you've gone by.
+func _give_way(p: Person, at: Vector3) -> void:
+	var d := (p.position - at) * Vector3(1, 0, 1)
+	if d.length() > ROOM or absf(p.position.y - at.y) > 1.0 or p.speed > 0.1 or p.pose in ["sit", "lie", "asleep", "type", "float"]:
+		p.aside = Vector3.ZERO
+		return
+	var way := (at - _was_at) * Vector3(1, 0, 1)
+	if p.aside == Vector3.ZERO or not p.has_meta("side"):
+		var side := way.normalized().cross(Vector3.UP) if way.length() > 0.001 else d.normalized() if d.length() > 0.01 else Vector3.RIGHT
+		if side.dot(d) < 0.0: side = -side
+		if hits(p.position + side * ROOM, 0.2) and not hits(p.position - side * ROOM, 0.2): side = -side
+		p.set_meta("side", side)
+	var to: Vector3 = p.get_meta("side")
+	var lean := d.dot(to)
+	var along := (d - to * lean).length()
+	p.aside = to * maxf(0.001, sqrt(maxf(0.0, ROOM * ROOM - along * along)) - lean)
 
 
 func _open_house(id: String, open: bool) -> void:

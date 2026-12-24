@@ -63,7 +63,7 @@ func build() -> void:
 		n.position.y = -5.0 - (i % 4) * 2.0
 		_rocks.append(n)
 	for i in 46: add("d_star", fmod(i * 17.9, 94.0), fmod(i * 23.3, 68.0), i * 30, {}, {"s": 0.3 + (i % 3) * 0.16}).position.y = -9.0 - (i % 5) * 3.0
-	for i in 3: add("d_blob", [80.6, 41.0, 31.6][i], [50.0, 59.6, 21.0][i], 0, {"c": "7a4020"}, {"id": "blob%d" % i, "name": "Some coffee", "fix": true, "free": true, "look": "It's about a cupful. It's got away. It's looking in at the windows."}); p.things["blob%d" % i].reach = 2.6
+	for i in 3: add("d_blob", [80.6, 41.0, 29.0][i], [50.0, 59.6, 24.6][i], 0, {"c": "7a4020"}, {"id": "blob%d" % i, "name": "Some coffee", "fix": true, "free": true, "look": "It's about a cupful. It's got away. It's looking in at the windows."}); p.things["blob%d" % i].reach = 2.6
 	bed(66.6, 28.0, 0, "d8404a", true)
 	sock(19.0, 44.6)
 	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no OTHER way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I CAN'T stop! It's a whole THING!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go round, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favourite place. I have been to all of the places."]]]}

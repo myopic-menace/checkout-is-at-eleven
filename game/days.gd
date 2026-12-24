@@ -76,7 +76,7 @@ func guests() -> Dictionary:
 		"abara": here["Professor Abara"] = [15.2, 25.0, 60]
 		"odette": here.Odette = [34.0, 15.6, 30]
 		"theo": here.Theo = [15.2, 19.4, 60]
-		"iggy": here.Iggy = [44.0, 15.4, 30]
+		"iggy": here.Iggy = [41.4, 17.0, 30]
 		"ask": here.Maureen = [90.2, 33.4, 90]
 	s.week.guests(here)
 	s.later.guests(here)
