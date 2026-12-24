@@ -21,6 +21,7 @@ const LOOKS := {
 	"Professor Abara": {"skin": "6a4430", "hair": "b8b4b8", "hair_style": "afro", "coat": "6a2a50", "top": "2a3470", "legs": "3a2a3a", "glasses": "e8c040", "shoes": "3a2420", "tall": 0.95, "ink": "c0b8ff"},
 	"Theo": {"skin": "e4b494", "hair": "6a5442", "hair_style": "ring", "coat": "6e4c34", "top": "e0d0b8", "legs": "6e4c34", "tie": "8a3a34", "shoes": "2a2420", "tall": 1.04, "ink": "d8c0a0"},
 	"Iggy": {"skin": "ecc0a4", "hair": "d8d4d0", "hair_style": "long", "beard": "tache", "coat": "6a1430", "top": "f0e4d0", "legs": "2a1c30", "shoes": "1c1420", "tall": 1.06, "ink": "ff90b8"},
+	"Small Burt": {"skin": "ecbca0", "hair": "8a7a68", "hair_style": "spike", "top": "e8e0d0", "tie": "c83a3a", "legs": "3a3a4a", "shoes": "2a2020", "tall": 0.7, "ink": "ffa07a"},
 	# only staying
 	"Mavis": {"skin": "f0ccb8", "hair": "d8d4cc", "hair_style": "curlers", "dress": "a84a58", "pat": 15, "glasses": "6a3424", "belly": 0.3, "shoes": "e8a0b0", "tall": 0.86, "ink": "ffa8b8"},
 	"Leon": {"skin": "6a4430", "hair": "1c1412", "hair_style": "short", "beard": "tache", "top": "3a5a8a", "pat": 8, "legs": "3a5a8a", "shorts": true, "sleeves": false, "belly": 0.5, "glasses": "e8c030", "sandals": true, "socks": "6a4430", "tall": 1.12, "ink": "8ac0ff"},
@@ -37,8 +38,12 @@ const LOOKS := {
 
 ## People who are things: [the prop, how high its face is, how much of it to show, options]
 const THINGS := {"Biscuit": ["d_dog", 0.72, 1.0], "Sunny": ["d_sunny", 1.1, 2.6], "The Bell": ["d_bell", 1.6, 4.2], "The Sock": ["d_sock", 1.3, 2.4], "The Clerk": ["d_clerk", 1.7, 2.6], "The Prompter": ["d_swan", 1.6, 3.0],
-	"The Moon": ["d_littlemoon", 0.6, 1.8], "The Boots": ["d_boot", 1.5, 6.0], "The Squirrel": ["d_squirrel", 2.6, 4.4], "The Operator": ["d_operator", 1.6, 2.6], "The Case": ["d_smallcase", 0.5, 1.6], "The Cart": ["d_cart", 0.8, 2.2]}
-const INKS := {"Biscuit": "ffc070", "Sunny": "ffd840", "The Bell": "ffe0a0", "The Sock": "ffb0c0", "The Clerk": "a0e0b0", "The Prompter": "fff0f0", "The Moon": "fff0c0", "The Boots": "a0b8e8", "The Squirrel": "ffc060", "The Operator": "90f0c0", "The Case": "ffa0a0", "Room 11": "c8b0ff", "The Cart": "b0d0e0"}
+	"The Moon": ["d_littlemoon", 0.6, 1.8], "The Boots": ["d_boot", 1.5, 6.0], "The Squirrel": ["d_squirrel", 2.6, 4.4], "The Operator": ["d_operator", 1.6, 2.6], "The Case": ["d_smallcase", 0.5, 1.6], "The Cart": ["d_cart", 0.8, 2.2],
+	"Sheep 2": ["d_sheep", 1.0, 1.9, {"n": 2, "hat": 2}], "Sheep 3": ["d_sheep", 1.0, 1.9, {"n": 3, "hat": 3}], "Sheep 5": ["d_sheep", 1.0, 1.9, {"n": 5, "hat": 2}],
+	"The Whale": ["d_whaletail", 11.0, 22.0], "The Eleventh Sheep": ["d_sheep", 1.0, 1.9, {"n": 11, "hat": 1}], "The Cherries": ["d_fruit", 0.8, 2.6, {"n": 0}], "The Grapes": ["d_fruit", 1.0, 2.6, {"n": 1}], "The Pineapple": ["d_fruit", 0.6, 2.4, {"n": 2}],
+	"The Canyon": ["d_wobbler", 1.3, 4.0], "The Left Mitten": ["d_mitten", 1.0, 2.2, {"face": 1}], "The Right Mitten": ["d_mitten", 1.0, 2.2, {"face": 1, "c": "d8404a"}], "The Host": ["d_host", 1.8, 2.0], "The Judges": ["d_judge", 1.8, 2.2]}
+const INKS := {"Biscuit": "ffc070", "Sunny": "ffd840", "The Bell": "ffe0a0", "The Sock": "ffb0c0", "The Clerk": "a0e0b0", "The Prompter": "fff0f0", "The Moon": "fff0c0", "The Boots": "a0b8e8", "The Squirrel": "ffc060", "The Operator": "90f0c0", "The Case": "ffa0a0", "Room 11": "c8b0ff", "The Cart": "b0d0e0", "The Whale": "90c0ff", "The Eleventh Sheep": "f0f0e0", "The Cherries": "ff8a9a", "The Grapes": "d0a0ff", "The Pineapple": "ffe060",
+	"The Canyon": "ff9ac8", "The Left Mitten": "ff9080", "The Right Mitten": "ffa8a0", "The Host": "ff9ad8", "The Judges": "ffe0a0"}
 
 
 static func look(who: String) -> Dictionary:

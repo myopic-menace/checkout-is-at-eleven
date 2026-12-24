@@ -1,0 +1,159 @@
+class_name Gameshow
+extends Dream
+## Room 8. Burt is on The Desert Game Show, playing for eleven seconds.
+
+var _t := 0.0
+const DOORS := ["red", "teal", "gold", "green", "blue"]
+const AT := [30.0, 38.0, 48.0, 58.0, 66.0]
+
+
+func _init() -> void:
+	key = "gameshow"
+	room = 8
+	guest = "Burt"
+	called = "The Desert Game Show"
+
+
+func steps() -> Array:
+	return [
+		{"id": "burt", "goal": "Find Burt", "sub": "He's up on the stage. He's got a badge on.", "at": "@Burt", "do": _burt},
+		{"id": "quiz", "goal": "Round one", "sub": "You're his plus one. The Host has questions.", "at": "@The Host", "do": _quiz},
+		{"id": "wheel", "goal": "Round two", "sub": "Spin The Wheel. It's got feelings.", "at": "wheel", "verb": "Spin it", "do": _wheel},
+		{"id": "doors", "goal": "Round three", "sub": "Four doors, in any order. Not the gold one. Nobody ever picks the gold one.", "at": ["door_red", "door_teal", "door_green", "door_blue"], "verb": "Open it", "do": _door},
+		{"id": "gold", "goal": "Open the gold door", "sub": "Burt won't. He says there's a catch.", "at": "door_gold", "verb": "Open it", "do": _gold},
+		{"id": "deal", "goal": "Hear what The Host has to offer", "at": "@The Host", "do": _deal},
+		{"id": "bed", "goal": "Make the bed", "sub": "It's come up through the floor, with lights on.", "at": "bed", "verb": "Make it", "do": _bed}]
+
+
+func build() -> void:
+	dreamland(94, 62, "b8785a", 12, "6a6090", 0.42, {"bg": Color("12243e"), "sun": Color("ffa870"), "se": 0.85, "rot": Vector3(-24, 64, 0), "sat": 1.14}, "gameshow", 17.0)
+	p.trees = [["pine", {"n": 0}], ["pine", {"n": 1}], ["bush", {}]]
+	p.spots = {"in": Vector3(70, 0, 52)}
+	for i in 3: p.mound(48, 25, 18.0 - i * 1.3, 0.3 + i * 0.3, Color(["8a5a44", "a86a4c", "e0a860"][i]), 13 if i < 2 else 1)
+	add("d_cliffset", 48, 7.0, 0, {"w": 56.0}, {"solid": true}); p.block(Vector3(48, 0, 7.0), Vector3(56, 6, 5))
+	var cs := ["b8322e", "1f7a78", "e8a828", "4a7a3a", "3a4a98"]
+	for i in 5:
+		add("d_bigdoor", AT[i], 10.0, 0, {"c": cs[i], "w": 5.6 if i == 2 else 3.8, "h": 9.4 if i == 2 else 6.0, "n": i + 1}, {"id": "door_" + DOORS[i], "name": "The %s door" % DOORS[i], "solid": true})
+		p.things["door_" + DOORS[i]].reach = 3.6
+		p.things["door_" + DOORS[i]].at = Vector3(AT[i], 0, 11.6)
+	for i in 5: # what's behind them
+		add("d_ajar", AT[i], 9.5, 0, {"c": ["ff9a80", "80f0ff", "fff0b0", "b0ff90", "8080e0"][i]}, {"id": "behind%d" % i, "name": "Behind it", "s": 2.6 if i != 2 else 3.8, "free": true}).visible = false
+	for i in 4: add("d_beam", [22, 34, 62, 74][i], [14, 5, 5, 14][i], 0, {"tilt": [-24.0, -10.0, 10.0, 24.0][i]}, {"solid": true})
+	for i in 40: # the house. It's full. It's cactuses
+		var side := -1.0 if i % 2 else 1.0
+		var row := i / 2 % 4
+		add("d_cactus", 48.0 + side * (21.5 + row * 3.2 + fmod(i * 0.7, 1.0)), 17.0 + (i / 8) * 4.6 + fmod(i * 1.9, 1.4), i * 40, {"n": i}, {"s": 0.8 + fmod(i * 0.37, 0.5), "solid": true})
+	who("Burt", 40.6, 24.6, 30)
+	add("d_podium", 40.4, 26.4, 0, {"t": "BURT"}, {"solid": true}); add("d_podium", 44.0, 26.4, 0, {"t": "FRIEND"}, {"solid": true})
+	being("The Host", 51.6, 23.6, 20, 1.25)
+	add("d_wheel", 59.6, 21.0, 0, {}, {"id": "wheel", "name": "The Wheel", "solid": true, "s": 1.2}); p.things["wheel"].reach = 4.0
+	for i in 8: add("lamppost", [16, 80, 26, 72, 40, 58, 8, 88][i], [44, 44, 52, 40, 48, 50, 30, 28][i], 0, {}, {"solid": true})
+	for i in 7: add("rock", fmod(i * 23.0, 86.0) + 4, 46.0 + fmod(i * 5.3, 12.0), i * 50, {}, {"solid": true, "s": 1.6})
+	add("projector", 47.6, 37.6, 180, {}, {"id": "camera", "name": "The camera", "s": 1.5, "solid": true, "look": "There's nobody behind it. There's a cactus next to it, telling it what to do."})
+	bed(48, 29.0, 0, "ffb030", true)
+	sock(86.4, 49.6)
+	lines = {"@Burt": [[["Burt", "Shh. I'm on television."]]], "@The Host": [[["The Host", "You've been WONDERFUL! Have you been wonderful? They'll tell us after the break!"]]], "wheel": ["It's got eleven slices. Nobody's ever won the thin one."],
+		"door_gold": ["It hums. It smells like the back seat of a car."]}
+	fixes = {"@The Host": {"duster": [["The Host", "HA HA! That's my GRILLE, madam, sir, both!"]], "vacuum": [["The Host", "Test. Test. Is this... oh, that's horrible, it's all sibilance."]]}, "@Burt": {"iron": [["Burt", "This shirt's meant to look like this. I paid for the creases."]]}}
+
+
+func after(id: String) -> void:
+	if id == "gameshow_gold": _open(2)
+	if id == "gameshow_deal": node("bed").visible = true
+	if id.begins_with("gameshow_doors:door_"): _open(DOORS.find(id.get_slice("door_", 1)))
+
+
+func _open(i: int) -> void:
+	node("behind%d" % i).visible = true
+	node("door_" + DOORS[i]).position.y = -6.6 if i != 2 else -10.6
+
+
+func tick(dt: float) -> void:
+	_t += dt
+
+
+func _clap() -> void: Sound.play("cheer", -4.0, randf_range(0.9, 1.1))
+
+
+func _burt(_id: String) -> void:
+	g.cam(Vector3(48, 3, 16), 34.0)
+	await g.talk(["Room 8 had one complaint in it. Now it's got a studio audience.", "There are five doors, as tall as trees, cut into the side of a mesa. The front six rows are cactuses. They've got programmes."])
+	g.cam_back()
+	await g.talk([["Burt", "There you are. You're my plus one. I put down \"wife\", and they said I hadn't got one, so I put down \"housekeeping\"."], ["You", "What are we playing for?"], ["Burt", "My ELEVEN SECONDS."], ["Burt", "First night here. Best dream I ever had, it was RIGHT there, and it stopped after eleven seconds. I timed it. I wrote to the management."],
+		["Burt", "They gave me my money back. It didn't help. So now I'm going to win it."], ["Burt", "And don't let me take the money. I always take the money."]])
+
+
+func _quiz(_id: String) -> void:
+	_clap()
+	await g.talk([["The Host", "WELCOME BACK to the only show that's on when you're not! I'm The Host! He's Burt! And they are SOMEBODY WITH A CART!"], ["The Host", "Three questions! There are no wrong answers! There are some VERY DISAPPOINTING ones!"]])
+	var i := await g.ask("The Host", "Question one! What's the capital of Tuesday?", ["Wednesday Eve.", "It hasn't got one. It rents.", "Burt?"])
+	_clap()
+	await g.talk([["The Host", ["CORRECT! Population: tired!", "CORRECT! And the landlord's a MONDAY!", "It's BURT! The capital of Tuesday IS Burt! Nobody's EVER got that!"][i]]])
+	i = await g.ask("The Host", "Question two! How many towels is TOO MANY towels?", ["There's no such thing.", "Nine.", "Is this about my cart?"])
+	_clap()
+	await g.talk([["The Host", ["The TOWELS say that's right! They're in the BUILDING!", "NINE! Somebody's worked in HOTELS, folks!", "It's ENTIRELY about your cart! CORRECT!"][i]]])
+	i = await g.ask("The Host", "And for the ROUND! Burt! Why did you want your eleven seconds back?", ["Let him answer.", "(Nudge Burt.)", "Take your time."])
+	Sound.play("buzzer", -4.0)
+	await g.talk([["Burt", "Because I PAID for them."], ["The Host", "Ooh. The judges are looking at their shoes. They're cactuses, so that's a commitment."], ["The Host", "We'll come BACK to that one! On to THE WHEEL!"]])
+
+
+const PRIZES := ["A small cough", "Bankrupt", "Somebody else's umbrella", "One size up", "The good chair", "Bees (gentle)", "A round of applause", "Lunch, but yesterday's", "Another go", "One size down", "Eleven of something"]
+
+
+func _wheel(_id: String) -> void:
+	var i := int(await g.play(Small.Wheel.new({"head": "The Wheel", "prizes": PRIZES})))
+	_clap()
+	var said: Array = [[["The Host", "A SMALL COUGH!"], "Somewhere in row three, a cactus coughs. It takes a bow."], [["The Host", "BANKRUPT!"], ["Burt", "I'm not even surprised. I've brought my own barrel."]], [["The Host", "SOMEBODY ELSE'S UMBRELLA!"], "It's got a name in it. It's yours. You lost it in 2009."],
+		[["The Host", "ONE SIZE UP!"], "The stage gets smaller. No. No, it doesn't."], [["The Host", "THE GOOD CHAIR!"], ["Burt", "Where is it?"], ["The Host", "Oh, it's at HOME, Burt! It's always been at home!"]], [["The Host", "BEES!"], "They're very gentle. One of them asks if you've eaten."],
+		[["The Host", "A ROUND OF APPLAUSE!"], "It lasts a bit too long. Everybody's crying. Nobody knows why."], [["The Host", "LUNCH! BUT YESTERDAY'S!"], ["Burt", "That's just lunch."]], [["The Host", "ANOTHER GO! Which will be the SAME! So we'll SKIP it!"]], [["The Host", "ONE SIZE DOWN!"], "The podium's got taller. Everything's got taller. Oh."], [["The Host", "ELEVEN OF SOMETHING!"], "It doesn't say what. You can hear them, though. They're ticking."]][i]
+	if i == 3 or i == 9: g.you.scale = Vector3.ONE * g.you.tall * (1.5 if i == 3 else 0.6)
+	await g.talk(said)
+	await g.talk([["The Host", "And NOW! It's time for DOORS!"]])
+
+
+func _door(id: String) -> void:
+	var i := DOORS.find(id.trim_prefix("door_"))
+	Sound.play("creak")
+	g.cam(Vector3(AT[i], 2, 13), 13.0)
+	slide(node(id), Vector3(AT[i], -6.6, 10.0), 0.9)
+	await g.wait(0.8)
+	node("behind%d" % i).visible = true
+	match i:
+		0: await g.talk(["Behind the red door there's a desk. Behind the desk there's Burt, but a bit smaller, and crosser.", ["Small Burt", "COMPLAINTS. Take a number."], ["Burt", "...Is that what I look like?"], ["Small Burt", "THAT'S A COMPLAINT. TAKE A NUMBER."]])
+		1:
+			Sound.play("splash")
+			await g.talk(["Behind the teal door there's the sea, standing up.", "A fish looks out. It looks at the audience. It goes and gets the other fish."])
+		3: await g.talk(["Behind the green door there's a slightly smaller green door.", "Behind that there's a slightly smaller one.", "This goes on for some time.", "Behind the last one, which you open with a pin, there's an ant in a bathrobe. \"Do you MIND?\""])
+		4:
+			Sound.play("sleep")
+			await g.talk(["Behind the blue door it's dark, and it's warm.", "There's a sort of curved wall. It's got a fringe on it, each hair as thick as a broom handle.", "It's an eye. It's shut.", ["The Host", "(whispering) That one's not ours. That one's just always been there. Close it. Close it GENTLY."]])
+	if i != 3 and i != 4: _clap()
+	if G.did("gameshow_doors") == false and ["door_red", "door_teal", "door_green", "door_blue"].filter(func(q: String) -> bool: return G.did("gameshow_doors:" + q)).size() == 3:
+		await g.talk([["The Host", "Which leaves DOOR NUMBER THREE! Burt! You've been on this show ELEVEN TIMES! And you've NEVER picked the gold one!"], ["Burt", "There's a catch. There's always a catch. It's the shiny one. I'm not STUPID."], ["You", "I'll do it."]])
+	g.cam_back()
+
+
+func _gold(_id: String) -> void:
+	Sound.music("")
+	Sound.play("creak", -4.0, 0.7)
+	g.cam(Vector3(48, 3, 13), 16.0)
+	slide(node("door_gold"), Vector3(48, -10.6, 10.0), 2.0)
+	await g.wait(1.4)
+	node("behind2").visible = true
+	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he off?\" and somebody else says, \"He's right off.\"",
+		"And a very small Burt, who isn't asleep at all, gets picked up, and carried in out of the rain.", ["Burt", "I was pretending."], ["Burt", "I was seven. I could've walked. I was PRETENDING, so he'd carry me."], ["You", "How long was it?"], ["Burt", "From the car to the front door? It's about eleven seconds."]])
+	Sound.music("gameshow")
+	g.cam_back()
+
+
+func _deal(_id: String) -> void:
+	await g.talk([["The Host", "What a MOMENT! Now, Burt! You can KEEP what's behind the gold door! OR! You can have a FULL REFUND!"], ["The Host", "Plus postage!"], ["Burt", "Plus POSTAGE?"], "The cactuses lean in. You can hear them prickle."])
+	var i := await g.ask("You", "(Burt's looking at the money. He always takes the money.)", ["\"What's it worth, Burt?\"", "Stand on his foot.", "Say nothing. Hum the tune."])
+	await g.talk([["Burt", ["It's worth... it's not worth anything. You couldn't GIVE it away. It's just mine.", "OW. All right. ALL RIGHT.", "...He used to hum that. He was terrible at it."][i]], ["Burt", "Keep the money."], ["The Host", "I'm sorry, could you say that into my FACE?"], ["Burt", "KEEP THE MONEY!"]])
+	_clap()
+	Sound.play("win")
+	await g.talk(["Every light in the desert comes on. There's confetti. It's been washed, and it's folded.", ["The Host", "ELEVEN SECONDS! They're all HIS! Good NIGHT, everybody! Drive HOME! CARRY somebody IN!"]])
+
+
+func _bed(_id: String) -> void:
+	await tuck(func() -> void: await s.days.out_of(key))

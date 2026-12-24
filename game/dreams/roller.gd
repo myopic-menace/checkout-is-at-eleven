@@ -1,0 +1,197 @@
+class_name Roller
+extends Dream
+## Room 9 again. Roller Valley. June's been marking everything out of ten since 1974, and nobody's ever marked June.
+
+var _t := 0.0
+var _v := Vector3.ZERO # what the skates are doing about it
+var _was := Vector3.ZERO
+var _next := 0 # which hoop
+var _along := 0.0 # how far round June is
+var _near := 0.0
+const MID := Vector2(44, 40)
+const R := 27.0
+const HOOPS := [Vector2(56, 54), Vector2(64, 40), Vector2(56, 26), Vector2(43, 38), Vector2(31, 53), Vector2(23, 40), Vector2(37, 24), Vector2(48, 45)]
+
+
+func _init() -> void:
+	key = "roller"
+	room = 9
+	guest = "June"
+	called = "Roller Valley"
+
+
+func steps() -> Array:
+	return [
+		{"id": "june", "goal": "Find June", "sub": "By the rail, with a notebook.", "at": "@June", "do": _june},
+		{"id": "glitter", "goal": "Clear the rink", "sub": "The mirror ball's been moulting.", "at": ["glitter0", "glitter1", "glitter2"], "tool": "vacuum", "do": _glitter, "no": {"duster": "Now it's on the duster. Now it's on you. It's on everything. It's for life.", "spray": "Wet glitter. You've made it angry.", "iron": "It's bonded. You're going to have to say that was on purpose."}},
+		{"id": "hoops", "goal": "Skate through eight hoops", "sub": "Push off, and let it carry you.", "start": _on, "live": _hoops, "bot": _hoop, "arrow": func() -> Vector3: return _hoop() + Vector3(0, 4.2, 0), "do": _hooped},
+		{"id": "slow", "goal": "Get June to skate", "at": "@June", "do": _ask},
+		{"id": "pair", "goal": "Stay with June", "sub": "It's a couples' skate. Keep close.", "start": _on, "live": _pair, "bot": func() -> Vector3: return at("@June"), "arrow": func() -> Vector3: return at("@June") + Vector3(0, 2.6, 0), "do": _paired},
+		{"id": "marks", "goal": "See what the judges say", "at": "@The Judges", "do": _marks},
+		{"id": "bed", "goal": "Make the bed", "sub": "Middle of the rink. It's on wheels.", "at": "bed", "verb": "Make it", "do": _bed}]
+
+
+func build() -> void:
+	dreamland(92, 78, "4a7a44", 6, "6a70a8", 0.46, {"bg": Color("10223c"), "sun": Color("ffa878"), "se": 0.8, "rot": Vector3(-24, 62, 0), "sat": 1.12}, "roller", 17.0)
+	p.trees = [["tree", {"n": 0}], ["pine", {"n": 1}], ["bush", {}]]
+	p.spots = {"in": Vector3(80, 0, 68)}
+	for j in 78:
+		for i in 92:
+			var far := Vector2(i + 0.5, j + 0.5).distance_to(MID)
+			if far <= R: p.ground(i, j, 1, 1, Color("5a6a86") if absf(far - 14.0) > 0.7 and absf(far - 25.0) > 0.7 else Color("8a94aa"), 14)
+			elif far <= R + 2.0: p.ground(i, j, 1, 1, Color("b8a890"), 13)
+	for i in 36:
+		var a := i * TAU / 36
+		var gate := absf(wrapf(a - 0.785, -PI, PI)) < 0.22
+		if not gate: add("rail", MID.x + cos(a) * (R + 0.9), MID.y + sin(a) * (R + 0.9), 90 - rad_to_deg(a), {}, {"solid": true, "s": 1.0})
+		if i % 3 == 0 and not gate: add("lamppost", MID.x + cos(a) * (R + 2.6), MID.y + sin(a) * (R + 2.6), 0, {}, {"solid": true})
+	add("d_skate", 34, 32, 60, {}, {"id": "skate", "name": "A skate", "s": 1.6, "solid": true, "look": "A roller skate as big as a bus. Size eleven, it says inside. Then it says THOUSAND."}); p.things["skate"].reach = 7.0
+	add("d_skate", 52, 10.6, 110, {}, {"s": 1.6, "solid": true})
+	add("mirrorball", 44, 40, 0, {}, {"id": "ball", "name": "The mirror ball", "s": 8.0, "free": true}); node("ball").position.y = 1.0
+	for i in 8: add("d_hoop", HOOPS[i].x, HOOPS[i].y, [45, 0, 315, 45, 315, 0, 45, 90][i], {"c": ["ff7ab0", "ffe08a", "7ae8ff"][i % 3], "lit": 1}, {"id": "hoop%d" % i, "name": "A hoop"}).visible = false
+	for i in 3: add("d_glitter", [58, 40, 28][i], [44, 56, 36][i], i * 60, {}, {"id": "glitter%d" % i, "name": "Glitter", "s": 1.5, "fix": true, "free": true, "look": "Some of it's from other people's parties."}); p.things["glitter%d" % i].reach = 2.8
+	who("June", 69.0, 62.4, 200)
+	for i in 3: add("d_judge", 74.0 + i * 2.2, 50.0 - i * 2.6, 250, {"n": i}, {"id": "judge%d" % i, "name": "A judge", "s": 1.3, "solid": true})
+	add("d_judge", 74.0, 47.0, 0, {}, {"id": "@The Judges", "name": "The Judges"}).visible = false
+	p.things["@The Judges"].at = Vector3(74.4, 0, 47.0); p.things["@The Judges"].reach = 4.4
+	add("jukebox", 78.0, 60.0, 250, {}, {"id": "juke", "name": "The jukebox", "s": 1.4, "solid": true, "look": "ALL SKATE. LADIES' CHOICE. GENTS' CHOICE. JUNE'S CHOICE. The last one's never been pressed."})
+	add("speaker", 12, 24, 60, {}, {"s": 2.4, "solid": true}); add("speaker", 24, 12, 30, {}, {"s": 2.4, "solid": true})
+	for q: Array in [[84, 40], [6, 60], [80, 16], [10, 8], [30, 72]]: add("tree", q[0], q[1], q[0] * 9, {"n": int(q[0]) % 3}, {"s": 1.7, "solid": true})
+	bed(44, 41, 45, "5a5a3a", true)
+	sock(7.4, 71.0)
+	lines = {"@June": [[["June", "The railing is adequate."]]], "@The Judges": [["Three lamps with clipboards. They're looking at your shoes."]], "ball": ["It's as big as a house. It's very slowly looking at everybody."]}
+	fixes = {"@June": {"duster": [["June", "Four out of ten. No follow-through."]], "spray": [["June", "Lemon. How brave."]]}}
+	_next = 0
+	_along = 0.0
+	_near = 0.0
+
+
+func after(id: String) -> void:
+	match id:
+		"roller_hoops":
+			_next = 8
+			for i in 8: gone("hoop%d" % i)
+		"roller_pair": _june_to(Vector3(70.2, 0, 48.4), 60)
+		"roller_marks": node("bed").visible = true
+	if id.begins_with("roller_glitter:"): gone(id.get_slice(":", 1))
+
+
+func _june_to(to: Vector3, turn := -999.0) -> void:
+	var f: Person = p.folk["June"]
+	if turn > -900.0: f.turn(deg_to_rad(turn), true)
+	else: f.turn(atan2(to.x - f.position.x, to.z - f.position.z))
+	f.position = to
+	p.things["@June"].at = to
+
+
+func tick(dt: float) -> void:
+	_t += dt
+	if node("ball"): node("ball").rotation.y = _t * 0.3
+	var rink := Vector2(you().x, you().z).distance_to(MID) < R
+	if not rink or g.robot or s.past("roller_marks"):
+		_v = Vector3.ZERO
+		g.push = Vector3.ZERO
+		s.town.fed(true)
+		return
+	# on wheels: a push goes a long way
+	g.boost = 0.35
+	if g.busy > 0:
+		_v *= exp(-dt * 3.0)
+		return
+	var k := Controls.stick()
+	var want := (Vector3(1, 0, -1) * k.x + Vector3(1, 0, 1) * k.y).normalized() * minf(1.0, k.length())
+	_v += want * dt * (9.0 if not Settings.easy else 11.0)
+	_v *= exp(-dt * (0.75 if not Settings.easy else 1.5))
+	_v = _v.limit_length(9.5)
+	var real := (you() - _was) * Vector3(1, 0, 1) / maxf(dt, 0.001)
+	if _v.length() > 2.0 and real.length() < _v.length() * 0.35: # the rail
+		if _v.length() > 4.0: Sound.play("bonk", -8.0)
+		_v *= -0.3
+	_was = you()
+	g.push = _v
+	if _v.length() > 1.5: g.you.turn(atan2(_v.x, _v.z))
+	if _v.length() > 2.0 and fmod(_t, 0.5) < dt: Sound.play("roll", -22.0, 0.8 + _v.length() * 0.05)
+
+
+func _on() -> void:
+	_was = you()
+	if _next < 8 and not s.past("roller_hoops"):
+		for i in 8: node("hoop%d" % i).visible = i >= _next
+
+
+func _june(_id: String) -> void:
+	g.cam(Vector3(44, 5, 34), 42.0)
+	await g.talk(["Room 9 has a carpet, a lamp and a trouser press. June gave it two stars.", "Tonight it's got a roller rink in it as big as a lake, and somebody's left their skates out. They're the size of buses."])
+	g.cam_back()
+	await g.talk([["June", "You're late. Six out of ten. The entrance had promise."], ["You", "Are you going to skate?"], ["June", "I'm REVIEWING it."], ["June", "The lighting is pleasant. The music has a tune. There is a rail, which I have leaned on, and it's a perfectly good rail."],
+		["You", "But have you been on it?"], ["June", "I don't go ON things. If you go on things you can't see them properly."], ["June", "The floor, I'll tell you now, is a disgrace. It's covered in glitter. One star."], ["You", "If I clear it up?"], ["June", "Then I'd be forced to look at it again."]])
+
+
+func _glitter(id: String) -> void:
+	Sound.play("vacuum", -6.0)
+	g.bark({"glitter0": "Up it goes. The vacuum's got a disco in it now.", "glitter1": "Some of that was sequins. One was a tooth.", "glitter2": "Done. It's very slippery underneath. Oh. It's VERY slippery."}[id])
+	await g.wait(0.6)
+
+
+func _hoop() -> Vector3:
+	var q: Vector2 = HOOPS[mini(_next, 7)]
+	return Vector3(q.x, 0, q.y)
+
+
+func _hoops(_dt: float) -> bool:
+	if _next >= 8: return true
+	if (you() * Vector3(1, 0, 1)).distance_to(_hoop()) < 1.7:
+		grow(node("hoop%d" % _next), 0.0, 0.3)
+		_next += 1
+		Sound.play("chime", -4.0, 0.8 + _next * 0.08)
+		g.ui.goal("Skate through eight hoops", "%d of 8." % _next)
+		if _next in [2, 4, 6]: g.bark({2: "I've got wheels on. When did I get wheels on?", 4: "Wheee. I mean, housekeeping.", 6: "There's a lamp clapping. There's a lamp CLAPPING."}[_next])
+	return _next >= 8
+
+
+func _hooped(_id: String) -> void:
+	Sound.play("cheer")
+	await g.talk([["June", "(from the rail) SEVEN!"], ["June", "And a half."], "She's written it down. She's looking at it as if somebody else had."])
+
+
+func _ask(_id: String) -> void:
+	await g.talk([["June", "Your turns are lazy, you wave at people, and at one point I believe you said \"whee\"."], ["You", "Come on, then."], ["June", "I beg your pardon?"], ["You", "Show me how it's done."], ["June", "I told you, I don't..."], ["June", "..."], ["June", "I was very good, you know. I was nine. There was a competition, in the church hall. I went round, and I didn't fall, and I looked up at the judges."],
+		["June", "Five point five. All three of them."], ["June", "And I thought, I'd rather be holding the card."], "The jukebox clicks. The last button's lit. JUNE'S CHOICE.", ["June", "...If I fall, it's going in the review."]])
+
+
+func _pair(dt: float) -> bool:
+	_along += dt * 0.13
+	var a := 0.785 + _along * 2.2
+	var r := 19.0 + sin(_along * 7.0) * 3.0
+	_june_to(Vector3(MID.x + cos(a) * r, 0, MID.y + sin(a) * r))
+	if p.hits(at("@June"), 0.5): _along += dt * 0.2 # round the back of the skate
+	var near_ := you().distance_to(at("@June")) < (6.5 if Settings.easy else 5.0)
+	if near_: _near += dt * (1.0 if g.robot == null else 8.0)
+	var was := int(_near / 4.0)
+	g.ui.goal("Stay with June", ["She's holding on to nothing, with both hands.", "She's let go of the notebook.", "She's humming.", "She's gone BACKWARDS.", "She's stopped looking at the judges."][mini(int(_near / 3.2), 4)] if near_ else "Catch up! She's off!")
+	if int(_near / 4.0) != was: Sound.play("chime", -8.0)
+	return _near >= 16.0
+
+
+func _paired(_id: String) -> void:
+	Sound.play("cheer")
+	await g.talk(["She does a thing at the end. It's half a spin, and half a sneeze, and she lands it.", ["June", "HA!"], ["June", "...Did you SEE that? Did anybody SEE that?"], "Three lamps have put down their pencils."])
+
+
+func _marks(_id: String) -> void:
+	for i in 3:
+		var n := node("judge%d" % i)
+		var at_ := n.position
+		p.remove("judge%d" % i)
+		add("d_judge", at_.x, at_.z, 250, {"n": i, "t": ["5.5", "5.5", "5.5"][i]}, {"id": "judge%d" % i, "name": "A judge", "s": 1.3, "solid": true})
+		Sound.play("paper", 0.0, 0.9 + i * 0.1)
+		await g.wait(0.5)
+	await g.talk(["Five point five. Five point five. Five point five.", ["June", "..."], ["You", "June. How was it?"], ["June", "The left foot was slow. The arms were frankly agricultural."], ["You", "No. How WAS it?"], ["June", "..."], ["June", "It was the best four minutes I've had since I was nine years old."]])
+	var i := await g.ask("June", "I seem to have a card here. I seem to have written on it. What does it say?", ["Eleven.", "\"Whee.\"", "Just the star. Just one big star."])
+	Sound.play("win")
+	await g.talk([["June", ["ELEVEN! Out of TEN! It isn't even ALLOWED!", "\"Whee.\" With a full stop. I'll stand by that.", "One star. It's THIS big. I've drawn round the PLATE."][i]], "The lamps look at each other. One of them rubs out its card with its sleeve.", ["June", "Don't you dare. I've waited fifty years not to mind."], ["June", "Would you see to the bed? I've got it booked till closing."]])
+
+
+func _bed(_id: String) -> void:
+	g.push = Vector3.ZERO
+	await tuck(func() -> void: await s.days.out_of(key))

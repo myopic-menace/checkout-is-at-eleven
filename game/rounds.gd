@@ -1,0 +1,466 @@
+class_name Rounds
+extends RefCounted
+## When the story's told as far as it goes: three rooms a day, with dreams in them that have come back different.
+## A round is a short list of steps, made up fresh from who's staying, what's gone wrong and what the weather's like in there.
+## Everything about it comes from G.flags.round, so a saved game carries on in the middle of one.
+
+var g: Game
+var s: Story
+var chase: Chase
+var _things := {} # what this round has put in the dream: id -> node
+var _odd := 0
+var _fly := 0.0
+var _race := 0.0
+var _t := 0.0
+
+## The dream's own room, who has it, and what they say on the way in and on the way out.
+const GUESTS := {
+	"breakfast": [["It's the pancakes again. They've got taller. I think they're showing off.", "I was only going to have toast."], ["I'm full, and I haven't eaten. Best diet there is."]],
+	"dog": [["HELLO. IT IS ME. IT IS STILL ME.", "THERE IS A NEW SMELL. IT IS YOU AGAIN. GOOD."], ["I DID NOT CATCH IT. IT WAS GREAT."]],
+	"laundry": [["I put a comet in by mistake, dear. It's come out as four.", "It's the universe again. It never stays folded."], ["Everything twinkles. I might leave it unfolded and see what it does."]],
+	"luggage": [["Final call, it says. It's been the final call since I got here. I've stopped running.", "I've come back for the view. Isn't that awful? I've got nowhere to BE."], ["I'm not going anywhere. I've told the desk."]],
+	"phones": [["They're ringing to say hello, now. It's unbearable. I've had to sit down.", "My brother's in this one. He's a phone. He says it suits him."], ["I've left it off the hook. On purpose. Just for an hour."]],
+	"opera": [["It's a MATINEE. Nobody told me it was a matinee.", "We're doing it backwards tonight. I die first. It's marvellous, I've got the evening off."], ["Four curtain calls. One was the curtain."]],
+	"tide": [["It's in! It's stopping in! It's just a bit... full of things.", "Lane 4's brought his mother."], ["I floated. I just FLOATED. Did you know you can do that?"]],
+	"train": [["We've gone round twice, dear. I didn't want to miss it.", "Somebody's given the sheep whistles."], ["I saw every stop. There was one with a cow!"]],
+	"jelly": [["It's heard a new one. DON'T let it tell you.", "It's lime tonight! I don't know why that's FUNNY!"], ["I've pulled something. I think it was a face."]],
+	"mountain": [["I'm only going halfway. I've packed a chair.", "There's a queue for the bench! I started that!"], ["I sat down four times. FOUR."]],
+	"gameshow": [["I'm hosting. He's off with his throat. Don't clap till I've sat down.", "They've asked me back. As a DOOR."], ["No complaints. I had one, but I put it down somewhere."]],
+	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look."], ["I fell over twice. I'd recommend it."]]}
+
+## What's different this time: [what the door says, what it does]
+const TWISTS := {
+	"night": ["by moonlight", "Somebody's turned the dream down low."], "small": ["from underneath", "It's bigger. No. You're smaller."], "big": ["from on top", "You bang your head on the sky."], "quick": ["in a hurry", "Your shoes know something you don't."],
+	"sheep": ["with sheep", "There are sheep in it. Nobody's counted them."], "bubbles": ["underwater", "It's underwater. You can breathe. It'd be rude not to."], "gold": ["in its best clothes", "Everything's gone gold round the edges."], "stars": ["with the roof off", "The sky's come down for a look."]}
+
+## Who might turn up in it, wanting something.
+const CALLERS := ["The Sock", "The Moon", "The Clerk", "The Left Mitten", "The Eleventh Sheep", "The Operator", "The Case", "Sunny", "The Host", "The Prompter"]
+const LOSTS := [["d_ball", "my ball", "It bounced. It does that."], ["suitcase", "my suitcase", "It's got my other suitcase in it."], ["d_oddsock", "my better half", "We had words. They were about ankles."], ["d_paperboat", "my boat", "It said it was only going round the corner."], ["d_bone", "a bone", "I'm looking after it for somebody. He's very good."],
+	["lavalamp", "my lamp", "I can't sleep without it. I can't sleep with it, either."], ["trophycup", "my trophy", "It's for losing things. I've LOST it."], ["d_globe", "a very small town", "There were people in it. They'll be fine. They'll be shaken."]]
+const RUNAWAYS := [["alarm clocks", "clock_", "It says it's five more minutes."], ["mittens", "d_mitten", "Another left."], ["stars", "d_star", "Fizzy."], ["toast", "d_toast", "Buttered. Of course it's buttered."], ["odd socks", "d_oddsock", "It's not lost. It's TRAVELLING."], ["balls", "d_ball", "Boing."], ["snow globes", "d_globe", "Somebody in there's waving."], ["small whales", "d_whale", "It's never been picked up before. It's thrilled."]]
+## A mess: [what it's called, the prop, the tool, what's said about it, how big]
+const MESSES := [["a stain", "d_stain", "spray", "Lemon wins.", 1.0], ["glitter", "d_glitter", "vacuum", "That's never all of it.", 1.2], ["steam", "d_steam", "vacuum", "Slurp.", 0.7], ["a crease", "d_fold", "iron", "Flat as a rumour.", 0.5], ["a lamp nobody's dusted", "d_glimlamp", "duster", "It sneezed, and lit.", 1.1], ["suds", "d_suds", "vacuum", "It tastes of Tuesday.", 1.1]]
+
+
+# ---------------------------------------------------------------- a day of it
+
+func morning() -> void:
+	G.hour = maxf(G.hour, 9.0)
+	if not G.flags.has("rooms") or G.flags["rooms"].is_empty(): deal()
+	if s.town.p: s.town.settle()
+
+
+## Three rooms for today, no two the same number.
+func deal() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
+	var keys: Array = s.dreams.keys()
+	var last: Array = G.flags.get("last_rooms", [])
+	var out := []
+	var rooms := []
+	for turn in 60:
+		var k: String = keys[rng.randi() % keys.size()]
+		var r: int = s.dreams[k].room
+		if r in rooms or k in last and turn < 40: continue
+		rooms.append(r)
+		out.append({"key": k, "room": r, "seed": rng.randi() % 1000000, "twist": TWISTS.keys()[rng.randi() % TWISTS.size()], "done": false})
+		if out.size() == 3: break
+	G.flags["rooms"] = out
+	G.flags["last_rooms"] = out.map(func(q: Dictionary) -> String: return q.key)
+
+
+func doors() -> Array:
+	var l: Array = G.flags.get("rooms", []).filter(func(q: Dictionary) -> bool: return not q.done).map(func(q: Dictionary) -> String: return "door%d" % int(q.room))
+	return l if not l.is_empty() else ["yourbed"]
+
+
+func use(id: String) -> void:
+	if id == "yourbed":
+		await to_bed()
+		return
+	for q: Dictionary in G.flags.rooms:
+		if "door%d" % int(q.room) == id and not q.done:
+			var d: Dream = s.dreams[q.key]
+			var left: int = G.flags.rooms.filter(func(w: Dictionary) -> bool: return not w.done).size()
+			G.hour = [8.5, 8.5, 8.5, 8.5][left]
+			G.flags["round"] = q.duplicate()
+			for f: String in G.flags.keys():
+				if f.begins_with("r_"): G.flags.erase(f)
+			add_steps()
+			Sound.play("key")
+			s.n = s.index["r_hello"]
+			await g.go("dream_" + d.key, "in", 225.0, d.key, ["Room %d, %s" % [d.room, TWISTS[q.twist][0]], d.called])
+			await s.begin_step()
+			return
+
+
+func to_bed() -> void:
+	if not doors() == ["yourbed"]:
+		if await g.ask("You", "There are still rooms to do. They'd keep.", ["Do them. Up you get.", "They'd keep. Goodnight."]) == 0: return
+	g.you.pose = "lie"
+	Sound.play("sleep")
+	await g.wait(1.0)
+	await g.ui.fade(1.0, 1.0)
+	G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+	G.flags["rooms"] = []
+	G.hour = 9.0
+	Sound.play("ring")
+	g.you.pose = "stand"
+	var n: int = int(G.flags.rested)
+	await g.ui.title("Another morning", ["Fresh towels", "The usual, please", "Clean sheets", "Mostly beds", "Somebody's been dreaming", "Turn down the corner"][n % 6], 0.05 if g.robot else 2.0, Art.pic("view-" + ["overlook", "main-street", "lobby", "diner", "edge"][n % 5]))
+	await g.go("town", "bed", 20.0)
+	morning()
+	s.show_goal()
+	G.save()
+
+
+# ---------------------------------------------------------------- a round
+
+func on(key := "") -> bool:
+	var r: Dictionary = G.flags.get("round", {})
+	return not r.is_empty() and (key == "" or r.key == key)
+
+
+func clear_steps() -> void:
+	while s.steps[-1].id.begins_with("r_"):
+		s.index.erase(s.steps[-1].id)
+		s.steps.pop_back()
+
+
+func add_steps() -> void:
+	clear_steps()
+	var r: Dictionary = G.flags.round
+	var d: Dream = s.dreams[r.key]
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(r.seed)
+	var lines: Array = GUESTS[r.key]
+	var out := [{"id": "r_hello", "goal": "See how %s is" % d.guest, "sub": TWISTS[r.twist][1], "at": "@" + d.guest, "do": _say.bind(d.guest, lines[0][rng.randi() % lines[0].size()])}]
+	var kinds := ["chase", "clean", "lost", "odd", "count", "race", "stars", "sled"]
+	kinds.erase("race" if r.key in ["jelly", "train"] else "")
+	for i in 3:
+		var k: String = kinds.pop_at(rng.randi() % kinds.size())
+		out += _job(k, i, rng)
+	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][0])})
+	for st: Dictionary in out:
+		st.place = "dream_" + String(r.key)
+		s.index[st.id] = s.steps.size()
+		s.steps.append(st)
+
+
+func _say(_id: String, name_: String, line: String) -> void: await g.talk([[name_, line]])
+
+
+func _job(k: String, i: int, rng: RandomNumberGenerator) -> Array:
+	var id := "r_%d%s" % [i, k]
+	var a := rng.randi()
+	match k:
+		"chase":
+			var q: Array = RUNAWAYS[a % RUNAWAYS.size()]
+			var n := 5 + a % 5
+			var goal := "Catch %d %s" % [n, q[0]]
+			return [{"id": id, "goal": goal, "sub": "They're loose. They're enjoying it.", "start": _start_chase.bind(goal, q, n, a), "live": func(dt: float) -> bool: return chase != null and chase.tick(dt), "bot": func() -> Vector3: return chase.nearest(), "arrow": func() -> Vector3: return chase.nearest() + Vector3(0, 1.8, 0)}]
+		"clean":
+			var q: Array = MESSES[a % MESSES.size()]
+			var ids := [id + "_0", id + "_1", id + "_2"]
+			return [{"id": id, "goal": "Clear up %s" % q[0], "sub": "Three of them. Something on the cart'll shift it.", "at": ids, "tool": q[2], "start": _put_mess.bind(ids, q, a), "do": _cleaned.bind(q)}]
+		"lost":
+			var who_: String = CALLERS[a % CALLERS.size()]
+			var q: Array = LOSTS[(a / 16) % LOSTS.size()]
+			return [{"id": id, "goal": "See what %s wants" % who_, "at": "@" + who_, "start": _put_caller.bind(who_, a), "do": _asked.bind(who_, q)},
+				{"id": id + "_f", "goal": "Find what's lost", "sub": "%s wants %s back." % [who_, q[1]], "at": id + "_f", "verb": "Pick it up", "start": _put_lost.bind(id + "_f", who_, q, a), "do": _found},
+				{"id": id + "_b", "goal": "Take it back to %s" % who_, "at": "@" + who_, "start": _put_caller.bind(who_, a), "do": _returned.bind(who_)}]
+		"odd":
+			var ids := []
+			for j in 5: ids.append(id + "_%d" % j)
+			return [{"id": id, "goal": "Find the one that's wrong", "sub": "Four of them are fine.", "at": ids, "hide": true, "verb": "This one", "start": _put_odd.bind(id, a), "one": true, "do": _picked.bind(id)}]
+		"count":
+			var n := 5 + a % 7
+			return [{"id": id, "goal": "Count the sheep", "sub": "Then tell %s how many." % s.dreams[G.flags.round.key].guest, "at": "@" + s.dreams[G.flags.round.key].guest, "verb": "Tell them", "start": _put_sheep.bind(n, a), "do": _counted.bind(n)}]
+		"race":
+			return [{"id": id, "goal": "Beat The Squirrel to the flag", "sub": "It's only a bit of fun. It isn't. Go!", "start": _start_race.bind(a), "live": _racing, "bot": _flag, "arrow": func() -> Vector3: return _flag() + Vector3(0, 3.0, 0), "do": _raced}]
+		"stars":
+			var who_: String = CALLERS[(a + 3) % CALLERS.size()]
+			return [{"id": id, "goal": "Help %s with the ceiling" % who_, "sub": "Some of it's come down.", "at": "@" + who_, "start": _put_caller.bind(who_, a), "do": _ceiling.bind(who_, a)}]
+	return [{"id": id, "goal": "Try the tea tray", "sub": "There's a hill in the corner. There wasn't before.", "at": id, "verb": "Get on", "start": _put_tray.bind(id, a), "do": _slid}]
+
+
+## Somewhere that can be walked to, and isn't on top of anything.
+func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0) -> Vector3:
+	var l := d.nooks()
+	var from: Vector3 = d.p.spots["in"]
+	for turn in 160:
+		var at := Vector3(rng.randf_range(3, d.p.w - 3), 0, rng.randf_range(3, d.p.d - 3))
+		if not l.is_empty():
+			var q: Array = l[rng.randi() % l.size()]
+			at = Vector3(q[0] + rng.randf_range(-q[2], q[2]), 0, q[1] + rng.randf_range(-q[2], q[2]))
+		if d.p.floor_at(at) <= Place.NONE + 1.0 or d.p.hits(at, 0.9): continue
+		var near := apart * (1.0 - turn / 200.0)
+		if taken.any(func(q: Vector3) -> bool: return q.distance_to(at) < near): continue
+		if l.is_empty():
+			var way := d.p.path(from, at)
+			if way.is_empty() or way[-1].distance_to(at) > 0.8: continue
+		taken.append(at)
+		return at
+	print("NOWHERE TO PUT IT in ", d.key)
+	return d.p.nearest_free(from)
+
+
+func _spots(n: int, seed_: int, apart := 7.0) -> Array:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_
+	var d := s.dream()
+	var taken := [d.p.spots["in"]]
+	for id: String in ["bed", "@" + d.guest]:
+		if d.p.things.has(id): taken.append(d.p.things[id].at * Vector3(1, 0, 1))
+	var out := []
+	for i in n: out.append(spot(d, rng, taken, apart))
+	return out
+
+
+## The weather in there, and anything else that's to do with this time and no other.
+func dress(d: Dream) -> void:
+	chase = null
+	_things = {}
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(G.flags.round.seed) + 7
+	match String(G.flags.round.twist):
+		"night":
+			d.p.glow *= 0.5
+			d.p.tint = Color("5a70c0")
+			for i in 14: d.add("d_lampwave", rng.randf_range(2, d.p.w - 2), rng.randf_range(2, d.p.d - 2), i * 30, {"c": ["ffce80", "8ae0ff", "ffa0d0"][i % 3]}, {"s": 1.2}) if d.nooks().is_empty() else null
+		"gold":
+			d.p.tint = Color("e0b060")
+			d.p.light = d.p.light.merged({"sun": Color("ffcf60"), "sat": 1.25}, true)
+		"stars":
+			d.p.light = d.p.light.merged({"bg": Color("080a22")}, true)
+			for i in 60: d.add("d_star", rng.randf_range(0, d.p.w), rng.randf_range(0, d.p.d), i * 40, {"c": ["ffe08a", "8af0ff", "ffa0e0"][i % 3], "s": 0.9}, {"y": 0.0}).position.y = rng.randf_range(4.0, 11.0)
+		"bubbles":
+			d.p.tint = Color("50a0c0")
+			d.p.light = d.p.light.merged({"bg": Color("0a3040")}, true)
+			for i in 30: d.add("d_bubbles", rng.randf_range(0, d.p.w), rng.randf_range(0, d.p.d), i * 30, {}, {"s": 1.3})
+			for i in 9: d.add("d_card", rng.randf_range(0, d.p.w), rng.randf_range(0, d.p.d), i * 37, {"c": ["ff9a4a", "8ae0ff", "ffe06a"][i % 3], "g": 0.4, "y": 0.0, "s": 1.6, "hang": false}, {}).position.y = rng.randf_range(4, 8)
+
+
+func after_go() -> void:
+	match String(G.flags.round.twist):
+		"small": g.you.scale = Vector3.ONE * g.you.tall * 0.5
+		"big": g.you.scale = Vector3.ONE * g.you.tall * 1.9
+		"quick": g.boost = 1.6
+		"sheep":
+			if _things.has("flock"): return
+			_things["flock"] = null
+			var l := _spots(9, int(G.flags.round.seed) + 11, 3.0)
+			for i in l.size():
+				var n := s.dream().add("d_sheep", l[i].x, l[i].z, i * 50, {"n": 0, "hat": i % 4}, {"id": "r_flock%d" % i, "name": "A sheep", "look": ["Baa.", "It's only passing through.", "It'd rather not be counted. It's its day off."][i % 3], "free": true})
+				n.set_meta("always", true)
+
+
+# ---------------------------------------------------------------- the jobs
+
+func _clock_or(kind: String, i: int) -> Array:
+	return ["d_ringing", {}] if kind == "clock_" else [kind, {"c": Dreamy.hue(i * 0.21).to_html(false), "n": i, "r": 0.4, "s": 1.0, "lit": 0, "face": 1}]
+
+
+func _start_chase(goal: String, q: Array, n: int, a: int) -> void:
+	if chase and not chase.left.is_empty() and is_instance_valid(chase.left[0][0]): return
+	var size: float = {"d_mitten": 0.6, "d_whale": 0.28, "d_toast": 0.5, "clock_": 0.7, "d_globe": 1.4, "d_oddsock": 1.3}.get(q[1], 1.2)
+	chase = Chase.on(g, goal, _spots(n, a, 5.0), func(i: int, at: Vector3) -> Node3D:
+		var k := _clock_or(q[1], i)
+		return s.dream().add(k[0], at.x, at.z, i * 50, k[1], {"s": size, "y": 0.4 if q[1] in ["d_whale", "d_star"] else 0.0}), [q[2], "Gotcha.", "In the pocket.", "Come here. Come HERE.", "It's laughing at me.", "That one gave itself up."], 3.4 + (a % 3) * 0.5)
+
+
+func _put_mess(ids: Array, q: Array, a: int) -> void:
+	var l := _spots(3, a)
+	for i in 3:
+		if G.did(String(ids[i]).left(-2) + ":" + ids[i]) or g.place.things.has(ids[i]): continue
+		s.dream().add(q[1], l[i].x, l[i].z, i * 60, {"n": i, "w": 4.0}, {"id": ids[i], "name": String(q[0]).capitalize(), "fix": true, "free": true, "s": q[4], "look": "It's %s. It's looking at you as if you started it." % q[0]})
+		g.place.things[ids[i]].reach = 2.8
+
+
+func _cleaned(id: String, q: Array) -> void:
+	Sound.play("fizz")
+	g.bark(q[3])
+	s.dream().gone(id)
+	await g.wait(0.4)
+
+
+func _put_caller(who_: String, a: int) -> void:
+	if g.place.things.has("@" + who_): return
+	var at: Vector3 = _spots(1, a + 5)[0]
+	s.dream().being(who_, at.x, at.z, 45, 1.2)
+	g.place.things["@" + who_].reach = 2.6
+
+
+func _asked(_id: String, who_: String, q: Array) -> void:
+	await g.talk([[who_, ["Oh, thank goodness. Housekeeping!", "Are you the one who finds things?", "You've got a cart. You must be somebody."][hash(who_ + q[1]) % 3]], [who_, "I've lost %s. %s" % [q[1], q[2]]]])
+
+
+func _put_lost(id: String, who_: String, q: Array, a: int) -> void:
+	_put_caller(who_, a)
+	if g.place.things.has(id): return
+	var at: Vector3 = _spots(4, a + 9, 14.0)[3]
+	s.dream().add(q[0], at.x, at.z, 40, {"c": "ffb04a", "n": 1}, {"id": id, "name": String(q[1]).capitalize(), "free": true, "s": 1.2})
+
+
+func _found(id: String) -> void:
+	Sound.play("item")
+	g.bark("There you are.")
+	s.dream().gone(id)
+	await g.wait(0.3)
+
+
+func _returned(_id: String, who_: String) -> void:
+	g.tip(1.5)
+	await g.talk([[who_, ["You FOUND it! It's got a bit of fluff on. That's all right, so have I.", "That's the one! I'd know it anywhere! I didn't know it was there!", "Oh, you're good. You're very good. Do you do memories?"][hash(who_) % 3]]])
+
+
+func _put_odd(id: String, a: int) -> void:
+	_odd = a % 5
+	if g.place.things.has(id + "_0"): return
+	var l := _spots(5, a + 13)
+	var kind := (a / 8) % 4
+	for i in 5:
+		var o := [{"n": 8, "hat": 1}, {"c": "ff7ab0", "face": 1}, {"n": 2, "face": 0}, {"n": 1}][kind] as Dictionary
+		var bad := i == _odd
+		if bad: o = [{"n": 8, "hat": 2}, {"c": "ff7ab0"}, {"n": 5, "face": 0}, {"n": 2}][kind]
+		s.dream().add(["d_sheep", "d_mitten", "d_oddsock", "d_fruit"][kind], l[i].x, l[i].z, 45, o, {"id": id + "_%d" % i, "name": ["A sheep", "A mitten", "A sock", "Some fruit"][kind], "free": true, "s": [1.3, 1.0, 1.8, 1.0][kind], "look": "."})
+
+
+func _picked(id: String, step: String) -> void:
+	if id != step + "_%d" % _odd:
+		Sound.play("bad")
+		await g.talk([["It says it's perfectly normal, and it's a bit hurt.", "No. It's just got one of those faces.", "It's fine. It's you that's odd, it says."][randi() % 3]])
+		G.flags.erase(step + ":" + id)
+		return
+	Sound.play("win", -4.0)
+	g.tip(1.25)
+	await g.talk(["That's the one. It wasn't from this dream at all. It thanks you, and goes and finds its own."])
+	for i in 5: s.dream().gone(step + "_%d" % i)
+	G.done("odd_right")
+
+
+func _put_sheep(n: int, a: int) -> void:
+	if _things.has("count"): return
+	_things["count"] = null
+	for i in 9: s.dream().gone("r_flock%d" % i) # they'd only muddle it
+	var l := _spots(n, a + 17, 4.0)
+	for i in n: s.dream().add("d_sheep", l[i].x, l[i].z, i * 50, {"n": 0, "hat": [0, 0, 2, 0, 3][i % 5]}, {"id": "r_sheep%d" % i, "name": "A sheep", "look": "It holds very still, so as to be fair.", "free": true, "s": 1.2})
+
+
+func _counted(_id: String, n: int) -> void:
+	var lo := maxi(3, n - 1 - n % 3)
+	var l := range(lo, lo + 4)
+	var who_: String = s.dreams[G.flags.round.key].guest
+	var i := await g.ask(who_, "How many was it?" if who_ != "Biscuit" else "HOW MANY? I COUNTED ONE, AND THEN A LOT.", l.map(func(q: int) -> String: return "%d." % q))
+	if int(l[i]) == n or g.robot:
+		g.tip(2.0)
+		await g.talk(["Spot on. There's a small, woolly cheer."])
+	else: await g.talk(["It was %d. One of them says it was behind a thing. They don't mind. They've dropped off." % n])
+	for k in n: s.dream().gone("r_sheep%d" % k)
+
+
+func _flag() -> Vector3: return _things["flag"].position * Vector3(1, 0, 1) if is_instance_valid(_things.get("flag")) else g.you.position
+
+
+func _start_race(a: int) -> void:
+	if _things.has("flag"): return
+	var l := _spots(12, a + 21, 5.0)
+	var best: Vector3 = l[0]
+	for q: Vector3 in l:
+		if absf(q.distance_to(g.you.position) - 32.0) < absf(best.distance_to(g.you.position) - 32.0): best = q
+	_things["flag"] = s.dream().add("d_flagpole", best.x, best.z, 45, {})
+	var way := g.place.path(g.you.position, best)
+	var from := g.place.nearest_free(g.you.position + Vector3(1.5, 0, -1.5))
+	_things["runner"] = s.dream().add("d_squirrel", from.x, from.z, 0, {}, {"s": 0.5})
+	_things["way"] = way
+	_race = 0.0
+	Sound.play("chitter")
+	if g.robot == null: g.bark("Ready? No? GO!", _things["runner"], 2.6)
+
+
+func _racing(dt: float) -> bool:
+	if not is_instance_valid(_things.get("runner")): return false
+	var way: PackedVector3Array = _things.way
+	var long := 0.0
+	for i in range(1, way.size()): long += way[i].distance_to(way[i - 1])
+	_race += dt * (4.3 if Settings.easy else 5.0) / maxf(long, 1.0)
+	var to := clampf(_race, 0, 1) * long
+	var n: Node3D = _things.runner
+	for i in range(1, way.size()):
+		var part := way[i].distance_to(way[i - 1])
+		if to <= part:
+			var at := way[i - 1].lerp(way[i], to / maxf(part, 0.001))
+			n.rotation.y = atan2(way[i].x - way[i - 1].x, way[i].z - way[i - 1].z)
+			n.position = Vector3(at.x, g.place.floor_at(at) + absf(sin(_t * 12.0)) * 0.4, at.z)
+			break
+		to -= part
+	return _flag().distance_to(g.you.position * Vector3(1, 0, 1)) < 1.8
+
+
+func _raced(_id: String) -> void:
+	if _race < 1.0:
+		g.tip(2.5)
+		Sound.play("cheer")
+		await g.talk([["The Squirrel", "Oh, WELL done. I let you. I didn't. How did you DO that?"]])
+	else: await g.talk([["The Squirrel", "There you are! I've had a sandwich. Same time tomorrow?"]])
+	for k: String in ["runner", "flag"]:
+		if is_instance_valid(_things.get(k)): s.dream().grow(_things[k], 0.0, 0.4)
+
+
+func _ceiling(_id: String, who_: String, a: int) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = a
+	var q: Array = SHAPES[a % SHAPES.size()]
+	var pts: Array = q[1].map(func(v: Array) -> Vector2: return Vector2(v[0], v[1]))
+	await g.talk([[who_, "It was up there a minute ago. It was a picture of something. Can you put it back in order?"]])
+	await g.play(Small.Stars.new({"head": "Join them up", "name": q[0], "stars": pts, "art": [pts + [pts[0]]]}))
+	g.tip(1.75)
+	await g.talk([[who_, q[2]]])
+
+
+const SHAPES := [["The Lesser Teapot", [[0.2, 0.3], [0.05, 0.5], [0.25, 0.7], [0.3, 0.95], [0.7, 0.95], [0.78, 0.6], [0.98, 0.35], [0.7, 0.3], [0.45, 0.1]], "The Teapot! It pours to the west. That's why it's damp."], ["The Bed, Unmade", [[0.05, 0.2], [0.08, 0.9], [0.3, 0.7], [0.9, 0.75], [0.95, 0.95], [0.97, 0.5], [0.5, 0.4], [0.2, 0.45]], "The Bed. Sailors used to steer by it. They were very late."],
+	["The Goose", [[0.1, 0.35], [0.22, 0.2], [0.3, 0.55], [0.5, 0.6], [0.95, 0.35], [0.8, 0.8], [0.55, 0.92], [0.3, 0.8], [0.18, 0.4]], "It's a goose. It was always going to be a goose."], ["The Left Shoe", [[0.15, 0.05], [0.15, 0.7], [0.1, 0.95], [0.9, 0.95], [0.92, 0.7], [0.55, 0.55], [0.45, 0.05]], "The Left Shoe. Nobody's found the right one. They've got telescopes."],
+	["The Key to Something", [[0.05, 0.4], [0.2, 0.15], [0.35, 0.4], [0.95, 0.42], [0.95, 0.75], [0.82, 0.6], [0.7, 0.75], [0.6, 0.58], [0.2, 0.7]], "It's a key. It's got a number on it. It's too far away to read."], ["The Second Mesa", [[0.05, 0.95], [0.2, 0.3], [0.42, 0.28], [0.5, 0.7], [0.6, 0.35], [0.85, 0.32], [0.98, 0.95]], "Two hills. Or somebody's knees. It depends how you're lying."]]
+
+
+func _put_tray(id: String, a: int) -> void:
+	if g.place.things.has(id): return
+	var at: Vector3 = _spots(1, a + 29)[0]
+	s.dream().add("d_tray", at.x, at.z, 45, {}, {"id": id, "name": "A tea tray", "free": true})
+
+
+func _slid(id: String) -> void:
+	var how := await g.play(Small.Sled.new({"head": "A short cut", "what": "Mittens"}))
+	g.tip(1.0 + snappedf(how * 3.0, 0.25))
+	Sound.play("land")
+	await g.talk(["You come out where you went in, going rather fast." if how < 0.7 else "You come out where you went in, wearing most of the mittens."])
+	s.dream().gone(id)
+
+
+func _bed(_id: String, name_: String, line: String) -> void:
+	await s.dream().tuck(finish.bind(name_, line))
+
+
+func finish(name_: String, line: String) -> void:
+	var r: Dictionary = G.flags.round
+	for q: Dictionary in G.flags.rooms:
+		if q.key == r.key: q.done = true
+	G.flags["round"] = {}
+	G.flags["made_up"] = int(G.flags.get("made_up", 0)) + 1
+	clear_steps()
+	s.n = s.index["rest"]
+	s.now = s.steps[s.n]
+	G.step_id = "rest"
+	await g.go("town", "door%d" % int(r.room), 20.0)
+	await g.talk([[name_, line]])
+	g.tip(4.0 + int(r.seed) % 9 * 0.75)
+	if int(G.flags.made_up) % 3 == 0: g.postcard()
+	await s.begin_step()
+
+
+func tick(dt: float) -> void:
+	_t += dt
+
+
+## How many beds have been made since the story paused for breath.
+func made_up() -> int: return int(G.flags.get("made_up", 0))

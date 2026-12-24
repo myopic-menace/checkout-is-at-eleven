@@ -22,6 +22,8 @@ func _ready() -> void:
 		var f := a.get_slice("=", 0).split("@")
 		g.story.town.g = g
 		g.story.days.g = g
+		g.story.week.g = g
+		g.story.rounds.g = g
 		for d: Dream in g.story.dreams.values(): d.g = g
 		g.story.n = g.story.index[f[0]]
 		g.story.now = g.story.steps[g.story.n]
@@ -49,7 +51,7 @@ func _ready() -> void:
 		for k in 3: await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("%s-%02d.jpg" % [out, i], 0.9)
-		print("SHOT ", a, " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		print("SHOT ", a.left(60), " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 		for c in g.ui.over.get_children(): c.free()
 		g.ui.hush()
 		i += 1
@@ -72,6 +74,11 @@ func _open(g: Game, what: String) -> void:
 		"maker": g.play(Maker.new())
 		"title": g.title()
 		"bed": g.play(Small.Bed.new({}))
+		"sled": g.play(Small.Sled.new({}))
+		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another go", "One size down", "Eleven of something"]}))
+		"cart": # everything Kit sells
+			G.flags["cart"] = {"gold": true, "duck": true, "bell": true, "flag": true, "lamp": true, "ball": true, "wings": true}
+			g.dress_cart()
 		"spot": g.play(Small.Spot.new({"lines": ["He's doing the walk."]}))
 		"talk":
 			g.use(g.story.targets(g.story.now)[0])

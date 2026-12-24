@@ -16,9 +16,15 @@ var fixes := {} # and what happens when one of the cart's tools is tried on it: 
 
 func steps() -> Array: return []
 func build() -> void: pass
+## Where rounds can leave things, as [x, z, how far each way]. Nothing means anywhere that can be walked to.
+func nooks() -> Array: return []
 ## What a step changes in the world, at once. Called when it's done, and for every step that's past when the dream is made again.
 func after(_id: String) -> void: pass
 func tick(_dt: float) -> void: pass
+## What's to be moved when the dream's had a second time, for rounds.gd.
+func again() -> void: pass
+## Where to head first, on the way to somewhere that can't just be walked to.
+func via(to: Vector3) -> Vector3: return to
 
 
 func make() -> Place:
@@ -26,6 +32,7 @@ func make() -> Place:
 	lines = {}
 	fixes = {}
 	build()
+	if s.rounds.on(key): s.rounds.dress(self)
 	p.finish()
 	for st: Dictionary in s.steps:
 		if st.get("place", "") != "dream_" + key: continue
@@ -33,6 +40,7 @@ func make() -> Place:
 		elif st.has("at"):
 			for id: String in s.targets(st):
 				if G.did(st.id + ":" + id): after(st.id + ":" + id)
+	if s.rounds.on(key): again()
 	return p
 
 
@@ -74,6 +82,12 @@ func soap(id: String, x: float, z: float) -> void:
 		add("d_soap", x, z, 20, {"n": Keeps.SOAPS.find(id)}, {"id": id, "name": "Soap", "free": true})
 
 
+## An odd sock. There's one in every dream from the seventh on, and Doris would like them back.
+func sock(x: float, z: float) -> void:
+	if not G.has("sock_" + key) and not G.did("back_sock_" + key):
+		add("d_oddsock", x, z, 45, {"n": Keeps.SOCKS.find("sock_" + key)}, {"id": "sock_" + key, "name": "An odd sock", "free": true, "s": 1.3})
+
+
 func bed(x: float, z: float, turn := 0.0, c := "d85a6a", hidden := false) -> void:
 	var n := add("bed", x, z, turn, {"c": c}, {"id": "bed", "name": "The bed", "s": 1.35, "free": true})
 	p.things["bed"].reach = 2.0
@@ -101,6 +115,14 @@ func paths() -> void: p._mark_paths()
 func river(x: int, z: int, w: int, d: int, c: String, deep := 0.7) -> void:
 	p.raise(x, z, w, d, -deep, Color(c), 19)
 	p.walk(x, z, w, d, Place.NONE)
+
+
+## The same, with rounder corners.
+func pond(x: float, z: float, rx: float, rz: float, c: String, deep := 0.35) -> void:
+	for j in range(floori(z - rz), ceili(z + rz)):
+		for i in range(floori(x - rx), ceili(x + rx)):
+			var q := Vector2((i + 0.5 - x) / rx, (j + 0.5 - z) / rz)
+			if q.length() < 1.0 + sin(q.angle() * 3.0 + x) * 0.16 and i >= 0 and j >= 0 and i < p.w and j < p.d: river(i, j, 1, 1, c, deep)
 
 
 ## Goodbye to a thing that was in the way.

@@ -106,15 +106,25 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.light(v(0, 2.2, 0.8), Color("ffe0b0"), 1.4, 5.0)
 		"d_cart": # hers, or theirs
 			m.size = v(1.5, 1.2, 0.7)
-			m.box(v(0, 0.22, 0), v(1.5, 0.06, 0.66), Color("8a9aa8")).box(v(0, 0.62, 0), v(1.4, 0.05, 0.62), Color("8a9aa8")).box(v(0, 1.02, 0), v(1.5, 0.06, 0.66), Color("b8c4cc"))
+			var body := Color("c8303a") if o.has("red") else Color("e8b83a") if o.has("gold") else Color("2a8a80") if o.has("green") else Color("f08ab8") if o.has("pink") else Color("8a9aa8")
+			var shiny := 0.06 if o.has("gold") else 0.0
+			m.box(v(0, 0.22, 0), v(1.5, 0.06, 0.66), body, 0, shiny).box(v(0, 0.62, 0), v(1.4, 0.05, 0.62), body, 0, shiny).box(v(0, 1.02, 0), v(1.5, 0.06, 0.66), body.lightened(0.25), 0, shiny)
 			for x: float in [-0.7, 0.7]:
 				for z: float in [-0.29, 0.29]: m.box(v(x, 0.6, z), v(0.05, 0.86, 0.05), Color("d8e0e4")).ball(v(x, 0.09, z), v(0.09, 0.09, 0.05), INKY)
 			for i in 5: m.soft(v(-0.42, 0.32 + i * 0.075, 0), v(0.5, 0.07, 0.5), 0.03, [WHITE, Color("ffb0c0"), WHITE, Color("a0d8e0"), WHITE][i], 15)
 			for i in 4: m.soft(v(0.3, 0.7 + i * 0.075, 0), v(0.56, 0.07, 0.5), 0.03, [Color("ffe0a0"), WHITE, Color("c0b0f0"), WHITE][i], 15)
 			for i in 4: m.cyl(v(-0.55 + i * 0.2, 1.05, 0.12), 0.06, 0.05, 0.22, hue(0.1 + i * 0.22), 0, 0.15, 7)
 			m.ball(v(0.42, 1.22, -0.04), v(0.17, 0.17, 0.17), Color("fff0b0"), 0, 1.4).light(v(0.42, 1.5, 0.2), Color("ffeab0"), 0.8, 3.0) # somebody left a small moon
-			m.soft(v(0.98, 0.65, 0), v(0.42, 0.95, 0.56), 0.12, Color("5a7ab0"), 15)
+			m.soft(v(0.98, 0.65, 0), v(0.42, 0.95, 0.56), 0.12, Color("5a7ab0") if shiny == 0.0 else body.darkened(0.3), 15)
 			m.bar(v(-0.86, 0.15, -0.1), v(-0.95, 1.9, -0.2), 0.03, Color("c89a5a")).ball(v(-0.86, 0.14, -0.1), v(0.2, 0.1, 0.16), WHITE, 15)
+			if o.has("duck"): m.ball(v(-0.2, 1.52, 0.14), v(0.2, 0.15, 0.15), Color("ffd02a"), 0, 0.05).ball(v(-0.36, 1.7, 0.14), v(0.12, 0.12, 0.12), Color("ffd02a"), 0, 0.05).ball(v(-0.49, 1.68, 0.14), v(0.08, 0.03, 0.06), Color("ff8a3a")).ball(v(-0.42, 1.74, 0.23), v(0.02, 0.025, 0.02), INKY)
+			if o.has("bell"): m.ball(v(-0.72, 1.16, 0.2), v(0.13, 0.13, 0.13), Color("f0b830"), 0, 0.1).ball(v(-0.72, 1.3, 0.2), v(0.04, 0.04, 0.04), Color("8a5a1a"))
+			if o.has("flag"): m.bar(v(0.72, 0.9, -0.3), v(0.72, 2.7, -0.3), 0.025, CARD).box(v(0.42, 2.46, -0.3), v(0.58, 0.4, 0.03), Color("e85a6a"), 15, 0.2).soft(v(0.42, 2.46, -0.27), v(0.3, 0.18, 0.06), 0.05, WHITE, 0, 0.3)
+			if o.has("lamp"): m.bar(v(0.1, 1.04, -0.26), v(0.1, 1.8, -0.26), 0.025, Color("c8a050")).cyl(v(0.1, 1.72, -0.2), 0.24, 0.12, 0.26, Color("7ae0c0"), 15, 0.5, 12).light(v(0.1, 1.8, 0.3), Color("ffe8b0"), 0.6, 7.0)
+			if o.has("ball"): m.bar(v(-0.6, 1.0, -0.3), v(-0.6, 2.5, -0.3), 0.025, Color("c8a050")).bar(v(-0.6, 2.5, -0.3), v(-0.2, 2.5, -0.1), 0.025, Color("c8a050")).ball(v(-0.2, 2.22, -0.1), v(0.24, 0.24, 0.24), Color("e0e8ff"), 14, 0.25, 7, 12).light(v(-0.2, 2.0, 0.4), Color("ffb0f0"), 0.5, 5.0)
+			if o.has("wings"):
+				for z: float in [-1.0, 1.0]:
+					for i in 4: m.at(v(0.1 + i * 0.14, 0.95 + i * 0.05, z * (0.5 + i * 0.13)), v(z * (24.0 + i * 9.0), 0, -18)).ball(v(0, 0, 0), v(0.34 - i * 0.05, 0.05, 0.3), WHITE, 15, 0.35).at()
 		"d_wave": # a row of painted waves on a rail
 			var w: float = o.get("w", 9.0)
 			var k := int(w / 0.75)

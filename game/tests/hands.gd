@@ -202,6 +202,25 @@ func games() -> void:
 	stick(Vector2.ZERO)
 	await frames(120)
 	check(score[0] == 1.0, "an actor can be kept lit, in %d seconds" % secs)
+	run.call(Small.Sled.new({}))
+	await frames(4)
+	var sled := page() as Small.Sled
+	for i in 3600:
+		if sled.ended: break
+		stick(Vector2(sin(i / 50.0), 0))
+		await frames(1)
+	stick(Vector2.ZERO)
+	check(sled.ended and sled.got > 0, "a tray can be ridden to the bottom, with %d mittens" % sled.got)
+	await frames(200)
+	run.call(Small.Wheel.new({"prizes": ["One.", "Two.", "Three."]}))
+	await frames(60)
+	var wheel := page() as Small.Wheel
+	await press(JOY_BUTTON_A)
+	for i in 600:
+		if wheel.ended: break
+		await frames(1)
+	check(wheel.ended, "The Wheel can be stopped")
+	await frames(200)
 	# the real star and switchboard games, as they are in the dreams
 	await jump("laundry_peg")
 	await _use_target()

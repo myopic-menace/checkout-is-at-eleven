@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.1.0"
+const VERSION := "0.2.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -25,6 +25,7 @@ var playing := false # past the title
 var towns := {} # places that are kept once they're made
 var push := Vector3.ZERO # what the floor is doing about it
 var boost := 1.0 # breakfast
+var jump := 0.0 # how far off the ground, in the middle of a leap
 var _trail: Array[Vector3] = []
 var _glow_on: Node3D
 var _stuck := 0.0
@@ -193,6 +194,7 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	busy += 1
 	route = PackedVector3Array()
 	route_use = ""
+	push = Vector3.ZERO
 	Sound.play("steps", -8.0)
 	await ui.fade(1.0, 0.35)
 	ui.quiet()
@@ -219,6 +221,7 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	if which == "town": story.town.p = p
 	p.enter(you.position)
 	story.town.fed(dreaming)
+	if dreaming and story.rounds.on(): story.rounds.after_go()
 	stage.relight()
 	stage.watch = null
 	stage.zoom = home_zoom() * 1.12
@@ -238,7 +241,16 @@ func home_zoom() -> float:
 func _make_you() -> void:
 	you = Person.make("You", Cast.look("You"))
 	you.stepped.connect(func() -> void: Sound.play("step", -20.0, randf_range(0.9, 1.1)))
-	cart = Kit.prop("d_cart", {})
+	cart = Node3D.new()
+	dress_cart()
+
+
+## The cart, with whatever Kit's done to it.
+func dress_cart() -> void:
+	for c in cart.get_children(): c.queue_free()
+	var o := {}
+	for k: String in G.flags.get("cart", {}): o[k] = 1
+	cart.add_child(Kit.prop("d_cart", o))
 
 
 func put_you(at: Vector3, turn := 45.0) -> void:
@@ -359,6 +371,31 @@ func cam(what: Variant, zoom := 0.0) -> void:
 	if zoom > 0.0: stage.want_zoom = zoom
 
 
+## Up, over and down again, to somewhere that couldn't be walked to.
+func leap(to: Vector3, high := 5.0, secs := 1.1) -> void:
+	busy += 1
+	var from := you.position * Vector3(1, 0, 1)
+	var y0 := _y
+	to *= Vector3(1, 0, 1)
+	var y1 := place.floor_at(to)
+	you.face_to(to)
+	Sound.play("boing", -3.0, randf_range(0.9, 1.1))
+	var fly := func(k: float) -> void:
+		you.position = Vector3(lerpf(from.x, to.x, k), you.position.y, lerpf(from.z, to.z, k))
+		_y = lerpf(y0, y1, k)
+		jump = maxf(0.001, sin(k * PI) * high)
+	var t := create_tween()
+	t.tween_method(fly, 0.0, 1.0, secs if robot == null else 0.05)
+	await t.finished
+	jump = 0.0
+	_hop = 0.0
+	_trail = []
+	cart.position = Vector3(you.position.x, _y, you.position.z) - you.facing() * 1.1
+	Sound.play("land", -8.0)
+	route = PackedVector3Array()
+	busy -= 1
+
+
 func cam_back() -> void:
 	stage.watch = null
 	stage.want_zoom = home_zoom()
@@ -462,8 +499,8 @@ func _carry(dt: float) -> void:
 		_hop = 1.0
 		if f > _y: Sound.play("boot", -16.0, 1.3)
 	_hop = maxf(0.0, _hop - dt * 4.0)
-	_y = move_toward(_y, f, dt * maxf(4.0, absf(f - _y) * 9.0))
-	you.position.y = _y + sin(_hop * PI) * 0.22 + (ride_y if riding else 0.0)
+	if jump <= 0.0: _y = move_toward(_y, f, dt * maxf(4.0, absf(f - _y) * 9.0))
+	you.position.y = _y + jump + sin(_hop * PI) * 0.22 + (ride_y if riding else 0.0)
 	if riding:
 		riding.position = Vector3(you.position.x, _y + absf(sin(Time.get_ticks_msec() * 0.012)) * 0.25 * clampf(you.speed / 6.0, 0, 1), you.position.z)
 		riding.rotation.y = lerp_angle(riding.rotation.y, you.rotation.y, minf(1.0, dt * 10.0))
@@ -545,6 +582,7 @@ func _reach() -> void:
 		var best := 90.0
 		for id: String in place.things:
 			var d := _in_reach(id)
+			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
 			if d < best and story.usable(id):
 				best = d
 				near = id

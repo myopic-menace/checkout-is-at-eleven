@@ -187,9 +187,14 @@ func notes() -> Array:
 		elif G.has(id): out.append(["Somebody has lost this: " + Keeps.called(id).to_lower(), false])
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
 	out.append(["Soaps found, one in every dream: %d of 6" % soaps, soaps == 6])
+	if G.day > 3:
+		var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
+		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
+		out.append(["Kit does things for carts, if you've got tips to spend", false])
+	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	out.append(["Postcards: %d of 12" % cards, cards == 12])
-	if G.did("ate_%d" % G.day): out.append(["Had breakfast at the diner today", true])
+	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): out.append(["Had breakfast at the diner today", true])
 	else: out.append(["The diner's menu does something to your dreams, they say", false])
 	return out
 
@@ -216,7 +221,7 @@ func part() -> String: return "am" if G.hour < 12.0 else "pm" if G.hour < 18.5 e
 ## Puts everybody where they'd be by now.
 func settle() -> void:
 	if p == null or not is_instance_valid(p): return
-	var k := "%d%s%s" % [G.day, part(), G.step_id]
+	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
 	var extra: Dictionary = s.days.guests()
@@ -274,10 +279,13 @@ func use(id: String) -> bool:
 			await g.talk(s.days.news())
 			return true
 		"shelf":
-			var l := G.keeps.filter(func(k: String) -> bool: return k in ["egg", "pear", "moth", "ticket", "storm", "lily"])
+			var l := G.keeps.filter(func(k: String) -> bool: return k in ["egg", "pear", "moth", "ticket", "storm", "lily"] or k.begins_with("globe_"))
 			await g.talk(["An empty shelf. It looks hopeful." if l.is_empty() else "On your shelf: %s." % ", ".join(l.map(func(k: String) -> String: return Keeps.called(k).to_lower()))])
 			return true
 		"yourbed":
+			if G.step_id == "rest":
+				await s.rounds.to_bed()
+				return true
 			await g.talk(["Not yet. The sheets are cold, and there's things to do."])
 			return true
 		"bell":
@@ -301,11 +309,11 @@ const MENU := [["Pie, all of it", "pie", "You feel bigger. You feel like you'd h
 
 
 func breakfast() -> void:
-	if G.did("ate_%d" % G.day):
+	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await g.talk([["Bev", "One a day, hon. I'm not cleaning that up twice."]])
 		return
 	var i := await g.ask("Bev", "Dream breakfasts. Whatever you have, you'll have it in there with you. What'll it be?", MENU.map(func(q: Array) -> String: return q[0]))
-	G.done("ate_%d" % G.day)
+	G.done("ate_%d" % (G.day + int(G.flags.get("rested", 0))))
 	G.flags["ate"] = MENU[i][1]
 	Sound.play("munch")
 	await g.talk([MENU[i][2]])
@@ -319,6 +327,11 @@ func fed(dreaming: bool) -> void:
 
 
 func chat(who: String) -> void:
+	if who == "Doris" and await s.week.socks(): return
+	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
+		await s.week.shop()
+		return
+	if who == "Kit": s._seen_lines["kit%d" % (G.day + int(G.flags.get("rested", 0)))] = 1
 	for id: String in Keeps.LOST:
 		if Keeps.LOST[id][0] == who and G.has(id):
 			g.take(id)
