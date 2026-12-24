@@ -24,6 +24,41 @@ func due(last: Array, rng: RandomNumberGenerator) -> String:
 	return l[rng.randi() % l.size()]
 
 
+## Whoever's coming tomorrow. It's settled a day ahead, so the board can say so, and they do turn up. "" if nobody is.
+func next() -> String:
+	if G.flags.get("rooms", []).is_empty() or (s.rounds.season.dow() + 1) % 7 == 3 or s.rounds.sandbox.rule("paper"): return "" # two dreams to a room, and none of them anybody's own
+	var k: String = G.flags.get("due_back", "")
+	if can_come(k): return k
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("due%d%s" % [s.rounds.season.rested(), G.called])
+	k = due(G.flags.rooms.map(func(q: Dictionary) -> String: return q.key) + s.rounds.loose.all().map(func(q: Dictionary) -> String: return q.key), rng)
+	G.flags["due_back"] = k
+	return k
+
+
+func can_come(k: String) -> bool:
+	return Stories.ALL.has(k) and s.dreams.has(k) and not done(k) and not s.rounds.loose.has(k) and not G.flags.get("rooms", []).any(func(q: Dictionary) -> bool: return q.key == k)
+
+
+const NTH := ["first", "second", "third", "fourth", "fifth", "sixth"]
+
+func expecting() -> String:
+	var k := next()
+	if k == "": return ""
+	return "Somebody new is due tomorrow" if stays(k) == 0 else "Due back tomorrow: %s, for the %s time" % [Stories.ALL[k].who, NTH[mini(stays(k), 5)]]
+
+
+## Who's in today, and in which room, out of the ones on the board.
+func here() -> Dictionary:
+	var out := {}
+	for q: Dictionary in G.flags.get("rooms", []):
+		if not q.done and on(q): out[tale(q).who] = "Room %d" % int(q.room)
+	for id: String in s.cabins.doors():
+		var d := s.cabins.here(id)
+		if s.cabins.visits(d.key) < 3: out[d.guest] = "Cabin " + "ABCD"[int(id.right(1)) - 1]
+	return out
+
+
 ## Whether this round's one of their stays.
 func on(r: Dictionary) -> bool:
 	if r.has("as"): return been(r) < tale(r).ch.size()
@@ -120,6 +155,8 @@ func _play(_id: String, j: Array) -> void:
 	await g.talk(j[4])
 	var m: Mini
 	match j[3]:
+		"ease": m = Small3.Ease.new(j[5])
+		"hush": m = Small3.Hush.new(j[5])
 		"timing": m = Mini.Timing.new(j[5])
 		"stars": m = Small.Stars.new(j[5])
 		"stack": m = Small.Stack.new(j[5])

@@ -159,7 +159,11 @@ const LOOKS_BIG := ["SMELL. THERE IS A SMELL.", "WAIT. THIS BIT.", "I HAVE TO ST
 
 
 static func has(k: String) -> bool: return MIND.has(k)
+const MANY := ["commas", "feathers", "labels", "minutes", "pears", "pencil shavings", "pillowcases", "sheep", "stars", "suitcases", "tennis balls"]
+
 static func say(line: String, what: Dictionary, who: String) -> String:
+	if what.get("stuff", "") in MANY:
+		for q: Array in [["There is {stuff}", "There are {stuff}"], ["THERE IS {stuff}", "THERE ARE {stuff}"], ["there was {stuff}", "there were {stuff}"], ["ROLLED IN IT", "ROLLED IN THEM"]]: line = line.replace(q[0], q[1])
 	var out := line.format(what)
 	return out.to_upper() if who == "Biscuit" else out
 
@@ -209,7 +213,23 @@ func arrive() -> void:
 		var q: Array = leak[i % leak.size()]
 		var n := d.add(q[0], l[i].x, l[i].z, i * 77, q[1], {"s": q[2] * (1.0 if i < 5 else 0.75), "free": true})
 		n.set_meta("always", true)
-	if not G.did("r_home_" + host().key): _put_other(l[8])
+	if not G.did("r_home_" + host().key): _put_other(_near(l))
+
+
+## Somewhere for the other one that isn't a hike from whoever's room it is: they've a lot to say to each other, and it's you that carries it.
+func _near(l: Array) -> Vector3:
+	var d := host()
+	if not d.p.things.has("@" + d.guest): return l[8]
+	var from: Vector3 = d.p.things["@" + d.guest].at * Vector3(1, 0, 1)
+	var best: Vector3 = l[8]
+	var far := INF
+	for at: Vector3 in [l[8]] + r._spots(14, int(r.now().seed) + 71, 3.0):
+		if at.distance_to(from) < 6.0 or l.slice(0, 8).any(func(q: Vector3) -> bool: return q.distance_to(at) < 2.2) or d.p.behind(at, 0.8) != "": continue
+		var k := d.p.trek(from, at)
+		if k >= far: continue
+		far = k
+		best = at
+	return best
 
 
 func _put_other(at: Vector3) -> void:
@@ -370,7 +390,7 @@ func _deal(_id: String, x: Array, y: Array) -> void:
 	var a := host().guest
 	Sound.play("win", -6.0)
 	g.tip(2.0)
-	await g.talk([["You", "It's yours, if %s can have %s." % [Cast.called(guest().guest), _lower(x[3])]], [a, "Is that all? I've got HUNDREDS." if a != "Biscuit" else "DEAL. DEAL DEAL DEAL."], "You carry %s one way, and %s the other. They pass each other on the cart, and nod." % [_lower(x[3]), _lower(y[3])]])
+	await g.talk([["You", "It's yours, if %s can have %s." % [Cast.called(guest().guest), _lower(x[3])]], [a, "Is that all? I've got HUNDREDS." if a != "Biscuit" else "DEAL. DEAL DEAL DEAL."], "You carry %s one way, and %s the other. They pass each other on the cart, and nod." % [_lower(x[3].get_slice(",", 0)), _lower(y[3].get_slice(",", 0))]])
 
 
 func _loose(goal: String, q: Array, n: int, a: int) -> void:

@@ -21,7 +21,7 @@ func steps() -> Array:
 	out += _dream("dog")
 	out += [
 		{"id": "biscuit", "goal": "Check Biscuit out", "at": "@Biscuit", "cart": true, "day": 1, "hour": 11.0, "do": _biscuit},
-		{"id": "why", "goal": "Ask why everybody dreams here", "sub": "They'll all know. That's the trouble.", "at": ["@Bev", "@Gil", "@Dr. Lindqvist"], "hour": 14.0, "do": _why},
+		{"id": "why", "goal": "Ask why everybody dreams here", "sub": "Bev, Gil and Dr. Lindqvist. They'll all know. That's the trouble.", "at": ["@Bev", "@Gil", "@Dr. Lindqvist"], "hour": 14.0, "do": _why},
 		{"id": "otis", "goal": "Get your own room key", "sub": "Otis has the desk in the evenings.", "at": "@Otis", "hour": 20.5, "do": _otis},
 		{"id": "sleep1", "goal": "Go to bed", "sub": "Room 0, behind the lobby.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
 		{"id": "hall1", "place": "hall", "goal": "Find your way back", "at": "door11", "verb": "Try the door", "do": _hall1},
@@ -51,8 +51,8 @@ func steps() -> Array:
 	out += _dream("opera")
 	out += [
 		{"id": "iggy", "goal": "See Iggy off", "at": "@Iggy", "cart": true, "day": 3, "hour": 11.0, "do": _iggy},
-		{"id": "yawns", "goal": "Find out what's going round", "sub": "The whole town's at it.", "at": ["@Bev", "@Lou", "@Pim"], "hour": 15.0, "do": _yawns},
-		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "She's gone out to look at the edge.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
+		{"id": "yawns", "goal": "Find out what's going round", "sub": "Ask Bev, Lou and Pim. The whole town's at it.", "at": ["@Bev", "@Lou", "@Pim"], "hour": 15.0, "do": _yawns},
+		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "She's gone out to look at the edge of town.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
 		{"id": "sleep3", "goal": "Go to bed", "sub": "You know what's coming. You brush your teeth anyway.", "at": "yourbed", "verb": "Go to sleep", "hour": 21.0, "do": _sleep},
 		{"id": "hall3", "place": "hall", "goal": "Room 11", "at": "door11", "verb": "Go in", "do": _hall3},
 		{"id": "eleven", "place": "eleven", "goal": "Say hello", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven}]
@@ -111,21 +111,30 @@ func _hello(_id: String) -> void:
 	await g.go("town", "in", 45.0, "overlook", ["Day one", "Yawning Gap"])
 	var pim := s.town.p.person("Pim", 16.0, 42.4, 270)
 	g.cam(pim)
+	while g.ui.view.modulate.a > 0.05 and is_instance_valid(pim): await g.get_tree().process_frame # the picture's still up
+	if not is_instance_valid(pim): return
 	await g.walk(pim, Vector3(12.6, 0, 42.2), 4.2, 270)
 	await g.talk([["Pim", "You got off the bus! Nobody gets off the bus. People get off the bus, but not like that."], ["Pim", "You're the new housekeeper. I can tell. Tourists look at the mesas first. You looked at the gutters."],
-		["Pim", "I'm Pim. I do the paper. I write it and print it and deliver it, and I'm the weather."], ["Pim", "Did you sleep on the bus? You didn't, did you. Good. You'd know if you had."],
-		["Pim", "Everybody who sleeps in Yawning Gap has a dream. A BIG one. People drive for days for it. There's a gift shop!"], ["Pim", "And in the morning they check out and the dream doesn't always. That's where you come in. With a mop."],
+		["Pim", "I'm Pim. I do the paper. I write it and print it and deliver it, and I'm the weather."],
 		["Pim", "Maureen's in the lobby. It's that way, past the pool. Mind the Gap!"]])
 	g.cam_back()
-	g.walk(pim, Vector3(26, 0, 40.6), 4.5)
+	_off(pim)
+
+
+## All the way to wherever they'd be at this time of day, on their own two feet.
+func _off(who: Person) -> void:
+	who.set_meta("going", true)
+	var q: Array = Town.SPOTS.Pim.am
+	await g.walk(who, Vector3(q[0], 0, q[1]), 4.5, q[2])
+	if is_instance_valid(who): who.remove_meta("going")
 
 
 func _maureen(_id: String) -> void:
-	await g.talk([["Maureen", "There you are. %s, isn't it. I'm Maureen, I'm the manager. My mother was the manager. It goes back." % G.called], ["Maureen", "You've done housekeeping before? Beds, trash, bathrooms?"], ["You", "Beds, trash, bathrooms."],
-		["Maureen", "Lovely. This is mostly the beds."], ["Maureen", "Guests come here to dream. We advertise it. Trouble is, a really good one doesn't fit in a head. It gets out. By morning it's all over the room."],
-		["Maureen", "So you go in, you find what's bothering it, you put it right, you make the bed. Then the guest wakes up and has the rest of their life. Tips are yours."], ["You", "And if I don't put it right?"], ["Maureen", "Then I've got a room with a sea in it and a couple from Ohio at three."],
+	await g.talk([["Maureen", "There you are. %s, isn't it. I'm Maureen, I'm the manager. My mother was the manager. It goes back." % G.called],
+		["Maureen", "Guests come here to dream. We advertise it. Trouble is, a really good one doesn't fit in a head. It gets out. By morning it's all over the room."],
+		["Maureen", "So you go in, you find what's bothering it, you put it right, you make the bed. Then the guest wakes up and has the rest of their life. Tips are yours."],
 		["Maureen", "One rule. Checkout is at eleven."], ["You", "What happens at eleven?"], ["Maureen", "Checkout."], ["Maureen", "Don't look so worried, the clock's very good about it. It waits till you're done. It always has."],
-		["Maureen", "Your cart's outside the laundry. Start with Room 5. He's a truck driver. I'd wear an apron."]])
+		["Maureen", "Your cart's outside the laundry. Start with Room 5. He's a truck driver. %s" % ("Keep the apron on." if G.looks.has("apron") else "I'd wear an apron.")]])
 	g.give("key5")
 
 
@@ -148,6 +157,7 @@ func _harlan(_id: String) -> void:
 	g.postcard()
 	await g.talk([["Harlan", "I'm going to sit in the truck a minute and not go anywhere. Then I'm going to go somewhere."], "Room 7 is next. There's a card on the door, in very bad handwriting."])
 	g.give("key7")
+	if s.fixup.first(): g.ui.toast("Walt's got an idea for that tip", "He's by the ice machine. The pink arrow's him.", UI.PINK)
 
 
 func _biscuit(_id: String) -> void:
@@ -163,7 +173,7 @@ func _why(id: String) -> void:
 	match id:
 		"@Bev": await g.talk([["Bev", "Why does everybody dream here? It's the water, hon. Comes up warm. I make the coffee with it."], ["Bev", "My grandmother said don't drink it after nine. My grandmother also married a man she'd only met asleep."], ["Bev", "Have a look at the menu while you're in. What you eat out here, you're still full of in there."]])
 		"@Gil": await g.talk([["Gil", "The dreams? Pillows. It's MY pillows. Don't listen to Bev."], ["Gil", "Stuffed with local air! Twelve dollars. Fourteen with the case. The case is where the air is."], ["You", "What did people dream on before you?"], ["Gil", "Rolled-up coats. Terrible. All their dreams had buttons."]])
-		"@Dr. Lindqvist": await g.talk([["Dr. Lindqvist", "Ah, the staff! I am measuring. Eleven years I am measuring. Nobody in this town will tell me the same reason twice."], ["Dr. Lindqvist", "Water. Pillows. Magnets. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
+		"@Dr. Lindqvist": await g.talk([["Dr. Lindqvist", "Ah, the staff! I am measuring. I have been measuring for eleven years. Nobody in this town will tell me the same reason twice."], ["Dr. Lindqvist", "Water. Pillows. Magnets. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
 			["Dr. Lindqvist", "I have only this. When one person here falls asleep, the next one falls asleep faster. As with yawning. You understand? It is CATCHING."], ["You", "Catching from who?"], ["Dr. Lindqvist", "...That is an excellent question, and I have had to sit down."]])
 
 
@@ -342,7 +352,7 @@ func register() -> Array:
 # ---------------------------------------------------------------- what they've all got to say
 
 const TALK := {
-	"Maureen": {1: ["Beds, love. The beds are the thing.", "If a dream follows you out, don't feed it.", "Late checkout? There was a form for it, once. It was in a drawer. I don't know where they put the drawer."], 2: ["Lovely corners on that bed. My mother would've cried. She cried at towels too.", "We don't have a hallway. I'd know. I'd have to clean it."], 3: ["Not now, love. I'm listening.", "Mind how you walk today. Softly."]},
+	"Maureen": {1: [[["You", "And if I don't put it right?"], ["Maureen", "Then I've got a room with a sea in it and a couple from Ohio at three."]], [["Maureen", "You've done housekeeping before? Beds, trash, bathrooms?"], ["You", "Beds, trash, bathrooms."], ["Maureen", "Lovely. This is mostly the beds."]], "Beds, love. The beds are the thing.", "If a dream follows you out, don't feed it.", "Late checkout? There was a form for it, once. It was in a drawer. I don't know where they put the drawer."], 2: ["Lovely corners on that bed. My mother would've cried. She cried at towels too.", "We don't have a hallway. I'd know. I'd have to clean it."], 3: ["Not now, love. I'm listening.", "Mind how you walk today. Softly."]},
 	"Otis": {1: ["I had a dream here once. I was the night clerk. It went on for eight hours."], 2: ["The bell rang at three. By itself. I said \"front desk\" and it said \"thank you\"."], 3: ["I'm on the last of the coffee. I can see the bottom of the cup. There's a face. It's mine."]},
 	"Nell": {1: ["I do the bookings. We're full till March, and the March after that.", "They ask for a room with a view. I say of what, and they say surprise me."], 2: ["Someone's called to book Room 11. I said we haven't got one. They said, \"I know, dear, I'm in it.\" I assume a prank."], 3: ["Nobody's called all day. It's as if everybody's waiting."]},
 	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I levelled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship."], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."]},
@@ -353,7 +363,7 @@ const TALK := {
 	"Dr. Lindqvist": {1: ["Do you dream in color? In stereo? With a coat on? There are forty pages of this, please sit."], 2: ["In. Out. I have moved my bed to the car. The car goes up and down also."], 3: ["The needles have stopped going up and down. They are going... sideways. I have been a scientist for thirty years and I would like my mother."]},
 	"Lou": {1: ["Stay on the trail. Stay off the crease. Don't yodel.", "Edge is that way. It's not going anywhere. That's what I tell people."], 2: ["Folks ask how deep it is. I dropped a pebble in, first week on the job. Something dropped it back."], 3: ["Trail's shut."]},
 	"Doris": {1: ["Whites in one, colors in two, regrets in three. Not four, dear, four's shy."], 2: ["You smell of starch and the Milky Way. Room 2? She was a love."], 3: ["All the sheets came out warm this morning. I hadn't put them in yet."]},
-	"Pim": {1: ["What's the scoop? If there isn't one, I've got one. It's about a goose.", "I interviewed the ice machine. It was cold."], 2: ["There's no Room 11. I counted. That's either a mistake or a STORY."], 3: ["It's not my headline. I keep telling everyone. It just came OUT."]},
+	"Pim": {1: [[["Pim", "Did you sleep on the bus? You didn't, did you. Good. You'd know if you had."], ["Pim", "Everybody who sleeps in Yawning Gap has a dream. A BIG one. People drive for days for it. There's a gift shop!"]], "What's the scoop? If there isn't one, I've got one. It's about a goose.", "I interviewed the ice machine. It was cold."], 2: ["There's no Room 11. I counted. That's either a mistake or a STORY."], 3: ["It's not my headline. I keep telling everyone. It just came OUT."]},
 	"Mavis": {1: ["These curlers were on the pillow when I got here, dear. I thought it was a service."], 2: ["I dreamed I was younger and twice as cross. It took me right back."], 3: ["I've put my teeth in for the end of the world. Just in case it's catered."]},
 	"Leon": {1: ["Forty lengths. The pool's nine meters. It's all in the turns. It's ALL turns."], 2: ["The deep end's deeper today. I met a fellow coming up."], 3: ["I floated for an hour and it rocked me. Like a boat. Like a mother. I cried a bit. Goggles hide it."]},
 	"Flo": {1: ["I'm walking to the top of the duvet! The mesa. I mean the mesa. Why did I say duvet?"], 2: ["Nobody tells you the ground here's SOFT. I've got no blisters. I've got the opposite."], 3: ["I got halfway and it sort of... shrugged."]},

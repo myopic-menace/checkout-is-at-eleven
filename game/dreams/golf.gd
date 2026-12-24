@@ -9,6 +9,7 @@ var _dots: Array = []
 var _ball: Node3D # the middle of it
 var _sails: Node3D
 var _hits := 0
+var _planning := false # choosing how to hit it
 var _through := false
 ## Every hole: where the ball starts, where the cup is, and a way through, if there is one: [the way in, how wide, where it comes out, which way].
 const HOLES := [[Vector3(80, 0, 52), Vector3(54, 0, 55), []], [Vector3(46, 0, 50), Vector3(18, 0, 24), [Vector3(27, 0, 44.4), 1.7, Vector3(27, 0, 33.0), Vector3(-2, 0, -5)]], [Vector3(34, 0, 17), Vector3(84, 0, 19), [Vector3(56, 0, 17.2), 2.4, Vector3(77, 0, 23), Vector3(3, 0, 1)]]]
@@ -61,7 +62,7 @@ func build() -> void:
 	node("ball").add_child(_ball)
 	node("ball").mesh = null
 	_dots = []
-	for i in 7: _dots.append(add("d_spotdot", 0, 0, 0, {}, {}))
+	for i in 12: _dots.append(add("d_spotdot", 0, 0, 0, {}, {}))
 	who("Lou", 76.4, 48.8, 30)
 	for i in 34:
 		var x := 3.0 + fmod(i * 27.7, 92.0)
@@ -114,11 +115,48 @@ func tick(dt: float) -> void:
 	if _sails: _sails.rotation.z = _t * (0.7 if Settings.easy else 1.0)
 	var i := _hole()
 	var b := node("ball")
+	if _planning: return
 	var near_ := i >= 0 and g.busy == 0 and (b.position - you()).length() < 2.4
 	var way := ((b.position - you()) * Vector3(1, 0, 1)).normalized()
 	for k in _dots.size():
 		_dots[k].visible = near_
-		if near_: _dots[k].position = b.position + way * (1.3 + k * 0.9)
+		_dots[k].scale = Vector3.ONE
+		if near_ and k < 7: _dots[k].position = b.position + way * (1.3 + k * 0.9)
+		elif k >= 7: _dots[k].visible = false
+
+
+## Where it'd go, if it was hit like that: the dots run along the way, and the last one's where it'd stop. The mill's sails are your own lookout.
+func _plan(way: Vector3, k: float, turn: float) -> void:
+	var at_ := node("ball").position
+	var v := way.rotated(Vector3.UP, -turn) * (4.0 + k * 19.0)
+	var line: Array = [at_]
+	var far := 0.0
+	var hole: Array = HOLES[_hole()]
+	for q in 400:
+		var to := at_ + v / 45.0
+		if p.hits(Vector3(to.x, 0, at_.z), 0.45): v.x *= -0.7
+		if p.hits(Vector3(at_.x, 0, to.z), 0.45):
+			if not hole[2].is_empty() and not _through and absf(at_.x - hole[2][0].x) < hole[2][1] and at_.z > hole[2][0].z - 2.6 and v.z < 0.0: break # in it goes
+			v.z *= -0.7
+		at_ += v / 45.0
+		far += v.length() / 45.0
+		line.append(at_)
+		if p.floor_at(at_) < -0.1: break # plop
+		var left: Vector3 = (hole[1] - at_) * Vector3(1, 0, 1)
+		if left.length() < 1.25 and v.length() < 10.0: break
+		v *= exp(-(1.0 if p.ground_c(at_.x, at_.z) == false else 2.0) * 0.75 / 45.0)
+		if v.length() < 0.35: break
+	var some := [1.0, 1.0, 0.7, 0.45][Settings.level] as float # the trickier it is, the less you're told
+	var gone := 0.0
+	var next := 0
+	for q in range(1, line.size()):
+		gone += line[q].distance_to(line[q - 1])
+		while next < 12 and gone >= far * some * (next + 1) / 12.0 - 0.01:
+			_dots[next].position = Vector3(line[q].x, node("ball").position.y, line[q].z)
+			_dots[next].scale = Vector3.ONE * (2.1 if next == 11 and some == 1.0 else 1.0)
+			_dots[next].visible = true
+			next += 1
+	for q in range(next, 12): _dots[q].visible = false
 
 
 func _lou(_id: String) -> void:
@@ -126,7 +164,7 @@ func _lou(_id: String) -> void:
 	await g.talk(["Room 5 has had its carpet mown.", "It's a golf course. It's the whole valley, and there's a windmill, and a castle, and a volcano that's got a flag in it."])
 	g.cam_back()
 	await g.talk([["Lou", "Morning. You're my caddy, I'm told."], ["You", "You're not a guest."], ["Lou", "I was up on the ridge all night. Maureen said take five, and I took it literally. I took Room 5."], ["Lou", "I only came in to follow the tracks. They go right through here. And then I thought, well. Nice morning. One round."],
-		["Lou", "You hit it, I'll do the wise silence. It goes the opposite way from you, so stand behind it. Hold your nerve, let go on the green bit."]])
+		["Lou", "You hit it, I'll do the wise silence. It goes the opposite way from you, so stand behind it. Look where it'd end up, first. Take as long as you like. It's only a ball."]])
 
 
 ## Whether the mill's door has a sail across it.
@@ -143,7 +181,17 @@ func _hit(_id: String) -> void:
 		var aim := _aim(i)
 		way = ((aim - b.position) * Vector3(1, 0, 1)).normalized()
 		power = clampf(((aim - b.position).length() * 1.2 - 3.0) / 19.0, 0.0, 1.0)
-	else: power = await g.play(Small.Swing.new({"head": ["The first", "The second", "The third"][i]}))
+	else:
+		var swing := Small.Swing.new({"head": ["The first", "The second", "The third"][i], "show": func(k: float, turn: float) -> void: _plan(way, k, turn)})
+		_planning = true
+		g.cam(b, 30.0)
+		power = await g.play(swing)
+		way = way.rotated(Vector3.UP, -swing.turn)
+		_planning = false
+		if swing.robot: # you'd rather skip it, so somebody who can play has a go
+			var aim := _aim(i)
+			way = ((aim - b.position) * Vector3(1, 0, 1)).normalized()
+			power = clampf(((aim - b.position).length() * 1.2 - 3.0) / 19.0, 0.0, 1.0)
 	_hits += 1
 	_from = b.position
 	g.you.pose = "stand"

@@ -257,7 +257,7 @@ func _name(q: Dictionary) -> String: return Mash.called(q.key, q["with"]) if q.g
 ## What it says about it on the title.
 func words() -> String:
 	var had: Dictionary = Record.box("days").get(today(), {})
-	return "One odd dream for every date, and it's nearly eleven." if had.is_empty() else "Today's best is %d. There are other days." % int(had.best)
+	return "One short dream against the clock, five to ten minutes. " + ("There's a new one every date." if had.is_empty() else "Today's best is %d." % int(had.best))
 
 
 func calendar(date := "") -> void:

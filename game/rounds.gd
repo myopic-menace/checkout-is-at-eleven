@@ -15,6 +15,7 @@ var again: Again
 var loose: Loose
 var sandbox: Sandbox
 var trouble: Trouble
+var unlike: Unlike # something different every day
 var more: More
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
@@ -50,7 +51,7 @@ const GUESTS := {
 	"balloon": [["There's a balloon that just says \"UM\". It's holding up the whole BRIDGE.", "It's a slow news day. They're all going really SLOWLY.", "There's a TYPO at two hundred feet! It says \"SUNNY SPELLINGS\"!", "The crossword's got away! Somebody's stuck on six ACROSS THE RIVER!"], ["Late edition! I was in it! I was the PICTURE!", "I popped the horoscope. It said I would!", "I flew over my own HOUSE! I waved, and I wasn't in!"]],
 	"lift": [["It's stuck between floors, dear. It says it's thinking.", "Peg's here. She's pressed ALL of them.", "We're stopping at a floor that's all coats, dear. They've asked us in.", "The doors opened, and it was us, going the other way."], ["Top floor, haberdashery, sisters. Ever such a nice ride.", "Somebody held the door for me. They'd been holding it since March.", "I pressed the one with nothing on it. It was a garden."]],
 	"museum": [["We've got a new exhibit. It's a Wednesday.", "The attendant's sat down, and now it won't get UP.", "There's a school party in. They're all looking at the fire exit. It's having the time of its life.", "Somebody's asked if the bench is an exhibit. I said, \"It is NOW.\""], ["Nobody bought a thing. I had to put out more benches.", "I lost the catalog, so I just looked at things.", "They all touched the thing you can't touch. It's come up lovely."]],
-	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a line. I don't know what for.", "There's a letter for me. It's from me. It's been held up in the fog.", "A ship's asked for directions. It isn't lost. It only wanted to chat."], ["All in. Light's off. I watched it come up. Again.", "Last one's in. It was a birthday card. It's only nine years late.", "I put the kettle on, and the light went round, and that was my evening."]],
+	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a line. I gave them a check-in time.", "There's a letter for me. It's from me. It's been held up in the fog.", "A ship's asked for directions. It isn't lost. It only wanted to chat."], ["All in. Light's off. I watched it come up. Again.", "Last one's in. It was a birthday card. It's only nine years late.", "I put the kettle on, and the light went round, and that was my evening."]],
 	"china": [["The heron's got tap shoes, love. I GAVE it them.", "Somebody's been putting it back in the cabinet. I think it's me.", "There's a gravy boat gone out without a captain. I'm not to worry. I'm not worrying. Look at me.", "Somebody's sneezed. It was four rooms away. We all heard it LAND."], ["Three cups, a gravy boat, and I never even looked round.", "One got chipped, love. It says it feels more itself.", "I used the good cups. It was only a Thursday."]],
 	"bag": [["Zzz. It's gone lumpy. Zzz. I think it's Nebraska.", "Zzz. Barnaby says there's somebody in the hood. Zzz.", "Zzz. There's a crumb. Zzz. Everybody's to stay calm.", "Zzz. No, you go around. Zzz. I'll hold the river."], ["Zzz. That's better. Zzz. (He's never once opened his eyes.)", "Zzz. Warm side. Zzz.", "Zzz. Tell them it was the left foot. Zzz. They'll know."]],
 	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look.", "Somebody's put a corner in. I've given it a two, and I've been round it nine times.", "They're skating in pairs. I've been paired with a lamp. It's got better posture than I have."], ["I fell over twice. I'd recommend it.", "The lamp let go at the bend, and I didn't fall. Write that down.", "I did a spin. I've looked for a fault in it. I'm still looking."]]}
@@ -92,10 +93,13 @@ func _init() -> void:
 	trouble.r = self
 	more = More.new()
 	more.r = self
+	unlike = Unlike.new()
 
 
 func hand(game: Game) -> void:
 	g = game
+	unlike.g = game
+	unlike.s = s
 	mash.g = game
 	mash.s = s
 	day.g = game
@@ -130,6 +134,8 @@ func deal() -> void:
 	var out := []
 	var rooms := []
 	var back := s.regulars.due(last, rng) if keys.size() > 6 else "" # one of them's for somebody with something going on
+	if back != "" and s.regulars.can_come(G.flags.get("due_back", "")) and not G.flags.due_back in last: back = G.flags.due_back # the board said so
+	G.flags.erase("due_back")
 	for turn in 60:
 		var k: String = back if turn == 0 and back != "" else keys[rng.randi() % keys.size()]
 		var r: int = s.dreams[k].room
@@ -219,8 +225,11 @@ func lie_down() -> void:
 	await sandbox.morning()
 	await loose.morning()
 	await trouble.morning()
+	await unlike.morning()
 	await s.nights.morning()
 	s.show_goal()
+	s.strays.word()
+	s.today.show()
 	G.save()
 
 
@@ -708,6 +717,7 @@ func tick(dt: float) -> void:
 	bell.tick(dt)
 	loose.tick(dt)
 	sandbox.tick(dt)
+	unlike.tick(dt)
 
 
 ## How many beds have been made since the story paused for breath.

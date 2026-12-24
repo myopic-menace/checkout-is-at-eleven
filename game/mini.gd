@@ -72,7 +72,7 @@ func auto() -> void:
 
 ## Whether it's got its own way of being left, and says so. For the rest there's the back button, which stops and offers to skip it.
 func own_way() -> bool: return page_only
-func way_words() -> String: return "stop or skip"
+func way_words() -> String: return "stop or skip" if not o.has("cabinet") else "that'll do"
 
 
 func step(_dt: float) -> void:

@@ -62,6 +62,8 @@ var _options: Array = []
 var extra: Array = [] # and for a side job, where that is
 var target: Variant = null # where the goal is, on screen
 var stage: Stage
+var today_box: PanelContainer
+var _today := 0.0 # how much longer it's up
 
 
 static func box(c := BACK, line := LINE, pad := 12, edge := 2) -> StyleBoxFlat:
@@ -136,6 +138,13 @@ func _ready() -> void:
 	_saved.add_theme_constant_override("outline_size", 7)
 	_saved.modulate.a = 0.0
 	_place(_saved, [1, 0, 1, 0], [-300, 46, -24, 74])
+	today_box = panel(Color(0.085, 0.055, 0.12, 0.78))
+	var tv := VBoxContainer.new()
+	tv.add_theme_constant_override("separation", 0)
+	today_box.add_child(tv)
+	today_box.modulate.a = 0.0
+	today_box.visible = false
+	add_child(today_box)
 	hints = words("", 24, AMBER)
 	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hints.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # it's often over a sunny pavement
@@ -535,6 +544,37 @@ var _settle := 0.0
 var _later: Array = [] # news there's no room for yet
 
 
+## The day's card, under the clock: `rows` is [what it says, whether it's done]. It's only up for a bit, and it waits while somebody's talking.
+func show_today(head: String, rows: Array) -> void:
+	if rows.is_empty(): return
+	var v: VBoxContainer = today_box.get_child(0)
+	for c in v.get_children(): c.free()
+	v.add_child(words(head, px(22), AMBER, Kit.bold))
+	for q: Array in rows:
+		var h := HBoxContainer.new()
+		h.add_theme_constant_override("separation", 8)
+		var dot := Control.new()
+		dot.custom_minimum_size = Vector2(16, 24)
+		dot.draw.connect(func() -> void: dot.draw_circle(Vector2(8, 14), 6.0, TEAL if q[1] else PINK))
+		h.add_child(dot)
+		var l := words(q[0], px(20), DIM if q[1] else TEXT)
+		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		l.custom_minimum_size.x = px(230)
+		h.add_child(l)
+		v.add_child(h)
+	_today = 7.0
+	today_box.size = Vector2.ZERO
+
+
+func _tick_today(dt: float) -> void:
+	var clear_ := not talk.visible and over.get_child_count() == 0 and black.color.a < 0.3 and card.modulate.a < 0.1 and view.modulate.a < 0.1
+	if clear_: _today = maxf(0.0, _today - dt)
+	today_box.modulate.a = move_toward(today_box.modulate.a, 1.0 if clear_ and _today > 0.0 else 0.0, dt * 4.0)
+	today_box.visible = today_box.modulate.a > 0.0
+	if today_box.size.y > today_box.get_combined_minimum_size().y: today_box.size.y = 0
+	today_box.position = Vector2(size.x - 22 - today_box.size.x, 80)
+
+
 ## News, bottom left. A few at a time: the rest wait for theirs.
 func toast(text: String, small := "", c := TEAL) -> void:
 	_later.append([text, small, c])
@@ -586,6 +626,7 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 
 
 func quiet() -> void:
+	_today = 0.0
 	for b: Array in barks:
 		b[1].queue_free()
 	barks.clear()
@@ -691,6 +732,7 @@ func _process(dt: float) -> void:
 	_settle = _settle + dt if low > toasts.offset_bottom else 0.0 # up at once, but not down again in the gap between one line and the next
 	if _settle == 0.0 or _settle > 0.4 or over_it: toasts.offset_bottom = move_toward(toasts.offset_bottom, low, dt * 2600.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
+	_tick_today(dt)
 	_arrow.queue_redraw()
 
 
@@ -698,6 +740,7 @@ func _process(dt: float) -> void:
 func clear_of(c: Control) -> void:
 	var l: Array[Rect2] = []
 	if goal_box.visible: l.append(goal_box.get_rect())
+	if today_box.visible: l.append(today_box.get_rect())
 	if clock.text != "":
 		var w := clock.get_theme_font("font").get_string_size(clock.text, HORIZONTAL_ALIGNMENT_LEFT, -1, clock.get_theme_font_size("font_size")).x
 		l.append(Rect2(clock.get_rect().end.x - w, clock.position.y, w, clock.size.y))
@@ -742,6 +785,7 @@ func _point(at: Vector3, col: Color) -> void:
 		var d := (p - c).normalized()
 		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
 		var q := c + d * k + d * sin(t * 4.0) * 4.0
+		if today_box.visible and today_box.get_rect().grow(22.0).has_point(q): q.y = today_box.get_rect().end.y + 26.0
 		var s := d.orthogonal() * 15
 		var tri := PackedVector2Array([q - d * 13 + s, q - d * 13 - s, q + d * 13])
 		_arrow.draw_colored_polygon(tri, col)

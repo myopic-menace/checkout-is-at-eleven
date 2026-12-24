@@ -208,7 +208,8 @@ class Naming extends Mini:
 	func begin() -> void:
 		var was: String = (o.was if o.has("was") else Slots.label(o.page.all[o.slot])).left(LONG)
 		for i in LONG: name_.append(was[i] if i < was.length() else " ")
-		at = mini(was.length(), LONG - 1)
+		at = 0 if o.has("fresh") else mini(was.length(), LONG - 1)
+		if o.has("fresh"): name_.fill(" ")
 
 	func words() -> String: return "".join(name_).strip_edges()
 
@@ -227,8 +228,7 @@ class Naming extends Mini:
 		var v := get_viewport() # it may be gone by the end of this
 		if e is InputEventKey and e.pressed:
 			if e.keycode == KEY_BACKSPACE:
-				if name_[at] == " " and at > 0: at -= 1
-				name_[at] = " "
+				rub()
 			elif e.unicode > 32 and LETTERS.contains(char(e.unicode)) or e.keycode == KEY_SPACE:
 				name_[at] = char(e.unicode) if e.keycode != KEY_SPACE else " "
 				at = mini(at + 1, LONG - 1)
@@ -249,7 +249,8 @@ class Naming extends Mini:
 		elif e.is_action_pressed("g_down"): turn(-1)
 		elif e.is_action_pressed("g_right"): at = mini(at + 1, LONG - 1)
 		elif e.is_action_pressed("g_left"): at = maxi(at - 1, 0)
-		elif e.is_action_pressed("g_use"): done()
+		elif e.is_action_pressed("g_use") or e.is_action_pressed("g_pause"): done()
+		elif e.is_action_pressed("g_tool"): rub()
 		elif e.is_action_pressed("g_back"): out()
 		else: return
 		v.set_input_as_handled()
@@ -261,6 +262,11 @@ class Naming extends Mini:
 		Sound.play("tick", -14.0)
 
 	func done_at() -> Rect2: return Rect2(size.x / 2 - 130, size.y / 2 + 90, 260, 50)
+
+	func rub() -> void:
+		if name_[at] == " " and at > 0: at -= 1
+		name_[at] = " "
+		Sound.play("tick", -14.0, 0.7)
 
 	func done() -> void:
 		if words() == "": return
@@ -296,3 +302,5 @@ class Naming extends Mini:
 				middle(c.get_center() + Vector2(0, 60), "-", 24, UI.DIM)
 		draw_rect(done_at(), Color(1.0, 0.3, 0.42, 0.85))
 		middle(done_at().get_center() + Vector2(0, 9), "%s   That's it" % ("Enter" if not Controls.pad else Controls.key("use")), 25, Color.WHITE, Kit.bold)
+		var how := "Type it. Enter when it's right, Esc to leave it as it was." if not Controls.pad else "%s: up and down for the letter, across for the next.    %s rubs one out    %s leaves it as it was" % [Controls.key("move"), Controls.key("tool"), Controls.key("back")]
+		middle(Vector2(size.x / 2, size.y / 2 + 190), how, 21, UI.DIM)

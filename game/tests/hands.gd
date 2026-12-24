@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
+	if only in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -349,10 +349,15 @@ func finds() -> void:
 	(page() as Bag).turn_to(2)
 	var b := page() as Bag
 	check(b.notes.any(func(q: Array) -> bool: return "Sol" in q[0] and "camera" in q[0]), "the notes say whose it is")
-	await press(JOY_BUTTON_DPAD_DOWN)
+	await snap("notes")
+	check(b.at == 1 and b.heading(0), "it's sorted, and the heading isn't what's picked")
+	for i in 12: if not (b.at > 1 and b.can_follow(b.at)): await press(JOY_BUTTON_DPAD_DOWN)
 	await snap("notes-follow")
 	await press(JOY_BUTTON_A)
-	check(b.followed(1), "and it can be picked for the arrow")
+	check(b.followed(b.at), "and it can be picked for the arrow")
+	for i in 40:
+		await press(JOY_BUTTON_DPAD_UP if i > 20 else JOY_BUTTON_DPAD_DOWN)
+		if b.heading(b.at): check(false, "a heading can't be stood on")
 	await press(JOY_BUTTON_B)
 	await frames(6)
 	check(g.ui.target != story and "Sol" in g.ui.goal_label.text and g.ui.extra.is_empty(), "so the yellow arrow goes there, and the corner says so")
@@ -373,7 +378,7 @@ func settings() -> void:
 	for k: String in Settings.USUAL: was[k] = Settings.get(k)
 	for q: Array in [["Music", "music", func() -> Variant: return Sound._db(Settings.music)], ["Sounds", "sound", func() -> Variant: return Sound._db(Settings.sound)], ["People talk", "reading", func() -> Variant: g.ui.say("You", "Hm."); g.ui.hush(); return g.ui.speed],
 			["Bigger words", "big", func() -> Variant: return get_window().content_scale_factor], ["Picture", "pixels", null], ["Outlines", "outlines", func() -> Variant: return g.stage._edge.visible],
-			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Run", "run_on", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
+			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Run", "run_on", null], ["Repeat beds", "quick_bed", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
 		await press(JOY_BUTTON_START)
 		await pick("Settings")
 		await frames(3)
@@ -437,6 +442,135 @@ func buttons() -> void:
 	await frames(4)
 
 
+## The ones where it isn't a needle.
+func others() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	var kept := G.flags.duplicate(true)
+	var odd := []
+	for k: String in Beds.OWN: # each dream's bed is its own, never the same way twice running, and quick once it's been done
+		G.flags["last_bed"] = ""
+		G.flags.erase("dream_" + k)
+		var first := Beds.make("Walt", k)
+		var second := Beds.make("Walt", k)
+		G.flags["dream_" + k] = true
+		var third := Beds.make("Walt", k)
+		Settings.quick_bed = false
+		var slow := Beds.make("Walt", k)
+		Settings.quick_bed = true
+		if first.o.way != Beds.OWN[k][0] or not second.o.way in Beds.WAYS or second.o.way == first.o.way and k != "bag" or not third is Beds.Quick or slow is Beds.Quick: odd.append(k)
+		for m: Mini in [first, second, third, slow]: m.free()
+	G.flags = kept
+	check(odd.is_empty() and Beds.OWN.size() >= 38, "every bed's made its own way, and quickly the next time %s" % [odd])
+	run.call(Small3.Carry.new({"n": 11}))
+	await frames(60)
+	var tea := page() as Small3.Carry
+	var secs := 0
+	for i in 7200:
+		if tea.ended: break
+		stick(Vector2(0.5 if tea.to_edge() < 0.035 else 0.85, 0))
+		await frames(1)
+		secs = i / 60
+	stick(Vector2.ZERO)
+	await frames(90)
+	check(score[0] == 1.0, "eleven cups can be carried softly, in %d seconds" % secs)
+	run.call(Small3.Carry.new({"n": 11}))
+	await frames(60)
+	tea = page() as Small3.Carry
+	stick(Vector2.RIGHT)
+	var spilled := 0
+	for i in 3600:
+		if tea.ended: break
+		await frames(1)
+		spilled = tea.drops
+	stick(Vector2.ZERO)
+	await frames(90)
+	check(spilled > 0 and score[0] > 0.0, "and at a run some of it's spilled, %d times, and you still get there" % spilled)
+	run.call(Small3.Stoke.new({}))
+	await frames(60)
+	var fire := page() as Small3.Stoke
+	var fed := 0
+	for i in 7200:
+		if fire.ended: break
+		fed = fire.n
+		if fire.room() and fire.toss <= 0.0: await press(JOY_BUTTON_A)
+		await frames(1)
+		secs = i / 60
+	await frames(90)
+	check(score[0] == 1.0, "a fire can be fed, in %d seconds, with %d things" % [secs, fed])
+	run.call(Small3.Ease.new({"rounds": [["One", 0.88], ["Two", 0.74], ["Three", 0.62]]}))
+	await frames(60)
+	var arm := page() as Small3.Ease
+	var on := false
+	for i in 7200:
+		if arm.ended: break
+		var want := arm.strain < arm.most() - (0.06 if on else 0.2)
+		if want != on or arm.held != on: down(JOY_BUTTON_A, want)
+		on = want
+		await frames(1)
+		secs = i / 60
+	down(JOY_BUTTON_A, false)
+	await frames(100)
+	check(score[0] == 1.0, "an elbow can be eased, in %d seconds" % secs)
+	run.call(Small3.Tone.new({"rounds": [["One", "e8483a"], ["Two", "f0b030"], ["Three", "4ac878"]]}))
+	await frames(60)
+	var lamp := page() as Small3.Tone
+	for i in 7200:
+		if lamp.ended: break
+		if lamp.show <= 0.0 and lamp.pause <= 0.0:
+			var off: float = lamp.want[lamp.n] - lamp.k
+			stick(Vector2(clampf(off * 6.0, -1.0, 1.0) if absf(off) > 0.05 else 0.0, 0))
+			if absf(off) <= 0.06: await press(JOY_BUTTON_A)
+		await frames(1)
+		secs = i / 60
+	stick(Vector2.ZERO)
+	await frames(60)
+	check(score[0] == 1.0, "a tone can be found again, in %d seconds" % secs)
+	run.call(Small3.Hush.new({"rounds": ["One.", "Two.", "Three."]}))
+	await frames(60)
+	var room := page() as Small3.Hush
+	await frames(30)
+	await press(JOY_BUTTON_A)
+	check(room.pause > 0.0 and not room.good, "too soon is too soon")
+	for i in 7200:
+		if room.ended: break
+		if room.pause <= 0.0 and room.lean.min() >= 1.0 and room.ready_(): await press(JOY_BUTTON_A)
+		await frames(1)
+		secs = i / 60
+	await frames(60)
+	check(score[0] == 1.0, "a pause can be held till everybody's leaning in, in %d seconds" % secs)
+	run.call(Small3.Horn.new({"rounds": [2, 3, 4, 5]}))
+	await frames(60)
+	var horn := page() as Small3.Horn
+	for i in 7200:
+		if horn.ended: break
+		if not horn.listening() and horn.bye <= 0.0:
+			var long_: bool = horn.tune[horn.mine.size()] == 1
+			down(JOY_BUTTON_A, true)
+			await frames(36 if long_ else 8)
+			down(JOY_BUTTON_A, false)
+			await frames(8)
+		await frames(1)
+		secs = i / 60
+	await frames(90)
+	check(score[0] == 1.0, "long ones and short ones can be said back, in %d seconds" % secs)
+	run.call(Small.Choir.new({"rounds": [3, 4, 5], "grow": true}))
+	await frames(10)
+	var choir := page() as Small.Choir
+	var tunes := {}
+	var slips := 0
+	for i in 5000:
+		if choir.ended: break
+		tunes[choir.line.size()] = choir.line.duplicate()
+		slips = choir.slips
+		if choir.showing >= choir.line.size(): await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][choir.line[choir.got]])
+		await frames(1)
+	await frames(120)
+	check(slips == 0 and score[0] == 1.0 and tunes[5].slice(0, 3) == tunes[3] and tunes[5].slice(0, 4) == tunes[4], "a tune can grow, and it's the same one")
+
+
 func games() -> void:
 	var score := [-1.0]
 	var run := func(m: Mini) -> void:
@@ -475,7 +609,7 @@ func games() -> void:
 		else: await frames(1)
 	await frames(180)
 	check(score[0] == 1.0, "somebody big can be got off to sleep")
-	for way: String in ["lumps", "shake", "chase", "pair", "all"]: # and all the other ways
+	for way: String in ["lumps", "shake", "chase", "pair", "all", "sweep", "roll"]: # and all the other ways
 		run.call(Beds.of(way, {"who": "Walt"}))
 		await frames(70)
 		var tuck := page() as Beds.Tuck
@@ -485,6 +619,14 @@ func games() -> void:
 			match way:
 				"lumps", "chase": stick(((tuck.lumps[0][0] - tuck.hand) / 40.0).limit_length(1.0) if not tuck.lumps.is_empty() else Vector2.ZERO)
 				"pair": stick(Vector2(0, clampf((tuck.hers - tuck.mine) * 6.0, -1.0, 1.0)))
+				"sweep":
+					var left := tuck.bits.filter(func(b: Array) -> bool: return b[4] == 0.0)
+					if not left.is_empty(): # round behind it, and out it goes
+						var b: Vector2 = left[0][0]
+						var side := 1.0 if b.x > 0.0 else -1.0
+						var behind := b - Vector2(side * 45.0, 0)
+						stick((Vector2(side, (b.y - tuck.hand.y) / 30.0) if absf(tuck.hand.y - b.y) < 22.0 and (tuck.hand.x - b.x) * side < 0.0 else (behind - tuck.hand) / 40.0).limit_length(1.0))
+				"roll": stick(Vector2(0, 1.0 if tuck.out + tuck.pace * 0.67 < 0.93 else 0.0))
 				"shake": if tuck._low() and i % 12 == 0: await press(JOY_BUTTON_A)
 				"all": await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][tuck.ROUND[mini(tuck.n, 7)][1]])
 			await frames(1)
@@ -492,6 +634,11 @@ func games() -> void:
 		stick(Vector2.ZERO)
 		await frames(130)
 		check(score[0] == 1.0, "a bed can be made, the way that's called %s, in %d seconds" % [way, took])
+	run.call(Beds.Quick.new({}))
+	await frames(60)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	check(score[0] == 1.0, "a bed you've made before takes one press")
 	run.call(Small.Spot.new({"lines": ["One.", "Two.", "Three."]}))
 	await frames(4)
 	var spot := page() as Small.Spot
@@ -581,9 +728,15 @@ func games() -> void:
 		await frames(1)
 	check(stack.ended, "pillows can be stacked")
 	await frames(200)
-	run.call(Small.Swing.new({"head": "The first"}))
+	var shown := [0.0, 0.0]
+	run.call(Small.Swing.new({"head": "The first", "show": func(k: float, turn: float) -> void: shown[0] = k; shown[1] = turn}))
 	await frames(80)
 	var swing := page() as Small.Swing
+	stick(Vector2(1, -1).limit_length(1.0))
+	await frames(40)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(shown[0] > 0.5 and shown[1] > 0.2 and swing.k == shown[0], "you choose how hard, and which way, and you're shown")
 	await press(JOY_BUTTON_A)
 	check(swing.ended, "a golf ball can be hit")
 	await frames(120)
@@ -1378,3 +1531,252 @@ func motel() -> void:
 
 
 func s_(id: String) -> Variant: return g.place.things.get(id)
+
+
+## The card of a morning, the first tip, what comes of the first thing left on a pillow, and who's due back.
+func days() -> void:
+	await jump("room5")
+	await frames(20)
+	check(g.ui.today_box.visible and g.story.today.rows().map(func(q: Array) -> bool: return q[1]) == [false, false, false], "a card says there are two rooms, and something for after")
+	await snap("today")
+	await frames(560)
+	check(not g.ui.today_box.visible, "and it goes away again")
+	G.done("dream_breakfast")
+	g.story.strays.choices()["breakfast"] = ["loose", 1]
+	g.story.strays._put("breakfast")
+	G.tips = 8.5
+	g.story.n = g.story.index["room7"]
+	g.story.begin_step()
+	await frames(110)
+	check(G.did("glanced") and g.stage.watch != null, "you see where it went")
+	await snap("glance")
+	await frames(200)
+	check(g.busy == 0 and g.stage.watch == null, "and then it's you again")
+	check(g.story.today.rows()[0][1] and not g.story.today.rows()[1][1], "the first room's ticked")
+	check("@Walt" in g.story.town.errands(), "the first tip's got somebody pointing at what it could do")
+	await beside("@Walt")
+	await press(JOY_BUTTON_A)
+	for i in 60:
+		if g.ui._asking: break
+		await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+	await frames(40)
+	check(g.ui._asking, "he asks")
+	await press(JOY_BUTTON_A)
+	for i in 300: if not g.story.fixup.did("sign") or g.stage.watch == null: await frames(1)
+	await frames(80)
+	await snap("sign")
+	await read_on()
+	check(g.story.fixup.did("sign") and is_equal_approx(G.tips, 0.5) and not "@Walt" in g.story.town.errands() and g.story.now.id == "room7", "and the sign's done, for eight dollars, with the story where it was (%s %s %s)" % [G.tips, G.step_id, g.story.town.errands()])
+	G.day = 2
+	g.story.strays.choices()["dog"] = ["back", 1]
+	check(g.story.strays.letters() == ["dog"] and "post" in g.story.town.errands(), "the first letter comes the next morning, with an arrow to it")
+	G.done("post_dog")
+	g.story.strays.choices()["laundry"] = ["back", 1]
+	check(g.story.strays.letters().is_empty(), "and the others take their time")
+	for st: Dictionary in g.story.steps: # every day has a card, and it isn't just what the arrow says
+		if st.get("spot", "") is String and st.get("spot", "") == "bed" and st.id != "rest":
+			g.story.n = g.story.index[st.id]
+			g.story.now = st
+			G.day = st.day
+			if g.story.today.rows().size() != 3 or not Today.AFTER.has(G.day) or g.story.today._after() < 0: check(false, "%s has a card: %s" % [st.id, g.story.today.rows()])
+	await jump("room5")
+	for k: String in ["nine", "twelve", "fifteen"]: G.done(k)
+	G.day = Days.DONE
+	g.story.n = g.story.index["rest"]
+	g.story.begin_step()
+	await frames(60)
+	await read_on()
+	check(g.story.today.rows().size() >= G.flags.rooms.size(), "there's a card for an ordinary day")
+	await snap("today-rounds")
+	G.flags["regulars"] = {"dog": 1, "breakfast": 2, "laundry": 1, "luggage": 1, "phones": 1, "opera": 1, "tide": 1, "train": 1, "jelly": 1, "mountain": 1, "gameshow": 1, "roller": 1}
+	for i in 12:
+		var who := g.story.regulars.next()
+		var said := g.story.regulars.expecting()
+		if (i + 1) % 7 == 3: # everything's two dreams at once
+			if who != "": check(false, "nobody gets their own room on a day like that")
+			G.flags["rested"] = i + 1
+			g.story.rounds.deal()
+			continue
+		if who == "" or not said.begins_with("Due back tomorrow"): check(false, "somebody's due: " + said)
+		G.flags["rested"] = i + 1
+		g.story.rounds.deal()
+		if not G.flags.rooms.any(func(q: Dictionary) -> bool: return q.key == who and q.get("with", "") == "" and not q.has("as")): check(false, "%s was due, and there's no sign of them: %s %s" % [who, G.flags.rooms, G.flags.last_rooms])
+	check(true, "whoever the board says is coming comes")
+	g.story.fixup.use("guests")
+	await frames(10)
+	check(page() is Works.Guests, "it's on the board")
+	await snap("board")
+	await frames(30)
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	for k: String in ["laundry", "dog", "tide"]: g.story.strays.choices()[k] = ["keep", 1]
+	g.story.strays._show_shelf()
+	check(g.story.strays._kept.size() == 3, "what's been kept is there on the shelf")
+	g.put_you(Vector3(53.4, 0, 8.0), 90.0)
+	await frames(60)
+	await snap("shelf")
+	g.bag(2)
+	await frames(10)
+	await snap("notes-late")
+
+
+## The machine in the diner: what you've met is on it, it gets harder, three misses is the end of it, and it can be left at any time.
+func cabinet() -> void:
+	var s := g.story
+	await jump("maureen")
+	check(Cabinet.ALL.keys().all(func(k: String) -> bool: return not Cabinet.met(s, k)), "the cabinet's got nothing on it to begin with")
+	for k: String in Cabinet.ALL:
+		for id: String in Cabinet.ALL[k][2]: if not id.begins_with("cabin:"): check(s.index.has(id), "%s is a step" % id)
+	await jump("rest")
+	G.day = Days.DONE
+	check(Cabinet.ALL.keys().all(func(k: String) -> bool: return Cabinet.met(s, k) or Cabinet.ALL[k][2][0].begins_with("cabin:")), "and all of it, by the end")
+	G.flags.erase("cabinet")
+	var usual := Settings.by(0.7, 1.0)
+	var on := [true]
+	var go := func(k: String) -> void:
+		on[0] = true
+		await Cabinet.run(g, k)
+		on[0] = false
+	for k: String in Cabinet.ALL: # any round of any of them can be dealt
+		for n: int in [0, 5, 30]:
+			var m := Cabinet.deal(k, n)
+			g.ui.over.add_child(m)
+			await frames(3)
+			check(is_instance_valid(m) and Cabinet.mark(k, n) <= 1.0, "%s, round %d" % [k, n + 1])
+			m.free()
+	go.call("choir")
+	await frames(5)
+	for n in 3:
+		check(is_equal_approx(Settings.by(0.7, 1.0), usual * pow(usual / 0.7, n * 0.22)) or Settings.level != 1, "round %d is harder" % (n + 1))
+		(page() as Mini).end(1.0)
+		await frames(50)
+	check(Cabinet.best("choir") == 3, "three rounds, and it's written down")
+	for n in 3:
+		(page() as Mini).end(0.0)
+		await frames(50)
+	await read_on()
+	check(not on[0] and page() == null and g.busy == 0 and Cabinet.best("choir") == 3, "and three misses is the end of it")
+	check(Settings.by(0.7, 1.0) == usual, "nothing else has got any harder")
+	go.call("pairs")
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await pick("That'll do")
+	await frames(20)
+	await read_on()
+	check(not on[0] and page() == null and g.busy == 0 and Cabinet.best("pairs") == 0, "it can be left, and that isn't a round won")
+	check(Cabinet.best("choir") == 3, "and the best is still the best")
+	Cabinet.use(g)
+	await frames(10)
+	check(page() is Cabinet.Page, "it's got a front to it")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	check((page() as Cabinet.Page).at == 2, "down goes down")
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(page() == null and g.busy == 0, "and B walks away")
+
+
+## Every kind of day there is: it's put out, it can be done, it pays the once, and it's gone in the morning.
+func unlike() -> void:
+	await jump("rest")
+	G.day = Days.DONE
+	G.flags["fifteen"] = true
+	var u := g.story.rounds.unlike
+	for who: String in ["Robin", "Megan"]:
+		for i in 60: if Unlike.which(i, who) == Unlike.which(i + 1, who): check(false, "two days alike, %d" % i)
+	for i in 3: check(range(i * 10, i * 10 + 10).map(func(d: int) -> String: return Unlike.which(d, "Robin")).all(func(k: String) -> bool: return range(i * 10, i * 10 + 10).any(func(d: int) -> bool: return Unlike.which(d, "Robin") == k)), "a bag's got one of each")
+	g.story.n = g.story.index["rest"]
+	g.story.now = g.story.steps[g.story.n]
+	G.step_id = "rest"
+	if G.place != "town": await g.go("town", "lot")
+	for k: String in Unlike.ALL:
+		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+		G.flags["unlike"] = {"day": int(G.flags.rested), "k": k, "got": [], "done": false}
+		g.put_you(g.place.nearest_free(Vector3(40, 0, 36)))
+		await frames(20)
+		var things := func() -> Array: return g.place.things.keys().filter(func(id: String) -> bool: return id.begins_with("u_"))
+		check(not things.call().is_empty() and not u.errand().is_empty() and u.notes().size() == 1, "%s is out" % k)
+		for id: String in things.call(): check(g.place.behind(g.place.things[id].at) == "", "%s can be seen" % id)
+		var tips := G.tips
+		match k:
+			"tune":
+				for i: int in Unlike.TUNE:
+					g.put_you(Vector3(45, 0, 36.5))
+					await frames(3)
+					g.put_you(u._slab(i))
+					await frames(3)
+			"balls", "snow":
+				for turn in 6000:
+					if u.done(): break
+					if u._balls.is_empty() or u._balls.all(func(q: Dictionary) -> bool: return q["in"]):
+						await frames(1)
+						continue
+					var q: Dictionary = u._balls.filter(func(w: Dictionary) -> bool: return not w["in"])[0]
+					var home := Vector3(29, 0, 24) if k == "balls" else Vector3(30, 0, 41)
+					var way: Vector3 = (home - q.at).normalized()
+					way = way.rotated(Vector3.UP, sin(turn * 0.01) * 0.8)
+					if k == "snow": way = way.rotated(Vector3.UP, turn * 0.002)
+					g.you.position = q.at - way * (float(q.r) + 0.2)
+					g.you.speed = 3.0
+					await frames(1)
+			"doors":
+				for i in [0, 3]:
+					await g.use("u_door%d" % i)
+					await frames(5)
+					check(g.you.position.distance_to(Unlike.DOORS[[1, 0, 3, 2][i]][0]) < 5.0, "door %d comes out at the other one" % i)
+			"dominoes":
+				g.put_you(u._row[0].at)
+				for i in 700:
+					if u.done(): break
+					await frames(1)
+				g.put_you(g.place.nearest_free(Vector3(40, 0, 36)))
+				await frames(900)
+				check(u._row.all(func(q: Dictionary) -> bool: return q.a == 0.0), "and they get up again")
+			"bubbles":
+				for i in Unlike.POPS.size():
+					g.you.position = g.place.things["u_bubble%d" % i].at
+					await frames(3)
+			"calls":
+				for i in 3:
+					g.use("u_phone")
+					await frames(3)
+					await read_on()
+					await frames(5)
+			"moon", "sheep":
+				for turn in 12: # till they've been counted right
+					if u.done(): break
+
+					if k == "moon":
+						u._settle_moon()
+						await read_on()
+						await press(JOY_BUTTON_A)
+						await frames(80)
+						for i in 3000:
+							if not page() is Lull or (page() as Lull).ended: break
+							if (page() as Lull).turn_off() < 0.15: await press(JOY_BUTTON_A)
+							else: await frames(1)
+						await frames(200)
+						await read_on()
+					else:
+						u._count()
+						for i in 1200:
+							if g.ui.choices.get_child_count() > 0: break
+							await frames(1)
+						await frames(40)
+						await press(JOY_BUTTON_A)
+						await frames(10)
+						await read_on()
+					await frames(10)
+			"pancake":
+				g.put_you(Unlike.CAKE)
+				for i in 1500:
+					if u.done(): break
+					u._spring.pressed = 0.1
+					await frames(1)
+		await frames(120)
+		check(u.done() and is_equal_approx(G.tips, tips + Unlike.PAY), "%s can be done, and pays once" % k)
+		check(g.busy == 0 and page() == null, "%s leaves nothing open" % k)
+		if u._spring: u._spring.stop()
+	G.flags["rested"] = int(G.flags.rested) + 1
+	G.flags["unlike"] = {"day": int(G.flags.rested), "k": "sheep", "got": [], "done": false}
+	await frames(10)
+	check(g.place.things.keys().filter(func(id: String) -> bool: return id.begins_with("u_")) == ["u_sheep"] and not g.place.snow, "and yesterday's has all gone")

@@ -10,6 +10,7 @@ const DOORS := [Vector2(20, 25.6), Vector2(33, 24.6), Vector2(46, 25.6)]
 const HELP := [["Harlan", 28.0, 41.0, 60], ["June", 36.0, 41.6, 330], ["Odette", 19.0, 35.0, 60], ["Aldo", 45.0, 36.4, 300], ["Professor Abara", 52.0, 37.0, 250], ["Mavis", 25.4, 35.4, 40], ["Reggie", 38.0, 33.4, 300], ["Flo", 15.6, 39.6, 60]]
 var _t := 0.0
 var _still := 0.0
+var _gap := 0.0
 var _made := 0
 var _was := Vector3.ZERO
 var _told := 0.0
@@ -49,7 +50,7 @@ func steps() -> Array:
 
 func day() -> Array:
 	return [
-		{"id": "work", "goal": "Find something to do", "sub": "There's bound to be something.", "at": ["@Bev", "@Walt", "@Doris"], "hour": 9.5, "do": _work},
+		{"id": "work", "goal": "Find something to do", "sub": "Ask Bev, Walt and Doris. There's bound to be something.", "at": ["@Bev", "@Walt", "@Doris"], "hour": 9.5, "do": _work},
 		{"id": "cart", "goal": "Get your cart back", "sub": "It isn't where you left it. Otis is on the desk, and it's daytime.", "at": "@Otis", "hour": 11.0, "do": _cart},
 		{"id": "hang", "goal": "Hang the sign on your door", "sub": "It's light work. It's the only job going.", "at": "hanger", "verb": "Hang it up", "do": _hang},
 		{"id": "go", "goal": "Lie down", "sub": "It's ten past twelve. In the DAY.", "at": "yourbed", "verb": "Lie down, I suppose", "hour": 12.2, "do": _lie}]
@@ -298,8 +299,10 @@ func _standing(dt: float) -> bool:
 		_still = 0.0
 	_was = me_
 	_still += dt
-	if _still > (0.62 if g.robot == null else 0.1) and _made < REST.size():
-		_still = 0.3 if g.robot == null else 0.0
+	if _still > (maxf(0.62, _gap) if g.robot == null else 0.1) and _made < REST.size():
+		_still = 0.0
+		_gap = 0.55 + _made * 0.05 # slower toward the end, and longer when there's something to read
+		if _made + 1 in [3, 7, 10]: _gap = 2.8
 		_neat("rest%d" % _made, _made + 2)
 		Sound.play("rustle", -8.0, 0.8 + _made * 0.04)
 		_made += 1

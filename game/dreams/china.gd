@@ -112,7 +112,7 @@ func _crack(id: String) -> void:
 
 func _pour(_id: String) -> void:
 	await g.talk(["You put your arms round the handle. It comes out like a bath. It's hot. It's been hot since 1911.", ["Maureen", "(a long way off, in a whisper that you can hear in Kansas) MIND THE SAUCERS."]])
-	var k := await g.play(Small2.Balance.new({"head": "Eleven cups. Don't chink", "n": 11, "tea": true}))
+	var k := await g.play(Small3.Carry.new({"head": "Don't chink", "n": 11, "to": "the heron", "oops": "It's all right. They bounce. Nobody tell Maureen."}))
 	await g.talk(["You got there. Nobody breathed. Not even the reeds." if k > 0.9 else "One of them went over. It didn't break. It bounced. You look at it. It looks at you. Neither of you is going to say."])
 
 

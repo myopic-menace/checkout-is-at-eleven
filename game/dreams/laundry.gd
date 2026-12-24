@@ -21,7 +21,7 @@ func steps() -> Array:
 		{"id": "stars", "goal": "Catch seven loose stars", "sub": "They'll run, but they're only little.", "start": _loose, "live": _catch, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _caught},
 		{"id": "peg", "goal": "Peg them out in the right order", "at": "line", "verb": "Peg them out", "do": _peg},
 		{"id": "stains", "goal": "Get the stains out of the night", "sub": "Something pink's been in with the darks.", "at": ["stain0", "stain1", "stain2"], "tool": "spray", "do": _stain, "no": {"vacuum": "It's soaked in. It wants something lemony.", "iron": "You'd set it. Never iron a stain.", "duster": "You're just moving it about."}},
-		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
+		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It wants ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
 		{"id": "sock", "goal": "Look behind the last machine", "sub": "Something's humming in there. Small, and woolly.", "at": "@The Sock", "do": _sock},
 		{"id": "pair", "goal": "Bring The Sock to the Professor", "at": "@Professor Abara", "do": _pair},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's out on the edge, under everything.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -121,7 +121,7 @@ func _catch(dt: float) -> bool:
 			_stars.erase(q)
 			_got += 1
 			Sound.play("chime", -4.0, 0.8 + _got * 0.09)
-			g.ui.goal("Catch seven loose stars", "%d of 7. It's warm, and it's fizzing in your pocket." % _got)
+			g.ui.goal("Catch seven loose stars", ("%d of 7. It's warm, and it's fizzing in your pocket." if _got == 1 else "%d of 7. They're warm, and your pocket's fizzing.") % _got)
 			g.bark(["Got you. What's your name, then?", "It's giggling.", "Pocket. In. Now.", "That one bit me. Gently.", "It says it wasn't running, it was twinkling.", "Nearly. One behind the basket.", "That's everybody."][_got - 1])
 			grow(n, 0.0, 0.25)
 			continue

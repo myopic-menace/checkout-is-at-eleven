@@ -31,7 +31,7 @@ func visit() -> Array:
 		{"id": "kids", "goal": "Round up six small balloons", "sub": "That was a big spark. They've gone off like popcorn.", "start": _loose, "live": func(dt: float) -> bool: return _kids != null and _kids.tick(dt), "bot": func() -> Vector3: return _kids.nearest() if _kids else you(), "arrow": func() -> Vector3: return (_kids.nearest() if _kids else you()) + Vector3(0, 3.6, 0), "do": _rounded},
 		{"id": "joke", "goal": "Help Dad with his speech", "sub": "He's got one joke. It's all in the pause.", "at": "@Dad", "do": _joke}], [
 		{"id": "news", "goal": "See what's the matter with Wren", "sub": "She's sitting next to something under a sheet.", "at": "@Wren", "do": _news},
-		{"id": "tell", "goal": "Go with her to tell him", "at": "@Dad", "do": _tell},
+		{"id": "tell", "goal": "Go with Wren to tell Dad", "at": "@Dad", "do": _tell},
 		{"id": "strings", "goal": "Fly round and fetch everybody", "sub": "Sit on the suitcase. Hold on to the string.", "live": _riding, "bot": _ahead, "arrow": func() -> Vector3: return _ahead() + Vector3(0, 5.4, 0), "do": _all_on},
 		{"id": "launch", "goal": "Launch the boat", "sub": "There isn't any water. Nobody's mentioned it.", "at": "boat", "verb": "Give it a push", "do": _launch},
 		{"id": "string", "goal": "See how Dad is", "at": "@Dad", "do": _string}], []][ch]
@@ -326,7 +326,7 @@ func _rounded(_id: String) -> void:
 
 func _joke(_id: String) -> void:
 	await g.talk([["Dad", "Right. Now. It's a good one. I've had it since Wren was four. I've never got to the end of it."], ["Dad", "It's the pause. You've got to leave a pause. I get to the pause, and I think about what's coming, and I go."], ["You", "I'll count you in."]])
-	var how := await g.play(Mini.Timing.new({"title": "The pause", "yes": "He held it.", "no": "Pffft- ha! HA! Sorry. Sorry. Go again.", "rounds": [["\"Why did the balloon go to school?\"", 0.26, 1.1], ["Not yet. Look at the ceiling. There isn't one", 0.2, 1.4], ["NOW. Quick, before he thinks about it", 0.18, 1.6]]}))
+	var how := await g.play(Small3.Hush.new({"head": "The pause", "who": "balloon", "yes": "He held it.", "no": "Pffft- ha! HA! Sorry. Sorry. Go again.", "rounds": ["\"Why did the balloon go to school?\"", "Not yet. Look at the ceiling. There isn't one", "Here it comes. Wait for ALL of them"]}))
 	g.cam(node("@Dad"), 11.0)
 	await g.talk([["Dad", "Why did the balloon go to school?"], ["Dad", "..."], ["Dad", "Because he wanted to be a little BRIGHTER! No. HIGHER! Higher education! Wait."] if how < 0.5 else ["Dad", "Higher education."]])
 	Sound.play("chime")

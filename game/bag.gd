@@ -33,7 +33,7 @@ func pages_() -> int: return 4 if _map else 3
 
 func turn_to(i: int) -> void:
 	tab = i % pages_()
-	at = 0
+	at = 1 if tab == 2 and heading(0) else 0
 	top = 0
 
 
@@ -67,20 +67,24 @@ func way_rect(i: int) -> Rect2: # closer together when there's a dream or two ou
 
 func over_what(p: Vector2) -> int:
 	for i in many():
-		if tab == 3 and way_rect(i).has_point(p) or tab == 2 and i >= top and i < top + int(SHOWN[2]) and note_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
+		if tab == 3 and way_rect(i).has_point(p) or tab == 2 and not heading(i) and i >= top and i < top + int(SHOWN[2]) and note_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
 	return -1
+
+
+func heading(i: int) -> bool: return i < notes.size() and notes[i].size() > 3
 
 
 func move(by: int) -> void:
 	var was := at
 	at = clampi(at + by, 0, maxi(0, many() - 1))
-	if tab == 2: top = clampi(top, at - int(SHOWN[2]) + 1, at)
+	if tab == 2 and heading(at): at = at + (1 if by >= 0 or at == 0 else -1) # there's nothing to do with one of those
+	if tab == 2: top = clampi(top, at - int(SHOWN[2]) + 1, at - int(heading(at - 1))) # and it stays above the first of its own
 	if tab < 2: top = clampi(top, at / cols() - int(SHOWN[tab]) + 1, at / cols())
 	if at != was: Sound.play("tick", -16.0)
 
 
 ## Whether the arrow can be sent after this one.
-func can_follow(i: int) -> bool: return tab == 2 and i < notes.size() and notes[i].size() > 2
+func can_follow(i: int) -> bool: return tab == 2 and i < notes.size() and notes[i].size() == 3
 
 
 func followed(i: int) -> bool: return can_follow(i) and notes[i][2] == G.flags.get("follow", "story")
@@ -173,7 +177,14 @@ func _town(a: Rect2) -> void:
 	var from := a.position + Vector2(18, 76)
 	draw_texture_rect(_map, Rect2(from, Vector2(g.place.w, g.place.d) * MAP), false)
 	draw_rect(Rect2(from, Vector2(g.place.w, g.place.d) * MAP), UI.LINE, false, 2)
-	var said: Array[Rect2] = [] # where there's a name already
+	var said: Array[Rect2] = [] # where there's a name already, or an arrow
+	var f: Dictionary = g.story.follow()
+	var pins := [] # [where, what color]
+	for id: String in g.story.town.errands():
+		if id != f.get("at", "") and g.place.things.has(id): pins.append([from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.PINK])
+	for id: String in g.story.targets(g.story.now) if f.is_empty() else [f.at]:
+		if (g.story.wants(id) or not f.is_empty()) and g.place.things.has(id): pins.append([from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.AMBER])
+	for q: Array in pins: said.append(Rect2(q[0] - Vector2(10, 21), Vector2(20, 25)))
 	for q: Array in g.story.town.ways() + [["Cabins", null, Vector2(66, 52.5)]]:
 		if q[2] == Vector2.INF: continue
 		var at_: Vector2 = from + (q[2] as Vector2) * MAP
@@ -186,11 +197,7 @@ func _town(a: Rect2) -> void:
 		said.append(Rect2(at_ - Vector2(wide / 2, 11), Vector2(wide, 22)))
 		draw_string_outline(Kit.bold, at_ - Vector2(wide / 2, -6), name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, 7, Color(0.08, 0.04, 0.1, 0.9))
 		middle(at_ + Vector2(0, 6), name_, 19, UI.TEXT, Kit.bold)
-	var f: Dictionary = g.story.follow()
-	for id: String in g.story.town.errands():
-		if id != f.get("at", "") and g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.PINK)
-	for id: String in g.story.targets(g.story.now) if f.is_empty() else [f.at]:
-		if (g.story.wants(id) or not f.is_empty()) and g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP + Vector2(0, sin(t * 4.0) * 3.0), UI.AMBER)
+	for q: Array in pins: _pin(q[0] + (Vector2(0, sin(t * 4.0) * 3.0) if q[1] == UI.AMBER else Vector2.ZERO), q[1])
 	var me := from + Vector2(g.you.position.x, g.you.position.z) * MAP
 	draw_circle(me, 9, Color(0, 0, 0, 0.8))
 	draw_circle(me, 6, UI.TEAL)
@@ -236,6 +243,11 @@ func _draw() -> void:
 	if tab == 2:
 		for i in range(top, mini(notes.size(), top + 13)):
 			var y := 114.0 + (i - top) * 36
+			if heading(i):
+				text(a.position + Vector2(26, y), notes[i][0], 24, UI.AMBER, Kit.bold)
+				var w := Kit.bold.get_string_size(notes[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+				draw_line(a.position + Vector2(42 + w, y - 8), a.position + Vector2(1084, y - 8), UI.LINE, 1.0)
+				continue
 			if i == at: draw_rect(note_rect(i), Color(1, 1, 1, 0.06))
 			if followed(i): _pin(a.position + Vector2(40, y), UI.AMBER)
 			else: draw_circle(a.position + Vector2(40, y - 8), 7, UI.TEAL if notes[i][1] else UI.PINK)

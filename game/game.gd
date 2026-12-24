@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.10.2"
+const VERSION := "0.11.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -121,9 +121,9 @@ func title() -> void:
 	var rows := []
 	if kept > 0:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
-	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "New game plus. The same town, and the dreams have gone odd."])
-	rows.append(["New housekeeper", func() -> void: story.rounds.sandbox.pending = {}; _new(), 0, "Start from the first morning, as whoever you like." + (" The others stay as they are." if kept > 0 else "")])
-	rows.append(["Just the motel", func() -> void: story.rounds.hand(self); story.rounds.sandbox.page(true), 0, "No story. As many days as you like, in a town that's set up how you want it."])
+	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "New game plus: the whole story again, with every dream changed and new notes to find. As long as the first time."])
+	rows.append(["New housekeeper", func() -> void: story.rounds.sandbox.pending = {}; _new(), 0, "The whole story, from the first morning. It's the long one: fifteen days, two dreams a day." + (" Your others are kept." if kept > 0 else "")])
+	rows.append(["Just the motel", func() -> void: story.rounds.hand(self); story.rounds.sandbox.page(true), 0, "No story and no ending. Make beds in a town set up how you like, a day at a time, and stop after any of them."])
 	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d. Swap, name, copy or delete them." % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
@@ -231,9 +231,10 @@ func pause(why := "It'll wait for you.") -> void:
 	var rows: Array = [["Back to it", out]]
 	if game_on and not game_on.ended and not game_on.page_only:
 		var m := game_on
-		rows.append(["Skip this bit", func() -> void:
+		rows.append(["Skip this bit" if not m.o.has("cabinet") else "That'll do", func() -> void:
 			if is_instance_valid(m): m.robot = true
-			out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
+			out.call()
+			if is_instance_valid(m) and m.o.has("cabinet"): m.end(0.0), 0, "Nobody will mind. It gets done, and you get on." if not m.o.has("cabinet") else "It remembers how far you got."]) # it knows how to finish by itself
 	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag(), 0, "Things from dreams, postcards, and who wants what."])
 	if story.rounds.bell.on and not midway: rows.append(["That's enough bells", func() -> void: out.call(); story.rounds.bell.left = 0.0, 0, "The night's added up, and you go to bed."])
 	if G.step_id.begins_with("o_") and not midway: rows.append(["Leave this job", func() -> void: out.call(); story.rounds.leave_off(), 0, "It'll keep, or it won't."])
@@ -308,6 +309,7 @@ func settings() -> void:
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "With one press, you run until you stop."],
 		[func() -> String: return "The cart: " + ("hop on after a run" if Settings.hop else "stay off it"), flip.call("hop"), 1, "Keep running and you're on it. It's quicker, and there's a breeze."],
+		[func() -> String: return "Repeat beds: " + ("one good shake" if Settings.quick_bed else "the whole way"), flip.call("quick_bed"), 1, "When you've made that one before. The first time's always the whole way."],
 		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
 		[func() -> String: return "Picture: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
 		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line round everything."],
@@ -376,6 +378,7 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	if dreaming: story.rounds.after_go()
 	stage.relight()
 	stage.watch = null
+	p.from_ = Vector3.INF
 	stage.lean = Vector3.ZERO
 	stage.zoom = home_zoom() * 1.12
 	stage.want_zoom = home_zoom()
@@ -720,8 +723,18 @@ func leap(to: Vector3, high := 5.0, secs := 1.1) -> void:
 	busy -= 1
 
 
+## A look at something a good way off, with the light on over there.
+func show_off(what: Variant, zoom := 0.0) -> void:
+	cam(what, zoom)
+	place.from_ = (stage.watch as Node3D).position * Vector3(1, 0, 1)
+	place.look_round(place.from_)
+
+
 func cam_back() -> void:
 	stage.watch = null
+	if place.from_ != Vector3.INF:
+		place.from_ = Vector3.INF
+		place.look_round(you.position)
 	stage.want_zoom = home_zoom()
 
 
@@ -836,8 +849,8 @@ func _process(dt: float) -> void:
 
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
-const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
-	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
+const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "Follow the yellow arrow to where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
+	["tool", 14.0, "{tool} uses the tool you're holding, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} switch tools"], ["map", 14.0, "{map} for the map. Pick a place in town, and you're there"],
 	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["follow", 10.0, "{bag}, then Notes, to pick what the yellow arrow follows"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0

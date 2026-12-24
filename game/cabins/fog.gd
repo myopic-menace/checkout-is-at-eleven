@@ -24,7 +24,7 @@ func visit() -> Array:
 		{"id": "ask", "goal": "Tell Mrs. Fog they're found", "at": "@Mrs. Fog", "do": _ask}], [
 		{"id": "hello1", "goal": "See how Mrs. Fog is", "at": "@Mrs. Fog", "do": _hello1},
 		{"id": "horns", "goal": "Have a word with the horns", "sub": "Three of them. They're not being very nice.", "at": ["horn0", "horn1", "horn2"], "do": _horn},
-		{"id": "tune", "goal": "Teach them something better", "at": "horn1", "verb": "From the top", "do": _tune},
+		{"id": "tune", "goal": "Teach the horns something better", "at": "horn1", "verb": "From the top", "do": _tune},
 		{"id": "in", "goal": "Tell Mrs. Fog she can come in", "at": "@Mrs. Fog", "do": _come_in}], [
 		{"id": "hello2", "goal": "See how Mrs. Fog is", "sub": "She's looking for something in her purse.", "at": "@Mrs. Fog", "do": _hello2},
 		{"id": "give", "goal": "Take back what she's been minding", "sub": "One to each door along the front.", "at": ["house0", "house1", "house2"], "verb": "Knock", "do": _give},
@@ -137,7 +137,7 @@ func _horn(id: String) -> void:
 
 
 func _tune(_id: String) -> void:
-	await g.play(Small.Choir.new({"head": "Something better", "who": ["The big one", "The brass one", "The shy one", "The ferry"], "rounds": [3, 4, 5]}))
+	await g.play(Small3.Horn.new({"head": "Something better", "who": ["The big one", "The brass one", "The shy one", "The ferry"], "rounds": [2, 3, 4, 5]}))
 	Sound.play("honk", -4.0, 0.75)
 	await g.talk(["It starts right down in the boards of the jetty. It goes out over the water, low and warm and very slightly flat.", "\"GOOOOOOD EEEEEEVENING.\""])
 

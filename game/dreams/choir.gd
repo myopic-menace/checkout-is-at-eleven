@@ -97,7 +97,7 @@ func _peak(_id: String) -> void:
 
 
 func _second(_id: String) -> void:
-	await g.play(Small.Choir.new({"head": "Everybody", "who": ["The smallest", "The tenor", "The bass", "The alto"], "rounds": [4, 5, 6]}))
+	await g.play(Small.Choir.new({"head": "Everybody", "who": ["The smallest", "The tenor", "The bass", "The alto"], "rounds": [4, 5, 6], "grow": true}))
 	Sound.music("")
 	_sing = 1.0
 	g.cam(node("@The Smallest Mountain"), 16.0)

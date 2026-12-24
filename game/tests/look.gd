@@ -27,6 +27,7 @@ func _ready() -> void:
 		if a == "--gifts":
 			G.flags["regulars"] = {}
 			for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
+		if a.begins_with("--unlike="): G.flags["unlike"] = {"day": int(G.flags.get("rested", 0)), "k": a.get_slice("=", 1), "got": [], "done": false}
 		if a == "--nods": Nods.always = true
 		if a == "--cats": # and they've all been met
 			G.flags["cats"] = {}
@@ -161,6 +162,12 @@ func _open(g: Game, what: String) -> void:
 			for q: Array in [["Maureen", "You're late. You're not late. I say it to everybody."], ["You", "Morning."], ["Maureen", "The cart's outside the laundry. It squeaks. It means it nicely."]]: Said.note(q[0], q[1], Cast.ink(q[0]))
 			g._over(Said.new({"back": g.close_top}))
 		"maker": g.play(Maker.new())
+		"naming":
+			Controls.pad = true
+			g.ui.over.add_child(Slots.Naming.new({"was": "Quinn", "fresh": true, "head": "What do they call you?", "then": func(_to: String) -> void: pass}))
+		"flyby":
+			g.story.dream()._flyby()
+			for k in 9: await get_tree().process_frame
 		"title": g.title()
 		"remind":
 			G.said = [["Maureen", "You're late. You're not late. I say it to everybody.", "ffffff"]]
@@ -168,6 +175,25 @@ func _open(g: Game, what: String) -> void:
 		"bed": g.play(Small.Bed.new({}))
 		"tucked": g.play(Tucked.new({}))
 		"lull": g.play(Lull.new({"head": "In, and out", "n": 6, "said": ["That's it."]}))
+		"bed_quick":
+			var quick := Beds.Quick.new({"c": "3a7a72", "motif": 1, "done": "Not a crumb."})
+			g.play(quick)
+		"bed_sweep", "bed_roll": g.play(Beds.of(what.get_slice("_", 1), {"c": "c86a3a", "motif": 2, "key": "breakfast"}))
+		"golf": # choosing how to hit it, at whichever hole it is: golf_two@dream_golf@46.6,51.2=golf
+			g.robot = null
+			(g.story.dream() as Golf)._hit("")
+			for k in 60: await get_tree().process_frame
+			(g.game_on as Small.Swing).k = 0.62
+			(g.game_on as Small.Swing).turn = 0.1
+			for k in 60: await get_tree().process_frame
+		"carry": g.play(Small3.Carry.new({"head": "Don't chink", "n": 11, "to": "the heron"}))
+		"stoke": g.play(Small3.Stoke.new({"head": "Forty winks"}))
+		"ease": g.play(Small3.Ease.new({"head": "The General's elbow", "rounds": [["The shoulder, first", 0.88], ["Now the elbow. GENTLY", 0.74], ["And the finger. Mind the pigeon", 0.62]]}))
+		"ease_face": g.play(Small3.Ease.new({"head": "So there's this horse", "what": "face", "who": "Imani", "yes": "Held it.", "rounds": [["He asks for a double room. For him and his wife", 0.74]]}))
+		"tone": g.play(Small3.Tone.new({"head": "Being a traffic light", "rounds": [["Red. Firm, but not cross", "e8483a"], ["Amber. As if you've just thought of something", "f0b030"], ["Green. Like opening a window", "4ac878"]]}))
+		"hush": g.play(Small3.Hush.new({"head": "The pause", "who": "balloon", "rounds": ["\"Why did the balloon go to school?\"", "Not yet. Look at the ceiling. There isn't one", "Here it comes. Wait for ALL of them"]}))
+		"hush_guests": g.play(Small3.Hush.new({"head": "Not yet, not yet", "rounds": ["They're looking for the good cookies", "They've sat down"]}))
+		"horn": g.play(Small3.Horn.new({"head": "Something better", "who": ["The big one", "The brass one", "The shy one", "The ferry"], "rounds": [4, 5]}))
 		"bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all": g.play(Beds.of(what.get_slice("_", 1), {"who": "Dr. Lindqvist", "c": ["3a7a72", "e0a030", "5a5ab8", "c84a4a", "8a5a9a"][["bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all"].find(what)], "motif": ["bed_all", "bed_lumps", "bed_shake", "bed_chase", "bed_pair"].find(what)}))
 		"shaft", "shaft_calls", "shaft_top", "shaft_1", "shaft_2", "shaft_3", "shaft_4":
 			var sh := Lift.shaft(g, {"shaft_calls": "calls", "shaft_top": "top"}.get(what, "riders"))
@@ -189,7 +215,7 @@ func _open(g: Game, what: String) -> void:
 			(g.story.dream() as Jelly).spring.go = 3
 			(g.story.dream() as Jelly).spring.vy = 14.0
 			(g.story.dream() as Jelly).spring.up = 0.1
-			for k in 25: await get_tree().process_frame
+			for k in 9: await get_tree().process_frame
 		"ride":
 			g.robot = null
 			g.ride.on = true
@@ -246,6 +272,13 @@ func _open(g: Game, what: String) -> void:
 			b.known[b.ties[0].b] = {"plain": 0}
 			b.past = [{"a": "breakfast", "b": "tide", "warm": -2, "sweet": false, "n": 0}]
 			g.play(Works2.Strings.new(g.story.between.board()))
+		"today": g.ui.show_today("Today", [["Room 5", true], ["Room 11, Professor Abara", false], ["The diner's other half, $18 on Walt's list", false]])
+		"cabinet2": # the second round of something
+			Cabinet.run(g, "stack")
+			g.ui.over.get_child(-1).end(1.0)
+		"cabinet":
+			for k: String in ["pairs", "choir", "sled"]: Cabinet._keep(k, 3 + k.length())
+			g.play(Cabinet.Page.new({"s": g.story, "at": 2}))
 		"catalogue": g.play(Works2.Catalogue.new({"m": g.story.manner, "at": [1, 1]}))
 		"catalogue2": g.play(Works2.Catalogue.new({"m": g.story.manner, "at": [5, 2]}))
 		"cocoa":
