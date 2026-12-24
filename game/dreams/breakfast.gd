@@ -30,7 +30,7 @@ func build() -> void:
 	river(0, 40, 76, 6, "4a2a1c")
 	river(46, 0, 5, 40, "4a2a1c")
 	for i in 10: p.walk_round(CUP.x, CUP.y, 13.0 - i * 1.0, 0.6 * (i + 1))
-	add("d_pancakes", CUP.x, CUP.y, 0, {"n": 10, "r": 13.0, "dr": 1.0, "h": 0.6})
+	add("d_pancakes", CUP.x, CUP.y, 0, {"n": 10, "r": 13.0, "dr": 1.0, "h": 0.6}).position.y = 0.0 # it is the hill, it isn't on it
 	add("d_knife", 48.5, 31.5, 0, {}, {})
 	p.walk(45.0, 30.5, 7, 2, 0.1)
 	p.spots = {"in": Vector3(62, 0, 53)}

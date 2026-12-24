@@ -217,6 +217,16 @@ func pages() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(60)
 	check(page() == null and g.busy == 0 and g.near == "door5", "and it goes straight to where you're wanted (%s)" % g.near)
+	# the wire comes out, and goes back in
+	Input.joy_connection_changed.emit(0, false)
+	await frames(4)
+	check(get_tree().paused and page() is Mini.Menu and "controller" in page().sub, "a controller that's gone stops everything, and says why")
+	Input.joy_connection_changed.emit(0, true)
+	await frames(4)
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(page() == null and not get_tree().paused, "and it carries on when it's back")
+	await settings()
 	await jump("maureen")
 	await press(JOY_BUTTON_BACK)
 	await press(JOY_BUTTON_A)
@@ -232,6 +242,30 @@ func pages() -> void:
 	await frames(4)
 	check(not get_tree().paused and g.ui.talk_text.text == words, "and it's picked up again")
 	await read_on()
+
+
+## Every row on the settings page does something you'd notice, and it's still so the next time.
+func settings() -> void:
+	var was := {}
+	for k: String in Settings.USUAL: was[k] = Settings.get(k)
+	for q: Array in [["Music", "music", func() -> Variant: return Sound._db(Settings.music)], ["Sounds", "sound", func() -> Variant: return Sound._db(Settings.sound)], ["People talk", "reading", func() -> Variant: g.ui.say("You", "Hm."); g.ui.hush(); return g.ui.speed],
+			["Bigger words", "big", func() -> Variant: return get_window().content_scale_factor], ["Picture", "pixels", null], ["Outlines", "outlines", func() -> Variant: return g.stage._edge.visible],
+			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Run", "run_on", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
+		await press(JOY_BUTTON_START)
+		await pick("Settings")
+		await frames(3)
+		var before: Variant = q[2].call() if q[2] else null
+		var had: Variant = Settings.get(q[1])
+		await pick(q[0], JOY_BUTTON_DPAD_LEFT)
+		await frames(3)
+		check(Settings.get(q[1]) != had and (q[2] == null or q[2].call() != before), "%s changes, and so does the game" % q[0])
+		var f := ConfigFile.new()
+		check(f.load(Settings.PATH) == OK and f.get_value("game", q[1]) == Settings.get(q[1]), "and it's kept")
+		await press(JOY_BUTTON_B)
+		await press(JOY_BUTTON_B)
+		await frames(3)
+	for k: String in was: Settings.set(k, was[k])
+	Settings.save()
 
 
 ## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.

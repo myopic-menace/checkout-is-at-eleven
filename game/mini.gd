@@ -75,17 +75,38 @@ func frame(title: String, hint: String) -> void:
 	draw_rect(area.grow(4), Color(0, 0, 0, 0.5))
 	draw_rect(area, Color("1a1022"))
 	draw_rect(area, UI.LINE, false, 2.0)
+	if noted != null: noted.append(["", area, self, Engine.get_process_frames()])
 	text(area.position + Vector2(24, 44), title, 38, UI.PINK, Kit.neon)
 	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0))) # brighter while it's news
 
 
 func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	draw_string(f if f else Kit.ui, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+	if noted != null: jot(s, at, (f if f else Kit.ui).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, px)
 
 
 func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	var ff := f if f else Kit.ui
 	draw_string(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+	if noted != null: jot(s, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, px)
+
+
+## As many lines as it takes, `w` wide.
+func para(f: Font, at: Vector2, s: String, how: HorizontalAlignment, w: float, px: int, most: int, c: Color) -> void:
+	draw_multiline_string(f, at, s, how, w, px, most, c)
+	if noted != null:
+		var tall := f.get_multiline_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, w, px).y
+		if most > 0: tall = minf(tall, f.get_height(px) * most)
+		jot(s, at, w if how != HORIZONTAL_ALIGNMENT_LEFT else f.get_multiline_string_size(s, how, w, px).x, px, tall - f.get_height(px))
+
+
+## What's been written, and where on the screen, for tests/looks.gd to go over: [words, Rect2, page, when], and with no words, a box they're to stay in. Nobody else keeps it.
+static var noted: Variant = null
+
+
+func jot(s: String, at: Vector2, w: float, px: int, more := 0.0) -> void:
+	if s.strip_edges() == "": return
+	noted.append([s, Rect2(at.x * _fits + size.x / 2 * (1.0 - _fits), (at.y - px * 0.72) * _fits + size.y / 2 * (1.0 - _fits), w * _fits, (px * 0.78 + more) * _fits), self, Engine.get_process_frames()])
 
 
 ## Draws what comes next smaller, round the middle, if a page this big wouldn't fit. Bigger words leave less room.
@@ -318,4 +339,4 @@ class Credits extends Mini:
 			var y := area.position.y + 112 + i * 52
 			text(Vector2(area.position.x + 40, y), LINES[i][0], 22, UI.AMBER, Kit.bold)
 			text(Vector2(area.position.x + 220, y), LINES[i][1], 22, UI.TEXT)
-		middle(Vector2(area.get_center().x, area.end.y - 66), line, 20, UI.TEAL)
+		para(Kit.ui, Vector2(area.get_center().x - 390, area.end.y - 84), line, HORIZONTAL_ALIGNMENT_CENTER, 780, 20, 2, UI.TEAL)

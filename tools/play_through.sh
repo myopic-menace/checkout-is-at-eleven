@@ -8,8 +8,8 @@ part() { # name, options
   local home; home=$(mktemp -d); SECONDS=0
   HOME=$home XDG_DATA_HOME=$home timeout 900 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
   local code=$? # it has to shut down properly as well
-  if [ "$code" = 0 ] && grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED\|NOWHERE TO PUT IT" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
-    echo "$1: FAILED after ${SECONDS}s (code $code)"; grep -A3 "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED\|NOWHERE TO PUT IT\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
+  if [ "$code" = 0 ] && grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED\|NOWHERE TO PUT IT\|^LOOK" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
+    echo "$1: FAILED after ${SECONDS}s (code $code)"; grep -A3 "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED\|NOWHERE TO PUT IT\|^LOOK\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
 }
 mkdir -p build
 parts=(

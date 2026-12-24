@@ -183,7 +183,7 @@ func word(q: Dictionary, k: String) -> void:
 		_learn(who, way, v)
 		sum += v
 		var l: Array = Tempers.ALL[who].yes if v > 0 else Tempers.ALL[who].no if v < 0 else Tempers.EH
-		if v != 0 or who == k: await g.talk([[named(who), l[(int(q.over) + i) % l.size()]]])
+		if v != 0 or who == k: await g.talk([[named(who), fill(l[(int(q.over) + i) % l.size()], who, o if who == k else k, int(q.over))]])
 	nudge(q, [-1, -1, 1, 1, 2][sum + 2], "Housekeeping had a word. %s" % ["It didn't help. Everybody was very polite about it.", "One of them's stopped listening.", "It might have done something. It's hard to tell with people.", "It went in. You could see it go in.", "Whatever it was, it was the right thing."][sum + 2])
 
 

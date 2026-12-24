@@ -638,14 +638,36 @@ func _process(dt: float) -> void:
 		var p := stage.to_screen((b[0] as Node3D).global_position + Vector3(0, b[3], 0))
 		l.reset_size()
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
-		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect()):
-			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
+		clear_of(l)
 	if not _later.is_empty(): _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
 		goal_box.size.y = 0
-	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 2600.0)
+	var low := -60.0
+	if talk.visible: low = minf(low, talk.global_position.y - size.y - 14.0)
+	elif hints.text != "" and hints.is_visible_in_tree() and size.x / 2 - Kit.ui.get_string_size(hints.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x / 2 < 450.0: low = hints.offset_top - 8.0 # there's something being said along there
+	toasts.offset_bottom = move_toward(toasts.offset_bottom, low, dt * 2600.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
 	_arrow.queue_redraw()
+
+
+## Out from under what's to be done, the clock and what's in hand, wherever somebody's standing. What's said keeps off the button too.
+func clear_of(c: Control) -> void:
+	var l: Array[Rect2] = []
+	if goal_box.visible: l.append(goal_box.get_rect())
+	if clock.text != "":
+		var w := clock.get_theme_font("font").get_string_size(clock.text, HORIZONTAL_ALIGNMENT_LEFT, -1, clock.get_theme_font_size("font_size")).x
+		l.append(Rect2(clock.get_rect().end.x - w, clock.position.y, w, clock.size.y))
+	if tool_box.visible: l.append(tool_box.get_rect())
+	if c != prompt and prompt.visible: l.append(prompt.get_rect())
+	var way := 0.0 # once it's gone up or down it keeps going, or it'd be sent back and forth between two of them
+	for i in 4:
+		var hit := false
+		for q in l:
+			if not Rect2(c.position, c.size).intersects(q.grow(2.0)): continue
+			hit = true
+			if way == 0.0: way = 1.0 if q.position.y - c.size.y - 4.0 < 8.0 else -1.0
+			c.position.y = roundf(q.end.y + 4.0) if way > 0.0 else roundf(q.position.y - c.size.y - 4.0)
+		if not hit: return
 
 
 func _draw_arrow() -> void:

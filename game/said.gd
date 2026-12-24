@@ -61,7 +61,7 @@ func _draw() -> void:
 		if y >= r.position.y - 2 and y + h <= r.end.y + 2: # whole lines only
 			if not (i > 0 and lines[i - 1][0] == l[0] and y - 40 > r.position.y): # said twice running, named once
 				draw_string(Kit.bold, Vector2(r.position.x, y + 20), l[0], HORIZONTAL_ALIGNMENT_LEFT, 172, 20, l[2])
-			draw_multiline_string(Kit.ui, Vector2(r.position.x + 180, y + 20), l[1], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 190, 22, -1, UI.TEXT)
+			para(Kit.ui, Vector2(r.position.x + 180, y + 20), l[1], HORIZONTAL_ALIGNMENT_LEFT, r.size.x - 190, 22, -1, UI.TEXT)
 	if tall > r.size.y: # where you are in it
 		var k := r.size.y / tall
 		draw_rect(Rect2(r.end.x + 2, r.position.y, 4, r.size.y), Color(1, 1, 1, 0.06))

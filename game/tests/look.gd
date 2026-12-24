@@ -5,6 +5,7 @@ extends Node
 
 
 func _ready() -> void:
+	if get_parent() != get_tree().root: return # tests/looks.gd only wants somebody to open the pages
 	var g: Game = load("res://main.tscn").instantiate()
 	add_child(g)
 	for c in g.ui.over.get_children(): c.queue_free()

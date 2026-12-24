@@ -229,7 +229,7 @@ class Board extends Mini:
 		draw_rect(box, Color("2a1a34"))
 		draw_rect(box, UI.LINE, false, 2)
 		text(box.position + Vector2(18, 34), "Caller %d of %d" % [n + 1, o.calls.size()], 21, UI.AMBER, Kit.bold)
-		draw_multiline_string(Kit.ui, box.position + Vector2(18, 72), "\"%s\"" % o.calls[n][0], HORIZONTAL_ALIGNMENT_LEFT, 364, 25, -1, UI.TEXT)
+		para(Kit.ui, box.position + Vector2(18, 72), "\"%s\"" % o.calls[n][0], HORIZONTAL_ALIGNMENT_LEFT, 364, 25, -1, UI.TEXT)
 		for i in o.to.size():
 			var r := slot(i)
 			var on: bool = i == at
@@ -245,7 +245,7 @@ class Board extends Mini:
 			var k := i / 16.0
 			l.append(from.lerp(to, k) + Vector2(0, sin(k * PI) * 46.0))
 		draw_polyline(l, Color("d83a4a"), 8)
-		if said != "": draw_multiline_string(Kit.ui, area.position + Vector2(40, 412), said, HORIZONTAL_ALIGNMENT_CENTER, 800, 25, -1, UI.TEAL if good else UI.PINK)
+		if said != "": para(Kit.ui, area.position + Vector2(40, 412), said, HORIZONTAL_ALIGNMENT_CENTER, 800, 25, -1, UI.TEAL if good else UI.PINK)
 
 
 ## He won't stand still. Keep the light on him.

@@ -187,7 +187,10 @@ func _draw() -> void:
 			text(c.position + Vector2(58, 65), "Empty", 24, Color(UI.DIM, 0.6))
 			continue
 		text(c.position + Vector2(58, 40), label(d), 28, UI.AMBER if i == newest else UI.TEXT, Kit.bold)
-		text(c.position + Vector2(58, 70), Game._how_far(d), 21, UI.TEXT)
+		var far := Game._how_far(d).replace(" on the clock", "")
+		var px := 21
+		while px > 16 and Kit.ui.get_string_size(far, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > c.size.x - 70: px -= 1
+		text(c.position + Vector2(58, 70), far, px, UI.TEXT)
 		text(c.position + Vector2(58, 97), "Played %s" % ago(when(i, d)) + (". This is the one that carries on." if i == newest else "."), 20, UI.DIM)
 	middle(Vector2(size.x / 2, a.end.y + 34), "%s  %s     %s  back" % [Controls.key("use"), "start a new one here" if all[at].is_empty() else "choose", Controls.key("back")], 20, UI.DIM)
 
