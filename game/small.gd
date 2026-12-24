@@ -413,7 +413,7 @@ class Wheel extends Mini:
 
 	func _draw() -> void:
 		frame(o.get("head", "The Wheel"), "%s stops it. Eventually." % Controls.key("use"))
-		var c := area.get_center() + Vector2(0, -6)
+		var c := area.get_center() + Vector2(0, -14)
 		var n: int = o.prizes.size()
 		for i in n:
 			var a := turn - PI / 2 + i * TAU / n
@@ -424,7 +424,7 @@ class Wheel extends Mini:
 			draw_circle(c + Vector2.from_angle(a) * 196.0, 7, Color("fff0a0"))
 		draw_circle(c, 34, UI.AMBER)
 		draw_colored_polygon(PackedVector2Array([c + Vector2(-16, -218), c + Vector2(16, -218), c + Vector2(0, -184)]), UI.TEXT)
-		middle(Vector2(c.x, area.end.y - 48), o.prizes[at], 32, UI.AMBER, Kit.bold)
+		middle(Vector2(c.x, area.end.y - 46), o.prizes[at], 32, UI.AMBER, Kit.bold)
 
 
 ## A tune, one bit longer each time. Whoever's singing lights up: do it back. `who` is who's up, right, down and left, and `rounds` how long each go is.
