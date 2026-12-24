@@ -279,7 +279,7 @@ func _wheel() -> void:
 func _pushing(dt: float) -> bool:
 	if not is_instance_valid(_pie): return false
 	var was := _pie.position
-	var done := s.herd(_pie, PIE_HOME, dt, 5.0, 1.6, 4.0, 1.1)
+	var done := s.herd(_pie, PIE_HOME, dt, 5.0, 1.6, 4.0, 0.9)
 	var moved := _pie.position - was
 	if moved.length() > 0.005:
 		_pie.rotation.y = lerp_angle(_pie.rotation.y, atan2(moved.x, moved.z), dt * 3.0)
