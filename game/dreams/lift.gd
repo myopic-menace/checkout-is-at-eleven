@@ -4,6 +4,7 @@ extends Dream
 
 var _t := 0.0
 var _went := false
+var _bound := -1 # the floor the arrow's after
 const FLOORS := ["The lobby", "The seaside", "The desert", "The snow", "The woods", "The top"]
 const RIDERS := ["The Penguin", "The Cactus", "The Deckchair", "The Owl"]
 const TO := [3, 2, 1, 4]
@@ -76,7 +77,9 @@ func _stand(i: int, on: int) -> void:
 func nooks() -> Array: return isles.map(func(q: Array) -> Array: return [q[0], q[1] + 2.6, 3.0])
 
 
-func via(to: Vector3) -> Vector3: return to if isle_at(you()) == isle_at(to) else at("lift%d" % isle_at(you()))
+func via(to: Vector3) -> Vector3:
+	_bound = isle_at(to)
+	return to if isle_at(you()) == _bound else at("lift%d" % isle_at(you()))
 
 
 func after(id: String) -> void:
@@ -93,6 +96,7 @@ func tick(dt: float) -> void:
 	_t += dt
 	for i in 4: if node("@" + RIDERS[i]): node("@" + RIDERS[i]).rotation.z = sin(_t * 1.6 + i) * 0.04
 	if g.busy > 0: return
+	if g.ui.target == null: _bound = -1
 	var near_ := (at("lift%d" % isle_at(you())) * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1))
 	if near_ > 2.4: _went = false
 	elif near_ < 1.2 and not _went: _ride()
@@ -112,7 +116,7 @@ func _ride() -> void:
 	if g.robot: to = isle_at(g.robot.bound)
 	else:
 		var l: Array = range(6).filter(func(i: int) -> bool: return i != here and (i != 5 or s.past("lift_button")))
-		var i := await g.ask("", "It's got brass buttons, and a small stool.", l.map(func(q: int) -> String: return FLOORS[q]) + ["Get out again"])
+		var i := await g.ask("", "It's got brass buttons, and a small stool.", l.map(func(q: int) -> String: return FLOORS[q] + (" (it's lit up)" if q == _bound else "")) + ["Get out again"])
 		to = l[i] if i < l.size() else -1
 	if to < 0: return
 	await _go(to)

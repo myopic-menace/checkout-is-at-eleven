@@ -164,7 +164,8 @@ func _act(dt: float) -> void:
 	if g.ui.talk.visible or g.ui.choices.get_child_count() > 0:
 		stick(Vector2.ZERO)
 		if g.ui.choices.get_child_count() > 0:
-			if n % 34 == 0: press(JOY_BUTTON_DPAD_DOWN if randf() < 0.45 else JOY_BUTTON_A)
+			var lit := g.ui._options.find_custom(func(o: Variant) -> bool: return "lit up" in str(o))
+			if n % 34 == 0: press(JOY_BUTTON_DPAD_DOWN if (lit != g.ui._choice if lit >= 0 else randf() < 0.45) else JOY_BUTTON_A)
 		elif n % 14 == 0: press(JOY_BUTTON_A)
 		return
 	if g.busy > 0 or g.you == null or g.place == null or not g.playing or not g.story.running or g.story.now.is_empty():
