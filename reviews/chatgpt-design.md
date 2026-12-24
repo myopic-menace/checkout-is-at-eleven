@@ -1,0 +1,164 @@
+# Checkout Is at Eleven — senior game design critique
+
+**SPOILERS: this document discusses the complete plot and all four post-ending chapters.**
+
+Version: 0.10.0 from main at `f49e607f54ce523a9d0f3a07bbb13ece6d34e376` (game/game.gd:5). I read the pinned text source inventory from game/ and docs/ (215 files including changelog, scripts, configuration and test fixtures, 235 lines; no retrieval failures). The newest commit adds the Night Off story, beyond the 0.9.13 changelog. All findings are source-based design judgments, not a time-measured human playthrough or a physical Steam Deck test. I did not inspect binary art, hear the audio, measure frame rate, or render the actual 1280×800 screens. There is already a separate controller/bug report; this one deliberately does not re-report code bugs. Proposed changes preserve the plot unless flagged explicitly.
+
+## Overall verdict
+
+The central hook is excellent: housekeeping tools repair ridiculous worlds, and each ordinary guest has a recognizably human need. A motel makes a natural hub, the small repetitive domestic ritual is part of the charm, and the clock keeping its promise rather than imposing a deadline is the right emotional contract. The biggest threat is not a lack of content. It is giving every clever activity the same length and importance. The current source contains 30 main dream classes ([game/story.gd:79–87](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/story.gd#L79-L87)), 15 story days, four new after-story chapters, and a substantial repeatable motel. The design needs hierarchy, not another mode.
+
+## First hour — predicted, not timed
+
+| Beat | Source | Judgment |
+|---|---|---|
+| Arrival and introductions | [game/days.gd:110–128](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/days.gd#L110-L128) | Pim and Maureen both explain the premise. Each is funny, but the player receives seven Pim turns and eleven Maureen turns before the cart; the best surprise is seeing the giant breakfast, not hearing the premise twice. Keep the gutters, the catch and the reassuring clock. |
+| Cart and first assignment | [game/days.gd:132–140](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/days.gd#L132-L140), [game/game.gd:756–800](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/game.gd#L756-L800) | The cart follows automatically, first tool is vacuum; the iron arrives in the dream. Tool-gifting and context hints are the right way to teach. Make the first successful iron action visually/verbally unmistakable, then give the vacuum room to be learned by doing. |
+| First dream | [game/dreams/breakfast.gd:18–24](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/breakfast.gd#L18-L24), [game/dreams/breakfast.gd:108–157](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/breakfast.gd#L108-L157) | Excellent environmental comedy with a clear repair payoff, then the human reason. Repeated steam targets should be brisk. The player needs a clear landing after the first use of each tool, and a single chance to enjoy the enormous view. The Harlan choice gives tone, not a different quest outcome; good. |
+| First checkout/memento | [game/days.gd:143–150](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/days.gd#L143-L150), [game/dream.gd:260–270](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dream.gd#L260-L270), [game/strays.gd:150–177](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/strays.gd#L150-L177) | Tip, postcard, an inventory item and a pillow choice land near one another; the latter is most emotionally significant. The player should immediately understand what keeping, returning or releasing means, without an optimization tutorial. |
+| Second dream | [game/dreams/good_boy.gd:21–26](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/good_boy.gd#L21-L26), [game/dreams/good_boy.gd:133–180](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/good_boy.gd#L133-L180) | The dog chase is a good contrast to the first tool puzzle. The sudden pause after catching the squirrel is the game's heart. Avoid shortening the sincere conversation; shorten traversal if necessary. |
+| Town, personal room, first night | [game/days.gd:23–27](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/days.gd#L23-L27), [game/days.gd:162–180](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/days.gd#L162-L180) | Three competing theories tee up the mystery beautifully; they also introduce three more names after two big dreams. Deliver these in a deliberately quieter optional-feeling walk, with a precise route, then let room 0 feel like the player's reward. A first session may end before the hallway; offer a natural save break after either room, not an artificial hour goal. |
+
+No confident claim about the number of real minutes. Test a brand-new Deck player with no prompts from the observer and measure time to first tool use, successful first dream, first real laugh, and the next thing they choose to do.
+
+## Whole-story pacing and structure
+
+- **Days 1–3:** [game/days.gd:12–58](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/days.gd#L12-L58). Clear escalation from ordinary assignment to the town's central mystery. Six dreams, two per day, guest goodbyes, town investigation and recurring hall. Two completed dream worlds is a natural session unit, not necessarily a requirement to play in one sitting.
+- **Days 4–6:** [game/week.gd:14–58](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/week.gd#L14-L58). The mittens, herding the pillow and the phones bring the dreams into town. Excellent escalation; the same morning/checkout/second room/Otis/night structure can start to feel predictable. Give the town anomaly the shorter second act on one of these days, rather than another lengthy task between the rooms and the hall.
+- **Days 7–9:** [game/later.gd:14–59](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/later.gd#L14-L59). Library, choir, quarry, weather, golf, cake; more personality and mechanically diverse spaces. The sequence of lunch deliveries, three listening boxes and leading a pillow risks a stretch of travel and repeated deliveries. Keep the different guest relationships and cut route repetition within a day. The small moon light is an important quiet image; don't drown that in optional toasts.
+- **Days 10–12:** [game/staff.gd:20–61](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/staff.gd#L20-L61). The people who run the town finally take their turns as guests. This is a strong structural pivot and gives the chores emotional meaning. Six more rooms, the giant pillowcase/foot stamping/pie sequence, and the nightly routine risk making the player impatient for the ending. Let a staff member do the routine handoff on one day; keep the comic event and emotional resolution.
+- **Days 13–15:** [game/finale.gd:18–60](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/finale.gd#L18-L60). The words, telescope-like lookout and late checkout are the emotional escalation. Five town beds immediately before the final dream could feel like one last checklist; let the townsfolk participate and retain one satisfying tuck for the player. Don't change the quiet closing title or the answer to the mystery.
+- **The Night Off:** [game/nights.gd:27–55](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/nights.gd#L27-L55); [game/nights/sea.gd:42–55](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/nights/sea.gd#L42-L55); [game/nights/moon.gd:38–50](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/nights/moon.gd#L38-L50); [game/nights/winter.gd:38–51](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/nights/winter.gd#L38-L51); [game/nights/you.gd:44–66](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/nights/you.gd#L44-L66). Four ordered chapters with an ordinary day between. The ultimate payoff is not another larger spectacle but the housekeeper receiving the same care. Advertise the existence of an optional epilogue without revealing guests or the ending. After it finishes, the free motel is the right place to stop or continue.
+
+## Rewards, choices and replay
+
+Tips have meaningful purpose: repair jobs have costs/dependencies and visible results, some unlock nightly stories, new rooms and more activities ([game/fixup.gd:9–22](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/fixup.gd#L9-L22)); money also changes the motel's personality and visitors ([game/manner.gd:37–61](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/manner.gd#L37-L61), [game/manner.gd:158–209](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/manner.gd#L158-L209)). Postcards, soaps, odd socks, lost property, weekly souvenirs, cat encounters and guest mementos are plentiful; bag tabs and the town notes cover much of it ([game/bag.gd:5–44](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/bag.gd#L5-L44), [game/town.gd:224–249](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/town.gd#L224-L249)). The danger is discoverability: a postcard is an immediately legible keepsake, but the return of a lost object, a style threshold or a regular's fifth stay can matter more than a collectible count. Present the emotionally rewarding goal first, and let the collection page be completionist detail. Weekly scoring already separates income from spending ([game/season.gd:143–159](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/season.gd#L143-L159)); keep this, but avoid making a cozy rest day feel like a failed week.
+
+Choices genuinely matter in one specific system: keep/return/release decisions affect shelf, letters and town ([game/strays.gd:3–5](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/strays.gd#L3-L5), [game/strays.gd:150–177](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/strays.gd#L150-L177), [game/strays.gd:182–279](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/strays.gd#L182-L279)); an ending is selected if one count leads the second by at least three, otherwise the mixed route ([game/finale.gd:233–248](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/finale.gd#L233-L248)). This is good: no wrong answer. Most dream conversation choices change immediate response but converge (the first Harlan choice is an example, [game/dreams/breakfast.gd:133–140](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/breakfast.gd#L133-L140)); do not imply every line is a branching ending. Relationships in the free motel have a much more explicit learning loop ([game/between.gd:160–187](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/between.gd#L160-L187)), and style affects who stays. Make those consequences visible in the world and guest board, not a karma meter.
+
+Replay is already deep: room selection, twists, new tasks and mixed dreams ([game/rounds.gd:124–153](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/rounds.gd#L124-L153), [game/rounds.gd:316–348](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/rounds.gd#L316-L348), game/more.gd:7,44,180), 12 recurring guest arcs plus cabin/visitor arcs ([game/regulars.gd:3–5](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/regulars.gd#L3-L5), [game/cabins.gd:24–36](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/cabins.gd#L24-L36)), weekly themes, difficulty, daily dream ([game/oneday.gd:88–127](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/oneday.gd#L88-L127)), the dedicated Just the motel option ([game/sandbox.gd:16–50](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/sandbox.gd#L16-L50)), and New Game Plus with remixed dreams and another set of notes ([game/again.gd:71–94](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/again.gd#L71-L94), [game/again.gd:101–173](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/again.gd#L101-L173)). A player shouldn't discover all these in the title menu on day one. Distinguish “continue the story”, “a short standalone dream”, “endless motel”, and “revisit the full campaign with changes” when relevant. No more modes needed.
+
+## Small-game comparison
+
+| Family | Examples and evidence | Design verdict |
+|---|---|---|
+| Timing/gauges | Train shovel ([game/dreams/train.gd:141](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/train.gd#L141)), garden chop ([game/dreams/garden.gd:133](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/garden.gd#L133)), golf swing ([game/dreams/golf.gd:135](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/golf.gd#L135)), dive ([game/works.gd:174–190](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/works.gd#L174-L190)); Timing [game/mini.gd:132–190](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/mini.gd#L132-L190) | Reusing a skill is satisfying; identical indicator-and-button pressure feels samey. Give each a distinctive rhythm/decision, not a different gauge skin. |
+| Catching / pursuit | Good Boy chase ([game/dreams/good_boy.gd:133–155](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/good_boy.gd#L133-L155)), laundry stars ([game/dreams/laundry.gd:20–27](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/laundry.gd#L20-L27)), town mittens ([game/week.gd:23–25](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/week.gd#L23-L25)), weather ([game/dreams/weather.gd:25](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/weather.gd#L25)), repeated rounds ([game/rounds.gd:321–325](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/rounds.gd#L321-L325)) | Keep the original squirrel payoff; reduce generic counts later. Make a few of the later catches escort or lure rather than sprint. |
+| Stillness / attention | Luggage doing nothing ([game/dreams/luggage.gd:28–29](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/luggage.gd#L28-L29)), library hush ([game/dreams/library.gd:89](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/library.gd#L89)), exam creep ([game/dreams/exam.gd:122](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/exam.gd#L122)), late housekeeper stillness ([game/nights/you.gd:145–150](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/nights/you.gd#L145-L150)) | Best thematic mechanic. Library/exam should be distinct: one is patient timing, the other observing the proctor. Keep the final stillness as emotional payoff, no score. |
+| Memory and connections | Laundry stars ([game/dreams/laundry.gd:141](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/laundry.gd#L141)), choir repeats ([game/dreams/choir.gd:87–100](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/choir.gd#L87-L100)), sock pairs ([game/dreams/socks.gd:116](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/socks.gd#L116)), phone board ([game/dreams/phones.gd:104](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/phones.gd#L104)), lift board ([game/dreams/lift.gd:187–199](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/lift.gd#L187-L199)), arrivals ([game/works2.gd:423–424](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/works2.gd#L423-L424)) | Distinct in premise but several test attention under time pressure. Show the memory cue again on Gentle; shorten the second choir round or use only one new motif. |
+| Balance / steering | Mountain sled ([game/dreams/mountain.gd:150](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/mountain.gd#L150)), orbit plates ([game/dreams/orbit.gd:157](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/orbit.gd#L157)), china cups ([game/dreams/china.gd:115](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/china.gd#L115)), rink hoops and pairs ([game/dreams/roller.gd:25–30](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dreams/roller.gd#L25-L30)) | Nine plates and eleven cups are explicitly the same Balance class. Give china a different focus: slow alongside a crack or china silhouette, not just more drops. |
+| Bedmaking | [game/beds.gd:4–19](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/beds.gd#L4-L19), [game/dream.gd:260–270](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/dream.gd#L260-L270) | Five rotating variants already prevent identical endings. They still become compulsory after almost every room. Keep the ritual but let it be shorter and themed for narrative/repeat-room context. |
+| Solo timed modes | [game/bell.gd:11–28](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/bell.gd#L11-L28), [game/bell.gd:121–140](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/bell.gd#L121-L140); [game/season.gd:143–159](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/season.gd#L143-L159) | 135-second night shift, score, streak, tips and weekday bonus provide an optional mastery loop. A player who means to wind down should know exactly how long it is before accepting. |
+
+Comfort is a genuine strength on paper: four difficulty settings with numerical scaling ([game/settings.gd:10–11](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/settings.gd#L10-L11), [game/settings.gd:73–79](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/settings.gd#L73-L79)), per-save text/read speed and bindings (lines 31–44), pause-time Skip this bit and What was said ([game/game.gd:217–240](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/game.gd#L217-L240)), return-after-days reminder ([game/remind.gd:13–50](https://github.com/myopic-menace/checkout-is-at-eleven/blob/f49e607f54ce523a9d0f3a07bbb13ece6d34e376/game/remind.gd#L13-L50)), and recent large text/visibility work (docs/changelog/0.9.12.md, 0.9.13.md). Keep these. Design risk still lies in long repeated prompts, remembering 30 guests and many optional job systems, and choice pages reading like chores. Physical Deck legibility, feel and fatigue need playtesting; no defect asserted here.
+
+## Ranked 15 improvements
+
+### 1. Get to the first impossible room quicker
+
+- **Problem / evidence:** Pim and Maureen both explain dreams; the first payoff is behind two expository talks (days.gd:110–140).
+- **Change:** Keep Pim's gutters joke, one line explaining why the cart matters, and Maureen's clock promise. Move the rest into optional talk after the first checkout. Keep the landing/tutorial and the manager's actual instruction. Target: first cart interaction within a few minutes of gaining control; observer timing, not a promise.
+- **Files:** game/days.gd; game/game.gd
+- **Size:** Small. **Changes plot:** No.
+
+### 2. Give each morning a compact, meaningful work card
+
+- **Problem / evidence:** The two-dream structure is clear in code but identical objective patterns make a long story feel bigger than it is; the bag currently aggregates all notes (town.gd:224–249).
+- **Change:** On the first existing lobby conversation, show two room numbers and one evening commitment. After a checkout, update that card and offer a ‘take a break’ cue. On Days 7–12 emphasize the current guest/story beat rather than the complete list of collectibles. Reuse goal display and register; no new screen needed.
+- **Files:** game/days.gd; game/week.gd; game/later.gd; game/staff.gd; game/finale.gd; game/town.gd; game/ui.gd
+- **Size:** Medium. **Changes plot:** No.
+
+### 3. Make every repeated interaction earn its keep
+
+- **Problem / evidence:** Every dream has several talk/use targets; days 4–12 repeat errands and haul/catch tasks (week.gd:23–43; later.gd:23–57; staff.gd:29–59).
+- **Change:** Trim target counts after the first strong instance, especially generic town mittens and repeated listening/delivery. Preserve all unique conversations, clues, guest changes and named visual set pieces. Two or three purposeful stops beat a long walk to a duplicate. Instrument duration from goal reveal to completion, then compare no-running play.
+- **Files:** game/week.gd; game/later.gd; game/staff.gd; game/rounds.gd
+- **Size:** Medium. **Changes plot:** No (task counts only).
+
+### 4. Give the pillow choice an immediate human consequence
+
+- **Problem / evidence:** Strays' three options all matter, but the later shelf/letter/world reaction is not obvious at first selection (strays.gd:150–177,216–279).
+- **Change:** One sentence on first choice: shelf means you'll keep it close, return means it will find its owner, loose means it will have a life in town. At the next convenient town moment, show the actual first outcome/correspondence; later use short callbacks, never exact hidden thresholds. Preserve all four ending routes.
+- **Files:** game/strays.gd; game/days.gd; game/town.gd
+- **Size:** Small. **Changes plot:** No.
+
+### 5. Bind the bedmaking finale to the dream, not a rotation
+
+- **Problem / evidence:** Five variants are selected by cumulative tuck count alone; 29 room dreams and repeat rounds use the common tuck (beds.gd:4–19; dream.gd:260–270).
+- **Change:** Assign a preferred variant to each dream (corners for fabric, shake for weather, pair for companionship, etc.), choose an alternate if just used, and make repeat rounds a short one-gesture variant selectable as ‘Quick tuck’. Keep the full original finale ritual and optional skip. A story-themed bed becomes a recognizable reward, not a toll.
+- **Files:** game/beds.gd; game/dream.gd; game/rounds.gd
+- **Size:** Medium. **Changes plot:** No.
+
+### 6. Differentiate the small games by what they ask of the player
+
+- **Problem / evidence:** Orbit and China both call Small2.Balance; the train, golf and chopping all reward timing (orbit.gd:157; china.gd:115; train.gd:141; garden.gd:133; golf.gd:135).
+- **Change:** Keep plate balancing as the lively rush; in China let steady pauses or staying within a marked saucer path be the challenge (reuse Balance's lean input). On the quieter choir second piece make the first few notes stable and only the last phrase new. Make golf a readable direction-and-power problem, not another precision rhythm test. Same stories and reward outcomes.
+- **Files:** game/small2.gd; game/dreams/orbit.gd; game/dreams/china.gd; game/dreams/choir.gd; game/dreams/golf.gd; game/small.gd
+- **Size:** Medium. **Changes plot:** No.
+
+### 7. Protect the Day 10 pivot and the ending from task fatigue
+
+- **Problem / evidence:** The staff become guests, but the nightly errands retain the same frame; five beds precede the closing dream (staff.gd:20–61; finale.gd:55–60).
+- **Change:** Have the existing townfolk visibly help with the routine portions: nearby completed tucks from other characters, a one-tap thank-you for one of the five beds, and fewer transitional backtracks. Keep all five beds and the final group outcome. This changes staging, not events; play to the sense of care being returned.
+- **Files:** game/staff.gd; game/finale.gd; game/days.gd
+- **Size:** Medium. **Changes plot:** No.
+
+### 8. A single noticeboard for what is worth doing next
+
+- **Problem / evidence:** Bag Notes combines current goal, collectibles, relationships, trouble, weekly themes, nights, and old story notes (town.gd:224–249).
+- **Change:** Organize existing notes into Tonight/Today (one active task and urgent note), People (regular/cabin progress), Things to find and History. Put the next meaningful step on top; show reward and location in the same row if known. Do not require completing optional tasks to dismiss the card.
+- **Files:** game/town.gd; game/bag.gd; game/regulars.gd; game/remind.gd
+- **Size:** Medium. **Changes plot:** No.
+
+### 9. Turn the first tip into one tangible improvement
+
+- **Problem / evidence:** The first 8.50 tip is significant; fixes start at 8 and manner opens day four (days.gd:143–150; fixup.gd:9–22; manner.gd:61).
+- **Change:** After first checkout or the first existing Walt encounter, point at one affordable visible repair with its exact cost and consequence, without obligating a purchase. Show prerequisites for cabins/activities in plain words. A before-and-after image or camera glance after the first purchase communicates why the tip jar matters.
+- **Files:** game/days.gd; game/fixup.gd; game/works.gd; game/manner.gd
+- **Size:** Small. **Changes plot:** No.
+
+### 10. Improve the returning-guest loop rather than adding guests
+
+- **Problem / evidence:** Regulars and style visitors already progress through multiple stays; today's random deal can make the follow-up feel opaque (regulars.gd:14–53,185–205; rounds.gd:124–153).
+- **Change:** Add an optional ‘expecting’ note on the guest board that identifies one next existing arc when its conditions are met. Add an existing-person request to today's rooms when they are due using the current priority; show the last thing they said and the next visit count. Make switching style a choice with a plain prospective effect, not an irreversible wrong pick.
+- **Files:** game/regulars.gd; game/works.gd; game/manner.gd; game/rounds.gd
+- **Size:** Medium. **Changes plot:** No.
+
+### 11. Give remixed rooms a recognizable hook before entering
+
+- **Problem / evidence:** Rounds combines a twist and sometimes another dream; generic errands can wash out the difference (rounds.gd:124–153,316–348; mash.gd; more.gd:7).
+- **Change:** Put one actual paired-world interaction on the room card (e.g., a movement or tool implication, without solving it), and prioritize that room's distinctive task over generic clean-three chores. Rotate job families rather than random repeats. Retain seeded variety and original story rooms.
+- **Files:** game/rounds.gd; game/mash.gd; game/more.gd; game/season.gd
+- **Size:** Medium. **Changes plot:** No.
+
+### 12. Tell players where the new epilogue begins without spoiling it
+
+- **Problem / evidence:** Night Off waits an ordinary day between its four chapters; first offer is a note and Maureen at the desk (nights.gd:27–55).
+- **Change:** On the first return to motel rounds after the ending, add a non-spoilery ‘There are four more special stays; return to the desk when Maureen leaves a note’ option in the bag. Put a quiet ‘story complete / more stays available’ label on the save and title resume. Let players ignore it indefinitely. Do not reveal who visits.
+- **Files:** game/nights.gd; game/after.gd; game/town.gd; game/game.gd
+- **Size:** Small. **Changes plot:** No.
+
+### 13. Make the night shift and weekly score an invitation, not homework
+
+- **Problem / evidence:** The bell is optional but offered at bedtime; it runs 135 s with performance cash. The weekly result page counts rooms, finds and bells (bell.gd:11,121–140; season.gd:143–159).
+- **Change:** State ‘about 2 minutes’ and expected reward when offering the bell, and put the option on the desk during evening instead of nudging at bedtime alone. Weekly recap should celebrate one personal story/memento before totals; avoid describing days off as losses. Keep scores for people who want mastery.
+- **Files:** game/rounds.gd; game/bell.gd; game/season.gd; game/oneday.gd
+- **Size:** Small. **Changes plot:** No.
+
+### 14. Make short sessions and recovery explicit on Deck
+
+- **Problem / evidence:** Pause has skip and transcript, and reminder exists after absence; returning user still has many different pages to locate (game.gd:217–240; remind.gd:13–50).
+- **Change:** In pause put an always-visible ‘Current job’ one-line location/action, and after room completion offer a one-button safe end-of-session path. Keep current save behavior and no obligation to finish the day. For large text verify 1280×800 with real controller and max text: title, guest card, notes, controls, two longest choices, minute-based mini and sleep confirmation. Let text wrap rather than shrink.
+- **Files:** game/game.gd; game/remind.gd; game/ui.gd; game/mini.gd; game/bag.gd
+- **Size:** Medium. **Changes plot:** No.
+
+### 15. Make replay choices easy to understand; keep current modes
+
+- **Problem / evidence:** Title already offers New Game Plus, Just the motel and Dream of the day at different times (game.gd:117–125; again.gd:71–94; sandbox.gd:16–50).
+- **Change:** Use short duration labels and plain outcomes: resume story/short dream/endless motel/revisit story with changes. On first unlock, a single discreet nudge; no modal tour of all sandbox dials. Surface one curated starting preset and let advanced rules stay one click away. Preserve all current modes.
+- **Files:** game/game.gd; game/sandbox.gd; game/again.gd; game/oneday.gd
+- **Size:** Small. **Changes plot:** No.
+
+## Verification before implementing
+
+Prioritize 1–5 first, then retest two real first-time players (one story-focused, one wandering), at least one long Day 7–12 session, late story and the four epilogue chapters, and one three-day free motel run. Measure time spent traveling vs meaningful interaction, where people ask for help, and whether they can describe the effect of a memento or purchase a day later. Do not remove the emotional rests, the absurd art, or the tone in the chase and night conversations to chase a retention metric. Treat all estimates above as design hypotheses until observed; no story events need changing to realize these 15 edits.
