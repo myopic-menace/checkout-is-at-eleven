@@ -7,6 +7,7 @@ extends RefCounted
 var g: Game
 var s: Story
 var chase: Chase
+var mash: Mash
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
 var _fly := 0.0
@@ -50,6 +51,17 @@ const MESSES := [["a stain", "d_stain", "spray", "Lemon wins.", 1.0], ["glitter"
 
 # ---------------------------------------------------------------- a day of it
 
+func _init() -> void:
+	mash = Mash.new()
+	mash.r = self
+
+
+func hand(game: Game) -> void:
+	g = game
+	mash.g = game
+	mash.s = s
+
+
 func morning() -> void:
 	G.hour = maxf(G.hour, 9.0)
 	if not G.flags.has("rooms") or G.flags["rooms"].is_empty(): deal()
@@ -71,6 +83,11 @@ func deal() -> void:
 		rooms.append(r)
 		out.append({"key": k, "room": r, "seed": rng.randi() % 1000000, "twist": TWISTS.keys()[rng.randi() % TWISTS.size()], "done": false})
 		if out.size() == 3: break
+	if G.flags.has("rested") or made_up() > 2: # one of them's got two dreams in it
+		var q: Dictionary = out[rng.randi() % out.size()]
+		q["with"] = mash.partner(q.key, rng, out.map(func(w: Dictionary) -> String: return w.key))
+		if q["with"] != "": q["plain"] = false
+	if g.robot and g.robot.mash > 0: g.robot.pair_up(out)
 	G.flags["rooms"] = out
 	G.flags["last_rooms"] = out.map(func(q: Dictionary) -> String: return q.key)
 
@@ -95,7 +112,8 @@ func use(id: String) -> void:
 			add_steps()
 			Sound.play("key")
 			s.n = s.index["r_hello"]
-			await g.go("dream_" + d.key, "in", 225.0, d.key, ["Room %d, %s" % [d.room, TWISTS[q.twist][0]], d.called])
+			var two: bool = q.get("with", "") != ""
+			await g.go("dream_" + d.key, "in", 225.0, d.key, ["Room %d, %s" % [d.room, TWISTS[q.twist][0] if not two else "and some of Room %d" % s.dreams[q["with"]].room if s.dreams[q["with"]].room != d.room else "twice"], d.called if not two else Mash.called(d.key, q["with"])])
 			await s.begin_step()
 			return
 
@@ -140,6 +158,9 @@ func add_steps() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(r.seed)
 	var lines: Array = GUESTS[r.key]
+	if mash.on():
+		_put_in(mash.steps(rng))
+		return
 	var out := [{"id": "r_hello", "goal": "See how %s is" % d.guest, "sub": TWISTS[r.twist][1], "at": "@" + d.guest, "do": _say.bind(d.guest, lines[0][rng.randi() % lines[0].size()])}]
 	var kinds := ["chase", "clean", "lost", "odd", "count", "race", "stars", "sled"]
 	kinds.erase("race" if r.key in ["jelly", "train"] else "")
@@ -147,6 +168,11 @@ func add_steps() -> void:
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
 		out += _job(k, i, rng)
 	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][0])})
+	_put_in(out)
+
+
+func _put_in(out: Array) -> void:
+	var r: Dictionary = G.flags.round
 	for st: Dictionary in out:
 		st.place = "dream_" + String(r.key)
 		s.index[st.id] = s.steps.size()
@@ -229,6 +255,9 @@ func dress(d: Dream) -> void:
 	_things = {}
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(G.flags.round.seed) + 7
+	if mash.on():
+		mash.dress(d)
+		return
 	match String(G.flags.round.twist):
 		"night":
 			d.p.glow *= 0.5
@@ -248,6 +277,9 @@ func dress(d: Dream) -> void:
 
 
 func after_go() -> void:
+	if mash.on():
+		mash.arrive()
+		return
 	match String(G.flags.round.twist):
 		"small": g.you.scale = Vector3.ONE * g.you.tall * 0.5
 		"big": g.you.scale = Vector3.ONE * g.you.tall * 1.9
@@ -451,7 +483,7 @@ func finish(name_: String, line: String) -> void:
 	var r: Dictionary = G.flags.round
 	for q: Dictionary in G.flags.rooms:
 		if q.key == r.key: q.done = true
-	G.flags["round"] = {}
+	var two := mash.on()
 	G.flags["made_up"] = int(G.flags.get("made_up", 0)) + 1
 	clear_steps()
 	s.n = s.index["rest"]
@@ -459,6 +491,8 @@ func finish(name_: String, line: String) -> void:
 	G.step_id = "rest"
 	await g.go("town", "door%d" % int(r.room), 20.0)
 	await g.talk([[name_, line]])
+	if two: await mash.morning_after()
+	G.flags["round"] = {}
 	g.tip(4.0 + int(r.seed) % 9 * 0.75)
 	if int(G.flags.made_up) % 3 == 0: g.postcard()
 	await s.begin_step()

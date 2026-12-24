@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--read] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--mash=n] [--read] [--film=folder]
 
 var g: Game
 var until := ""
@@ -19,6 +19,7 @@ var quick := false
 var read := false # writes down everything that's said
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
+var mash := 0 # every room a mix of two, starting from this one
 
 
 func _ready() -> void:
@@ -30,6 +31,7 @@ func _ready() -> void:
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
 		if a.begins_with("--rounds="): rounds = int(a.get_slice("=", 1))
 		if a.begins_with("--seed="): seed_ = int(a.get_slice("=", 1))
+		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
 		if a == "--quick": extras = false
 		if a == "--read": read = true
 	_start.call_deferred()
@@ -50,9 +52,22 @@ func _start() -> void:
 	var n: int = g.story.index[from]
 	for q: Array in [["cart", "vacuum"], ["breakfast_sunny", "iron"], ["dog_hello", "duster"], ["two", "spray"]]:
 		if g.story.index[q[0]] < n: G.done("tool_" + q[1])
+	if from == "rest": G.flags["nine"] = true
 	if seed_ > 0: G.flags["rested"] = seed_
 	G.save()
 	g.begin(true)
+
+
+## Every dream in turn, with every other in turn leaking into it.
+func pair_up(rooms: Array) -> void:
+	var keys: Array = g.story.dreams.keys()
+	for q: Dictionary in rooms:
+		q.key = keys[(mash - 1) % keys.size()]
+		q["with"] = keys[(mash - 1 + 1 + ((mash - 1) / keys.size() * 5 + mash - 1) % (keys.size() - 1)) % keys.size()]
+		q.room = g.story.dreams[q.key].room
+		q.plain = false
+		mash += 1
+		print("MIX ", q.key, " with ", q["with"])
 
 
 func fail(why: String) -> void:
