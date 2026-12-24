@@ -106,7 +106,7 @@ func tick(dt: float) -> void:
 
 func _doris(_id: String) -> void:
 	g.cam(Vector3(48, 3, 38), 50.0)
-	await g.talk(["The door of Room 5 is warm. It smells of the inside of a drawer.", "It's a desert, and it goes on for ever, and all of it's knitted."])
+	await g.talk(["The door of Room 5 is warm. It smells of the inside of a drawer.", "It's a desert, and it goes on forever, and all of it's knitted."])
 	g.cam_back()
 	await g.talk([["Doris", "Oh, it's you, dear. LOOK at it."], ["You", "Is this where they go?"], ["Doris", "Forty-four years I've been putting them in, in twos, and getting them out in ones. I thought it was the filter."], ["Doris", "They come HERE. They're having a lovely time. There's one over there with a DRINK."],
 		["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket wants pairing. You can't leave a basket."]])

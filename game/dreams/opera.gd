@@ -160,7 +160,7 @@ func _yawn(_id: String) -> void:
 	g.stage.relight()
 	Sound.play("sleep", 2.0, 0.5)
 	g.stage.shake = 0.9
-	await g.talk(["And in the hush, from underneath the stage, somebody yawns.", "It goes on for a very long time. The curtains lean towards it, and then away.", "It's a kind yawn. It's just the size of it."])
+	await g.talk(["And in the hush, from underneath the stage, somebody yawns.", "It goes on for a very long time. The curtains lean toward it, and then away.", "It's a kind yawn. It's just the size of it."])
 	_nod = 1.0
 	await g.talk(["Row by row, all the way to the back, two hundred lamps go dim, and nod, and lean on each other.", ["Iggy", "Well. I've never had THAT notice before."], ["Iggy", "...(he yawns)... Is there a... oh, look. There's a bed in the last act."]])
 	p.glow = 0.5

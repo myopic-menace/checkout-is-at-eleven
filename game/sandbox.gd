@@ -103,7 +103,7 @@ func page(fresh: bool) -> void:
 	for i in 3:
 		rows.append([func() -> String: return "%s: %s" % [["An odd rule", "And another", "And one more"][i], RULES[q.rules[i]][0].to_lower() if i < q.rules.size() else "none"], _turn_rule.bind(q, i), 1, func() -> String: return RULES[q.rules[i]][1] if i < q.rules.size() else "Something that's so in this town, and nowhere else."])
 	if fresh:
-		rows.append(["Open up", func() -> void: g._new(), 0, "Nothing here is for ever. The noticeboard in the lobby changes any of it."])
+		rows.append(["Open up", func() -> void: g._new(), 0, "Nothing here is forever. The noticeboard in the lobby changes any of it."])
 		rows.append(["Not today", g.close_top])
 		g._over(Mini.Menu.new({"head": "Just the motel", "sub": "No story. As many days as you like.", "rows": rows, "back": g.close_top, "shade": 0.8, "at": rows.size() - 2}))
 		return

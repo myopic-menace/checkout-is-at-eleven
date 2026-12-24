@@ -238,7 +238,7 @@ func _list6(_id: String) -> void:
 
 func _ask_her(_id: String) -> void:
 	await g.talk([["Gil", "Oh no. No no no. She's MINE. I've got a PLAQUE. I've got a plaque that says LIVE."], ["You", "It hasn't got anything to hold, Gil."], ["Gil", "..."], ["Gil", "Not anything?"], ["You", "Not since 1911."], "Gil looks at the pillow. The pillow looks at Gil. He gives her a pat, on her good corner.",
-		["Gil", "She likes thistles. She likes the cold side. If it squashes her, I want it in WRITING."], ["Gil", "...Go on, girl. Go on. It's not for ever. It's just for the night."], "She gets down off the plinth. She does it backwards, like somebody getting out of a pool."])
+		["Gil", "She likes thistles. She likes the cold side. If it squashes her, I want it in WRITING."], ["Gil", "...Go on, girl. Go on. It's not forever. It's just for the night."], "She gets down off the plinth. She does it backwards, like somebody getting out of a pool."])
 	G.done("gil_lent_her")
 
 

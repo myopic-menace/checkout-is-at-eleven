@@ -242,7 +242,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 				m.box(v(x, y / 2, 0), v(0.09, y, 0.09), Color(o.get("post", "6a5238")))
 			m.box(v(0, y + hh / 2, 0), v(w, hh, 0.08), col if has else Color("3d5a40"))
 			m.box(v(0, y + hh / 2, 0.035), v(w - 0.1, hh - 0.1, 0.03), (col if has else Color("3d5a40")).lightened(0.06))
-			m.say(v(0, y + hh / 2, 0.06), v(0, 0, 0), tag, o.get("px", 0.2), Color(o.get("tc", "efe8d0")), o.get("f", "bold"))
+			var lines := tag.split("\n")
+			var long := 0.1 # as big as they'll go: small letters turn to crumbs from up there
+			for l: String in lines: long = maxf(long, Kit.bold.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x / 48.0)
+			m.say(v(0, y + hh / 2, 0.06), v(0, 0, 0), tag, o.get("px", minf((w - 0.24) / long, (hh - 0.12) / lines.size() * 0.95)), Color(o.get("tc", "efe8d0")), o.get("f", "bold"))
 		"board": # a shop's name, hung on a wall
 			var w := maxf(o.get("w", 3.0), Kit.title.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x / 48.0 * float(o.get("px", 0.36)) + 0.35)
 			m.size = v(0, 0, 0)
