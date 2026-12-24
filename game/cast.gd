@@ -22,6 +22,13 @@ const LOOKS := {
 	"Theo": {"skin": "e4b494", "hair": "6a5442", "hair_style": "ring", "coat": "6e4c34", "top": "e0d0b8", "legs": "6e4c34", "tie": "8a3a34", "shoes": "2a2420", "tall": 1.04, "ink": "d8c0a0"},
 	"Iggy": {"skin": "ecc0a4", "hair": "d8d4d0", "hair_style": "long", "beard": "tache", "coat": "6a1430", "top": "f0e4d0", "legs": "2a1c30", "shoes": "1c1420", "tall": 1.06, "ink": "ff90b8"},
 	"Small Burt": {"skin": "ecbca0", "hair": "8a7a68", "hair_style": "spike", "top": "e8e0d0", "tie": "c83a3a", "legs": "3a3a4a", "shoes": "2a2020", "tall": 0.7, "ink": "ffa07a"},
+	# somebody's somebody, in somebody's dream
+	"Josie": {"skin": "7a4e36", "hair": "241814", "hair_style": "afro", "top": "e8b040", "pat": 16, "legs": "3a4a6a", "badge": 1, "shoes": "e8e0d0", "tall": 1.05, "ink": "ffd080"},
+	"Mr. Alvarez": {"skin": "c08a66", "hair": "e0dcd4", "hair_style": "ring", "beard": "tache", "hat": "cap", "coat": "6a7a5a", "top": "e8dcc0", "legs": "5a4a3c", "glasses": "3a2a20", "shoes": "4a3424", "tall": 0.94, "ink": "c0e0a0"},
+	"Obi": {"skin": "5a3a2a", "hair": "1a1210", "hair_style": "short", "top": "3a5ab0", "pat": 8, "legs": "4a4a5a", "glasses": "e0e0e0", "shoes": "e86a3a", "tall": 1.08, "ink": "a0c0ff"},
+	"Danny": {"skin": "e4b494", "hair": "8a6a4a", "hair_style": "ring", "beard": "full", "top": "5a8a5a", "pat": 16, "legs": "6a5a4a", "belly": 0.6, "shoes": "4a3424", "tall": 1.0, "ink": "b0e0a0"},
+	"Joy": {"skin": "8a5a40", "hair": "e0a0c0", "hair_style": "bun", "hat": "scarf", "dress": "e06a98", "pat": 15, "belly": 0.5, "sandals": true, "tall": 0.92, "ink": "ffa0c8"},
+	"Win": {"skin": "f0ccb8", "hair": "f0ece4", "hair_style": "bun", "coat": "4a6a8a", "top": "f0e4d0", "legs": "5a5048", "shoes": "5a3c26", "tall": 0.84, "ink": "c0d8f0"},
 	# only staying
 	"Mavis": {"skin": "f0ccb8", "hair": "d8d4cc", "hair_style": "curlers", "dress": "a84a58", "pat": 15, "glasses": "6a3424", "belly": 0.3, "shoes": "e8a0b0", "tall": 0.86, "ink": "ffa8b8"},
 	"Leon": {"skin": "6a4430", "hair": "1c1412", "hair_style": "short", "beard": "tache", "top": "3a5a8a", "pat": 8, "legs": "3a5a8a", "shorts": true, "sleeves": false, "belly": 0.5, "glasses": "e8c030", "sandals": true, "socks": "6a4430", "tall": 1.12, "ink": "8ac0ff"},
@@ -48,6 +55,11 @@ const THINGS := {"Biscuit": ["d_dog", 0.72, 1.0], "Sunny": ["d_sunny", 1.1, 2.6]
 	"The Whale": ["d_whaletail", 11.0, 22.0], "The Eleventh Sheep": ["d_sheep", 1.0, 1.9, {"n": 11, "hat": 1}], "The Cherries": ["d_fruit", 0.8, 2.6, {"n": 0}], "The Grapes": ["d_fruit", 1.0, 2.6, {"n": 1}], "The Pineapple": ["d_fruit", 0.6, 2.4, {"n": 2}],
 	"The Canyon": ["d_wobbler", 1.3, 4.0], "The Left Mitten": ["d_mitten", 1.0, 2.2, {"face": 1}], "The Right Mitten": ["d_mitten", 1.0, 2.2, {"face": 1, "c": "d8404a"}], "The Host": ["d_host", 1.8, 2.0], "The Judges": ["d_judge", 1.8, 2.2],
 	"The Librarian": ["d_librarian", 8.4, 5.4], "The Smallest Mountain": ["d_peak", 1.3, 3.4], "The Foreman": ["d_foreman", 1.5, 2.2], "The Cashier": ["d_cloud", 1.8, 2.4, {"c": "c8d4f0", "hat": 1}], "The Little Cloud": ["d_cloud", 1.8, 2.4, {"c": "f0f2fa"}], "The Groom": ["d_sugar", 1.75, 1.6, {"n": 0}], "The Bride": ["d_sugar", 1.75, 1.6, {"n": 1}],
+	# from the cabins
+	"The Lighthouse": ["m_lighthouse", 1.5, 2.6], "Tuesday": ["m_day", 1.2, 1.9, {"n": 2}], "Sunday": ["m_day", 1.3, 1.9, {"n": 0}], "Monday": ["m_day", 1.2, 1.9, {"n": 1}], "Wednesday": ["m_day", 1.2, 1.9, {"n": 3}], "Thursday": ["m_day", 1.2, 1.9, {"n": 4}], "Friday": ["m_day", 1.3, 2.1, {"n": 5}], "Saturday": ["m_day", 1.3, 1.9, {"n": 6}],
+	"The General": ["m_general", 2.0, 1.7], "The Next Man": ["m_general", 2.0, 1.7, {"bird": 0}], "The Major": ["m_pigeon", 0.8, 1.3, {"medal": 1}], "The Corporal": ["m_pigeon", 0.8, 1.3, {"n": 1}], "The Private": ["m_pigeon", 0.8, 1.3, {"n": 2}], "The Baker": ["m_pigeon", 0.8, 1.3, {"n": 1}],
+	"Mrs. Fog": ["m_fog", 1.4, 1.9], "The Foghorn": ["m_horn", 2.2, 4.6, {"c": "e8a03a"}], "The Painter": ["m_pigeon", 0.8, 1.3, {"n": 1}], "The Traffic Light": ["m_traffic", 2.0, 2.4], "The Umbrella": ["m_umbrella", 1.3, 2.4], "The Sofa": ["m_sofa", 0.8, 2.6, {"c": "8a5ac0"}], "A Drop": ["m_drop", 0.6, 1.4, {"c": "8ae0ff", "face": 1}],
+	"The Echo": ["m_echo", 1.3, 2.0], "The Snowman": ["m_snowman", 1.5, 2.1], "The Sandman": ["m_sandman", 1.5, 2.1], "Gravy": ["cat", 0.35, 1.0], "The Snail": ["m_snail", 0.4, 1.3],
 	"The Moth": ["d_moth", 1.9, 2.6], "The Clock": ["d_hub", 2.7, 3.8], "The Largest Pear": ["d_grandpear", 4.8, 6.4], "The Invigilator": ["d_invigilator", 3.0, 4.0], "The Mayor": ["d_mayor", 1.4, 2.4],
 	"The Comet": ["d_regular", 1.4, 2.2, {"n": 0}], "The Satellite": ["d_regular", 1.3, 2.6, {"n": 1}], "The Small Moon": ["d_regular", 1.15, 2.2, {"n": 2}], "Somebody From Further Out": ["d_regular", 1.5, 2.4, {"n": 3}],
 	"The Press": ["d_newspress", 1.9, 3.4], "The Penguin": ["d_rider", 1.4, 1.7, {"n": 0}], "The Cactus": ["d_rider", 1.4, 1.8, {"n": 1}], "The Deckchair": ["d_rider", 1.2, 1.7, {"n": 2}], "The Owl": ["d_rider", 1.4, 1.6, {"n": 3}],
@@ -58,7 +70,9 @@ const INKS := {"Biscuit": "ffc070", "Sunny": "ffd840", "The Bell": "ffe0a0", "Th
 	"The Librarian": "a0e8c8", "The Smallest Mountain": "f0d0c0", "The Foreman": "ff9a88", "The Cashier": "b8d0ff", "The Little Cloud": "e0e8ff", "The Groom": "c8c0e8", "The Bride": "ffd0dc",
 	"The Moth": "ffe0b0", "The Clock": "ffe08a", "The Largest Pear": "d8f080", "The Invigilator": "f0c0a0", "The Mayor": "b0e080", "The Comet": "a0ecff", "The Satellite": "ffe8a0", "The Small Moon": "e8e0d0", "Somebody From Further Out": "90f0b8",
 	"The Press": "a8d8d8", "The Penguin": "a8c8ff", "The Cactus": "90e090", "The Deckchair": "ffe070", "The Owl": "e8c8a0", "The Attendant": "ff9aa0", "The Punchline": "ffd890", "Tuesday's Sleep": "c8b8ff", "The Right Thing To Say": "ffffff",
-	"The Heron": "a8c8ff", "The Zip": "ffd070", "The Other One": "c8e890"}
+	"The Heron": "a8c8ff", "The Zip": "ffd070", "The Other One": "c8e890",
+	"The Lighthouse": "ffe090", "Tuesday": "ffa080", "Sunday": "ffd070", "Monday": "a0b0d0", "Wednesday": "a0d8a0", "Thursday": "c0a8f0", "Friday": "ff98c0", "Saturday": "80dce8", "The General": "90d0b8", "The Next Man": "a0c0b0", "The Major": "c0c0e0", "The Corporal": "d8c8d8", "The Private": "a8b8d8", "The Baker": "f0c8a0",
+	"Mrs. Fog": "d8e8f4", "The Foghorn": "f0b860", "The Painter": "e0d0e0", "The Traffic Light": "ffe060", "The Umbrella": "ff98a8", "The Sofa": "c8a0f0", "A Drop": "90e4ff", "The Echo": "ffe8c8", "The Snowman": "e8f0ff", "The Sandman": "f0d898", "The Snail": "e0a088", "Gravy": "f0c090"}
 
 
 static func look(who: String) -> Dictionary:

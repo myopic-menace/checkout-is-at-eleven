@@ -139,8 +139,8 @@ func build() -> Place:
 	add("bed", 31.0, 24.4, 60, {"c": "e8909a"}, {"y": -0.02, "s": 1.1})
 	# far off
 	for q: Array in [[6, -9, 2.0], [40, -16, 2.6], [74, -10, 2.0], [-15, 22, 2.4]]: add("d_mesa", q[0], q[1], q[0] * 20, {}, {"s": q[2]})
-	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [74, 54], [58, 55], [24, 54], [12, 53], [4, 56]]: add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
-	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [52, 50], [80, 50]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
+	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [83, 55], [50, 56], [24, 54], [12, 53], [4, 56]]: add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
+	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [49.4, 52], [81.6, 46.8]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
 	p.spots = {"in": Vector3(11, 0, 42), "lot": Vector3(35, 0, 32), "lobby": Vector3(54.5, 0, 15), "bed": Vector3(52.8, 0, 6.4), "diner": Vector3(64.5, 0, 34.6), "street": Vector3(56, 0, 40), "edge": Vector3(88, 0, 33)}
 	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
 	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
@@ -151,6 +151,7 @@ func build() -> Place:
 		var hat := add("d_hillhat", 74, -10, 30, {}, {"s": 0.8, "free": true})
 		hat.position.y = 11.0
 		hat.rotation.z = -0.12
+	s.fixup.build(p)
 	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)
@@ -163,7 +164,7 @@ const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind
 
 
 func _room(n: int, x: int, z: int, dir: int) -> void:
-	p.door(x, z, dir, {"c": "2a7a72", "lock": "shut", "id": "door%d" % n, "name": "Room %d" % n, "look": KNOCK[n]})
+	p.door(x, z, dir, {"c": s.fixup.door_colour(), "lock": "shut", "id": "door%d" % n, "name": "Room %d" % n, "look": KNOCK[n]})
 	p.window(x + 2 if dir == 0 else x, z if dir == 0 else z + 2, dir, 2)
 	var along := 1.35 if dir == 0 else -0.3
 	add("d_num", x + along if dir == 0 else x + 0.07, z + 0.07 if dir == 0 else z + along, 0 if dir == 0 else 90, {"n": n})
@@ -263,6 +264,7 @@ func part() -> String: return "am" if G.hour < 12.0 else "pm" if G.hour < 18.5 e
 ## Puts everybody where they'd be by now.
 func settle() -> void:
 	if p == null or not is_instance_valid(p): return
+	s.cabins.settle()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
@@ -303,6 +305,7 @@ func tick(dt: float) -> void:
 
 func use(id: String) -> bool:
 	if G.place == "hall": return false
+	if await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id): return true
 	if id.begins_with("lost_"):
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
@@ -358,11 +361,17 @@ func breakfast() -> void:
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await g.talk([["Bev", "One a day, hon. I'm not cleaning that up twice."]])
 		return
-	var i := await g.ask("Bev", "Dream breakfasts. Whatever you have, you'll have it in there with you. What'll it be?", MENU.map(func(q: Array) -> String: return q[0]))
+	var all := MENU.duplicate()
+	if s.fixup.did("diner"): all = [MENU[0], MENU[1], MENU[2]] # there's another half to it now
+	var other: Array = [MENU[3]] + Fixup.EXTRAS
+	var i := await g.ask("Bev", "Dream breakfasts. Whatever you have, you'll have it in there with you. What'll it be?", all.map(func(q: Array) -> String: return q[0]) + (["What's on the other half?"] if all.size() == 3 else []))
+	if i >= all.size():
+		all = other
+		i = await g.ask("Bev", "New. I say new. They were in the freezer. One of them was humming.", all.map(func(q: Array) -> String: return q[0]))
 	G.done("ate_%d" % (G.day + int(G.flags.get("rested", 0))))
-	G.flags["ate"] = MENU[i][1]
+	G.flags["ate"] = all[i][1]
 	Sound.play("munch")
-	await g.talk([MENU[i][2]])
+	await g.talk([all[i][2]])
 
 
 ## What breakfast does, once you're in somebody's dream.
@@ -370,9 +379,11 @@ func fed(dreaming: bool) -> void:
 	var a: String = G.flags.get("ate", "") if dreaming else ""
 	g.boost = 1.3 if a == "toast" else 1.1 if a == "coffee" else 1.0
 	g.you.scale = Vector3.ONE * g.you.tall * (1.45 if a == "pie" else 0.62 if a == "soup" else 1.0)
+	s.fixup.served(a)
 
 
 func chat(who: String) -> void:
+	if await s.cabins.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
 	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await s.week.shop()

@@ -103,15 +103,17 @@ func deal() -> void:
 	var last: Array = G.flags.get("last_rooms", [])
 	var out := []
 	var rooms := []
+	var back := s.regulars.due(last, rng) # one of them's for somebody with something going on
 	for turn in 60:
-		var k: String = keys[rng.randi() % keys.size()]
+		var k: String = back if turn == 0 and back != "" else keys[rng.randi() % keys.size()]
 		var r: int = s.dreams[k].room
 		if r in rooms or k in last and turn < 40: continue
 		rooms.append(r)
 		out.append({"key": k, "room": r, "seed": rng.randi() % 1000000, "twist": TWISTS.keys()[rng.randi() % TWISTS.size()], "done": false})
 		if out.size() == season.rooms(): break
 	if G.flags.has("rested") or made_up() > 2: # one of them's got two dreams in it
-		var q: Dictionary = out[rng.randi() % out.size()]
+		var mix := out.filter(func(w: Dictionary) -> bool: return w.key != back) # not the one with something to say
+		var q: Dictionary = mix[rng.randi() % mix.size()]
 		q["with"] = mash.partner(q.key, rng, out.map(func(w: Dictionary) -> String: return w.key))
 		if q["with"] != "": q["plain"] = false
 	season.deal(out, rng)
@@ -210,7 +212,7 @@ func add_steps() -> void:
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
 		out += _job(k, i, rng)
 	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][0])})
-	_put_in(out)
+	_put_in(s.regulars.weave(out, r, d))
 
 
 func _put_in(out: Array) -> void:
@@ -535,7 +537,7 @@ func finish(name_: String, line: String) -> void:
 	s.now = s.steps[s.n]
 	G.step_id = "rest"
 	await g.go("town", "door%d" % int(r.room), 20.0)
-	await g.talk([[name_, line]])
+	if not await s.regulars.bye(r): await g.talk([[name_, line]])
 	if two: await mash.morning_after()
 	G.flags["round"] = {}
 	g.tip(4.0 + int(r.seed) % 9 * 0.75)

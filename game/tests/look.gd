@@ -13,20 +13,24 @@ func _ready() -> void:
 	G.looks = Maker.usual()
 	G.called = "Robin"
 	for t: Array in Game.TOOLS: G.done("tool_" + t[0])
+	for a in OS.get_cmdline_user_args(): # --fixed and everything's mended, --gifts and all the regulars have been and gone
+		if a == "--fixed" or a == "--gifts":
+			G.flags["fixed"] = {}
+			for k: String in Fixup.JOBS: G.flags.fixed[k] = true
+			G.flags["door_c"] = "d8584e"
+			G.flags["cabin_c"] = {"0": "e8b040", "1": "50a090", "2": "d880a0", "3": "6a80d0"}
+		if a == "--gifts":
+			G.flags["regulars"] = {}
+			for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
 	g.playing = true
 	g.ui.black.color.a = 0.0
 	var i := 0
+	var late: Array[Callable] = []
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
 		if a.begins_with("--"): continue
 		var f := a.get_slice("=", 0).split("@")
-		g.story.town.g = g
-		g.story.days.g = g
-		g.story.week.g = g
-		g.story.rounds.hand(g)
-		g.story.later.g = g
-		g.story.staff.g = g
-		g.story.finale.g = g
+		g.story._hand_out()
 		for d: Dream in g.story.dreams.values(): d.g = g
 		g.story.n = g.story.index[f[0]]
 		g.story.now = g.story.steps[g.story.n]
@@ -38,6 +42,13 @@ func _ready() -> void:
 		if f.size() > 4: G.hour = f[4].to_float()
 		g.towns = {}
 		G.flags["fifteen"] = f[0] == "rest"
+		if f[1].begins_with("dream_") and not g.story.dreams.has(f[1].trim_prefix("dream_")): # dream_fog:1 is a cabin, and the second visit to it
+			var stay := f[1].trim_prefix("dream_").split(":")
+			f[1] = "dream_" + stay[0]
+			G.flags["stay"] = {"key": stay[0], "ch": int(stay[1]) if stay.size() > 1 else 0, "back": "rest", "hour": 9.0, "door": "door21", "seed": 3}
+			g.story.cabins.add_steps()
+			for st: Dictionary in g.story.steps: # everything it puts out, all at once
+				if st.id.begins_with("v_") and st.has("start"): late.append(st.start)
 		G.flags["choices"] = {}
 		if a.ends_with("=loose"): # everything that's been left on a pillow, out in the street
 			for key: String in Strays.ALL: G.flags.choices[key] = ["loose", 1]
@@ -50,7 +61,9 @@ func _ready() -> void:
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
 		g.story.running = true
-		if f[0] in ["ears", "lead", "pegs", "pie", "wave", "beds"]: g.story.now.get("start", func() -> void: pass).call()
+		for c: Callable in late: c.call()
+		late.clear()
+		if f[0] in ["ears", "lead", "pegs", "pie", "wave", "beds"]: g.story.now.start.call()
 		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
 		for k in 14: await get_tree().process_frame
 		if f.size() > 3 and f[3] != "": g.stage.zoom = f[3].to_float()
@@ -114,6 +127,11 @@ func _open(g: Game, what: String) -> void:
 			g.dress_cart()
 		"hint": # the first thing it would tell you here
 			for k in 6: await get_tree().process_frame
+		"list": g.play(Works.List.new({"f": g.story.fixup, "at": 2}))
+		"paint": g.play(Works.Paint.new({"c": "d8584e", "head": "Red doors"}))
+		"dive": g.play(Works.Dive.new({}))
+		"rush": g.play(Works.Rush.new({}))
+		"guests": g.play(Works.Guests.new({"who": g.story.regulars.board()}))
 		"spot": g.play(Small.Spot.new({"lines": ["He's doing the walk."]}))
 		"ask":
 			Settings.big = true
