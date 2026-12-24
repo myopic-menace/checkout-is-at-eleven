@@ -875,6 +875,10 @@ func again() -> void:
 	check(g.story.rounds.again.on() and G.tips == 40.0 and G.flags.cart.has("bell") and G.keeps.size() == 2, "with what's worth keeping")
 	check(was == "" or JSON.stringify(Slots.read(0)) == was, "and the old one's as it was")
 	check(g.story.steps.any(func(st: Dictionary) -> bool: return st.has("woven")), "there's more to do in the dreams")
+	for k: String in ["light", "balloons"]: # a cabin's the same whichever time it is
+		await g.go("dream_" + k, "in", 225.0)
+		check(G.place == "dream_" + k and g.story.rounds.chase == null and not g.place.things.has("w_note"), "and the cabins are how they were")
+	await g.go("town", "in", 45.0)
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)

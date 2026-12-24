@@ -465,7 +465,7 @@ func after_go() -> void:
 	if on():
 		season.strew()
 		if again.on() and not day.on(): again.leave_note()
-	elif again.on(): again.arrive()
+	elif again.on() and s.dreams.has(G.place.trim_prefix("dream_")): again.arrive()
 	else: return
 	if day.on(): day.arrive()
 	if mash.on():

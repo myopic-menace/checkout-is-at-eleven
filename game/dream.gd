@@ -51,7 +51,7 @@ func make() -> Place:
 	fixes = {}
 	build()
 	_firm_up()
-	if s.rounds.on(key) or s.rounds.again.on():
+	if s.rounds.on(key) or s.rounds.again.on() and s.dreams.has(key): # a cabin's the same every time
 		s.rounds.again._key = key # we're not there yet
 		s.rounds.dress(self)
 		s.rounds.again._key = ""
