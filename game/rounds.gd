@@ -130,6 +130,8 @@ func deal() -> void:
 	var out := []
 	var rooms := []
 	var back := s.regulars.due(last, rng) if keys.size() > 6 else "" # one of them's for somebody with something going on
+	if back != "" and s.regulars.can_come(G.flags.get("due_back", "")) and not G.flags.due_back in last: back = G.flags.due_back # the board said so
+	G.flags.erase("due_back")
 	for turn in 60:
 		var k: String = back if turn == 0 and back != "" else keys[rng.randi() % keys.size()]
 		var r: int = s.dreams[k].room
@@ -221,6 +223,8 @@ func lie_down() -> void:
 	await trouble.morning()
 	await s.nights.morning()
 	s.show_goal()
+	s.strays.word()
+	s.today.show()
 	G.save()
 
 

@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
+	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "days"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, days]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -349,10 +349,15 @@ func finds() -> void:
 	(page() as Bag).turn_to(2)
 	var b := page() as Bag
 	check(b.notes.any(func(q: Array) -> bool: return "Sol" in q[0] and "camera" in q[0]), "the notes say whose it is")
-	await press(JOY_BUTTON_DPAD_DOWN)
+	await snap("notes")
+	check(b.at == 1 and b.heading(0), "it's sorted, and the heading isn't what's picked")
+	for i in 12: if not (b.at > 1 and b.can_follow(b.at)): await press(JOY_BUTTON_DPAD_DOWN)
 	await snap("notes-follow")
 	await press(JOY_BUTTON_A)
-	check(b.followed(1), "and it can be picked for the arrow")
+	check(b.followed(b.at), "and it can be picked for the arrow")
+	for i in 40:
+		await press(JOY_BUTTON_DPAD_UP if i > 20 else JOY_BUTTON_DPAD_DOWN)
+		if b.heading(b.at): check(false, "a heading can't be stood on")
 	await press(JOY_BUTTON_B)
 	await frames(6)
 	check(g.ui.target != story and "Sol" in g.ui.goal_label.text and g.ui.extra.is_empty(), "so the yellow arrow goes there, and the corner says so")
@@ -1378,3 +1383,88 @@ func motel() -> void:
 
 
 func s_(id: String) -> Variant: return g.place.things.get(id)
+
+
+## The card of a morning, the first tip, what comes of the first thing left on a pillow, and who's due back.
+func days() -> void:
+	await jump("room5")
+	await frames(20)
+	check(g.ui.today_box.visible and g.story.today.rows().map(func(q: Array) -> bool: return q[1]) == [false, false, false], "a card says there are two rooms, and something for after")
+	await snap("today")
+	await frames(560)
+	check(not g.ui.today_box.visible, "and it goes away again")
+	G.done("dream_breakfast")
+	g.story.strays.choices()["breakfast"] = ["loose", 1]
+	g.story.strays._put("breakfast")
+	G.tips = 8.5
+	g.story.n = g.story.index["room7"]
+	g.story.begin_step()
+	await frames(110)
+	check(G.did("glanced") and g.stage.watch != null, "you see where it went")
+	await snap("glance")
+	await frames(200)
+	check(g.busy == 0 and g.stage.watch == null, "and then it's you again")
+	check(g.story.today.rows()[0][1] and not g.story.today.rows()[1][1], "the first room's ticked")
+	check("@Walt" in g.story.town.errands(), "the first tip's got somebody pointing at what it could do")
+	await beside("@Walt")
+	await press(JOY_BUTTON_A)
+	for i in 60:
+		if g.ui._asking: break
+		await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+	await frames(40)
+	check(g.ui._asking, "he asks")
+	await press(JOY_BUTTON_A)
+	await frames(200)
+	await snap("sign")
+	await read_on()
+	check(g.story.fixup.did("sign") and is_equal_approx(G.tips, 0.5) and not "@Walt" in g.story.town.errands() and g.story.now.id == "room7", "and the sign's done, for eight dollars, with the story where it was (%s %s %s)" % [G.tips, G.step_id, g.story.town.errands()])
+	G.day = 2
+	g.story.strays.choices()["dog"] = ["back", 1]
+	check(g.story.strays.letters() == ["dog"] and "post" in g.story.town.errands(), "the first letter comes the next morning, with an arrow to it")
+	G.done("post_dog")
+	g.story.strays.choices()["laundry"] = ["back", 1]
+	check(g.story.strays.letters().is_empty(), "and the others take their time")
+	for st: Dictionary in g.story.steps: # every day has a card, and it isn't just what the arrow says
+		if st.get("spot", "") is String and st.get("spot", "") == "bed" and st.id != "rest":
+			g.story.n = g.story.index[st.id]
+			g.story.now = st
+			G.day = st.day
+			if g.story.today.rows().size() != 3 or not Today.AFTER.has(G.day) or g.story.today._after() < 0: check(false, "%s has a card: %s" % [st.id, g.story.today.rows()])
+	await jump("room5")
+	for k: String in ["nine", "twelve", "fifteen"]: G.done(k)
+	G.day = Days.DONE
+	g.story.n = g.story.index["rest"]
+	g.story.begin_step()
+	await frames(60)
+	await read_on()
+	check(g.story.today.rows().size() >= G.flags.rooms.size(), "there's a card for an ordinary day")
+	await snap("today-rounds")
+	G.flags["regulars"] = {"dog": 1, "breakfast": 2, "laundry": 1, "luggage": 1, "phones": 1, "opera": 1, "tide": 1, "train": 1, "jelly": 1, "mountain": 1, "gameshow": 1, "roller": 1}
+	for i in 12:
+		var who := g.story.regulars.next()
+		var said := g.story.regulars.expecting()
+		if (i + 1) % 7 == 3: # everything's two dreams at once
+			if who != "": check(false, "nobody gets their own room on a day like that")
+			G.flags["rested"] = i + 1
+			g.story.rounds.deal()
+			continue
+		if who == "" or not said.begins_with("Due back tomorrow"): check(false, "somebody's due: " + said)
+		G.flags["rested"] = i + 1
+		g.story.rounds.deal()
+		if not G.flags.rooms.any(func(q: Dictionary) -> bool: return q.key == who and q.get("with", "") == "" and not q.has("as")): check(false, "%s was due, and there's no sign of them: %s %s" % [who, G.flags.rooms, G.flags.last_rooms])
+	check(true, "whoever the board says is coming comes")
+	g.story.fixup.use("guests")
+	await frames(10)
+	check(page() is Works.Guests, "it's on the board")
+	await snap("board")
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	for k: String in ["laundry", "dog", "tide"]: g.story.strays.choices()[k] = ["keep", 1]
+	g.story.strays._show_shelf()
+	check(g.story.strays._kept.size() == 3, "what's been kept is there on the shelf")
+	g.put_you(Vector3(53.4, 0, 8.0), 90.0)
+	await frames(60)
+	await snap("shelf")
+	g.bag(2)
+	await frames(10)
+	await snap("notes-late")

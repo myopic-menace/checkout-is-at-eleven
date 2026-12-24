@@ -33,7 +33,7 @@ func pages_() -> int: return 4 if _map else 3
 
 func turn_to(i: int) -> void:
 	tab = i % pages_()
-	at = 0
+	at = 1 if tab == 2 and heading(0) else 0
 	top = 0
 
 
@@ -67,20 +67,24 @@ func way_rect(i: int) -> Rect2: # closer together when there's a dream or two ou
 
 func over_what(p: Vector2) -> int:
 	for i in many():
-		if tab == 3 and way_rect(i).has_point(p) or tab == 2 and i >= top and i < top + int(SHOWN[2]) and note_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
+		if tab == 3 and way_rect(i).has_point(p) or tab == 2 and not heading(i) and i >= top and i < top + int(SHOWN[2]) and note_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
 	return -1
+
+
+func heading(i: int) -> bool: return i < notes.size() and notes[i].size() > 3
 
 
 func move(by: int) -> void:
 	var was := at
 	at = clampi(at + by, 0, maxi(0, many() - 1))
-	if tab == 2: top = clampi(top, at - int(SHOWN[2]) + 1, at)
+	if tab == 2 and heading(at): at = at + (1 if by >= 0 or at == 0 else -1) # there's nothing to do with one of those
+	if tab == 2: top = clampi(top, at - int(SHOWN[2]) + 1, at - int(heading(at - 1))) # and it stays above the first of its own
 	if tab < 2: top = clampi(top, at / cols() - int(SHOWN[tab]) + 1, at / cols())
 	if at != was: Sound.play("tick", -16.0)
 
 
 ## Whether the arrow can be sent after this one.
-func can_follow(i: int) -> bool: return tab == 2 and i < notes.size() and notes[i].size() > 2
+func can_follow(i: int) -> bool: return tab == 2 and i < notes.size() and notes[i].size() == 3
 
 
 func followed(i: int) -> bool: return can_follow(i) and notes[i][2] == G.flags.get("follow", "story")
@@ -236,6 +240,11 @@ func _draw() -> void:
 	if tab == 2:
 		for i in range(top, mini(notes.size(), top + 13)):
 			var y := 114.0 + (i - top) * 36
+			if heading(i):
+				text(a.position + Vector2(26, y), notes[i][0], 24, UI.AMBER, Kit.bold)
+				var w := Kit.bold.get_string_size(notes[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x
+				draw_line(a.position + Vector2(42 + w, y - 8), a.position + Vector2(1084, y - 8), UI.LINE, 1.0)
+				continue
 			if i == at: draw_rect(note_rect(i), Color(1, 1, 1, 0.06))
 			if followed(i): _pin(a.position + Vector2(40, y), UI.AMBER)
 			else: draw_circle(a.position + Vector2(40, y - 8), 7, UI.TEAL if notes[i][1] else UI.PINK)

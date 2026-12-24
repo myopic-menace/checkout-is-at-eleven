@@ -516,11 +516,17 @@ class Guests extends Mini:
 				for k in int(q.all): draw_circle(r.position + Vector2(r.size.x / 2 + (k - (q.all - 1) / 2.0) * 19, 96), 6.5, Color("c83a4a") if k < q.got else Color(0, 0, 0, 0.18))
 			else: middle(r.get_center() + Vector2(0, 14), "?", 42, Color("8a6a50"), Kit.title)
 			draw_circle(r.position + Vector2(r.size.x / 2, 4), 5, Color("c83a3a"))
+			var when: String = "today" if q.name in o.get("here", {}) and q.met else "tomorrow" if q.met and q.name == o.get("due", "") and side == 0 else ""
+			if when != "":
+				var w := Kit.bold.get_string_size(when, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x + 14
+				draw_rect(Rect2(r.position + Vector2((r.size.x - w) / 2, 62), Vector2(w, 22)), Color("8a2a4a") if when == "today" else Color("2a6a72"))
+				middle(r.position + Vector2(r.size.x / 2, 79), when, 17, Color.WHITE, Kit.bold)
 			if i == at: draw_rect(r.grow(3), UI.PINK, false, 4)
+		if side == 0 and o.get("next", "") != "": text(size / 2 + Vector2(150, -234), o.next, 21, Color("ffe0b0"), Kit.bold)
 		var q: Dictionary = all()[at]
 		var x := size / 2 + Vector2(150, -190)
 		text(x, q.name if q.met else "Nobody yet", 36, UI.AMBER, Kit.bold)
-		para(Kit.ui, x + Vector2(0, 42), q.about, HORIZONTAL_ALIGNMENT_LEFT, 410, 24, -1, UI.TEXT)
+		para(Kit.ui, x + Vector2(0, 42), (("In today, %s. " % o.here[q.name] if q.met and q.name in o.get("here", {}) else "") + q.about), HORIZONTAL_ALIGNMENT_LEFT, 410, 24, -1, UI.TEXT)
 		if q.met and q.note != "":
 			var tall := Kit.hand.get_multiline_string_size(q.note, HORIZONTAL_ALIGNMENT_LEFT, 372, 22).y
 			var c := Rect2(x + Vector2(0, minf(124.0, 418.0 - tall)), Vector2(410, tall + 42))

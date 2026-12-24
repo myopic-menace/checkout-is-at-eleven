@@ -865,7 +865,7 @@ func tick(dt: float, at: Vector3) -> void:
 			inside_house = hs
 		if hs != "":
 			_open_house(hs, true)
-	if not bright: _look(dt, at)
+	if not bright: _look(dt, at if from_ == Vector3.INF else from_)
 	for n: String in folk:
 		var p: Person = folk[n]
 		if things.has("@" + n): things["@" + n]["at"] = p.get_meta("below", p.position) # somebody on a roof's talked to from underneath
@@ -1017,6 +1017,9 @@ func _hide_unseen() -> void:
 			var r: Rect2i = rooms[inside].rect
 			on = q[2][2] <= (r.position.y if q[2][1] == 0 else r.position.x)
 		n.visible = on
+
+
+var from_ := Vector3.INF # where it's being looked at from, when that isn't where you are
 
 
 ## He's jumped somewhere else in the same room: looks all the way round at once.

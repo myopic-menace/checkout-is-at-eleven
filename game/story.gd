@@ -29,6 +29,7 @@ var later: Later
 var staff: Staff
 var finale: Finale
 var strays: Strays
+var today: Today
 var rounds: Rounds
 var fixup: Fixup # mending the place
 var cabins: Cabins # and who comes to stay in the rest of it
@@ -59,6 +60,8 @@ func _init() -> void:
 	finale.s = self
 	strays = Strays.new()
 	strays.s = self
+	today = Today.new()
+	today.s = self
 	rounds = Rounds.new()
 	rounds.s = self
 	fixup = Fixup.new()
@@ -119,7 +122,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, fixup, cabins, nights, regulars, between, manner, cats, nods]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 	nights.ready()
@@ -202,6 +205,10 @@ func begin_step() -> void:
 		if G.place == "town": town.settle()
 	show_goal()
 	if now.has("start"): await now.start.call()
+	if G.place == "town" and running and not rounds.day.on():
+		await strays.glance()
+		strays.word()
+		today.show()
 	if now.get("auto", false):
 		g.busy += 1
 		await now.do.call("")

@@ -125,11 +125,38 @@ func fresh() -> void:
 func quiet() -> bool: return G.place == "town" and s.dream() == null and not s.now.has("live") and not s.now.get("auto", false) and not s.rounds.bell.on
 
 
+## The first tip there ever is, and it happens to be enough for the sign. He doesn't bring the rest of it up till day four.
+func first() -> bool: return G.day < 4 and G.did("dream_breakfast") and not did("sign") and G.tips >= JOBS.sign[1] and not s.rounds.sandbox.on()
+
+
+## Whatever could be done with what's in the jar: the least of it first. "" if there's nothing.
+func next() -> String:
+	if G.day < 4: return ""
+	var l := JOBS.keys().filter(can)
+	l.sort_custom(func(a: String, b: String) -> bool: return JOBS[a][1] < JOBS[b][1])
+	return "" if l.is_empty() else l[0]
+
+
+func _first() -> void:
+	if not G.did("walt_first"):
+		G.done("walt_first")
+		await g.talk([["Walt", "You jingle. That'll be a tip."]])
+		g.show_off(Vector3(34.0, 1.5, 34.4), 10.0)
+		await g.talk([["Walt", "See the big sign, by the road? It makes out we've no room. We've always got room. I'd like it to say there's a bit."]])
+		g.cam_back()
+	if await g.ask("Walt", "Eight dollars, and I'll do the ladder.", ["Go on, then. ($8)", "Not just now."], 1) != 0: return
+	await mend("sign")
+	await g.talk([["Walt", "That's what a tip's for. There's plenty more wants doing. I'm writing you a list."]])
+
+
 func walt() -> bool:
+	if first() and quiet():
+		await _first()
+		return true
 	if G.day < 4 or not quiet(): return false
 	if not G.did("walts_list"):
 		G.done("walts_list")
-		await g.talk([["Walt", "You've been getting tips. I've seen you. You jingle."], ["Walt", "I've got a list. Everything that's wrong with this place. Maureen says it's a motel, it's allowed to be a bit wrong. I say it could be five stars."], ["You", "How many is it now?"], ["Walt", "June gave it one. She said that was for being there."],
+		await g.talk([["Walt", "You've been getting tips. I've seen you. You jingle." if not did("sign") else "That sign's brought two people in. One was lost, but still."], ["Walt", "I've got a list. Everything that's wrong with this place. Maureen says it's a motel, it's allowed to be a bit wrong. I say it could be five stars."], ["You", "How many is it now?"], ["Walt", "June gave it one. She said that was for being there."],
 			["Walt", "You put in what you can spare, I'll do the ladders, you do the painting. It's by the laundry. It's on a bit of door."]])
 		await list()
 		return true
@@ -193,7 +220,9 @@ func mend(id: String) -> void:
 	await rebuild(JOBS[id][5])
 	Sound.play("win")
 	G.save()
+	if many() == 1 and id == "sign": g.show_off(Vector3(34.0, 2.0, 34.4), 9.0) # a good look at what it bought
 	await g.talk(SAID[id])
+	g.cam_back()
 	if stars() > was and stars() == floorf(stars()): await _june(int(stars()))
 
 
@@ -232,7 +261,7 @@ func use(id: String) -> bool:
 			elif not quiet(): await g.talk(["Not now. You've got your hands full."])
 			elif not G.did("walts_list"): await walt()
 			else: await list()
-		"guests": await g.play(Works.Guests.new({"who": s.regulars.board(), "more": s.manner.board() if G.flags.has("visitors") or s.manner.kind() != "" else []}))
+		"guests": await g.play(Works.Guests.new({"here": s.regulars.here(), "next": s.regulars.expecting(), "due": Stories.ALL[s.regulars.next()].who if s.regulars.next() != "" else "", "who": s.regulars.board(), "more": s.manner.board() if G.flags.has("visitors") or s.manner.kind() != "" else []}))
 		"board": await _dive()
 		"rush": await _rush()
 		"fire": await _fire()

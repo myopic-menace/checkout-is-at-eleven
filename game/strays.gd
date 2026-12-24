@@ -174,6 +174,10 @@ func _ask(key: String, options: Array, n: Node3D = null) -> bool:
 	if n: n.visible = false
 	await g.talk([q[way]])
 	if way == LOOSE: _put(key)
+	if way == KEEP: _show_shelf()
+	if not G.did("chose_" + way): # what it comes to, the first time each way
+		G.done("chose_" + way)
+		g.ui.toast(["You kept something", "You gave something back", "You set something loose"][i], ["It'll be on top of the shelf in your room, Room 0.", "People write, when they've got home. The mailbox is on the street.", "It lives in town now. You'll run into it, and people will talk about it."][i], UI.TEAL)
 	return true
 
 
@@ -182,7 +186,53 @@ func _ask(key: String, options: Array, n: Node3D = null) -> bool:
 ## In town: the ones that are loose, the letters, and a box for whatever was cleared away before anybody asked you.
 func dress() -> void:
 	_out = []
+	_kept = []
 	for key: String in choices(): if what(key) == LOOSE: _put(key)
+	_show_shelf()
+
+
+var _kept: Array = [] # and the ones on top of your shelf
+const TOP := [[55.42, 8.98], [55.42, 8.6], [55.42, 8.22]]
+
+
+## The last few that were kept, where they can be seen from the bed.
+func _show_shelf() -> void:
+	var p := s.town.p
+	if p == null or not is_instance_valid(p): return
+	for n: Variant in _kept: if is_instance_valid(n): n.free()
+	_kept = []
+	var l := shelf()
+	l = l.slice(maxi(0, l.size() - TOP.size()))
+	for i in l.size():
+		var q: Dictionary = ALL[l[i]]
+		var n := s.town.add(q.draw[0], TOP[i][0], TOP[i][1], 60, q.draw[1], {"y": 1.92, "free": true})
+		var big: Vector3 = n.get_meta("size", Vector3.ONE)
+		n.scale = Vector3.ONE * minf(q.draw[2], 0.42 / maxf(0.1, maxf(big.x, maxf(big.y, big.z))))
+		_kept.append(n)
+
+
+## Once, on the way out of the room: there it goes. After that you know.
+func glance() -> void:
+	if G.place != "town" or G.did("glanced") or count(LOOSE) == 0: return
+	G.done("glanced")
+	for q: Array in _out:
+		if not is_instance_valid(q[0]): continue
+		g.busy += 1
+		g.show_off(q[0], 9.0)
+		var near := s.town.whereabouts("stray_" + String(q[2]))
+		g.ui.toast(ALL[q[2]].name, "It's moved in%s." % (", by %s" % near if near != "" else ""), UI.AMBER)
+		await g.wait(2.6)
+		g.cam_back()
+		g.busy -= 1
+		return
+
+
+## First thing, if the mail's been.
+func word() -> void:
+	var l := letters()
+	if l.is_empty() or G.place != "town" or int(G.flags.get("post_day", -1)) == today(): return
+	G.flags["post_day"] = today()
+	g.ui.toast("You've got post", "It's from %s. The mailbox is on the street." % s.dreams[l[0]].own, UI.PINK)
 
 
 func _put(key: String) -> void:
@@ -214,7 +264,8 @@ func undecided() -> Array:
 
 
 func letters() -> Array:
-	return choices().keys().filter(func(k: String) -> bool: return what(k) == BACK and not G.did("post_" + k) and today() >= int(choices()[k][1]) + 2)
+	var wait := 2 if choices().keys().any(func(k: String) -> bool: return G.did("post_" + k)) else 1 # the first one's quick
+	return choices().keys().filter(func(k: String) -> bool: return what(k) == BACK and not G.did("post_" + k) and today() >= int(choices()[k][1]) + wait)
 
 
 func use(id: String) -> bool:
