@@ -24,6 +24,8 @@ func after(_id: String) -> void: pass
 func tick(_dt: float) -> void: pass
 ## What's to be moved when the dream's had a second time, for rounds.gd.
 func again() -> void: pass
+## Something in it's been used that it sees to by itself. Whether it has.
+func pressed(_id: String) -> bool: return false
 ## Where to head first, on the way to somewhere that can't just be walked to.
 func via(to: Vector3) -> Vector3: return to
 

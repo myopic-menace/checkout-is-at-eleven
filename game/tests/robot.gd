@@ -486,6 +486,7 @@ func _extra() -> bool:
 	for id: String in ids:
 		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id + str((g.you.position / 9.0).round()) if id.begins_with("soap_") or id.begins_with("sock_") else "")
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
+		if id.begins_with("lift") and G.place == "dream_lift": continue # it rides those by standing in them
 		if G.step_id.begins_with("r_") and not id.begins_with("w_") or G.step_id.begins_with("v_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
 		if G.place != "town" and not id.begins_with("soap_") and not id.begins_with("sock_") and id != aim and not _near_enough(id): continue
 		if id == "@The Squirrel" and G.step_id == "dog_chase": continue
