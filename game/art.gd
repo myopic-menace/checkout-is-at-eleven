@@ -19,6 +19,9 @@ static func pic(name_: String) -> Texture2D:
 	return t
 
 
+static func let_go() -> void: _held = {}
+
+
 ## Somebody's painted face, or nothing, and then it's their own small one. "wow" is for when they shout.
 static func face(who: String, mood := "") -> Texture2D:
 	if who == "You": return null

@@ -57,6 +57,14 @@ func _ready() -> void:
 	title()
 
 
+## The places that aren't on screen aren't in the tree, so nothing else would tidy them away.
+func _exit_tree() -> void:
+	for p: Variant in towns.values():
+		if is_instance_valid(p) and not p.is_inside_tree(): p.free()
+	towns = {}
+	Art.let_go()
+
+
 # ---------------------------------------------------------------- the title, and pages
 
 func title() -> void:
