@@ -1,5 +1,6 @@
 #!/bin/bash
 # A robot plays the whole story, from the first morning to the end. tools/play_through.sh [built game]
+# SHARE=2/4 plays the second quarter of the parts, so that four machines can do it between them.
 set -uo pipefail
 cd "$(dirname "$0")/.."
 if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
@@ -50,6 +51,12 @@ parts=(
   "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
   "days2 --days=6 --seed=13"
 )
+if [ -n "${SHARE:-}" ]; then # one in every so many
+  mine=()
+  for i in "${!parts[@]}"; do [ $((i % ${SHARE#*/})) = $((${SHARE%/*} - 1)) ] && mine+=("${parts[$i]}"); done
+  parts=("${mine[@]}")
+fi
+[ "${#parts[@]}" -gt 0 ] || exit 1
 rm -f build/robot-*
 for q in "${parts[@]}"; do
   while [ "$(jobs -rp | wc -l)" -ge "$(nproc)" ]; do wait -n; done
