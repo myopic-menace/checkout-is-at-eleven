@@ -34,7 +34,7 @@ const NOTES := [
 	"Somebody asked me what I'd put in a museum. I said the noise a bed makes when you get in it.",
 	"I sat up with one of them till it got light. We didn't say anything. It was the best chat I've had all year.",
 	"I broke a cup today. I've put it back together. It pours out of the side now. I like it more.",
-	"The zip always sticks at the same place. Don't pull. Go back a bit, and then go on. That's a tip for most things.",
+	"The zipper always sticks at the same place. Don't pull. Go back a bit, and then go on. That's a tip for most things.",
 	"Last one. I took the late checkout. The cart's yours. You were always going to be good at it. P.S. It's the LEFT wheel."]
 ## What they say when they've a feeling they've met you.
 const FEELING := {

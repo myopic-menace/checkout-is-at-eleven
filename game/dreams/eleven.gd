@@ -143,7 +143,7 @@ func _wakes(_id: String) -> void:
 	await g.wait(1.4)
 	await g.talk(["It opens its eyes.", "They're brown. You don't know why you'd thought they'd be anything else. They're as big as swimming pools, and there's a very small housekeeper in each of them.", ["Room 11", "..."], ["Room 11", "...you're LITTLE..."], ["You", "You're not."], ["Room 11", "...i know. i'm sorry. i do try and lie flat..."],
 		["Room 11", "...is it eleven?..."], ["You", "It's nearly eleven."], ["Room 11", "...then i've got to get up. they said eleven. i've got to get up, and there's a town on me. there's a SCHOOL. i can feel the little chairs..."], "There's a tear. It's about a pond. A duck comes down on it.", ["Room 11", "...i can't get up without tipping them all off. and i can't NOT..."],
-		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was cheek..."], ["You", "I'm housekeeping. Hold on. There's a FORM."]])
+		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was a lot to ask..."], ["You", "I'm housekeeping. Hold on. There's a FORM."]])
 	g.cam_back()
 
 
@@ -206,5 +206,5 @@ func _bed(_id: String) -> void:
 	await g.talk(["It takes its boots off. It does it sitting on the edge of the Rockies. It puts them side by side.", "It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way.", "And you go all the way round, with everybody, and you do it properly. Hospital corners."])
 	await g.play(Small.Bed.new({"who": "everybody"}))
 	Sound.play("stamp", 0.0, 0.5)
-	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zip", "(from a very long way down) I'm a WHOLE ZIP!"]])
+	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zipper", "(from a very long way down) I'm a WHOLE ZIPPER!"]])
 	await s.finale.ending()

@@ -71,13 +71,13 @@ const THINGS := {"Biscuit": ["d_dog", 0.72, 1.0], "Sunny": ["d_sunny", 1.1, 2.6]
 	"The Comet": ["d_regular", 1.4, 2.2, {"n": 0}], "The Satellite": ["d_regular", 1.3, 2.6, {"n": 1}], "The Small Moon": ["d_regular", 1.15, 2.2, {"n": 2}], "Somebody From Further Out": ["d_regular", 1.5, 2.4, {"n": 3}],
 	"The Press": ["d_newspress", 1.9, 3.4], "The Penguin": ["d_rider", 1.4, 1.7, {"n": 0}], "The Cactus": ["d_rider", 1.4, 1.8, {"n": 1}], "The Deckchair": ["d_rider", 1.2, 1.7, {"n": 2}], "The Owl": ["d_rider", 1.4, 1.6, {"n": 3}],
 	"The Attendant": ["d_attendant", 1.6, 1.8], "The Punchline": ["d_late", 1.15, 1.7, {"n": 0}], "Tuesday's Sleep": ["d_late", 1.15, 1.7, {"n": 1}], "The Right Thing To Say": ["d_late", 1.1, 1.7, {"n": 2}],
-	"The Heron": ["d_heron", 18.8, 7.0], "The Zip": ["d_zip", 1.6, 4.4], "The Other One": ["d_friend", 7.2, 16.0]}
+	"The Heron": ["d_heron", 18.8, 7.0], "The Zipper": ["d_zip", 1.6, 4.4], "The Other One": ["d_friend", 7.2, 16.0]}
 const INKS := {"Biscuit": "ffc070", "Sunny": "ffd840", "The Bell": "ffe0a0", "The Sock": "ffb0c0", "The Clerk": "a0e0b0", "The Prompter": "fff0f0", "The Moon": "fff0c0", "The Boots": "a0b8e8", "The Squirrel": "ffc060", "The Operator": "90f0c0", "The Case": "ffa0a0", "Room 11": "c8b0ff", "The Cart": "b0d0e0", "The Whale": "90c0ff", "The Eleventh Sheep": "f0f0e0", "The Cherries": "ff8a9a", "The Grapes": "d0a0ff", "The Pineapple": "ffe060",
 	"The Canyon": "ff9ac8", "The Left Mitten": "ff9080", "The Right Mitten": "ffa8a0", "The Host": "ff9ad8", "The Judges": "ffe0a0",
 	"The Librarian": "a0e8c8", "The Smallest Mountain": "f0d0c0", "The Foreman": "ff9a88", "The Cashier": "b8d0ff", "The Little Cloud": "e0e8ff", "The Groom": "c8c0e8", "The Bride": "ffd0dc",
 	"The Moth": "ffe0b0", "The Clock": "ffe08a", "The Largest Pear": "d8f080", "The Proctor": "f0c0a0", "The Mayor": "b0e080", "The Comet": "a0ecff", "The Satellite": "ffe8a0", "The Small Moon": "e8e0d0", "Somebody From Further Out": "90f0b8",
 	"The Press": "a8d8d8", "The Penguin": "a8c8ff", "The Cactus": "90e090", "The Deckchair": "ffe070", "The Owl": "e8c8a0", "The Attendant": "ff9aa0", "The Punchline": "ffd890", "Tuesday's Sleep": "c8b8ff", "The Right Thing To Say": "ffffff",
-	"The Heron": "a8c8ff", "The Zip": "ffd070", "The Other One": "c8e890",
+	"The Heron": "a8c8ff", "The Zipper": "ffd070", "The Other One": "c8e890",
 	"The Lighthouse": "ffe090", "Tuesday": "ffa080", "Sunday": "ffd070", "Monday": "a0b0d0", "Wednesday": "a0d8a0", "Thursday": "c0a8f0", "Friday": "ff98c0", "Saturday": "80dce8", "The General": "90d0b8", "The Next Man": "a0c0b0", "The Major": "c0c0e0", "The Corporal": "d8c8d8", "The Private": "a8b8d8", "The Baker": "f0c8a0",
 	"Mrs. Fog": "d8e8f4", "The Foghorn": "f0b860", "The Painter": "e0d0e0", "The Traffic Light": "ffe060", "The Umbrella": "ff98a8", "The Sofa": "c8a0f0", "A Drop": "90e4ff", "The Echo": "ffe8c8", "The Snowman": "e8f0ff", "The Sandman": "f0d898", "The Snail": "e0a088", "The Kettle": "ff9a88", "The Chandelier": "ffeab0", "Nobody": "c8b8d8", "The Small Door": "ffd860", "Six And A Bit": "c8a8ff", "Somebody's Shadow": "a898e8", "Gravy": "f0c090"}
 

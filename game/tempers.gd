@@ -23,7 +23,7 @@ const ALL := {
 		"sweet": ["I know everybody's extension, dear. {b}'s is the only one I dial with my eyes shut.", "{b} said \"good morning, Nell\". I said \"which floor?\" I don't know WHY."],
 		"yes": ["Well, that's plain enough. Going down, dear. {b}'s door.", "Nobody ever just SAYS it. Thank you. I'll ring. No, I'll walk. No, I'll ring, and THEN walk."], "no": ["I've had nine cups, dear. If I have another I'll be able to hear colors.", "That's kind. It's got a skin on it. So have I."]},
 	"museum": {"love": "quiet", "hate": "joke",
-		"pals": ["{b} came in and looked at a mug for an hour. That's my kind of person.", "I fixed {b}'s zip. {b} fixed my shelf. Nobody was charged."],
+		"pals": ["{b} came in and looked at a mug for an hour. That's my kind of person.", "I fixed {b}'s zipper. {b} fixed my shelf. Nobody was charged."],
 		"row": ["{b} said it was cheaper up the road. There isn't a \"up the road\". It's a cliff.", "{b} put a mug back facing the wrong way. I've turned it round. I've turned it round LOUDLY."],
 		"sweet": ["I've put a sticker on a thing. It says \"not for sale\". It's for {b}.", "{b} asked the price of something, and I said \"yes\"."],
 		"yes": ["...", "Hm. Good. I'll shut the shop for ten minutes. I'll go and stand near {b}."], "no": ["I don't really do jokes. I had one in stock. It went back.", "Is there a second half to that, or was that it?"]},

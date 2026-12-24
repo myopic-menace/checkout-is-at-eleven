@@ -102,7 +102,7 @@ const MIND := {
 	"socks": {"mix": ["The Sock", "Desert"], "place": "a desert, and it wants darning", "stuff": "lambswool",
 		"leak": [["d_bigsock", {"c": "c85a4a", "w": "f0e0c0"}, 0.5], ["d_wool", {}, 0.5], ["d_loner", {"n": 1}, 1.4], ["d_oddsock", {"n": 3}, 2.0], ["d_loner", {"n": 3}, 1.2]],
 		"things": [["d_loner", {"n": 0}, 0.8, "A sock, standing up"], ["d_wool", {}, 0.24, "A ball of wool"], ["d_moth", {}, 0.5, "A moth in a bow tie"]], "run": ["odd ones", "d_loner", "It only wanted to be asked.", 0.6],
-		"voice": "There's {stuff} all through the whites, dear. It won't come out. It says it's comfortable.", "lost": "I only leant in to see if there was one left at the back. And I've come out in {place}.", "met": "I've done {who} a bit of darning. They hadn't even noticed the hole. You could see right THROUGH it.", "swap": "That's never {thing}! I'd give you a pair for that. A real pair."},
+		"voice": "There's {stuff} all through the whites, dear. It won't come out. It says it's comfortable.", "lost": "I only leaned in to see if there was one left at the back. And I've come out in {place}.", "met": "I've done {who} a bit of darning. They hadn't even noticed the hole. You could see right THROUGH it.", "swap": "That's never {thing}! I'd give you a pair for that. A real pair."},
 	"clock": {"mix": ["Lake", "Clock"], "place": "a lake, and it's nearly eleven", "stuff": "minutes",
 		"leak": [["d_minute", {}, 1.4], ["d_numeral", {"n": 11}, 0.7], ["d_giantclock", {}, 0.3], ["d_numeral", {"n": 3}, 0.6], ["d_minute", {}, 1.1]],
 		"things": [["d_minute", {}, 0.8, "A minute, in hand"], ["d_numeral", {"n": 5}, 0.35, "A five"], ["toolbox", {}, 0.8, "A box of wrenches"]], "run": ["minutes", "d_minute", "Got one. Take it. Sit down with it.", 0.6],

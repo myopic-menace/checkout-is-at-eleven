@@ -109,7 +109,7 @@ func _back(_id: String) -> void:
 
 
 func _hush(_id: String) -> void:
-	await g.talk([["Wednesday", "Psst. Don't look at Tuesday. You're looking. DON'T."], ["Wednesday", "We've been doing the sums. Four thousand years, and nobody's ever done anything for Tuesday's birthday."], ["You", "When is it?"], ["Wednesday", "It's a Tuesday. It's EVERY Tuesday. That's fifty-two a year. We're two hundred thousand cakes behind."],
+	await g.talk([["Wednesday", "Psst. Don't look at Tuesday. You're looking. DON'T."], ["Wednesday", "We've been doing the math. Four thousand years, and nobody's ever done anything for Tuesday's birthday."], ["You", "When is it?"], ["Wednesday", "It's a Tuesday. It's EVERY Tuesday. That's fifty-two a year. We're two hundred thousand cakes behind."],
 		["Wednesday", "Friday's done balloons. Friday's also let go of the balloons."], ["Friday", "WOOOO! ...Sorry."]])
 
 
