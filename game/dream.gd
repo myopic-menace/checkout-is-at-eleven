@@ -138,6 +138,11 @@ func slide(n: Node3D, to: Vector3, secs := 1.0) -> void:
 	t.tween_property(n, "position", to, secs if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)
 
 
+## Something too big to carry, that goes where it's pushed from: see story.gd.
+func herd(n: Node3D, home: Vector3, dt: float, near_ := 4.2, pace := 1.7, there := 3.0, wide := 1.4) -> bool: return s.herd(n, home, dt, near_, pace, there, wide)
+func behind(n: Node3D, home: Vector3, off := 1.8) -> Vector3: return s.behind(n, home, off)
+
+
 ## The last thing in every dream: the corners get tucked in, somebody wakes up, and it's eleven.
 func tuck(back: Callable) -> void:
 	var n := node("bed")

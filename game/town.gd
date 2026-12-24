@@ -398,7 +398,7 @@ func hall() -> Place:
 const HALLWAY := ["This motel doesn't have a hallway.", "10. 12. 10. 12.", "It's carpet. It's a bit warm. It's going up and down, very slowly, about as much as a chest does.", "10. 12. The cart isn't with you. You hadn't noticed it go.", "Something is humming the jukebox song.", "There's no way of telling how long you've been walking. Long enough to have opinions about the wallpaper."]
 
 
-func hall_long() -> int: return 2 + G.day
+func hall_long() -> int: return 2 + G.day if G.day < 4 else 2 # it knows you by now
 
 
 ## Walk far enough and it moves you back, without a word. After enough of that, there's an end to it.

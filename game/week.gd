@@ -58,8 +58,9 @@ func steps() -> Array:
 		{"id": "hall6", "place": "hall", "goal": "Read it to Room 11", "at": "door11", "verb": "Sit down and read", "do": _hall6},
 	]
 	out += s.later.steps()
+	out += s.staff.steps()
 	out += [
-		{"id": "rest", "day": 10, "hour": 9.0, "spot": "bed", "goal": "Do the rounds", "sub": "Any room, in any order. Your bed's there when you've had enough.", "cart": true, "stay": true, "start": s.rounds.morning, "do": s.rounds.use}]
+		{"id": "rest", "day": Days.DONE, "hour": 9.0, "spot": "bed", "goal": "Do the rounds", "sub": "Any room, in any order. Your bed's there when you've had enough.", "cart": true, "stay": true, "start": s.rounds.morning, "do": s.rounds.use}]
 	return out
 
 

@@ -80,6 +80,7 @@ func guests() -> Dictionary:
 		"ask": here.Maureen = [90.2, 33.4, 90]
 	s.week.guests(here)
 	s.later.guests(here)
+	s.staff.guests(here)
 	return here
 
 
@@ -322,6 +323,7 @@ func _eleven(_id: String) -> void:
 
 func news() -> Array:
 	if G.day in [7, 8, 9]: return s.later.news()
+	if G.day in [10, 11, 12]: return s.staff.news()
 	if G.day > 3: return s.week.news()
 	return {1: ["THE YAWNER. Ten cents, or whatever.", "NEW HOUSEKEEPER ARRIVES, LOOKS AT GUTTERS.", "Weather: some. Lost: one slipper, left. Found: one slipper, left, but it says it isn't hers.", "Letters: \"Sir, my dream was too short and I would like another.\" B., Room 8."],
 		2: ["THE YAWNER. Ten cents, or a good fact.", "TRUCKER NOT IN A HURRY, WITNESSES SAY.", "DOG CHECKS OUT, LEAVES FIVE-STAR REVIEW. (It's a paw print. There are five bits to it.)", "Weather: warm air from the Gap, smelling of linen. Same as ever."],
@@ -363,4 +365,11 @@ const TALK := {
 
 
 func lines(who: String) -> Array:
-	return TALK.get(who, {}).get(G.day, ["Mm."]) if G.day < 4 else (Later.TALK if G.day in [7, 8, 9] else Week.TALK).get(who, {}).get(mini(G.day, 10), ["Mm."])
+	if G.day >= DONE: return Week.TALK.get(who, {}).get(10, ["Mm."])
+	for t: Dictionary in [TALK, Week.TALK, Later.TALK, Staff.TALK]:
+		if t.get(who, {}).has(G.day): return t[who][G.day]
+	return ["Mm."]
+
+
+## The first day after the story, when it's rounds from then on.
+const DONE := 13
