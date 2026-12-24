@@ -47,18 +47,18 @@ const MIND := {
 		"leak": [["d_phonetree", {"n": 2}, 0.9], ["d_deskphone", {"c": "ff7ab0"}, 2.0], ["mushroom", {}, 1.4], ["d_storm", {"n": 1}, 0.9], ["d_deskphone", {"c": "8affd0"}, 1.5]],
 		"things": [["d_deskphone", {"c": "ffd070"}, 1.2, "A telephone"], ["d_storm", {"n": 0}, 0.7, "A small storm"], ["mushroom", {}, 1.0, "A mushroom, on hold"]], "run": ["wrong numbers", "d_deskphone", "\"Sorry, wrong number,\" it says.", 1.0],
 		"voice": "I picked one up, by mistake. It was just {stuff}. I said I'd call it back.", "lost": "I was hiding. I think I've overdone it. This is {place}.", "met": "I've given {who} my number. My REAL number. I feel a bit sick. It's nice.", "swap": "That's {thing}, isn't it? It looks restful. It looks like it never rings."},
-	"opera": {"mix": ["Opening", "Night"], "place": "a theatre, on the side you're not meant to see", "stuff": "applause",
+	"opera": {"mix": ["Opening", "Night"], "place": "a theater, on the side you're not meant to see", "stuff": "applause",
 		"leak": [["d_seatlamp", {"n": 1}, 1.4], ["d_wave", {"w": 6.0, "c": "2a7ac0", "g": 0.15}, 0.9], ["d_prop", {"n": 0}, 2.4], ["d_seatlamp", {"n": 4}, 1.4], ["d_chandelier", {}, 0.6]],
-		"things": [["d_prop", {"n": 0}, 1.4, "A hat with a feather in it"], ["d_prop", {"n": 2}, 1.4, "A moustache"], ["d_seatlamp", {"n": 7}, 0.9, "A member of the audience"]], "run": ["critics", "d_seatlamp", "\"Bold,\" it says. \"Too bold.\"", 0.8],
+		"things": [["d_prop", {"n": 0}, 1.4, "A hat with a feather in it"], ["d_prop", {"n": 2}, 1.4, "A mustache"], ["d_seatlamp", {"n": 7}, 0.9, "A member of the audience"]], "run": ["critics", "d_seatlamp", "\"Bold,\" it says. \"Too bold.\"", 0.8],
 		"voice": "There's {stuff} in the second act! It's getting a bigger hand than I am!", "lost": "I went off on the LEFT. I've never gone off on the left. Nobody told me it was {place}!", "met": "{who} has NOTES. They're good ones. I've written them on my cuff.", "swap": "Give me {thing}, and I'll give you the performance of a LIFETIME. It needn't be mine."},
 	"tide": {"mix": ["Low", "Tide"], "place": "the seaside, and it's coming in", "stuff": "sea",
 		"leak": [["d_coral", {"c": "ff7a8a"}, 1.1], ["d_paperboat", {}, 1.6], ["d_buoy", {}, 1.4], ["d_weedrock", {"n": 2}, 1.1], ["d_bubbles", {}, 1.3]],
 		"things": [["d_paperboat", {}, 1.0, "A paper boat"], ["d_coral", {"c": "ffb05a"}, 0.6, "A bit of coral"], ["d_buoy", {}, 0.8, "A buoy"]], "run": ["paper boats", "d_paperboat", "It says it was only going round the corner.", 0.9],
-		"voice": "I swallowed some {stuff} on length nine. I did stop. I asked whose it was. Nobody KNEW.", "lost": "I came up for air, and it was {place}. Do you know which way the wall is?", "met": "We've been the other side of a wall all week, me and {who}. I knocked. I got a knock BACK.", "swap": "I'd stop swimming for {thing}. I've stopped for less. I stopped for a biscuit."},
+		"voice": "I swallowed some {stuff} on length nine. I did stop. I asked whose it was. Nobody KNEW.", "lost": "I came up for air, and it was {place}. Do you know which way the wall is?", "met": "We've been the other side of a wall all week, me and {who}. I knocked. I got a knock BACK.", "swap": "I'd stop swimming for {thing}. I've stopped for less. I stopped for a cookie."},
 	"train": {"mix": ["The Night", "Train"], "place": "a railway, and it's running", "stuff": "sheep",
 		"leak": [["d_sheep", {"n": 0, "hat": 2}, 1.4], ["d_glimlamp", {"lit": 1}, 1.3], ["d_sheep", {"n": 0, "hat": 3}, 1.2], ["d_quilthill", {}, 0.35], ["d_glimlamp", {"lit": 1}, 1.0]],
 		"things": [["d_sheep", {"n": 0, "hat": 1}, 0.9, "A sheep with a ticket"], ["d_glimlamp", {"lit": 1}, 0.9, "A carriage lamp"], ["d_loco", {}, 0.16, "A very small engine"]], "run": ["sheep", "d_sheep", "Baa. It's got a season ticket.", 0.8],
-		"voice": "I looked out of the window, dear, and it was {stuff} as far as you could see. I thought, that's not my stop.", "lost": "I got off to stretch my legs, and off it went. So I'm in {place}. I'm having a lovely time.", "met": "I'm knitting {who} a sheep. It's just a jumper. It's a jumper with a FACE.", "swap": "I'd swap my window seat for {thing}. I would. I've seen the hills."},
+		"voice": "I looked out of the window, dear, and it was {stuff} as far as you could see. I thought, that's not my stop.", "lost": "I got off to stretch my legs, and off it went. So I'm in {place}. I'm having a lovely time.", "met": "I'm knitting {who} a sheep. It's just a sweater. It's a sweater with a FACE.", "swap": "I'd swap my window seat for {thing}. I would. I've seen the hills."},
 	"jelly": {"mix": ["Jelly", "Canyon"], "place": "a canyon, and it WOBBLES", "stuff": "jelly",
 		"leak": [["d_jelly", {"c": "ff5a8a", "y": 1.7}, 1.2], ["d_fruit", {"n": 0}, 1.2], ["d_boing", {}, 0.8], ["d_fruit", {"n": 2}, 1.1], ["d_bigspoon", {}, 0.5]],
 		"things": [["d_fruit", {"n": 0}, 0.7, "A cherry or two"], ["d_jelly", {"c": "ffb04a", "y": 1.6}, 0.8, "A jelly"], ["d_fruit", {"n": 1}, 0.7, "Some grapes"]], "run": ["grapes", "d_fruit", "It's laughing. It can't run and laugh.", 0.6],
@@ -91,7 +91,7 @@ const MIND := {
 		"leak": [["d_cloud", {"c": "f0f2fa"}, 0.8], ["d_umbrella", {"c": "d84a5a"}, 1.4], ["d_jar", {"n": 0}, 1.4], ["d_umbrella", {"c": "3a8ab0"}, 1.2], ["d_jar", {"n": 2}, 1.4]],
 		"things": [["d_jar", {"n": 1}, 1.0, "A jar of soft rain"], ["d_umbrella", {"c": "f0b040"}, 0.9, "An umbrella"], ["d_jar", {"n": 3}, 1.0, "A jar of thunder"]], "run": ["stray breezes", "d_umbrella", "It turned inside out. It's embarrassed.", 0.8],
 		"voice": "I only asked if they'd got anything COOLER, and they sold me {stuff}!", "lost": "I was looking for the changing rooms. It's {place}. They haven't got it in my size.", "met": "{who} and I have gone halves on a breeze.", "swap": "How much is {thing}? Does it come in a shade? Does it GIVE any shade?"},
-	"cake": {"mix": ["Cake", "City"], "place": "a wedding, and it's three storeys up", "stuff": "icing",
+	"cake": {"mix": ["Cake", "City"], "place": "a wedding, and it's three stories up", "stuff": "icing",
 		"leak": [["d_choux", {}, 1.4], ["d_bigcandle", {"n": 1}, 0.45], ["d_cakeslice", {}, 1.0], ["d_choux", {}, 1.1], ["d_bigcandle", {"n": 3}, 0.35]],
 		"things": [["d_cakeslice", {}, 0.6, "A slice of the north side"], ["d_choux", {}, 0.7, "A wedding guest"], ["d_bigcandle", {"n": 2}, 0.2, "A candle that comes back"]], "run": ["wedding guests", "d_choux", "It was only going for the buffet.", 0.7],
 		"voice": "There is {stuff} upon my cravat. One isn't angry. One is simply letting you know it's there.", "lost": "I stepped out to practise my speech, and stepped back into {place}. Nobody laughed at the bit about the fish.", "met": "I have lent {who} the second-best cravat. There's no greater trust.", "swap": "A gentleman never asks for {thing}. A gentleman coughs, and looks at it."},
@@ -105,7 +105,7 @@ const MIND := {
 		"voice": "There's {stuff} all through the whites, dear. It won't come out. It says it's comfortable.", "lost": "I only leant in to see if there was one left at the back. And I've come out in {place}.", "met": "I've done {who} a bit of darning. They hadn't even noticed the hole. You could see right THROUGH it.", "swap": "That's never {thing}! I'd give you a pair for that. A real pair."},
 	"clock": {"mix": ["Lake", "Clock"], "place": "a lake, and it's nearly eleven", "stuff": "minutes",
 		"leak": [["d_minute", {}, 1.4], ["d_numeral", {"n": 11}, 0.7], ["d_giantclock", {}, 0.3], ["d_numeral", {"n": 3}, 0.6], ["d_minute", {}, 1.1]],
-		"things": [["d_minute", {}, 0.8, "A minute, in hand"], ["d_numeral", {"n": 5}, 0.35, "A five"], ["toolbox", {}, 0.8, "A box of spanners"]], "run": ["minutes", "d_minute", "Got one. Take it. Sit down with it.", 0.6],
+		"things": [["d_minute", {}, 0.8, "A minute, in hand"], ["d_numeral", {"n": 5}, 0.35, "A five"], ["toolbox", {}, 0.8, "A box of wrenches"]], "run": ["minutes", "d_minute", "Got one. Take it. Sit down with it.", 0.6],
 		"voice": "It's got {stuff} in the works. I can hear it. It isn't a clunk. It's more of a giggle.", "lost": "I went round the back to look at the hinges. There weren't any hinges. There was {place}.", "met": "Me and {who} mended a thing. I don't know what it was. It goes, though.", "swap": "I could do something with {thing}. I don't know what. I'd just like to have it in the shed."},
 	"pears": {"mix": ["The Pear", "Orchard"], "place": "an orchard, and they're NOT CHARGING", "stuff": "pears",
 		"leak": [["d_pear", {}, 1.0], ["d_pricetag", {"words": "$9"}, 1.3], ["d_pear", {}, 0.7], ["d_pricetag", {"words": "FREE"}, 1.3], ["crate", {}, 1.2]],
@@ -113,7 +113,7 @@ const MIND := {
 		"voice": "Somebody's gone and put {stuff} on my stall! I could SELL that! I'm not going to. But I COULD.", "lost": "I followed a customer. They said they were just looking. They were just looking at {place}!", "met": "I gave {who} a jar of air. For NOTHING. They opened it! They said it was LOVELY!", "swap": "What d'you want for {thing}? No, hang on. What d'you want for it that ISN'T money?"},
 	"exam": {"mix": ["The Field", "Exam"], "place": "an examination, and I have not revised", "stuff": "pencil shavings",
 		"leak": [["d_desk", {}, 1.2], ["d_paperstack", {}, 1.4], ["d_rubber", {}, 0.7], ["d_qmark", {}, 0.6], ["d_desk", {}, 1.0]],
-		"things": [["d_paperstack", {}, 0.7, "Some answers"], ["d_rubber", {}, 0.4, "A rubber that says OOPS"], ["d_qmark", {}, 0.32, "A question"]], "run": ["loose questions", "d_qmark", "It doesn't know, either.", 0.26],
+		"things": [["d_paperstack", {}, 0.7, "Some answers"], ["d_rubber", {}, 0.4, "An eraser that says OOPS"], ["d_qmark", {}, 0.32, "A question"]], "run": ["loose questions", "d_qmark", "It doesn't know, either.", 0.26],
 		"voice": "There is {stuff} in the data. I have drawn round it. It is now the best part of the graph.", "lost": "I sat down at the wrong desk. I put up my hand. Nobody came. I am in {place}, I think. I do not KNOW.", "met": "I asked {who}, \"How did you sleep?\", and then I LISTENED. It took an hour. It was very good.", "swap": "Is that {thing}? I should like to study it. I should like to study it by having it."},
 	"garden": {"mix": ["The Vegetable", "Garden"], "place": "somebody's garden, and somebody LIVES in it", "stuff": "soup",
 		"leak": [["d_sprout", {"n": 2}, 1.4], ["d_bigtom", {}, 0.9], ["d_sprout", {"n": 1}, 1.2], ["d_beanpole", {"h": 4.0}, 1.0], ["d_veghouse", {"n": 2}, 0.5]],
@@ -145,7 +145,7 @@ const MIND := {
 		"voice": "There's {stuff} all over the good saucers, love. And do you know, it goes?", "lost": "I put my foot down. I just put my foot DOWN, love, like a person. And here I am in {place}.", "met": "{who} broke a cup. I said, oh, GOOD. You should have seen their face.", "swap": "Is that {thing}? I'd get the good tea out for that. I'd get it out on a Tuesday."},
 	"bag": {"mix": ["The Sleeping", "Bag"], "place": "zzz, somewhere warm, zzz", "stuff": "snoring",
 		"leak": [["d_bagfind", {"n": 3}, 1.5], ["d_bagfind", {"n": 0}, 1.5], ["d_teeth", {"n": 1}, 1.4], ["d_bagfind", {"n": 1}, 1.6], ["tent", {}, 1.0]],
-		"things": [["d_bagfind", {"n": 0}, 0.9, "A torch"], ["d_bagfind", {"n": 1}, 0.8, "Half a cracker, with marshmallow"], ["d_bagfind", {"n": 3}, 0.7, "A bear called Barnaby"]], "run": ["marshmallows", "d_bagfind", "It bounces. It's a bit fluffy. It's from 1998.", 0.7],
+		"things": [["d_bagfind", {"n": 0}, 0.9, "A flashlight"], ["d_bagfind", {"n": 1}, 0.8, "Half a cracker, with marshmallow"], ["d_bagfind", {"n": 3}, 0.7, "A bear called Barnaby"]], "run": ["marshmallows", "d_bagfind", "It bounces. It's a bit fluffy. It's from 1998.", 0.7],
 		"voice": "Zzz. There's {stuff} in with me. Zzz. It's all right. There's room.", "lost": "Zzz. I've rolled over. Zzz. I think I've rolled into {place}. Zzz.", "met": "Zzz. {who} snores. Zzz. It's NICE. It's like the sea. Zzz.", "swap": "Zzz. Is that {thing}? Zzz. Put it down the side. Everything's down the side."}}
 
 ## Dreams in pieces, where nobody can be walked home and there's nowhere to race: the pieces don't join up.
@@ -153,7 +153,7 @@ const PIECES := ["jelly", "train", "orbit", "lift", "china"]
 ## What anybody says about a thing that isn't theirs.
 const NOT_MINE := ["It's very nice. It isn't mine.", "No. Mine had a name on it. It was my name.", "I've never seen it before. It's looking at me as though I have.", "I'd remember that.", "I had one just like it. No, I didn't."]
 const NOT_BIG := ["NOT MINE. I HAVE LICKED IT, SO IT COULD BE.", "NO. BUT I WILL LOOK AFTER IT. FOR EVER.", "THIS IS NOT MINE. THIS SMELLS OF SOMEBODY'S UNCLE."]
-const TORN := ["It's shut. Something on the other side said \"oh\".", "That's pressed flat. It'll have a crease in it, but so has everybody.", "Like a trouser leg. A trouser leg with a noise behind it.", "It hissed, and it went, and it left a very small draught.", "There. You can hardly see the join."]
+const TORN := ["It's shut. Something on the other side said \"oh\".", "That's pressed flat. It'll have a crease in it, but so has everybody.", "Like a trouser leg. A trouser leg with a noise behind it.", "It hissed, and it went, and it left a very small draft.", "There. You can hardly see the join."]
 const LOOKS := ["Hang on. What's THAT?", "Ooh. Can I just look at this?", "Wait. I've got a stone in my shoe. It's a good one.", "I've stopped. I don't know why.", "Is this bit always like this?"]
 const LOOKS_BIG := ["SMELL. THERE IS A SMELL.", "WAIT. THIS BIT.", "I HAVE TO STOP HERE. IT'S IMPORTANT."]
 
@@ -488,7 +488,7 @@ func _walked(_id: String) -> void:
 	if other is Person: (other as Person).speed = 0.0
 	Sound.play("door")
 	g.tip(2.5)
-	await g.talk([[b, "That's me. That's my door. I'd know that draught anywhere." if b != "Biscuit" else "THAT IS MY DOOR. I HAVE SCRATCHED IT. SEE."], [b, "Say goodnight to %s for me." % Cast.called(host().guest) if b != "Biscuit" else "TELL THEM GOODNIGHT. TELL THEM THEY ARE GOOD."]])
+	await g.talk([[b, "That's me. That's my door. I'd know that draft anywhere." if b != "Biscuit" else "THAT IS MY DOOR. I HAVE SCRATCHED IT. SEE."], [b, "Say goodnight to %s for me." % Cast.called(host().guest) if b != "Biscuit" else "TELL THEM GOODNIGHT. TELL THEM THEY ARE GOOD."]])
 	G.done("r_home_" + host().key)
 	Sound.play("lock", -6.0)
 	host().grow(other, 0.0, 0.5)

@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "boing", "goal": "Get up to the big one", "sub": "She's at the end of the long branch. Pears are bouncier than they look.", "at": "bouncer", "verb": "Bounce", "do": _up},
 		{"id": "grand", "goal": "Talk to The World's Largest Pear", "at": "@The Largest Pear", "do": _grand},
 		{"id": "share", "goal": "Take them each a slice", "sub": "Quick, now. She's only perfect for ten minutes.", "at": GUESTS, "verb": "Have some", "start": _guests, "do": _slice},
-		{"id": "free", "goal": "Take Gil his", "sub": "He's stood behind his stall. There's one tag left.", "at": "@Gil", "do": _free},
+		{"id": "free", "goal": "Take Gil his", "sub": "He's standing behind his stall. There's one tag left.", "at": "@Gil", "do": _free},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's under the tree. There's no charge.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -96,7 +96,7 @@ func _bounce() -> void:
 
 func _gil(_id: String) -> void:
 	g.cam(Vector3(40, 4, 30), 50.0)
-	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go round the side.", "It's an orchard, at sunset, and the pears are as big as cars. There's a smell like the first day of the holidays."])
+	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go round the side.", "It's an orchard, at sunset, and the pears are as big as cars. There's a smell like the first day of vacation."])
 	g.cam_back()
 	await g.talk([["Gil", "ROLL UP! Roll up! Finest orchard in three states! Fifty cents to look, a dollar to say \"ooh\"!"], ["You", "Ooh."], ["Gil", "That's a dollar."], ["You", "Gil, there's nobody here."], ["Gil", "They'll COME. I've got it all marked up, look. The breeze. The moss. I've done the SUNSET. That took a ladder."],
 		"There's a robin, on a branch. It's got a tag on. It gives you a look.", ["Gil", "Only she won't sell. The big one. World's Largest. I've offered her fifty percent, and she LAUGHED."], ["You", "Maybe it's the tags."], ["Gil", "What's wrong with the TAGS?"]])
@@ -104,7 +104,7 @@ func _gil(_id: String) -> void:
 
 func _tag(id: String) -> void:
 	Sound.play("flutter", -4.0, 1.2)
-	g.bark({"tag0": "Off it comes. The breeze goes out for a bit, to stretch.", "tag1": "The robin sings the whole of something, for nothing. It's been SAVING it.", "tag2": "The shade lies down.", "tag3": "The moss doesn't say anything. It's softer, though.", "tag4": "You reach right up. The sunset goes a colour it's been keeping back."}[id])
+	g.bark({"tag0": "Off it comes. The breeze goes out for a bit, to stretch.", "tag1": "The robin sings the whole of something, for nothing. It's been SAVING it.", "tag2": "The shade lies down.", "tag3": "The moss doesn't say anything. It's softer, though.", "tag4": "You reach right up. The sunset goes a color it's been keeping back."}[id])
 	await g.wait(0.6)
 
 

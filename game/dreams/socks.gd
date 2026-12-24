@@ -192,7 +192,7 @@ func _leading(_dt: float) -> bool:
 			_line.append(node(id))
 			p.things.erase(id)
 			Sound.play("pop", -4.0, 0.9 + _line.size() * 0.1)
-			g.bark(["\"Oh! Me? Are you sure?\"", "\"I'll just walk near you. We don't have to talk.\"", "\"Is there a lot of us? There's a LOT of us.\"", "\"I had a stripy one. He went on a line, one day.\"", "\"I've never been in a queue! It's great! Who are we behind?\""][_line.size() - 1], _line[-1], 2.2)
+			g.bark(["\"Oh! Me? Are you sure?\"", "\"I'll just walk near you. We don't have to talk.\"", "\"Is there a lot of us? There's a LOT of us.\"", "\"I had a stripy one. He went on a line, one day.\"", "\"I've never been in a line! It's great! Who are we behind?\""][_line.size() - 1], _line[-1], 2.2)
 			g.ui.goal("Walk the odd ones to the drawer", "%d of 5." % _line.size())
 	return _line.size() == 5 and me.distance_to(DRAWER) < 4.0
 
@@ -211,7 +211,7 @@ func _paired(_id: String) -> void:
 func _frank(_id: String) -> void:
 	await g.talk([["Doris", "You're good at that. You don't rush them."], "She's got one in her hand. It's a man's. It's brown. It's been darned so often that it's mostly darn.", ["Doris", "That's Frank's. It's a left. He only ever lost the LEFT."], ["Doris", "Eleven rights, I've got at home. In the drawer. I said to him, where are they all going? He said, \"They've gone on ahead, Dor. To warm the place up.\""],
 		["Doris", "Six years, it'll be, in the spring. I still put a wash on, on a Thursday. There's only me. I put one of his rights in. It's silly. It's just so there's something to... so I'm not doing it for ONE."], "She turns it over. There's a bit of new wool on the heel. It's hers. It's her stitch. She doesn't remember doing it.",
-		["Doris", "They're all here, aren't they? All eleven."], "They're on the line. They've been on the line the whole time. Eleven brown lefts, all pegged the way she pegs.", ["Doris", "He never could PEG."], ["You", "He's learnt."]])
+		["Doris", "They're all here, aren't they? All eleven."], "They're on the line. They've been on the line the whole time. Eleven brown lefts, all pegged the way she pegs.", ["Doris", "He never could PEG."], ["You", "He's learned."]])
 	Sound.play("chime")
 	await g.talk([["Doris", "..."], ["Doris", "Well. They're dry. I'd better get them in."]])
 

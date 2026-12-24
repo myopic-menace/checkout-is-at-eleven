@@ -157,7 +157,7 @@ func _fit(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["The Snowman", "I slept in the bath! With the taps on! Cold! It was like being TUCKED IN!"]], [["The Snowman", "Clive's taken the room next door. We've got the window open in between. There's a lovely draught."]], [["The Snowman", "I've shaken hands with everybody. I did Otis twice. I did the ice machine. We're cousins."]], [["The Snowman", "I'm about four inches down on yesterday! I've never felt better!"]]][ch]
+	return [[["The Snowman", "I slept in the bath! With the taps on! Cold! It was like being TUCKED IN!"]], [["The Snowman", "Clive's taken the room next door. We've got the window open in between. There's a lovely draft."]], [["The Snowman", "I've shaken hands with everybody. I did Otis twice. I did the ice machine. We're cousins."]], [["The Snowman", "I'm about four inches down on yesterday! I've never felt better!"]]][ch]
 
 
 func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}

@@ -22,7 +22,7 @@ func steps() -> Array:
 		{"id": "mavis", "goal": "See how Mavis is", "at": "@Mavis", "cart": true, "day": 7, "hour": 11.0, "do": _mavis},
 		{"id": "lunch", "goal": "Help Bev", "sub": "Everybody's ordered at once, and nobody's said what.", "at": "@Bev", "hour": 13.0, "do": _lunch},
 		{"id": "plates", "goal": "Take the lunches round", "sub": "Bev's written down what they look like. The lunches, not the people.", "at": ["@June", "@Burt", "@Sol", "@Imani"], "verb": "Lunch", "do": _plate},
-		{"id": "four", "goal": "Go and see Otis", "sub": "There's a new bit of list. He's stood on a chair to read it.", "at": "@Otis", "hour": 20.0, "do": _list4},
+		{"id": "four", "goal": "Go and see Otis", "sub": "There's a new bit of list. He's standing on a chair to read it.", "at": "@Otis", "hour": 20.0, "do": _list4},
 		{"id": "song", "goal": "Get everybody singing", "sub": "Button eleven. Bev knows it. Everybody does.", "at": "@Bev", "hour": 21.0, "do": _song},
 		{"id": "sleep7", "goal": "Go to bed", "sub": "You're still humming.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall7", "place": "hall", "goal": "Hum it to Room 11", "at": "door11", "verb": "Hum it", "do": _hall7},
@@ -108,7 +108,7 @@ func _mavis(_id: String) -> void:
 
 
 const PLATES := {"@June": ["Something you'd have to give a mark to. It's soup, with a rosette on it.", ["June", "The temperature is correct. The spoon is a spoon."], ["June", "Eleven. I can't seem to stop."]], "@Burt": ["A sandwich, with a complaints form in it instead of ham.", ["Burt", "It's exactly what I ordered. I don't know what to DO about that."], "He fills in the form. He puts \"nice\"."],
-	"@Sol": ["Something quiet. It's a boiled egg, in a cosy.", ["Sol", "(whispering) Is it a wild one?"], ["You", "(whispering) Free range."], ["Sol", "(whispering) Oh, WELL done."]], "@Imani": ["A jelly. A small one. It's been told not to.", ["Imani", "Don't. Don't you DARE."], "The jelly goes \"...\"", ["Imani", "HA! It's got TIMING!"]]}
+	"@Sol": ["Something quiet. It's a boiled egg, in a cozy.", ["Sol", "(whispering) Is it a wild one?"], ["You", "(whispering) Free range."], ["Sol", "(whispering) Oh, WELL done."]], "@Imani": ["A jelly. A small one. It's been told not to.", ["Imani", "Don't. Don't you DARE."], "The jelly goes \"...\"", ["Imani", "HA! It's got TIMING!"]]}
 
 
 func _lunch(_id: String) -> void:
@@ -305,11 +305,11 @@ func news() -> Array:
 
 
 const TALK := {
-	"Maureen": {7: ["Nobody ASKED it. A hundred and eleven years. We should be ashamed of ourselves. Have a biscuit."], 8: ["Two cups. Two saucers. I've been growing a FERN in one."], 9: ["I've put a card in the window. NO VACANCIES, BUT WE'LL MANAGE."]},
+	"Maureen": {7: ["Nobody ASKED it. A hundred and eleven years. We should be ashamed of ourselves. Have a cookie."], 8: ["Two cups. Two saucers. I've been growing a FERN in one."], 9: ["I've put a card in the window. NO VACANCIES, BUT WE'LL MANAGE."]},
 	"Otis": {7: ["It did a little star by the goose. I've had bosses who never did me a star."], 8: ["I'm on NO coffees. I just stand here, and I'm AWAKE. Is this what it's like?"], 9: ["I read number six four times. I had to go and stand in the ice."]},
 	"Nell": {7: ["Room 11 rang down, and asked for nothing. It just said, \"Goodnight, Nell.\" It knows my NAME."], 8: ["It's that long-distance line again. It's not just wind, now. It's wind and HUMMING."], 9: ["I've had Kansas, I've had Iowa, and I've had a ship."]},
 	"Walt": {7: ["It hummed, and every pipe in the place hummed back. I've been trying to get that B flat out for YEARS. It was on purpose."], 8: ["I'm no singer. I came in on \"hmm\". I'm told it was a good \"hmm\"."], 9: ["I've oiled the gate. I've oiled all the gates. I've oiled a few things that aren't gates."]},
-	"Mae": {7: ["The big pie's done. It's taking up the clinic. It's got a PULSE, but that's the clinic."], 8: ["My mum's song. I sang it to the pie, and it ROSE."], 9: ["Two pies, now. If there's two of them. I'm not having anybody SHARE."]},
+	"Mae": {7: ["The big pie's done. It's taking up the clinic. It's got a PULSE, but that's the clinic."], 8: ["My mom's song. I sang it to the pie, and it ROSE."], 9: ["Two pies, now. If there's two of them. I'm not having anybody SHARE."]},
 	"Bev": {7: ["You did good with those plates, hon. June left a tip. It said, \"Keep going.\""], 8: ["All those years it just went round. I never thought to wonder who'd stopped."], 9: ["I've left the coffee on, too. It's a long walk, from wherever."]},
 	"Kit": {7: ["The books have started selling themselves. I heard one do a VOICE."], 8: ["New card. It's just the word HMM. It's sold out."], 9: ["Everybody wants a moon. I've only got the one, and it's a lamp, and it's four dollars."]},
 	"Gil": {7: ["She did a lap of the lot this morning. She's getting ever so confident."], 8: ["I said, what do you want for your tea? And she rolled over. I'm putting that on the PLAQUE."], 9: ["If anybody asks, she's on LOAN. Like a painting."]},

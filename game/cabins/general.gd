@@ -24,7 +24,7 @@ func visit() -> Array:
 		{"id": "hello1", "goal": "See The General", "at": "@The General", "do": _hello1},
 		{"id": "shop", "goal": "Go where he's pointing", "sub": "Straight on. Mind the fountain.", "at": "@The Baker", "do": _shop},
 		{"id": "bun", "goal": "Find the one he meant", "sub": "He's pointing at the third from the left.", "start": _wrong_ones, "at": ["bun_0", "bun_1", "bun_2", "bun_3", "bun_4"], "one": true, "verb": "This one", "do": _pick},
-		{"id": "queue", "goal": "Get to the front", "sub": "There's a queue. It's been there some time.", "at": "@The Next Man", "do": _queue},
+		{"id": "queue", "goal": "Get to the front", "sub": "There's a line. It's been there some time.", "at": "@The Next Man", "do": _queue},
 		{"id": "take", "goal": "Take it to The General", "at": "@The General", "do": _take}], [
 		{"id": "hello2", "goal": "See The General", "sub": "He's had an idea.", "at": "@The General", "do": _hello2},
 		{"id": "walk", "goal": "Take him across the square", "sub": "He hasn't got a leg to stand on. He's got two. They're stiff.", "start": _march, "live": _marching, "bot": func() -> Vector3: return DOOR if _near_him() else you(), "arrow": func() -> Vector3: return DOOR + Vector3(0, 2.4, 0), "do": _there}], []][ch]
@@ -88,7 +88,7 @@ func _hello(_id: String) -> void:
 func _birds(id: String) -> void:
 	match id:
 		"@The Major": await g.talk([["The Major", "Third Battalion, Hat. Nineteen years on that hat."], ["The Major", "He won a battle, they say. Up there, on the ridge. Coo. I never saw it. I only ever see the hat."]])
-		"@The Corporal": await g.talk([["The Corporal", "Sir! He's pointing at the hills, sir! Where the cavalry came from! Or was going! Coo, sir!"], ["The Corporal", "I've sat on that finger. It's lovely and level. There's a draught comes along it, and it smells of cinnamon."]])
+		"@The Corporal": await g.talk([["The Corporal", "Sir! He's pointing at the hills, sir! Where the cavalry came from! Or was going! Coo, sir!"], ["The Corporal", "I've sat on that finger. It's lovely and level. There's a draft comes along it, and it smells of cinnamon."]])
 		_: await g.talk([["The Private", "I'm new."], ["The Private", "Is he all right? He goes \"mm\" at about four o'clock. Nobody else hears it. He looks straight ahead, and he goes \"mm\"."]])
 
 
@@ -134,7 +134,7 @@ func _pick(id: String) -> void:
 
 
 func _queue(_id: String) -> void:
-	await g.talk([["The Next Man", "Excuse me. There's a QUEUE."], ["You", "It's for him. In front."], ["The Next Man", "...Is he being SERVED?"], "You can hear it go back down the line. \"He's being served.\" \"Who's being served?\" \"HIM.\"", ["The Next Man", "I only came in for a loaf. I've a cab waiting. I expect it's waiting. I expect it's very well bred by now."]])
+	await g.talk([["The Next Man", "Excuse me. There's a LINE."], ["You", "It's for him. In front."], ["The Next Man", "...Is he being SERVED?"], "You can hear it go back down the line. \"He's being served.\" \"Who's being served?\" \"HIM.\"", ["The Next Man", "I only came in for a loaf. I've a cab waiting. I expect it's waiting. I expect it's very well bred by now."]])
 
 
 func _take(_id: String) -> void:
@@ -182,12 +182,12 @@ func _there(_id: String) -> void:
 	put_right("walk")
 	g.cam(Vector3(59, 1, 37), 14.0)
 	await g.talk([["The Baker", "Ne... Oh. It's YOU."], ["The General", "Good afternoon, madam. I'll have one of those, please."], ["The Baker", "One of which, sir?"], "He looks at his hand. He looks at it for quite a time.", ["The General", "The one with the cherry."], ["The Baker", "That'll be fourpence."]])
-	var i := await g.ask("The General", "I'm bronze. I haven't any POCKETS.", ["Pay the fourpence", "\"He's paid. He's been stood there a hundred years.\"", "\"Try the hat.\""])
+	var i := await g.ask("The General", "I'm bronze. I haven't any POCKETS.", ["Pay the fourpence", "\"He's paid. He's been standing there a hundred years.\"", "\"Try the hat.\""])
 	await g.talk([["The Baker", ["Ooh, that's old money. That's lovely.", "He HAS, hasn't he. On the house, sir. On the whole street.", "There's four pennies in it! And an egg."][i]]])
 	Sound.play("munch")
 	await g.talk(["He eats it. He gets icing on his medals. Nobody says a word.", ["The General", "Mm."], ["The Baker", "NEXT!"]])
 	Sound.play("cheer")
-	await g.talk(["And all the way across the square, very stiffly, with a noise like a scrapyard, the queue moves up by one."])
+	await g.talk(["And all the way across the square, very stiffly, with a noise like a scrapyard, the line moves up by one."])
 	g.cam_back()
 
 
@@ -205,4 +205,4 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["The queue's down to eleven. The man with the loaf's gone home! His cab WAITED!", "They've put somebody else on the plinth. It's a bun.", "Manoeuvres! The pigeons are the enemy. They're winning. They've got the hat."]
+func again_lines() -> Array: return ["The line's down to eleven. The man with the loaf's gone home! His cab WAITED!", "They've put somebody else on the plinth. It's a bun.", "Manoeuvres! The pigeons are the enemy. They're winning. They've got the hat."]

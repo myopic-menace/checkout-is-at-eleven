@@ -117,13 +117,13 @@ func _mayor(_id: String) -> void:
 func _bean(id: String) -> void:
 	Sound.play("fizz")
 	Sound.play("slam" if id == "bean2" else "boing", -8.0, 1.6)
-	g.bark({"bean0": "\"Ooh. Ooh! I can see my HOUSE!\"", "bean1": "\"I'm TALL! Is this what it's LIKE? There's a DRAUGHT!\"", "bean2": "It goes up past the bell, and comes back down for it. BONG."}[id])
+	g.bark({"bean0": "\"Ooh. Ooh! I can see my HOUSE!\"", "bean1": "\"I'm TALL! Is this what it's LIKE? There's a DRAFT!\"", "bean2": "It goes up past the bell, and comes back down for it. BONG."}[id])
 	await g.wait(0.8)
 
 
 func _door(id: String) -> void:
 	Sound.play("thud", -6.0, 1.4)
-	await g.talk({"door0": ["The door's opened by a pumpkin in a dressing gown.", "\"Is it Halloween?\" it says. It's shaking. \"Is it HALLOWEEN?\"", ["You", "It's soup."], "\"Oh, thank GOODNESS.\""], "door1": ["The cabbage takes off one coat. Then another coat. Then another.", "\"I'll be with you in a minute,\" it says. \"I'm in here somewhere.\""], "door2": ["\"I'm not embarrassed,\" says the beetroot. \"This is just my FACE.\""],
+	await g.talk({"door0": ["The door's opened by a pumpkin in a bathrobe.", "\"Is it Halloween?\" it says. It's shaking. \"Is it HALLOWEEN?\"", ["You", "It's soup."], "\"Oh, thank GOODNESS.\""], "door1": ["The cabbage takes off one coat. Then another coat. Then another.", "\"I'll be with you in a minute,\" it says. \"I'm in here somewhere.\""], "door2": ["\"I'm not embarrassed,\" says the beetroot. \"This is just my FACE.\""],
 		"door3": ["You knock. The onion opens the door. You burst into tears.", "\"Everybody does that,\" it says. \"I used to take it personally.\" It gives you a hanky. It's got a drawer full of hankies."], "door4": ["\"MAE?\" says the cauliflower. \"Mae that did the CHEESE?\"", "It's got its hat on already. It's all hat."]}[id])
 
 
@@ -149,7 +149,7 @@ func _stirring(dt: float) -> bool:
 		_spoon.position.y = 3.0 + sin(_round * 2.0) * 0.2
 		if absf(by) > 0.001 and randf() < dt * 1.4: Sound.play("splash", -20.0, 0.7)
 		var n := int(_round / TAU)
-		if absf(by) > 0.001 and n != int((_round - absf(by)) / TAU) and n in [1, 2, 3]: g.bark(["That's once. It's stopped being vegetables. It's thinking about it.", "Twice. It smells like the time you were poorly, and somebody came.", "Three times. The crowd's gone \"oooh\". Even the turnip."][n - 1])
+		if absf(by) > 0.001 and n != int((_round - absf(by)) / TAU) and n in [1, 2, 3]: g.bark(["That's once. It's stopped being vegetables. It's thinking about it.", "Twice. It smells like the time you were sick, and somebody came.", "Three times. The crowd's gone \"oooh\". Even the turnip."][n - 1])
 	_was = a
 	return _round > TAU * 4.0
 
@@ -173,7 +173,7 @@ func _say(_id: String) -> void:
 		["Mae", "If they look cold it's barley. If they've had words with somebody, it's two spoons. If they've lost somebody I leave it a bit plain. So there's room."], ["Mae", "I put in whatever they're short of. That's all. That's the recipe. I've never said it before. I thought they KNEW."],
 		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, love?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
 	Sound.play("cheer", -4.0)
-	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "It wants a bit of salt. She doesn't say so. She has two bowls.", ["Mae", "...I ought to ring my mum."]])
+	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "It wants a bit of salt. She doesn't say so. She has two bowls.", ["Mae", "...I ought to ring my mom."]])
 	after("garden_say")
 	g.cam_back()
 

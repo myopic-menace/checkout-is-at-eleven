@@ -103,7 +103,7 @@ func _board(_id: String) -> void:
 	await g.talk([["The Operator", "Help. Hello! Help. Putting you through. HELP."], ["The Operator", "I've been doing this whole forest on my own. I've got a bishop on hold since Easter. Take the headset, take a plug, you're hired."]])
 	await g.play(Small.Board.new({"to": ["The vet", "Lost property", "A shipping forecast", "Theo, aged nine", "The bishop's mother"], "calls": [
 		["Hello, I've lost a glove, a hat and most of March.", 1, "\"Lost property. We've got April, if that's any good?\""], ["My cat's gone all the way round.", 0, "\"Is it a black one or a loud one?\" They're getting on well."], ["Good evening. It's rather wet, moderate, occasionally poor, and I'm IN it.", 2, "\"Dogger. Fisher. Me.\" \"Oh, thank goodness.\""],
-		["This is the bishop. I'd like my mum.", 4, "\"Hello, bubba.\" It all goes very quiet and nice."], ["I want to talk to somebody about being a train driver.", 3, "\"Do you get to do the horn?\" \"That's ALL I do.\""]],
+		["This is the bishop. I'd like my mom.", 4, "\"Hello, bubba.\" It all goes very quiet and nice."], ["I want to talk to somebody about being a train driver.", 3, "\"Do you get to do the horn?\" \"That's ALL I do.\""]],
 		"wrong": ["\"Is it a bird?\" It isn't a bird. Try another.", "\"We haven't got one of those. We've never had one of those.\"", "\"Rain later. Good.\" It isn't what they wanted.", "\"I'm not allowed to talk to strangers.\" Fair.", "\"That's not my boy.\" Oh dear. Try again."]}))
 	await g.talk([["The Operator", "You're a NATURAL. That's everybody. That's every line on the board."], ["The Operator", "..."], ["The Operator", "So what's THAT one?"]])
 
@@ -126,7 +126,7 @@ func _red(_id: String) -> void:
 
 func _storm(id: String) -> void:
 	await g.wait(0.5)
-	g.bark({"storm0": "Six years of \"I'll ring him at the weekend\". Gone.", "storm1": "It thunders in the bag for a bit, then has a nap.", "storm2": "The line hums. It's clear all the way through."}[id])
+	g.bark({"storm0": "Six years of \"I'll ring him on the weekend\". Gone.", "storm1": "It thunders in the bag for a bit, then has a nap.", "storm2": "The line hums. It's clear all the way through."}[id])
 
 
 func _fetch(_id: String) -> void:
@@ -140,7 +140,7 @@ func _call(_id: String) -> void:
 	Sound.play("ring", 0.0, 0.7)
 	await g.talk(["Between you, you get the receiver off. It takes both arms and a foot."])
 	Sound.play("clunk")
-	await g.talk([["Theo", "Danny? It's me. I'm sorry, I meant to, I was going to, there was a..."], ["The Phone", "Teddy! You'll never guess. Guess."], ["Theo", "...What?"], ["The Phone", "I found the walkie-talkie. It was in Mum's loft. It still WORKS. I've been talking into it for an hour, but there's nobody on the other one."], ["Theo", "Is that... is that why you rang? Six years ago?"], ["The Phone", "Yeah! Why, what did you think it was?"]])
+	await g.talk([["Theo", "Danny? It's me. I'm sorry, I meant to, I was going to, there was a..."], ["The Phone", "Teddy! You'll never guess. Guess."], ["Theo", "...What?"], ["The Phone", "I found the walkie-talkie. It was in Mom's attic. It still WORKS. I've been talking into it for an hour, but there's nobody on the other one."], ["Theo", "Is that... is that why you rang? Six years ago?"], ["The Phone", "Yeah! Why, what did you think it was?"]])
 	await g.ask("Theo", "(he looks at you, with his hand over the receiver) What do I SAY?", ["\"Over.\"", "\"Come in, Danny.\"", "\"I'm here.\""])
 	await g.talk([["Theo", "Come in, Danny. Reading you. Reading you loud and... I'm here. I'm here. Over."], "All over the forest, two hundred and fourteen phones hang themselves up, one after another, like rain stopping."])
 	Sound.play("win", -6.0)

@@ -20,7 +20,7 @@ func steps() -> Array:
 		{"id": "maureen", "goal": "Find Maureen", "sub": "Tiptoe. There's a sign.", "at": "@Maureen", "do": _maureen},
 		{"id": "cracks", "goal": "Mend the cracked plates", "sub": "There's gold in the spray bottle. Step on the flowers to get across.", "at": ["crack1", "crack2", "crack3", "crack5"], "tool": "spray", "do": _crack, "no": {"iron": "It goes \"tink\". You put the iron down very, very slowly.", "vacuum": "It rattles. All of it rattles. For miles.", "duster": "It tickles. The LAST thing you want is a plate that's laughing."}},
 		{"id": "pour", "goal": "Carry the tea to the heron", "sub": "Eleven cups. It isn't allowed to touch the saucers.", "at": "pot", "verb": "Pour it out", "do": _pour},
-		{"id": "heron", "goal": "Give the heron its tea", "sub": "It's been stood there since before the motel.", "at": "@The Heron", "do": _heron},
+		{"id": "heron", "goal": "Give the heron its tea", "sub": "It's been standing there since before the motel.", "at": "@The Heron", "do": _heron},
 		{"id": "cup", "goal": "Go back to Maureen", "sub": "She's still got hold of that cup.", "at": "@Maureen", "do": _cup},
 		{"id": "smash", "goal": "Break the rest", "sub": "Eleven of them. Just walk into it.", "live": _smashing, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 1.4, 0), "do": _smashed},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's got crumbs in. She says to leave them.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -97,11 +97,11 @@ func tick(dt: float) -> void:
 
 func _maureen(_id: String) -> void:
 	g.cam(Vector3(58, 6, 34), 54.0)
-	await g.talk(["You've never been in Room 12. It's right next to where 11 would be. There's a mat, and it's been hoovered in a stripe.", "It's a marsh, in the evening. The lily pads are plates. The bird's a VASE. It's as high as a church, and it's looking at its feet."])
+	await g.talk(["You've never been in Room 12. It's right next to where 11 would be. There's a mat, and it's been vacuumed in a stripe.", "It's a marsh, in the evening. The lily pads are plates. The bird's a VASE. It's as high as a church, and it's looking at its feet."])
 	g.cam_back()
 	await g.talk([["Maureen", "Don't MOVE."], "You don't move.", ["Maureen", "It's the best set. It's my great-grandmother's. It's never been used."], ["You", "Never?"], ["Maureen", "It might get BROKEN."], "She's got a cup in her hands. She's got both hands round it. You don't think she's put it down for some time.",
 		["Maureen", "She gave it to my gran, and she held it, and she gave it to my mother. Four of us. You don't put it down. You don't run. You keep your VOICE down. That's how it's been kept so NICE."], ["Maureen", "Only I turned round, and there's a crack in it. And then there was another one. And I hadn't even BREATHED."]])
-	g.give_tool("spray", "It's got something else in it today. It's heavy. It's the colour of toast.")
+	g.give_tool("spray", "It's got something else in it today. It's heavy. It's the color of toast.")
 
 
 func _crack(id: String) -> void:

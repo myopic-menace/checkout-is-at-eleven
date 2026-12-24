@@ -155,7 +155,7 @@ func _biscuit(_id: String) -> void:
 	g.give("pear")
 	g.tip(0.35)
 	g.postcard()
-	await g.talk(["Thirty-five cents, and a biscuit. He's signed the register. It's mostly nose.", "A station wagon pulls up. Two enormous boots get out. Well. Ordinary boots.", ["Biscuit", "!!!!!!"], "He doesn't look back once. That's how you know it went well."])
+	await g.talk(["Thirty-five cents, and a cookie. He's signed the register. It's mostly nose.", "A station wagon pulls up. Two enormous boots get out. Well. Ordinary boots.", ["Biscuit", "!!!!!!"], "He doesn't look back once. That's how you know it went well."])
 	G.hour = 14.0
 
 
@@ -181,7 +181,7 @@ func _sleep(_id: String) -> void:
 
 
 func _hall1(_id: String) -> void:
-	await g.talk(["Room 11.", "There's a 10, and there's a 12. You've hoovered outside both.", "The handle's warm. It doesn't turn. There's a sound on the other side, very slow, in and then out, like a big door in a draught.", "In.", "...", "......", "Out."])
+	await g.talk(["Room 11.", "There's a 10, and there's a 12. You've vacuumed outside both.", "The handle's warm. It doesn't turn. There's a sound on the other side, very slow, in and then out, like a big door in a draft.", "In.", "...", "......", "Out."])
 	await _wake()
 
 
@@ -214,7 +214,7 @@ func _abara(_id: String) -> void:
 
 
 func _odette(_id: String) -> void:
-	await g.talk([["Odette", "I've been to sixty-one countries. I was just telling the man at the pool. He asked which was best, and I couldn't think of a single afternoon in any of them."], ["Odette", "I've cancelled Lisbon. I'm going to find a bench."], ["You", "There's one by the diner."], ["Odette", "Is it good?"], ["You", "It's a bench."], ["Odette", "Perfect. Here, I shan't need this."]])
+	await g.talk([["Odette", "I've been to sixty-one countries. I was just telling the man at the pool. He asked which was best, and I couldn't think of a single afternoon in any of them."], ["Odette", "I've canceled Lisbon. I'm going to find a bench."], ["You", "There's one by the diner."], ["Odette", "Is it good?"], ["You", "It's a bench."], ["Odette", "Perfect. Here, I shan't need this."]])
 	g.give("ticket")
 	g.tip(9.0)
 	g.postcard()
@@ -254,7 +254,7 @@ func _hall2(_id: String) -> void:
 # ---------------------------------------------------------------- day three
 
 func _three(_id: String) -> void:
-	await g.talk([["You", "This came under the door."], ["Maureen", "What door?"], "She's seen it before. She's gone the colour of the towels.", ["Maureen", "\"Sorry.\" Oh, bless it."], ["You", "Who's in 11, Maureen?"], ["Maureen", "There's two rooms want doing and it's gone seven."], ["You", "Maureen."],
+	await g.talk([["You", "This came under the door."], ["Maureen", "What door?"], "She's seen it before. She's gone the color of the towels.", ["Maureen", "\"Sorry.\" Oh, bless it."], ["You", "Who's in 11, Maureen?"], ["Maureen", "There's two rooms want doing and it's gone seven."], ["You", "Maureen."],
 		["Maureen", "A guest. It's a guest, and it's asleep, and in this business we don't WAKE people. My mother didn't. Her mother didn't. Now, Room 3's been ringing since four."]])
 	g.give("key3")
 
@@ -345,12 +345,12 @@ const TALK := {
 	"Nell": {1: ["I do the bookings. We're full till March, and the March after that.", "They ask for a room with a view. I say of what, and they say surprise me."], 2: ["Someone's rung to book Room 11. I said we haven't got one. They said, \"I know, dear, I'm in it.\" I assume a prank."], 3: ["Nobody's rung all day. It's as if everybody's waiting."]},
 	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I levelled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship."], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."]},
 	"Mae": {1: ["Bev does the talking and I do the food. I put things in the food so I can get a word in."], 2: ["A pancake got away this morning. I let it go. You've got to, sometimes."], 3: ["...zzz... table four... zzz..."]},
-	"Bev": {1: ["Sit anywhere, hon. Not there. That's where the draught sits."], 2: ["You did 5, didn't you? He came in, ordered one egg, and ENJOYED it. I didn't know where to look."], 3: ["Good cups are on the floor. Step over."]},
+	"Bev": {1: ["Sit anywhere, hon. Not there. That's where the draft sits."], 2: ["You did 5, didn't you? He came in, ordered one egg, and ENJOYED it. I didn't know where to look."], 3: ["Good cups are on the floor. Step over."]},
 	"Kit": {1: ["Postcards are free if you've done something nice. I just know. It's a gift. It's a gift shop.", "Don't shake that snow globe. They've only just got it all put back."], 2: ["I sold a stuffed trout to a lady who said it looked relaxed. It's not stuffed. It's just relaxed."], 3: ["All the snow globes are snowing. I haven't touched them."]},
 	"Gil": {1: ["Twelve dollars! Local air!", "WORLD'S LARGEST PILLOW. There's a bigger one in Finland but it's not a competition. It IS a competition."], 2: ["I had a man give one back. Said it was full of somebody else's dream. I said that's EXTRA."], 3: ["I measured the pillow. It's got a dent in it, this morning. Nine feet across. Head-shaped."]},
-	"Dr. Lindqvist": {1: ["Do you dream in colour? In stereo? With a coat on? There are forty pages of this, please sit."], 2: ["In. Out. I have moved my bed to the car. The car goes up and down also."], 3: ["The needles have stopped going up and down. They are going... sideways. I have been a scientist for thirty years and I would like my mother."]},
+	"Dr. Lindqvist": {1: ["Do you dream in color? In stereo? With a coat on? There are forty pages of this, please sit."], 2: ["In. Out. I have moved my bed to the car. The car goes up and down also."], 3: ["The needles have stopped going up and down. They are going... sideways. I have been a scientist for thirty years and I would like my mother."]},
 	"Lou": {1: ["Stay on the trail. Stay off the crease. Don't yodel.", "Edge is that way. It's not going anywhere. That's what I tell people."], 2: ["Folks ask how deep it is. I dropped a pebble in, first week on the job. Something dropped it back."], 3: ["Trail's shut."]},
-	"Doris": {1: ["Whites in one, colours in two, regrets in three. Not four, dear, four's shy."], 2: ["You smell of starch and the Milky Way. Room 2? She was a love."], 3: ["All the sheets came out warm this morning. I hadn't put them in yet."]},
+	"Doris": {1: ["Whites in one, colors in two, regrets in three. Not four, dear, four's shy."], 2: ["You smell of starch and the Milky Way. Room 2? She was a love."], 3: ["All the sheets came out warm this morning. I hadn't put them in yet."]},
 	"Pim": {1: ["What's the scoop? If there isn't one, I've got one. It's about a goose.", "I interviewed the ice machine. It was cold."], 2: ["There's no Room 11. I counted. That's either a mistake or a STORY."], 3: ["It's not my headline. I keep telling everyone. It just came OUT."]},
 	"Mavis": {1: ["These curlers were on the pillow when I got here, dear. I thought it was a service."], 2: ["I dreamt I was younger and twice as cross. It took me right back."], 3: ["I've put my teeth in for the end of the world. Just in case it's catered."]},
 	"Leon": {1: ["Forty lengths. The pool's nine meters. It's all in the turns. It's ALL turns."], 2: ["The deep end's deeper today. I met a fellow coming up."], 3: ["I floated for an hour and it rocked me. Like a boat. Like a mother. I cried a bit. Goggles hide it."]},
@@ -363,7 +363,7 @@ const TALK := {
 	"Dotty": {1: ["This mask works both ways, dear. I can't see you, and you can't see what I'm thinking."], 2: ["I had a lovely one. I was a duchess and a trampoline."], 3: ["I'm going back to bed. I feel somebody ought to keep it company."]},
 	"Imani": {1: ["The jelly SPOKE to me. It went (she makes a noise). It was the way it said it!"], 2: ["I laughed so hard in my sleep I woke the people upstairs. There IS no upstairs!"], 3: ["I yawned in the middle of a laugh. Have you ever done that? You nearly turn inside out."]},
 	"Sol": {1: ["I found a feather in my room. Foam pillows. FOAM. So something's been in there, and it's got wings, and it's sorry about the mess."], 2: ["The wild pillow is shy, but if you sit very still, and you're tired, they come to you."], 3: ["They've all gone. Every pillow. Flew east at sunrise. Animals know."]},
-	"Burt": {1: ["Eleven seconds. My dream was ELEVEN SECONDS. I was a man looking for a refund.", "I'd like to speak to whoever's in charge of sleep."], 2: ["Had a longer one. I was in a queue. Whole night. I want HALF back."], 3: ["I yawned so wide I heard the sea. I'll be wanting something for that."]}}
+	"Burt": {1: ["Eleven seconds. My dream was ELEVEN SECONDS. I was a man looking for a refund.", "I'd like to speak to whoever's in charge of sleep."], 2: ["Had a longer one. I was in a line. Whole night. I want HALF back."], 3: ["I yawned so wide I heard the sea. I'll be wanting something for that."]}}
 
 
 func lines(who: String) -> Array:

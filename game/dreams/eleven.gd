@@ -121,7 +121,7 @@ func _ada(_id: String) -> void:
 	g.cam_back()
 	await g.talk([["Ada", "Good evening, dear. One night, is it?"], "She's got a bun, and a pencil in it, and a big ring of keys. She's got Maureen's way of standing, as if there might be a spill.", ["You", "You're Maureen's great-grandmother."], ["Ada", "Am I? How NICE. Is she tidy?"],
 		["Ada", "I'm only what it remembers. We all are. It dropped off, you see, with all of us still up. And it thought, I must keep that nice. So here we are. Nobody's checked out. It's never been eleven."], ["You", "Never?"], ["Ada", "It can't look at the clock, poor love. It thinks it's OVERSLEPT."],
-		"There's a noise from the hill. It isn't snoring. It's what you'd do if you were awake, and pretending not to be.", ["Ada", "It thinks everybody's been stood in the road with their hats on, waiting for it to get up. For a hundred and eleven years. It thinks we're all CROSS."], ["You", "Are you?"], ["Ada", "You go and ask them, dear. I'll find the form."]])
+		"There's a noise from the hill. It isn't snoring. It's what you'd do if you were awake, and pretending not to be.", ["Ada", "It thinks everybody's been standing in the road with their hats on, waiting for it to get up. For a hundred and eleven years. It thinks we're all CROSS."], ["You", "Are you?"], ["Ada", "You go and ask them, dear. I'll find the form."]])
 
 
 func _folk(id: String) -> void:

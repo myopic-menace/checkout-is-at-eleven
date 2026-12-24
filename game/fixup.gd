@@ -9,7 +9,7 @@ var s: Story
 const JOBS := {
 	"sign": ["The sign", 8, "", "It says we've no room. We've always no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
 	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Wants digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
-	"doors": ["Paint the doors", 12, "", "Eleven doors, one tin. You pick the colour. Mind the snail, he's a resident.", "Lovely. The snail's come round to it. Same tin's there if you go off it.", Vector3(24, 0, 18)],
+	"doors": ["Paint the doors", 12, "", "Eleven doors, one tin. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come round to it. Same tin's there if you go off it.", Vector3(24, 0, 18)],
 	"cabin1": ["Cabin A", 14, "", "There's four cabins over the road, boarded up since '74. Under the boards there's a perfectly good cabin. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
 	"fire": ["A fire pit", 15, "cabin1", "For the evenings. You get a fire, you get folks sitting round it. You get folks sitting round it, you get stories.", "One story a night. That's not a rule. It's just how long the wood lasts.", Vector3(65.6, 0, 55.6)],
 	"diner": ["The diner's other half", 18, "", "Bev's only ever run half of it. There's a pie case under a sheet. I looked. The pies looked back.", "Three new things on the menu. I had the spaghetti. They had to let me out lengthways.", Vector3(66, 0, 31.4)],
@@ -164,7 +164,7 @@ func mend(id: String) -> void:
 		var from := 0
 		while true: # six won't fit, so it's three and then the rest
 			var some := l.slice(from, from + 3)
-			var k := await g.ask("Walt", "What colour?", some.map(func(q: Array) -> String: return q[0]) + ["What else is there?"])
+			var k := await g.ask("Walt", "What color?", some.map(func(q: Array) -> String: return q[0]) + ["What else is there?"])
 			if k < 3:
 				c = some[k][1]
 				coat = some[k][0]
@@ -199,7 +199,7 @@ func mend(id: String) -> void:
 const SAID := {
 	"sign": [["Walt", "There. SOME VACANCY. First time in a hundred and eleven years we've said so."], ["Walt", "Seems only polite. You never know who's looking for a place."]],
 	"garden": [["Walt", "I put the seeds in and I turned round to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
-	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same colour on all of them. Except the one we haven't got."]],
+	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we haven't got."]],
 	"cabin1": [["Walt", "Boards are off. There was a kettle on in there. Still warm."], ["Walt", "I had a letter this morning. \"Dear Sir. Is it true you have cabins. I am rather tall. Yours, a Lighthouse.\""], ["You", "A lighthouse?"], ["Walt", "It's enclosed a deposit. In herring."], "There's somebody in Cabin A. You can go in whenever you like, and there's a dream in there to do."],
 	"cabin2": [["Walt", "The tree's moved to the back. It asked for a room with a view, and I said, \"You ARE the view.\""], ["Walt", "Fellow's checked in already. Bronze. He's very well turned out, but he will keep pointing at me."]],
 	"cabin3": [["Walt", "Third one's done. I had to stop at the end of the path. The guest was on red."], ["You", "The guest was what?"], ["Walt", "You'll see. Don't cross on amber. It gets upset."]],

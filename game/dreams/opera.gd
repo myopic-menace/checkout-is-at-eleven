@@ -18,12 +18,12 @@ func steps() -> Array:
 	return [
 		{"id": "iggy", "goal": "Find Iggy", "sub": "He'll be up on the stage, being ill.", "at": "@Iggy", "do": _iggy},
 		{"id": "swan", "goal": "Ask The Prompter what the play is", "sub": "In the little box at the front.", "at": "@The Prompter", "do": _swan},
-		{"id": "wear", "goal": "Find him something to wear", "sub": "A hat, a sword and a moustache.", "at": ["hat", "sword", "tache"], "verb": "Take it", "do": _wear},
+		{"id": "wear", "goal": "Find him something to wear", "sub": "A hat, a sword and a mustache.", "at": ["hat", "sword", "tache"], "verb": "Take it", "do": _wear},
 		{"id": "sea", "goal": "Get the creases out of the sea", "sub": "It's painted, but it's rough.", "at": "sea", "tool": "iron", "do": _sea, "no": {"vacuum": "The sea looks hurt.", "spray": "Now it's a wet sea. That's most seas.", "duster": "The waves giggle. They don't lie down."}},
 		{"id": "whale", "goal": "See to the whale", "sub": "It's forgotten how to come on.", "at": "whale", "tool": "duster", "do": _whale, "no": {"iron": "It's a whale. It's meant to be that shape.", "vacuum": "It vacuumed you back.", "spray": "It's a whale. It's used to it."}},
 		{"id": "lines", "goal": "Tell Iggy it's time", "sub": "The house lights are down.", "at": "@Iggy", "do": _lines},
 		{"id": "yawn", "goal": "", "auto": true, "do": _yawn},
-		{"id": "bed", "goal": "Make the bed", "sub": "Centre stage. It was in the last act all along.", "at": "bed", "verb": "Make it", "do": _bed}]
+		{"id": "bed", "goal": "Make the bed", "sub": "Center stage. It was in the last act all along.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
 func build() -> void:
@@ -58,7 +58,7 @@ func build() -> void:
 	add("d_moon", 14, 6.4, 20, {}, {"s": 1.5}); add("d_house", 46, 7.6, 0, {}, {"s": 1.2, "solid": true})
 	add("d_piano", 16, 27, 200, {}, {"id": "piano", "name": "The piano", "s": 1.6}); add("coatrack", 62, 12, 0, {}, {"s": 1.6, "solid": true}); add("d_boat", 14.6, 19.6, 60, {}, {"s": 1.2, "solid": true})
 	add("mannequin", 64.6, 15, 40, {}, {"s": 1.3, "solid": true}); add("dresser", 67, 10.4, 0, {}, {"s": 1.6, "solid": true})
-	add("d_prop", 64, 18.6, 30, {"n": 0}, {"id": "hat", "name": "A hat", "s": 1.6}); add("d_prop", 22, 28.6, 30, {"n": 1}, {"id": "sword", "name": "A sword", "s": 1.6}); add("d_prop", 53.4, 43.4, 30, {"n": 2}, {"id": "tache", "name": "A moustache", "s": 1.6, "y": 0.1})
+	add("d_prop", 64, 18.6, 30, {"n": 0}, {"id": "hat", "name": "A hat", "s": 1.6}); add("d_prop", 22, 28.6, 30, {"n": 1}, {"id": "sword", "name": "A sword", "s": 1.6}); add("d_prop", 53.4, 43.4, 30, {"n": 2}, {"id": "tache", "name": "A mustache", "s": 1.6, "y": 0.1})
 	for q: Array in [[24, 19], [38, 17], [50, 14]]: add("bulb", q[0], q[1], 0, {"lc": "ffe0a8", "e": 2.6, "r": 14.0}, {"y": 6.0})
 	add("d_chandelier", 34, 44, 0, {}, {"y": 15.0, "s": 1.6})
 	bed(40, 17.6, 0, "a81a3a", true)
@@ -100,12 +100,12 @@ func _iggy(_id: String) -> void:
 
 func _swan(_id: String) -> void:
 	await g.talk([["The Prompter", "Shh! They can hear you in the gods."], ["You", "What's the play?"], ["The Prompter", "\"The Duke of Under-the-Sea\". In nine acts. It was in six, but it's been a long night."], ["You", "What are his lines?"], ["The Prompter", "I don't know. I ate the script. It was mostly bread."],
-		["The Prompter", "It doesn't matter what he SAYS, dear. I've been in this box for thirty-one years. They've never once been listening to the words. They've been leaning IN."], ["The Prompter", "Get him a hat, a sword and a moustache. Get that sea flat, it's a tripping hazard. And for heaven's sake cheer up the whale."]])
+		["The Prompter", "It doesn't matter what he SAYS, dear. I've been in this box for thirty-one years. They've never once been listening to the words. They've been leaning IN."], ["The Prompter", "Get him a hat, a sword and a mustache. Get that sea flat, it's a tripping hazard. And for heaven's sake cheer up the whale."]])
 
 
 func _wear(id: String) -> void:
 	Sound.play("rustle")
-	await g.talk({"hat": ["A hat with a ship on it. The ship's got a hat on."], "sword": ["It's a baguette. It's very stale. It'd take your arm off."], "tache": ["It was on one of the audience. The lamp's embarrassed to be seen without it.", ["You", "It's for the theatre."], "The lamp dims, nobly."]}[id])
+	await g.talk({"hat": ["A hat with a ship on it. The ship's got a hat on."], "sword": ["It's a baguette. It's very stale. It'd take your arm off."], "tache": ["It was on one of the audience. The lamp's embarrassed to be seen without it.", ["You", "It's for the theater."], "The lamp dims, nobly."]}[id])
 	p.remove(id)
 
 
@@ -137,7 +137,7 @@ const SCENE := [["The sea! I look upon the sea! And I say to it...", ["\"You've 
 
 
 func _lines(_id: String) -> void:
-	await g.talk([["Iggy", "Hat. Sword. Moustache. I feel... I feel like a duke who's been washed ashore in a bakery."], ["Iggy", "But I still don't know a single WORD."], ["You", "I'll be in the wings. If you dry, look at me."], ["Iggy", "And you'll know what to say?"], ["You", "No."], ["Iggy", "...That's the kindest thing anybody's ever said to me."]])
+	await g.talk([["Iggy", "Hat. Sword. Mustache. I feel... I feel like a duke who's been washed ashore in a bakery."], ["Iggy", "But I still don't know a single WORD."], ["You", "I'll be in the wings. If you dry, look at me."], ["Iggy", "And you'll know what to say?"], ["You", "No."], ["Iggy", "...That's the kindest thing anybody's ever said to me."]])
 	var ig: Person = p.folk["Iggy"]
 	await g.walk(ig, Vector3(36, 0, 20.5), 5.0, 0)
 	g.put_you(Vector3(52, 0, 19), 270)
