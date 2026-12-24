@@ -701,6 +701,9 @@ func clear_of(c: Control) -> void:
 		var w := clock.get_theme_font("font").get_string_size(clock.text, HORIZONTAL_ALIGNMENT_LEFT, -1, clock.get_theme_font_size("font_size")).x
 		l.append(Rect2(clock.get_rect().end.x - w, clock.position.y, w, clock.size.y))
 	if tool_box.visible: l.append(tool_box.get_rect())
+	if hints.text != "" and hints.is_visible_in_tree():
+		var w := hints.get_theme_font("font").get_string_size(hints.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hints.get_theme_font_size("font_size")).x
+		l.append(Rect2(size.x / 2 - w / 2, hints.position.y, w, hints.size.y))
 	if c != prompt and prompt.visible: l.append(prompt.get_rect())
 	var way := 0.0 # once it's gone up or down it keeps going, or it'd be sent back and forth between two of them
 	for i in 8:
