@@ -29,7 +29,7 @@ func steps() -> Array:
 		{"id": "boat", "goal": "Get in the boat", "sub": "It's called \"Presently\".", "at": "boat", "verb": "Climb in", "do": _board},
 		{"id": "hours", "goal": "Haul in the lost minutes", "sub": "Five went over the side. They float, but they're sulking.", "at": ["min0", "min1", "min2", "min3", "min4"], "verb": "Haul it in", "do": _haul},
 		{"id": "hub", "goal": "See to the middle", "sub": "Row up to it. Something for a squeak, Walt says.", "at": "@The Clock", "tool": "spray", "do": _hub, "no": {"vacuum": "It hoovers up a second. It has to give it back.", "duster": "It sneezes. It's five past, for a second, and then it isn't.", "iron": "It's a clock. You're not pressing a clock."}},
-		{"id": "land", "goal": "Row back to Walt", "at": "@Walt", "do": _land},
+		{"id": "land", "goal": "Row back to Walt", "sub": "He's on the bank, by the five.", "live": func(_dt: float) -> bool: return you().distance_to(_on(150.0, R - 3.0)) < 3.4, "bot": func() -> Vector3: return _on(150.0, R - 3.0), "arrow": func() -> Vector3: return _on(150.0, R - 1.0) + Vector3(0, 1.6, 0), "do": _land},
 		{"id": "push", "goal": "Push the big hand round to eleven", "sub": "Get on the rim, behind it, and walk. When the red one comes round, stand by a number.", "live": _pushing, "bot": _bot, "arrow": func() -> Vector3: return _on(_hand) + Vector3(0, 2.4, 0), "do": _struck},
 		{"id": "watch", "goal": "Go and see Walt", "sub": "He's not got his tools out. You've never seen that.", "at": "@Walt", "do": _watch},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's come up from the bottom. It's bone dry.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -62,7 +62,7 @@ func build() -> void:
 	_sec = add("d_second", MID.x, MID.z, 0); _sec.position.y = 1.1; _sec.visible = false
 	for n: Node3D in [_min, _hour, _sec]: n.set_meta("always", true)
 	being("The Clock", MID.x, MID.z, 30, 1.1)
-	p.block(MID, Vector3(4, 4, 4)); p.things["@The Clock"].reach = 5.6; p.things["@The Clock"].fix = true
+	p.block(MID, Vector3(4, 4, 4)); p.things["@The Clock"].at = MID; p.things["@The Clock"].reach = 5.6; p.things["@The Clock"].fix = true
 	who("Walt", 63.0, 59.0, 200)
 	add("d_rowboat", DOCK.x, DOCK.z, 200, {}, {"id": "boat", "name": "Presently", "free": true}); p.things["boat"].reach = 2.4
 	node("boat").position.y = 0.1

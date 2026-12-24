@@ -24,6 +24,7 @@ func _ready() -> void:
 		g.story.days.g = g
 		g.story.week.g = g
 		g.story.later.g = g
+		g.story.staff.g = g
 		g.story.rounds.g = g
 		for d: Dream in g.story.dreams.values(): d.g = g
 		g.story.n = g.story.index[f[0]]

@@ -41,7 +41,7 @@ func build() -> void:
 	dreamland(94, 68, "6a7a48", 6, "7a80b0", 0.42, {"bg": Color("10284a"), "sun": Color("ffa050"), "se": 1.1, "rot": Vector3(-20, 66, 0), "sat": 1.12}, "exam", 17.0)
 	p.trees = [["tree", {"n": 0}], ["pine", {"n": 1}], ["pine", {"n": 2}]]
 	p.spots = {"in": Vector3(84, 0, 58)}
-	add("d_pencil", 47.0, 30.0, 0, {}, {"id": "pencil", "name": "The pencil", "free": true}); node("pencil").position.y = 0.1; node("pencil").set_meta("always", true); p.things["pencil"].use = false
+	add("d_pencil", 34.0, 26.0, 0, {}, {"id": "pencil", "name": "The pencil", "free": true}); node("pencil").position.y = 0.1; node("pencil").set_meta("always", true); p.things["pencil"].use = false
 	node("pencil").rotation = Vector3(-0.12, 0.6, -0.2)
 	_spot = add("d_spot0", 47, 30, 0); _spot.visible = false; _spot.set_meta("always", true)
 	being("The Invigilator", FRONT.x - 3.0, FRONT.z - 3.0, 45, 1.5); p.things["@The Invigilator"].reach = 4.0; p.block(FRONT + Vector3(-3, 0, -3), Vector3(3, 4, 3))

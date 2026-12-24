@@ -72,7 +72,7 @@ func via(to: Vector3) -> Vector3:
 func after(id: String) -> void:
 	match id:
 		"pears_wind":
-			for i in 4: add("crate", 70.0 + i * 1.6, 44.6 - (i % 2) * 1.2, i * 20, {}, {"solid": true})
+			for i in 4: add("crate", 79.0 + i * 1.6, 45.6 - (i % 2) * 1.2, i * 20, {}, {"solid": true})
 		"pears_share": node("bed").visible = true
 	if id.begins_with("pears_tags:"): gone(id.get_slice(":", 1))
 

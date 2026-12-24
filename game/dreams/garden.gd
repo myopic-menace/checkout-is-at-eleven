@@ -20,7 +20,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "mae", "goal": "Find Mae", "sub": "She's on the bench outside the town hall. The town hall's a marrow.", "at": "@Mae", "do": _mae},
+		{"id": "mae", "goal": "Find Mae", "sub": "She's by the big pot. She's looking at it the way you'd look at a diving board.", "at": "@Mae", "do": _mae},
 		{"id": "mayor", "goal": "See what The Mayor wants", "sub": "Big. Green. Wears a chain.", "at": "@The Mayor", "do": _mayor},
 		{"id": "beans", "goal": "Water the beans", "sub": "They ring the bell. They can't reach the bell.", "at": ["bean0", "bean1", "bean2"], "tool": "spray", "do": _bean, "no": {"vacuum": "\"I'm a SEED,\" it says. \"I'm not a CRUMB.\"", "iron": "It's a runner bean. It ran.", "duster": "\"Tee hee,\" says the bean. It doesn't grow, though."}},
 		{"id": "doors", "goal": "Knock on the doors", "sub": "Everybody's to come. Bring a chair.", "at": ["door0", "door1", "door2", "door3", "door4"], "verb": "Knock", "do": _door},

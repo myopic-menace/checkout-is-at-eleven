@@ -26,7 +26,7 @@ func steps() -> Array:
 		{"id": "pairs", "goal": "Pair up what's in the basket", "sub": "Eight pairs. They've been in there since spring.", "at": "basket", "verb": "Have a rummage", "do": _pairs},
 		{"id": "holes", "goal": "See to the holes", "sub": "Somebody's been at the desert. A warm iron and a patch should do it.", "at": ["hole0", "hole1", "hole2"], "tool": "iron", "do": _hole, "no": {"vacuum": "It takes out another row. Stop. STOP.", "spray": "It's a damp hole.", "duster": "It's a very tidy hole."}},
 		{"id": "moth", "goal": "Have a word with The Moth", "sub": "It's wearing a bow tie. It's got crumbs on it.", "at": "@The Moth", "do": _moth},
-		{"id": "wool", "goal": "Roll the wool to the needles", "sub": "Get behind it and push. It's only the size of a bus.", "start": _come, "live": _rolling, "bot": func() -> Vector3: return behind(_ball, HOME, 3.6), "arrow": func() -> Vector3: return (_ball.position if _ball else you()) + Vector3(0, 3.6, 0), "do": _knitted},
+		{"id": "wool", "goal": "Roll the wool to the needles", "sub": "Get behind it and push. It's only the size of a bus.", "start": _come, "live": _rolling, "bot": func() -> Vector3: return behind(_ball, HOME, 5.0), "arrow": func() -> Vector3: return (_ball.position if _ball else you()) + Vector3(0, 5.4, 0), "do": _knitted},
 		{"id": "odd", "goal": "Walk the odd ones to the drawer", "sub": "Five of them. They'll follow anybody who'll look at them.", "start": _loners, "live": _leading, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 2.4, 0), "do": _paired},
 		{"id": "frank", "goal": "Go and see Doris", "sub": "There's one more. It's a left.", "at": "@Doris", "do": _frank},
 		{"id": "bed", "goal": "Make the bed", "sub": "Knitted, all in one go, with a pattern on.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -45,9 +45,9 @@ func build() -> void:
 	for q: Array in [[16, 52, 1.7, 20, "e8dcc4", "c84a4a"], [84, 34, 1.5, 200, "3a7a72", "e8dcc4"], [58, 11, 1.8, 0, "e8dcc4", "d8a040"], [38, 63, 1.2, 180, "6a5a9a", "e8c8d8"], [8, 14, 1.4, 70, "c85a4a", "f0e0c0"], [89, 12, 1.4, 250, "4a6a9a", "e8dcc4"]]:
 		add("d_bigsock", q[0], q[1], q[3], {"c": q[4], "w": q[5]}, {"s": q[2], "solid": true})
 	add("d_needles", 21.0, 14.0, 20, {}, {"id": "needles", "name": "The needles", "solid": true, "look": "Click. Click. Click. There isn't anybody on the end of them."})
-	_ball = add("d_wool", 50.0, 41.0, 0, {}, {}) # you can see it from anywhere, and it can see you
-	_ball.position.y = 2.7
-	_ball.set_meta("high", 2.7); _ball.set_meta("rolls", 2.7); _ball.set_meta("always", true)
+	_ball = add("d_wool", 50.0, 41.0, 0, {}, {"s": 1.5}) # you can see it from anywhere, and it can see you
+	_ball.position.y = 4.0
+	_ball.set_meta("high", 4.0); _ball.set_meta("rolls", 4.0); _ball.set_meta("always", true)
 	_yarn = Vector3(50, 0, 41)
 	add("d_drawer", DRAWER.x, DRAWER.z - 3.0, 0, {}, {"id": "drawer", "name": "The odd drawer", "solid": true, "look": "Every house has got one. This is where they all come out."})
 	who("Doris", 76.0, 52.0, 40)
@@ -134,7 +134,7 @@ func _moth(_id: String) -> void:
 func _come() -> void:
 	if not is_instance_valid(_ball): return
 	_ball.visible = true
-	if _ball.position.distance_to(HOME) < 4.0: _ball.position = Vector3(50, 2.7, 41)
+	if _ball.position.distance_to(HOME) < 4.0: _ball.position = Vector3(50, 4.0, 41)
 	g.cam(_ball, 26.0)
 	await g.wait(1.6)
 	g.cam_back()
@@ -142,7 +142,7 @@ func _come() -> void:
 
 func _rolling(dt: float) -> bool:
 	var was := _ball.position
-	var done := herd(_ball, HOME, dt, 6.0, 1.7, 4.0, 1.6)
+	var done := herd(_ball, HOME, dt, 7.4, 1.6, 4.0, 2.0)
 	var at_ := _ball.position * Vector3(1, 0, 1)
 	if at_.distance_to(_yarn) > 1.1: # it leaves a line behind it
 		var m := (at_ + _yarn) / 2.0

@@ -31,7 +31,7 @@ func steps() -> Array:
 func build() -> void:
 	dreamland(94, 68, "0a1024", 0, "8a90d0", 0.5, {"bg": Color("060a1c"), "sun": Color("ffc080"), "se": 0.85, "rot": Vector3(-34, 58, 0), "sat": 1.16}, "orbit", 17.0)
 	p.beyond = false
-	p.low = -60.0
+	p.low = -0.9
 	p.hole(0, 0, p.w, p.d)
 	p.spots = {"in": Vector3(83, 0, 57)}
 	for i in PODS.size():
