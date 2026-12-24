@@ -264,4 +264,6 @@ class Menu extends Mini:
 
 	## The words under the list, about whichever row it's on.
 	func about(y: float) -> void:
-		if rows[at_].size() > 3: middle(Vector2(size.x / 2, y), rows[at_][3], 22, UI.AMBER)
+		if rows[at_].size() > 3: middle(Vector2(size.x / 2, y), about_words(), 22, UI.AMBER)
+
+	func about_words() -> String: return rows[at_][3].call() if rows[at_][3] is Callable else rows[at_][3]

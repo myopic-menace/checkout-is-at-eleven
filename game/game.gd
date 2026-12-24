@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.2.0"
+const VERSION := "0.2.1"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -891,7 +891,7 @@ class TitlePage extends Mini.Menu:
 			text(r.position + Vector2(18, r.size.y / 2 + 8), rows[i][0], 25, Color.WHITE if on else UI.TEXT, Kit.bold)
 		if rows[at_].size() > 3:
 			var at := Vector2(98, row_rect(rows.size() - 1).end.y + 36)
-			draw_string_outline(Kit.ui, at, rows[at_][3], HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 8, Color(0.02, 0.05, 0.09, 0.9))
-			text(at, rows[at_][3], 22, Color("ffe0b0"))
+			draw_string_outline(Kit.ui, at, about_words(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 8, Color(0.02, 0.05, 0.09, 0.9))
+			text(at, about_words(), 22, Color("ffe0b0"))
 		var v := "Version " + Game.VERSION
 		text(Vector2(size.x - 130, size.y - 20), v, 18, Color(1, 1, 1, 0.6))

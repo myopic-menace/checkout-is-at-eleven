@@ -53,7 +53,7 @@ var _asking := false
 var _arrow: Control
 var speed := 46.0
 var _breath := 0.0 # a stop at the end of a sentence
-var _asked_at := 0
+var _asked := 9.0 # seconds since the question was put
 var _options: Array = []
 var extra: Array = [] # and for a side job, where that is
 var target: Variant = null # where the goal is, on screen
@@ -355,7 +355,7 @@ func line_done() -> bool:
 
 func ask(options: Array) -> void:
 	_asking = true
-	_asked_at = Time.get_ticks_msec()
+	_asked = 0.0
 	_options = options
 	talk.visible = true
 	finish_line()
@@ -394,7 +394,7 @@ func _mark() -> void:
 
 ## Still pressing through what they said. That's not an answer.
 func _too_soon() -> bool:
-	return Time.get_ticks_msec() - _asked_at < 350
+	return _asked < 0.35
 
 
 func _pick(i: int) -> void:
@@ -576,6 +576,7 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 
 func _process(dt: float) -> void:
 	_buttons()
+	_asked += dt
 	if painted.visible and talk.visible: # it nods along while it talks, leans in when it's loud, and sinks when it trails off
 		_bob = _bob + dt * (11.0 + _loud * 7.0) if not _full else 0.0
 		_pop = maxf(0.0, _pop - dt * 5.0)
