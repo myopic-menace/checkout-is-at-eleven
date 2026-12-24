@@ -62,6 +62,7 @@ func build() -> void:
 	_sec = add("d_second", MID.x, MID.z, 0); _sec.position.y = 1.1; _sec.visible = false
 	for n: Node3D in [_min, _hour, _sec]: n.set_meta("always", true)
 	being("The Clock", MID.x, MID.z, 30, 1.1)
+	node("@The Clock").position.y = -0.35 # up on the water, not down on the bottom
 	p.block(MID, Vector3(4, 4, 4)); p.things["@The Clock"].at = MID; p.things["@The Clock"].reach = 5.6; p.things["@The Clock"].fix = true
 	who("Walt", 63.0, 59.0, 200)
 	add("d_rowboat", DOCK.x, DOCK.z, 200, {}, {"id": "boat", "name": "Presently", "free": true}); p.things["boat"].reach = 2.4
@@ -71,7 +72,7 @@ func build() -> void:
 	for i in 5:
 		var a := 20.0 + i * 71.0
 		var q := _on(a, 9.0 + (i * 5) % 11)
-		add("d_minute", q.x, q.z, 45, {}, {"id": "min%d" % i, "name": "A lost minute", "free": true, "s": 1.3}); p.things["min%d" % i].reach = 2.6; p.things["min%d" % i].at = Vector3(q.x, -0.35, q.z)
+		add("d_minute", q.x, q.z, 45, {}, {"id": "min%d" % i, "name": "A lost minute", "free": true, "s": 1.3}); p.things["min%d" % i].reach = 2.6; p.things["min%d" % i].at = Vector3(q.x, -0.35, q.z); node("min%d" % i).position.y = -0.3
 	for i in 8: add("lamppost", [86, 74, 88, 79, 6, 14, 84, 30][i], [66, 62, 48, 30, 60, 8, 10, 64][i], 0, {}, {"solid": true})
 	for i in 16:
 		var a := i * 22.5 + 9.0

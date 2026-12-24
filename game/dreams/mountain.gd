@@ -49,7 +49,7 @@ func build() -> void:
 	for i in 5:
 		var k := i / 4.0
 		var q := FROM.lerp(TO, k)
-		add("d_liftpole", q.x + 2.0, q.z, 0, {}, {"solid": i != 4})
+		add("d_liftpole", q.x + (5.0 if i == 0 else 2.0), q.z, 0, {}, {"solid": i != 4})
 	_cars = []
 	for i in 9: _cars.append(add("d_mitten", 0, 0, 0, {}, {"s": 2.0}))
 	for q: Array in [[4, 5, 16, 17, 0], [14, 2, 14, 12, 0], [2, 20, 12, 9, 90], [30, 2, 14, 11, 0], [44, 3, 15, 8, 0], [2, 40, 14, 9, 90], [2, 56, 14, 7, 90], [60, 5, 16, 7, 0]]: add("d_drape", q[0], q[1], q[4], {"w": float(q[2]), "h": float(q[3])}, {})
@@ -133,14 +133,14 @@ func _top(_id: String) -> void:
 
 func _sit(_id: String) -> void:
 	g.you.pose = "sit"
-	g.cam(Vector3(44, 0, 46), 62.0)
+	g.cam(Vector3(36, 0, 38), 62.0)
 	Sound.music("")
 	await g.wait(1.6)
 	await g.talk(["It's very quiet. You can see all of it. The shelves, the pines, the little red mittens coming up in a line.", ["Flo", "Oh."], ["Flo", "Oh, it's... has that been there the whole time?"], ["You", "I think it's what the top's for."]])
 	Sound.music("mountain")
+	g.cam_back()
 	await g.talk([["Flo", "My mom used to say it. \"You've got there, Florence. Sit DOWN.\" I'd be on to the next one with my mouth full."], ["Flo", "..."], ["Flo", "There isn't any more of it, is there? It's stopped."], "It has. The hem's come down soft all round, like when somebody's finished shaking out a sheet.", "Then, a long way underneath, the whole mountain moves. Just a bit. The way a knee does.",
 		["Flo", "Did you feel that?"], ["You", "Somebody getting comfy."]])
-	g.cam_back()
 	g.you.pose = "stand"
 	await g.talk([["Flo", "Race you down. No! No, not race. What's the other one? When you go together?"]])
 

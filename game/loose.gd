@@ -783,7 +783,7 @@ func _in_bed(_id: String) -> void:
 	var who: String = s.dreams[q.key].own
 	Sound.play("door")
 	await g.ui.fade(1.0, 0.5)
-	await g.play(Small.Bed.new({"who": who}))
+	await g.play(Beds.make(who, q.key))
 	await g.ui.fade(1.0, 0.1)
 	var pay := 6.0 + 2.0 * mini(3, int(q.nights)) + (7.0 if keys.size() > 1 else 0.0)
 	var name_ := called(q)

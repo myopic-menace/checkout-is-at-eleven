@@ -28,6 +28,9 @@ var boost := 1.0 # breakfast
 var steer := 1.0 # less than nothing, and left is right
 var jump := 0.0 # how far off the ground, in the middle of a leap
 var _trail: Array[Vector3] = []
+var heeding := ""
+var heed: Node3D # who's got something to say to you, and has to be seen saying it
+const EARSHOT := 32.0 # any farther and it's somebody shouting
 var _glow_on: Node3D
 var _stuck := 0.0
 var _hop := 0.0
@@ -330,6 +333,7 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	if dreaming: story.rounds.after_go()
 	stage.relight()
 	stage.watch = null
+	stage.lean = Vector3.ZERO
 	stage.zoom = home_zoom() * 1.12
 	stage.want_zoom = home_zoom()
 	Sound.music(p.tune)
@@ -422,6 +426,10 @@ func wait(s: float) -> void:
 
 func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
+	if _wordy.get(who, 0) > 1:
+		heed = body(who)
+		heeding = who
+		_fetch(who)
 	var p: Person = place.folk.get(who) if place else null
 	if who == "You": p = you
 	if p and alias != "*": p.talking = 0.6 + text.length() * 0.03
@@ -434,12 +442,74 @@ func say(who: String, text: String, alias := "") -> void:
 ## Several lines: [who, what] each. A plain string is somebody noticing something: nobody says it, so there's no name on it.
 func talk(lines: Array) -> void:
 	busy += 1
+	_wordy = {}
+	for l: Variant in lines: if l is Array and l[0] != "You": _wordy[l[0]] = _wordy.get(l[0], 0) + 1
 	for l: Variant in lines:
 		if l is Callable: await l.call()
 		elif l is String: await say("You", l, "*")
 		else: await say(l[0], l[1], l[2] if l.size() > 2 else "")
+	_wordy = {}
 	ui.hush()
 	busy -= 1
+
+
+var _wordy := {} # how many lines each of them has got, this time
+
+
+## Whoever that is, if they're here and can be looked at.
+func body(who: String) -> Node3D:
+	if place == null: return null
+	var n: Node3D = place.folk.get(who)
+	if n == null and place.things.has("@" + who): n = place.things["@" + who].node
+	return n if is_instance_valid(n) and n.is_visible_in_tree() else null
+
+
+## Whether they're meant to be out of sight.
+func shouting(who: String) -> bool:
+	var d: Dream = story.dreams.get(G.place.trim_prefix("dream_"))
+	return d != null and who in d.far_off
+
+
+## Somebody with a few things to say who's nowhere near comes hurrying up, from just off the picture.
+func _fetch(who: String) -> void:
+	var p: Person = place.folk.get(who)
+	if p == null or p != heed or p.pose != "stand" or riding or not G.place.begins_with("dream_") or shouting(who): return
+	if p.position.distance_to(you.position) < 17.0 or absf(place.floor_at(p.position) - place.floor_at(you.position)) > 2.0: return
+	var way := place.path(you.position, p.position)
+	if way.size() < 4: return
+	var stop := Vector3.INF
+	var from := Vector3.INF
+	var gone := 0.0
+	for i in range(1, way.size()):
+		gone += way[i].distance_to(way[i - 1])
+		if stop == Vector3.INF and gone > 2.6: stop = way[i]
+		if gone > stage.want_zoom * 0.95: # out of the picture, whichever way it is
+			from = way[i]
+			break
+	if from == Vector3.INF or place.floor_at(from) < -8.0: return
+	p.position = Vector3(from.x, place.floor_at(from), from.z)
+	await walk(p, stop, 8.5)
+	if not is_instance_valid(p): return
+	p.face_to(you.position)
+	if place.things.has("@" + who): place.things["@" + who].at = p.position
+
+
+## Somewhere about the face of them.
+func _face_of(n: Node3D) -> Vector3:
+	if n is Person: return n.global_position + Vector3(0, 1.3, 0)
+	var top := 1.6
+	for id: String in place.things: if place.things[id].node == n: top = _top_of(place.things[id])
+	return n.global_position + Vector3(0, top * 0.7, 0)
+
+
+## The camera moves over a bit when somebody's talking from the edge of the picture, or from behind the words.
+func _lean(dt: float) -> void:
+	var to := Vector3.ZERO
+	if not ui.talk.visible or not is_instance_valid(heed) or not heed.is_visible_in_tree() or game_on: heed = null
+	if heed:
+		var at := _face_of(heed)
+		if at.distance_to(stage.focus) < EARSHOT: to = stage.over_to(stage.focus, [you.global_position + Vector3(0, 0.9, 0), at])
+	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
 
 func ask(who: String, text: String, options: Array) -> int:
@@ -642,6 +712,7 @@ func _process(dt: float) -> void:
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
+	_lean(dt)
 	if busy == 0:
 		var closer := Input.get_axis("g_near", "g_farther")
 		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))

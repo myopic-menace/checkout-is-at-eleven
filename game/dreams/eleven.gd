@@ -204,7 +204,7 @@ func _bed(_id: String) -> void:
 		slide(node("friend"), Vector3(56.0, -1.0, 13.0), 2.6)
 		await g.wait(2.8)
 	await g.talk(["It takes its boots off. It does it sitting on the edge of the Rockies. It puts them side by side.", "It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way.", "And you go all the way round, with everybody, and you do it properly. Hospital corners."])
-	await g.play(Small.Bed.new({"who": "everybody"}))
+	await g.play(Beds.of("all", {"who": "everybody", "c": "8a5a9a", "motif": 4}))
 	Sound.play("stamp", 0.0, 0.5)
 	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zipper", "(from a very long way down) I'm a WHOLE ZIPPER!"]])
 	await s.finale.ending()

@@ -332,6 +332,23 @@ func games() -> void:
 	while not bed.ended: await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][bed.todo[bed.n]])
 	await frames(90)
 	check(score[0] == 1.0, "a bed can be made")
+	for way: String in ["lumps", "shake", "chase", "pair", "all"]: # and all the other ways
+		run.call(Beds.of(way, {"who": "Walt"}))
+		await frames(70)
+		var tuck := page() as Beds.Tuck
+		var took := 0
+		for i in 3600:
+			if tuck.ended: break
+			match way:
+				"lumps", "chase": stick(((tuck.lumps[0][0] - tuck.hand) / 40.0).limit_length(1.0) if not tuck.lumps.is_empty() else Vector2.ZERO)
+				"pair": stick(Vector2(0, clampf((tuck.hers - tuck.mine) * 6.0, -1.0, 1.0)))
+				"shake": if tuck._low() and i % 12 == 0: await press(JOY_BUTTON_A)
+				"all": await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][tuck.ROUND[mini(tuck.n, 7)][1]])
+			await frames(1)
+			took = i / 60
+		stick(Vector2.ZERO)
+		await frames(130)
+		check(score[0] == 1.0, "a bed can be made, the way that's called %s, in %d seconds" % [way, took])
 	run.call(Small.Spot.new({"lines": ["One.", "Two.", "Three."]}))
 	await frames(4)
 	var spot := page() as Small.Spot

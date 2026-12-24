@@ -39,7 +39,7 @@ func build() -> void:
 		p.block(Vector3(13 + i * 20.0, 0, 16.7), Vector3(18, 4, 0.4))
 		if i < 4: p.raise(22 + i * 20, 19, 2, 2, 0.0, Color("8a8a98"), 14)
 	p.raise(102, 17, 4, 6, 0.0, Color("4a4450"), 14)
-	add("d_loco", 109, 20.0, 0, {}, {"s": 0.95, "y": -1.2, "free": true, "id": "loco", "name": "The engine"})
+	add("d_loco", 114, 20.0, 0, {}, {"s": 0.95, "y": -1.2, "free": true, "id": "loco", "name": "The engine"})
 	node("loco").position.y = -1.2; p.things["loco"].at = Vector3(105.4, 0, 20.4)
 	# the back carriage is hers
 	for i in 3: add("d_berth", 14.6 + i * 2.8, 18.0, 0, {"c": ["b84a5a", "4a7a9a", "c89a4a"][i]}, {"solid": true})
@@ -57,8 +57,8 @@ func build() -> void:
 	for i in 5: add("d_sheep", spot[i][0], spot[i][1], spot[i][3], {"n": i + 1, "hat": spot[i][2]}, {"id": "sheep%d" % (i + 1), "name": "Sheep %d" % (i + 1), "free": true, "s": 1.2, "look": "Sheep %d nods. It's been counted." % (i + 1)})
 	for i in 3: add("d_glimlamp", [33.6, 60.8, 90.8][i], [22.0, 18.0, 21.8][i], 0, {}, {"id": "lamp%d" % i, "name": "A dusty lamp", "fix": true, "free": true, "s": 1.3, "look": "It's got a hundred years of dream on it."})
 	for i in 3: add("d_glimlamp", [33.6, 60.8, 90.8][i], [22.0, 18.0, 21.8][i], 0, {"lit": 1}, {"id": "lit%d" % i, "name": "A lamp", "free": true, "s": 1.3}).visible = false
-	add("stove", 104.6, 17.9, 0, {}, {"id": "firebox", "name": "The firebox", "s": 1.3, "solid": true}); p.things["firebox"].reach = 2.4
-	being("The Eleventh Sheep", 104.0, 21.6, 45, 1.0)
+	add("stove", 102.7, 17.9, 0, {}, {"id": "firebox", "name": "The firebox", "s": 1.3, "solid": true}); p.things["firebox"].reach = 2.4
+	being("The Eleventh Sheep", 103.0, 21.2, 45, 1.0)
 	sock(99.6, 22.2)
 	# and the country it goes through, which is mostly bedding
 	_hills = []

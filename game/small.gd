@@ -63,24 +63,7 @@ class Bed extends Mini:
 		fit(Vector2(1280, 790))
 		var c := size / 2 + Vector2(0, 20)
 		middle(Vector2(c.x, c.y - 270), "Make the bed", 58, UI.PINK, Kit.neon)
-		var w := Vector2(250, 190)
-		var mess := 1.0 - neat
-		draw_rect(Rect2(c - w - Vector2(14, 34), w * 2 + Vector2(28, 48)), Color("5a3a2c"))
-		draw_rect(Rect2(c - w, w * 2), Color("efe6d4"))
-		for q: float in [-1.0, 1.0]:
-			var pil := Rect2(c.x + q * 118 - 92, c.y - 172 + sin(q * 3.0) * 26 * mess, 184, 84)
-			draw_rect(pil, Color("fffaf0"))
-			draw_rect(pil, Color("c8b8b0"), false, 3)
-		var over := PackedVector2Array() # the blanket's top edge, and its bottom one
-		var under := PackedVector2Array()
-		for i in 25:
-			over.append(c + Vector2(-240 + i * 20, -56 + sin(i * 0.9 + 1.0) * 34 * mess))
-			under.append(c + Vector2(-262 + i * 21.8, 194 + sin(i * 1.3) * 26 * mess))
-		for i in 24: draw_colored_polygon(PackedVector2Array([over[i], over[i + 1], under[i + 1], under[i]]), Color("d8506a"))
-		for k in 5:
-			var l := PackedVector2Array()
-			for i in 21: l.append(c + Vector2(-226 + i * 22.6, -8 + k * 42 + sin(i * 0.8 + k) * 20 * mess))
-			draw_polyline(l, Color("ffb090") if k % 2 else Color("f07a80"), 9)
+		Beds.paint(self, c, 1.0 - neat, func(_u: float, _v: float) -> Vector2: return Vector2.ZERO)
 		if n < todo.size():
 			var way: Vector2 = WAYS[todo[n]][1]
 			var at := c + way * Vector2(320, 236) * (1.0 + sin(wait_ * 6.0) * 0.02) + Vector2(sin(miss * 40.0) * 12.0 * miss, 0)

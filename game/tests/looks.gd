@@ -52,7 +52,7 @@ func _ready() -> void:
 
 
 const LIST := ["title", "title2", "saved", "naming", "pause", "settings", "buttons", "credits", "maker", "said", "bag0", "bag1", "bag2", "bag3", "card", "board", "motel", "field", "calendar",
-	"bed", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cocoa", "cocoa2", "arrivals", "moved"]
+	"bed", "bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cocoa", "cocoa2", "arrivals", "moved"]
 
 
 ## Somebody who's been at it for months: long names, full shelves, everything open.

@@ -11,6 +11,7 @@ func _init() -> void:
 	key = "tide"
 	room = 4
 	guest = "Leon"
+	far_off = ["Leon"] # you're racing back to him
 	called = "Low Tide"
 
 
