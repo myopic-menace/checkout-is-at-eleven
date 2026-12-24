@@ -26,7 +26,7 @@ func visit() -> Array:
 		{"id": "horns", "goal": "Have a word with the horns", "sub": "Three of them. They're not being very nice.", "at": ["horn0", "horn1", "horn2"], "do": _horn},
 		{"id": "tune", "goal": "Teach them something better", "at": "horn1", "verb": "From the top", "do": _tune},
 		{"id": "in", "goal": "Tell Mrs. Fog she can come in", "at": "@Mrs. Fog", "do": _come_in}], [
-		{"id": "hello2", "goal": "See how Mrs. Fog is", "sub": "She's looking for something in her handbag.", "at": "@Mrs. Fog", "do": _hello2},
+		{"id": "hello2", "goal": "See how Mrs. Fog is", "sub": "She's looking for something in her purse.", "at": "@Mrs. Fog", "do": _hello2},
 		{"id": "give", "goal": "Take back what she's been minding", "sub": "One to each door along the front.", "at": ["house0", "house1", "house2"], "verb": "Knock", "do": _give},
 		{"id": "paint", "goal": "Ask The Painter", "sub": "She's a gull. She's got a beret. She's a very good gull.", "at": "@The Painter", "do": _paint},
 		{"id": "show", "goal": "Show Mrs. Fog", "at": "@Mrs. Fog", "do": _show}], []][ch]

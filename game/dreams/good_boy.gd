@@ -160,7 +160,7 @@ var _run_to := Vector3.ZERO
 func _caught(_id: String) -> void:
 	Sound.play("caught")
 	await g.talk([["The Squirrel", "..."], ["Biscuit", "..."], ["The Squirrel", "You caught me."], ["Biscuit", "I CAUGHT YOU."], ["The Squirrel", "Nobody's ever caught me. I don't... what happens now?"], ["Biscuit", "I DON'T KNOW. I NEVER GOT THIS FAR."], ["The Squirrel", "...Do you want to just sit here a bit?"], ["Biscuit", "YES PLEASE."],
-		"They sit there a bit. It's a lovely evening.", ["The Squirrel", "What was it all for, then? The balls, and me?"], ["Biscuit", "I need to ask The Boots something."], ["The Squirrel", "Oh, mate. After all these years. Just ASK them."]])
+		"They sit there a bit. It's a lovely evening.", ["The Squirrel", "What was it all for, then? The balls, and me?"], ["Biscuit", "I need to ask The Boots something."], ["The Squirrel", "Oh, pal. After all these years. Just ASK them."]])
 
 
 func _boots(_id: String) -> void:

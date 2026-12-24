@@ -90,7 +90,7 @@ func _abara(_id: String) -> void:
 	await g.talk(["Room 2 has a kettle, a chair and a view of the parking lot. It doesn't usually have Jupiter."])
 	g.cam_back()
 	await g.talk([["Professor Abara", "Oh, wonderful. You'll know about this. Is it cold for darks?"], ["You", "What's in there?"], ["Professor Abara", "The sky."], ["Professor Abara", "It was looking so grubby, and I'm retired, so I've the time. I took it down, I put it all in together, and I'm afraid I didn't read the label."],
-		["Professor Abara", "The stars have come out of the dryer in no order at all. Something pink has RUN. And the Moon... well. The Moon was wool."], ["Professor Abara", "Forty years I kept those in order. I could have told you any one of them by its first name."], ["You", "We'll start with the stars."], "Behind you, the dryer goes ping. Seven small bright things look at you, look at each other, and leg it."])
+		["Professor Abara", "The stars have come out of the dryer in no order at all. Something pink has RUN. And the Moon... well. The Moon was wool."], ["Professor Abara", "Forty years I kept those in order. I could have told you any one of them by its first name."], ["You", "We'll start with the stars."], "Behind you, the dryer goes ping. Seven small bright things look at you, look at each other, and make a run for it."])
 
 
 func _loose() -> void:

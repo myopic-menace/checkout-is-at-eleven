@@ -139,7 +139,7 @@ func _queue(_id: String) -> void:
 
 func _take(_id: String) -> void:
 	await g.talk([["The General", "Report!"], "You hold it up. It takes him a moment. You see it get there.", ["The General", "...Mm."], ["The General", "THAT'S what it was. It wasn't the ridge. It wasn't anybody. I'd been for a walk, and I'd seen it in the window."], ["You", "You can have it. It's yours."], ["The General", "My dear fellow. I can't. It's the arm. It's stuck at \"please\"."],
-		"You put it on the plinth, by his boot, where he can nearly see it. The pigeons salute it. None of them touch it.", ["The General", "It's quite all right. It's a great thing, you know. To find out you're not angry. You're only peckish."]])
+		"You put it on the plinth, by his boot, where he can nearly see it. The pigeons salute it. None of them touch it.", ["The General", "It's quite all right. It's a great thing, you know. To find out you're not angry. You're only hungry."]])
 
 
 func _hello2(_id: String) -> void:
@@ -201,7 +201,7 @@ func dressed(v: int) -> Dictionary: return {"n": 1} if v >= 3 else {}
 func chats(v: int) -> Array:
 	var l := ["Splendid motel. I haven't a clue what I'm pointing at. I believe it's Doris.", "One of the pigeons has asked to be transferred to the sign. I've signed the form with my foot."]
 	if v == 2: l = ["It wasn't the enemy! It was a BUN! I've told everybody. I'd tell them more quietly if I had the hinges."]
-	if v > 2: l = ["I've been into the diner. I said \"I'll have one of those\". Then I had one of those. I may do it again.", "Take it from me. If you want a thing, SAY so. Don't stand about pointing at it for a century.", "I saw a chap on the north road at dawn. Good height. He'd stopped to let a beetle cross. I like the cut of him."]
+	if v > 2: l = ["I've been into the diner. I said \"I'll have one of those\". Then I had one of those. I may do it again.", "Take it from me. If you want a thing, SAY so. Don't stand about pointing at it for a century.", "I saw a fellow on the north road at dawn. Good height. He'd stopped to let a beetle cross. I like the cut of him."]
 	return l
 
 

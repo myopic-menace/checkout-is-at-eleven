@@ -35,7 +35,7 @@ const RULES := {
 	"fidget": ["Don't stand still", "The clock only hurries when you don't.", ""],
 	"hug": ["Somebody wants a hug", "It means well. It takes five seconds.", ""],
 	"short": ["Lost your glasses", "It's all a bit close.", ""],
-	"lost": ["No arrow", "The arrow's having a lie-in. You'll have to look.", ""]}
+	"lost": ["No arrow", "The arrow's sleeping in. You'll have to look.", ""]}
 const WORTH := [1.0, 1.2, 1.4, 1.6] # for each challenge level
 const SAID := ["You've got till eleven. It's ten to.", "Quick as you like. Quicker, if you can.", "The clock's going. It doesn't usually do that."]
 

@@ -153,7 +153,7 @@ func _driver(_id: String) -> void:
 
 func _count(_id: String) -> void:
 	Sound.play("baa", -2.0, 1.4)
-	await g.talk([["Dotty", "Who's this? This one's got a hat on. I can feel a hat."], ["You", "Dotty, take your mask off, and count."], ["Dotty", "I'll go straight off, dear."], ["You", "Go on. I'll sit here."], "She pushes the mask up. She's got very blue eyes. The sheep line up along the corridor, and nobody pushes.",
+	await g.talk([["Dotty", "Who's this? This one's got a hat on. I can feel a hat."], ["You", "Dotty, take your mask off, and count."], ["Dotty", "I'll go straight off, dear."], ["You", "Go on. I'll sit here."], "She pushes the mask up. She's got very blue eyes. The sheep line up along the hallway, and nobody pushes.",
 		["Dotty", "One. Two. In the hat, very smart. Three. Oh, well JUMPED."], ["Dotty", "Four... five... mmm... sixsev..."], ["The Eleventh Sheep", "(very quietly) It's fine. It's fine, I'm used to it."], ["Dotty", "...No. NO. Eight! NINE! TEN!"], ["Dotty", "And who are YOU, you beautiful creature?"], ["The Eleventh Sheep", "ELEVEN!!!"]])
 	Sound.play("win")
 	_pace = 5.0
@@ -162,7 +162,7 @@ func _count(_id: String) -> void:
 	var t := g.create_tween()
 	t.tween_property(self, "_pace", 0.0, 1.4 if g.robot == null else 0.01)
 	g.stage.shake = 0.6
-	await g.talk(["It jumps. It jumps like somebody who's been practicing since the beginning of time.", "And the train slows down, and sighs, and stops.", ["Dotty", "Which stop is it? Don't tell me. I'm going to LOOK."], "There's a platform, a bench and a lamp. The sign says HERE.", ["Dotty", "Well, I've been asleep right through it. For FIFTY YEARS."], ["Dotty", "Would you make up the bunk, dear? I shan't be needing it. But that lamb's been on since the dawn of time."]])
+	await g.talk(["It jumps. It jumps like somebody who's been practicing since the beginning of time.", "And the train slows down, and sighs, and stops.", ["Dotty", "Which stop is it? Don't tell me. I'm going to LOOK."], "There's a platform, a bench and a lamp. The sign says HERE.", ["Dotty", "Well, I've been asleep right through it. For FIFTY YEARS."], ["Dotty", "Would you make up the bunk, dear? I won't be needing it. But that lamb's been on since the dawn of time."]])
 
 
 func _bed(_id: String) -> void:

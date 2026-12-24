@@ -151,7 +151,7 @@ func _tell(_id: String) -> void:
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["The Traffic Light", "Oh, good, it's you. I've got DUCKS."], ["The Traffic Light", "Seven. They've come to go to the pond. They'll go behind anybody, in a line. They'd go behind a bin. They HAVE gone behind a bin."], ["The Traffic Light", "I can hold it for four seconds. After that there's rules. Would you be the bin?"]])
+	await g.talk([["The Traffic Light", "Oh, good, it's you. I've got DUCKS."], ["The Traffic Light", "Seven. They've come to go to the pond. They'll go behind anybody, in a line. They'd go behind a trash can. They HAVE gone behind a trash can."], ["The Traffic Light", "I can hold it for four seconds. After that there's rules. Would you be the bin?"]])
 
 
 func _line_up() -> void:

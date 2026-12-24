@@ -134,7 +134,7 @@ func _brian(_id: String) -> void:
 	g.cam_back()
 	after("weather_brian")
 	Sound.play("chime")
-	await g.talk([["Aldo", "Oh. OH. Is that... is it going to stop there?"], ["The Little Cloud", "If that's all right."], "It rains on him. Just on him. It goes \"tsss\".", ["Aldo", "..."], ["Aldo", "She always holds the umbrella over me, you know. My wife. She holds it over ME, and she gets wet."], ["Aldo", "I never said. I should ring her up and say."], ["Aldo", "I'm going to call you Brian."], ["The Little Cloud", "(thunder, very small, and extremely happy)"]])
+	await g.talk([["Aldo", "Oh. OH. Is that... is it going to stop there?"], ["The Little Cloud", "If that's all right."], "It rains on him. Just on him. It goes \"tsss\".", ["Aldo", "..."], ["Aldo", "She always holds the umbrella over me, you know. My wife. She holds it over ME, and she gets wet."], ["Aldo", "I never said. I should call her up and say."], ["Aldo", "I'm going to call you Brian."], ["The Little Cloud", "(thunder, very small, and extremely happy)"]])
 	Sound.play("boom", -14.0, 1.8)
 
 

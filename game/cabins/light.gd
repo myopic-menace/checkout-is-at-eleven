@@ -144,9 +144,9 @@ func _click(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["The Lighthouse", "I slept right through. I faced the WALL. It was marvellous."], ["The Lighthouse", "I'll be out the front, if anybody wants to be found."]],
+	return [[["The Lighthouse", "I slept right through. I faced the WALL. It was marvelous."], ["The Lighthouse", "I'll be out the front, if anybody wants to be found."]],
 		[["The Lighthouse", "I've had a postcard. From a suitcase. It's got a picture of me on it."], ["The Lighthouse", "It says \"wish I was there\". That's the wrong way round. I think it's meant."]],
-		[["The Lighthouse", "I'm keeping the switch. I've peeled the tape off. I shan't use it much."], ["The Lighthouse", "It's just nice to know I'm doing it on purpose."]],
+		[["The Lighthouse", "I'm keeping the switch. I've peeled the tape off. I won't use it much."], ["The Lighthouse", "It's just nice to know I'm doing it on purpose."]],
 		[["The Lighthouse", "All quiet. Everybody's home. I counted them twice, and then I counted me."]]][ch]
 
 

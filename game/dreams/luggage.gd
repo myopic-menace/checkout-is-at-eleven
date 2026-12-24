@@ -164,7 +164,7 @@ func _nothing(dt: float) -> bool:
 
 
 func _done(_id: String) -> void:
-	await g.talk([["Odette", "Do you know, I can hear a radio. It's playing something awful."], ["Odette", "It's marvellous."], ["Odette", "Sixty-one countries, and I left the best bit in the lid."], ["The Case", "I kept it ironed."], ["Odette", "Four across is \"stay\"."]])
+	await g.talk([["Odette", "Do you know, I can hear a radio. It's playing something awful."], ["Odette", "It's marvelous."], ["Odette", "Sixty-one countries, and I left the best bit in the lid."], ["The Case", "I kept it ironed."], ["Odette", "Four across is \"stay\"."]])
 
 
 func _bed(_id: String) -> void:
