@@ -252,6 +252,7 @@ func _open(g: Game, what: String) -> void:
 			b.known[b.ties[0].b] = {"plain": 0}
 			b.past = [{"a": "breakfast", "b": "tide", "warm": -2, "sweet": false, "n": 0}]
 			g.play(Works2.Strings.new(g.story.between.board()))
+		"today": g.ui.show_today("Today", [["Room 5", true], ["Room 11, Professor Abara", false], ["The diner's other half, $18 on Walt's list", false]])
 		"cabinet2": # the second round of something
 			Cabinet.run(g, "stack")
 			g.ui.over.get_child(-1).end(1.0)
