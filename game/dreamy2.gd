@@ -163,6 +163,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					var h := 5.4 + 3.6 * exp(-pow((x - 2.5) / 1.7, 2)) + (1.6 if z == 1 else 0.0)
 					m.soft(v(-15 + x * 6.0, h / 2 + 0.8, 0.5 + z * 6.0), v(6.4, h, 6.4), 1.5, [Color("4a7a5a"), Color("b86a3a"), Color("3a6a5a"), Color("d8944a")][(x + z) % 4], 16 if (x + z) % 2 else 15, 0.04, 6, 14)
 		"d_giantlamp":
+			m.size = v(3.8, 18, 3.8)
 			m.cyl(v(0, 0, 0), 2.4, 2.0, 0.8, Color("8a5a34"), 0, 0, 20).cyl(v(0, 0.8, 0), 0.7, 0.4, 11, GOLD, 0, 0.1, 12).cyl(v(0, 11, 0), 6.0, 3.6, 6.5, Color("ffdca0"), 15, 1.0, 26).light(v(0, 10, 4), Color("ffcf90"), 7.0, 34.0)
 		"d_giantclock":
 			m.size = v(6, 8, 3)

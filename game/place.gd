@@ -257,6 +257,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		kind = "tube"
 		up -= 0.15
 	var n := Kit.prop(kind, o)
+	n.set_meta("kind", kind)
 	n.position = Vector3(x, up + maxf(floor_at(Vector3(x, 0, z)), -9.0), z)
 	n.rotation.y = deg_to_rad(turn)
 	if use.has("s"):

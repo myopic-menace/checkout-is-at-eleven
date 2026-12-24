@@ -129,7 +129,7 @@ func build() -> void:
 		p.things["scope%d" % i].reach = 2.4
 		add("x_note", NOTES[i].x, NOTES[i].y, 30, {"n": i}, {"id": "note%d" % i, "name": "A note", "s": 1.5})
 	add("d_giantlamp", 60.0, 10.0, 0, {}, {"s": 0.6, "solid": true}); add("couch", 54.0, 43.0, 200, {"c": "4a5aa0"}, {"solid": true, "s": 1.5}); add("rug", 52.0, 40.0, 20, {}, {"s": 2.0})
-	add("d_homedoor", 7.0, 26.0, 90, {}, {"s": 1.4}); add("coatrack", 7.0, 31.0, 0, {}, {"solid": true, "s": 1.4}); add("d_sun", -9.0, 4.0, 60, {}, {}).position.y = 5.0
+	add("d_homedoor", 7.0, 26.0, 90, {}, {"s": 1.4, "solid": true}); add("coatrack", 7.0, 31.0, 0, {}, {"solid": true, "s": 1.4}); add("d_sun", -9.0, 4.0, 60, {}, {}).position.y = 5.0
 	for i in 34: add("d_star", fmod(i * 17.7, 66.0) + 1.0, fmod(i * 11.3, 50.0) + 1.0, i * 40, {"c": ["ffe08a", "c0d8ff", "ffd0f0"][i % 3], "s": 0.6}, {}).position.y = 8.0 + fmod(i * 3.7, 6.0)
 	for i in 4: add("d_moth", [20.0, 40.0, 52.0, 28.0][i], [38.0, 36.0, 20.0, 9.0][i], i * 80, {}, {"s": 0.45}).position.y = 3.6 + (i % 2)
 	me("The Full Moon", 52.0, 14.0, 300, 1.25, {})
