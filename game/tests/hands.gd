@@ -316,10 +316,11 @@ func games() -> void:
 	var sled := page() as Small.Sled
 	for i in 3600:
 		if sled.ended: break
-		stick(Vector2(sin(i / 50.0), 0))
+		var next: Array = sled.things.filter(func(q: Array) -> bool: return q[2] == 0 and not q[3] and q[0] > sled.gone) # it used to swing about and hope, and one time in fifty it got none
+		stick(Vector2(clampf((next[0][1] - sled.x) * 4.0, -1.0, 1.0) if not next.is_empty() else 0.0, 0))
 		await frames(1)
 	stick(Vector2.ZERO)
-	check(sled.ended and sled.got > 0, "a tray can be ridden to the bottom, with %d mittens" % sled.got)
+	check(sled.ended and sled.got > 5, "a tray can be ridden to the bottom, with %d mittens" % sled.got)
 	await frames(200)
 	run.call(Small.Wheel.new({"prizes": ["One.", "Two.", "Three."]}))
 	await frames(110)
