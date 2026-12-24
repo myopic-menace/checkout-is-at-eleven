@@ -25,12 +25,19 @@ func snap(what: String) -> void:
 
 
 func press(b: JoyButton) -> void:
-	for down: bool in [true, false]:
+	for held: bool in [true, false]:
 		var e := InputEventJoypadButton.new()
 		e.button_index = b
-		e.pressed = down
+		e.pressed = held
 		Input.parse_input_event(e)
 		await frames(2)
+
+
+func down(b: JoyButton, held: bool) -> void:
+	var e := InputEventJoypadButton.new()
+	e.button_index = b
+	e.pressed = held
+	Input.parse_input_event(e)
 
 
 ## Goes down a menu to the row that says that, and picks it.
@@ -347,6 +354,54 @@ func games() -> void:
 	await press(JOY_BUTTON_A)
 	check(swing.ended, "a golf ball can be hit")
 	await frames(120)
+	var ways := [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT]
+	run.call(Works2.Cocoa.new({}))
+	await frames(60)
+	var cocoa := page() as Works2.Cocoa
+	for i in 3000:
+		if cocoa.cups >= 2: break
+		if cocoa.part == 0:
+			if not cocoa.pour: down(JOY_BUTTON_A, true)
+			elif cocoa.full >= Works2.Cocoa.HOW[cocoa.want][1] - 0.02: down(JOY_BUTTON_A, false)
+		elif cocoa.part == 1: await press(ways[cocoa.top])
+		await frames(1)
+	check(cocoa.cups >= 2 and cocoa.spilt == 0, "cocoa can be poured, to the line")
+	await press(JOY_BUTTON_B)
+	await frames(20)
+	check(score[0] >= 2.0 and page() == null, "and left, with what's been done")
+	run.call(Works2.Arrivals.new({}))
+	await frames(60)
+	var names := page() as Works2.Arrivals
+	await press(JOY_BUTTON_A)
+	for i in 3000:
+		if names.many >= 2: break
+		if names.part >= 0 and names.wait <= 0.0: await press(ways[names.pick.find(names.name_[names.part])])
+		await frames(1)
+	check(names.many >= 2 and names.slips == 0, "long names can be said, a bit at a time")
+	await press(JOY_BUTTON_B)
+	await frames(200)
+	run.call(Works2.Moved.new({}))
+	await frames(60)
+	var moved := page() as Works2.Moved
+	for i in 3000:
+		if moved.found >= 2: break
+		if moved.part == 2:
+			if moved.at == moved.odd: await press(JOY_BUTTON_A)
+			else: await press(ways[1] if moved.at < moved.odd else ways[3])
+		await frames(1)
+	check(moved.found >= 2 and moved.slips == 0, "what's moved can be found")
+	await press(JOY_BUTTON_B)
+	await frames(200)
+	G.tips = 15.0
+	run.call(Works2.Catalogue.new({"m": g.story.manner}))
+	await frames(10)
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_A)
+	check(score[0] < 0.0 and page() != null, "what costs too much stays in the catalogue")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	await press(JOY_BUTTON_A)
+	await frames(10)
+	check(score[0] == 0.0, "and what doesn't can be had")
 	run.call(Small2.Pairs.new({"n": 4}))
 	await frames(60)
 	var pairs := page() as Small2.Pairs

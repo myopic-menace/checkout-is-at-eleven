@@ -6,6 +6,34 @@ extends RefCounted
 
 ## By what it is that's nearest.
 const BY := {
+	# what's out of the catalogue
+	"h_slippers": ["Slippers only come in one size. It's feet that vary.", "If you warm them first, people stay another night. It's science. It's toast science.", "The left one always goes missing. The right one always knows why."],
+	"h_topiary": ["You clip a bush twice a year. In between, it practices.", "That one was going to be a swan. I sneezed.", "Trees don't mind being round. It's the corners they can't hold."],
+	"h_eyeshroom": ["They only blink when you do. That's manners.", "They're not staring. They haven't got lids. It'd be cruel to bring it up.", "I dusted one. It cried. It was a happy cry."],
+	"h_longtable": ["A long table's got no head. That's the point of it. That, and passing things.", "There's a law about odd chairs. It's that you always get the low one.", "Whoever does the washing up gets the last bit of cake. I've just made that up. It's holding."],
+	"h_fountain": ["It's the same water, going round. It doesn't know. Don't.", "Pennies work out at about a wish and a half each.", "It goes up to come down. I know people like that."],
+	"h_moonrope": ["The moon's about a quarter of a million miles away. That one isn't. Don't lean on it.", "It pulls the tide in, a bit. It's mostly the puddle by Room 7.", "The rope's not to stop it going. It's so it's got something to hold."],
+	"h_quilts": ["Every quilt's got one square that's wrong. It's on purpose. That's what they all say.", "That red one used to be a dress. The dress used to be curtains. The curtains are doing very well."],
+	"h_crystal": ["You clean crystal with vinegar and nerve.", "There's four hundred bits. If you count four hundred and one, that's your earring."],
+	"h_sky": ["There's a ten percent chance of rain by the desk. There's a mop at the other ninety.", "It's only small. It does all the same things, but nearer."],
+	"h_ducks": ["In 1992 a ship dropped twenty eight thousand bath toys in the Pacific. They're still turning up. They've had a lovely time.", "The big one's in charge. The little one's got ideas."],
+	"h_swans": ["A swan can break your arm. It'd rather break your heart.", "They mate for life. Nobody said they'd enjoy it."],
+	"h_paperlamp": ["Paper and a flame. You wouldn't think it'd work out. It's been together for centuries."],
+	"h_fernurn": ["Ferns are older than flowers. They remember when it was all just green, and they'd like it back.", "An urn's a vase that's had a think."],
+	"h_ear": ["Go on. Tell it something. It's all ears. It's ONE ear.", "It's heard about the bins. EVERYBODY'S told it about the bins.", "Corn's got ears, potatoes have got eyes. Nobody's got the whole set."],
+	"h_yarn": ["You can't knit in a hurry. You can only knit, and be in a hurry.", "Dropped stitches go somewhere. I think it's the same place as the socks."],
+	"h_lantern": ["A lamplighter did about three hundred lamps a night. Then he had to go round and put them all out."],
+	"h_cocoa": ["You put the milk in after. You put the milk in first. I've seen families split up over it.", "The skin's the best bit. I'll not be taking questions."],
+	"h_urn": ["Chips were invented three times, by people who all swore blind it was them."],
+	"h_cushion": ["A cushion's a pillow that's gone into the family business."],
+	"h_door": ["A door knocker's just a very patient fist.", "You can tell a good door by the noise it makes shutting. That one says \"good evening\"."],
+	"h_lowlight": ["It's easier to dust down there. It says thank you. It rings for about a minute."],
+	"h_nobody": ["A good coat keeps its shape. It's a comfort, if you haven't got one."],
+	"h_smalldoor": ["If it's too small for you, it isn't rude. It's for somebody else."],
+	"h_number": ["There's as many numbers between six and seven as there are altogether. It gets quite crowded. They've asked for a bus."],
+	"h_shadow": ["Your shadow's longest first thing and last thing. In the middle of the day it's having its lunch."],
+	"h_kettle": ["A watched pot does boil. It just gets shy."],
+	"h_tonight": ["Chalk's millions of very small sea creatures. They'd be so pleased to know there's cocoa."],
 	# the motel, mended
 	"m_boards": ["Boards keep the weather out, and somebody in.", "There's a knot in that one that's been watching me. I've waved."],
 	"m_weeds": ["A weed's only a flower that didn't book.", "Dandelions tell the time. That one says it's half past Walt."],
@@ -115,7 +143,9 @@ const ANY := ["Housekeeping's ninety percent corners.", "You can tell everything
 	"There are two sorts of guest: them that make the bed before I come in, and them that wave.", "The Do Not Disturb sign's got another side. Nobody's ever read it. It says \"Oh, go on then\".", "Cobwebs aren't dirt. They're somebody else's work.", "I've got a key for everything but my own front door.", "The best time for a cup of tea's just before you notice you want one.",
 	"If it squeaks, oil it. If it still squeaks, it's a mouse, and you've oiled a mouse.", "Bath mats are only towels that didn't get the marks.", "You'll always find it in the last place you look, because then you've got a cup of tea and stopped.", "People iron creases out all their lives, and then they pay good money for a hat.", "Nobody ever dreams about housekeeping. It's a compliment.",
 	"The lost property box has got nine umbrellas in it, and it hasn't rained since March.", "Somebody left a tuba once. Somebody else came back for it.", "A clean window's a dangerous thing. Ask any pigeon.", "You're never alone with a cart.", "There's no word for the bit of carpet behind the door. I call it Steven.",
-	"My mother always said, \"Do the top first.\" She meant shelves. It works for sandwiches.", "I've got a system. It's a pile.", "Half of cleaning's just putting things where you'd look for them next time.", "Eleven o'clock's when they check out. Five past eleven's when they remember the charger.", "If you can't say anything nice, say something about the curtains."]
+	"My mother always said, \"Do the top first.\" She meant shelves. It works for sandwiches.", "I've got a system. It's a pile.", "Half of cleaning's just putting things where you'd look for them next time.", "Eleven o'clock's when they check out. Five past eleven's when they remember the charger.", "If you can't say anything nice, say something about the curtains.",
+	"Two people can share an umbrella. It takes three to share a towel.", "If two guests aren't speaking, they both ring down for the same extra pillow. I bring them one. I leave it in the hall.", "You can't make up with somebody while you're holding a tray. I've started offering to hold trays.", "People say sorry best sideways. That's what benches are for.", "I've seen more friendships start at an ice machine than anywhere. It's the noise. You've got to lean in.",
+	"Nobody's ever fallen out over a biscuit that there were two of.", "There's a knock for bad news, and a knock for towels, and they're the same knock. I've started whistling."]
 
 ## When you've tried a tool on something that didn't need it.
 const WITH := {

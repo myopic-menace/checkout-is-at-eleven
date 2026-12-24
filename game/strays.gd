@@ -149,7 +149,7 @@ func today() -> int: return G.day + int(G.flags.get("rested", 0))
 
 ## On the pillow, just before you go: which way is it to be?
 func choose(key: String) -> void:
-	if not ALL.has(key) or choices().has(key): return
+	if not ALL.has(key) or choices().has(key) or s.dreams[key].guest != s.dreams[key].own: return
 	var q: Dictionary = ALL[key]
 	var d: Dream = s.dream()
 	var n: Node3D = null
@@ -160,7 +160,7 @@ func choose(key: String) -> void:
 		g.cam(n, 9.0)
 	Sound.play("chime", -8.0)
 	await g.talk(q.found)
-	await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].guest, "Set it loose"], n)
+	await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].own, "Set it loose"], n)
 	g.cam_back()
 
 
@@ -233,7 +233,7 @@ func use(id: String) -> bool:
 		for key: String in l:
 			G.done("post_" + key)
 			Sound.play("paper")
-			await g.talk(["There's one from %s." % s.dreams[key].guest, ALL[key].post])
+			await g.talk(["There's one from %s." % s.dreams[key].own, ALL[key].post])
 			g.tip(3.0 + key.length() * 0.25)
 		return true
 	if id == "leftbox":
@@ -242,7 +242,7 @@ func use(id: String) -> bool:
 		G.done("saw_leftbox")
 		for key: String in l:
 			await g.talk([ALL[key].found[-1]])
-			if not await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].guest, "Set it loose", "Leave it for now"]): break
+			if not await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].own, "Set it loose", "Leave it for now"]): break
 		if undecided().is_empty(): s.town.p.remove("leftbox")
 		return true
 	return false

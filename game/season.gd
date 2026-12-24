@@ -81,8 +81,9 @@ func say() -> void:
 func strew() -> void:
 	if r.day.on(): return
 	var q := theme()
-	var l := r._spots(2, int(G.flags.round.seed) + 60, 9.0)
-	for i in 2:
+	var many := 2 + int(s.manner.level("odd") >= 2) # it's where things like to turn up
+	var l := r._spots(many, int(G.flags.round.seed) + 60, 9.0)
+	for i in many:
 		var id := "w_%d" % i
 		if G.did("r_" + id) or g.place.things.has(id): continue
 		var o: Dictionary = q[4].duplicate()
@@ -156,3 +157,4 @@ func sum_up() -> void:
 	page.queue_free()
 	g.busy -= 1
 	if full: await g.talk([t[8]])
+	await s.between.sum_up()

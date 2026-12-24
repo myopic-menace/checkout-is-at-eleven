@@ -152,6 +152,7 @@ func build() -> Place:
 		hat.position.y = 11.0
 		hat.rotation.z = -0.12
 	s.fixup.build(p)
+	s.manner.build(p)
 	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)
@@ -229,7 +230,7 @@ func notes() -> Array:
 		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
 		out.append(["Kit does things for carts, if you've got tips to spend", false])
 	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
-	out += s.rounds.season.notes() + s.rounds.again.notes()
+	out += s.rounds.season.notes() + s.manner.notes() + s.between.notes() + s.rounds.again.notes()
 	if G.flags.has("pairs"): out.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	out.append(["Postcards: %d of 12" % cards, cards == 12])
@@ -272,6 +273,7 @@ func settle() -> void:
 	s.strays.settle()
 	for r: Node3D in _rails: r.visible = not s.past("lou") # Lou took it down
 	var extra: Dictionary = s.days.guests()
+	s.between.guests(extra)
 	for who: String in p.folk.keys():
 		if not (SPOTS.has(who) and SPOTS[who].has(part())) and not extra.has(who): p.drop(who)
 	for who: String in SPOTS:
@@ -283,6 +285,7 @@ func settle() -> void:
 				add(Cast.THINGS[who][0], extra[who][0], extra[who][1], extra[who][2], {}, {"id": "@" + who, "name": who, "free": true})
 		elif extra[who].is_empty(): p.drop(who)
 		else: _stand(who, extra[who])
+	s.between.mark()
 
 
 func _stand(who: String, q: Array) -> void:
@@ -306,7 +309,7 @@ func tick(dt: float) -> void:
 
 func use(id: String) -> bool:
 	if G.place == "hall": return false
-	if await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id): return true
+	if await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id): return true
 	if id.begins_with("lost_"):
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
@@ -400,6 +403,7 @@ func chat(who: String) -> void:
 			G.save()
 			return
 	if await s.rounds.again.feeling(who): return
+	if await s.between.chat(who): return
 	var more := s.strays.remark(who)
 	if not more.is_empty():
 		await g.talk(more)

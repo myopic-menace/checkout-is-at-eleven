@@ -8,7 +8,8 @@ var s: Story
 var p: Place
 var key := "" # "breakfast"
 var room := 5
-var guest := ""
+var guest := "" # who's asleep in it, tonight
+var own := "" # and whose it is. It can be lent
 var called := "" # "The Big Breakfast"
 var lines := {} # what's said about a thing: id -> [first time, second time...]
 var fixes := {} # and what happens when one of the cart's tools is tried on it: id -> {tool: [lines] or a Callable}
@@ -44,6 +45,7 @@ func make() -> Place:
 			for id: String in s.targets(st):
 				if G.did(st.id + ":" + id): after(st.id + ":" + id)
 	if s.rounds.on(key): again()
+	if guest != own: s.manner.stand_in(self)
 	return p
 
 
