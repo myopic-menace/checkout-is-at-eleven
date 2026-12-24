@@ -15,6 +15,7 @@ var shots := 0
 var tried := {} # what's been looked at, so nothing's tried twice
 var extras := true
 var aim := ""
+var bound := Vector3.ZERO # where it is, whatever it is
 var quick := false
 var read := false # writes down everything that's said
 var rounds := 0 # how many days to go on for, once the story's done
@@ -268,6 +269,7 @@ func _near_enough(id: String) -> bool:
 
 
 func _to(at: Vector3) -> void:
+	bound = at
 	if g.story.dream() and g.story.dream().p == g.place: at = g.story.dream().via(at) * Vector3(1, 0, 1)
 	if g.route.is_empty() or Engine.get_process_frames() % 15 == 0:
 		var pads := g.place.things.keys().filter(func(k: String) -> bool: return (k.begins_with("pad") or k.begins_with("back")) and G.place == "dream_jelly" and (g.place.things[k].at * Vector3(1, 0, 1)).distance_to(at) > 1.0)

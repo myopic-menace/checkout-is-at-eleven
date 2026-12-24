@@ -232,7 +232,7 @@ func steps(rng: RandomNumberGenerator) -> Array:
 		{"id": "r_hello", "goal": "See how %s is" % a.guest, "sub": "There's something else in here.", "at": "@" + a.guest, "do": _hello.bind(say(m.voice, o, a.guest))},
 		{"id": "r_other", "goal": "See who that is", "sub": "Somebody's lost. They've still got their slippers on." if b.guest != "Biscuit" else "Somebody's lost. He doesn't mind.", "at": "@" + b.guest, "do": _lost.bind(say(o.lost, m, b.guest))}]
 	var kinds := ["tears", "sort", "swap", "chase", "hold", "walk"]
-	if not a.nooks().is_empty() or a.key == "train": kinds = ["tears", "sort", "swap", "chase"]
+	if not a.nooks().is_empty() or a.key in ["train", "lift", "china"]: kinds = ["tears", "sort", "swap", "chase"]
 	var picked := []
 	for i in 3: picked.append(kinds.pop_at(rng.randi() % kinds.size()))
 	if "walk" in picked: # whoever's walked home isn't there for the rest

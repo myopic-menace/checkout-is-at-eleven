@@ -100,10 +100,11 @@ func deal() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
 	var keys: Array = GUESTS.keys()
+	if g.robot and g.robot.only != "": keys = g.robot.only.split(",") # it's been told which ones to look at
 	var last: Array = G.flags.get("last_rooms", [])
 	var out := []
 	var rooms := []
-	var back := s.regulars.due(last, rng) # one of them's for somebody with something going on
+	var back := s.regulars.due(last, rng) if keys.size() > 6 else "" # one of them's for somebody with something going on
 	for turn in 60:
 		var k: String = back if turn == 0 and back != "" else keys[rng.randi() % keys.size()]
 		var r: int = s.dreams[k].room
@@ -207,7 +208,7 @@ func add_steps() -> void:
 		return
 	var out := [{"id": "r_hello", "goal": "See how %s is" % d.guest, "sub": TWISTS[r.twist][1], "at": "@" + d.guest, "do": _say.bind(d.guest, lines[0][rng.randi() % lines[0].size()])}]
 	var kinds := ["chase", "clean", "lost", "odd", "count", "race", "stars", "sled"]
-	kinds.erase("race" if r.key in ["jelly", "train"] else "")
+	if r.key in ["jelly", "train", "orbit", "lift", "china"]: kinds.erase("race") # they're in pieces, and a squirrel can only jump so far
 	for i in int(r.get("jobs", 3)):
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
 		out += _job(k, i, rng)

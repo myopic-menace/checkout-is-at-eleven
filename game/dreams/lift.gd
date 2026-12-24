@@ -29,6 +29,7 @@ func steps() -> Array:
 func build() -> void:
 	dreamland(96, 72, "24324a", 13, "8088b8", 0.44, {"bg": Color("142a48"), "sun": Color("ffb070"), "se": 1.0, "rot": Vector3(-30, 60, 0), "sat": 1.16}, "lift", 17.0)
 	p.beyond = false
+	p.spots = {"in": Vector3(82, 0, 61)}
 	p.low = -1.6
 	p.hole(0, 0, p.w, p.d)
 	isles = [[80.0, 56.0, 9.0], [52.0, 60.0, 8.6], [24.0, 56.0, 8.6], [16.0, 28.0, 8.6], [44.0, 34.0, 8.6], [74.0, 24.0, 8.0]]
@@ -101,7 +102,7 @@ func _ride() -> void:
 	_went = true
 	var here := isle_at(you())
 	var to := -1
-	if g.robot: to = isle_at(at(g.robot.aim)) if p.things.has(g.robot.aim) else 0
+	if g.robot: to = isle_at(g.robot.bound)
 	else:
 		var l: Array = range(6).filter(func(i: int) -> bool: return i != here and (i != 5 or s.past("lift_button")))
 		var i := await g.ask("", "It's got brass buttons, and a small stool.", l.map(func(q: int) -> String: return FLOORS[q]) + ["Get out again"])
