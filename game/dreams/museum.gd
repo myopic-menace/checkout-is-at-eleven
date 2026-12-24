@@ -4,6 +4,7 @@ extends Dream
 
 var _t := 0.0
 var _with: Array = [] # who's on the tour
+var _trail: Array[Vector3] = [] # where you've been, newest first, for them to come after you
 var _seen := 0
 var _hold := 0.0
 const SHOWS := [["spoon", 26.0, 20.0, "d_bigspoonup", "SPOON", 9.0], ["shoe", 52.0, 16.0, "d_bigshoe", "SHOE", 11.0], ["cup", 76.0, 26.0, "d_bigcuptea", "CUP OF TEA", 9.0], ["button", 18.0, 44.0, "d_bigbutton", "BUTTON", 7.0]]
@@ -77,19 +78,30 @@ func after(id: String) -> void:
 func tick(dt: float) -> void:
 	_t += dt
 	if node("@The Attendant"): node("@The Attendant").rotation.x = sin(_t * 1.2) * 0.03
-	var to := you()
-	for i in _with.size(): # one behind another
+	if _with.is_empty(): return
+	if _trail.is_empty() or _trail[0].distance_to(you()) > 0.3: _trail.push_front(you())
+	if _trail.size() > 60: _trail.resize(60)
+	for i in _with.size(): # one behind another, and round things the way you went
 		var f: Person = _with[i]
 		if not is_instance_valid(f): continue
+		var to := _behind(1.8 * (i + 1))
 		var d := (to - f.position) * Vector3(1, 0, 1)
-		if d.length() > 1.9 and g.busy == 0:
-			f.position += d.normalized() * minf(d.length() - 1.8, dt * clampf(d.length() * 1.6, 2.0, 12.0))
+		if to != Vector3.INF and d.length() > 0.3 and you().distance_to(f.position) > 1.6 and g.busy == 0:
+			f.position += d.normalized() * minf(d.length(), dt * clampf(d.length() * 2.4, 1.2, 12.0))
 			f.position.y = p.floor_at(f.position)
 			f.turn(atan2(d.x, d.z))
 			f.speed = 3.0
 		else: f.speed = 0.0
 		p.things["@" + f.who].at = f.position
-		to = f.position
+
+
+## The place on your trail that's so far back.
+func _behind(far: float) -> Vector3:
+	for i in range(1, _trail.size()):
+		var k := _trail[i].distance_to(_trail[i - 1])
+		if k >= far: return _trail[i - 1].lerp(_trail[i], far / k)
+		far -= k
+	return Vector3.INF
 
 
 func _kit(_id: String) -> void:

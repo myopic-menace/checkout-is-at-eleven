@@ -13,7 +13,7 @@ const ALL := {
 		"sweet": ["{b} laughed at my mudflaps. The good kind. I've had to go and polish something.", "I've cleaned the cab. In case {b} wants to see a cab."],
 		"yes": ["That's fair. That's fairly said. I'll go round.", "Straight down the road, no exits. I like that."], "no": ["I don't get it. Is it about me?", "Everybody's laughing. I'm holding a kettle."]},
 	"balloon": {"love": "joke", "hate": "quiet", "heart": false,
-		"pals": ["{b} gave me an EXCLUSIVE. It's about a cookie. It's running on page one, two AND three.", "Me and {b} are doing a paper round together. {b} does the folding. I do the shouting."],
+		"pals": ["{b} gave me an EXCLUSIVE. It's about a cookie. It's running on page one, two AND three.", "Me and {b} are doing a paper route together. {b} does the folding. I do the shouting."],
 		"row": ["{b} said \"no comment\". That's the RUDEST thing you can say to a person.", "{b} used my front page to dry a shoe. My FRONT PAGE. The headline came off on the shoe."],
 		"sweet": ["{b}'s my best friend. I've printed it. It's official now."],
 		"yes": ["HA! Can I use that? I'm using that. I'm going to go and tell {b}.", "That's going in the funnies. All right. All RIGHT. I'll go and see {b}."], "no": ["You're not saying anything. Is that off the record? What's off the record? TELL ME.", "This is a very quiet interview."]},

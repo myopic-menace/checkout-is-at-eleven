@@ -190,12 +190,6 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			door_(m, v(0, 0, 2.95), 1.2)
 			for i in 3: m.box(v(0, 5.0 + i * 3.4, 2.6 - i * 0.3), v(0.6, 1.0, 0.3), Color("ffc870"), 0, 1.4)
 			m.light(v(0, 17, 3), Color("ffe8a8"), 4.0, 16.0)
-		"d_ray": # a beam, lying along -z from the lamp, and down
-			m.size = v(0, 0, 0)
-			var far: float = o.get("w", 46.0)
-			for i in 9:
-				var k := i / 8.0
-				m.quad(v(-0.5 + k * 1.0, 0, 0), v(-0.38 + k * 1.0, 0, 0), v((-0.42 + k * 0.96) * 9.0, -15.6, -far), v((-0.5 + k * 0.96) * 9.0, -15.6, -far), Color("fff0b0"), 0, 1.1)
 		"d_beamend": # what's left over when it's been switched off
 			m.size = v(0, 0, 0)
 			for i in 5: m.soft(v(-1.0 + i * 0.5, 0.34 + i * 0.05, 0), v(0.62, 0.3 + i * 0.12, 0.2 + i * 0.06), 0.1, Color("ffe8a0"), 0, 1.6 - i * 0.18)
