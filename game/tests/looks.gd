@@ -142,6 +142,8 @@ func _read(what: String, l: Array, p: Mini, how: String) -> void:
 	seen += l.size()
 	pages[what] = pages.get(what, 0) + l.size()
 	for q: Array in Reader.page(l, p): _wrong(what, q[0], how, q[1])
+	if p is Works.Guests: # everybody's got to fit on the board
+		for i in p.all().size(): if not Rect2(p.size / 2 - Vector2(575, 230), Vector2(1150, 510)).encloses(p.cell(i)): _wrong(what, "card %d is off the board" % (i + 1), how, p.cell(i))
 
 
 ## What's to be done, top left, for every step there is, and it mustn't reach the clock or run into what's said.

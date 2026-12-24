@@ -447,7 +447,8 @@ class Rush extends Mini:
 class Guests extends Mini:
 	var at := 0
 	var side := 0
-	const COLS := 5
+	var cols: int: # one more across when there'd be one row too many down
+		get: return 5 if all().size() <= 20 else 6
 
 	func auto() -> void: end(1.0)
 
@@ -460,7 +461,9 @@ class Guests extends Mini:
 		at = 0
 		Sound.play("paper", -8.0)
 
-	func cell(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-566 + (i % COLS) * 138, -218 + i / COLS * 122), Vector2(130, 114))
+	func cell(i: int) -> Rect2:
+		var w := 690.0 / cols
+		return Rect2(size / 2 + Vector2(-566 + (i % cols) * w, -218 + i / cols * 122), Vector2(w - 8, 114))
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
@@ -471,8 +474,8 @@ class Guests extends Mini:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause") or e.is_action_pressed("g_use"): end(1.0)
 		elif e.is_action_pressed("g_right"): at = mini(at + 1, n - 1)
 		elif e.is_action_pressed("g_left"): at = maxi(at - 1, 0)
-		elif e.is_action_pressed("g_down"): at = mini(at + COLS, n - 1)
-		elif e.is_action_pressed("g_up"): at = at - COLS if at >= COLS else at
+		elif e.is_action_pressed("g_down"): at = mini(at + cols, n - 1)
+		elif e.is_action_pressed("g_up"): at = at - cols if at >= cols else at
 		elif e is InputEventMouseMotion:
 			for i in n:
 				if cell(i).has_point(under(e.position)): at = i
@@ -495,14 +498,14 @@ class Guests extends Mini:
 			draw_rect(r, Color("f4ead4") if q.met else Color("6a4a34"))
 			if q.met:
 				var pic := Art.face(q.name)
-				var f := Rect2(r.position + Vector2(29, 6), Vector2(72, 72))
+				var f := Rect2(r.position + Vector2(r.size.x / 2 - 36, 6), Vector2(72, 72))
 				if pic: draw_texture_rect(pic, f, false)
 				else:
 					draw_rect(f, Cast.ink(q.name).darkened(0.35))
 					middle(f.get_center() + Vector2(0, 14), q.letter, 40, Color.WHITE, Kit.title)
-				for k in int(q.all): draw_circle(r.position + Vector2(65 + (k - (q.all - 1) / 2.0) * 19, 96), 6.5, Color("c83a4a") if k < q.got else Color(0, 0, 0, 0.18))
+				for k in int(q.all): draw_circle(r.position + Vector2(r.size.x / 2 + (k - (q.all - 1) / 2.0) * 19, 96), 6.5, Color("c83a4a") if k < q.got else Color(0, 0, 0, 0.18))
 			else: middle(r.get_center() + Vector2(0, 14), "?", 42, Color("8a6a50"), Kit.title)
-			draw_circle(r.position + Vector2(65, 4), 5, Color("c83a3a"))
+			draw_circle(r.position + Vector2(r.size.x / 2, 4), 5, Color("c83a3a"))
 			if i == at: draw_rect(r.grow(3), UI.PINK, false, 4)
 		var q: Dictionary = all()[at]
 		var x := size / 2 + Vector2(150, -190)
