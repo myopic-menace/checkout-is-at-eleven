@@ -58,11 +58,16 @@ class Bed extends Mini:
 			var d: Vector2 = e.position - area.get_center()
 			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) else (2 if d.y > 0 else 0))
 
+	func head() -> String: return "Make the bed"
+	func hint() -> String: return "Pull the way the arrow points: %s" % Controls.key("move")
+	func over_it(_c: Vector2) -> void: pass # on the pillow, under the blanket
+	func under_it(_c: Vector2) -> void: pass # and anything there is to say about it
+
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.03, 0.09, 0.72))
 		fit(Vector2(1280, 790))
 		var c := size / 2 + Vector2(0, 20)
-		middle(Vector2(c.x, c.y - 270), "Make the bed", 58, UI.PINK, Kit.neon)
+		middle(Vector2(c.x, c.y - 270), head(), 58, UI.PINK, Kit.neon)
 		var w := Vector2(250, 190)
 		var mess := 1.0 - neat
 		draw_rect(Rect2(c - w - Vector2(14, 34), w * 2 + Vector2(28, 48)), Color("5a3a2c"))
@@ -76,6 +81,7 @@ class Bed extends Mini:
 		for i in 25:
 			over.append(c + Vector2(-240 + i * 20, -56 + sin(i * 0.9 + 1.0) * 34 * mess))
 			under.append(c + Vector2(-262 + i * 21.8, 194 + sin(i * 1.3) * 26 * mess))
+		over_it(c)
 		for i in 24: draw_colored_polygon(PackedVector2Array([over[i], over[i + 1], under[i + 1], under[i]]), Color("d8506a"))
 		for k in 5:
 			var l := PackedVector2Array()
@@ -88,8 +94,9 @@ class Bed extends Mini:
 			draw_arc(at, 50, 0, TAU, 40, UI.TEAL if miss <= 0.0 else UI.PINK, 4)
 			Small.arrow(self, at, way, 27, UI.TEAL if miss <= 0.0 else UI.PINK)
 		else: middle(Vector2(c.x, c.y + 60), "Perfect.", 74, Color("fff0dc"), Kit.neon)
+		under_it(c)
 		for i in todo.size(): draw_circle(Vector2(c.x + (i - 3) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
-		middle(Vector2(c.x, c.y + 336), "Pull the way the arrow points: %s" % Controls.key("move"), 21, UI.TEXT)
+		middle(Vector2(c.x, c.y + 336), hint(), 21, UI.TEXT)
 
 
 ## Peg the stars back in their right order. `stars` are places from 0 to 1, in order; `name` is what it makes.

@@ -161,6 +161,26 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if n: m.soft(v(0, 0.44, 0.28), v(1.28, 0.22, 1.3), 0.09, c, 16, 0.06).soft(v(0, 0.55, -0.66), v(0.8, 0.16, 0.42), 0.07, WHITE, 15, 0.08)
 			else:
 				for i in 5: m.at(v(-0.3 + (i % 3) * 0.3, 0.5 + (i % 2) * 0.08, 0.5 - i * 0.24), v(i * 9, i * 50, 12)).soft(v(0, 0, 0), v(0.66, 0.14, 0.5), 0.06, c.darkened(0.06 * (i % 3)), 16, 0.04).at()
+		"x_list": # what there is to do. It's only short today
+			m.size = v(1.0, 1.7, 0.7)
+			m.at(v(0, 0.2, 0), v(-6, 0, 0)).box(v(0, 0.75, 0), v(0.8, 1.5, 0.05), Color("fff8e4"), 0, 0.3).cyl(v(-0.44, 1.5, 0), 0.1, 0.1, 0.02, GOLD)
+			for i in 5: m.box(v(0.06, 0.72 - i * 0.14, 0.035), v(0.5 - (i % 2) * 0.12, 0.035, 0.01), Color("6a6a90")).box(v(-0.3, 0.72 - i * 0.14, 0.035), v(0.07, 0.07, 0.01), Color("d8483a"))
+			m.at().at(v(-0.42, 1.72, 0), v(0, 0, -90)).cyl(v(0, 0, 0), 0.11, 0.11, 0.84, Color("f0e4c4"), 0, 0.2).at()
+			eyes(m, v(0, 1.32, -0.08), 0.15, 0.08)
+			mouth(m, v(0, 1.08, -0.02), 0.11, INKY, 0.03 if n == 0 else 0.08)
+			for x: float in [-0.2, 0.2]: m.cyl(v(x, 0, 0.03), 0.05, 0.05, 0.24, Color("3a3a5a")).ball(v(x, 0.05, 0.1), v(0.09, 0.06, 0.14), Color("3a3a5a"))
+			if n: # it had some more of itself behind its back
+				for i in 22:
+					var z := -0.3 - i * 0.42
+					m.at(v(sin(i * 0.55) * 1.3, 0.05 + absf(sin(i * 0.9)) * 0.1, z), v(-90 + sin(i * 1.8) * 9, cos(i * 0.55) * 38, 0)).box(v(0, 0, 0), v(0.8, 0.5, 0.03), Color("fff8e4"), 0, 0.3).box(v(0.05, 0.08, 0.02), v(0.5, 0.04, 0.01), Color("6a6a90")).box(v(0.05, -0.1, 0.02), v(0.4, 0.04, 0.01), Color("6a6a90")).at()
+		"x_hanger": # for your own door
+			m.size = v(0.5, 0.9, 0.15)
+			m.ball(v(0, 0.8, 0.05), v(0.03, 0.03, 0.05), GOLD)
+			if n: m.box(v(0, 0.36, 0.05), v(0.42, 0.72, 0.03), Color("c8404a"), 0, 0.3).cyl(v(0, 0.74, 0.05), 0.1, 0.1, 0.02, Color("c8404a")).say(v(0, 0.52, 0.08), v(0, 0, 0), "DO NOT", 0.13, WHITE).say(v(0, 0.34, 0.08), v(0, 0, 0), "DISTURB", 0.11, WHITE)
+		"x_rota": # it goes back a long way
+			m.size = v(1.0, 1.2, 0.12)
+			m.box(v(0, 0.6, 0.02), v(0.96, 1.2, 0.05), TIMBER, 1).box(v(0, 0.58, 0.06), v(0.8, 1.04, 0.02), Color("fff8e4"), 0, 0.35).box(v(0, 1.0, 0.08), v(0.66, 0.08, 0.01), Color("c8404a"))
+			for i in 9: m.box(v(-0.2, 0.9 - i * 0.09, 0.08), v(0.22, 0.03, 0.01), Color("6a6a90")).box(v(0.14, 0.9 - i * 0.09, 0.08), v(0.3 - (i * 7 % 4) * 0.04, 0.03, 0.01), Color("4a6a5a"))
 		"x_star": # out of one of the boxes
 			m.size = v(0.6, 0.6, 0.6)
 			for i in 5: m.bar(v(0, 0.3, 0), v(sin(i * TAU / 5) * 0.32, 0.3 + cos(i * TAU / 5) * 0.32, 0), 0.12, Color("ffe08a"), 0, 1.0, 6, 0.02)
