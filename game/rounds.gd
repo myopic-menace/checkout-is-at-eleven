@@ -421,7 +421,7 @@ func _racing(dt: float) -> bool:
 	var way: PackedVector3Array = _things.way
 	var long := 0.0
 	for i in range(1, way.size()): long += way[i].distance_to(way[i - 1])
-	_race += dt * Settings.by(4.3, 5.0) / maxf(long, 1.0)
+	_race += dt * Settings.by(4.9, 5.7) / maxf(long, 1.0)
 	var to := clampf(_race, 0, 1) * long
 	var n: Node3D = _things.runner
 	for i in range(1, way.size()):

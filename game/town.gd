@@ -118,7 +118,7 @@ func build() -> Place:
 	add("d_sign", 36.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
-	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [20.6, 30.0, 90, "e8d8a0"], [41.0, 20.0, 0, "5aa0b8"], [41.0, 24.4, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
+	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 20.0, 0, "5aa0b8"], [41.0, 24.4, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
 	p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
 	add("vending", 46.0, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: crisps. B1 to B9: the feeling you've left the stove on."}); add("icebox", 44.6, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
@@ -172,6 +172,30 @@ func _lost() -> void:
 	for id: String in WHERE:
 		if G.has(id) or G.did("back_" + id): continue
 		add("d_lost", WHERE[id][0], WHERE[id][1], 30, {"n": WHERE.keys().find(id)}, {"id": "lost_" + id, "name": Keeps.called(id), "look": ".", "free": true})
+
+
+## Places on the map that can be gone straight to: [its name, where you'd stand, where it's written].
+func ways() -> Array:
+	var out := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(8, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
+		["The clinic", Vector3(80.5, 0, 18.8), Vector2(82, 13)], ["The diner", Vector3(64.5, 0, 37.4), Vector2(64.5, 30.5)], ["The gift shop", Vector3(80.5, 0, 37.4), Vector2(80.5, 31)], ["The pool", Vector3(30.0, 0, 29.6), Vector2(29, 24)],
+		["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(89.6, 33)]]
+	var to: Variant = wanted()
+	if to != null: out.push_front(["Where you're wanted", to, Vector2.INF])
+	return out
+
+
+## Somewhere to stand next to whatever the arrow's pointing at, on the right side of any walls.
+func wanted() -> Variant:
+	if s.now.has("live") or s.now.get("hide", false): return null
+	for id: String in s.targets(s.now):
+		if not s.wants(id) or not p.things.has(id): continue
+		var at: Vector3 = p.things[id].at * Vector3(1, 0, 1)
+		if p.spots.has(id): return p.spots[id]
+		for r: float in [1.5, 1.1, 2.1]:
+			for i in 8:
+				var q := at + Vector3(0, 0, r).rotated(Vector3.UP, [0, 1, -1, 2, -2, 3, -3, 4][i] * PI / 4)
+				if not p.hits(q, 0.3) and p.clear(at.move_toward(q, 0.3), q) and p.path(p.spots.street, q).size() > 1: return q
+	return null
 
 
 ## Who to go to with what's been found.

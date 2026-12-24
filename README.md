@@ -11,7 +11,7 @@ It's made with [Godot 4.8](https://godotengine.org). Everything in the world is 
 | | |
 |---|---|
 | `game/` | the game. `story.gd` runs the steps, `days.gd`, `week.gd` and `dreams/` hold them, `rounds.gd` makes up the days after the story, `town.gd` is Yawning Gap |
-| `game/tests/` | `robot.gd` plays it from start to end, `hands` tries every menu with a pretend controller, `saves.gd` spoils saved games |
+| `game/tests/` | `robot.gd` plays it from start to end, `hands` tries every menu with a pretend controller, `saves.gd` spoils saved games, `apart` looks for things standing in one another |
 | `art/src/` | what made the paintings ready and wrote the music |
 | `tools/package.sh` | builds the zip |
 | `tools/play_through.sh` | sets the robot going |
