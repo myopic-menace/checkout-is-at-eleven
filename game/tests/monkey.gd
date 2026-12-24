@@ -39,6 +39,16 @@ func _ready() -> void:
 	get_tree().quit(bad)
 
 
+var _was := 0
+
+
+func _process(_dt: float) -> void: # somebody's finished something twice
+	if g and g.busy < 0 and _was >= 0:
+		bad += 1
+		print("BELOW NOTHING at ", g.story.now.get("id", "nothing"), " in ", G.place)
+	if g: _was = g.busy
+
+
 func _land(id: String) -> void:
 	get_tree().paused = false
 	if g.playing: # the way anybody would
