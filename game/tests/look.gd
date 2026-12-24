@@ -9,6 +9,9 @@ func _ready() -> void:
 	add_child(g)
 	for c in g.ui.over.get_children(): c.queue_free()
 	var out := "/tmp/look"
+	if "--big" in OS.get_cmdline_user_args():
+		Settings.big = true
+		Settings.apply()
 	G.path = "user://look.json"
 	G.looks = Maker.usual()
 	G.called = "Robin"
@@ -105,6 +108,7 @@ func _open(g: Game, what: String) -> void:
 			g.ui.over.get_child(-1).big = true
 		"pause": g.pause()
 		"settings": g.settings()
+		"credits": g._over(Mini.Credits.new({"back": g.close_top}))
 		"settings2":
 			g.settings()
 			g.ui.over.get_child(-1).at_ = 3

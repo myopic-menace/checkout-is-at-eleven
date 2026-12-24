@@ -40,6 +40,8 @@ var _loud := 0.0 # how worked up this line is, from nothing to one
 var _pop := 0.0
 var hints: Label
 var clock: Label
+var saved := 0.0 # it's just been written down: how much longer to say so
+var _saved: Label
 var over: Control # minigames and full screens live here
 var barks: Array = []
 var _face_view: SubViewport
@@ -126,6 +128,12 @@ func _ready() -> void:
 	clock.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.1, 0.92))
 	clock.add_theme_constant_override("outline_size", 9)
 	_place(clock, [1, 0, 1, 0], [-300, 14, -22, 46])
+	_saved = words("Saved", 19, DIM)
+	_saved.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_saved.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.1, 0.92))
+	_saved.add_theme_constant_override("outline_size", 7)
+	_saved.modulate.a = 0.0
+	_place(_saved, [1, 0, 1, 0], [-300, 46, -24, 74])
 	hints = words("", 24, AMBER)
 	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hints.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # it's often over a sunny pavement
@@ -577,6 +585,8 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 func _process(dt: float) -> void:
 	_buttons()
 	_asked += dt
+	saved = maxf(0.0, saved - dt)
+	_saved.modulate.a = minf(1.0, saved * 2.0)
 	if painted.visible and talk.visible: # it nods along while it talks, leans in when it's loud, and sinks when it trails off
 		_bob = _bob + dt * (11.0 + _loud * 7.0) if not _full else 0.0
 		_pop = maxf(0.0, _pop - dt * 5.0)

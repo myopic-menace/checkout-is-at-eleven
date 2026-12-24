@@ -244,7 +244,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0, y + hh / 2, 0.035), v(w - 0.1, hh - 0.1, 0.03), (col if has else Color("3d5a40")).lightened(0.06))
 			m.say(v(0, y + hh / 2, 0.06), v(0, 0, 0), tag, o.get("px", 0.2), Color(o.get("tc", "efe8d0")), o.get("f", "bold"))
 		"board": # a shop's name, hung on a wall
-			var w: float = o.get("w", 3.0)
+			var w := maxf(o.get("w", 3.0), Kit.title.get_string_size(tag, HORIZONTAL_ALIGNMENT_LEFT, -1, 48).x / 48.0 * float(o.get("px", 0.36)) + 0.35)
 			m.size = v(0, 0, 0)
 			var y: float = o.get("y", 2.35)
 			m.box(v(0, y, 0.08), v(w, o.get("h", 0.6), 0.12), col if has else Color("3a4a5a"))

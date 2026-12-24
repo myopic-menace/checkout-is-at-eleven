@@ -106,7 +106,7 @@ func _ready() -> void:
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await frames(150)
-	check(page() is Game.TitlePage and page().rows.size() == 3, "the title is showing, with nothing to go back to")
+	check(page() is Game.TitlePage and page().rows.size() == 4, "the title is showing, with nothing to go back to")
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
@@ -602,7 +602,7 @@ func saving() -> void:
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 5, "back at the title, with a game to go back to")
+	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 6, "back at the title, with a game to go back to")
 	G.wipe()
 	await press(JOY_BUTTON_A)
 	await frames(90)

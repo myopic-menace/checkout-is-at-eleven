@@ -99,7 +99,7 @@ func build() -> Place:
 	p.door(64, 36, 0, {"c": "c83a3a"}); p.window(58, 36, 0, 5); p.window(66, 36, 0, 5); p.window(72, 28, 1, 6)
 	for i in 6: p.put("bar", 60.0 + i * 1.5, 28.4, 0, {}, {"solid": true})
 	for i in 6: p.put("stool", 60.0 + i * 1.5, 29.6, 0, {"c": "c83a3a"}, {"solid": true})
-	p.put("stove", 60.4, 25.7, 0, {}, {"solid": true}); p.put("fridge", 62.2, 25.7, 0, {}, {"solid": true}); p.put("counter", 65.0, 25.7, 0, {}, {"solid": true}); add("coffee", 65.0, 25.7, 0, {}, {"y": 0.95})
+	p.put("stove", 60.4, 25.7, 0, {}, {"solid": true}); p.put("fridge", 62.2, 25.7, 0, {}, {"solid": true}); p.put("counter", 65.0, 25.7, 0, {"on": "coffee"}, {"solid": true})
 	for i in 3: p.put("booth", 59.4 + i * 3.4, 33.4, 0, {"c": "b83038"}, {"solid": true})
 	add("jukebox", 71.0, 26.0, 0, {}, {"id": "jukebox", "name": "The jukebox", "look": "All eleven buttons play the same song. It's a lullaby, sort of. The locals hum it without noticing."})
 	add("board", 66.8, 25.1, 0, {"t": "DREAMS ALL DAY"}, {"id": "menu", "name": "The menu", "free": true}); p.things["menu"].reach = 4.4; p.things["menu"].use = true
@@ -115,12 +115,12 @@ func build() -> Place:
 	add("bulb", 80, 31, 0, {"lc": "ffdca0", "e": 1.8, "r": 8.0}, {"y": 2.3})
 	add("sign", 82.6, 37.0, 0, {"t": "GIFTS"})
 	# outside
-	add("d_sign", 36.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
+	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
-	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 20.0, 0, "5aa0b8"], [41.0, 24.4, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
+	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
 	p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
-	add("vending", 46.0, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: crisps. B1 to B9: the feeling you've left the stove on."}); add("icebox", 44.6, 13.6, 0)
+	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: crisps. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
 	add("sign", 86.0, 46.0, 0, {"t": "RANGER"}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. They've got a sort of crease along the top, like something under a blanket."})
@@ -128,14 +128,15 @@ func build() -> Place:
 		if absf(1.5 + i * 2.4 - 41) > 3.4: _rails.append(p.put("rail", 92.2, 1.5 + i * 2.4, 90))
 	for i in 3: p.put("crate", 91.6, 39.0 + i * 1.9, 0, {}, {"solid": true})
 	add("bigsign", 88.6, 36.6, 30, {"t": "THE GAP\nMIND IT"}, {"id": "gapsign", "name": "The sign", "look": "THE GAP. MIND IT. Under that: 1 MILE WIDE. ? DEEP. And in pencil: \"warm air comes up at night\"."})
-	for q: Array in [[15.8, 24.6], [44.6, 16.6], [22.0, 36.6], [50.0, 24.0], [56.0, 37.2], [74.0, 37.2], [88.0, 26.0], [74.4, 18.8], [30.0, 45.6], [66.0, 45.6]]: p.put("lamppost", q[0], q[1], 0, {}, {"solid": true})
-	for q: Array in [[53.0, 19.4], [57.6, 19.2], [59.6, 19.2]]: add("flowerbed", q[0], q[1])
+	for q: Array in [[15.8, 24.6], [47.4, 17.2], [22.0, 36.6], [50.0, 24.0], [56.0, 37.2], [76.6, 37.2], [88.0, 26.0], [74.4, 18.8], [30.0, 45.6], [66.0, 45.6]]: p.put("lamppost", q[0], q[1], 0, {}, {"solid": true})
+	if not s.fixup.did("garden"):
+		for q: Array in [[53.0, 19.4], [57.6, 19.2], [59.6, 19.2]]: add("flowerbed", q[0], q[1])
 	add("newsbox", 49.4, 19.4, 0, {}, {"id": "news", "name": "The Yawner"}); p.things["news"].use = true
 	add("bench", 70.0, 37.2, 0); add("mailbox", 49.2, 37.0, 0, {}, {"id": "post", "name": "The mailbox", "solid": true}); p.things["post"].use = true
 	# somebody else's sleep, coming out from under the doors
 	add("d_moon", 9.4, 25.0, 20, {}, {"y": 2.9}); add("d_whale", 33.0, 9.4, 12, {}, {"y": 5.4})
 	add("d_vine", 19.9, 13.15, 0); add("d_vine", 21.3, 13.15, 0)
-	add("d_bubbles", 33.6, 13.4, 0); add("d_card", 46.4, 14.8, 20, {"c": "ff9a4a", "y": 1.0, "s": 0.8, "g": 0.3, "hang": false})
+	add("d_bubbles", 33.6, 13.4, 0); add("d_card", 48.9, 15.8, 20, {"c": "ff9a4a", "y": 1.0, "s": 0.8, "g": 0.3, "hang": false})
 	add("bed", 31.0, 24.4, 60, {"c": "e8909a"}, {"y": -0.02, "s": 1.1})
 	# far off
 	for q: Array in [[6, -9, 2.0], [40, -16, 2.6], [74, -10, 2.0], [-15, 22, 2.4]]: add("d_mesa", q[0], q[1], q[0] * 20, {}, {"s": q[2]})
@@ -187,9 +188,9 @@ func _lost() -> void:
 
 ## Places on the map that can be gone straight to: [its name, where you'd stand, where it's written].
 func ways() -> Array:
-	var out := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(8, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
+	var out := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(9.5, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
 		["The clinic", Vector3(80.5, 0, 18.8), Vector2(82, 13)], ["The diner", Vector3(64.5, 0, 37.4), Vector2(64.5, 30.5)], ["The gift shop", Vector3(80.5, 0, 37.4), Vector2(80.5, 31)], ["The pool", Vector3(30.0, 0, 29.6), Vector2(29, 24)],
-		["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(89.6, 33)]]
+		["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(91, 33)]]
 	var to: Variant = wanted()
 	if to != null: out.push_front(["Where you're wanted", to, Vector2.INF])
 	return out
@@ -249,13 +250,13 @@ func notes() -> Array:
 ## [x, z, which way, how]. By the time of day: morning, afternoon, evening.
 const SPOTS := {
 	"Maureen": {"am": [56.8, 11.4, 0], "pm": [48.8, 21.0, 60], "eve": [56.8, 11.4, 0]}, "Otis": {"eve": [58.2, 11.4, 0], "pm": [59.8, 21.4, 30, "bored"]},
-	"Nell": {"am": [60.4, 14.6, 270], "pm": [58.2, 11.4, 0]}, "Walt": {"am": [44.2, 15.4, 200], "pm": [70.8, 15.2, 200], "eve": [70.8, 15.2, 200]},
+	"Nell": {"am": [60.4, 14.6, 270], "pm": [58.2, 11.4, 0]}, "Walt": {"am": [39.4, 15.2, 200], "pm": [70.8, 15.2, 200], "eve": [70.8, 15.2, 200]},
 	"Bev": {"am": [63.6, 27.0, 0], "pm": [63.6, 27.0, 0], "eve": [63.6, 27.0, 0]}, "Mae": {"am": [61.2, 27.0, 0], "pm": [68.4, 27.0, 0], "eve": [61.2, 27.0, 0]},
 	"Kit": {"am": [84.8, 30.4, 270], "pm": [84.8, 30.4, 270], "eve": [84.8, 30.4, 270]}, "Gil": {"am": [44.0, 44.9, 30], "pm": [44.0, 44.9, 30], "eve": [44.0, 44.9, 30]},
 	"Dr. Lindqvist": {"am": [83.0, 12.4, 0], "pm": [83.4, 19.4, 40], "eve": [83.0, 12.4, 0]}, "Lou": {"am": [88.8, 45.8, 20], "pm": [88.8, 45.8, 20], "eve": [90.4, 30.0, 90]},
 	"Doris": {"am": [70.6, 14.0, 0], "pm": [68.2, 10.8, 0], "eve": [70.6, 14.0, 0]}, "Pim": {"am": [48.4, 20.4, 20], "pm": [66.8, 38.6, 0], "eve": [51.0, 39.6, 30]},
-	"Mavis": {"am": [14.2, 28.2, 90], "pm": [58.6, 32.4, 0, "sit"], "eve": [14.2, 28.2, 90]}, "Leon": {"am": [23.0, 23.6, 90], "pm": [23.0, 23.6, 90], "eve": [34.8, 23.0, 270]}, "Flo": {"am": [50.6, 41.0, 40], "pm": [89.6, 28.6, 90], "eve": [46.8, 34.0, 40]},
-	"Aldo": {"am": [27.8, 29.6, 0], "pm": [27.8, 29.6, 0], "eve": [38.0, 16.0, 0]}, "June": {"am": [73.4, 34.0, 60], "pm": [76.2, 38.2, 0], "eve": [40.0, 15.0, 20]}, "Cal": {"am": [37.4, 14.8, 0, "asleep"], "pm": [37.4, 14.8, 0, "asleep"], "eve": [37.4, 14.8, 0, "asleep"]},
+	"Mavis": {"am": [14.2, 28.2, 90], "pm": [58.6, 32.4, 0, "sit"], "eve": [14.2, 28.2, 90]}, "Leon": {"am": [22.6, 22.2, 60], "pm": [22.6, 22.2, 60], "eve": [34.8, 23.0, 270]}, "Flo": {"am": [50.6, 41.0, 40], "pm": [89.6, 28.6, 90], "eve": [46.8, 34.0, 40]},
+	"Aldo": {"am": [27.8, 29.6, 0], "pm": [27.8, 29.6, 0], "eve": [38.0, 16.0, 0]}, "June": {"am": [72.8, 38.6, 20], "pm": [76.2, 38.2, 0], "eve": [40.0, 15.0, 20]}, "Cal": {"am": [37.4, 14.8, 0, "asleep"], "pm": [37.4, 14.8, 0, "asleep"], "eve": [37.4, 14.8, 0, "asleep"]},
 	"Reggie": {"am": [33.8, 17.0, 20], "pm": [70.2, 30.8, 180], "eve": [52.0, 16.0, 60]}, "Vera": {"am": [52.4, 13.0, 90, "sit"], "pm": [49.4, 33.4, 0], "eve": [16.0, 16.6, 40]}, "Dotty": {"am": [21.0, 14.8, 0], "pm": [31.4, 29.6, 0], "eve": [21.0, 14.8, 0]},
 	"Imani": {"am": [66.6, 31.0, 180], "pm": [79.0, 34.0, 200], "eve": [66.6, 31.0, 180]}, "Sol": {"am": [39.0, 46.0, 0], "pm": [48.0, 50.0, 20], "eve": [84.6, 40.6, 0]}, "Burt": {"am": [28.6, 14.8, 0], "pm": [50.4, 21.6, 20], "eve": [28.6, 14.8, 0]}}
 

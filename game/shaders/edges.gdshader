@@ -5,6 +5,7 @@ uniform sampler2D screen : hint_screen_texture, filter_nearest;
 uniform sampler2D depths : hint_depth_texture, filter_nearest;
 uniform sampler2D normals : hint_normal_roughness_texture, filter_nearest;
 uniform float strength = 0.5;
+global uniform vec4 far_off;
 void vertex() { POSITION = vec4(VERTEX.xy, 1.0, 1.0); }
 float far(vec2 uv, mat4 inv) {
 	vec4 v = inv * vec4(uv * 2.0 - 1.0, texture(depths, uv).r, 1.0);
@@ -23,6 +24,7 @@ void fragment() {
 		if (abs(e) < 0.15) crease += step(0.35, 1.0 - dot(n, m)) * step(dot(m, vec3(0.3, 0.8, 0.4)), dot(n, vec3(0.3, 0.8, 0.4)));
 	}
 	vec3 c = texture(screen, SCREEN_UV).rgb;
+	if (distance(c, far_off.rgb) < 0.012) edge = 0.0; // out where everything's gone dark there's nothing to draw round
 	c *= 1.0 - clamp(edge, 0.0, 1.0) * strength;
 	c *= 1.0 + clamp(crease, 0.0, 1.0) * 0.16 * step(edge, 0.1);
 	ALBEDO = c;
