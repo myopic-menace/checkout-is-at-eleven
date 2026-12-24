@@ -22,7 +22,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "doris", "goal": "Find Doris", "sub": "Follow the washing line.", "at": "@Doris", "do": _doris},
+		{"id": "doris", "goal": "Find Doris", "sub": "Follow the clothesline.", "at": "@Doris", "do": _doris},
 		{"id": "pairs", "goal": "Pair up what's in the basket", "sub": "Eight pairs. They've been in there since spring.", "at": "basket", "verb": "Have a rummage", "do": _pairs},
 		{"id": "holes", "goal": "See to the holes", "sub": "Somebody's been at the desert. A warm iron and a patch should do it.", "at": ["hole0", "hole1", "hole2"], "tool": "iron", "do": _hole, "no": {"vacuum": "It takes out another row. Stop. STOP.", "spray": "It's a damp hole.", "duster": "It's a very tidy hole."}},
 		{"id": "moth", "goal": "Have a word with The Moth", "sub": "It's wearing a bow tie. It's got crumbs on it.", "at": "@The Moth", "do": _moth},
@@ -168,7 +168,7 @@ func _loners() -> void:
 	for i in 5:
 		if p.things.has("loner%d" % i): continue
 		add("d_loner", LONERS[i].x, LONERS[i].y, i * 70, {"n": i}, {"id": "loner%d" % i, "name": "An odd one", "free": true, "look": "It looks at its toe."})
-	await g.talk(["That should be everybody. Only it isn't. There are some stood about on their own, a long way apart, being very interested in the ground.", ["Doris", "Those are the odd ones, dear. There's nobody coming for them. They know. They just like to stand where they'd be SEEN."], ["You", "What happens to them?"], ["Doris", "I've got a drawer."]])
+	await g.talk(["That should be everybody. Only it isn't. There are some standing about on their own, a long way apart, being very interested in the ground.", ["Doris", "Those are the odd ones, dear. There's nobody coming for them. They know. They just like to stand where they'd be SEEN."], ["You", "What happens to them?"], ["Doris", "I've got a drawer."]])
 
 
 func _next() -> Vector3:
@@ -192,7 +192,7 @@ func _leading(_dt: float) -> bool:
 			_line.append(node(id))
 			p.things.erase(id)
 			Sound.play("pop", -4.0, 0.9 + _line.size() * 0.1)
-			g.bark(["\"Oh! Me? Are you sure?\"", "\"I'll just walk near you. We don't have to talk.\"", "\"Is there a lot of us? There's a LOT of us.\"", "\"I had a stripy one. He went on a line, one day.\"", "\"I've never been in a queue! It's great! Who are we behind?\""][_line.size() - 1], _line[-1], 2.2)
+			g.bark(["\"Oh! Me? Are you sure?\"", "\"I'll just walk near you. We don't have to talk.\"", "\"Is there a lot of us? There's a LOT of us.\"", "\"I had a stripy one. He went on a line, one day.\"", "\"I've never been in a line! It's great! Who are we behind?\""][_line.size() - 1], _line[-1], 2.2)
 			g.ui.goal("Walk the odd ones to the drawer", "%d of 5." % _line.size())
 	return _line.size() == 5 and me.distance_to(DRAWER) < 4.0
 
@@ -210,8 +210,8 @@ func _paired(_id: String) -> void:
 
 func _frank(_id: String) -> void:
 	await g.talk([["Doris", "You're good at that. You don't rush them."], "She's got one in her hand. It's a man's. It's brown. It's been darned so often that it's mostly darn.", ["Doris", "That's Frank's. It's a left. He only ever lost the LEFT."], ["Doris", "Eleven rights, I've got at home. In the drawer. I said to him, where are they all going? He said, \"They've gone on ahead, Dor. To warm the place up.\""],
-		["Doris", "Six years, it'll be, in the spring. I still put a wash on, on a Thursday. There's only me. I put one of his rights in. It's silly. It's just so there's something to... so I'm not doing it for ONE."], "She turns it over. There's a bit of new wool on the heel. It's hers. It's her stitch. She doesn't remember doing it.",
-		["Doris", "They're all here, aren't they? All eleven."], "They're on the line. They've been on the line the whole time. Eleven brown lefts, all pegged the way she pegs.", ["Doris", "He never could PEG."], ["You", "He's learnt."]])
+		["Doris", "Six years, it'll be, in the spring. I still put a load in, on a Thursday. There's only me. I put one of his rights in. It's silly. It's just so there's something to... so I'm not doing it for ONE."], "She turns it over. There's a bit of new wool on the heel. It's hers. It's her stitch. She doesn't remember doing it.",
+		["Doris", "They're all here, aren't they? All eleven."], "They're on the line. They've been on the line the whole time. Eleven brown lefts, all pegged the way she pegs.", ["Doris", "He never could PEG."], ["You", "He's learned."]])
 	Sound.play("chime")
 	await g.talk([["Doris", "..."], ["Doris", "Well. They're dry. I'd better get them in."]])
 

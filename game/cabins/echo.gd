@@ -63,7 +63,7 @@ func _hello(_id: String) -> void:
 
 
 func _shout(id: String) -> void:
-	var q: Array = {"rock0": ["There's a sheep asleep in the road. It's got a queue behind it.", ["\"Would you mind if you moved?\"", "\"Wake up, it's nearly morning!\"", "\"Excuse me, I do love ewe!\""], ["If you moved.", "Nearly morning!", "I do love ewe!"], ["The sheep says it would, if you did. You do. It does.", "The sheep looks at its wrist. It hasn't got one. It goes anyway.", "The sheep goes pink, and lets everybody by."]],
+	var q: Array = {"rock0": ["There's a sheep asleep in the road. It's got a line behind it.", ["\"Would you mind if you moved?\"", "\"Wake up, it's nearly morning!\"", "\"Excuse me, I do love ewe!\""], ["If you moved.", "Nearly morning!", "I do love ewe!"], ["The sheep says it would, if you did. You do. It does.", "The sheep looks at its wrist. It hasn't got one. It goes anyway.", "The sheep goes pink, and lets everybody by."]],
 		"rock1": ["There's somebody on the other side, shouting. They want to know if it's this way to the motel.", ["\"I'm not sure, but I think so, yes!\"", "\"It's down there, and it's on the left!\"", "\"You can't miss it, you'll be all right!\""], ["I think so, yes!", "On the left!", "You'll be all right!"], ["\"THANK YOU!\" says somebody, a long way off. They sound big.", "\"MUCH OBLIGED!\" says somebody, from a very long way off.", "There's a pause. \"...THAT'S VERY KIND,\" says somebody. \"I'D BEEN WONDERING.\""]],
 		"rock2": ["The Smallest Mountain's crying. It's the smallest.", ["\"Don't cry! You're a mountain!\"", "\"Somebody's got to be the one that's near!\"", "\"I bet you've got a lovely view!\""], ["You're a mountain!", "The one that's near!", "A lovely view!"], ["It looks down at itself. So it is.", "It stops. It shuffles in, a bit nearer.", "It has a look. It's got YOU in it, it says."]]}[id]
 	var i := await g.ask("You", q[0], q[1])
@@ -85,7 +85,7 @@ func _hello1(_id: String) -> void:
 func _word(id: String) -> void:
 	Sound.play("chime", -8.0)
 	put_right("words:" + id)
-	await g.talk({"word0": ["\"Hello!\" It's a little girl. She's seen how deep the valley is, and she's telling it.", "\"Hello!\" it says back, and she laughs so hard she sits down. It's about eighty years old. It's still warm."], "word1": ["\"Mind the step.\" It's two people coming down in the dark, with one torch.", "He says it at every step. All the way down. By the bottom it doesn't mean that at all."],
+	await g.talk({"word0": ["\"Hello!\" It's a little girl. She's seen how deep the valley is, and she's telling it.", "\"Hello!\" it says back, and she laughs so hard she sits down. It's about eighty years old. It's still warm."], "word1": ["\"Mind the step.\" It's two people coming down in the dark, with one flashlight.", "He says it at every step. All the way down. By the bottom it doesn't mean that at all."],
 		"word2": ["\"Same to you!\" Somebody's shouting it from a train.", "It's all there is. You can't hear what they were called. But they're laughing, and somebody shouted first."]}[id])
 
 

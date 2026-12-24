@@ -18,7 +18,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "mavis", "goal": "Find Mavis", "sub": "She's waving. She may be conducting. It's hard to say.", "at": "@Mavis", "do": _mavis},
-		{"id": "webs", "goal": "Get the snow out of their ears", "sub": "They've been stood here since the ice. They can't hear the note.", "at": ["web0", "web1", "web2"], "tool": "duster", "do": _web, "no": {"vacuum": "The vacuum's cold, and it's full, and it's gone \"brrr\".", "spray": "Lemon snow. No. Nobody wants that.", "iron": "TSSSS. Now it's an icicle. Now it's an icicle with a grudge."}},
+		{"id": "webs", "goal": "Get the snow out of their ears", "sub": "They've been standing here since the ice. They can't hear the note.", "at": ["web0", "web1", "web2"], "tool": "duster", "do": _web, "no": {"vacuum": "The vacuum's cold, and it's full, and it's gone \"brrr\".", "spray": "Lemon snow. No. Nobody wants that.", "iron": "TSSSS. Now it's an icicle. Now it's an icicle with a grudge."}},
 		{"id": "sing", "goal": "Take them through it", "sub": "The music's on the stand.", "at": "stand", "verb": "Tap the stand", "do": _first},
 		{"id": "peak", "goal": "See who isn't singing", "sub": "Right at the end. The little one.", "at": "@The Smallest Mountain", "do": _peak},
 		{"id": "solo", "goal": "From the top, everybody", "at": "stand", "verb": "Tap the stand", "do": _second},
@@ -72,7 +72,7 @@ func _mavis(_id: String) -> void:
 	await g.talk(["Room 1 is where the singing's coming from. You'd thought it was the pipes.", "It's mountains. It's a row of them, as big as mountains are, with their eyes shut and their mouths open, holding a note."])
 	g.cam_back()
 	await g.talk([["Mavis", "Hello, dear! They asked if I'd do it, and I hadn't got my ears in, so I said \"lovely\"."], ["You", "Do what?"], ["Mavis", "Well, I thought it was a raffle."], "The mountains are looking at her. As much as you can with your eyes shut.", ["Mavis", "They've been holding that one note since I got here. I think they're waiting to be told the next one."],
-		["Mavis", "Only they can't hear me! I said, \"One, two, three,\" ever so nicely. It's snow. They've got it packed in both sides. My brother was the same, but with him it was crisps."]])
+		["Mavis", "Only they can't hear me! I said, \"One, two, three,\" ever so nicely. It's snow. They've got it packed in both sides. My brother was the same, but with him it was chips."]])
 
 
 func _web(id: String) -> void:

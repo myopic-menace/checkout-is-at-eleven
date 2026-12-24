@@ -21,7 +21,7 @@ func steps() -> Array:
 	return [
 		{"id": "bev", "goal": "Find Bev", "sub": "It's a long way up. Mind the gap.", "at": "@Bev", "do": _bev},
 		{"id": "orders", "goal": "Take the orders", "sub": "The regulars. They've come a long way.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "What'll it be?", "do": _order},
-		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's EVER ordered that.", "duster": "It goes round it.", "iron": "It hisses. It's toast-flavoured."}},
+		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's EVER ordered that.", "duster": "It goes round it.", "iron": "It hisses. It's toast-flavored."}},
 		{"id": "plates", "goal": "Pick up the plates", "sub": "There are nine of them. You've got an arm.", "at": "pass", "verb": "All of them", "do": _plates},
 		{"id": "serve", "goal": "Give them their breakfasts", "sub": "You took the orders. You'll know.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
 		{"id": "sit", "goal": "Get Bev to sit down", "sub": "There's an empty stool. There's always been an empty stool.", "at": "@Bev", "do": _sit},
@@ -63,10 +63,10 @@ func build() -> void:
 		n.position.y = -5.0 - (i % 4) * 2.0
 		_rocks.append(n)
 	for i in 46: add("d_star", fmod(i * 17.9, 94.0), fmod(i * 23.3, 68.0), i * 30, {}, {"s": 0.3 + (i % 3) * 0.16}).position.y = -9.0 - (i % 5) * 3.0
-	for i in 3: add("d_blob", [80.6, 41.0, 31.6][i], [50.0, 59.6, 21.0][i], 0, {"c": "7a4020"}, {"id": "blob%d" % i, "name": "Some coffee", "fix": true, "free": true, "look": "It's about a cupful. It's got away. It's looking in at the windows."}); p.things["blob%d" % i].reach = 2.6
+	for i in 3: add("d_blob", [80.6, 41.0, 29.0][i], [50.0, 59.6, 24.6][i], 0, {"c": "7a4020"}, {"id": "blob%d" % i, "name": "Some coffee", "fix": true, "free": true, "look": "It's about a cupful. It's got away. It's looking in at the windows."}); p.things["blob%d" % i].reach = 2.6
 	bed(66.6, 28.0, 0, "d8404a", true)
 	sock(19.0, 44.6)
-	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no OTHER way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I CAN'T stop! It's a whole THING!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go round, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favourite place. I have been to all of the places."]]]}
+	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no OTHER way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I CAN'T stop! It's a whole THING!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go round, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favorite place. I have been to all of the places."]]]}
 	fixes = {"@The Satellite": {"duster": [["The Satellite", "Beep! Beep beep! (nobody's done that since the launch)"]]}, "@The Comet": {"spray": [["The Comet", "Ooh, I'm ALL ice. Do my back!"]]}}
 
 
@@ -134,7 +134,7 @@ func tick(dt: float) -> void:
 
 func _bev(_id: String) -> void:
 	g.cam(Vector3(68, 0, 14), 44.0)
-	await g.talk(["There's a queue outside Room 7. It goes round the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going round an egg."])
+	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going round an egg."])
 	g.cam_back()
 	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and I'm not being funny, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on SHIFT."],
 		"She's got a pot in each hand. She hasn't got her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])

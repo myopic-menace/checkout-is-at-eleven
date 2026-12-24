@@ -144,9 +144,9 @@ func _click(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["The Lighthouse", "I slept right through. I faced the WALL. It was marvellous."], ["The Lighthouse", "I'll be out the front, if anybody wants to be found."]],
+	return [[["The Lighthouse", "I slept right through. I faced the WALL. It was marvelous."], ["The Lighthouse", "I'll be out the front, if anybody wants to be found."]],
 		[["The Lighthouse", "I've had a postcard. From a suitcase. It's got a picture of me on it."], ["The Lighthouse", "It says \"wish I was there\". That's the wrong way round. I think it's meant."]],
-		[["The Lighthouse", "I'm keeping the switch. I've peeled the tape off. I shan't use it much."], ["The Lighthouse", "It's just nice to know I'm doing it on purpose."]],
+		[["The Lighthouse", "I'm keeping the switch. I've peeled the tape off. I won't use it much."], ["The Lighthouse", "It's just nice to know I'm doing it on purpose."]],
 		[["The Lighthouse", "All quiet. Everybody's home. I counted them twice, and then I counted me."]]][ch]
 
 
@@ -160,7 +160,7 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["There's fog in the wheat. It's lovely. It's like being hugged by a rumour.", "I've been round eleven times tonight. I waved at everyone. Some of them were scarecrows.", "It's you! I saw you coming. That's what I'm FOR."]
+func again_lines() -> Array: return ["There's fog in the wheat. It's lovely. It's like being hugged by a rumor.", "I've been round eleven times tonight. I waved at everyone. Some of them were scarecrows.", "It's you! I saw you coming. That's what I'm FOR."]
 
 
 ## Turning a light, to bring in six ships. They only come on when they can see where they're going.

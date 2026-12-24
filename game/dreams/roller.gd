@@ -23,7 +23,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "june", "goal": "Find June", "sub": "By the rail, with a notebook.", "at": "@June", "do": _june},
-		{"id": "glitter", "goal": "Clear the rink", "sub": "The mirror ball's been moulting.", "at": ["glitter0", "glitter1", "glitter2"], "tool": "vacuum", "do": _glitter, "no": {"duster": "Now it's on the duster. Now it's on you. It's on everything. It's for life.", "spray": "Wet glitter. You've made it angry.", "iron": "It's bonded. You're going to have to say that was on purpose."}},
+		{"id": "glitter", "goal": "Clear the rink", "sub": "The mirror ball's been molting.", "at": ["glitter0", "glitter1", "glitter2"], "tool": "vacuum", "do": _glitter, "no": {"duster": "Now it's on the duster. Now it's on you. It's on everything. It's for life.", "spray": "Wet glitter. You've made it angry.", "iron": "It's bonded. You're going to have to say that was on purpose."}},
 		{"id": "hoops", "goal": "Skate through eight hoops", "sub": "Push off, and let it carry you.", "start": _on, "live": _hoops, "bot": _hoop, "arrow": func() -> Vector3: return _hoop() + Vector3(0, 4.2, 0), "do": _hooped},
 		{"id": "slow", "goal": "Get June to skate", "at": "@June", "do": _ask},
 		{"id": "pair", "goal": "Stay with June", "sub": "It's a couples' skate. Keep close.", "start": _on, "live": _pair, "bot": func() -> Vector3: return at("@June"), "arrow": func() -> Vector3: return at("@June") + Vector3(0, 2.6, 0), "do": _paired},
@@ -121,7 +121,7 @@ func _on() -> void:
 
 func _june(_id: String) -> void:
 	g.cam(Vector3(44, 5, 34), 42.0)
-	await g.talk(["Room 9 has a carpet, a lamp and a trouser press. June gave it two stars.", "Tonight it's got a roller rink in it as big as a lake, and somebody's left their skates out. They're the size of buses."])
+	await g.talk(["Room 9 has a carpet, a lamp and a pants press. June gave it two stars.", "Tonight it's got a roller rink in it as big as a lake, and somebody's left their skates out. They're the size of buses."])
 	g.cam_back()
 	await g.talk([["June", "You're late. Six out of ten. The entrance had promise."], ["You", "Are you going to skate?"], ["June", "I'm REVIEWING it."], ["June", "The lighting is pleasant. The music has a tune. There is a rail, which I have leaned on, and it's a perfectly good rail."],
 		["You", "But have you been on it?"], ["June", "I don't go ON things. If you go on things you can't see them properly."], ["June", "The floor, I'll tell you now, is a disgrace. It's covered in glitter. One star."], ["You", "If I clear it up?"], ["June", "Then I'd be forced to look at it again."]])
@@ -189,7 +189,7 @@ func _marks(_id: String) -> void:
 	await g.talk(["Five point five. Five point five. Five point five.", ["June", "..."], ["You", "June. How was it?"], ["June", "The left foot was slow. The arms were frankly agricultural."], ["You", "No. How WAS it?"], ["June", "..."], ["June", "It was the best four minutes I've had since I was nine years old."]])
 	var i := await g.ask("June", "I seem to have a card here. I seem to have written on it. What does it say?", ["Eleven.", "\"Whee.\"", "Just the star. Just one big star."])
 	Sound.play("win")
-	await g.talk([["June", ["ELEVEN! Out of TEN! It isn't even ALLOWED!", "\"Whee.\" With a full stop. I'll stand by that.", "One star. It's THIS big. I've drawn round the PLATE."][i]], "The lamps look at each other. One of them rubs out its card with its sleeve.", ["June", "Don't you dare. I've waited fifty years not to mind."], ["June", "Would you see to the bed? I've got it booked till closing."]])
+	await g.talk([["June", ["ELEVEN! Out of TEN! It isn't even ALLOWED!", "\"Whee.\" With a period. I'll stand by that.", "One star. It's THIS big. I've drawn round the PLATE."][i]], "The lamps look at each other. One of them rubs out its card with its sleeve.", ["June", "Don't you dare. I've waited fifty years not to mind."], ["June", "Would you see to the bed? I've got it booked till closing."]])
 
 
 func _bed(_id: String) -> void:

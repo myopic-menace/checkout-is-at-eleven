@@ -1,0 +1,71 @@
+#!/usr/bin/env python3
+"""Yawning Gap is in America. Finds anything said in the game that's spelled, or named, the British way.
+tools/american.py says what it found; tools/american.py --fix puts it right."""
+import glob, os, re, sys
+
+os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+WORDS = {  # whole words, however they're capitalized
+    "colour": "color", "colours": "colors", "coloured": "colored", "colouring": "coloring", "favourite": "favorite", "favourites": "favorites",
+    "greys": "grays", "greyer": "grayer", "honour": "honor", "honours": "honors", "honoured": "honored", "neighbour": "neighbor", "neighbours": "neighbors",
+    "harbour": "harbor", "harbours": "harbors", "rumour": "rumor", "rumours": "rumors", "humour": "humor", "flavour": "flavor", "flavours": "flavors", "flavoured": "flavored",
+    "behaviour": "behavior", "centre": "center", "centres": "centers", "theatre": "theater", "theatres": "theaters", "programme": "program", "programmes": "programs",
+    "cancelled": "canceled", "travelling": "traveling", "travelled": "traveled", "traveller": "traveler", "pyjamas": "pajamas", "pyjama": "pajama", "draught": "draft", "draughts": "drafts", "draughty": "drafty",
+    "storey": "story", "storeys": "stories", "moustache": "mustache", "moustaches": "mustaches", "cosy": "cozy", "plough": "plow", "apologised": "apologized", "apologise": "apologize",
+    "realise": "realize", "realised": "realized", "recognise": "recognize", "recognised": "recognized", "organised": "organized", "practised": "practiced", "practising": "practicing", "kerb": "curb", "learnt": "learned", "tyre": "tire", "tyres": "tires", "jewellery": "jewelry",
+    "queue": "line", "queues": "lines", "queueing": "standing in line", "queuing": "standing in line", "jumper": "sweater", "jumpers": "sweaters", "mum": "mom", "mum's": "mom's", "car park": "parking lot", "torch": "flashlight", "torches": "flashlights",
+    "letterbox": "mail slot", "postbox": "mailbox", "crisps": "chips", "spanner": "wrench", "spanners": "wrenches", "dressing gown": "bathrobe", "a fortnight": "two weeks", "lorry": "truck", "lorries": "trucks",
+    "tannoy": "loudspeaker", "motorway": "freeway", "trolley": "cart", "trolleys": "carts", "pavement": "sidewalk", "hoover": "vacuum", "hoovers": "vacuums", "hoovered": "vacuumed", "hoovering": "vacuuming",
+    "biscuits": "cookies", "a biscuit": "a cookie", "skirting board": "baseboard", "the washing up": "the dishes", "the washing-up": "the dishes", "poorly": "sick", "marrow": "zucchini", "till": None,
+    "ask at the till": "ask at the register", "to the till": "to the register", "by the till": "by the register", "on the till": "on the register", "a till roll": "a roll of receipts", "on holiday": "on vacation", "the holidays": "vacation", "its holidays": "vacation", "better holiday": "better vacation",
+    "loft": "attic", "at the weekend": "on the weekend", "a rubber that": "an eraser that", "the rubber": "the eraser", "sofa-bed": "sofa bed",
+    "trousers": "pants", "shan't": "won't", "biro": "ballpoint", "cheque": "check", "daft": "silly", "pram": "stroller", "hob": "stove", "waistcoat": "vest", "waistcoats": "vests", "cross with": "mad at",
+    "gran": "grandma", "gran's": "grandma's", "lost property": "lost and found", "flannel": "washcloth", "wellingtons": "rain boots", "handbag": "purse", "ice lolly": "popsicle", "an ice lolly": "a popsicle", "a fete": "a fair", "full stop": "period", "corridor": "hallway",
+    "moulting": "molting", "catalogue": "catalog", "peckish": "hungry", "swore blind": "swore", "the post": "the mail", "i've posted": "i've mailed", "round the corner": "around the corner", "the washing": "the laundry", "rung to book": "called to book", "somebody rung": "somebody called",
+    "just stood there with": "just standing there with", "be stood": "be standing", "was stood": "was standing", "somebody stood there": "somebody standing there", "anybody stood": "anybody standing", "some stood": "some standing", "label stood": "label standing", "fellow stood": "fellow standing", "one stood there with": "one standing there with",
+    "ring my mom": "call my mom", "rang my": "called my", "ringing my": "calling my", "rings my": "calls my", "ring me": "call me", "rang me": "called me", "ringing me": "calling me", "rings me": "calls me", "ring him": "call him", "rang him": "called him", "ringing him": "calling him", "rings him": "calls him", "ring her": "call her", "rang her": "called her", "ringing her": "calling her", "rings her": "calls her", "ring them": "call them", "rang them": "called them", "ringing them": "calling them", "rings them": "calls them", "ring you": "call you", "rang you": "called you", "ringing you": "calling you", "rings you": "calls you", "ring up": "call up", "rang up": "called up", "ringing up": "calling up", "rings up": "calls up", "ring down": "call down", "rang down": "called down", "ringing down": "calling down", "rings down": "calls down", "ring somebody": "call somebody", "rang somebody": "called somebody", "ringing somebody": "calling somebody", "rings somebody": "calls somebody", "ring someone": "call someone", "rang someone": "called someone", "ringing someone": "calling someone", "rings someone": "calls someone", "ring home": "call home", "rang home": "called home", "ringing home": "calling home", "rings home": "calls home", "rang to": "called to", "ring their": "call their", "rang the desk": "called the desk", "rang the box": "called the phone booth", "from the box outside": "from the phone booth outside", "why you rang": "why you called", "who rang whom": "who called whom", "rang a man": "called a man", "doesn't ring": "doesn't call", "didn't ring": "didn't call", "rang for tea": "called for tea", "he rang for": "he called for", "rang the speaking clock": "called the time lady", "ringing to say": "calling to say", "chap": "fellow", "chaps": "fellows", "marvellous": "marvelous", "trouser press": "pants press", "trouser leg": "pants leg", "rubbed out": "erased", "rubbing out": "erasing", "beetroot": "beet", "a rota": "a schedule", "tarmac": "asphalt", "been in a tin": "been in a can", "from a tin": "from a can", "one tin": "one can", "same tin": "same can", "gone seven": "past seven", "gone nine": "past nine", "not revised": "not studied", "a wash on": "a load in", "leg it": "make a run for it", "there's a pip": "there's a seed", "a tick": "a check mark", "ticks something off": "checks something off", "had a lie in": "slept in", "having a lie-in": "sleeping in", "she's sat on": "she's sitting on", "somebody sat on": "somebody sitting on", "chap sat by": "fellow sitting by", "giving this paper": "giving this exam", "down for her tea": "down for her supper", "ticked it off": "checked it off", "ticked off three": "checked off three",
+    "the zip": "the zipper", "kinds of zip": "kinds of zipper", "whole zip": "whole zipper", "half a zip": "half a zipper", "'s zip": "'s zipper", "leant": "leaned", "dreamt": "dreamed", "did the sum": "did the math", "do the sum": "do the math", "done the sum": "done the math", "doing the sums": "doing the math", "i'm shattered": "i'm beat", "that was cheek": "that was a lot to ask",
+    "been stood": "been standing", "been sat": "been sitting", "'s stood": "'s standing", "'re stood": "'re standing", "are stood": "are standing", "'re sat": "'re sitting", "'m sat": "'m sitting", "was sat": "was sitting",
+}
+WORDS = {k: v for k, v in WORDS.items() if v}
+LINES = {  # where only that one's wrong
+    "It isn't off a shirt. It's off a lift.": "It isn't off a shirt. It's off an elevator.", "There's somebody in the lift with a tray": "There's somebody in the elevator with a tray", "Six floors, no lift.": "Six floors, no elevator.",
+    "Everybody in a lift looks": "Everybody in an elevator looks", "There's a lift in one of these": "There's an elevator in one of these", "at the back of the lift.": "at the back of the elevator.", "Take the lift.": "Take the elevator.",
+    "holding the lift for somebody": "holding the elevator for somebody", "That's the lift, dear": "That's the elevator, dear", '"The lift"': '"The elevator"', "The big grey": "The big gray", "a plaster": "a bandage",
+    "ring Danny": "call Danny", "rang Danny": "called Danny", "rang for Room 11": "called for Room 11", "had a LIE IN": "slept IN", "be sat there, looking": "be sitting there, looking", "The boy with the newspaper says ghosts, but he says it about parking.": "The child with the newspaper says ghosts, but the child with the newspaper says it about parking.",
+    "a healthy tap": "a healthy faucet", "cried like a tap": "cried like a faucet", "it's the bins": "it's the trash", "Oh, mate.": "Oh, pal.", "years, mate.": "years, pal.", "using the marquee": "using the circus tent", "You're just stood there": "You're just standing there", "rung up the BANK": "called up the BANK", "Someone's rung": "Someone's called", "Nobody's rung": "Nobody's called", "had rung down": "had called down",
+    "Beds, bins, bathrooms": "Beds, trash, bathrooms", "Beds, bins": "Beds, trash", "beds, bins": "beds, trash", "about the bins": "about the trash", "I said \\\"bins\\\"": "I said \\\"trash\\\"", "Bins is good": "Trash is good", "sign, and a bin.": "sign, and a trash can.", "behind a bin": "behind a trash can",
+    "fix a tap.": "fix a faucet.", "went past a tap": "went past a faucet", "With the taps on": "With the faucets on", "the hot tap": "the hot faucet", "}'s tap.": "}'s faucet.", "a rubbish one": "a terrible one", "It's rubbish, and": "It's terrible, and", "Ooh, ta.": "Ooh, thanks.", "Ah. Ta.": "Ah. Thanks.",
+    "It was a marquee.": "It was a circus tent.", "got a marquee": "got a circus tent", "That marquee": "That tent", "It's forty kilos": "It's ninety pounds", "wants anything fixing": "wants anything fixed", "Somebody posted a jelly": "Somebody mailed a jello",
+    "ANY WASHING I": "ANY LAUNDRY I", "HELPS WITH WASHING": "HELPS WITH LAUNDRY", "}'s washing": "}'s laundry", "nobody's washing in it": "nobody's laundry in it", "the washing labels": "the laundry tags", "the washing still": "the laundry still", "of clean washing": "of clean laundry", "what washing have": "what laundry have", "with the washing.": "with the laundry.",
+    "did its washing": "did its laundry", "Follow the washing line": "Follow the clothesline", "The washing line": "The clothesline", "about the washing": "about the laundry", "putting the washing out": "putting the laundry out",
+}
+FIND = re.compile("|".join(r"(?<![\w])%s(?![\w])" % re.escape(k) if k[0] != "'" else r"%s(?![\w])" % re.escape(k) for k in sorted(list(WORDS) + ["grey"], key=len, reverse=True)), re.I)
+
+
+def like(was, now):
+    if was.isupper() and len(was) > 1: return now.upper()
+    return now[0].upper() + now[1:] if was[0].isupper() else now
+
+
+def right(q):
+    t = q.group(0)
+    if " " not in t and not t[1:2].isupper(): return t  # it's only a name for something
+    return FIND.sub(lambda m: like(m.group(0), {**WORDS, "grey": "gray"}[m.group(0).lower()]), t)
+
+
+bad = 0
+for f in sorted(glob.glob("game/**/*.gd", recursive=True)):
+    if "/tests/" in f: continue
+    out = []
+    for n, l in enumerate(open(f), 1):
+        new = l
+        if not l.lstrip().startswith("#"):
+            for a, b in LINES.items(): new = new.replace(a, b)
+            new = re.sub(r'"(?:[^"\\]|\\.)*"', right, new)
+        if new != l:
+            bad += 1
+            if "--fix" not in sys.argv: print("%s:%d" % (f, n))
+        out.append(new)
+    if "--fix" in sys.argv: open(f, "w").write("".join(out))
+print("Fixed %d lines" % bad if "--fix" in sys.argv else "%d lines aren't American" % bad)
+sys.exit(1 if bad and "--fix" not in sys.argv else 0)

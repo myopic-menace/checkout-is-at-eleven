@@ -117,7 +117,7 @@ func _hello(_id: String) -> void:
 	g.cam(Vector3(46, 2, 32), 40.0)
 	await g.talk(["It's a road. It's as wide as a field. There isn't a car on it. There isn't a car anywhere.", "There's a sofa, waiting to cross. There's a piano behind it."])
 	g.cam_back()
-	await g.talk([["The Traffic Light", "STOP! ...No, you're fine, you're on the pavement. Sorry. It just comes out."], ["The Traffic Light", "They've all been here for hours. I keep going green, and nobody goes. They don't believe me."], ["You", "Why not?"], ["The Traffic Light", "Because then I go red. They say I'm not consistent."],
+	await g.talk([["The Traffic Light", "STOP! ...No, you're fine, you're on the sidewalk. Sorry. It just comes out."], ["The Traffic Light", "They've all been here for hours. I keep going green, and nobody goes. They don't believe me."], ["You", "Why not?"], ["The Traffic Light", "Because then I go red. They say I'm not consistent."],
 		["The Traffic Light", "If ONE person went. All the way. They'd see. There's a button on the other side. If you press it, I'm allowed to hold it green for as long as I like."], ["The Traffic Light", "Only you have to stop when I'm red. You have to stand really still. I'm so sorry. It's the only thing I've got."]])
 
 
@@ -151,7 +151,7 @@ func _tell(_id: String) -> void:
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["The Traffic Light", "Oh, good, it's you. I've got DUCKS."], ["The Traffic Light", "Seven. They've come to go to the pond. They'll go behind anybody, in a line. They'd go behind a bin. They HAVE gone behind a bin."], ["The Traffic Light", "I can hold it for four seconds. After that there's rules. Would you be the bin?"]])
+	await g.talk([["The Traffic Light", "Oh, good, it's you. I've got DUCKS."], ["The Traffic Light", "Seven. They've come to go to the pond. They'll go behind anybody, in a line. They'd go behind a trash can. They HAVE gone behind a trash can."], ["The Traffic Light", "I can hold it for four seconds. After that there's rules. Would you be the bin?"]])
 
 
 func _line_up() -> void:
@@ -184,12 +184,12 @@ func _ducking(dt: float) -> bool:
 
 func _ducked(_id: String) -> void:
 	Sound.play("cheer", -6.0)
-	await g.talk(["Seven over. The last one's got a little hat on. It turns round on the kerb, and it looks back at The Traffic Light, and it nods.", ["The Traffic Light", "(from a long way off) DID THEY GO? ARE THEY ALL RIGHT?"], ["You", "ALL SEVEN!"], ["The Traffic Light", "(from a long way off) IS IT A NICE POND?"],
+	await g.talk(["Seven over. The last one's got a little hat on. It turns round on the curb, and it looks back at The Traffic Light, and it nods.", ["The Traffic Light", "(from a long way off) DID THEY GO? ARE THEY ALL RIGHT?"], ["You", "ALL SEVEN!"], ["The Traffic Light", "(from a long way off) IS IT A NICE POND?"],
 		"There's a bit in its voice, when it says that. You've got half a sofa's worth of road between you, and you can still hear it."])
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["The Traffic Light", "I've never been."], ["You", "Never been where?"], ["The Traffic Light", "Across."], ["The Traffic Light", "I've sent everybody. I've sent a grand piano. I'd like to see the pond. But somebody's got to do the lights."], ["You", "I could do the lights."], ["The Traffic Light", "It isn't just the colours. It's the TONE."], ["You", "Show me."]])
+	await g.talk([["The Traffic Light", "I've never been."], ["You", "Never been where?"], ["The Traffic Light", "Across."], ["The Traffic Light", "I've sent everybody. I've sent a grand piano. I'd like to see the pond. But somebody's got to do the lights."], ["You", "I could do the lights."], ["The Traffic Light", "It isn't just the colors. It's the TONE."], ["You", "Show me."]])
 	var how := await g.play(Mini.Timing.new({"title": "Being a traffic light", "yes": "Oh, that's GOOD.", "no": "That was a sort of mauve.", "rounds": [["Red. Firm, but not cross", 0.24, 1.2], ["Amber. As if you've just thought of something", 0.18, 1.5], ["Green. Like opening a window", 0.2, 1.35]]}))
 	await g.talk([["The Traffic Light", "You're a natural! You've got a lovely amber!" if how > 0.6 else "It's a bit... no, it's fine. It's got FEELING."], ["The Traffic Light", "Right, then. I'm going to go. I'm going. Is it safe?"], ["You", "It's green."], ["The Traffic Light", "How do you know?"], ["You", "You are."]])
 	_bring()
@@ -213,7 +213,7 @@ func _with_it(dt: float) -> bool:
 func _there(_id: String) -> void:
 	put_right("other")
 	g.cam(Vector3(46, 1, 16), 16.0)
-	await g.talk([["The Traffic Light", "I'm across. I'm ACROSS! It's... it's got a kerb. It's got a KERB, look, it's the same but it's the OTHER one!"], "There's a pond. There are seven ducks on it, in a line. There's a bench, and there's a sofa sitting on it.", ["The Traffic Light", "..."], ["The Traffic Light", "You can see where I stand, from here."], ["You", "Yes."],
+	await g.talk([["The Traffic Light", "I'm across. I'm ACROSS! It's... it's got a curb. It's got a CURB, look, it's the same but it's the OTHER one!"], "There's a pond. There are seven ducks on it, in a line. There's a bench, and there's a sofa sitting on it.", ["The Traffic Light", "..."], ["The Traffic Light", "You can see where I stand, from here."], ["You", "Yes."],
 		["The Traffic Light", "I look ever so small. I look like somebody you'd wave to."], ["The Traffic Light", "Is that what everybody saw? The whole time? Somebody waving them over?"]])
 	Sound.play("beep", -6.0, 1.4)
 	await g.talk(["Behind you, on the other side, with nobody doing it, it goes green all by itself."])

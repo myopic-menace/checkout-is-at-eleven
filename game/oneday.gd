@@ -25,7 +25,7 @@ const FIRST := "2026-12-01"
 ## What's odd about it: [its name, what's said about it, the twist from rounds.gd that goes with it]
 const RULES := {
 	"ice": ["Just mopped", "The floor's been polished. You'll stop when it says so.", ""],
-	"wind": ["A bit of a draught", "Somebody's left a window open. A big one.", ""],
+	"wind": ["A bit of a draft", "Somebody's left a window open. A big one.", ""],
 	"wrong": ["Slippers on the wrong feet", "Left is right. Up is down. The arrow's fine, it's you.", ""],
 	"coffee": ["Too much coffee", "Your feet have gone on ahead.", "quick"],
 	"tiny": ["The small soup", "It's bigger. No. You're smaller.", "small"],
@@ -35,7 +35,7 @@ const RULES := {
 	"fidget": ["Don't stand still", "The clock only hurries when you don't.", ""],
 	"hug": ["Somebody wants a hug", "It means well. It takes five seconds.", ""],
 	"short": ["Lost your glasses", "It's all a bit close.", ""],
-	"lost": ["No arrow", "The arrow's having a lie-in. You'll have to look.", ""]}
+	"lost": ["No arrow", "The arrow's sleeping in. You'll have to look.", ""]}
 const WORTH := [1.0, 1.2, 1.4, 1.6] # for each challenge level
 const SAID := ["You've got till eleven. It's ten to.", "Quick as you like. Quicker, if you can.", "The clock's going. It doesn't usually do that."]
 

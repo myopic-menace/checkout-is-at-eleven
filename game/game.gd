@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.8.0"
+const VERSION := "0.8.1"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -735,7 +735,26 @@ func _move(dt: float) -> void:
 		if you.pose in ["sit", "lie", "ground"] and riding == null: you.pose = "stand"
 	you.speed = ((you.position - before) * Vector3(1, 0, 1)).length() / maxf(dt, 0.0001) if step.length() > 0.0001 else 0.0
 	if push.length() > 0.01: you.position = place.slide(you.position, push * dt)
+	_go_round()
 
+
+## Fried eggs, small moons, and beds that weren't there a minute ago: nobody walks through them, they go round.
+func _go_round() -> void:
+	if riding != null: return
+	for id: String in place.things:
+		if id != "bed" and not id.begins_with("@"): continue
+		var n: Variant = place.things[id].node
+		if not is_instance_valid(n) or n is Person or not n.is_visible_in_tree() or not n.has_meta("size"): continue
+		var was: Vector3 = n.get_meta("was", n.global_position)
+		n.set_meta("was", n.global_position)
+		if was.distance_to(n.global_position) > 0.004 or absf(n.global_position.y - you.position.y) > 1.2: continue # it's on the move, and it minds itself
+		var size: Vector3 = n.get_meta("size")
+		var wide := minf(minf(size.x, size.z) * n.scale.x * 0.42 + 0.15, float(place.things[id].reach) - 0.35)
+		var d: Vector3 = (you.position - n.global_position) * Vector3(1, 0, 1)
+		if d.length() >= wide or d.length() < 0.02: continue
+		if not route.is_empty() and ((route[0] - n.global_position) * Vector3(1, 0, 1)).length() < wide: route.remove_at(0)
+		var side := d.normalized().rotated(Vector3.UP, 0.12) # a little to the left, so nobody's ever stuck on the middle
+		you.position = place.slide(you.position, (side * wide - d).limit_length(0.2))
 
 ## The cart comes along by itself. Nobody's ever asked it to.
 func _push_cart(dt: float) -> void:

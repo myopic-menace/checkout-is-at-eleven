@@ -24,16 +24,16 @@ const GUESTS := {
 	"dog": [["HELLO. IT IS ME. IT IS STILL ME.", "THERE IS A NEW SMELL. IT IS YOU AGAIN. GOOD."], ["I DID NOT CATCH IT. IT WAS GREAT."]],
 	"laundry": [["I put a comet in by mistake, dear. It's come out as four.", "It's the universe again. It never stays folded."], ["Everything twinkles. I might leave it unfolded and see what it does."]],
 	"luggage": [["Final call, it says. It's been the final call since I got here. I've stopped running.", "I've come back for the view. Isn't that awful? I've got nowhere to BE."], ["I'm not going anywhere. I've told the desk."]],
-	"phones": [["They're ringing to say hello, now. It's unbearable. I've had to sit down.", "My brother's in this one. He's a phone. He says it suits him."], ["I've left it off the hook. On purpose. Just for an hour."]],
-	"opera": [["It's a MATINEE. Nobody told me it was a matinee.", "We're doing it backwards tonight. I die first. It's marvellous, I've got the evening off."], ["Four curtain calls. One was the curtain."]],
+	"phones": [["They're calling to say hello, now. It's unbearable. I've had to sit down.", "My brother's in this one. He's a phone. He says it suits him."], ["I've left it off the hook. On purpose. Just for an hour."]],
+	"opera": [["It's a MATINEE. Nobody told me it was a matinee.", "We're doing it backwards tonight. I die first. It's marvelous, I've got the evening off."], ["Four curtain calls. One was the curtain."]],
 	"tide": [["It's in! It's stopping in! It's just a bit... full of things.", "Lane 4's brought his mother."], ["I floated. I just FLOATED. Did you know you can do that?"]],
 	"train": [["We've gone round twice, dear. I didn't want to miss it.", "Somebody's given the sheep whistles."], ["I saw every stop. There was one with a cow!"]],
 	"jelly": [["It's heard a new one. DON'T let it tell you.", "It's lime tonight! I don't know why that's FUNNY!"], ["I've pulled something. I think it was a face."]],
-	"mountain": [["I'm only going halfway. I've packed a chair.", "There's a queue for the bench! I started that!"], ["I sat down four times. FOUR."]],
+	"mountain": [["I'm only going halfway. I've packed a chair.", "There's a line for the bench! I started that!"], ["I sat down four times. FOUR."]],
 	"gameshow": [["I'm hosting. He's off with his throat. Don't clap till I've sat down.", "They've asked me back. As a DOOR."], ["No complaints. I had one, but I put it down somewhere."]],
 	"library": [["It's all poetry tonight. Don't step on the short lines.", "Somebody's put the cliffs back in the wrong order. It's better."], ["I read a whole one. I didn't cross out a word."]],
 	"choir": [["They're doing a round. I've lost where it started.", "It's the hills' turn. The mountains have gone for a sit."], ["I did a solo, dear. It was mostly \"lovely\"."]],
-	"quarry": [["(whispering) She's had a LITTER.", "(whispering) They've struck feather. It's gone everywhere."], ["(whispering) I didn't see her. It was marvellous. I just sat there."]],
+	"quarry": [["(whispering) She's had a LITTER.", "(whispering) They've struck feather. It's gone everywhere."], ["(whispering) I didn't see her. It was marvelous. I just sat there."]],
 	"weather": [["There's a sale on. Everything's got a bit of fog on it.", "Brian's brought his friends. I'm soaked. I've never been so popular."], ["Two for one on breezes. I've got one in each pocket."]],
 	"cake": [["It's an anniversary. I've been asked BACK.", "Somebody's had a slice of the north side. We've put up a sign."], ["I danced twice. I was asked both times."]],
 	"golf": [["Volcano's in a mood. I'd club down.", "Windmill's going the other way today. It says it fancied a change."], ["Didn't keep score. First time ever. Shot a nice view."]],
@@ -41,12 +41,12 @@ const GUESTS := {
 	"clock": [["It's gone half past. It says it wanted to see what it was like.", "The red one's asked me out in the boat. She doesn't half go."], ["Didn't look at the time once. Lovely evening. I think it was an evening."]],
 	"pears": [["It's windfalls. They're all going FREE. I'm fine. I'm breathing.", "She's grown another one. It's got her chin."], ["I sold nothing. Not a thing. I had a CROWD."]],
 	"exam": [["It is a resit. I have failed on purpose. I wished to come back.", "It has asked ME to set the questions. I have put, \"How are you?\""], ["Everybody passed. I gave a mark to the moon."]],
-	"garden": [["They're having a fete. I'm judging. They're all so NERVOUS.", "The Mayor's up for re-election. He's against chutney."], ["Said a few words. Said a few more. Couldn't stop."]],
+	"garden": [["They're having a fair. I'm judging. They're all so NERVOUS.", "The Mayor's up for re-election. He's against chutney."], ["Said a few words. Said a few more. Couldn't stop."]],
 	"orbit": [["There's a new regular, hon. It's a black hole. It's had SIXTEEN waffles.", "Somebody's left the gravity on."], ["I had the special. I sat DOWN for it."]],
 	"balloon": [["There's a balloon that just says \"UM\". It's holding up the whole BRIDGE.", "It's a slow news day. They're all going really SLOWLY."], ["Late edition! I was in it! I was the PICTURE!"]],
 	"lift": [["It's stuck between floors, dear. It says it's thinking.", "Peg's here. She's pressed ALL of them."], ["Top floor, haberdashery, sisters. Ever such a nice ride."]],
 	"museum": [["We've got a new exhibit. It's a Wednesday.", "The attendant's sat down, and now it won't get UP."], ["Nobody bought a thing. I had to put out more benches."]],
-	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a queue. I don't know what for."], ["All in. Light's off. I watched it come up. Again."]],
+	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a line. I don't know what for."], ["All in. Light's off. I watched it come up. Again."]],
 	"china": [["The heron's got tap shoes, love. I GAVE it them.", "Somebody's been putting it back in the cabinet. I think it's me."], ["Three cups, a gravy boat, and I never even looked round."]],
 	"bag": [["Zzz. It's gone lumpy. Zzz. I think it's Nebraska.", "Zzz. Barnaby says there's somebody in the hood. Zzz."], ["Zzz. That's better. Zzz. (He's never once opened his eyes.)"]],
 	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look."], ["I fell over twice. I'd recommend it."]]}
@@ -58,11 +58,11 @@ const TWISTS := {
 
 ## Who might turn up in it, wanting something.
 const CALLERS := ["The Sock", "The Moon", "The Clerk", "The Left Mitten", "The Eleventh Sheep", "The Operator", "The Case", "Sunny", "The Host", "The Prompter"]
-const LOSTS := [["d_ball", "my ball", "It bounced. It does that."], ["suitcase", "my suitcase", "It's got my other suitcase in it."], ["d_oddsock", "my better half", "We had words. They were about ankles."], ["d_paperboat", "my boat", "It said it was only going round the corner."], ["d_bone", "a bone", "I'm looking after it for somebody. He's very good."],
+const LOSTS := [["d_ball", "my ball", "It bounced. It does that."], ["suitcase", "my suitcase", "It's got my other suitcase in it."], ["d_oddsock", "my better half", "We had words. They were about ankles."], ["d_paperboat", "my boat", "It said it was only going around the corner."], ["d_bone", "a bone", "I'm looking after it for somebody. He's very good."],
 	["lavalamp", "my lamp", "I can't sleep without it. I can't sleep with it, either."], ["trophycup", "my trophy", "It's for losing things. I've LOST it."], ["d_globe", "a very small town", "There were people in it. They'll be fine. They'll be shaken."]]
-const RUNAWAYS := [["alarm clocks", "clock_", "It says it's five more minutes."], ["mittens", "d_mitten", "Another left."], ["stars", "d_star", "Fizzy."], ["toast", "d_toast", "Buttered. Of course it's buttered."], ["odd socks", "d_oddsock", "It's not lost. It's TRAVELLING."], ["balls", "d_ball", "Boing."], ["snow globes", "d_globe", "Somebody in there's waving."], ["small whales", "d_whale", "It's never been picked up before. It's thrilled."]]
+const RUNAWAYS := [["alarm clocks", "clock_", "It says it's five more minutes."], ["mittens", "d_mitten", "Another left."], ["stars", "d_star", "Fizzy."], ["toast", "d_toast", "Buttered. Of course it's buttered."], ["odd socks", "d_oddsock", "It's not lost. It's TRAVELING."], ["balls", "d_ball", "Boing."], ["snow globes", "d_globe", "Somebody in there's waving."], ["small whales", "d_whale", "It's never been picked up before. It's thrilled."]]
 ## A mess: [what it's called, the prop, the tool, what's said about it, how big]
-const MESSES := [["a stain", "d_stain", "spray", "Lemon wins.", 1.0], ["glitter", "d_glitter", "vacuum", "That's never all of it.", 1.2], ["steam", "d_steam", "vacuum", "Slurp.", 0.7], ["a crease", "d_fold", "iron", "Flat as a rumour.", 0.5], ["a lamp nobody's dusted", "d_glimlamp", "duster", "It sneezed, and lit.", 1.1], ["suds", "d_suds", "vacuum", "It tastes of Tuesday.", 1.1]]
+const MESSES := [["a stain", "d_stain", "spray", "Lemon wins.", 1.0], ["glitter", "d_glitter", "vacuum", "That's never all of it.", 1.2], ["steam", "d_steam", "vacuum", "Slurp.", 0.7], ["a crease", "d_fold", "iron", "Flat as a rumor.", 0.5], ["a lamp nobody's dusted", "d_glimlamp", "duster", "It sneezed, and lit.", 1.1], ["suds", "d_suds", "vacuum", "It tastes of Tuesday.", 1.1]]
 
 
 # ---------------------------------------------------------------- a day of it
@@ -106,7 +106,7 @@ func deal() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
 	var keys: Array = GUESTS.keys()
-	if g.robot and g.robot.only != "" and not g.robot.visitors and not g.robot.regulars: keys = g.robot.only.split(",") # it's been told which ones to look at
+	if g.robot and g.robot.only != "" and g.robot.visits == 0 and not g.robot.visitors and not g.robot.regulars: keys = g.robot.only.split(",") # it's been told which ones to look at
 	var last: Array = G.flags.get("last_rooms", [])
 	var out := []
 	var rooms := []

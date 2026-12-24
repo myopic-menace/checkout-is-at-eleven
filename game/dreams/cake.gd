@@ -23,7 +23,7 @@ func steps() -> Array:
 	return [
 		{"id": "reggie", "goal": "Find Reggie", "sub": "Follow the cravat.", "at": "@Reggie", "do": _reggie},
 		{"id": "candles", "goal": "Blow the candles out", "sub": "All five at once. They're the sort that come back.", "start": _start, "live": _candles, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 6.6, 0), "do": _out},
-		{"id": "groom", "goal": "Talk to The Groom", "sub": "Second storey. He's got cold feet. He's standing in a sorbet.", "at": "@The Groom", "do": _groom},
+		{"id": "groom", "goal": "Talk to The Groom", "sub": "Second story. He's got cold feet. He's standing in a sorbet.", "at": "@The Groom", "do": _groom},
 		{"id": "rings", "goal": "Catch the rings", "sub": "They've rolled off. They're only round. It's not their fault.", "start": _drop, "live": func(dt: float) -> bool: return _rings != null and _rings.tick(dt), "bot": func() -> Vector3: return _rings.nearest() if _rings else you(), "arrow": func() -> Vector3: return (_rings.nearest() if _rings else you()) + Vector3(0, 2.0, 0), "do": _ringed},
 		{"id": "speech", "goal": "Go up to the wedding", "sub": "Right at the top. Everybody's waiting.", "at": "@The Bride", "do": _speech},
 		{"id": "bed", "goal": "Make the bed", "sub": "The honeymoon suite. It's marzipan.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -80,7 +80,7 @@ func build() -> void:
 	_lit = [0.0, 0.0, 0.0, 0.0, 0.0]
 	_said = -1
 	lines = {"@Reggie": [[["Reggie", "I have a speech in every pocket. I don't care for any of them."]]], "@The Groom": [[["The Groom", "Is it me, or is it melting in here?"]]], "@The Bride": [[["The Bride", "Is he coming? Is he still HARD?"], "She's sugar. It's a reasonable question."]]}
-	fixes = {"@The Groom": {"duster": [["The Groom", "That's icing sugar. That's my SHOULDERS."]], "iron": [["The Groom", "NO HEAT! NO HEAT!"]]}, "@Reggie": {"iron": [["Reggie", "The cravat, if you'd be so kind. And we shan't mention it."]]}}
+	fixes = {"@The Groom": {"duster": [["The Groom", "That's icing sugar. That's my SHOULDERS."]], "iron": [["The Groom", "NO HEAT! NO HEAT!"]]}, "@Reggie": {"iron": [["Reggie", "The cravat, if you'd be so kind. And we won't mention it."]]}}
 
 
 func _candle(i: int) -> Vector3:
@@ -151,7 +151,7 @@ func _candles(dt: float) -> bool:
 
 func _reggie(_id: String) -> void:
 	g.cam(Vector3(48, 8, 50), 72.0)
-	await g.talk(["Room 9 smells of almonds.", "It's a cake. It's four storeys, and each storey's got streets on it, and lamps, and people going home. They're buns. They've all got hats on."])
+	await g.talk(["Room 9 smells of almonds.", "It's a cake. It's four stories, and each story's got streets on it, and lamps, and people going home. They're buns. They've all got hats on."])
 	g.cam_back()
 	await g.talk([["Reggie", "There you are. Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I've a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
 		["You", "And then?"], ["Reggie", "And then one gets one's coat."], ["Reggie", "But there's a difficulty. Someone's put candles on it. It isn't a birthday. They're melting the first floor, and there's a family living there."]])
@@ -187,7 +187,7 @@ func _speech(_id: String) -> void:
 	after("cake_speech")
 	node("bed").visible = false
 	g.cam(Vector3(45, 13, 45), 17.0)
-	await g.talk(["Everybody's here. The Groom has turned round. So has The Bride. They've been looking at each other for some time.", ["The Bride", "You've got a little spoon-mark on your ear."], ["The Groom", "You've got a DIMPLE. I've been stood next to a DIMPLE."], ["Reggie", "Ahem. If I may. I have a speech."], "He looks in one pocket. He looks in the other. He looks at the two of them.", ["Reggie", "..."], ["Reggie", "I seem to have only the one about a goat."]])
+	await g.talk(["Everybody's here. The Groom has turned round. So has The Bride. They've been looking at each other for some time.", ["The Bride", "You've got a little spoon-mark on your ear."], ["The Groom", "You've got a DIMPLE. I've been standing next to a DIMPLE."], ["Reggie", "Ahem. If I may. I have a speech."], "He looks in one pocket. He looks in the other. He looks at the two of them.", ["Reggie", "..."], ["Reggie", "I seem to have only the one about a goat."]])
 	var i := await g.ask("Reggie", "(whispering) You there. In the apron. What does one actually SAY?", ["\"Say what you'd want somebody to say.\"", "\"Sit down, Reggie. Stay for the dancing.\"", "\"The goat one. Everybody likes a goat.\""])
 	if i == 2: await g.talk([["Reggie", "Very well. There was once a goat, and it stood next to another goat for eleven years, and it never once turned its head."], ["Reggie", "And it was a DAMN fool."], "That's the whole of it. There isn't a dry bun in the house."])
 	else: await g.talk([["Reggie", "I've stood next to a great many people at the very best moment of their lives." if i == 0 else "Stay? One doesn't... nobody's ever... there's never a chair with one's name on."], ["Reggie", "And then I've gone and got my coat." if i == 0 else "There's a chair. It's a macaroon. It's got REGGIE on it, in icing."], ["Reggie", "I believe I'd have liked to be asked to dance." if i == 0 else "I seem to have something in my eye. It's a sprinkle. It's certainly a sprinkle."]])
