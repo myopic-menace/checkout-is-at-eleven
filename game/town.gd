@@ -286,7 +286,20 @@ func settle() -> void:
 				add(Cast.THINGS[who][0], extra[who][0], extra[who][1], extra[who][2], {}, {"id": "@" + who, "name": who, "free": true})
 		elif extra[who].is_empty(): p.drop(who)
 		else: _stand(who, extra[who])
+	for who: String in extra: _room_for(who)
 	s.between.mark()
+
+
+## Whoever's turned up where somebody already was takes a step or two along.
+func _room_for(who: String) -> void:
+	var f: Person = p.folk.get(who)
+	if f == null or f.pose != "stand": return
+	var free := func(at: Vector3) -> bool: return p.folk.values().all(func(q: Person) -> bool: return q == f or q.position.distance_to(at) > 0.95)
+	var from := f.position
+	for i in 24:
+		if free.call(f.position): return
+		f.position = p.nearest_free(from + Vector3.RIGHT.rotated(Vector3.UP, i * 0.785) * (1.0 + i / 8 * 0.6))
+	f.position = from
 
 
 func _stand(who: String, q: Array) -> void:
