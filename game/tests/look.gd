@@ -98,6 +98,7 @@ func _ready() -> void:
 				if f[2] == "cat" or f[2] == "cat" + c.k: g.put_you(g.place.nearest_free(c.home + Vector3(1.3, 0, -0.9)), 300.0)
 			for k in 110: await get_tree().process_frame
 		if f[2] == "by" and g.story.dream(): g.put_you(g.story.dream().at("@" + g.story.dream().guest) * Vector3(1, 0, 1) + Vector3(1.6, 0, 0.4)) # next to whoever's asleep in it
+		if f[2] == "bed" and g.place.things.has("bed"): g.put_you(g.place.nearest_free(g.place.things.bed.at * Vector3(1, 0, 1) + Vector3(-1.6, 0, 2.0))) # next to where it all ends
 		if f[0] in ["ears", "lead", "pegs", "pie", "wave", "beds"]: g.story.now.start.call()
 		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
 		for k in 14: await get_tree().process_frame
