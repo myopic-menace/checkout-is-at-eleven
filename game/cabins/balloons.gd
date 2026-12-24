@@ -316,7 +316,7 @@ func _joke(_id: String) -> void:
 	g.cam(node("@Dad"), 11.0)
 	await g.talk([["Dad", "Why did the balloon go to school?"], ["Dad", "..."], ["Dad", "Because he wanted to be a little BRIGHTER! No. HIGHER! Higher education! Wait."] if how < 0.5 else ["Dad", "Higher education."]])
 	Sound.play("chime")
-	await g.talk(["There's a silence. It goes all the way out to the edge, and it comes back.", ["The Pin", "Heh."], "And then the whole sky's laughing. The castle wakes up. A whale goes \"HONK\".", ["Wren", "That's IT? Twenty-six years, and THAT'S the end of it?"], ["Dad", "Worth it?"], ["Wren", "...It's so bad, Dad."], ["Dad", "THANK you, sweetheart."]])
+	await g.talk(["There's a silence. It goes all the way out to the edge, and it comes back.", ["The Pin", "Heh."], "And then the whole sky's laughing. The castle wakes up. The big duck goes \"HONK\".", ["Wren", "That's IT? Twenty-six years, and THAT'S the end of it?"], ["Dad", "Worth it?"], ["Wren", "...It's so bad, Dad."], ["Dad", "THANK you, sweetheart."]])
 	g.cam_back()
 	await g.talk(["He's a bit bigger than he was a minute ago. You look over at the thermostat. It says 68.", ["Wren", "It isn't the heat. He does that when he's pleased."]])
 
