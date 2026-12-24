@@ -37,7 +37,9 @@ save(SRC + '/titles/01-skyfish.jpg', 'title', (2560, 1440), quality=86)
 DREAMS = {'tide': ('07-low-tide', 0.42, 0.40, 0.50), 'train': ('08-night-train', 0.80, 0.34, 0.40), 'mountain': ('10-bedsheet-mountain', 0.62, 0.40, 0.52), 'jelly': ('12-jelly-canyon', 0.77, 0.42, 0.48),
           'roller': ('16-roller-valley', 0.42, 0.52, 0.46), 'gameshow': ('29-desert-game-show', 0.66, 0.52, 0.52),
           'library': ('17-library-cliffs', 0.36, 0.30, 0.46), 'choir': ('30-mountain-choir', 0.74, 0.32, 0.46), 'quarry': ('13-quiet-quarry', 0.56, 0.36, 0.48), 'weather': ('19-weather-market', 0.80, 0.40, 0.44),
-          'cake': ('24-cake-city', 0.70, 0.36, 0.52), 'golf': ('23-mountain-golf', 0.24, 0.30, 0.42)}
+          'cake': ('24-cake-city', 0.70, 0.36, 0.52), 'golf': ('23-mountain-golf', 0.24, 0.30, 0.42),
+          'socks': ('11-sock-desert', 0.70, 0.28, 0.44), 'clock': ('21-lake-clock', 0.50, 0.52, 0.56), 'pears': ('09-pear-orchard', 0.24, 0.32, 0.40), 'exam': ('22-field-exam', 0.60, 0.42, 0.56),
+          'garden': ('20-vegetable-garden', 0.80, 0.50, 0.50), 'orbit': ('14-breakfast-orbit', 0.56, 0.36, 0.50)}
 
 
 def globe(path, name, cx, cy, wide):

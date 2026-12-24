@@ -24,6 +24,8 @@ var town: Town
 var days: Days
 var week: Week
 var later: Later
+var staff: Staff
+var strays: Strays
 var rounds: Rounds
 var running := false
 var _seen_lines := {}
@@ -38,15 +40,24 @@ func _init() -> void:
 	week.s = self
 	later = Later.new()
 	later.s = self
+	staff = Staff.new()
+	staff.s = self
+	strays = Strays.new()
+	strays.s = self
 	rounds = Rounds.new()
 	rounds.s = self
-	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new()]:
+	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
+			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new()]:
 		d.s = self
 		dreams[d.key] = d
 	steps = days.steps()
 	for i in steps.size():
 		assert(not index.has(steps[i].id), "two steps called " + steps[i].id)
 		index[steps[i].id] = i
+
+
+## Where a story that thought it was over picks up again: [what's been seen by the end of it, the step it starts at]
+const MORE := [["nine", "seven"], ["twelve", "ten"]]
 
 
 func targets(st: Dictionary) -> Array:
@@ -63,6 +74,8 @@ func make(which: String) -> Place:
 	days.g = g
 	week.g = g
 	later.g = g
+	staff.g = g
+	strays.g = g
 	rounds.hand(g)
 	if which.begins_with("dream_"):
 		var d: Dream = dreams[which.trim_prefix("dream_")]
@@ -81,6 +94,8 @@ func start() -> void:
 	days.g = g
 	week.g = g
 	later.g = g
+	staff.g = g
+	strays.g = g
 	rounds.hand(g)
 	for d: Dream in dreams.values(): d.g = g
 	if rounds.on(): rounds.add_steps()
@@ -103,10 +118,14 @@ func stop() -> void:
 
 func begin_step() -> void:
 	now = steps[n]
-	if now.id == "rest" and not G.flags.has("nine"): # the story used to stop here, and now it goes on
-		G.flags["rested"] = 0
-		n = index["seven"]
-		now = steps[n]
+	if now.id == "rest": # the story used to stop here, and now it goes on
+		for q: Array in MORE:
+			if not G.flags.has(q[0]):
+				G.flags["rested"] = 0
+				for c: Array in strays.choices().values(): c[1] = mini(c[1], G.day - 1)
+				n = index[q[1]]
+				now = steps[n]
+				break
 	G.step_id = now.id
 	if now.has("day"): G.day = now.day
 	if now.has("hour"): G.hour = now.hour
@@ -240,6 +259,8 @@ func tick(dt: float) -> void:
 		town.tick(dt)
 		week.tick(dt)
 		later.tick(dt)
+		staff.tick(dt)
+		if G.place == "town": strays.tick()
 	rounds.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
 	if now.has("live") and g.busy == 0:
@@ -292,3 +313,61 @@ func clock() -> String:
 	if G.place == "hall": return "--:--"
 	var h := G.hour
 	return "Day %d   %d:%02d %s" % [G.day + int(G.flags.get("rested", 0)), 12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]
+
+
+# ---------------------------------------------------------------- pushing big things about
+
+var _way := PackedVector3Array()
+var _way_t := 0.0
+var _left := 0.0
+var _wedged := 0.0
+
+
+## Which way is home from here, going round things.
+func _homeward(at: Vector3, home: Vector3) -> Vector3:
+	if _way_t <= 0.0:
+		_way_t = 0.7
+		_way = g.place.path(at, home)
+	for q in _way:
+		if (q - at).length() > 2.2: return ((q - at) * Vector3(1, 0, 1)).normalized()
+	return ((home - at) * Vector3(1, 0, 1)).normalized()
+
+
+## Something too big to carry, that goes where it's pushed from. Whether it's home yet. It'd rather go home than not.
+func herd(n: Node3D, home: Vector3, dt: float, near_ := 4.2, pace := 1.7, there := 3.0, wide := 1.4) -> bool:
+	if n == null or not is_instance_valid(n): return false
+	_way_t -= dt
+	var p := g.place
+	var at := n.position * Vector3(1, 0, 1)
+	var d := at - g.you.position * Vector3(1, 0, 1)
+	if d.length() < near_:
+		var go := d.normalized()
+		var way := _homeward(at, home)
+		if go.dot(way) > 0.1: go = go.lerp(way, 0.7).normalized()
+		var step := go * (near_ - d.length()) * pace * dt * (1.0 if g.robot == null else 2.0)
+		var ways := [step, Vector3(step.x, 0, 0), Vector3(0, 0, step.z), way * step.length()]
+		var left := 0.0 # how far there still is to go, the way a person would walk it
+		for i in _way.size(): left += (_way[i] - (at if i == 0 else _way[i - 1])).length()
+		if left < _left - 0.4 or left > _left + 6.0:
+			_left = left
+			_wedged = 0.0
+		elif go.dot(way) > 0.1: _wedged += dt
+		if _wedged > 2.0: # it's got itself stuck on a corner. It breathes in, and goes the way you'd go
+			for q in _way:
+				if (q - at).length() < 0.5: continue
+				ways.push_front((q - at).normalized() * minf(step.length(), (q - at).length()))
+				break
+		for q: Vector3 in ways:
+			var to := at + q
+			if p.hits(to, wide if _wedged <= 2.0 else 0.3) and (_wedged <= 2.0 or q != ways[0]) or p.floor_at(to) < -1.0 or absf(p.floor_at(to) - p.floor_at(at)) > 0.75: continue
+			n.position = Vector3(to.x, lerpf(n.position.y, p.floor_at(to) + float(n.get_meta("high", 0.0)), minf(1.0, dt * 6.0)), to.z)
+			if n.has_meta("rolls") and q.length() > 0.001: n.basis = Basis(Vector3.UP.cross(q).normalized(), q.length() / float(n.get_meta("rolls"))) * n.basis
+			break
+	return at.distance_to(home) < there
+
+
+## Where to stand to push it home.
+func behind(n: Node3D, home: Vector3, off := 1.8) -> Vector3:
+	if n == null or not is_instance_valid(n): return g.you.position
+	var at := n.position * Vector3(1, 0, 1)
+	return at - _homeward(at, home) * off
