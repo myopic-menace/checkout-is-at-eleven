@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, quick, left, facts, endings, saving, oneday, again, motel]:
+	if only in ["games", "cart", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -720,6 +720,89 @@ func saving() -> void:
 	await frames(90)
 	await read_on()
 	check(g.story.now.id == "room7" and G.tips == 12.5 and G.path == "user://hands.json", "and any of them can be gone back to")
+	# the next one along looks different, and nothing's been said to them yet
+	G.path = "user://hands5.json"
+	G.called = "Taller"
+	G.looks = G.looks.duplicate(true)
+	G.looks["tall"] = 1.2
+	G.save()
+	G.path = "user://hands.json"
+	G.restore()
+	g.story._seen_lines["tide_x0"] = 1
+	OS.delay_msec(1100)
+	G.save()
+	for who: String in ["Taller", "Robin", "Taller"]:
+		await press(JOY_BUTTON_START)
+		await pick("To the title")
+		await frames(30)
+		await pick("Saved games")
+		await frames(5)
+		page().at = page().all.find_custom(func(d: Dictionary) -> bool: return d.get("called", "") == who)
+		await press(JOY_BUTTON_A)
+		await pick("Play it")
+		await frames(90)
+		await read_on()
+		check(G.called == who and g.you.look == G.looks and g.story._seen_lines.is_empty(), "%s comes back as themselves" % who)
+
+
+## The rounds' newer jobs, and what happens when they're done wrong.
+func jobs() -> void:
+	await jump("rest")
+	var m := g.story.rounds.more
+	for a in 3000: # there's only ever one way to do as you're told
+		var l := More.four(a).map(func(q: Array) -> String: return q[0])
+		if l.any(func(w: String) -> bool: return l.count(w) > 1) or "{" in More.clue_of(a): return check(false, "four different things, and all of them named")
+	G.flags["rooms"] = [{"key": "library", "room": g.story.dreams.library.room, "seed": 8, "twist": "gold", "done": false}]
+	G.flags["round"] = G.flags.rooms[0].duplicate()
+	var new_ := [0, 0]
+	for i in 80: # one that was begun before there were these has to have the same steps as it did
+		G.flags.round["seed"] = i
+		for j in 2:
+			G.flags.round["more"] = j == 1
+			g.story.rounds.add_steps()
+			new_[j] += int(g.story.steps.any(func(q: Dictionary) -> bool: return q.id.begins_with("r_") and More.KINDS.any(func(k: String) -> bool: return k in q.id)))
+	check(new_[0] == 0 and new_[1] > 30, "they turn up in new rounds, and not in the middle of an old one: %s" % [new_])
+	More.only = ["order", "bet", "steady"]
+	g.story.rounds.use("door%d" % g.story.dreams.library.room)
+	await frames(90)
+	await read_on()
+	var on: int = g.story.steps.find_custom(func(st: Dictionary) -> bool: return st.id.ends_with("order_p0"))
+	check(on > 0, "there's something to be put in order")
+	g.story.n = on
+	await g.story.begin_step()
+	await frames(10)
+	var st: Dictionary = g.story.now
+	var was: String = st.id
+	await beside(st.at[2])
+	await press(JOY_BUTTON_A)
+	await frames(10)
+	await read_on()
+	check(g.story.now.id == was and g.place.things.has(st.at[2]), "the wrong one goes back in line")
+	await beside(st.at[0])
+	await press(JOY_BUTTON_A)
+	await frames(30)
+	await read_on()
+	check(g.story.now.id != was and not g.place.things.has(st.at[0]), "and the right one's fetched")
+	on = g.story.steps.find_custom(func(q: Dictionary) -> bool: return q.id.ends_with("steady_b"))
+	g.story.n = on
+	await g.story.begin_step()
+	await frames(5)
+	check(is_instance_valid(m._mug) and m._hot > 0.9, "a mug to be carried")
+	g.you.speed = Game.WALK * 3.0
+	var full := m._hot
+	m._steady(0.5, g.story.dreams.library.guest)
+	check(m._hot < full - 0.05, "running spills it")
+	m._steady(9.0, g.story.dreams.library.guest)
+	check(m._hot > 0.9, "and it's never empty for good")
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(is_instance_valid(m._mug), "it's still in your hands tomorrow")
+	m.let_go()
+	More.only = []
 
 
 ## The dream of the day: a game of its own, that leaves the real one just as it was.
@@ -792,6 +875,10 @@ func again() -> void:
 	check(g.story.rounds.again.on() and G.tips == 40.0 and G.flags.cart.has("bell") and G.keeps.size() == 2, "with what's worth keeping")
 	check(was == "" or JSON.stringify(Slots.read(0)) == was, "and the old one's as it was")
 	check(g.story.steps.any(func(st: Dictionary) -> bool: return st.has("woven")), "there's more to do in the dreams")
+	for k: String in ["light", "balloons"]: # a cabin's the same whichever time it is
+		await g.go("dream_" + k, "in", 225.0)
+		check(G.place == "dream_" + k and g.story.rounds.chase == null and not g.place.things.has("w_note"), "and the cabins are how they were")
+	await g.go("town", "in", 45.0)
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
@@ -811,6 +898,15 @@ func motel() -> void:
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
+	await pick("Just the motel")
+	await frames(5)
+	await pick("Not today")
+	await frames(5)
+	await pick("New housekeeper")
+	await frames(40)
+	check(page() is Maker and g.story.rounds.sandbox.pending.is_empty(), "having had a look at it doesn't put you in it")
+	await press(JOY_BUTTON_B)
+	await frames(10)
 	await pick("Just the motel")
 	await frames(5)
 	check(page() is Mini.Menu and g.story.rounds.sandbox.pending.start == 0, "there's a page to set it up on")

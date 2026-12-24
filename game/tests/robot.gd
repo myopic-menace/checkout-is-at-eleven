@@ -3,6 +3,7 @@ extends Node
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
 ## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
 ## Just the motel: --sandbox=which way of starting [--rules=a,b] [--trouble=kind] --rounds=days
+## The rooms after the story, with the jobs picked for them: --jobs=hide,order,steady
 
 var g: Game
 var until := ""
@@ -55,6 +56,7 @@ func _ready() -> void:
 		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
 		if a.begins_with("--sandbox="): sandbox = int(a.get_slice("=", 1))
 		if a.begins_with("--rules="): rules = a.get_slice("=", 1)
+		if a.begins_with("--jobs="): More.only = Array(a.get_slice("=", 1).split(","))
 		if a.begins_with("--trouble="): trouble = a.get_slice("=", 1)
 		if a == "--again": again = true
 		if a == "--quick": extras = false

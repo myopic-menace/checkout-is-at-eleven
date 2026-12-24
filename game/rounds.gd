@@ -15,6 +15,7 @@ var again: Again
 var loose: Loose
 var sandbox: Sandbox
 var trouble: Trouble
+var more: More
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
 var _fly := 0.0
@@ -23,36 +24,36 @@ var _t := 0.0
 
 ## The dream's own room, who has it, and what they say on the way in and on the way out.
 const GUESTS := {
-	"breakfast": [["It's the pancakes again. They've got taller. I think they're showing off.", "I was only going to have toast."], ["I'm full, and I haven't eaten. Best diet there is."]],
-	"dog": [["HELLO. IT IS ME. IT IS STILL ME.", "THERE IS A NEW SMELL. IT IS YOU AGAIN. GOOD."], ["I DID NOT CATCH IT. IT WAS GREAT."]],
-	"laundry": [["I put a comet in by mistake, dear. It's come out as four.", "It's the universe again. It never stays folded."], ["Everything twinkles. I might leave it unfolded and see what it does."]],
-	"luggage": [["Final call, it says. It's been the final call since I got here. I've stopped running.", "I've come back for the view. Isn't that awful? I've got nowhere to BE."], ["I'm not going anywhere. I've told the desk."]],
-	"phones": [["They're calling to say hello, now. It's unbearable. I've had to sit down.", "My brother's in this one. He's a phone. He says it suits him."], ["I've left it off the hook. On purpose. Just for an hour."]],
-	"opera": [["It's a MATINEE. Nobody told me it was a matinee.", "We're doing it backwards tonight. I die first. It's marvelous, I've got the evening off."], ["Four curtain calls. One was the curtain."]],
-	"tide": [["It's in! It's stopping in! It's just a bit... full of things.", "Lane 4's brought his mother."], ["I floated. I just FLOATED. Did you know you can do that?"]],
-	"train": [["We've gone round twice, dear. I didn't want to miss it.", "Somebody's given the sheep whistles."], ["I saw every stop. There was one with a cow!"]],
-	"jelly": [["It's heard a new one. DON'T let it tell you.", "It's lime tonight! I don't know why that's FUNNY!"], ["I've pulled something. I think it was a face."]],
-	"mountain": [["I'm only going halfway. I've packed a chair.", "There's a line for the bench! I started that!"], ["I sat down four times. FOUR."]],
-	"gameshow": [["I'm hosting. He's off with his throat. Don't clap till I've sat down.", "They've asked me back. As a DOOR."], ["No complaints. I had one, but I put it down somewhere."]],
-	"library": [["It's all poetry tonight. Don't step on the short lines.", "Somebody's put the cliffs back in the wrong order. It's better."], ["I read a whole one. I didn't cross out a word."]],
-	"choir": [["They're doing a round. I've lost where it started.", "It's the hills' turn. The mountains have gone for a sit."], ["I did a solo, dear. It was mostly \"lovely\"."]],
-	"quarry": [["(whispering) She's had a LITTER.", "(whispering) They've struck feather. It's gone everywhere."], ["(whispering) I didn't see her. It was marvelous. I just sat there."]],
-	"weather": [["There's a sale on. Everything's got a bit of fog on it.", "Brian's brought his friends. I'm soaked. I've never been so popular."], ["Two for one on breezes. I've got one in each pocket."]],
-	"cake": [["It's an anniversary. I've been asked BACK.", "Somebody's had a slice of the north side. We've put up a sign."], ["I danced twice. I was asked both times."]],
-	"golf": [["Volcano's in a mood. I'd club down.", "Windmill's going the other way today. It says it fancied a change."], ["Didn't keep score. First time ever. Shot a nice view."]],
-	"socks": [["There's been a sandstorm. It's fluff. It's got in EVERYTHING.", "The Moth's having people round. I said I'd do the cloths."], ["All paired. I had one left over, and it was only shy."]],
-	"clock": [["It's gone half past. It says it wanted to see what it was like.", "The red one's asked me out in the boat. She doesn't half go."], ["Didn't look at the time once. Lovely evening. I think it was an evening."]],
-	"pears": [["It's windfalls. They're all going FREE. I'm fine. I'm breathing.", "She's grown another one. It's got her chin."], ["I sold nothing. Not a thing. I had a CROWD."]],
-	"exam": [["It is a resit. I have failed on purpose. I wished to come back.", "It has asked ME to set the questions. I have put, \"How are you?\""], ["Everybody passed. I gave a mark to the moon."]],
-	"garden": [["They're having a fair. I'm judging. They're all so NERVOUS.", "The Mayor's up for re-election. He's against chutney."], ["Said a few words. Said a few more. Couldn't stop."]],
-	"orbit": [["There's a new regular, hon. It's a black hole. It's had SIXTEEN waffles.", "Somebody's left the gravity on."], ["I had the special. I sat DOWN for it."]],
-	"balloon": [["There's a balloon that just says \"UM\". It's holding up the whole BRIDGE.", "It's a slow news day. They're all going really SLOWLY."], ["Late edition! I was in it! I was the PICTURE!"]],
-	"lift": [["It's stuck between floors, dear. It says it's thinking.", "Peg's here. She's pressed ALL of them."], ["Top floor, haberdashery, sisters. Ever such a nice ride."]],
-	"museum": [["We've got a new exhibit. It's a Wednesday.", "The attendant's sat down, and now it won't get UP."], ["Nobody bought a thing. I had to put out more benches."]],
-	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a line. I don't know what for."], ["All in. Light's off. I watched it come up. Again."]],
-	"china": [["The heron's got tap shoes, love. I GAVE it them.", "Somebody's been putting it back in the cabinet. I think it's me."], ["Three cups, a gravy boat, and I never even looked round."]],
-	"bag": [["Zzz. It's gone lumpy. Zzz. I think it's Nebraska.", "Zzz. Barnaby says there's somebody in the hood. Zzz."], ["Zzz. That's better. Zzz. (He's never once opened his eyes.)"]],
-	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look."], ["I fell over twice. I'd recommend it."]]}
+	"breakfast": [["It's the pancakes again. They've got taller. I think they're showing off.", "I was only going to have toast.", "The syrup's got a tide. I've parked above the line.", "They've put a weigh station by the waffles. I'm over. I was always going to be over."], ["I'm full, and I haven't eaten. Best diet there is.", "Left a tip for the pancakes. Seemed only right.", "I sat down for the whole thing. I didn't look at the road once."]],
+	"dog": [["HELLO. IT IS ME. IT IS STILL ME.", "THERE IS A NEW SMELL. IT IS YOU AGAIN. GOOD.", "I HAVE BURIED SOMETHING. I WILL SHOW YOU. I HAVE FORGOTTEN. LET US LOOK EVERYWHERE.", "THE GRASS IS VERY GRASS TODAY."], ["I DID NOT CATCH IT. IT WAS GREAT.", "I DUG A HOLE. IT IS MY BEST HOLE.", "YOU THREW IT. YOU THREW IT EVERY TIME."]],
+	"laundry": [["I put a comet in by mistake, dear. It's come out as four.", "It's the universe again. It never stays folded.", "I've lost a moon down the back of the machine, dear. It'll be with the pen lids.", "It's on the delicate cycle. I've put the nebula in a net bag."], ["Everything twinkles. I might leave it unfolded and see what it does.", "All folded, and the edges meet. Nobody's going to believe me.", "I found a quarter in Orion. I've kept it."]],
+	"luggage": [["Final call, it says. It's been the final call since I got here. I've stopped running.", "I've come back for the view. Isn't that awful? I've got nowhere to BE.", "They're boarding by mood. I'm in the last group. It's lovely back here.", "My bag's come round nine times. We wave."], ["I'm not going anywhere. I've told the desk.", "I missed it on purpose, and had a cake.", "Nothing to declare. I said it with my whole chest."]],
+	"phones": [["They're calling to say hello, now. It's unbearable. I've had to sit down.", "My brother's in this one. He's a phone. He says it suits him.", "There's one ringing very gently. I think it's shy. I know it is. It's my kind of phone.", "They've formed a line. The LINE's formed a line."], ["I've left it off the hook. On purpose. Just for an hour.", "I said \"hello\" first. ME. I'd like that written down somewhere.", "It went to voicemail, and the voicemail was birdsong."]],
+	"opera": [["It's a MATINEE. Nobody told me it was a matinee.", "We're doing it backwards tonight. I die first. It's marvelous, I've got the evening off.", "The tenor's got hiccups. We're calling it MODERN.", "I've been given a horse. Nobody's told the horse the plot."], ["Four curtain calls. One was the curtain.", "The horse got flowers. I got a carrot. I've never been prouder.", "They threw roses. They threw the vase as well. That's LOVE."]],
+	"tide": [["It's in! It's stopping in! It's just a bit... full of things.", "Lane 4's brought his mother.", "The deep end's gone for a walk. It said it wouldn't be long.", "I'm racing a crab. It's cheating. It's going SIDEWAYS."], ["I floated. I just FLOATED. Did you know you can do that?", "Crab won. We shook hands. I've got a bandage on it.", "I did a length on my back. There's a whole CEILING up there."]],
+	"train": [["We've gone round twice, dear. I didn't want to miss it.", "Somebody's given the sheep whistles.", "They've given me the whistle, dear. I've been told once. I've been told twice.", "There's a buffet car. It's all buffet. I can't find the car."], ["I saw every stop. There was one with a cow!", "I blew it at every bridge. The bridges blew back.", "I nodded off, in my sleep. It's twice as restful."]],
+	"jelly": [["It's heard a new one. DON'T let it tell you.", "It's lime tonight! I don't know why that's FUNNY!", "It's got a skin on it, and it's TICKLISH!", "Somebody's told the strawberry one a SECRET! Look at it! It's going to BURST!"], ["I've pulled something. I think it was a face.", "I'm all right. I'm all RIGHT. Don't say \"spoon\".", "It waved goodbye! It can't NOT!"]],
+	"mountain": [["I'm only going halfway. I've packed a chair.", "There's a line for the bench! I started that!", "There's a shortcut. I've not taken it. I've had a look at it, and I've sat down.", "I've met somebody coming down. They said it's nice up there. That'll do me. I'll take their word."], ["I sat down four times. FOUR.", "I got to the top by accident. I was looking for a bench.", "I had my sandwiches at the start. It changed everything."]],
+	"gameshow": [["I'm hosting. He's off with his throat. Don't clap till I've sat down.", "They've asked me back. As a DOOR.", "It's the quick-fire round. I've asked for it slower. They're looking into it.", "I'm up against a cactus. It's doing very well. It doesn't fidget."], ["No complaints. I had one, but I put it down somewhere.", "I lost to the cactus. It gave a lovely speech.", "I've won a chair. I was sitting on it at the time."]],
+	"library": [["It's all poetry tonight. Don't step on the short lines.", "Somebody's put the cliffs back in the wrong order. It's better.", "Somebody's written in the margins. It's the cliff. It's got NOTES.", "The mysteries are all out. Nobody knows who has them."], ["I read a whole one. I didn't cross out a word.", "I took one out. It's thin, and it's about a duck. I cried twice.", "I left them my book. They've put it next to somebody GOOD."]],
+	"choir": [["They're doing a round. I've lost where it started.", "It's the hills' turn. The mountains have gone for a sit.", "The big one at the back's come in early, dear. By about a century.", "They've asked for requests. I said \"something with a tune\". There's been a silence."], ["I did a solo, dear. It was mostly \"lovely\".", "We held the last note till somebody opened a window.", "They clapped. When a mountain claps, you want to be standing well back."]],
+	"quarry": [["(whispering) She's had a LITTER.", "(whispering) They've struck feather. It's gone everywhere.", "(whispering) Fresh tracks. Hexagonal. That's a quilt.", "(whispering) They're nesting. Don't sit on ANYTHING."], ["(whispering) I didn't see her. It was marvelous. I just sat there.", "(whispering) One came right up. It sniffed the cart.", "(whispering) I drew it. It's a rectangle. It's the finest rectangle I've ever seen."]],
+	"weather": [["There's a sale on. Everything's got a bit of fog on it.", "Brian's brought his friends. I'm soaked. I've never been so popular.", "I came in for a cool front, and they've only got it in the back.", "There's a man giving out free samples of March. Keep WALKING."], ["Two for one on breezes. I've got one in each pocket.", "I got it exchanged. I had the receipt. It was slightly damp.", "I've bought a small shadow. It's just the size of my nose."]],
+	"cake": [["It's an anniversary. I've been asked BACK.", "Somebody's had a slice of the north side. We've put up a sign.", "The bride's side and the groom's side have met in the middle. It was the jam that did it.", "One has been asked to cut a ribbon. It's marzipan. One's hungry."], ["I danced twice. I was asked both times.", "One had the corner piece. One will say no more about it.", "Somebody caught one's cravat. One hopes they'll be very happy."]],
+	"golf": [["Volcano's in a mood. I'd club down.", "Windmill's going the other way today. It says it fancied a change.", "Goose on the ninth. Goose says it's playing through.", "They've moved the hole. It said it wanted a better view."], ["Didn't keep score. First time ever. Shot a nice view.", "Lost six balls. Found seven. Didn't ask.", "Let the goose win. It had a longer walk home."]],
+	"socks": [["There's been a sandstorm. It's fluff. It's got in EVERYTHING.", "The Moth's having people round. I said I'd do the cloths.", "They're lined up two by two, dear. I haven't the heart to check.", "There's one out there with a hole in it, and it's telling everybody it's a window."], ["All paired. I had one left over, and it was only shy.", "I turned them all the right way out. It was like opening curtains.", "I darned the horizon. You'd have to know where to look."]],
+	"clock": [["It's gone half past. It says it wanted to see what it was like.", "The red one's asked me out in the boat. She doesn't half go.", "There's a cog missing. It's having its lunch. I said, \"Quite right.\"", "The tide's gone clockwise. I put it back. It's gone again."], ["Didn't look at the time once. Lovely evening. I think it was an evening.", "I oiled it, and it sighed. I know that sigh. That's my Sunday sigh.", "It struck nine, and I counted ten. We've left it at that."]],
+	"pears": [["It's windfalls. They're all going FREE. I'm fine. I'm breathing.", "She's grown another one. It's got her chin.", "There's one that says it's an APPLE. I'm not getting INVOLVED.", "Somebody's asked for a BAG. For ONE PEAR. I GAVE them the bag. Look at me!"], ["I sold nothing. Not a thing. I had a CROWD.", "I had a free one. It was worth every penny.", "I put up a sign. It says \"HELP YOURSELF\". My hand did shake."]],
+	"exam": [["It is a resit. I have failed on purpose. I wished to come back.", "It has asked ME to set the questions. I have put, \"How are you?\"", "Question four is a drawing of me. I am to label it.", "There is a trick question. It is hiding behind the others. I can see its feet."], ["Everybody passed. I gave a mark to the moon.", "I finished early, and I looked out of the window. It was the best answer.", "I wrote \"I do not know\", and it was correct."]],
+	"garden": [["They're having a fair. I'm judging. They're all so NERVOUS.", "The Mayor's up for re-election. He's against chutney.", "There's been a scandal. It was the radish. I'm saying nothing.", "They've made a scarecrow. It's got my hat on. It's got my FACE on."], ["Said a few words. Said a few more. Couldn't stop.", "Sat with the beans. They're good listeners. They lean in.", "Picked nothing. They'd all dressed up."]],
+	"orbit": [["There's a new regular, hon. It's a black hole. It's had SIXTEEN waffles.", "Somebody's left the gravity on.", "The ketchup got loose, hon. It's very pretty. Don't stand under it.", "I've got a table for two asking for the window. It's ALL window."], ["I had the special. I sat DOWN for it.", "I flipped an egg on Monday. It should be down any minute.", "Somebody left me a tip, and it's still going round."]],
+	"balloon": [["There's a balloon that just says \"UM\". It's holding up the whole BRIDGE.", "It's a slow news day. They're all going really SLOWLY.", "There's a TYPO at two hundred feet! It says \"SUNNY SPELLINGS\"!", "The crossword's got away! Somebody's stuck on six ACROSS THE RIVER!"], ["Late edition! I was in it! I was the PICTURE!", "I popped the horoscope. It said I would!", "I flew over my own HOUSE! I waved, and I wasn't in!"]],
+	"lift": [["It's stuck between floors, dear. It says it's thinking.", "Peg's here. She's pressed ALL of them.", "We're stopping at a floor that's all coats, dear. They've asked us in.", "The doors opened, and it was us, going the other way."], ["Top floor, haberdashery, sisters. Ever such a nice ride.", "Somebody held the door for me. They'd been holding it since March.", "I pressed the one with nothing on it. It was a garden."]],
+	"museum": [["We've got a new exhibit. It's a Wednesday.", "The attendant's sat down, and now it won't get UP.", "There's a school party in. They're all looking at the fire exit. It's having the time of its life.", "Somebody's asked if the bench is an exhibit. I said, \"It is NOW.\""], ["Nobody bought a thing. I had to put out more benches.", "I lost the catalog, so I just looked at things.", "They all touched the thing you can't touch. It's come up lovely."]],
+	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a line. I don't know what for.", "There's a letter for me. It's from me. It's been held up in the fog.", "A ship's asked for directions. It isn't lost. It only wanted to chat."], ["All in. Light's off. I watched it come up. Again.", "Last one's in. It was a birthday card. It's only nine years late.", "I put the kettle on, and the light went round, and that was my evening."]],
+	"china": [["The heron's got tap shoes, love. I GAVE it them.", "Somebody's been putting it back in the cabinet. I think it's me.", "There's a gravy boat gone out without a captain. I'm not to worry. I'm not worrying. Look at me.", "Somebody's sneezed. It was four rooms away. We all heard it LAND."], ["Three cups, a gravy boat, and I never even looked round.", "One got chipped, love. It says it feels more itself.", "I used the good cups. It was only a Thursday."]],
+	"bag": [["Zzz. It's gone lumpy. Zzz. I think it's Nebraska.", "Zzz. Barnaby says there's somebody in the hood. Zzz.", "Zzz. There's a crumb. Zzz. Everybody's to stay calm.", "Zzz. No, you go around. Zzz. I'll hold the river."], ["Zzz. That's better. Zzz. (He's never once opened his eyes.)", "Zzz. Warm side. Zzz.", "Zzz. Tell them it was the left foot. Zzz. They'll know."]],
+	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look.", "Somebody's put a corner in. I've given it a two, and I've been round it nine times.", "They're skating in pairs. I've been paired with a lamp. It's got better posture than I have."], ["I fell over twice. I'd recommend it.", "The lamp let go at the bend, and I didn't fall. Write that down.", "I did a spin. I've looked for a fault in it. I'm still looking."]]}
 
 ## What's different this time: [what the door says, what it does]
 const TWISTS := {
@@ -89,6 +90,8 @@ func _init() -> void:
 	sandbox.field.r = self
 	trouble = Trouble.new()
 	trouble.r = self
+	more = More.new()
+	more.r = self
 
 
 func hand(game: Game) -> void:
@@ -103,7 +106,7 @@ func hand(game: Game) -> void:
 	bell.s = s
 	again.g = game
 	again.s = s
-	for q: RefCounted in [loose, sandbox, trouble, sandbox.nosy, sandbox.field]:
+	for q: RefCounted in [loose, sandbox, trouble, more, sandbox.nosy, sandbox.field]:
 		q.g = game
 		q.s = s
 
@@ -164,6 +167,7 @@ func use(id: String) -> void:
 			var d: Dream = s.dreams[q.key]
 			G.hour = 8.5
 			G.flags["round"] = q.duplicate()
+			G.flags.round["more"] = true # one that was begun before there were these is the same as it was
 			for f: String in G.flags.keys():
 				if f.begins_with("r_"): G.flags.erase(f)
 			add_steps()
@@ -248,11 +252,15 @@ func add_steps() -> void:
 		return
 	var out := [{"id": "r_hello", "goal": "See how %s is" % d.guest, "sub": TWISTS[r.twist][1], "at": "@" + d.guest, "do": _say.bind(d.guest, lines[0][rng.randi() % lines[0].size()])}]
 	var kinds := ["chase", "clean", "lost", "odd", "count", "race", "stars", "sled"]
-	if r.key in Mash.PIECES: kinds.erase("race")
+	if r.get("more", false): kinds += More.KINDS
+	if r.key in Mash.PIECES: # neither's any good if there's a gap in the way
+		kinds.erase("race")
+		kinds.erase("hide")
 	for i in int(r.get("jobs", 3)):
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
+		if i < More.only.size(): k = More.only[i]
 		out += _job(k, i, rng)
-	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][0])})
+	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][int(r.seed) / 7 % lines[1].size()])})
 	_put_in(s.between.weave(s.regulars.weave(out, r, d), r))
 
 
@@ -302,6 +310,7 @@ func _say(_id: String, name_: String, line: String) -> void: await g.talk([[name
 func _job(k: String, i: Variant, rng: RandomNumberGenerator) -> Array:
 	var id := "r_%s%s" % [i, k]
 	var a := rng.randi()
+	if k in More.KINDS: return more.job(k, id, a)
 	match k:
 		"chase":
 			var q: Array = RUNAWAYS[a % RUNAWAYS.size()]
@@ -456,7 +465,7 @@ func after_go() -> void:
 	if on():
 		season.strew()
 		if again.on() and not day.on(): again.leave_note()
-	elif again.on(): again.arrive()
+	elif again.on() and s.dreams.has(G.place.trim_prefix("dream_")): again.arrive()
 	else: return
 	if day.on(): day.arrive()
 	if mash.on():

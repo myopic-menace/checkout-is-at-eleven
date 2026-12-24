@@ -39,6 +39,13 @@ func week() -> Dictionary:
 	return w
 
 
+## What's come in this week, whatever's gone out again. Told before it's in the jar.
+func earned(dollars: float) -> void:
+	if not G.flags.has("week"): return
+	var w := week()
+	w["made"] = float(w.get("made", maxf(0.0, G.tips - float(w.get("from", G.tips))))) + dollars
+
+
 func rooms() -> int: return ROOMS[dow()]
 
 
@@ -103,9 +110,10 @@ func pick(id: String) -> void:
 	if int(w.got) == WANT:
 		var l: Array = G.flags.get("shelf", [])
 		var k := int(w.n) % WEEKS.size()
-		if not k in l.map(func(v: Variant) -> int: return int(v)): l.append(k)
+		var new: bool = not k in l.map(func(v: Variant) -> int: return int(v))
+		if new: l.append(k)
 		G.flags["shelf"] = l
-		g.ui.toast("%s, all found" % theme()[1].capitalize(), "There'll be one on the floor of your room, to keep.", UI.AMBER)
+		g.ui.toast("%s, all found" % theme()[1].capitalize(), "There'll be one on the floor of your room, to keep." if new else "There's one on the floor of your room from last time. It'll be so proud.", UI.AMBER)
 
 
 func did_room() -> void:
@@ -136,7 +144,7 @@ func sum_up() -> void:
 	var w: Dictionary = G.flags.get("week", {})
 	if w.is_empty(): return
 	var t: Array = WEEKS[int(w.n) % WEEKS.size()]
-	var made: float = maxf(0.0, G.tips - float(w.get("from", G.tips)))
+	var made: float = w.get("made", maxf(0.0, G.tips - float(w.get("from", G.tips))))
 	var score := int(w.rooms) * 10 + int(w.got) * 5 + int(w.bells) * 3
 	var b := Record.box("week")
 	var was := int(b.get("best", 0))
