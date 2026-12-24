@@ -12,20 +12,12 @@ part() { # name, options
 }
 mkdir -p build
 parts=(
-  "whole" # everything there is to find, in one go
-  "quick --quick" # nothing but the story
-  "day1 --until=two"
-  "day2 --from=two --until=three"
-  "day3 --from=three --until=after"
-  "day4 --from=after --until=five"
-  "day5 --from=five --until=six"
-  "day6 --from=six --until=seven"
-  "day7 --from=seven --until=eight"
-  "day8 --from=eight --until=nine"
-  "day9 --from=nine --until=ten"
-  "day10 --from=ten --until=elevens"
-  "day11 --from=elevens --until=twelve"
-  "day12 --from=twelve"
+  "quick --quick" # nothing but the story, in one go
+  "first --until=three" # everything there is to find, three days at a time
+  "second --from=three --until=six"
+  "third --from=six --until=nine"
+  "fourth --from=nine --until=twelve"
+  "fifth --from=twelve"
   "repairs --from=rest --repairs" # everything on Walt's list
   "cabins1 --from=rest --cabins=4 --only=light,tuesday,general,fog" # every visit, and one more
   "cabins2 --from=rest --cabins=4 --only=traffic,umbrella,echo,snowman"
@@ -40,6 +32,8 @@ parts=(
   "again1 --again --from=two --until=four" # the second time round, a different mix each
   "again2 --again --from=after --until=six --seed=2"
   "again3 --again --from=seven --until=nine --seed=1"
+  "again4 --again --from=ten --until=thirteen --seed=3"
+  "again5 --again --from=thirteen --seed=4"
   "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
   "days2 --days=6 --seed=13"
 )

@@ -1,0 +1,210 @@
+class_name Eleven
+extends Dream
+## Room 11. What it's been dreaming, the whole time: a town that nobody has ever left.
+## It's only ever the end of the story, so the rounds don't come here.
+
+var _t := 0.0
+var _wake := false
+var _here := false # the other one
+const CORNERS := [Vector2(66, 26), Vector2(72, 50), Vector2(28, 54), Vector2(12, 36)]
+const FOLK := [["The Lamplighter", 44.0, 45.0, 30], ["Mr. Tuttle", 58.0, 38.6, 20], ["The Misses Pell", 26.0, 44.0, 40]]
+
+
+func _init() -> void:
+	key = "eleven"
+	room = 11
+	guest = "Room 11"
+	called = "Room 11"
+
+
+func steps() -> Array:
+	return [
+		{"id": "ada", "goal": "Go up to the front desk", "sub": "There's a light on. There's somebody behind it.", "at": "@Ada", "do": _ada},
+		{"id": "folk", "goal": "Ask them if they mind", "sub": "They've been here a while. They've all got their coats on.", "at": FOLK.map(func(q: Array) -> String: return "@" + str(q[0])), "do": _folk},
+		{"id": "wake", "goal": "Wake it up", "sub": "Gently. You know what to say. You worked it out.", "at": "@Room 11", "do": _wakes},
+		{"id": "form", "goal": "Fill in the form", "sub": "Ada's got it. She's had it in the drawer since the first night.", "at": "form", "verb": "Fill it in", "do": _form},
+		{"id": "corners", "goal": "Get hold of the blanket", "sub": "All four corners. It's going to have to budge up.", "at": ["corner0", "corner1", "corner2", "corner3"], "verb": "Pull", "do": _corner},
+		{"id": "other", "goal": "Say hello", "sub": "It's eleven.", "at": "@The Other One", "do": _other},
+		{"id": "bed", "goal": "Tuck them in", "sub": "Both of them, and everybody.", "at": "bed", "verb": "Tuck in", "do": _bed}]
+
+
+func build() -> void:
+	dreamland(100, 70, "5a4a78", 15, "8a7ac0", 0.5, {"bg": Color("140e2c"), "sun": Color("ffc890"), "se": 0.8, "rot": Vector3(-28, 58, 0), "sat": 1.14}, "eleven", 19.0)
+	p.beyond = false
+	p.spots = {"in": Vector3(86, 0, 56)}
+	var patch := ["6a4a7a", "4a5a8a", "7a4a5a", "4a6a6a", "7a6a4a", "5a4a78"]
+	for z in range(0, 70, 7): # it's the quilt. It's all been the quilt
+		for x in range(0, 100, 7): p.ground(x, z, mini(7, 100 - x), mini(7, 70 - z), Color(patch[(x / 7 * 5 + z / 7 * 3) % 6]).darkened(0.12), [15, 16, 8, 18][(x / 7 + z / 7 * 2) % 4])
+	for i in 32: # and a road on it, going up
+		var k := i / 31.0
+		p.mound(lerpf(90, 36, k), 56.0 - k * 26.0 + sin(k * 6.0) * 3.0, 2.2, 0.0, Color("c8a878"), 12)
+	var hill := add("d_sleeper", 30.0, 15.0, 22, {"n": 0}, {"id": "asleep", "name": "", "free": true})
+	hill.set_meta("always", true)
+	p.things["asleep"].use = false
+	p.block(Vector3(28, 0, 12), Vector3(30, 9, 20))
+	# the town, the way it was that night, and every night after
+	for i in 7: add("d_tenement", [92, 80, 68, 90, 8, 12, 56][i], [38, 34, 14, 14, 58, 16, 12][i], [0, 0, 0, 0, 30, 0, 0][i], {"h": [5.0, 6.4, 5.4, 7.0, 5.0, 6.0, 4.6][i], "w": 7.0, "c": ["c8a888", "a8b8b0", "d0b0a0", "b8a0b8", "c0b890", "a8a8c0", "d8c0a0"][i], "n": i}, {"solid": true})
+	add("desk", 56.0, 46.4, 20, {}, {"id": "desk", "name": "The front desk", "solid": true, "look": "There's a bell on it. It's the same bell. It hasn't got the dent yet."})
+	add("d_register", 55.0, 46.4, 20, {}, {"y": 0.8})
+	add("d_giantclock", 74.0, 24.0, 0, {}, {"id": "clock", "name": "The clock", "solid": true, "look": "A minute to eleven. It's holding its breath."})
+	who("Ada", 56.6, 44.6, 20)
+	for q: Array in FOLK: who(q[0], q[1], q[2], q[3])
+	for i in 12:
+		add(["waitbench", "suitcase", "suitcase"][i % 3], [48, 50, 51.4, 66, 68, 69, 20, 22, 23.4, 38, 40, 41.2][i], [50, 51.4, 50.6, 44, 45.6, 44.6, 50, 51.2, 50.4, 38, 39.4, 38.6][i], i * 20, {}, {"solid": true})
+	for i in 11: add("lamppost", [88, 80, 70, 62, 50, 40, 32, 22, 14, 76, 60][i], [52, 58, 40, 52, 40, 48, 60, 40, 46, 30, 30][i], 0, {}, {"solid": true})
+	for i in 30: add("d_star", fmod(i * 17.7, 100.0), fmod(i * 11.3, 30.0), i * 30, {}, {"s": 0.4 + (i % 3) * 0.2}).position.y = 14.0 + (i % 5) * 2.0
+	p.add_thing("@Room 11", _face(), "Room 11", "", 6.0)
+	p.things["@Room 11"].at = Vector3(38.0, 0, 27.0)
+	lines = {"@Ada": [[["Ada", "Go on, dear. It won't bite. It never even snored at me."]]], "@The Lamplighter": [[["The Lamplighter", "It's nearly light. It's been nearly light for ever so long."]]], "@Mr. Tuttle": [[["Mr. Tuttle", "Brushes?"]]], "@The Misses Pell": [[["The Misses Pell", "We'd have had the soup, if we'd known."]]]}
+	fixes = {"@Mr. Tuttle": {"duster": [["Mr. Tuttle", "Now, THAT'S a brush. Whose is that? That's beautiful."]]}, "@Ada": {"spray": [["Ada", "LEMON. Oh, we never had lemon."]]}}
+
+
+func _face() -> Node3D:
+	var n := Node3D.new()
+	n.position = Vector3(32.0, 6.0, 20.0)
+	p.add_child(n)
+	return n
+
+
+func after(id: String) -> void:
+	match id:
+		"eleven_wake": _open(true)
+		"eleven_folk":
+			if not p.things.has("form"): add("d_form", 60.0, 48.0, 30, {}, {"id": "form", "name": "The form", "solid": true})
+			p.things["form"].reach = 2.4
+		"eleven_form":
+			for i in 4:
+				if G.did("eleven_corners:corner%d" % i): continue
+				add("d_quiltcorner", CORNERS[i].x, CORNERS[i].y, i * 90, {"n": i}, {"id": "corner%d" % i, "name": "A corner", "free": true}); p.things["corner%d" % i].reach = 2.6
+		"eleven_corners": _come(true)
+		"eleven_other":
+			if not p.things.has("bed"):
+				add("d_quiltcorner", 54.0, 30.0, 0, {}, {"id": "bed", "name": "The covers", "free": true, "s": 1.3}); p.things["bed"].reach = 3.0
+	if id.begins_with("eleven_corners:") and p.things.has(id.get_slice(":", 1)): gone(id.get_slice(":", 1))
+
+
+func _open(yes: bool) -> void:
+	if _wake == yes and p.things.has("awake"): return
+	_wake = yes
+	node("asleep").visible = not yes
+	if not p.things.has("awake"):
+		add("d_sleeper", 30.0, 15.0, 22, {"n": 1}, {"id": "awake", "name": "", "free": true}).set_meta("always", true)
+		p.things["awake"].use = false
+	node("awake").visible = yes
+
+
+func _come(now := false) -> void:
+	if _here: return
+	_here = true
+	var n := add("d_friend", 78.0 if now else 112.0, 12.0 if now else 6.0, 18, {}, {"id": "friend", "name": "", "free": true})
+	n.set_meta("always", true)
+	p.things["friend"].use = false
+	var f := Node3D.new()
+	f.position = Vector3(76.0, 7.0, 17.0)
+	p.add_child(f)
+	p.add_thing("@The Other One", f, "The Other One", "", 5.0)
+	p.things["@The Other One"].at = Vector3(70.0, 0, 21.0)
+	p.block(Vector3(78, 0, 10), Vector3(14, 9, 14))
+	paths()
+
+
+func tick(dt: float) -> void:
+	_t += dt
+	for id: String in ["asleep", "awake"]:
+		if node(id): node(id).scale = Vector3(1.0, 1.0 + sin(_t * 0.7) * 0.02, 1.0)
+	if node("friend"): node("friend").rotation.z = sin(_t * 0.9) * 0.012
+
+
+func _ada(_id: String) -> void:
+	g.cam(Vector3(48, 3, 32), 60.0)
+	await g.talk(["You go through the door. You'd thought it would be dark.", "It's a street. It's THE street. It's got gas lamps, and there's nothing on it that you know, apart from all of it. It's patchwork, underfoot. There's a hill at the end, and it's got a nightcap on."])
+	g.cam_back()
+	await g.talk([["Ada", "Good evening, dear. One night, is it?"], "She's got a bun, and a pencil in it, and a big ring of keys. She's got Maureen's way of standing, as if there might be a spill.", ["You", "You're Maureen's great-grandmother."], ["Ada", "Am I? How NICE. Is she tidy?"],
+		["Ada", "I'm only what it remembers. We all are. It dropped off, you see, with all of us still up. And it thought, I must keep that nice. So here we are. Nobody's checked out. It's never been eleven."], ["You", "Never?"], ["Ada", "It can't look at the clock, poor love. It thinks it's OVERSLEPT."],
+		"There's a noise from the hill. It isn't snoring. It's what you'd do if you were awake, and pretending not to be.", ["Ada", "It thinks everybody's been stood in the road with their hats on, waiting for it to get up. For a hundred and eleven years. It thinks we're all CROSS."], ["You", "Are you?"], ["Ada", "You go and ask them, dear. I'll find the form."]])
+
+
+func _folk(id: String) -> void:
+	await g.talk({"@The Lamplighter": [["The Lamplighter", "Cross? I've got forty lamps, and it's always just dusk. D'you know what I'd have GIVEN for that? I'd get one lit, and I'd turn round, and it'd be morning."], ["The Lamplighter", "It let me see them all on at once. You tell it that. You tell it, all forty."]],
+		"@Mr. Tuttle": [["Mr. Tuttle", "Tuttle. Brushes. Room 10."], ["You", "Do you mind waiting?"], ["Mr. Tuttle", "Young person, I was on the road for thirty-one years. A different bed every night. I'd lie there with my shoes on. And then I put up here, and the chap next door was so QUIET."], ["Mr. Tuttle", "It's the only place that ever asked me to stop."], "He gives you a brush. It's a very good one. It's for you to keep."],
+		"@The Misses Pell": [["The Misses Pell", "We were only going to stay the one night."], ["The Misses Pell", "We were going to Mother's. We'd have been in the back bedroom. For GOOD."], ["The Misses Pell", "And it's been one long evening, and we've had the window seat."], "They look at each other. They've each got one glove on, off the same pair.",
+			["The Misses Pell", "You might say thank you to it, from us. If it's awake. Which it is."]]}[id])
+
+
+func _wakes(_id: String) -> void:
+	g.cam(Vector3(34, 5, 20), 34.0)
+	await g.talk(["You go right up. The road stops at its chin.", ["You", "Housekeeping."], ["Room 11", "...zzz..."], ["You", "You're awake."], ["Room 11", "...no i'm not..."], "You sit down on the edge of the quilt. You don't say anything for a bit. It's what you'd do for anybody.",
+		["Room 11", "...is everybody very cross?..."], ["You", "I've been and asked them."], "You tell it. You tell it about the forty lamps. You tell it about the chap with the brushes. You tell it about the window seat."])
+	var w := int(G.flags.get("words", 0))
+	await g.talk(["And then you say it. You've been saying it to yourself since the diner.", ["You", Finale.WORDS[w][0]], "It's quiet."])
+	after("eleven_wake")
+	Sound.play("whale", -2.0, 0.7)
+	g.stage.shake = 0.5
+	await g.wait(1.4)
+	await g.talk(["It opens its eyes.", "They're brown. You don't know why you'd thought they'd be anything else. They're as big as swimming pools, and there's a very small housekeeper in each of them.", ["Room 11", "..."], ["Room 11", "...you're LITTLE..."], ["You", "You're not."], ["Room 11", "...i know. i'm sorry. i do try and lie flat..."],
+		["Room 11", "...is it eleven?..."], ["You", "It's nearly eleven."], ["Room 11", "...then i've got to get up. they said eleven. i've got to get up, and there's a town on me. there's a SCHOOL. i can feel the little chairs..."], "There's a tear. It's about a pond. A duck comes down on it.", ["Room 11", "...i can't get up without tipping them all off. and i can't NOT..."],
+		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was cheek..."], ["You", "I'm housekeeping. Hold on. There's a FORM."]])
+	g.cam_back()
+
+
+func _form(_id: String) -> void:
+	await g.talk([["Ada", "Here. I had it ready the first night. I could see it was tired. And then it never rang down, and I didn't like to push it under the door."], "It's quite an ordinary form. It's in triplicate. At the top it says LATE CHECKOUT."])
+	await g.ask("Ada", "\"Name of guest.\"", ["Room 11", "A friend", "It's never said"])
+	var why := await g.ask("Ada", "\"Reason for late checkout.\"", ["Comfy", "There's a town on the blanket", "Nobody minds"])
+	await g.talk([[["Ada", "That's the best one there is. I'll put it in capitals."], ["Ada", "\"Guest is unable to rise without upsetting school.\" That's quite in order."], ["Ada", "No. They don't, do they? I'll put that. I'll underline it. There've been enough other things underlined."]][why]])
+	var till := await g.ask("Ada", "\"Until.\"", ["Five more minutes", "Whenever they like", "Eleven"])
+	G.flags["until"] = till
+	await g.talk([[["Ada", "Five more minutes."], "She licks the pencil. She looks at the hill, and she does a sum on her fingers.", ["Ada", "At that size, that's about nine hundred years."]], [["Ada", "\"Whenever they like.\" There isn't a box for that. I'll draw one."]], [["Ada", "Eleven. Eleven what, dear?"], ["You", "It doesn't say."], ["Ada", "...No. It never did, did it?"]]][till])
+	Sound.play("stamp")
+	await g.talk(["She stamps it. It's a big stamp. It's brass, and it's never been used, and it says GRANTED.", ["Room 11", "...is that... am i ALLOWED?..."], ["Ada", "It's been stamped, love."], ["Room 11", "...oh..."], ["Room 11", "...oh, but what about... they're on their WAY. they've walked all that... there's only the one of me in here, and it's..."],
+		["You", "Budge up."], ["Room 11", "...what?..."], ["You", "It zips. There's another half. There's another PILLOW. You've been on the one side of it for a hundred and eleven years. Who did you think that was FOR?"], ["Room 11", "..."], ["Room 11", "...i just always sleep on this side..."]])
+	Sound.play("chime")
+
+
+func _corner(id: String) -> void:
+	Sound.play("rustle", 0.0, 0.6)
+	var n := ["corner0", "corner1", "corner2", "corner3"].filter(func(q: String) -> bool: return G.did("eleven_corners:" + q)).size()
+	g.stage.shake = 0.3
+	await g.talk([["You get both arms round it, and you lean. It's like pulling a field.", "It doesn't move. And then it does, and you look round, and Mr. Tuttle's got hold of it behind you, with his sleeves rolled up."],
+		["\"HEAVE,\" say the Misses Pell. They've each got a boot up on a lamppost. They've been wanting to do that since 1911.", ["Room 11", "...sorry. sorry. is that my knee?..."]],
+		["There's more people now. There's a row of them. You know that one. That's Harlan. That's Doris, with a peg in her mouth.", ["Harlan", "Went to sleep in the truck. Got here, and somebody said PULL."], "They're all here. They've all dropped off. Everybody whose bed you ever made has got hold of the blanket."],
+		["The last one. It's the whole town on it. It's Maureen at the front, and she's not being careful.", ["Maureen", "On THREE, you lot! And if it rips, it RIPS!"], "It comes. It comes all at once, with a noise like the sea turning over. And the hill goes up on one elbow, and shuffles, and says \"ooh, it's COLD that side\", and lies down again.", "And there's room.", "It isn't half a bed. You could put another whole person in there."]][mini(n, 3)])
+	if n < 3: return
+	Sound.music("")
+	await g.wait(0.8)
+	Sound.play("ding", 2.0, 0.5)
+	await g.talk(["The clock goes. It's been a minute to, ever since there's been a clock.", "BONG. It does all eleven. Nobody says anything. You count them.", "Tup.", "Tup."])
+	_come()
+	g.cam(Vector3(80, 5, 14), 40.0)
+	g.stage.shake = 0.8
+	Sound.play("boom", 0.0, 0.5)
+	if node("friend").position.x > 90.0: slide(node("friend"), Vector3(78.0, 0, 12.0), 3.4)
+	await g.wait(3.6)
+	await g.talk(["Tup."])
+	g.cam_back()
+
+
+func _other(_id: String) -> void:
+	Sound.music("eleven")
+	g.cam(Vector3(76, 6, 14), 36.0)
+	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath. There's a farm on its shoulder. Someone in it's putting the washing out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned round to say look, and you weren't THERE."],
+		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of FENCES."]])
+	g.cam(Vector3(34, 5, 20), 36.0)
+	await g.talk([["Room 11", "..."], ["Room 11", "...i only sat down for a minute..."], ["The Other One", "I know you did."], ["Room 11", "...i was going to get up. i was going to be all ready. i've been so... i thought you'd be..."], ["The Other One", "Is that my PILLOW?"], ["Room 11", "..."], ["Room 11", "...i plumped it..."]])
+	g.cam(Vector3(76, 6, 14), 36.0)
+	await g.talk(["It puts the suitcase down. Three counties away, a dog looks up.", ["The Other One", "I've walked to both the oceans. I've been up everything there is to go up. And d'you know what I thought? All the way? I thought, I bet it's nice and WARM in there."], ["The Other One", "Is there room?"], "Everybody looks at the bed. Everybody looks at you.", ["You", "It's been made up."]])
+	Sound.play("win")
+	g.cam_back()
+	after("eleven_other")
+
+
+func _bed(_id: String) -> void:
+	g.cam(Vector3(44, 3, 22), 46.0)
+	if node("friend"):
+		slide(node("friend"), Vector3(56.0, -1.0, 13.0), 2.6)
+		await g.wait(2.8)
+	await g.talk(["It takes its boots off. It does it sitting on the edge of the Rockies. It puts them side by side.", "It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way.", "And you go all the way round, with everybody, and you do it properly. Hospital corners."])
+	await g.play(Small.Bed.new({"who": "everybody"}))
+	Sound.play("stamp", 0.0, 0.5)
+	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zip", "(from a very long way down) I'm a WHOLE ZIP!"]])
+	await s.finale.ending()

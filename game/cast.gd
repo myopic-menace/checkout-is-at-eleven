@@ -41,7 +41,12 @@ const LOOKS := {
 	"Dotty": {"skin": "f4c8b8", "hair": "d8d4d8", "hair_style": "bun", "hat": "mask", "dress": "b8a0e0", "pat": 15, "belly": 1.0, "jowl": 0.8, "shoes": "f0a0c0", "tall": 0.93, "ink": "d8b8ff"},
 	"Imani": {"skin": "8a5638", "hair": "3a7a3a", "hair_style": "beehive", "dress": "4a7a3a", "glasses": "e08a30", "shoes": "8a5a30", "tall": 0.98, "ink": "a0e080"},
 	"Sol": {"skin": "b88058", "hair": "7a7068", "beard": "full", "hat": "straw", "top": "8a7048", "legs": "5a4c38", "shoes": "4a3424", "tall": 1.0, "ink": "d8c090"},
-	"Burt": {"skin": "ecbca0", "hair": "8a7a68", "hair_style": "spike", "top": "e85a3a", "pat": 16, "legs": "d8c8a0", "shorts": true, "sandals": true, "tall": 1.08, "ink": "ff8a5a"}}
+	"Burt": {"skin": "ecbca0", "hair": "8a7a68", "hair_style": "spike", "top": "e85a3a", "pat": 16, "legs": "d8c8a0", "shorts": true, "sandals": true, "tall": 1.08, "ink": "ff8a5a"},
+	# who it remembers
+	"Ada": {"skin": "ecc0a0", "hair": "4a3428", "hair_style": "bun", "dress": "3a3a5a", "apron": "f4ecdc", "badge": 1, "belly": 0.3, "shoes": "1c1420", "tall": 0.94, "ink": "ffe0a0"},
+	"The Lamplighter": {"skin": "c08a66", "hair": "3a2a20", "hair_style": "short", "beard": "full", "hat": "cap", "coat": "4a4a3a", "top": "d8c8a0", "legs": "3a3428", "shoes": "2a2018", "tall": 1.1, "ink": "ffd880"},
+	"Mr. Tuttle": {"skin": "f0c4a4", "hair": "8a6a4a", "hair_style": "ring", "beard": "tache", "coat": "7a5a3a", "top": "f0e8d8", "tie": "2a6a5a", "legs": "7a5a3a", "belly": 0.6, "shoes": "2a1c14", "tall": 0.96, "ink": "e0b890"},
+	"The Misses Pell": {"skin": "f4d0bc", "hair": "b06a3a", "hair_style": "bun", "dress": "8a4a7a", "pat": 15, "shoes": "2a2030", "tall": 0.92, "ink": "f0a8e0"}}
 
 ## People who are things: [the prop, how high its face is, how much of it to show, options]
 const THINGS := {"Biscuit": ["d_dog", 0.72, 1.0], "Sunny": ["d_sunny", 1.1, 2.6], "The Bell": ["d_bell", 1.6, 4.2], "The Sock": ["d_sock", 1.3, 2.4], "The Clerk": ["d_clerk", 1.7, 2.6], "The Prompter": ["d_swan", 1.6, 3.0],
@@ -56,11 +61,16 @@ const THINGS := {"Biscuit": ["d_dog", 0.72, 1.0], "Sunny": ["d_sunny", 1.1, 2.6]
 	"Mrs. Fog": ["m_fog", 1.4, 1.9], "The Foghorn": ["m_horn", 2.2, 4.6, {"c": "e8a03a"}], "The Painter": ["m_pigeon", 0.8, 1.3, {"n": 1}], "The Traffic Light": ["m_traffic", 2.0, 2.4], "The Umbrella": ["m_umbrella", 1.3, 2.4], "The Sofa": ["m_sofa", 0.8, 2.6, {"c": "8a5ac0"}], "A Drop": ["m_drop", 0.6, 1.4, {"c": "8ae0ff", "face": 1}],
 	"The Echo": ["m_echo", 1.3, 2.0], "The Snowman": ["m_snowman", 1.5, 2.1], "The Sandman": ["m_sandman", 1.5, 2.1], "Gravy": ["cat", 0.35, 1.0], "The Snail": ["m_snail", 0.4, 1.3],
 	"The Moth": ["d_moth", 1.9, 2.6], "The Clock": ["d_hub", 2.7, 3.8], "The Largest Pear": ["d_grandpear", 4.8, 6.4], "The Invigilator": ["d_invigilator", 3.0, 4.0], "The Mayor": ["d_mayor", 1.4, 2.4],
-	"The Comet": ["d_regular", 1.4, 2.2, {"n": 0}], "The Satellite": ["d_regular", 1.3, 2.6, {"n": 1}], "The Small Moon": ["d_regular", 1.15, 2.2, {"n": 2}], "Somebody From Further Out": ["d_regular", 1.5, 2.4, {"n": 3}]}
+	"The Comet": ["d_regular", 1.4, 2.2, {"n": 0}], "The Satellite": ["d_regular", 1.3, 2.6, {"n": 1}], "The Small Moon": ["d_regular", 1.15, 2.2, {"n": 2}], "Somebody From Further Out": ["d_regular", 1.5, 2.4, {"n": 3}],
+	"The Press": ["d_newspress", 1.9, 3.4], "The Penguin": ["d_rider", 1.4, 1.7, {"n": 0}], "The Cactus": ["d_rider", 1.4, 1.8, {"n": 1}], "The Deckchair": ["d_rider", 1.2, 1.7, {"n": 2}], "The Owl": ["d_rider", 1.4, 1.6, {"n": 3}],
+	"The Attendant": ["d_attendant", 1.6, 1.8], "The Punchline": ["d_late", 1.15, 1.7, {"n": 0}], "Tuesday's Sleep": ["d_late", 1.15, 1.7, {"n": 1}], "The Right Thing To Say": ["d_late", 1.1, 1.7, {"n": 2}],
+	"The Heron": ["d_heron", 18.8, 7.0], "The Zip": ["d_zip", 1.6, 4.4], "The Other One": ["d_friend", 7.2, 16.0]}
 const INKS := {"Biscuit": "ffc070", "Sunny": "ffd840", "The Bell": "ffe0a0", "The Sock": "ffb0c0", "The Clerk": "a0e0b0", "The Prompter": "fff0f0", "The Moon": "fff0c0", "The Boots": "a0b8e8", "The Squirrel": "ffc060", "The Operator": "90f0c0", "The Case": "ffa0a0", "Room 11": "c8b0ff", "The Cart": "b0d0e0", "The Whale": "90c0ff", "The Eleventh Sheep": "f0f0e0", "The Cherries": "ff8a9a", "The Grapes": "d0a0ff", "The Pineapple": "ffe060",
 	"The Canyon": "ff9ac8", "The Left Mitten": "ff9080", "The Right Mitten": "ffa8a0", "The Host": "ff9ad8", "The Judges": "ffe0a0",
 	"The Librarian": "a0e8c8", "The Smallest Mountain": "f0d0c0", "The Foreman": "ff9a88", "The Cashier": "b8d0ff", "The Little Cloud": "e0e8ff", "The Groom": "c8c0e8", "The Bride": "ffd0dc",
 	"The Moth": "ffe0b0", "The Clock": "ffe08a", "The Largest Pear": "d8f080", "The Invigilator": "f0c0a0", "The Mayor": "b0e080", "The Comet": "a0ecff", "The Satellite": "ffe8a0", "The Small Moon": "e8e0d0", "Somebody From Further Out": "90f0b8",
+	"The Press": "a8d8d8", "The Penguin": "a8c8ff", "The Cactus": "90e090", "The Deckchair": "ffe070", "The Owl": "e8c8a0", "The Attendant": "ff9aa0", "The Punchline": "ffd890", "Tuesday's Sleep": "c8b8ff", "The Right Thing To Say": "ffffff",
+	"The Heron": "a8c8ff", "The Zip": "ffd070", "The Other One": "c8e890",
 	"The Lighthouse": "ffe090", "Tuesday": "ffa080", "Sunday": "ffd070", "Monday": "a0b0d0", "Wednesday": "a0d8a0", "Thursday": "c0a8f0", "Friday": "ff98c0", "Saturday": "80dce8", "The General": "90d0b8", "The Next Man": "a0c0b0", "The Major": "c0c0e0", "The Corporal": "d8c8d8", "The Private": "a8b8d8", "The Baker": "f0c8a0",
 	"Mrs. Fog": "d8e8f4", "The Foghorn": "f0b860", "The Painter": "e0d0e0", "The Traffic Light": "ffe060", "The Umbrella": "ff98a8", "The Sofa": "c8a0f0", "A Drop": "90e4ff", "The Echo": "ffe8c8", "The Snowman": "e8f0ff", "The Sandman": "f0d898", "The Snail": "e0a088", "Gravy": "f0c090"}
 

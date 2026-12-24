@@ -41,6 +41,7 @@ func _ready() -> void:
 			G.hour = st.get("hour", G.hour)
 		if f.size() > 4: G.hour = f[4].to_float()
 		g.towns = {}
+		G.flags["fifteen"] = f[0] == "rest"
 		if f[1].begins_with("dream_") and not g.story.dreams.has(f[1].trim_prefix("dream_")): # dream_fog:1 is a cabin, and the second visit to it
 			var stay := f[1].trim_prefix("dream_").split(":")
 			f[1] = "dream_" + stay[0]
@@ -52,7 +53,7 @@ func _ready() -> void:
 		if a.ends_with("=loose"): # everything that's been left on a pillow, out in the street
 			for key: String in Strays.ALL: G.flags.choices[key] = ["loose", 1]
 		g.busy = 0
-		g.robot = Node.new() # no waiting about
+		g.robot = Nobody.new() # no waiting about
 		var spot: Variant = f[2]
 		if "," in f[2]: spot = Vector3(f[2].get_slice(",", 0).to_float(), 0, f[2].get_slice(",", 1).to_float())
 		await g.go(f[1], spot, 20.0)
@@ -62,7 +63,7 @@ func _ready() -> void:
 		g.story.running = true
 		for c: Callable in late: c.call()
 		late.clear()
-		if f[0] in ["ears", "lead", "pegs", "pie"]: g.story.now.start.call()
+		if f[0] in ["ears", "lead", "pegs", "pie", "wave", "beds"]: g.story.now.start.call()
 		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
 		for k in 14: await get_tree().process_frame
 		if f.size() > 3 and f[3] != "": g.stage.zoom = f[3].to_float()
@@ -161,3 +162,11 @@ func _open(g: Game, what: String) -> void:
 	for k in 8: await get_tree().process_frame
 	if g.ui.over.get_child_count() > 0: g.ui.over.get_child(-1).robot = false
 	for m in g.ui.over.get_children(): m.t = maxf(m.t, 3.0)
+
+
+## Stands in for the robot, and does nothing at all.
+class Nobody extends Node:
+	var pace := 11.0
+	var aim := ""
+	func heard(_who: String, _text: String) -> void: pass
+	func choose(_options: Array) -> int: return 0

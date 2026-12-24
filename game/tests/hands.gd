@@ -103,8 +103,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "left", "saving", "oneday", "again"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, left, saving, oneday, again]:
+	if only in ["games", "cart", "left", "facts", "endings", "saving", "oneday", "again"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, left, facts, endings, saving, oneday, again]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -350,14 +350,16 @@ func games() -> void:
 	run.call(Small2.Pairs.new({"n": 4}))
 	await frames(60)
 	var pairs := page() as Small2.Pairs
+	var paired := [false] # it's gone soon after it's finished
+	pairs.tree_exiting.connect(func() -> void: paired[0] = pairs.ended)
 	for i in 60: # looking where every one of them is would be cheating, so this is
-		if pairs.ended: break
+		if not is_instance_valid(pairs) or pairs.ended: break
 		var to := pairs.cards.find_custom(func(q: Array) -> bool: return not q[2]) if pairs.up.is_empty() else -1
 		for k in pairs.cards.size(): if to < 0 and k != pairs.up[0] and pairs.cards[k][0] == pairs.cards[pairs.up[0]][0]: to = k
 		while pairs.at != to: await press(JOY_BUTTON_DPAD_RIGHT if pairs.at % pairs.across != to % pairs.across and pairs.at + 1 < pairs.cards.size() else JOY_BUTTON_DPAD_DOWN if pairs.at / pairs.across != to / pairs.across else JOY_BUTTON_DPAD_LEFT)
 		await press(JOY_BUTTON_A)
 		await frames(80)
-	check(pairs.ended and score[0] != 0.0, "socks can be paired up with the d-pad")
+	check((paired[0] or is_instance_valid(pairs) and pairs.ended) and score[0] != 0.0, "socks can be paired up with the d-pad")
 	await frames(120)
 	run.call(Small2.Basket.new({"n": 4}))
 	await frames(4)
@@ -457,6 +459,42 @@ func _use_target() -> void:
 
 
 ## What's been left on pillows: one kept, one given back, one let go, and a box of the rest.
+func facts() -> void:
+	await jump("maureen")
+	await frames(60)
+	await read_on()
+	G.flags["facts"] = {}
+	await press(JOY_BUTTON_X)
+	check(Facts.told() == 1, "the tool button says something you happen to know")
+	var twice := []
+	var lists := Facts.BY.merged(Facts.HERE).merged(Facts.WITH).merged({"any": Facts.ANY})
+	var n := 0
+	for k: String in lists:
+		var said := {}
+		G.flags["facts"] = {}
+		for i in lists[k].size(): said[Facts._next(lists[k], k)] = true
+		if said.size() != lists[k].size(): twice.append(k)
+		n += said.size()
+	check(twice.is_empty(), "nothing's said twice till it's all been said, all %d of them %s" % [n, twice])
+	var odd := []
+	for k: String in g.story.dreams: if not Facts.HERE.has(k): odd.append(k)
+	check(odd.is_empty(), "there's something to say in every dream %s" % [odd])
+
+
+func endings() -> void:
+	await jump("maureen")
+	var keys := Strays.ALL.keys()
+	check(keys.size() == g.story.dreams.keys().filter(func(k: String) -> bool: return k != "eleven").size(), "there's something to choose about in every dream, all %d" % keys.size())
+	for way: String in ["keep", "back", "loose", "all"]:
+		G.flags["choices"] = {}
+		for i in keys.size(): G.flags.choices[keys[i]] = [["keep", "back", "loose"][i % 3] if way == "all" or i % 5 == 0 else way, 1]
+		check(g.story.finale.way() == way, "it can end the way that's called " + way)
+		G.flags["ending"] = way
+		var l: Array = Finale.ENDS[way].slice(1).map(g.story.finale._named)
+		check(l.all(func(q: Variant) -> bool: return not q is String or not "{" in q), "and it's got your own things in it")
+		print(l.filter(func(q: Variant) -> bool: return q is String)[0])
+
+
 func left() -> void:
 	await jump("vera")
 	G.flags["choices"] = {"breakfast": ["back", 1], "dog": ["loose", 1], "laundry": ["keep", 1]}

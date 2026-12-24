@@ -29,6 +29,12 @@ const NOTES := [
 	"I've done every room there is, now. All of them, twice. I thought I'd be tired.",
 	"People keep asking when I'll do something else. I made four hundred beds this year, and somebody woke up in every one of them, feeling better.",
 	"I'm nearly at the end of the pad. If you've found all these you've looked in every corner, which makes you a proper housekeeper. There's no badge. There's this.",
+	"Tip: when two of them want the same pillow, give it to the one who hasn't asked.",
+	"There's a lift in one of these that goes to a beach. I had my lunch on it. I've never told anybody. I'm telling you.",
+	"Somebody asked me what I'd put in a museum. I said the noise a bed makes when you get in it.",
+	"I sat up with one of them till it got light. We didn't say anything. It was the best chat I've had all year.",
+	"I broke a cup today. I've put it back together. It pours out of the side now. I like it more.",
+	"The zip always sticks at the same place. Don't pull. Go back a bit, and then go on. That's a tip for most things.",
 	"Last one. I took the late checkout. The cart's yours. You were always going to be good at it. P.S. It's the LEFT wheel."]
 ## What they say when they've a feeling they've met you.
 const FEELING := {
@@ -79,7 +85,7 @@ func begin() -> void:
 	G.tips = float(was.get("tips", 0.0))
 	G.keeps = was.get("keeps", []).filter(func(k: String) -> bool: return k in Keeps.CARDS or k in Keeps.SOAPS or k in Keeps.SOCKS or k.begins_with("globe_"))
 	for k: String in f: # the cart, what's on the floor of your room, and who's met whom
-		if k in ["cart", "shelf", "pairs", "bells", "made", "notes"] or k.begins_with("back_sock_"): G.flags[k] = f[k]
+		if k in ["cart", "shelf", "pairs", "bells", "made", "notes", "facts"] or k.begins_with("back_sock_"): G.flags[k] = f[k]
 	G.flags["again"] = int(f.get("again", 0)) + 1
 	G.step_id = s.steps[0].id
 	G.day = 1
@@ -87,11 +93,16 @@ func begin() -> void:
 	g._from_title(true)
 
 
+## The one that's just how it was.
+const LAST := "eleven"
+
+
 ## Puts the extra steps in, or takes them out for somebody who's here for the first time.
 func weave() -> void:
 	s.steps = s.steps.filter(func(st: Dictionary) -> bool: return not st.has("woven"))
 	if on():
 		for k: String in s.dreams:
+			if k == LAST: continue
 			var last := -1
 			for i in s.steps.size():
 				if s.steps[i].get("place", "") == "dream_" + k and s.steps[i].get("at", "") is String and s.steps[i].get("at", "") == "bed": last = i
@@ -181,6 +192,7 @@ func dress(d: Dream) -> void:
 
 func arrive() -> void:
 	var q := now()
+	if q.key == LAST: return
 	if q["with"] != "":
 		r.mash.arrive()
 		_met(q)

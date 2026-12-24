@@ -314,7 +314,7 @@ func _hall12(_id: String) -> void:
 	await g.ui.title("Checkout", "Is at Eleven", 0.05 if g.robot else 3.0, Art.pic("view-corridor"))
 	await g.ui.title("Two to go, on the list", "Meanwhile, there are beds", 0.05 if g.robot else 3.6)
 	G.flags["twelve"] = true
-	G.day = Days.DONE
+	G.day = 13
 	G.hour = 9.0
 	await g.go("town", "bed", 20.0)
 
