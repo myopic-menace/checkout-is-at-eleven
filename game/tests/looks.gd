@@ -37,6 +37,8 @@ func _ready() -> void:
 	for shape: Vector2 in shapes:
 		for big in [false, true]:
 			Settings.big = big
+			Settings.huge = big
+			g.ui._sizes()
 			var to := (shape / (1.12 if big else 1.0)).floor()
 			g.ui.hush()
 			g.ui.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -51,8 +53,8 @@ func _ready() -> void:
 	get_tree().quit(mini(bad.size(), 1))
 
 
-const LIST := ["title", "title2", "saved", "naming", "pause", "settings", "buttons", "credits", "maker", "said", "bag0", "bag1", "bag2", "bag3", "card", "board", "motel", "field", "calendar",
-	"bed", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cocoa", "cocoa2", "arrivals", "moved"]
+const LIST := ["title", "title2", "saved", "naming", "pause", "settings", "buttons", "credits", "maker", "said", "remind", "bag0", "bag1", "bag2", "bag3", "card", "board", "motel", "field", "calendar",
+	"bed", "bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all", "shaft", "shaft_calls", "shaft_top", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cocoa", "cocoa2", "arrivals", "moved"]
 
 
 ## Somebody who's been at it for months: long names, full shelves, everything open.
@@ -154,8 +156,8 @@ func _goals(how: String) -> void:
 		g.ui.goal(st.goal, st.get("sub", ""))
 		await _frames(1)
 		seen += 1
-		if g.ui.goal_box.get_combined_minimum_size().y > 210.0: _wrong("goals", "\"%s\" takes up half the screen" % st.goal, how)
-		if g.ui.goal_box.get_combined_minimum_size().x > 384.0: _wrong("goals", "\"%s\" is wider than its box" % st.goal, how)
+		if g.ui.goal_box.get_combined_minimum_size().y > (210.0 if not Settings.huge else 250.0): _wrong("goals", "\"%s\" takes up half the screen" % st.goal, how)
+		if g.ui.goal_box.get_combined_minimum_size().x > (384.0 if not Settings.huge else 440.0): _wrong("goals", "\"%s\" is wider than its box" % st.goal, how)
 
 
 func _wrong(what: String, why: String, how: String, r := Rect2()) -> void:

@@ -201,6 +201,19 @@ func _ready() -> void:
 	card.add_child(card_big)
 	card.modulate.a = 0
 	add_child(card)
+	_sizes()
+	Settings.changed.connect(_sizes)
+
+
+## The things said and wanted, at whatever size they've picked. The rest of "bigger words" is the whole picture's.
+func _sizes() -> void:
+	for q: Array in [[goal_label, 22], [goal_sub, 19], [hints, 24], [prompt_label, 21], [tool_label, 21], [talk_name, 24], [talk_text, 27], [talk_more, 19]]:
+		q[0].add_theme_font_size_override("font_size", px(q[1]))
+	goal_label.custom_minimum_size.x = 356 if not Settings.huge else 410
+	goal(goal_label.text, _goal_words)
+
+
+static func px(of: int) -> int: return of if not Settings.huge else roundi(of * 1.2)
 
 
 func _make_talk() -> void:
@@ -284,7 +297,11 @@ func _make_talk() -> void:
 
 func _set_face(who: String) -> void:
 	var here: Person = Game.me.place.folk.get(who) if Game.me and Game.me.place else null
-	var sig := who + _mood + (str(G.looks) if who == "You" else "")
+	var up_and_about: Array = [] # there's one or two who've only got a face once they've woken up
+	if Game.me and Game.me.place:
+		if who == "Room 11" and Game.me.place.things.has("awake"): up_and_about = ["d_sleeper", 6.0, 11.0, {"n": 1}]
+		elif who == "The Other One" and Game.me.place.things.has("friend"): up_and_about = ["d_friend", 9.0, 14.0]
+	var sig := who + str(up_and_about) + _mood + (str(G.looks) if who == "You" else "")
 	if sig == _face_who:
 		return
 	_face_who = sig
@@ -295,11 +312,12 @@ func _set_face(who: String) -> void:
 	_face_person = null
 	var cam: Camera3D = _face_view.get_node("Cam")
 	var up := _face_root.position
-	if Cast.THINGS.has(who):
-		var f: Array = Cast.THINGS[who]
+	if Cast.THINGS.has(who) or not up_and_about.is_empty():
+		var f: Array = Cast.THINGS[who] if up_and_about.is_empty() else up_and_about
 		_face_root.add_child(Kit.prop(f[0], f[3] if f.size() > 3 else {}))
 		cam.size = f[2]
-		cam.look_at_from_position(up + Vector3(1.4, f[1] + 0.3, 6.0), up + Vector3(0, f[1], 0))
+		cam.far = 100.0
+		cam.look_at_from_position(up + (Vector3(1.4, f[1] + 0.3, 6.0) if up_and_about.is_empty() else Vector3(6.0, f[1] + 2.0, 40.0)), up + Vector3(0, f[1], 0))
 	elif Cast.LOOKS.has(who) or who == "You" or here:
 		_face_person = Person.make(who, here.look if here else Cast.look(who))
 		_face_root.add_child(_face_person)
@@ -383,7 +401,7 @@ func ask(options: Array) -> void:
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
 		b.focus_mode = Control.FOCUS_NONE
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		b.add_theme_font_size_override("font_size", 24)
+		b.add_theme_font_size_override("font_size", px(24))
 		b.mouse_entered.connect(func() -> void: _choice = i; _mark())
 		b.pressed.connect(func() -> void: if not _too_soon(): _pick(i))
 		choices.add_child(b)
@@ -497,6 +515,7 @@ func _buttons() -> void:
 	if talk_more.text != "": talk_more.text = _next_words()
 
 
+var _settle := 0.0
 var _later: Array = [] # news there's no room for yet
 
 
@@ -517,9 +536,9 @@ func _show_news(text: String, small: String, c: Color) -> void:
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 0)
 	p.add_child(v)
-	v.add_child(words(text, 22, c, Kit.bold))
+	v.add_child(words(text, px(22), c, Kit.bold))
 	if small != "":
-		var s := words(small, 19, TEXT)
+		var s := words(small, px(19), TEXT)
 		s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		s.custom_minimum_size.x = 380
 		v.add_child(s)
@@ -538,7 +557,7 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 		if b[0] == who:
 			b[1].queue_free()
 	barks = barks.filter(func(b: Array) -> bool: return b[0] != who)
-	var l := words(text, 23, c)
+	var l := words(text, px(23), c)
 	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.92))
 	l.add_theme_constant_override("outline_size", 7)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -645,7 +664,15 @@ func _process(dt: float) -> void:
 	var low := -60.0
 	if talk.visible: low = minf(low, talk.global_position.y - size.y - 14.0)
 	elif hints.text != "" and hints.is_visible_in_tree() and size.x / 2 - Kit.ui.get_string_size(hints.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x / 2 < 450.0: low = hints.offset_top - 8.0 # there's something being said along there
-	toasts.offset_bottom = move_toward(toasts.offset_bottom, low, dt * 2600.0)
+	var news := Vector2.ZERO # how big it all is
+	for c: Control in toasts.get_children(): news = Vector2(maxf(news.x, c.size.x), news.y + c.size.y + 6.0)
+	var over_it := false # and it keeps off whatever there is to press, down in that corner
+	if prompt.visible and news.y > 0.0:
+		var b := prompt.get_rect().grow(6.0)
+		over_it = b.intersects(Rect2(toasts.position.x, size.y + toasts.offset_bottom - news.y, news.x, news.y))
+		if b.intersects(Rect2(toasts.position.x, size.y + low - news.y, news.x, news.y)): low = b.position.y - size.y
+	_settle = _settle + dt if low > toasts.offset_bottom else 0.0 # up at once, but not down again in the gap between one line and the next
+	if _settle == 0.0 or _settle > 0.4 or over_it: toasts.offset_bottom = move_toward(toasts.offset_bottom, low, dt * 2600.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
 	_arrow.queue_redraw()
 
@@ -660,13 +687,17 @@ func clear_of(c: Control) -> void:
 	if tool_box.visible: l.append(tool_box.get_rect())
 	if c != prompt and prompt.visible: l.append(prompt.get_rect())
 	var way := 0.0 # once it's gone up or down it keeps going, or it'd be sent back and forth between two of them
-	for i in 4:
+	for i in 8:
 		var hit := false
 		for q in l:
 			if not Rect2(c.position, c.size).intersects(q.grow(2.0)): continue
 			hit = true
 			if way == 0.0: way = 1.0 if q.position.y - c.size.y - 4.0 < 8.0 else -1.0
 			c.position.y = roundf(q.end.y + 4.0) if way > 0.0 else roundf(q.position.y - c.size.y - 4.0)
+		if way < 0.0 and c.position.y < 8.0: # it's run out of screen going up, so it goes under all of it
+			way = 1.0
+			hit = true
+			c.position.y = 8.0
 		if not hit: return
 
 

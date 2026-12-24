@@ -20,7 +20,8 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "nell", "goal": "Find Nell", "sub": "Going up?", "at": "@Nell", "do": _nell},
-		{"id": "riders", "goal": "Get everybody to the right floor", "sub": "They'll tell you where. More or less.", "at": RIDERS.map(func(q: String) -> String: return "@" + q), "verb": "Going up?", "do": _rider},
+		{"id": "riders", "goal": "Get everybody into the elevator", "sub": "They'll tell you where they're off to. More or less.", "at": RIDERS.map(func(q: String) -> String: return "@" + q), "verb": "Going up?", "do": _rider},
+		{"id": "drive", "goal": "Get everybody to the right floor", "sub": "It's got a brass handle. It goes up, and it goes down.", "at": "lift0", "verb": "Take the handle", "do": _drive},
 		{"id": "calls", "goal": "Mind the switchboard", "sub": "All the floors are ringing. Nell's only got the two ears.", "at": "board", "verb": "Put them through", "do": _calls},
 		{"id": "button", "goal": "Dust the top button", "sub": "It's at the back of the elevator. Nobody's pressed it in thirty years.", "at": "button", "tool": "duster", "do": _button, "no": {"vacuum": "It takes the number off. You put it back.", "spray": "It gets shinier. It's still stuck. There's a lot of old quiet in it.", "iron": "It's a button. It says \"OW\"."}},
 		{"id": "top", "goal": "Go to the top", "sub": "Take the elevator. Nell's coming. She's got her coat on, so she must be.", "at": "phone", "verb": "Pick it up", "do": _top},
@@ -69,6 +70,11 @@ func build() -> void:
 func _stand(i: int, on: int) -> void:
 	var id: String = "@" + RIDERS[i]
 	if p.things.has(id): p.remove(id)
+	if on < 0: # in the elevator, and holding its breath
+		being(RIDERS[i], isles[0][0] + [-1.0, 0.1, -0.8, 0.9][i], isles[0][1] - 3.0 + [0.3, -1.1, -0.8, -0.5][i], 40, 1.0)
+		p.things[id].reach = 0.1
+		p.things[id].use = false
+		return
 	var q: Array = isles[on]
 	being(RIDERS[i], q[0] + ([1.2, 3.2, 5.0, 3.6][i] if on == 0 else 3.4), q[1] + ([4.6, 3.0, 1.0, 5.6][i] if on == 0 else 2.0), 40, 1.1)
 	p.things[id].reach = 1.9
@@ -87,9 +93,8 @@ func after(id: String) -> void:
 	if id == "lift_button" or id == "lift_top":
 		p.folk["Nell"].position = Vector3(71.6, 0, 27.0)
 		p.things["@Nell"].at = p.folk["Nell"].position
-	if id.begins_with("lift_riders:"):
-		var i := RIDERS.find(id.get_slice("@", 1))
-		_stand(i, TO[i])
+	if id.begins_with("lift_riders:"): _stand(RIDERS.find(id.get_slice("@", 1)), -1)
+	if id == "lift_drive": for i in 4: _stand(i, TO[i])
 
 
 func tick(dt: float) -> void:
@@ -99,7 +104,9 @@ func tick(dt: float) -> void:
 	if g.ui.target == null: _bound = -1
 	var near_ := (at("lift%d" % isle_at(you())) * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1))
 	if near_ > 2.4: _went = false
-	elif near_ < 1.2 and not _went: _ride()
+	elif near_ < 1.2 and not _went and _bound >= 0 and _bound != isle_at(you()): # there's only one place you'd be off to
+		_went = true
+		_go(_bound)
 
 
 ## Changed your mind, and you're still standing in it.
@@ -123,6 +130,9 @@ func _ride() -> void:
 
 
 func _go(to: int) -> void:
+	if to == 5 and G.step_id == "lift_top" and not g.robot: # the first time, you go the whole way
+		await g.play(shaft(g, "top", isle_at(you())))
+		g.cam_back()
 	Sound.play("ding", -6.0)
 	var q: Array = isles[to]
 	await g.whisk(Vector3(q[0], 0, q[1] + 0.4))
@@ -142,31 +152,52 @@ func _rider(id: String) -> void:
 	var i := RIDERS.find(id.substr(1))
 	await g.talk([["The Penguin", "Excuse me. I've come as I am. I was told there'd be ice."], ["The Penguin", "I don't mean in a drink."]] if i == 0 else [["The Cactus", "It's this weather. I can feel it in my roots. I want it hot, and I want it DULL."], ["The Cactus", "It's all right. I've got a coat."]] if i == 1
 		else [["The Deckchair", "Can you hear it? In my canvas? It goes in, and it goes out."], ["The Deckchair", "I've never been. I've only been in a SHED."]] if i == 2 else [["The Owl", "I'm looking for somewhere tall, where one can be asked questions."], ["The Owl", "And no palm trees. One slides off."]])
-	var no := {1: ["DING. The seaside.", ["The Penguin", "It's all EDGES. There's a man asleep. I'm not dressed."], ["The Cactus", "It's WET. It's wet all the way ALONG."], ["The Deckchair", ""], ["The Owl", "That's a palm tree. We SPOKE about this."]],
-		2: ["DING. The desert.", ["The Penguin", "Is it always this... is it on FIRE?"], ["The Cactus", ""], ["The Deckchair", "There's the sand. Where's the REST of it?"], ["The Owl", "There's nobody here to ask me anything. There's a lizard. It KNOWS."]],
-		3: ["DING. The snow.", ["The Penguin", ""], ["The Cactus", "I can't feel my arm. I've only got two."], ["The Deckchair", "It's lovely. I've gone stiff. I can't fold."], ["The Owl", "Very white. One would show up."]],
-		4: ["DING. The woods.", ["The Penguin", "Is that a BEAR? Is it a bush? I'm not going to wait and see."], ["The Cactus", "They're all so TALL. They're all looking at my scarf."], ["The Deckchair", "Somebody'll put me on a FIRE."], ["The Owl", ""]]}
-	var guess := 0
-	var tries := 0
-	var left := [1, 2, 3, 4] # nobody's taken to the same wrong floor twice
-	while true:
-		guess = left[await g.ask("You", "Which button?", left.map(func(q: int) -> String: return FLOORS[q]))]
-		tries += 1
-		if g.robot and tries > 2: guess = TO[i]
-		await _go(guess)
-		if guess == TO[i]: break
-		left.erase(guess)
-		await g.talk([no[guess][0], no[guess][i + 1], "You shut the gate again."])
+	Sound.play("creak", -10.0, 1.3)
 	after("lift_riders:" + id)
-	await g.talk([[["The Penguin", "Oh. Oh, LOOK at it. It's all been put away so NEATLY."], "It lies down on its front, and goes."], [["The Cactus", "Now, THAT'S nothing. That's nothing as far as you can SEE."], "It takes its hat off. It's got a flower under it."], [["The Deckchair", "It's in and OUT! It's in and out all the TIME!"], "It opens right out. You hadn't known it had been holding itself in."], [["The Owl", "Ah. Yes. \"Who,\" you'll ask. And I'll say, \"Precisely.\""], "Somebody in the trees asks it something. It shuts its eyes, it's so pleased."]][i])
+
+
+## What each of them says about the floors that aren't theirs.
+const NO := {1: ["It's all EDGES. There's a man asleep. I'm not dressed.", "It's WET. It's wet all the way ALONG.", "", "That's a palm tree. We SPOKE about this."],
+	2: ["Is it always this... is it on FIRE?", "", "There's the sand. Where's the REST of it?", "There's nobody here to ask me anything. There's a lizard. It KNOWS."],
+	3: ["", "I can't feel my arm. I've only got two.", "It's lovely. I've gone stiff. I can't fold.", "Very white. One would show up."],
+	4: ["Is that a BEAR? Is it a bush? I'm not going to wait and see.", "They're all so TALL. They're all looking at my scarf.", "Somebody'll put me on a FIRE.", ""]}
+const YES := [[["The Penguin", "Oh. Oh, LOOK at it. It's all been put away so NEATLY."], "It lies down on its front, and goes."], [["The Cactus", "Now, THAT'S nothing. That's nothing as far as you can SEE."], "It takes its hat off. It's got a flower under it."],
+	[["The Deckchair", "It's in and OUT! It's in and out all the TIME!"], "It opens right out. You hadn't known it had been holding itself in."], [["The Owl", "Ah. Yes. \"Who,\" you'll ask. And I'll say, \"Precisely.\""], "Somebody in the trees asks it something. It shuts its eyes, it's so pleased."]]
+const HINTS := ["\"I was told there'd be ice.\"", "\"I want it hot, and I want it DULL.\"", "\"It goes in, and it goes out.\"", "\"Somewhere tall. No palm trees.\""]
+
+
+## Out in the shaft: with the four of them, with the calls, or all the way to the top.
+static func shaft(g_: Game, how: String, from := 0) -> Shaft:
+	var l: Array = []
+	var there: Array = [] # they've all got where they were going
+	for i in 4:
+		var no := {}
+		for f: int in NO: no[f] = NO[f][i]
+		var pic: Array = [Cast.THINGS[RIDERS[i]][0], Cast.THINGS[RIDERS[i]][3]]
+		if how == "riders": l.append({"name": RIDERS[i], "says": HINTS[i], "to": TO[i], "wrong": no, "yes": YES[i], "pic": pic})
+		else: there.append(pic + [TO[i], 0])
+	if how == "calls": for q: Array in CALLS:
+		var no := {}
+		for f in 5: if f != q[1]: no[f] = WRONG[f]
+		l.append({"name": "", "says": "\"%s\"" % q[0], "to": q[1], "wrong": no, "yes": [q[2]]})
+	return Shaft.new({"g": g_, "fares": l, "about": there, "nell": how != "top", "calls": how == "calls", "room": 3 if how == "calls" else 4, "floors": 6 if how == "top" else 5, "from": from}.merged({"with": "Nell"} if how == "top" else {}))
+
+
+func _drive(_id: String) -> void:
+	await g.play(shaft(g, "riders"))
+	after("lift_drive")
+	g.cam_back()
+
+
+const CALLS := [["I can HEAR it, but I can't see it. It's coming out of a shell.", 1, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a parcel for a Mr. Tumbleweed. He keeps leaving.", 2, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 3, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
+	["It's about the tree. It fell over, and nobody heard. I'm calling to say.", 4, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 0, "\"Send him down.\" It creaks. You can hear it from here."]]
+const WRONG := ["\"There's nobody on the couch, dear.\" Not that one.", "\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night."]
 
 
 func _calls(_id: String) -> void:
-	await g.talk([["Nell", "They're all calling down, now. Sit here. Listen to what they WANT, not what they say. That's all it is, dear. That's all it's ever been."]])
-	await g.play(Small.Board.new({"to": ["The seaside", "The desert", "The snow", "The woods", "The lobby"], "calls": [
-		["I can HEAR it, but I can't see it. It's coming out of a shell.", 0, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a parcel for a Mr. Tumbleweed. He keeps leaving.", 1, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 2, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
-		["It's about the tree. It fell over, and nobody heard. I'm calling to say.", 3, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 4, "\"Send him down.\" It creaks. You can hear it from here."]],
-		"wrong": ["\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night.", "\"There's nobody on the couch, dear.\" Not that one."]}))
+	await g.talk([["Nell", "They're all calling down, now. Hold the handle. Listen to what they WANT, not what they say. That's all it is, dear. That's all it's ever been."]])
+	await g.play(shaft(g, "calls"))
+	g.cam_back()
 	await g.talk([["Nell", "You've got the ear for it. You let them finish."], "There's one little lamp still on. It's at the very top of the board, on its own.", ["You", "Who's that?"], ["Nell", "That's nobody, dear. That's an old line."], ["You", "It's lit up."], ["Nell", "It's ALWAYS lit up. You get so you can't see it."]])
 
 

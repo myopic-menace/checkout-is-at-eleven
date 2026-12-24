@@ -45,7 +45,7 @@ func build() -> void:
 	for q: Array in [[16, 52, 1.7, 20, "e8dcc4", "c84a4a"], [84, 34, 1.5, 200, "3a7a72", "e8dcc4"], [58, 11, 1.8, 0, "e8dcc4", "d8a040"], [38, 63, 1.2, 180, "6a5a9a", "e8c8d8"], [8, 14, 1.4, 70, "c85a4a", "f0e0c0"], [89, 12, 1.4, 250, "4a6a9a", "e8dcc4"]]:
 		add("d_bigsock", q[0], q[1], q[3], {"c": q[4], "w": q[5]}, {"s": q[2], "solid": true})
 	add("d_needles", 21.0, 14.0, 20, {}, {"id": "needles", "name": "The needles", "solid": true, "look": "Click. Click. Click. There isn't anybody on the end of them."})
-	_ball = add("d_wool", 50.0, 41.0, 0, {}, {"s": 1.5}) # you can see it from anywhere, and it can see you
+	_ball = add("d_wool", 60.0, 36.0, 0, {}, {"s": 1.5}) # you can see it from anywhere, and it can see you
 	_ball.position.y = 4.0
 	_ball.set_meta("high", 4.0); _ball.set_meta("rolls", 4.0); _ball.set_meta("always", true)
 	_yarn = Vector3(50, 0, 41)
@@ -134,7 +134,7 @@ func _moth(_id: String) -> void:
 func _come() -> void:
 	if not is_instance_valid(_ball): return
 	_ball.visible = true
-	if _ball.position.distance_to(HOME) < 4.0: _ball.position = Vector3(50, 4.0, 41)
+	if _ball.position.distance_to(HOME) < 4.0: _ball.position = Vector3(60, 4.0, 36)
 	g.cam(_ball, 26.0)
 	await g.wait(1.6)
 	g.cam_back()
@@ -149,7 +149,7 @@ func _rolling(dt: float) -> bool:
 		add("d_yarnbit", m.x, m.z, rad_to_deg(atan2(at_.x - _yarn.x, at_.z - _yarn.z)), {}, {}).position.y = p.floor_at(m) + 0.08
 		_yarn = at_
 	if was.distance_to(_ball.position) > 0.01 and randf() < dt * 1.5: Sound.play("thud", -16.0, 0.6)
-	if randf() < dt * 0.06: g.bark(["Rumble. It's very soft, for a rumble.", "It's unwinding. It's having a lovely time.", "A sock looks up, and gets out of the way."].pick_random())
+	if randf() < dt * 0.06: g.bark(pick("wool", ["Rumble. It's very soft, for a rumble.", "It's unwinding. It's having a lovely time.", "A sock looks up, and gets out of the way.", "It's picked up a button on the way. It isn't saying whose.", "There's a mitten going round in there, waving every time it comes up.", "You've got fluff up to the elbows. You could knit yourself a second you.", "It goes over a small dune, and the dune's wearing a hat now."]))
 	return done
 
 

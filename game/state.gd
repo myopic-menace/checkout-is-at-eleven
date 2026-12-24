@@ -3,7 +3,7 @@ extends Node
 signal kept(ok: bool) # it's been written down, or it couldn't be
 
 const PATH := "user://save.json"
-const KEPT := ["step_id", "flags", "keeps", "looks", "called", "place", "at", "hour", "day", "seconds", "tool", "tips", "label"]
+const KEPT := ["step_id", "flags", "keeps", "looks", "called", "place", "at", "hour", "day", "seconds", "tool", "tips", "label", "said"]
 
 var path := PATH
 var step_id := "" # where the story is, by name, so that a save still fits when the story grows
@@ -18,6 +18,7 @@ var day := 1
 var seconds := 0.0
 var tool := 0 # which of the cart's tools is in hand
 var tips := 0.0 # dollars
+var said: Array = [] # the last of what people have said: [who, words, colour]
 var label := "" # what this saved game's called, if it's been given a name
 
 
@@ -34,6 +35,7 @@ func wipe() -> void:
 	seconds = 0.0
 	tool = 0
 	tips = 0.0
+	said = []
 	label = ""
 
 

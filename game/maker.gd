@@ -139,8 +139,13 @@ func turn(way: int) -> void:
 func row_rect(i: int) -> Rect2: return Rect2(size.x / 2 - 40, size.y / 2 - 290 + i * 38, 500, 35)
 
 
+## Any name at all, with a stick or with keys.
+func _spell() -> void:
+	get_parent().add_child(Slots.Naming.new({"was": called, "head": "What do they call you?", "then": func(to: String) -> void: called = to}))
+
+
 func _input(e: InputEvent) -> void:
-	if ended: return
+	if ended or get_index() != get_parent().get_child_count() - 1: return
 	# the name can be typed as well
 	if at == 0 and e is InputEventKey and e.pressed and not e.is_action_pressed("g_up") and not e.is_action_pressed("g_down"):
 		if e.keycode == KEY_BACKSPACE:
@@ -157,6 +162,10 @@ func _input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_up"): at = (at + rows.size() - 1) % rows.size(); Sound.play("tick", -14.0)
 	elif e.is_action_pressed("g_right"): turn(1) if rows[at][0] not in ["done"] else null
 	elif e.is_action_pressed("g_left"): turn(-1) if rows[at][0] not in ["done"] else null
+	elif e.is_action_pressed("g_use") and rows[at][0] == "name":
+		Sound.play("pick", -8.0)
+		get_viewport().set_input_as_handled()
+		_spell()
 	elif e.is_action_pressed("g_use"): turn(1)
 	elif e.is_action_pressed("g_tool"):
 		at = rows.size() - 2
@@ -200,6 +209,7 @@ func _draw() -> void:
 		else:
 			for j in list(k).size():
 				var dot := q.position + Vector2(230 + j * 18, 18)
+				draw_circle(dot, 9.5 if j == pick[k] else 6.5, Color(1, 1, 1, 0.55)) # or the dark ones aren't there at all
 				draw_circle(dot, 8 if j == pick[k] else 5, Color(str(list(k)[j])))
 				if j == pick[k]: draw_arc(dot, 10, 0, TAU, 20, Color.WHITE, 2)
-	middle(Vector2(size.x / 2, size.y / 2 + (340 if size.y < 760 else 350)), "%s to choose, %s for a surprise, %s to leave. You can change your mind at the mirror in your room." % [Controls.key("move"), Controls.key("tool") if Controls.pad else "Surprise me", Controls.key("back")], 20, UI.TEXT)
+	middle(Vector2(size.x / 2, size.y / 2 + (340 if size.y < 760 else 350)), "%s to spell your own name, or %s for one of these." % [Controls.key("use"), Controls.key("move")] if at == 0 else "%s to choose, %s for a surprise, %s to leave. You can change your mind at the mirror in your room." % [Controls.key("move"), Controls.key("tool") if Controls.pad else "Surprise me", Controls.key("back")], 20, UI.TEXT)

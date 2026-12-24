@@ -172,7 +172,15 @@ func _smashing(_dt: float) -> bool:
 
 func _smashed(_id: String) -> void:
 	Sound.play("splash", 0.0, 0.6)
-	await g.talk(["The heron puts its foot down. It puts the other one down. It goes right through the marsh, end to end, with its knees up, and it's singing, and it doesn't chip.", ["Maureen", "LOOK at it. Look at it GO."], ["Maureen", "I kept it so still. I thought that's what looking after something WAS."],
+	g.cam(at("@The Heron") + Vector3(0, 1.5, 0), 15.0)
+	var m: Person = p.folk["Maureen"]
+	if m.position.distance_to(you()) > 6.0: # she's come over while you were looking at that
+		m.position = p.nearest_free(you() + Vector3(1.9, 0, 0.4))
+		p.things["@Maureen"].at = m.position
+		m.face_to(you())
+	await g.talk(["The heron puts its foot down. It puts the other one down. It goes right through the marsh, end to end, with its knees up, and it's singing, and it doesn't chip."])
+	g.cam_back()
+	await g.talk([["Maureen", "LOOK at it. Look at it GO."], ["Maureen", "I kept it so still. I thought that's what looking after something WAS."],
 		["Maureen", "Is there any of that tea?"], "There isn't a cup left. You have it out of the lid. She has first go, and it goes down her cardigan, and she doesn't even look."])
 	after("china_smash")
 

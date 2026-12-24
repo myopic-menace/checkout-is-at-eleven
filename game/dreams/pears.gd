@@ -4,7 +4,7 @@ extends Dream
 
 var _t := 0.0
 const TAGS := [Vector2(70, 52), Vector2(55, 44), Vector2(36, 50), Vector2(26, 32), Vector2(60, 26)]
-const TREES := [[80, 40, 9], [62, 60, 8], [46, 56, 9], [28, 58, 8], [12, 48, 9], [40, 34, 10], [70, 32, 8], [12, 28, 9], [84, 20, 9], [54, 14, 8]]
+const TREES := [[80, 40, 9], [62, 60, 8], [52, 55, 9], [28, 58, 8], [12, 48, 9], [40, 34, 10], [78, 29, 8], [12, 28, 9], [84, 20, 9], [54, 14, 8]]
 const GUESTS := ["@Bev", "@Pim", "@Lou", "@Mavis"]
 
 
@@ -54,7 +54,7 @@ func build() -> void:
 	for i in 5: add("d_pricetag", TAGS[i].x, TAGS[i].y, 40, {"words": ["$9", "$14", "50c", "$3", "$99"][i]}, {"id": "tag%d" % i, "name": ["On the breeze", "On a robin", "On the shade", "On some moss", "On the sunset"][i], "fix": true, "free": true, "s": 1.5, "look": ["$9. THE BREEZE. (Per gust.)", "$14. ROBIN. (Batteries included.) The robin looks embarrassed.", "50c. SHADE. (Discount after dark.)", "$3. MOSS. (Hand reared.)", "$99. THE SUNSET. (Ask about our layaway.)"][i]}); p.things["tag%d" % i].reach = 2.6
 	add("d_scales", 56.0, 35.6, 0, {}, {"id": "scales", "name": "The weighing machine", "solid": true, "look": "You get on. \"ELEVEN,\" it says. It doesn't say eleven what."})
 	for i in 7: add("lamppost", [88, 72, 58, 44, 30, 18, 90][i], [50, 58, 48, 42, 42, 38, 30][i], 0, {}, {"solid": true})
-	bed(44.0, 30.0, 0, "a8b840", true)
+	bed(69.0, 41.0, 0, "a8b840", true)
 	sock(90.0, 12.0)
 	lines = {"@Gil": [[["Gil", "You break it, you've bought it. You LOOK at it, you've rented it."]]], "@The Largest Pear": [[["The Largest Pear", "Mind the bark. It's older than both of us."]]]}
 	fixes = {"@Gil": {"duster": [["Gil", "HA! Hey! That's four dollars!"]], "vacuum": [["Gil", "My HAIR! That's STOCK!"]]}, "@The Largest Pear": {"spray": [["The Largest Pear", "Oh, that's dewy. Thank you."]], "iron": [["The Largest Pear", "I'm MEANT to be this shape."]]}}

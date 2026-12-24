@@ -31,10 +31,10 @@ func build() -> void:
 	dreamland(76, 60, "3a6a68", 6, "7a7ac8", 0.66, {"bg": Color("0c0a26"), "sun": Color("8a90ff"), "se": 0.4, "sat": 1.15}, "phones", 18.0)
 	p.trees = [["d_phonetree", {"n": 1, "dark": true, "bare": 1}], ["mushroom", {}], ["mushroom", {}]]
 	p.spots = {"in": Vector3(66, 0, 51)}
-	var clear := [Vector2(66, 51), Vector2(58, 44), Vector2(41, 33), BIG, Vector2(44, 50), Vector2(62, 26), Vector2(28, 44), Vector2(10, 46)]
+	var clear := [Vector2(66, 51), Vector2(58, 44), Vector2(41, 33), BIG, Vector2(44, 50), Vector2(62, 26), Vector2(28, 44), Vector2(10, 46), Vector2(30, 24), Vector2(24, 29), Vector2(34, 17)]
 	for i in 58:
 		var at_ := Vector2(3.0 + fmod(i * 23.7, 70.0), 3.0 + fmod(i * 13.9, 54.0))
-		if clear.any(func(q: Vector2) -> bool: return q.distance_to(at_) < (9.5 if q == BIG else 4.6) or (absf((at_.x - q.x) - (at_.y - q.y)) < 5.0 and at_.x > q.x and at_.x < q.x + (12.0 if q == BIG else 8.0))): continue
+		if clear.any(func(q: Vector2) -> bool: return q.distance_to(at_) < (9.5 if q == BIG else 4.6) or (absf((at_.x - q.x) - (at_.y - q.y)) < 5.0 and at_.x > q.x and at_.x < q.x + (22.0 if q == BIG else 13.0))): continue
 		add("d_phonetree", at_.x, at_.y, i * 60, {"n": i % 8, "dark": i % 3 > 0}, {"s": 1.0 + (i % 4) * 0.35, "solid": true})
 	for i in 70:
 		var at_ := Vector2(2.0 + fmod(i * 17.9, 72.0), 2.0 + fmod(i * 7.3, 56.0))
@@ -126,7 +126,7 @@ func _red(_id: String) -> void:
 
 func _storm(id: String) -> void:
 	await g.wait(0.5)
-	g.bark({"storm0": "Six years of \"I'll call him on the weekend\". Gone.", "storm1": "It thunders in the bag for a bit, then has a nap.", "storm2": "The line hums. It's clear all the way through."}[id])
+	g.bark(["Six years of \"I'll call him on the weekend\". Gone.", "It thunders in the bag for a bit, then has a nap.", "The line hums. It's clear all the way through."][clampi(so_many("phones_storm"), 0, 2)])
 
 
 func _fetch(_id: String) -> void:
