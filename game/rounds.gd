@@ -12,6 +12,9 @@ var day: OneDay
 var season: Season
 var bell: Bell
 var again: Again
+var loose: Loose
+var sandbox: Sandbox
+var trouble: Trouble
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
 var _fly := 0.0
@@ -78,6 +81,14 @@ func _init() -> void:
 	bell.r = self
 	again = Again.new()
 	again.r = self
+	loose = Loose.new()
+	loose.r = self
+	sandbox = Sandbox.new()
+	sandbox.r = self
+	sandbox.nosy.r = self
+	sandbox.field.r = self
+	trouble = Trouble.new()
+	trouble.r = self
 
 
 func hand(game: Game) -> void:
@@ -92,12 +103,17 @@ func hand(game: Game) -> void:
 	bell.s = s
 	again.g = game
 	again.s = s
+	for q: RefCounted in [loose, sandbox, trouble, sandbox.nosy, sandbox.field]:
+		q.g = game
+		q.s = s
 
 
 func morning() -> void:
 	G.hour = maxf(G.hour, 9.0)
 	s.between.wake()
-	if not G.flags.has("rooms") or G.flags["rooms"].is_empty(): deal()
+	if not G.flags.has("rooms") or G.flags["rooms"].is_empty():
+		deal()
+		trouble.deal()
 	if s.town.p: s.town.settle()
 
 
@@ -105,7 +121,7 @@ func morning() -> void:
 func deal() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
-	var keys: Array = GUESTS.keys()
+	var keys: Array = GUESTS.keys().filter(func(k: String) -> bool: return not loose.has(k)) # those are in the street
 	if g.robot and g.robot.only != "" and g.robot.visits == 0 and not g.robot.visitors and not g.robot.regulars: keys = g.robot.only.split(",") # it's been told which ones to look at
 	var last: Array = G.flags.get("last_rooms", [])
 	var out := []
@@ -117,15 +133,18 @@ func deal() -> void:
 		if r in rooms or k in last and turn < 40: continue
 		rooms.append(r)
 		out.append({"key": k, "room": r, "seed": rng.randi() % 1000000, "twist": TWISTS.keys()[rng.randi() % TWISTS.size()], "done": false})
-		if out.size() == season.rooms(): break
+		if out.size() == sandbox.rooms(season.rooms()): break
 	if G.flags.has("rested") or made_up() > 2: # one of them's got two dreams in it
 		var mix := out.filter(func(w: Dictionary) -> bool: return w.key != back) # not the one with something to say
 		var q: Dictionary = mix[rng.randi() % mix.size()]
 		q["with"] = mash.partner(q.key, rng, out.map(func(w: Dictionary) -> String: return w.key))
 		if q["with"] != "": q["plain"] = false
 	season.deal(out, rng)
+	sandbox.deal(out, rng)
 	s.manner.deal(out, rng, back)
 	s.between.deal(out)
+	loose.fuses(out, rng)
+	sandbox.hurry(out)
 	if g.robot and g.robot.mash > 0: g.robot.pair_up(out)
 	G.flags["rooms"] = out
 	G.flags["last_rooms"] = out.map(func(q: Dictionary) -> String: return q.key)
@@ -151,14 +170,14 @@ func use(id: String) -> void:
 			Sound.play("key")
 			s.n = s.index["r_hello"]
 			var two: bool = q.get("with", "") != ""
-			await g.go("dream_" + d.key, "in", 225.0, d.key, ["Room %d, %s" % [d.room, TWISTS[q.twist][0] if not two else "and some of Room %d" % s.dreams[q["with"]].room if s.dreams[q["with"]].room != d.room else "twice"], d.called if not two else Mash.called(d.key, q["with"])])
+			await g.go("dream_" + d.key, "in", 225.0, d.key, ["Room %d, %s" % [int(q.room), TWISTS[q.twist][0] if not two else "and some of Room %d" % s.dreams[q["with"]].room if s.dreams[q["with"]].room != d.room else "twice"], d.called if not two else Mash.called(d.key, q["with"])])
 			await s.begin_step()
 			return
 
 
 func to_bed() -> void:
 	if not doors() == ["yourbed"]:
-		if await g.ask("You", "There are still rooms to do. They'd keep.", ["Do them. Up you get.", "They'd keep. Goodnight."]) == 0: return
+		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "They won't keep. They'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."]) == 0: return
 	else:
 		var i := await g.ask("You", "That's the lot. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit.", "Not yet."])
 		if i == 2: return
@@ -173,19 +192,26 @@ func to_bed() -> void:
 	await g.wait(1.0)
 	await g.ui.fade(1.0, 1.0)
 	if season.dow() == 6: await season.sum_up()
+	await loose.night()
 	G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+	if season.dow() == 0: sandbox.count("weeks")
 	G.flags["rooms"] = []
 	G.hour = 9.0
 	Sound.play("ring")
 	g.you.pose = "stand"
 	var n: int = int(G.flags.rested)
 	await g.ui.title(season.morning_name(n)[0], season.morning_name(n)[1], 0.05 if g.robot else 2.0, Art.pic("view-" + ["overlook", "main-street", "lobby", "diner", "edge"][n % 5]))
+	s.now = s.steps[s.n] # the night bell had its own
 	await g.go("town", "bed", 20.0)
 	morning()
-	s.now = s.steps[s.n]
 	s.show_goal()
 	G.save()
 	await season.say()
+	await sandbox.morning()
+	await loose.morning()
+	await trouble.morning()
+	s.show_goal()
+	G.save()
 
 
 # ---------------------------------------------------------------- a round
@@ -228,6 +254,38 @@ func add_steps() -> void:
 		out += _job(k, i, rng)
 	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][0])})
 	_put_in(s.between.weave(s.regulars.weave(out, r, d), r))
+
+
+## Steps that happen out in town, on an ordinary day of rounds: "o_0", "o_1" and on.
+func put_out(out: Array) -> void:
+	for i in out.size():
+		var st: Dictionary = out[i]
+		st.id = "o_%d" % i
+		st.place = "town"
+		st.cart = true
+		s.index[st.id] = s.steps.size()
+		s.steps.append(st)
+
+
+## Whatever was being seen to in town, left as it was.
+func leave_off() -> void:
+	chase = null
+	trouble.clean()
+	G.flags.erase("fixing")
+	G.flags.erase("putting")
+	loose.stop()
+	loose.drop_steps()
+	s.n = s.index["rest"]
+	s.town._part = ""
+	await s.begin_step()
+
+
+## Something's been caught, or found, or finished with.
+func loose_go(n: Node3D) -> void:
+	if not is_instance_valid(n): return
+	var t := n.create_tween()
+	t.tween_property(n, "scale", Vector3.ONE * 0.01, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	t.tween_callback(n.queue_free)
 
 
 func _put_in(out: Array) -> void:
@@ -525,7 +583,7 @@ func _ceiling(_id: String, who_: String, a: int) -> void:
 
 const SHAPES := [["The Lesser Teapot", [[0.2, 0.3], [0.05, 0.5], [0.25, 0.7], [0.3, 0.95], [0.7, 0.95], [0.78, 0.6], [0.98, 0.35], [0.7, 0.3], [0.45, 0.1]], "The Teapot! It pours to the west. That's why it's damp."], ["The Bed, Unmade", [[0.05, 0.2], [0.08, 0.9], [0.3, 0.7], [0.9, 0.75], [0.95, 0.95], [0.97, 0.5], [0.5, 0.4], [0.2, 0.45]], "The Bed. Sailors used to steer by it. They were very late."],
 	["The Goose", [[0.1, 0.35], [0.22, 0.2], [0.3, 0.55], [0.5, 0.6], [0.95, 0.35], [0.8, 0.8], [0.55, 0.92], [0.3, 0.8], [0.18, 0.4]], "It's a goose. It was always going to be a goose."], ["The Left Shoe", [[0.15, 0.05], [0.15, 0.7], [0.1, 0.95], [0.9, 0.95], [0.92, 0.7], [0.55, 0.55], [0.45, 0.05]], "The Left Shoe. Nobody's found the right one. They've got telescopes."],
-	["The Key to Something", [[0.05, 0.4], [0.2, 0.15], [0.35, 0.4], [0.95, 0.42], [0.95, 0.75], [0.82, 0.6], [0.7, 0.75], [0.6, 0.58], [0.2, 0.7]], "It's a key. It's got a number on it. It's too far away to read."], ["The Second Mesa", [[0.05, 0.95], [0.2, 0.3], [0.42, 0.28], [0.5, 0.7], [0.6, 0.35], [0.85, 0.32], [0.98, 0.95]], "Two hills. Or somebody's knees. It depends how you're lying."]]
+	["The Key to Something", [[0.05, 0.4], [0.2, 0.15], [0.35, 0.4], [0.95, 0.42], [0.95, 0.75], [0.82, 0.6], [0.7, 0.75], [0.6, 0.58], [0.2, 0.7]], "It's a key. It's got a number on it. It's too far away to read."], ["The Second Mesa", [[0.05, 0.95], [0.2, 0.3], [0.42, 0.28], [0.5, 0.7], [0.6, 0.35], [0.85, 0.32], [0.98, 0.95]], "Two hills. Nobody ever steered by it. You'd only have hit the hills."]]
 
 
 func _put_tray(id: String, a: int) -> void:
@@ -552,6 +610,7 @@ func finish(name_: String, line: String) -> void:
 		if q.key == r.key: q.done = true
 	var two := mash.on()
 	season.did_room()
+	sandbox.count("rooms")
 	G.flags["made_up"] = int(G.flags.get("made_up", 0)) + 1
 	clear_steps()
 	s.n = s.index["rest"]
@@ -566,12 +625,17 @@ func finish(name_: String, line: String) -> void:
 	g.tip(4.0 + int(r.seed) % 9 * 0.75)
 	if int(G.flags.made_up) % 3 == 0: g.postcard()
 	await s.begin_step()
+	await loose.tick_over()
+	s.show_goal()
+	G.save()
 
 
 func tick(dt: float) -> void:
 	_t += dt
 	day.tick(dt)
 	bell.tick(dt)
+	loose.tick(dt)
+	sandbox.tick(dt)
 
 
 ## How many beds have been made since the story paused for breath.

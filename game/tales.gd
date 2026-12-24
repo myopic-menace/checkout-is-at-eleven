@@ -1,6 +1,9 @@
 class_name Tales
 ## What gets told round the fire. One a night, in this order, and then they start again, because everybody's asked for the one about the goose.
 
+## The ones that are really about something else. They're only for people who are in the story.
+const HINTS := [0, 10, 13]
+
 const ALL := [
 	["The logs settle. Somebody clears their throat.", ["Lou", "First winter I was ranger, a man came down off the north mesa in his socks. Said he'd taken his boots off at the top so as not to wake anybody."], ["Lou", "I said, wake who? And he looked at me as if I was the one in socks."], ["Lou", "I've done it myself, since. You feel better for it."]],
 	["Pim's holding a flashlight under a very serious chin. It isn't switched on.", ["Pim", "This is a TRUE story. There was a goose. And it checked IN."], ["You", "To the motel?"], ["Pim", "Room 6. It paid in cash. And in the morning the bed was made. And there was a TIP."], ["Pim", "Nobody's ever found out who the goose WAS."], ["Doris", "It was a lovely goose."]],

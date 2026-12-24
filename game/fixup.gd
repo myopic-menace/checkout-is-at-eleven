@@ -297,7 +297,9 @@ func _fire() -> void:
 	G.flags["tales"] = k + 1
 	g.cam(Vector3(66.6, 0, 57), 9.0)
 	Sound.play("rustle", -8.0, 0.7)
-	await g.talk(Tales.ALL[k % Tales.ALL.size()])
+	var l := range(Tales.ALL.size())
+	if s.rounds.sandbox.on(): l = l.filter(func(i: int) -> bool: return not i in Tales.HINTS)
+	await g.talk(Tales.ALL[l[k % l.size()]])
 	g.cam_back()
 	if k < Tales.ALL.size() and k % 4 == 3: g.postcard()
 	G.save()

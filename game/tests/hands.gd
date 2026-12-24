@@ -106,12 +106,12 @@ func _ready() -> void:
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await frames(150)
-	check(page() is Game.TitlePage and page().rows.size() == 4, "the title is showing, with nothing to go back to")
+	check(page() is Game.TitlePage and page().rows.size() == 5, "the title is showing, with nothing to go back to")
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "quick", "left", "facts", "endings", "saving", "oneday", "again"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, quick, left, facts, endings, saving, oneday, again]:
+	if only in ["games", "cart", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, quick, left, facts, endings, saving, oneday, again, motel]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -316,10 +316,11 @@ func games() -> void:
 	var sled := page() as Small.Sled
 	for i in 3600:
 		if sled.ended: break
-		stick(Vector2(sin(i / 50.0), 0))
+		var next: Array = sled.things.filter(func(q: Array) -> bool: return q[2] == 0 and not q[3] and q[0] > sled.gone) # it used to swing about and hope, and one time in fifty it got none
+		stick(Vector2(clampf((next[0][1] - sled.x) * 4.0, -1.0, 1.0) if not next.is_empty() else 0.0, 0))
 		await frames(1)
 	stick(Vector2.ZERO)
-	check(sled.ended and sled.got > 0, "a tray can be ridden to the bottom, with %d mittens" % sled.got)
+	check(sled.ended and sled.got > 5, "a tray can be ridden to the bottom, with %d mittens" % sled.got)
 	await frames(200)
 	run.call(Small.Wheel.new({"prizes": ["One.", "Two.", "Three."]}))
 	await frames(110)
@@ -655,7 +656,7 @@ func saving() -> void:
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 6, "back at the title, with a game to go back to")
+	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 7, "back at the title, with a game to go back to")
 	G.wipe()
 	await press(JOY_BUTTON_A)
 	await frames(90)
@@ -801,3 +802,106 @@ func again() -> void:
 	await frames(60)
 	await read_on()
 	check(not g.story.steps.any(func(st: Dictionary) -> bool: return st.has("woven")), "and none of it for somebody new")
+
+
+## Just the motel, from the title to a dream that's out in the street, and stopping in the middle of putting it back.
+func motel() -> void:
+	await jump("maureen")
+	var other := G.path
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	await pick("Just the motel")
+	await frames(5)
+	check(page() is Mini.Menu and g.story.rounds.sandbox.pending.start == 0, "there's a page to set it up on")
+	await pick("Start from", JOY_BUTTON_DPAD_RIGHT)
+	await pick("How strange", JOY_BUTTON_DPAD_RIGHT)
+	check(g.story.rounds.sandbox.pending.start == 1 and g.story.rounds.sandbox.pending.strange == 2, "everything on it can be turned")
+	await snap("motel")
+	for i in 3: await pick("An odd rule", JOY_BUTTON_DPAD_RIGHT)
+	check(g.story.rounds.sandbox.pending.rules.size() == 1, "and an odd rule put in")
+	g.story.rounds.sandbox.pending.rules = ["tiny"]
+	g.story.rounds.sandbox.pending.unlucky = 0
+	await pick("Open up")
+	await frames(40)
+	check(page() is Maker, "then somebody's made to live in it")
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.story.now.id == "rest" and g.story.rounds.sandbox.on() and G.path != other and g.tools().size() == 4, "and it opens, in a place of its own, with everything on the cart")
+	check(g.you.scale.x < g.you.tall * 0.7 and G.flags.rooms.size() == 2, "it's how it was set: small, and quiet")
+	await beside("sand_board")
+	await press(JOY_BUTTON_A)
+	await frames(6)
+	check(page() is Mini.Menu, "the noticeboard opens")
+	await pick("What sort of town it is")
+	await frames(4)
+	await pick("An odd rule", JOY_BUTTON_DPAD_RIGHT)
+	await pick("That'll do")
+	await frames(6)
+	check(page() == null and not g.story.rounds.sandbox.rule("tiny") and g.you.scale.x > g.you.tall * 0.9, "and changes it there and then")
+	G.tips = 61.0
+	await beside("sand_board")
+	await press(JOY_BUTTON_A)
+	await frames(6)
+	await pick("The field over the road")
+	await frames(4)
+	await pick("A duck pond")
+	check(page() is Mini.Menu and G.tips == 61.0, "the pond's more than there is in the jar")
+	await pick("A wheel of luck")
+	await frames(120)
+	await read_on()
+	check(page() == null and G.tips < 2.0 and g.place.things.has("field_wheel") and g.busy == 0, "the wheel isn't, and it goes up over the road")
+	await beside("field_wheel")
+	await press(JOY_BUTTON_A)
+	await frames(240)
+	await read_on()
+	check(int(G.flags.get("spun", -1)) == 0 and g.busy == 0, "it can be spun, once a day")
+	var l := g.story.rounds.loose
+	for q: Dictionary in G.flags.rooms: q["wait"] = -1
+	G.flags.rooms[0].merge({"key": "tide", "wait": 0, "seed": 4}, true)
+	l.tick_over()
+	await frames(20)
+	await read_on()
+	check(l.all().size() == 1 and l.all()[0].key == "tide" and s_("@Leon") != null, "a room that's left comes out under the door")
+	var was: int = l._run.size()
+	g.put_you(l._run[0][0].position * Vector3(1, 0, 1), 0.0) # where it is, not the middle of where it goes round
+	await frames(20)
+	check(l._run.size() < was and int(l.all()[0].got) > 0, "things in it can be caught by walking into them")
+	var at: Vector3 = g.place.things["@Leon"].at
+	g.put_you(g.place.nearest_free(at + Vector3(0.9, 0, 0.9)), 225.0)
+	await frames(6)
+	await press(JOY_BUTTON_A)
+	for i in 200:
+		if g.story.now.get("id", "").begins_with("o_") and g.busy == 0: break
+		await press(JOY_BUTTON_A)
+		await frames(6)
+	check(g.story.now.id == "o_0", "whoever's asleep in it can be asked to come home")
+	for i in 9: # as far as the walk
+		if g.story.now.has("goal") and g.story.now.goal.begins_with("Walk"): break
+		g.story.n += 1
+		await g.story.begin_step()
+	G.save()
+	var step: String = g.story.now.id
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.story.now.id == step and l.all().size() == 1, "stopping halfway home carries on from there")
+	g.put_you(g.place.spots.bed, 270.0)
+	await frames(6)
+	await press(JOY_BUTTON_A)
+	for i in 60:
+		if g.story.now.get("id", "") == "rest": break
+		if g.ui.choices.get_child_count() > 0:
+			await press(JOY_BUTTON_DPAD_DOWN)
+			await frames(30) # any sooner, and it's not taken for an answer
+		await press(JOY_BUTTON_A)
+		await frames(8)
+	check(g.story.now.id == "rest" and l.all().size() == 1 and l.putting().is_empty(), "it can be left for another day")
+
+
+func s_(id: String) -> Variant: return g.place.things.get(id)
