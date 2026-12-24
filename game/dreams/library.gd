@@ -44,7 +44,7 @@ func build() -> void:
 	add("d_bigchair", 88, 40, 200, {}, {"solid": true, "s": 0.6})
 	for i in 3: add("d_page", [64.0, 40.0, 88.0][i], [38.4, 56.0, 31.0][i], 0, {}, {"id": "page%d" % i, "name": "A chapter", "free": true, "s": 1.4})
 	for q: Array in [[12, 26, 5], [36, 27.4, 5], [60, 30, 0], [80, 31, 0], [20, 45, 0], [46, 49, 0]]: add("d_ladder", q[0], q[1], 0, {}, {"solid": true})
-	for i in 12: add("d_booktower", 8.0 + fmod(i * 31.7, 84.0), [58.0, 33.0, 60.0, 12.0][i % 4] + fmod(i * 1.3, 2.0), i * 40, {"n": i}, {"solid": true, "s": 0.8 + (i % 3) * 0.3})
+	for i in 12: add("d_booktower", 8.0 + fmod(i * 31.7, 84.0), [58.0, 33.0, 60.0, 10.4][i % 4] + fmod(i * 1.3, 2.0), i * 40, {"n": i}, {"solid": true, "s": 0.8 + (i % 3) * 0.3})
 	for i in 7: add("lamppost", [92, 66, 50, 34, 14, 58, 82][i], [60, 52, 36, 32, 52, 14, 20][i], 0, {}, {"solid": true})
 	add("d_ajar", 37.0, 27.0, 0, {"c": "ffd890"}, {"id": "gap", "name": "A gap in the shelf", "s": 0.5, "free": true, "y": 1.2}); p.things["gap"].reach = 2.6; p.things["gap"].at = Vector3(37.0, 0, 28.0)
 	node("gap").position.y = 0.9

@@ -55,7 +55,7 @@ func build() -> void:
 		var q := Vector3(4.0 + fmod(i * 37.3, 88.0), 0, 6.0 + fmod(i * 23.9, 62.0))
 		if isles.all(func(l: Array) -> bool: return Vector2(q.x - l[0], q.z - l[1]).length() > float(l[2]) + 2.6):
 			add(["reeds", "d_platepad", "d_lotus", "reeds"][i % 4], q.x, q.z, i * 50, {"r": 1.2 + (i % 3) * 0.6}, {"s": 1.6 if i % 4 != 1 else 1.0}).position.y = -0.5
-	add("lamppost", 87.0, 60.0, 0, {}, {"solid": true}); add("lamppost", 73.6, 62.0, 0, {}, {"solid": true}); add("bush", 84.6, 62.6, 0, {}, {"solid": true})
+	add("lamppost", 87.0, 60.0, 0, {}, {"solid": true}); add("lamppost", 73.6, 62.0, 0, {}, {"solid": true}); add("bush", 80.4, 63.4, 0, {}, {"solid": true})
 	for i in 5: add(["reeds", "flowerbed"][i % 2], [73.4, 75.0, 87.4, 81.0, 72.6][i], [54.4, 64.6, 55.6, 65.6, 59.6][i], i * 40, {}, {})
 	bed(58.0, 33.0, 0, "c88a28", true)
 	sock(15.4, 47.0)

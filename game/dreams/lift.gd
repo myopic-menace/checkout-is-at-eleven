@@ -148,12 +148,14 @@ func _rider(id: String) -> void:
 		4: ["DING. The woods.", ["The Penguin", "Is that a BEAR? Is it a bush? I'm not going to wait and see."], ["The Cactus", "They're all so TALL. They're all looking at my scarf."], ["The Deckchair", "Somebody'll put me on a FIRE."], ["The Owl", ""]]}
 	var guess := 0
 	var tries := 0
+	var left := [1, 2, 3, 4] # nobody's taken to the same wrong floor twice
 	while true:
-		guess = await g.ask("You", "Which button?", ["The seaside", "The desert", "The snow", "The woods"]) + 1
+		guess = left[await g.ask("You", "Which button?", left.map(func(q: int) -> String: return FLOORS[q]))]
 		tries += 1
 		if g.robot and tries > 2: guess = TO[i]
 		await _go(guess)
 		if guess == TO[i]: break
+		left.erase(guess)
 		await g.talk([no[guess][0], no[guess][i + 1], "You shut the gate again."])
 	after("lift_riders:" + id)
 	await g.talk([[["The Penguin", "Oh. Oh, LOOK at it. It's all been put away so NEATLY."], "It lies down on its front, and goes."], [["The Cactus", "Now, THAT'S nothing. That's nothing as far as you can SEE."], "It takes its hat off. It's got a flower under it."], [["The Deckchair", "It's in and OUT! It's in and out all the TIME!"], "It opens right out. You hadn't known it had been holding itself in."], [["The Owl", "Ah. Yes. \"Who,\" you'll ask. And I'll say, \"Precisely.\""], "Somebody in the trees asks it something. It shuts its eyes, it's so pleased."]][i])
