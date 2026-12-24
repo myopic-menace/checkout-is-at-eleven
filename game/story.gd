@@ -23,6 +23,7 @@ var dreams := {}
 var town: Town
 var days: Days
 var week: Week
+var later: Later
 var rounds: Rounds
 var running := false
 var _seen_lines := {}
@@ -35,9 +36,11 @@ func _init() -> void:
 	days.s = self
 	week = Week.new()
 	week.s = self
+	later = Later.new()
+	later.s = self
 	rounds = Rounds.new()
 	rounds.s = self
-	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new()]:
+	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new()]:
 		d.s = self
 		dreams[d.key] = d
 	steps = days.steps()
@@ -59,6 +62,7 @@ func make(which: String) -> Place:
 	town.g = g
 	days.g = g
 	week.g = g
+	later.g = g
 	rounds.g = g
 	if which.begins_with("dream_"):
 		var d: Dream = dreams[which.trim_prefix("dream_")]
@@ -76,6 +80,7 @@ func start() -> void:
 	town.g = g
 	days.g = g
 	week.g = g
+	later.g = g
 	rounds.g = g
 	for d: Dream in dreams.values(): d.g = g
 	if rounds.on(): rounds.add_steps()
@@ -96,6 +101,10 @@ func stop() -> void:
 
 func begin_step() -> void:
 	now = steps[n]
+	if now.id == "rest" and not G.flags.has("nine"): # the story used to stop here, and now it goes on
+		G.flags["rested"] = 0
+		n = index["seven"]
+		now = steps[n]
 	G.step_id = now.id
 	if now.has("day"): G.day = now.day
 	if now.has("hour"): G.hour = now.hour
@@ -225,6 +234,7 @@ func tick(dt: float) -> void:
 	if G.place == "town":
 		town.tick(dt)
 		week.tick(dt)
+		later.tick(dt)
 	rounds.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
 	if now.has("live") and g.busy == 0:

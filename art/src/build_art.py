@@ -35,7 +35,9 @@ save(SRC + '/titles/01-skyfish.jpg', 'title', (2560, 1440), quality=86)
 
 # The second lot of dreams: the painting, and which bit of it is in the snow globe it leaves behind (middle and width, out of 1).
 DREAMS = {'tide': ('07-low-tide', 0.42, 0.40, 0.50), 'train': ('08-night-train', 0.80, 0.34, 0.40), 'mountain': ('10-bedsheet-mountain', 0.62, 0.40, 0.52), 'jelly': ('12-jelly-canyon', 0.77, 0.42, 0.48),
-          'roller': ('16-roller-valley', 0.42, 0.52, 0.46), 'gameshow': ('29-desert-game-show', 0.66, 0.52, 0.52)}
+          'roller': ('16-roller-valley', 0.42, 0.52, 0.46), 'gameshow': ('29-desert-game-show', 0.66, 0.52, 0.52),
+          'library': ('17-library-cliffs', 0.36, 0.30, 0.46), 'choir': ('30-mountain-choir', 0.74, 0.32, 0.46), 'quarry': ('13-quiet-quarry', 0.56, 0.36, 0.48), 'weather': ('19-weather-market', 0.80, 0.40, 0.44),
+          'cake': ('24-cake-city', 0.70, 0.36, 0.52), 'golf': ('23-mountain-golf', 0.24, 0.30, 0.42)}
 
 
 def globe(path, name, cx, cy, wide):

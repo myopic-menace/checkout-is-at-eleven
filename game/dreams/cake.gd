@@ -1,0 +1,203 @@
+class_name Cake
+extends Dream
+## Room 9 again. Reggie's best man at a wedding. The wedding's on top of the cake, and so is the town.
+
+var _t := 0.0
+var _lit: Array = [0.0, 0.0, 0.0, 0.0, 0.0] # how long till each candle's alight again. Nothing means that it's alight now
+var _said := -1
+var _rings: Chase
+const C := Vector2(43, 43)
+const R := [37.0, 28.0, 19.0, 9.5] # how wide each storey is
+const UP := 3.0
+const CANDLES := [15.0, 32.0, 49.0, 66.0, 83.0] # where they are round the first storey
+
+
+func _init() -> void:
+	key = "cake"
+	room = 9
+	guest = "Reggie"
+	called = "Cake City"
+
+
+func steps() -> Array:
+	return [
+		{"id": "reggie", "goal": "Find Reggie", "sub": "Follow the cravat.", "at": "@Reggie", "do": _reggie},
+		{"id": "candles", "goal": "Blow the candles out", "sub": "All five at once. They're the sort that come back.", "start": _start, "live": _candles, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 6.6, 0), "do": _out},
+		{"id": "groom", "goal": "Talk to The Groom", "sub": "Second storey. He's got cold feet. He's standing in a sorbet.", "at": "@The Groom", "do": _groom},
+		{"id": "rings", "goal": "Catch the rings", "sub": "They've rolled off. They're only round. It's not their fault.", "start": _drop, "live": func(dt: float) -> bool: return _rings != null and _rings.tick(dt), "bot": func() -> Vector3: return _rings.nearest() if _rings else you(), "arrow": func() -> Vector3: return (_rings.nearest() if _rings else you()) + Vector3(0, 2.0, 0), "do": _ringed},
+		{"id": "speech", "goal": "Go up to the wedding", "sub": "Right at the top. Everybody's waiting.", "at": "@The Bride", "do": _speech},
+		{"id": "bed", "goal": "Make the bed", "sub": "The honeymoon suite. It's marzipan.", "at": "bed", "verb": "Make it", "do": _bed}]
+
+
+func build() -> void:
+	dreamland(92, 92, "f4e8dc", 15, "a088a8", 0.48, {"bg": Color("142a48"), "sun": Color("ffb890"), "se": 0.9, "rot": Vector3(-28, 64, 0), "sat": 1.12}, "cake", 18.0)
+	p.beyond = false
+	p.low = -3.0
+	p.cliff = Color("fff2e6")
+	p.cliff_p = 15
+	p.spots = {"in": Vector3(82, 0, 84)}
+	p.raise(0, 0, 92, 92, 0.0, Color("5a7a50"), 6)
+	for i in 4: p.mound(C.x, C.y, R[i], UP * (i + 1), Color(["fff4ea", "ffeef0", "fff8e8", "fffaf4"][i]), 15)
+	# up the sides that face us: right, left, right, left
+	for i in 4:
+		var off: float = [10.0, 8.0, 4.0, 2.0][i]
+		var edge := int(sqrt(R[i] * R[i] - off * off))
+		for j in 7:
+			var h := UP * (i + 1) - 0.42 - j * 0.42
+			if i % 2 == 0: p.raise(int(C.x + off) - 2, int(C.y) + edge + j, 5, 1, h, Color("ffc0cc" if j % 2 else "fff4ea"), 15)
+			else: p.raise(int(C.x) + edge + j, int(C.y + off) - 2, 1, 5, h, Color("ffc0cc" if j % 2 else "fff4ea"), 15)
+	for i in 4: # icing, all round where it shows
+		var n := int(R[i] * 0.95)
+		for j in n:
+			var a := -0.75 + j * (3.05 / n)
+			var q: Vector2 = C + Vector2.from_angle(a) * (R[i] - 0.1)
+			var up: float = p.floor_at(Vector3(C.x + cos(a) * (R[i] + 1.4), 0, C.y + sin(a) * (R[i] + 1.4)))
+			if up > UP * i + 0.2: continue
+			var m := add("d_swag", q.x, q.y, 90.0 - rad_to_deg(a), {"w": 3.05 * R[i] / n + 0.3}, {})
+			m.position = Vector3(q.x, UP * (i + 1), q.y)
+	who("Reggie", 72.4, 82.0, 30)
+	being("The Groom", 60.4, 57.0, 50, 1.2); add("d_basket", 62.0, 58.6, 0, {"n": 2}, {})
+	being("The Bride", 45.0, 45.6, 45, 1.2)
+	add("d_rings", C.x - 0.5, C.y - 4.0, 0, {}, {"solid": true})
+	for i in 5:
+		var q := _candle(i)
+		add("d_bigcandle", q.x, q.z, 0, {"n": i}, {"id": "candle%d" % i, "name": "A candle", "solid": true, "look": "It's as tall as a house. It's vanilla."})
+		add("d_flame", q.x, q.z, 0, {}, {"id": "flame%d" % i, "name": "The flame"}); node("flame%d" % i).position.y = q.y + 4.7
+	for i in 22: # everybody's come
+		var a := 0.1 + fmod(i * 0.61, 1.5)
+		var r: float = [23.5, 14.0, 33.0][i % 3]
+		var q := C + Vector2.from_angle(a) * r
+		if q.distance_to(Vector2(60.4, 57)) > 4.0: add("d_choux", q.x, q.y, 45, {}, {"s": 1.0 + (i % 3) * 0.2})
+	for i in 6: add("d_choux", C.x + 3.0 + i * 1.0 - (3.0 if i > 2 else 0.0), C.y + (6.6 if i < 3 else 5.0), 200, {}, {"s": 0.9})
+	for i in 12:
+		var a := -0.6 + i * 0.25
+		var q := C + Vector2.from_angle(a) * 41.4
+		if q.x < 91 and q.y < 91 and q.distance_to(Vector2(53, 82)) > 6.0: add("lamppost", q.x, q.y, 0, {}, {"solid": true})
+	for i in 9: add("pine", [88, 86, 66, 58, 89, 12, 6, 88, 80][i], [70, 60, 89, 88, 90, 86, 80, 12, 6][i], i * 40, {"n": i % 3}, {"solid": true, "s": 1.3})
+	for i in 7: add("d_cakeslice", [78, 84, 70, 30, 22, 82, 87][i], [76, 78, 87, 88, 84, 30, 40][i], i * 50, {}, {"solid": true, "s": 1.2})
+	bed(77.0, 88.0, 90, "ffb0c0", true)
+	sock(16.0, 88.4)
+	_lit = [0.0, 0.0, 0.0, 0.0, 0.0]
+	_said = -1
+	lines = {"@Reggie": [[["Reggie", "I have a speech in every pocket. I don't care for any of them."]]], "@The Groom": [[["The Groom", "Is it me, or is it melting in here?"]]], "@The Bride": [[["The Bride", "Is he coming? Is he still HARD?"], "She's sugar. It's a reasonable question."]]}
+	fixes = {"@The Groom": {"duster": [["The Groom", "That's icing sugar. That's my SHOULDERS."]], "iron": [["The Groom", "NO HEAT! NO HEAT!"]]}, "@Reggie": {"iron": [["Reggie", "The cravat, if you'd be so kind. And we shan't mention it."]]}}
+
+
+func _candle(i: int) -> Vector3:
+	var q := C + Vector2.from_angle(deg_to_rad(CANDLES[i])) * 32.6
+	return Vector3(q.x, UP, q.y)
+
+
+func after(id: String) -> void:
+	match id:
+		"cake_candles":
+			for i in 5: node("flame%d" % i).visible = false
+		"cake_speech":
+			node("bed").visible = true
+			var n := node("@The Groom")
+			n.position = Vector3(43.4, UP * 4, 46.4)
+			p.things["@The Groom"].at = n.position
+			var f: Person = p.folk["Reggie"]
+			f.position = Vector3(47.6, UP * 4, 46.0)
+			p.things["@Reggie"].at = f.position
+
+
+func tick(dt: float) -> void:
+	_t += dt
+	for i in 5:
+		var f := node("flame%d" % i)
+		if f and f.visible: f.scale = Vector3(1.0 + sin(_t * 9.0 + i) * 0.06, 1.0 + sin(_t * 7.0 + i * 2) * 0.12, 1.0)
+
+
+func _start() -> void: _said = -1
+
+
+## The next one to do: the nearest that's alight.
+func _next() -> Vector3:
+	var best := INF
+	var out := you()
+	for i in 5:
+		if _lit[i] > 0.0: continue
+		var q := _candle(i)
+		q += (you() * Vector3(1, 0, 1) - q * Vector3(1, 0, 1)).normalized() * 1.5
+		var d := (q * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1))
+		if d < best:
+			best = d
+			out = q
+	return out * Vector3(1, 0, 1)
+
+
+func _candles(dt: float) -> bool:
+	var left := 0
+	for i in 5:
+		var f := node("flame%d" % i)
+		if _lit[i] > 0.0:
+			_lit[i] -= dt
+			if _lit[i] <= 0.0:
+				f.visible = true
+				Sound.play("pop", -6.0, 0.8)
+			elif _lit[i] < 3.0: f.visible = fmod(_lit[i], 0.5) < 0.12 # it's thinking about it
+		elif (_candle(i) * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1)) < 2.5:
+			_lit[i] = 34.0 if Settings.easy else 21.0
+			f.visible = false
+			Sound.play("whoosh", -2.0, 1.2)
+			g.bark(["Pffff.", "You blew. It's gone. It's looking at you.", "Phoo.", "That one had a go at your eyebrows.", "Hff."][i])
+		if _lit[i] <= 0.0: left += 1
+	if left != _said:
+		_said = left
+		g.ui.goal("Blow the candles out", "All five at once. They're the sort that come back.  %d\u00a0to\u00a0go" % left)
+	return left == 0
+
+
+func _reggie(_id: String) -> void:
+	g.cam(Vector3(48, 8, 50), 72.0)
+	await g.talk(["Room 9 smells of almonds.", "It's a cake. It's four storeys, and each storey's got streets on it, and lamps, and people going home. They're buns. They've all got hats on."])
+	g.cam_back()
+	await g.talk([["Reggie", "There you are. Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I've a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
+		["You", "And then?"], ["Reggie", "And then one gets one's coat."], ["Reggie", "But there's a difficulty. Someone's put candles on it. It isn't a birthday. They're melting the first floor, and there's a family living there."]])
+
+
+func _out(_id: String) -> void:
+	Sound.play("cheer", -4.0)
+	await g.talk(["Pfff. All five. There's a second when nobody dares move, in case they've noticed.", "They've noticed. They stay out. They're impressed.", ["Reggie", "(from below) Did you make a WISH?"], ["You", "I wished they'd stay out."], ["Reggie", "(from below) How practical."]])
+
+
+func _groom(_id: String) -> void:
+	await g.talk([["The Groom", "I can't do it. I've got cold feet."], ["You", "You're standing in a sorbet."], ["The Groom", "I'm SUGAR! It's the only thing keeping me UP!"], ["The Groom", "What if I'm only decoration? I've been on top of this for years. We've been side by side. Looking straight ahead. I've never even seen her FACE. We've got the same BASE."]])
+	var i := await g.ask("You", "(He's sweating. It's syrup.)", ["\"Turn round and look, then.\"", "\"She's just asked if you're still hard.\"", "\"Everybody's only decoration. It's a lovely cake.\""])
+	await g.talk([["The Groom", ["Just... turn round? You can DO that?", "She ASKED about me?", "...That's the nicest thing anybody's said to me on a plinth."][i]], ["The Groom", "Right. RIGHT. Tell Reggie I'm coming up. Has he got the rings?"], "Something goes \"ting\". Something else goes \"ting\". It's the noise of two rings, going down a flight of stairs."])
+
+
+func _drop() -> void:
+	if _rings and not _rings.left.is_empty() and is_instance_valid(_rings.left[0][0]): return
+	_rings = Chase.on(g, "Catch the rings", [Vector3(52, 0, 63.6), Vector3(64.6, 0, 48)],
+		func(i: int, at_: Vector3) -> Node3D:
+			var n := add("d_ring", at_.x, at_.z, i * 90, {}, {"s": 1.1})
+			n.position.y = p.floor_at(at_)
+			return n,
+		["One. It's got YOURS inside it.", "Two. This one's got ALSO YOURS."], 5.0)
+	_rings.fly = 0.15
+
+
+func _ringed(_id: String) -> void:
+	await g.talk(["They're warm. They've had a run.", ["Reggie", "(from below) Have I lost the rings?"], ["You", "I've found them!"], ["Reggie", "(from below) LAUGHTER!"], "The buns laugh. It's lovely. It's a very soft noise."])
+
+
+func _speech(_id: String) -> void:
+	after("cake_speech")
+	node("bed").visible = false
+	g.cam(Vector3(45, 13, 45), 17.0)
+	await g.talk(["Everybody's here. The Groom has turned round. So has The Bride. They've been looking at each other for some time.", ["The Bride", "You've got a little spoon-mark on your ear."], ["The Groom", "You've got a DIMPLE. I've been stood next to a DIMPLE."], ["Reggie", "Ahem. If I may. I have a speech."], "He looks in one pocket. He looks in the other. He looks at the two of them.", ["Reggie", "..."], ["Reggie", "I seem to have only the one about a goat."]])
+	var i := await g.ask("Reggie", "(whispering) You there. In the apron. What does one actually SAY?", ["\"Say what you'd want somebody to say.\"", "\"Sit down, Reggie. Stay for the dancing.\"", "\"The goat one. Everybody likes a goat.\""])
+	if i == 2: await g.talk([["Reggie", "Very well. There was once a goat, and it stood next to another goat for eleven years, and it never once turned its head."], ["Reggie", "And it was a DAMN fool."], "That's the whole of it. There isn't a dry bun in the house."])
+	else: await g.talk([["Reggie", "I've stood next to a great many people at the very best moment of their lives." if i == 0 else "Stay? One doesn't... nobody's ever... there's never a chair with one's name on."], ["Reggie", "And then I've gone and got my coat." if i == 0 else "There's a chair. It's a macaroon. It's got REGGIE on it, in icing."], ["Reggie", "I believe I'd have liked to be asked to dance." if i == 0 else "I seem to have something in my eye. It's a sprinkle. It's certainly a sprinkle."]])
+	Sound.play("win")
+	Sound.play("cheer", -4.0)
+	g.stage.shake = 0.5
+	await g.talk(["The bells go. The big rings on the top turn round, and ring. That's what they were for.", "A bun in a very good hat holds out its hand. It hasn't got a hand. It holds out its cream.", ["Reggie", "Madam. I warn you. I lead."]])
+	g.cam_back()
+	node("bed").visible = true
+
+
+func _bed(_id: String) -> void:
+	await tuck(func() -> void: await s.days.out_of(key))
