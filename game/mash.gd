@@ -148,6 +148,8 @@ const MIND := {
 		"things": [["d_bagfind", {"n": 0}, 0.9, "A torch"], ["d_bagfind", {"n": 1}, 0.8, "Half a cracker, with marshmallow"], ["d_bagfind", {"n": 3}, 0.7, "A bear called Barnaby"]], "run": ["marshmallows", "d_bagfind", "It bounces. It's a bit fluffy. It's from 1998.", 0.7],
 		"voice": "Zzz. There's {stuff} in with me. Zzz. It's all right. There's room.", "lost": "Zzz. I've rolled over. Zzz. I think I've rolled into {place}. Zzz.", "met": "Zzz. {who} snores. Zzz. It's NICE. It's like the sea. Zzz.", "swap": "Zzz. Is that {thing}? Zzz. Put it down the side. Everything's down the side."}}
 
+## Dreams in pieces, where nobody can be walked home and there's nowhere to race: the pieces don't join up.
+const PIECES := ["jelly", "train", "orbit", "lift", "china"]
 ## What anybody says about a thing that isn't theirs.
 const NOT_MINE := ["It's very nice. It isn't mine.", "No. Mine had a name on it. It was my name.", "I've never seen it before. It's looking at me as though I have.", "I'd remember that.", "I had one just like it. No, I didn't."]
 const NOT_BIG := ["NOT MINE. I HAVE LICKED IT, SO IT COULD BE.", "NO. BUT I WILL LOOK AFTER IT. FOR EVER.", "THIS IS NOT MINE. THIS SMELLS OF SOMEBODY'S UNCLE."]
@@ -162,9 +164,9 @@ static func say(line: String, what: Dictionary, who: String) -> String:
 	return out.to_upper() if who == "Biscuit" else out
 
 
-func on() -> bool: return r.on() and G.flags.round.get("with", "") != ""
-func host() -> Dream: return s.dreams[G.flags.round.key]
-func guest() -> Dream: return s.dreams[G.flags.round["with"]]
+func on() -> bool: return r.on() and G.flags.round.get("with", "") != "" # not so when it's the story, the second time round
+func host() -> Dream: return s.dreams[r.now().key]
+func guest() -> Dream: return s.dreams[r.now()["with"]]
 static func called(a: String, b: String) -> String: return "%s %s" % [MIND[a].mix[0], MIND[b].mix[1]]
 static func pair(a: String, b: String) -> String: return a + "+" + b if a < b else b + "+" + a
 
@@ -201,13 +203,13 @@ func arrive() -> void:
 	var d := host()
 	if r._things.has("mash"): return
 	r._things["mash"] = null
-	var l := r._spots(9, int(G.flags.round.seed) + 40, 6.0)
+	var l := r._spots(9, int(r.now().seed) + 40, 6.0)
 	var leak: Array = MIND[guest().key].leak
 	for i in 8:
 		var q: Array = leak[i % leak.size()]
 		var n := d.add(q[0], l[i].x, l[i].z, i * 77, q[1], {"s": q[2] * (1.0 if i < 5 else 0.75), "free": true})
 		n.set_meta("always", true)
-	if not G.did("r_home"): _put_other(l[8])
+	if not G.did("r_home_" + host().key): _put_other(l[8])
 
 
 func _put_other(at: Vector3) -> void:
@@ -232,7 +234,7 @@ func steps(rng: RandomNumberGenerator) -> Array:
 		{"id": "r_hello", "goal": "See how %s is" % a.guest, "sub": "There's something else in here.", "at": "@" + a.guest, "do": _hello.bind(say(m.voice, o, a.guest))},
 		{"id": "r_other", "goal": "See who that is", "sub": "Somebody's lost. They've still got their slippers on." if b.guest != "Biscuit" else "Somebody's lost. He doesn't mind.", "at": "@" + b.guest, "do": _lost.bind(say(o.lost, m, b.guest))}]
 	var kinds := ["tears", "sort", "swap", "chase", "hold", "walk"]
-	if not a.nooks().is_empty() or a.key in ["train", "lift", "china"]: kinds = ["tears", "sort", "swap", "chase"]
+	if a.key in PIECES: kinds = ["tears", "sort", "swap", "chase"]
 	var picked := []
 	for i in 3: picked.append(kinds.pop_at(rng.randi() % kinds.size()))
 	if "walk" in picked: # whoever's walked home isn't there for the rest
@@ -301,7 +303,7 @@ func _step(id: String) -> String: return id.left(id.rfind("_"))
 
 func _pressed(id: String) -> void:
 	Sound.play("fizz")
-	g.bark(TORN[(int(id.right(1)) + int(G.flags.round.seed)) % TORN.size()])
+	g.bark(TORN[(int(id.right(1)) + int(r.now().seed)) % TORN.size()])
 	host().gone(id)
 	await g.wait(0.4)
 
@@ -455,7 +457,7 @@ func _walking(dt: float, id: String) -> bool:
 		_stop.pop_front()
 		_look = 1.0
 		var l := LOOKS_BIG if big else LOOKS
-		g.bark(l[(int(_gone) + int(G.flags.round.seed)) % l.size()], other, 2.05 if man else 2.6)
+		g.bark(l[(int(_gone) + int(r.now().seed)) % l.size()], other, 2.05 if man else 2.6)
 		Sound.play("hoot", -14.0)
 		return false
 	if me.distance_to(door) < 2.6: return true
@@ -487,7 +489,7 @@ func _walked(_id: String) -> void:
 	Sound.play("door")
 	g.tip(2.5)
 	await g.talk([[b, "That's me. That's my door. I'd know that draught anywhere." if b != "Biscuit" else "THAT IS MY DOOR. I HAVE SCRATCHED IT. SEE."], [b, "Say goodnight to %s for me." % Cast.called(host().guest) if b != "Biscuit" else "TELL THEM GOODNIGHT. TELL THEM THEY ARE GOOD."]])
-	G.done("r_home")
+	G.done("r_home_" + host().key)
 	Sound.play("lock", -6.0)
 	host().grow(other, 0.0, 0.5)
 	if g.place.folk.has(b): g.place.folk.erase(b)

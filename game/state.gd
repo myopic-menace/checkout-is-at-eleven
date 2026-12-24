@@ -2,7 +2,7 @@ extends Node
 ## Everything the game remembers. Saved whole at each step of the story.
 
 const PATH := "user://save.json"
-const KEPT := ["step_id", "flags", "keeps", "looks", "called", "place", "at", "hour", "day", "seconds", "tool", "tips"]
+const KEPT := ["step_id", "flags", "keeps", "looks", "called", "place", "at", "hour", "day", "seconds", "tool", "tips", "label"]
 
 var path := PATH
 var step_id := "" # where the story is, by name, so that a save still fits when the story grows
@@ -17,6 +17,7 @@ var day := 1
 var seconds := 0.0
 var tool := 0 # which of the cart's tools is in hand
 var tips := 0.0 # dollars
+var label := "" # what this saved game's called, if it's been given a name
 
 
 func wipe() -> void:
@@ -32,12 +33,14 @@ func wipe() -> void:
 	seconds = 0.0
 	tool = 0
 	tips = 0.0
+	label = ""
 
 
 func save() -> void:
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)
+	d["when"] = int(Time.get_unix_time_from_system())
 	var f := FileAccess.open(path + ".new", FileAccess.WRITE)
 	if f == null:
 		return
@@ -67,26 +70,6 @@ func saved() -> Dictionary:
 		if not d.is_empty():
 			return d
 	return {}
-
-
-## Starting over puts the old game to one side, and this swaps the two.
-func put_by() -> void:
-	var d := saved()
-	if d.is_empty(): return
-	var f := FileAccess.open(path + ".old", FileAccess.WRITE)
-	if f != null: f.store_string(JSON.stringify(d))
-
-
-func old() -> Dictionary:
-	return _read(path + ".old")
-
-
-func swap_old() -> void:
-	var was := old()
-	if was.is_empty(): return
-	put_by()
-	var f := FileAccess.open(path, FileAccess.WRITE)
-	if f != null: f.store_string(JSON.stringify(was))
 
 
 func restore() -> bool:

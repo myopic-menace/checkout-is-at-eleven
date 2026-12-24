@@ -109,9 +109,11 @@ func start() -> void:
 	_hand_out()
 	for d: Dream in dreams.values(): d.g = g
 	fixup.fresh()
+	rounds.clear_steps()
+	rounds.again.weave()
 	if rounds.on(): rounds.add_steps()
 	cabins.resume()
-	n = index.get(G.step_id, 0)
+	n = index.get(G.step_id, rounds.again.lost_step() if G.step_id.begins_with("r_") else 0)
 	running = true
 	var st: Dictionary = steps[n]
 	var spot: Variant = st.get("spot", "in")
@@ -205,6 +207,9 @@ func use(id: String) -> void:
 	if id.begins_with("soap_") or id.begins_with("sock_"):
 		g.place.remove(id)
 		g.give(id)
+		return
+	if id == "w_note":
+		await rounds.again.read_note()
 		return
 	if id.begins_with("w_"):
 		rounds.season.pick(id)

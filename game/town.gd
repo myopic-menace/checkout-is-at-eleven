@@ -155,6 +155,7 @@ func build() -> Place:
 	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)
+	s.rounds.again.wall(p)
 	p.finish()
 	return p
 
@@ -228,7 +229,7 @@ func notes() -> Array:
 		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
 		out.append(["Kit does things for carts, if you've got tips to spend", false])
 	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
-	out += s.rounds.season.notes()
+	out += s.rounds.season.notes() + s.rounds.again.notes()
 	if G.flags.has("pairs"): out.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	out.append(["Postcards: %d of 12" % cards, cards == 12])
@@ -398,6 +399,7 @@ func chat(who: String) -> void:
 			g.postcard()
 			G.save()
 			return
+	if await s.rounds.again.feeling(who): return
 	var more := s.strays.remark(who)
 	if not more.is_empty():
 		await g.talk(more)
