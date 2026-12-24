@@ -19,8 +19,8 @@ parts=(
   "fourth --from=nine --until=twelve"
   "fifth --from=twelve"
   "repairs --from=rest --repairs" # everything on Walt's list
-  "cabins1 --from=rest --cabins=4 --only=light,tuesday,general,fog" # every visit, and one more
-  "cabins2 --from=rest --cabins=4 --only=traffic,umbrella,echo,snowman"
+  "cabins1 --from=rest --cabins=4 --only=light,tuesday,general,fog,traffic" # every visit, and one more
+  "cabins2 --from=rest --cabins=4 --only=balloons,umbrella,echo,snowman"
   "regulars1 --from=rest --regulars --only=breakfast,dog,laundry,luggage"
   "regulars2 --from=rest --regulars --only=phones,opera,tide,train"
   "regulars3 --from=rest --regulars --only=jelly,mountain,gameshow,roller"

@@ -29,6 +29,7 @@ const LOOKS := {
 	"Obi": {"skin": "5a3a2a", "hair": "1a1210", "hair_style": "short", "top": "3a5ab0", "pat": 8, "legs": "4a4a5a", "glasses": "e0e0e0", "shoes": "e86a3a", "tall": 1.08, "ink": "a0c0ff"},
 	"Danny": {"skin": "e4b494", "hair": "8a6a4a", "hair_style": "ring", "beard": "full", "top": "5a8a5a", "pat": 16, "legs": "6a5a4a", "belly": 0.6, "shoes": "4a3424", "tall": 1.0, "ink": "b0e0a0"},
 	"Joy": {"skin": "8a5a40", "hair": "e0a0c0", "hair_style": "bun", "hat": "scarf", "dress": "e06a98", "pat": 15, "belly": 0.5, "sandals": true, "tall": 0.92, "ink": "ffa0c8"},
+	"Wren": {"skin": "e8b894", "hair": "7a4a2a", "hair_style": "pony", "top": "f0d890", "pat": 8, "straps": "4a6a9a", "legs": "4a6a9a", "shoes": "e0584a", "tall": 0.98, "ink": "a8d8ff"},
 	"Win": {"skin": "f0ccb8", "hair": "f0ece4", "hair_style": "bun", "coat": "4a6a8a", "top": "f0e4d0", "legs": "5a5048", "shoes": "5a3c26", "tall": 0.84, "ink": "c0d8f0"},
 	# who come because of what sort of place it's got to be: see visitors.gd
 	"Auntie Pearl": {"skin": "8a5638", "hair": "e8e4ec", "hair_style": "bun", "dress": "e0885a", "pat": 16, "glasses": "c84a6a", "belly": 0.7, "shoes": "f0c0c8", "tall": 0.88, "ink": "ffc098"},
@@ -64,6 +65,7 @@ const THINGS := {"Biscuit": ["d_dog", 0.72, 1.0], "Sunny": ["d_sunny", 1.1, 2.6]
 	"The Canyon": ["d_wobbler", 1.3, 4.0], "The Left Mitten": ["d_mitten", 1.0, 2.2, {"face": 1}], "The Right Mitten": ["d_mitten", 1.0, 2.2, {"face": 1, "c": "d8404a"}], "The Host": ["d_host", 1.8, 2.0], "The Judges": ["d_judge", 1.8, 2.2],
 	"The Librarian": ["d_librarian", 8.4, 5.4], "The Smallest Mountain": ["d_peak", 1.3, 3.4], "The Foreman": ["d_foreman", 1.5, 2.2], "The Cashier": ["d_cloud", 1.8, 2.4, {"c": "c8d4f0", "hat": 1}], "The Little Cloud": ["d_cloud", 1.8, 2.4, {"c": "f0f2fa"}], "The Groom": ["d_sugar", 1.75, 1.6, {"n": 0}], "The Bride": ["d_sugar", 1.75, 1.6, {"n": 1}],
 	# from the cabins
+	"Dad": ["p_dad", 2.6, 2.6], "Number Nine": ["p_nine", 2.7, 2.2], "The Poodle": ["p_poodle", 1.3, 1.8], "Get Well Soon": ["p_getwell", 2.45, 2.2], "The Long One": ["p_long", 3.1, 2.0], "The Pin": ["p_pin", 1.5, 1.7], "The Helium": ["p_tank", 1.2, 2.2], "A Small Balloon": ["p_balloon", 2.3, 1.7, {"c": "f0c040", "n": 1}],
 	"The Lighthouse": ["m_lighthouse", 1.5, 2.6], "Tuesday": ["m_day", 1.2, 1.9, {"n": 2}], "Sunday": ["m_day", 1.3, 1.9, {"n": 0}], "Monday": ["m_day", 1.2, 1.9, {"n": 1}], "Wednesday": ["m_day", 1.2, 1.9, {"n": 3}], "Thursday": ["m_day", 1.2, 1.9, {"n": 4}], "Friday": ["m_day", 1.3, 2.1, {"n": 5}], "Saturday": ["m_day", 1.3, 1.9, {"n": 6}],
 	"The General": ["m_general", 2.0, 1.7], "The Next Man": ["m_general", 2.0, 1.7, {"bird": 0}], "The Major": ["m_pigeon", 0.8, 1.3, {"medal": 1}], "The Corporal": ["m_pigeon", 0.8, 1.3, {"n": 1}], "The Private": ["m_pigeon", 0.8, 1.3, {"n": 2}], "The Baker": ["m_pigeon", 0.8, 1.3, {"n": 1}],
 	"Mrs. Fog": ["m_fog", 1.4, 1.9], "The Foghorn": ["m_horn", 2.2, 4.6, {"c": "e8a03a"}], "The Painter": ["m_pigeon", 0.8, 1.3, {"n": 1}], "The Traffic Light": ["m_traffic", 2.0, 2.4], "The Umbrella": ["m_umbrella", 1.3, 2.4], "The Sofa": ["m_sofa", 0.8, 2.6, {"c": "8a5ac0"}], "A Drop": ["m_drop", 0.6, 1.4, {"c": "8ae0ff", "face": 1}],
@@ -80,6 +82,7 @@ const INKS := {"Biscuit": "ffc070", "Sunny": "ffd840", "The Bell": "ffe0a0", "Th
 	"The Press": "a8d8d8", "The Penguin": "a8c8ff", "The Cactus": "90e090", "The Deckchair": "ffe070", "The Owl": "e8c8a0", "The Attendant": "ff9aa0", "The Punchline": "ffd890", "Tuesday's Sleep": "c8b8ff", "The Right Thing To Say": "ffffff",
 	"The Heron": "a8c8ff", "The Zipper": "ffd070", "The Other One": "c8e890",
 	"The Lighthouse": "ffe090", "Tuesday": "ffa080", "Sunday": "ffd070", "Monday": "a0b0d0", "Wednesday": "a0d8a0", "Thursday": "c0a8f0", "Friday": "ff98c0", "Saturday": "80dce8", "The General": "90d0b8", "The Next Man": "a0c0b0", "The Major": "c0c0e0", "The Corporal": "d8c8d8", "The Private": "a8b8d8", "The Baker": "f0c8a0",
+	"Dad": "ff9a8a", "Number Nine": "ffe070", "The Poodle": "ffa0d0", "Get Well Soon": "a0f0e0", "The Long One": "a0f080", "The Pin": "90d0ff", "The Helium": "ffa8d0", "A Small Balloon": "ffe080",
 	"Mrs. Fog": "d8e8f4", "The Foghorn": "f0b860", "The Painter": "e0d0e0", "The Traffic Light": "ffe060", "The Umbrella": "ff98a8", "The Sofa": "c8a0f0", "A Drop": "90e4ff", "The Echo": "ffe8c8", "The Snowman": "e8f0ff", "The Sandman": "f0d898", "The Snail": "e0a088", "The Kettle": "ff9a88", "The Chandelier": "ffeab0", "Nobody": "c8b8d8", "The Small Door": "ffd860", "Six And A Bit": "c8a8ff", "Somebody's Shadow": "a898e8", "Gravy": "f0c090"}
 
 

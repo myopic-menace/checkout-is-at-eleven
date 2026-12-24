@@ -8,11 +8,11 @@ var g: Game
 var s: Story
 var dreams := {}
 
-const DOORS := {"door21": ["light", "tuesday"], "door22": ["general", "fog"], "door23": ["traffic", "umbrella"], "door24": ["echo", "snowman"]}
+const DOORS := {"door21": ["balloons", "light", "tuesday"], "door22": ["general", "fog"], "door23": ["traffic", "umbrella"], "door24": ["echo", "snowman"]}
 
 
 func _init() -> void:
-	for d: Cabin in [StayLight.new(), StayTuesday.new(), StayGeneral.new(), StayFog.new(), StayTraffic.new(), StayUmbrella.new(), StayEcho.new(), StaySnowman.new()]: dreams[d.key] = d
+	for d: Cabin in [StayBalloons.new(), StayLight.new(), StayTuesday.new(), StayGeneral.new(), StayFog.new(), StayTraffic.new(), StayUmbrella.new(), StayEcho.new(), StaySnowman.new()]: dreams[d.key] = d
 
 
 func ready() -> void:
@@ -25,10 +25,11 @@ func visits(key: String) -> int: return int(G.flags.get("cabins", {}).get(key, 0
 func on() -> bool: return not G.flags.get("stay", {}).is_empty()
 
 
-## Whoever's been the fewest times, so that the two of them take turns.
+## Whoever's been the fewest times, so that they all take turns.
 func here(door: String) -> Cabin:
-	var q: Array = DOORS[door]
-	return dreams[q[0] if visits(q[0]) <= visits(q[1]) else q[1]]
+	var best: String = DOORS[door][0]
+	for k: String in DOORS[door]: if visits(k) < visits(best): best = k
+	return dreams[best]
 
 
 ## The ones with somebody in who'd like their room done today.

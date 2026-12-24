@@ -45,6 +45,8 @@ func _ready() -> void:
 		if a.begins_with("--"): continue
 		var f := a.get_slice("=", 0).split("@")
 		g.story._hand_out()
+		var inside := f[0] if f[0].begins_with("v_") else "" # v_fog_owl@dream_fog:1 is partway through a cabin
+		if inside != "": f[0] = "rest"
 		for d: Dream in g.story.dreams.values(): d.g = g
 		g.story.n = g.story.index[f[0]]
 		g.story.now = g.story.steps[g.story.n]
@@ -61,6 +63,10 @@ func _ready() -> void:
 			f[1] = "dream_" + stay[0]
 			G.flags["stay"] = {"key": stay[0], "ch": int(stay[1]) if stay.size() > 1 else 0, "back": "rest", "hour": 9.0, "door": "door21", "seed": 3}
 			g.story.cabins.add_steps()
+			if inside != "":
+				g.story.n = g.story.index[inside]
+				g.story.now = g.story.steps[g.story.n]
+				G.step_id = inside
 			for st: Dictionary in g.story.steps: # everything it puts out, all at once
 				if st.id.begins_with("v_") and st.has("start"): late.append(st.start)
 		if ":" in f[1]: # dream_tide:pearl is somebody who's been lent it
@@ -116,6 +122,7 @@ func _open(g: Game, what: String) -> void:
 		"board": g.story.rounds.sandbox.page(false)
 		"motel": g.story.rounds.sandbox.page(true)
 		"field": g.story.rounds.sandbox.field.page(g.close_top)
+		_ when what.begins_with("say "): g.ui.say(what.trim_prefix("say "), "Hello. This is about as much as anybody says at once, so that you can see my face.")
 		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()
