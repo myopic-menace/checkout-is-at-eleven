@@ -68,4 +68,4 @@ func over_it(c: Vector2) -> void:
 
 
 func under_it(c: Vector2) -> void:
-	if said != "": middle(Vector2(c.x, c.y - 226), said, 27, UI.AMBER if _gone <= 0.0 else UI.TEAL)
+	if said != "": middle(Vector2(c.x, c.y - 231), said, 27, UI.AMBER if _gone <= 0.0 else UI.TEAL)

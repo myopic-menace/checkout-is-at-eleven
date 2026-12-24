@@ -332,6 +332,26 @@ func games() -> void:
 	while not bed.ended: await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][bed.todo[bed.n]])
 	await frames(90)
 	check(score[0] == 1.0, "a bed can be made")
+	run.call(Tucked.new({}))
+	await frames(70)
+	var tucked := page() as Tucked
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	check(tucked.n == 0 and tucked.tries == 2, "a bed that's being made for you takes no help")
+	for i in 1200:
+		if tucked.ended: break
+		await frames(1)
+	await frames(120)
+	check(score[0] == 1.0, "and it gets made by itself")
+	run.call(Lull.new({"n": 4}))
+	await frames(70)
+	var lull := page() as Lull
+	for i in 3000:
+		if lull.ended: break
+		if lull.turn_off() < 0.15: await press(JOY_BUTTON_A)
+		else: await frames(1)
+	await frames(180)
+	check(score[0] == 1.0, "somebody big can be got off to sleep")
 	run.call(Small.Spot.new({"lines": ["One.", "Two.", "Three."]}))
 	await frames(4)
 	var spot := page() as Small.Spot

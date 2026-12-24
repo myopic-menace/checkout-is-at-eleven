@@ -158,7 +158,7 @@ func build() -> void:
 		p.things["pane%d" % i].reach = 2.6
 		add("m_hutch", PANES[i].x - [2.4, 0.0, -2.4][i], PANES[i].y - 3.6, [40, 0, -40][i], {"n": i * 2}, {"solid": true, "s": 1.5})
 	for i in 3:
-		add("x_line", MITTS[i].x, MITTS[i].z, 60, {}, {"id": "post%d" % i, "name": "The lift", "solid": true, "look": "It's a chairlift, for hands."})
+		add("x_line", MITTS[i].x, MITTS[i].z, 60, {}, {"id": "post%d" % i, "name": "The chairlift", "solid": true, "look": "It's a chairlift, for hands."})
 		p.things["post%d" % i].reach = 1.9
 	for i in 6: add("x_chair", 19.0 + i * 7.4, 23.6 - i * 1.2 + (i % 2) * 2.0, 70, {}, {}).position.y = 3.2
 	for i in 22:

@@ -162,6 +162,8 @@ func _open(g: Game, what: String) -> void:
 		"maker": g.play(Maker.new())
 		"title": g.title()
 		"bed": g.play(Small.Bed.new({}))
+		"tucked": g.play(Tucked.new({}))
+		"lull": g.play(Lull.new({"head": "In, and out", "n": 6, "said": ["That's it."]}))
 		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
 		"stack": g.play(Small.Stack.new({"head": "Best white", "n": 7}))
 		"swing": g.play(Small.Swing.new({"head": "The first"}))

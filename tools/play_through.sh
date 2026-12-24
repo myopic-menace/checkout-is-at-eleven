@@ -29,6 +29,8 @@ parts=(
   "house --from=rest --house" # the motel done up every way there is, and three weeks of who's speaking to whom
   "visitors1 --from=rest --visitors --only=pearl,tull,nurse,kettle,duchess,plume" # and who comes because of it
   "visitors2 --from=rest --visitors --only=small,chandelier,nobody,door,number,shadow"
+  "nights1 --from=rest --nights --quick --reload" # the four chapters after the end, stopping and starting at every step
+  "nights2 --from=rest --nights --watch" # and with everything there is to look at on the way
   "cozy --from=rest --rounds=3 --seed=9 --kind=cozy"
   "odd --from=rest --rounds=3 --seed=16 --kind=odd"
   "rounds1 --from=rest --rounds=5 --seed=4" # every day after the story is different

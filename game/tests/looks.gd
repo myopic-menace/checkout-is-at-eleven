@@ -52,7 +52,7 @@ func _ready() -> void:
 
 
 const LIST := ["title", "title2", "saved", "naming", "pause", "settings", "buttons", "credits", "maker", "said", "bag0", "bag1", "bag2", "bag3", "card", "board", "motel", "field", "calendar",
-	"bed", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cocoa", "cocoa2", "arrivals", "moved"]
+	"bed", "tucked", "lull", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cocoa", "cocoa2", "arrivals", "moved"]
 
 
 ## Somebody who's been at it for months: long names, full shelves, everything open.
@@ -149,7 +149,9 @@ func _read(what: String, l: Array, p: Mini, how: String) -> void:
 ## What's to be done, top left, for every step there is, and it mustn't reach the clock or run into what's said.
 func _goals(how: String) -> void:
 	for c in g.ui.over.get_children(): c.free()
-	for st: Dictionary in g.story.steps:
+	var all := g.story.steps.duplicate()
+	for d: Chapter in g.story.nights.dreams.values(): all.append_array(d.steps())
+	for st: Dictionary in all:
 		if not st.has("goal"): continue
 		g.ui.goal(st.goal, st.get("sub", ""))
 		await _frames(1)
