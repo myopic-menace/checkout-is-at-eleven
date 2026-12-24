@@ -29,6 +29,7 @@ static func paint(m: Mini, c: Vector2, mess: float, lift: Callable) -> void:
 		var pil := Rect2(c.x + q * 118 - 92, c.y - 172 + sin(q * 3.0) * 26 * mess, 184, 84)
 		m.draw_rect(pil, Color("fffaf0"))
 		m.draw_rect(pil, Color("c8b8b0"), false, 3)
+	if m is Small.Bed: m.over_it(c) # whoever's in it
 	var at := func(u: float, v: float) -> Vector2: # u across and v down, from 0 to 1
 		var x := lerpf(-240 - v * 22, 240 + v * 22, u)
 		return c + Vector2(x, lerpf(-56 + sin(u * 21.6 + 1.0) * 34 * mess, 194 + sin(u * 31.0) * 26 * mess, v)) + lift.call(u, v)

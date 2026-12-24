@@ -12,11 +12,12 @@ void fragment() {
 	vec3 c = pattern(int(UV2.x + 0.5), COLOR.rgb, UV);
 	vec2 at = (world_at.xz + world_n.xz * 0.35 - vision_rect.xy) / vision_rect.zw;
 	if (snow > 0.0 && UV2.y < 0.01) { // it lies on whatever faces up, out of doors
-		float open = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r;
+		float lies = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r; // half is out of doors too, only nobody's driven on it yet
+		float open = step(0.25, lies);
 		vec2 grit = floor(world_at.xz * 14.0);
 		float lie = smoothstep(0.42, 0.62, world_n.y + (hash(grit) - 0.5) * 0.22) * open * (1.0 - dry);
 		int k = int(UV2.x + 0.5);
-		if (k == 7) { // roads get driven on
+		if (k == 7 && lies > 0.75) { // roads get driven on
 			float rut = smoothstep(0.18, 0.4, abs(fract(world_at.z * 0.5 + 0.25) - 0.5));
 			lie *= 0.35 + 0.6 * rut * (0.7 + 0.3 * hash(floor(world_at.xz * 1.5)));
 		}

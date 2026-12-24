@@ -34,6 +34,7 @@ for n, p in VIEWS.items(): save(SRC + '/' + p + '.jpg', 'view-' + n, (1920, 1080
 for p in glob.glob(SRC + '/postcards/*.jpg'): save(p, 'card-' + bare(p), (1200, 800), quality=82)
 for p in glob.glob(SRC + '/objects/*.png'): save(p, 'keep-' + bare(p), (320, 320), 'RGBA')
 save(SRC + '/titles/01-skyfish.jpg', 'title', (2560, 1440), quality=86)
+for n, p in {'rabbit': 'titles/02-rabbit-key', 'drift': 'titles/03-drift', 'rain': 'titles/04-rain-check', 'main': 'places/04-main-street'}.items(): save(SRC + '/' + p + '.jpg', 'title-' + n, (1920, 1080), quality=80)
 
 
 # The second lot of dreams: the painting, and which bit of it is in the snow globe it leaves behind (middle and width, out of 1).
@@ -118,3 +119,44 @@ for i, (n, (p, x, y, w)) in enumerate(DREAMS.items()):
     save(SRC + '/dreams/' + p + '.jpg', 'view-' + n, (1920, 1080), quality=80)
     globe(SRC + '/dreams/' + p + '.jpg', 'keep-globe-' + n, x, y, w)
     sock(i, 'keep-sock-' + n)
+
+# Who comes once it's got about that there's such a thing as a night off. Painted as rooms, and a bit less wide, so they're cut to fit.
+for n, (p, x, y, w) in {'sea': ('01-tide-table', 0.44, 0.52, 0.44), 'moon': ('08-lunar-moths', 0.68, 0.26, 0.40), 'winter': ('05-snow-day', 0.44, 0.48, 0.44), 'you': ('14-little-city', 0.54, 0.40, 0.46)}.items():
+    if ONLY and n not in ONLY: continue
+    im = Image.open(SRC + '/dream-rooms/' + p + '.jpg').convert('RGB')
+    im.crop((0, 80, 1536, 944)).resize((1920, 1080), Image.LANCZOS).save(os.path.join(OUT, 'view-' + n + '.webp'), quality=80, method=6)
+    globe(SRC + '/dream-rooms/' + p + '.jpg', 'keep-globe-' + n, x, y, w)
+
+
+def form(name):
+    """In triplicate. It's been round everybody."""
+    from PIL import ImageFont
+    f = lambda n, s: ImageFont.truetype(os.path.join(OUT, '../fonts', n + '.ttf'), s)
+    out = Image.new('RGBA', (640, 640))
+    for i, (c, a) in enumerate([('#e8b0b8', 9), ('#f0dc98', 4), ('#f6eeda', -3)]):
+        page = Image.new('RGBA', (430, 560), c)
+        q = ImageDraw.Draw(page)
+        if i == 2:
+            q.text((215, 46), 'LATE CHECKOUT', font=f('bold', 42), fill='#5a3a30', anchor='mm')
+            for y in range(94, 214, 38): q.line((36, y + 26, 394, y + 26), fill='#b8a890', width=2)
+            q.ellipse((300, 440, 420, 540), fill='#d8dcd0')  # that's the sea
+            q.ellipse((312, 450, 408, 528), fill='#e6e6d8')
+            for k, (who, x, y, s, col) in enumerate([('Tired.', 52, 126, 34, '#2a3a7a'), ('Walt', 40, 236, 36, '#2a3a7a'), ('Otis', 170, 226, 40, '#7a2a4a'), ('Bev x', 290, 240, 36, '#c03a4a'), ('Pim', 48, 290, 44, '#2a6a4a'), ('Pim', 330, 296, 30, '#2a6a4a'),
+                                                    ('Doris', 160, 292, 36, '#4a3a7a'), ('Nell', 246, 328, 38, '#2a3a7a'), ('Mae', 60, 350, 40, '#8a4a20'), ('June', 160, 376, 30, '#2a2a2a'), ('Lou', 306, 380, 40, '#2a5a3a'), ('Kit', 48, 410, 36, '#a03a8a'), ('Gil', 128, 424, 36, '#2a3a7a'), ('Mavis', 214, 424, 34, '#6a3a2a')]):
+                q.text((x, y), who, font=f('hand', s), fill=col, anchor='lm')
+            for x in (58, 92): q.ellipse((x, 470, x + 28, 520), fill='#7a5a40')  # and that's a hoof
+            stamp = Image.new('RGBA', (300, 90))
+            z = ImageDraw.Draw(stamp)
+            z.rounded_rectangle((4, 4, 296, 86), 10, outline='#c02a2ae0', width=7)
+            z.text((150, 46), 'GRANTED', font=f('bold', 52), fill='#c02a2ae0', anchor='mm')
+            stamp = stamp.rotate(14, expand=True, resample=Image.BICUBIC)
+            page.alpha_composite(stamp, (118, 100))
+        page = page.rotate(a, expand=True, resample=Image.BICUBIC)
+        out.alpha_composite(page, ((640 - page.width) // 2 + (2 - i) * 14, (640 - page.height) // 2))
+    edge = Image.new('RGBA', out.size, '#3a2230')
+    edge.putalpha(out.getchannel('A').filter(ImageFilter.MaxFilter(9)))
+    edge.alpha_composite(out)
+    edge.resize((320, 320), Image.LANCZOS).save(os.path.join(OUT, name + '.webp'), quality=90, method=6)
+
+
+if not ONLY or 'lateform' in ONLY: form('keep-lateform')
