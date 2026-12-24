@@ -23,7 +23,7 @@ func _ready() -> void:
 		g.story.town.g = g
 		g.story.days.g = g
 		g.story.week.g = g
-		g.story.rounds.g = g
+		g.story.rounds.hand(g)
 		for d: Dream in g.story.dreams.values(): d.g = g
 		g.story.n = g.story.index[f[0]]
 		g.story.now = g.story.steps[g.story.n]
