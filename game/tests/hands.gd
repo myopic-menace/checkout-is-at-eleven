@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "days"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, days]:
+	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "days"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, days]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1470,3 +1470,58 @@ func days() -> void:
 	g.bag(2)
 	await frames(10)
 	await snap("notes-late")
+
+
+## The machine in the diner: what you've met is on it, it gets harder, three misses is the end of it, and it can be left at any time.
+func cabinet() -> void:
+	var s := g.story
+	await jump("maureen")
+	check(Cabinet.ALL.keys().all(func(k: String) -> bool: return not Cabinet.met(s, k)), "the cabinet's got nothing on it to begin with")
+	for k: String in Cabinet.ALL:
+		for id: String in Cabinet.ALL[k][2]: check(s.index.has(id), "%s is a step" % id)
+	await jump("rest")
+	G.day = Days.DONE
+	check(Cabinet.ALL.keys().all(func(k: String) -> bool: return Cabinet.met(s, k)), "and all of it, by the end")
+	G.flags.erase("cabinet")
+	var usual := Settings.by(0.7, 1.0)
+	var on := [true]
+	var go := func(k: String) -> void:
+		on[0] = true
+		await Cabinet.run(g, k)
+		on[0] = false
+	for k: String in Cabinet.ALL: # any round of any of them can be dealt
+		for n: int in [0, 5, 30]:
+			var m := Cabinet.deal(k, n)
+			g.ui.over.add_child(m)
+			await frames(3)
+			check(is_instance_valid(m) and Cabinet.mark(k, n) <= 1.0, "%s, round %d" % [k, n + 1])
+			m.free()
+	go.call("choir")
+	await frames(5)
+	for n in 3:
+		check(is_equal_approx(Settings.by(0.7, 1.0), usual * pow(usual / 0.7, n * 0.22)) or Settings.level != 1, "round %d is harder" % (n + 1))
+		(page() as Mini).end(1.0)
+		await frames(50)
+	check(Cabinet.best("choir") == 3, "three rounds, and it's written down")
+	for n in 3:
+		(page() as Mini).end(0.0)
+		await frames(50)
+	await read_on()
+	check(not on[0] and page() == null and g.busy == 0 and Cabinet.best("choir") == 3, "and three misses is the end of it")
+	check(Settings.by(0.7, 1.0) == usual, "nothing else has got any harder")
+	go.call("pairs")
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await pick("That'll do")
+	await frames(20)
+	await read_on()
+	check(not on[0] and page() == null and g.busy == 0 and Cabinet.best("pairs") == 0, "it can be left, and that isn't a round won")
+	check(Cabinet.best("choir") == 3, "and the best is still the best")
+	Cabinet.use(g)
+	await frames(10)
+	check(page() is Cabinet.Page, "it's got a front to it")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	check((page() as Cabinet.Page).at == 2, "down goes down")
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(page() == null and g.busy == 0, "and B walks away")

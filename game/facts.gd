@@ -94,7 +94,7 @@ const BY := {
 	"car": ["You can tell how long somebody's been driving by how they shut the door.", "There's a map in every glovebox, and it's been folded wrong since the day it was bought."],
 	"h_van": ["You can fit eleven suitcases on the roof of one of those. Or ten and a flamingo.", "Nobody's lost if they've got a map. They're just not where the map is."],
 	"d_cards": ["There's always one that's been put in upside down. It's nearly always the best one.", "People always take the one behind the front one. I don't know what they think happened to the front one."],
-	"arcade": ["Most arcade machines only want a quarter and some company.", "If you put your initials in, you're in there for good. I'm in the one in the diner, twice."],
+	"arcade": ["Most arcade machines only want a quarter and some company.", "There was one where you were a frog, and all you wanted was to get home. I think about that frog.", "If you put your initials in, you're in there for good. I'm in the one in the diner, twice."],
 	"d_truck": ["Eighteen wheels. You only miss one if it goes.", "Harlan says a truck's just a small house that's late."],
 	"d_tenement": ["Six floors, no elevator. The people at the top have got lovely calves.", "There's always one window with a light on. You never find out."],
 	"d_star": ["Stars aren't hot when you get close. They're about the same as a mug.", "You can fold a star in three. It'll never be a square."],

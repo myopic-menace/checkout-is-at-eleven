@@ -18,7 +18,7 @@ func steps() -> Array:
 		{"id": "sunny", "goal": "Find out whose breakfast this is", "sub": "There's a fried egg waving.", "at": "@Sunny", "do": _sunny},
 		{"id": "bacon", "goal": "Get over the coffee", "sub": "The bacon would reach, if somebody ironed it flat.", "at": "curl", "tool": "iron", "do": _bacon, "no": {"vacuum": "It got most of the way up the hose and then thought better of it."}},
 		{"id": "steam", "goal": "Clear the steam", "sub": "It's hiding the pancakes. That's one for the vacuum.", "at": ["steam0", "steam1", "steam2"], "tool": "vacuum", "do": _steam, "no": {"iron": "It's made MORE steam."}},
-		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them. They're springy: press {use} as you land.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
+		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them. They're sticky, but they're springy: {use} as you land, and you fly up.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
 		{"id": "harlan", "goal": "Have a word with Harlan", "at": "@Harlan", "do": _harlan},
 		{"id": "ring", "goal": "Send it back", "sub": "Ring for the kitchen. There's only one bell it listens to.", "at": "@The Bell", "do": _ring},
 		{"id": "bed", "goal": "Make the bed", "sub": "It was under the butter.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -64,7 +64,8 @@ func build() -> void:
 	for i in 3: add("d_steam", [36.6, 41.6, 30.6][i], [38.0, 30.0, 38.6][i], i * 50, {"n": i}, {"id": "steam%d" % i, "name": "Steam", "fix": true, "s": 1.5, "look": "It's lovely and warm and you can't see a thing."})
 	for i in 3: p.things["steam%d" % i].reach = 2.8
 	# the top
-	who("Harlan", CUP.x - 1.0, CUP.y - 0.4, 60, "stand")
+	add("chair", CUP.x - 0.95, CUP.y - 0.1, 90, {}, {})
+	who("Harlan", CUP.x - 0.9, CUP.y - 0.1, 90, "sit")
 	add("table", CUP.x + 0.1, CUP.y - 0.1, 0)
 	add("d_toast", CUP.x + 0.1, CUP.y - 0.1, 0, {"n": 0}, {"y": 0.75, "s": 0.3})
 	being("The Bell", CUP.x + 1.4, CUP.y - 2.2, 45, 1.0)
@@ -115,6 +116,7 @@ var spring: Spring
 var _cakes: Array = [] # every pancake
 var _give: Array = [] # and how far down it's been trodden, and how fast it's coming back
 var _on := -1
+var _stuck := false
 
 
 ## They sag when they're stood on, and they come back up, and so do you.
@@ -127,6 +129,9 @@ func _springs(dt: float) -> void:
 		if on != _on and spring.up <= 0.0: _give[on][1] -= 1.6
 		elif climbing and spring.landed > 0.0: _give[on][1] -= spring.landed * 0.34
 	_on = on
+	if climbing: g.boost = 1.0 if on < 0 or on >= 9 else 0.62 if spring.go == 0 else 1.0 + spring.go * 0.15 # it's the syrup
+	elif _stuck: g.boost = 1.0
+	_stuck = climbing
 	for i in _cakes.size():
 		var q: Array = _give[i]
 		q[1] += (-q[0] * 190.0 - q[1] * 7.0) * minf(dt, 0.03)
@@ -166,13 +171,23 @@ func _top(_id: String) -> void:
 
 
 func _harlan(_id: String) -> void:
-	var h: Person = p.folk["Harlan"]
-	h.pose = "stand"
-	await g.talk([["Harlan", "Hey. Sorry. I'd get up, but there's another one coming."], "There is. A pancake the size of a trampoline goes by overhead, thinks about it, and carries on.", ["You", "Harlan? Housekeeping. How are you getting on?"], ["Harlan", "Behind. I'm way behind. I'm only up to 2011."]])
+	await g.talk([["Harlan", "Hey. Sorry. I'd get up, but there's another one coming."]])
+	_flyby()
+	await g.talk(["There is. A pancake the size of a trampoline goes by overhead, thinks about it, and carries on.", ["You", "Harlan? Housekeeping. How are you getting on?"], ["Harlan", "Behind. I'm way behind. I'm only up to 2011."]])
 	var i := await g.ask("Harlan", "I've got to be in Tucson by... I've got to be somewhere by something. Haven't I?", ["You're sitting down.", "When did you last taste one?", "Tucson's shut."])
 	await g.talk([[["Harlan", "I'm..."], ["Harlan", "I AM. Huh. There's a chair and everything. When'd that get there?"]], [["Harlan", "Taste one? I just..."], ["Harlan", "...It's got VANILLA in it. Has it always had vanilla in it?"]], [["Harlan", "The whole city?"], ["Harlan", "...Good for them."]]][i])
 
 	await g.talk([["Harlan", "You know what, this is a good pancake. I think it's the last one I want."], ["Harlan", "I don't know who to tell, though. I've never got to the end of one before."], ["The Bell", "Ahem."]])
+
+
+## A pancake, going over. It turns, slowly, and it isn't in any hurry.
+func _flyby() -> void:
+	var n := add("d_pancakes", CUP.x - 10.0, CUP.y + 13.0, 0, {"n": 1, "r": 2.6, "dr": 0.0, "h": 0.4, "only": 0}, {"free": true})
+	n.position.y = 9.4
+	var t := n.create_tween().set_parallel()
+	t.tween_property(n, "position", Vector3(CUP.x + 17.0, 10.4, CUP.y - 12.0), 6.5)
+	t.tween_property(n, "rotation", Vector3(0.35, 5.0, -0.3), 6.5)
+	t.chain().tween_callback(n.queue_free)
 
 
 func _ring(_id: String) -> void:
@@ -184,7 +199,12 @@ func _ring(_id: String) -> void:
 	g.cam(Vector3(CUP.x, 6, CUP.y), 34.0)
 	await g.talk([["The Bell", "TABLE ONE! HE'S FULL!"], "Somewhere past the edge of the table, an enormous kitchen says \"RIGHT YOU ARE\" and turns off the stove.", "Nineteen years of breakfasts let out their belts."])
 	g.cam_back()
-	await g.talk([["Harlan", "Full. So that's what that is."], ["Harlan", "I might just shut my eyes a minute."], "The butter's melted. There was a bed under it the whole time."])
+	await g.talk([["Harlan", "Full. So that's what that is."], ["Harlan", "I might just shut my eyes a minute."]])
+	Sound.play("splash", -16.0, 0.7)
+	node("bed").visible = true
+	gone("butter")
+	await g.wait(0.6)
+	await g.talk(["The butter's melted. There was a bed under it the whole time."])
 
 
 func _bed(_id: String) -> void:

@@ -102,6 +102,7 @@ func build() -> Place:
 	p.put("stove", 60.4, 25.7, 0, {}, {"solid": true}); p.put("fridge", 62.2, 25.7, 0, {}, {"solid": true}); p.put("counter", 65.0, 25.7, 0, {"on": "coffee"}, {"solid": true})
 	for i in 3: p.put("booth", 59.4 + i * 3.4, 33.4, 0, {"c": "b83038"}, {"solid": true})
 	add("jukebox", 71.0, 26.0, 0, {}, {"id": "jukebox", "name": "The jukebox", "look": "All eleven buttons play the same song. It's a lullaby, sort of. The locals hum it without noticing."})
+	add("arcade", 58.0, 30.4, 90, {"t": "AGAIN?", "c": "8a2a5a"}, {"id": "cabinet", "name": "The cabinet", "solid": true}); p.things["cabinet"].use = true; p.things["cabinet"].verb = "Have a go"
 	add("board", 66.8, 25.1, 0, {"t": "DREAMS ALL DAY"}, {"id": "menu", "name": "The menu", "free": true}); p.things["menu"].reach = 4.4; p.things["menu"].use = true
 	for q: Array in [[60, 31], [65, 31], [70, 31]]: add("bulb", q[0], q[1], 0, {"lc": "ffd090", "e": 1.8, "r": 7.5}, {"y": 2.3})
 	add("neon", 73.4, 36.8, 0, {"t": "DINER", "c": "ff5a7a"}, {"y": 1.4}); add("bulb", 73.4, 38.0, 0, {"lc": "ff6a8a", "e": 2.6, "r": 7.0}, {"y": 2.8})
@@ -409,6 +410,9 @@ func use(id: String) -> bool:
 		"menu":
 			await breakfast()
 			return true
+		"cabinet":
+			await Cabinet.use(g)
+			return true
 		"news":
 			var l := s.rounds.loose.news()
 			if not s.nights.news().is_empty(): l = s.nights.news()
@@ -528,7 +532,7 @@ func hall() -> Place:
 		var z := 4 + i
 		var ten := (i / 5) % 2 == 0
 		add("d_halldoor", 2.08, z + 1.0, 90, {"n": 10 if ten else 12})
-		if ten: add("bulb", 4.5, z + 1.0, 0, {"lc": "ffc878", "e": 1.5, "r": 6.5}, {"y": 2.2})
+		if ten: add("tube", 4.5, z + 1.0, 0, {"lc": "ffc878", "e": 1.5, "r": 6.5}, {"y": 0.05}) # only the light of it: there's no ceiling to see it hang from
 		else: add("d_sconce", 2.1, z + 3.4, 90)
 	p.spots = {"in": Vector3(4.5, 0, LONG - 12)}
 	loops = 0

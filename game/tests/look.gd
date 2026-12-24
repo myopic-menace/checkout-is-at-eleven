@@ -161,6 +161,12 @@ func _open(g: Game, what: String) -> void:
 			for q: Array in [["Maureen", "You're late. You're not late. I say it to everybody."], ["You", "Morning."], ["Maureen", "The cart's outside the laundry. It squeaks. It means it nicely."]]: Said.note(q[0], q[1], Cast.ink(q[0]))
 			g._over(Said.new({"back": g.close_top}))
 		"maker": g.play(Maker.new())
+		"naming":
+			Controls.pad = true
+			g.ui.over.add_child(Slots.Naming.new({"was": "Quinn", "fresh": true, "head": "What do they call you?", "then": func(_to: String) -> void: pass}))
+		"flyby":
+			g.story.dream()._flyby()
+			for k in 9: await get_tree().process_frame
 		"title": g.title()
 		"remind":
 			G.said = [["Maureen", "You're late. You're not late. I say it to everybody.", "ffffff"]]
@@ -189,7 +195,7 @@ func _open(g: Game, what: String) -> void:
 			(g.story.dream() as Jelly).spring.go = 3
 			(g.story.dream() as Jelly).spring.vy = 14.0
 			(g.story.dream() as Jelly).spring.up = 0.1
-			for k in 25: await get_tree().process_frame
+			for k in 9: await get_tree().process_frame
 		"ride":
 			g.robot = null
 			g.ride.on = true
@@ -246,6 +252,12 @@ func _open(g: Game, what: String) -> void:
 			b.known[b.ties[0].b] = {"plain": 0}
 			b.past = [{"a": "breakfast", "b": "tide", "warm": -2, "sweet": false, "n": 0}]
 			g.play(Works2.Strings.new(g.story.between.board()))
+		"cabinet2": # the second round of something
+			Cabinet.run(g, "stack")
+			g.ui.over.get_child(-1).end(1.0)
+		"cabinet":
+			for k: String in ["pairs", "choir", "sled"]: Cabinet._keep(k, 3 + k.length())
+			g.play(Cabinet.Page.new({"s": g.story, "at": 2}))
 		"catalogue": g.play(Works2.Catalogue.new({"m": g.story.manner, "at": [1, 1]}))
 		"catalogue2": g.play(Works2.Catalogue.new({"m": g.story.manner, "at": [5, 2]}))
 		"cocoa":

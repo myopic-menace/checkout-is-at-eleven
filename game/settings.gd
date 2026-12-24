@@ -74,9 +74,10 @@ func _ready() -> void:
 ## A number that depends on how hard they like it: what it is on Gentle, and on Regular. Tricky goes half as far again the
 ## other way, and Extra spicy all the way. So by(1.5, 1.0) is 1.5, 1, 0.82 or 0.67, and by(0.75, 1.0) is 0.75, 1, 1.15 or 1.33.
 func by(gentle: float, regular: float) -> float:
-	if level == 0: return gentle
-	if level == 1 or gentle == 0.0 or regular == 0.0: return regular
-	return regular * pow(regular / gentle, 0.5 if level == 2 else 1.0)
+	if gentle == 0.0 or regular == 0.0: return gentle if level == 0 else regular
+	var how: float = [-1.0, 0.0, 0.5, 1.0][level]
+	if Game.me and is_instance_valid(Game.me.game_on): how += float(Game.me.game_on.o.get("harder", 0.0)) # the machine in the diner's getting into its stride
+	return regular * pow(regular / gentle, how)
 
 
 func save() -> void:
