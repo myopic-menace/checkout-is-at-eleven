@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "riding", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, riding, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
+	if only in ["games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -767,6 +767,80 @@ func cart() -> void:
 	e.pressed = false
 	Input.parse_input_event(e)
 	await frames(3)
+
+
+func nudging() -> void:
+	g.settings()
+	await frames(4)
+	var m: Mini.Menu = page()
+	m.at_ = 1
+	for v: float in [0.4, 0.6, 0.7, 0.66, 0.8, 1.0, 0.9]:
+		await stick(Vector2(0.45 * v, v))
+		await frames(1)
+	check(m.at_ == 2, "a push of the stick is one step down, however it wobbles (%d)" % m.at_)
+	await stick(Vector2.ZERO)
+	await frames(3)
+	await stick(Vector2(0, 1))
+	await frames(90)
+	await stick(Vector2.ZERO)
+	await frames(3)
+	var far := m.at_
+	check(far > 7, "holding it goes on down (%d)" % far)
+	await frames(40)
+	check(m.at_ == far, "and stops when it's let go")
+	down(JOY_BUTTON_DPAD_UP, true)
+	await frames(70)
+	down(JOY_BUTTON_DPAD_UP, false)
+	check(m.at_ < far - 3, "so do the arrows")
+	await frames(10)
+	Settings.outlines = true
+	for i in m.rows.size(): if m.rows[i][0] is Callable and "Outlines" in m.rows[i][0].call(): m.at_ = i
+	down(JOY_BUTTON_DPAD_RIGHT, true)
+	await frames(90)
+	down(JOY_BUTTON_DPAD_RIGHT, false)
+	check(not Settings.outlines, "but a switch only switches once (%s)" % [m.rows[m.at_][0].call()])
+	Settings.outlines = true
+	g.close_top()
+	await frames(4)
+	await jump("rest") # B gets you out of a question that needn't be answered, and nothing's been spent
+	G.tips = 90.0
+	g.story.town.breakfast()
+	for i in 400:
+		await frames(1)
+		if g.ui._asking: break
+	await frames(40)
+	check(g.ui._asking and "never mind" in g.ui.talk_more.text, "Bev asks (%s, %s, busy %d, %s)" % [g.ui.talk_text.text.left(40), g.ui.talk_more.text, g.busy, g._talking])
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(g.busy == 0 and not G.flags.has("ate"), "and B leaves it")
+	g.story.fixup.mend("doors")
+	for i in 400:
+		await frames(1)
+		if g.ui._asking: break
+	await frames(40)
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(g.busy == 0 and G.tips == 90.0 and not g.story.fixup.did("doors"), "and so with paint")
+	g.story.rounds.sandbox.board() # nobody walks off from behind a page
+	await frames(5)
+	var at := g.you.position
+	await stick(Vector2(1, 0))
+	await frames(40)
+	await stick(Vector2.ZERO)
+	check(at.distance_to(g.you.position) < 0.1, "you stay put behind the noticeboard")
+	g.close_top()
+	await frames(4)
+	g.story.rounds.bell.start() # and nobody starts something else with the bell going
+	await frames(10)
+	var l := g.place.things.keys().filter(func(id: String) -> bool: return g.story.usable(id) and not id.begins_with("n_") and not id.begins_with("door"))
+	check(g.story.rounds.bell.on and l.is_empty() and not g.story.fixup.quiet(), "the bell's all there is, while it's on %s" % [l])
+	await press(JOY_BUTTON_START)
+	await frames(3)
+	await pick("That's enough bells")
+	for i in 300:
+		await frames(1)
+		if page() or g.ui.talk.visible: break
+	check(not g.story.rounds.bell.on, "and it can be stopped")
 
 
 ## Run far enough and you're on the cart. Let go and you're off it, near enough where you let go.

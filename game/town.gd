@@ -228,7 +228,7 @@ func notes() -> Array:
 		if G.did("back_" + id): out.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 		elif G.has(id): out.append(["Somebody has lost this: " + Keeps.called(id).to_lower(), false])
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
-	out.append(["Soaps found, one in every dream: %d of 6" % soaps, soaps == 6])
+	out.append(["Kinds of soap found: %d of 6" % soaps, soaps == 6])
 	if G.day > 3:
 		var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
 		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
@@ -374,7 +374,7 @@ func use(id: String) -> bool:
 				await s.rounds.to_bed()
 				return true
 			if G.step_id.begins_with("o_"):
-				if await g.ask("You", "You're in the middle of something.", ["Best get on with it.", "Leave it. It'll keep, or it won't."]) == 1: await s.rounds.leave_off()
+				if await g.ask("You", "You're in the middle of something.", ["Best get on with it.", "Leave it. It'll keep, or it won't."], 0) == 1: await s.rounds.leave_off()
 				return true
 			await g.talk(["Not yet. The sheets are cold, and there's things to do."])
 			return true
@@ -405,10 +405,12 @@ func breakfast() -> void:
 	var all := MENU.duplicate()
 	if s.fixup.did("diner"): all = [MENU[0], MENU[1], MENU[2]] # there's another half to it now
 	var other: Array = [MENU[3]] + Fixup.EXTRAS
-	var i := await g.ask("Bev", "Dream breakfasts. Whatever you have, you'll have it in there with you. What'll it be?", all.map(func(q: Array) -> String: return q[0]) + (["What's on the other half?"] if all.size() == 3 else []))
+	var i := await g.ask("Bev", "Dream breakfasts. Whatever you have, you'll have it in there with you. What'll it be?", all.map(func(q: Array) -> String: return q[0]) + (["What's on the other half?"] if all.size() == 3 else []), -2)
+	if i == -2: return
 	if i >= all.size():
 		all = other
-		i = await g.ask("Bev", "New. I say new. They were in the freezer. One of them was humming.", all.map(func(q: Array) -> String: return q[0]))
+		i = await g.ask("Bev", "New. I say new. They were in the freezer. One of them was humming.", all.map(func(q: Array) -> String: return q[0]), -2)
+		if i == -2: return
 	G.done("ate_%d" % (G.day + int(G.flags.get("rested", 0))))
 	G.flags["ate"] = all[i][1]
 	Sound.play("munch")

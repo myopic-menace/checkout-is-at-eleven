@@ -96,6 +96,9 @@ func box() -> Rect2: return Rect2(size / 2 - Vector2(560, 300), Vector2(1120, 60
 func cell(i: int) -> Rect2: return Rect2(box().position + Vector2(24 + (i % 2) * 540, 84 + i / 2 * 122), Vector2(532, 114))
 
 
+func carries(_way: String) -> bool: return true
+
+
 func _input(e: InputEvent) -> void:
 	if ended or get_index() != get_parent().get_child_count() - 1: return
 	var was := at

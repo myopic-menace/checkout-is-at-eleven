@@ -247,10 +247,17 @@ func guests(here: Dictionary) -> void:
 	field.guests(here)
 
 
+var _odd := false # there's something going on with the floor
+
+
 func tick(dt: float) -> void:
 	nosy.tick(dt)
 	field.tick(dt)
 	if not on() or G.place != "town" or g.busy > 0 or g.robot or r.loose._in != "" or r.bell.on: return
+	if _odd: # some of it might have been taken off the board
+		if not rule("wind"): g.push = Vector3.ZERO
+		if not rule("bounce") and not rule("float"): g.jump = 0.0
+	_odd = rule("wind") or rule("bounce") or rule("float")
 	if rule("wind"): g.push = Vector3(1, 0, 0).rotated(Vector3.UP, r._t * 0.11) * 0.8 * (0.5 + 0.5 * sin(r._t * 0.9))
 	if rule("bounce"): g.jump = absf(sin(r._t * 7.0)) * 0.5 * clampf(g.you.speed / 3.0, 0.0, 1.0)
 	elif rule("float"): g.jump = 0.4 + sin(r._t * 1.5) * 0.2
@@ -306,8 +313,9 @@ func whim() -> Dictionary:
 		var i := hash("whim%d%d" % [n, int(set_().get("seed", 1))]) % WHIMS.size()
 		if WHIMS[i][0] in ["back", "caught"] and r.loose.all().is_empty(): i = 0
 		if WHIMS[i][0] == "caught" and r.loose.all().reduce(func(left: int, q: Dictionary) -> int: return left + maxi(0, 6 - int(q.got)), 0) < WHIMS[i][1]: i = 0
-		if WHIMS[i][0] == "trouble" and r.trouble.now().is_empty(): i = 5
-		if WHIMS[i][0] == "rooms" and G.flags.get("rooms", []).size() < WHIMS[i][1]: i = 0
+		if WHIMS[i][0] == "trouble" and (r.trouble.now().is_empty() or r.trouble.now().get("done", false)): i = 5
+		var left: int = G.flags.get("rooms", []).filter(func(q: Dictionary) -> bool: return not q.get("done", false)).size() # only what there's still time for
+		if WHIMS[i][0] == "rooms" and left < WHIMS[i][1]: i = 0 if left >= 2 else 5
 		w = {"day": n, "k": WHIMS[i][0], "n": WHIMS[i][1], "words": WHIMS[i][2], "got": 0, "done": false}
 		G.flags["whim"] = w
 	return w

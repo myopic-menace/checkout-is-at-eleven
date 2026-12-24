@@ -48,6 +48,9 @@ func fixed(i: int, h: int) -> bool:
 	return h == 1 and LIST[i][0] in ["near", "farther"]
 
 
+func carries(way: String) -> bool: return not asking and way in ["up", "down"]
+
+
 func _input(e: InputEvent) -> void:
 	if ended or get_index() != get_parent().get_child_count() - 1: return
 	if asking:

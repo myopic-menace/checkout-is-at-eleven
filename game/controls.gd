@@ -24,6 +24,7 @@ const SONY := {JOY_BUTTON_A: "Cross", JOY_BUTTON_B: "Circle", JOY_BUTTON_X: "Squ
 const NINTENDO := {JOY_BUTTON_A: "B", JOY_BUTTON_B: "A", JOY_BUTTON_X: "Y", JOY_BUTTON_Y: "X", JOY_BUTTON_LEFT_SHOULDER: "L", JOY_BUTTON_RIGHT_SHOULDER: "R", 104: "ZL", 105: "ZR", JOY_BUTTON_START: "+", JOY_BUTTON_BACK: "-"}
 
 static var picked := {} # what's been changed: {"tool": [key or -1, controller button or -1]}, and "stick": 1 if you walk with the right one
+static var _whose := -1 # which controller was last touched
 static var _style := "" # whose controller it is, for the names of the buttons
 
 
@@ -78,6 +79,7 @@ static func button(a: String, hand: int) -> int:
 
 ## Can't they be on the same button?
 static func _clash(a: String, b: String) -> bool:
+	if a in ["pause", "back"] and b in ["pause", "back"]: return true # there are games that B gets you out of
 	return a in BOTH or b in BOTH or (a in PAGES) == (b in PAGES)
 
 
@@ -127,10 +129,15 @@ static func taken(to: int, hand: int) -> bool:
 
 static func note(e: InputEvent) -> void:
 	if e is InputEventJoypadButton or (e is InputEventJoypadMotion and absf(e.axis_value) > 0.5):
-		if not pad or _style == "": _style = _maker(Input.get_joy_name(e.device))
+		if not pad or _style == "" or e.device != _whose: _style = _maker(Input.get_joy_name(e.device))
+		_whose = e.device
 		pad = true
 	elif e is InputEventKey or e is InputEventMouseButton:
 		pad = false
+
+
+## Changes whenever what a button's called might have.
+static func now() -> int: return hash([pad, _style, picked])
 
 
 static func _maker(name_: String) -> String:

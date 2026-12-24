@@ -60,6 +60,7 @@ func _ready() -> void:
 	ride = Ride.new(self)
 	me = self
 	get_tree().auto_accept_quit = false # so it can be saved first
+	get_tree().root.add_child.call_deferred(Nudge.new(self))
 	get_window().window_input.connect(Controls.note) # before any page takes it
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Controls.set_up()
@@ -234,6 +235,7 @@ func pause(why := "It'll wait for you.") -> void:
 			if is_instance_valid(m): m.robot = true
 			out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
 	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag(), 0, "Things from dreams, postcards, and who wants what."])
+	if story.rounds.bell.on and not midway: rows.append(["That's enough bells", func() -> void: out.call(); story.rounds.bell.left = 0.0, 0, "The night's added up, and you go to bed."])
 	rows.append(["What was said", func() -> void: _over(Said.new({"back": close_top})), 0, "In case somebody was talking while you were."])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
 	if not midway:
@@ -271,6 +273,10 @@ func _over(m: Mini) -> void:
 
 func _leave_place() -> void:
 	playing = false
+	push = Vector3.ZERO # nothing one game was doing to them goes into the next
+	jump = 0.0
+	steer = 1.0
+	boost = 1.0
 	story.stop()
 	ui.hush()
 	ui.quiet()
@@ -461,7 +467,7 @@ func put_you(at: Vector3, turn := 45.0) -> void:
 	_y = at.y
 	_going = Vector3.ZERO
 	_trail = []
-	cart.position = at - you.facing() * 1.1
+	cart.position = place.slide(at, you.facing() * -1.1)
 	cart.position.y = at.y
 	stage.focus = at + Vector3(0, 0.8, 0)
 
@@ -599,13 +605,14 @@ func _lean(dt: float) -> void:
 	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
 
-func ask(who: String, text: String, options: Array) -> int:
+## With `out`, B gets them out of it, and that's what it answers.
+func ask(who: String, text: String, options: Array, out := -1) -> int:
 	busy += 1
 	await _floor()
 	ui.say(who, text)
 	if not robot:
 		while not ui.line_done(): await get_tree().process_frame
-	ui.ask(options)
+	ui.ask(options, out)
 	var i: int = 0
 	if robot:
 		await get_tree().process_frame
@@ -790,7 +797,7 @@ func _process(dt: float) -> void:
 	if place == null or you == null: return
 	dt = minf(dt, 0.1)
 	if playing: G.seconds += dt
-	if busy == 0: _move(dt)
+	if busy == 0 and ui.over.get_child_count() == 0: _move(dt)
 	else:
 		ride.off()
 		_going = Vector3.ZERO
@@ -809,7 +816,7 @@ func _process(dt: float) -> void:
 	stage.want_close = 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.09 if ride.on else 1.0
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
 	_lean(dt)
-	if busy == 0:
+	if busy == 0 and ui.over.get_child_count() == 0:
 		var closer := Input.get_axis("g_near", "g_farther")
 		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))
 	if playing: Sound.air(_air(), 1.0 if not ui.talk.visible else 0.5)

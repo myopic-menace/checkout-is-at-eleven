@@ -233,6 +233,7 @@ func wants(id: String) -> bool:
 
 func usable(id: String) -> bool:
 	if wants(id): return true
+	if rounds.bell.on: return false # you've two hands, and they're both spoken for
 	if id == "yourbed" and now.get("id", "").left(2) in ["re", "o_"]: return true # whenever you've had enough
 	var q: Dictionary = g.place.things[id]
 	return id.begins_with("@") or id.begins_with("soap_") or id.begins_with("sock_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
@@ -394,7 +395,7 @@ func _arrow() -> void:
 	if d and d.p == g.place and g.ui.target != null:
 		var first := d.via(g.ui.target)
 		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
-	if G.place == "town":
+	if G.place == "town" and not rounds.bell.on:
 		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
 			if g.place.things.has(id): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
 
