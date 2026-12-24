@@ -412,7 +412,7 @@ func _least(l: Array) -> String:
 func _arrow() -> void:
 	g.ui.target = null
 	g.ui.extra = []
-	if g.busy > 0: return
+	if g.busy > 0 or now.is_empty(): return # or nothing has begun yet
 	var f := follow()
 	if _shown != f.get("goal", ""): show_goal()
 	var l: Array = targets(now).filter(func(id: String) -> bool: return wants(id) and g.place.things.has(id)) if not now.get("hide", false) else []
