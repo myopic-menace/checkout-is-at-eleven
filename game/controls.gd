@@ -4,7 +4,7 @@ class_name Controls
 static var pad := false
 const KEYS := {
 	"left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT], "up": [KEY_W, KEY_UP], "down": [KEY_S, KEY_DOWN],
-	"use": [KEY_E, KEY_SPACE, KEY_ENTER], "back": [KEY_ESCAPE, KEY_BACKSPACE], "run": [KEY_SHIFT], "tool": [KEY_F],
+	"use": [KEY_E, KEY_SPACE, KEY_ENTER], "back": [KEY_ESCAPE, KEY_BACKSPACE, 1000000000 + MOUSE_BUTTON_RIGHT], "run": [KEY_SHIFT], "tool": [KEY_F],
 	"next": [KEY_R, KEY_PERIOD], "prev": [KEY_Q, KEY_COMMA], "bag": [KEY_I, KEY_TAB], "pause": [KEY_ESCAPE, KEY_P], "map": [KEY_M], "near": [KEY_EQUAL], "farther": [KEY_MINUS]}
 const PAD := {
 	"use": [JOY_BUTTON_A], "back": [JOY_BUTTON_B], "tool": [JOY_BUTTON_X], "bag": [JOY_BUTTON_Y], "next": [JOY_BUTTON_RIGHT_SHOULDER], "prev": [JOY_BUTTON_LEFT_SHOULDER],

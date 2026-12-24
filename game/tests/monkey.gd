@@ -82,17 +82,24 @@ func _fiddle(long: int) -> void:
 
 
 ## Everything shut, everybody finished talking: can you still walk?
-func _settle(id: String) -> void:
+func _settle(id: String, again := true) -> void:
 	for i in 1500:
 		if i % 50 == 0: Controls.reset() # it might have been in the middle of moving one
 		if not g.playing: # it's gone to the title, and that's allowed
-			if g.ui.over.get_child_count() == 0 and g.busy == 0: break
+			if g.busy > 0: # half way through making somebody new
+				await _pad(JOY_BUTTON_B)
+				continue
+			if g.ui.over.get_child_count() == 0: break
 			return
 		if get_tree().paused or g.ui.over.get_child_count() > 0 and not g.game_on: await _pad(JOY_BUTTON_B)
 		elif g.ui.over.get_child_count() > 0: g.game_on.robot = true
 		elif g.busy == 0: break
-		if g.ui.talk.visible or g.busy > 0: await _pad(JOY_BUTTON_A)
+		if (g.ui.talk.visible or g.busy > 0) and not get_tree().paused: await _pad(JOY_BUTTON_A)
 		for k in 4: await get_tree().process_frame
+	for i in 60: await get_tree().process_frame # and the lights to come up
+	if g.busy > 0 and again: # it was only between two things
+		await _settle(id, false)
+		return
 	var why := ""
 	if not g.playing: why = "an empty title"
 	elif g.busy != 0: why = "still busy"

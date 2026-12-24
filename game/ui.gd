@@ -51,6 +51,7 @@ var _face_person: Person
 var _shown := 0.0
 var _full := true
 var _choice := 0
+var _held := 0.0 # how long the button's been down while somebody talks
 var _asking := false
 var _arrow: Control
 var speed := 46.0
@@ -354,7 +355,12 @@ func finish_line() -> void:
 	if _face_person:
 		_face_person.talking = 0.0
 	if not _asking:
-		talk_more.text = "%s  next" % Controls.key("use")
+		talk_more.text = _next_words()
+
+
+func _next_words() -> String:
+	var long := Said.lines.size() > 12 and not G.did("told_hurry") # they might like to know
+	return "%s  next%s" % [Controls.key("use"), ", or hold it down to hurry" if long else ""]
 
 
 func line_done() -> bool:
@@ -457,6 +463,16 @@ func handle(e: InputEvent) -> bool:
 	return true
 
 
+## The button held down, and everybody gets on with it, as far as the next question.
+func _hurry(dt: float) -> void:
+	_held = _held + dt if talk.visible and not _asking and Input.is_action_pressed("g_use") else 0.0
+	if _held < 0.7: return
+	_held -= 0.1
+	Game.me.knows("hurry")
+	if not _full: finish_line()
+	else: advanced.emit()
+
+
 # ---------------------------------------------------------------- the small things
 
 func goal(text: String, sub := "") -> void:
@@ -478,7 +494,7 @@ func _buttons() -> void:
 	if _was_pad == Controls.pad: return
 	_was_pad = Controls.pad
 	goal_sub.text = Controls.words(_goal_words)
-	if talk_more.text != "": talk_more.text = "%s  next" % Controls.key("use")
+	if talk_more.text != "": talk_more.text = _next_words()
 
 
 var _later: Array = [] # news there's no room for yet
@@ -595,6 +611,7 @@ func _process(dt: float) -> void:
 		var near := 1.05 + _loud * 0.1 + _pop * _loud * 0.08
 		painted.scale = painted.scale.lerp(Vector2(near - up * 0.008, near + up * (0.022 + _loud * 0.02)), minf(1.0, dt * 16.0))
 		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * (0.012 + _loud * 0.02) if not _full else 0.0, minf(1.0, dt * 10.0))
+	_hurry(dt)
 	if talk.visible and not _full:
 		_breath -= dt
 		if _breath <= 0.0:

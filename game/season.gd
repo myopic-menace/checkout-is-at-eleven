@@ -150,7 +150,7 @@ func sum_up() -> void:
 	page.o["rows"] = [["Another week", func() -> void: page.end()]]
 	g.busy += 1
 	g.ui.over.add_child(page)
-	await g.ui.fade(0.0, 0.4)
+	g.ui.fade(0.0, 0.4)
 	if g.robot: await g.get_tree().process_frame
 	else: await page.over
 	await g.ui.fade(1.0, 0.3)

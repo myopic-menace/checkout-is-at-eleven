@@ -145,12 +145,15 @@ func _from_title(old_one: bool) -> void:
 func begin(old_one: bool) -> void:
 	busy += 1
 	ui.black.color = Color.BLACK
+	_told = {}
+	_walked = 0.0
+	_ran = 0.0
 	if not (old_one and G.restore()):
 		G.wipe()
 		var m := Maker.new()
 		Sound.music("motel")
 		ui.over.add_child(m)
-		await ui.fade(0.0, 0.4)
+		ui.fade(0.0, 0.4) # not waited for: somebody quick would be done before it was, and that was never heard
 		if robot: m.robot = true
 		var made: float = await m.over
 		m.queue_free()

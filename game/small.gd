@@ -54,7 +54,7 @@ class Bed extends Mini:
 				get_viewport().set_input_as_handled()
 				_go(i)
 				return
-		if e is InputEventMouseButton and e.pressed:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			var d: Vector2 = e.position - area.get_center()
 			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) else (2 if d.y > 0 else 0))
 
@@ -489,7 +489,7 @@ class Choir extends Mini:
 				get_viewport().set_input_as_handled()
 				_go(i)
 				return
-		if e is InputEventMouseButton and e.pressed:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			var d: Vector2 = e.position - area.get_center()
 			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) * 1.4 else (2 if d.y > 0 else 0))
 
