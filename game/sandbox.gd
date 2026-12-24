@@ -8,22 +8,24 @@ var g: Game
 var s: Story
 var r: Rounds
 var pending := {} # what's been picked, while somebody's being made to live in it
+var nosy := Nosy.new()
 var _nodes: Array = []
 var _for := ""
 
 ## What can be set: [its name, and what each of the five notches is called]
 const DIALS := {
 	"strange": ["How strange", ["Hardly", "A bit", "The usual", "Very", "Good grief"], ["Dreams stop in bed. Nothing gets out.", "Now and then a dream gets out, if it's left.", "Leave a room too long and its dream comes out after you.", "Two rooms a day won't wait.", "Hardly anything waits. Bring a coat."]],
+	"nosy": ["How nosy", ["Not at all", "Hardly", "The usual", "Very", "They know already"], ["You could ride through on a horse. Nobody'd look up.", "Somebody might ask how you are.", "They notice things. They'll mention it.", "Everybody's got a window, and they're all at it.", "They've got what you had for lunch in the paper. You've not had lunch."]],
 	"unlucky": ["How unlucky", ["Not at all", "Hardly", "The usual", "Very", "Cursed"], ["Nothing ever goes wrong.", "Something goes wrong about once a week.", "Something goes wrong every other day.", "Something goes wrong most days.", "If it can fall off, it's fallen off."]],
 	"busy": ["How busy", ["Quiet", "Steady", "The usual", "Busy", "Heaving"], ["Two rooms a day.", "Three rooms a day.", "Three to five, depending on the day.", "Five rooms a day.", "Six rooms a day, and a queue."]],
 	"generous": ["How generous", ["Tight", "Careful", "The usual", "Kind", "Daft with it"], ["Half tips. They'll say thank you.", "Tips are a bit thin.", "What people usually leave.", "Tips and a half.", "Double tips, and they'll come back to add some."]],
 	"close": ["How the guests get on", ["Strangers", "Nodding", "The usual", "Thick as thieves", "It's like a play"], ["They keep themselves to themselves.", "The odd good morning.", "Friendships, feuds, and the odd romance.", "Something's always going on between two of them.", "Everybody's got something to do with everybody."]],
 	"odd": ["Who turns up", ["Regulars", "Mostly regulars", "The usual", "All sorts", "Anybody at all"], ["The same few faces.", "Somebody new, now and then.", "It depends what sort of motel you make it.", "New people most days.", "Nobody's checked who any of these people are."]]}
 const NOTCH := [0.0, 0.5, 1.0, 1.5, 2.0]
-## Ways of setting them all at once: [its name, what's said about it, strange, unlucky, busy, generous, close, odd, how many odd rules]
-const STARTS := [["An ordinary week", "Everything how it comes, and one odd rule.", 2, 2, 2, 2, 2, 2, 1], ["Out of season", "Quiet. Two rooms, long shadows, and nothing in a hurry.", 1, 1, 0, 2, 2, 1, 0],
-	["A full moon", "Dreams all over the road.", 4, 2, 2, 3, 3, 3, 1], ["The height of summer", "Six rooms a day and everybody knows everybody.", 2, 2, 4, 2, 4, 4, 0],
-	["One of those weeks", "If it can go wrong, it has, twice.", 3, 4, 2, 1, 3, 2, 1], ["Everything at once", "You asked for it. It says so on the form.", 4, 4, 4, 4, 4, 4, 3]]
+## Ways of setting them all at once: [its name, what's said about it, strange, nosy, unlucky, busy, generous, close, odd, how many odd rules]
+const STARTS := [["An ordinary week", "Everything how it comes, and one odd rule.", 2, 2, 2, 2, 2, 2, 2, 1], ["Out of season", "Quiet. Two rooms, long shadows, and nothing in a hurry.", 1, 0, 1, 0, 2, 2, 1, 0],
+	["A full moon", "Dreams all over the road.", 4, 2, 2, 2, 3, 3, 3, 1], ["The height of summer", "Six rooms a day and everybody knows everybody.", 2, 4, 2, 4, 2, 4, 4, 0],
+	["One of those weeks", "If it can go wrong, it has, twice.", 3, 2, 4, 2, 1, 3, 2, 1], ["Everything at once", "You asked for it. It says so on the form.", 4, 4, 4, 4, 4, 4, 4, 3]]
 
 ## Things that are so in this town and no other: [its name, what's said about it]
 const RULES := {
@@ -81,7 +83,7 @@ static func start(i: int) -> Dictionary:
 	var q: Array = STARTS[i]
 	var out := {"start": i, "seed": randi() % 1000000, "rules": []}
 	for j in DIALS.size(): out[DIALS.keys()[j]] = int(q[2 + j])
-	for j in int(q[8]):
+	for j in int(q[-1]):
 		var l := RULES.keys().filter(func(k: String) -> bool: return _goes(k, out.rules) and (k == "any") == (j == 0))
 		out.rules.append(l[randi() % l.size()])
 	return out
@@ -92,7 +94,7 @@ static func start(i: int) -> Dictionary:
 ## The page it's all set on. From the title it's a new game; from the noticeboard it's the one you're in.
 func page(fresh: bool) -> void:
 	var q: Dictionary = pending if fresh else set_().duplicate(true)
-	if q.is_empty(): q = usual()
+	q.merge(usual()) # anything that's not been set
 	if fresh: pending = q
 	var turn := func(k: String) -> Callable: return func(way: int) -> void: q[k] = wrapi(int(q[k]) + way, 0, 5)
 	var rows := [[func() -> String: return "Start from: " + STARTS[int(q.start)][0], func(way: int) -> void: q.merge(start(wrapi(int(q.start) + way, 0, STARTS.size())), true), 1, func() -> String: return STARTS[int(q.start)][1]]]
@@ -240,7 +242,8 @@ func guests(here: Dictionary) -> void:
 				if not q.is_empty(): here[who] = q.slice(0, 3) + ["asleep"]
 
 
-func tick(_dt: float) -> void:
+func tick(dt: float) -> void:
+	nosy.tick(dt)
 	if not on() or G.place != "town" or g.busy > 0 or g.robot or r.loose._in != "" or r.bell.on: return
 	if rule("wind"): g.push = Vector3(1, 0, 0).rotated(Vector3.UP, r._t * 0.11) * 0.8 * (0.5 + 0.5 * sin(r._t * 0.9))
 	if rule("bounce"): g.jump = absf(sin(r._t * 7.0)) * 0.5 * clampf(g.you.speed / 3.0, 0.0, 1.0)

@@ -81,10 +81,12 @@ static func lines(s: Story, who: String) -> Array:
 	for i in l.size(): if (from / 7 + i) % 2 == 0 and who != "The Squirrel":
 		var q: Array = RULED[l[i]]
 		out.insert(mini(1, out.size()) if day % 2 else 0, q[(from / 3) % q.size()])
+	if b.nosy.much() > 1 and (from / 11) % 3 < b.nosy.much() - 1: out.insert(mini(1, out.size()), b.nosy.one())
 	return out
 
 
 static func news(s: Story) -> Array:
 	var i := hash(str(s.rounds.season.rested()) + str(s.rounds.sandbox.set_().get("seed", 1)))
 	var q: Array = FACTS[(i / 5) % FACTS.size()]
-	return ["THE YAWNER. Ten cents, or a nice stone."] + NEWS[i % NEWS.size()] + ["Did you know? %s %s" % [q[0], q[3]], "Weather: %s." % ["mostly", "in places", "yes", "it's thinking about it", "same again"][i % 5]]
+	var about := s.rounds.sandbox.nosy.news()
+	return ["THE YAWNER. Ten cents, or a nice stone."] + (NEWS[i % NEWS.size()] if about.is_empty() else about) + ["Did you know? %s %s" % [q[0], q[3]], "Weather: %s." % ["mostly", "in places", "yes", "it's thinking about it", "same again"][i % 5]]
