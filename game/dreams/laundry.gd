@@ -1,0 +1,177 @@
+class_name Laundry
+extends Dream
+## Room 2. Professor Abara put the night sky through at sixty, and it said forty on the label.
+
+var _t := 0.0
+var _stars: Array = [] # [node, tired]
+var _got := 0
+const LINE := Vector2(33, 26)
+
+
+func _init() -> void:
+	key = "laundry"
+	room = 2
+	guest = "Professor Abara"
+	called = "Laundry Night"
+
+
+func steps() -> Array:
+	return [
+		{"id": "abara", "goal": "Find the Professor", "sub": "She's among the machines.", "at": "@Professor Abara", "do": _abara},
+		{"id": "stars", "goal": "Catch seven loose stars", "sub": "They'll run, but they're only little.", "start": _loose, "live": _catch, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _caught},
+		{"id": "peg", "goal": "Peg them out in the right order", "at": "line", "verb": "Peg them out", "do": _peg},
+		{"id": "stains", "goal": "Get the stains out of the night", "sub": "Something pink's been in with the darks.", "at": ["stain0", "stain1", "stain2"], "tool": "spray", "do": _stain, "no": {"vacuum": "It's soaked in. It wants something lemony.", "iron": "You'd set it. Never iron a stain.", "duster": "You're just moving it about."}},
+		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
+		{"id": "sock", "goal": "Look behind the last machine", "sub": "Something's humming in there. Small, and woolly.", "at": "@The Sock", "do": _sock},
+		{"id": "pair", "goal": "Bring The Sock to the Professor", "at": "@Professor Abara", "do": _pair},
+		{"id": "bed", "goal": "Make the bed", "sub": "It's out on the edge, under everything.", "at": "bed", "verb": "Make it", "do": _bed}]
+
+
+func build() -> void:
+	dreamland(70, 56, "56749a", 5, "8c8cc0", 0.52, {"bg": Color("080a22"), "sun": Color("a0a8ff"), "se": 0.45, "sat": 1.08}, "laundry", 18.0)
+	p.beyond = false
+	p.low = -3.0
+	p.cliff = Color("2a3a6a")
+	p.cliff_p = 14
+	for q: Array in [[0, 44, 16, 12], [60, 0, 10, 14], [44, 50, 26, 6], [62, 40, 8, 16], [0, 0, 6, 8]]: p.hole(q[0], q[1], q[2], q[3])
+	p.ground(20, 40, 14, 12, Color("6a4a7a"), 16)
+	p.spots = {"in": Vector3(57, 0, 45)}
+	var cs := ["e86a4a", "e8c07a", "4a9ae8", "8a6ae8", "4ac8a0", "e85a9a"]
+	for i in 6: add("d_washer", 13 + i * 8.6, 6, 0, {"c": cs[i], "n": i, "w": ["f0e0d0", "d8e8f0", "f0d0dc"][i % 3]}, {"id": "drum%d" % i, "name": ["Mars", "Jupiter", "Neptune", "Somewhere nobody's named", "Uranus. She's heard them all", "Venus"][i], "s": 2.2})
+	for i in 4: add("d_washer", 5, 13 + i * 8.0, 90, {"c": cs[(i + 2) % 6], "n": i + 3, "w": ["d8f0e0", "f0e0d0", "d8e8f0"][i % 3]}, {"s": 2.0, "solid": true})
+	for i in 6: p.things["drum%d" % i].reach = 5.0
+	add("d_line", LINE.x, LINE.y, 0, {"bare": 1}, {"id": "line", "name": "The washing line", "s": 1.5}); p.things["line"].reach = 6.0
+	for i in 7: add("d_star", LINE.x - 8.2 + i * 2.7, LINE.y + 0.2, 20, {"c": "ffe08a", "s": 1.8}, {"id": "pegged%d" % i, "name": "A star", "y": 4.0 + absf(i - 3) * 0.2}).visible = false
+	who("Professor Abara", 48, 36, 45)
+	being("The Moon", 27, 36, 45, 1.2)
+	p.things["@The Moon"].fix = true
+	add("d_washer", 60.4, 21, 0, {"c": "8a8ab0", "n": 1, "w": "c8c8e0"}, {"s": 1.6, "solid": true})
+	being("The Sock", 64.6, 22.6, 45, 1.3)
+	for i in 3: add("d_stain", [18, 40, 52][i], [20, 17, 28][i], i * 70, {"n": i}, {"id": "stain%d" % i, "name": "A stain", "fix": true, "free": true, "s": 1.8, "look": "It's a nebula. It's also a stain. It's a matter of who's looking."}); p.things["stain%d" % i].reach = 3.4
+	for i in 7: add("d_basket", [22, 46, 26, 54, 36, 14, 42][i], [32, 22, 14, 14, 40, 38, 44][i], 0, {"n": i}, {"s": 1.5, "solid": true})
+	for i in 9: add("d_suds", [16, 27, 40, 14, 49, 31, 56, 22, 36][i], [13, 12, 12, 26, 11, 32, 34, 27, 46][i], i * 50, {}, {"s": 1.4})
+	for i in 60: add("d_star", fmod(i * 17.7, 74.0) - 6.0, fmod(i * 11.3, 60.0) - 8.0, i * 40, {"c": ["ffe08a", "8af0ff", "ffa0e0"][i % 3], "s": 0.8}, {"y": 5.0 + (i % 6) * 1.5 if i % 3 else -3.0})
+	add("d_whale", 60, 6, 200, {"c": "4a5ab8", "g": 0.4}, {"y": 5.0, "s": 1.8})
+	add("d_bigmoon", 27, 30, 0, {}, {"id": "bigmoon", "name": "The Moon", "y": 13.0, "free": true})
+	node("bigmoon").visible = false
+	bed(26, 47, 0, "3a4a9a", true)
+	soap("soap_cloud", 10.6, 40.6)
+	lines = {"@The Moon": [[["The Moon", "Do I look small to you? Be honest. No. Don't."]]], "@The Sock": [[["The Sock", "I'm not odd. I'm just early."]]], "@Professor Abara": [[["Professor Abara", "Mind the comet. It's drip-dry."]]],
+		"line": [["The pegs are the size of canoes."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back. You'll both say you made it up."], "drum4": ["It's on its side. It says that's how it likes it."], "drum5": ["Hot wash. Very hot wash."]}
+	fixes = {"@The Sock": {"iron": [["The Sock", "Ooh. OOH. Do my heel."]], "vacuum": [["The Sock", "NO! That's how it happened LAST time!"]]}, "@Professor Abara": {"duster": [["Professor Abara", "I'm retired, dear, not antique."]]}}
+	_stars = []
+	_got = 0
+
+
+func after(id: String) -> void:
+	match id:
+		"laundry_peg":
+			for i in 7: node("pegged%d" % i).visible = true
+		"laundry_moon":
+			node("bigmoon").visible = true
+			if p.things.has("@The Moon"): p.remove("@The Moon")
+			p.glow = 0.72
+			if g.place == p: g.stage.relight()
+		"laundry_sock":
+			if p.things.has("@The Sock"): p.remove("@The Sock")
+		"laundry_pair": node("bed").visible = true
+	if id.begins_with("laundry_stains:"): gone(id.get_slice(":", 1))
+
+
+func tick(dt: float) -> void:
+	_t += dt
+	var n := node("bigmoon")
+	if n and n.visible: n.position.y = 13.0 + sin(_t * 0.5) * 0.4
+	if p.things.has("@The Moon"): node("@The Moon").position.y = 0.15 + absf(sin(_t * 1.6)) * 0.25
+
+
+func _abara(_id: String) -> void:
+	g.cam(Vector3(30, 4, 14), 36.0)
+	await g.talk(["Room 2 has a kettle, a chair and a view of the parking lot. It doesn't usually have Jupiter."])
+	g.cam_back()
+	await g.talk([["Professor Abara", "Oh, wonderful. You'll know about this. Is it cold for darks?"], ["You", "What's in there?"], ["Professor Abara", "The sky."], ["Professor Abara", "It was looking so grubby, and I'm retired, so I've the time. I took it down, I put it all in together, and I'm afraid I didn't read the label."],
+		["Professor Abara", "The stars have come out of the dryer in no order at all. Something pink has RUN. And the Moon... well. The Moon was wool."], ["Professor Abara", "Forty years I kept those in order. I could have told you any one of them by its first name."], ["You", "We'll start with the stars."], "Behind you, the dryer goes ping. Seven small bright things look at you, look at each other, and leg it."])
+
+
+func _loose() -> void:
+	if not _stars.is_empty(): return
+	_got = 0
+	for i in 7:
+		var n := add("d_star", [44, 36, 26, 20, 50, 42, 30][i], [40, 34, 22, 34, 20, 28, 40][i], 45, {"c": ["ffe08a", "8af0ff", "ffa0e0"][i % 3], "s": 1.7, "lit": 1}, {"y": 0.9})
+		_stars.append([n, 0.0])
+
+
+func _nearest() -> Vector3:
+	var best := INF
+	var at_ := you()
+	for q: Array in _stars:
+		var d: float = q[0].position.distance_to(you())
+		if d < best:
+			best = d
+			at_ = q[0].position
+	return at_ * Vector3(1, 0, 1)
+
+
+func _catch(dt: float) -> bool:
+	for q: Array in _stars.duplicate():
+		var n: Node3D = q[0]
+		var d := (n.position - you()) * Vector3(1, 0, 1)
+		n.rotation.z += dt * 2.0
+		if d.length() < 1.15:
+			_stars.erase(q)
+			_got += 1
+			Sound.play("chime", -4.0, 0.8 + _got * 0.09)
+			g.ui.goal("Catch seven loose stars", "%d of 7. It's warm, and it's fizzing in your pocket." % _got)
+			g.bark(["Got you. What's your name, then?", "It's giggling.", "Pocket. In. Now.", "That one bit me. Gently.", "It says it wasn't running, it was twinkling.", "Nearly. One behind the basket.", "That's everybody."][_got - 1])
+			grow(n, 0.0, 0.25)
+			continue
+		if d.length() < 5.0 and q[1] < 4.0: # off it goes, till it's puffed
+			q[1] += dt
+			var to := n.position + d.normalized().rotated(Vector3.UP, sin(_t * 3.0) * 0.7) * dt * 4.2
+			if p.floor_at(to) == 0.0 and not p.hits(to * Vector3(1, 0, 1), 0.4): n.position = Vector3(to.x, 0.9 + absf(sin(_t * 8.0)) * 0.5, to.z)
+		elif d.length() > 7.0: q[1] = maxf(0.0, q[1] - dt)
+	return _got >= 7
+
+
+func _caught(_id: String) -> void:
+	await g.talk([["Professor Abara", "(calling) There's a list on the pegs, dear! I numbered them! I ALWAYS number them!"]])
+
+
+func _peg(_id: String) -> void:
+	await g.play(Small.Stars.new({"head": "Pegging out", "name": "The Great Sock", "stars": [Vector2(0.34, 0.04), Vector2(0.36, 0.42), Vector2(0.3, 0.72), Vector2(0.5, 0.94), Vector2(0.78, 0.86), Vector2(0.6, 0.6), Vector2(0.56, 0.06)],
+		"art": [[Vector2(0.34, 0.04), Vector2(0.36, 0.42), Vector2(0.3, 0.72), Vector2(0.5, 0.94), Vector2(0.78, 0.86), Vector2(0.6, 0.6), Vector2(0.56, 0.06), Vector2(0.34, 0.04)]]}))
+	await g.talk([["Professor Abara", "The Great Sock! I found that one. 1974. They let me name it, and I'd had a long night."]])
+
+
+func _stain(id: String) -> void:
+	Sound.play("splash")
+	await g.wait(0.4)
+	g.bark({"stain0": "It fades to a nice clean dark.", "stain1": "Out it comes. The night's lemon scented now.", "stain2": "Gone. There was a small galaxy in it. It's fine, it's drying."}[id])
+
+
+func _moon(_id: String) -> void:
+	await g.talk([["The Moon", "I was TWO THOUSAND MILES ACROSS."], ["The Moon", "I did TIDES."], ["You", "Hold still. Low heat."], ["The Moon", "Is it meant to tickle? Is it... oh. Oh, that's my SEA. I can feel my SEAS."]])
+	Sound.play("win", -4.0)
+	grow(node("@The Moon"), 5.0, 1.2)
+	await g.wait(1.3)
+	g.cam(Vector3(27, 11, 30), 38.0)
+	node("bigmoon").visible = true
+	grow(node("bigmoon"), 1.0, 0.8)
+	await g.wait(1.6)
+	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the washing. I'll be lighting you now."]])
+	g.cam_back()
+	await g.talk([["Professor Abara", "Everything's up. Everything's in order. And I still feel I've left something in the machine."]])
+
+
+func _sock(_id: String) -> void:
+	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Whose are you?"], ["The Sock", "HERS. The night she found that constellation, she ran out onto the observatory roof with one sock on. In February."], ["The Sock", "She looked up for nine hours. She never even noticed her foot was cold. That's how good a night it was."],
+		["The Sock", "Then she went and got SENSIBLE. Always both socks. Always indoors by ten. And I thought, well, I'll wait here until she wants the other kind of night."], ["You", "I think it's now."], ["The Sock", "Is it? Have I still got my elastic?"]])
+
+
+func _pair(_id: String) -> void:
+	await g.talk([["Professor Abara", "That's not one of mine, dear, mine are all..."], ["The Sock", "Hello, Professor."], ["Professor Abara", "...Oh."], ["Professor Abara", "I had such cold feet that night. I'd forgotten. I'd kept the notes and the coordinates and the medal, and I'd forgotten my FEET."],
+		["Professor Abara", "I've been so careful to keep it all in order. I don't believe I've LOOKED at it since."], "She sits down on the edge of everything, takes off one shoe, and looks up.", ["Professor Abara", "Would you mind doing the bed? I'll be a minute. I may be nine hours."]])
+
+
+func _bed(_id: String) -> void:
+	await tuck(func() -> void: await s.days.out_of(key))

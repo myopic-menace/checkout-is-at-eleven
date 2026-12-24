@@ -1,0 +1,297 @@
+class_name Small
+## The small games: tucking a bed in, joining up stars, putting callers through, and keeping a light on an actor.
+
+const WAYS := [["up", Vector2(0, -1)], ["right", Vector2(1, 0)], ["down", Vector2(0, 1)], ["left", Vector2(-1, 0)]]
+
+
+static func arrow(c: CanvasItem, at: Vector2, way: Vector2, r: float, col: Color) -> void:
+	var side := way.orthogonal()
+	c.draw_colored_polygon(PackedVector2Array([at + way * r, at - way * r * 0.2 + side * r * 0.9, at - way * r * 0.2 - side * r * 0.9]), col)
+	c.draw_line(at - way * r, at, col, r * 0.62)
+
+
+## Hospital corners. Pull each corner the way it wants to go.
+class Bed extends Mini:
+	var todo: Array = []
+	var n := 0
+	var pull := 0.0
+	var neat := 0.0
+	var miss := 0.0
+	var wait_ := 0.0
+	var _auto := 0.0
+
+	func begin() -> void:
+		for i in 7: todo.append(randi() % 4 if i else 3)
+		for i in range(1, 7):
+			if todo[i] == todo[i - 1]: todo[i] = (todo[i] + 1) % 4
+
+	func auto() -> void:
+		_auto += 1
+		if int(_auto) % 3 == 0 and n < todo.size(): _go(todo[n])
+
+	func step(dt: float) -> void:
+		pull = maxf(0.0, pull - dt * 3.0)
+		miss = maxf(0.0, miss - dt * 2.0)
+		wait_ += dt
+		neat = lerpf(neat, float(n) / todo.size(), minf(1.0, dt * 9.0))
+
+	func _go(way: int) -> void:
+		if ended or n >= todo.size(): return
+		if todo[n] == way:
+			n += 1
+			pull = 1.0
+			Sound.play("rustle", -4.0, 0.9 + n * 0.05)
+			if n == todo.size():
+				Sound.play("chime", -4.0)
+				end(1.0, 0.9 if not robot else 0.0)
+		else:
+			miss = 1.0
+			Sound.play("bonk", -12.0)
+
+	func _input(e: InputEvent) -> void:
+		for i in 4:
+			if e.is_action_pressed("g_" + WAYS[i][0]):
+				get_viewport().set_input_as_handled()
+				_go(i)
+				return
+		if e is InputEventMouseButton and e.pressed:
+			var d: Vector2 = e.position - area.get_center()
+			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) else (2 if d.y > 0 else 0))
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.03, 0.09, 0.72))
+		var c := size / 2 + Vector2(0, 20)
+		middle(Vector2(c.x, c.y - 270), "Make the bed", 58, UI.PINK, Kit.neon)
+		var w := Vector2(250, 190)
+		var mess := 1.0 - neat
+		draw_rect(Rect2(c - w - Vector2(14, 34), w * 2 + Vector2(28, 48)), Color("5a3a2c"))
+		draw_rect(Rect2(c - w, w * 2), Color("efe6d4"))
+		for q: float in [-1.0, 1.0]:
+			var pil := Rect2(c.x + q * 118 - 92, c.y - 172 + sin(q * 3.0) * 26 * mess, 184, 84)
+			draw_rect(pil, Color("fffaf0"))
+			draw_rect(pil, Color("c8b8b0"), false, 3)
+		var over := PackedVector2Array() # the blanket's top edge, and its bottom one
+		var under := PackedVector2Array()
+		for i in 25:
+			over.append(c + Vector2(-240 + i * 20, -56 + sin(i * 0.9 + 1.0) * 34 * mess))
+			under.append(c + Vector2(-262 + i * 21.8, 194 + sin(i * 1.3) * 26 * mess))
+		for i in 24: draw_colored_polygon(PackedVector2Array([over[i], over[i + 1], under[i + 1], under[i]]), Color("d8506a"))
+		for k in 5:
+			var l := PackedVector2Array()
+			for i in 21: l.append(c + Vector2(-226 + i * 22.6, -8 + k * 42 + sin(i * 0.8 + k) * 20 * mess))
+			draw_polyline(l, Color("ffb090") if k % 2 else Color("f07a80"), 9)
+		if n < todo.size():
+			var way: Vector2 = WAYS[todo[n]][1]
+			var at := c + way * Vector2(320, 236) * (1.0 + sin(wait_ * 6.0) * 0.02) + Vector2(sin(miss * 40.0) * 12.0 * miss, 0)
+			draw_circle(at, 50, Color(0.06, 0.03, 0.09, 0.9))
+			draw_arc(at, 50, 0, TAU, 40, UI.TEAL if miss <= 0.0 else UI.PINK, 4)
+			Small.arrow(self, at, way, 27, UI.TEAL if miss <= 0.0 else UI.PINK)
+		else: middle(Vector2(c.x, c.y + 60), "Perfect.", 74, Color("fff0dc"), Kit.neon)
+		for i in todo.size(): draw_circle(Vector2(c.x + (i - 3) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
+		middle(Vector2(c.x, c.y + 336), "Pull the way the arrow points: %s" % Controls.key("move"), 21, UI.DIM)
+
+
+## Peg the stars back in their right order. `stars` are places from 0 to 1, in order; `name` is what it makes.
+class Stars extends Mini:
+	var at := 0
+	var n := 0
+	var bad := 0.0
+	var shown := 0.0
+
+	func begin() -> void: at = o.stars.size() / 2
+
+	func where(i: int) -> Vector2: return area.position + Vector2(90, 90) + Vector2(o.stars[i]) * Vector2(700, 340)
+
+	## The nearest star that way.
+	func next(from: int, way: Vector2) -> int:
+		var best := INF
+		var to := from
+		for i in o.stars.size():
+			var d := where(i) - where(from)
+			if i == from or d.normalized().dot(way) < 0.35: continue
+			var far := d.length() * (2.0 - d.normalized().dot(way))
+			if far < best:
+				best = far
+				to = i
+		return to
+
+	func auto() -> void:
+		at = n
+		_peg()
+
+	func _peg() -> void:
+		if ended: return
+		if at == n:
+			n += 1
+			Sound.play("chime", -10.0, 0.8 + n * 0.08)
+			if n == o.stars.size(): end(1.0, 2.6 if not robot else 0.0)
+		elif at > n:
+			bad = 1.0
+			Sound.play("bonk", -12.0)
+
+	func step(dt: float) -> void:
+		bad = maxf(0.0, bad - dt * 2.0)
+		if ended: shown = minf(1.0, shown + dt)
+
+	func _input(e: InputEvent) -> void:
+		if ended: return
+		for q: Array in WAYS:
+			if e.is_action_pressed("g_" + q[0]):
+				get_viewport().set_input_as_handled()
+				at = next(at, q[1])
+				Sound.play("tick", -14.0)
+				return
+		if e is InputEventMouseMotion:
+			for i in o.stars.size():
+				if where(i).distance_to(e.position) < 40: at = i
+		if pressed(e):
+			get_viewport().set_input_as_handled()
+			_peg()
+
+	func _draw() -> void:
+		frame("", "%s to a star, %s to peg it. Follow the numbers on the washing labels." % [Controls.key("move"), Controls.key("use")])
+		text(area.position + Vector2(26, 50), o.head, 44, UI.PINK, Kit.neon)
+		for i in 60: draw_circle(area.position + Vector2(fmod(i * 173.0, 860) + 10, fmod(i * 97.0, 440) + 62), 1.6, Color(1, 1, 1, 0.12 + 0.12 * sin(t * 2.0 + i)))
+		for i in range(1, n): draw_line(where(i - 1), where(i), Color("ffe08a", 0.9), 4)
+		if n > 0 and not ended: draw_line(where(n - 1), where(at), Color(1, 1, 1, 0.2), 2)
+		for i in o.stars.size():
+			var c := where(i)
+			var lit: bool = i < n
+			var r := 17.0 + sin(t * 3.0 + i) * 2.0
+			var pts := PackedVector2Array()
+			for k in 10: pts.append(c + Vector2.from_angle(k * TAU / 10 - PI / 2) * (r * 1.25 if k % 2 == 0 else r * 0.6))
+			if lit: draw_circle(c, r * 1.7, Color(1.0, 0.88, 0.54, 0.15))
+			draw_colored_polygon(pts, Color("ffe08a") if lit else Color("7a88c0"))
+			if not lit:
+				var tag := Rect2(c + Vector2(14, 12), Vector2(34, 26))
+				draw_rect(tag, Color("f4ead6"))
+				middle(tag.get_center() + Vector2(0, 7), str(i + 1), 20, Color("2a1c30"), Kit.bold)
+			if i == at and not ended: draw_arc(c, 31, 0, TAU, 32, UI.PINK if bad > 0.0 else UI.TEAL, 4)
+		if ended:
+			for q: Array in o.get("art", []): draw_polyline(PackedVector2Array(q.map(func(v: Vector2) -> Vector2: return area.position + Vector2(90, 90) + v * Vector2(700, 340))), Color(1, 0.8, 0.9, shown * 0.8), 5)
+			middle(area.position + Vector2(440, 496), o.name, 40, Color(1, 0.94, 0.8, shown), Kit.neon)
+
+
+## Callers on the left, people on the right. Listen, then plug the right two together.
+class Board extends Mini:
+	var n := 0
+	var at := 0
+	var said := ""
+	var good := true
+	var hold := 0.0
+	var joined: Array = []
+
+	func auto() -> void:
+		if hold <= 0.0:
+			at = o.calls[n][1]
+			_plug()
+
+	func step(dt: float) -> void:
+		if hold > 0.0:
+			hold -= dt if not robot else 9.0
+			if hold <= 0.0 and good:
+				n += 1
+				if n >= o.calls.size():
+					n = o.calls.size() - 1
+					hold = 99.0
+					end(1.0, 0.1)
+			if hold <= 0.0: said = ""
+
+	func _plug() -> void:
+		if hold > 0.0 or ended: return
+		good = at == int(o.calls[n][1])
+		said = o.calls[n][2] if good else o.wrong[at]
+		hold = 1.6 + said.length() * 0.035
+		if good: joined.append(at)
+		Sound.play("lock" if good else "bonk", -5.0)
+
+	func slot(i: int) -> Rect2: return Rect2(area.position + Vector2(500, 84 + i * 58), Vector2(350, 48))
+
+	func _input(e: InputEvent) -> void:
+		if ended: return
+		if hold > 0.0:
+			if pressed(e) and hold < 90.0: hold = minf(hold, 0.02)
+			return
+		if e.is_action_pressed("g_down"): at = (at + 1) % o.to.size(); Sound.play("tick", -14.0)
+		elif e.is_action_pressed("g_up"): at = (at + o.to.size() - 1) % o.to.size(); Sound.play("tick", -14.0)
+		elif e is InputEventMouseMotion:
+			for i in o.to.size():
+				if slot(i).has_point(e.position): at = i
+		elif pressed(e):
+			get_viewport().set_input_as_handled()
+			_plug()
+
+	func _draw() -> void:
+		frame("", "%s to choose who it's for, %s to put them through." % [Controls.key("move"), Controls.key("use")])
+		text(area.position + Vector2(26, 52), "Putting you through", 44, UI.PINK, Kit.neon)
+		var box := Rect2(area.position + Vector2(28, 84), Vector2(400, 280))
+		draw_rect(box, Color("2a1a34"))
+		draw_rect(box, UI.LINE, false, 2)
+		text(box.position + Vector2(18, 34), "Caller %d of %d" % [n + 1, o.calls.size()], 21, UI.AMBER, Kit.bold)
+		draw_multiline_string(Kit.ui, box.position + Vector2(18, 72), "\"%s\"" % o.calls[n][0], HORIZONTAL_ALIGNMENT_LEFT, 364, 25, -1, UI.TEXT)
+		for i in o.to.size():
+			var r := slot(i)
+			var on: bool = i == at
+			draw_rect(r, Color(1.0, 0.5, 0.66, 0.25) if on else Color("2a1a34"))
+			draw_rect(r, UI.PINK if on else UI.LINE, false, 2)
+			draw_circle(r.position + Vector2(24, 24), 10, Color.BLACK)
+			draw_circle(r.position + Vector2(24, 24), 6, Color("ffe08a") if i in joined else Color("50405c"))
+			text(r.position + Vector2(48, 32), o.to[i], 23, UI.TEXT if on else UI.DIM)
+		var from := box.end + Vector2(0, -60)
+		var to := slot(at).position + Vector2(24, 24)
+		var l := PackedVector2Array()
+		for i in 17:
+			var k := i / 16.0
+			l.append(from.lerp(to, k) + Vector2(0, sin(k * PI) * 46.0))
+		draw_polyline(l, Color("d83a4a"), 8)
+		if said != "": draw_multiline_string(Kit.ui, area.position + Vector2(40, 412), said, HORIZONTAL_ALIGNMENT_CENTER, 800, 25, -1, UI.TEAL if good else UI.PINK)
+
+
+## He won't stand still. Keep the light on him.
+class Spot extends Mini:
+	var light := Vector2(440, 260)
+	var him := Vector2(440, 330)
+	var won := 0.0
+	var said := ""
+	var _k := -1
+
+	func auto() -> void: light = him
+
+	func step(dt: float) -> void:
+		if ended: return
+		var a := t * 0.8
+		him = Vector2(440 + sin(a * 1.1) * 300 + sin(a * 2.7) * 70, 330 + sin(a * 1.9) * 70)
+		light = (light + Controls.stick() * dt * 620.0).clamp(Vector2(60, 120), Vector2(820, 440))
+		var on := light.distance_to(him) < (120.0 if Settings.easy else 92.0)
+		won = clampf(won + (dt if on else -dt * 0.35) * (0.075 if not robot else 3.0), 0.0, 1.0)
+		var k := int(won * o.lines.size() * 0.999)
+		if k > _k:
+			_k = k
+			said = o.lines[k]
+			Sound.play("paper", -10.0)
+		if won >= 1.0:
+			Sound.play("cheer")
+			end(1.0, 1.2 if not robot else 0.0)
+
+	func _gui_input(e: InputEvent) -> void:
+		if e is InputEventMouseMotion: light = (e.position - area.position).clamp(Vector2(60, 120), Vector2(820, 440))
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.01, 0.05, 0.86))
+		var q := area.position
+		draw_rect(area, Color("1a0a16"))
+		for i in 22: draw_rect(Rect2(q + Vector2(i * 40, 0), Vector2(38, 420)), Color("4a0e22") if i % 2 else Color("3c0a1c"))
+		draw_rect(Rect2(q + Vector2(0, 400), Vector2(880, 140)), Color("3a2214"))
+		draw_circle(q + light, 112, Color(1.0, 0.93, 0.7, 0.16))
+		draw_circle(q + light, 92, Color(1.0, 0.93, 0.7, 0.22))
+		draw_colored_polygon(PackedVector2Array([q + Vector2(430, 0), q + Vector2(450, 0), q + light + Vector2(92, 0), q + light - Vector2(92, 0)]), Color(1.0, 0.93, 0.7, 0.07))
+		var pic := Art.face("Iggy", "wow" if fmod(t, 3.0) > 2.0 else "")
+		var lit := light.distance_to(him) < 100
+		var r := Rect2(q + him - Vector2(56, 56) + Vector2(0, -absf(sin(t * 9.0)) * 9.0), Vector2(112, 112))
+		if pic: draw_texture_rect(pic, r, false, Color.WHITE if lit else Color(0.3, 0.25, 0.4))
+		else: draw_circle(r.get_center(), 50, UI.PINK)
+		draw_rect(r, Color("ffe08a") if lit else Color("50405c"), false, 3)
+		text(q + Vector2(26, 50), "Keep the light on Iggy", 44, UI.PINK, Kit.neon)
+		bar(q + Vector2(240, 516), 400, won, UI.AMBER)
+		middle(q + Vector2(440, 486), said, 25, UI.TEXT)
+		middle(q + Vector2(440, 572), "Move the light: %s" % Controls.key("move"), 21, UI.DIM)

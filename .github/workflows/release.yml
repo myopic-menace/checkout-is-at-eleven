@@ -1,0 +1,46 @@
+name: Release
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency: release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Is this version out already?
+        id: v
+        run: |
+          V=$(sed -n 's/^config\/version="\(.*\)"/\1/p' game/project.godot)
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "new=no" >> "$GITHUB_OUTPUT"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.v.outputs.new == 'yes'
+        uses: ./.github/actions/godot
+      - if: steps.v.outputs.new == 'yes'
+        run: tools/package.sh
+      - if: steps.v.outputs.new == 'yes'
+        name: Has this very same code been played through already, by the check?
+        id: same
+        run: |
+          T=$(git rev-parse 'HEAD^{tree}')
+          for s in $(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/check.yml/runs?status=success&per_page=10" --jq '.workflow_runs[].head_sha'); do
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/git/commits/$s" --jq .tree.sha)" = "$T" ]; then
+              echo "yes: $s has the same files"
+              echo "played=yes" >> "$GITHUB_OUTPUT"
+              break
+            fi
+          done
+      - if: steps.v.outputs.new == 'yes' && steps.same.outputs.played != 'yes'
+        name: Play the whole story in the built game
+        run: tools/play_through.sh build/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64
+      - if: steps.v.outputs.new == 'yes'
+        run: |
+          V=${{ steps.v.outputs.version }}
+          gh release create "v$V" "build/CheckoutIsAtEleven-$V-Linux.zip" --title "Checkout Is at Eleven $V" --notes-file "docs/changelog/$V.md" --target "$GITHUB_SHA"

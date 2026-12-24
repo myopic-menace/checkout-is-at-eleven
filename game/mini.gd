@@ -1,0 +1,238 @@
+class_name Mini
+extends Control
+## The base of every small game and full screen page. `over` says it is finished, with how well it went.
+
+signal over(score: float)
+var t := 0.0
+var o := {}
+var ended := false
+var area := Rect2()
+var robot := false
+
+
+func _init(opts := {}) -> void:
+	o = opts
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+
+
+func _ready() -> void:
+	begin()
+
+
+func begin() -> void:
+	pass
+
+
+func end(score := 1.0, wait := 0.0) -> void:
+	if ended:
+		return
+	ended = true
+	if wait > 0.0:
+		await get_tree().create_timer(wait, false).timeout
+	over.emit(score)
+
+
+func _process(dt: float) -> void:
+	t += dt
+	area = Rect2(size / 2 - Vector2(440, 270), Vector2(880, 540))
+	if robot and t > 0.4 and not ended:
+		auto()
+	step(dt)
+	queue_redraw()
+
+
+func auto() -> void:
+	end(1.0)
+
+
+func step(_dt: float) -> void:
+	pass
+
+
+func frame(title: String, hint: String) -> void:
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
+	draw_rect(area.grow(4), Color(0, 0, 0, 0.5))
+	draw_rect(area, Color("1a1022"))
+	draw_rect(area, UI.LINE, false, 2.0)
+	text(area.position + Vector2(24, 40), title, 30, UI.TEAL, Kit.bold)
+	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.DIM)
+
+
+func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	draw_string(f if f else Kit.ui, at, s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+
+
+func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	var ff := f if f else Kit.ui
+	draw_string(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+
+
+func bar(at: Vector2, w: float, k: float, c: Color) -> void:
+	draw_rect(Rect2(at, Vector2(w, 16)), Color(0, 0, 0, 0.8))
+	draw_rect(Rect2(at + Vector2(2, 2), Vector2((w - 4) * clampf(k, 0, 1), 12)), c)
+	draw_rect(Rect2(at, Vector2(w, 16)), UI.LINE, false, 1.0)
+
+
+static func pressed(e: InputEvent) -> bool:
+	return e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)
+
+
+class Timing extends Mini:
+	## A needle swings. Press in the green. `rounds` is a list of [words, width of the green, speed].
+	var n := 0
+	var pos := 0.0
+	var hits := 0
+	var said := ""
+	var pause := 0.6
+	var good := false
+	var places: Array = []
+	var again := false # he's had his second go this round
+	var more := false # ...and this is it coming
+
+	## The green. It's wider the second time round.
+	func wide() -> float:
+		return minf(0.6, float(o.rounds[n][1]) * (1.7 if Settings.easy else 1.3) * (1.3 if again else 1.0))
+
+	func begin() -> void:
+		for r in o.rounds:
+			places.append(randf_range(0.25, 0.75) if not o.has("middle") else 0.5)
+
+	func step(dt: float) -> void:
+		if ended:
+			return
+		if pause > 0.0:
+			pause -= dt
+			if pause <= 0.0 and said != "":
+				if more: more = false
+				else:
+					again = false
+					n += 1
+				said = ""
+				pos = 0.0
+				if n >= o.rounds.size():
+					n = o.rounds.size() - 1
+					end(float(hits) / o.rounds.size(), 0.2)
+			return
+		pos = fmod(pos + dt * float(o.rounds[n][2]) * (0.6 if Settings.easy else 0.82), 2.0)
+
+	func at() -> float:
+		return pos if pos < 1.0 else 2.0 - pos
+
+	func _input(e: InputEvent) -> void:
+		if ended or pause > 0.0 or not pressed(e):
+			return
+		get_viewport().set_input_as_handled()
+		good = absf(at() - places[n]) < wide() / 2
+		hits += 1 if good else 0
+		if not good and not again: # everybody gets one more go at it
+			again = true
+			said = o.get("no", "OW.")
+			pause = 1.0
+			more = true
+			Sound.play("bonk")
+			return
+		said = o.get("yes", "PERFECT.") if good else o.get("no", "OW.")
+		pause = 1.1
+		Sound.play("win" if good else "bonk")
+
+	func _draw() -> void:
+		frame(o.title, "%s when the needle is in the green." % Controls.key("use"))
+		var c := area.get_center()
+		middle(Vector2(c.x, area.position.y + 110), o.rounds[n][0], 28, UI.TEXT)
+		var r := Rect2(c.x - 340, c.y - 26, 680, 64)
+		draw_rect(r, Color("0a0c0d"))
+		var w: float = wide()
+		draw_rect(Rect2(r.position + Vector2((places[n] - w / 2) * 680, 0), Vector2(w * 680, 64)), Color(0.3, 0.8, 0.5, 0.75))
+		draw_rect(r, UI.LINE, false, 2)
+		draw_rect(Rect2(r.position + Vector2(at() * 680 - 4, -10), Vector2(8, 84)), UI.AMBER)
+		for i in o.rounds.size():
+			draw_circle(Vector2(c.x + (i - (o.rounds.size() - 1) / 2.0) * 34, c.y + 84), 10, UI.TEAL if i < hits else Color("2a2e30"))
+		if said != "":
+			middle(Vector2(c.x, c.y + 150), said, 38, UI.TEAL if good else Color("ff6a5a"), Kit.title)
+
+
+class Menu extends Mini:
+	## `rows` is a list of [label, what to do]. A label may be a Callable, for rows that show a value.
+	var at_ := 0
+	var rows: Array = []
+	var head := ""
+	var sub := ""
+	var left := false
+	var on_back := Callable()
+	var shade := 0.62
+
+	func begin() -> void:
+		rows = o.rows
+		head = o.get("head", "")
+		sub = o.get("sub", "")
+		left = o.get("left", false)
+		on_back = o.get("back", Callable())
+		shade = o.get("shade", 0.62)
+		at_ = o.get("at", 0)
+
+	func auto() -> void:
+		if o.has("auto"): go(o.auto, 1)
+
+	func row_rect(i: int) -> Rect2:
+		var h := 46.0
+		var top := size.y / 2 - rows.size() * h / 2 + (40 if not left else 110)
+		return Rect2(90 if left else size.x / 2 - 230, top + i * h, 460, h - 5)
+
+	func _input(e: InputEvent) -> void:
+		if ended or not is_visible_in_tree() or get_index() != get_parent().get_child_count() - 1:
+			return
+		if e.is_action_pressed("g_down"):
+			at_ = (at_ + 1) % rows.size()
+			Sound.play("tick", -14.0)
+		elif e.is_action_pressed("g_up"):
+			at_ = (at_ + rows.size() - 1) % rows.size()
+			Sound.play("tick", -14.0)
+		elif e.is_action_pressed("g_use"):
+			get_viewport().set_input_as_handled()
+			go(at_, 1)
+		elif e.is_action_pressed("g_right") and rows[at_].size() > 2:
+			go(at_, 1)
+		elif e.is_action_pressed("g_left") and rows[at_].size() > 2:
+			go(at_, -1)
+		elif (e.is_action_pressed("g_back") or e.is_action_pressed("g_pause")) and on_back.is_valid():
+			get_viewport().set_input_as_handled()
+			Sound.play("pick", -10.0)
+			on_back.call()
+		elif e is InputEventMouseMotion:
+			for i in rows.size():
+				if row_rect(i).has_point(e.position):
+					at_ = i
+		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
+			for i in rows.size():
+				if row_rect(i).has_point(e.position):
+					get_viewport().set_input_as_handled()
+					go(i, 1)
+					break
+
+	func go(i: int, way: int) -> void:
+		Sound.play("pick", -8.0)
+		if rows[i].size() > 2:
+			rows[i][1].call(way)
+		else:
+			rows[i][1].call()
+
+	func _draw() -> void:
+		if shade > 0:
+			draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, shade))
+		var top := row_rect(0).position
+		if head != "":
+			if left:
+				text(top + Vector2(0, -34), head, 30, UI.TEAL, Kit.bold)
+			else:
+				middle(Vector2(size.x / 2, top.y - 52), head, 52, UI.PINK, Kit.neon)
+				middle(Vector2(size.x / 2, top.y - 18), sub, 22, UI.DIM)
+		for i in rows.size():
+			var r := row_rect(i)
+			var on := i == at_
+			draw_rect(r, Color(1.0, 0.5, 0.66, 0.22) if on else Color(0.085, 0.055, 0.12, 0.85))
+			draw_rect(r, UI.TEAL if on else UI.LINE, false, 1.0)
+			var s: String = rows[i][0].call() if rows[i][0] is Callable else rows[i][0]
+			text(r.position + Vector2(18, 29), s, 24, UI.TEXT if on else UI.DIM)
+			if rows[i].size() > 2:
+				text(r.position + Vector2(r.size.x - 54, 29), "<  >", 24, UI.TEAL if on else UI.DIM)

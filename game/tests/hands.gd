@@ -1,0 +1,324 @@
+extends Node
+## Plays with a pretend controller: the title, making a housekeeper, walking, talking, the bag, settings, the small games,
+## the cart's tools, saving and loading.
+## godot --headless --fixed-fps 60 --path game res://tests/hands.tscn [-- --film=folder, for pictures of every page]
+
+var g: Game
+var bad := 0
+var film := ""
+
+
+func check(ok: bool, what: String) -> void:
+	print(("ok    " if ok else "WRONG ") + what)
+	if not ok: bad += 1
+
+
+func frames(n: int) -> void:
+	for i in n: await get_tree().process_frame
+
+
+func snap(what: String) -> void:
+	if film == "": return
+	await frames(3)
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_jpg("%s/%s.jpg" % [film, what], 0.9)
+
+
+func press(b: JoyButton) -> void:
+	for down: bool in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.button_index = b
+		e.pressed = down
+		Input.parse_input_event(e)
+		await frames(2)
+
+
+func stick(v: Vector2) -> void:
+	for a in 2:
+		var e := InputEventJoypadMotion.new()
+		e.axis = [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y][a]
+		e.axis_value = v[a]
+		Input.parse_input_event(e)
+
+
+func page() -> Mini:
+	return g.ui.over.get_child(-1) if g.ui.over.get_child_count() else null
+
+
+## Reads on through whatever is being said, until you can walk again or a page opens.
+func read_on(limit := 60) -> void:
+	for i in limit * 6:
+		if g.ui.over.get_child_count() > 0: return
+		if g.busy == 0 and g.playing:
+			await frames(3)
+			if g.busy == 0: return
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		else: await frames(10)
+
+
+func jump(id: String) -> void:
+	for c in g.ui.over.get_children(): c.free()
+	G.wipe()
+	G.looks = Maker.usual()
+	G.called = "Robin"
+	for t: Array in Game.TOOLS: G.done("tool_" + t[0])
+	G.step_id = id
+	G.save()
+	g.begin(true)
+	await frames(60)
+	await read_on()
+
+
+## Stands you right in front of something.
+func beside(id: String) -> void:
+	var q: Dictionary = g.place.things[id]
+	g.put_you(q.at + Vector3(0.7, 0, 0.7), 225.0)
+	await frames(6)
+
+
+func _ready() -> void:
+	process_mode = PROCESS_MODE_ALWAYS
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--film="): film = a.get_slice("=", 1)
+	G.path = "user://hands.json"
+	G.forget()
+	g = load("res://main.tscn").instantiate()
+	add_child(g)
+	await frames(150)
+	check(page() is Game.TitlePage and page().rows.size() == 3, "the title is showing, with nothing to go back to")
+	await snap("title")
+	var only := "" # one part of it, by name
+	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
+	if only in ["games", "cart", "saving"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, saving]:
+		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
+	G.forget()
+	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
+	get_tree().quit(bad)
+
+
+func making() -> void:
+	await press(JOY_BUTTON_A)
+	await frames(40)
+	check(page() is Maker, "a new housekeeper gets made")
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(page() is Game.TitlePage and g.busy == 0, "B goes back to the title")
+	await press(JOY_BUTTON_A)
+	await frames(40)
+	var m := page() as Maker
+	await press(JOY_BUTTON_DPAD_DOWN)
+	var was: int = m.pick.skin
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(m.pick.skin == was + 1, "right changes a thing")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	check(m.pick.skin == was, "left changes it back")
+	await press(JOY_BUTTON_X)
+	check(m.at == m.rows.size() - 2, "X is a surprise")
+	await frames(20)
+	await snap("maker")
+	for k: String in m.pick: # nothing in the lists can break the person
+		for i in m.list(k).size():
+			m.pick[k] = i
+			m.dress()
+	check(true, "every choice can be worn")
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	check(G.called != "" and not G.looks.is_empty() and g.playing, "and starts work, called " + G.called)
+	await read_on()
+	check(g.busy == 0 and g.story.now.id == "maureen", "the first morning begins")
+	await snap("first")
+
+
+func pages() -> void:
+	var from := g.you.position
+	stick(Vector2(0.7, 0.7))
+	await frames(30)
+	stick(Vector2.ZERO)
+	await frames(4)
+	check(g.you.position.distance_to(from) > 0.6, "the stick walks you")
+	check("A" == Controls.key("use"), "hints name the controller's buttons")
+	await press(JOY_BUTTON_Y)
+	check(page() is Bag, "Y opens the bag")
+	await snap("bag-empty")
+	for id: String in Keeps.ALL: if not G.has(id): G.keeps.append(id)
+	await snap("bag-full")
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check((page() as Bag).at == 1, "and you can look through it")
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	await press(JOY_BUTTON_A)
+	check((page() as Bag).tab == 1 and (page() as Bag).big, "a postcard gets looked at")
+	await press(JOY_BUTTON_B)
+	await snap("bag-cards")
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	await snap("bag-notes")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(page() == null and g.busy == 0, "B shuts it")
+	G.keeps = []
+	await press(JOY_BUTTON_START)
+	check(page() is Mini.Menu, "start pauses")
+	await snap("pause")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(page().head == "Settings", "settings open")
+	await snap("settings")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	var was: int = Settings.pixels
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(Settings.pixels != was, "right changes a setting")
+	while Settings.pixels != was: await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_B)
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(page() == null and g.busy == 0, "and B goes all the way back")
+
+
+func games() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	run.call(Small.Bed.new({}))
+	await frames(20)
+	await snap("bed")
+	var bed := page() as Small.Bed
+	while not bed.ended: await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][bed.todo[bed.n]])
+	await frames(90)
+	check(score[0] == 1.0, "a bed can be made")
+	run.call(Small.Spot.new({"lines": ["One.", "Two.", "Three."]}))
+	await frames(4)
+	var spot := page() as Small.Spot
+	var secs := 0
+	for i in 3600:
+		if spot.ended: break
+		stick(((spot.him - spot.light) / 60.0).limit_length(1.0))
+		await frames(1)
+		if i == 200: await snap("spot")
+		secs = i / 60
+	stick(Vector2.ZERO)
+	await frames(120)
+	check(score[0] == 1.0, "an actor can be kept lit, in %d seconds" % secs)
+	# the real star and switchboard games, as they are in the dreams
+	await jump("laundry_peg")
+	await _use_target()
+	await _until_page()
+	check(page() is Small.Stars, "pegging out starts")
+	await snap("stars")
+	var st := page() as Small.Stars
+	for i in st.o.stars.size():
+		for tries in 30: # by the d-pad alone, the short way there
+			if st.at == i: break
+			await press(_towards(st, i))
+		check(st.at == i, "star %d can be got to" % (i + 1))
+		st.at = i
+		await press(JOY_BUTTON_A)
+	check(st.ended, "and they all get pegged")
+	await frames(60)
+	await snap("stars-done")
+	await frames(120)
+	await read_on()
+	await jump("phones_board")
+	await _use_target()
+	await _until_page()
+	check(page() is Small.Board, "the switchboard opens")
+	await snap("board")
+	var b := page() as Small.Board
+	for i in 60:
+		if b.ended: break
+		if b.hold > 0.0: await press(JOY_BUTTON_A)
+		elif b.at == int(b.o.calls[b.n][1]): await press(JOY_BUTTON_A)
+		else: await press(JOY_BUTTON_DPAD_DOWN)
+	check(b.ended, "and everybody's put through")
+	await frames(30)
+	await read_on()
+
+
+## Which way to press to get nearer to star i, found by trying them all from here.
+func _towards(st: Small.Stars, i: int) -> JoyButton:
+	var seen := {st.at: []}
+	var todo := [st.at]
+	while not todo.is_empty():
+		var a: int = todo.pop_front()
+		if a == i: break
+		for w in 4:
+			var to := st.next(a, Small.WAYS[w][1])
+			if not seen.has(to):
+				seen[to] = seen[a] + [w]
+				todo.append(to)
+	var way: Array = seen.get(i, [])
+	return [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][way[0] if not way.is_empty() else 0]
+
+
+func _until_page() -> void:
+	for i in 200:
+		if page(): return
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		else: await frames(5)
+
+
+func _use_target() -> void:
+	var id: String = g.story.targets(g.story.now)[0]
+	await beside(id)
+	check(g.near == id, "%s is in reach (%s)" % [id, g.near])
+	await press(JOY_BUTTON_X if g.story.now.has("tool") else JOY_BUTTON_A)
+
+
+func cart() -> void:
+	await jump("breakfast_harlan")
+	var was := G.tool
+	await press(JOY_BUTTON_RIGHT_SHOULDER)
+	check(G.tool != was, "RB swaps what's in your hand")
+	await press(JOY_BUTTON_LEFT_SHOULDER)
+	check(G.tool == was, "LB swaps it back")
+	await _use_target()
+	await frames(20)
+	check(g.ui.talk.visible, "A talks")
+	await frames(120)
+	await snap("talk")
+	await read_on()
+	check(g.story.now.id != "breakfast_harlan" and g.busy == 0, "and the story goes on")
+
+
+func saving() -> void:
+	await jump("room7")
+	G.tips = 12.5
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	await frames(30)
+	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 4, "back at the title, with a game to go back to")
+	G.wipe()
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.playing and g.story.now.id == "room7" and G.tips == 12.5 and G.called == "Robin", "going back picks up where you were")
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	await frames(30)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(page() is Mini.Menu and page().at_ == 1, "starting over asks first")
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	await frames(40)
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	await read_on()
+	check(g.story.now.id == "maureen" and G.old().get("step_id", "") == "room7", "and the old one's put to one side")
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	await frames(30)
+	check(page().rows.size() == 5, "The one before is on the title")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.story.now.id == "room7" and G.old().get("step_id", "") == "maureen", "and can be gone back to")

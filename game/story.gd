@@ -1,0 +1,251 @@
+class_name Story
+extends RefCounted
+## What happens, in order. The story is one long list of steps, and each is a dictionary:
+##   id      its name, which is what a saved game remembers
+##   place   where it happens
+##   goal, sub   what the box in the corner says
+##   at      what has to be used: one thing, or a list of them in any order
+##   tool    which of the cart's tools it has to be used with
+##   do      what happens then (told which thing it was)
+##   auto    true when it just happens
+##   live    asked every frame whether it's done yet
+##   bot     where a robot should walk while that's going on
+##   hour, day   what the clock says from here on
+## Dreams keep their own steps in dreams/, and the days are in days.gd.
+
+var g: Game
+var steps: Array = []
+var index := {}
+var n := 0
+var now := {}
+var dreams := {}
+var town: Town
+var days: Days
+var running := false
+var _seen_lines := {}
+
+
+func _init() -> void:
+	town = Town.new()
+	town.s = self
+	days = Days.new()
+	days.s = self
+	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new()]:
+		d.s = self
+		dreams[d.key] = d
+	steps = days.steps()
+	for i in steps.size():
+		assert(not index.has(steps[i].id), "two steps called " + steps[i].id)
+		index[steps[i].id] = i
+
+
+func targets(st: Dictionary) -> Array:
+	var a: Variant = st.get("at", [])
+	return a if a is Array else [a]
+
+
+func past(id: String) -> bool: return index[id] < n
+
+
+func make(which: String) -> Place:
+	town.g = g
+	days.g = g
+	if which.begins_with("dream_"):
+		var d: Dream = dreams[which.trim_prefix("dream_")]
+		d.g = g
+		return d.make()
+	return town.make(which)
+
+
+func dream() -> Dream:
+	return dreams.get(G.place.trim_prefix("dream_")) if G.place.begins_with("dream_") else null
+
+
+## Carries on from wherever the saved game says, or from the beginning.
+func start() -> void:
+	town.g = g
+	days.g = g
+	for d: Dream in dreams.values(): d.g = g
+	n = index.get(G.step_id, 0)
+	running = true
+	var st: Dictionary = steps[n]
+	var spot: Variant = st.get("spot", "in")
+	if G.at.size() == 3 and G.place == st.get("place", "town"): spot = Vector3(G.at[0], 0, G.at[2])
+	if n > 0: # the first morning has an entrance of its own
+		await g.go(st.get("place", "town"), spot, 45.0)
+	await begin_step()
+
+
+func stop() -> void:
+	running = false
+	now = {}
+
+
+func begin_step() -> void:
+	now = steps[n]
+	G.step_id = now.id
+	if now.has("day"): G.day = now.day
+	if now.has("hour"): G.hour = now.hour
+	if g.place and G.place != now.get("place", "town"): # a story that has moved on, or a spoiled save
+		await g.go(now.get("place", "town"), now.get("spot", "in"))
+	if g.place:
+		G.at = [g.you.position.x, 0, g.you.position.z]
+		G.save()
+		if G.place == "town": town.settle()
+	show_goal()
+	if now.has("start"): await now.start.call()
+	if now.get("auto", false):
+		g.busy += 1
+		await now.do.call("")
+		g.busy -= 1
+		await advance()
+
+
+func show_goal() -> void:
+	var l := targets(now)
+	var sub: String = now.get("sub", "")
+	if l.size() > 1:
+		sub += ("  " if sub != "" else "") + "%d\u00a0of\u00a0%d" % [l.filter(func(id: String) -> bool: return G.did(now.id + ":" + id)).size(), l.size()]
+	g.ui.goal(now.get("goal", ""), sub)
+
+
+func advance() -> void:
+	if not running: return
+	var d := dream()
+	if d and now.get("place", "") == "dream_" + d.key: d.after(now.id)
+	n += 1
+	if n < steps.size(): await begin_step()
+
+
+func wants(id: String) -> bool:
+	return running and id in targets(now) and not G.did(now.id + ":" + id)
+
+
+func usable(id: String) -> bool:
+	if wants(id): return true
+	var q: Dictionary = g.place.things[id]
+	return id.begins_with("@") or id.begins_with("soap_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
+
+
+func verb(id: String) -> String:
+	var q: Dictionary = g.place.things[id]
+	if wants(id) and now.has("verb"): return now.verb
+	if q.has("verb"): return q.verb
+	if id.begins_with("@"): return "Talk to " + q.name
+	if id.begins_with("soap_") or id.begins_with("lost_"): return "Pick it up"
+	return q.name
+
+
+func _lines(id: String) -> Array:
+	var d := dream()
+	return (d.lines if d else town.lines).get(id, [])
+
+
+func use(id: String) -> void:
+	if wants(id) and not now.has("tool"):
+		await _do(id)
+		return
+	if id.begins_with("soap_"):
+		g.place.remove(id)
+		g.give(id)
+		return
+	if G.place == "town" or G.place == "hall":
+		if await town.use(id): return
+	var l := _lines(id)
+	if not l.is_empty(): # a new one each time, and then the last one again
+		var k: int = _seen_lines.get(id, 0)
+		_seen_lines[id] = k + 1
+		var line: Variant = l[mini(k, l.size() - 1)]
+		await g.talk(line if line is Array else [line])
+	elif wants(id): # it's one for the cart
+		await g.talk(["I'll want something off the cart for this. (%s uses it, %s and %s swap it.)" % [Controls.key("tool"), Controls.key("prev"), Controls.key("next")]])
+	elif g.place.things.has(id) and g.place.things[id].look != "":
+		await g.talk([g.place.things[id].look])
+
+
+func tool(id: String, with: String) -> void:
+	if wants(id) and now.has("tool"):
+		if now.tool == with: await _do(id)
+		else: await g.talk([now.get("no", {}).get(with, WRONG[with][randi() % WRONG[with].size()])])
+		return
+	var d := dream()
+	var f: Variant = d.fixes.get(id, {}).get(with) if d else null
+	if f is Callable: await f.call()
+	elif f is Array: await g.talk(f)
+	else: g.bark(WRONG[with][randi() % WRONG[with].size()])
+
+
+const WRONG := {"vacuum": ["It's too big. The vacuum gave me a look.", "That's not coming up.", "I've just vacuumed it for nothing. It's cleaner, I suppose."],
+	"iron": ["It's as flat as it's going to get.", "Now it's warm.", "Not everything wants pressing."],
+	"spray": ["Now it's wet.", "It smells of lemons. That's all that's happened.", "A light mist. Very atmospheric."],
+	"duster": ["It's ticklish. It's pretending it isn't.", "Dusted.", "There. It was fine before."]}
+
+
+func _do(id: String) -> void:
+	g.busy += 1
+	var me := n
+	if now.has("do"): await now.do.call(id)
+	g.busy -= 1
+	if n != me or not running: return
+	var l := targets(now)
+	if l.size() > 1:
+		G.done(now.id + ":" + id)
+		var d := dream()
+		if d: d.after(now.id + ":" + id)
+		show_goal()
+		G.at = [g.you.position.x, 0, g.you.position.z]
+		G.save()
+		if l.any(func(q: String) -> bool: return not G.did(now.id + ":" + q)): return
+		Sound.play("good", -6.0)
+	await advance()
+
+
+func tick(dt: float) -> void:
+	if not running: return
+	var d := dream()
+	if d and g.place == d.p: d.tick(dt)
+	if G.place == "town": town.tick(dt)
+	if G.place == "hall": town.tick_hall(dt)
+	if now.has("live") and g.busy == 0:
+		if now.live.call(dt):
+			now = now.duplicate()
+			now.erase("live")
+			_finish_live()
+	_arrow()
+
+
+func _finish_live() -> void:
+	g.busy += 1
+	if now.has("do"): await now.do.call("")
+	g.busy -= 1
+	await advance()
+
+
+func _arrow() -> void:
+	g.ui.target = null
+	g.ui.extra = []
+	if g.busy > 0: return
+	var best := INF
+	for id: String in targets(now) if not now.get("hide", false) else []:
+		if wants(id) and g.place.things.has(id):
+			var q: Dictionary = g.place.things[id]
+			var far: float = q.at.distance_to(g.you.position)
+			if far < best:
+				best = far
+				g.ui.target = q.at + Vector3(0, 2.3 if id.begins_with("@") else g._top_of(q) + 0.3, 0)
+	if now.has("arrow"):
+		var to: Variant = now.arrow.call()
+		if to != null: g.ui.target = to
+	if G.place == "town":
+		for id: String in town.errands():
+			if g.place.things.has(id): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
+
+
+func with_cart() -> bool:
+	return G.did("tool_vacuum") and G.place != "hall" and (G.place != "town" or now.get("cart", false))
+
+
+func clock() -> String:
+	if G.place == "hall": return "--:--"
+	var h := G.hour
+	return "Day %d   %d:%02d %s" % [G.day, 12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]

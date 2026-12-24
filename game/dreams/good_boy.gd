@@ -1,0 +1,192 @@
+class_name GoodBoy
+extends Dream
+## Room 7. Biscuit is a dog. He has one question, and he's been too polite to ask it.
+
+var on := false # Biscuit's back
+var _t := 0.0
+var _hop := 0
+const RUN := [Vector2(46, 22), Vector2(66, 30), Vector2(58, 52), Vector2(34, 50), Vector2(22, 34)]
+const LETTERS := [Vector2(30, 14), Vector2(66, 14)]
+
+
+func _init() -> void:
+	key = "dog"
+	room = 7
+	guest = "Biscuit"
+	called = "The Good Boy"
+
+
+func steps() -> Array:
+	return [
+		{"id": "hello", "goal": "Meet the guest", "sub": "He's bigger in here.", "at": "@Biscuit", "do": _hello},
+		{"id": "balls", "goal": "Find the three best balls", "sub": "Biscuit knows them when he smells them.", "at": ["ball_first", "ball_good", "ball_couch"], "verb": "Sniff it", "do": _ball},
+		{"id": "chase", "goal": "Catch The Squirrel", "sub": "Run at it!", "start": _off, "live": _chase, "bot": func() -> Vector3: return at("@The Squirrel"), "arrow": func() -> Vector3: return at("@The Squirrel") + Vector3(0, 6.4, 0), "do": _caught},
+		{"id": "boots", "goal": "Go and ask The Boots", "sub": "They're the biggest thing in the garden. They've got their back to him.", "at": "@The Boots", "do": _boots},
+		{"id": "tickle", "goal": "Get The Boots to say it", "sub": "There must be something on the cart for a person who won't unbend.", "at": "@The Boots", "tool": "duster", "do": _tickle, "no": {"vacuum": "The laces went up, and came back down. Not a word.", "iron": "They've a lovely crease in them now. They still won't bend."}},
+		{"id": "bed", "goal": "Make the bed", "sub": "His basket. It's the size of a bandstand.", "at": "bed", "verb": "Make it", "do": _bed}]
+
+
+func build() -> void:
+	dreamland(88, 66, "4f9448", 6, "7a86b8", 0.58, {"bg": Color("1c3a52"), "sun": Color("ffb070"), "se": 1.15, "rot": Vector3(-26, 62, 0), "sat": 1.12}, "dog", 21.0)
+	p.trees = [["tree", {"n": 0}], ["tree", {"n": 1}], ["bush", {}]]
+	p.spots = {"in": Vector3(76, 0, 56)}
+	being("Biscuit", 71.0, 51.5, 60, 3.4)
+	p.things["@Biscuit"].reach = 4.2
+	node("@Biscuit").set_meta("id", "@Biscuit")
+	being("The Squirrel", RUN[0].x, RUN[0].y, 40, 1.35)
+	p.things["@The Squirrel"].reach = 3.4
+	add("d_boot", 17.0, 12.0, 35, {}, {"s": 2.0, "solid": true})
+	being("The Boots", 10.6, 19.6, 40, 2.0)
+	p.block(Vector3(10.6, 0, 19.6), Vector3(4.4, 4, 6))
+	p.things["@The Boots"].reach = 6.4
+	p.things["@The Boots"].fix = true
+	# the furniture. It's a garden, but he's never been clear about where indoors stops
+	add("couch", 76, 22, 270, {"c": "a86a8a"}, {"s": 6.0, "solid": true})
+	add("lamp", 82, 10, 0, {}, {"s": 5.0, "solid": true})
+	add("d_hydrant", 40, 30, 40, {}, {"id": "hydrant", "name": "THE hydrant", "s": 2.2}); p.things["hydrant"].reach = 4.4
+	add("d_hydrant", 56, 8, 40, {}, {"s": 1.4, "solid": true}); add("d_hydrant", 14, 56, 40, {}, {"s": 1.6, "solid": true})
+	add("mailbox", 30, 40, 40, {}, {"id": "mail", "name": "The mailbox", "s": 3.4}); p.things["mail"].reach = 3.6
+	add("doghouse", 30, 60, 200, {}, {"s": 3.0, "solid": true})
+	add("d_ball", 60, 40, 30, {"r": 1.6}, {"id": "ball_first", "name": "The first ball"})
+	add("d_ball", 25, 24, 30, {"r": 1.6}, {"id": "ball_good", "name": "The good ball"})
+	add("d_ball", 70.4, 23, 80, {"r": 1.4}, {"id": "ball_couch", "name": "The one that went under the couch"})
+	for b: String in ["ball_first", "ball_good", "ball_couch"]: p.things[b].reach = 3.6
+	for i in 90:
+		var x := 3.0 + fmod(i * 17.9, 82.0)
+		var z := 3.0 + fmod(i * 9.7, 60.0)
+		if Vector2(x, z).distance_to(Vector2(72, 53)) > 5.0 and Vector2(x, z).distance_to(Vector2(11, 20)) > 7.0: add("d_ball", x, z, i * 40, {"r": 0.24 + (i % 5) * 0.09})
+	for i in 14: add("d_bone", 6.0 + fmod(i * 19.1, 76.0), 5.0 + fmod(i * 11.3, 56.0), i * 50, {}, {"s": 1.0 + (i % 3)})
+	for q: Array in [[4, 40], [46, 60], [84, 40], [38, 5], [4, 5]]: add("tree", q[0], q[1], q[0] * 7, {"n": int(q[0]) % 3}, {"s": 2.6, "solid": true})
+	for i in 7: # what he'd like to be told
+		var w: String = "GOODBOY"[i]
+		var n := add("d_letter", 24 + i * 5.4 + (3.0 if i > 3 else 0.0), 7.5, 0, {"t": w, "n": i}, {"id": "letter%d" % i, "name": w})
+		n.position.y = -9.0
+	bed(18.6, 27.6, 0, "c86a3a", true)
+	add("d_dogbed", 18.6, 27.6, 0, {}, {"id": "basket", "name": "His basket"})
+	node("basket").visible = false
+	soap("soap_duck", 80.6, 60.0)
+	lines = {"@Biscuit": [[["Biscuit", "HELLO. HELLO. HELLO."]]], "@The Squirrel": [[["The Squirrel", "You can look."]], [["The Squirrel", "You'll never catch me. It's nothing personal, it's in the contract."]]],
+		"@The Boots": [["They go up, and up, and somewhere above the clouds there's a cough."], ["The Boots look at their watch. It's a cloud with hands."]],
+		"hydrant": [["Biscuit", "THIS ONE. THIS IS THE ONE. EVERYBODY'S BEEN HERE."], "It's been read more than the paper."],
+		"mail": ["It's full of letters to the mailman. They all say I AM SORRY, I GET EXCITED."]}
+	lines["hydrant"][0] = [["Biscuit", "THIS ONE. THIS IS THE ONE. EVERYBODY'S BEEN HERE."]]
+	on = false
+	_hop = 0
+
+
+func after(id: String) -> void:
+	match id:
+		"dog_hello": on = true
+		"dog_chase":
+			_hop = RUN.size()
+			_place("@The Squirrel", Vector3(40, 0, 36))
+		"dog_tickle":
+			on = false
+			for i in 7: node("letter%d" % i).position.y = 0.0
+			node("bed").visible = true
+			node("basket").visible = true
+			if g.riding:
+				g.riding = null
+				g.ride_y = 0.0
+				g.put_you(Vector3(23.5, 0, 28.5), 225)
+			_place("@Biscuit", Vector3(16.0, 0, 31.6))
+	if id.begins_with("dog_balls:"): gone(id.get_slice(":", 1))
+
+
+func _place(id: String, to: Vector3) -> void:
+	node(id).position = to
+	p.things[id].at = to
+
+
+func tick(dt: float) -> void:
+	_t += dt
+	if on and g.riding == null:
+		g.riding = node("@Biscuit")
+		g.ride_y = 1.9
+		_place("@Biscuit", you())
+	if p.things.has("@The Squirrel") and _hop < RUN.size(): node("@The Squirrel").position.y = absf(sin(_t * 5.0)) * 0.3
+
+
+func _hello(_id: String) -> void:
+	g.cam(node("@Biscuit"), 30.0)
+	await g.talk(["In Room 7 there was a bed and a small brown dog. In here there's a garden, and he's rather more dog."])
+	g.cam_back()
+	await g.talk([["Biscuit", "HELLO. I AM BISCUIT. ARE YOU THE BALL?"], ["You", "I'm the housekeeping."], ["Biscuit", "IS THAT A KIND OF BALL?"], ["You", "What's the matter, Biscuit?"], ["Biscuit", "NOTHING! IT IS ALL GREAT! THERE IS GRASS!"], ["Biscuit", "..."],
+		["Biscuit", "I have a question for The Boots. But I should bring them something. You can't just ASK."], ["Biscuit", "I will bring the three best balls and also The Squirrel. GET ON. GET ON. GET ON."], "There isn't a housekeeping rule about this. There's going to be."])
+	g.give_tool("duster", "It's ticklish. Ask anybody.")
+	Sound.play("cheer")
+
+
+func _ball(id: String) -> void:
+	Sound.play("squeak")
+	await g.talk({"ball_first": [["Biscuit", "THE FIRST BALL! I was SMALL. It was BIGGER THAN ME. I bit it and it was STILL A BALL."]], "ball_good": [["Biscuit", "This is the good ball. I don't know why. It KNOWS why."]],
+		"ball_couch": [["Biscuit", "It went under the couch. For a YEAR. I could SEE it. I told EVERYBODY."], ["You", "How long were you lying there?"], ["Biscuit", "A YEAR."]]}[id])
+
+
+func _off() -> void:
+	if _hop > 0: return
+	g.cam(node("@The Squirrel"), 22.0)
+	await g.talk([["The Squirrel", "Oh look, it's you. Tuesday, is it?"], ["Biscuit", "!!!!!!!!!!!!"], ["The Squirrel", "Shall we?"]])
+	g.cam_back()
+
+
+func _chase(dt: float) -> bool:
+	var q := at("@The Squirrel")
+	var d := (q - you()) * Vector3(1, 0, 1)
+	if _hop < RUN.size() - 1:
+		if d.length() < 5.0 or _hop > 0 and _run_to != Vector3.ZERO:
+			if _run_to == Vector3.ZERO:
+				_hop += 1
+				_run_to = Vector3(RUN[_hop].x, 0, RUN[_hop].y)
+				Sound.play("chitter")
+				g.bark(["", "Too slow!", "Left! No! Other left!", "Oh, you brought a FRIEND!", "I'm... I'm just... catching my breath..."][_hop], node("@The Squirrel"), 6.2)
+		if _run_to != Vector3.ZERO:
+			var go := (_run_to - q) * Vector3(1, 0, 1)
+			var n := q + go.limit_length(dt * 14.0)
+			_place("@The Squirrel", Vector3(n.x, 0, n.z))
+			node("@The Squirrel").rotation.y = atan2(go.x, go.z) if go.length() > 0.2 else node("@The Squirrel").rotation.y
+			if go.length() < 0.3: _run_to = Vector3.ZERO
+		return false
+	if _run_to != Vector3.ZERO:
+		var go := (_run_to - q) * Vector3(1, 0, 1)
+		var n := q + go.limit_length(dt * 7.0)
+		_place("@The Squirrel", Vector3(n.x, 0, n.z))
+		if go.length() < 0.3: _run_to = Vector3.ZERO
+	return d.length() < 4.0
+
+var _run_to := Vector3.ZERO
+
+
+func _caught(_id: String) -> void:
+	Sound.play("caught")
+	await g.talk([["The Squirrel", "..."], ["Biscuit", "..."], ["The Squirrel", "You caught me."], ["Biscuit", "I CAUGHT YOU."], ["The Squirrel", "Nobody's ever caught me. I don't... what happens now?"], ["Biscuit", "I DON'T KNOW. I NEVER GOT THIS FAR."], ["The Squirrel", "...Do you want to just sit here a bit?"], ["Biscuit", "YES PLEASE."],
+		"They sit there a bit. It's a lovely evening.", ["The Squirrel", "What was it all for, then? The balls, and me?"], ["Biscuit", "I need to ask The Boots something."], ["The Squirrel", "Oh, mate. After all these years. Just ASK them."]])
+
+
+func _boots(_id: String) -> void:
+	g.cam(at("@The Boots") + Vector3(0, 6, 0), 32.0)
+	await g.talk([["Biscuit", "Um."], ["Biscuit", "I brought the balls. And I caught The Squirrel. He's nice."]])
+	await g.talk([["The Boots", "(a long way up, somebody sighs, and looks for their keys)"], ["Biscuit", "Every day you go out. And I think, was it something I did? And then you come back! So I think, was it something I did?"],
+		["Biscuit", "So I wondered. Was it. AM I."], ["The Boots", "(keys)"], ["Biscuit", "It's all right. They're busy. They've got a lot of up to look after."], ["You", "Hang on, Biscuit."]])
+	g.cam_back()
+
+
+func _tickle(_id: String) -> void:
+	Sound.play("flutter")
+	await g.talk(["You find the place, just above the sock."])
+	g.stage.shake = 1.0
+	Sound.play("boom", -6.0, 0.7)
+	await g.talk([["The Boots", "Hoo."], ["The Boots", "Hoo hoo. Ha! Oh! Stop! Oh, there's a... who's that down there?"], "The sky bends down. It's got a cardigan on.", ["The Boots", "Is that you? Oh, look at you! Have you been here this whole time?"], ["The Boots", "WHO'S A GOOD BOY?"], ["Biscuit", "...WHO?"]])
+	await g.ask("Biscuit", "WHO IS IT? DO YOU KNOW? WHO?", ["It's you.", "It's you, Biscuit.", "It has always been you."])
+	Sound.play("win")
+	g.cam(Vector3(42, 2, 12), 40.0)
+	for i in 7:
+		var n := node("letter%d" % i)
+		slide(n, Vector3(n.position.x, 0, n.position.z), 0.5 + i * 0.22)
+	await g.wait(2.6)
+	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) KNEW IT!"], "He goes round the garden eleven times. Then he goes round his basket three times, and lies down."])
+	g.cam_back()
+
+
+func _bed(_id: String) -> void:
+	await tuck(func() -> void: await s.days.out_of(key))
