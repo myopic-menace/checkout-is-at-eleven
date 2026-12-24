@@ -242,7 +242,7 @@ func usable(id: String) -> bool:
 	if wants(id): return true
 	if id == "yourbed" and now.get("id", "").left(2) in ["re", "o_"]: return true # whenever you've had enough
 	var q: Dictionary = g.place.things[id]
-	if q.node is Node3D and is_instance_valid(q.node) and not q.node.visible: return false # it hasn't turned up yet
+	if not q.has("person") and is_instance_valid(q.node) and not q.node.visible: return false # it hasn't turned up yet
 	return id.begins_with("@") or id.begins_with("soap_") or id.begins_with("sock_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
 
 

@@ -350,7 +350,8 @@ class Cocoa extends Mini:
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
-		if part == 0 and pressed(e): pour = true
+		if e.is_action_pressed("g_back"): end(cups) # whichever half of it you're in
+		elif part == 0 and pressed(e): pour = true
 		elif part == 0 and pour and (e.is_action_released("g_use") or e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT): _stop()
 		elif part == 1 and e is InputEventMouseButton and e.pressed:
 			for i in 4: if e.position.distance_to(tray(i)) < 60.0: _put(i)
@@ -359,7 +360,6 @@ class Cocoa extends Mini:
 			for k in 4: if e.is_action_pressed("g_" + Small.WAYS[k][0]): i = k
 			if i < 0: return
 			_put(i)
-		elif e.is_action_pressed("g_back"): end(cups)
 		else: return
 		get_viewport().set_input_as_handled()
 
@@ -499,7 +499,7 @@ class Arrivals extends Mini:
 		else: _ask()
 
 	func _input(e: InputEvent) -> void:
-		if ended or wait > 0.0: return
+		if ended or wait > 0.0 and not e.is_action_pressed("g_back"): return
 		if e.is_action_pressed("g_back"): end(many)
 		elif part < 0 and pressed(e): look = 0.0 # got it
 		elif e is InputEventMouseButton and e.pressed and part >= 0:
