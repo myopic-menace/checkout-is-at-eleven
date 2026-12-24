@@ -63,7 +63,7 @@ func make(which: String) -> Place:
 	days.g = g
 	week.g = g
 	later.g = g
-	rounds.g = g
+	rounds.hand(g)
 	if which.begins_with("dream_"):
 		var d: Dream = dreams[which.trim_prefix("dream_")]
 		d.g = g
@@ -81,7 +81,7 @@ func start() -> void:
 	days.g = g
 	week.g = g
 	later.g = g
-	rounds.g = g
+	rounds.hand(g)
 	for d: Dream in dreams.values(): d.g = g
 	if rounds.on(): rounds.add_steps()
 	n = index.get(G.step_id, 0)
