@@ -865,6 +865,16 @@ func motel() -> void:
 	await frames(20)
 	await read_on()
 	check(l.all().size() == 1 and l.all()[0].key == "tide" and s_("@Leon") != null, "a room that's left comes out under the door")
+	var one: Array = G.flags.loose
+	G.flags["loose"] = one.duplicate()
+	for i in 3: G.flags.loose.append({"key": ["opera", "clock", "beacon"][i], "with": "", "seed": i, "area": i + 1, "nights": 0, "got": 0, "at": []})
+	g.bag(3)
+	await frames(6)
+	var map := page() as Bag
+	check(map.ways.size() == 15 and map.way_rect(14).end.y < map.size.y / 2 + 246, "with four of them out, there's still room for everywhere on the map")
+	await press(JOY_BUTTON_B)
+	G.flags["loose"] = one
+	await frames(40)
 	var was: int = l._run.size()
 	g.put_you(l._run[0][0].position * Vector3(1, 0, 1), 0.0) # where it is, not the middle of where it goes round
 	await frames(20)

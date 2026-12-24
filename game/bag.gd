@@ -60,7 +60,9 @@ func shows(i: int) -> bool: return i / cols() >= top and i / cols() < top + int(
 func many() -> int: return [items().size(), items().size(), notes.size(), ways.size()][tab]
 
 
-func way_rect(i: int) -> Rect2: return Rect2(size / 2 + Vector2(306, -216 + i * 42), Vector2(244, 37))
+func way_rect(i: int) -> Rect2: # closer together when there's a dream or two out, so they all fit
+	var step := minf(42.0, 456.0 / maxi(1, ways.size()))
+	return Rect2(size / 2 + Vector2(306, -216 + i * step), Vector2(244, step * 0.88))
 
 
 func over_what(p: Vector2) -> int:
@@ -152,12 +154,18 @@ func _town(a: Rect2) -> void:
 	var from := a.position + Vector2(18, 76)
 	draw_texture_rect(_map, Rect2(from, Vector2(g.place.w, g.place.d) * MAP), false)
 	draw_rect(Rect2(from, Vector2(g.place.w, g.place.d) * MAP), UI.LINE, false, 2)
+	var said: Array[Rect2] = [] # where there's a name already
 	for q: Array in g.story.town.ways() + [["Cabins", null, Vector2(66, 52.5)]]:
 		if q[2] == Vector2.INF: continue
 		var at_: Vector2 = from + (q[2] as Vector2) * MAP
 		var name_: String = q[0].trim_prefix("The ")
 		name_ = name_[0].to_upper() + name_.substr(1)
-		draw_string_outline(Kit.bold, at_ - Vector2(Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x / 2, -6), name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, 7, Color(0.08, 0.04, 0.1, 0.9))
+		var wide := Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x
+		at_.x = clampf(at_.x, from.x + wide / 2 + 6, from.x + g.place.w * MAP.x - wide / 2 - 6)
+		for go in 6:
+			if said.any(func(r: Rect2) -> bool: return r.intersects(Rect2(at_ - Vector2(wide / 2, 11), Vector2(wide, 22)))): at_.y += 23
+		said.append(Rect2(at_ - Vector2(wide / 2, 11), Vector2(wide, 22)))
+		draw_string_outline(Kit.bold, at_ - Vector2(wide / 2, -6), name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, 7, Color(0.08, 0.04, 0.1, 0.9))
 		middle(at_ + Vector2(0, 6), name_, 19, UI.TEXT, Kit.bold)
 	for id: String in g.story.town.errands():
 		if g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.PINK)
@@ -175,7 +183,9 @@ func _town(a: Rect2) -> void:
 		var r := way_rect(i)
 		draw_rect(r, Color(1.0, 0.5, 0.66, 0.22) if i == at else Color(1, 1, 1, 0.04))
 		if i == at: draw_rect(r, UI.TEAL, false, 1)
-		text(r.position + Vector2(14, 26), ways[i][0], 21, UI.TEXT if i == at else UI.DIM)
+		var big_ := mini(21, int(r.size.y * 0.72))
+		while big_ > 14 and Kit.ui.get_string_size(ways[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, big_).x > r.size.x - 22: big_ -= 1
+		text(r.position + Vector2(14, r.size.y / 2 + big_ * 0.36), ways[i][0], big_, UI.TEXT if i == at else UI.DIM)
 
 
 ## Which rows are showing, when there are more.

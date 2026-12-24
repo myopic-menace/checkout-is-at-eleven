@@ -172,10 +172,14 @@ func light(hour: float) -> void:
 	_lamps(clampf(1.0 - up * 1.4, 0.0, 1.0))
 
 
+var dim := Callable() # how much of a lamp's on, going by where it is: there's been a blackout
+
+
 func _lamps(on: float) -> void:
 	for l: OmniLight3D in get_tree().get_nodes_in_group("lamps"):
 		var outdoors := place != null and place.sky and place.is_ancestor_of(l) and place.room_of(l.global_position) < 0
 		l.light_energy = float(l.get_meta("energy")) * (on if outdoors else 1.0) * 1.45
+		if dim.is_valid() and place != null and place.is_ancestor_of(l): l.light_energy *= float(dim.call(l.global_position.x))
 		l.visible = l.light_energy > 0.02
 
 
