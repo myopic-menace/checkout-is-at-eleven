@@ -128,7 +128,7 @@ func _list4(_id: String) -> void:
 func _song(_id: String) -> void:
 	await g.talk([["Bev", "That old thing? My mother sang it. HER mother sang it. It's what you hum when you're wiping down."], ["Bev", "I never knew it had words. I never knew it had an END. It just goes round."], "She puts down the cloth. She hums it. Mae comes in on the second line, through the hatch.", "Then there's Kit in the shop doorway, and Walt, on a ladder, and Mavis, with her ears in.", ["Mavis", "You do the stick, dear. You're ever so good."]])
 	Sound.music("")
-	await g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
+	await g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [3, 4, 5, 6], "grow": true}))
 	Sound.play("whale", -6.0, 0.6)
 	g.stage.shake = 0.4
 	await g.talk(["All down the street, people have come out on their steps. The goose is doing it. The ICE MACHINE'S doing it.", "And at the end, where it always just goes round again, something under the road goes on. It does the next line. It does the END.", "Nobody says anything for a bit.", ["Bev", "...So THAT'S how it finishes."]])

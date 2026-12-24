@@ -138,7 +138,7 @@ func _lamp(id: String) -> void:
 
 func _fire(_id: String) -> void:
 	await g.talk(["The boiler's full of goose down. It says 0 WINKS and there's a needle, and the needle's lying down."])
-	await g.play(Mini.Timing.new({"title": "Forty winks", "yes": "WHOOMPH.", "no": "Pff.", "rounds": [["Shovel in ten winks", 0.26, 1.1], ["And a duvet", 0.2, 1.35], ["Now the good pillow", 0.16, 1.6]]}))
+	await g.play(Small3.Stoke.new({"head": "Forty winks", "yes": "WHOOMPH."}))
 	Sound.play("whistle")
 	_pace = 13.0
 	g.stage.shake = 0.6

@@ -18,7 +18,7 @@ const ALL := {
 const PAY := 4.0
 const NOTES := [1.0, 1.122, 1.26, 1.335, 1.498, 1.682, 1.888, 2.0]
 const TUNE := [0, 2, 4, 2, 5, 4, 2, 1, 3, 2, 0]
-const POOL := Rect2(23.7, 20.7, 10.6, 6.6)
+const POOL := Rect2(23.3, 20.3, 11.4, 8.3)
 const MAN := Vector3(30.0, 0, 19.0) # where the snowman goes
 const CAKE := Vector3(27.5, 0, 40.8)
 const DOORS := [[Vector3(20.0, 0, 18.4), "e85a7a"], [Vector3(84.0, 0, 39.6), "e85a7a"], [Vector3(57.4, 0, 39.0), "3aa0c8"], [Vector3(20.0, 0, 48.0), "3aa0c8"]]
@@ -159,7 +159,7 @@ func dress() -> void:
 				_here("u_next")
 		"balls":
 			for i in 3:
-				var at: Vector3 = p.nearest_free([Vector3(37.4, 0, 18.8), Vector3(18.4, 0, 22.4), Vector3(21.0, 0, 36.4)][i])
+				var at: Vector3 = p.nearest_free([Vector3(37.4, 0, 18.8), Vector3(18.4, 0, 22.4), Vector3(25.4, 0, 35.4)][i])
 				if got(i): at = Vector3(26.0 + i * 3.0, 0, 23.0 + i % 2 * 2.0)
 				_ball("d_ball", at, 0.85, {"r": 0.85}, i, "A big ball")
 		"snow":
@@ -297,7 +297,11 @@ func _roll(dt: float) -> void:
 	for q: Dictionary in _balls.duplicate():
 		if not is_instance_valid(q.n): continue
 		if q["in"]:
-			q.n.position = q.at + Vector3(0, -q.r * 0.7 + sin(_t * 1.4 + q.i * 2.0) * 0.07, 0)
+			q.hop = minf(1.0, q.get("hop", 1.0) + dt * 1.8)
+			q.n.position = q.get("from", q.at).lerp(q.at, q.hop) + Vector3(0, -q.r * 0.7 * q.hop + sin(q.hop * PI) * 2.2 + sin(_t * 1.4 + q.i * 2.0) * 0.07, 0)
+			if q.hop >= 1.0 and q.erase("from"):
+				Sound.play("splash", -2.0)
+				g.stage.shake = 0.15
 			continue
 		var r: float = q.r
 		var off: Vector3 = q.at - g.you.position * Vector3(1, 0, 1)
@@ -317,7 +321,7 @@ func _roll(dt: float) -> void:
 			if not q.snow and POOL.has_point(Vector2(to.x, to.z)):
 				_splash(q)
 				break
-			if p.hits(to, r * 0.8) or p.room_of(to) >= 0 or to.x < 3.0 or to.x > 88.0 or to.z < 14.0 or to.z > 56.0:
+			if p.hits(to, r * 0.8) and not p.hits(q.at, r * 0.8) or p.room_of(to) >= 0 or to.x < 3.0 or to.x > 88.0 or to.z < 14.0 or to.z > 56.0:
 				q.v -= axis * q.v.dot(axis) * 1.7 # and back off it, so it's never left in a corner
 				if q.v.length() < 1.6: q.v = (q.v + (g.you.position * Vector3(1, 0, 1) - q.at) * 0.4).limit_length(2.0)
 			else: q.at = to
@@ -339,8 +343,9 @@ func _splash(q: Dictionary) -> void:
 	q["in"] = true
 	_tick_off(q.i)
 	s.town.p.things.erase("u_ball%d" % q.i)
-	Sound.play("splash", -2.0)
-	g.stage.shake = 0.15
+	Sound.play("boing", -8.0)
+	q["from"] = q.at # up, over the deck chairs, and in
+	q["hop"] = 0.0
 	q.at = Vector3(26.0 + q.i * 3.0, 0, 23.0 + q.i % 2 * 2.0)
 	if today().got.size() >= 3: finish()
 	else: g.bark("%s to go." % ["Two", "One"][today().got.size() - 1])

@@ -190,7 +190,7 @@ func _ducked(_id: String) -> void:
 
 func _hello2(_id: String) -> void:
 	await g.talk([["The Traffic Light", "I've never been."], ["You", "Never been where?"], ["The Traffic Light", "Across."], ["The Traffic Light", "I've sent everybody. I've sent a grand piano. I'd like to see the pond. But somebody's got to do the lights."], ["You", "I could do the lights."], ["The Traffic Light", "It isn't just the colors. It's the TONE."], ["You", "Show me."]])
-	var how := await g.play(Mini.Timing.new({"title": "Being a traffic light", "yes": "Oh, that's GOOD.", "no": "That was a sort of mauve.", "rounds": [["Red. Firm, but not cross", 0.24, 1.2], ["Amber. As if you've just thought of something", 0.18, 1.5], ["Green. Like opening a window", 0.2, 1.35]]}))
+	var how := await g.play(Small3.Tone.new({"head": "Being a traffic light", "yes": "Oh, that's GOOD.", "no": "That was a sort of mauve.", "rounds": [["Red. Firm, but not cross", "e8483a"], ["Amber. As if you've just thought of something", "f0b030"], ["Green. Like opening a window", "4ac878"]]}))
 	await g.talk([["The Traffic Light", "You're a natural! You've got a lovely amber!" if how > 0.6 else "It's a bit... no, it's fine. It's got FEELING."], ["The Traffic Light", "Right, then. I'm going to go. I'm going. Is it safe?"], ["You", "It's green."], ["The Traffic Light", "How do you know?"], ["You", "You are."]])
 	_bring()
 

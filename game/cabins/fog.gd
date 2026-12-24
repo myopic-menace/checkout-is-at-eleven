@@ -137,7 +137,7 @@ func _horn(id: String) -> void:
 
 
 func _tune(_id: String) -> void:
-	await g.play(Small.Choir.new({"head": "Something better", "who": ["The big one", "The brass one", "The shy one", "The ferry"], "rounds": [3, 4, 5]}))
+	await g.play(Small3.Horn.new({"head": "Something better", "who": ["The big one", "The brass one", "The shy one", "The ferry"], "rounds": [2, 3, 4, 5]}))
 	Sound.play("honk", -4.0, 0.75)
 	await g.talk(["It starts right down in the boards of the jetty. It goes out over the water, low and warm and very slightly flat.", "\"GOOOOOOD EEEEEEVENING.\""])
 

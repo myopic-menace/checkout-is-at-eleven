@@ -9,9 +9,13 @@ const ALL := {
 	"basket": ["Mind your head", "Pears are free. Anything with a price on isn't.", ["pears_bed"]],
 	"stack": ["Best white", "Pillows, straight up. They want to be a tower. Let them.", ["quarry_bed"]],
 	"chop": ["Soup, in time", "The vegetables come to you. Don't keep them waiting.", ["garden_bed"]],
-	"balance": ["Too many plates", "Lean the other way. No, the OTHER other way.", ["china_bed", "orbit_bed"]],
+	"balance": ["Too many plates", "Lean the other way. No, the OTHER other way.", ["orbit_bed"]],
 	"sled": ["Tea tray", "It doesn't steer. It takes suggestions.", ["mountain_bed"]],
 	"buzz": ["Finger on the button", "Know the answer. Know it before he does.", ["gameshow_bed"]],
+	"carry": ["Eleven cups", "Walk like nobody's asked you to.", ["china_bed"]],
+	"stoke": ["Keep it in", "One more. Not that much more.", ["train_bed"]],
+	"horn": ["Long and short", "It's rude not to answer a foghorn.", ["cabin:fog"]],
+	"ease": ["Gently does it", "It's been stuck since 1911. It can wait another second.", ["cabin:general"]],
 }
 const LIVES := 3
 const HIGH := ["NEW BEST. It's asked for your initials. You put them in. They're in there for good.", "NEW BEST. The machine's playing a tune. Bev's humming it. She doesn't know she is.", "NEW BEST. Somebody in the end booth claps, and goes back to their pie."]
@@ -19,7 +23,7 @@ const LOW := ["GAME OVER, it says. Then, smaller: \"IT WAS LOVELY, THOUGH.\"", "
 
 
 static func met(s: Story, k: String) -> bool:
-	return G.day >= Days.DONE or ALL[k][2].any(func(id: String) -> bool: return s.index.has(id) and s.past(id))
+	return ALL[k][2].any(func(id: String) -> bool: return s.cabins.visits(id.get_slice(":", 1)) > 0 if id.begins_with("cabin:") else G.day >= Days.DONE or s.index.has(id) and s.past(id))
 
 
 static func best(k: String) -> int: return int(G.flags.get("cabinet", {}).get(k, 0))
@@ -53,6 +57,14 @@ static func deal(k: String, n: int) -> Mini:
 		"sled":
 			o["what"] = "Mittens"
 			return Small.Sled.new(o)
+		"carry": return Small3.Carry.new(o)
+		"stoke": return Small3.Stoke.new(o)
+		"horn":
+			o["rounds"] = [2 + n / 2, 3 + n / 2]
+			return Small3.Horn.new(o)
+		"ease":
+			o["rounds"] = [["The lid", 0.86], ["The hinge", 0.76], ["The very last bit", 0.68]].slice(0, 2 + mini(n / 2, 1))
+			return Small3.Ease.new(o)
 	o.merge({"rival": "The Machine", "asked": Gameshow.ASKED, "quips": ["BEEP. That was me.", "I am a box, and I knew that.", "I have been here since 1981. I've had time.", "BEEP BEEP.", "I do not have a thumb. Think about that."],
 		"cheers": ["CORRECT. I'm flashing.", "YES. A little light's come on.", "RIGHT. I'd clap.", "CORRECT. Tell nobody.", "YES. I felt that in my coin slot."], "jump": "ELEVEN. ...I was adding something up."})
 	return Buzz.new(o)
@@ -65,7 +77,7 @@ static func mark(k: String, n: int) -> float:
 		"choir", "balance", "buzz": return 0.99
 		"basket": return 0.76
 		"stack": return minf(0.5 + n * 0.03, 0.7)
-		"chop": return 0.7
+		"chop", "carry", "stoke", "horn", "ease": return 0.65
 	return minf(0.5 + n * 0.03, 0.75) # the tray
 
 
@@ -132,7 +144,7 @@ class Page extends Mini:
 				return
 		end(-1.0)
 
-	func cell(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-456 + (i % 2) * 464, -186 + i / 2 * 84), Vector2(448, 72))
+	func cell(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-456 + (i % 2) * 464, -218 + i / 2 * 68), Vector2(448, 58))
 
 	func carries(_way: String) -> bool: return true
 
@@ -172,11 +184,11 @@ class Page extends Mini:
 			var had := can(i)
 			draw_rect(r, Color(UI.TEAL, 0.14) if had else Color(1, 1, 1, 0.04))
 			if i == at: draw_rect(r.grow(3), UI.PINK, false, 4)
-			text(r.position + Vector2(18, 46), Cabinet.ALL[ids[i]][0] if had else "Not met yet", 28, UI.TEXT if had else UI.DIM, Kit.bold if had else Kit.ui)
+			text(r.position + Vector2(18, 39), Cabinet.ALL[ids[i]][0] if had else "Not met yet", 28, UI.TEXT if had else UI.DIM, Kit.bold if had else Kit.ui)
 			if not had: continue
 			var b := Cabinet.best(ids[i])
 			var says := "Best %d" % b if b > 0 else "New"
-			text(Vector2(r.end.x - 18 - Kit.bold.get_string_size(says, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, r.position.y + 45), says, 24, UI.AMBER if b > 0 else UI.TEAL, Kit.bold)
-		middle(Vector2(size.x / 2, size.y / 2 + 196), Cabinet.ALL[ids[at]][1] if can(at) else "You'll know it when you've dreamed it.", 26, UI.TEXT)
+			text(Vector2(r.end.x - 18 - Kit.bold.get_string_size(says, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, r.position.y + 38), says, 24, UI.AMBER if b > 0 else UI.TEAL, Kit.bold)
+		middle(Vector2(size.x / 2, size.y / 2 + 234), Cabinet.ALL[ids[at]][1] if can(at) else "You'll know it when you've dreamed it.", 26, UI.TEXT)
 		middle(Vector2(size.x / 2, a.end.y - 28), "%s  choose     %s     %s  close" % [Controls.key("move"), "%s  play" % Controls.key("use") if can(at) else "", Controls.key("back")] if can(at) else "%s  choose     %s  close" % [Controls.key("move"), Controls.key("back")], 22, UI.DIM)
 		for i in 160: draw_line(Vector2(a.position.x, a.position.y + i * 4 + 2), Vector2(a.end.x, a.position.y + i * 4 + 2), Color(0, 0, 0, 0.1)) # it's an old screen
