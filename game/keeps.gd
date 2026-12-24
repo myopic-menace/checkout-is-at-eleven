@@ -39,6 +39,11 @@ const ALL := {
 	"globe_museum": ["Snow globe: The Ordinary Museum", "keep-globe-museum", "The label says, \"FROM KIT. IT WAS RAINING. YOU HAD THE CART.\""],
 	"globe_beacon": ["Snow globe: The Cloud Lighthouse", "keep-globe-beacon", "The light looks at whoever's holding it. It's off in the daytime, now."],
 	"globe_china": ["Snow globe: The China Marsh", "keep-globe-china", "It's got a chip in it. She did that herself. She's signed it."],
+	"globe_sea": ["Snow globe: The Tide Table", "keep-globe-sea", "The water's lying down in it. If you shake it, it says \"ooh\", and turns over."],
+	"globe_moon": ["Snow globe: Lights Out", "keep-globe-moon", "It's got a light on in it. You can turn it off. It took a while to find the switch."],
+	"globe_winter": ["Snow globe: Snow Day", "keep-globe-winter", "There isn't a road in it, or a clock, or anywhere to be."],
+	"globe_you": ["Snow globe: One More Bed", "keep-globe-you", "It's got a very small town in it, on a blanket. There are two hills at the end. One of them's just moved."],
+	"lateform": ["Late Checkout, granted", "keep-lateform", "It's got your name on it. It's signed by everybody. There's a hoofprint, and a damp patch, which is the sea."],
 	"globe_bag": ["Snow globe: The Sleeping Bag", "keep-globe-bag", "It's warm. If you put it down, it rolls over."],
 	# socks, odd
 	"sock_tide": ["Sock, still damp", "keep-sock-tide", "It's been to sea. It's got a small tattoo of an anchor."],

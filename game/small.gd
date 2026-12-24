@@ -58,11 +58,16 @@ class Bed extends Mini:
 			var d: Vector2 = e.position - area.get_center()
 			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) else (2 if d.y > 0 else 0))
 
+	func head() -> String: return "Make the bed"
+	func hint() -> String: return "Pull the way the arrow points: %s" % Controls.key("move")
+	func over_it(_c: Vector2) -> void: pass # on the pillow, under the blanket
+	func under_it(_c: Vector2) -> void: pass # and anything there is to say about it
+
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.03, 0.09, 0.72))
 		fit(Vector2(1280, 790))
 		var c := size / 2 + Vector2(0, 20)
-		middle(Vector2(c.x, c.y - 270), "Make the bed", 58, UI.PINK, Kit.neon)
+		middle(Vector2(c.x, c.y - 270), head(), 58, UI.PINK, Kit.neon)
 		Beds.paint(self, c, 1.0 - neat, func(_u: float, _v: float) -> Vector2: return Vector2.ZERO)
 		if n < todo.size():
 			var way: Vector2 = WAYS[todo[n]][1]
@@ -71,8 +76,9 @@ class Bed extends Mini:
 			draw_arc(at, 50, 0, TAU, 40, UI.TEAL if miss <= 0.0 else UI.PINK, 4)
 			Small.arrow(self, at, way, 27, UI.TEAL if miss <= 0.0 else UI.PINK)
 		else: middle(Vector2(c.x, c.y + 60), "Perfect.", 74, Color("fff0dc"), Kit.neon)
+		under_it(c)
 		for i in todo.size(): draw_circle(Vector2(c.x + (i - 3) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
-		middle(Vector2(c.x, c.y + 336), "Pull the way the arrow points: %s" % Controls.key("move"), 21, UI.TEXT)
+		middle(Vector2(c.x, c.y + 336), hint(), 21, UI.TEXT)
 
 
 ## Peg the stars back in their right order. `stars` are places from 0 to 1, in order; `name` is what it makes.

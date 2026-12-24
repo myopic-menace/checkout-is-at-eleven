@@ -42,6 +42,17 @@ func _ready() -> void:
 				G.step_id = st.id
 				bad += await _look(g, s.cabins.dreams[key], st, every)
 			s.cabins.clear_steps()
+	for key: String in s.nights.dreams.keys():
+		if only != "" and key not in only.split(","): continue
+		G.flags["night"] = key
+		s.nights.add_steps()
+		for st: Dictionary in s.steps.filter(func(q: Dictionary) -> bool: return q.id.begins_with("x_") and q.get("place", "") == "dream_" + key):
+			s.n = s.index[st.id]
+			s.now = st
+			G.step_id = st.id
+			bad += await _look(g, s.nights.dreams[key], st, every)
+		G.flags.erase("night")
+		s.nights.clear_steps()
 	print("SEEN: %s" % ("everything" if bad == 0 else "%d hidden" % bad))
 	get_tree().quit(0 if bad == 0 else 1)
 
