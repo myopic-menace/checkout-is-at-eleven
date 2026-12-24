@@ -9,6 +9,7 @@ var from := ""
 var film := ""
 var last := ""
 var stuck := 0.0
+var uses := 0 # in this step
 var lines := 0
 var shots := 0
 var tried := {} # what's been looked at, so nothing's tried twice
@@ -53,7 +54,7 @@ func _start() -> void:
 
 
 func fail(why: String) -> void:
-	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, ": ", why)
+	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why)
 	get_tree().quit(1)
 	set_process(false)
 
@@ -84,6 +85,7 @@ func _process(dt: float) -> void:
 	if last != G.step_id and g.story.running:
 		last = G.step_id
 		stuck = 0.0
+		uses = 0
 		print("STEP ", last, " day ", G.day, " ", snappedf(G.hour, 0.1), " in ", G.place, " frame ", Engine.get_process_frames())
 		if film != "" and g.busy == 0: snap("step")
 	stuck += dt
@@ -158,6 +160,8 @@ func _use(id: String, with := "", maybe := false) -> bool:
 		g.route = PackedVector3Array()
 		g.you.face_to(g.place.things[id].at)
 		aim = ""
+		uses += 1
+		if uses < 90: stuck = 0.0 # it's getting somewhere
 		if with == "": g.use(id)
 		else:
 			for i in Game.TOOLS.size():
