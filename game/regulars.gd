@@ -1,0 +1,228 @@
+class_name Regulars
+extends RefCounted
+## Guests who come back. Twelve of them have something going on, and every time one of them stays there's a bit more of it:
+## a different hello, a job that's only theirs, and a card pinned to the board in the lobby. After five, they leave something behind for good.
+## What they say is in stories.gd. The rounds do the rest: see weave() and bye().
+
+var g: Game
+var s: Story
+var _with: Node3D # whoever's following
+var _trail: Array[Vector3] = []
+
+
+func stays(key: String) -> int: return int(G.flags.get("regulars", {}).get(key, 0))
+func done(key: String) -> bool: return stays(key) >= Stories.ALL[key].ch.size()
+
+
+## Somebody who's due for a stay, for deal(). Whoever's been least, more or less.
+func due(last: Array, rng: RandomNumberGenerator) -> String:
+	var l: Array = Stories.ALL.keys().filter(func(k: String) -> bool: return s.dreams.has(k) and not done(k) and not k in last)
+	if l.is_empty(): return ""
+	var least: int = l.map(stays).min()
+	l = l.filter(func(k: String) -> bool: return stays(k) <= least + 1)
+	return l[rng.randi() % l.size()]
+
+
+## Whether this round's one of their stays.
+func on(r: Dictionary) -> bool: return Stories.ALL.has(r.key) and not done(r.key) and r.get("plain", true)
+
+
+## Puts their part of it into a round, in place of the hello and one of the jobs.
+func weave(out: Array, r: Dictionary, d: Dream) -> Array:
+	if not on(r): return out
+	var c: Dictionary = Stories.ALL[r.key].ch[stays(r.key)]
+	var mine := []
+	var put := false
+	for st: Dictionary in out:
+		if st.id == "r_hello": st.do = _say.bind(c.h)
+		if st.id.begins_with("r_1"):
+			if not put: mine += _job(c.j, d, int(r.seed))
+			put = true
+			continue
+		mine.append(st)
+	return mine
+
+
+func _say(_id: String, lines: Array) -> void: await g.talk(lines)
+
+
+func _job(j: Array, d: Dream, a: int) -> Array:
+	var me := "@" + d.guest
+	match j[0]:
+		"find": return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": "r_c", "verb": "Pick it up", "start": _put.bind("r_c", j, a), "do": _got.bind(j[7])},
+			{"id": "r_cb", "goal": "Take it to %s" % d.guest, "at": me, "do": _say.bind(j[8])}]
+		"who": return [{"id": "r_c", "goal": j[2], "sub": j[3], "at": "@" + String(j[1]), "start": _visit.bind(j[1], a), "do": _say.bind(j[4])}]
+		"lead": return [{"id": "r_c", "goal": j[1], "sub": j[2], "start": _lead.bind(d.guest, j, a), "live": _leading, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 2.6, 0), "do": _say.bind(j[6])}]
+		"three":
+			var ids := ["r_c_0", "r_c_1", "r_c_2"]
+			return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": ids, "verb": j[7], "start": _put_three.bind(ids, j, a), "do": _one.bind(j[8])},
+				{"id": "r_cb", "goal": "Go back to %s" % d.guest, "at": me, "do": _say.bind(j[9])}]
+		"ask": return [{"id": "r_c", "goal": j[1], "at": me, "do": _ask.bind(d.guest, j)}]
+	return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": me, "do": _play.bind(j)}]
+
+
+func _put(id: String, j: Array, a: int) -> void:
+	if g.place.things.has(id): return
+	var at: Vector3 = s.rounds._spots(4, a + 41, 12.0)[3]
+	s.dream().add(j[3], at.x, at.z, 45, j[4], {"id": id, "name": j[6], "s": j[5], "free": true})
+	g.place.things[id].reach = 1.8
+
+
+func _got(id: String, words: String) -> void:
+	Sound.play("item")
+	g.bark(words)
+	s.dream().gone(id)
+	await g.wait(0.3)
+
+
+func _put_three(ids: Array, j: Array, a: int) -> void:
+	var l: Array = s.rounds._spots(3, a + 43, 9.0)
+	for i in 3:
+		if G.did("r_c:" + ids[i]) or g.place.things.has(ids[i]): continue
+		s.dream().add(j[3], l[i].x, l[i].z, i * 60 + 20, j[4].merged({"n": i}), {"id": ids[i], "name": j[6], "s": j[5], "free": true})
+		g.place.things[ids[i]].reach = 1.8
+
+
+func _one(id: String, barks: Array) -> void:
+	Sound.play("chime", -8.0)
+	var i := int(id.right(1))
+	s.dream().gone(id)
+	await g.talk([barks[i]])
+
+
+func _visit(who: String, a: int) -> void:
+	if g.place.things.has("@" + who): return
+	var at: Vector3 = s.rounds._spots(2, a + 47, 9.0)[1]
+	if Cast.THINGS.has(who): s.dream().being(who, at.x, at.z, 45, 1.2)
+	else: s.dream().who(who, at.x, at.z, 45)
+	g.place.things["@" + who].reach = 2.4
+
+
+func _ask(_id: String, who: String, j: Array) -> void:
+	var i := await g.ask(who, j[2], j[3])
+	await g.talk(j[4][i])
+	if j.size() > 5: await g.talk(j[5])
+
+
+func _play(_id: String, j: Array) -> void:
+	await g.talk(j[4])
+	var m: Mini
+	match j[3]:
+		"timing": m = Mini.Timing.new(j[5])
+		"stars": m = Small.Stars.new(j[5])
+		"stack": m = Small.Stack.new(j[5])
+		"choir": m = Small.Choir.new(j[5])
+		"paint": m = Works.Paint.new(j[5])
+		_: m = Small.Sled.new(j[5])
+	await g.play(m)
+	await g.talk(j[6])
+
+
+# ---------------------------------------------------------------- somebody coming along behind
+
+func _where() -> Vector3: return g.place.things["r_place"].at * Vector3(1, 0, 1) if g.place.things.has("r_place") else g.you.position
+
+
+## Them first, if they've been left behind, and then where they're going.
+func _next() -> Vector3:
+	if is_instance_valid(_with) and _trail.is_empty() and g.you.position.distance_to(_with.position) > 2.9: return _with.position * Vector3(1, 0, 1)
+	return _where()
+
+
+func _lead(who: String, j: Array, a: int) -> void:
+	_trail = []
+	_with = g.place.things["@" + who].node
+	if g.place.things.has("r_place"): return
+	var l: Array = s.rounds._spots(6, a + 53, 9.0)
+	var best: Vector3 = l[0]
+	for q: Vector3 in l: # a fair walk, and not a hike
+		if absf(q.distance_to(_with.position) - 24.0) < absf(best.distance_to(_with.position) - 24.0): best = q
+	s.dream().add(j[4], best.x, best.z, 45, j[5], {"id": "r_place", "name": j[3], "free": true})
+
+
+func _leading(dt: float) -> bool:
+	if not is_instance_valid(_with) or not g.place.things.has("r_place"): return false
+	var at := g.you.position * Vector3(1, 0, 1)
+	var from := _with.position * Vector3(1, 0, 1)
+	if _trail.is_empty() and at.distance_to(from) < 3.0 or not _trail.is_empty() and _trail[-1].distance_to(at) > 0.3: _trail.append(at)
+	var p := _with as Person
+	var going := false
+	if not _trail.is_empty() and from.distance_to(at) > 1.7:
+		var d := _trail[0] - from
+		if d.length() < 0.35: _trail.pop_front()
+		else:
+			going = true
+			var to := from + d.limit_length(dt * (5.2 if from.distance_to(at) > 5.0 else 3.9))
+			_with.position = Vector3(to.x, g.place.floor_at(to), to.z)
+			if p: p.turn(atan2(d.x, d.z))
+			else:
+				_with.rotation.y = lerp_angle(_with.rotation.y, atan2(d.x, d.z), minf(1.0, dt * 8.0))
+				_with.position.y += absf(sin(Time.get_ticks_msec() * 0.011)) * 0.12
+	if p: p.speed = 3.0 if going else 0.0
+	for id: String in g.place.things:
+		if g.place.things[id].node == _with: g.place.things[id].at = _with.position
+	if _trail.is_empty() and Engine.get_process_frames() % 240 == 0 and g.robot == null: g.bark("They're waiting for you to come and get them.")
+	var there := from.distance_to(_where()) < 4.2 and at.distance_to(_where()) < 3.4
+	if there and p: p.speed = 0.0
+	return there
+
+
+# ---------------------------------------------------------------- when they've gone
+
+## What they say on the step, if this was one of theirs.
+func bye(r: Dictionary) -> bool:
+	if not on(r): return false
+	var q: Dictionary = Stories.ALL[r.key]
+	var k := stays(r.key)
+	var all: Dictionary = G.flags.get("regulars", {})
+	all[r.key] = k + 1
+	G.flags["regulars"] = all
+	await g.talk(q.ch[k].b)
+	if not G.did("board_told"):
+		G.done("board_told")
+		await g.talk([["Maureen", "That one's been before, you know. Some of them do. I've put a board up, by the door in the lobby. They send cards."]])
+	if done(r.key):
+		if s.town.p: _leave(r.key, s.town.p, true)
+		Sound.play("win")
+		g.postcard()
+		g.ui.toast("%s left something behind" % q.who, q.gift.told, UI.AMBER)
+	else: g.ui.toast("A new card on the guest board", "From %s, in the lobby." % q.who, UI.PINK)
+	return true
+
+
+func _leave(key: String, p: Place, now := false) -> void:
+	var q: Dictionary = Stories.ALL[key].gift
+	var id := "gift_" + key
+	if p.things.has(id): return
+	p.put(q.prop, q.at[0], q.at[1], q.at[2], q.get("o", {}), {"id": id, "name": q.name, "free": not q.get("solid", true)})
+	p.things[id].use = true
+	p.things[id].reach = q.get("reach", 1.9)
+	if now: p._mark_paths()
+
+
+func leavings(p: Place) -> void:
+	for k: String in Stories.ALL:
+		if done(k): _leave(k, p)
+
+
+func use(id: String) -> bool:
+	if not id.begins_with("gift_"): return false
+	var l: Array = Stories.ALL[id.trim_prefix("gift_")].gift.says
+	var k: int = G.flags.get("used_" + id, 0)
+	G.flags["used_" + id] = k + 1
+	var line: Variant = l[k % l.size()]
+	await g.talk(line if line is Array else [line])
+	return true
+
+
+## For the page: everybody there is, and the guests from the cabins after them.
+func board() -> Array:
+	var out := []
+	for k: String in Stories.ALL:
+		var q: Dictionary = Stories.ALL[k]
+		var n := stays(k)
+		out.append({"name": q.who, "letter": String(q.who).left(1), "met": n > 0, "got": n, "all": q.ch.size(), "about": q.about if n > 0 else "There's a pin here, and nothing on it yet.", "note": q.ch[n - 1].n if n > 0 else ""})
+	for d: Cabin in s.cabins.dreams.values():
+		var n: int = mini(s.cabins.visits(d.key), 3)
+		out.append({"name": d.guest, "letter": d.guest.trim_prefix("The ").trim_prefix("Mrs. ").left(1), "met": n > 0, "got": n, "all": 3, "about": "Stays in the cabins. %s." % ["", "Been once", "Been twice", "Practically lives here"][n] if n > 0 else "There's a pin here, and it's humming.", "note": ""})
+	return out
