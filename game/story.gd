@@ -30,6 +30,8 @@ var rounds: Rounds
 var fixup: Fixup # mending the place
 var cabins: Cabins # and who comes to stay in the rest of it
 var regulars: Regulars # and who comes back
+var between: Between # and what goes on between them
+var manner: Manner # what sort of a place it's got to be
 var running := false
 var _seen_lines := {}
 
@@ -55,9 +57,14 @@ func _init() -> void:
 	cabins.s = self
 	regulars = Regulars.new()
 	regulars.s = self
+	between = Between.new()
+	between.s = self
+	manner = Manner.new()
+	manner.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
 			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new()]:
 		d.s = self
+		d.own = d.guest
 		dreams[d.key] = d
 	steps = days.steps()
 	for i in steps.size():
@@ -96,7 +103,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, strays, fixup, cabins, regulars]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, strays, fixup, cabins, regulars, between, manner]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 
@@ -104,7 +111,9 @@ func _hand_out() -> void:
 ## Carries on from wherever the saved game says, or from the beginning.
 func start() -> void:
 	_hand_out()
-	for d: Dream in dreams.values(): d.g = g
+	for d: Dream in dreams.values():
+		d.g = g
+		d.guest = d.own
 	fixup.fresh()
 	if rounds.on(): rounds.add_steps()
 	cabins.resume()
@@ -270,6 +279,7 @@ func tick(dt: float) -> void:
 		later.tick(dt)
 		staff.tick(dt)
 		if G.place == "town": strays.tick()
+		between.tick(dt)
 	rounds.tick(dt)
 	fixup.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
@@ -309,7 +319,7 @@ func _arrow() -> void:
 		var first := d.via(g.ui.target)
 		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
 	if G.place == "town":
-		for id: String in town.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
+		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
 			if g.place.things.has(id): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
 
 

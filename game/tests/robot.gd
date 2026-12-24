@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--carry-on] [--mash=n] [--read] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--film=folder]
 
 var g: Game
 var until := ""
@@ -21,6 +21,8 @@ var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
 var visits := 0 # how many times to do every cabin, and nothing else
 var repairs := false # everything on Walt's list, then everything it brings, and nothing else
+var house := false # everything in the catalogue, and all that goes on between people, and nothing else
+var visitors := false # who comes because of it, all three times each
 var regulars := false # the guests who come back, all five times each, and nothing else
 var only := "" # and whose, if it's only one
 var pace := 11.0 # how quick it is on its feet. Anybody else, running, is 5
@@ -45,6 +47,8 @@ func _ready() -> void:
 		if a.begins_with("--cabins="): visits = int(a.get_slice("=", 1))
 		if a == "--repairs": repairs = true
 		if a == "--regulars": regulars = true
+		if a == "--house": house = true
+		if a == "--visitors": visitors = true
 		if a.begins_with("--only="): only = a.get_slice("=", 1)
 		if a == "--read": read = true
 	_start.call_deferred()
@@ -77,6 +81,12 @@ func _start() -> void:
 		if g.story.index[q[0]] < n: G.done("tool_" + q[1])
 	for q: Array in Story.MORE: if g.story.index[q[1]] < g.story.index[from]: G.flags[q[0]] = true
 	if seed_ > 0: G.flags["rested"] = seed_
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--kind="): # what sort of motel it is by now
+			for spot: String in Manner.SPOTS:
+				G.tips = 40.0
+				g.story.manner._choose(spot, a.get_slice("=", 1))
+			G.flags["sand_guests"] = 2.0
 	if visits > 0:
 		G.flags["fixed"] = {}
 		for k: String in Fixup.JOBS: G.flags.fixed[k] = true
@@ -156,6 +166,10 @@ func _process(dt: float) -> void:
 	if repairs:
 		_repairs()
 		return
+	if house:
+		_house()
+		return
+	if visitors and st.id == "rest": return _visitors()
 	if regulars and st.id == "rest": return _regulars()
 	if st.id != "night" and extras and _extra(): return
 	if st.id == "rest" and int(G.flags.get("rested", 0)) - seed_ >= rounds: return done()
@@ -226,6 +240,63 @@ func _regulars() -> void:
 	var l: Array = Stories.ALL.keys().filter(func(k: String) -> bool: return not g.story.regulars.done(k) and (only == "" or k in only.split(",")))
 	if l.is_empty(): return done()
 	G.flags["rooms"] = [{"key": l[0], "room": g.story.dreams[l[0]].room, "seed": g.story.regulars.stays(l[0]) * 7919 + 12, "twist": "gold", "done": false}]
+
+
+## The motel done up three ways, with the evening that goes with each, and then three weeks of who's speaking to whom.
+func _house() -> void:
+	set_process(false)
+	var m := g.story.manner
+	var t := g.story.between
+	for id: String in ["catalogue", "strings", "tonight"]: await g.use(id)
+	for k: String in Manner.KINDS:
+		for spot: String in Manner.SPOTS:
+			G.tips = 40.0
+			if m.out(spot) != k and not m._choose(spot, k) or m.out(spot) != k: return fail("couldn't have the %s for %s" % [k, spot])
+		await g.story.fixup.rebuild(Vector3(54.5, 0, 19.6))
+		await m._told()
+		if m.kind() != k or m.level(k) != 6: return fail("it isn't %s" % k)
+		G.hour = 20.0
+		G.flags.erase("last_tonight")
+		for i in 2: await g.use("tonight") # it says no, every other time
+		if int(G.flags.get("tonights", {}).get(k, 0)) < 2: return fail("nothing went on, of a %s evening" % k)
+		await g.use("tonight")
+		for id: String in ["catalogue", "strings", "news", "lot_out"]: await g.use(id)
+		if not m._choose("roof", k) or m.out("roof") != "" or m._choose("roof", k) == false: return fail("couldn't put it away")
+	for who: String in Visitors.ALL: G.flags.get_or_add("visitors", {})[who] = 3
+	await g.story.fixup.rebuild(Vector3(54.5, 0, 19.6))
+	for who: String in Visitors.ALL:
+		for i in 4: await g.use("gift_" + who)
+	await g.use("guests")
+	var seen := {}
+	for night in 21:
+		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+		G.hour = [9.0, 14.0, 20.0][night % 3]
+		t.wake()
+		g.story.town.settle()
+		for q: Dictionary in t.all():
+			seen[t.kind(q)] = int(seen.get(t.kind(q), 0)) + 1
+			for k: String in [q.a, q.b]:
+				await g.story.town.chat(t.named(k))
+				if G.flags.has("note"): await g.story.town.chat(t.named(G.flags.note.to))
+		for who: String in Tempers.TELLERS: await t.chat(who)
+		await g.use("strings")
+		if night % 7 == 6: await t.sum_up()
+	print("TIES ", seen, " known ", G.flags.between.known.size(), " past ", G.flags.between.past.size())
+	done()
+
+
+## The same as the regulars, for whoever's come because of the slippers.
+func _visitors() -> void:
+	var m := g.story.manner
+	for id: String in g.story.rounds.doors():
+		if id != "yourbed":
+			_use(id)
+			return
+	var l: Array = Visitors.ALL.keys().filter(func(k: String) -> bool: return m.stays(k) < 3 and (only == "" or k in only.split(",")))
+	if l.is_empty(): return done()
+	var i: int = Visitors.ALL.keys().find(l[0]) * 5 + m.stays(l[0]) * 4
+	var key: String = Manner.LENDS[i % Manner.LENDS.size()]
+	G.flags["rooms"] = [{"key": key, "as": l[0], "with": "", "room": g.story.dreams[key].room, "seed": i * 7919 + 12, "twist": "gold", "done": false}]
 
 
 func done() -> void:

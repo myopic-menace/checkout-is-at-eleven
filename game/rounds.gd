@@ -85,6 +85,7 @@ func hand(game: Game) -> void:
 
 func morning() -> void:
 	G.hour = maxf(G.hour, 9.0)
+	s.between.wake()
 	if not G.flags.has("rooms") or G.flags["rooms"].is_empty(): deal()
 	if s.town.p: s.town.settle()
 
@@ -111,6 +112,8 @@ func deal() -> void:
 		q["with"] = mash.partner(q.key, rng, out.map(func(w: Dictionary) -> String: return w.key))
 		if q["with"] != "": q["plain"] = false
 	season.deal(out, rng)
+	s.manner.deal(out, rng, back)
+	s.between.deal(out)
 	if g.robot and g.robot.mash > 0: g.robot.pair_up(out)
 	G.flags["rooms"] = out
 	G.flags["last_rooms"] = out.map(func(q: Dictionary) -> String: return q.key)
@@ -184,6 +187,7 @@ func clear_steps() -> void:
 	while s.steps[-1].id.begins_with("r_"):
 		s.index.erase(s.steps[-1].id)
 		s.steps.pop_back()
+	for d: Dream in s.dreams.values(): d.guest = d.own # whoever was lent a room has given it back
 
 
 func add_steps() -> void:
@@ -192,7 +196,8 @@ func add_steps() -> void:
 	var d: Dream = s.dreams[r.key]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(r.seed)
-	var lines: Array = GUESTS[r.key]
+	d.guest = s.manner.sleeper(r, d)
+	var lines: Array = GUESTS[r.key] if not r.has("as") else [Visitors.ALL[r["as"]].again, ["It's left just as it was, only better. There's a thank-you on the pillow."]]
 	if day.on():
 		_put_in(day.steps(rng))
 		return
@@ -206,7 +211,7 @@ func add_steps() -> void:
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
 		out += _job(k, i, rng)
 	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][0])})
-	_put_in(s.regulars.weave(out, r, d))
+	_put_in(s.between.weave(s.regulars.weave(out, r, d), r))
 
 
 func _put_in(out: Array) -> void:
@@ -531,7 +536,9 @@ func finish(name_: String, line: String) -> void:
 	s.now = s.steps[s.n]
 	G.step_id = "rest"
 	await g.go("town", "door%d" % int(r.room), 20.0)
-	if not await s.regulars.bye(r): await g.talk([[name_, line]])
+	if not await s.regulars.bye(r): await g.talk([[name_, line]] if not r.has("as") else [line])
+	await s.between.bye(r)
+	s.manner.tips()
 	if two: await mash.morning_after()
 	G.flags["round"] = {}
 	g.tip(4.0 + int(r.seed) % 9 * 0.75)

@@ -545,4 +545,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 				m.box(v(0.2, 0.8, 0), v(0.5, 0.03, 0.4), Color("d84a3a"), 16)
 				m.cyl(v(-0.3, 0.78, 0.1), 0.05, 0.05, 0.14, Color("7ae05a"))
 		_:
-			if not MotelProps.build(kind, m, o) and not Dreamy5.build(kind, m, o) and not ReplayProps.build(kind, m, o) and not Dreamy4.build(kind, m, o) and not Dreamy3.build(kind, m, o) and not Dreamy2.build(kind, m, o): Dreamy.build(kind, m, o)
+			if not HomeProps.build(kind, m, o) and not MotelProps.build(kind, m, o) and not Dreamy5.build(kind, m, o) and not ReplayProps.build(kind, m, o) and not Dreamy4.build(kind, m, o) and not Dreamy3.build(kind, m, o) and not Dreamy2.build(kind, m, o): Dreamy.build(kind, m, o)

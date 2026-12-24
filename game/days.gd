@@ -322,6 +322,7 @@ func _eleven(_id: String) -> void:
 # ---------------------------------------------------------------- the paper, and the book
 
 func news() -> Array:
+	if s.between.on(): return ["THE YAWNER. Ten cents, or a good fact."] + [s.manner.headline()] + s.between.headlines()
 	if G.day in [7, 8, 9]: return s.later.news()
 	if G.day in [10, 11, 12]: return s.staff.news()
 	if G.day > 3: return s.week.news()
