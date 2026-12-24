@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.9.3"
+const VERSION := "0.9.4"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -61,13 +61,14 @@ func _ready() -> void:
 	G.kept.connect(func(ok: bool) -> void:
 		if not playing or robot: return
 		if ok: ui.saved = 1.6
-		else: ui.toast("That didn't save", "There may be no room left on the disk. It'll have another go at the next thing you do.", UI.PINK))
+		else: ui.toast("That didn't save", "There may be no room left on the disk. It'll try again at the next thing you do.", UI.PINK))
 	stage = Stage.new()
 	add_child(stage)
 	ui = UI.new()
 	ui.stage = stage
 	add_child(ui)
 	story = Story.new()
+	stage.dim = func(x: float) -> float: return story.rounds.trouble.dim(x) if story.rounds else 1.0
 	story.g = self
 	for a in OS.get_cmdline_user_args():
 		if a == "--robot" or a.begins_with("--robot="):
