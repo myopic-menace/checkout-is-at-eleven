@@ -348,16 +348,12 @@ func herd(n: Node3D, home: Vector3, dt: float, near_ := 4.2, pace := 1.7, there 
 		var way := _homeward(at, home)
 		if go.dot(way) > 0.1: go = go.lerp(way, 0.7).normalized()
 		var step := go * (near_ - d.length()) * pace * dt * (1.0 if g.robot == null else 2.0)
-		for w: float in [wide, minf(wide, 0.45)]: # where it's too wide to fit it squeezes through, or it'd sit there for ever
-			var moved := false
-			for q: Vector3 in [step, Vector3(step.x, 0, 0), Vector3(0, 0, step.z), way * step.length()]:
-				var to := at + q
-				if p.hits(to, w) or p.floor_at(to) < -1.0 or absf(p.floor_at(to) - p.floor_at(at)) > 0.75: continue
-				n.position = Vector3(to.x, lerpf(n.position.y, p.floor_at(to) + float(n.get_meta("high", 0.0)), minf(1.0, dt * 6.0)), to.z)
-				if n.has_meta("rolls") and q.length() > 0.001: n.basis = Basis(Vector3.UP.cross(q).normalized(), q.length() / float(n.get_meta("rolls"))) * n.basis
-				moved = q.length() > 0.001
-				break
-			if moved: break
+		for q: Vector3 in [step, Vector3(step.x, 0, 0), Vector3(0, 0, step.z), way * step.length()]:
+			var to := at + q
+			if p.hits(to, wide) or p.floor_at(to) < -1.0 or absf(p.floor_at(to) - p.floor_at(at)) > 0.75: continue
+			n.position = Vector3(to.x, lerpf(n.position.y, p.floor_at(to) + float(n.get_meta("high", 0.0)), minf(1.0, dt * 6.0)), to.z)
+			if n.has_meta("rolls") and q.length() > 0.001: n.basis = Basis(Vector3.UP.cross(q).normalized(), q.length() / float(n.get_meta("rolls"))) * n.basis
+			break
 	return at.distance_to(home) < there
 
 
