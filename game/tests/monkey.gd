@@ -156,7 +156,7 @@ func _settle(id: String, again := true) -> void:
 	elif G.place == "town" and g.place.path(g.you.position, Vector3(34, 0, 36)).is_empty(): why = "walled in"
 	if why != "":
 		bad += 1
-		print("STUCK at ", id, " now ", g.story.now.get("id", "nothing"), " in ", G.place, ": ", why, ", busy ", g.busy, ", pages ", g.ui.over.get_children().map(func(c: Node) -> String: return "%s%s %s" % [c.get_script().get_global_name() if c.get_script().get_global_name() else c.get_script().resource_path + str(c.get("o")).left(60), " ended" if c.ended else "", c.is_queued_for_deletion()]), " paused " if get_tree().paused else "", " game ", g.game_on)
+		print("STUCK at ", id, " now ", g.story.now.get("id", "nothing"), " in ", G.place, ": ", why, ", busy ", g.busy, ", pages ", g.ui.over.get_children().map(func(c: Node) -> String: return "%s%s %s" % [c.get_script().get_global_name() if c.get_script().get_global_name() else c.get_script().resource_path + str(c.get("o")).left(60), " ended" if c.ended else "", c.is_queued_for_deletion()]), " paused " if get_tree().paused else "", " game ", g.game_on, " talk ", g.ui.talk.visible, " ", g.ui.talk_name.text, ": ", g.ui.talk_text.text.left(80), " asking ", g.ui._asking, " aloft ", g.aloft)
 
 
 func _stick(v: Vector2) -> void:

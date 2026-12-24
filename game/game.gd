@@ -29,6 +29,7 @@ var boost := 1.0 # breakfast
 var steer := 1.0 # less than nothing, and left is right
 var aloft := false # bouncing, so the button's for that
 var _ahead := Vector3.ZERO
+var ride: Ride
 var puffs: Puffs
 var jump := 0.0 # how far off the ground, in the middle of a leap
 var _trail: Array[Vector3] = []
@@ -56,6 +57,7 @@ func _notification(what: int) -> void:
 
 
 func _ready() -> void:
+	ride = Ride.new(self)
 	me = self
 	get_tree().auto_accept_quit = false # so it can be saved first
 	get_window().window_input.connect(Controls.note) # before any page takes it
@@ -282,6 +284,7 @@ func settings() -> void:
 			Settings.save(), 1, func() -> String: return "What people say, what's wanted and what's worth knowing, bigger again." if Settings.huge else "And bigger everything they're written on."],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "With one press, you run until you stop."],
+		[func() -> String: return "The cart: " + ("hop on after a run" if Settings.hop else "stay off it"), flip.call("hop"), 1, "Keep running and you're on it. It's quicker, and there's a breeze."],
 		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
 		[func() -> String: return "Picture: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
 		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line round everything."],
@@ -337,6 +340,8 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 		if cart.get_parent(): cart.get_parent().remove_child(cart)
 		p.add_child(cart)
 	riding = null
+	ride.off()
+	ride.fetched = false
 	jump = 0.0
 	aloft = false
 	var at: Vector3 = spot if spot is Vector3 else p.spots.get(spot, Vector3(p.w / 2.0, 0, p.d / 2.0))
@@ -392,7 +397,7 @@ const DREAM_AIR := {"dream_dog": "airday", "dream_mountain": "airday", "dream_go
 
 
 func _footstep() -> void:
-	if place == null or riding: return
+	if place == null or riding or ride.on: return
 	var n: String = UNDERFOOT.get(place.underfoot(you.position), "step")
 	Sound.play(n, SCUFF.get(n, 0.0) + (-20.0 if you.speed < 4.4 else -14.0), randf_range(0.88, 1.12))
 	if you.speed > 4.8 and place.floor_at(you.position) > -8.0:
@@ -756,11 +761,13 @@ func _process(dt: float) -> void:
 	if playing: G.seconds += dt
 	if busy == 0: _move(dt)
 	else:
+		ride.off()
 		_going = Vector3.ZERO
 		if you.speed > 0.0 and riding == null: you.speed = 0.0
 	story.tick(dt)
 	_carry(dt)
 	place.tick(dt, you.position)
+	ride.settle(dt)
 	_push_cart(dt)
 	_reach()
 	stage.light(story.rounds.sandbox.hour())
@@ -768,7 +775,7 @@ func _process(dt: float) -> void:
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
 	_ahead = _ahead.lerp(_going * 0.32 if eye == null and riding == null and robot == null else Vector3.ZERO, 1.0 - exp(-dt * 1.7)) # a bit more of where you're off to
 	if eye == null: to += _ahead
-	stage.want_close = 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.0
+	stage.want_close = 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.09 if ride.on else 1.0
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
 	_lean(dt)
 	if busy == 0:
@@ -785,7 +792,7 @@ func _process(dt: float) -> void:
 
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
-const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
+const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
 	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
 	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
@@ -817,6 +824,7 @@ func _would_help(tip_: String) -> bool:
 	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
 	match tip_:
 		"walk", "run": return G.day == 1 or story.rounds.sandbox.on() and story.rounds.season.rested() == 0
+		"ride": return G.did("told_run") and cart.visible and ride.may() and you.speed > 2.0
 		"arrow": return ui.target != null
 		"run_on": return _ran > 45.0 and not Settings.run_on
 		"bag": return not G.keeps.is_empty()
@@ -845,7 +853,7 @@ func _carry(dt: float) -> void:
 		if f > _y: Sound.play("boot", -16.0, 1.3)
 	_hop = maxf(0.0, _hop - dt * 4.0)
 	if jump <= 0.0 or busy == 0: _y = move_toward(_y, f, dt * maxf(4.0, absf(f - _y) * 9.0))
-	you.position.y = _y + jump + sin(_hop * PI) * 0.22 + (ride_y if riding else 0.0)
+	you.position.y = _y + jump + sin(_hop * PI) * 0.22 + (ride_y if riding else ride.up)
 	if riding:
 		riding.position = Vector3(you.position.x, _y + absf(sin(Time.get_ticks_msec() * 0.012)) * 0.25 * clampf(you.speed / 6.0, 0, 1), you.position.z)
 		riding.rotation.y = lerp_angle(riding.rotation.y, you.rotation.y, minf(1.0, dt * 10.0))
@@ -875,13 +883,15 @@ func _move(dt: float) -> void:
 	var run := _running if Settings.run_on else Input.is_action_pressed("g_run")
 	var pace := (RUN if run else WALK) * boost
 	if riding: pace = 10.5
+	ride.tick(dt, run and (s.length() > 0.6 or not route.is_empty()))
+	if ride.on: pace = Ride.FAST * boost
 	if robot: pace = robot.pace
 	var step := Vector3.ZERO
 	if s.length() > 0.1:
 		route = PackedVector3Array()
 		route_use = ""
 		var to := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized() * pace * minf(1.0, s.length())
-		_going = _going.move_toward(to, dt * 24.0) if robot == null else to
+		_going = _going.move_toward(to, dt * (24.0 if not ride.on else 19.0)) if robot == null else to
 		step = _going * dt
 	elif not route.is_empty():
 		var d := (route[0] - you.position) * Vector3(1, 0, 1)
@@ -894,7 +904,7 @@ func _move(dt: float) -> void:
 			_stuck += dt
 			if _stuck > 1.2: route = PackedVector3Array()
 	elif _going.length() > 0.3 and route_use == "" and robot == null:
-		_going = _going.move_toward(Vector3.ZERO, dt * 30.0)
+		_going = _going.move_toward(Vector3.ZERO, dt * (30.0 if not ride.on else 17.0 if near == "" else 34.0))
 		step = _going * dt
 	elif route_use != "":
 		var id := route_use
@@ -932,8 +942,8 @@ func _go_round() -> void:
 
 ## The cart comes along by itself. Nobody's ever asked it to.
 func _push_cart(dt: float) -> void:
-	cart.visible = story.with_cart() and riding == null
-	if not cart.visible: return
+	cart.visible = (story.with_cart() or ride.fetched) and riding == null
+	if not cart.visible or ride.on: return
 	if _trail.is_empty() or _trail[-1].distance_to(you.position) > 0.25: _trail.append(you.position)
 	var long := 0.0
 	for i in range(_trail.size() - 1, 0, -1):

@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
+	if only in ["games", "cart", "riding", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, riding, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -747,6 +747,44 @@ func cart() -> void:
 	e.pressed = false
 	Input.parse_input_event(e)
 	await frames(3)
+
+
+## Run far enough and you're on the cart. Let go and you're off it, near enough where you let go.
+func riding() -> void:
+	await jump("rest")
+	for go in ["does", "never"]:
+		Settings.hop = go == "does"
+		await frames(5)
+		g.put_you(g.place.nearest_free(Vector3(20, 0, 43)), 90.0)
+		Input.action_press("g_run")
+		stick(Vector2(0.707, 0.707)) # along the road
+		await frames(30)
+		check(not g.ride.on, "you don't hop on straight away")
+		await frames(50)
+		check(g.ride.on == (go == "does"), "a bit of a run %s get you onto the cart" % go)
+		if go == "never": break
+		check(g.you.speed > 7.0 and g.cart.visible, "it's quicker than running (%.1f)" % g.you.speed)
+		await snap("ride")
+		var was := g.you.position
+		stick(Vector2.ZERO)
+		await frames(60)
+		check(not g.ride.on and g.you.speed == 0.0 and g.you.pose == "stand" and was.distance_to(g.you.position) < 3.0, "it stops when you do (%.1f m)" % was.distance_to(g.you.position))
+		stick(Vector2(0.707, 0.707))
+		await frames(70)
+		check(g.ride.on, "and you can get back on")
+		await press(JOY_BUTTON_START)
+		await frames(3)
+		check(get_tree().paused, "you can stop for a break on it")
+		await press(JOY_BUTTON_B)
+		await frames(5)
+		g.busy += 1
+		await frames(3)
+		check(not g.ride.on and g.you.pose == "stand", "you get off to talk")
+		g.busy -= 1
+	stick(Vector2.ZERO)
+	Input.action_release("g_run")
+	Settings.hop = true
+	await frames(10)
 
 
 func saving() -> void:

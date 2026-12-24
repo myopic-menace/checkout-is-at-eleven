@@ -181,6 +181,19 @@ func _open(g: Game, what: String) -> void:
 			(g.story.dream() as Jelly).spring.vy = 14.0
 			(g.story.dream() as Jelly).spring.up = 0.1
 			for k in 25: await get_tree().process_frame
+		"ride":
+			g.robot = null
+			g.ride.on = true
+			g.ride._slow = -99.0
+			g.ride._got = 1.0
+			g._going = Vector3(8, 0, 0)
+			g.you.turn(PI / 2, true)
+			Input.action_press("g_run")
+			for k in 14:
+				g.ride._lean = -0.12
+				await get_tree().process_frame
+				Input.action_press("g_right", 0.7)
+				Input.action_press("g_down", 0.7)
 		"dust":
 			g.dust(1.6)
 			for k in 3: g._dusty().puff(g.you.position + Vector3(-0.5 - k * 0.5, 0.1, 0.5 + k * 0.5), Vector3(0, 0.4, 0), 0.13, g._floor_color())
