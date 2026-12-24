@@ -21,7 +21,7 @@ func steps() -> Array:
 		{"id": "stars", "goal": "Catch seven loose stars", "sub": "They'll run, but they're only little.", "start": _loose, "live": _catch, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _caught},
 		{"id": "peg", "goal": "Peg them out in the right order", "at": "line", "verb": "Peg them out", "do": _peg},
 		{"id": "stains", "goal": "Get the stains out of the night", "sub": "Something pink's been in with the darks.", "at": ["stain0", "stain1", "stain2"], "tool": "spray", "do": _stain, "no": {"vacuum": "It's soaked in. It wants something lemony.", "iron": "You'd set it. Never iron a stain.", "duster": "You're just moving it about."}},
-		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
+		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It wants ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
 		{"id": "sock", "goal": "Look behind the last machine", "sub": "Something's humming in there. Small, and woolly.", "at": "@The Sock", "do": _sock},
 		{"id": "pair", "goal": "Bring The Sock to the Professor", "at": "@Professor Abara", "do": _pair},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's out on the edge, under everything.", "at": "bed", "verb": "Make it", "do": _bed}]

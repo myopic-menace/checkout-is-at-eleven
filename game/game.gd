@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.10.2"
+const VERSION := "0.11.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -847,8 +847,8 @@ func _process(dt: float) -> void:
 
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
-const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
-	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
+const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "Follow the yellow arrow to where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
+	["tool", 14.0, "{tool} uses the tool you're holding, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} switch tools"], ["map", 14.0, "{map} for the map. Pick a place in town, and you're there"],
 	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["follow", 10.0, "{bag}, then Notes, to pick what the yellow arrow follows"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0

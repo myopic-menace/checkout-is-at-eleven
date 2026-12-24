@@ -230,7 +230,7 @@ func dressed(v: int) -> Dictionary: return {"n": 2 if v >= 3 else 0}
 func chats(v: int) -> Array:
 	var l := ["Stop! ...Go on. Sorry. Stop! ...No, go on.", "There's not much traffic. There was a tumbleweed at nine. I let it go first."]
 	if v > 1: l.append("Reggie crossed on my green. He raised his hat to me. I went all three.")
-	if v > 2: l.append("There was somebody stood at the crossing up on the north road. Ever so tall. No cars, nothing for miles. He'd been waiting there since Sunday for the man to go green. There isn't a man! It's a CATTLE GRID! I went up and did it for him.")
+	if v > 2: l.append("There was somebody stood at the crossing up on the north road. Ever so tall. No cars, nothing for miles. He'd been waiting there since Sunday for the man to go green. There isn't a man! It's a CATTLE GUARD! I went up and did it for him.")
 	return l
 
 

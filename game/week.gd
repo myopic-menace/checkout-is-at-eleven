@@ -267,7 +267,7 @@ func _six(_id: String) -> void:
 
 
 func _burt(_id: String) -> void:
-	await g.talk([["Burt", "I've written you a letter."], "It says: \"Dear Sir or Madam. No complaints. Yours, B.\"", ["Burt", "Took me all morning. I had to keep crossing bits out."], ["Burt", "I called my dad. He's eighty-eight. I said, did you know? When I was asleep in the car? He said, \"Son, you weighed a ton and your eyelids were going like the clappers.\""], ["Burt", "He KNEW."]])
+	await g.talk([["Burt", "I've written you a letter."], "It says: \"Dear Sir or Madam. No complaints. Yours, B.\"", ["Burt", "Took me all morning. I had to keep crossing bits out."], ["Burt", "I called my dad. He's eighty-eight. I said, did you know? When I was asleep in the car? He said, \"Son, you weighed a ton and your eyelids were going a mile a minute.\""], ["Burt", "He KNEW."]])
 	g.give("globe_gameshow")
 	g.tip(11.0)
 	g.postcard()

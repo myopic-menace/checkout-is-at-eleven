@@ -169,7 +169,7 @@ func _out(_id: String) -> void:
 
 func _groom(_id: String) -> void:
 	await g.talk([["The Groom", "I can't do it. I've got cold feet."], ["You", "You're standing in a sorbet."], ["The Groom", "I'm SUGAR! It's the only thing keeping me UP!"], ["The Groom", "What if I'm only decoration? I've been on top of this for years. We've been side by side. Looking straight ahead. I've never even seen her FACE. We've got the same BASE."]])
-	var i := await g.ask("You", "(He's sweating. It's syrup.)", ["\"Turn round and look, then.\"", "\"She's just asked if you're still hard.\"", "\"Everybody's only decoration. It's a lovely cake.\""])
+	var i := await g.ask("You", "(He's sweating. It's syrup.)", ["\"Turn round and look, then.\"", "\"She's just asked how you're holding up.\"", "\"Everybody's only decoration. It's a lovely cake.\""])
 	await g.talk([["The Groom", ["Just... turn round? You can DO that?", "She ASKED about me?", "...That's the nicest thing anybody's said to me on a plinth."][i]], ["The Groom", "Right. RIGHT. Tell Reggie I'm coming up. Has he got the rings?"], "Something goes \"ting\". Something else goes \"ting\". It's the noise of two rings, going down a flight of stairs."])
 
 
