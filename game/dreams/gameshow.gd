@@ -38,6 +38,10 @@ func build() -> void:
 		p.things["door_" + DOORS[i]].at = Vector3(AT[i], 0, 11.6)
 	for i in 5: # what's behind them
 		add("d_ajar", AT[i], 9.5, 0, {"c": ["ff9a80", "80f0ff", "fff0b0", "b0ff90", "8080e0"][i]}, {"id": "behind%d" % i, "name": "Behind it", "s": 2.6 if i != 2 else 3.8, "free": true}).visible = false
+	for i in [0, 1, 3, 4]: add("d_onshow", AT[i], 9.95, 0, {"n": i}, {"id": "show%d" % i, "name": "", "free": true}).visible = false
+	p.folk["Small Burt"] = Person.make("Small Burt", Cast.look("Burt")); p.add_child(p.folk["Small Burt"])
+	var small: Person = p.folk["Small Burt"]
+	small.position = Vector3(AT[0] - 0.5, p.floor_at(Vector3(AT[0], 0, 10.1)) + 0.45, 10.05); small.scale = Vector3.ONE * 0.8; small.tall = 0.8; small.turn(0.0, true); small.visible = false
 	for i in 4: add("d_beam", [22, 34, 62, 74][i], [14, 5, 5, 14][i], 0, {"tilt": [-24.0, -10.0, 10.0, 24.0][i]}, {"solid": true})
 	for i in 40: # the house. It's full. It's cactuses
 		var side := -1.0 if i % 2 else 1.0
@@ -65,11 +69,76 @@ func after(id: String) -> void:
 
 func _open(i: int) -> void:
 	node("behind%d" % i).visible = true
-	node("door_" + DOORS[i]).position.y = -6.6 if i != 2 else -10.6
+	_reveal(i)
+	node("door_" + DOORS[i]).position.y = -8.6 if i != 2 else -12.6
+
+
+func _reveal(i: int) -> void:
+	if i == 2: return
+	node("show%d" % i).visible = true
+	if i == 0: p.folk["Small Burt"].set_meta("always", true)
 
 
 func tick(dt: float) -> void:
 	_t += dt
+	p.folk["Small Burt"].visible = node("show0").visible
+	node("show1").position.y = sin(_t * 1.3) * 0.12 # it's the sea
+	node("show4").scale = Vector3.ONE * (1.0 + sin(_t * 0.9) * 0.02) # it's breathing
+	_prize(dt)
+
+
+## What The Wheel gave you, for as long as you're on. It comes round with you.
+var _won: Array = []
+var _is := -1
+var _steps := 0.0
+var _last := Vector3.ZERO
+const WON := {1: ["d_worn", 1, "wear"], 2: ["d_umbrella", 1, "over"], 4: ["armchair", 1, "hop"], 5: ["d_beeling", 7, "round"], 7: ["sandwich", 1, "round"], 10: ["d_bellsmall", 11, "hop"]}
+
+
+func _prize(dt: float) -> void:
+	var i := int(G.flags.get("gameshow_prize", -1)) if G.step_id in ["gameshow_doors", "gameshow_gold", "gameshow_deal", "gameshow_bed", "gameshow_wheel"] else -1
+	if i != _is:
+		_is = i
+		for n: Node3D in _won: if is_instance_valid(n): n.queue_free()
+		_won = []
+		if i in [3, 9]: g.you.scale = Vector3.ONE * g.you.tall * (1.5 if i == 3 else 0.6)
+		if WON.has(i): for k in WON[i][1]:
+			var n := Kit.prop(WON[i][0], {})
+			p.add_child(n)
+			n.position = you() + Vector3(-1.0 - k * 0.5, 0, 1)
+			if WON[i][0] == "d_bellsmall": n.scale = Vector3.ONE * 2.2
+			_won.append(n)
+	if i < 0: return
+	var moved := (you() - _last) * Vector3(1, 0, 1)
+	_last = you()
+	if g.busy == 0 and moved.length() < 2.0: _steps += moved.length()
+	if _steps > 9.0 and i in [0, 6]:
+		_steps = 0.0
+		if i == 6: _clap()
+		else: g.bark(pick("cough", ["Somebody in row three coughs.", "A cough, from the back. It's passed along.", "You nearly cough. A cactus does it for you."]))
+	for k in _won.size():
+		var n: Node3D = _won[k]
+		match WON[i][2]:
+			"wear":
+				n.position = you()
+				n.rotation.y = g.you.rotation.y
+			"over":
+				n.position = you() + Vector3(0.1, 0.5 + sin(_t * 2.0) * 0.06, 0.1)
+				n.scale = Vector3.ONE * 0.8
+			"round":
+				var a := _t * 1.7 + k * TAU / _won.size()
+				n.position = you() + Vector3(cos(a) * 1.1, 1.3 + sin(_t * 3.0 + k * 1.7) * 0.35, sin(a) * 1.1)
+				n.rotation.y = -a - PI / 2
+			"hop": # one behind another, as best they can
+				var to: Vector3 = you() if k == 0 else _won[k - 1].position
+				var d := (to - n.position) * Vector3(1, 0, 1)
+				var gap := 1.7 if k == 0 else 0.7
+				if d.length() > 30.0: n.position = you()
+				if d.length() > gap:
+					n.position += d.normalized() * minf(d.length() - gap, dt * clampf(d.length() * 3.0, 1.0, 11.0))
+					n.position.y = p.floor_at(n.position) + absf(sin(_t * 9.0 + k)) * 0.28
+					n.rotation.y = lerp_angle(n.rotation.y, atan2(d.x, d.z), minf(1.0, dt * 8.0))
+				else: n.position.y = p.floor_at(n.position)
 
 
 func _clap() -> void: Sound.play("cheer", -4.0, randf_range(0.9, 1.1))
@@ -83,9 +152,21 @@ func _burt(_id: String) -> void:
 		["Burt", "They gave me my money back. It didn't help. So now I'm going to win it."], ["Burt", "And don't let me take the money. I always take the money."]])
 
 
+const ASKED := [["What time is checkout?", "Eleven.", ["Whenever.", "Tuesday.", "When it stops raining.", "Six, but gently."]], ["What do you say when you knock?", "\"Housekeeping!\"", ["\"Who is it?\"", "Nothing. You hum.", "\"I've got a warrant!\""]],
+	["What's left on the pillow?", "A mint.", ["A small ham.", "The bill.", "Somebody's uncle."]], ["What hangs on the door handle?", "The little sign.", ["A coat. It's yours.", "A bat.", "The other door handle."]],
+	["Finish it off: Do Not...", "Disturb.", ["Iron.", "Worry.", "Feed.", "Lend him money."]], ["What's got four corners and a fitted sheet?", "A bed.", ["Kansas.", "A pie.", "My last marriage."]],
+	["Where's the ice machine?", "Down the hall.", ["In your heart.", "It's shy.", "Ohio."]], ["What do you put out for the birds?", "Seed.", ["A chair.", "The cat.", "A strongly worded card."]],
+	["What's a vacuum FOR?", "The carpet.", ["Company.", "Soup.", "Sundays."]]]
+
+
 func _quiz(_id: String) -> void:
 	_clap()
 	await g.talk([["The Host", "WELCOME BACK to the only show that's on when you're not! I'm The Host! He's Burt! And they are SOMEBODY WITH A CART!"], ["The Host", "Three questions! There are no wrong answers! There are some VERY DISAPPOINTING ones!"]])
+	await g.talk([["The Host", "But FIRST! Fingers on BUZZERS! I read them out, and I'm ALSO playing!"], ["Burt", "He's always also playing."]])
+	var how: float = await g.play(Buzz.new({"rival": "The Host", "asked": ASKED, "quips": ["I KNEW it! I wrote it on my HAND!", "That's ME! I'm so FAST!", "MINE! Is anybody writing this DOWN?", "I got one RIGHT! Somebody ring my MOTHER!", "Too SLOW! It's all in the THUMB!"],
+		"cheers": ["CORRECT! They've done this BEFORE!", "YES! Listen to those PRICKLES!", "RIGHT! I'd have said NINE!", "CORRECT! Who IS this person?", "YES! I'm FURIOUS! I'm DELIGHTED!"], "jump": "TEN! ...That's MY question. I've buzzed at my own QUESTION."}))
+	_clap()
+	await g.talk([["Burt", "You're good at this. I've never got past the first one. I always ask to see the rules."]] if how > 0.5 else [["The Host", "I WON! I've never WON! Is that ALLOWED?"], ["Burt", "No."]])
 	var i := await g.ask("The Host", "Question one! What's the capital of Tuesday?", ["Wednesday Eve.", "It hasn't got one. It rents.", "Burt?"])
 	_clap()
 	await g.talk([["The Host", ["CORRECT! Population: tired!", "CORRECT! And the landlord's a MONDAY!", "It's BURT! The capital of Tuesday IS Burt! Nobody's EVER got that!"][i]]])
@@ -106,7 +187,8 @@ func _wheel(_id: String) -> void:
 	var said: Array = [[["The Host", "A SMALL COUGH!"], "Somewhere in row three, a cactus coughs. It takes a bow."], [["The Host", "BANKRUPT!"], ["Burt", "I'm not even surprised. I've brought my own barrel."]], [["The Host", "SOMEBODY ELSE'S UMBRELLA!"], "It's got a name in it. It's yours. You lost it in 2009."],
 		[["The Host", "ONE SIZE UP!"], "The stage gets smaller. No. No, it doesn't."], [["The Host", "THE GOOD CHAIR!"], ["Burt", "Where is it?"], ["The Host", "Oh, it's at HOME, Burt! It's always been at home!"]], [["The Host", "BEES!"], "They're very gentle. One of them asks if you've eaten."],
 		[["The Host", "A ROUND OF APPLAUSE!"], "It lasts a bit too long. Everybody's crying. Nobody knows why."], [["The Host", "LUNCH! BUT YESTERDAY'S!"], ["Burt", "That's just lunch."]], [["The Host", "ANOTHER GO! Which will be the SAME! So we'll SKIP it!"]], [["The Host", "ONE SIZE DOWN!"], "The podium's got taller. Everything's got taller. Oh."], [["The Host", "ELEVEN OF SOMETHING!"], "It doesn't say what. You can hear them, though. They're ticking."]][i]
-	if i == 3 or i == 9: g.you.scale = Vector3.ONE * g.you.tall * (1.5 if i == 3 else 0.6)
+	G.flags["gameshow_prize"] = i
+	_is = -1
 	await g.talk(said)
 	await g.talk([["The Host", "And NOW! It's time for DOORS!"]])
 
@@ -115,9 +197,10 @@ func _door(id: String) -> void:
 	var i := DOORS.find(id.trim_prefix("door_"))
 	Sound.play("creak")
 	g.cam(Vector3(AT[i], 2, 13), 13.0)
-	slide(node(id), Vector3(AT[i], -6.6, 10.0), 0.9)
+	slide(node(id), Vector3(AT[i], -8.6, 10.0), 0.9)
 	await g.wait(0.8)
 	node("behind%d" % i).visible = true
+	_reveal(i)
 	match i:
 		0: await g.talk(["Behind the red door there's a desk. Behind the desk there's Burt, but a bit smaller, and crosser.", ["Small Burt", "COMPLAINTS. Take a number."], ["Burt", "...Is that what I look like?"], ["Small Burt", "THAT'S A COMPLAINT. TAKE A NUMBER."]])
 		1:
@@ -137,7 +220,7 @@ func _gold(_id: String) -> void:
 	Sound.music("")
 	Sound.play("creak", -4.0, 0.7)
 	g.cam(Vector3(48, 3, 13), 16.0)
-	slide(node("door_gold"), Vector3(48, -10.6, 10.0), 2.0)
+	slide(node("door_gold"), Vector3(48, -12.6, 10.0), 2.0)
 	await g.wait(1.4)
 	node("behind2").visible = true
 	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he off?\" and somebody else says, \"He's right off.\"",

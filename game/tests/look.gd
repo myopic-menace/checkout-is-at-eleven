@@ -168,6 +168,19 @@ func _open(g: Game, what: String) -> void:
 				sh.y = what.right(1).to_int() * Shaft.GAP
 				sh.landed = -1
 			for k in 60: await get_tree().process_frame
+		"buzz":
+			g.play(Buzz.new({"rival": "The Host", "asked": Gameshow.ASKED, "quips": ["I got one RIGHT! Somebody ring my MOTHER!"], "cheers": ["CORRECT! They've done this BEFORE!"]}))
+			for k in 220: await get_tree().process_frame
+		"wobbly": g.play(Jelly.Wobbly.new({"head": "Hold it steady", "pace": 0.085}))
+		"bounce":
+			G.step_id = "jelly_words"
+			(g.story.dream() as Jelly)._bits = []
+			(g.story.dream() as Jelly)._loosen()
+			for k in 30: await get_tree().process_frame
+			(g.story.dream() as Jelly)._go = 3
+			(g.story.dream() as Jelly)._vy = 14.0
+			(g.story.dream() as Jelly)._up = 0.1
+			for k in 25: await get_tree().process_frame
 		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
 		"stack": g.play(Small.Stack.new({"head": "Best white", "n": 7}))
 		"swing": g.play(Small.Swing.new({"head": "The first"}))

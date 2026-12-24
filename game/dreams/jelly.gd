@@ -19,6 +19,7 @@ func steps() -> Array:
 	return [
 		{"id": "imani", "goal": "Find Imani", "sub": "You can hear her from here. You could hear her from Ohio.", "at": "@Imani", "do": _imani},
 		{"id": "fruit", "goal": "Get the joke off the fruit", "sub": "They've got a bit each. Step on the yellow pads to bounce.", "at": ["@The Cherries", "@The Grapes", "@The Pineapple"], "do": _fruit},
+		{"id": "words", "goal": "Catch the joke", "sub": "", "start": _loosen, "live": _bouncing, "bot": _next_bit, "arrow": func() -> Vector3: return _next_bit() + Vector3(0, 2.2, 0), "do": _caught},
 		{"id": "steady", "goal": "Steady the canyon", "sub": "It's wobbling fit to come down. Warm it at the edges.", "at": ["edge0", "edge1"], "tool": "iron", "do": _steady, "no": {"vacuum": "SHLOOOP. No. NO. Reverse.", "spray": "It's lemon now. It's no steadier.", "duster": "DON'T TICKLE IT."}},
 		{"id": "tell", "goal": "Tell it the joke", "sub": "All of it, this time.", "at": "@The Canyon", "do": _tell},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's a waterbed. It's more of a jellybed.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -105,7 +106,14 @@ func tick(dt: float) -> void:
 		var k := sin(_t * (2.2 + i * 0.3)) * 0.025 * held
 		_wob[i].scale = Vector3(1.0 + k, 1.0 - k * 1.4, 1.0 + k)
 	if p.things.has("@The Canyon"): node("@The Canyon").scale = Vector3(1.5 + sin(_t * 9.0) * 0.03 * held, 1.5 - sin(_t * 9.0) * 0.05 * held, 1.5)
+	for i in _bits.size():
+		var n: Node3D = _bits[i][0]
+		if is_instance_valid(n): n.position.y = p.floor_at(n.position) + _bits[i][1] + sin(_t * 1.8 + i * 2.0) * 0.12
 	if g.busy > 0: return
+	if G.step_id == "jelly_words": _bounce(dt)
+	elif _up > 0.0:
+		_up = maxf(0.0, _up - dt * 9.0)
+		g.jump = _up
 	for i in 5:
 		for id: String in ["pad%d" % i, "back%d" % i]:
 			if (at(id) * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1)) < 1.15:
@@ -131,10 +139,131 @@ func _fruit(id: String) -> void:
 		"@The Pineapple": [["The Pineapple", "I've got the bit just before the end. It's the worst bit to have."], ["The Pineapple", "\"...and he lies down, and he thinks about it, and he says...\""], ["The Pineapple", "And then somebody put the lid on."], ["You", "So nobody knows how it finishes."], ["The Pineapple", "Kid, I've been in a can with that since 1911."]]}[id])
 
 
+## The bits have come off the fruit, and gone up. It's bouncier than it looks, up here: press as you land, and you go higher.
+const BITS := [["walks into a motel...", 55.4, 27.2, 2.6], ["\"What time?\"", 53.0, 20.0, 4.2], ["and he says...", 47.6, 24.8, 5.8]]
+var _bits: Array = [] # [what's floating, how high]
+var _up := 0.0
+var _vy := 0.0
+var _go := 0 # how many good ones in a row
+var _pressed := 9.0 # how long since you did
+var _since := 9.0 # and since you landed
+var _long := 0.0
+
+
+func _loosen() -> void:
+	if not _bits.is_empty(): return
+	_long = 0.0
+	for q: Array in BITS:
+		var n := add("d_jokebit", q[1], q[2], 45, {"words": q[0]}, {"free": true})
+		_bits.append([n, q[3]])
+	g.ui.goal("Catch the joke", "It's come loose. Bounce! Press {use} just as you land, and you'll go higher.".replace("{use}", Controls.key("use")))
+
+
+func _next_bit() -> Vector3: return (_bits[0][0].position if not _bits.is_empty() and is_instance_valid(_bits[0][0]) else Vector3(52, 0, 24)) * Vector3(1, 0, 1)
+
+
+func _springy() -> bool: return _isle(you()) == 4 and Vector2(you().x - TOPS[4][0], you().z - TOPS[4][1]).length() < TOPS[4][2] + 0.6
+
+
+func _bounce(dt: float) -> void:
+	_pressed += dt
+	_since += dt
+	if Input.is_action_just_pressed("g_use"): _pressed = 0.0
+	if _up <= 0.0 and _vy <= 0.0 and not _springy():
+		_go = 0
+		return
+	if _pressed == 0.0 and _since < 0.14 and _go >= 0 and _vy > 0.0 and not _boosted: _boost() # only just late still counts
+	_vy -= 24.0 * dt
+	_up += _vy * dt
+	if _up <= 0.0 and _vy <= 0.0:
+		_up = 0.001
+		_since = 0.0
+		_boosted = false
+		if not _springy():
+			_up = 0.0
+			_vy = 0.0
+			g.jump = 0.0
+			return
+		if _pressed < Settings.by(0.34, 0.24): _boost()
+		else:
+			_go = maxi(0, _go - 1)
+			_vy = 7.0 + _go * 2.4
+			Sound.play("boing", -14.0, 0.8 + _go * 0.08)
+	g.jump = maxf(_up, 0.001)
+	_long += dt
+	for q: Array in _bits: # it's sorry for you, and comes down a bit
+		if _long > 14.0: q[1] = maxf(1.0, q[1] - dt * 0.35)
+	for q: Array in _bits.duplicate():
+		var n: Node3D = q[0]
+		if ((n.position - you()) * Vector3(1, 0, 1)).length() < 2.0 and _up > float(q[1]) - 0.9:
+			_bits.erase(q)
+			grow(n, 0.0, 0.3)
+			_long = minf(_long, 6.0)
+			Sound.play("chime", -3.0, 0.9 + (3 - _bits.size()) * 0.12)
+			g.bark(["That's all of it. All but the end.", "Got it! It tickles.", "One bit. It's sticky. It's a very old joke."][clampi(_bits.size(), 0, 2)])
+
+
+var _boosted := false
+func _boost() -> void:
+	_boosted = true
+	_go = mini(_go + 1, 4)
+	_vy = 7.0 + _go * 2.4
+	_pressed = 9.0
+	g.stage.shake = 0.05 * _go
+	Sound.play("boing", -6.0, 0.9 + _go * 0.14)
+
+
+func _bouncing(_dt: float) -> bool:
+	if g.robot and not _bits.is_empty() and _next_bit().distance_to(you() * Vector3(1, 0, 1)) < 2.0:
+		_bits[0][0].queue_free()
+		_bits.remove_at(0)
+	return _bits.is_empty()
+
+
+func _caught(_id: String) -> void:
+	while _up > 0.0 and g.robot == null: # down you come
+		var dt := g.get_process_delta_time()
+		_vy -= 24.0 * dt
+		_up = maxf(0.0, _up + _vy * dt)
+		g.jump = _up
+		await g.get_tree().process_frame
+	_up = 0.0
+	_vy = 0.0
+	g.jump = 0.0
+
+
+## The whole canyon, in a stack, trying not to.
+class Wobbly extends Small2.Balance:
+	func _draw() -> void:
+		frame(o.get("head", ""), "Lean the other way: %s" % Controls.key("move"))
+		var foot := Vector2(area.get_center().x, area.position.y + 446)
+		draw_line(area.position + Vector2(20, 450), area.position + Vector2(860, 450), Color("b86a4a"), 10)
+		var cols := ["ff5a8a", "ffa060", "ff7ab0", "e07ae0", "ff6a7a", "ffb45a", "ff8ac0"]
+		for i in 7:
+			var shake_ := sin(t * (13.0 + i) + i) * (4.0 + 8.0 * absf(lean)) * (1.0 - gone * 0.7)
+			var q := foot + Vector2(lean * i * i * 5.4 + shake_, -26 - i * 46)
+			if ouch > 0.0: q = foot + Vector2((i - 3) * 104, -22 - absf(sin(ouch * 7.0 + i)) * 50.0 * ouch)
+			var w := 168.0 - i * 17.0
+			draw_set_transform(q, lean * i * 0.05, Vector2(1.0 + shake_ * 0.004, 1.0 - shake_ * 0.006))
+			var c := Color(cols[i])
+			draw_colored_polygon(PackedVector2Array([Vector2(-w, 24), Vector2(w, 24), Vector2(w * 0.9, -16), Vector2(w * 0.8, -23), Vector2(-w * 0.8, -23), Vector2(-w * 0.9, -16)]), Color(c, 0.92))
+			draw_line(Vector2(-w * 0.72, -15), Vector2(w * 0.3, -15), c.lightened(0.5), 5)
+			if i == 5: # it's got a face, and it's holding it
+				for x: float in [-34.0, 34.0]:
+					draw_circle(Vector2(x, -2), 8, Color("2a1420"))
+					draw_circle(Vector2(x + 3, -5), 3, Color.WHITE)
+				draw_line(Vector2(-14, 13), Vector2(14, 13), Color("2a1420"), 4)
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		bar(area.position + Vector2(560, 26), 280, gone, UI.TEAL)
+		if ouch > 0.0: middle(area.get_center() - Vector2(0, 120), "It's only jelly. It gets back up.", 26, UI.PINK, Kit.bold)
+
+
 func _steady(id: String) -> void:
 	Sound.play("fizz")
 	g.bark({"edge0": "Shh. Shh. It's setting.", "edge1": "There. It took a very deep breath."}[id])
 	await g.wait(0.5)
+	if so_many("jelly_steady") == 1: # that's both, and now it's got to hold still
+		await g.play(Wobbly.new({"head": "Hold it steady", "pace": 0.085}))
 
 
 func _tell(_id: String) -> void:

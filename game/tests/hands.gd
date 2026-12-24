@@ -393,6 +393,23 @@ func games() -> void:
 		await frames(90)
 		check(score[0] == 1.0, "the elevator can be driven (%s), in %d seconds, with %d stops, %d of them level" % [how, secs_, stops, level_])
 	g.cam_back()
+	await jump("jelly_words")
+	g.put_you(Vector3(52, 0, 22), 45.0)
+	var jelly := g.story.dreams["jelly"] as Jelly
+	var most := 0
+	var took_ := 0
+	for i in 2400: # bounce, and steer for whatever's next, and press as you land
+		if g.story.now.id != "jelly_words" or jelly._bits.is_empty(): break
+		var d := jelly._next_bit() - g.you.position
+		stick(Vector2(d.x - d.z, d.x + d.z).limit_length(1.0) if (d * Vector3(1, 0, 1)).length() > 0.5 else Vector2.ZERO)
+		if jelly._vy < 0.0 and jelly._up < 1.0 and jelly._pressed > 0.4: await press(JOY_BUTTON_A)
+		else: await frames(1)
+		most = maxi(most, jelly._go)
+		took_ = i / 60
+	stick(Vector2.ZERO)
+	await frames(60)
+	check(jelly._bits.is_empty() and most >= 3, "a joke can be caught by bouncing, in %d seconds, %d good ones in a row" % [took_, most])
+	await frames(30)
 	run.call(Small.Sled.new({}))
 	await frames(4)
 	var sled := page() as Small.Sled
