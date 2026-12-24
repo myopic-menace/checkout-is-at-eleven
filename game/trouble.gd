@@ -96,6 +96,13 @@ func chat(w: String) -> bool:
 func dark() -> bool: return not now().is_empty() and now().k == "lights" and not now().get("done", false) and int(now().day) == r.season.rested() and s.now.get("id", "").left(2) in ["re", "o_"]
 
 
+## How much of a lamp's on. Each plug's a third of the street.
+func dim(x: float) -> float:
+	if G.place != "town" or not dark(): return 1.0
+	var plug := "o_plug%d" % (0 if x < 44.0 else 1 if x < 77.0 else 2)
+	return 1.0 if s.now.id != "rest" and not s.town.p.things.has(plug) else 0.08
+
+
 func _rng(k := 0) -> RandomNumberGenerator:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(now().seed) + k
@@ -185,6 +192,7 @@ func _add(k: String, at: Vector3, turn: float, o: Dictionary, size: float, id :=
 func _put(id: String, n: int, k: String, o: Dictionary, size: float, name_: String) -> void:
 	var l := _all_over(n)
 	for i in n: if not G.did(s.now.id + ":" + id + str(i)) and not s.town.p.things.has(id + str(i)): _add(k, l[i], 45, o, size, id + str(i), name_)
+	g.stage.relight()
 
 
 func _plug(id: String) -> void:
@@ -192,6 +200,7 @@ func _plug(id: String) -> void:
 	g.stage.shake = 0.3
 	g.bark(["A third of the street comes on. It looks surprised.", "That was the diner. The jukebox carries on from the middle of a word.", "Something hums. It was humming before. Now it's in tune."][int(id.right(1))])
 	s.town.p.remove(id)
+	g.stage.relight()
 	await g.wait(0.4)
 
 
