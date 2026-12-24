@@ -319,6 +319,8 @@ func clock() -> String:
 
 var _way := PackedVector3Array()
 var _way_t := 0.0
+var _left := 0.0
+var _wedged := 0.0
 
 
 ## Which way is home from here, going round things.
@@ -343,9 +345,21 @@ func herd(n: Node3D, home: Vector3, dt: float, near_ := 4.2, pace := 1.7, there 
 		var way := _homeward(at, home)
 		if go.dot(way) > 0.1: go = go.lerp(way, 0.7).normalized()
 		var step := go * (near_ - d.length()) * pace * dt * (1.0 if g.robot == null else 2.0)
-		for q: Vector3 in [step, Vector3(step.x, 0, 0), Vector3(0, 0, step.z), way * step.length()]:
+		var ways := [step, Vector3(step.x, 0, 0), Vector3(0, 0, step.z), way * step.length()]
+		var left := 0.0 # how far there still is to go, the way a person would walk it
+		for i in _way.size(): left += (_way[i] - (at if i == 0 else _way[i - 1])).length()
+		if left < _left - 0.4 or left > _left + 6.0:
+			_left = left
+			_wedged = 0.0
+		elif go.dot(way) > 0.1: _wedged += dt
+		if _wedged > 2.0: # it's got itself stuck on a corner. It breathes in, and goes the way you'd go
+			for q in _way:
+				if (q - at).length() < 0.5: continue
+				ways.push_front((q - at).normalized() * minf(step.length(), (q - at).length()))
+				break
+		for q: Vector3 in ways:
 			var to := at + q
-			if p.hits(to, wide) or p.floor_at(to) < -1.0 or absf(p.floor_at(to) - p.floor_at(at)) > 0.75: continue
+			if p.hits(to, wide if _wedged <= 2.0 else 0.3) and (_wedged <= 2.0 or q != ways[0]) or p.floor_at(to) < -1.0 or absf(p.floor_at(to) - p.floor_at(at)) > 0.75: continue
 			n.position = Vector3(to.x, lerpf(n.position.y, p.floor_at(to) + float(n.get_meta("high", 0.0)), minf(1.0, dt * 6.0)), to.z)
 			if n.has_meta("rolls") and q.length() > 0.001: n.basis = Basis(Vector3.UP.cross(q).normalized(), q.length() / float(n.get_meta("rolls"))) * n.basis
 			break
