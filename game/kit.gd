@@ -2,7 +2,7 @@ extends Node
 ## Makes every solid thing in the game out of simple shapes, once each, and hands out copies.
 
 var solid: ShaderMaterial
-var through: ShaderMaterial
+var ghost: ShaderMaterial
 var meshes := {}
 var sizes := {}
 var bold: Font = preload("res://fonts/bold.ttf")
@@ -29,12 +29,17 @@ func _enter_tree() -> void:
 	rs.global_shader_parameter_add("open_sky", rs.GLOBAL_VAR_TYPE_FLOAT, 1.0)
 	rs.global_shader_parameter_add("snow", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("snow_mask", rs.GLOBAL_VAR_TYPE_SAMPLER2D, seen_a)
-	rs.global_shader_parameter_add("peek", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("far_off", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
 	solid = ShaderMaterial.new()
 	solid.shader = load("res://shaders/world.gdshader")
-	through = ShaderMaterial.new()
-	through.shader = load("res://shaders/seethru.gdshader")
+	ghost = ShaderMaterial.new()
+	ghost.shader = load("res://shaders/ghost.gdshader")
+	ghost.render_priority = 105 # after the outlines
+	var line: ShaderMaterial = ghost.duplicate()
+	line.render_priority = 106
+	line.set_shader_parameter("grow", 0.035)
+	line.set_shader_parameter("paint", Color(1.0, 0.62, 0.76, 0.9))
+	ghost.next_pass = line
 
 
 static func h(hex: String) -> Color:
@@ -202,11 +207,11 @@ class Mesher:
 		return m
 
 
-## A picture of a mesh in the world. `see` gives it the material that melts in front of the player.
-func show(mesh: Mesh, see := false) -> MeshInstance3D:
+## A picture of a mesh in the world.
+func show(mesh: Mesh) -> MeshInstance3D:
 	var m := MeshInstance3D.new()
 	m.mesh = mesh
-	m.material_override = through if see else solid
+	m.material_override = solid
 	return m
 
 
@@ -218,7 +223,7 @@ func prop(kind: String, o := {}) -> Node3D:
 		Props.build(kind, m, o)
 		meshes[key] = [m.done(), m.size, m.texts, m.lights]
 	var made: Array = meshes[key]
-	var node := show(made[0], kind in Props.TALL)
+	var node := show(made[0])
 	node.set_meta("size", made[1])
 	for t: Array in made[2]:
 		node.add_child(label(t[0], t[1], t[2], t[3], t[4]))
