@@ -25,7 +25,10 @@ parts=(
   "day9 --from=nine --until=ten"
   "day10 --from=ten --until=elevens"
   "day11 --from=elevens --until=twelve"
-  "day12 --from=twelve"
+  "day12 --from=twelve --until=thirteen"
+  "day13 --from=thirteen --until=fourteen"
+  "day14 --from=fourteen --until=fifteen"
+  "day15 --from=fifteen"
   "rounds1 --from=rest --rounds=5 --seed=4" # every day after the story is different
   "rounds2 --from=rest --rounds=5 --seed=5"
   "mash1 --from=rest --rounds=3 --seed=3 --mash=1" # two dreams in one room

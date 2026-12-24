@@ -34,6 +34,12 @@ const ALL := {
 	"globe_exam": ["Snow globe: The Field Exam", "keep-globe-exam", "If you ask it something, it doesn't know either."],
 	"globe_garden": ["Snow globe: The Vegetable Garden", "keep-globe-garden", "Hold it up to your nose. Somebody's started with an onion."],
 	"globe_orbit": ["Snow globe: Breakfast, in Orbit", "keep-globe-orbit", "You've got to shake it gently, or she gets it all down her."],
+	"globe_balloon": ["Snow globe: Balloon Traffic", "keep-globe-balloon", "Give it a shake, and it all moves up one."],
+	"globe_lift": ["Snow globe: The Sky Elevator", "keep-globe-lift", "Hold it level. There's somebody in the lift with a tray."],
+	"globe_museum": ["Snow globe: The Ordinary Museum", "keep-globe-museum", "The label says, \"FROM KIT. IT WAS RAINING. YOU HAD THE CART.\""],
+	"globe_beacon": ["Snow globe: The Cloud Lighthouse", "keep-globe-beacon", "The light looks at whoever's holding it. It's off in the daytime, now."],
+	"globe_china": ["Snow globe: The China Marsh", "keep-globe-china", "It's got a chip in it. She did that herself. She's signed it."],
+	"globe_bag": ["Snow globe: The Sleeping Bag", "keep-globe-bag", "It's warm. If you put it down, it rolls over."],
 	# socks, odd
 	"sock_tide": ["Sock, still damp", "keep-sock-tide", "It's been to sea. It's got a small tattoo of an anchor."],
 	"sock_train": ["Sock, first class", "keep-sock-train", "There's a ticket stub in the toe."],
@@ -53,6 +59,12 @@ const ALL := {
 	"sock_exam": ["Sock, revised", "keep-sock-exam", "It's got the answers written round the ankle. They're all \"SOCK\"."],
 	"sock_garden": ["Sock, home grown", "keep-sock-garden", "It came up in a row with the beetroot."],
 	"sock_orbit": ["Sock, weightless", "keep-sock-orbit", "You have to put a shoe on it, or it goes up to the ceiling."],
+	"sock_balloon": ["Sock, full of hot air", "keep-sock-balloon", "FOUND: ONE SOCK, it says. It's very pleased about it."],
+	"sock_lift": ["Sock, going up", "keep-sock-lift", "It started at the ankle. It's at the knee. It's still going."],
+	"sock_museum": ["Sock, exhibit 12", "keep-sock-museum", "It's got a plaque. \"THE COMFY ONE.\""],
+	"sock_beacon": ["Sock, for nights", "keep-sock-beacon", "It's got a hole in the toe. There's a light on in there."],
+	"sock_china": ["Sock, china", "keep-sock-china", "Don't put it on. Well. Put it on. See what happens."],
+	"sock_bag": ["Sock, down the side", "keep-sock-bag", "It's been in there since 1998. It wants to know how everyone's been."],
 	# lost, and somebody's
 	"denture": ["Teeth, wind-up", "keep-denture", "Found by the pool. They were chasing something."],
 	"slipper": ["One pink slipper", "keep-slipper", "Left foot. It's been outside all night and won't talk about it."],
@@ -74,7 +86,7 @@ const ALL := {
 	"card_silence": ["Quiet Hours Roar", "card-silence", ""], "card_return": ["Wish You Were Awake", "card-return", ""], "card_checkout": ["Even Ghosts Check Out", "card-checkout", ""]}
 
 const SOAPS := ["soap_peach", "soap_shell", "soap_duck", "soap_cloud", "soap_mint", "soap_rose"]
-const SOCKS := ["sock_tide", "sock_train", "sock_mountain", "sock_jelly", "sock_roller", "sock_gameshow", "sock_library", "sock_choir", "sock_quarry", "sock_weather", "sock_cake", "sock_golf", "sock_socks", "sock_clock", "sock_pears", "sock_exam", "sock_garden", "sock_orbit"]
+const SOCKS := ["sock_tide", "sock_train", "sock_mountain", "sock_jelly", "sock_roller", "sock_gameshow", "sock_library", "sock_choir", "sock_quarry", "sock_weather", "sock_cake", "sock_golf", "sock_socks", "sock_clock", "sock_pears", "sock_exam", "sock_garden", "sock_orbit", "sock_balloon", "sock_lift", "sock_museum", "sock_beacon", "sock_china", "sock_bag"]
 const CARDS := ["card_breakfast", "card_wildlife", "card_laundry", "card_towels", "card_silence", "card_vacancy", "card_sleep", "card_pool", "card_view", "card_parking", "card_return", "card_checkout"]
 ## What's lost: who it belongs to, and what they say to get it back
 const LOST := {

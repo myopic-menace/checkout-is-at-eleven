@@ -1,0 +1,180 @@
+class_name Lift
+extends Dream
+## Room 3. Nell's put everybody through to everywhere. The lift goes there.
+
+var _t := 0.0
+var _went := false
+const FLOORS := ["The lobby", "The seaside", "The desert", "The snow", "The woods", "The top"]
+const RIDERS := ["The Penguin", "The Cactus", "The Deckchair", "The Owl"]
+const TO := [3, 2, 1, 4]
+
+
+func _init() -> void:
+	key = "lift"
+	room = 3
+	guest = "Nell"
+	called = "The Sky Elevator"
+
+
+func steps() -> Array:
+	return [
+		{"id": "nell", "goal": "Find Nell", "sub": "Going up?", "at": "@Nell", "do": _nell},
+		{"id": "riders", "goal": "Get everybody to the right floor", "sub": "They'll tell you where. More or less.", "at": RIDERS.map(func(q: String) -> String: return "@" + q), "verb": "Going up?", "do": _rider},
+		{"id": "calls", "goal": "Mind the switchboard", "sub": "All the floors are ringing. Nell's only got the two ears.", "at": "board", "verb": "Put them through", "do": _calls},
+		{"id": "button", "goal": "Dust the top button", "sub": "It's at the back of the lift. Nobody's pressed it in thirty years.", "at": "button", "tool": "duster", "do": _button, "no": {"vacuum": "It takes the number off. You put it back.", "spray": "It gets shinier. It's still stuck. There's a lot of old quiet in it.", "iron": "It's a button. It says \"OW\"."}},
+		{"id": "top", "goal": "Go to the top", "sub": "Take the lift. Nell's coming. She's got her coat on, so she must be.", "at": "phone", "verb": "Pick it up", "do": _top},
+		{"id": "bed", "goal": "Make the bed", "sub": "It's got the best view in the building.", "at": "bed", "verb": "Make it", "do": _bed}]
+
+
+func build() -> void:
+	dreamland(96, 72, "24324a", 13, "8088b8", 0.44, {"bg": Color("142a48"), "sun": Color("ffb070"), "se": 1.0, "rot": Vector3(-30, 60, 0), "sat": 1.16}, "lift", 17.0)
+	p.beyond = false
+	p.low = -1.6
+	p.hole(0, 0, p.w, p.d)
+	isles = [[80.0, 56.0, 9.0], [52.0, 60.0, 8.6], [24.0, 56.0, 8.6], [16.0, 28.0, 8.6], [44.0, 34.0, 8.6], [74.0, 24.0, 8.0]]
+	var floor_ := [[Color("8a3a40"), 4], [Color("e8cc90"), 12], [Color("d08050"), 12], [Color("e8f0fa"), 11], [Color("3e6a3c"), 6], [Color("f0e4c8"), 14]]
+	for i in 6:
+		var q: Array = isles[i]
+		for z in range(int(q[1] - q[2]), int(q[1] + q[2])):
+			for x in range(int(q[0] - q[2]), int(q[0] + q[2])):
+				if Vector2(x + 0.5 - q[0], z + 0.5 - q[1]).length() < q[2] - 0.2: p.raise(x, z, 1, 1, 0.0, floor_[i][0], floor_[i][1])
+		add("d_arch", q[0], q[1] + 6.2, 0, {"w": 11.0}).position.y = -1.4
+		add("d_liftcage", q[0], q[1] - 3.0, 0, {}, {"id": "lift%d" % i, "name": "The lift", "free": true}).set_meta("always", true)
+		p.things["lift%d" % i].use = false
+		for k in 2: add("lamppost", q[0] + [-6.4, 6.4][k], q[1] + 2.4, 0, {}, {"solid": true})
+	# the lobby
+	add("d_operator", 74.6, 57.4, 60, {}, {"id": "board", "name": "The switchboard", "solid": true, "look": "Nobody's plugged in the one at the top. The hole's got a cobweb in it. The cobweb's quite good."}); p.things["board"].reach = 2.6
+	who("Nell", 77.0, 58.6, 30)
+	add("couch", 85.6, 58.0, 270, {}, {"solid": true}); add("plant", 86.0, 53.0, 0, {}, {"solid": true})
+	add("d_bellsmall", 82.4, 50.6, 0, {}, {"id": "button", "name": "The top button", "s": 1.6, "fix": true, "look": "It says TOP. It's got a doily on it."}); p.things["button"].reach = 2.0
+	for i in 4: _stand(i, 0)
+	# and all the rest of it
+	for z in range(61, 68): for x in range(46, 59): if p.floor_at(Vector3(x + 0.5, 0, z + 0.5)) > -1.0 and z > 64: river(x, z, 1, 1, "3a8ab0", 0.3)
+	add("d_umbrella", 56.6, 59.6, 0, {"c": "e84a5a"}, {"solid": true, "s": 1.3}); add("rowboat", 47.4, 62.4, 30, {}, {"solid": true}); add("lawnchair", 55.0, 62.4, 200, {}, {"solid": true})
+	add("d_cactus", 19.0, 58.0, 0, {}, {"solid": true}); add("d_cactus", 29.4, 53.6, 60, {}, {"solid": true, "s": 0.8}); add("rock", 21.0, 61.0, 0, {}, {"solid": true, "s": 1.6}); add("d_mesa", 8.0, 44.0, 0, {}, {"s": 0.6}).position.y = -4.0
+	add("d_snowman", 11.6, 30.4, 30, {}, {"id": "snowman", "name": "A snowman", "solid": true, "look": "He's holding the lift for somebody. He's been holding it since March. He's got so much to tell them."}); add("pine", 20.8, 24.0, 0, {}, {"solid": true}); add("pine", 11.0, 24.4, 0, {"n": 1}, {"solid": true})
+	for i in 5: add(["tree", "pine", "bush", "tree", "mushroom"][i], [38.6, 49.6, 38.0, 50.0, 46.8][i], [30.0, 30.6, 37.6, 37.8, 39.6][i], i * 60, {"n": i % 3}, {"solid": true})
+	add("campfire", 40.6, 39.0, 0, {}, {"solid": true})
+	add("d_tallphone", 74.0, 27.4, 20, {}, {"id": "phone", "name": "The phone at the top", "solid": true, "look": "It's clean. Somebody's been up and polished it. There's nobody up here."}); p.things["phone"].reach = 2.6
+	add("bench", 69.0, 26.0, 60, {}, {"solid": true})
+	for i in 14: add("d_cloudbank", fmod(i * 27.7, 96.0), fmod(i * 17.3, 72.0), i * 40, {}, {"s": 0.8 + (i % 3) * 0.2}).position.y = -13.0 - (i % 3) * 2.0
+	bed(78.6, 27.6, 0, "1f6a66", true)
+	sock(17.0, 32.8)
+	lines = {"@Nell": [[["Nell", "One moment, caller. ...That's the lift, dear, not you."]]], "@The Penguin": [[["The Penguin", "It's perfect. Are these shorts all right?"]]], "@The Cactus": [[["The Cactus", "Dry as a bone. Oh, that's NICE."]]], "@The Deckchair": [[["The Deckchair", "Sit down! Go on! Sit!"]]], "@The Owl": [[["The Owl", "I'm in a meeting. It's with a mouse."]]]}
+	fixes = {"@Nell": {"duster": [["Nell", "Ha! Oh! You've disconnected BOLIVIA!"]]}, "@The Cactus": {"spray": [["The Cactus", "Not a DROP more. I'll be up all night."]]}, "@The Deckchair": {"iron": [["The Deckchair", "Ooh, get the crease. Left a bit."]]}}
+
+
+func _stand(i: int, on: int) -> void:
+	var id: String = "@" + RIDERS[i]
+	if p.things.has(id): p.remove(id)
+	var q: Array = isles[on]
+	being(RIDERS[i], q[0] + ([1.2, 3.2, 5.0, 3.6][i] if on == 0 else 3.4), q[1] + ([4.6, 3.0, 1.0, 5.6][i] if on == 0 else 2.0), 40, 1.1)
+	p.things[id].reach = 1.9
+
+
+func nooks() -> Array: return isles.map(func(q: Array) -> Array: return [q[0], q[1] + 2.6, 3.0])
+
+
+func via(to: Vector3) -> Vector3: return to if isle_at(you()) == isle_at(to) else at("lift%d" % isle_at(you()))
+
+
+func after(id: String) -> void:
+	if id == "lift_top": node("bed").visible = true
+	if id == "lift_button" or id == "lift_top":
+		p.folk["Nell"].position = Vector3(71.6, 0, 27.0)
+		p.things["@Nell"].at = p.folk["Nell"].position
+	if id.begins_with("lift_riders:"):
+		var i := RIDERS.find(id.get_slice("@", 1))
+		_stand(i, TO[i])
+
+
+func tick(dt: float) -> void:
+	_t += dt
+	for i in 4: if node("@" + RIDERS[i]): node("@" + RIDERS[i]).rotation.z = sin(_t * 1.6 + i) * 0.04
+	if g.busy > 0: return
+	var near_ := (at("lift%d" % isle_at(you())) * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1))
+	if near_ > 2.4: _went = false
+	elif near_ < 1.2 and not _went: _ride()
+
+
+func _ride() -> void:
+	_went = true
+	var here := isle_at(you())
+	var to := -1
+	if g.robot: to = isle_at(at(g.robot.aim)) if p.things.has(g.robot.aim) else 0
+	else:
+		var l: Array = range(6).filter(func(i: int) -> bool: return i != here and (i != 5 or s.past("lift_button")))
+		var i := await g.ask("", "It's got brass buttons, and a small stool.", l.map(func(q: int) -> String: return FLOORS[q]) + ["Get out again"])
+		to = l[i] if i < l.size() else -1
+	if to < 0: return
+	await _go(to)
+
+
+func _go(to: int) -> void:
+	Sound.play("ding", -6.0)
+	var q: Array = isles[to]
+	await g.whisk(Vector3(q[0], 0, q[1] + 0.4))
+	_went = true
+	Sound.play("ding", -6.0, 1.3)
+
+
+func _nell(_id: String) -> void:
+	g.cam(Vector3(50, 0, 40), 54.0)
+	await g.talk(["Room 3 goes \"ding\". There's a gate across it. It's brass.", "It's a building with no building in it. It's only the floors. There's one with a beach on. There's one that's snowing."])
+	g.cam_back()
+	await g.talk([["Nell", "Yawning Gap, hold the line. Yawning Gap, hold the line. Yawning G... oh, it's YOU, dear. Thank goodness. Which floor?"], ["You", "What have you got?"], ["Nell", "All of them. I've been putting people through to all of these for thirty years. I'd never SEEN them. Isn't the snow WHITE?"], ["You", "Have you been up?"], ["Nell", "Me? I'm on the BOARD."],
+		["Nell", "You couldn't take these four? They've been stood there since the gate opened. They won't say where. They just keep giving me HINTS."]])
+
+
+func _rider(id: String) -> void:
+	var i := RIDERS.find(id.substr(1))
+	await g.talk([["The Penguin", "Excuse me. I've come as I am. I was told there'd be ice."], ["The Penguin", "I don't mean in a drink."]] if i == 0 else [["The Cactus", "It's this weather. I can feel it in my roots. I want it hot, and I want it DULL."], ["The Cactus", "It's all right. I've got a coat."]] if i == 1
+		else [["The Deckchair", "Can you hear it? In my canvas? It goes in, and it goes out."], ["The Deckchair", "I've never been. I've only been in a SHED."]] if i == 2 else [["The Owl", "I'm looking for somewhere tall, where one can be asked questions."], ["The Owl", "And no palm trees. One slides off."]])
+	var no := {1: ["DING. The seaside.", ["The Penguin", "It's all EDGES. There's a man asleep. I'm not dressed."], ["The Cactus", "It's WET. It's wet all the way ALONG."], ["The Deckchair", ""], ["The Owl", "That's a palm tree. We SPOKE about this."]],
+		2: ["DING. The desert.", ["The Penguin", "Is it always this... is it on FIRE?"], ["The Cactus", ""], ["The Deckchair", "There's the sand. Where's the REST of it?"], ["The Owl", "There's nobody here to ask me anything. There's a lizard. It KNOWS."]],
+		3: ["DING. The snow.", ["The Penguin", ""], ["The Cactus", "I can't feel my arm. I've only got two."], ["The Deckchair", "It's lovely. I've gone stiff. I can't fold."], ["The Owl", "Very white. One would show up."]],
+		4: ["DING. The woods.", ["The Penguin", "Is that a BEAR? Is it a bush? I'm not going to wait and see."], ["The Cactus", "They're all so TALL. They're all looking at my scarf."], ["The Deckchair", "Somebody'll put me on a FIRE."], ["The Owl", ""]]}
+	var guess := 0
+	var tries := 0
+	while true:
+		guess = await g.ask("You", "Which button?", ["The seaside", "The desert", "The snow", "The woods"]) + 1
+		tries += 1
+		if g.robot and tries > 2: guess = TO[i]
+		await _go(guess)
+		if guess == TO[i]: break
+		await g.talk([no[guess][0], no[guess][i + 1], "You shut the gate again."])
+	after("lift_riders:" + id)
+	await g.talk([[["The Penguin", "Oh. Oh, LOOK at it. It's all been put away so NEATLY."], "It lies down on its front, and goes."], [["The Cactus", "Now, THAT'S nothing. That's nothing as far as you can SEE."], "It takes its hat off. It's got a flower under it."], [["The Deckchair", "It's in and OUT! It's in and out all the TIME!"], "It opens right out. You hadn't known it had been holding itself in."], [["The Owl", "Ah. Yes. \"Who,\" you'll ask. And I'll say, \"Precisely.\""], "Somebody in the trees asks it something. It shuts its eyes, it's so pleased."]][i])
+
+
+func _calls(_id: String) -> void:
+	await g.talk([["Nell", "They're all ringing DOWN, now. Sit here. Listen to what they WANT, not what they say. That's all it is, dear. That's all it's ever been."]])
+	await g.play(Small.Board.new({"to": ["The seaside", "The desert", "The snow", "The woods", "The lobby"], "calls": [
+		["I can HEAR it, but I can't see it. It's coming out of a shell.", 0, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a parcel for a Mr. Tumbleweed. He keeps leaving.", 1, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 2, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
+		["It's about the tree. It fell over, and nobody heard. I'm ringing to SAY.", 3, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 4, "\"Send him down.\" It creaks. You can hear it from here."]],
+		"wrong": ["\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night.", "\"There's nobody on the couch, dear.\" Not that one."]}))
+	await g.talk([["Nell", "You've got the ear for it. You let them finish."], "There's one little lamp still on. It's at the very top of the board, on its own.", ["You", "Who's that?"], ["Nell", "That's nobody, dear. That's an old line."], ["You", "It's lit up."], ["Nell", "It's ALWAYS lit up. You get so you can't see it."]])
+
+
+func _button(_id: String) -> void:
+	Sound.play("flutter")
+	await g.wait(0.5)
+	Sound.play("ding", 0.0, 0.7)
+	await g.talk(["You take off the doily. You get the feathers right round the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you've not... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "..."], ["Nell", "It's my sister's number."]])
+	after("lift_button")
+
+
+func _top(_id: String) -> void:
+	g.cam(Vector3(74, 1, 26), 20.0)
+	await g.talk(["You can see everything from up here. There's the snow, and the sea, and four small people waving. There's one telephone.", ["Nell", "Peg. She's in Tulsa. She was in Tulsa. We had words about a hat."], ["You", "What words?"], ["Nell", "I said it was a nice hat. It was how I SAID it."], ["Nell", "That's thirty-one years. And every night, last thing, I think, I'll put a call through. And I've got the plug in my hand. And I put through somebody else's."],
+		["Nell", "I've done four hundred thousand calls. I've done a man in a submarine. I've never once..."], ["You", "What would you say to her, if she was somebody else's sister?"], "She thinks about it. She puts her headset straight.", ["Nell", "I'd say, \"Hold the line, caller. I'm connecting you now.\""]])
+	Sound.play("ring", -4.0)
+	await g.wait(1.0)
+	await g.talk(["It rings once.", "It doesn't even ring once. It rings about a half.", "\"...Nell?\" says somebody. \"Is it about the hat?\"", ["Nell", "It was a LOVELY hat, Peg."], "\"It was a horrible hat. I only wore it because you'd gone QUIET.\"", ["Nell", "..."], "\"I've been sat by this phone since nineteen... are you CRYING? Are you on the CLOCK?\""])
+	Sound.play("chime")
+	await g.talk([["Nell", "I'm on my BREAK."], "You go and look at the view. It's a very good view. It takes about an hour."])
+	after("lift_top")
+
+
+func _bed(_id: String) -> void:
+	await tuck(func() -> void: await s.days.out_of(key))

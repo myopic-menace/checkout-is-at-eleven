@@ -145,6 +145,12 @@ func build() -> Place:
 	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
 	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
 	if s.past("light"): s.later.hang_moon()
+	if G.did("fifteen"): # there's two of them now, and they're next to each other
+		add("d_mesa", 56, -13, 70, {}, {"s": 2.0})
+		add("d_mesa", 90, -13, 20, {}, {"s": 2.0})
+		var hat := add("d_hillhat", 74, -10, 30, {}, {"s": 0.8, "free": true})
+		hat.position.y = 11.0
+		hat.rotation.z = -0.12
 	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)

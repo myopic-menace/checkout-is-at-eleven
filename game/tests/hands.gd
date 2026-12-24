@@ -103,8 +103,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "left", "saving", "oneday"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, left, saving, oneday]:
+	if only in ["games", "cart", "left", "facts", "saving", "oneday"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, left, facts, saving, oneday]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	G.forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -451,6 +451,28 @@ func _use_target() -> void:
 
 
 ## What's been left on pillows: one kept, one given back, one let go, and a box of the rest.
+func facts() -> void:
+	await jump("maureen")
+	await frames(60)
+	await read_on()
+	G.flags["facts"] = {}
+	await press(JOY_BUTTON_X)
+	check(Facts.told() == 1, "the tool button says something you happen to know")
+	var twice := []
+	var lists := Facts.BY.merged(Facts.HERE).merged(Facts.WITH).merged({"any": Facts.ANY})
+	var n := 0
+	for k: String in lists:
+		var said := {}
+		G.flags["facts"] = {}
+		for i in lists[k].size(): said[Facts._next(lists[k], k)] = true
+		if said.size() != lists[k].size(): twice.append(k)
+		n += said.size()
+	check(twice.is_empty(), "nothing's said twice till it's all been said, all %d of them %s" % [n, twice])
+	var odd := []
+	for k: String in g.story.dreams: if not Facts.HERE.has(k): odd.append(k)
+	check(odd.is_empty(), "there's something to say in every dream %s" % [odd])
+
+
 func left() -> void:
 	await jump("vera")
 	G.flags["choices"] = {"breakfast": ["back", 1], "dog": ["loose", 1], "laundry": ["keep", 1]}

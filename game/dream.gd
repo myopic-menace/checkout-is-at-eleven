@@ -143,6 +143,63 @@ func herd(n: Node3D, home: Vector3, dt: float, near_ := 4.2, pace := 1.7, there 
 func behind(n: Node3D, home: Vector3, off := 1.8) -> Vector3: return s.behind(n, home, off)
 
 
+## Islands, for dreams with nothing much between things: [x, z, how wide]. `links` says which can be sprung between, and
+## `spring` is what's stood at the edge to do it with. Call hop() from tick() and isle_via() from via().
+var isles: Array = []
+var _links: Array = []
+
+
+func link(links: Array, spring: String, o := {}, size := 1.0) -> void:
+	_links = []
+	for l: Array in links:
+		for q: Array in [[l[0], l[1]], [l[1], l[0]]]:
+			var a := Vector2(isles[q[0]][0], isles[q[0]][1])
+			var b := Vector2(isles[q[1]][0], isles[q[1]][1])
+			var way := (b - a).normalized()
+			var from := a + way * (float(isles[q[0]][2]) - 1.2)
+			var to := b - way * (float(isles[q[1]][2]) - 3.4)
+			var id := "hop%d_%d" % q
+			add(spring, from.x, from.y, 0, o, {"id": id, "name": "", "free": true, "s": size})
+			p.things[id].use = false
+			_links.append([q[0], q[1], id, Vector3(to.x, 0, to.y), size])
+
+
+func isle_at(at_: Vector3) -> int:
+	var best := 0
+	var far := INF
+	for i in isles.size():
+		var d := Vector2(at_.x - isles[i][0], at_.z - isles[i][1]).length() - float(isles[i][2])
+		if d < far:
+			far = d
+			best = i
+	return best
+
+
+func isle_via(to: Vector3) -> Vector3:
+	var a := isle_at(you())
+	var b := isle_at(to)
+	if a == b: return to
+	var from := {b: b} # outwards from there, until it gets to here
+	var todo: Array = [b]
+	while not todo.is_empty() and not from.has(a):
+		var i: int = todo.pop_front()
+		for l: Array in _links:
+			if l[1] == i and not from.has(l[0]):
+				from[l[0]] = i
+				todo.append(l[0])
+	return at("hop%d_%d" % [a, from[a]]) if from.has(a) else to
+
+
+func hop(high := 5.0, secs := 1.2) -> void:
+	if g.busy > 0: return
+	for l: Array in _links:
+		if p.things.has(l[2]) and (at(l[2]) * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1)) < 1.1:
+			node(l[2]).scale = Vector3(1.2, 0.4, 1.2) * l[4]
+			grow(node(l[2]), l[4], 0.5)
+			g.leap(l[3], high, secs)
+			return
+
+
 ## The last thing in every dream: the corners get tucked in, somebody wakes up, and it's eleven.
 func tuck(back: Callable) -> void:
 	var n := node("bed")

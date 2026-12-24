@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.5.0"
+const VERSION := "0.7.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -550,6 +550,18 @@ func turn_tool(way: int) -> void:
 	_said_tool = 1.6
 
 
+## Nothing here needs it, so you tell yourself something instead. See facts.gd.
+func muse() -> void:
+	if busy > 0 or story.now.is_empty(): return
+	if near != "" and place.bright and tool_id() != "" and Facts.told() % 2: # or you have a go anyway
+		use_tool(near)
+		return
+	var n := Facts.told()
+	bark(Facts.here(self))
+	knows("facts")
+	if n + 1 in [25, 75, 150, 300]: ui.toast("%d things you happen to know" % (n + 1), "Nobody asked. You were very interesting.", UI.AMBER)
+
+
 func use_tool(id: String) -> void:
 	if tool_id() == "" or not place.things.has(id) or busy > 0: return
 	busy += 1
@@ -596,7 +608,7 @@ func _process(dt: float) -> void:
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
 const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
-	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
+	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
 	["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0
@@ -624,6 +636,7 @@ func _teach(dt: float) -> String:
 
 
 func _would_help(tip_: String) -> bool:
+	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
 	match tip_:
 		"walk", "run": return G.day == 1
 		"arrow": return ui.target != null
@@ -828,7 +841,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("g_use"):
 		if near != "": use(near)
 	elif e.is_action_pressed("g_tool"):
-		if near != "" and place.bright: use_tool(near)
+		if near != "" and place.bright and tool_id() != "" and story.takes(near): use_tool(near)
+		else: muse()
 	elif e.is_action_pressed("g_next"): turn_tool(1)
 	elif e.is_action_pressed("g_prev"): turn_tool(-1)
 	elif e.is_action_pressed("g_bag"): bag()
@@ -838,7 +852,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]: _look_from(0.92 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.08)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: _click(e.position)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
-		if near != "" and place.bright: use_tool(near)
+		if near != "" and place.bright and tool_id() != "" and story.takes(near): use_tool(near)
+		else: muse()
 
 
 func _click(at: Vector2) -> void:

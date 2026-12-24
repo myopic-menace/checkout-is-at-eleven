@@ -1,5 +1,5 @@
 extends Node
-const FINE := [["pool", "bed"], ["couch", "d_ball"], ["d_weedrock", "d_paperboat"]] # they're meant to be
+const FINE := [["pool", "bed"], ["couch", "d_ball"], ["d_weedrock", "d_paperboat"], ["d_tenement", "boxes"]] # they're meant to be
 const ROWS := ["bar"] # they join up
 ## Looks for solid things standing in one another, in every place there is.
 ## godot --headless --path game res://tests/apart.tscn
