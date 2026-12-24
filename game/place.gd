@@ -153,6 +153,16 @@ func floor_at(p: Vector3) -> float:
 	return hi[clampi(floori(p.z * 2), 0, d * 2 - 1) * w * 2 + clampi(floori(p.x * 2), 0, w * 2 - 1)]
 
 
+## Whether something up in the air is in the building you're in, or between you and the picture of it. No weather there.
+func over_home(at: Vector3) -> bool:
+	if inside_house == "": return false
+	var r := Rect2(houses[inside_house].rect).grow(0.2)
+	for i in 6:
+		var low := at.y * i / 5.0 * 1.13 # the way it's looked at, on its way down to the floor
+		if r.has_point(Vector2(at.x - low, at.z - low)): return true
+	return false
+
+
 func steep(a: Vector3, b: Vector3) -> bool:
 	return not hi.is_empty() and absf(floor_at(b) - floor_at(a)) > STEP
 

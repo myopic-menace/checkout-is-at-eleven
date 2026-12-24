@@ -211,7 +211,7 @@ func _draw() -> void:
 		middle(r.get_center() + Vector2(0, 9), TABS[i], 25, UI.TEXT if i == tab else UI.DIM, Kit.bold)
 	if tab != 3: text(a.position + Vector2(930, 46), "Tips $%.2f" % G.tips, 24, UI.AMBER, Kit.bold)
 	var what: String = ["", "%s  look closer     " % Controls.key("use"), "", "%s  go there     " % Controls.key("use")][tab] if many() > 0 else ""
-	middle(Vector2(size.x / 2, a.end.y + 34), "%s%s %s  turn the page     %s  close" % [what, Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, UI.TEXT)
+	if not big: middle(Vector2(size.x / 2, a.end.y + 34), "%s%s %s  turn the page     %s  close" % [what, Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, UI.TEXT)
 	if tab == 3:
 		_town(a)
 		return
