@@ -927,6 +927,11 @@ func nudging() -> void:
 		await frames(1)
 		if page() or g.ui.talk.visible: break
 	check(not g.story.rounds.bell.on, "and it can be stopped")
+	for i in 200: # and all of it read, for whoever's next
+		if g.busy == 0 and page() == null: break
+		await press(JOY_BUTTON_A)
+		await frames(12)
+	check(g.busy == 0 and page() == null, "and got past")
 
 
 ## Run far enough and you're on the cart. Let go and you're off it, near enough where you let go.
