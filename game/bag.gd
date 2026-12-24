@@ -1,14 +1,42 @@
 class_name Bag
 extends Mini
-## What you've got: things from dreams, soap, postcards, and what people have asked for.
+## What you've got: things from dreams, soap, postcards, what people have asked for, and where everything is.
 
-const TABS := ["Kept", "Postcards", "Notes"]
+const TABS := ["Kept", "Postcards", "Notes", "Map"]
 var tab := 0
 var at := 0
 var big := false
+var top := 0 # the first row that's showing
+var notes := []
+var ways := [] # places to go, on the map
+var to := Vector3.INF # and the one that's been picked
+var _map: ImageTexture
+const MAP := Vector2(8.4, 8.4) # a metre, on the map
+const SHOWN := [4, 3, 13] # rows there's room for
 
 
-func begin() -> void: tab = o.get("tab", 0)
+func _init(opts := {}) -> void:
+	super(opts)
+	page_only = true
+
+
+func begin() -> void:
+	notes = Game.me.story.town.notes()
+	if G.place == "town":
+		ways = Game.me.story.town.ways() if not Game.me.story.now.has("live") else []
+		_draw_map()
+	turn_to(o.get("tab", 0))
+
+
+func pages_() -> int: return 4 if _map else 3
+
+
+func turn_to(i: int) -> void:
+	tab = i % pages_()
+	at = 0
+	top = 0
+
+
 func auto() -> void: end(1.0)
 
 
@@ -21,37 +49,75 @@ func cols() -> int: return 6 if tab == 0 else 4
 
 func cell(i: int) -> Rect2:
 	var a := Rect2(size / 2 - Vector2(560, 300), Vector2(1120, 600))
-	if tab == 0: return Rect2(a.position + Vector2(24 + (i % 6) * 118, 84 + i / 6 * 118), Vector2(108, 108))
-	return Rect2(a.position + Vector2(24 + (i % 4) * 268, 84 + i / 4 * 162), Vector2(258, 152))
+	if tab == 0: return Rect2(a.position + Vector2(24 + (i % 6) * 118, 84 + (i / 6 - top) * 118), Vector2(108, 108))
+	return Rect2(a.position + Vector2(24 + (i % 4) * 268, 84 + (i / 4 - top) * 162), Vector2(258, 152))
+
+
+func shows(i: int) -> bool: return i / cols() >= top and i / cols() < top + int(SHOWN[tab])
+
+
+## How many there are to move about among.
+func many() -> int: return [items().size(), items().size(), notes.size(), ways.size()][tab]
+
+
+func way_rect(i: int) -> Rect2: return Rect2(size / 2 + Vector2(306, -216 + i * 42), Vector2(244, 37))
+
+
+func over_what(p: Vector2) -> int:
+	for i in many():
+		if tab == 3 and way_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
+	return -1
+
+
+func move(by: int) -> void:
+	var was := at
+	if tab == 2: top = clampi(top + signi(by), 0, maxi(0, notes.size() - SHOWN[2]))
+	else: at = clampi(at + by, 0, maxi(0, many() - 1))
+	if tab < 2: top = clampi(top, at / cols() - int(SHOWN[tab]) + 1, at / cols())
+	if at != was: Sound.play("tick", -16.0)
+
+
+func choose() -> void:
+	if tab == 1 and at < many(): big = true
+	elif tab == 3 and at < many():
+		to = ways[at][1]
+		Sound.play("pick", -8.0)
+		end(1.0)
 
 
 func _input(e: InputEvent) -> void:
 	if ended: return
-	var l := items() if tab < 2 else []
+	var n := many()
 	if big:
-		if e.is_action_pressed("g_right") or e.is_action_pressed("g_next"): at = (at + 1) % l.size()
-		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_prev"): at = (at + l.size() - 1) % l.size()
+		if e.is_action_pressed("g_right") or e.is_action_pressed("g_next"): at = (at + 1) % n
+		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_prev"): at = (at + n - 1) % n
 		elif pressed(e) or e.is_action_pressed("g_back"): big = false
 		else: return
-	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_bag"): end(1.0)
-	elif e.is_action_pressed("g_next"): tab = (tab + 1) % 3; at = 0; Sound.play("paper", -10.0)
-	elif e.is_action_pressed("g_prev"): tab = (tab + 2) % 3; at = 0; Sound.play("paper", -10.0)
+		move(0)
+	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_pause"): end(1.0)
+	elif e.is_action_pressed("g_map"):
+		if tab == 3 or _map == null: end(1.0)
+		else: turn_to(3)
+	elif e.is_action_pressed("g_next"): turn_to(tab + 1); Sound.play("paper", -10.0)
+	elif e.is_action_pressed("g_prev"): turn_to(tab + pages_() - 1); Sound.play("paper", -10.0)
 	elif e is InputEventMouseMotion:
-		for i in l.size():
-			if cell(i).has_point(e.position): at = i
+		var i := over_what(e.position)
+		if i >= 0: at = i
 		return
+	elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		move((1 if e.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1) * (cols() if tab < 2 else 1))
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
-		for i in 3:
-			if tab_rect(i).has_point(e.position): tab = i; at = 0
-		if tab == 1:
-			for i in l.size():
-				if cell(i).has_point(e.position): at = i; big = true
-	elif l.is_empty(): return
-	elif e.is_action_pressed("g_right"): at = mini(at + 1, l.size() - 1)
-	elif e.is_action_pressed("g_left"): at = maxi(at - 1, 0)
-	elif e.is_action_pressed("g_down"): at = mini(at + cols(), l.size() - 1)
-	elif e.is_action_pressed("g_up"): at = maxi(at - cols(), 0)
-	elif pressed(e) and tab == 1: big = true
+		for i in pages_():
+			if tab_rect(i).has_point(e.position): turn_to(i)
+		var i := over_what(e.position)
+		if i >= 0:
+			at = i
+			choose()
+	elif e.is_action_pressed("g_right") and tab < 2: move(1)
+	elif e.is_action_pressed("g_left") and tab < 2: move(-1)
+	elif e.is_action_pressed("g_down"): move(cols() if tab < 2 else 1)
+	elif e.is_action_pressed("g_up"): move(-cols() if tab < 2 else -1)
+	elif pressed(e): choose()
 	else: return
 	get_viewport().set_input_as_handled()
 
@@ -59,27 +125,87 @@ func _input(e: InputEvent) -> void:
 func tab_rect(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-540 + i * 190, -286), Vector2(180, 44))
 
 
+## The town from above, a dot to a metre.
+func _draw_map() -> void:
+	var p: Place = Game.me.place
+	var img := Image.create(p.w, p.d, false, Image.FORMAT_RGBA8)
+	for z in p.d:
+		for x in p.w:
+			var c := p.paint(x, z)
+			var r: int = p.room_at[z * p.w + x]
+			if r >= 0: c = Color(p.houses[p.rooms[r].house].o.get("rc", "9a3a34")).lerp(Color(p.houses[p.rooms[r].house].o.get("c", "e0c0a0")), 0.25)
+			img.set_pixel(x, z, c if c.a > 0.0 else Color("120a1c"))
+	_map = ImageTexture.create_from_image(img)
+
+
+func _pin(at_: Vector2, c: Color) -> void:
+	var tri := PackedVector2Array([at_ + Vector2(-9, -17), at_ + Vector2(9, -17), at_])
+	draw_colored_polygon(tri, c)
+	draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
+
+
+func _town(a: Rect2) -> void:
+	var g := Game.me
+	var from := a.position + Vector2(18, 76)
+	draw_texture_rect(_map, Rect2(from, Vector2(g.place.w, g.place.d) * MAP), false)
+	draw_rect(Rect2(from, Vector2(g.place.w, g.place.d) * MAP), UI.LINE, false, 2)
+	for q: Array in g.story.town.ways():
+		if q[2] == Vector2.INF: continue
+		var at_: Vector2 = from + (q[2] as Vector2) * MAP
+		var name_: String = q[0].trim_prefix("The ")
+		name_ = name_[0].to_upper() + name_.substr(1)
+		draw_string_outline(Kit.bold, at_ - Vector2(Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x / 2, -6), name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, 7, Color(0.08, 0.04, 0.1, 0.9))
+		middle(at_ + Vector2(0, 6), name_, 19, UI.TEXT, Kit.bold)
+	for id: String in g.story.town.errands():
+		if g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.PINK)
+	for id: String in g.story.targets(g.story.now):
+		if g.story.wants(id) and g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP + Vector2(0, sin(t * 4.0) * 3.0), UI.AMBER)
+	var me := from + Vector2(g.you.position.x, g.you.position.z) * MAP
+	draw_circle(me, 9, Color(0, 0, 0, 0.8))
+	draw_circle(me, 6, UI.TEAL)
+	text(a.position + Vector2(868, 46), "Go straight to" if not ways.is_empty() else "Not just now", 22, UI.AMBER if not ways.is_empty() else UI.DIM, Kit.bold)
+	for i in ways.size():
+		var r := way_rect(i)
+		draw_rect(r, Color(1.0, 0.5, 0.66, 0.22) if i == at else Color(1, 1, 1, 0.04))
+		if i == at: draw_rect(r, UI.TEAL, false, 1)
+		text(r.position + Vector2(14, 26), ways[i][0], 21, UI.TEXT if i == at else UI.DIM)
+
+
+## Which rows are showing, when there are more.
+func _slider(a: Rect2) -> void:
+	var rows := notes.size() if tab == 2 else ceili(many() / float(cols()))
+	if rows <= int(SHOWN[tab]): return
+	var r := Rect2(a.position + Vector2(736 if tab == 0 else 1104, 84), Vector2(5, 460))
+	draw_rect(r, Color(1, 1, 1, 0.07))
+	draw_rect(Rect2(r.position + Vector2(0, r.size.y * top / rows), Vector2(5, r.size.y * int(SHOWN[tab]) / rows)), UI.TEAL)
+
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.02, 0.07, 0.7))
 	var a := Rect2(size / 2 - Vector2(560, 300), Vector2(1120, 600))
 	draw_rect(a, Color("1a1022"))
 	draw_rect(a, UI.LINE, false, 2)
-	for i in 3:
+	for i in pages_():
 		var r := tab_rect(i)
 		if i == tab: draw_rect(r, Color(1.0, 0.3, 0.42, 0.5))
 		middle(r.get_center() + Vector2(0, 9), TABS[i], 25, UI.TEXT if i == tab else UI.DIM, Kit.bold)
-	text(a.position + Vector2(930, 46), "Tips $%.2f" % G.tips, 24, UI.AMBER, Kit.bold)
-	middle(Vector2(size.x / 2, a.end.y + 34), "%s %s  turn the page     %s  close" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")], 20, UI.DIM)
-	var l := items() if tab < 2 else []
-	if tab == 2:
-		var y := 130.0
-		for q: Array in Game.me.story.town.notes():
-			draw_circle(a.position + Vector2(40, y - 8), 7, UI.TEAL if q[1] else UI.PINK)
-			text(a.position + Vector2(62, y), q[0], 23, UI.DIM if q[1] else UI.TEXT)
-			y += 36
+	if tab != 3: text(a.position + Vector2(930, 46), "Tips $%.2f" % G.tips, 24, UI.AMBER, Kit.bold)
+	var what: String = ["", "%s  look closer     " % Controls.key("use"), "", "%s  go there     " % Controls.key("use")][tab] if many() > 0 else ""
+	middle(Vector2(size.x / 2, a.end.y + 34), "%s%s %s  turn the page     %s  close" % [what, Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, UI.TEXT)
+	if tab == 3:
+		_town(a)
 		return
+	_slider(a)
+	if tab == 2:
+		for i in range(top, mini(notes.size(), top + 13)):
+			var y := 114.0 + (i - top) * 36
+			draw_circle(a.position + Vector2(40, y - 8), 7, UI.TEAL if notes[i][1] else UI.PINK)
+			text(a.position + Vector2(62, y), notes[i][0], 23, UI.DIM if notes[i][1] else UI.TEXT)
+		return
+	var l := items()
 	if l.is_empty(): middle(a.get_center(), ["Nothing yet. Dreams leave things behind.", "No postcards yet. Do something worth writing home about."][tab], 24, UI.DIM)
 	for i in l.size():
+		if not shows(i): continue
 		var r := cell(i)
 		draw_rect(r, Color(1, 1, 1, 0.05))
 		var pic := Keeps.pic(l[i])

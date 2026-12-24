@@ -171,6 +171,30 @@ func _lost() -> void:
 		add("d_lost", WHERE[id][0], WHERE[id][1], 30, {"n": WHERE.keys().find(id)}, {"id": "lost_" + id, "name": Keeps.called(id), "look": ".", "free": true})
 
 
+## Places on the map that can be gone straight to: [its name, where you'd stand, where it's written].
+func ways() -> Array:
+	var out := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(9, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
+		["The clinic", Vector3(80.5, 0, 18.8), Vector2(82, 13)], ["The diner", Vector3(64.5, 0, 37.4), Vector2(64.5, 30.5)], ["The gift shop", Vector3(80.5, 0, 37.4), Vector2(80.5, 31)], ["The pool", Vector3(30.0, 0, 29.6), Vector2(29, 24)],
+		["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(89.6, 33)]]
+	var to: Variant = wanted()
+	if to != null: out.push_front(["Where you're wanted", to, Vector2.INF])
+	return out
+
+
+## Somewhere to stand next to whatever the arrow's pointing at, on the right side of any walls.
+func wanted() -> Variant:
+	if s.now.has("live") or s.now.get("hide", false): return null
+	for id: String in s.targets(s.now):
+		if not s.wants(id) or not p.things.has(id): continue
+		var at: Vector3 = p.things[id].at * Vector3(1, 0, 1)
+		if p.spots.has(id): return p.spots[id]
+		for r: float in [1.5, 1.1, 2.1]:
+			for i in 8:
+				var q := at + Vector3(0, 0, r).rotated(Vector3.UP, [0, 1, -1, 2, -2, 3, -3, 4][i] * PI / 4)
+				if not p.hits(q, 0.3) and p.clear(at.move_toward(q, 0.3), q) and p.path(p.spots.street, q).size() > 1: return q
+	return null
+
+
 ## Who to go to with what's been found.
 func errands() -> Array:
 	var out := []

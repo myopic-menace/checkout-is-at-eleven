@@ -60,9 +60,10 @@ func _ready() -> void:
 
 func _open(g: Game, what: String) -> void:
 	Controls.pad = true
+	get_tree().paused = false
 	g.robot = null # nobody plays it by itself
 	match what:
-		"bag0", "bag1", "bag2":
+		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()
 			g.bag(what.right(1).to_int())
 		"card":
@@ -71,6 +72,17 @@ func _open(g: Game, what: String) -> void:
 			g.ui.over.get_child(-1).big = true
 		"pause": g.pause()
 		"settings": g.settings()
+		"settings2":
+			g.settings()
+			g.ui.over.get_child(-1).at_ = 3
+		"big":
+			Settings.big = true
+			Settings.apply()
+			g.settings()
+		"buttons": g._over(Said.Buttons.new({"back": g.close_top}))
+		"said":
+			for q: Array in [["Maureen", "You're late. You're not late. I say it to everybody."], ["You", "Morning."], ["Maureen", "The cart's outside the laundry. It squeaks. It means it nicely."]]: Said.note(q[0], q[1], Cast.ink(q[0]))
+			g._over(Said.new({"back": g.close_top}))
 		"maker": g.play(Maker.new())
 		"title": g.title()
 		"bed": g.play(Small.Bed.new({}))

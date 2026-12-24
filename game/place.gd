@@ -698,6 +698,14 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	return out
 
 
+## What colour the ground is, for the map.
+func paint(x: int, z: int) -> Color: return _ground_c[z * w + x]
+
+
+func underfoot(p: Vector3) -> int:
+	return _ground_p[clampi(floori(p.z), 0, d - 1) * w + clampi(floori(p.x), 0, w - 1)]
+
+
 func room_of(p: Vector3) -> int:
 	var x := floori(p.x)
 	var z := floori(p.z)
