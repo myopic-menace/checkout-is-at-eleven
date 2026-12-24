@@ -48,7 +48,7 @@ func _ready() -> void:
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
 		g.story.running = true
-		if f[0] in ["ears", "lead"]: g.story.now.start.call()
+		if f[0] in ["ears", "lead", "pegs", "pie"]: g.story.now.start.call()
 		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
 		for k in 14: await get_tree().process_frame
 		if f.size() > 3 and f[3] != "": g.stage.zoom = f[3].to_float()

@@ -130,6 +130,9 @@ func begin(old_one: bool) -> void:
 			title()
 			return
 		ui.black.color = Color.BLACK
+	for p: Variant in towns.values(): # another game, another town
+		if is_instance_valid(p) and p != place: p.queue_free()
+	towns = {}
 	playing = true
 	busy -= 1
 	await story.start()

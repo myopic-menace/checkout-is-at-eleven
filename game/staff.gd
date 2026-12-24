@@ -121,7 +121,7 @@ func _line() -> void:
 		t.p.things["bigwash"].use = false
 		t.p.things["bigwash"].node.set_meta("always", true)
 	for i in 3:
-		if t.p.things.has("peg%d" % i): continue
+		if t.p.things.has("peg%d" % i) or G.did("pegs:peg%d" % i): continue
 		t.add("d_bigpeg", [21.6, 29.0, 36.4][i], 28.2, 0, {}, {"id": "peg%d" % i, "name": "A peg", "free": true})
 	if not G.did("doris_line"):
 		G.done("doris_line")

@@ -4,7 +4,7 @@ class_name Small2
 
 ## Socks, face down. Turn two over; if they match they're a pair. `n` is how many pairs there are.
 class Pairs extends Mini:
-	const ACROSS := 6
+	var across := 6
 	var cards: Array = [] # [which sock, how far it's turned over, whether it's been paired]
 	var at := 0
 	var up: Array = []
@@ -16,6 +16,7 @@ class Pairs extends Mini:
 		var n: int = o.get("n", 6)
 		for i in n * 2: cards.append([i / 2, 0.0, false])
 		cards.shuffle()
+		across = 6 if n < 7 else 8
 
 	func auto() -> void:
 		if hold > 0.0: return
@@ -55,8 +56,8 @@ class Pairs extends Mini:
 			if e.is_action_pressed("g_" + Small.WAYS[i][0]):
 				get_viewport().set_input_as_handled()
 				var d: Vector2 = Small.WAYS[i][1]
-				var rows := ceili(cards.size() / float(ACROSS))
-				at = posmod(at % ACROSS + int(d.x), ACROSS) + posmod(at / ACROSS + int(d.y), rows) * ACROSS
+				var rows := ceili(cards.size() / float(across))
+				at = posmod(at % across + int(d.x), across) + posmod(at / across + int(d.y), rows) * across
 				at = mini(at, cards.size() - 1)
 				Sound.play("tick", -14.0)
 				return
@@ -69,9 +70,10 @@ class Pairs extends Mini:
 			_turn(at)
 
 	func _spot(i: int) -> Rect2:
-		var rows := ceili(cards.size() / float(ACROSS))
-		var s := Vector2(124, 128)
-		return Rect2(area.get_center() + Vector2((i % ACROSS - (ACROSS - 1) / 2.0) * 136 - s.x / 2, (i / ACROSS - (rows - 1) / 2.0) * 140 - s.y / 2 + 10), s)
+		var rows := ceili(cards.size() / float(across))
+		var wide := 816.0 / across
+		var s := Vector2(wide - 12, 128)
+		return Rect2(area.get_center() + Vector2((i % across - (across - 1) / 2.0) * wide - s.x / 2, (i / across - (rows - 1) / 2.0) * 140 - s.y / 2 + 10), s)
 
 	func _draw() -> void:
 		frame(o.get("head", "Odd socks"), "%s to look, %s to turn it over" % [Controls.key("move"), Controls.key("use")])
@@ -165,7 +167,7 @@ class Basket extends Mini:
 		var c := area.get_center()
 		draw_rect(Rect2(area.position + Vector2(0, 56), Vector2(880, 440)), Color("22406a"))
 		draw_rect(Rect2(area.position + Vector2(0, 430), Vector2(880, 66)), Color("3e6a34"))
-		for i in 9: draw_circle(area.position + Vector2(40 + i * 100, 62 + (i % 2) * 12), 52, Color("3e6a34") if i % 2 else Color("4a7a3a"))
+		for i in 15: draw_circle(area.position + Vector2(34 + i * 58, 84 + (i % 3) * 7), 31, Color("3e6a34") if i % 2 else Color("4a7a3a"))
 		for q: Array in falling: _pear(c + Vector2(q[0], q[1]), q[4], q[3])
 		var b := c + Vector2(x, 200 + bump * 6)
 		draw_colored_polygon(PackedVector2Array([b + Vector2(-80, -26), b + Vector2(80, -26), b + Vector2(60, 34), b + Vector2(-60, 34)]), Color("a87844"))
@@ -253,7 +255,10 @@ class Chop extends Mini:
 		var y := spot.y - 150 + knife * 96
 		draw_rect(Rect2(spot.x - 9, y, 18, 92), Color("d8e0e8"))
 		draw_rect(Rect2(spot.x - 12, y - 74, 24, 78), Color("3a2a30"))
-		text(area.position + Vector2(24, 460), said, 26, UI.PINK if run < 4 else UI.TEAL, Kit.bold)
+		var bowl := area.position + Vector2(730, 452)
+		for i in good: draw_circle(bowl + Vector2(sin(i * 2.4) * (16 + i * 2.6), -34 - (i % 5) * 7 - i * 0.7), 10, Color(WHAT[i % 5]))
+		draw_colored_polygon(PackedVector2Array([bowl + Vector2(-100, -34), bowl + Vector2(100, -34), bowl + Vector2(64, 30), bowl + Vector2(-64, 30)]), Color("3a8a8a"))
+		text(area.position + Vector2(24, 446), said, 26, UI.PINK if run < 4 else UI.TEAL, Kit.bold)
 		text(area.position + Vector2(730, 40), "%d of %d" % [good, notes.size()], 26, UI.AMBER, Kit.bold)
 
 
@@ -309,6 +314,6 @@ class Balance extends Mini:
 			draw_circle(Vector2(-14, -10), 11, Color("ffb428") if i % 3 == 0 else Color("d89850") if i % 3 == 1 else Color("c86a3a"))
 			draw_circle(Vector2(12, -9), 9, Color("fff0d8") if i % 2 else Color("e87a5a"))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		bar(area.position + Vector2(320, 26), 330, gone, UI.TEAL)
-		text(area.position + Vector2(670, 42), "nearly there" if gone > 0.7 else "table eleven", 20, UI.DIM)
+		bar(area.position + Vector2(400, 26), 280, gone, UI.TEAL)
+		text(area.position + Vector2(700, 42), "nearly there" if gone > 0.7 else "table eleven", 20, UI.DIM)
 		if ouch > 0.0: middle(area.get_center() - Vector2(0, 120), "It's all right. Nothing falls very fast up here.", 26, UI.PINK, Kit.bold)
