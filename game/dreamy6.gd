@@ -188,6 +188,55 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(v(0, 0, 0), 0.26, 0.26, 0.06, GOLD).bar(v(0, 0, 0), v(0, 1.0, 0), 0.04, GOLD).at(v(0, 1.1, 0.05), v(-40, 0, 0)).box(v(0, 0, 0), v(0.9, 0.6, 0.06), CARD, 0, 0.4)
 			for i in 3: m.box(v(-0.05 + i * 0.03, 0.16 - i * 0.14, 0.05), v(0.6 - i * 0.12, 0.05, 0.02), INKY)
 			m.at()
+		"d_bigcard": # one that's been written on, big enough to be argued over: `words` is lines of it
+			m.size = v(0.7, 1.3, 0.5)
+			var cl: Array = o.get("words", ["..."])
+			var ch_ := 0.5 + cl.size() * 0.42
+			for x: float in [-1.0, 1.0]: m.bar(v(x, 0, -0.1), v(x, 1.2, -0.1), 0.05, GOLD)
+			m.at(v(0, 1.2 + ch_ * 0.4, 0), v(-24, 0, 0)).box(v(0, 0, 0), v(3.5, ch_, 0.08), CARD, 0, 0.45)
+			for i in cl.size(): m.say(v(0, (cl.size() - 1) * 0.21 - i * 0.42, 0.06), v(0, 0, 0), str(cl[i]), 0.42, INKY)
+			m.at()
+		"d_onshow": # what's behind a door on the television: n is which
+			m.size = v(0, 0, 0)
+			match n:
+				0: # a counter, with a ticket machine on it
+					m.box(v(0, 0.55, 0.6), v(3.0, 1.1, 0.8), Color("6a4028"), 1, 0.05).box(v(0, 1.13, 0.6), v(3.2, 0.1, 1.0), Color("8a5a3a"), 1)
+					m.box(v(1.0, 1.4, 0.7), v(0.4, 0.5, 0.3), Color("d84a4a"), 0, 0.2).box(v(1.0, 1.2, 0.92), v(0.2, 0.3, 0.02), CARD, 0, 0.5)
+					m.box(v(0, 4.4, 0), v(3.0, 0.8, 0.1), INKY).say(v(0, 4.4, 0.07), v(0, 0, 0), "COMPLAINTS", 0.5, Color("ffb0a0"))
+				1: # the sea, stood on its end, and two of who lives in it
+					m.box(v(0, 2.6, 0), v(3.6, 5.2, 0.5), Color("2a8ab0"), 19, 0.3)
+					for i in 7: m.ball(v(-1.4 + i * 0.47, 5.2 + sin(i * 1.9) * 0.14, 0.1), v(0.3, 0.2, 0.3), Color("e8f8ff"), 0, 0.4)
+					for i in 2:
+						var fx := -0.7 + i * 1.5
+						var fy := 1.9 + i * 1.3
+						var fc := Color("ff9a4a") if i == 0 else Color("ffd84a")
+						m.ball(v(fx, fy, 0.42), v(0.62, 0.42, 0.24), fc, 0, 0.25).ball(v(fx - 0.7, fy, 0.4), v(0.26, 0.4, 0.1), fc.darkened(0.15), 0, 0.2)
+						m.ball(v(fx + 0.3, fy + 0.1, 0.66), Vector3.ONE * 0.14, WHITE, 0, 0.5).ball(v(fx + 0.34, fy + 0.1, 0.78), Vector3.ONE * 0.07, INKY)
+				3: # a door, and a door, and a door, and an ant
+					for i in 5:
+						var sc := pow(0.72, i)
+						m.box(v(0, 2.5 * sc, i * 0.16), v(3.2 * sc, 5.0 * sc, 0.12), Color("4a7a3a").lightened(i * 0.09), 17, 0.08).ball(v(1.2 * sc, 2.4 * sc, i * 0.16 + 0.1), Vector3.ONE * 0.12 * sc, GOLD, 0, 0.5)
+					m.ball(v(0, 0.34, 1.0), v(0.13, 0.2, 0.12), Color("d8e8f0"), 0, 0.3).ball(v(0, 0.6, 1.0), Vector3.ONE * 0.12, INKY)
+				4: # an eye, and it's shut
+					m.ball(v(0, 2.6, -0.5), v(1.9, 2.4, 0.9), Color("5a4a78"), 6, 0.12, 12, 20)
+					for i in 11:
+						var a := lerpf(-1.1, 1.1, i / 10.0)
+						m.bar(v(sin(a) * 1.7, 2.2 - cos(a) * 0.7, 0.34), v(sin(a) * 2.2, 1.5 - cos(a) * 1.1, 0.8), 0.07, INKY)
+			m.at()
+		"d_worn": # a barrel, with braces
+			m.size = v(0, 0, 0)
+			m.cyl(v(0, 0.35, 0), 0.4, 0.46, 0.35, Color("9a6a3c"), 1, 0.03, 14).cyl(v(0, 0.7, 0), 0.46, 0.4, 0.4, Color("9a6a3c"), 1, 0.03, 14)
+			for y_: float in [0.46, 0.96]: ring(m, v(0, y_, 0), 0.45, 0.035, Color("5a5a64"), 0.05, 18, true)
+			for x: float in [-0.2, 0.2]: m.bar(v(x, 1.05, 0.36), v(x * 0.8, 1.36, 0.0), 0.04, Color("c84a4a"))
+		"d_beeling":
+			m.size = v(0, 0, 0)
+			m.ball(v(0, 0, 0), v(0.16, 0.12, 0.12), Color("ffc830"), 0, 0.5).ball(v(-0.05, 0, 0), v(0.05, 0.125, 0.125), INKY).ball(v(0.06, 0, 0), v(0.03, 0.12, 0.12), INKY)
+			for z: float in [-0.12, 0.12]: m.ball(v(0, 0.13, z), v(0.07, 0.05, 0.12), Color("e8f8ff"), 0, 0.6)
+		"d_jokebit": # some of a joke, got loose
+			m.size = v(0, 0, 0)
+			var jw := str(o.get("words", "..."))
+			m.soft(v(0, 0, 0), v(jw.length() * 0.27 + 0.9, 1.05, 0.3), 0.35, Color("fff4dc"), 0, 0.12).say(v(0, 0, 0.18), v(0, 0, 0), jw, 0.62, INKY)
+			m.ball(v(-0.5, -0.66, 0), Vector3.ONE * 0.16, Color("fff4dc"), 0, 0.7).ball(v(-0.72, -0.98, 0), Vector3.ONE * 0.09, Color("fff4dc"), 0, 0.7).light(v(0, 0, 0.8), Color("ffe0b0"), 0.5, 4.0)
 		"d_barrier":
 			m.size = v(3, 1, 0.3)
 			for x: float in [-1.5, 1.5]: m.cyl(v(x, 0, 0), 0.22, 0.2, 0.08, GOLD).bar(v(x, 0, 0), v(x, 0.95, 0), 0.05, GOLD, 0, 0.1).ball(v(x, 1.0, 0), Vector3.ONE * 0.1, GOLD, 0, 0.3)

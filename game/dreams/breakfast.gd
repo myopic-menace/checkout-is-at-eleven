@@ -18,7 +18,7 @@ func steps() -> Array:
 		{"id": "sunny", "goal": "Find out whose breakfast this is", "sub": "There's a fried egg waving.", "at": "@Sunny", "do": _sunny},
 		{"id": "bacon", "goal": "Get over the coffee", "sub": "The bacon would reach, if it weren't so curly.", "at": "curl", "tool": "iron", "do": _bacon, "no": {"vacuum": "It got most of the way up the hose and then thought better of it."}},
 		{"id": "steam", "goal": "Clear the steam", "sub": "It's hiding the pancakes.", "at": ["steam0", "steam1", "steam2"], "tool": "vacuum", "do": _steam, "no": {"iron": "It's made MORE steam."}},
-		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
+		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them. They're springy: press {use} as you land.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
 		{"id": "harlan", "goal": "Have a word with Harlan", "at": "@Harlan", "do": _harlan},
 		{"id": "ring", "goal": "Send it back", "sub": "There's only one bell that kitchen listens to.", "at": "@The Bell", "do": _ring},
 		{"id": "bed", "goal": "Make the bed", "sub": "It was under the butter.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -30,7 +30,14 @@ func build() -> void:
 	river(0, 40, 76, 6, "4a2a1c")
 	river(46, 0, 5, 40, "4a2a1c")
 	for i in 10: p.walk_round(CUP.x, CUP.y, 13.0 - i * 1.0, 0.6 * (i + 1))
-	add("d_pancakes", CUP.x, CUP.y, 0, {"n": 10, "r": 13.0, "dr": 1.0, "h": 0.6}).position.y = 0.0 # it is the hill, it isn't on it
+	_cakes = []
+	_give = []
+	for i in 10:
+		var n := add("d_pancakes", CUP.x, CUP.y, 0, {"n": 10, "r": 13.0, "dr": 1.0, "h": 0.6, "only": i})
+		n.position.y = 0.0 # it is the hill, it isn't on it
+		_cakes.append(n)
+		_give.append([0.0, 0.0])
+	spring = Spring.new(g, 4.6, 2.3)
 	add("d_knife", 48.5, 31.5, 0, {}, {})
 	p.walk(45.0, 30.5, 7, 2, 0.1)
 	p.spots = {"in": Vector3(62, 0, 53)}
@@ -101,6 +108,33 @@ func tick(dt: float) -> void:
 		if n: n.rotation.y += dt * 0.25
 
 
+	_springs(dt)
+
+
+var spring: Spring
+var _cakes: Array = [] # every pancake
+var _give: Array = [] # and how far down it's been trodden, and how fast it's coming back
+var _on := -1
+
+
+## They sag when they're stood on, and they come back up, and so do you.
+func _springs(dt: float) -> void:
+	var on := clampi(roundi(p.floor_at(you()) / 0.6) - 1, -1, 9) if Vector2(you().x - CUP.x, you().z - CUP.y).length() < 13.2 else -1
+	var climbing: bool = G.step_id == "breakfast_climb" and g.busy == 0 and g.robot == null
+	if climbing: spring.tick(dt, on >= 0 and on < 9)
+	elif spring.up > 0.0 and g.busy == 0: spring.stop()
+	if on >= 0 and on < 9: # the last one's got a table on it
+		if on != _on and spring.up <= 0.0: _give[on][1] -= 1.6
+		elif climbing and spring.landed > 0.0: _give[on][1] -= spring.landed * 0.34
+	_on = on
+	for i in _cakes.size():
+		var q: Array = _give[i]
+		q[1] += (-q[0] * 190.0 - q[1] * 7.0) * minf(dt, 0.03)
+		q[0] = clampf(q[0] + q[1] * minf(dt, 0.03), -0.34, 0.16)
+		_cakes[i].position.y = q[0]
+	if climbing and on >= 0 and spring.up <= 0.02: g.jump = maxf(0.001, _give[on][0])
+
+
 func _sunny(_id: String) -> void:
 	g.cam(Vector3(CUP.x, 3, CUP.y), 34.0)
 	await g.talk(["Room 5. It's a bit bigger on the inside."])
@@ -124,6 +158,7 @@ func _steam(id: String) -> void:
 
 
 func _top(_id: String) -> void:
+	await spring.settle()
 	g.cam(Vector3(CUP.x, 6, CUP.y), 30.0)
 	await g.wait(1.4)
 	await g.talk(["From up here you can see the whole table. It goes all the way to the edge, and then there's a chair."])

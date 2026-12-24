@@ -14,6 +14,8 @@ var watch: Node3D # what the camera follows, instead of the player
 var lean := Vector3.ZERO # how far it's moved over, so that whoever's talking can be seen
 var zoom := 11.5
 var want_zoom := 11.5
+var close := 1.0 # a little nearer, while somebody's talking
+var want_close := 1.0
 var shake := 0.0
 var _shot: TextureRect
 var _edge: MeshInstance3D
@@ -185,7 +187,8 @@ func _lamps(on: float) -> void:
 
 
 func _process(dt: float) -> void:
-	zoom = lerpf(zoom, want_zoom, 1.0 - exp(-dt * 6.0))
+	close = lerpf(close, want_close, 1.0 - exp(-dt * 3.0))
+	zoom = lerpf(zoom, want_zoom * close, 1.0 - exp(-dt * 6.0))
 	cam.size = zoom
 	var bg := env.background_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and (place.sky or place.beyond) else 0.0))
@@ -209,13 +212,14 @@ func _process(dt: float) -> void:
 ## How far to move over for all of these to be well in the picture, clear of the edges and of what's being said. The last ones matter most.
 func over_to(at: Vector3, all: Array[Vector3]) -> Vector3:
 	var b := cam.global_basis
-	var wide := want_zoom * float(view.size.x) / view.size.y
+	var tall := want_zoom * want_close
+	var wide := tall * float(view.size.x) / view.size.y
 	var x := 0.0
 	var y := 0.0
 	for q in all:
 		var v := q - at
 		x += _into(v.dot(b.x) - x, -wide * 0.38, wide * 0.38)
-		y += _into(v.dot(b.y) - y, -want_zoom * 0.1, want_zoom * 0.34)
+		y += _into(v.dot(b.y) - y, -tall * 0.1, tall * 0.34)
 	return b.x * x + b.y * y
 
 

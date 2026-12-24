@@ -282,7 +282,7 @@ class Balance extends Mini:
 		pace += Controls.stick().x * dt * 4.2
 		pace *= exp(-dt * 0.9)
 		lean += pace * dt
-		gone += dt * 0.055
+		gone += dt * float(o.get("pace", 0.055))
 		if absf(lean) > 1.0:
 			drops += 1
 			ouch = 1.1

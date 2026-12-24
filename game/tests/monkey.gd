@@ -47,7 +47,11 @@ func _ready() -> void:
 var _was := 0
 
 
-func _process(_dt: float) -> void: # somebody's finished something twice
+var _busy_for := 0.0
+var _used := ""
+func _process(dt: float) -> void: # somebody's finished something twice
+	if g and g.busy > 0 and _busy_for == 0.0: _used = "%s, near %s, asked %s" % [G.place, g.near, g.ui.talk_text.text.left(60)] # what it was doing, if it never comes back
+	_busy_for = _busy_for + dt if g and g.busy > 0 else 0.0
 	if g and g.busy < 0 and _was >= 0:
 		bad += 1
 		print("BELOW NOTHING at ", g.story.now.get("id", "nothing"), " in ", G.place)
@@ -156,7 +160,7 @@ func _settle(id: String, again := true) -> void:
 	elif G.place == "town" and g.place.path(g.you.position, Vector3(34, 0, 36)).is_empty(): why = "walled in"
 	if why != "":
 		bad += 1
-		print("STUCK at ", id, " now ", g.story.now.get("id", "nothing"), " in ", G.place, ": ", why, ", busy ", g.busy, ", pages ", g.ui.over.get_children().map(func(c: Node) -> String: return "%s%s %s" % [c.get_script().get_global_name() if c.get_script().get_global_name() else c.get_script().resource_path + str(c.get("o")).left(60), " ended" if c.ended else "", c.is_queued_for_deletion()]), " paused " if get_tree().paused else "", " game ", g.game_on)
+		print("STUCK at ", id, " now ", g.story.now.get("id", "nothing"), " in ", G.place, ": ", why, ", busy ", g.busy, ", pages ", g.ui.over.get_children().map(func(c: Node) -> String: return "%s%s %s" % [c.get_script().get_global_name() if c.get_script().get_global_name() else c.get_script().resource_path + str(c.get("o")).left(60), " ended" if c.ended else "", c.is_queued_for_deletion()]), " paused " if get_tree().paused else "", " game ", g.game_on, " talk ", g.ui.talk.visible, " ", g.ui.talk_name.text, ": ", g.ui.talk_text.text.left(80), " asking ", g.ui._asking, " aloft ", g.aloft, " since ", snappedf(_busy_for, 0.1), " s, from ", _used)
 
 
 func _stick(v: Vector2) -> void:

@@ -65,6 +65,9 @@ func play(n: String, db := 0.0, pitch := 1.0) -> void:
 	p.play()
 
 
+var hushed := false # somebody's talking
+
+
 func music(n: String) -> void:
 	if quiet or n == _playing:
 		return
@@ -103,7 +106,7 @@ func static_noise(level: float) -> void:
 func _process(dt: float) -> void:
 	if quiet:
 		return
-	var want := _db(Settings.music) - 9.0 - (8.0 if _hiss_to > 0.0 else 0.0) - (7.0 if get_tree().paused else 0.0) # and quieter on your break
+	var want := _db(Settings.music) - 9.0 - (8.0 if _hiss_to > 0.0 else 0.0) - (7.0 if get_tree().paused else 0.0) - (3.0 if hushed else 0.0) # and quieter on your break
 	if _tune.playing:
 		_tune.volume_db = move_toward(_tune.volume_db, want, dt * (30.0 if _tune.volume_db > -30.0 else 90.0))
 	if _old.playing:

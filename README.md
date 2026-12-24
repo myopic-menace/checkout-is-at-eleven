@@ -6,7 +6,7 @@ Housekeeping at a roadside motel in Yawning Gap, a small town a long way from an
 
 ## Building it
 
-It's made with [Godot 4.8](https://godotengine.org). Everything in the world is drawn by code; the paintings, the typefaces and the music are the only files.
+It's made with [Godot 4.8](https://godotengine.org). Everything in the world is drawn by code; the paintings, the typefaces, the music and the sounds are the only files. Eight of the sounds are recordings (`art/sounds`).
 
 | | |
 |---|---|

@@ -25,7 +25,7 @@ void fragment() {
 	}
 	float seen = sight(at);
 	if (world_at.y > 2.62) seen = max(seen, open_sky);
-	if (world_at.y > 500.0) seen = 1.0; // portraits live far above the world
+	if (world_at.y > 500.0 || world_at.y < -4.0) seen = 1.0; // portraits live far above the world, and clouds a long way under it
 	c = mix(c, flash.rgb, flash.a);
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;

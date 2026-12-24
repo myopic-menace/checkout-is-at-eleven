@@ -168,6 +168,37 @@ func _open(g: Game, what: String) -> void:
 				sh.y = what.right(1).to_int() * Shaft.GAP
 				sh.landed = -1
 			for k in 60: await get_tree().process_frame
+		"buzz":
+			g.play(Buzz.new({"rival": "The Host", "asked": Gameshow.ASKED, "quips": ["I got one RIGHT! Somebody ring my MOTHER!"], "cheers": ["CORRECT! They've done this BEFORE!"]}))
+			for k in 220: await get_tree().process_frame
+		"wobbly": g.play(Jelly.Wobbly.new({"head": "Hold it steady", "pace": 0.085}))
+		"bounce":
+			G.step_id = "jelly_words"
+			(g.story.dream() as Jelly)._bits = []
+			(g.story.dream() as Jelly)._loosen()
+			for k in 30: await get_tree().process_frame
+			(g.story.dream() as Jelly).spring.go = 3
+			(g.story.dream() as Jelly).spring.vy = 14.0
+			(g.story.dream() as Jelly).spring.up = 0.1
+			for k in 25: await get_tree().process_frame
+		"ride":
+			g.robot = null
+			g.ride.on = true
+			g.ride._slow = -99.0
+			g.ride._got = 1.0
+			g._going = Vector3(8, 0, 0)
+			g.you.turn(PI / 2, true)
+			Input.action_press("g_run")
+			for k in 14:
+				g.ride._lean = -0.12
+				await get_tree().process_frame
+				Input.action_press("g_right", 0.7)
+				Input.action_press("g_down", 0.7)
+		"dust":
+			g.dust(1.6)
+			for k in 3: g._dusty().puff(g.you.position + Vector3(-0.5 - k * 0.5, 0.1, 0.5 + k * 0.5), Vector3(0, 0.4, 0), 0.13, g._floor_color())
+			g.puffs._process(0.13)
+			g.puffs.set_process(false)
 		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
 		"stack": g.play(Small.Stack.new({"head": "Best white", "n": 7}))
 		"swing": g.play(Small.Swing.new({"head": "The first"}))
