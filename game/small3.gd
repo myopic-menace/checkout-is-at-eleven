@@ -65,6 +65,7 @@ class Carry extends Mini:
 	const LONG := 3000.0
 
 	func auto() -> void: gone = 1.0
+	func best_yet() -> float: return 1.0 / (1.0 + drops * 0.5)
 
 	func _input(e: InputEvent) -> void:
 		if e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT: push = 1.0 if e.pressed else 0.0
@@ -87,7 +88,7 @@ class Carry extends Mini:
 		v = move_toward(v, maxf(push, clampf(Controls.stick().x, 0.0, 1.0)), dt * 2.2)
 		pace += (-20.0 * slop - 1.3 * pace) * dt - (v - was) * 3.4 * hard
 		var before := gone
-		gone += v * dt * 0.095
+		gone += v * dt * 0.095 * float(o.get("quick", 1.0))
 		walk += v * dt * 9.0
 		for i in EDGES:
 			var at := (i + 1.0) / (EDGES + 1.0)
@@ -209,6 +210,8 @@ class Stoke extends Mini:
 	func auto() -> void:
 		if room(): _throw()
 
+	func best_yet() -> float: return 1.0 / (1.0 + smothered * 0.4)
+
 	func _input(e: InputEvent) -> void:
 		if not pressed(e): return
 		get_viewport().set_input_as_handled()
@@ -245,7 +248,7 @@ class Stoke extends Mini:
 		fuel = maxf(0.0, fuel - dt * Settings.by(0.115, 0.15))
 		blaze = move_toward(blaze, 0.0 if fuel < 0.02 else 0.3 + fuel * 0.7, dt * 1.5)
 		var was := winks
-		winks = minf(40.0, winks + dt * 3.4 * blaze if fuel > 0.02 else winks)
+		winks = minf(40.0, winks + dt * 3.4 * blaze * float(o.get("quick", 1.0)) if fuel > 0.02 else winks)
 		if int(was / 10.0) != int(winks / 10.0): Sound.play("good", -8.0, 0.8 + winks * 0.01)
 		if winks >= 40.0:
 			Sound.play("win", -4.0)
@@ -337,9 +340,11 @@ class Ease extends Mini:
 	var done := 0.0
 	var held := false
 	var hurt := 0.0
+	var down := false # the button, whatever's made of it
 	var slips := 0
 	var said := ""
 	var shown := 0.0
+	var _late := false
 	const LOW := 0.3 # less than this and nothing's happening
 
 	func most() -> float: return minf(0.96, float(o.rounds[n][1]) * Settings.by(1.12, 1.0))
@@ -350,9 +355,19 @@ class Ease extends Mini:
 		var mouse: bool = e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT
 		if not mouse and not e.is_action("g_use"): return
 		get_viewport().set_input_as_handled()
-		held = e.is_pressed()
+		down = e.is_pressed()
+
+	func best_yet() -> float: return 1.0 / (1.0 + slips * 0.4)
+
+	func hold_on(secs: float) -> void:
+		super(secs)
+		_late = true
 
 	func step(dt: float) -> void:
+		if _late: # held since before it began
+			_late = false
+			down = Input.is_action_pressed("g_use") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+		if not robot: held = down
 		hurt = maxf(0.0, hurt - dt)
 		shown = maxf(0.0, shown - dt)
 		if ended: return
@@ -384,7 +399,6 @@ class Ease extends Mini:
 				n += 1
 				done = 0.0
 				strain = 0.0
-				held = false
 
 	func _draw() -> void:
 		frame(o.get("head", "Gently"), "Hold %s, and ease off before it goes." % Controls.key("use"))
@@ -765,6 +779,7 @@ class Horn extends Mini:
 	var bye := 0.0
 
 	func begin() -> void: _deal()
+	func best_yet() -> float: return 1.0 / (1.0 + slips * 0.5)
 
 	func _deal() -> void:
 		tune = []
@@ -877,7 +892,10 @@ class Horn extends Mini:
 			var on := i < l.size()
 			if on or lit < 0: # till it's been said, all you're told is that there's one to come
 				var q := (62.0 if l[i] else 24.0) if on else 24.0
-				if not on: draw_circle(Vector2(x + wide / 2, at_.y), 5, Color(1, 1, 1, 0.3))
+				if not on and slips < 3: draw_circle(Vector2(x + wide / 2, at_.y), 5, Color(1, 1, 1, 0.3))
+				elif not on: # it's written down for anybody who's had a few goes
+					draw_line(Vector2(x + 12, at_.y), Vector2(x + wide - 11, at_.y), Color(1, 1, 1, 0.3), 24)
+					for e: float in [12.0, wide - 12.0]: draw_circle(Vector2(x + e, at_.y), 12, Color(1, 1, 1, 0.3))
 				else:
 					draw_line(Vector2(x + 12, at_.y), Vector2(x + q - 11, at_.y), col, 24)
 					for e: float in [12.0, q - 12.0]: draw_circle(Vector2(x + e, at_.y), 12, col)

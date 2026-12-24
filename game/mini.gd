@@ -59,6 +59,7 @@ func _process(dt: float) -> void:
 	if robot and t > 0.4 and not ended:
 		auto()
 	step(dt)
+	if not ended and o.has("need") and best_yet() < float(o.need): end(best_yet(), 1.0) # there's no winning that one, so nobody has to sit through the rest
 	queue_redraw()
 
 
@@ -68,6 +69,10 @@ func carries(_way: String) -> bool: return false
 
 func auto() -> void:
 	end(1.0)
+
+
+## The best it could still end up as, the way it's gone so far. The machine in the diner stops a go that's lost.
+func best_yet() -> float: return 1.0
 
 
 ## Whether it's got its own way of being left, and says so. For the rest there's the back button, which stops and offers to skip it.

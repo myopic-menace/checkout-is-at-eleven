@@ -18,6 +18,8 @@ const ALL := {
 	"ease": ["Gently does it", "It's been stuck since 1911. It can wait another second.", ["cabin:general"]],
 }
 const LIVES := 3
+const MORE := ["It's a bit harder. It's a bit pleased.", "It's stopped going easy on you. That was easy.", "It's sat up a little.", "It makes a noise like a small parade.", "It says it knew somebody who got this far. Once.", "A light's come on that Bev's never seen."]
+const AGAIN := ["It's the same round again. It didn't see anything.", "The same one again. It's on your side, really.", "Again. It's told nobody."]
 const HIGH := ["NEW BEST. It's asked for your initials. You put them in. They're in there for good.", "NEW BEST. The machine's playing a tune. Bev's humming it. She doesn't know she is.", "NEW BEST. Somebody in the end booth claps, and goes back to their pie."]
 const LOW := ["GAME OVER, it says. Then, smaller: \"IT WAS LOVELY, THOUGH.\"", "GAME OVER. It gives you your quarter back. It's warm.", "GAME OVER. PLAYER ONE MAY LIE DOWN."]
 
@@ -31,7 +33,7 @@ static func best(k: String) -> int: return int(G.flags.get("cabinet", {}).get(k,
 
 ## Round `n` of that, counting from nought.
 static func deal(k: String, n: int) -> Mini:
-	var o := {"head": "%s, round %d" % [ALL[k][0], n + 1], "cabinet": true, "harder": minf(n * 0.22, 1.8)}
+	var o := {"head": "%s, round %d" % [ALL[k][0], n + 1], "cabinet": true, "harder": minf(n * 0.22, 1.8), "quick": 1.0 + minf(n * 0.09, 0.8), "need": mark(k, n)}
 	match k:
 		"pairs":
 			o["n"] = mini(4 + n, 8)
@@ -52,7 +54,7 @@ static func deal(k: String, n: int) -> Mini:
 			o["tune"] = tune + ["x---"]
 			return Small2.Chop.new(o)
 		"balance":
-			o["pace"] = 0.075
+			o["pace"] = 0.075 * float(o.quick)
 			return Small2.Balance.new(o)
 		"sled":
 			o["what"] = "Mittens"
@@ -63,7 +65,7 @@ static func deal(k: String, n: int) -> Mini:
 			o["rounds"] = [2 + n / 2, 3 + n / 2]
 			return Small3.Horn.new(o)
 		"ease":
-			o["rounds"] = [["The lid", 0.86], ["The hinge", 0.76], ["The very last bit", 0.68]].slice(0, 2 + mini(n / 2, 1))
+			o["rounds"] = [["The shoulder", 0.86], ["The elbow", 0.76], ["That one finger", 0.68]].slice(0, 2 + mini(n / 2, 1))
 			return Small3.Ease.new(o)
 	o.merge({"rival": "The Machine", "asked": Gameshow.ASKED, "quips": ["BEEP. That was me.", "I am a box, and I knew that.", "I have been here since 1981. I've had time.", "BEEP BEEP.", "I do not have a thumb. Think about that."],
 		"cheers": ["CORRECT. I'm flashing.", "YES. A little light's come on.", "RIGHT. I'd clap.", "CORRECT. Tell nobody.", "YES. I felt that in my coin slot."], "jump": "ELEVEN. ...I was adding something up."})
@@ -109,10 +111,10 @@ static func run(g: Game, k: String) -> void:
 			n += 1
 			_keep(k, n)
 			if g.robot and n >= 2: break
-			g.ui.toast("Round %d" % (n + 1), "It's a bit quicker. It's a bit pleased.", UI.AMBER)
+			g.ui.toast("Round %d" % (n + 1), MORE[(n - 1) % MORE.size()], UI.AMBER)
 		else:
 			lives -= 1
-			if lives > 0: g.ui.toast("Two goes left" if lives == 2 else "One go left", "It's the same round again. It didn't see anything.", UI.PINK)
+			if lives > 0: g.ui.toast("Two goes left" if lives == 2 else "One go left", AGAIN[(n + lives) % AGAIN.size()], UI.PINK)
 		await g.wait(0.5)
 	if n > was: await g.talk([HIGH[n % HIGH.size()]])
 	elif lives == 0: await g.talk([LOW[(n + was) % LOW.size()]])
@@ -177,7 +179,7 @@ class Page extends Mini:
 		draw_rect(a, Color("0e1a1c"))
 		draw_rect(a, UI.TEAL, false, 3)
 		text(a.position + Vector2(34, 64), "Again?", 50, UI.PINK, Kit.neon)
-		var small := "Three goes. It gets quicker."
+		var small := "Three goes. It gets harder."
 		text(Vector2(a.end.x - 34 - Kit.ui.get_string_size(small, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, a.position.y + 58), small, 24, UI.TEXT)
 		for i in ids.size():
 			var r := cell(i)

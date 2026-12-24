@@ -514,6 +514,18 @@ func others() -> void:
 	down(JOY_BUTTON_A, false)
 	await frames(100)
 	check(score[0] == 1.0, "an elbow can be eased, in %d seconds" % secs)
+	run.call(Small3.Ease.new({"rounds": [["One", 0.88], ["Two", 0.74]]}))
+	await frames(60)
+	arm = page() as Small3.Ease
+	down(JOY_BUTTON_A, true)
+	for i in 600:
+		await frames(1)
+		if arm.slips == 1 and arm.hurt <= 0.0: break
+	await frames(30)
+	check(arm.held and arm.strain > 0.1, "and somebody who never lets go isn't left with nothing happening")
+	down(JOY_BUTTON_A, false)
+	arm.end(1.0)
+	await frames(20)
 	run.call(Small3.Tone.new({"rounds": [["One", "e8483a"], ["Two", "f0b030"], ["Three", "4ac878"]]}))
 	await frames(60)
 	var lamp := page() as Small3.Tone
@@ -1657,6 +1669,21 @@ func cabinet() -> void:
 	await read_on()
 	check(not on[0] and page() == null and g.busy == 0 and Cabinet.best("choir") == 3, "and three misses is the end of it")
 	check(Settings.by(0.7, 1.0) == usual, "nothing else has got any harder")
+	for q: Array in [["horn", "slips"], ["stoke", "smothered"], ["carry", "drops"], ["balance", "drops"], ["ease", "slips"], ["stack", "lost"], ["basket", "bad"]]:
+		go.call(q[0])
+		await frames(60)
+		var m := page() as Mini
+		var said_so := [false]
+		m.over.connect(func(_s: float) -> void: said_so[0] = true)
+		m.set(q[1], 5)
+		await frames(90)
+		check(said_so[0], "%s stops when there's no winning it" % q[0])
+		for n in 2:
+			await frames(60)
+			(page() as Mini).end(0.0)
+			await frames(20)
+		await frames(50)
+		await read_on()
 	go.call("pairs")
 	await frames(60)
 	await press(JOY_BUTTON_B)

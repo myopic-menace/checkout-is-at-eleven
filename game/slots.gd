@@ -202,6 +202,7 @@ class Naming extends Mini:
 	var name_: Array = []
 	var at := 0
 
+	var _no := 0.0 # how much longer it's to be said that there's nothing there
 	var _held := 0.0 # how long a letter's been being flicked through
 
 	## A saved game's name; or anybody's, with "was" and "then", which is given it.
@@ -215,6 +216,7 @@ class Naming extends Mini:
 
 	## Held up or down, the letters run on.
 	func step(dt: float) -> void:
+		_no = maxf(0.0, _no - dt)
 		var way := int(Input.is_action_pressed("g_up")) - int(Input.is_action_pressed("g_down"))
 		_held = _held + dt if way != 0 else 0.0
 		if _held > 0.4:
@@ -269,7 +271,10 @@ class Naming extends Mini:
 		Sound.play("tick", -14.0, 0.7)
 
 	func done() -> void:
-		if words() == "": return
+		if words() == "":
+			_no = 1.6
+			Sound.play("bonk", -10.0)
+			return
 		if o.has("then"):
 			o.then.call(words())
 			Sound.play("item")
@@ -295,6 +300,7 @@ class Naming extends Mini:
 		middle(Vector2(size.x / 2, size.y / 2 - 110), o.get("head", "What's it called?"), 46, UI.PINK, Kit.neon)
 		for i in LONG:
 			var c := cell(i)
+			c.position.x += sin(t * 50.0) * 6.0 * maxf(0.0, _no - 1.2)
 			draw_rect(c, Color(1.0, 0.3, 0.42, 0.45) if i == at else Color(1, 1, 1, 0.07))
 			middle(c.get_center() + Vector2(0, 14), name_[i], 42, UI.TEXT, Kit.bold)
 			if i == at:
@@ -303,4 +309,5 @@ class Naming extends Mini:
 		draw_rect(done_at(), Color(1.0, 0.3, 0.42, 0.85))
 		middle(done_at().get_center() + Vector2(0, 9), "%s   That's it" % ("Enter" if not Controls.pad else Controls.key("use")), 25, Color.WHITE, Kit.bold)
 		var how := "Type it. Enter when it's right, Esc to leave it as it was." if not Controls.pad else "%s: up and down for the letter, across for the next.    %s rubs one out    %s leaves it as it was" % [Controls.key("move"), Controls.key("tool"), Controls.key("back")]
-		middle(Vector2(size.x / 2, size.y / 2 + 190), how, 21, UI.DIM)
+		if _no > 0.0: how = "It wants a letter in it. Any will do."
+		middle(Vector2(size.x / 2, size.y / 2 + 190), how, 21, UI.DIM if _no <= 0.0 else UI.AMBER)

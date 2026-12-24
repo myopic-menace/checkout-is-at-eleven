@@ -118,6 +118,8 @@ class Basket extends Mini:
 			x = q[0]
 			return
 
+	func best_yet() -> float: return 1.0 / (1.0 + bad * 0.3)
+
 	func step(dt: float) -> void:
 		bump = maxf(0.0, bump - dt * 3.0)
 		if ended: return
@@ -319,6 +321,7 @@ class Balance extends Mini:
 	var ouch := 0.0
 
 	func auto() -> void: gone = 1.0
+	func best_yet() -> float: return 1.0 / (1.0 + drops * 0.5)
 
 	func step(dt: float) -> void:
 		ouch = maxf(0.0, ouch - dt)

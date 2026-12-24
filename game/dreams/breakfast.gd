@@ -54,6 +54,7 @@ func build() -> void:
 	add("d_cup", 8, 34, 60, {}, {"s": 1.3, "solid": true}); add("d_cup", 66, 12, 60, {}, {"s": 2.6, "solid": true})
 	add("d_fork", 42.5, 8, 25, {}, {"s": 3.0, "solid": true}); add("d_fork", 6, 12, -20, {}, {"s": 3.4, "solid": true}); add("d_fork", 56, 14, -30, {}, {"s": 2.4, "solid": true})
 	add("d_egg", 40, 34, 20, {}, {"s": 2.4}); add("d_egg", 10, 8, 70, {}, {"s": 2.6}); add("d_egg", 58, 42, 50, {}, {"s": 0.01})
+	for q: Array in [[38, 54, 1.6], [40, 34, 2.4], [10, 8, 2.6]]: p.block(Vector3(q[0], 0, q[1]), Vector3(1.35, 1, 1.35) * float(q[2])) # over the white, and round the yolk
 	for i in 4: add("d_toast", 42.4, 22, i * 17, {"n": i}, {"s": 1.5, "solid": true} if i == 0 else {"s": 1.5})
 	for i in 5: add("d_toast", 5.4, 24, i * 13, {"n": i}, {"s": 1.8, "solid": true} if i == 0 else {"s": 1.8})
 	add("d_bacon", 28, 4.4, 10, {}, {"s": 1.6}); add("d_bacon", 12, 36.6, 0, {}, {"s": 1.3})
@@ -173,11 +174,15 @@ func _top(_id: String) -> void:
 func _harlan(_id: String) -> void:
 	await g.talk([["Harlan", "Hey. Sorry. I'd get up, but there's another one coming."]])
 	_flyby()
+	await g.wait(1.6)
+	g.cam(p.folk["Harlan"], 8.0)
+	await g.walk(g.you, Vector3(CUP.x + 1.3, 0, CUP.y - 0.9), 2.4, -70.0) # and out of the way of whoever's being talked to
 	await g.talk(["There is. A pancake the size of a trampoline goes by overhead, thinks about it, and carries on.", ["You", "Harlan? Housekeeping. How are you getting on?"], ["Harlan", "Behind. I'm way behind. I'm only up to 2011."]])
 	var i := await g.ask("Harlan", "I've got to be in Tucson by... I've got to be somewhere by something. Haven't I?", ["You're sitting down.", "When did you last taste one?", "Tucson's shut."])
 	await g.talk([[["Harlan", "I'm..."], ["Harlan", "I AM. Huh. There's a chair and everything. When'd that get there?"]], [["Harlan", "Taste one? I just..."], ["Harlan", "...It's got VANILLA in it. Has it always had vanilla in it?"]], [["Harlan", "The whole city?"], ["Harlan", "...Good for them."]]][i])
 
 	await g.talk([["Harlan", "You know what, this is a good pancake. I think it's the last one I want."], ["Harlan", "I don't know who to tell, though. I've never got to the end of one before."], ["The Bell", "Ahem."]])
+	g.cam_back()
 
 
 ## A pancake, going over. It turns, slowly, and it isn't in any hurry.
