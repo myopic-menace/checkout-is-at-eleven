@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.6.0"
+const VERSION := "0.8.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -82,15 +82,19 @@ func _exit_tree() -> void:
 func title() -> void:
 	playing = false
 	Record.back()
-	Record.look(G.saved())
-	Record.look(G.old())
+	Slots.open()
+	var kept := 0
+	for i in Slots.MANY:
+		var d := Slots.read(i)
+		kept += int(not d.is_empty())
+		Record.look(d)
 	Sound.music("title")
 	var rows := []
-	if not G.saved().is_empty():
+	if kept > 0:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
-	rows.append(["New housekeeper", _new, 0, "Start from the first morning, as whoever you like."])
-	if not G.old().is_empty() and not G.saved().is_empty():
-		rows.append(["The one before", func() -> void: G.swap_old(); _from_title(true), 0, "The one you put to one side. " + _how_far(G.old())])
+	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "New game plus. The same town, and the dreams have gone odd."])
+	rows.append(["New housekeeper", _new, 0, "Start from the first morning, as whoever you like." + (" The others stay as they are." if kept > 0 else "")])
+	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d. Swap, name, copy or delete them." % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
 	rows.append(["Leave", func() -> void: leave(), 0, "Everything's saved. The key's under the mat."])
@@ -105,11 +109,12 @@ static func _how_far(d: Dictionary) -> String:
 
 
 func _new() -> void:
-	if G.saved().is_empty():
+	var to := Slots.empty()
+	if to >= 0:
+		G.path = Slots.file(to)
 		_from_title(false)
 		return
-	var m := Mini.Menu.new({"head": "Start over?", "sub": "The one you've got is put to one side, as \"The one before\".", "rows": [["Start over", func() -> void: G.put_by(); close_top(); _from_title(false)], ["Never mind", close_top]], "back": close_top, "at": 1})
-	ui.over.add_child(m)
+	_over(Mini.Menu.new({"head": "It's full up", "sub": "There are eight saved games. Delete one, and there'll be room.", "rows": [["Saved games", func() -> void: close_top(); _over(Slots.new({"game": self}))], ["Never mind", close_top]], "back": close_top}))
 
 
 func _from_title(old_one: bool) -> void:
@@ -281,7 +286,7 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	if which == "town": story.town.p = p
 	p.enter(you.position)
 	story.town.fed(dreaming)
-	if dreaming and story.rounds.on(): story.rounds.after_go()
+	if dreaming: story.rounds.after_go()
 	stage.relight()
 	stage.watch = null
 	stage.zoom = home_zoom() * 1.12
@@ -550,6 +555,18 @@ func turn_tool(way: int) -> void:
 	_said_tool = 1.6
 
 
+## Nothing here needs it, so you tell yourself something instead. See facts.gd.
+func muse() -> void:
+	if busy > 0 or story.now.is_empty(): return
+	if near != "" and place.bright and tool_id() != "" and Facts.told() % 2: # or you have a go anyway
+		use_tool(near)
+		return
+	var n := Facts.told()
+	bark(Facts.here(self))
+	knows("facts")
+	if n + 1 in [25, 75, 150, 300]: ui.toast("%d things you happen to know" % (n + 1), "Nobody asked. You were very interesting.", UI.AMBER)
+
+
 func use_tool(id: String) -> void:
 	if tool_id() == "" or not place.things.has(id) or busy > 0: return
 	busy += 1
@@ -596,7 +613,7 @@ func _process(dt: float) -> void:
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
 const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
-	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
+	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
 	["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0
@@ -624,6 +641,7 @@ func _teach(dt: float) -> String:
 
 
 func _would_help(tip_: String) -> bool:
+	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
 	match tip_:
 		"walk", "run": return G.day == 1
 		"arrow": return ui.target != null
@@ -828,7 +846,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("g_use"):
 		if near != "": use(near)
 	elif e.is_action_pressed("g_tool"):
-		if near != "" and place.bright: use_tool(near)
+		if near != "" and place.bright and tool_id() != "" and story.takes(near): use_tool(near)
+		else: muse()
 	elif e.is_action_pressed("g_next"): turn_tool(1)
 	elif e.is_action_pressed("g_prev"): turn_tool(-1)
 	elif e.is_action_pressed("g_bag"): bag()
@@ -838,7 +857,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]: _look_from(0.92 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.08)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: _click(e.position)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
-		if near != "" and place.bright: use_tool(near)
+		if near != "" and place.bright and tool_id() != "" and story.takes(near): use_tool(near)
+		else: muse()
 
 
 func _click(at: Vector2) -> void:

@@ -122,8 +122,34 @@ const MIND := {
 	"orbit": {"mix": ["Breakfast,", "in Orbit"], "place": "a diner, hon, only there's no DOWN", "stuff": "coffee",
 		"leak": [["d_toastrock", {"n": 1}, 0.6], ["d_stool0", {}, 1.3], ["d_regular", {"n": 2}, 1.0], ["d_plate0", {"n": 1}, 1.8], ["d_star", {"s": 1.6}, 1.0]],
 		"things": [["d_plate0", {"n": 0}, 1.2, "Somebody's eggs"], ["d_stool0", {}, 0.9, "A stool with a spin on it"], ["d_toastrock", {"n": 3}, 0.24, "Toast, in orbit"]], "run": ["breakfasts", "d_plate0", "Order UP! No, it's gone up. Order DOWN!", 0.9],
-		"voice": "There's {stuff} on table four, and table four's DELIGHTED. What do I even charge for that?", "lost": "I went out to the walk-in for butter, hon. I walked in. It's {place}.", "met": "{who} asked me what I'M having. Just like that. I had to go and stand by the pie.", "swap": "Tell you what, I'll do you a breakfast for {thing}. With all the corners on."}}
+		"voice": "There's {stuff} on table four, and table four's DELIGHTED. What do I even charge for that?", "lost": "I went out to the walk-in for butter, hon. I walked in. It's {place}.", "met": "{who} asked me what I'M having. Just like that. I had to go and stand by the pie.", "swap": "Tell you what, I'll do you a breakfast for {thing}. With all the corners on."},
+	"balloon": {"mix": ["Balloon", "Traffic"], "place": "a big street, and there's NEWS in it", "stuff": "news",
+		"leak": [["d_balloon", {"r": 1.6, "a": "4a90c8"}, 1.0], ["d_traffic", {}, 1.0], ["d_news", {}, 1.6], ["d_balloon", {"r": 1.2, "a": "e8b040"}, 1.0], ["d_bike", {}, 1.2]],
+		"things": [["d_news", {}, 1.0, "A late edition"], ["d_balloon", {"r": 0.6, "a": "a85ac8"}, 0.6, "A very small headline"], ["d_bike", {}, 0.8, "A bike, chained to itself"]], "run": ["headlines", "d_news", "It says \"READ ALL ABOUT IT\". It doesn't say what.", 1.0],
+		"voice": "EXTRA! There's {stuff} on the front page and I didn't PUT it there! It's a SCOOP!", "lost": "I turned left at the balloon, and now it's {place}! What's it CALLED? How do you SPELL that?", "met": "I interviewed {who}! They said I ask good questions. I'm putting THAT on a balloon.", "swap": "Can I have {thing}? I'll put your NAME in. I'll put it in BIG."},
+	"lift": {"mix": ["The Sky", "Elevator"], "place": "a floor I've not got a button for", "stuff": "going up",
+		"leak": [["d_rider", {"n": 0}, 1.3], ["d_rider", {"n": 3}, 1.3], ["d_bigbutton", {}, 0.5], ["d_rider", {"n": 1}, 1.2], ["d_snowman", {}, 1.0]],
+		"things": [["d_bigbutton", {}, 0.2, "A button for a floor"], ["d_rider", {"n": 2}, 0.6, "Somebody small, waiting"], ["d_snowman", {}, 0.6, "A snowman, for the top"]], "run": ["passengers", "d_rider", "\"Is this going DOWN?\" it says.", 0.7],
+		"voice": "There's {stuff} on the second floor, dear, and it's holding the doors.", "lost": "It went ding, and the doors opened, and I got out, and it's {place}. I'll just wait for the next one.", "met": "I put {who} through to Peg. They've been on for an hour. I've been LISTENING.", "swap": "Ooh, {thing}. I'd have that by the switchboard. I'd have it where I could press it."},
+	"museum": {"mix": ["The Ordinary", "Museum"], "place": "a museum. Please do touch", "stuff": "labels",
+		"leak": [["d_label", {}, 1.6], ["d_attendant", {}, 1.2], ["d_barrier", {}, 1.0], ["d_plinth", {}, 0.4], ["d_label", {}, 1.3]],
+		"things": [["d_label", {}, 0.8, "A label"], ["d_bigbutton", {}, 0.18, "A button, origin unknown"], ["d_attendant", {}, 0.7, "A chair in a hat"]], "run": ["exhibits", "d_label", "\"RUNNING,\" it says. \"(DETAIL.)\"", 0.8],
+		"voice": "Somebody's donated some {stuff}. I've put it by the spoon. It's getting more visitors than the spoon.", "lost": "I went to see who was at the door, and it was {place}. There's no gift shop. It's so RESTFUL.", "met": "I've asked {who} if they'd like a bench. With a little plate on. They've gone quiet.", "swap": "I couldn't put a price on {thing}. No. I mean I'm not GOING to. Can I just look at it?"},
+	"beacon": {"mix": ["The Cloud", "Lighthouse"], "place": "somewhere with a light on", "stuff": "fog",
+		"leak": [["d_late", {"n": 0}, 1.5], ["d_cloudbank", {"n": 1}, 0.3], ["d_late", {"n": 1}, 1.5], ["d_pane", {}, 0.8], ["d_late", {"n": 2}, 1.4]],
+		"things": [["d_beamend", {}, 0.8, "A bit of light"], ["d_late", {"n": 3}, 0.8, "Something that's late"], ["d_late", {"n": 0}, 0.8, "Something else that's late"]], "run": ["late arrivals", "d_late", "\"Sorry, sorry, sorry,\" it says.", 0.8],
+		"voice": "There's {stuff} coming in. It isn't in the book. ...I'll put it in the book.", "lost": "I only shut my eyes for a second. That's NEW. And it was {place}.", "met": "I waited up for {who}. They said I needn't have. Nobody's said that before. I think I liked it.", "swap": "Can I mind {thing} for you? Just till morning. I'm good at just till morning."},
+	"china": {"mix": ["The China", "Marsh"], "place": "somewhere you've got to mind your ELBOWS", "stuff": "best china",
+		"leak": [["d_teacup", {}, 1.4], ["d_lotus", {}, 0.8], ["d_teacup", {}, 1.0], ["d_platepad", {"r": 2.0}, 1.0], ["d_lotus", {}, 0.6]],
+		"things": [["d_teacup", {}, 0.8, "The good cup"], ["d_platepad", {"r": 1.4}, 0.5, "A side plate"], ["d_lotus", {}, 0.3, "A china flower"]], "run": ["teacups", "d_teacup", "Chink. It's very sorry. Chink.", 0.7],
+		"voice": "There's {stuff} all over the good saucers, love. And do you know, it goes?", "lost": "I put my foot down. I just put my foot DOWN, love, like a person. And here I am in {place}.", "met": "{who} broke a cup. I said, oh, GOOD. You should have seen their face.", "swap": "Is that {thing}? I'd get the good tea out for that. I'd get it out on a Tuesday."},
+	"bag": {"mix": ["The Sleeping", "Bag"], "place": "zzz, somewhere warm, zzz", "stuff": "snoring",
+		"leak": [["d_bagfind", {"n": 3}, 1.5], ["d_bagfind", {"n": 0}, 1.5], ["d_teeth", {"n": 1}, 1.4], ["d_bagfind", {"n": 1}, 1.6], ["tent", {}, 1.0]],
+		"things": [["d_bagfind", {"n": 0}, 0.9, "A torch"], ["d_bagfind", {"n": 1}, 0.8, "Half a cracker, with marshmallow"], ["d_bagfind", {"n": 3}, 0.7, "A bear called Barnaby"]], "run": ["marshmallows", "d_bagfind", "It bounces. It's a bit fluffy. It's from 1998.", 0.7],
+		"voice": "Zzz. There's {stuff} in with me. Zzz. It's all right. There's room.", "lost": "Zzz. I've rolled over. Zzz. I think I've rolled into {place}. Zzz.", "met": "Zzz. {who} snores. Zzz. It's NICE. It's like the sea. Zzz.", "swap": "Zzz. Is that {thing}? Zzz. Put it down the side. Everything's down the side."}}
 
+## Dreams in pieces, where nobody can be walked home and there's nowhere to race: the pieces don't join up.
+const PIECES := ["jelly", "train", "orbit", "lift", "china"]
 ## What anybody says about a thing that isn't theirs.
 const NOT_MINE := ["It's very nice. It isn't mine.", "No. Mine had a name on it. It was my name.", "I've never seen it before. It's looking at me as though I have.", "I'd remember that.", "I had one just like it. No, I didn't."]
 const NOT_BIG := ["NOT MINE. I HAVE LICKED IT, SO IT COULD BE.", "NO. BUT I WILL LOOK AFTER IT. FOR EVER.", "THIS IS NOT MINE. THIS SMELLS OF SOMEBODY'S UNCLE."]
@@ -138,9 +164,9 @@ static func say(line: String, what: Dictionary, who: String) -> String:
 	return out.to_upper() if who == "Biscuit" else out
 
 
-func on() -> bool: return r.on() and G.flags.round.get("with", "") != ""
-func host() -> Dream: return s.dreams[G.flags.round.key]
-func guest() -> Dream: return s.dreams[G.flags.round["with"]]
+func on() -> bool: return r.on() and G.flags.round.get("with", "") != "" # not so when it's the story, the second time round
+func host() -> Dream: return s.dreams[r.now().key]
+func guest() -> Dream: return s.dreams[r.now()["with"]]
 static func called(a: String, b: String) -> String: return "%s %s" % [MIND[a].mix[0], MIND[b].mix[1]]
 static func pair(a: String, b: String) -> String: return a + "+" + b if a < b else b + "+" + a
 
@@ -177,13 +203,13 @@ func arrive() -> void:
 	var d := host()
 	if r._things.has("mash"): return
 	r._things["mash"] = null
-	var l := r._spots(9, int(G.flags.round.seed) + 40, 6.0)
+	var l := r._spots(9, int(r.now().seed) + 40, 6.0)
 	var leak: Array = MIND[guest().key].leak
 	for i in 8:
 		var q: Array = leak[i % leak.size()]
 		var n := d.add(q[0], l[i].x, l[i].z, i * 77, q[1], {"s": q[2] * (1.0 if i < 5 else 0.75), "free": true})
 		n.set_meta("always", true)
-	if not G.did("r_home"): _put_other(l[8])
+	if not G.did("r_home_" + host().key): _put_other(l[8])
 
 
 func _put_other(at: Vector3) -> void:
@@ -208,7 +234,7 @@ func steps(rng: RandomNumberGenerator) -> Array:
 		{"id": "r_hello", "goal": "See how %s is" % a.guest, "sub": "There's something else in here.", "at": "@" + a.guest, "do": _hello.bind(say(m.voice, o, a.guest))},
 		{"id": "r_other", "goal": "See who that is", "sub": "Somebody's lost. They've still got their slippers on." if b.guest != "Biscuit" else "Somebody's lost. He doesn't mind.", "at": "@" + b.guest, "do": _lost.bind(say(o.lost, m, b.guest))}]
 	var kinds := ["tears", "sort", "swap", "chase", "hold", "walk"]
-	if not a.nooks().is_empty() or a.key == "train": kinds = ["tears", "sort", "swap", "chase"]
+	if a.key in PIECES: kinds = ["tears", "sort", "swap", "chase"]
 	var picked := []
 	for i in 3: picked.append(kinds.pop_at(rng.randi() % kinds.size()))
 	if "walk" in picked: # whoever's walked home isn't there for the rest
@@ -277,7 +303,7 @@ func _step(id: String) -> String: return id.left(id.rfind("_"))
 
 func _pressed(id: String) -> void:
 	Sound.play("fizz")
-	g.bark(TORN[(int(id.right(1)) + int(G.flags.round.seed)) % TORN.size()])
+	g.bark(TORN[(int(id.right(1)) + int(r.now().seed)) % TORN.size()])
 	host().gone(id)
 	await g.wait(0.4)
 
@@ -431,7 +457,7 @@ func _walking(dt: float, id: String) -> bool:
 		_stop.pop_front()
 		_look = 1.0
 		var l := LOOKS_BIG if big else LOOKS
-		g.bark(l[(int(_gone) + int(G.flags.round.seed)) % l.size()], other, 2.05 if man else 2.6)
+		g.bark(l[(int(_gone) + int(r.now().seed)) % l.size()], other, 2.05 if man else 2.6)
 		Sound.play("hoot", -14.0)
 		return false
 	if me.distance_to(door) < 2.6: return true
@@ -463,7 +489,7 @@ func _walked(_id: String) -> void:
 	Sound.play("door")
 	g.tip(2.5)
 	await g.talk([[b, "That's me. That's my door. I'd know that draught anywhere." if b != "Biscuit" else "THAT IS MY DOOR. I HAVE SCRATCHED IT. SEE."], [b, "Say goodnight to %s for me." % Cast.called(host().guest) if b != "Biscuit" else "TELL THEM GOODNIGHT. TELL THEM THEY ARE GOOD."]])
-	G.done("r_home")
+	G.done("r_home_" + host().key)
 	Sound.play("lock", -6.0)
 	host().grow(other, 0.0, 0.5)
 	if g.place.folk.has(b): g.place.folk.erase(b)

@@ -2,17 +2,20 @@
 
     git archive origin/concept-art concept-art | tar -x -C /tmp/ca
     python art/src/build_art.py /tmp/ca/concept-art
+    python art/src/build_art.py /tmp/ca/concept-art balloon lift    (only those dreams)
 """
 import glob, os, sys
 import colorsys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 SRC = sys.argv[1]
+ONLY = sys.argv[2:]
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../../game/art')
 os.makedirs(OUT, exist_ok=True)
 
 
 def save(path, name, size, mode='RGB', quality=86):
+    if ONLY and name[5:] not in ONLY: return
     im = Image.open(path).convert(mode)
     im.thumbnail(size, Image.LANCZOS)
     im.save(os.path.join(OUT, name + '.webp'), quality=quality, method=6)
@@ -39,7 +42,9 @@ DREAMS = {'tide': ('07-low-tide', 0.42, 0.40, 0.50), 'train': ('08-night-train',
           'library': ('17-library-cliffs', 0.36, 0.30, 0.46), 'choir': ('30-mountain-choir', 0.74, 0.32, 0.46), 'quarry': ('13-quiet-quarry', 0.56, 0.36, 0.48), 'weather': ('19-weather-market', 0.80, 0.40, 0.44),
           'cake': ('24-cake-city', 0.70, 0.36, 0.52), 'golf': ('23-mountain-golf', 0.24, 0.30, 0.42),
           'socks': ('11-sock-desert', 0.70, 0.28, 0.44), 'clock': ('21-lake-clock', 0.50, 0.52, 0.56), 'pears': ('09-pear-orchard', 0.24, 0.32, 0.40), 'exam': ('22-field-exam', 0.60, 0.42, 0.56),
-          'garden': ('20-vegetable-garden', 0.80, 0.50, 0.50), 'orbit': ('14-breakfast-orbit', 0.56, 0.36, 0.50)}
+          'garden': ('20-vegetable-garden', 0.80, 0.50, 0.50), 'orbit': ('14-breakfast-orbit', 0.56, 0.36, 0.50),
+          'balloon': ('18-balloon-traffic', 0.34, 0.34, 0.50), 'lift': ('26-sky-elevator', 0.56, 0.42, 0.50), 'museum': ('25-ordinary-museum', 0.70, 0.52, 0.48), 'beacon': ('27-cloud-lighthouse', 0.80, 0.32, 0.40),
+          'china': ('15-china-marsh', 0.36, 0.38, 0.52), 'bag': ('28-sleeping-bag', 0.38, 0.52, 0.52)}
 
 
 def globe(path, name, cx, cy, wide):
@@ -109,6 +114,7 @@ def sock(n, name):
 
 
 for i, (n, (p, x, y, w)) in enumerate(DREAMS.items()):
+    if ONLY and n not in ONLY: continue
     save(SRC + '/dreams/' + p + '.jpg', 'view-' + n, (1920, 1080), quality=80)
     globe(SRC + '/dreams/' + p + '.jpg', 'keep-globe-' + n, x, y, w)
     sock(i, 'keep-sock-' + n)

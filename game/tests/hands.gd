@@ -25,12 +25,19 @@ func snap(what: String) -> void:
 
 
 func press(b: JoyButton) -> void:
-	for down: bool in [true, false]:
+	for held: bool in [true, false]:
 		var e := InputEventJoypadButton.new()
 		e.button_index = b
-		e.pressed = down
+		e.pressed = held
 		Input.parse_input_event(e)
 		await frames(2)
+
+
+func down(b: JoyButton, held: bool) -> void:
+	var e := InputEventJoypadButton.new()
+	e.button_index = b
+	e.pressed = held
+	Input.parse_input_event(e)
 
 
 ## Goes down a menu to the row that says that, and picks it.
@@ -93,7 +100,7 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
 	G.path = "user://hands.json"
-	G.forget()
+	_forget()
 	Record.path = "user://hands-record.json"
 	Record.all = {"v": 1}
 	g = load("res://main.tscn").instantiate()
@@ -103,12 +110,18 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "left", "saving", "oneday"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, left, saving, oneday]:
+	if only in ["games", "cart", "left", "facts", "endings", "saving", "oneday", "again"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, left, facts, endings, saving, oneday, again]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
-	G.forget()
+	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
 	get_tree().quit(bad)
+
+
+func _forget() -> void:
+	for f in DirAccess.get_files_at("user://"):
+		if f.begins_with("hands") and ".json" in f: DirAccess.remove_absolute("user://" + f)
+	G.wipe()
 
 
 func making() -> void:
@@ -341,17 +354,67 @@ func games() -> void:
 	await press(JOY_BUTTON_A)
 	check(swing.ended, "a golf ball can be hit")
 	await frames(120)
+	var ways := [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT]
+	run.call(Works2.Cocoa.new({}))
+	await frames(60)
+	var cocoa := page() as Works2.Cocoa
+	for i in 3000:
+		if cocoa.cups >= 2: break
+		if cocoa.part == 0:
+			if not cocoa.pour: down(JOY_BUTTON_A, true)
+			elif cocoa.full >= Works2.Cocoa.HOW[cocoa.want][1] - 0.02: down(JOY_BUTTON_A, false)
+		elif cocoa.part == 1: await press(ways[cocoa.top])
+		await frames(1)
+	check(cocoa.cups >= 2 and cocoa.spilt == 0, "cocoa can be poured, to the line")
+	await press(JOY_BUTTON_B)
+	await frames(20)
+	check(score[0] >= 2.0 and page() == null, "and left, with what's been done")
+	run.call(Works2.Arrivals.new({}))
+	await frames(60)
+	var names := page() as Works2.Arrivals
+	await press(JOY_BUTTON_A)
+	for i in 3000:
+		if names.many >= 2: break
+		if names.part >= 0 and names.wait <= 0.0: await press(ways[names.pick.find(names.name_[names.part])])
+		await frames(1)
+	check(names.many >= 2 and names.slips == 0, "long names can be said, a bit at a time")
+	await press(JOY_BUTTON_B)
+	await frames(200)
+	run.call(Works2.Moved.new({}))
+	await frames(60)
+	var moved := page() as Works2.Moved
+	for i in 3000:
+		if moved.found >= 2: break
+		if moved.part == 2:
+			if moved.at == moved.odd: await press(JOY_BUTTON_A)
+			else: await press(ways[1] if moved.at < moved.odd else ways[3])
+		await frames(1)
+	check(moved.found >= 2 and moved.slips == 0, "what's moved can be found")
+	await press(JOY_BUTTON_B)
+	await frames(200)
+	G.tips = 15.0
+	run.call(Works2.Catalogue.new({"m": g.story.manner}))
+	await frames(10)
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_A)
+	check(score[0] < 0.0 and page() != null, "what costs too much stays in the catalogue")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	await press(JOY_BUTTON_A)
+	await frames(10)
+	check(score[0] == 0.0, "and what doesn't can be had")
 	run.call(Small2.Pairs.new({"n": 4}))
 	await frames(60)
 	var pairs := page() as Small2.Pairs
+	var paired := [false] # it's gone soon after it's finished
+	pairs.tree_exiting.connect(func() -> void: paired[0] = pairs.ended)
 	for i in 60: # looking where every one of them is would be cheating, so this is
-		if pairs.ended: break
+		if not is_instance_valid(pairs) or pairs.ended: break
 		var to := pairs.cards.find_custom(func(q: Array) -> bool: return not q[2]) if pairs.up.is_empty() else -1
 		for k in pairs.cards.size(): if to < 0 and k != pairs.up[0] and pairs.cards[k][0] == pairs.cards[pairs.up[0]][0]: to = k
 		while pairs.at != to: await press(JOY_BUTTON_DPAD_RIGHT if pairs.at % pairs.across != to % pairs.across and pairs.at + 1 < pairs.cards.size() else JOY_BUTTON_DPAD_DOWN if pairs.at / pairs.across != to / pairs.across else JOY_BUTTON_DPAD_LEFT)
 		await press(JOY_BUTTON_A)
 		await frames(80)
-	check(pairs.ended and score[0] != 0.0, "socks can be paired up with the d-pad")
+	check((paired[0] or is_instance_valid(pairs) and pairs.ended) and score[0] != 0.0, "socks can be paired up with the d-pad")
 	await frames(120)
 	run.call(Small2.Basket.new({"n": 4}))
 	await frames(4)
@@ -451,6 +514,42 @@ func _use_target() -> void:
 
 
 ## What's been left on pillows: one kept, one given back, one let go, and a box of the rest.
+func facts() -> void:
+	await jump("maureen")
+	await frames(60)
+	await read_on()
+	G.flags["facts"] = {}
+	await press(JOY_BUTTON_X)
+	check(Facts.told() == 1, "the tool button says something you happen to know")
+	var twice := []
+	var lists := Facts.BY.merged(Facts.HERE).merged(Facts.WITH).merged({"any": Facts.ANY})
+	var n := 0
+	for k: String in lists:
+		var said := {}
+		G.flags["facts"] = {}
+		for i in lists[k].size(): said[Facts._next(lists[k], k)] = true
+		if said.size() != lists[k].size(): twice.append(k)
+		n += said.size()
+	check(twice.is_empty(), "nothing's said twice till it's all been said, all %d of them %s" % [n, twice])
+	var odd := []
+	for k: String in g.story.dreams: if not Facts.HERE.has(k): odd.append(k)
+	check(odd.is_empty(), "there's something to say in every dream %s" % [odd])
+
+
+func endings() -> void:
+	await jump("maureen")
+	var keys := Strays.ALL.keys()
+	check(keys.size() == g.story.dreams.keys().filter(func(k: String) -> bool: return k != "eleven").size(), "there's something to choose about in every dream, all %d" % keys.size())
+	for way: String in ["keep", "back", "loose", "all"]:
+		G.flags["choices"] = {}
+		for i in keys.size(): G.flags.choices[keys[i]] = [["keep", "back", "loose"][i % 3] if way == "all" or i % 5 == 0 else way, 1]
+		check(g.story.finale.way() == way, "it can end the way that's called " + way)
+		G.flags["ending"] = way
+		var l: Array = Finale.ENDS[way].slice(1).map(g.story.finale._named)
+		check(l.all(func(q: Variant) -> bool: return not q is String or not "{" in q), "and it's got your own things in it")
+		print(l.filter(func(q: Variant) -> bool: return q is String)[0])
+
+
 func left() -> void:
 	await jump("vera")
 	G.flags["choices"] = {"breakfast": ["back", 1], "dog": ["loose", 1], "laundry": ["keep", 1]}
@@ -503,36 +602,70 @@ func saving() -> void:
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 4, "back at the title, with a game to go back to")
+	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 5, "back at the title, with a game to go back to")
 	G.wipe()
 	await press(JOY_BUTTON_A)
 	await frames(90)
 	await read_on()
 	check(g.playing and g.story.now.id == "room7" and G.tips == 12.5 and G.called == "Robin", "going back picks up where you were")
+	# somebody who put one to one side, the way it used to be
+	var f := FileAccess.open("user://hands.json.old", FileAccess.WRITE)
+	f.store_string(JSON.stringify({"step_id": "two", "called": "Before", "flags": {}, "day": 2}))
+	f.close()
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	await press(JOY_BUTTON_DPAD_DOWN)
-	await press(JOY_BUTTON_A)
-	check(page() is Mini.Menu and page().at_ == 1, "starting over asks first")
-	await press(JOY_BUTTON_DPAD_UP)
-	await press(JOY_BUTTON_A)
+	check(G.path == "user://hands.json" and Slots.read(1).get("called", "") == "Before" and not FileAccess.file_exists("user://hands.json.old"), "the one before has a place of its own")
+	await pick("New housekeeper")
 	await frames(40)
 	await press(JOY_BUTTON_START)
 	await press(JOY_BUTTON_A)
 	await frames(60)
 	await read_on()
-	check(g.story.now.id == "maureen" and G.old().get("step_id", "") == "room7", "and the old one's put to one side")
+	check(g.story.now.id == "maureen" and G.path == "user://hands3.json" and Slots.read(0).step_id == "room7", "starting again takes an empty place, and leaves the rest")
+	OS.delay_msec(1100) # they're told apart by the second
+	G.save()
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	check(page().rows.size() == 5, "The one before is on the title")
-	await press(JOY_BUTTON_DPAD_DOWN)
-	await press(JOY_BUTTON_DPAD_DOWN)
+	check(G.path == "user://hands3.json", "the last one played is the one that carries on")
+	await pick("Saved games")
+	await frames(5)
+	var p: Slots = page()
+	check(p.at == 2 and p.all.filter(func(d: Dictionary) -> bool: return not d.is_empty()).size() == 3, "all three of them are on the page")
+	await snap("saved")
 	await press(JOY_BUTTON_A)
+	await pick("Name it")
+	await frames(3)
+	check(page() is Slots.Naming, "one can be named")
+	page().at = 0
+	for i in 14:
+		if page().name_[0] == "Z": break
+		page().name_[0] = "Y"
+		await press(JOY_BUTTON_DPAD_UP)
+	await snap("naming")
+	await press(JOY_BUTTON_A)
+	await frames(3)
+	check(page() == p and Slots.label(p.all[2]).begins_with("Z"), "with nothing but a controller")
+	await press(JOY_BUTTON_A)
+	await pick("Make a copy")
+	await frames(3)
+	check(page() == p and p.at == 3 and p.all[3].get("step_id", "") == "maureen", "and copied")
+	await press(JOY_BUTTON_A)
+	await pick("Delete it")
+	await frames(3)
+	check(page() is Mini.Menu and page().at_ == 1, "deleting asks first")
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	await frames(3)
+	check(page() == p and p.all[3].is_empty() and FileAccess.file_exists("user://hands4.json.gone") and not p.all[2].is_empty(), "and only that one goes")
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_DPAD_LEFT)
+	await press(JOY_BUTTON_A)
+	await pick("Play it")
 	await frames(90)
 	await read_on()
-	check(g.story.now.id == "room7" and G.old().get("step_id", "") == "maureen", "and can be gone back to")
+	check(g.story.now.id == "room7" and G.tips == 12.5 and G.path == "user://hands.json", "and any of them can be gone back to")
 
 
 ## The dream of the day: a game of its own, that leaves the real one just as it was.
@@ -542,6 +675,7 @@ func oneday() -> void:
 	G.done("dream_breakfast")
 	G.done("dream_dog")
 	G.save()
+	var home := G.path
 	var was := JSON.stringify(G.saved())
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
@@ -563,7 +697,7 @@ func oneday() -> void:
 	var date := OneDay.date_of(n)
 	await press(JOY_BUTTON_A)
 	await frames(90)
-	check(g.playing and G.flags.get("oneday", "") == date and G.place.begins_with("dream_") and G.path != "user://hands.json", "it starts, somewhere else")
+	check(g.playing and G.flags.get("oneday", "") == date and G.place.begins_with("dream_") and G.path != home, "it starts, somewhere else")
 	var d := g.story.rounds.day
 	d.tipped(2.0)
 	check(d.points == 40 and G.tips == 0.0, "a tip's worth points")
@@ -576,8 +710,41 @@ func oneday() -> void:
 	await press(JOY_BUTTON_DPAD_RIGHT)
 	await press(JOY_BUTTON_A)
 	await frames(10)
-	check(page() is Game.TitlePage and G.path == "user://hands.json" and JSON.stringify(G.saved()) == was, "and the real game's as it was")
+	check(page() is Game.TitlePage and G.path == home and JSON.stringify(G.saved()) == was, "and the real game's as it was")
 	await press(JOY_BUTTON_A)
 	await frames(90)
 	await read_on()
 	check(g.story.now.id == "room7" and not d.on() and G.tips >= 9.25, "with something in the tip jar for it")
+
+
+## Doing it all again: a new game beside the old one, with the cart, the tips and the cards brought along.
+func again() -> void:
+	await jump("rest")
+	G.step_id = "rest" # a new hand's sent back for the days they've missed
+	G.flags["nine"] = true
+	G.flags["cart"] = {"bell": 1}
+	G.tips = 40.0
+	G.keeps = [Keeps.CARDS[0], Keeps.SOAPS[0], Keeps.LOST.keys()[0]]
+	G.save()
+	var home := G.path
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	var was := JSON.stringify(Slots.read(0)) if home == Slots.file(0) else ""
+	await pick("Do it all again")
+	await frames(60)
+	await read_on()
+	check(g.playing and g.story.now.id == "maureen" and G.path != home, "it starts from the first morning, in a place of its own")
+	check(g.story.rounds.again.on() and G.tips == 40.0 and G.flags.cart.has("bell") and G.keeps.size() == 2, "with what's worth keeping")
+	check(was == "" or JSON.stringify(Slots.read(0)) == was, "and the old one's as it was")
+	check(g.story.steps.any(func(st: Dictionary) -> bool: return st.has("woven")), "there's more to do in the dreams")
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	await pick("New housekeeper")
+	await frames(40)
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	await read_on()
+	check(not g.story.steps.any(func(st: Dictionary) -> bool: return st.has("woven")), "and none of it for somebody new")

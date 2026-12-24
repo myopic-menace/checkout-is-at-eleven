@@ -81,6 +81,7 @@ func guests() -> Dictionary:
 	s.week.guests(here)
 	s.later.guests(here)
 	s.staff.guests(here)
+	s.finale.guests(here)
 	return here
 
 
@@ -325,6 +326,7 @@ func news() -> Array:
 	if s.between.on(): return ["THE YAWNER. Ten cents, or a good fact."] + [s.manner.headline()] + s.between.headlines()
 	if G.day in [7, 8, 9]: return s.later.news()
 	if G.day in [10, 11, 12]: return s.staff.news()
+	if G.day in [13, 14, 15]: return s.finale.news()
 	if G.day > 3: return s.week.news()
 	return {1: ["THE YAWNER. Ten cents, or whatever.", "NEW HOUSEKEEPER ARRIVES, LOOKS AT GUTTERS.", "Weather: some. Lost: one slipper, left. Found: one slipper, left, but it says it isn't hers.", "Letters: \"Sir, my dream was too short and I would like another.\" B., Room 8."],
 		2: ["THE YAWNER. Ten cents, or a good fact.", "TRUCKER NOT IN A HURRY, WITNESSES SAY.", "DOG CHECKS OUT, LEAVES FIVE-STAR REVIEW. (It's a paw print. There are five bits to it.)", "Weather: warm air from the Gap, smelling of linen. Same as ever."],
@@ -339,7 +341,7 @@ func register() -> Array:
 # ---------------------------------------------------------------- what they've all got to say
 
 const TALK := {
-	"Maureen": {1: ["Beds, love. The beds are the thing.", "If a dream follows you out, don't feed it."], 2: ["Lovely corners on that bed. My mother would've cried. She cried at towels too.", "We don't have a hallway. I'd know. I'd have to clean it."], 3: ["Not now, love. I'm listening.", "Mind how you walk today. Softly."]},
+	"Maureen": {1: ["Beds, love. The beds are the thing.", "If a dream follows you out, don't feed it.", "Late checkout? There was a form for it, once. It was in a drawer. I don't know where they put the drawer."], 2: ["Lovely corners on that bed. My mother would've cried. She cried at towels too.", "We don't have a hallway. I'd know. I'd have to clean it."], 3: ["Not now, love. I'm listening.", "Mind how you walk today. Softly."]},
 	"Otis": {1: ["I had a dream here once. I was the night clerk. It went on for eight hours."], 2: ["The bell rang at three. By itself. I said \"front desk\" and it said \"thank you\"."], 3: ["I'm on the last of the coffee. I can see the bottom of the cup. There's a face. It's mine."]},
 	"Nell": {1: ["I do the bookings. We're full till March, and the March after that.", "They ask for a room with a view. I say of what, and they say surprise me."], 2: ["Someone's rung to book Room 11. I said we haven't got one. They said, \"I know, dear, I'm in it.\" I assume a prank."], 3: ["Nobody's rung all day. It's as if everybody's waiting."]},
 	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I levelled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship."], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."]},
@@ -366,11 +368,11 @@ const TALK := {
 
 
 func lines(who: String) -> Array:
-	if G.day >= DONE: return Week.TALK.get(who, {}).get(10, ["Mm."])
-	for t: Dictionary in [TALK, Week.TALK, Later.TALK, Staff.TALK]:
+	if G.day >= DONE: return After.lines(who)
+	for t: Dictionary in [TALK, Week.TALK, Later.TALK, Staff.TALK, Finale.TALK]:
 		if t.get(who, {}).has(G.day): return t[who][G.day]
 	return ["Mm."]
 
 
 ## The first day after the story, when it's rounds from then on.
-const DONE := 13
+const DONE := 16

@@ -25,18 +25,31 @@ parts=(
   "day9 --from=nine --until=ten"
   "day10 --from=ten --until=elevens"
   "day11 --from=elevens --until=twelve"
-  "day12 --from=twelve"
+  "day12 --from=twelve --until=thirteen"
+  "day13 --from=thirteen --until=fourteen"
+  "day14 --from=fourteen --until=fifteen"
+  "day15 --from=fifteen"
   "repairs --from=rest --repairs" # everything on Walt's list
   "cabins1 --from=rest --cabins=4 --only=light,tuesday,general,fog" # every visit, and one more
   "cabins2 --from=rest --cabins=4 --only=traffic,umbrella,echo,snowman"
   "regulars1 --from=rest --regulars --only=breakfast,dog,laundry,luggage"
   "regulars2 --from=rest --regulars --only=phones,opera,tide,train"
   "regulars3 --from=rest --regulars --only=jelly,mountain,gameshow,roller"
+  "house --from=rest --house" # the motel done up every way there is, and three weeks of who's speaking to whom
+  "visitors1 --from=rest --visitors --only=pearl,tull,nurse,kettle,duchess,plume" # and who comes because of it
+  "visitors2 --from=rest --visitors --only=small,chandelier,nobody,door,number,shadow"
+  "cozy --from=rest --rounds=3 --seed=9 --kind=cozy"
+  "odd --from=rest --rounds=3 --seed=16 --kind=odd"
   "rounds1 --from=rest --rounds=5 --seed=4" # every day after the story is different
   "rounds2 --from=rest --rounds=5 --seed=5"
   "mash1 --from=rest --rounds=3 --seed=3 --mash=1" # two dreams in one room
   "mash2 --from=rest --rounds=3 --seed=8 --mash=10"
   "week1 --from=rest --rounds=4 --seed=11" # the end of a week, and a night or two on the bell
+  "again1 --again --from=two --until=four" # the second time round, a different mix each
+  "again2 --again --from=after --until=six --seed=2"
+  "again3 --again --from=seven --until=nine --seed=1"
+  "again4 --again --from=ten --until=thirteen --seed=3"
+  "again5 --again --from=thirteen --seed=4"
   "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
   "days2 --days=6 --seed=13"
 )

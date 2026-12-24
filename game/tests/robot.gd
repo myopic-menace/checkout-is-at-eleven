@@ -15,6 +15,7 @@ var shots := 0
 var tried := {} # what's been looked at, so nothing's tried twice
 var extras := true
 var aim := ""
+var bound := Vector3.ZERO # where it is, whatever it is
 var quick := false
 var read := false # writes down everything that's said
 var rounds := 0 # how many days to go on for, once the story's done
@@ -26,6 +27,7 @@ var visitors := false # who comes because of it, all three times each
 var regulars := false # the guests who come back, all five times each, and nothing else
 var only := "" # and whose, if it's only one
 var pace := 11.0 # how quick it is on its feet. Anybody else, running, is 5
+var again := false # the whole of it, the second time round
 var days := 0 # how many dreams of the day
 var mash := 0 # every room a mix of two, starting from this one
 
@@ -43,6 +45,7 @@ func _ready() -> void:
 		if a.begins_with("--days="): days = int(a.get_slice("=", 1))
 		if a.begins_with("--level="): Settings.level = int(a.get_slice("=", 1))
 		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
+		if a == "--again": again = true
 		if a == "--quick": extras = false
 		if a.begins_with("--cabins="): visits = int(a.get_slice("=", 1))
 		if a == "--repairs": repairs = true
@@ -65,10 +68,16 @@ func _start() -> void:
 		g.story.rounds.hand(g)
 		g.story.rounds.day.begin(OneDay.date_of(OneDay.number("2027-01-01") + seed_))
 		return
+	if from == "" and again: from = g.story.steps[0].id
 	if from == "":
 		g.begin(false)
 		return
 	G.wipe()
+	if again:
+		G.flags["again"] = 1 + seed_
+		seed_ = 0
+		g.story.rounds.hand(g)
+		g.story.rounds.again.weave()
 	G.looks = Maker.usual()
 	G.called = "Robin"
 	G.step_id = from
@@ -304,7 +313,7 @@ func done() -> void:
 	var cards := G.keeps.filter(func(k: String) -> bool: return k in Keeps.CARDS).size()
 	var soaps := G.keeps.filter(func(k: String) -> bool: return k in Keeps.SOAPS).size()
 	var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
-	print("ROBOT DONE at ", G.step_id, ": ", lines, " lines, ", cards, " postcards, ", soaps, " soaps, ", socks, " socks, ", g.story.rounds.made_up(), " rounds, $", G.tips, ", ", G.seconds, " seconds")
+	print("ROBOT DONE at ", G.step_id, ": ", lines, " lines, ", cards, " postcards, ", soaps, " soaps, ", socks, " socks, ", g.story.rounds.made_up(), " rounds, ", int(G.flags.get("notes", 0)), " notes, $", G.tips, ", ", G.seconds, " seconds")
 	if from == "" and until == "" and extras and (cards != 12 or soaps != 6 or socks != Keeps.SOCKS.size()): return fail("something's not been found: %s" % [Keeps.SOCKS.filter(func(k: String) -> bool: return not (G.has(k) or G.did("back_" + k)))])
 	if film != "": await snap("end")
 	get_tree().quit()
@@ -339,6 +348,7 @@ func _near_enough(id: String) -> bool:
 
 
 func _to(at: Vector3) -> void:
+	bound = at
 	if g.story.dream() and g.story.dream().p == g.place: at = g.story.dream().via(at) * Vector3(1, 0, 1)
 	if g.route.is_empty() or Engine.get_process_frames() % 15 == 0:
 		var pads := g.place.things.keys().filter(func(k: String) -> bool: return (k.begins_with("pad") or k.begins_with("back")) and G.place == "dream_jelly" and (g.place.things[k].at * Vector3(1, 0, 1)).distance_to(at) > 1.0)

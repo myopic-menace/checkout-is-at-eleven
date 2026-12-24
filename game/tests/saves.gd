@@ -30,11 +30,6 @@ func _init() -> void:
 	DirAccess.remove_absolute(g.path)
 	_is("file gone", g.saved().get("step_id") == "one")
 	_is("restores", g.restore() and g.step_id == "one")
-	g.put_by()
-	g.step_id = "new"
-	g.save()
-	g.swap_old()
-	_is("swapped back", g.saved().get("step_id") == "one" and g.old().get("step_id") == "new")
 	g.forget()
 	_is("forgotten", g.saved().is_empty())
 	print("SAVES PASSED" if bad == 0 else "SAVES FAILED: %d" % bad)

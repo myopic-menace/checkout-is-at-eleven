@@ -15,12 +15,12 @@ const PAIRS := 4
 const PLACES := [[[25.2, 19.6], [26.7, 19.6]], [[88.6, 24.0], [89.8, 25.2]], [[29.0, 47.6], [30.5, 47.6]], [[20.6, 27.2], [22.0, 26.4]], [[57.2, 39.4], [58.6, 39.4]], [[72.6, 20.8], [74.0, 20.8]]]
 
 
-func on() -> bool: return G.step_id == "rest" or s.rounds.on() # it starts once the story's been told
+func on() -> bool: return G.step_id == "rest" or s.rounds.on() and G.flags.has("between") # it starts once the story's been told
 func all() -> Array: return G.flags.get("between", {}).get("ties", [])
 func busy_() -> float: return float(G.flags.get("sand_ties", 1.0))
 func named(k: String) -> String: return s.dreams[k].own
 func key_of(who: String) -> String:
-	for k: String in s.dreams: if s.dreams[k].own == who: return k
+	for k: String in Tempers.ALL: if s.dreams[k].own == who: return k
 	return ""
 
 
@@ -75,7 +75,7 @@ func _draw(n: int, was: Dictionary) -> Dictionary:
 	while b.past.size() > 40: b.past.pop_back()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("ties%d%s" % [n, b.salt])
-	var left: Array = s.dreams.keys()
+	var left: Array = Tempers.ALL.keys()
 	var many := clampi(roundi(PAIRS * busy_()), 0, 6)
 	while b.ties.size() < many and left.size() > 1:
 		var a: String = left.pop_at(rng.randi() % left.size())
@@ -292,10 +292,12 @@ func guests(here: Dictionary) -> void:
 	for i in all().size():
 		var q: Dictionary = all()[i]
 		var at: Array = PLACES[(i + s.rounds.season.rested() + (0 if part == "am" else 2)) % PLACES.size()]
+		if "bag" in [q.a, q.b]: at = [[37.4, 14.8], [38.9, 15.3]] if q.a == "bag" else [[38.9, 15.3], [37.4, 14.8]] # Cal's not to be moved
 		var mid := (Vector2(at[0][0], at[0][1]) + Vector2(at[1][0], at[1][1])) / 2.0
 		for j in 2:
 			var who := named([q.a, q.b][j])
 			if not here.get(who, []).is_empty(): continue # they're wanted somewhere
+			if who == "Cal": continue
 			var p := Vector2(at[j][0], at[j][1])
 			var off := (p - mid).normalized()
 			if int(q.warm) < 0: p += off * 0.9

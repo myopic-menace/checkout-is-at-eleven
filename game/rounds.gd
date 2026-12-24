@@ -11,6 +11,7 @@ var mash: Mash
 var day: OneDay
 var season: Season
 var bell: Bell
+var again: Again
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
 var _fly := 0.0
@@ -42,6 +43,12 @@ const GUESTS := {
 	"exam": [["It is a resit. I have failed on purpose. I wished to come back.", "It has asked ME to set the questions. I have put, \"How are you?\""], ["Everybody passed. I gave a mark to the moon."]],
 	"garden": [["They're having a fete. I'm judging. They're all so NERVOUS.", "The Mayor's up for re-election. He's against chutney."], ["Said a few words. Said a few more. Couldn't stop."]],
 	"orbit": [["There's a new regular, hon. It's a black hole. It's had SIXTEEN waffles.", "Somebody's left the gravity on."], ["I had the special. I sat DOWN for it."]],
+	"balloon": [["There's a balloon that just says \"UM\". It's holding up the whole BRIDGE.", "It's a slow news day. They're all going really SLOWLY."], ["Late edition! I was in it! I was the PICTURE!"]],
+	"lift": [["It's stuck between floors, dear. It says it's thinking.", "Peg's here. She's pressed ALL of them."], ["Top floor, haberdashery, sisters. Ever such a nice ride."]],
+	"museum": [["We've got a new exhibit. It's a Wednesday.", "The attendant's sat down, and now it won't get UP."], ["Nobody bought a thing. I had to put out more benches."]],
+	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a queue. I don't know what for."], ["All in. Light's off. I watched it come up. Again."]],
+	"china": [["The heron's got tap shoes, love. I GAVE it them.", "Somebody's been putting it back in the cabinet. I think it's me."], ["Three cups, a gravy boat, and I never even looked round."]],
+	"bag": [["Zzz. It's gone lumpy. Zzz. I think it's Nebraska.", "Zzz. Barnaby says there's somebody in the hood. Zzz."], ["Zzz. That's better. Zzz. (He's never once opened his eyes.)"]],
 	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look."], ["I fell over twice. I'd recommend it."]]}
 
 ## What's different this time: [what the door says, what it does]
@@ -69,6 +76,8 @@ func _init() -> void:
 	season.r = self
 	bell = Bell.new()
 	bell.r = self
+	again = Again.new()
+	again.r = self
 
 
 func hand(game: Game) -> void:
@@ -81,6 +90,8 @@ func hand(game: Game) -> void:
 	season.s = s
 	bell.g = game
 	bell.s = s
+	again.g = game
+	again.s = s
 
 
 func morning() -> void:
@@ -94,11 +105,12 @@ func morning() -> void:
 func deal() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
-	var keys: Array = s.dreams.keys()
+	var keys: Array = GUESTS.keys()
+	if g.robot and g.robot.only != "" and not g.robot.visitors and not g.robot.regulars: keys = g.robot.only.split(",") # it's been told which ones to look at
 	var last: Array = G.flags.get("last_rooms", [])
 	var out := []
 	var rooms := []
-	var back := s.regulars.due(last, rng) # one of them's for somebody with something going on
+	var back := s.regulars.due(last, rng) if keys.size() > 6 else "" # one of them's for somebody with something going on
 	for turn in 60:
 		var k: String = back if turn == 0 and back != "" else keys[rng.randi() % keys.size()]
 		var r: int = s.dreams[k].room
@@ -183,6 +195,10 @@ func on(key := "") -> bool:
 	return not r.is_empty() and (key == "" or r.key == key)
 
 
+## What's written down about the dream that's going on, whether it's a round or the story the second time.
+func now() -> Dictionary: return G.flags.round if on() else again.now()
+
+
 func clear_steps() -> void:
 	while s.steps[-1].id.begins_with("r_"):
 		s.index.erase(s.steps[-1].id)
@@ -206,7 +222,7 @@ func add_steps() -> void:
 		return
 	var out := [{"id": "r_hello", "goal": "See how %s is" % d.guest, "sub": TWISTS[r.twist][1], "at": "@" + d.guest, "do": _say.bind(d.guest, lines[0][rng.randi() % lines[0].size()])}]
 	var kinds := ["chase", "clean", "lost", "odd", "count", "race", "stars", "sled"]
-	kinds.erase("race" if r.key in ["jelly", "train"] else "")
+	if r.key in Mash.PIECES: kinds.erase("race")
 	for i in int(r.get("jobs", 3)):
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
 		out += _job(k, i, rng)
@@ -225,8 +241,8 @@ func _put_in(out: Array) -> void:
 func _say(_id: String, name_: String, line: String) -> void: await g.talk([[name_, line]])
 
 
-func _job(k: String, i: int, rng: RandomNumberGenerator) -> Array:
-	var id := "r_%d%s" % [i, k]
+func _job(k: String, i: Variant, rng: RandomNumberGenerator) -> Array:
+	var id := "r_%s%s" % [i, k]
 	var a := rng.randi()
 	match k:
 		"chase":
@@ -250,7 +266,7 @@ func _job(k: String, i: int, rng: RandomNumberGenerator) -> Array:
 			return [{"id": id, "goal": "Find the one that's wrong", "sub": "Four of them are fine.", "at": ids, "hide": true, "verb": "This one", "start": _put_odd.bind(id, a), "one": true, "do": _picked.bind(id)}]
 		"count":
 			var n := 5 + a % 7
-			return [{"id": id, "goal": "Count the sheep", "sub": "Then tell %s how many." % s.dreams[G.flags.round.key].guest, "at": "@" + s.dreams[G.flags.round.key].guest, "verb": "Tell them", "start": _put_sheep.bind(n, a), "do": _counted.bind(n)}]
+			return [{"id": id, "goal": "Count the sheep", "sub": "Then tell %s how many." % s.dreams[now().key].guest, "at": "@" + s.dreams[now().key].guest, "verb": "Tell them", "start": _put_sheep.bind(n, a), "do": _counted.bind(n)}]
 		"race":
 			return [{"id": id, "goal": "Beat The Squirrel to the flag", "sub": "It's only a bit of fun. It isn't. Go!", "start": _start_race.bind(a), "live": _racing, "bot": _flag, "arrow": func() -> Vector3: return _flag() + Vector3(0, 3.0, 0), "do": _raced}]
 		"stars":
@@ -262,7 +278,7 @@ func _job(k: String, i: int, rng: RandomNumberGenerator) -> Array:
 ## Somewhere that can be walked to, and isn't on top of anything.
 func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0) -> Vector3:
 	var l := d.nooks()
-	var from: Vector3 = d.p.spots["in"]
+	var from: Vector3 = d.p.spots["in"] if on() or g.place != d.p else g.you.position
 	for turn in 160:
 		var at := Vector3(rng.randf_range(3, d.p.w - 3), 0, rng.randf_range(3, d.p.d - 3))
 		if not l.is_empty():
@@ -294,14 +310,16 @@ func _spots(n: int, seed_: int, apart := 7.0) -> Array:
 
 ## The weather in there, and anything else that's to do with this time and no other.
 func dress(d: Dream) -> void:
-	chase = null
-	_things = {}
+	if not on(): again.dress(d)
+	else:
+		chase = null
+		_things = {}
 	var rng := RandomNumberGenerator.new()
-	rng.seed = int(G.flags.round.seed) + 7
+	rng.seed = int(now().seed) + 7
 	if mash.on():
 		mash.dress(d)
 		if not day.on(): return
-	match String(G.flags.round.twist):
+	match String(now().twist):
 		"night":
 			d.p.glow *= 0.5
 			d.p.tint = Color("5a70c0")
@@ -320,19 +338,23 @@ func dress(d: Dream) -> void:
 
 
 func after_go() -> void:
-	season.strew()
+	if on():
+		season.strew()
+		if again.on() and not day.on(): again.leave_note()
+	elif again.on(): again.arrive()
+	else: return
 	if day.on(): day.arrive()
 	if mash.on():
 		mash.arrive()
 		if not day.on(): return
-	match String(G.flags.round.twist):
+	match String(now().twist):
 		"small": g.you.scale = Vector3.ONE * g.you.tall * 0.5
 		"big": g.you.scale = Vector3.ONE * g.you.tall * 1.9
 		"quick": g.boost = 1.6
 		"sheep":
 			if _things.has("flock"): return
 			_things["flock"] = null
-			var l := _spots(9, int(G.flags.round.seed) + 11, 3.0)
+			var l := _spots(9, int(now().seed) + 11, 3.0)
 			for i in l.size():
 				var n := s.dream().add("d_sheep", l[i].x, l[i].z, i * 50, {"n": 0, "hat": i % 4}, {"id": "r_flock%d" % i, "name": "A sheep", "look": ["Baa.", "It's only passing through.", "It'd rather not be counted. It's its day off."][i % 3], "free": true})
 				n.set_meta("always", true)
@@ -433,7 +455,7 @@ func _put_sheep(n: int, a: int) -> void:
 func _counted(_id: String, n: int) -> void:
 	var lo := maxi(3, n - 1 - n % 3)
 	var l := range(lo, lo + 4)
-	var who_: String = s.dreams[G.flags.round.key].guest
+	var who_: String = s.dreams[now().key].guest
 	var i := await g.ask(who_, "How many was it?" if who_ != "Biscuit" else "HOW MANY? I COUNTED ONE, AND THEN A LOT.", l.map(func(q: int) -> String: return "%d." % q))
 	if int(l[i]) == n or g.robot:
 		g.tip(2.0)
