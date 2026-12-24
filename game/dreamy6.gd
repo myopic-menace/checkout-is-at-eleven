@@ -188,6 +188,14 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(v(0, 0, 0), 0.26, 0.26, 0.06, GOLD).bar(v(0, 0, 0), v(0, 1.0, 0), 0.04, GOLD).at(v(0, 1.1, 0.05), v(-40, 0, 0)).box(v(0, 0, 0), v(0.9, 0.6, 0.06), CARD, 0, 0.4)
 			for i in 3: m.box(v(-0.05 + i * 0.03, 0.16 - i * 0.14, 0.05), v(0.6 - i * 0.12, 0.05, 0.02), INKY)
 			m.at()
+		"d_bigcard": # one that's been written on, big enough to be argued over: `words` is lines of it
+			m.size = v(0.7, 1.3, 0.5)
+			var cl: Array = o.get("words", ["..."])
+			var ch_ := 0.5 + cl.size() * 0.42
+			for x: float in [-1.0, 1.0]: m.bar(v(x, 0, -0.1), v(x, 1.2, -0.1), 0.05, GOLD)
+			m.at(v(0, 1.2 + ch_ * 0.4, 0), v(-24, 0, 0)).box(v(0, 0, 0), v(3.5, ch_, 0.08), CARD, 0, 0.45)
+			for i in cl.size(): m.say(v(0, (cl.size() - 1) * 0.21 - i * 0.42, 0.06), v(0, 0, 0), str(cl[i]), 0.42, INKY)
+			m.at()
 		"d_barrier":
 			m.size = v(3, 1, 0.3)
 			for x: float in [-1.5, 1.5]: m.cyl(v(x, 0, 0), 0.22, 0.2, 0.08, GOLD).bar(v(x, 0, 0), v(x, 0.95, 0), 0.05, GOLD, 0, 0.1).ball(v(x, 1.0, 0), Vector3.ONE * 0.1, GOLD, 0, 0.3)

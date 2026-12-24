@@ -7,9 +7,9 @@ var _with: Array = [] # who's on the tour
 var _trail: Array[Vector3] = [] # where you've been, newest first, for them to come after you
 var _seen := 0
 var _hold := 0.0
-const SHOWS := [["spoon", 26.0, 20.0, "d_bigspoonup", "SPOON", 9.0], ["shoe", 52.0, 16.0, "d_bigshoe", "SHOE", 11.0], ["cup", 76.0, 26.0, "d_bigcuptea", "CUP OF TEA", 9.0], ["button", 18.0, 44.0, "d_bigbutton", "BUTTON", 7.0]]
+const SHOWS := [["spoon", 36.0, 21.0, "d_bigspoonup", "SPOON", 9.0], ["shoe", 53.0, 17.0, "d_bigshoe", "SHOE", 11.0], ["cup", 71.0, 24.0, "d_bigcuptea", "CUP OF TEA", 9.0], ["button", 30.0, 41.0, "d_bigbutton", "BUTTON", 7.0]]
 const PARTY := ["Mavis", "Leon", "Flo", "Pim"]
-const EMPTY := Vector3(48.0, 0, 38.0)
+const EMPTY := Vector3(51.0, 0, 38.0)
 
 
 func _init() -> void:
@@ -33,8 +33,8 @@ func steps() -> Array:
 func build() -> void:
 	dreamland(98, 64, "48683e", 6, "7a86b0", 0.44, {"bg": Color("12304c"), "sun": Color("ffa45c"), "se": 1.0, "rot": Vector3(-26, 62, 0), "sat": 1.14}, "museum", 18.0)
 	p.trees = [["pine", {"n": 0}], ["pine", {"n": 2}], ["bush", {}]]
-	p.spots = {"in": Vector3(90, 0, 54)}
-	for way: Array in [[90, 54, 50, 44], [50, 44, 26, 27], [50, 44, 52, 25], [50, 44, 76, 34], [50, 44, 22, 48]]:
+	p.spots = {"in": Vector3(80, 0, 52)}
+	for way: Array in [[84, 53, 50, 45], [50, 45, 36, 28], [50, 45, 57, 25], [57, 25, 73, 31], [50, 45, 33, 47]]:
 		for i in 26:
 			var k := i / 25.0
 			p.mound(lerpf(way[0], way[2], k), lerpf(way[1], way[3], k) + sin(k * PI) * 1.6, 2.2, 0.0, Color("b89a6a"), 12)
@@ -44,29 +44,31 @@ func build() -> void:
 		n.position.y = 1.35
 		p.things[q[0]].at = Vector3(q[1], 0, q[2] + q[5] / 2 + 0.4)
 		p.things[q[0]].reach = 2.6
-		add("d_label", q[1] + q[5] * 0.5 - 0.4, q[2] + q[5] / 2 + 1.8, 20, {}, {"id": "lab_" + q[0], "name": "A label", "look": "It's blank. You can see where it said \"PRICELESS\"."})
+		add("d_label", q[1] + q[5] * 0.5 + 0.9, q[2] + q[5] / 2 + 1.8, 20, {}, {"id": "lab_" + q[0], "name": "A label", "look": "It's blank. You can see where it said \"PRICELESS\"."})
 		p.things["lab_" + str(q[0])].reach = 1.6
 		for k in 2: add("d_barrier", q[1] + [-1.0, 1.0][k] * (q[5] / 2 + 2.4), q[2] + 1.0, 90, {}, {"solid": true})
 	add("d_plinth", EMPTY.x, EMPTY.z, 0, {"w": 4.4, "words": "..."}, {"id": "empty", "name": "The empty plinth", "solid": true, "look": "There's nothing on it. It's been swept."}); p.things["empty"].reach = 3.6
-	add("d_bigkey", 88.0, 14.0, 0, {}, {"solid": true}); add("d_fork", 6.0, 20.0, 0, {}, {"solid": true, "s": 1.2})
-	who("Kit", 80.0, 50.0, 40)
-	being("The Attendant", 62.0, 46.0, 40, 1.3); p.things["@The Attendant"].reach = 2.0
-	add("booth", 86.0, 48.0, 300, {}, {"solid": true})
-	for i in 10: add("lamppost", [84, 70, 58, 42, 34, 62, 68, 30, 14, 92][i], [56, 53, 50, 48, 36, 30, 38, 52, 36, 42][i], 0, {}, {"solid": true})
-	for i in 5: add("bench", [66, 44, 34, 84, 26][i], [22, 27, 31, 34, 54][i], [0, 0, 60, 0, 180][i], {}, {"solid": true})
-	for i in 9: add(["flowerbed", "rock", "bush"][i % 3], [94, 74, 56, 38, 8, 40, 64, 92, 10][i], [58, 58, 57, 58, 54, 12, 10, 28, 32][i], i * 40, {}, {"solid": true})
+	add("d_bigkey", 84.0, 17.0, 0, {}, {"solid": true}); add("d_fork", 22.0, 24.0, 0, {}, {"solid": true, "s": 1.2})
+	who("Kit", 72.0, 48.0, 40)
+	being("The Attendant", 62.0, 43.6, 40, 1.3); p.things["@The Attendant"].reach = 2.0
+	add("booth", 78.0, 46.0, 300, {}, {"solid": true})
+	for i in 10: add("lamppost", [84, 70, 58, 42, 37, 62, 68, 30, 20, 86][i], [56, 53, 50, 49, 34, 30, 37, 52, 34, 38][i], 0, {}, {"solid": true})
+	for i in 5: add("bench", [63, 44, 40, 80, 38][i], [20, 24, 37, 34, 52][i], [0, 0, 60, 0, 180][i], {}, {"solid": true})
+	for i in 9: add(["flowerbed", "rock", "bush"][i % 3], [90, 74, 56, 42, 22, 42, 64, 86, 20][i], [58, 58, 56, 56, 50, 12, 10, 26, 32][i], i * 40, {}, {"solid": true})
 	bed(64.0, 38.0, 0, "3a5a4c", true)
-	sock(90.0, 9.0)
+	sock(86.0, 10.0)
 	_with = []
 	_seen = 0
+	_astray = null
 	lines = {"@Kit": [[["Kit", "Do stand back. No, do come closer. I can never decide."]]], "@The Attendant": [[["The Attendant", "No touching. No running. No sitting on ME."]]]}
 	fixes = {"@The Attendant": {"spray": [["The Attendant", "My HINGES. Ohhh. Do the left."]], "duster": [["The Attendant", "I am ON DUTY. ...Under the seat. There."]]}, "@Kit": {"iron": [["Kit", "Is there a crease? Is it a good one? Leave it. It's part of the collection."]]}}
 
 
-func nooks() -> Array: return [[78, 48, 7], [56, 46, 7], [32, 40, 7], [64, 26, 5]]
+func nooks() -> Array: return [[72, 46, 6], [56, 46, 6], [40, 40, 6], [61, 28, 4]]
 
 
 func after(id: String) -> void:
+	if id.begins_with("museum_labels:"): _card(id.get_slice(":", 1).trim_prefix("lab_"))
 	match id:
 		"museum_plinth":
 			node("bed").visible = true
@@ -78,11 +80,14 @@ func after(id: String) -> void:
 func tick(dt: float) -> void:
 	_t += dt
 	if node("@The Attendant"): node("@The Attendant").rotation.x = sin(_t * 1.2) * 0.03
-	if _with.is_empty(): return
+	var fans: Array = _with.filter(func(f: Person) -> bool: return f != _astray)
+	if _kit_comes(): fans = [p.folk["Kit"]]
+	if _astray and is_instance_valid(_astray) and g.busy == 0 and not _found: _wander(dt)
+	if fans.is_empty(): return
 	if _trail.is_empty() or _trail[0].distance_to(you()) > 0.3: _trail.push_front(you())
 	if _trail.size() > 60: _trail.resize(60)
-	for i in _with.size(): # one behind another, and round things the way you went
-		var f: Person = _with[i]
+	for i in fans.size(): # one behind another, and round things the way you went
+		var f: Person = fans[i]
 		if not is_instance_valid(f): continue
 		var to := _behind(1.8 * (i + 1))
 		var d := (to - f.position) * Vector3(1, 0, 1)
@@ -93,6 +98,51 @@ func tick(dt: float) -> void:
 			f.speed = 3.0
 		else: f.speed = 0.0
 		p.things["@" + f.who].at = f.position
+
+
+## Kit can't leave it alone, and comes round with you while you dust and write.
+func _kit_comes() -> bool: return _with.is_empty() and G.step_id in ["museum_dust", "museum_labels"] and p.folk.has("Kit")
+
+
+var _astray: Person # there's always one
+var _found := false
+var _lost := 0 # how many times it's happened
+var _off := PackedVector3Array()
+## Who goes off after which stop, where to, what's said to you about it, and what they say when you've come for them.
+const STRAY := {1: ["Leon", Vector3(43.4, 0, 27.0), "Leon's gone. He's standing on the wrong side of a bench, looking at the back of it.", "\"It says 'made in Ohio',\" says Leon. \"I've BEEN there.\""],
+	2: ["Mavis", Vector3(65.4, 0, 31.6), "You're one short. It's Mavis. She's found a lamp post, and she's asking it if it's warm enough.", "\"I was only seeing if it was real,\" says Mavis. \"It's as real as I am.\""],
+	3: ["Pim", Vector3(45.0, 0, 46.8), "No Pim. There's a sign that says DO NOT TOUCH, and Pim's touching it.", "\"It didn't say WHY,\" says Pim."]}
+
+
+func _go_astray(n: int) -> void:
+	if not STRAY.has(n): return
+	var q: Array = STRAY[n]
+	_astray = p.folk[q[0]]
+	_found = false
+	_lost = n
+	_off = p.path(_astray.position, p.nearest_free(q[1]))
+	g.bark(q[2])
+	g.ui.goal("Go and get %s" % q[0], "There's always one.")
+
+
+func _wander(dt: float) -> void:
+	var f := _astray
+	if _off.is_empty(): f.speed = 0.0
+	else:
+		var d := (_off[0] - f.position) * Vector3(1, 0, 1)
+		if d.length() < 0.2: _off.remove_at(0)
+		else:
+			f.position += d.normalized() * minf(d.length(), dt * 5.0)
+			f.position.y = p.floor_at(f.position)
+			f.turn(atan2(d.x, d.z))
+			f.speed = 3.0
+	p.things["@" + f.who].at = f.position
+	if f.position.distance_to(you()) < 2.2 and (_off.size() < 3 or g.robot):
+		_found = true
+		_astray = null
+		g.bark(STRAY[_lost][3])
+		Sound.play("chime", -10.0)
+		g.story.show_goal()
 
 
 ## The place on your trail that's so far back.
@@ -133,14 +183,41 @@ const LABELS := {"spoon": ["It's a spoon. What does it say under it?", ["Stainle
 
 func _label(id: String) -> void:
 	var q: Array = LABELS[id.trim_prefix("lab_")]
-	var tries := 0
+	var i := 0
 	while true:
-		var i := await g.ask("You", q[0], q[1])
+		i = await g.ask("You", q[0], q[1])
 		await g.talk([q[3][i]])
-		tries += 1
-		if i == q[2] or tries > 3: break
+		if i == q[2] or g.robot or await g.ask("You", "\"%s\". Is that what it says?" % q[1][i], ["That's what it says", "Try another"]) == 0: break
+	G.flags["museum_l_" + id.trim_prefix("lab_")] = i
 	Sound.play("paper", -4.0)
+	after("museum_labels:" + id)
 	g.bark(pick("card", ["You write it out in your best. It takes up the whole card.", "You do a border. It's only little dots, but they're your dots.", "The ink's wet. You blow on it. The card says thank you, in very small print.", "You underline it once. Twice would be showing off."]))
+
+
+## The card, with what you put on it.
+func _card(what: String) -> void:
+	var i := int(G.flags.get("museum_l_" + what, LABELS[what][2]))
+	var was: Dictionary = p.things.get("lab_" + what, {})
+	if was.is_empty(): return
+	var l: Array = [""]
+	for w: String in str(LABELS[what][1][i]).split(" "):
+		if l[-1].length() + w.length() > 17 and l[-1] != "": l.append(w)
+		else: l[-1] = (l[-1] + " " + w).strip_edges()
+	var at_: Vector3 = was.node.position
+	was.node.visible = false
+	var n := add("d_bigcard", at_.x, at_.z, 20, {"words": l}, {"free": true})
+	was.node = n
+	was.look = "It says, \"%s\". It's in your best writing." % LABELS[what][1][i]
+	if g.robot == null and g.busy > 0:
+		n.scale = Vector3.ONE * 0.1
+		grow(n, 1.0, 0.5)
+
+
+## What they make of what you put, in the order they come to them.
+const ARGUE := {"spoon": [[["Leon", "Seven inches."], ["Mavis", "It never is. I've measured mine. I've measured it with a BISCUIT."]], [["Flo", "\"The one you always go for\"."], ["Leon", "I don't have one."], ["Mavis", "You DO, love. It's the one you've got in your top pocket."]], [["Pim", "What's \"priceless\"?"], ["Leon", "It's when they've lost the sticker."]]],
+	"shoe": [[["Pim", "Nineteen YEARS? How far's that?"], ["Mavis", "There and back, dear."]], [["Leon", "\"Shoe, left, brown.\" Well, they've covered themselves."], ["Flo", "Where's the right one?"], "Nobody likes to say."], [["Pim", "I only want to put my HEAD in."], ["Flo", "It says please."]]],
+	"cup": [[["Leon", "\"Beverage.\" My wife would've had something to say about \"beverage\"."], ["Mavis", "It's a cup of TEA."]], [["Mavis", "It is, you know. It's about ten to four."], ["Leon", "It's always about ten to four."], ["Pim", "Is that why I'm always HUNGRY?"]], [["Mavis", "Who made it?"], ["Leon", "It says. \"Somebody\"."], ["Mavis", "It's always somebody. I'd like to shake her hand."]]],
+	"button": [[["Mavis", "In case of what?"], ["Leon", "In case of a shirt."]], [["Leon", "\"Origin unknown.\" That's what it says on MY file."], "Nobody asks."], [["Flo", "I wasn't going to buy it."], ["Pim", "How much ISN'T it for sale for?"]]]}
 
 
 func _doors() -> void:
@@ -157,6 +234,7 @@ func _doors() -> void:
 
 
 func _stop() -> Vector3:
+	if _astray and is_instance_valid(_astray): return p.nearest_free(_astray.position + Vector3(0.9, 0, 0.9))
 	var q: Array = SHOWS[mini(_seen, 3)]
 	return Vector3(q[1] - 1.0, 0, q[2] + q[5] / 2 + 3.4)
 
@@ -164,14 +242,20 @@ func _stop() -> Vector3:
 func _touring(dt: float) -> bool:
 	if _with.is_empty(): _doors()
 	if g.busy > 0: return false
+	if _astray: return false
 	if _seen >= 4: return true
 	if you().distance_to(_stop()) < 2.4 and _with.all(func(f: Person) -> bool: return f.position.distance_to(you()) < 12.0): _hold += dt
 	else: _hold = 0.0
 	if _hold > (0.9 if g.robot == null else 0.0):
 		_hold = 0.0
 		_seen += 1
-		_say(_seen - 1)
+		_show(_seen - 1)
 	return false
+
+
+func _show(i: int) -> void:
+	await _say(i)
+	_go_astray(i + 1)
 
 
 func _say(i: int) -> void:
@@ -180,6 +264,9 @@ func _say(i: int) -> void:
 		[["Leon", "My dad had those."], ["Leon", "Same crease. He'd sit on the stairs and do the laces. You'd hear it, and you'd know it was morning."], "He takes his hat off to it. He isn't wearing a hat."],
 		[["Flo", "Who made it?"], ["You", "Who made yours?"], ["Flo", "..."], ["Flo", "My aunt. When I'd come in off the hill. She never said anything. She'd just put it by my HAND."]],
 		[["Pim", "What did it come OFF?"], ["You", "Nobody knows."], ["Pim", "So it could be off ANYTHING. It could be off a PIRATE."], "Pim turns out a pocket. There's a button in it. Pim looks at it for quite a long time, and puts it back."]][i])
+	var what: String = SHOWS[i][0]
+	g.cam(node("lab_" + what), 13.0)
+	await g.talk(ARGUE[what][int(G.flags.get("museum_l_" + what, LABELS[what][2]))])
 	g.cam_back()
 
 
