@@ -780,7 +780,26 @@ def noises():
     put('sounds', 'aah', choir_note(hz(midi('F4')), 0.55) * 0.42)
 
 
-ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, lift, museum, beacon, china, bag, eleven, noises]
+def cats():
+    """Five of them, near enough. A buzz with a mouth on it, opening and shutting."""
+    def meow(name, s, notes, open_, rough=0.0, vol=0.3):
+        t = tt(s)
+        k = t / s
+        f = np.interp(k, np.linspace(0, 1, len(notes)), notes) * (1 + 0.012 * np.sin(2 * np.pi * 6.5 * t)) * (1 + rough * low(noise(len(t)), 60))
+        p = 2 * np.pi * np.cumsum(f) / R
+        w = np.interp(k, np.linspace(0, 1, len(open_)), open_)  # how far open
+        x = sum(np.sin(p * n) / n * np.exp(-((n * f - (700 + 1500 * w)) / (500 + 700 * w)) ** 2) for n in range(1, 13)) + 0.35 * np.sin(p)
+        put('sounds', name, vol * np.tanh(1.6 * x) * np.minimum(1, t / 0.05) * np.minimum(1, (s - t) / 0.12))
+    meow('meow', 0.62, [520, 690, 640, 470], [0.1, 0.9, 0.6, 0.0])
+    meow('yell', 1.35, [430, 760, 800, 770, 720, 430], [0.2, 1.0, 1.0, 0.9, 0.7, 0.1], 0.5, 0.42)
+    meow('mrrp', 0.34, [380, 520, 760], [0.0, 0.3, 0.5], 0.9, 0.26)
+    t = tt(2.6)
+    b = np.maximum(0, np.sin(2 * np.pi * 25 * t)) ** 3
+    x = low(noise(len(t)), 420) * b * (0.65 + 0.35 * np.sin(2 * np.pi * t / 1.3))
+    put('sounds', 'purr', 2.2 * x * np.minimum(1, t / 0.25) * np.minimum(1, (2.6 - t) / 0.5))
+
+
+ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, lift, museum, beacon, china, bag, eleven, noises, cats]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

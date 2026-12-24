@@ -5,6 +5,7 @@ extends Dreamy4
 const TIMBER := Color("8a6242")
 const STONE := Color("d8d0c0")
 const LEAF := Color("4f8a52")
+const STEEL := Color("8c9296")
 
 
 static func heart(m: Kit.Mesher, p: Vector3, r: float, c: Color, glow := 0.6) -> void:
@@ -15,6 +16,48 @@ static func heart(m: Kit.Mesher, p: Vector3, r: float, c: Color, glow := 0.6) ->
 
 static func pot(m: Kit.Mesher, p: Vector3, r: float, h: float, c: Color) -> void:
 	m.cyl(p, r * 0.7, r, h, c).cyl(p + v(0, h - 0.05, 0), r * 1.1, r * 1.1, 0.07, c.lightened(0.12)).cyl(p + v(0, h, 0), r * 0.9, r * 0.9, 0.02, Color("4a3426"))
+
+
+## Somebody else's van, from another game. It's lost.
+static func van(m: Kit.Mesher, o: Dictionary) -> void:
+	var a := Color("ef7f3a"); var b := Color("f4e6c4"); var tin := Color("a8a49a")
+	var glass := Color("2a4a58")
+	m.size = v(2.0, 2.3, 4.6)
+	m.soft(v(0, 0.78, 0), v(2.0, 0.92, 4.6), 0.22, a)
+	m.box(v(0, 1.2, 0), v(2.03, 0.1, 4.4), b)
+	m.soft(v(0, 2.24, -0.12), v(1.92, 0.24, 4.2), 0.12, b)
+	for x: float in [-0.92, 0.92]:
+		for z: float in [-2.1, -0.95, 0.35, 1.45]: m.box(v(x, 1.7, z), v(0.09, 1.0, 0.16), b)
+		m.bar(v(x * 0.98, 1.22, 2.2), v(x * 0.96, 2.18, 1.85), 0.06, b)
+		m.box(v(x, 1.7, -1.52), v(0.03, 0.9, 1.05), glass, 0, 0.08) # curtained at the back
+		m.box(v(x * 1.01, 1.7, -1.75), v(0.03, 0.9, 0.42), Color("d86a8a"), 16)
+		for z: float in [-1.45, 1.45]:
+			m.ball(v(x * 1.02, 0.62, z), v(0.1, 0.5, 0.56), a.darkened(0.35))
+			m.at(v(x * 1.04, 0.38, z), v(0, 0, 90)).cyl(v(0, -0.14, 0), 0.4, 0.4, 0.28, INKY, 0, 0, 14).cyl(v(0, -0.16, 0), 0.2, 0.2, 0.32, tin if z > 0 or x < 0 else Color("e8c040"), 0, 0, 10).at()
+		m.ball(v(x * 0.68, 0.86, 2.27), v(0.23, 0.23, 0.09), tin).ball(v(x * 0.68, 0.86, 2.33), v(0.18, 0.18, 0.07), Color("fff0b8"), 0, float(o.get("lit", 0.5)))
+		m.box(v(x * 0.8, 0.95, -2.3), v(0.2, 0.3, 0.05), Color("d83a30"), 0, 0.3)
+		m.bar(v(x * 1.0, 1.35, 1.75), v(x * 1.25, 1.5, 1.85), 0.025, tin).box(v(x * 1.28, 1.55, 1.85), v(0.16, 0.24, 0.05), tin)
+	m.box(v(1.0, 0.8, 0.9), v(0.05, 0.72, 0.95), Color("5a9ab8")) # a door off some other van
+	m.box(v(1.03, 1.0, 1.2), v(0.03, 0.05, 0.2), tin)
+	for q: Array in [[1.0, 0.55, -0.7, 0.2], [1.0, 0.7, -0.35, 0.13], [1.0, 0.5, 1.98, 0.13], [0.3, 0.5, 2.28, 0.14]]: m.ball(v(q[0], q[1], q[2]), v(0.05 if q[0] == 1.0 else q[3], q[3], q[3] if q[0] == 1.0 else 0.05), Color("8a4a2a"), 12)
+	m.at(v(1.02, 0.95, -1.0), v(35, 0, 0)).box(v(0, 0, 0), v(0.03, 0.1, 0.5), STEEL).at().at(v(1.02, 0.95, -1.0), v(-35, 0, 0)).box(v(0, 0, 0), v(0.035, 0.1, 0.5), STEEL).at()
+	m.box(v(0, 0.48, 2.32), v(2.05, 0.16, 0.14), tin).box(v(0, 0.48, -2.32), v(2.05, 0.16, 0.14), tin)
+	for i in 5: m.box(v(0, 0.72 + i * 0.07, 2.3), v(0.72, 0.03, 0.04), INKY)
+	m.box(v(0, 0.48, 2.41), v(0.5, 0.2, 0.02), WHITE).say(v(0, 0.48, 2.425), v(0, 0, 0), "OOPS", 0.17, Color("3a5aa0"))
+	m.box(v(0, 1.32, 0), v(1.7, 0.06, 3.9), Color("5a4038"))
+	m.box(v(0, 1.7, -2.12), v(1.7, 0.85, 0.05), glass)
+	for x: float in [-0.45, 0.45]: m.soft(v(x, 1.5, 0.62), v(0.62, 0.7, 0.16), 0.07, Color("a8583a"), 15)
+	m.at(v(0.45, 1.5, 1.62), v(-60, 0, 0))
+	for i in 10: m.bar(v(cos(i * TAU / 10) * 0.2, 0, sin(i * TAU / 10) * 0.2), v(cos((i + 1) * TAU / 10) * 0.2, 0, sin((i + 1) * TAU / 10) * 0.2), 0.03, INKY, 0, 0, 5)
+	m.at()
+	if o.get("rack", 1): # everything they own
+		for z: float in [-1.9, -0.6, 0.7]: m.bar(v(-0.85, 2.42, z), v(0.85, 2.42, z), 0.03, tin)
+		for x: float in [-0.85, 0.85]: m.bar(v(x, 2.46, -2.0), v(x, 2.46, 0.9), 0.03, tin)
+		m.at(v(-0.35, 2.68, -1.3), v(0, 8, 0)).soft(v(0, 0, 0), v(0.9, 0.42, 1.0), 0.08, Color("8a4a3a"), 15).box(v(0, 0, 0), v(0.92, 0.44, 0.1), Color("d8b060")).at()
+		m.at(v(0.45, 2.62, -1.2), v(0, -6, 0)).soft(v(0, 0, 0), v(0.6, 0.34, 1.1), 0.08, Color("3a8a9a"), 15).at()
+		m.at(v(-0.3, 3.0, -1.3), v(0, -14, 4)).soft(v(0, 0, 0), v(0.7, 0.24, 0.7), 0.08, Color("e8b83a"), 16).at()
+		m.at(v(0.1, 2.62, 0.05), v(0, 0, 90)).cyl(v(0, -0.75, 0), 0.17, 0.17, 1.5, Color("6a9a5a"), 15, 0, 10).at()
+		m.at(v(0.5, 3.05, -1.15), v(0, 30, 0)).ball(v(0, 0, 0), v(0.16, 0.24, 0.16), Color("ff8ac0"), 0, 0.1).bar(v(0, 0.2, 0.08), v(0, 0.62, 0.1), 0.045, Color("ff8ac0")).ball(v(0, 0.66, 0.15), v(0.08, 0.08, 0.12), Color("ff8ac0")).bar(v(0, 0.65, 0.25), v(0, 0.55, 0.32), 0.03, INKY).at()
 
 
 static func hanging(m: Kit.Mesher, at: Vector3, tiers: int, wide: float) -> void:
@@ -129,6 +172,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.bar(v(0, 0, 0), v(0, 1.75, 0), 0.03, TIMBER, 1).bar(v(0, 1.75, 0), v(0.32, 1.95, 0), 0.02, TIMBER, 1)
 			m.ball(v(0.34, 1.6, 0), v(0.24, 0.28, 0.24), Color("ffd8a0") if q else WHITE, 0, 1.3, 8, 12).light(v(0.34, 1.6, 0.4), Color("ffc070"), 1.5, 5.0)
 			for y: float in [1.45, 1.6, 1.75]: ring(m, v(0.34, y, 0), 0.22, 0.008, Color("d08a5a"), 0.2, 14, true)
+		"h_van": van(m, o)
 		"h_chimney":
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0.6, 0), v(0.6, 1.2, 0.6), Color("b0604a"), 2).box(v(0, 1.24, 0), v(0.74, 0.12, 0.74), Color("d0b090"))
