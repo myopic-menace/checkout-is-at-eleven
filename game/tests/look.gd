@@ -53,7 +53,7 @@ func _ready() -> void:
 		for k in 3: await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("%s-%02d.jpg" % [out, i], 0.9)
-		print("SHOT ", a.left(60), " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		print("SHOT ", a.left(60), " \"", g.ui.hints.text, "\"", " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 		for c in g.ui.over.get_children(): c.free()
 		g.ui.hush()
 		i += 1
@@ -62,9 +62,10 @@ func _ready() -> void:
 
 func _open(g: Game, what: String) -> void:
 	Controls.pad = true
+	get_tree().paused = false
 	g.robot = null # nobody plays it by itself
 	match what:
-		"bag0", "bag1", "bag2":
+		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()
 			g.bag(what.right(1).to_int())
 		"card":
@@ -73,6 +74,17 @@ func _open(g: Game, what: String) -> void:
 			g.ui.over.get_child(-1).big = true
 		"pause": g.pause()
 		"settings": g.settings()
+		"settings2":
+			g.settings()
+			g.ui.over.get_child(-1).at_ = 3
+		"big":
+			Settings.big = true
+			Settings.apply()
+			g.settings()
+		"buttons": g._over(Said.Buttons.new({"back": g.close_top}))
+		"said":
+			for q: Array in [["Maureen", "You're late. You're not late. I say it to everybody."], ["You", "Morning."], ["Maureen", "The cart's outside the laundry. It squeaks. It means it nicely."]]: Said.note(q[0], q[1], Cast.ink(q[0]))
+			g._over(Said.new({"back": g.close_top}))
 		"maker": g.play(Maker.new())
 		"title": g.title()
 		"bed": g.play(Small.Bed.new({}))
@@ -84,7 +96,25 @@ func _open(g: Game, what: String) -> void:
 		"cart": # everything Kit sells
 			G.flags["cart"] = {"gold": true, "duck": true, "bell": true, "flag": true, "lamp": true, "ball": true, "wings": true}
 			g.dress_cart()
+		"hint": # the first thing it would tell you here
+			for k in 6: await get_tree().process_frame
 		"spot": g.play(Small.Spot.new({"lines": ["He's doing the walk."]}))
+		"ask":
+			Settings.big = true
+			Settings.apply()
+			g.ui.toast("Feather duster", "It's ticklish. Ask anybody.", UI.AMBER)
+			g.ui.say("Harlan", "I've got to be in Tucson by... I've got to be somewhere by something. Haven't I?")
+			g.ui.ask(["You're sitting down.", "When did you last taste one?", "Tucson's shut.", "Hold on. I'll need to look that up, and it's a very long book, and I've only the one pair of glasses."])
+			for k in 30: await get_tree().process_frame
+		"bigbag":
+			Settings.big = true
+			Settings.apply()
+			G.keeps = Keeps.ALL.keys()
+			g.bag(3)
+		"note":
+			g.say("You", "You press the bacon. It sighs, all forty feet of it, and lies down across the coffee.", "*")
+			for k in 30: await get_tree().process_frame
+			g.ui.finish_line()
 		"talk":
 			g.use(g.story.targets(g.story.now)[0])
 			for k in 60: await get_tree().process_frame

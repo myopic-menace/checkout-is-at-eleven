@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.3.0"
+const VERSION := "0.3.1"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -33,15 +33,25 @@ var _stuck := 0.0
 var _hop := 0.0
 var _y := 0.0
 var _said_tool := 0.0
+var game_on: Mini # the small game that's being played
+var _going := Vector3.ZERO # a moment to get up to speed, and another to stop
+var _running := false
+var _led := false # the mouse is held down on open ground, and you follow it
+var _led_at := 0
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing and busy == 0 and robot == null and not OS.get_cmdline_user_args().has("--window"):
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing and robot == null and not OS.get_cmdline_user_args().has("--window"):
 		pause()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+		if playing and busy == 0: _keep()
+		leave()
 
 
 func _ready() -> void:
 	me = self
+	get_tree().auto_accept_quit = false # so it can be saved first
+	get_window().window_input.connect(Controls.note) # before any page takes it
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Controls.set_up()
 	stage = Stage.new()
@@ -77,14 +87,21 @@ func title() -> void:
 	Sound.music("title")
 	var rows := []
 	if not G.saved().is_empty():
-		rows.append(["Back to work", func() -> void: _from_title(true)])
-	rows.append(["New housekeeper", _new])
+		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
+	rows.append(["New housekeeper", _new, 0, "Start from the first morning, as whoever you like."])
 	if not G.old().is_empty() and not G.saved().is_empty():
-		rows.append(["The one before", func() -> void: G.swap_old(); _from_title(true)])
-	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar()])
-	rows.append(["Settings", settings])
-	rows.append(["Leave", func() -> void: leave()])
+		rows.append(["The one before", func() -> void: G.swap_old(); _from_title(true), 0, "The one you put to one side. " + _how_far(G.old())])
+	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
+	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
+	rows.append(["Leave", func() -> void: leave(), 0, "Everything's saved. The key's under the mat."])
 	ui.over.add_child(TitlePage.new({"rows": rows, "left": true, "shade": 0.0}))
+
+
+## How far along a saved game is, in a few words.
+static func _how_far(d: Dictionary) -> String:
+	var mins := int(float(d.get("seconds", 0.0)) / 60.0)
+	var long := "%d minutes" % mins if mins < 60 else "%d hour%s %d minutes" % [mins / 60, "" if mins < 120 else "s", mins % 60]
+	return "%s, day %d. %s on the clock." % [d.get("called", "You"), int(d.get("day", 1)) + int(d.get("flags", {}).get("rested", 0)), long if mins > 0 else "Not a minute"]
 
 
 func _new() -> void:
@@ -123,6 +140,12 @@ func begin(old_one: bool) -> void:
 	await story.start()
 
 
+## Saved, wherever you're standing.
+func _keep() -> void:
+	if you and place and G.place == "town" and not story.now.has("live"): G.at = [you.position.x, 0, you.position.z]
+	G.save()
+
+
 static func leave(code := 0) -> void:
 	(Engine.get_main_loop() as SceneTree).quit(code)
 
@@ -138,16 +161,35 @@ func close_top() -> void:
 
 
 func pause() -> void:
-	if not playing or ui.over.get_child_count() > 0: return
-	busy += 1
-	var out := func() -> void: close_top(); busy -= 1
-	var rows := [["Back to it", out], ["What you've got", func() -> void: out.call(); bag()], ["Settings", settings],
-		["To the title", func() -> void:
+	if not playing or get_tree().paused: return
+	var midway := busy > 0 # somebody's talking, or there's a game on: you can stop, but it isn't a place to save from
+	if midway and ui.over.get_child_count() > 0 and (ui.over.get_child(-1) as Mini).page_only: return
+	get_tree().paused = true
+	var out := func() -> void: get_tree().paused = false; close_top()
+	Settings.save()
+	var rows: Array = [["Back to it", out]]
+	if game_on and not game_on.ended and not game_on.page_only:
+		var m := game_on
+		rows.append(["Skip this bit", func() -> void: m.robot = true; out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
+	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag(), 0, "Things from dreams, postcards, and who wants what."])
+	rows.append(["What was said", func() -> void: _over(Said.new({"back": close_top})), 0, "In case somebody was talking while you were."])
+	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
+	if not midway:
+		rows.append(["To the title", func() -> void:
 			out.call()
-			G.save()
+			_keep()
 			_leave_place()
-			title()]]
-	ui.over.add_child(Mini.Menu.new({"head": "On your break", "sub": "It'll wait for you.", "rows": rows, "back": out}))
+			title(), 0, "It's saved on the way."])
+	rows.append(["Stop for today", func() -> void:
+		if not midway: _keep()
+		leave(), 0, "Saves, and shuts the game." if not midway else "Next time starts from just before this bit."])
+	_over(Mini.Menu.new({"head": "On your break", "sub": "It'll wait for you.", "rows": rows, "back": out}))
+
+
+## A page that goes on while everything else has stopped.
+func _over(m: Mini) -> void:
+	m.process_mode = Node.PROCESS_MODE_ALWAYS
+	ui.over.add_child(m)
 
 
 func _leave_place() -> void:
@@ -170,26 +212,35 @@ func settings() -> void:
 		Settings.save()
 	var on := func(k: bool) -> String: return "on" if k else "off"
 	var rows := [
-		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), true],
-		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), true],
-		[func() -> String: return "Picture: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), true],
-		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), true],
+		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
+		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
+		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
+		[func() -> String: return "Bigger words: " + on.call(Settings.big), flip.call("big"), 1, "And bigger everything they're written on."],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
-		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), true],
-		[func() -> String: return "Pictures a second: " + (str(Settings.speed) if Settings.speed else "as many as it can"), func(way: int) -> void:
-			var l := [0, 30, 40, 60]
-			Settings.speed = l[wrapi(l.find(Settings.speed) + way, 0, 4)]
-			Settings.save(), true],
+		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "With one press, you run until you stop."],
+		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
+		[func() -> String: return "Picture: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
+		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line round everything."],
+		[func() -> String: return "Smoothness: " + ("%d a second" % Settings.speed if Settings.speed else "all it can"), func(way: int) -> void:
+			var l := [0, 60, 40, 30]
+			Settings.speed = l[posmod(l.find(Settings.speed) + way, 4)]
+			Settings.save(), 1, "Pictures a second. Fewer is kinder to a battery."],
+		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), 1],
+		["Buttons", func() -> void: _over(Said.Buttons.new({"back": close_top})), 0, "What they all do."],
 		["Done", close_top]]
-	ui.over.add_child(Mini.Menu.new({"head": "Settings", "rows": rows, "back": close_top, "shade": 0.8}))
+	_over(Mini.Menu.new({"head": "Settings", "rows": rows, "back": close_top, "shade": 0.8}))
 
 
 func bag(tab := 0) -> void:
 	if not playing or ui.over.get_child_count() > 0: return
 	busy += 1
+	knows("map" if tab == 3 else "bag")
 	var b := Bag.new({"tab": tab})
-	b.over.connect(func(_s: float) -> void: b.queue_free(); busy -= 1)
 	ui.over.add_child(b)
+	await b.over
+	b.queue_free()
+	busy -= 1
+	if b.to != Vector3.INF: whisk(b.to)
 
 
 # ---------------------------------------------------------------- going places
@@ -240,15 +291,48 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	await ui.fade(0.0, 0.45)
 
 
+## Straight to somewhere else in town, for those who've seen the car park.
+func whisk(to: Vector3) -> void:
+	busy += 1
+	route = PackedVector3Array()
+	route_use = ""
+	Sound.play("steps", -8.0)
+	await ui.fade(1.0, 0.25)
+	put_you(to, 225.0)
+	place.look_round(you.position)
+	await ui.fade(0.0, 0.3)
+	busy -= 1
+
+
 func home_zoom() -> float:
-	return place.zoom if place and place.zoom > 0.0 else 13.0
+	return (place.zoom if place and place.zoom > 0.0 else 13.0) * Settings.near
 
 
 func _make_you() -> void:
 	you = Person.make("You", Cast.look("You"))
-	you.stepped.connect(func() -> void: Sound.play("step", -20.0, randf_range(0.9, 1.1)))
+	you.stepped.connect(_footstep)
 	cart = Node3D.new()
 	dress_cart()
+
+
+## What you're walking on, by the pattern it's drawn with. Anything else is hard.
+const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal"}
+const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepmetal": -4.0} # these carry
+## What there is to hear in a dream, behind the music. The others are too busy.
+const DREAM_AIR := {"dream_dog": "airday", "dream_mountain": "airday", "dream_golf": "airday", "dream_choir": "airday", "dream_quarry": "aircave", "dream_library": "airroom", "dream_phones": "airroom", "dream_opera": "airroom", "dream_laundry": "airnight"}
+
+
+func _footstep() -> void:
+	if place == null or riding: return
+	var n: String = UNDERFOOT.get(place.underfoot(you.position), "step")
+	Sound.play(n, SCUFF.get(n, 0.0) + (-20.0 if you.speed < 4.4 else -14.0), randf_range(0.88, 1.12))
+
+
+func _air() -> String:
+	if G.place == "hall": return "airroom"
+	if G.place != "town": return DREAM_AIR.get(G.place, "aircave" if G.place == "eleven" else "")
+	if place.inside >= 0: return "airroom"
+	return "airday" if G.hour > 6.5 and G.hour < 19.5 else "airnight"
 
 
 ## The cart, with whatever Kit's done to it.
@@ -267,6 +351,7 @@ func put_you(at: Vector3, turn := 45.0) -> void:
 	you.pose = "stand"
 	you.turn(deg_to_rad(turn), true)
 	_y = at.y
+	_going = Vector3.ZERO
 	_trail = []
 	cart.position = at - you.facing() * 1.1
 	cart.position.y = at.y
@@ -289,19 +374,19 @@ func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
 	var p: Person = place.folk.get(who) if place else null
 	if who == "You": p = you
-	if p: p.talking = 0.6 + text.length() * 0.03
+	if p and alias != "*": p.talking = 0.6 + text.length() * 0.03
 	if robot:
 		await robot.heard(who, text)
 		return
 	await ui.advanced
 
 
-## Several lines: [who, what] each. A plain string is somebody noticing something: nobody says it.
+## Several lines: [who, what] each. A plain string is somebody noticing something: nobody says it, so there's no name on it.
 func talk(lines: Array) -> void:
 	busy += 1
 	for l: Variant in lines:
 		if l is Callable: await l.call()
-		elif l is String: await say("You", l)
+		elif l is String: await say("You", l, "*")
 		else: await say(l[0], l[1], l[2] if l.size() > 2 else "")
 	ui.hush()
 	busy -= 1
@@ -331,8 +416,11 @@ func bark(text: String, who: Node3D = null, lift := 2.05) -> void:
 func play(m: Mini) -> float:
 	busy += 1
 	m.robot = robot != null
+	game_on = m
+	if not m.page_only and robot == null: m.hold_on(0.7)
 	ui.over.add_child(m)
 	var s: float = await m.over
+	game_on = null
 	m.queue_free()
 	busy -= 1
 	return s
@@ -397,6 +485,7 @@ func leap(to: Vector3, high := 5.0, secs := 1.1) -> void:
 	t.tween_method(fly, 0.0, 1.0, secs if robot == null else 0.05)
 	await t.finished
 	jump = 0.0
+	_going = Vector3.ZERO
 	_hop = 0.0
 	_trail = []
 	cart.position = Vector3(you.position.x, _y, you.position.z) - you.facing() * 1.1
@@ -417,6 +506,9 @@ func walk(p: Person, to: Vector3, speed := 2.4, face := -999.0) -> void:
 			var d := (q - p.position) * Vector3(1, 0, 1)
 			var dt := get_process_delta_time()
 			if d.length() < 0.08: break
+			if get_tree().paused:
+				await get_tree().process_frame
+				continue
 			p.speed = speed
 			p.position += d.limit_length((speed if not robot else 30.0) * dt)
 			p.position.y = maxf(place.floor_at(p.position), -9.0)
@@ -449,13 +541,15 @@ func turn_tool(way: int) -> void:
 	var l := tools()
 	if l.size() < 2: return
 	G.tool = l[wrapi(l.find(G.tool) + way, 0, l.size())]
+	knows("swap")
 	Sound.play("tick", -8.0)
 	_said_tool = 1.6
 
 
 func use_tool(id: String) -> void:
-	if tool_id() == "" or not place.things.has(id): return
+	if tool_id() == "" or not place.things.has(id) or busy > 0: return
 	busy += 1
+	knows("tool")
 	_face(id)
 	Sound.play(TOOLS[G.tool][3], -6.0)
 	you.pose = "hold"
@@ -472,7 +566,9 @@ func _process(dt: float) -> void:
 	dt = minf(dt, 0.1)
 	if playing: G.seconds += dt
 	if busy == 0: _move(dt)
-	elif you.speed > 0.0 and riding == null: you.speed = 0.0
+	else:
+		_going = Vector3.ZERO
+		if you.speed > 0.0 and riding == null: you.speed = 0.0
 	story.tick(dt)
 	_carry(dt)
 	place.tick(dt, you.position)
@@ -482,14 +578,59 @@ func _process(dt: float) -> void:
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
-	if busy == 0 and Input.is_action_pressed("g_near"): stage.want_zoom = maxf(home_zoom() * 0.6, stage.want_zoom - dt * 9.0)
-	if busy == 0 and Input.is_action_pressed("g_farther"): stage.want_zoom = minf(home_zoom() * 1.7, stage.want_zoom + dt * 9.0)
+	if busy == 0:
+		var closer := Input.get_axis("g_near", "g_farther")
+		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))
+	if playing: Sound.air(_air(), 1.0 if not ui.talk.visible else 0.5)
+	else: Sound.air("")
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("player_at", you.global_position)
 	rs.global_shader_parameter_set("peek", 1.0 if place.inside < 0 else 0.0)
 	_show_tool(dt)
 	ui.clock.text = story.clock() if playing else ""
-	ui.hints.text = ""
+	ui.hints.text = _teach(dt)
+
+
+## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
+const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
+	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
+	["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
+var _walked := 0.0
+var _ran := 0.0
+var _told := {} # how long each has been up
+
+
+func knows(tip_: String) -> void: G.flags["told_" + tip_] = true
+
+
+func _teach(dt: float) -> String:
+	if busy > 0 or not playing or robot or ui.talk.visible or ui.over.get_child_count() > 0: return ""
+	_walked += you.speed * dt
+	if you.speed > 4.6: _ran += dt
+	if _walked > 5.0: knows("walk")
+	if _ran > 0.8: knows("run")
+	for q: Array in TIPS:
+		if G.did("told_" + q[0]) or not _would_help(q[0]): continue
+		_told[q[0]] = _told.get(q[0], 0.0) + dt
+		if _told[q[0]] > q[1]: knows(q[0])
+		var words: String = q[2]
+		if q[0] == "walk" and not Controls.pad: words += ", or click where you'd like to go"
+		if q[0] == "run" and Settings.run_on: words = "{run} to run"
+		return Controls.words(words)
+	return ""
+
+
+func _would_help(tip_: String) -> bool:
+	match tip_:
+		"walk", "run": return G.day == 1
+		"arrow": return ui.target != null
+		"bag": return not G.keeps.is_empty()
+		"tool": return tool_id() != "" and place.bright and near != "" and story.now.has("tool")
+		"swap": return tools().size() > 1 and place.bright
+		"map": return G.place == "town" and G.did("tool_vacuum")
+		"pink": return not ui.extra.is_empty()
+		"zoom": return G.seconds > 420.0
+	return false
 
 
 func _show_tool(dt: float) -> void:
@@ -517,17 +658,36 @@ func _carry(dt: float) -> void:
 		you.pose = "sit"
 
 
+const WALK := 3.5 # metres a second
+const RUN := 5.8
+
+
+func _look_from(k: float) -> void:
+	Settings.near = clampf(Settings.near * k, 0.6, 1.7)
+	stage.want_zoom = home_zoom()
+
+
 func _move(dt: float) -> void:
 	var s := Controls.stick() * steer
-	var run := Input.is_action_pressed("g_run")
-	var pace := (5.0 if run else 3.1) * boost
+	if _led and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): _led = false
+	if _led and Time.get_ticks_msec() > _led_at:
+		_led_at = Time.get_ticks_msec() + 160
+		route = place.path(you.position, stage.to_ground(get_viewport().get_mouse_position(), _y))
+		if not route.is_empty(): route.remove_at(0)
+		_stuck = 0.0
+	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
+	if s.length() < 0.1 and route.is_empty(): _running = false
+	var run := _running if Settings.run_on else Input.is_action_pressed("g_run")
+	var pace := (RUN if run else WALK) * boost
 	if riding: pace = 10.5
 	if robot: pace = robot.pace
 	var step := Vector3.ZERO
 	if s.length() > 0.1:
 		route = PackedVector3Array()
 		route_use = ""
-		step = (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized() * pace * minf(1.0, s.length()) * dt
+		var to := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized() * pace * minf(1.0, s.length())
+		_going = _going.move_toward(to, dt * 24.0) if robot == null else to
+		step = _going * dt
 	elif not route.is_empty():
 		var d := (route[0] - you.position) * Vector3(1, 0, 1)
 		if d.length() < 0.14:
@@ -535,8 +695,12 @@ func _move(dt: float) -> void:
 			_stuck = 0.0
 		else:
 			step = d.limit_length(minf(d.length(), pace * dt))
+			_going = d.normalized() * pace
 			_stuck += dt
 			if _stuck > 1.2: route = PackedVector3Array()
+	elif _going.length() > 0.3 and route_use == "" and robot == null:
+		_going = _going.move_toward(Vector3.ZERO, dt * 30.0)
+		step = _going * dt
 	elif route_use != "":
 		var id := route_use
 		route_use = ""
@@ -603,8 +767,9 @@ func _reach() -> void:
 	ui.prompt.visible = near != "" and ui.over.get_child_count() == 0
 	if ui.prompt.visible:
 		var q: Dictionary = place.things[near]
-		var t := "%s  %s" % [Controls.key("use"), story.verb(near)]
-		if place.bright and tool_id() != "" and q.get("fix", false): t += "     %s  %s" % [Controls.key("tool"), TOOLS[G.tool][2]]
+		var by_hand: bool = not (story.wants(near) and story.now.has("tool") and tool_id() != "")
+		var t := "%s  %s" % [Controls.key("use"), story.verb(near)] if by_hand else str(q.name)
+		if place.bright and tool_id() != "" and (q.get("fix", false) or not by_hand): t += "     %s  %s" % [Controls.key("tool"), TOOLS[G.tool][2]]
 		ui.prompt_label.text = t
 		var p := stage.to_screen(q.at + Vector3(0, 2.1 if near.begins_with("@") else _top_of(q), 0))
 		ui.prompt.reset_size()
@@ -635,6 +800,9 @@ func _face(id: String) -> void:
 
 func use(id: String) -> void:
 	if busy > 0 or not place.things.has(id): return
+	if story.wants(id) and story.now.has("tool") and place.bright and story.now.tool == tool_id(): # it's in your hand already
+		use_tool(id)
+		return
 	busy += 1
 	_face(id)
 	if id.begins_with("@") and place.folk.has(id.substr(1)):
@@ -646,16 +814,13 @@ func use(id: String) -> void:
 
 # ---------------------------------------------------------------- buttons
 
-func _input(e: InputEvent) -> void:
-	Controls.note(e)
-
-
 func _unhandled_input(e: InputEvent) -> void:
+	if e.is_action_pressed("g_pause") and playing:
+		get_viewport().set_input_as_handled()
+		pause()
+		return
 	if not playing or ui.over.get_child_count() > 0: return
 	if ui.handle(e): return
-	if e.is_action_pressed("g_pause"):
-		if busy == 0: pause()
-		return
 	if busy > 0: return
 	if e.is_action_pressed("g_use"):
 		if near != "": use(near)
@@ -664,6 +829,10 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_next"): turn_tool(1)
 	elif e.is_action_pressed("g_prev"): turn_tool(-1)
 	elif e.is_action_pressed("g_bag"): bag()
+	elif e.is_action_pressed("g_map"):
+		if G.place == "town": bag(3)
+		else: bark(["There's no map of this. Somebody's asleep, that's all.", "It'd be different by the time you'd drawn it."].pick_random())
+	elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]: _look_from(0.92 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.08)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: _click(e.position)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
 		if near != "" and place.bright: use_tool(near)
@@ -686,6 +855,8 @@ func _click(at: Vector2) -> void:
 			return
 		to = place.things[hit].at
 		route_use = hit
+	_led = hit == ""
+	_led_at = Time.get_ticks_msec() + 200
 	route = place.path(you.position, to)
 	if not route.is_empty(): route.remove_at(0)
 	_stuck = 0.0
@@ -701,7 +872,8 @@ class TitlePage extends Mini.Menu:
 		_pic = Art.pic("title")
 
 	func row_rect(i: int) -> Rect2:
-		return Rect2(96, size.y * 0.52 + i * 50, 380, 45)
+		var h := minf(50.0, (size.y * 0.48 - 70.0) / rows.size()) # with room for a few words below
+		return Rect2(96, size.y * 0.52 + i * h, 380, h - 5)
 
 	func _draw() -> void:
 		var k := maxf(size.x / _pic.get_width(), size.y / _pic.get_height()) * (1.03 + sin(t * 0.13) * 0.02)
@@ -725,6 +897,10 @@ class TitlePage extends Mini.Menu:
 			var r := row_rect(i)
 			var on := i == at_
 			draw_rect(r, Color(1.0, 0.3, 0.42, 0.85) if on else Color(0.03, 0.09, 0.11, 0.72))
-			text(r.position + Vector2(18, 30), rows[i][0], 25, Color.WHITE if on else UI.TEXT, Kit.bold)
+			text(r.position + Vector2(18, r.size.y / 2 + 8), rows[i][0], 25, Color.WHITE if on else UI.TEXT, Kit.bold)
+		if rows[at_].size() > 3:
+			var at := Vector2(98, row_rect(rows.size() - 1).end.y + 36)
+			draw_string_outline(Kit.ui, at, about_words(), HORIZONTAL_ALIGNMENT_LEFT, -1, 22, 8, Color(0.02, 0.05, 0.09, 0.9))
+			text(at, about_words(), 22, Color("ffe0b0"))
 		var v := "Version " + Game.VERSION
 		text(Vector2(size.x - 130, size.y - 20), v, 18, Color(1, 1, 1, 0.6))

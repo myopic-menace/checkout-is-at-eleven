@@ -88,7 +88,7 @@ class Bed extends Mini:
 			Small.arrow(self, at, way, 27, UI.TEAL if miss <= 0.0 else UI.PINK)
 		else: middle(Vector2(c.x, c.y + 60), "Perfect.", 74, Color("fff0dc"), Kit.neon)
 		for i in todo.size(): draw_circle(Vector2(c.x + (i - 3) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
-		middle(Vector2(c.x, c.y + 336), "Pull the way the arrow points: %s" % Controls.key("move"), 21, UI.DIM)
+		middle(Vector2(c.x, c.y + 336), "Pull the way the arrow points: %s" % Controls.key("move"), 21, UI.TEXT)
 
 
 ## Peg the stars back in their right order. `stars` are places from 0 to 1, in order; `name` is what it makes.
@@ -294,7 +294,7 @@ class Spot extends Mini:
 		text(q + Vector2(26, 50), "Keep the light on Iggy", 44, UI.PINK, Kit.neon)
 		bar(q + Vector2(240, 516), 400, won, UI.AMBER)
 		middle(q + Vector2(440, 486), said, 25, UI.TEXT)
-		middle(q + Vector2(440, 572), "Move the light: %s" % Controls.key("move"), 21, UI.DIM)
+		middle(q + Vector2(440, 572), "Move the light: %s" % Controls.key("move"), 21, UI.TEXT)
 
 
 ## Down a mountain on a tea tray. Left and right, and mind the furniture. `good` is what to pick up and `bad` is what to miss.
@@ -519,7 +519,7 @@ class Choir extends Mini:
 		var mine := showing >= line.size()
 		for i in line.size(): draw_circle(Vector2(c.x + (i - (line.size() - 1) / 2.0) * 30, c.y + 4), 9, UI.TEAL if mine and i < got else UI.AMBER if not mine and i <= showing else Color(1, 1, 1, 0.2))
 		middle(Vector2(c.x, c.y - 24), "Ooh. Not quite. Listen again." if wrong > 0.0 or showing < -0.9 else "Now you" if mine else "Listen", 28, UI.PINK if wrong > 0.0 else UI.TEAL if mine else UI.AMBER, Kit.bold)
-		middle(Vector2(c.x, size.y - 34), "Go %d of %d.  Point at who's next: %s" % [mini(go + 1, o.rounds.size()), o.rounds.size(), Controls.key("move")], 21, UI.DIM)
+		middle(Vector2(c.x, size.y - 34), "Go %d of %d.  Point at who's next: %s" % [mini(go + 1, o.rounds.size()), o.rounds.size(), Controls.key("move")], 21, UI.TEXT)
 
 
 ## Pillows off a crane, one on top of another. `n` is how many. What hangs over's not a disaster: it's a pillow.

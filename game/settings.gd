@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed", "reading", "run_on", "rumble", "near", "big"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -14,6 +14,11 @@ var easy: bool: # the gentlest. New things use by()
 	get: return level == 0
 var full := true
 var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is kinder to a battery.
+var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 all at once
+var run_on := false # one press and you keep running, till you stop
+var rumble := true
+var near := 1.0 # how much closer or farther than usual you like to look
+var big := false # bigger words, and bigger everything they're written on
 
 
 func _ready() -> void:
@@ -45,6 +50,7 @@ func save() -> void:
 func apply() -> void:
 	if DisplayServer.get_name() != "headless" and not OS.has_feature("editor") and not OS.get_cmdline_user_args().has("--window"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if full else DisplayServer.WINDOW_MODE_WINDOWED)
+	get_window().content_scale_factor = 1.12 if big else 1.0
 	pace(true)
 	changed.emit()
 

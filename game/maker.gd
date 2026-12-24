@@ -48,6 +48,11 @@ static func look_of(q: Dictionary) -> Dictionary:
 	return l
 
 
+func _init(opts := {}) -> void:
+	super(opts)
+	page_only = true
+
+
 func begin() -> void:
 	if o.has("pick"): pick.merge(o.pick, true)
 	if o.has("called"): called = o.called
@@ -174,7 +179,7 @@ func _draw() -> void:
 	if pic:
 		var k := maxf(size.x / pic.get_width(), size.y / pic.get_height())
 		draw_texture_rect(pic, Rect2((size - pic.get_size() * k) / 2, pic.get_size() * k), false, Color(0.4, 0.4, 0.46))
-	middle(Vector2(size.x / 2, size.y / 2 - 326), "The new housekeeper", 62, UI.PINK, Kit.neon)
+	middle(Vector2(size.x / 2, size.y / 2 - 312), "The new housekeeper", 46 if size.y < 760 else 62, UI.PINK, Kit.neon)
 	var r := Rect2(size.x / 2 - 500, size.y / 2 - 290, 430, 545)
 	draw_rect(r.grow(8), Color("6a4028"))
 	draw_texture_rect(_view.get_texture(), r, false)
@@ -197,4 +202,4 @@ func _draw() -> void:
 				var dot := q.position + Vector2(230 + j * 18, 18)
 				draw_circle(dot, 8 if j == pick[k] else 5, Color(str(list(k)[j])))
 				if j == pick[k]: draw_arc(dot, 10, 0, TAU, 20, Color.WHITE, 2)
-	middle(Vector2(size.x / 2, size.y / 2 + 350), "%s to choose, %s for a surprise, %s to leave. You can change your mind at the mirror in your room." % [Controls.key("move"), Controls.key("tool") if Controls.pad else "Surprise me", Controls.key("back")], 20, UI.TEXT)
+	middle(Vector2(size.x / 2, size.y / 2 + (340 if size.y < 760 else 350)), "%s to choose, %s for a surprise, %s to leave. You can change your mind at the mirror in your room." % [Controls.key("move"), Controls.key("tool") if Controls.pad else "Surprise me", Controls.key("back")], 20, UI.TEXT)

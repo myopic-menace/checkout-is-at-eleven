@@ -254,6 +254,12 @@ func _home() -> void:
 func _name(q: Dictionary) -> String: return Mash.called(q.key, q["with"]) if q.get("with", "") != "" else s.dreams[q.key].called
 
 
+## What it says about it on the title.
+func words() -> String:
+	var had: Dictionary = Record.box("days").get(today(), {})
+	return "One odd dream for every date, and it's nearly eleven." if had.is_empty() else "Today's best is %d. There are other days." % int(had.best)
+
+
 func calendar(date := "") -> void:
 	g.ui.over.add_child(Calendar.new({"day": self, "date": date if date != "" else today()}))
 
