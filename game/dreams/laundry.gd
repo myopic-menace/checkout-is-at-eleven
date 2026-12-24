@@ -121,7 +121,7 @@ func _catch(dt: float) -> bool:
 			_stars.erase(q)
 			_got += 1
 			Sound.play("chime", -4.0, 0.8 + _got * 0.09)
-			g.ui.goal("Catch seven loose stars", "%d of 7. It's warm, and it's fizzing in your pocket." % _got)
+			g.ui.goal("Catch seven loose stars", ("%d of 7. It's warm, and it's fizzing in your pocket." if _got == 1 else "%d of 7. They're warm, and your pocket's fizzing.") % _got)
 			g.bark(["Got you. What's your name, then?", "It's giggling.", "Pocket. In. Now.", "That one bit me. Gently.", "It says it wasn't running, it was twinkling.", "Nearly. One behind the basket.", "That's everybody."][_got - 1])
 			grow(n, 0.0, 0.25)
 			continue

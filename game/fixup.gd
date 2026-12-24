@@ -140,10 +140,11 @@ func next() -> String:
 func _first() -> void:
 	if not G.did("walt_first"):
 		G.done("walt_first")
-		await g.talk([["Walt", "You jingle. That'll be a tip."]])
+		await g.talk([["Walt", "You jingle. That'll be a tip."], ["Walt", "See the big sign, by the road?"]])
 		g.show_off(Vector3(34.0, 1.5, 34.4), 10.0)
-		await g.talk([["Walt", "See the big sign, by the road? It makes out we've no room. We've always got room. I'd like it to say there's a bit."]])
+		await g.wait(1.8)
 		g.cam_back()
+		await g.talk([["Walt", "It makes out we've no room. We've always got room. I'd like it to say there's a bit."]])
 	if await g.ask("Walt", "Eight dollars, and I'll do the ladder.", ["Go on, then. ($8)", "Not just now."], 1) != 0: return
 	await mend("sign")
 	await g.talk([["Walt", "That's what a tip's for. There's plenty more wants doing. I'm writing you a list."]])
@@ -220,7 +221,9 @@ func mend(id: String) -> void:
 	await rebuild(JOBS[id][5])
 	Sound.play("win")
 	G.save()
-	if many() == 1 and id == "sign": g.show_off(Vector3(34.0, 2.0, 34.4), 9.0) # a good look at what it bought
+	if many() == 1 and id == "sign": # a good look at what it bought
+		g.show_off(Vector3(34.0, 2.0, 34.4), 9.0)
+		await g.wait(2.2)
 	await g.talk(SAID[id])
 	g.cam_back()
 	if stars() > was and stars() == floorf(stars()): await _june(int(stars()))

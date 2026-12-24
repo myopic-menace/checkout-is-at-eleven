@@ -1414,7 +1414,8 @@ func days() -> void:
 	await frames(40)
 	check(g.ui._asking, "he asks")
 	await press(JOY_BUTTON_A)
-	await frames(200)
+	for i in 300: if not g.story.fixup.did("sign") or g.stage.watch == null: await frames(1)
+	await frames(80)
 	await snap("sign")
 	await read_on()
 	check(g.story.fixup.did("sign") and is_equal_approx(G.tips, 0.5) and not "@Walt" in g.story.town.errands() and g.story.now.id == "room7", "and the sign's done, for eight dollars, with the story where it was (%s %s %s)" % [G.tips, G.step_id, g.story.town.errands()])
@@ -1457,6 +1458,7 @@ func days() -> void:
 	await frames(10)
 	check(page() is Works.Guests, "it's on the board")
 	await snap("board")
+	await frames(30)
 	await press(JOY_BUTTON_B)
 	await frames(10)
 	for k: String in ["laundry", "dog", "tide"]: g.story.strays.choices()[k] = ["keep", 1]

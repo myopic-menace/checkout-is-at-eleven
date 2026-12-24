@@ -111,12 +111,22 @@ func _hello(_id: String) -> void:
 	await g.go("town", "in", 45.0, "overlook", ["Day one", "Yawning Gap"])
 	var pim := s.town.p.person("Pim", 16.0, 42.4, 270)
 	g.cam(pim)
+	while g.ui.view.modulate.a > 0.05 and is_instance_valid(pim): await g.get_tree().process_frame # the picture's still up
+	if not is_instance_valid(pim): return
 	await g.walk(pim, Vector3(12.6, 0, 42.2), 4.2, 270)
 	await g.talk([["Pim", "You got off the bus! Nobody gets off the bus. People get off the bus, but not like that."], ["Pim", "You're the new housekeeper. I can tell. Tourists look at the mesas first. You looked at the gutters."],
 		["Pim", "I'm Pim. I do the paper. I write it and print it and deliver it, and I'm the weather."],
 		["Pim", "Maureen's in the lobby. It's that way, past the pool. Mind the Gap!"]])
 	g.cam_back()
-	g.walk(pim, Vector3(26, 0, 40.6), 4.5)
+	_off(pim)
+
+
+## All the way to wherever they'd be at this time of day, on their own two feet.
+func _off(who: Person) -> void:
+	who.set_meta("going", true)
+	var q: Array = Town.SPOTS.Pim.am
+	await g.walk(who, Vector3(q[0], 0, q[1]), 4.5, q[2])
+	if is_instance_valid(who): who.remove_meta("going")
 
 
 func _maureen(_id: String) -> void:
@@ -124,7 +134,7 @@ func _maureen(_id: String) -> void:
 		["Maureen", "Guests come here to dream. We advertise it. Trouble is, a really good one doesn't fit in a head. It gets out. By morning it's all over the room."],
 		["Maureen", "So you go in, you find what's bothering it, you put it right, you make the bed. Then the guest wakes up and has the rest of their life. Tips are yours."],
 		["Maureen", "One rule. Checkout is at eleven."], ["You", "What happens at eleven?"], ["Maureen", "Checkout."], ["Maureen", "Don't look so worried, the clock's very good about it. It waits till you're done. It always has."],
-		["Maureen", "Your cart's outside the laundry. Start with Room 5. He's a truck driver. I'd wear an apron."]])
+		["Maureen", "Your cart's outside the laundry. Start with Room 5. He's a truck driver. %s" % ("Keep the apron on." if G.looks.has("apron") else "I'd wear an apron.")]])
 	g.give("key5")
 
 

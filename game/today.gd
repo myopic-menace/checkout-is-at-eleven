@@ -47,8 +47,8 @@ func on() -> bool:
 	return resting() and not G.flags.get("rooms", []).is_empty() or G.day < Days.DONE and s.now.get("id", "").left(2) not in ["x_", "v_", "o_", "r_"] and not s.rounds.sandbox.on() and not _doors().is_empty()
 
 
-## [what it says, whether it's done]
-func rows() -> Array:
+## [what it says, whether it's done]. The notes have somewhere else for the extra.
+func rows(with_extra := true) -> Array:
 	if not on(): return []
 	var out := []
 	if not resting():
@@ -56,7 +56,7 @@ func rows() -> Array:
 		out.append([AFTER.get(G.day, "Whatever comes up"), false])
 		return out
 	for q: Dictionary in G.flags.rooms: out.append(["Room %d, %s" % [int(q.room), s.manner.sleeper(q, s.dreams[q.key])], q.done])
-	var one := extra()
+	var one := extra() if with_extra else ""
 	if one != "": out.append([one, false])
 	return out
 

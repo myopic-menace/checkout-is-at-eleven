@@ -264,7 +264,7 @@ func notes() -> Array:
 		if q.id in ["trouble", "night"]: continue
 		(now_ if q.id in ["post", "box", "first"] else folk).append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
 	sort.call(s.nights.notes() + s.rounds.trouble.notes() + s.rounds.loose.notes(), now_)
-	for q: Array in s.today.rows(): if q[0] != s.now.get("goal", ""): now_.append(q)
+	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
 	else: now_.append(["The diner's menu does something to your dreams, they say", false])
@@ -372,6 +372,7 @@ func _room_for(who: String) -> void:
 func _stand(who: String, q: Array) -> void:
 	var f: Person = p.folk.get(who)
 	var pose: String = q[3] if q.size() > 3 else "stand"
+	if f and f.has_meta("going"): return # on the way there now
 	if f == null: f = p.person(who, q[0], q[1], q[2], pose)
 	f.position = p.nearest_free(Vector3(q[0], 0, q[1])) if pose == "stand" else Vector3(q[0], 0, q[1])
 	f.turn(deg_to_rad(q[2]), true)

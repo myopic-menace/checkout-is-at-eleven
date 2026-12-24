@@ -177,7 +177,14 @@ func _town(a: Rect2) -> void:
 	var from := a.position + Vector2(18, 76)
 	draw_texture_rect(_map, Rect2(from, Vector2(g.place.w, g.place.d) * MAP), false)
 	draw_rect(Rect2(from, Vector2(g.place.w, g.place.d) * MAP), UI.LINE, false, 2)
-	var said: Array[Rect2] = [] # where there's a name already
+	var said: Array[Rect2] = [] # where there's a name already, or an arrow
+	var f: Dictionary = g.story.follow()
+	var pins := [] # [where, what color]
+	for id: String in g.story.town.errands():
+		if id != f.get("at", "") and g.place.things.has(id): pins.append([from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.PINK])
+	for id: String in g.story.targets(g.story.now) if f.is_empty() else [f.at]:
+		if (g.story.wants(id) or not f.is_empty()) and g.place.things.has(id): pins.append([from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.AMBER])
+	for q: Array in pins: said.append(Rect2(q[0] - Vector2(10, 21), Vector2(20, 25)))
 	for q: Array in g.story.town.ways() + [["Cabins", null, Vector2(66, 52.5)]]:
 		if q[2] == Vector2.INF: continue
 		var at_: Vector2 = from + (q[2] as Vector2) * MAP
@@ -190,11 +197,7 @@ func _town(a: Rect2) -> void:
 		said.append(Rect2(at_ - Vector2(wide / 2, 11), Vector2(wide, 22)))
 		draw_string_outline(Kit.bold, at_ - Vector2(wide / 2, -6), name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, 7, Color(0.08, 0.04, 0.1, 0.9))
 		middle(at_ + Vector2(0, 6), name_, 19, UI.TEXT, Kit.bold)
-	var f: Dictionary = g.story.follow()
-	for id: String in g.story.town.errands():
-		if id != f.get("at", "") and g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.PINK)
-	for id: String in g.story.targets(g.story.now) if f.is_empty() else [f.at]:
-		if (g.story.wants(id) or not f.is_empty()) and g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP + Vector2(0, sin(t * 4.0) * 3.0), UI.AMBER)
+	for q: Array in pins: _pin(q[0] + (Vector2(0, sin(t * 4.0) * 3.0) if q[1] == UI.AMBER else Vector2.ZERO), q[1])
 	var me := from + Vector2(g.you.position.x, g.you.position.z) * MAP
 	draw_circle(me, 9, Color(0, 0, 0, 0.8))
 	draw_circle(me, 6, UI.TEAL)
