@@ -83,6 +83,8 @@ func start() -> void:
 	later.g = g
 	rounds.hand(g)
 	for d: Dream in dreams.values(): d.g = g
+	rounds.clear_steps()
+	rounds.again.weave()
 	if rounds.on(): rounds.add_steps()
 	n = index.get(G.step_id, 0)
 	running = true
@@ -174,6 +176,9 @@ func use(id: String) -> void:
 	if id.begins_with("soap_") or id.begins_with("sock_"):
 		g.place.remove(id)
 		g.give(id)
+		return
+	if id == "w_note":
+		await rounds.again.read_note()
 		return
 	if id.begins_with("w_"):
 		rounds.season.pick(id)

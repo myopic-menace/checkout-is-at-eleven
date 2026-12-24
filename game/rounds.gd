@@ -11,6 +11,7 @@ var mash: Mash
 var day: OneDay
 var season: Season
 var bell: Bell
+var again: Again
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
 var _fly := 0.0
@@ -63,6 +64,8 @@ func _init() -> void:
 	season.r = self
 	bell = Bell.new()
 	bell.r = self
+	again = Again.new()
+	again.r = self
 
 
 func hand(game: Game) -> void:
@@ -75,6 +78,8 @@ func hand(game: Game) -> void:
 	season.s = s
 	bell.g = game
 	bell.s = s
+	again.g = game
+	again.s = s
 
 
 func morning() -> void:
@@ -172,6 +177,10 @@ func on(key := "") -> bool:
 	return not r.is_empty() and (key == "" or r.key == key)
 
 
+## What's written down about the dream that's going on, whether it's a round or the story the second time.
+func now() -> Dictionary: return G.flags.round if on() else again.now()
+
+
 func clear_steps() -> void:
 	while s.steps[-1].id.begins_with("r_"):
 		s.index.erase(s.steps[-1].id)
@@ -237,7 +246,7 @@ func _job(k: String, i: int, rng: RandomNumberGenerator) -> Array:
 			return [{"id": id, "goal": "Find the one that's wrong", "sub": "Four of them are fine.", "at": ids, "hide": true, "verb": "This one", "start": _put_odd.bind(id, a), "one": true, "do": _picked.bind(id)}]
 		"count":
 			var n := 5 + a % 7
-			return [{"id": id, "goal": "Count the sheep", "sub": "Then tell %s how many." % s.dreams[G.flags.round.key].guest, "at": "@" + s.dreams[G.flags.round.key].guest, "verb": "Tell them", "start": _put_sheep.bind(n, a), "do": _counted.bind(n)}]
+			return [{"id": id, "goal": "Count the sheep", "sub": "Then tell %s how many." % s.dreams[now().key].guest, "at": "@" + s.dreams[now().key].guest, "verb": "Tell them", "start": _put_sheep.bind(n, a), "do": _counted.bind(n)}]
 		"race":
 			return [{"id": id, "goal": "Beat The Squirrel to the flag", "sub": "It's only a bit of fun. It isn't. Go!", "start": _start_race.bind(a), "live": _racing, "bot": _flag, "arrow": func() -> Vector3: return _flag() + Vector3(0, 3.0, 0), "do": _raced}]
 		"stars":
@@ -249,7 +258,7 @@ func _job(k: String, i: int, rng: RandomNumberGenerator) -> Array:
 ## Somewhere that can be walked to, and isn't on top of anything.
 func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0) -> Vector3:
 	var l := d.nooks()
-	var from: Vector3 = d.p.spots["in"]
+	var from: Vector3 = d.p.spots["in"] if on() or g.place != d.p else g.you.position
 	for turn in 160:
 		var at := Vector3(rng.randf_range(3, d.p.w - 3), 0, rng.randf_range(3, d.p.d - 3))
 		if not l.is_empty():
@@ -281,14 +290,16 @@ func _spots(n: int, seed_: int, apart := 7.0) -> Array:
 
 ## The weather in there, and anything else that's to do with this time and no other.
 func dress(d: Dream) -> void:
-	chase = null
-	_things = {}
+	if not on(): again.dress(d)
+	else:
+		chase = null
+		_things = {}
 	var rng := RandomNumberGenerator.new()
-	rng.seed = int(G.flags.round.seed) + 7
+	rng.seed = int(now().seed) + 7
 	if mash.on():
 		mash.dress(d)
 		if not day.on(): return
-	match String(G.flags.round.twist):
+	match String(now().twist):
 		"night":
 			d.p.glow *= 0.5
 			d.p.tint = Color("5a70c0")
@@ -307,19 +318,21 @@ func dress(d: Dream) -> void:
 
 
 func after_go() -> void:
-	season.strew()
+	if on(): season.strew()
+	elif again.on(): again.arrive()
+	else: return
 	if day.on(): day.arrive()
 	if mash.on():
 		mash.arrive()
 		if not day.on(): return
-	match String(G.flags.round.twist):
+	match String(now().twist):
 		"small": g.you.scale = Vector3.ONE * g.you.tall * 0.5
 		"big": g.you.scale = Vector3.ONE * g.you.tall * 1.9
 		"quick": g.boost = 1.6
 		"sheep":
 			if _things.has("flock"): return
 			_things["flock"] = null
-			var l := _spots(9, int(G.flags.round.seed) + 11, 3.0)
+			var l := _spots(9, int(now().seed) + 11, 3.0)
 			for i in l.size():
 				var n := s.dream().add("d_sheep", l[i].x, l[i].z, i * 50, {"n": 0, "hat": i % 4}, {"id": "r_flock%d" % i, "name": "A sheep", "look": ["Baa.", "It's only passing through.", "It'd rather not be counted. It's its day off."][i % 3], "free": true})
 				n.set_meta("always", true)
@@ -420,7 +433,7 @@ func _put_sheep(n: int, a: int) -> void:
 func _counted(_id: String, n: int) -> void:
 	var lo := maxi(3, n - 1 - n % 3)
 	var l := range(lo, lo + 4)
-	var who_: String = s.dreams[G.flags.round.key].guest
+	var who_: String = s.dreams[now().key].guest
 	var i := await g.ask(who_, "How many was it?" if who_ != "Biscuit" else "HOW MANY? I COUNTED ONE, AND THEN A LOT.", l.map(func(q: int) -> String: return "%d." % q))
 	if int(l[i]) == n or g.robot:
 		g.tip(2.0)

@@ -32,7 +32,10 @@ func make() -> Place:
 	lines = {}
 	fixes = {}
 	build()
-	if s.rounds.on(key): s.rounds.dress(self)
+	if s.rounds.on(key) or s.rounds.again.on():
+		s.rounds.again._key = key # we're not there yet
+		s.rounds.dress(self)
+		s.rounds.again._key = ""
 	p.finish()
 	for st: Dictionary in s.steps:
 		if st.get("place", "") != "dream_" + key: continue

@@ -114,9 +114,9 @@ static func say(line: String, what: Dictionary, who: String) -> String:
 	return out.to_upper() if who == "Biscuit" else out
 
 
-func on() -> bool: return r.on() and G.flags.round.get("with", "") != ""
-func host() -> Dream: return s.dreams[G.flags.round.key]
-func guest() -> Dream: return s.dreams[G.flags.round["with"]]
+func on() -> bool: return r.on() and G.flags.round.get("with", "") != "" # not so when it's the story, the second time round
+func host() -> Dream: return s.dreams[r.now().key]
+func guest() -> Dream: return s.dreams[r.now()["with"]]
 static func called(a: String, b: String) -> String: return "%s %s" % [MIND[a].mix[0], MIND[b].mix[1]]
 static func pair(a: String, b: String) -> String: return a + "+" + b if a < b else b + "+" + a
 
@@ -153,13 +153,13 @@ func arrive() -> void:
 	var d := host()
 	if r._things.has("mash"): return
 	r._things["mash"] = null
-	var l := r._spots(9, int(G.flags.round.seed) + 40, 6.0)
+	var l := r._spots(9, int(r.now().seed) + 40, 6.0)
 	var leak: Array = MIND[guest().key].leak
 	for i in 8:
 		var q: Array = leak[i % leak.size()]
 		var n := d.add(q[0], l[i].x, l[i].z, i * 77, q[1], {"s": q[2] * (1.0 if i < 5 else 0.75), "free": true})
 		n.set_meta("always", true)
-	if not G.did("r_home"): _put_other(l[8])
+	if not G.did("r_home_" + host().key): _put_other(l[8])
 
 
 func _put_other(at: Vector3) -> void:
@@ -253,7 +253,7 @@ func _step(id: String) -> String: return id.left(id.rfind("_"))
 
 func _pressed(id: String) -> void:
 	Sound.play("fizz")
-	g.bark(TORN[(int(id.right(1)) + int(G.flags.round.seed)) % TORN.size()])
+	g.bark(TORN[(int(id.right(1)) + int(r.now().seed)) % TORN.size()])
 	host().gone(id)
 	await g.wait(0.4)
 
@@ -407,7 +407,7 @@ func _walking(dt: float, id: String) -> bool:
 		_stop.pop_front()
 		_look = 1.0
 		var l := LOOKS_BIG if big else LOOKS
-		g.bark(l[(int(_gone) + int(G.flags.round.seed)) % l.size()], other, 2.05 if man else 2.6)
+		g.bark(l[(int(_gone) + int(r.now().seed)) % l.size()], other, 2.05 if man else 2.6)
 		Sound.play("hoot", -14.0)
 		return false
 	if me.distance_to(door) < 2.6: return true
@@ -439,7 +439,7 @@ func _walked(_id: String) -> void:
 	Sound.play("door")
 	g.tip(2.5)
 	await g.talk([[b, "That's me. That's my door. I'd know that draught anywhere." if b != "Biscuit" else "THAT IS MY DOOR. I HAVE SCRATCHED IT. SEE."], [b, "Say goodnight to %s for me." % Cast.called(host().guest) if b != "Biscuit" else "TELL THEM GOODNIGHT. TELL THEM THEY ARE GOOD."]])
-	G.done("r_home")
+	G.done("r_home_" + host().key)
 	Sound.play("lock", -6.0)
 	host().grow(other, 0.0, 0.5)
 	if g.place.folk.has(b): g.place.folk.erase(b)

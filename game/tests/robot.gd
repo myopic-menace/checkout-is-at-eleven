@@ -20,6 +20,7 @@ var read := false # writes down everything that's said
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
 var pace := 11.0 # how quick it is on its feet. Anybody else, running, is 5
+var again := false # the whole of it, the second time round
 var days := 0 # how many dreams of the day
 var mash := 0 # every room a mix of two, starting from this one
 
@@ -37,6 +38,7 @@ func _ready() -> void:
 		if a.begins_with("--days="): days = int(a.get_slice("=", 1))
 		if a.begins_with("--level="): Settings.level = int(a.get_slice("=", 1))
 		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
+		if a == "--again": again = true
 		if a == "--quick": extras = false
 		if a == "--read": read = true
 	_start.call_deferred()
@@ -50,10 +52,16 @@ func _start() -> void:
 		g.story.rounds.hand(g)
 		g.story.rounds.day.begin(OneDay.date_of(OneDay.number("2027-01-01") + seed_))
 		return
+	if from == "" and again: from = g.story.steps[0].id
 	if from == "":
 		g.begin(false)
 		return
 	G.wipe()
+	if again:
+		G.flags["again"] = 1 + seed_
+		seed_ = 0
+		g.story.rounds.hand(g)
+		g.story.rounds.again.weave()
 	G.looks = Maker.usual()
 	G.called = "Robin"
 	G.step_id = from
