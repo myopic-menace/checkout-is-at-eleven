@@ -177,9 +177,9 @@ func _open(g: Game, what: String) -> void:
 			(g.story.dream() as Jelly)._bits = []
 			(g.story.dream() as Jelly)._loosen()
 			for k in 30: await get_tree().process_frame
-			(g.story.dream() as Jelly)._go = 3
-			(g.story.dream() as Jelly)._vy = 14.0
-			(g.story.dream() as Jelly)._up = 0.1
+			(g.story.dream() as Jelly).spring.go = 3
+			(g.story.dream() as Jelly).spring.vy = 14.0
+			(g.story.dream() as Jelly).spring.up = 0.1
 			for k in 25: await get_tree().process_frame
 		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
 		"stack": g.play(Small.Stack.new({"head": "Best white", "n": 7}))

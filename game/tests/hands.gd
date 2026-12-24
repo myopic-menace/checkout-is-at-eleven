@@ -402,9 +402,9 @@ func games() -> void:
 		if g.story.now.id != "jelly_words" or jelly._bits.is_empty(): break
 		var d := jelly._next_bit() - g.you.position
 		stick(Vector2(d.x - d.z, d.x + d.z).limit_length(1.0) if (d * Vector3(1, 0, 1)).length() > 0.5 else Vector2.ZERO)
-		if jelly._vy < 0.0 and jelly._up < 1.0 and jelly._pressed > 0.4: await press(JOY_BUTTON_A)
+		if jelly.spring.vy < 0.0 and jelly.spring.up < 0.5 and jelly.spring.pressed > 0.4: await press(JOY_BUTTON_A)
 		else: await frames(1)
-		most = maxi(most, jelly._go)
+		most = maxi(most, jelly.spring.go)
 		took_ = i / 60
 	stick(Vector2.ZERO)
 	await frames(60)

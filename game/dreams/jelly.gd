@@ -45,6 +45,7 @@ func build() -> void:
 	p.things["@The Canyon"].reach = 4.4
 	p.things["@The Canyon"].fix = true
 	for i in 2: add("d_suds", [55.0, 50.6][i], [22.0, 28.6][i], i * 90, {"c": "ff9ac0"}, {"id": "edge%d" % i, "name": "A loose edge", "fix": true, "free": true, "s": 1.3, "look": "It's shivering. It's trying so hard not to."}); p.things["edge%d" % i].reach = 2.6
+	spring = Spring.new(g)
 	_wob = []
 	for q: Array in [[6, 34, 9, 13, "ff5a8a"], [48, 2, 10, 15, "ff7ab0"], [80, 14, 11, 12, "ff6a7a"], [4, 62, 8, 7, "e86ae0"], [98, 34, 6, 8, "ff9a60"], [66, 68, 6, 3, "ff7ab0"]]:
 		var n := add("d_jellymesa", q[0], q[1], q[0] * 9, {"r": float(q[2]), "h": float(q[3]), "c": q[4], "g": 0.22}, {"y": 0.0})
@@ -111,9 +112,6 @@ func tick(dt: float) -> void:
 		if is_instance_valid(n): n.position.y = p.floor_at(n.position) + _bits[i][1] + sin(_t * 1.8 + i * 2.0) * 0.12
 	if g.busy > 0: return
 	if G.step_id == "jelly_words": _bounce(dt)
-	elif _up > 0.0:
-		_up = maxf(0.0, _up - dt * 9.0)
-		g.jump = _up
 	for i in 5:
 		for id: String in ["pad%d" % i, "back%d" % i]:
 			if (at(id) * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1)) < 1.15:
@@ -142,11 +140,7 @@ func _fruit(id: String) -> void:
 ## The bits have come off the fruit, and gone up. It's bouncier than it looks, up here: press as you land, and you go higher.
 const BITS := [["walks into a motel...", 55.4, 27.2, 2.6], ["\"What time?\"", 53.0, 20.0, 4.2], ["and he says...", 47.6, 24.8, 5.8]]
 var _bits: Array = [] # [what's floating, how high]
-var _up := 0.0
-var _vy := 0.0
-var _go := 0 # how many good ones in a row
-var _pressed := 9.0 # how long since you did
-var _since := 9.0 # and since you landed
+var spring: Spring
 var _long := 0.0
 
 
@@ -166,51 +160,19 @@ func _springy() -> bool: return _isle(you()) == 4 and Vector2(you().x - TOPS[4][
 
 
 func _bounce(dt: float) -> void:
-	_pressed += dt
-	_since += dt
-	if Input.is_action_just_pressed("g_use"): _pressed = 0.0
-	if _up <= 0.0 and _vy <= 0.0 and not _springy():
-		_go = 0
-		return
-	if _pressed == 0.0 and _since < 0.14 and _go >= 0 and _vy > 0.0 and not _boosted: _boost() # only just late still counts
-	_vy -= 24.0 * dt
-	_up += _vy * dt
-	if _up <= 0.0 and _vy <= 0.0:
-		_up = 0.001
-		_since = 0.0
-		_boosted = false
-		if not _springy():
-			_up = 0.0
-			_vy = 0.0
-			g.jump = 0.0
-			return
-		if _pressed < Settings.by(0.34, 0.24): _boost()
-		else:
-			_go = maxi(0, _go - 1)
-			_vy = 7.0 + _go * 2.4
-			Sound.play("boing", -14.0, 0.8 + _go * 0.08)
-	g.jump = maxf(_up, 0.001)
+	spring.tick(dt, _springy())
+	if spring.up <= 0.0: return
 	_long += dt
 	for q: Array in _bits: # it's sorry for you, and comes down a bit
 		if _long > 14.0: q[1] = maxf(1.0, q[1] - dt * 0.35)
 	for q: Array in _bits.duplicate():
 		var n: Node3D = q[0]
-		if ((n.position - you()) * Vector3(1, 0, 1)).length() < 2.0 and _up > float(q[1]) - 0.9:
+		if ((n.position - you()) * Vector3(1, 0, 1)).length() < 2.0 and spring.up > float(q[1]) - 0.9:
 			_bits.erase(q)
 			grow(n, 0.0, 0.3)
 			_long = minf(_long, 6.0)
 			Sound.play("chime", -3.0, 0.9 + (3 - _bits.size()) * 0.12)
 			g.bark(["That's all of it. All but the end.", "Got it! It tickles.", "One bit. It's sticky. It's a very old joke."][clampi(_bits.size(), 0, 2)])
-
-
-var _boosted := false
-func _boost() -> void:
-	_boosted = true
-	_go = mini(_go + 1, 4)
-	_vy = 7.0 + _go * 2.4
-	_pressed = 9.0
-	g.stage.shake = 0.05 * _go
-	Sound.play("boing", -6.0, 0.9 + _go * 0.14)
 
 
 func _bouncing(_dt: float) -> bool:
@@ -220,16 +182,7 @@ func _bouncing(_dt: float) -> bool:
 	return _bits.is_empty()
 
 
-func _caught(_id: String) -> void:
-	while _up > 0.0 and g.robot == null: # down you come
-		var dt := g.get_process_delta_time()
-		_vy -= 24.0 * dt
-		_up = maxf(0.0, _up + _vy * dt)
-		g.jump = _up
-		await g.get_tree().process_frame
-	_up = 0.0
-	_vy = 0.0
-	g.jump = 0.0
+func _caught(_id: String) -> void: await spring.settle()
 
 
 ## The whole canyon, in a stack, trying not to.
