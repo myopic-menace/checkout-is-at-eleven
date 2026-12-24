@@ -46,10 +46,10 @@ func build() -> void:
 		var a := i * TAU / 30
 		p.mound(LAMP.x + cos(a) * 14.0, LAMP.z + sin(a) * 14.0, 1.7, 0.0, Color("a08a68"), 12)
 	add("d_lighthouse", LAMP.x, LAMP.z, 45, {}, {"id": "house", "name": "The lighthouse", "solid": true, "look": "There are two hundred and eleven stairs. There's a chair on every one. He gets tired."})
-	_ray = add("d_ray", LAMP.x, LAMP.z, 0)
-	_ray.position.y = 16.9
-	_ray.set_meta("always", true)
+	_ray = _beam()
+	_ray.position = LAMP + Vector3(0, 16.9, 0)
 	_ray.visible = false
+	p.add_child(_ray)
 	for i in 3:
 		var q := _out(i, 44.0)
 		var n := add("d_latebus", q.x, q.z, 40 + i * 30, {}, {"id": "bus%d" % i, "name": "A late bus", "free": true})
@@ -86,6 +86,31 @@ func _out(i: int, r: float) -> Vector3:
 
 
 func _spot(i: int) -> Vector3: return _out(mini(i, 2), 14.0)
+## What comes out of the lamp: brightest down the middle, and nothing at all by the time it gets to its edges.
+func _beam() -> MeshInstance3D:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var far := 46.0
+	for i in 12:
+		var a := i / 12.0
+		var b := (i + 1) / 12.0
+		for q: Array in [[a, 0], [b, 0], [b, 1], [a, 0], [b, 1], [a, 1]]:
+			var k: float = q[0] - 0.5
+			st.set_color(Color("ffe9a0") * Color(1, 1, 1, (0.62 if q[1] == 0 else 0.3) * pow(cos(k * PI), 1.5)))
+			st.add_vertex(Vector3(k * 1.0, 0, 0) if q[1] == 0 else Vector3(k * 9.0, -15.6, -far))
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.vertex_color_use_as_albedo = true
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.render_priority = 110 # over the outlines
+	var n := MeshInstance3D.new()
+	n.mesh = st.commit()
+	n.material_override = m
+	n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return n
+
+
 func nooks() -> Array: return [[76, 46, 6], [60, 50, 6], [48, 40, 5], [66, 20, 5]]
 
 

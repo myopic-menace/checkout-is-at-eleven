@@ -866,7 +866,7 @@ func motel() -> void:
 	await read_on()
 	check(l.all().size() == 1 and l.all()[0].key == "tide" and s_("@Leon") != null, "a room that's left comes out under the door")
 	var was: int = l._run.size()
-	g.put_you(l._run[0][1], 0.0)
+	g.put_you(l._run[0][0].position * Vector3(1, 0, 1), 0.0) # where it is, not the middle of where it goes round
 	await frames(20)
 	check(l._run.size() < was and int(l.all()[0].got) > 0, "things in it can be caught by walking into them")
 	var at: Vector3 = g.place.things["@Leon"].at

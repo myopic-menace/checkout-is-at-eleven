@@ -1,13 +1,14 @@
 extends Node
 ## Lets go of a pretend controller, keyboard and mouse in the middle of the game, and sees whether anything breaks.
 ## It lands on one step of the story after another, does whatever it likes for a while, and then has to be able to walk about.
-## godot --headless --fixed-fps 30 --path game res://tests/monkey.tscn -- --seed=1 --goes=10 --long=900 [--from=step] [--sandbox]
+## godot --headless --fixed-fps 30 --path game res://tests/monkey.tscn -- --seed=1 --goes=10 --long=900 [--from=step] [--sandbox] [--cabins | --cabins=key]
 
 const PADS := [JOY_BUTTON_A, JOY_BUTTON_A, JOY_BUTTON_A, JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_START, JOY_BUTTON_BACK,
 	JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]
 var g: Game
 var rng := RandomNumberGenerator.new()
 var bad := 0
+var stays := [] # the cabins, any visit, any step
 var motel := false # just the motel, set up any old way, with dreams all over it
 
 
@@ -21,6 +22,7 @@ func _ready() -> void:
 		if a.begins_with("--goes="): goes = int(a.get_slice("=", 1))
 		if a.begins_with("--long="): long = int(a.get_slice("=", 1))
 		if a.begins_with("--from="): from = a.get_slice("=", 1)
+		if a.begins_with("--cabins"): stays = Array(a.get_slice("=", 1).split(",")) if "=" in a else ["any"]
 	motel = "--sandbox" in OS.get_cmdline_user_args()
 	if motel: from = "rest"
 	seed(rng.seed)
@@ -73,9 +75,23 @@ func _land(id: String) -> void:
 	G.tips = rng.randi() % 80
 	if id == "rest": for q: Array in Story.MORE: G.flags[q[0]] = true
 	if motel: _open_up()
+	if not stays.is_empty(): _stay()
 	G.save()
 	g.begin(true)
 	for i in 20: await get_tree().process_frame
+
+
+func _stay() -> void:
+	var c := Cabins.new()
+	var d: Cabin = c.dreams[c.dreams.keys()[rng.randi() % c.dreams.size()] if stays == ["any"] else stays[rng.randi() % stays.size()]]
+	d.ch = rng.randi() % 3
+	var l := d.visit()
+	G.day = Days.DONE
+	G.step_id = "v_%s_%s" % [d.key, l[rng.randi() % l.size()].id]
+	for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+	G.flags["cabins"] = {d.key: d.ch}
+	G.flags["stay"] = {"key": d.key, "ch": d.ch, "back": "rest", "hour": 9.0, "door": "door21", "seed": rng.randi() % 9999}
+	print("   ", G.step_id, " visit ", d.ch + 1)
 
 
 func _open_up() -> void:

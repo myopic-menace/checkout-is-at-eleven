@@ -22,7 +22,7 @@ func steps() -> Array:
 		{"id": "lights", "goal": "Clean the traffic lights", "sub": "They've all been stuck on \"maybe\" since Tuesday.", "at": ["light0", "light1", "light2"], "tool": "spray", "do": _light, "no": {"vacuum": "It vacuums up the amber. Now it's stuck on nothing.", "iron": "It goes redder. It's embarrassed.", "duster": "It giggles. It says it's DRIVING."}},
 		{"id": "sag", "goal": "Cheer up the ones that have sagged", "sub": "They're on the roof. Take a string up. All they want is some hot air.", "at": ["sag0", "sag1", "sag2"], "tool": "iron", "do": _sag, "no": {"vacuum": "That's the WRONG WAY. It goes \"oof\".", "spray": "It's damp now, as well as sad.", "duster": "It smiles a bit. It's still on the floor."}},
 		{"id": "bike", "goal": "Get on Pim's bike", "sub": "Pim says you can borrow it. Pim says it three times.", "at": "bike", "verb": "Climb on", "do": _bike},
-		{"id": "round", "goal": "Do the paper round", "sub": "Five doors. You've got wheels. Ding ding.", "at": ["door0", "door1", "door2", "door3", "door4"], "verb": "Deliver it", "do": _deliver},
+		{"id": "round", "goal": "Do the paper route", "sub": "Five doors. You've got wheels. Ding ding.", "at": ["door0", "door1", "door2", "door3", "door4"], "verb": "Deliver it", "do": _deliver},
 		{"id": "big", "goal": "See about the big gray one", "sub": "It's what's holding everybody up. It's always been there.", "at": "grey", "verb": "Read it", "do": _grey},
 		{"id": "press", "goal": "Take Pim to The Press", "sub": "It's holding the front page. It's holding it in its teeth.", "at": "@The Press", "do": _press},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's a newspaper stand. It's got a pillow on it.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -142,7 +142,7 @@ func _pim(_id: String) -> void:
 	await g.talk(["Room 2's got a stop sign on it. It's drawn in crayon.", "It's a city, and it's rush hour, and it's all balloons. They're nose to nose, right up the boulevard. Nobody's getting anywhere."])
 	g.cam_back()
 	await g.talk([["Pim", "PHEEEEP! You! With the cart! KEEP LEFT!"], ["You", "Pim, what is all this?"], ["Pim", "It's the NEWS. It comes in by balloon. It's meant to go UP, and then everybody can see it. Only it's STUCK."],
-		"The nearest one says \"LOST: ONE SHOE\". The one behind it says \"FOUND: ONE SHOE\". They can't see each other.", ["Pim", "The lights are broken, and there's three on the roof that have gone FLAT, and I've got a ROUND to do, and I've only got two LEGS."], ["You", "I've got two."], ["Pim", "..."], ["Pim", "That's FOUR."]])
+		"The nearest one says \"LOST: ONE SHOE\". The one behind it says \"FOUND: ONE SHOE\". They can't see each other.", ["Pim", "The lights are broken, and there's three on the roof that have gone FLAT, and I've got a route to do, and I've only got two LEGS."], ["You", "I've got two."], ["Pim", "..."], ["Pim", "That's FOUR."]])
 	g.give_tool("spray", "For lenses, brass, and anything that's stuck on \"maybe\".")
 
 

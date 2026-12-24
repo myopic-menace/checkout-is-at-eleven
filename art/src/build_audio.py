@@ -693,6 +693,19 @@ def balloon():
     t.save('balloon', 0.19)
 
 
+def party():
+    # everybody's here, and they're all tied to something
+    t = Tune(96, 126)
+    back(t, 'G C D7 G Em Am D7 G C G Am D7 Bm Em Am D7 C D7 Bm Em Am D7 G G C C G Em Am D7 G G', 3, tuba, squeeze, 0.24, 0.05)
+    t.line(mar, 'D5:1 G5:1 B5:1 E6:1.5 D6:.5 C6:1 A5:1 F#5:1 D5:1 B5:3 G5:1 B5:1 E6:1 C6:1.5 B5:.5 A5:1 F#5:1 A5:1 C6:1 B5:3 C6:1 E6:1 G6:1 D6:1.5 B5:.5 G5:1 C6:1 B5:1 A5:1 D6:3 B5:1 D6:1 F#6:1 E6:1.5 D6:.5 B5:1 A5:1 C6:1 E6:1 D6:3', 0.17, 0, 0.12, swing=0.05)
+    t.line(reed, 'E5:1 G5:1 C6:1 B5:1 A5:1 F#5:1 D5:1.5 F#5:.5 B5:1 G5:3 A5:1 C6:1 E6:1 D6:1 C6:1 A5:1 B5:3 -:1 G5:1 B5:1 C6:2 G5:1 E5:1.5 G5:.5 C6:1 B5:1 G5:1 D5:1 E5:3 A5:1 B5:1 C6:1 A5:1 F#5:1 D5:1 G5:3 G5:2 -:1', 0.13, 48, -0.12, swing=0.05)
+    t.line(mar, 'G5:3 C6:3 D6:3 B5:3 E6:3 C6:3 A5:3 B5:3', 0.07, 48, 0.35)
+    t.beat_(kick, 'x--', 1, 0.15)
+    t.beat_(brush, '-xx', 1, 0.09, 0.3)
+    t.beat_(block, '----x-----xx', .5, 0.05, -0.35)
+    t.save('party', 0.19)
+
+
 def lift():
     # going up
     t = Tune(64, 96)
@@ -799,7 +812,7 @@ def cats():
     put('sounds', 'purr', 2.2 * x * np.minimum(1, t / 0.25) * np.minimum(1, (2.6 - t) / 0.5))
 
 
-ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, lift, museum, beacon, china, bag, eleven, noises, cats]
+ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, party, lift, museum, beacon, china, bag, eleven, noises, cats]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
