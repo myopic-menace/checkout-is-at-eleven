@@ -12,7 +12,7 @@ part() { # name, options
 }
 mkdir -p build
 parts=(
-  "quick --quick" # nothing but the story, in one go
+  "quick --quick --reload" # nothing but the story, in one go, stopping and starting at every step
   "first --until=three" # everything there is to find, three days at a time
   "second --from=three --until=six"
   "third --from=six --until=nine"

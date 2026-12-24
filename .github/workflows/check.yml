@@ -8,6 +8,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/godot
+      - name: Everybody's spelling is American
+        run: python3 tools/american.py
       - name: Build the zip
         run: tools/package.sh
       - name: A robot plays the whole story in the built game
