@@ -170,7 +170,9 @@ func _act(dt: float) -> void:
 	if g.ui.over.get_child_count() > 0:
 		stick(Vector2.ZERO)
 		var top := g.ui.over.get_child(-1)
-		if top is Mini.Menu or top is Mini and top.page_only and not top is Maker and still < 20.0:
+		if top is Cabinet.Page: # one more go, or it'd be there all day
+			if n % 24 == 0: press(JOY_BUTTON_A if randf() < 0.4 else JOY_BUTTON_B)
+		elif top is Mini.Menu or top is Mini and top.page_only and not top is Maker and still < 20.0:
 			if n % 24 == 0: press(JOY_BUTTON_A if still < 12.0 or randf() < 0.5 else JOY_BUTTON_B)
 		elif top is Small.Swing: # this one's got to be hit as hard as it needs to be
 			if top.t > 1.0 and not top.ended: top.end(_swing())
