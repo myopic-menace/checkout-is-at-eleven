@@ -198,7 +198,25 @@ func begin_step() -> void:
 		await advance()
 
 
+## What's been picked in the notes for the yellow arrow to follow. {} is the story, and so is anything that's finished with.
+func follow() -> Dictionary:
+	var id: String = G.flags.get("follow", "")
+	if id == "" or rounds.day.on() or rounds.bell.on: return {}
+	for q: Dictionary in town.jobs():
+		if q.id == id: return q if G.place == "town" and not now.has("live") and g.place.things.has(q.at) else {}
+	G.flags.erase("follow")
+	return {}
+
+
+var _shown := ""
+
 func show_goal() -> void:
+	var f := follow()
+	_shown = f.get("goal", "")
+	if _shown != "":
+		var near := town.whereabouts(f.at)
+		g.ui.goal(_shown, ("By %s." % near if near != "" else "") + ("  After that: %s" % now.goal if now.get("goal", "") != "" else ""))
+		return
 	var l := targets(now)
 	var sub: String = now.get("sub", "")
 	if now.id == "rest": sub = ("All done. Have a wander, or go to bed. The night bell's by it." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
@@ -224,6 +242,7 @@ func usable(id: String) -> bool:
 	if wants(id): return true
 	if id == "yourbed" and now.get("id", "").left(2) in ["re", "o_"]: return true # whenever you've had enough
 	var q: Dictionary = g.place.things[id]
+	if q.node is Node3D and is_instance_valid(q.node) and not q.node.visible: return false # it hasn't turned up yet
 	return id.begins_with("@") or id.begins_with("soap_") or id.begins_with("sock_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
 
 
@@ -269,6 +288,9 @@ func use(id: String) -> void:
 		await g.talk(["I'll want something off the cart for this. (%s uses it, %s and %s swap it.)" % [Controls.key("tool"), Controls.key("prev"), Controls.key("next")]])
 	elif g.place.things.has(id) and g.place.things[id].look != "":
 		await g.talk([g.place.things[id].look])
+	elif g.place.things.has(id) and g.place.things[id].get("fix", false): # and it isn't its turn
+		await g.talk(["%s. It'll want something off the cart, when you get to it." % g.place.things[id].name])
+	elif id.begins_with("@"): g.bark("Not just now.")
 
 
 ## Whether it'd come to anything.
@@ -368,6 +390,8 @@ func _arrow() -> void:
 	g.ui.target = null
 	g.ui.extra = []
 	if g.busy > 0: return
+	var f := follow()
+	if _shown != f.get("goal", ""): show_goal()
 	var l: Array = targets(now).filter(func(id: String) -> bool: return wants(id) and g.place.things.has(id)) if not now.get("hide", false) else []
 	if not l.is_empty():
 		var id := _least(l)
@@ -381,9 +405,10 @@ func _arrow() -> void:
 	if d and d.p == g.place and g.ui.target != null:
 		var first := d.via(g.ui.target)
 		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
+	if not f.is_empty(): g.ui.target = g.place.things[f.at].at + Vector3(0, 2.4, 0)
 	if G.place == "town":
 		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
-			if g.place.things.has(id): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
+			if g.place.things.has(id) and id != f.get("at", ""): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
 
 
 func with_cart() -> bool:

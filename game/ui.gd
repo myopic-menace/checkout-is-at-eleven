@@ -42,6 +42,7 @@ var hints: Label
 var clock: Label
 var saved := 0.0 # it's just been written down: how much longer to say so
 var _saved: Label
+var leave: Label # the way out of a small game
 var over: Control # minigames and full screens live here
 var barks: Array = []
 var _face_view: SubViewport
@@ -161,6 +162,11 @@ func _ready() -> void:
 	over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(over)
+	leave = words("", 19, TEXT) # on top of a small game, down in the corner
+	leave.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	leave.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.1, 0.92))
+	leave.add_theme_constant_override("outline_size", 7)
+	_place(leave, [1, 1, 1, 1], [-300, -38, -22, -10])
 	black = ColorRect.new()
 	black.color = Color(0, 0, 0, 0)
 	black.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -460,10 +466,10 @@ func handle(e: InputEvent) -> bool:
 		if n == 0:
 			return true
 		if e.is_action_pressed("g_down"):
-			_choice = (_choice + 1) % n
+			_choice = Steady.along(_choice, 1, n)
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_up"):
-			_choice = (_choice + n - 1) % n
+			_choice = Steady.along(_choice, -1, n)
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_use"):
 			if not _too_soon(): _pick(_choice)
@@ -630,6 +636,7 @@ func _process(dt: float) -> void:
 		var near := 1.05 + _loud * 0.1 + _pop * _loud * 0.08
 		painted.scale = painted.scale.lerp(Vector2(near - up * 0.008, near + up * (0.022 + _loud * 0.02)), minf(1.0, dt * 16.0))
 		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * (0.012 + _loud * 0.02) if not _full else 0.0, minf(1.0, dt * 10.0))
+	leave.text = "%s  %s" % [Controls.key("back"), Game.me.game_on.way_words()] if Game.me and Game.me.way_out() else ""
 	_hurry(dt)
 	if talk.visible and not _full:
 		_breath -= dt
@@ -722,7 +729,7 @@ func _point(at: Vector3, col: Color) -> void:
 		var d := (p - c).normalized()
 		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
 		var q := c + d * k + d * sin(t * 4.0) * 4.0
-		var s := d.orthogonal() * 12
-		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
+		var s := d.orthogonal() * 15
+		var tri := PackedVector2Array([q - d * 13 + s, q - d * 13 - s, q + d * 13])
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)

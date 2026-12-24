@@ -70,7 +70,7 @@ func morning() -> void:
 
 
 func errand() -> Array: return ["@" + who()] if waiting() else []
-func notes() -> Array: return [["%s See %s" % [ALL[now().k][1], who()], false]] if waiting() else []
+func notes() -> Array: return [["%s See %s" % [ALL[now().k][1], who()], false, "trouble"]] if waiting() else []
 
 
 func chat(w: String) -> bool:

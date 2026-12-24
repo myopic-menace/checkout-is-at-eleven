@@ -188,11 +188,14 @@ func _lost() -> void:
 		add("d_lost", WHERE[id][0], WHERE[id][1], 30, {"n": WHERE.keys().find(id)}, {"id": "lost_" + id, "name": Keeps.called(id), "look": ".", "free": true})
 
 
+const PLACES := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(9.5, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
+	["The clinic", Vector3(80.5, 0, 18.8), Vector2(82, 13)], ["The diner", Vector3(64.5, 0, 37.4), Vector2(64.5, 30.5)], ["The gift shop", Vector3(80.5, 0, 37.4), Vector2(80.5, 31)], ["The pool", Vector3(30.0, 0, 29.6), Vector2(29, 24)],
+	["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(91, 33)]]
+
+
 ## Places on the map that can be gone straight to: [its name, where you'd stand, where it's written].
 func ways() -> Array:
-	var out := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(9.5, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
-		["The clinic", Vector3(80.5, 0, 18.8), Vector2(82, 13)], ["The diner", Vector3(64.5, 0, 37.4), Vector2(64.5, 30.5)], ["The gift shop", Vector3(80.5, 0, 37.4), Vector2(80.5, 31)], ["The pool", Vector3(30.0, 0, 29.6), Vector2(29, 24)],
-		["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(91, 33)]]
+	var out := PLACES.duplicate()
 	out += s.rounds.loose.ways()
 	var to: Variant = wanted()
 	if to != null: out.push_front(["Where you're wanted", to, Vector2.INF])
@@ -201,9 +204,9 @@ func ways() -> Array:
 
 ## Somewhere to stand next to whatever the arrow's pointing at, on the right side of any walls.
 func wanted() -> Variant:
-	if s.now.has("live") or s.now.get("hide", false): return null
-	for id: String in s.targets(s.now):
-		if not s.wants(id) or not p.things.has(id): continue
+	if s.now.has("live") or s.now.get("hide", false) and s.follow().is_empty(): return null
+	for id: String in s.targets(s.now) if s.follow().is_empty() else [s.follow().at]:
+		if not s.wants(id) and s.follow().is_empty() or not p.things.has(id): continue
 		var at: Vector3 = p.things[id].at * Vector3(1, 0, 1)
 		if p.spots.has(id): return p.spots[id]
 		for r: float in [1.5, 1.1, 2.1]:
@@ -214,21 +217,45 @@ func wanted() -> Variant:
 
 
 ## Who to go to with what's been found.
-func errands() -> Array:
+func errands() -> Array: return jobs().map(func(q: Dictionary) -> String: return q.at)
+
+
+## Everything that could be done that isn't the story. "at" is who it's for, and "goal" is what goes in the corner if it's picked in the notes.
+func jobs() -> Array:
 	var out := []
 	for id: String in Keeps.LOST:
-		if G.has(id): out.append("@" + Keeps.LOST[id][0])
-	return out + s.rounds.trouble.errand()
+		if G.has(id): out.append({"id": id, "at": "@" + Keeps.LOST[id][0], "goal": "Give back to %s: %s" % [Keeps.LOST[id][0], Keeps.called(id).to_lower()]})
+	var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k)).size()
+	if socks > 0 and not s.rounds.day.on(): out.append({"id": "socks", "at": "@Doris", "goal": "Take Doris %s" % ("an odd sock" if socks == 1 else "%d odd socks" % socks)})
+	for id: String in s.rounds.trouble.errand(): out.append({"id": "trouble", "at": id, "goal": s.rounds.trouble.notes()[0][0]})
+	return out
 
 
+## The nearest place with a name.
+func whereabouts(id: String) -> String:
+	if G.place != "town" or p == null or not p.things.has(id): return ""
+	var best := ""
+	var far := INF
+	for q: Array in PLACES:
+		var d: float = p.things[id].at.distance_to(q[1])
+		if d < far:
+			far = d
+			best = q[0]
+	if p.things[id].at.z > 41.0 and far > 9.0: return "the road, on the far side"
+	return best if best.begins_with("Rooms") else "the " + best.trim_prefix("The ").to_lower()
+
+
+## [what it says, whether it's done, and what it is to the arrow, if the arrow can go there].
 func notes() -> Array:
 	var out := []
-	if s.now.get("goal", "") != "": out.append([s.now.goal, false])
+	if s.now.get("goal", "") != "": out.append([s.now.goal, false, "story"])
+	for q: Dictionary in jobs():
+		var near := whereabouts(q.at)
+		if q.id != "trouble": out.append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): out.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
-		elif G.has(id): out.append(["Somebody has lost this: " + Keeps.called(id).to_lower(), false])
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
-	out.append(["Soaps found, one in every dream: %d of 6" % soaps, soaps == 6])
+	out.append(["Soaps, hidden about in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 else ""], soaps == 6])
 	if G.day > 3:
 		var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
 		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
@@ -344,7 +371,7 @@ func use(id: String) -> bool:
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
 		g.give(k)
-		await g.talk(["%s. That's somebody's." % Keeps.called(k)])
+		await g.talk(["%s. That's somebody's. (The pink arrow points to whose. It's in your notes, too.)" % Keeps.called(k)])
 		return true
 	if id.begins_with("@"):
 		await chat(id.substr(1))

@@ -10,6 +10,7 @@ static var me: Game
 
 var stage: Stage
 var ui: UI
+var steady: Steady
 var story: Story
 var place: Place
 var you: Person
@@ -71,6 +72,8 @@ func _ready() -> void:
 	ui = UI.new()
 	ui.stage = stage
 	add_child(ui)
+	steady = Steady.new(self)
+	get_tree().root.add_child.call_deferred(steady) # last of everything, so the stick goes by it before it gets to a page
 	story = Story.new()
 	stage.dim = func(x: float) -> float: return story.rounds.trouble.dim(x) if story.rounds else 1.0
 	story.g = self
@@ -94,6 +97,7 @@ func _studio() -> void:
 
 ## The places that aren't on screen aren't in the tree, so nothing else would tidy them away.
 func _exit_tree() -> void:
+	if is_instance_valid(steady): steady.queue_free()
 	for p: Variant in towns.values():
 		if is_instance_valid(p) and not p.is_inside_tree(): p.free()
 	towns = {}
@@ -267,8 +271,8 @@ func settings() -> void:
 	var on := func(k: bool) -> String: return "on" if k else "off"
 	var rows := [
 		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Every button, on a controller and a keyboard. You can move any of them."],
-		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
-		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
+		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 2],
+		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 2],
 		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
 		[func() -> String: return "Bigger words: " + ("off" if not Settings.big else "on" if not Settings.huge else "as big as they go"), func(way: int) -> void:
 			var to := posmod((0 if not Settings.big else 1 if not Settings.huge else 2) + way, 3)
@@ -574,12 +578,17 @@ func play(m: Mini) -> float:
 	return s
 
 
+## Whether there's a small game on that the back button stops.
+func way_out() -> bool: return playing and is_instance_valid(game_on) and not game_on.ended and not game_on.own_way() and not get_tree().paused
+
+
 func give(id: String) -> void:
 	if G.has(id): return
 	G.keeps.append(id)
 	Sound.play("item")
 	var soap: bool = id in Keeps.SOAPS
 	ui.toast(Keeps.called(id), Keeps.ALL[id][2] if not soap else "%d of %d soaps. %s" % [G.keeps.filter(func(k: String) -> bool: return k in Keeps.SOAPS).size(), Keeps.SOAPS.size(), Keeps.ALL[id][2]], UI.AMBER)
+	if soap and Keeps.SOAPS.all(func(k: String) -> bool: return G.has(k)): postcard()
 
 
 func take(id: String) -> void:
@@ -756,7 +765,7 @@ func _process(dt: float) -> void:
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
 const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
 	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
-	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
+	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["follow", 10.0, "{bag}, then Notes, to pick what the yellow arrow follows"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0
 var _told := {} # how long each has been up
@@ -792,7 +801,8 @@ func _would_help(tip_: String) -> bool:
 		"tool": return tool_id() != "" and place.bright and near != "" and story.now.has("tool")
 		"swap": return tools().size() > 1 and place.bright
 		"map": return G.place == "town" and G.did("tool_vacuum")
-		"pink": return not ui.extra.is_empty()
+		"pink": return G.place == "town" and Keeps.LOST.keys().any(func(k: String) -> bool: return G.has(k))
+		"follow": return G.did("told_pink") and G.place == "town" and not story.town.jobs().is_empty() and not G.flags.has("follow")
 		"zoom": return G.seconds > 420.0
 	return false
 
@@ -1002,6 +1012,10 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("g_pause") and playing:
 		get_viewport().set_input_as_handled()
 		pause()
+		return
+	if e.is_action_pressed("g_back") and way_out(): # nobody gets shut in with a small game
+		get_viewport().set_input_as_handled()
+		pause("It'll wait for you, or it can be skipped.")
 		return
 	if not playing or ui.over.get_child_count() > 0: return
 	if ui.handle(e): return

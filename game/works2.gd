@@ -265,6 +265,8 @@ class Catalogue extends Mini:
 
 ## Hold to pour, let go at the line, and then put the right thing on the top. It's a minute, and people keep coming.
 class Cocoa extends Mini:
+	func way_words() -> String: return "that'll do"
+
 	const TOPS := [["Marshmallows", "fff4f0"], ["Cinnamon", "d8783a"], ["A small umbrella", "f07ab0"], ["Nothing. It's perfect", "8a5a40"]] # up, right, down, left
 	const WHO := ["Harlan", "Odette", "Theo", "Leon", "Dotty", "Imani", "Flo", "Burt", "June", "Vera", "Mavis", "Sol", "Aldo", "Reggie", "Lou", "Doris", "Walt", "Gil", "Otis", "Mae"]
 	const WANTS := ["Up to %s, please.", "I'll have it to %s. I've thought about it.", "%s. I'm in my slippers.", "Is it too late? To %s, if it isn't."]
@@ -422,6 +424,8 @@ class Cocoa extends Mini:
 
 ## Long names. You get a look, and then you've got to say it, a bit at a time, to a room full of people.
 class Arrivals extends Mini:
+	func way_words() -> String: return "that'll do"
+
 	const FIRST := ["The Dowager", "Sir", "His Late Majesty's", "The Right Reverend", "Lady", "The Honourable", "Major", "The Twice Honourable", "Madame", "The Acting"]
 	const NAME := ["Hortensia", "Crispin", "Araminta", "Peregrine", "Otto", "Philippa", "Barnaby", "Clementine", "Montague", "Dave"]
 	const MORE := ["Fitz-Teacup", "Ponsonby", "de Trop", "von Umlaut", "Biscuit-Barrel", "Featherstone", "O'Clock", "Marchbanks", "Butterworth", "Le Pillow"]
@@ -533,6 +537,8 @@ class Arrivals extends Mini:
 
 ## A room full of things. The lights go, and they come back, and one of them's not how it was.
 class Moved extends Mini:
+	func way_words() -> String: return "that'll do"
+
 	const COLS := 5
 	const INKS := ["ffb04a", "7be8d8", "ff8ab0", "b8a0ff", "ffe08a", "8ad878"]
 	const SAID := ["It says it was always like that.", "It goes and stands where it was. It's sulking.", "\"Oh, you're GOOD,\" it says.", "It blushes. It wasn't a thing that could blush."]
