@@ -100,8 +100,8 @@ func tick(dt: float) -> void:
 		return
 	var k := Controls.stick()
 	var want := (Vector3(1, 0, -1) * k.x + Vector3(1, 0, 1) * k.y).normalized() * minf(1.0, k.length())
-	_v += want * dt * (9.0 if not Settings.easy else 11.0)
-	_v *= exp(-dt * (0.75 if not Settings.easy else 1.5))
+	_v += want * dt * Settings.by(11.0, 9.0)
+	_v *= exp(-dt * maxf(0.5, Settings.by(1.5, 0.75)))
 	_v = _v.limit_length(9.5)
 	var real := (you() - _was) * Vector3(1, 0, 1) / maxf(dt, 0.001)
 	if _v.length() > 2.0 and real.length() < _v.length() * 0.35: # the rail
@@ -165,7 +165,7 @@ func _pair(dt: float) -> bool:
 	var r := 19.0 + sin(_along * 7.0) * 3.0
 	_june_to(Vector3(MID.x + cos(a) * r, 0, MID.y + sin(a) * r))
 	if p.hits(at("@June"), 0.5): _along += dt * 0.2 # round the back of the skate
-	var near_ := you().distance_to(at("@June")) < (6.5 if Settings.easy else 5.0)
+	var near_ := you().distance_to(at("@June")) < Settings.by(6.5, 5.0)
 	if near_: _near += dt * (1.0 if g.robot == null else 8.0)
 	var was := int(_near / 4.0)
 	g.ui.goal("Stay with June", ["She's holding on to nothing, with both hands.", "She's let go of the notebook.", "She's humming.", "She's gone BACKWARDS.", "She's stopped looking at the judges."][mini(int(_near / 3.2), 4)] if near_ else "Catch up! She's off!")

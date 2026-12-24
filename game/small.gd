@@ -262,7 +262,7 @@ class Spot extends Mini:
 		var a := t * 0.8
 		him = Vector2(440 + sin(a * 1.1) * 300 + sin(a * 2.7) * 70, 330 + sin(a * 1.9) * 70)
 		light = (light + Controls.stick() * dt * 620.0).clamp(Vector2(60, 120), Vector2(820, 440))
-		var on := light.distance_to(him) < (120.0 if Settings.easy else 92.0)
+		var on := light.distance_to(him) < Settings.by(120.0, 92.0)
 		won = clampf(won + (dt if on else -dt * 0.35) * (0.075 if not robot else 3.0), 0.0, 1.0)
 		var k := int(won * o.lines.size() * 0.999)
 		if k > _k:
@@ -317,7 +317,7 @@ class Sled extends Mini:
 	func step(dt: float) -> void:
 		if ended: return
 		hurt = maxf(0.0, hurt - dt)
-		var pace := (7.0 + gone * 0.05) * (0.7 if Settings.easy else 1.0) * (0.35 if hurt > 0.0 else 1.0)
+		var pace := (7.0 + gone * 0.05) * Settings.by(0.7, 1.0) * (0.35 if hurt > 0.0 else 1.0)
 		gone += pace * dt * (1.0 if not robot else 20.0)
 		lean = lerpf(lean, Controls.stick().x, minf(1.0, dt * 5.0))
 		x = clampf(x + lean * dt * 1.9, -1.15, 1.15)

@@ -55,7 +55,7 @@ func tick(dt: float) -> bool:
 		var y := g.place.floor_at(n.position)
 		if d.length() < 5.0 and q[1] < 3.4:
 			q[1] += dt
-			var to := n.position + d.normalized().rotated(Vector3.UP, sin(_t * 3.0 + n.get_instance_id() % 7) * 0.7) * dt * quick * (0.75 if Settings.easy else 1.0)
+			var to := n.position + d.normalized().rotated(Vector3.UP, sin(_t * 3.0 + n.get_instance_id() % 7) * 0.7) * dt * quick * Settings.by(0.75, 1.0)
 			var there := g.place.floor_at(to)
 			if absf(there - y) < 0.5 and there > Place.NONE + 1.0 and not g.place.hits(to * Vector3(1, 0, 1), 0.35): n.position = Vector3(to.x, there + absf(sin(_t * 9.0)) * fly, to.z)
 			n.rotation.y = atan2(d.x, d.z)

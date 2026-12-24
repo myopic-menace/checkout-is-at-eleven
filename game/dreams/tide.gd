@@ -140,7 +140,7 @@ func _coming() -> void:
 
 
 func _race(dt: float) -> bool:
-	var quick := 5.6 if Settings.easy else 6.6
+	var quick := Settings.by(5.6, 6.6)
 	_in = minf(FAR, _in + dt * (quick if g.robot == null else 30.0))
 	var wet := _in - 7.0 > you().x
 	g.boost = 0.8 if wet else 1.35
