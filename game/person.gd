@@ -19,6 +19,7 @@ var _arm: Array[Node3D] = []
 var _fore: Array[Node3D] = []
 var _leg: Array[Node3D] = []
 var _shin: Array[Node3D] = []
+var _skirt: Array[Node3D] = [] # a dress below the waist, and the tails of a coat: they go where the legs go
 var _eyes: Array[Node3D] = []
 var _mouth: Node3D
 var _stalks: Array[Node3D] = []
@@ -72,6 +73,74 @@ func _build() -> void:
 	scale = Vector3.ONE * tall
 
 
+## What's worn under a coat stays inside it: everything so far is taken in at the back and the sides. The front is open.
+func _tuck(m: Kit.Mesher) -> void:
+	if not look.has("coat"): return
+	for i in m.v.size():
+		var p := m.v[i]
+		var back := clampf((0.12 - p.z) / 0.12, 0.0, 1.0) # none of it in front, all of it from his middle back
+		p.x *= lerpf(1.0, 0.8, back)
+		if p.z < 0.0: p.z *= 0.6
+		m.v[i] = p
+
+
+## How far out he comes in front, at a spot on his chest, belly or lap. Nothing there: far behind him.
+func _front(x: float, y: float) -> float:
+	var out := -1.0
+	if alien:
+		var w: float = look.get("wide", 1.0)
+		if look.has("coat"): return _round(x, lerpf(0.42 * w, 0.24, clampf((y + 0.14) / 0.94, 0.0, 1.0)), -0.02)
+		out = maxf(_bulge(x, y, Vector3(0, 0.2, 0), Vector3(0.36 * w, 0.34, 0.33 * w)), _bulge(x, y, Vector3(0, 0.18, 0.09), Vector3(0.27 * w, 0.25, 0.27 * w)))
+		if y > 0.28: out = maxf(out, _round(x, lerpf(0.34 * w, 0.17, minf((y - 0.28) / 0.52, 1.0)), 0.0))
+		return out
+	var b: float = look.get("belly", 0.0)
+	out = maxf(_slab(x, y - 0.27, Vector3(0.42 + b * 0.08, 0.54, 0.25 + b * 0.06), 0.12), _slab(x, y + 0.06, Vector3(0.36 + b * 0.12, 0.22, 0.24 + b * 0.1), 0.1))
+	if b > 0.0: out = maxf(out, _bulge(x, y, Vector3(0, 0.14, 0.05), Vector3(0.235 + b * 0.08, 0.21, 0.13 + b * 0.16)))
+	if look.has("dress") and y < -0.02: out = maxf(out, _round(x, lerpf(0.27 + b * 0.05, 0.18 + b * 0.06, clampf((y + 0.44) / 0.42, 0.0, 1.0)), 0.0))
+	return out
+
+
+static func _bulge(x: float, y: float, p: Vector3, r: Vector3) -> float: # a ball
+	var k := 1.0 - pow((x - p.x) / r.x, 2) - pow((y - p.y) / r.y, 2)
+	return p.z + r.z * sqrt(k) if k > 0.0 else -1.0
+
+
+static func _round(x: float, r: float, z: float) -> float: # a cone
+	return z + sqrt(r * r - x * x) if absf(x) < r else -1.0
+
+
+static func _slab(x: float, y: float, s: Vector3, r: float) -> float: # a rounded box
+	var k := 1.0 - pow(maxf(absf(x) - s.x / 2 + r, 0.0) / r, 2) - pow(maxf(absf(y) - s.y / 2 + r, 0.0) / r, 2)
+	return s.z / 2 - r + r * sqrt(k) if k > 0.0 else -1.0
+
+
+## Cloth that lies on his front and hangs from wherever he sticks out the most: an apron, a tie, a strap, a print.
+## `up` is how far below his chest the part it goes on is.
+func _drape(m: Kit.Mesher, mid: Vector2, s: Vector2, col: Color, pat := 0, lift := 0.014, up := 0.0) -> void:
+	var nx := maxi(1, ceili(s.x / 0.05))
+	var ny := maxi(1, ceili(s.y / 0.04))
+	var rows: Array[PackedVector3Array] = []
+	for j in ny + 1:
+		var row := PackedVector3Array()
+		for i in nx + 1:
+			var x := mid.x + s.x * (float(i) / nx - 0.5)
+			var y := mid.y + s.y * (0.5 - float(j) / ny)
+			var z := maxf(_front(x, y), _front(x, y - s.y / ny)) + lift # and clear of whatever starts between here and the next row
+			if j > 0: z = maxf(z, rows[j - 1][i].z - 0.012)
+			row.append(Vector3(x, y + up, z))
+		rows.append(row)
+	var back := Vector3(0, 0, -0.035)
+	for j in ny:
+		for i in nx:
+			var a := rows[j + 1][i]
+			m.quad(a, rows[j + 1][i + 1], rows[j][i + 1], rows[j][i], col, pat, 0.0, Vector2(a.x, a.y))
+		m.quad(rows[j + 1][0] + back, rows[j + 1][0], rows[j][0], rows[j][0] + back, col)
+		m.quad(rows[j + 1][nx], rows[j + 1][nx] + back, rows[j][nx] + back, rows[j][nx], col)
+	for i in nx:
+		m.quad(rows[ny][i] + back, rows[ny][i + 1] + back, rows[ny][i + 1], rows[ny][i], col)
+		m.quad(rows[0][i], rows[0][i + 1], rows[0][i + 1] + back, rows[0][i] + back, col)
+
+
 func _c(k: String, d: String) -> Color:
 	return Color(look.get(k, d))
 
@@ -89,31 +158,41 @@ func _build_human() -> void:
 	_hip_y = 0.78
 	_hips = _part(self, Vector3(0, _hip_y, 0), func(m: Kit.Mesher) -> void:
 		m.soft(Vector3(0, 0.02, 0), Vector3(0.36 + belly * 0.12, 0.22, 0.24 + belly * 0.1), 0.1, _c("dress", "5a6a7a") if dress else pants, 15)
-		if dress:
-			m.cyl(Vector3(0, -0.36, 0), 0.27 + belly * 0.05, 0.18 + belly * 0.06, 0.42, _c("dress", "5a6a7a"), pat, 0, 14))
+		_tuck(m)
+		if look.has("apron") and not dress: # the bottom of it hangs from the hips, or it'd go into them whenever they lean
+			_drape(m, Vector2(0, -0.075), Vector2(0.3, 0.11), _c("apron", "e8e0d0"), 15, 0.024, 0.08))
+	if dress:
+		_skirt.append(_part(_hips, Vector3(0, -0.02, 0), func(m: Kit.Mesher) -> void:
+			m.cyl(Vector3(0, -0.34, 0), 0.27 + belly * 0.05, 0.18 + belly * 0.06, 0.42, _c("dress", "5a6a7a"), pat, 0, 14)
+			_tuck(m)
+			if look.has("apron"): _drape(m, Vector2(0, -0.075), Vector2(0.3, 0.11), _c("apron", "e8e0d0"), 15, 0.024, 0.1)))
 	_torso = _part(_hips, Vector3(0, 0.08, 0), func(m: Kit.Mesher) -> void:
 		var tc := _c("dress", "5a6a7a") if dress else top
 		m.soft(Vector3(0, 0.27, 0), Vector3(0.42 + belly * 0.08, 0.54, 0.25 + belly * 0.06), 0.12, tc, pat)
 		if belly > 0.0:
 			m.ball(Vector3(0, 0.14, 0.05), Vector3(0.235 + belly * 0.08, 0.21, 0.13 + belly * 0.16), tc, pat)
+		_tuck(m)
 		if look.has("print"):
-			m.box(Vector3(0, 0.31, 0.127 + belly * 0.045), Vector3(0.18, 0.13, 0.02), _c("print", "8affc8"))
-			m.ball(Vector3(0, 0.32, 0.14 + belly * 0.045), Vector3(0.05, 0.06, 0.01), Color("2a3a34"))
+			_drape(m, Vector2(0, 0.31), Vector2(0.18, 0.13), _c("print", "8affc8"))
+			_drape(m, Vector2(0, 0.33), Vector2(0.09, 0.05), Color("2a3a34"), 0, 0.02)
+			_drape(m, Vector2(0, 0.315), Vector2(0.05, 0.1), Color("2a3a34"), 0, 0.022)
 		if look.has("coat"):
 			var cc := _c("coat", "2a2a2e")
 			m.soft(Vector3(0, 0.28, -0.035), Vector3(0.5 + belly * 0.1, 0.6, 0.27 + belly * 0.06), 0.12, cc, 15)
 			for x: float in [-1.0, 1.0]:
 				m.at(Vector3(x * (0.17 + belly * 0.05), 0.2, 0.1 + belly * 0.05), Vector3(0, x * 16, x * -4)).soft(Vector3(0, 0, 0), Vector3(0.12, 0.62, 0.08), 0.04, cc, 15).at()
-			m.cyl(Vector3(0, -0.52, -0.05), 0.32 + belly * 0.06, 0.22 + belly * 0.06, 0.56, cc, 15, 0, 14)
 		if look.has("apron"):
-			m.soft(Vector3(0, 0.12, 0.1 + belly * 0.1), Vector3(0.3, 0.5, 0.1), 0.05, _c("apron", "e8e0d0"), 15)
+			_drape(m, Vector2(0, 0.175), Vector2(0.3, 0.39), _c("apron", "e8e0d0"), 15, 0.024)
 		if look.has("badge"):
-			m.ball(Vector3(0.11, 0.38, 0.13 + belly * 0.05), Vector3(0.035, 0.045, 0.012), Color("d8b83a"), 0, 0.3)
+			m.ball(Vector3(0.11, 0.38, _front(0.11, 0.38) + 0.006), Vector3(0.035, 0.045, 0.02), Color("d8b83a"), 0, 0.3)
 		if look.has("tie"):
-			m.box(Vector3(0, 0.3, 0.13 + belly * 0.07), Vector3(0.06, 0.32, 0.02), _c("tie", "a83a32"))
+			_drape(m, Vector2(0, 0.33), Vector2(0.06, 0.32), _c("tie", "a83a32"), 0, 0.018)
 		if look.has("straps"):
 			for x: float in [-0.12, 0.12]:
-				m.box(Vector3(x, 0.33, 0.12 + belly * 0.07), Vector3(0.05, 0.4, 0.02), _c("straps", "3a4a6a")))
+				_drape(m, Vector2(x, 0.3), Vector2(0.05, 0.42), _c("straps", "3a4a6a")))
+	if look.has("coat"):
+		_skirt.append(_part(_torso, Vector3(0, -0.1, -0.02), func(m: Kit.Mesher) -> void:
+			m.cyl(Vector3(0, -0.42, -0.03), 0.32 + belly * 0.06, 0.22 + belly * 0.06, 0.56, _c("coat", "2a2a2e"), 15, 0, 14)))
 	_head = _part(_torso, Vector3(0, 0.58, 0), func(m: Kit.Mesher) -> void:
 		var jowl: float = look.get("jowl", 0.0)
 		m.cyl(Vector3(0, -0.08, 0), 0.075 + jowl * 0.03, 0.07, 0.12, skin)
@@ -136,6 +215,8 @@ func _build_human() -> void:
 				m.ball(Vector3(0, 0.03, 0.06), Vector3(0.15, 0.12, 0.12), hair, 6)
 			"tache":
 				m.soft(Vector3(0, 0.095, 0.16), Vector3(0.17, 0.045, 0.04), 0.02, hair)
+		var hat: String = look.get("hat", "")
+		var from := m.v.size()
 		match look.get("hair_style", "short"):
 			"short":
 				m.ball(Vector3(0, 0.24, -0.025), Vector3(0.15, 0.1, 0.15), hair)
@@ -146,7 +227,7 @@ func _build_human() -> void:
 				m.bar(Vector3(0, 0.12, -0.16), Vector3(0.02, -0.2, -0.2), 0.045, hair, 0, 0, 7, 0.015)
 			"bun":
 				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.155, 0.11, 0.155), hair)
-				m.ball(Vector3(0, 0.34, -0.09), Vector3(0.09, 0.08, 0.09), hair)
+				m.ball(Vector3(0, 0.34, -0.09) if hat in BARE else Vector3(0, 0.13, -0.2), Vector3(0.09, 0.08, 0.09), hair) # lower down, under a hat
 				m.soft(Vector3(0, 0.14, -0.08), Vector3(0.29, 0.2, 0.14), 0.06, hair)
 			"curlers":
 				m.ball(Vector3(0, 0.22, -0.02), Vector3(0.155, 0.11, 0.155), hair)
@@ -184,6 +265,7 @@ func _build_human() -> void:
 				m.bar(Vector3(0, 1.2, -0.03), Vector3(0, 1.4, -0.03), 0.02, hair).ball(Vector3(0, 1.41, -0.03), Vector3(0.03, 0.03, 0.03), Color("ff4a3a"), 0, 1.6)
 			"ring":
 				m.soft(Vector3(0, 0.15, -0.05), Vector3(0.3, 0.12, 0.2), 0.05, hair)
+		var lift := _under(m, from, hat)
 		if look.has("glasses"):
 			for x: float in [-1.0, 1.0]:
 				for i in 8:
@@ -192,7 +274,10 @@ func _build_human() -> void:
 					m.bar(Vector3(x * 0.067 + cos(a) * 0.056, 0.185 + sin(a) * 0.056, 0.17), Vector3(x * 0.067 + cos(b) * 0.056, 0.185 + sin(b) * 0.056, 0.17), 0.009, _c("glasses", "22222a"), 0, 0, 4)
 				m.bar(Vector3(x * 0.115, 0.19, 0.165), Vector3(x * 0.14, 0.19, 0), 0.008, _c("glasses", "22222a"), 0, 0, 4)
 			m.box(Vector3(0, 0.19, 0.172), Vector3(0.03, 0.012, 0.01), _c("glasses", "22222a"))
-		_hat(m, look.get("hat", ""), 0.27))
+		from = m.v.size()
+		_hat(m, hat, 0.27 + lift)
+		if hat != "" and not hat in BARE and look.get("hair_style", "") == "swan": # it's the swan's
+			for i in range(from, m.v.size()): m.v[i] = Vector3(0, 0.745, 0.17) + (m.v[i] - Vector3(0, 0.27, 0)) * 0.44)
 	if look.get("hat", "") == "fishbowl":
 		_glass()
 	for x: float in [-1.0, 1.0]:
@@ -220,6 +305,31 @@ func _build_human() -> void:
 				m.box(Vector3(0, -0.33, 0.09), Vector3(0.135, 0.05, 0.05), Color("5a3c26"))
 			else:
 				m.soft(Vector3(0, -0.355, 0.045), Vector3(0.13, 0.1, 0.27), 0.045, shoe)))
+
+
+const BARE := ["", "mask", "visor"] # what the hair comes out of the top of
+
+
+## Hair goes where a hat lets it. How much further up the hat has to sit, for the sort of hair that'd never fit in one.
+func _under(m: Kit.Mesher, from: int, hat: String) -> float:
+	var style: String = look.get("hair_style", "short")
+	if hat == "" or hat == "fishbowl": return 0.0
+	if hat in BARE:
+		if style == "afro": # or there'd be nothing to see of it but hair
+			for i in range(from, m.v.size()): m.v[i].z = minf(m.v[i].z, 0.12)
+		return 0.0
+	if style == "swan" or style == "curlers" and hat in ["scarf", "hairnet"]: return 0.0 # that's what they're for
+	var lift: float = {"beehive": 0.17, "tower": 0.46}.get(style, 0.0)
+	var y0 := 0.25 + lift
+	for i in range(from, m.v.size()):
+		var p := m.v[i]
+		if p.y <= y0: continue
+		var k := minf((p.y - y0) / 0.16, 1.0) # as high as all that goes in the top of it
+		var r := 0.142 * sqrt(1.0 - k * k)
+		var out := Vector2(p.x, p.z + 0.005)
+		if out.length() > r: out = out.normalized() * r
+		m.v[i] = Vector3(out.x, y0 + 0.095 * k, out.y - 0.005)
+	return lift
 
 
 ## The bowl itself, see-through.
@@ -281,6 +391,7 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			m.cyl(Vector3(0, y - 0.03, 0), 0.172, 0.172, 0.03, Color("7a5234"), 0, 0, 14)
 			for x: float in [-1.0, 1.0]: m.bar(Vector3(x * 0.08, y, 0), Vector3(x * 0.2, y + 0.3, 0), 0.02, Color("8a6a44"), 15, 0, 6).bar(Vector3(x * 0.14, y + 0.15, 0), Vector3(x * 0.3, y + 0.19, 0.02), 0.016, Color("8a6a44"), 15, 0, 6)
 		"propeller":
+			m.ball(Vector3(0, y - 0.015, 0), Vector3(0.152, 0.105, 0.152), Color("3a7ac8"))
 			for i in 8:
 				var a := i * TAU / 8
 				m.ball(Vector3(cos(a) * 0.075, y + 0.0, sin(a) * 0.075), Vector3(0.09, 0.1, 0.09), [Color("c83a32"), Color("e8c040"), Color("3a7ac8"), Color("4aa050")][i % 4], 0, 0, 5, 7)
@@ -352,7 +463,7 @@ func wear(l: Dictionary) -> void:
 		if c:
 			c.queue_free()
 	_zz = null
-	for list: Array in [_arm, _fore, _leg, _shin, _eyes, _stalks]:
+	for list: Array in [_arm, _fore, _leg, _shin, _skirt, _eyes, _stalks]:
 		list.clear()
 	look = l
 	alien = l.get("alien", false)
@@ -481,6 +592,14 @@ func _process(dt: float) -> void:
 	_fore[0].rotation = _fore[0].rotation.lerp(f0, k); _fore[1].rotation = _fore[1].rotation.lerp(f1, k)
 	_leg[0].rotation = _leg[0].rotation.lerp(l0, k); _leg[1].rotation = _leg[1].rotation.lerp(l1, k)
 	_shin[0].rotation = _shin[0].rotation.lerp(s0, k); _shin[1].rotation = _shin[1].rotation.lerp(s1, k)
+	for q in _skirt: # it goes out over their knees when they sit, and front and back when they run
+		var on := _torso.rotation.x if q.get_parent() == _torso else 0.0
+		var way := (_leg[0].rotation.x + _leg[1].rotation.x) * 0.5
+		var apart := absf(_leg[0].rotation.x - _leg[1].rotation.x) * 0.5
+		var sat := clampf(-way / 1.4, 0.0, 1.0)
+		q.rotation.x = way - on
+		var flat := clampf(-_hips.rotation.x / 1.5, 0.0, 1.0) * 0.5
+		q.scale = Vector3(1.0 + sat * (0.2 if look.has("dress") else 0.0), 1.0 + sat * 0.12, 1.0 + minf(apart, 1.0) * 0.6 - sat * (0.2 if look.has("dress") else 0.33) - flat)
 	var shut := 0.12 if fmod(_t, 3.7) < 0.12 or pose == "asleep" else (0.55 if pose == "bored" else 1.0)
 	for i in _eyes.size():
 		_eyes[i].scale = Vector3(1, shut, 1)
