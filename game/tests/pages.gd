@@ -67,6 +67,14 @@ func _open(what: String, more: String) -> void:
 				g.put_you(Vector3(27, 0, 17.5), 225.0)
 			await get_tree().create_timer(3.0).timeout
 		"title": g.title()
+		"saved", "naming":
+			g.title()
+			for c in g.ui.over.get_children(): c.free()
+			for i in 5: Slots.write(i, {"step_id": "rest", "called": ["Robin", "Wren", "Sam", "Alex", "Jo"][i], "label": ["", "Spicy", "", "Second try", ""][i], "day": 3 + i * 2, "seconds": 900.0 + i * 5000, "flags": {}, "when": int(Time.get_unix_time_from_system()) - i * 90000})
+			g._over(Slots.new({"game": g}))
+			if what == "naming":
+				await get_tree().process_frame
+				g.ui.over.add_child(Slots.Naming.new({"slot": 1, "page": g.ui.over.get_child(-1)}))
 		"calendar": day.calendar(more)
 		"day":
 			day.begin(more)

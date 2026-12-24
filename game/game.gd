@@ -82,15 +82,18 @@ func _exit_tree() -> void:
 func title() -> void:
 	playing = false
 	Record.back()
-	Record.look(G.saved())
-	Record.look(G.old())
+	Slots.open()
+	var kept := 0
+	for i in Slots.MANY:
+		var d := Slots.read(i)
+		kept += int(not d.is_empty())
+		Record.look(d)
 	Sound.music("title")
 	var rows := []
-	if not G.saved().is_empty():
+	if kept > 0:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
-	rows.append(["New housekeeper", _new, 0, "Start from the first morning, as whoever you like."])
-	if not G.old().is_empty() and not G.saved().is_empty():
-		rows.append(["The one before", func() -> void: G.swap_old(); _from_title(true), 0, "The one you put to one side. " + _how_far(G.old())])
+	rows.append(["New housekeeper", _new, 0, "Start from the first morning, as whoever you like." + (" The others stay as they are." if kept > 0 else "")])
+	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d. Swap, name, copy or delete them." % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
 	rows.append(["Leave", func() -> void: leave(), 0, "Everything's saved. The key's under the mat."])
@@ -105,11 +108,12 @@ static func _how_far(d: Dictionary) -> String:
 
 
 func _new() -> void:
-	if G.saved().is_empty():
+	var to := Slots.empty()
+	if to >= 0:
+		G.path = Slots.file(to)
 		_from_title(false)
 		return
-	var m := Mini.Menu.new({"head": "Start over?", "sub": "The one you've got is put to one side, as \"The one before\".", "rows": [["Start over", func() -> void: G.put_by(); close_top(); _from_title(false)], ["Never mind", close_top]], "back": close_top, "at": 1})
-	ui.over.add_child(m)
+	_over(Mini.Menu.new({"head": "It's full up", "sub": "There are eight saved games. Delete one, and there'll be room.", "rows": [["Saved games", func() -> void: close_top(); _over(Slots.new({"game": self}))], ["Never mind", close_top]], "back": close_top}))
 
 
 func _from_title(old_one: bool) -> void:
