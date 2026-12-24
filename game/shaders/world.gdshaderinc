@@ -5,7 +5,6 @@ global uniform sampler2D vision_b : filter_linear, repeat_disable;
 global uniform float vision_mix;
 global uniform vec4 vision_rect;
 global uniform vec3 player_at;
-global uniform float peek;
 global uniform float open_sky;
 global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 global uniform float snow;

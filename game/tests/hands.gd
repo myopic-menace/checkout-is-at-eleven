@@ -94,6 +94,8 @@ func _ready() -> void:
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
 	G.path = "user://hands.json"
 	G.forget()
+	Record.path = "user://hands-record.json"
+	Record.all = {"v": 1}
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await frames(150)
@@ -101,8 +103,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "left", "saving"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, left, saving]:
+	if only in ["games", "cart", "left", "saving", "oneday"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, left, saving, oneday]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	G.forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -180,11 +182,7 @@ func pages() -> void:
 	await pick("Settings")
 	check(page().head == "Settings", "settings open")
 	await snap("settings")
-	await pick("Buttons")
-	check(page() is Said.Buttons, "and the buttons are written down")
-	await snap("buttons")
-	await press(JOY_BUTTON_B)
-	await frames(4)
+	await buttons()
 	var was: int = Settings.pixels
 	await pick("Picture", JOY_BUTTON_DPAD_RIGHT)
 	check(Settings.pixels != was, "right changes a setting")
@@ -221,6 +219,52 @@ func pages() -> void:
 	await frames(4)
 	check(not get_tree().paused and g.ui.talk_text.text == words, "and it's picked up again")
 	await read_on()
+
+
+## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
+func buttons() -> void:
+	await pick("Controls")
+	await frames(3)
+	check(page() is ButtonsPage, "the controls are in the settings")
+	await snap("buttons")
+	var p: ButtonsPage = page()
+	for a: String in Controls.KEYS:
+		check(a in ButtonsPage.WALK or ButtonsPage.LIST.any(func(l: Array) -> bool: return l[0] == a), "the controls page has " + a)
+	while ButtonsPage.LIST[p.row][0] != "tool": await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(p.asking, "A asks for the new button")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	check(p.asking, "the d-pad can't be had")
+	await press(JOY_BUTTON_Y)
+	check(not p.asking and Controls.button("tool", 1) == JOY_BUTTON_Y and Controls.button("bag", 1) == JOY_BUTTON_X, "the tool moves to Y, and what was there gets X")
+	check(Controls.key("tool") == "Y" and Controls.words("{bag}") == "X", "and the words on screen follow")
+	await snap("buttons-moved")
+	var e := InputEventJoypadButton.new()
+	e.button_index = JOY_BUTTON_Y
+	e.pressed = true
+	check(e.is_action_pressed("g_tool") and not e.is_action_pressed("g_bag"), "Y does it")
+	Controls.put("use", 1, JOY_BUTTON_X)
+	Controls.put("run", 1, JOY_BUTTON_LEFT_SHOULDER)
+	Controls.put("tool", 0, KEY_SPACE)
+	var on := {}
+	for a: String in Controls.KEYS:
+		if Controls.button(a, 1) >= 0 and a not in Controls.PAGES:
+			check(not on.has(Controls.button(a, 1)), a + " has a button to itself")
+			on[Controls.button(a, 1)] = a
+	var k := InputEventKey.new()
+	k.physical_keycode = KEY_SPACE
+	k.pressed = true
+	check(k.is_action_pressed("g_tool") and not k.is_action_pressed("g_use"), "a spare key goes to whoever asks for it")
+	k.physical_keycode = KEY_ENTER
+	check(k.is_action_pressed("g_use"), "Enter always works")
+	Settings._ready()
+	Controls.set_up()
+	check(Controls.button("tool", 1) == JOY_BUTTON_Y, "it's kept for next time")
+	while p.row != ButtonsPage.LIST.size(): await press(JOY_BUTTON_DPAD_DOWN)
+	for i in 2: await press(JOY_BUTTON_X)
+	check(Controls.button("tool", 1) == JOY_BUTTON_X and Controls.button("use", 1) == JOY_BUTTON_A and Settings.buttons.is_empty(), "and it can all be put back")
+	await press(JOY_BUTTON_B)
+	await frames(4)
 
 
 func games() -> void:
@@ -489,3 +533,51 @@ func saving() -> void:
 	await frames(90)
 	await read_on()
 	check(g.story.now.id == "room7" and G.old().get("step_id", "") == "maureen", "and can be gone back to")
+
+
+## The dream of the day: a game of its own, that leaves the real one just as it was.
+func oneday() -> void:
+	await jump("room7")
+	G.tips = 7.25
+	G.done("dream_breakfast")
+	G.done("dream_dog")
+	G.save()
+	var was := JSON.stringify(G.saved())
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	was = JSON.stringify(G.saved())
+	var row := -1
+	for i in page().rows.size(): if page().rows[i][0] is String and page().rows[i][0] == "Dream of the day": row = i
+	check(row > 0, "there's a dream of the day, once there have been dreams")
+	await pick("Dream of the day")
+	await frames(5)
+	check(page() is OneDay.Calendar, "and a calendar for them")
+	var n: int = page().n
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(page().n == n, "tomorrow's isn't out yet")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	check(page().n == n - 1, "yesterday's still there")
+	await snap("calendar")
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	var date := OneDay.date_of(n)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	check(g.playing and G.flags.get("oneday", "") == date and G.place.begins_with("dream_") and G.path != "user://hands.json", "it starts, somewhere else")
+	var d := g.story.rounds.day
+	d.tipped(2.0)
+	check(d.points == 40 and G.tips == 0.0, "a tip's worth points")
+	d.left = 100.0
+	d.points = 500
+	d.over()
+	await frames(60)
+	check(page() is OneDay.Done and int(Record.box("days")[date].best) >= 550, "how it went is written down")
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_A)
+	await frames(10)
+	check(page() is Game.TitlePage and G.path == "user://hands.json" and JSON.stringify(G.saved()) == was, "and the real game's as it was")
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.story.now.id == "room7" and not d.on() and G.tips >= 9.25, "with something in the tip jar for it")

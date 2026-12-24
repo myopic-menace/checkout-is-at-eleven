@@ -199,7 +199,7 @@ func door(x: int, z: int, dir: int, o := {}) -> void:
 		for y: float in [0.55, 1.5]:
 			m.box(Vector3(0.5, y, 0), Vector3(0.66, 0.7, 0.08), c.lightened(0.07), 1)
 		m.ball(Vector3(0.86, 1.0, 0), Vector3(0.04, 0.04, 0.07), Color("d0a848"))
-	var mesh := Kit.show(m.done(), true)
+	var mesh := Kit.show(m.done())
 	leaf.add_child(mesh)
 	var dd := {"edge": k, "leaf": leaf, "open": 0.0, "lock": o.get("lock", ""), "id": o.get("id", ""), "style": o.get("style", ""), "at": Vector3(x + (0.5 if dir == 0 else 0.0), 0, z + (0.5 if dir == 1 else 0.0)), "house": edges[k]["house"]}
 	doors.append(dd)
@@ -485,7 +485,7 @@ func _make_beyond() -> void:
 			mm.set_instance_transform(i, stood[k][i])
 		var many := MultiMeshInstance3D.new()
 		many.multimesh = mm
-		many.material_override = Kit.through
+		many.material_override = Kit.solid
 		add_child(many)
 
 
@@ -516,7 +516,7 @@ func _make_house(id: String) -> void:
 			_make_wall(full, k, h, TALL)
 			_make_wall(low, k, h, CUT)
 		var mesh := full.done()
-		var f := Kit.show(mesh, true)
+		var f := Kit.show(mesh)
 		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		var c := Kit.show(low.done())
 		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
@@ -547,7 +547,7 @@ func _make_house(id: String) -> void:
 				m.box(mid + Vector3(q[0] * (r.size.x / 2.0 + 0.05), 0.3, q[1] * (r.size.y / 2.0 + 0.05)), Vector3(r.size.x + 0.4 if along else 0.2, 0.55, 0.2 if along else r.size.y + 0.4), Color(o.get("c", "a8a090")).darkened(0.1), 13)
 			m.box(mid + Vector3(r.size.x * 0.2, 0.5, -r.size.y * 0.15), Vector3(1.3, 0.8, 1.0), Props.STEEL.darkened(0.2))
 			m.cyl(mid + Vector3(-r.size.x * 0.25, 0.15, -r.size.y * 0.2), 0.16, 0.16, 0.7, Props.STEEL)
-		var n := Kit.show(m.done(), true)
+		var n := Kit.show(m.done())
 		n.layers = 2 # the lamps inside don't shine on it
 		add_child(n)
 		h.roof = n

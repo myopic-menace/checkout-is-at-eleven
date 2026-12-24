@@ -86,7 +86,12 @@ func _open(g: Game, what: String) -> void:
 			Settings.big = true
 			Settings.apply()
 			g.settings()
-		"buttons": g._over(Said.Buttons.new({"back": g.close_top}))
+		"buttons": g._over(ButtonsPage.new({"back": g.close_top}))
+		"bigbuttons":
+			Settings.big = true
+			Settings.apply()
+			g._over(ButtonsPage.new({"back": g.close_top}))
+			g.ui.over.get_child(-1).row = 4
 		"said":
 			for q: Array in [["Maureen", "You're late. You're not late. I say it to everybody."], ["You", "Morning."], ["Maureen", "The cart's outside the laundry. It squeaks. It means it nicely."]]: Said.note(q[0], q[1], Cast.ink(q[0]))
 			g._over(Said.new({"back": g.close_top}))
