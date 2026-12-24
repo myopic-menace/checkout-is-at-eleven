@@ -36,7 +36,7 @@ func dream_name() -> String: return "The Fridge Door"
 func day() -> Array:
 	return [
 		{"id": "meet", "goal": "Meet the new guest", "sub": "In the lobby, away from the window.", "at": "@The Full Moon", "hour": 9.5, "do": _meet},
-		{"id": "ask", "goal": "Find somebody to do the night", "sub": "They'd need to be up late, and visible from France.", "at": ["@Otis", "@Dr. Lindqvist", "@Lou"], "hour": 10.0, "do": _ask},
+		{"id": "ask", "goal": "Find somebody to do the night", "sub": "Otis, the doctor, Lou. They'd need to be up late, and visible from France.", "at": ["@Otis", "@Dr. Lindqvist", "@Lou"], "hour": 10.0, "do": _ask},
 		{"id": "ours", "goal": "Ask the little one", "sub": "It's on the last post, where you hung it.", "at": "ourmoon", "verb": "Ask it", "do": _ours},
 		{"id": "go", "goal": "See to Room 2", "sub": "It's bright round the edges.", "at": "door2", "verb": "Go in", "cart": true, "do": enter}]
 
@@ -108,7 +108,7 @@ func visit() -> Array:
 		{"id": "hello", "goal": "Find The Full Moon", "sub": "Behind the refrigerator.", "at": "@The Full Moon", "do": _hello},
 		{"id": "scopes", "goal": "Turn the telescopes round", "sub": "All four. They mean well.", "at": ["scope0", "scope1", "scope2", "scope3"], "verb": "Turn it round", "do": _scope},
 		{"id": "notes", "goal": "Read the notes", "sub": "They're all over the house. It's the only way they talk.", "at": ["note0", "note1", "note2", "note3"], "verb": "Read it", "do": _note},
-		{"id": "plates", "goal": "Carry the dinners in", "sub": "Two. There have only ever been one.", "at": "stove", "verb": "Dish up", "do": _plates},
+		{"id": "plates", "goal": "Carry the dinners in", "sub": "Two. There's only ever been one.", "at": "stove", "verb": "Dish up", "do": _plates},
 		{"id": "sun", "goal": "Catch The Sun before it goes out", "sub": "It's at the front door, looking for its keys.", "at": "@The Sun", "do": _sun},
 		{"id": "sit", "goal": "Fetch The Full Moon", "sub": "It says it isn't hungry.", "at": "@The Full Moon", "do": _sit}]
 

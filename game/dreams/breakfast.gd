@@ -16,11 +16,11 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "sunny", "goal": "Find out whose breakfast this is", "sub": "There's a fried egg waving.", "at": "@Sunny", "do": _sunny},
-		{"id": "bacon", "goal": "Get over the coffee", "sub": "The bacon would reach, if it weren't so curly.", "at": "curl", "tool": "iron", "do": _bacon, "no": {"vacuum": "It got most of the way up the hose and then thought better of it."}},
-		{"id": "steam", "goal": "Clear the steam", "sub": "It's hiding the pancakes.", "at": ["steam0", "steam1", "steam2"], "tool": "vacuum", "do": _steam, "no": {"iron": "It's made MORE steam."}},
+		{"id": "bacon", "goal": "Get over the coffee", "sub": "The bacon would reach, if somebody ironed it flat.", "at": "curl", "tool": "iron", "do": _bacon, "no": {"vacuum": "It got most of the way up the hose and then thought better of it."}},
+		{"id": "steam", "goal": "Clear the steam", "sub": "It's hiding the pancakes. That's one for the vacuum.", "at": ["steam0", "steam1", "steam2"], "tool": "vacuum", "do": _steam, "no": {"iron": "It's made MORE steam."}},
 		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them. They're springy: press {use} as you land.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
 		{"id": "harlan", "goal": "Have a word with Harlan", "at": "@Harlan", "do": _harlan},
-		{"id": "ring", "goal": "Send it back", "sub": "There's only one bell that kitchen listens to.", "at": "@The Bell", "do": _ring},
+		{"id": "ring", "goal": "Send it back", "sub": "Ring for the kitchen. There's only one bell it listens to.", "at": "@The Bell", "do": _ring},
 		{"id": "bed", "goal": "Make the bed", "sub": "It was under the butter.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
