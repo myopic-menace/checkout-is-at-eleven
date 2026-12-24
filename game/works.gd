@@ -130,7 +130,7 @@ class Paint extends Mini:
 				dabs += 1
 				way = signf(snail.x - at.x) if snail.x != at.x else 1.0
 				Sound.play("bonk", -6.0, 1.5)
-		if done >= W * H * (Settings.by(0.9, 0.96)):
+		if done >= W * H * minf(0.98, Settings.by(0.9, 0.96)):
 			wet.fill(1)
 			done = W * H
 			Sound.play("win", -4.0)

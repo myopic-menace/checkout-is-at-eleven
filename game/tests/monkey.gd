@@ -1,13 +1,14 @@
 extends Node
 ## Lets go of a pretend controller, keyboard and mouse in the middle of the game, and sees whether anything breaks.
 ## It lands on one step of the story after another, does whatever it likes for a while, and then has to be able to walk about.
-## godot --headless --fixed-fps 30 --path game res://tests/monkey.tscn -- --seed=1 --goes=10 --long=900 [--from=step]
+## godot --headless --fixed-fps 30 --path game res://tests/monkey.tscn -- --seed=1 --goes=10 --long=900 [--from=step] [--sandbox]
 
 const PADS := [JOY_BUTTON_A, JOY_BUTTON_A, JOY_BUTTON_A, JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_START, JOY_BUTTON_BACK,
 	JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_RIGHT]
 var g: Game
 var rng := RandomNumberGenerator.new()
 var bad := 0
+var motel := false # just the motel, set up any old way, with dreams all over it
 
 
 func _ready() -> void:
@@ -20,6 +21,8 @@ func _ready() -> void:
 		if a.begins_with("--goes="): goes = int(a.get_slice("=", 1))
 		if a.begins_with("--long="): long = int(a.get_slice("=", 1))
 		if a.begins_with("--from="): from = a.get_slice("=", 1)
+	motel = "--sandbox" in OS.get_cmdline_user_args()
+	if motel: from = "rest"
 	seed(rng.seed)
 	Game.tame = true
 	G.path = "user://monkey.json"
@@ -69,9 +72,23 @@ func _land(id: String) -> void:
 	G.step_id = id
 	G.tips = rng.randi() % 80
 	if id == "rest": for q: Array in Story.MORE: G.flags[q[0]] = true
+	if motel: _open_up()
 	G.save()
 	g.begin(true)
 	for i in 20: await get_tree().process_frame
+
+
+func _open_up() -> void:
+	G.day = Days.DONE
+	G.flags["sandbox"] = Sandbox.start(rng.randi() % Sandbox.STARTS.size())
+	G.flags["rested"] = rng.randi() % 20
+	G.flags["sand_hello"] = 1
+	G.tips = rng.randi() % 400
+	G.flags["field"] = Field.ALL.keys().slice(0, rng.randi() % 9)
+	G.flags["loose"] = []
+	var keys: Array = Rounds.GUESTS.keys()
+	for i in rng.randi() % 4:
+		G.flags.loose.append({"key": keys.pop_at(rng.randi() % keys.size()), "with": keys.pop_at(rng.randi() % keys.size()) if rng.randf() < 0.3 else "", "seed": rng.randi() % 9999, "area": rng.randi() % Loose.AREAS.size(), "nights": rng.randi() % 3, "got": 0, "at": []})
 
 
 func _fiddle(long: int) -> void:
@@ -86,6 +103,9 @@ func _fiddle(long: int) -> void:
 		elif r < 0.204 and g.playing and g.busy == 0 and g.story.running: # straight to where it's wanted, or it'd only ever meet hedges
 			var l := g.story.targets(g.story.now)
 			if not l.is_empty() and g.place and g.place.things.has(l[0]): g.put_you(g.place.nearest_free(g.place.things[l[0]].at * Vector3(1, 0, 1)), 225.0)
+		elif r < 0.21 and motel and g.playing and g.busy == 0 and G.place == "town": # and everything that's only in this one
+			var l := g.place.things.keys().filter(func(k: String) -> bool: return k.begins_with("field_") or k.begins_with("sand_") or k.begins_with("@"))
+			if not l.is_empty(): g.put_you(g.place.nearest_free(g.place.things[l[rng.randi() % l.size()]].at * Vector3(1, 0, 1)), 225.0)
 		else: await get_tree().process_frame
 	_stick(Vector2.ZERO)
 	Controls.reset() # it's bound to have moved them

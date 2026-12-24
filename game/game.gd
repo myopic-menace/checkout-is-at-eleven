@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.8.2"
+const VERSION := "0.9.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -112,6 +112,7 @@ func title() -> void:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
 	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "New game plus. The same town, and the dreams have gone odd."])
 	rows.append(["New housekeeper", _new, 0, "Start from the first morning, as whoever you like." + (" The others stay as they are." if kept > 0 else "")])
+	rows.append(["Just the motel", func() -> void: story.rounds.hand(self); story.rounds.sandbox.page(true), 0, "No story. As many days as you like, in a town that's set up how you want it."])
 	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d. Swap, name, copy or delete them." % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
@@ -123,8 +124,10 @@ func title() -> void:
 ## How far along a saved game is, in a few words.
 static func _how_far(d: Dictionary) -> String:
 	var mins := int(float(d.get("seconds", 0.0)) / 60.0)
+	var here := int(d.get("day", 1)) + int(d.get("flags", {}).get("rested", 0))
+	if d.get("flags", {}).has("sandbox"): here = int(d.flags.get("rested", 0)) + 1
 	var long := "%d minutes" % mins if mins < 60 else "%d hour%s %d minutes" % [mins / 60, "" if mins < 120 else "s", mins % 60]
-	return "%s, day %d. %s on the clock." % [d.get("called", "You"), int(d.get("day", 1)) + int(d.get("flags", {}).get("rested", 0)), long if mins > 0 else "Not a minute"]
+	return "%s, day %d%s. %s on the clock." % [d.get("called", "You"), here, " of just the motel" if d.get("flags", {}).has("sandbox") else "", long if mins > 0 else "Not a minute"]
 
 
 func _new() -> void:
@@ -159,8 +162,10 @@ func begin(old_one: bool) -> void:
 		m.queue_free()
 		if made < 0.0: # changed their mind about the job
 			busy -= 1
+			story.rounds.sandbox.pending = {}
 			title()
 			return
+		if not story.rounds.sandbox.pending.is_empty(): story.rounds.sandbox.open_up()
 		ui.black.color = Color.BLACK
 	for p: Variant in towns.values(): # another game, another town
 		if is_instance_valid(p) and p != place: p.queue_free()
@@ -486,6 +491,7 @@ func postcard() -> void:
 
 
 func tip(dollars: float) -> void:
+	dollars = story.rounds.sandbox.tips(dollars)
 	if story.rounds.day.on():
 		story.rounds.day.tipped(dollars)
 		return
@@ -623,7 +629,7 @@ func _process(dt: float) -> void:
 	place.tick(dt, you.position)
 	_push_cart(dt)
 	_reach()
-	stage.light(G.hour)
+	stage.light(story.rounds.sandbox.hour())
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
@@ -671,7 +677,7 @@ func _teach(dt: float) -> String:
 func _would_help(tip_: String) -> bool:
 	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
 	match tip_:
-		"walk", "run": return G.day == 1
+		"walk", "run": return G.day == 1 or story.rounds.sandbox.on() and story.rounds.season.rested() == 0
 		"arrow": return ui.target != null
 		"bag": return not G.keeps.is_empty()
 		"tool": return tool_id() != "" and place.bright and near != "" and story.now.has("tool")

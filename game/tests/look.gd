@@ -25,6 +25,7 @@ func _ready() -> void:
 		if a == "--gifts":
 			G.flags["regulars"] = {}
 			for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
+		if a.begins_with("--flags="): G.flags.merge(JSON.parse_string(a.trim_prefix("--flags=")), true) # anything else that's to be so
 		if a.begins_with("--kind="): # and what's out of the catalogue, and who's speaking to whom
 			for spot: String in Manner.SPOTS: G.flags.get_or_add("manner", {"own": [], "out": {}}).out[spot] = a.get_slice("=", 1)
 			G.flags["manner"].own = ["doors_cozy", "lot_cozy", "roof_odd"] + Manner.SPOTS.keys().map(func(k: String) -> String: return k + "_" + a.get_slice("=", 1))
@@ -75,6 +76,10 @@ func _ready() -> void:
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
 		g.story.running = true
+		if G.place == "town" and (G.flags.has("loose") or G.flags.has("sandbox")):
+			g.story.town._part = ""
+			g.story.town.settle()
+			g.story.town.fed(false)
 		for c: Callable in late: c.call()
 		late.clear()
 		if f[2] == "by" and g.story.dream(): g.put_you(g.story.dream().at("@" + g.story.dream().guest) * Vector3(1, 0, 1) + Vector3(1.6, 0, 0.4)) # next to whoever's asleep in it
@@ -99,6 +104,9 @@ func _open(g: Game, what: String) -> void:
 	get_tree().paused = false
 	g.robot = null # nobody plays it by itself
 	match what:
+		"board": g.story.rounds.sandbox.page(false)
+		"motel": g.story.rounds.sandbox.page(true)
+		"field": g.story.rounds.sandbox.field.page(g.close_top)
 		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()

@@ -2,6 +2,7 @@ extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
 ## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
+## Just the motel: --sandbox=which way of starting [--rules=a,b] [--trouble=kind] --rounds=days
 
 var g: Game
 var until := ""
@@ -30,6 +31,9 @@ var regulars := false # the guests who come back, all five times each, and nothi
 var only := "" # and whose, if it's only one
 var pace := 11.0 # how quick it is on its feet. Anybody else, running, is 5
 var again := false # the whole of it, the second time round
+var sandbox := -1 # just the motel, set up one way or another
+var rules := "" # and what's odd about it
+var trouble := "" # what goes wrong every day
 var days := 0 # how many dreams of the day
 var mash := 0 # every room a mix of two, starting from this one
 
@@ -47,6 +51,9 @@ func _ready() -> void:
 		if a.begins_with("--days="): days = int(a.get_slice("=", 1))
 		if a.begins_with("--level="): Settings.level = int(a.get_slice("=", 1))
 		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
+		if a.begins_with("--sandbox="): sandbox = int(a.get_slice("=", 1))
+		if a.begins_with("--rules="): rules = a.get_slice("=", 1)
+		if a.begins_with("--trouble="): trouble = a.get_slice("=", 1)
 		if a == "--again": again = true
 		if a == "--quick": extras = false
 		if a.begins_with("--cabins="): visits = int(a.get_slice("=", 1))
@@ -73,6 +80,17 @@ func _start() -> void:
 		g.story.rounds.day.begin(OneDay.date_of(OneDay.number("2027-01-01") + seed_))
 		return
 	if from == "" and again: from = g.story.steps[0].id
+	if sandbox >= 0:
+		g.story.rounds.hand(g)
+		seed(seed_ + 1)
+		var q := Sandbox.start(sandbox % Sandbox.STARTS.size())
+		if rules != "": q.rules = Array(rules.split(","))
+		g.story.rounds.sandbox.pending = q
+		print("SANDBOX ", q)
+		seed_ = 0
+		from = "rest"
+		g.begin(false)
+		return
 	if from == "":
 		g.begin(false)
 		return
@@ -132,7 +150,7 @@ func day_over(date: String, q: Dictionary, sum: int, in_time: int) -> void:
 
 
 func fail(why: String) -> void:
-	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why, ". ROUTE ", g.route, " BUSY ", g.busy, " OVER ", g.ui.over.get_child_count(), " NEAR ", g.place.stood.filter(func(q: Array) -> bool: return q[1].distance_to(g.you.position) < 3.0) if g.you else [])
+	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why, ". ROUTE ", g.route, " BUSY ", g.busy, " OVER ", g.ui.over.get_child_count(), " NOW ", g.story.now.get("id"), " BOT ", g.story.now.bot.call() if g.story.now.has("bot") else null, " WALK ", g.story.rounds.loose._walk, " BIG ", g.story.rounds.loose._herd,  g.story.rounds.loose._herd.position if is_instance_valid(g.story.rounds.loose._herd) else null, " NEAR ", g.place.stood.filter(func(q: Array) -> bool: return q[1].distance_to(g.you.position) < 3.0) if g.you else [])
 	var c := g.story.rounds.chase
 	if c and not c.left.is_empty(): print("STILL LOOSE: ", c.left.map(func(q: Array) -> Array: return [q[0].position, g.place.path(g.you.position, q[0].position).size(), g.story.dream().via(q[0].position)]), " route ", g.route, " push ", g.push, " free ", g.place.nearest_free(g.you.position))
 	get_tree().quit(1)
@@ -192,7 +210,7 @@ func _saw(what: String, at: Vector3) -> void:
 func choose(options: Array) -> int:
 	if options.is_empty(): fail("nothing to choose")
 	lines += 1 # or it asks for the same thing for ever
-	return lines % options.size()
+	return (lines if sandbox < 0 else randi()) % options.size()
 
 
 func _process(dt: float) -> void:
@@ -225,6 +243,8 @@ func _process(dt: float) -> void:
 	if regulars and st.id == "rest": return _regulars()
 	if st.id != "night" and extras and _extra(): return
 	if st.id == "rest" and int(G.flags.get("rested", 0)) - seed_ >= rounds: return done()
+	if st.id == "rest" and sandbox >= 0 and _in_town(): return
+	if st.has("right"): return _use(st.right)
 	if st.get("one", false): return _use(st.at.filter(func(id: String) -> bool: return id.ends_with("_%d" % g.story.rounds._odd))[0])
 	if st.id == "night":
 		var to: Variant = g.story.rounds.bell.pick()
@@ -292,6 +312,37 @@ func _regulars() -> void:
 	var l: Array = Stories.ALL.keys().filter(func(k: String) -> bool: return not g.story.regulars.done(k) and (only == "" or k in only.split(",")))
 	if l.is_empty(): return done()
 	G.flags["rooms"] = [{"key": l[0], "room": g.story.dreams[l[0]].room, "seed": g.story.regulars.stays(l[0]) * 7919 + 12, "twist": "gold", "done": false}]
+func _pay_for(k: String) -> void:
+	set_process(false)
+	await g.story.rounds.sandbox.field._buy(k)
+	if not g.place.things.has("field_" + k): return fail("it never went up")
+	set_process(true)
+
+
+## Everything else there is to do in a day, with no story to be getting on with.
+func _in_town() -> bool:
+	var rs := g.story.rounds
+	if "--troubles" in OS.get_cmdline_user_args(): trouble = Trouble.ALL.keys()[rs.season.rested() % Trouble.ALL.size()]
+	if trouble != "" and (rs.trouble.now().is_empty() or int(rs.trouble.now().day) != rs.season.rested()): G.flags["trouble"] = {"k": trouble, "seed": randi() % 100000, "day": rs.season.rested(), "done": false}
+	if rs.trouble.waiting():
+		_use("@" + rs.trouble.who())
+		return true
+	var field := rs.sandbox.field
+	for k: String in Field.ALL:
+		if not field.has(k) and G.tips >= Field.ALL[k][1]:
+			_pay_for(k)
+			return true
+		if field.has(k) and not tried.has("field %s%d" % [k, rs.season.rested()]) and (rs.season.rested() + field.got().find(k)) % 4 == 0:
+			if _use("field_" + k): tried["field %s%d" % [k, rs.season.rested()]] = true
+			return true
+	var l := rs.loose.all()
+	if l.size() > 2 or not l.is_empty() and rs.season.rested() % 3 == 2:
+		_use("@" + String(g.story.dreams[l[0].key].guest))
+		return true
+	if rs.season.rested() % 3 == 0 and G.flags.rooms.any(func(q: Dictionary) -> bool: return q.done):
+		_use("yourbed")
+		return true
+	return false
 
 
 ## The motel done up three ways, with the evening that goes with each, and then three weeks of who's speaking to whom.
@@ -356,7 +407,7 @@ func done() -> void:
 	var cards := G.keeps.filter(func(k: String) -> bool: return k in Keeps.CARDS).size()
 	var soaps := G.keeps.filter(func(k: String) -> bool: return k in Keeps.SOAPS).size()
 	var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
-	print("ROBOT DONE at ", G.step_id, ": ", lines, " lines, ", cards, " postcards, ", soaps, " soaps, ", socks, " socks, ", g.story.rounds.made_up(), " rounds, ", int(G.flags.get("notes", 0)), " notes, $", G.tips, ", ", G.seconds, " seconds")
+	print("ROBOT DONE at ", G.step_id, ": ", lines, " lines, ", cards, " postcards, ", soaps, " soaps, ", socks, " socks, ", g.story.rounds.made_up(), " rounds, ", int(G.flags.get("notes", 0)), " notes, ", str(G.flags.get("tally", {})), " $", G.tips, ", ", G.seconds, " seconds")
 	if from == "" and until == "" and extras and (cards != 12 or soaps != 6 or socks != Keeps.SOCKS.size()): return fail("something's not been found: %s" % [Keeps.SOCKS.filter(func(k: String) -> bool: return not (G.has(k) or G.did("back_" + k)))])
 	if film != "": await snap("end")
 	get_tree().quit()
