@@ -366,6 +366,25 @@ func _spots(n: int, seed_: int, apart := 7.0) -> Array:
 	return out
 
 
+## The first `n` of these, but for any that'd be a hike: round a hill and up it, say. Then it's whichever's the least of one.
+func _handy(l: Array, n: int) -> Array:
+	var out := []
+	var from := g.you.position
+	for i in n:
+		var next: Vector3 = l[0]
+		if g.place.trek(from, next) > 60.0:
+			var best := INF
+			for at: Vector3 in l:
+				var d := g.place.trek(from, at)
+				if d < best:
+					best = d
+					next = at
+		l.erase(next)
+		out.append(next)
+		from = next
+	return out
+
+
 ## Somewhere to stand that nobody's standing in already.
 func by_nobody(seed_: int) -> Vector3:
 	var at := Vector3.ZERO
@@ -436,7 +455,7 @@ func _clock_or(kind: String, i: int) -> Array:
 func _start_chase(goal: String, q: Array, n: int, a: int) -> void:
 	if chase and not chase.left.is_empty() and is_instance_valid(chase.left[0][0]): return
 	var size: float = {"d_mitten": 0.6, "d_whale": 0.28, "d_toast": 0.5, "clock_": 0.7, "d_globe": 1.4, "d_oddsock": 1.3}.get(q[1], 1.2)
-	chase = Chase.on(g, goal, _spots(n, a, 5.0), func(i: int, at: Vector3) -> Node3D:
+	chase = Chase.on(g, goal, _handy(_spots(n * 3, a, 5.0), n), func(i: int, at: Vector3) -> Node3D:
 		var k := _clock_or(q[1], i)
 		return s.dream().add(k[0], at.x, at.z, i * 50, k[1], {"s": size, "y": 0.4 if q[1] in ["d_whale", "d_star"] else 0.0}), [q[2], "Gotcha.", "In the pocket.", "Come here. Come HERE.", "It's laughing at me.", "That one gave itself up."], 3.4 + (a % 3) * 0.5)
 
