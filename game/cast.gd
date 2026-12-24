@@ -41,9 +41,11 @@ const THINGS := {"Biscuit": ["d_dog", 0.72, 1.0], "Sunny": ["d_sunny", 1.1, 2.6]
 	"The Moon": ["d_littlemoon", 0.6, 1.8], "The Boots": ["d_boot", 1.5, 6.0], "The Squirrel": ["d_squirrel", 2.6, 4.4], "The Operator": ["d_operator", 1.6, 2.6], "The Case": ["d_smallcase", 0.5, 1.6], "The Cart": ["d_cart", 0.8, 2.2],
 	"Sheep 2": ["d_sheep", 1.0, 1.9, {"n": 2, "hat": 2}], "Sheep 3": ["d_sheep", 1.0, 1.9, {"n": 3, "hat": 3}], "Sheep 5": ["d_sheep", 1.0, 1.9, {"n": 5, "hat": 2}],
 	"The Whale": ["d_whaletail", 11.0, 22.0], "The Eleventh Sheep": ["d_sheep", 1.0, 1.9, {"n": 11, "hat": 1}], "The Cherries": ["d_fruit", 0.8, 2.6, {"n": 0}], "The Grapes": ["d_fruit", 1.0, 2.6, {"n": 1}], "The Pineapple": ["d_fruit", 0.6, 2.4, {"n": 2}],
-	"The Canyon": ["d_wobbler", 1.3, 4.0], "The Left Mitten": ["d_mitten", 1.0, 2.2, {"face": 1}], "The Right Mitten": ["d_mitten", 1.0, 2.2, {"face": 1, "c": "d8404a"}], "The Host": ["d_host", 1.8, 2.0], "The Judges": ["d_judge", 1.8, 2.2]}
+	"The Canyon": ["d_wobbler", 1.3, 4.0], "The Left Mitten": ["d_mitten", 1.0, 2.2, {"face": 1}], "The Right Mitten": ["d_mitten", 1.0, 2.2, {"face": 1, "c": "d8404a"}], "The Host": ["d_host", 1.8, 2.0], "The Judges": ["d_judge", 1.8, 2.2],
+	"The Librarian": ["d_librarian", 8.4, 5.4], "The Smallest Mountain": ["d_peak", 1.3, 3.4], "The Foreman": ["d_foreman", 1.5, 2.2], "The Cashier": ["d_cloud", 1.8, 2.4, {"c": "c8d4f0", "hat": 1}], "The Little Cloud": ["d_cloud", 1.8, 2.4, {"c": "f0f2fa"}], "The Groom": ["d_sugar", 1.75, 1.6, {"n": 0}], "The Bride": ["d_sugar", 1.75, 1.6, {"n": 1}]}
 const INKS := {"Biscuit": "ffc070", "Sunny": "ffd840", "The Bell": "ffe0a0", "The Sock": "ffb0c0", "The Clerk": "a0e0b0", "The Prompter": "fff0f0", "The Moon": "fff0c0", "The Boots": "a0b8e8", "The Squirrel": "ffc060", "The Operator": "90f0c0", "The Case": "ffa0a0", "Room 11": "c8b0ff", "The Cart": "b0d0e0", "The Whale": "90c0ff", "The Eleventh Sheep": "f0f0e0", "The Cherries": "ff8a9a", "The Grapes": "d0a0ff", "The Pineapple": "ffe060",
-	"The Canyon": "ff9ac8", "The Left Mitten": "ff9080", "The Right Mitten": "ffa8a0", "The Host": "ff9ad8", "The Judges": "ffe0a0"}
+	"The Canyon": "ff9ac8", "The Left Mitten": "ff9080", "The Right Mitten": "ffa8a0", "The Host": "ff9ad8", "The Judges": "ffe0a0",
+	"The Librarian": "a0e8c8", "The Smallest Mountain": "f0d0c0", "The Foreman": "ff9a88", "The Cashier": "b8d0ff", "The Little Cloud": "e0e8ff", "The Groom": "c8c0e8", "The Bride": "ffd0dc"}
 
 
 static func look(who: String) -> Dictionary:

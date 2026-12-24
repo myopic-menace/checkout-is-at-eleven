@@ -529,6 +529,90 @@ def roller():
     t.save('roller', 0.16)
 
 
+def library():
+    # shh
+    t = Tune(96, 84)
+    back(t, 'Am F C G Am Dm E7 Am F C Dm Am F G Am E7', 6, pluck, pizz, 0.24, 0.07, 'waltz')
+    t.line(ep, 'E5:2 A5:1 G5:2 E5:1 C5:3 A4:3 G5:2 E5:1 C5:2 E5:1 D5:4 B4:2 C5:2 E5:1 A5:3 F5:2 D5:1 F5:3 E5:2 G#4:1 B4:2 D5:1 C5:2 B4:1 A4:3', 0.15, 0, -0.2)
+    t.line(reed, 'A5:3 C6:2 A5:1 G5:3 E5:3 F5:2 A5:1 D5:3 E5:4 C5:2 A5:2 G5:1 F5:3 B4:2 D5:1 G5:3 A5:2 E5:1 C5:3 B4:3 G#4:3', 0.09, 48, 0.15)
+    t.line(box, '-:4 E6:.5 A6:.5 C7:1 -:6 ' * 8, 0.04, 0, 0.5)
+    t.beat_(brush, 'x-----', 1, 0.07, 0.3)
+    t.save('library', 0.26)
+
+
+def choir_note(f, s):
+    """Somebody with a very big chest, going aah."""
+    t = tt(s + 0.4)
+    v = 1 + 0.006 * np.sin(2 * np.pi * 5.1 * t) * np.minimum(1, t * 1.5)
+    ph = 2 * np.pi * np.cumsum(f * v) / R
+    x = np.zeros(len(t))
+    for k in range(1, 22):  # the shape of a mouth, saying it
+        q = f * k
+        if q > 5200: break
+        g = np.exp(-((q - 700) / 190) ** 2) + 0.55 * np.exp(-((q - 1150) / 210) ** 2) + 0.16 * np.exp(-((q - 2700) / 420) ** 2) + 0.28 * np.exp(-q / 330)
+        x += g * np.sin(k * ph + k * k * 0.7)
+    return 0.6 * x * np.minimum(1, t / 0.09) * np.minimum(1, (s + 0.4 - t) / 0.35)
+
+
+def choir():
+    # the hills come in on two
+    t = Tune(64, 76)
+    back(t, 'C F C G Am F G C F C Dm Am F C G7 C', 4, organ, pad, 0.07, 0.05, 'long')
+    t.line(choir_note, 'E4+G4+C5:3 E4+G4:1 F4+A4+C5:4 E4+G4+C5:2 G4+C5+E5:2 D4+G4+B4:4 E4+A4+C5:2 E4+A4+E5:2 F4+A4+D5:2 F4+A4+C5:2 D4+G4+B4:2 F4+G4+D5:2 E4+G4+C5:4', 0.11, 0, -0.15)
+    t.line(choir_note, 'F4+A4+C5:2 A4+C5+F5:2 G4+C5+E5:4 F4+A4+D5:2 A4+D5+F5:2 A4+C5+E5:4 F4+A4+C5:3 A4+D5:1 G4+C5+E5:4 F4+G4+D5:2 D4+G4+B4:2 E4+G4+C5:4', 0.11, 32, -0.15)
+    t.line(choir_note, 'C3:4 F2:4 C3:4 G2:4 A2:4 F2:4 G2:4 C3:4 F2:4 C3:4 D3:4 A2:4 F2:4 C3:4 G2:4 C3:4', 0.15, 0, 0.25)
+    t.line(bell, '-:3 G5:.5 C6:.5 -:4 ' * 8, 0.035, 0, 0.5)
+    t.save('choir', 0.4)
+
+
+def quarry():
+    # very soft shoe
+    t = Tune(64, 96)
+    back(t, 'Fmaj Fmaj Dm7 Dm7 Gm C7 Fmaj D7 Gm C7 Am7 D7 Gm C7 Fmaj C7', 4, bass, ep, 0.26, 0.07, 'bossa')
+    t.line(mar, 'A4:1 C5:.5 E5:.5 -:2 D5:1 C5:.5 A4:.5 -:2 F4:1 A4:.5 C5:.5 -:2 E5:1 D5:.5 A4:.5 -:2 A#4:1 D5:.5 F5:.5 -:1 E5:1 D5:1 C5:.5 G4:.5 -:2 A4:3 -:1 F#4:1 A4:1 C5:1 -:1', 0.2, 0, -0.25)
+    t.line(mar, 'D5:1.5 A#4:.5 G4:1 -:1 E5:1.5 C5:.5 G4:1 -:1 G5:1 E5:.5 C5:.5 A4:1 -:1 F#5:1 D5:.5 C5:.5 A4:1 -:1 A#4:1 D5:1 G5:1 F5:1 E5:1 D5:1 C5:1 A#4:1 A4:3 -:1 G4:1 A#4:1 C5:1 -:1', 0.2, 32, -0.25)
+    t.beat_(brush, 'x-xx-x-x', .5, 0.09, 0.3)
+    t.beat_(block, '------x-------x-', .5, 0.05, -0.4)
+    t.beat_(low_drum, 'x-------', .5, 0.16)
+    t.save('quarry', 0.2)
+
+
+def weather():
+    # clearing up later, in aisle four
+    t = Tune(64, 124)
+    back(t, 'Cmaj Am7 Dm7 G7 Cmaj Am7 Dm7 G7 Fmaj Fm Cmaj A7 Dm7 G7 Cmaj G7', 4, bass, organ, 0.3, 0.035, 'bossa')
+    t.line(organ, 'E5:1 G5:.5 E5:.5 C5:1 -:1 E5:1 D5:.5 C5:.5 A4:1 -:1 F5:1 A5:.5 F5:.5 D5:1 -:1 B4:1 D5:1 G5:1 -:1 E5:1 G5:.5 B5:.5 C6:1 -:1 A5:1 G5:.5 E5:.5 C5:1 -:1 D5:1 F5:.5 A5:.5 C6:1.5 A5:.5 B5:2 -:2', 0.085, 0, -0.2)
+    t.line(slide, 'C6:2 A5:1 F5:1 G#5:2 F5:2 G5:2 E5:1 G5:1 C#5:1 E5:1 A5:2 F5:1 D5:1 A5:2 B5:1 G5:1 F5:2 E5:4 -:4', 0.12, 32, -0.1)
+    t.line(bell, '-:3.5 G6:.5 -:4 ' * 8, 0.05, 0, 0.5)
+    t.beat_(brush, 'x-x-x-xx', .5, 0.12, 0.2)
+    t.beat_(block, 'x--x--x---x-x---', .5, 0.07, -0.4)
+    t.beat_(kick, 'x--xx--x', .5, 0.16)
+    t.save('weather', 0.18)
+
+
+def cake():
+    # the first dance, and the second, and the one with the uncles
+    t = Tune(96, 150)
+    back(t, 'C G7 C C F C D7 G7 C G7 C C7 F C G7 C'.replace('D7', 'D'), 6, tuba, brass, 0.26, 0.045, 'waltz')
+    t.line(brass, 'G4:1 C5:1 E5:1 G5:3 F5:1 D5:1 B4:1 G4:3 E5:2 D5:1 C5:3 E5:1 G5:1 C6:1 G5:3 A5:2 F5:1 C5:3 G5:2 E5:1 C5:3 F#5:1 A5:1 D5:1 F#5:3 G5:3 -:3', 0.11, 0, -0.2)
+    t.line(reed, 'E5:1 G5:1 C6:1 E6:3 D6:1 B5:1 G5:1 F5:3 E5:2 G5:1 C6:3 A#5:2 G5:1 E5:3 F5:1 A5:1 C6:1 F6:3 E6:2 C6:1 G5:3 D6:1 B5:1 G5:1 F5:1 D5:1 B4:1 C5:4 -:2', 0.12, 48, 0.1)
+    t.line(bell, 'C6:1 -:2 G6:1 -:2 ' * 16, 0.05, 0, 0.5)
+    t.beat_(kick, 'x--', 1, 0.2)
+    t.beat_(snare, '-xx', 1, 0.06, 0.2)
+    t.save('cake', 0.2)
+
+
+def golf():
+    # quiet, please
+    t = Tune(64, 112)
+    back(t, 'G G C G Em A7 D D7 G G7 C Cm G Em D7 G', 4, tuba, pizz, 0.24, 0.13)
+    t.line(reed, 'D5:1 G5:.5 B5:.5 A5:1 G5:1 E5:1 G5:1 D5:2 E5:1 G5:.5 C6:.5 B5:1 A5:1 G5:3 -:1 E5:1 G5:.5 B5:.5 A5:1 G5:1 E5:1 C#5:1 A4:2 D5:1 F#5:1 A5:1 F#5:1 D5:3 -:1', 0.13, 0, -0.15, swing=0.1)
+    t.line(mar, 'B5:1 A5:.5 G5:.5 D5:2 F5:1 G5:.5 B5:.5 D6:2 C6:1 B5:.5 A5:.5 G5:1 E5:1 D#5:1 G5:1 C6:2 B5:1 D6:1 G5:2 E5:1 G5:1 B5:2 A5:1 F#5:.5 A5:.5 C6:1 A5:1 G5:3 -:1', 0.2, 32, 0.1, swing=0.1)
+    t.beat_(block, 'x-xx--x-', .5, 0.08, -0.4)
+    t.beat_(brush, '-x-x', 1, 0.11, 0.3)
+    t.save('golf', 0.18)
+
+
 # ------------------------------------------------------------ and noises
 
 def noises():
@@ -550,9 +634,10 @@ def noises():
     t = tt(2.4)
     f = 62 + 26 * np.sin(np.pi * t / 2.4) + 3 * np.sin(2 * np.pi * 4 * t)
     put('sounds', 'whale', 0.5 * (np.sin(2 * np.pi * np.cumsum(f * 2) / R) + 0.4 * np.sin(2 * np.pi * np.cumsum(f * 3.02) / R)) * np.sin(np.pi * t / 2.4) ** 0.7)
+    put('sounds', 'aah', choir_note(hz(midi('F4')), 0.55) * 0.42)
 
 
-ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, noises]
+ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, noises]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
