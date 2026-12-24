@@ -586,6 +586,7 @@ func _lean(dt: float) -> void:
 
 func ask(who: String, text: String, options: Array) -> int:
 	busy += 1
+	await _floor()
 	ui.say(who, text)
 	if not robot:
 		while not ui.line_done(): await get_tree().process_frame
@@ -597,6 +598,7 @@ func ask(who: String, text: String, options: Array) -> int:
 		ui._pick(i)
 	else: i = await ui.picked
 	ui.hush()
+	_talking = false
 	busy -= 1
 	return i
 
