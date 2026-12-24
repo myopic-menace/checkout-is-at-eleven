@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--mash=n] [--read] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--carry-on] [--mash=n] [--read] [--film=folder]
 
 var g: Game
 var until := ""
@@ -19,6 +19,10 @@ var quick := false
 var read := false # writes down everything that's said
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
+var visits := 0 # how many times to do every cabin, and nothing else
+var repairs := false # everything on Walt's list, then everything it brings, and nothing else
+var regulars := false # the guests who come back, all five times each, and nothing else
+var only := "" # and whose, if it's only one
 var pace := 11.0 # how quick it is on its feet. Anybody else, running, is 5
 var again := false # the whole of it, the second time round
 var days := 0 # how many dreams of the day
@@ -40,11 +44,18 @@ func _ready() -> void:
 		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
 		if a == "--again": again = true
 		if a == "--quick": extras = false
+		if a.begins_with("--cabins="): visits = int(a.get_slice("=", 1))
+		if a == "--repairs": repairs = true
+		if a == "--regulars": regulars = true
+		if a.begins_with("--only="): only = a.get_slice("=", 1)
 		if a == "--read": read = true
 	_start.call_deferred()
 
 
 func _start() -> void:
+	if "--carry-on" in OS.get_cmdline_user_args(): # from wherever the last robot stopped
+		g.begin(true)
+		return
 	if days > 0:
 		Record.path = "user://robot-record.json"
 		Record.all = {"v": 1, "met": {}}
@@ -74,6 +85,9 @@ func _start() -> void:
 		if g.story.index[q[0]] < n: G.done("tool_" + q[1])
 	for q: Array in Story.MORE: if g.story.index[q[1]] < g.story.index[from]: G.flags[q[0]] = true
 	if seed_ > 0: G.flags["rested"] = seed_
+	if visits > 0:
+		G.flags["fixed"] = {}
+		for k: String in Fixup.JOBS: G.flags.fixed[k] = true
 	G.save()
 	g.begin(true)
 
@@ -103,8 +117,7 @@ func day_over(date: String, q: Dictionary, sum: int, in_time: int) -> void:
 
 
 func fail(why: String) -> void:
-	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why)
-	if g.you: print("ROUTE ", g.route.slice(0, 4), " push ", g.push, " boost ", g.boost, " free ", g.place.nearest_free(g.you.position), " hits ", g.place.hits(g.you.position, 0.3), " busy ", g.busy, " steer ", g.steer, " bot ", g.story.now.bot.call() if g.story.now.has("bot") else null)
+	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why, ". ROUTE ", g.route, " BUSY ", g.busy, " OVER ", g.ui.over.get_child_count(), " NEAR ", g.place.stood.filter(func(q: Array) -> bool: return q[1].distance_to(g.you.position) < 3.0) if g.you else [])
 	var c := g.story.rounds.chase
 	if c and not c.left.is_empty(): print("STILL LOOSE: ", c.left.map(func(q: Array) -> Array: return [q[0].position, g.place.path(g.you.position, q[0].position).size(), g.story.dream().via(q[0].position)]), " route ", g.route, " push ", g.push, " free ", g.place.nearest_free(g.you.position))
 	get_tree().quit(1)
@@ -147,9 +160,14 @@ func _process(dt: float) -> void:
 	if g.ui.over.get_child_count() > 0 or g.story.now.is_empty(): return
 	var st: Dictionary = g.story.now
 	if st.id == until or st.id == "rest" and not extras and rounds == 0: return done()
+	if visits > 0 and G.place == "town": return _stays()
+	if repairs:
+		_repairs()
+		return
+	if regulars and st.id == "rest": return _regulars()
 	if st.id != "night" and extras and _extra(): return
 	if st.id == "rest" and int(G.flags.get("rested", 0)) - seed_ >= rounds: return done()
-	if st.get("one", false): return _use("%s_%d" % [st.id, g.story.rounds._odd])
+	if st.get("one", false): return _use(st.at.filter(func(id: String) -> bool: return id.ends_with("_%d" % g.story.rounds._odd))[0])
 	if st.id == "night":
 		var to: Variant = g.story.rounds.bell.pick()
 		if to == null: return
@@ -164,6 +182,58 @@ func _process(dt: float) -> void:
 			if G.place == "hall" and not g.place.things.has(id): return _to(g.you.position + Vector3(0, 0, -20))
 			if not g.place.things.has(id): return fail("there's no " + id)
 			return _use(id, st.get("tool", ""))
+
+
+## In at one cabin and then the next, whatever day it is.
+func _stays() -> void:
+	var c := g.story.cabins
+	for id: String in Cabins.DOORS:
+		for k: String in Cabins.DOORS[id]:
+			if c.visits(k) >= visits or only != "" and k not in only.split(","): continue
+			G.flags["stayed"] = {}
+			if c.here(id).key != k: G.flags.get_or_add("cabins", {})[c.here(id).key] = c.visits(k) + 1
+			_use(id)
+			return
+	done()
+
+
+func _repairs() -> void:
+	set_process(false)
+	var f := g.story.fixup
+	await f.walt()
+	for k: String in Fixup.JOBS:
+		G.tips = Fixup.JOBS[k][1]
+		if not f.can(k): return fail("can't do " + k)
+		await f.mend(k)
+		if not f.did(k): return fail("didn't do " + k)
+		await g.wait(0.1)
+	G.flags["regulars"] = {}
+	for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
+	G.flags["cabins"] = {}
+	for k: String in g.story.cabins.dreams: G.flags.cabins[k] = 3
+	await f.rebuild(Fixup.JOBS.sign[5])
+	for hour: float in [10.0, 21.0]:
+		G.hour = hour
+		for k: String in g.place.things.keys():
+			if not (k in ["works", "guests", "board", "rush", "fire"] or k.begins_with("gift_")): continue
+			for i in 3: await g.use(k)
+		if hour < 12.0:
+			for k: String in g.story.cabins.dreams.values().map(func(d: Cabin) -> String: return d.guest):
+				for i in 5: await g.story.cabins.chat(k)
+			for q: Array in Fixup.EXTRAS: await f.served(q[1])
+	print("STARS ", f.stars())
+	done()
+
+
+## One regular after another, till they've all been as often as they're going to.
+func _regulars() -> void:
+	for id: String in g.story.rounds.doors():
+		if id != "yourbed":
+			_use(id)
+			return
+	var l: Array = Stories.ALL.keys().filter(func(k: String) -> bool: return not g.story.regulars.done(k) and (only == "" or k in only.split(",")))
+	if l.is_empty(): return done()
+	G.flags["rooms"] = [{"key": l[0], "room": g.story.dreams[l[0]].room, "seed": g.story.regulars.stays(l[0]) * 7919 + 12, "twist": "gold", "done": false}]
 
 
 func done() -> void:
@@ -187,7 +257,7 @@ func _extra() -> bool:
 	for id: String in ids:
 		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id + str((g.you.position / 9.0).round()) if id.begins_with("soap_") or id.begins_with("sock_") else "")
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
-		if G.step_id.begins_with("r_") and not id.begins_with("w_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
+		if G.step_id.begins_with("r_") and not id.begins_with("w_") or G.step_id.begins_with("v_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
 		if G.place != "town" and not id.begins_with("soap_") and not id.begins_with("sock_") and id != aim and not _near_enough(id): continue
 		if id == "@The Squirrel" and G.step_id == "dog_chase": continue
 		var way := g.place.path(g.you.position, g.place.things[id].at)
@@ -208,7 +278,15 @@ func _near_enough(id: String) -> bool:
 func _to(at: Vector3) -> void:
 	if g.story.dream() and g.story.dream().p == g.place: at = g.story.dream().via(at) * Vector3(1, 0, 1)
 	if g.route.is_empty() or Engine.get_process_frames() % 15 == 0:
+		var pads := g.place.things.keys().filter(func(k: String) -> bool: return (k.begins_with("pad") or k.begins_with("back")) and G.place == "dream_jelly" and (g.place.things[k].at * Vector3(1, 0, 1)).distance_to(at) > 1.0)
+		var shut: Array[Vector2i] = []
+		for k: String in pads: # it goes round the ones it doesn't want to be thrown by
+			for i in 25:
+				var c := g.place.cell(g.place.things[k].at + Vector3(i % 5 - 2, 0, i / 5 - 2) * 0.5)
+				if not g.place.grid.is_point_solid(c): shut.append(c)
+		for c in shut: g.place.grid.set_point_solid(c)
 		g.route = g.place.path(g.you.position, at)
+		for c in shut: g.place.grid.set_point_solid(c, false)
 		if not g.route.is_empty(): g.route.remove_at(0)
 
 

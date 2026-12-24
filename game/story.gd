@@ -27,6 +27,9 @@ var later: Later
 var staff: Staff
 var strays: Strays
 var rounds: Rounds
+var fixup: Fixup # mending the place
+var cabins: Cabins # and who comes to stay in the rest of it
+var regulars: Regulars # and who comes back
 var running := false
 var _seen_lines := {}
 
@@ -46,6 +49,12 @@ func _init() -> void:
 	strays.s = self
 	rounds = Rounds.new()
 	rounds.s = self
+	fixup = Fixup.new()
+	fixup.s = self
+	cabins = Cabins.new()
+	cabins.s = self
+	regulars = Regulars.new()
+	regulars.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
 			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new()]:
 		d.s = self
@@ -70,37 +79,37 @@ func past(id: String) -> bool: return index[id] < n
 
 
 func make(which: String) -> Place:
-	town.g = g
-	days.g = g
-	week.g = g
-	later.g = g
-	staff.g = g
-	strays.g = g
-	rounds.hand(g)
+	_hand_out()
 	if which.begins_with("dream_"):
-		var d: Dream = dreams[which.trim_prefix("dream_")]
+		var k := which.trim_prefix("dream_")
+		var d: Dream = dreams.get(k, cabins.dreams.get(k))
 		d.g = g
 		return d.make()
 	return town.make(which)
 
 
 func dream() -> Dream:
-	return dreams.get(G.place.trim_prefix("dream_")) if G.place.begins_with("dream_") else null
+	if not G.place.begins_with("dream_"): return null
+	var k := G.place.trim_prefix("dream_")
+	return dreams.get(k, cabins.dreams.get(k))
+
+
+## Everything that tells a bit of it needs the game to tell it with.
+func _hand_out() -> void:
+	for q: Object in [town, days, week, later, staff, strays, fixup, cabins, regulars]: q.set("g", g)
+	rounds.hand(g)
+	cabins.ready()
 
 
 ## Carries on from wherever the saved game says, or from the beginning.
 func start() -> void:
-	town.g = g
-	days.g = g
-	week.g = g
-	later.g = g
-	staff.g = g
-	strays.g = g
-	rounds.hand(g)
+	_hand_out()
 	for d: Dream in dreams.values(): d.g = g
+	fixup.fresh()
 	rounds.clear_steps()
 	rounds.again.weave()
 	if rounds.on(): rounds.add_steps()
+	cabins.resume()
 	n = index.get(G.step_id, rounds.again.lost_step() if G.step_id.begins_with("r_") else 0)
 	running = true
 	var st: Dictionary = steps[n]
@@ -267,6 +276,7 @@ func tick(dt: float) -> void:
 		staff.tick(dt)
 		if G.place == "town": strays.tick()
 	rounds.tick(dt)
+	fixup.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
 	if now.has("live") and g.busy == 0:
 		if now.live.call(dt):
@@ -304,7 +314,7 @@ func _arrow() -> void:
 		var first := d.via(g.ui.target)
 		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
 	if G.place == "town":
-		for id: String in town.errands():
+		for id: String in town.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
 			if g.place.things.has(id): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
 
 
