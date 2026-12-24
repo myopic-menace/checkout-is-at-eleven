@@ -6,6 +6,27 @@ extends RefCounted
 
 ## By what it is that's nearest.
 const BY := {
+	# the motel, mended
+	"m_boards": ["Boards keep the weather out, and somebody in.", "There's a knot in that one that's been watching me. I've waved."],
+	"m_weeds": ["A weed's only a flower that didn't book.", "Dandelions tell the time. That one says it's half past Walt."],
+	"m_porch": ["A porch is for sitting on while you decide whether to go in.", "The third board creaks. The other boards are proud of it."],
+	"m_winbox": ["Geraniums thrive on neglect. I'd love a job like that."],
+	"m_bed_tall": ["Hollyhocks grow a foot a week. Then they look over the wall, and stop.", "Bees know eleven words, and they're all directions."],
+	"m_poolside": ["Pool lamps are only bulbs that weren't told.", "NO RUNNING. NO DIVING. NO PETTING THE DEEP END.", "You've got to wait an hour after eating. The pool's just eaten."],
+	"m_parasol": ["A parasol's an umbrella on its holidays.", "It's always the next one along that's got the shade."],
+	"m_board": ["It's called a springboard. It works all year.", "The trick to diving's to have already gone."],
+	"m_fire": ["A fire's a good listener. It pops in the right places.", "You always sit where the smoke's going to be. It's a gift.", "A marshmallow's done just before you look at it."],
+	"m_log": ["Everybody's got a favorite log. They don't talk about it."],
+	"m_some": ["SOME VACANCY. That's how I feel on a Monday."],
+	"m_griddle": ["The first pancake's always for the pan."],
+	"m_dogbed": ["He only uses it to keep his toys comfy. He sleeps on my foot."],
+	"m_scope": ["A telescope's only a very slow window. You're looking at last Tuesday."],
+	"m_lamb": ["That lamb's never missed a night. It counts itself."],
+	"m_halfway": ["Halfway's the only place you can see both ends from."],
+	"m_praise": ["We had a complaint in there once. It turned out to be a spoon."],
+	"m_review": ["Eleven out of ten. The ten's lodged an appeal."],
+	"m_jokes": ["I read one of those a week. Any more, and it's a prescription."],
+	"m_lane": ["The slow lane's got a waiting list. It's a slow one."],
 	"lamppost": ["That lamppost comes on at dusk. If it's a nice dusk, it waits.", "Moths think that's the moon. The moon's never said anything.", "Walt changes that bulb twice a year. He tells it about his knee.", "There are nineteen lampposts in Yawning Gap. One of them's just tall."],
 	"pine": ["That pine's a hundred years old. It doesn't look a day over ninety-eight.", "Pine needles get everywhere. I found one in a boiled egg.", "Trees sleep standing up. So do I, on a Friday.", "You can tell how old a tree is by asking it. You've got to be patient."],
 	"bush": ["That's a bush. It wanted to be a tree. It's happier now.", "Something lives in there. It pays its own way.", "I trimmed that once. It was a poodle for a week."],
@@ -42,6 +63,14 @@ const BY := {
 
 ## By where you are: the town, the hallway, or whose dream it is.
 const HERE := {
+	"light": ["A lighthouse can't see its own feet. It's never known if they match.", "Ships don't thank a lighthouse. They just don't hit it. That's how you know."],
+	"tuesday": ["Tuesday's the day that nobody's ever written a song about. There's one. It's in a minor key.", "You can't have a bad Tuesday. You can only have a Tuesday."],
+	"general": ["You can tell how a statue died by how many feet the horse has got up. If the horse isn't there, it got away.", "Pigeons don't salute. They've got their own system."],
+	"fog": ["You can't fold fog. You've got to roll it.", "It isn't thick. It's just got a lot on."],
+	"traffic": ["Amber's the shortest one, and it does all the thinking.", "Green means go. It's never said where."],
+	"umbrella": ["An umbrella's only ever remembered when it's too late.", "It's bad luck to open one indoors. It's worse luck for the vase."],
+	"echo": ["An echo always gets the last word. It's never the word it wanted.", "If you say something nice, it comes back. That's just how it's built."],
+	"snowman": ["No two snowflakes are the same. They've never been told. It'd only start something.", "A snowman's mostly carrot, by personality."],
 	"town": ["Yawning Gap: two hundred and eleven people, and one goose who votes.", "It never rains here on a Monday. It isn't a rule. It's just manners.", "The first motel in Yawning Gap was a tent with a bell.", "They come here for the dreams, and then they stay for the pie, and then they've missed the bus.", "Nobody knows how deep the Gap is. Somebody dropped a piano in it, in 1922. They're still listening.",
 		"The mesas go pink at six, whether anybody's looking or not.", "You can get to anywhere from here. You've got to go somewhere else first.", "The town clock's four minutes slow. We've all agreed not to mention it.", "The road was meant to go round. It saw the diner.", "It's quiet here. Listen. That's the quiet. That's what it sounds like.", "The goose hasn't got a name. It's got a reputation.", "They tried to put the town on a map once. It wouldn't lie flat."],
 	"hall": ["I shouldn't be here. I'm in my socks.", "The carpet's the same as the one upstairs. We haven't got an upstairs.", "Hallways are only rooms that couldn't make their minds up.", "I'm not scared. I'm holding a duster."],
