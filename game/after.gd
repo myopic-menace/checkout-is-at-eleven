@@ -31,6 +31,31 @@ const TALK := {
 	"Burt": ["I complained about the applause. There wasn't any. There's some NOW.", "Dear Sir or Madam. Nothing. Yours, B. I send one every week. They've put them up on the wall.", "The coffee's exactly right. I've asked for the manager, so I can tell her.", "I had a whole night's sleep, and I got change.", "Somebody pushed in front of me. I said, \"After you.\" They let me go FIRST. We were there for an hour.", "I went to the complaints window with a cake.", "I've taken up whistling. I've had no letters.", "My dad's coming. I'm going to pretend to be asleep in the car."]}
 
 
+## The story so far, for the notes in your bag: a line for each day, once it's behind you. By the last step of the day.
+const SO_FAR := {
+	"hall1": "Day one: started work. Found a hallway in the night, and a door that's marked 11.",
+	"hall2": "Day two: the ground breathes in for eleven seconds. A card came under the door. It said sorry.",
+	"eleven": "Day three: went in. It's a guest, it's under the whole valley, and it wants a wake-up call.",
+	"hall4": "Day four: took Room 11 a glass of water. It said thank you.",
+	"hall5": "Day five: tucked in a corner of the valley. Somebody's coming to fetch it, at eleven.",
+	"hall6": "Day six: read it the paper, all hundred and eleven years. Something else breathed in.",
+	"hall7": "Day seven: got the whole town singing. It turns out that the song's got an end.",
+	"hall8": "Day eight: heard footsteps, from Nebraska. Left a light on.",
+	"hall9": "Day nine: lent it the World's Largest Pillow.",
+	"hall10": "Day ten: did its washing. Doris slept, and so did nearly everybody.",
+	"hall11": "Day eleven: its foot had gone to sleep. The town stamped on it till it woke up.",
+	"hall12": "Day twelve: gave it some pie. Kept some back, for two.",
+	"hall13": "Day thirteen: worked out what you'd say, to somebody who thinks they're late.",
+	"hall14": "Day fourteen: waved to a hill with a hat on. It waved back.",
+	"eleven_bed": "Day fifteen: late checkout, granted. Everybody budged up."}
+
+
+static func so_far(s: Story) -> Array:
+	var out := []
+	for id: String in SO_FAR: if s.index.has(id) and s.past(id): out.append([SO_FAR[id], true])
+	return out
+
+
 ## Two of them, for today.
 static func lines(who: String) -> Array:
 	var l: Array = TALK.get(who, [])

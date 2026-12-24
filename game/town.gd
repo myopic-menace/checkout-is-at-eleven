@@ -237,6 +237,7 @@ func notes() -> Array:
 		if s.strays.count(q[0]) > 0: out.append([q[1] % s.strays.count(q[0]), true])
 	if not s.strays.letters().is_empty(): out.insert(1, ["There's a letter for you in the mailbox, out on the street", false])
 	if not s.strays.undecided().is_empty(): out.insert(1, ["Otis has a box in the lobby: things left on pillows", false])
+	out += After.so_far(s)
 	return out
 
 
