@@ -145,7 +145,8 @@ func _settle(id: String, again := true) -> void:
 		elif g.ui.over.get_child_count() > 0: g.game_on.robot = true
 		elif g.busy == 0: break
 		if g.ui._asking and rng.randf() < 0.6: await _pad(JOY_BUTTON_DPAD_DOWN) # some of them only take the right answer
-		if (g.ui.talk.visible or g.busy > 0) and not get_tree().paused: await _pad(JOY_BUTTON_A)
+		var page: bool = g.ui.over.get_child_count() > 0 and g.game_on == null # A picks a postcard up again as fast as B puts it down
+		if (g.ui.talk.visible or g.busy > 0) and not get_tree().paused and (not page or rng.randf() < 0.4): await _pad(JOY_BUTTON_A)
 		for k in 4: await get_tree().process_frame
 	for i in 60: await get_tree().process_frame # and the lights to come up
 	if g.busy > 0 and again: # it was only between two things

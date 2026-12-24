@@ -38,7 +38,7 @@ func build() -> void:
 		add("d_phonetree", at_.x, at_.y, i * 60, {"n": i % 8, "dark": i % 3 > 0}, {"s": 1.0 + (i % 4) * 0.35, "solid": true})
 	for i in 70:
 		var at_ := Vector2(2.0 + fmod(i * 17.9, 72.0), 2.0 + fmod(i * 7.3, 56.0))
-		if at_.distance_to(BIG) > 8.5 and at_.distance_to(Vector2(67, 52)) > 3.4 and at_.distance_to(Vector2(59, 45)) > 2.4: add("mushroom", at_.x, at_.y, i * 40, {}, {"s": 0.6 + (i % 3) * 0.5})
+		if at_.distance_to(BIG) > 8.5 and at_.distance_to(Vector2(67, 52)) > 3.4 and at_.distance_to(Vector2(59, 45)) > 2.4: add("mushroom", at_.x, at_.y, i * 40, {}, {"s": 0.6 + (i % 3) * 0.5, "solid": i % 3 > 0})
 	add("d_bigphone", BIG.x, BIG.y, 40, {}, {"id": "big", "name": "The big phone", "s": 4.0}); p.things["big"].reach = 9.4
 	who("Theo", 58.4, 44.4, 45, "ground")
 	add("table", 58.4, 43.8, 0, {}, {"s": 1.4}); add("d_lampwave", 60.2, 43.4, 0, {"c": "ffd8a0"}, {"solid": true})

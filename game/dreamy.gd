@@ -190,7 +190,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(2, 0.5, 2)
 			m.soft(v(0, 0.22 + n * 0.42, 0), v(2.3, 0.42, 2.1), 0.2, Color("a8682a"), 15).soft(v(0, 0.35 + n * 0.42, 0), v(1.95, 0.22, 1.75), 0.1, Color("f0c880"), 12)
 			if n % 2: m.ball(v(0.2, 0.47 + n * 0.42, 0.1), v(0.75, 0.05, 0.6), Color("c82a4a"), 0, 0.3)
-		"d_berry": m.ball(v(0, 0.42, 0), v(0.46, 0.42, 0.46), c, 0, 0.1).cyl(v(0, 0.78, 0), 0.2, 0.26, 0.1, c.darkened(0.3), 0, 0, 6)
+		"d_berry":
+			m.size = v(0.8, 0.85, 0.8)
+			m.ball(v(0, 0.42, 0), v(0.46, 0.42, 0.46), c, 0, 0.1).cyl(v(0, 0.78, 0), 0.2, 0.26, 0.1, c.darkened(0.3), 0, 0, 6)
 		# ---- telephones
 		"d_phonetree":
 			m.size = v(0.8, 5, 0.8)

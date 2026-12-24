@@ -45,6 +45,7 @@ var _down := 0.0
 var _rising := false # they get themselves up again
 var _spring: Spring
 var _cake := 0.0
+var _t_cake := -1 # the day it was last explained
 var _flock: Array = []
 
 
@@ -186,7 +187,7 @@ func dress() -> void:
 				_add("u_bubble", at, 0, {"c": Color.from_hsv(rng.randf(), 0.4, 1.0).to_html(false)}, rng.randf_range(0.8, 1.15), id, "A bubble")
 				_here(id)
 		"calls": if not over: _ring()
-		"moon": if not over: _use("u_moon", Vector3(29.0, 0, 33.6), 45, {}, 1.0, "u_moon", "The moon", "See what's up", 2.6)
+		"moon": if not over: _use("u_moon", Vector3(25.0, 0, 34.8), 45, {}, 1.0, "u_moon", "The moon", "See what's up", 2.6)
 		"pancake":
 			_add("u_pancake", CAKE, 0, {}, 1.0, "u_cake", "A pancake")
 			_here("u_cake")
@@ -542,6 +543,9 @@ func _bounce(dt: float) -> void:
 		return
 	if over and g.ride.on: g.ride.off()
 	_spring.tick(dt, over)
+	if over and _t_cake != _rested() and _spring.go == 0 and _spring.up > 0.2: # it bounces a bit by itself, and that looks like all there is
+		_t_cake = _rested()
+		g.bark("It's springy. %s as I land, and I'd go a LOT higher." % Controls.key("use"))
 	_cake = move_toward(_cake, 0.5 if over else 0.0, dt * 4.0)
 	if over or _cake > 0.0: g.jump = maxf(_spring.up, 0.0) + _cake
 	if _spring.landed > 0.0:

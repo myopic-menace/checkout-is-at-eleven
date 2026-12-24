@@ -30,7 +30,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					m.bar(at, v(b[0] + b[2] * side, b[1], 0.0), 0.035, c.darkened(0.45), 15, 0.1, 5)
 			m.light(v(0, 1.4, 0.6), c, 2.4, 5.5)
 		"d_homedoor": # it's come without its wall
-			m.size = v(0, 0, 0)
+			m.size = v(1.4, 2.3, 0.4)
 			m.box(v(-0.6, 1.1, 0), v(0.16, 2.2, 0.22), Color("f0e4cc"), 1).box(v(0.6, 1.1, 0), v(0.16, 2.2, 0.22), Color("f0e4cc"), 1).box(v(0, 2.24, 0), v(1.36, 0.16, 0.24), Color("f0e4cc"), 1)
 			m.box(v(0, 1.1, -0.06), v(1.04, 2.14, 0.03), c, 0, 1.7)
 			m.at(v(-0.52, 0, 0.05), v(0, -68, 0)).box(v(0.5, 1.08, 0), v(1.0, 2.1, 0.07), Color("2a7a72"), 1).ball(v(0.88, 1.0, 0.07), v(0.05, 0.05, 0.05), Color("e8c050"), 0, 0.4)

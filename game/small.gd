@@ -534,6 +534,8 @@ class Choir extends Mini:
 	var known := 0 # how much of it's the same as last time, where it grows
 	var from_ := 0
 
+	func best_yet() -> float: return 1.0 / (1.0 + slips)
+
 	func begin() -> void: _deal()
 
 	func _deal() -> void:
@@ -636,6 +638,7 @@ class Stack extends Mini:
 	const H := 46.0
 
 	func auto() -> void: _drop()
+	func best_yet() -> float: return 1.0 if lost < 4 else 0.0 # only so many pillows in the machine
 
 	func _top() -> float: return area.end.y - 96.0 - pile.size() * H
 

@@ -503,6 +503,7 @@ func _extra() -> bool:
 	if aim in ids: # it finishes what it started
 		ids.erase(aim)
 		ids.push_front(aim)
+	if aim in g.place.things and not g.story.usable(aim): aim = "" # it's gone back indoors, so going after it again counts as another try
 	for id: String in ids:
 		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id + str((g.you.position / 9.0).round()) if id.begins_with("soap_") or id.begins_with("sock_") else "")
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue

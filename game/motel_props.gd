@@ -358,6 +358,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.light(v(0, 2.8, 1.6), Color("90d8ff"), 2.2, 9.0)
 		"m_hutch": # a small house on a hill with its light on
 			var h := 1.6 + (n % 3) * 0.4
+			m.size = v(2.0, h, 1.7)
 			m.box(v(0, h / 2, 0), v(2.0, h, 1.7), hue(0.02 + n * 0.09, 0.35, 0.8), 9, 0.04).gable(v(0, h, 0), v(2.4, 1.0, 2.1), Color("5a4a6a"), 3, hue(0.02 + n * 0.09, 0.35, 0.8), 9)
 			for x: float in [-0.5, 0.5]: m.box(v(x, h * 0.55, 0.87), v(0.44, 0.5, 0.05), Color("ffdc90") if not o.get("dark", false) else Color("20243a"), 0, 1.7 if not o.get("dark", false) else 0.0)
 			if n % 2 == 0: m.light(v(0, h * 0.6, 1.6), Color("ffd080"), 1.8, 6.0)
