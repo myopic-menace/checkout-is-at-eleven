@@ -26,6 +26,12 @@ const GUESTS := {
 	"jelly": [["It's heard a new one. DON'T let it tell you.", "It's lime tonight! I don't know why that's FUNNY!"], ["I've pulled something. I think it was a face."]],
 	"mountain": [["I'm only going halfway. I've packed a chair.", "There's a queue for the bench! I started that!"], ["I sat down four times. FOUR."]],
 	"gameshow": [["I'm hosting. He's off with his throat. Don't clap till I've sat down.", "They've asked me back. As a DOOR."], ["No complaints. I had one, but I put it down somewhere."]],
+	"library": [["It's all poetry tonight. Don't step on the short lines.", "Somebody's put the cliffs back in the wrong order. It's better."], ["I read a whole one. I didn't cross out a word."]],
+	"choir": [["They're doing a round. I've lost where it started.", "It's the hills' turn. The mountains have gone for a sit."], ["I did a solo, dear. It was mostly \"lovely\"."]],
+	"quarry": [["(whispering) She's had a LITTER.", "(whispering) They've struck feather. It's gone everywhere."], ["(whispering) I didn't see her. It was marvellous. I just sat there."]],
+	"weather": [["There's a sale on. Everything's got a bit of fog on it.", "Brian's brought his friends. I'm soaked. I've never been so popular."], ["Two for one on breezes. I've got one in each pocket."]],
+	"cake": [["It's an anniversary. I've been asked BACK.", "Somebody's had a slice of the north side. We've put up a sign."], ["I danced twice. I was asked both times."]],
+	"golf": [["Volcano's in a mood. I'd club down.", "Windmill's going the other way today. It says it fancied a change."], ["Didn't keep score. First time ever. Shot a nice view."]],
 	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look."], ["I fell over twice. I'd recommend it."]]}
 
 ## What's different this time: [what the door says, what it does]

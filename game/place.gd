@@ -136,6 +136,10 @@ func ramp(x: float, z: float, ww: float, dd: float, h0: float, h1: float, along_
 
 
 ## Nothing there: the sky, or the sea.
+## Whether that bit of ground is still what the whole place was laid with.
+func ground_c(x: float, z: float) -> bool:
+	return _ground_c[clampi(floori(z), 0, d - 1) * w + clampi(floori(x), 0, w - 1)] == _ground_c[0] and floor_at(Vector3(x, 0, z)) > -0.1
+
 func hole(x: int, z: int, ww: int, dd: int) -> void:
 	raise(x, z, ww, dd, NONE, Color(0, 0, 0, 0), 0)
 
