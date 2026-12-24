@@ -103,6 +103,7 @@ func _open(g: Game, what: String) -> void:
 	match what:
 		"board": g.story.rounds.sandbox.page(false)
 		"motel": g.story.rounds.sandbox.page(true)
+		"field": g.story.rounds.sandbox.field.page(g.close_top)
 		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()
