@@ -129,6 +129,7 @@ func dress() -> void:
 	var k := "%s %d %d" % [step(), p.get_instance_id(), done()]
 	if k == _dressed: return
 	_dressed = k
+	p._indoors = p._indoors.filter(func(w: Array) -> bool: return not _put.any(func(q: Array) -> bool: return is_same(q[1], w[0])))
 	for q: Array in _put:
 		if not is_instance_valid(q[1]) or not p.is_ancestor_of(q[1]): continue
 		if q[0] != "": p.remove(q[0])
@@ -142,6 +143,11 @@ func dress() -> void:
 func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:
 	var n := s.town.add(kind, x, z, turn, o, use.merged({"free": true}))
 	_put.append([use.get("id", ""), n])
+	var p := s.town.p
+	if n.has_meta("wall"): # it goes when the wall it's on does, as if it had always been there
+		var at := n.position + n.basis.z.normalized() * 0.3
+		var r := p.room_of(at)
+		if r >= 0: p._indoors.append([n, p.cell(at), [p.rooms[r].house, 0, roundi(n.position.z)]])
 	return n
 
 
