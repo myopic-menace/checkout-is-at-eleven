@@ -240,6 +240,7 @@ func use(id: String) -> void:
 		rounds.season.pick(id)
 		return
 	if await cats.use(id) or await nods.use(id): return
+	if dream() and dream().p == g.place and await dream().pressed(id): return
 	if G.place == "town" or G.place == "hall":
 		if await town.use(id): return
 	var l := _lines(id)

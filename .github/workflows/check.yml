@@ -16,6 +16,14 @@ jobs:
         run: tools/package.sh
       - name: A robot plays the whole story in the built game
         run: SHARE=${{ matrix.share }} tools/play_through.sh build/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64
+  person: # a stick, a few buttons, and the arrow
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - name: Somebody plays the whole story with a controller
+        run: tools/like_a_person.sh
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 25

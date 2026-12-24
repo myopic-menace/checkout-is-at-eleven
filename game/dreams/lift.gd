@@ -41,7 +41,7 @@ func build() -> void:
 				if Vector2(x + 0.5 - q[0], z + 0.5 - q[1]).length() < q[2] - 0.2: p.raise(x, z, 1, 1, 0.0, floor_[i][0], floor_[i][1])
 		add("d_arch", q[0], q[1] + 6.2, 0, {"w": 11.0}).position.y = -1.4
 		add("d_liftcage", q[0], q[1] - 3.0, 0, {}, {"id": "lift%d" % i, "name": "The elevator", "free": true}).set_meta("always", true)
-		p.things["lift%d" % i].use = false
+		p.things["lift%d" % i].merge({"use": true, "verb": "Pick a floor"}, true)
 		for k in 2: add("lamppost", q[0] + [-6.4, 6.4][k], q[1] + 2.4, 0, {}, {"solid": true})
 	# the lobby
 	add("d_operator", 74.6, 57.4, 60, {}, {"id": "board", "name": "The switchboard", "solid": true, "look": "Nobody's plugged in the one at the top. The hole's got a cobweb in it. The cobweb's quite good."}); p.things["board"].reach = 2.6
@@ -96,6 +96,13 @@ func tick(dt: float) -> void:
 	var near_ := (at("lift%d" % isle_at(you())) * Vector3(1, 0, 1)).distance_to(you() * Vector3(1, 0, 1))
 	if near_ > 2.4: _went = false
 	elif near_ < 1.2 and not _went: _ride()
+
+
+## Changed your mind, and you're still standing in it.
+func pressed(id: String) -> bool:
+	if not id.begins_with("lift"): return false
+	await _ride()
+	return true
 
 
 func _ride() -> void:
