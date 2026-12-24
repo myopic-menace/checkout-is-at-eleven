@@ -42,7 +42,7 @@ const SO_FAR := {
 	"hall7": "Day seven: got the whole town singing. It turns out that the song's got an end.",
 	"hall8": "Day eight: heard footsteps, from Nebraska. Left a light on.",
 	"hall9": "Day nine: lent it the World's Largest Pillow.",
-	"hall10": "Day ten: did its washing. Doris slept, and so did nearly everybody.",
+	"hall10": "Day ten: did its laundry. Doris slept, and so did nearly everybody.",
 	"hall11": "Day eleven: its foot had gone to sleep. The town stamped on it till it woke up.",
 	"hall12": "Day twelve: gave it some pie. Kept some back, for two.",
 	"hall13": "Day thirteen: worked out what you'd say, to somebody who thinks they're late.",

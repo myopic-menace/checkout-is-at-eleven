@@ -9,7 +9,7 @@ func _ready() -> void:
 	var g: Game = load("res://main.tscn").instantiate()
 	add_child(g)
 	var bad := 0
-	var all := ["town", "hall"]
+	var all := ["town", "town", "town", "hall"] # once for each sort of motel it can be
 	for d: String in g.story.dreams: all.append("dream_" + d)
 	G.flags["fixed"] = {} # and with the motel all mended
 	for id: String in Fixup.JOBS: G.flags.fixed[id] = true
@@ -17,7 +17,13 @@ func _ready() -> void:
 	for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
 	G.flags["choices"] = {}
 	for k: String in Strays.ALL: G.flags.choices[k] = ["loose", 1]
+	G.flags["visitors"] = {}
+	for k: String in Visitors.ALL: G.flags.visitors[k] = 3
+	var sort := 0
 	for which: String in all:
+		if which == "town":
+			for spot: String in Manner.SPOTS: g.story.manner.book().out[spot] = Manner.KINDS[sort]
+			sort += 1
 		var p: Place = g.story.make(which)
 		add_child(p)
 		if not p.spots.has("in") or p.floor_at(p.spots["in"]) <= Place.NONE + 1.0 or p.hits(p.spots["in"], 0.3):

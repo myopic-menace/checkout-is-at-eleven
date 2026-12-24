@@ -17,7 +17,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "sol", "goal": "Find Sol", "sub": "He's dressed as a bush. He's the only bush.", "at": "@Sol", "do": _sol},
+		{"id": "sol", "goal": "Find Sol", "sub": "He's dressed as a bush. He's the one with boots on.", "at": "@Sol", "do": _sol},
 		{"id": "oil", "goal": "See to the squeaks", "sub": "It's a quiet quarry. It's meant to be.", "at": ["wheel0", "wheel1", "wheel2"], "tool": "spray", "do": _oil, "no": {"vacuum": "Now there's a squeak, and a vacuum. The whole quarry says \"shh\".", "duster": "It's a very clean squeak.", "iron": "It's flat. It's still a squeak. It's B flat."}},
 		{"id": "boss", "goal": "Talk to The Foreman", "sub": "Hard hat. Soft everything else.", "at": "@The Foreman", "do": _boss},
 		{"id": "stack", "goal": "Work the crane", "sub": "Seven of the best white. One on top of the other. Quietly.", "at": "levers", "verb": "Take the levers", "do": _stack},

@@ -22,7 +22,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "doris", "goal": "Find Doris", "sub": "Follow the washing line.", "at": "@Doris", "do": _doris},
+		{"id": "doris", "goal": "Find Doris", "sub": "Follow the clothesline.", "at": "@Doris", "do": _doris},
 		{"id": "pairs", "goal": "Pair up what's in the basket", "sub": "Eight pairs. They've been in there since spring.", "at": "basket", "verb": "Have a rummage", "do": _pairs},
 		{"id": "holes", "goal": "See to the holes", "sub": "Somebody's been at the desert. A warm iron and a patch should do it.", "at": ["hole0", "hole1", "hole2"], "tool": "iron", "do": _hole, "no": {"vacuum": "It takes out another row. Stop. STOP.", "spray": "It's a damp hole.", "duster": "It's a very tidy hole."}},
 		{"id": "moth", "goal": "Have a word with The Moth", "sub": "It's wearing a bow tie. It's got crumbs on it.", "at": "@The Moth", "do": _moth},

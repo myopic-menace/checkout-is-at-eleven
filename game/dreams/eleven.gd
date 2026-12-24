@@ -187,7 +187,7 @@ func _corner(id: String) -> void:
 func _other(_id: String) -> void:
 	Sound.music("eleven")
 	g.cam(Vector3(76, 6, 14), 36.0)
-	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath. There's a farm on its shoulder. Someone in it's putting the washing out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned round to say look, and you weren't THERE."],
+	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath. There's a farm on its shoulder. Someone in it's putting the laundry out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned round to say look, and you weren't THERE."],
 		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of FENCES."]])
 	g.cam(Vector3(34, 5, 20), 36.0)
 	await g.talk([["Room 11", "..."], ["Room 11", "...i only sat down for a minute..."], ["The Other One", "I know you did."], ["Room 11", "...i was going to get up. i was going to be all ready. i've been so... i thought you'd be..."], ["The Other One", "Is that my PILLOW?"], ["Room 11", "..."], ["Room 11", "...i plumped it..."]])

@@ -25,6 +25,8 @@ LINES = {  # where only that one's wrong
     "It isn't off a shirt. It's off a lift.": "It isn't off a shirt. It's off an elevator.", "There's somebody in the lift with a tray": "There's somebody in the elevator with a tray", "Six floors, no lift.": "Six floors, no elevator.",
     "Everybody in a lift looks": "Everybody in an elevator looks", "There's a lift in one of these": "There's an elevator in one of these", "at the back of the lift.": "at the back of the elevator.", "Take the lift.": "Take the elevator.",
     "holding the lift for somebody": "holding the elevator for somebody", "That's the lift, dear": "That's the elevator, dear", '"The lift"': '"The elevator"', "The big grey": "The big gray", "a plaster": "a bandage",
+    "ANY WASHING I": "ANY LAUNDRY I", "HELPS WITH WASHING": "HELPS WITH LAUNDRY", "}'s washing": "}'s laundry", "nobody's washing in it": "nobody's laundry in it", "the washing labels": "the laundry tags", "the washing still": "the laundry still", "of clean washing": "of clean laundry", "what washing have": "what laundry have", "with the washing.": "with the laundry.",
+    "did its washing": "did its laundry", "Follow the washing line": "Follow the clothesline", "The washing line": "The clothesline", "about the washing": "about the laundry", "putting the washing out": "putting the laundry out",
 }
 FIND = re.compile("|".join(r"(?<![\w])%s(?![\w])" % re.escape(k) if k[0] != "'" else r"%s(?![\w])" % re.escape(k) for k in sorted(list(WORDS) + ["grey"], key=len, reverse=True)), re.I)
 

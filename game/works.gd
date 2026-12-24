@@ -442,20 +442,32 @@ class Rush extends Mini:
 		middle(Vector2(area.get_center().x, area.end.y + 30), "Hand it over: %s     Somebody else: %s %s" % [Controls.key("move"), Controls.key("prev"), Controls.key("next")], 21, UI.DIM)
 
 
-## Everybody who comes back: who they are, how far they've got, and what they wrote last. `who` is made by Regulars.board().
+## Everybody who comes back: who they are, how far they've got, and what they wrote last. `who` is made by Regulars.board(), and `more` is who's on the other side.
 class Guests extends Mini:
 	var at := 0
+	var side := 0
 	const COLS := 5
 
 	func auto() -> void: end(1.0)
+
+	func two() -> bool: return not o.get("more", []).is_empty()
+	func all() -> Array: return o.more if side == 1 else o.who
+	func tab() -> Rect2: return Rect2(size / 2 + Vector2(150, -316), Vector2(410, 60))
+
+	func _turn() -> void:
+		side = 1 - side
+		at = 0
+		Sound.play("paper", -8.0)
 
 	func cell(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-566 + (i % COLS) * 138, -218 + i / COLS * 122), Vector2(130, 114))
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
-		var n: int = o.who.size()
+		var n := all().size()
 		var was := at
-		if e.is_action_pressed("g_back") or e.is_action_pressed("g_pause") or e.is_action_pressed("g_use"): end(1.0)
+		if two() and (e.is_action_pressed("g_next") or e.is_action_pressed("g_prev")): _turn()
+		elif two() and e is InputEventMouseButton and e.pressed and tab().has_point(e.position): _turn()
+		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause") or e.is_action_pressed("g_use"): end(1.0)
 		elif e.is_action_pressed("g_right"): at = mini(at + 1, n - 1)
 		elif e.is_action_pressed("g_left"): at = maxi(at - 1, 0)
 		elif e.is_action_pressed("g_down"): at = mini(at + COLS, n - 1)
@@ -473,9 +485,10 @@ class Guests extends Mini:
 		var a := Rect2(size / 2 - Vector2(590, 330), Vector2(1180, 660))
 		draw_rect(a, Color("3a2418"))
 		draw_rect(a, Color("8a5a3a"), false, 5)
-		text(a.position + Vector2(30, 66), "The guest board", 50, UI.PINK, Kit.neon)
-		for i in o.who.size():
-			var q: Dictionary = o.who[i]
+		text(a.position + Vector2(30, 66), "The guest board" if side == 0 else "The other side of it", 50, UI.PINK, Kit.neon)
+		if two(): text(tab().position + Vector2(0, 42), "%s %s  Turn it over" % [Controls.key("prev"), Controls.key("next")], 23, Color("e8c8a0"))
+		for i in all().size():
+			var q: Dictionary = all()[i]
 			var r := cell(i)
 			draw_rect(r, Color("f4ead4") if q.met else Color("6a4a34"))
 			if q.met:
@@ -489,7 +502,7 @@ class Guests extends Mini:
 			else: middle(r.get_center() + Vector2(0, 14), "?", 42, Color("8a6a50"), Kit.title)
 			draw_circle(r.position + Vector2(65, 4), 5, Color("c83a3a"))
 			if i == at: draw_rect(r.grow(3), UI.PINK, false, 4)
-		var q: Dictionary = o.who[at]
+		var q: Dictionary = all()[at]
 		var x := size / 2 + Vector2(150, -190)
 		text(x, q.name if q.met else "Nobody yet", 36, UI.AMBER, Kit.bold)
 		draw_multiline_string(Kit.ui, x + Vector2(0, 42), q.about, HORIZONTAL_ALIGNMENT_LEFT, 410, 24, -1, UI.TEXT)

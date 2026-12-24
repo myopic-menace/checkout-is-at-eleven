@@ -231,7 +231,7 @@ func use(id: String) -> bool:
 			elif not quiet(): await g.talk(["Not now. You've got your hands full."])
 			elif not G.did("walts_list"): await walt()
 			else: await list()
-		"guests": await g.play(Works.Guests.new({"who": s.regulars.board()}))
+		"guests": await g.play(Works.Guests.new({"who": s.regulars.board(), "more": s.manner.board() if G.flags.has("visitors") or s.manner.kind() != "" else []}))
 		"board": await _dive()
 		"rush": await _rush()
 		"fire": await _fire()
