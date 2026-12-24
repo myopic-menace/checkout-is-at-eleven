@@ -33,7 +33,10 @@ var cabins: Cabins # and who comes to stay in the rest of it
 var regulars: Regulars # and who comes back
 var between: Between # and what goes on between them
 var manner: Manner # what sort of a place it's got to be
+var cats: Cats # there are five
+var nods: Nods # and there's somebody else's van
 var running := false
+var goes := 0 # how many times somebody has stopped and gone back to the title
 var _seen_lines := {}
 
 
@@ -64,6 +67,10 @@ func _init() -> void:
 	between.s = self
 	manner = Manner.new()
 	manner.s = self
+	cats = Cats.new()
+	cats.s = self
+	nods = Nods.new()
+	nods.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
 			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new(), Balloon.new(), Lift.new(), Museum.new(), Beacon.new(), China.new(), SleepingBag.new(), Eleven.new()]:
 		d.s = self
@@ -106,7 +113,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, fixup, cabins, regulars, between, manner]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, fixup, cabins, regulars, between, manner, cats, nods]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 
@@ -121,27 +128,33 @@ func start() -> void:
 	rounds.clear_steps()
 	rounds.again.weave()
 	if rounds.on(): rounds.add_steps()
+	if G.flags.get("fixing", false) and rounds.trouble.on(): rounds.trouble.add_steps()
+	elif not rounds.loose.putting().is_empty(): rounds.loose.add_steps()
 	cabins.resume()
-	n = index.get(G.step_id, rounds.again.lost_step() if G.step_id.begins_with("r_") else 0)
+	n = index.get(G.step_id, index["rest"] if G.step_id.begins_with("o_") else rounds.again.lost_step() if G.step_id.begins_with("r_") else 0)
 	running = true
 	var st: Dictionary = steps[n]
 	var spot: Variant = st.get("spot", "in")
 	if G.at.size() == 3 and G.place == st.get("place", "town"): spot = Vector3(G.at[0], 0, G.at[2])
+	var mine := goes
 	if n > 0: # the first morning has an entrance of its own
 		await g.go(st.get("place", "town"), spot, 45.0)
+		if goes != mine: return # they were out of the door again before the lights were up
 	await begin_step()
 	rounds.day.pay()
+	await rounds.sandbox.welcome()
 
 
 func stop() -> void:
 	running = false
+	goes += 1
 	rounds.bell.clean()
 	now = {}
 
 
 func begin_step() -> void:
 	now = steps[n]
-	if now.id == "rest": # the story used to stop here, and now it goes on
+	if now.id == "rest" and not rounds.sandbox.on(): # the story used to stop here, and now it goes on
 		for q: Array in MORE:
 			if not G.flags.has(q[0]):
 				G.flags["rested"] = 0
@@ -153,7 +166,9 @@ func begin_step() -> void:
 	if now.has("day"): G.day = now.day
 	if now.has("hour"): G.hour = now.hour
 	if g.place and G.place != now.get("place", "town"): # a story that has moved on, or a spoiled save
+		var mine := goes
 		await g.go(now.get("place", "town"), now.get("spot", "in"))
+		if goes != mine: return
 	if g.place:
 		G.at = [g.you.position.x, 0, g.you.position.z]
 		G.save()
@@ -170,7 +185,7 @@ func begin_step() -> void:
 func show_goal() -> void:
 	var l := targets(now)
 	var sub: String = now.get("sub", "")
-	if now.id == "rest": sub = "All done. Have a wander, or go to bed. The night bell's by it." if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size()
+	if now.id == "rest": sub = ("All done. Have a wander, or go to bed. The night bell's by it." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
 	elif now.get("one", false): pass
 	elif l.size() > 1:
 		sub += ("  " if sub != "" else "") + "%d\u00a0of\u00a0%d" % [l.filter(func(id: String) -> bool: return G.did(now.id + ":" + id)).size(), l.size()]
@@ -191,6 +206,7 @@ func wants(id: String) -> bool:
 
 func usable(id: String) -> bool:
 	if wants(id): return true
+	if id == "yourbed" and now.get("id", "").left(2) in ["re", "o_"]: return true # whenever you've had enough
 	var q: Dictionary = g.place.things[id]
 	return id.begins_with("@") or id.begins_with("soap_") or id.begins_with("sock_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
 
@@ -223,6 +239,7 @@ func use(id: String) -> void:
 	if id.begins_with("w_"):
 		rounds.season.pick(id)
 		return
+	if await cats.use(id) or await nods.use(id): return
 	if G.place == "town" or G.place == "hall":
 		if await town.use(id): return
 	var l := _lines(id)
@@ -244,6 +261,9 @@ func takes(id: String) -> bool:
 
 
 func tool(id: String, with: String) -> void:
+	if id.begins_with("kitty_"):
+		g.bark(Cats.NO.get(with, "I don't think so."))
+		return
 	if wants(id) and now.has("tool"):
 		if now.tool == with: await _do(id)
 		else: await g.talk([now.get("no", {}).get(with, Facts.with(with))])
@@ -290,6 +310,7 @@ func tick(dt: float) -> void:
 		between.tick(dt)
 	rounds.tick(dt)
 	fixup.tick(dt)
+	cats.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
 	if now.has("live") and g.busy == 0:
 		if now.live.call(dt):
@@ -340,6 +361,7 @@ func clock() -> String:
 	if rounds.bell.on: return rounds.bell.clock()
 	if G.place == "hall": return "--:--"
 	var h := G.hour
+	if rounds.sandbox.on(): return "Day %d   %s" % [rounds.season.rested() + 1, "evening" if rounds.sandbox.rule("night") else "%d:%02d %s" % [12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]]
 	return "Day %d   %d:%02d %s" % [G.day + int(G.flags.get("rested", 0)), 12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]
 
 

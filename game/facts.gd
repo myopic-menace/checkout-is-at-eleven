@@ -81,12 +81,75 @@ const BY := {
 	"mushroom": ["Don't eat that one. Don't eat the other one either.", "Mushrooms come up overnight. They're the only ones who like the late shift."],
 	"doghouse": ["It's bigger inside. Dogs know people. They know a fellow.", "It's got a name over the door. It says \"ME\"."],
 	"car": ["You can tell how long somebody's been driving by how they shut the door.", "There's a map in every glovebox, and it's been folded wrong since the day it was bought."],
-	"truck": ["Eighteen wheels. You only miss one if it goes.", "Harlan says a truck's just a small house that's late."],
+	"h_van": ["You can fit eleven suitcases on the roof of one of those. Or ten and a flamingo.", "Nobody's lost if they've got a map. They're just not where the map is."],
+	"d_cards": ["There's always one that's been put in upside down. It's nearly always the best one.", "People always take the one behind the front one. I don't know what they think happened to the front one."],
+	"arcade": ["Most arcade machines only want a quarter and some company.", "If you put your initials in, you're in there for good. I'm in the one in the diner, twice."],
+	"d_truck": ["Eighteen wheels. You only miss one if it goes.", "Harlan says a truck's just a small house that's late."],
 	"d_tenement": ["Six floors, no elevator. The people at the top have got lovely calves.", "There's always one window with a light on. You never find out."],
 	"d_star": ["Stars aren't hot when you get close. They're about the same as a mug.", "You can fold a star in three. It'll never be a square."],
 	"d_paperboat": ["Paper boats go wherever they like. That's why nobody insures them."],
 	"d_sheep": ["Sheep count people to get to sleep. It takes them longer. We don't line up."],
 	"d_pillow": ["Shake it by the corners, never the middle. You wouldn't like it.", "Geese are born with a pillow's worth. They'd rather keep it."],
+	# what gets out, and what goes wrong in the street
+	"gnome": ["A gnome can keep still for eleven years. It's only showing off after two.", "They were invented to help in the garden. Nobody's ever seen one lift a finger. He's got a rod.", "He's smiling. He knows where the trowel is."],
+	"cow": ["Cows lie down when it's going to rain. They also lie down when it isn't. It keeps you guessing.", "A cow's got one stomach with four rooms in it. That's a better motel than some.", "You can lead a cow upstairs. It's down she won't do. Ask me how I know."],
+	"dinosaur": ["We're nearer to that than that was to the other kind. Sixty million years, and nobody left a note.", "Most of them were about the size of a chicken. They never put that one on the lunchbox.", "It wouldn't fit in Room 6. I've measured. I had a slow Wednesday."],
+	"tractor": ["A tractor's got a top speed, and it's behind you.", "Big wheels at the back, little ones at the front. It's always going slightly uphill, in its heart."],
+	"statue": ["They cleaned a statue in Paris once, and it turned out to be smiling.", "It's somebody. They'll come back for it.", "You never see a statue of anybody looking for their glasses."],
+	"d_piano": ["A piano's got eighty-eight keys, and I haven't got a door for any of them.", "There's about twenty tons of pull in those strings. It's just sitting there, being polite about it.", "It takes four people to move a piano, and one to say \"left a bit\"."],
+	"d_flagpole": ["If you plant a flag on something, it's yours. I did one on the last bun."],
+	"d_plug": ["Three prongs. One's live, one's not, and one's just there for its friends."],
+	"d_pancakes": ["The record for flipping one's over thirty feet up. It's not on the record who caught it.", "The first one's for the pan. The last one's for whoever's washing up."],
+	"d_cactus": ["A big one holds a ton of water. It doesn't like to be asked.", "They only grow arms after about seventy years. Before that they've nothing to say."],
+	"d_bigspoon": ["You could stir a pool with that. Leon's asked.", "It was a normal spoon. Somebody was hungry."],
+	"d_bigdoor": ["It's a door to the same place. It just makes more of it."],
+	"d_oddsock": ["It's not odd. It's the only one here that's sure of itself."],
+	"d_mitten": ["A mitten's a glove that's stayed friends."],
+	"d_globe": ["The snow in those used to be made of bone china. Now it's not, and it's stopped rattling.", "If you shake it, it's winter. If you put it down, it's April. You're very powerful."],
+	"d_bubbles": ["A bubble's always round. You can blow it through a square. I've sat up trying."],
+	"lavalamp": ["It was an egg timer, to begin with. Somebody watched it, and missed the egg."],
+	"d_umbrella": ["There's more left on trains than there are trains."],
+	"cork": ["Cork's bark. They take it off every nine years, and the tree says nothing, and does another.", "Anything pinned at eye level is important. Anything lower's a cat."],
+	"washer": ["Four minutes left. It's had four minutes left since ten o'clock.", "It's not eating the socks. It's introducing them to each other."],
+	"stool": ["Diner stools spin so you can leave without being rude to anybody.", "Three legs never wobble. Four legs is just showing off."],
+	"rug": ["You lift a rug, you find out who you work with.", "A rug only ever slips for an audience."],
+	"pool": ["Nobody's allowed to run by a pool. The water runs. Nobody says a word.", "It takes about a day to fill a pool with a hose, and one look away to flood a parking lot."],
+	"fridge": ["The light does go off. I sat in there and checked. Don't sit in there and check.", "That hum's a B flat. Most of the country's humming along, and nobody's ever asked it to."],
+	"busstop": ["Any bus stop's a good bus stop if you're not in a hurry. Then it's just a bench with ambitions."],
+	"armchair": ["If you want to know where somebody's lost everything, it's down the side of that.", "I found a dollar ten, a comb and half a letter in one of those. The good half."],
+	"lawnchair": ["There's a knack to folding one. Nobody's got it. Some people have got a lawn chair that likes them."],
+	"neon": ["Neon only really glows red. All the other colors are some other gas, doing an impression."],
+	"coffee": ["Goats found coffee. They wouldn't go to bed. A man had a word with the goats, and here we all are."],
+	"table": ["Fold a napkin in seven and it'll fix any table. It won't fix the floor. Nobody ever blames the floor."],
+	"filing": ["It's all filed under M, for Motel. It's quicker than you'd think."],
+	"couch": ["A couch is where you sleep when you're not going to sleep."],
+	"crate": ["This way up, it says. It's never been that way up."],
+	"shelf": ["Everything on a shelf's waiting to be asked about. That's all a shelf is."],
+	"picture": ["You can straighten a picture. You can't make it stay straightened. It's seen the room, and it's got its own opinion."],
+	"dresser": ["The bottom drawer's always the stuck one. It's got the most to think about."],
+	"bar": ["It's a counter till six. Then you put a lamp on it, and it's a bar."],
+	"monitors": ["Eight hours of somebody asleep, on a tape. It's my favorite show. There's a bit where he turns over."],
+	"bigsign": ["You can see that sign from eleven miles off, if the bulb's in the mood."],
+	"d_mill": ["A windmill's only a building that's waving."],
+	"d_castle": ["It takes about one bucket of water to eight of sand. After that it's up to you and the tide."],
+	"d_wheel": ["A wheel's got no memory. If it's been nothing six times running, the seventh it's still only thinking about it."],
+	"d_stage": ["Actors don't whistle backstage. The ropes used to be worked by sailors, and a whistle meant \"let go\"."],
+	"d_balloon": ["Helium's a gas that's got somewhere to be.", "In 1982 a man tied forty two balloons to a lawn chair and went up three miles. He'd packed sandwiches."],
+	"d_news": ["Yesterday's news keeps better than today's. It's had time to set."],
+	"d_bigbutton": ["Buttons were only for show, to start with. It took somebody ages to think of the hole."],
+	"d_bigshoe": ["Shoes didn't use to have a left and a right. You just had to hope."],
+	"d_bigcuptea": ["Nobody's ever finished a cup of tea that size. There's always a cold bit at the bottom."],
+	"d_barrier": ["A rope says \"please\". It's the only thing holding anybody up."],
+	"d_lighthouse": ["The lamp in a lighthouse is about the size of your hand. It's the glass that does the shouting."],
+	"d_latebus": ["If a bus is late enough, it's the next one, and it's early."],
+	"d_cloudbank": ["A nice white cloud weighs about the same as a hundred elephants. It just doesn't go on about it."],
+	"d_heron": ["A heron stands on one leg to keep the other one warm. I tried it. I fell in a bin."],
+	"d_goldcrack": ["In Japan they'll mend a cup with gold, so you can see where it's been. I've got a mug that'd be worth a fortune."],
+	"d_bigteapot": ["The dribble's got a name. It's called the teapot effect. Scientists have worked on it for years, and they've still got damp tables."],
+	"d_lotus": ["You can pour water on a lotus and it won't get wet. It just isn't interested."],
+	"d_teeth": ["Zips were going to be called clasp lockers. You can see why they had another think."],
+	"d_hugepillow": ["A pillow weighs more every year. Don't look it up."],
+	"d_traffic": ["Most traffic jams haven't got a front. Somebody braked, an hour ago, and it's still going round."],
 	"d_giantclock": ["It's right twice a day. The rest of the time it's just being sociable."]}
 
 ## By where you are: the town, the hallway, or whose dream it is.
@@ -135,10 +198,9 @@ const HERE := {
 	"eleven": ["I've got the right shoes on. I don't know why that helps.", "It's a big room. It's just a very big room.", "Somebody's got to do it. It's on the sheet."]}
 
 ## When there's nothing special about where you are.
-const ANY := ["A towel's only a very quiet blanket.", "The first pillow was a stone. People complained, and that was the first review.", "Every motel's got one drawer that won't open. It's best to leave it.", "Soap floats if there's enough air in it. So do I.", "It's not a stain if you put a lamp on it.", "If two people meet in a doorway, whoever's carrying the towels goes first. That's the law of the walk.", "You learn a lot about people from which way they step when you both step the same way.", "I've never lost a cart. I've had one lose me.",
-	"A bedspread's only a rug that's been promoted.", "There's nothing you can't put down for a minute and come back to. Except soup.", "Every motel's got one light switch that doesn't do anything. It does. It's just somewhere else.", "The best way to carry nine pillows is twice.",
-	"If you hold a mirror up to a mirror, you've got twice the cleaning.", "Old bedsprings are all in tune with each other. It's just nobody's asked for the tune.", "You can fold anything in half seven times. After that, it folds you.", "A clean window's one you walk into. That's how I check.",
-	"Lost buttons roll north. Don't ask me why. Check under the north side.", "Housekeeping's ninety percent corners.", "You can tell everything about a person from how they leave a towel.", "There's a right way to fold a fitted sheet. There's one woman who knows it, and she's not telling.", "The quickest way to find something's to clean something else.", "Never knock twice. The first one's a question. The second one's a remark.",
+const ANY := ["A towel's only a very quiet blanket.", "The first pillow was a stone. People complained, and that was the first review.", "Every motel's got one drawer that won't open. It's best to leave it.", "Soap floats if there's enough air in it. So do I.", "It's not a stain if you put a lamp on it.",
+	"If two people meet in a doorway, whoever's carrying the towels goes first. That's the law of the walk.", "You learn a lot about people from which way they step when you both step the same way.", "I've never lost a cart. I've had one lose me.", "A bedspread's only a rug that's been promoted.", "There's nothing you can't put down for a minute and come back to. Except soup.", "Every motel's got one light switch that doesn't do anything. It does. It's just somewhere else.", "The best way to carry nine pillows is twice.", "If you hold a mirror up to a mirror, you've got twice the cleaning.", "Old bedsprings are all in tune with each other. It's just nobody's asked for the tune.", "You can fold anything in half seven times. After that, it folds you.", "A clean window's one you walk into. That's how I check.", "Lost buttons roll north. Don't ask me why. Check under the north side.",
+	"The oldest bed anybody's found is seventy-seven thousand years old. It's leaves. They'd changed the leaves.", "You're a quarter inch taller in the morning. By checkout it's gone.", "Tall people don't sleep any longer. They just take up more of it.", "Snails can sleep for three years. I've knocked. You don't get an answer.", "If you've ever felt yourself fall just as you drop off, that's most people. Nobody's ever landed.", "Cats sleep fifteen hours a day, and they still look at you as if YOU'VE let things slide.", "Before alarm clocks, you could pay somebody to come round and tap on your window with a stick. I'd have been good at that.", "Housekeeping's ninety percent corners.", "You can tell everything about a person from how they leave a towel.", "There's a right way to fold a fitted sheet. There's one woman who knows it, and she's not telling.", "The quickest way to find something's to clean something else.", "Never knock twice. The first one's a question. The second one's a remark.",
 	"I've made four thousand beds. I've slept in about three.", "The little shampoos aren't little. They're far away.", "A mint on the pillow means \"we were here\". Two mints means \"sorry about the lamp\".", "People who say \"don't mind the mess\" would like you to mind it a bit.", "If a guest says it was like that when they got here, it was like that just after they got here.",
 	"You should always lift the lid. You should always be ready to put it down again.", "Lemon's the smell of somebody having made an effort.", "You can't dust the air. I've been told to stop.", "One squeaky wheel means it's working. Four means it's singing.", "Rubber gloves come in pairs, like penguins.",
 	"You never finish the laundry. You just get ahead of it for a minute.", "Everybody hums. Vacuuming just tells you what key you're in.", "The ice machine makes four hundred pounds a day. Nobody's ever asked it why.", "If you find a tooth, don't put it with the lost and found. Put it with the regrets.", "Turn the mattress in the spring and the fall. It likes to know how you've been.",
@@ -148,7 +210,17 @@ const ANY := ["A towel's only a very quiet blanket.", "The first pillow was a st
 	"The lost and found box has got nine umbrellas in it, and it hasn't rained since March.", "Somebody left a tuba once. Somebody else came back for it.", "A clean window's a dangerous thing. Ask any pigeon.", "You're never alone with a cart.", "There's no word for the bit of carpet behind the door. I call it Steven.",
 	"My mother always said, \"Do the top first.\" She meant shelves. It works for sandwiches.", "I've got a system. It's a pile.", "Half of cleaning's just putting things where you'd look for them next time.", "Eleven o'clock's when they check out. Five past eleven's when they remember the charger.", "If you can't say anything nice, say something about the curtains.",
 	"Two people can share an umbrella. It takes three to share a towel.", "If two guests aren't speaking, they both call down for the same extra pillow. I bring them one. I leave it in the hall.", "You can't make up with somebody while you're holding a tray. I've started offering to hold trays.", "People say sorry best sideways. That's what benches are for.", "I've seen more friendships start at an ice machine than anywhere. It's the noise. You've got to lean in.",
-	"Nobody's ever fallen out over a cookie that there were two of.", "There's a knock for bad news, and a knock for towels, and they're the same knock. I've started whistling."]
+	"Nobody's ever fallen out over a cookie that there were two of.", "There's a knock for bad news, and a knock for towels, and they're the same knock. I've started whistling.",
+	"A lot of cats together is called a clowder. It's also called \"my chair\".", "Cats can't taste sweet things. They have your ice cream on principle.", "If you want a cat to sit on something, put something important on it."]
+
+## With one of the cats about. Most of these are so.
+const CATS := {
+	"Ash": ["He's got two coats on, one under the other. The top one's for visitors.", "A cat sleeps fifteen hours a day. The rest of the time it's waiting to be asked how it slept.", "Every cat's nose is different, like a fingerprint. Ash would like you to have a proper look at his.", "He's not jealous. He just thinks there's been a mistake.", "Cats get called blue when they're gray. It's marketing."],
+	"Margot": ["Grown cats hardly ever meow at each other. They only do it to us. So that's all for me, that.", "She's got a white shirt front and a black coat. She's either going to the opera or she IS the opera.", "I asked her to keep it down. She'd been keeping it down.", "A cat can make about a hundred different noises. Margot's got one. It's enough.", "She's got a lot to say, and it's all \"now\"."],
+	"Magnus": ["Siamese cats go dark where they're cold. Ears, paws and tail. It's a map of the drafts.", "He's a very clever cat. The tail's cleverer.", "I've had to tuck my laces in, and the mop's asked to be moved.", "Kittens chase their tails to learn how. Magnus has gone back for his degree.", "String isn't a toy. It's a calling."],
+	"Chip": ["All tabbies have got an M on their forehead. It's for \"more\".", "If a cat shows you her tummy, it's trust. It isn't always an invitation. With Chip, it's an invitation.", "A cat's got no collarbone to speak of. That's how they pour.", "She's not fallen over. That's the way up she goes.", "Cats always land on their feet. Somebody ought to tell her."],
+	"Alice": ["Black cats go a bit rusty in the sun. Alice says that wasn't rust, that was jam.", "In some places a black cat's good luck. It's never good luck for the ornaments.", "Cats knock things over to see if anyone's coming. Somebody's always coming.", "A cat's whiskers are as wide as it is. It's so they know what they can get into. She knows.", "I've stopped asking who did it."],
+}
 
 ## When you've tried a tool on something that didn't need it.
 const WITH := {
@@ -188,6 +260,8 @@ static func _fresh(list: Array, name_: String) -> bool: return int(G.flags.get("
 
 ## What there is to say, standing here.
 static func here(g: Game) -> String:
+	var cat := g.story.cats.nearest(3.0)
+	if cat != "" and _fresh(CATS[cat], "cat_" + cat): return _next(CATS[cat], "cat_" + cat)
 	var near_ := ""
 	var best := 3.2
 	for q: Array in g.place.stood:
@@ -197,6 +271,7 @@ static func here(g: Game) -> String:
 			near_ = q[0]
 	if near_ != "": return _next(BY[near_], near_)
 	var where := G.place.trim_prefix("dream_")
+	if where == "town" and g.story.rounds.loose._in != "": where = g.story.rounds.loose._in # it's come out to you
 	if HERE.has(where) and _fresh(HERE[where], where) and told() % 3 != 2: return _next(HERE[where], where)
 	return _next(ANY, "any")
 

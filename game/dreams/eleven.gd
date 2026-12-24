@@ -55,7 +55,7 @@ func build() -> void:
 	for i in 30: add("d_star", fmod(i * 17.7, 100.0), fmod(i * 11.3, 30.0), i * 30, {}, {"s": 0.4 + (i % 3) * 0.2}).position.y = 14.0 + (i % 5) * 2.0
 	p.add_thing("@Room 11", _face(), "Room 11", "", 6.0)
 	p.things["@Room 11"].at = Vector3(38.0, 0, 27.0)
-	lines = {"@Ada": [[["Ada", "Go on, dear. It won't bite. It never even snored at me."]]], "@The Lamplighter": [[["The Lamplighter", "It's nearly light. It's been nearly light for ever so long."]]], "@Mr. Tuttle": [[["Mr. Tuttle", "Brushes?"]]], "@The Misses Pell": [[["The Misses Pell", "We'd have had the soup, if we'd known."]]]}
+	lines = {"@Ada": [[["Ada", "Go on, dear. It won't bite. It never even snored at me."]]], "@The Lamplighter": [[["The Lamplighter", "It's nearly light. It's been nearly light forever so long."]]], "@Mr. Tuttle": [[["Mr. Tuttle", "Brushes?"]]], "@The Misses Pell": [[["The Misses Pell", "We'd have had the soup, if we'd known."]]]}
 	fixes = {"@Mr. Tuttle": {"duster": [["Mr. Tuttle", "Now, THAT'S a brush. Whose is that? That's beautiful."]]}, "@Ada": {"spray": [["Ada", "LEMON. Oh, we never had lemon."]]}}
 
 

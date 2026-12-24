@@ -334,8 +334,9 @@ func news() -> Array:
 
 
 func register() -> Array:
-	if s.past("book"): return ["\"Room 11. One guest. Nights: \" Still blank."]
-	return ["The register. Today's page is all today. The old pages are a lot of trouble to turn, and Maureen's watching."]
+	var cats: Array = [] if s.cats.known() < Cats.ALL.size() else ["And in the margin, in Otis's writing: \"Five cats. Rooms: whichever.\" There's a paw print where you'd sign."]
+	if s.past("book"): return ["\"Room 11. One guest. Nights: \" Still blank."] + cats
+	return ["The register. Today's page is all today. The old pages are a lot of trouble to turn, and Maureen's watching."] + cats
 
 
 # ---------------------------------------------------------------- what they've all got to say

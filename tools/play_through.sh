@@ -24,6 +24,7 @@ parts=(
   "regulars1 --from=rest --regulars --only=breakfast,dog,laundry,luggage"
   "regulars2 --from=rest --regulars --only=phones,opera,tide,train"
   "regulars3 --from=rest --regulars --only=jelly,mountain,gameshow,roller"
+  "cats --from=rest --cats" # all five, everywhere they get to, and the one in every dream
   "house --from=rest --house" # the motel done up every way there is, and three weeks of who's speaking to whom
   "visitors1 --from=rest --visitors --only=pearl,tull,nurse,kettle,duchess,plume" # and who comes because of it
   "visitors2 --from=rest --visitors --only=small,chandelier,nobody,door,number,shadow"
@@ -39,6 +40,13 @@ parts=(
   "again3 --again --from=seven --until=nine --seed=1"
   "again4 --again --from=ten --until=thirteen --seed=3"
   "again5 --again --from=thirteen --seed=4"
+  "motel1 --quick --sandbox=0 --rounds=5" # just the motel, set up one way and another
+  "motel2 --quick --sandbox=3 --rounds=3 --seed=3 --rules=swap,boss,tiny"
+  "motel3 --quick --sandbox=4 --rounds=4 --seed=4 --rules=night,paper,sheep"
+  "motel4 --quick --sandbox=5 --rounds=4 --seed=5 --rules=giant,wind,doors"
+  "motel5 --quick --sandbox=5 --rounds=4 --seed=6 --rules=bounce,hurry,dozy"
+  "motel6 --quick --sandbox=2 --rounds=4 --seed=7 --rules=quiet,float,any"
+  "trouble1 --quick --sandbox=1 --rounds=14 --seed=8 --troubles" # everything that goes wrong, a day each
   "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
   "days2 --days=6 --seed=13"
 )

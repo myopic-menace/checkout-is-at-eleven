@@ -69,7 +69,7 @@ func on() -> bool: return int(G.flags.get("again", 0)) > 0
 
 
 ## Whether a saved game's come far enough to be done again.
-static func can(d: Dictionary) -> bool: return d.get("step_id", "") == "rest" or String(d.get("step_id", "")).begins_with("r_") and not d.get("flags", {}).get("round", {}).is_empty()
+static func can(d: Dictionary) -> bool: return not d.get("flags", {}).has("sandbox") and (d.get("step_id", "") == "rest" or String(d.get("step_id", "")).begins_with("r_") and not d.get("flags", {}).get("round", {}).is_empty())
 
 
 ## A new game in an empty place, with what's worth keeping from this one. The old one's left just as it is.

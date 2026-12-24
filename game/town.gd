@@ -140,13 +140,13 @@ func build() -> Place:
 	add("bed", 31.0, 24.4, 60, {"c": "e8909a"}, {"y": -0.02, "s": 1.1})
 	# far off
 	for q: Array in [[6, -9, 2.0], [40, -16, 2.6], [74, -10, 2.0], [-15, 22, 2.4]]: add("d_mesa", q[0], q[1], q[0] * 20, {}, {"s": q[2]})
-	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [83, 55], [50, 56], [24, 54], [12, 53], [4, 56]]: add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
+	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [83, 55], [50, 56]] + ([] if s.rounds.sandbox.on() else [[4, 56], [24, 54], [12, 53]]): add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
 	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [49.4, 52], [81.6, 46.8]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
 	p.spots = {"in": Vector3(11, 0, 42), "lot": Vector3(35, 0, 32), "lobby": Vector3(54.5, 0, 15), "bed": Vector3(52.8, 0, 6.4), "diner": Vector3(64.5, 0, 34.6), "street": Vector3(56, 0, 40), "edge": Vector3(88, 0, 33)}
 	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
 	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
-	if s.past("light"): s.later.hang_moon()
-	if G.did("fifteen"): # there's two of them now, and they're next to each other
+	if s.past("light") and not s.rounds.sandbox.on(): s.later.hang_moon()
+	if G.did("fifteen") and not s.rounds.sandbox.on(): # there's two of them now, and they're next to each other
 		add("d_mesa", 56, -13, 70, {}, {"s": 2.0})
 		add("d_mesa", 90, -13, 20, {}, {"s": 2.0})
 		var hat := add("d_hillhat", 74, -10, 30, {}, {"s": 0.8, "free": true})
@@ -154,6 +154,8 @@ func build() -> Place:
 		hat.rotation.z = -0.12
 	s.fixup.build(p)
 	s.manner.build(p)
+	s.nods.build(p)
+	s.rounds.sandbox.field.build(p)
 	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)
@@ -191,6 +193,7 @@ func ways() -> Array:
 	var out := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(9.5, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
 		["The clinic", Vector3(80.5, 0, 18.8), Vector2(82, 13)], ["The diner", Vector3(64.5, 0, 37.4), Vector2(64.5, 30.5)], ["The gift shop", Vector3(80.5, 0, 37.4), Vector2(80.5, 31)], ["The pool", Vector3(30.0, 0, 29.6), Vector2(29, 24)],
 		["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(91, 33)]]
+	out += s.rounds.loose.ways()
 	var to: Variant = wanted()
 	if to != null: out.push_front(["Where you're wanted", to, Vector2.INF])
 	return out
@@ -215,7 +218,7 @@ func errands() -> Array:
 	var out := []
 	for id: String in Keeps.LOST:
 		if G.has(id): out.append("@" + Keeps.LOST[id][0])
-	return out
+	return out + s.rounds.trouble.errand()
 
 
 func notes() -> Array:
@@ -231,7 +234,8 @@ func notes() -> Array:
 		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
 		out.append(["Kit does things for carts, if you've got tips to spend", false])
 	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
-	out += s.rounds.season.notes() + s.manner.notes() + s.between.notes() + s.rounds.again.notes()
+	out = s.rounds.trouble.notes() + s.rounds.sandbox.notes() + out + s.rounds.loose.notes()
+	out += s.rounds.season.notes() + s.manner.notes() + s.between.notes() + s.rounds.again.notes() + s.cats.notes()
 	if G.flags.has("pairs"): out.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	out.append(["Postcards: %d of 12" % cards, cards == 12])
@@ -241,7 +245,7 @@ func notes() -> Array:
 		if s.strays.count(q[0]) > 0: out.append([q[1] % s.strays.count(q[0]), true])
 	if not s.strays.letters().is_empty(): out.insert(1, ["There's a letter for you in the mailbox, out on the street", false])
 	if not s.strays.undecided().is_empty(): out.insert(1, ["Otis has a box in the lobby: things left on pillows", false])
-	out += After.so_far(s)
+	if not s.rounds.sandbox.on(): out += After.so_far(s)
 	return out
 
 
@@ -257,11 +261,13 @@ const SPOTS := {
 	"Doris": {"am": [70.6, 14.0, 0], "pm": [68.2, 10.8, 0], "eve": [70.6, 14.0, 0]}, "Pim": {"am": [48.4, 20.4, 20], "pm": [66.8, 38.6, 0], "eve": [51.0, 39.6, 30]},
 	"Mavis": {"am": [14.2, 28.2, 90], "pm": [58.6, 32.4, 0, "sit"], "eve": [14.2, 28.2, 90]}, "Leon": {"am": [22.6, 22.2, 60], "pm": [22.6, 22.2, 60], "eve": [34.8, 23.0, 270]}, "Flo": {"am": [50.6, 41.0, 40], "pm": [89.6, 28.6, 90], "eve": [46.8, 34.0, 40]},
 	"Aldo": {"am": [27.8, 29.6, 0], "pm": [27.8, 29.6, 0], "eve": [38.0, 16.0, 0]}, "June": {"am": [72.8, 38.6, 20], "pm": [76.2, 38.2, 0], "eve": [40.0, 15.0, 20]}, "Cal": {"am": [37.4, 14.8, 0, "asleep"], "pm": [37.4, 14.8, 0, "asleep"], "eve": [37.4, 14.8, 0, "asleep"]},
-	"Reggie": {"am": [33.8, 17.0, 20], "pm": [70.2, 30.8, 180], "eve": [52.0, 16.0, 60]}, "Vera": {"am": [52.4, 13.0, 90, "sit"], "pm": [49.4, 33.4, 0], "eve": [16.0, 16.6, 40]}, "Dotty": {"am": [21.0, 14.8, 0], "pm": [31.4, 29.6, 0], "eve": [21.0, 14.8, 0]},
+	"Reggie": {"am": [33.8, 17.0, 20], "pm": [70.2, 30.8, 180], "eve": [52.0, 16.0, 60]}, "Vera": {"am": [51.45, 14.2, 90, "sit"], "pm": [49.4, 33.4, 0], "eve": [16.0, 16.6, 40]}, "Dotty": {"am": [21.0, 14.8, 0], "pm": [31.4, 29.6, 0], "eve": [21.0, 14.8, 0]},
 	"Imani": {"am": [66.6, 31.0, 180], "pm": [79.0, 34.0, 200], "eve": [66.6, 31.0, 180]}, "Sol": {"am": [39.0, 46.0, 0], "pm": [48.0, 50.0, 20], "eve": [84.6, 40.6, 0]}, "Burt": {"am": [28.6, 14.8, 0], "pm": [50.4, 21.6, 20], "eve": [28.6, 14.8, 0]}}
 
 
-func part() -> String: return "am" if G.hour < 12.0 else "pm" if G.hour < 18.5 else "eve"
+func part() -> String:
+	var h := s.rounds.sandbox.hour()
+	return "am" if h < 12.0 else "pm" if h < 18.5 else "eve"
 
 
 ## Puts everybody where they'd be by now.
@@ -272,22 +278,30 @@ func settle() -> void:
 	if k == _part and p.folk.size() > 0: return
 	_part = k
 	s.strays.settle()
-	for r: Node3D in _rails: r.visible = not s.past("lou") # Lou took it down
+	for r: Node3D in _rails: r.visible = not s.past("lou") or s.rounds.sandbox.on() # Lou took it down
 	var extra: Dictionary = s.days.guests()
+	s.rounds.sandbox.guests(extra)
 	s.between.guests(extra)
+	s.nods.guests(extra)
+	s.rounds.loose.guests(extra)
+	s.rounds.sandbox.dress()
+	s.rounds.loose.dress()
+	var l := s.rounds.sandbox.spots(SPOTS)
 	for who: String in p.folk.keys():
-		if not (SPOTS.has(who) and SPOTS[who].has(part())) and not extra.has(who): p.drop(who)
-	for who: String in SPOTS:
-		if not extra.has(who) and SPOTS[who].has(part()): _stand(who, SPOTS[who][part()])
+		if not (l.has(who) and l[who].has(part())) and not extra.has(who): p.drop(who)
+	for who: String in l:
+		if not extra.has(who) and l[who].has(part()): _stand(who, l[who][part()])
 	for who: String in extra:
 		if Cast.THINGS.has(who):
 			p.remove("@" + who)
 			if not extra[who].is_empty():
-				add(Cast.THINGS[who][0], extra[who][0], extra[who][1], extra[who][2], {}, {"id": "@" + who, "name": who, "free": true})
+				add(Cast.THINGS[who][0], extra[who][0], extra[who][1], extra[who][2], {}, {"id": "@" + who, "name": who, "free": true, "s": extra[who][3] if extra[who].size() > 3 else 1.0})
 		elif extra[who].is_empty(): p.drop(who)
 		else: _stand(who, extra[who])
 	for who: String in extra: _room_for(who)
 	s.between.mark()
+	s.nods.settle()
+	s.cats.settle()
 
 
 ## Whoever's turned up where somebody already was takes a step or two along.
@@ -333,7 +347,7 @@ func use(id: String) -> bool:
 	if id.begins_with("@"):
 		await chat(id.substr(1))
 		return true
-	if await s.strays.use(id): return true
+	if await s.strays.use(id) or await s.rounds.sandbox.use(id): return true
 	match id:
 		"mirror":
 			await mirror()
@@ -342,7 +356,8 @@ func use(id: String) -> bool:
 			await breakfast()
 			return true
 		"news":
-			await g.talk(s.days.news())
+			var l := s.rounds.loose.news()
+			await g.talk(l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s))
 			return true
 		"shelf":
 			var l := G.keeps.filter(func(k: String) -> bool: return k in ["egg", "pear", "moth", "ticket", "storm", "lily"] or k.begins_with("globe_"))
@@ -353,6 +368,9 @@ func use(id: String) -> bool:
 			if G.step_id == "rest":
 				await s.rounds.to_bed()
 				return true
+			if G.step_id.begins_with("o_"):
+				if await g.ask("You", "You're in the middle of something.", ["Best get on with it.", "Leave it. It'll keep, or it won't."]) == 1: await s.rounds.leave_off()
+				return true
 			await g.talk(["Not yet. The sheets are cold, and there's things to do."])
 			return true
 		"bell":
@@ -360,7 +378,7 @@ func use(id: String) -> bool:
 			await g.talk(["Ding.", ["The Cart", "(squeak)"]] if g.cart.visible else ["Ding. Somewhere a long way under the floor, something turns over."])
 			return true
 		"register":
-			await g.talk(s.days.register())
+			await g.talk(s.days.register() if not s.rounds.sandbox.on() else s.rounds.sandbox.register())
 			return true
 	return false
 
@@ -396,12 +414,12 @@ func breakfast() -> void:
 func fed(dreaming: bool) -> void:
 	var a: String = G.flags.get("ate", "") if dreaming else ""
 	g.boost = 1.3 if a == "toast" else 1.1 if a == "coffee" else 1.0
-	g.you.scale = Vector3.ONE * g.you.tall * (1.45 if a == "pie" else 0.62 if a == "soup" else 1.0)
+	g.you.scale = Vector3.ONE * g.you.tall * (1.0 if dreaming else s.rounds.sandbox.size()) * (1.45 if a == "pie" else 0.62 if a == "soup" else 1.0)
 	s.fixup.served(a)
 
 
 func chat(who: String) -> void:
-	if await s.cabins.chat(who) or who == "Walt" and await s.fixup.walt(): return
+	if await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
 	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await s.week.shop()
@@ -418,12 +436,13 @@ func chat(who: String) -> void:
 			return
 	if await s.rounds.again.feeling(who): return
 	if await s.between.chat(who): return
-	var more := s.strays.remark(who)
+	var more := s.rounds.loose.remark(who)
+	if more.is_empty(): more = s.strays.remark(who)
 	if not more.is_empty():
 		await g.talk(more)
 		return
-	var l: Array = s.days.lines(who)
-	var k := "%s%d%s" % [who, G.day, part()]
+	var l: Array = s.days.lines(who) if not s.rounds.sandbox.on() else Patter.lines(s, who)
+	var k := "%s%d%s" % [who, G.day + s.rounds.season.rested(), part()]
 	var i: int = _seen.get(k, 0)
 	_seen[k] = i + 1
 	if l.is_empty(): return

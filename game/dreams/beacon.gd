@@ -154,7 +154,7 @@ func _guiding(dt: float) -> bool:
 
 func _otis(_id: String) -> void:
 	g.cam(Vector3(58, 6, 32), 58.0)
-	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "It's the top of a rock, and there's nothing round it but cloud. It goes off for ever. There's a lighthouse. The light's not going round. It's just looking at the door."])
+	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "It's the top of a rock, and there's nothing round it but cloud. It goes off forever. There's a lighthouse. The light's not going round. It's just looking at the door."])
 	g.cam_back()
 	await g.talk([["Otis", "Front desk, good evening. Oh. It's you. You're on days."], ["You", "What are you doing up here?"], ["Otis", "Nights. There's three still to come. It's in the book. \"LATE.\" I can't lock up till they're in."], ["You", "How late are they?"], "He turns the page back. He turns another one back.", ["Otis", "...Quite."],
 		["Otis", "It's the glass. It's gone black. I'd do it, but I can't leave the desk. If you leave the desk, that's when the bell goes. That's not a rule. It's just TRUE."]])

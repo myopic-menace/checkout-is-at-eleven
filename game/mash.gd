@@ -152,7 +152,7 @@ const MIND := {
 const PIECES := ["jelly", "train", "orbit", "lift", "china"]
 ## What anybody says about a thing that isn't theirs.
 const NOT_MINE := ["It's very nice. It isn't mine.", "No. Mine had a name on it. It was my name.", "I've never seen it before. It's looking at me as though I have.", "I'd remember that.", "I had one just like it. No, I didn't."]
-const NOT_BIG := ["NOT MINE. I HAVE LICKED IT, SO IT COULD BE.", "NO. BUT I WILL LOOK AFTER IT. FOR EVER.", "THIS IS NOT MINE. THIS SMELLS OF SOMEBODY'S UNCLE."]
+const NOT_BIG := ["NOT MINE. I HAVE LICKED IT, SO IT COULD BE.", "NO. BUT I WILL LOOK AFTER IT. FOREVER.", "THIS IS NOT MINE. THIS SMELLS OF SOMEBODY'S UNCLE."]
 const TORN := ["It's shut. Something on the other side said \"oh\".", "That's pressed flat. It'll have a crease in it, but so has everybody.", "Like a pants leg. A pants leg with a noise behind it.", "It hissed, and it went, and it left a very small draft.", "There. You can hardly see the join."]
 const LOOKS := ["Hang on. What's THAT?", "Ooh. Can I just look at this?", "Wait. I've got a stone in my shoe. It's a good one.", "I've stopped. I don't know why.", "Is this bit always like this?"]
 const LOOKS_BIG := ["SMELL. THERE IS A SMELL.", "WAIT. THIS BIT.", "I HAVE TO STOP HERE. IT'S IMPORTANT."]

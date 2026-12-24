@@ -4,6 +4,7 @@ class_name Cast
 const LOOKS := {
 	# the motel, and the town
 	"Nell": {"skin": "ecc0a4", "hair": "c0b4ac", "hair_style": "beehive", "coat": "1f6a66", "top": "f0e4d0", "legs": "1f6a66", "badge": 1, "shoes": "3a2430", "tall": 1.0, "ink": "8ae0d4"},
+	"Norb": {"skin": "f0c8a8", "hair": "6a4630", "hair_style": "pony", "beard": "neck", "hat": "fedora", "top": "26242c", "print": "8affc8", "legs": "8a7a58", "shorts": true, "socks": "f0f0f0", "belly": 0.7, "shoes": "3a3430", "tall": 1.0, "ink": "8affc8"}, # he's only visiting
 	"Walt": {"skin": "d8a284", "hair": "8a7a68", "beard": "full", "hat": "cap", "top": "6a5a4c", "legs": "3e5070", "straps": "3e5070", "belly": 0.3, "shoes": "4a3424", "tall": 1.02, "ink": "ff9a7a"},
 	"Mae": {"skin": "8a5a40", "hair": "221816", "hair_style": "curlers", "hat": "scarf", "dress": "d8584e", "apron": "f4ead8", "belly": 0.5, "shoes": "f0f0f0", "tall": 0.95, "ink": "ff8a7a"},
 	"Kit": {"skin": "e4b890", "hair": "241c1a", "hair_style": "short", "top": "3a5a4c", "pat": 16, "legs": "5a4438", "glasses": "c8a860", "tie": "8a2a34", "shoes": "5a3424", "tall": 1.03, "ink": "9ad88a"},

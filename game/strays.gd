@@ -209,6 +209,7 @@ func tick() -> void:
 
 ## Dreams that were done before there was a choice.
 func undecided() -> Array:
+	if s.rounds.sandbox.on(): return []
 	return ALL.keys().filter(func(k: String) -> bool: return s.index.has(k + "_bed") and s.past(k + "_bed") and not choices().has(k))
 
 
