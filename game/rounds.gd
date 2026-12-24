@@ -191,6 +191,11 @@ func to_bed() -> void:
 			await bell.start()
 			g.busy = was
 			if not g.playing: return
+	await lie_down()
+
+
+## A night's sleep, and everything that goes on in one.
+func lie_down() -> void:
 	g.you.pose = "lie"
 	Sound.play("sleep")
 	await g.wait(1.0)
@@ -214,6 +219,7 @@ func to_bed() -> void:
 	await sandbox.morning()
 	await loose.morning()
 	await trouble.morning()
+	await s.nights.morning()
 	s.show_goal()
 	G.save()
 

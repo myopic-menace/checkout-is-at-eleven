@@ -218,7 +218,7 @@ func errands() -> Array:
 	var out := []
 	for id: String in Keeps.LOST:
 		if G.has(id): out.append("@" + Keeps.LOST[id][0])
-	return out + s.rounds.trouble.errand()
+	return out + s.rounds.trouble.errand() + s.nights.errand()
 
 
 func notes() -> Array:
@@ -234,7 +234,7 @@ func notes() -> Array:
 		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
 		out.append(["Kit does things for carts, if you've got tips to spend", false])
 	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
-	out = s.rounds.trouble.notes() + s.rounds.sandbox.notes() + out + s.rounds.loose.notes()
+	out = s.nights.notes() + s.rounds.trouble.notes() + s.rounds.sandbox.notes() + out + s.rounds.loose.notes()
 	out += s.rounds.season.notes() + s.manner.notes() + s.between.notes() + s.rounds.again.notes() + s.cats.notes()
 	if G.flags.has("pairs"): out.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
@@ -274,6 +274,7 @@ func part() -> String:
 func settle() -> void:
 	if p == null or not is_instance_valid(p): return
 	s.cabins.settle()
+	s.nights.dress()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
@@ -284,6 +285,7 @@ func settle() -> void:
 	s.between.guests(extra)
 	s.nods.guests(extra)
 	s.rounds.loose.guests(extra)
+	s.nights.guests(extra)
 	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
 	var l := s.rounds.sandbox.spots(SPOTS)
@@ -359,6 +361,7 @@ func use(id: String) -> bool:
 			return true
 		"news":
 			var l := s.rounds.loose.news()
+			if not s.nights.news().is_empty(): l = s.nights.news()
 			await g.talk(l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s))
 			return true
 		"shelf":
@@ -421,7 +424,7 @@ func fed(dreaming: bool) -> void:
 
 
 func chat(who: String) -> void:
-	if await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
+	if await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
 	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await s.week.shop()

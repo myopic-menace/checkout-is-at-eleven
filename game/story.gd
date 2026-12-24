@@ -32,6 +32,7 @@ var strays: Strays
 var rounds: Rounds
 var fixup: Fixup # mending the place
 var cabins: Cabins # and who comes to stay in the rest of it
+var nights: Nights # and who comes once that's got about
 var regulars: Regulars # and who comes back
 var between: Between # and what goes on between them
 var manner: Manner # what sort of a place it's got to be
@@ -63,6 +64,8 @@ func _init() -> void:
 	fixup.s = self
 	cabins = Cabins.new()
 	cabins.s = self
+	nights = Nights.new()
+	nights.s = self
 	regulars = Regulars.new()
 	regulars.s = self
 	between = Between.new()
@@ -101,7 +104,7 @@ func make(which: String) -> Place:
 	_hand_out()
 	if which.begins_with("dream_"):
 		var k := which.trim_prefix("dream_")
-		var d: Dream = dreams.get(k, cabins.dreams.get(k))
+		var d: Dream = dreams.get(k, cabins.dreams.get(k, nights.dreams.get(k)))
 		d.g = g
 		return d.make()
 	return town.make(which)
@@ -110,14 +113,15 @@ func make(which: String) -> Place:
 func dream() -> Dream:
 	if not G.place.begins_with("dream_"): return null
 	var k := G.place.trim_prefix("dream_")
-	return dreams.get(k, cabins.dreams.get(k))
+	return dreams.get(k, cabins.dreams.get(k, nights.dreams.get(k)))
 
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, fixup, cabins, regulars, between, manner, cats, nods]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, fixup, cabins, nights, regulars, between, manner, cats, nods]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
+	nights.ready()
 
 
 ## Carries on from wherever the saved game says, or from the beginning.
@@ -127,6 +131,7 @@ func start() -> void:
 		d.g = g
 		d.guest = d.own
 	fixup.fresh()
+	nights.resume()
 	rounds.clear_steps()
 	rounds.again.weave()
 	if rounds.on(): rounds.add_steps()
@@ -145,6 +150,7 @@ func start() -> void:
 	await begin_step()
 	rounds.day.pay()
 	await rounds.sandbox.welcome()
+	await nights.morning()
 
 
 ## Another saved game, so nobody's met you yet today, whatever they said to whoever was playing before.
@@ -255,6 +261,7 @@ func use(id: String) -> void:
 		rounds.season.pick(id)
 		return
 	if await cats.use(id) or await nods.use(id): return
+	if await nights.use(id): return
 	if dream() and dream().p == g.place and await dream().pressed(id): return
 	if G.place == "town" or G.place == "hall":
 		if await town.use(id): return
@@ -326,6 +333,7 @@ func tick(dt: float) -> void:
 		between.tick(dt)
 	rounds.tick(dt)
 	fixup.tick(dt)
+	nights.tick(dt)
 	cats.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
 	if now.has("live") and g.busy == 0:
