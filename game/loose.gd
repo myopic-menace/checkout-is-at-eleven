@@ -275,6 +275,7 @@ func _spot(rng: RandomNumberGenerator, area: int, taken: Array, apart := 2.4) ->
 		if p.room_of(at) >= 0 or p.hits(at, 0.6) or _somebodys(at) or taken.any(func(q: Vector3) -> bool: return q.distance_to(at) < apart * (1.0 - i / 100.0)): continue
 		var way := p.path(p.spots.street, at)
 		if way.is_empty() or way[-1].distance_to(at) > 0.6: continue
+		if i < 60 and p.behind(at, 0.5) != "": continue # nothing's to be looked for behind the diner
 		taken.append(at)
 		return at
 	return p.nearest_free(a[1])

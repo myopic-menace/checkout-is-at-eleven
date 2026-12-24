@@ -141,7 +141,7 @@ func _candles(dt: float) -> bool:
 			_lit[i] = 34.0 if Settings.easy else 21.0
 			f.visible = false
 			Sound.play("whoosh", -2.0, 1.2)
-			g.bark(["Pffff.", "You blew. It's gone. It's looking at you.", "Phoo.", "That one had a go at your eyebrows.", "Hff."][i])
+			g.bark(["Pffff.", "You blew. It's gone. It's looking at you.", "Phoo.", "That one took a swing at your eyebrows.", "Hff."][i])
 		if _lit[i] <= 0.0: left += 1
 	if left != _said:
 		_said = left

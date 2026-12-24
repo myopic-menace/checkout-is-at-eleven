@@ -99,7 +99,7 @@ func _towel(id: String) -> void:
 
 
 func _wrap(_id: String) -> void:
-	await g.talk(["You tuck them in all round. It looks like a very worried dessert.", ["The Umbrella", "That's better. That's MUCH better. I could stop like this for ever."], ["The Umbrella", "..."], ["The Umbrella", "What's it like?"], ["You", "What?"], ["The Umbrella", "Wet. Everybody goes on about it."]])
+	await g.talk(["You tuck them in all round. It looks like a very worried dessert.", ["The Umbrella", "That's better. That's MUCH better. I could stop like this forever."], ["The Umbrella", "..."], ["The Umbrella", "What's it like?"], ["You", "What?"], ["The Umbrella", "Wet. Everybody goes on about it."]])
 	var i := await g.ask("The Umbrella", "Is it awful?", ["\"It's just cold, and then it's funny.\"", "\"It's what you're for.\"", "\"I got it up my sleeve. I'm all right.\""])
 	await g.talk([["The Umbrella", ["FUNNY? Nobody said it was funny.", "I know. I KNOW it is. That's what's so frightening.", "It was UP your SLEEVE? And you came BACK?"][i]], ["The Umbrella", "I'm not saying I will. I'm saying, one corner. One day. In a drizzle."]])
 
@@ -125,7 +125,7 @@ func _say(_id: String) -> void:
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["The Umbrella", "There's a lake up there. I've been watching it. It's got a boat on."], ["The Umbrella", "They can't stop up there for ever. They must be so tired. I've made up my mind. I've made it up four times."], ["The Umbrella", "Ask them if they'd like to come down. Not all of them. Some small ones."]])
+	await g.talk([["The Umbrella", "There's a lake up there. I've been watching it. It's got a boat on."], ["The Umbrella", "They can't stop up there forever. They must be so tired. I've made up my mind. I've made it up four times."], ["The Umbrella", "Ask them if they'd like to come down. Not all of them. Some small ones."]])
 
 
 func _loose() -> void:

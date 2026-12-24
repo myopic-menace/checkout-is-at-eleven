@@ -92,7 +92,7 @@ func build() -> Place:
 	p.put("bed", 78.6, 10.4, 0, {"c": "8ab0e0"}, {"solid": true}); p.put("monitors", 81.4, 9.8, 0, {}, {"id": "needles", "name": "The machine", "look": "Eight needles, all drawing the same slow hill. She says it isn't plugged into anybody."})
 	p.put("desk", 85.0, 10.6, 0, {}, {"solid": true}); p.put("filing", 86.4, 13.4, 270, {}, {"solid": true}); add("chart", 83.4, 9.1, 0)
 	add("tube", 82, 13, 0, {"lc": "e0f4ff", "e": 1.7, "r": 8.0}, {"y": 2.4})
-	add("sign", 79.0, 18.0, 0, {"t": "SLEEP CLINIC"})
+	add("sign", 79.0, 18.0, 0, {"t": "SLEEP\nCLINIC"})
 	# Main Street
 	p.house("diner", 57, 25, 15, 11, {"c": "2f8a80", "p": 13, "rc": "c8c0b8", "roof": "flat"})
 	p.room("diner", "Diner", 57, 25, 15, 11, Color("e8e0d0"), 5, Color("e0a080"), 13)
@@ -140,7 +140,7 @@ func build() -> Place:
 	add("bed", 31.0, 24.4, 60, {"c": "e8909a"}, {"y": -0.02, "s": 1.1})
 	# far off
 	for q: Array in [[6, -9, 2.0], [40, -16, 2.6], [74, -10, 2.0], [-15, 22, 2.4]]: add("d_mesa", q[0], q[1], q[0] * 20, {}, {"s": q[2]})
-	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [83, 55], [50, 56], [24, 54], [12, 53], [4, 56]]: add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
+	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [83, 55], [50, 56]] + ([] if s.rounds.sandbox.on() else [[4, 56], [24, 54], [12, 53]]): add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
 	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [49.4, 52], [81.6, 46.8]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
 	p.spots = {"in": Vector3(11, 0, 42), "lot": Vector3(35, 0, 32), "lobby": Vector3(54.5, 0, 15), "bed": Vector3(52.8, 0, 6.4), "diner": Vector3(64.5, 0, 34.6), "street": Vector3(56, 0, 40), "edge": Vector3(88, 0, 33)}
 	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
@@ -298,9 +298,22 @@ func settle() -> void:
 				add(Cast.THINGS[who][0], extra[who][0], extra[who][1], extra[who][2], {}, {"id": "@" + who, "name": who, "free": true, "s": extra[who][3] if extra[who].size() > 3 else 1.0})
 		elif extra[who].is_empty(): p.drop(who)
 		else: _stand(who, extra[who])
+	for who: String in extra: _room_for(who)
 	s.between.mark()
 	s.nods.settle()
 	s.cats.settle()
+
+
+## Whoever's turned up where somebody already was takes a step or two along.
+func _room_for(who: String) -> void:
+	var f: Person = p.folk.get(who)
+	if f == null or f.pose != "stand": return
+	var free := func(at: Vector3) -> bool: return p.folk.values().all(func(q: Person) -> bool: return q == f or q.position.distance_to(at) > 0.95)
+	var from := f.position
+	for i in 24:
+		if free.call(f.position): return
+		f.position = p.nearest_free(from + Vector3.RIGHT.rotated(Vector3.UP, i * 0.785) * (1.0 + i / 8 * 0.6))
+	f.position = from
 
 
 func _stand(who: String, q: Array) -> void:

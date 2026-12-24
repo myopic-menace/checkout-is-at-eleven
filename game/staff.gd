@@ -138,7 +138,7 @@ func _peg(id: String) -> void:
 		await g.wait(0.6)
 		return
 	g.cam(POOL + Vector3(0, 2, 0), 24.0)
-	await g.talk(["Three. You step back. It's up.", "It isn't, though. It's sagging. It's sagging slowly, right in the middle, down towards the deep end.", ["Doris", "It wants a PROP. It wants a great long... oh, it'll be all over CHLORINE."], "The pool goes very still."])
+	await g.talk(["Three. You step back. It's up.", "It isn't, though. It's sagging. It's sagging slowly, right in the middle, down toward the deep end.", ["Doris", "It wants a PROP. It wants a great long... oh, it'll be all over CHLORINE."], "The pool goes very still."])
 	Sound.play("splash", 0.0, 0.5)
 	_finger = s.town.add("d_finger", POOL.x, POOL.z + 0.3, 0, {}, {"free": true})
 	_finger.set_meta("always", true)

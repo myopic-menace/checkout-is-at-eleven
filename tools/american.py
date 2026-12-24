@@ -5,7 +5,7 @@ import glob, os, re, sys
 
 os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 WORDS = {  # whole words, however they're capitalized
-    "colour": "color", "colours": "colors", "coloured": "colored", "colouring": "coloring", "favourite": "favorite", "favourites": "favorites",
+    "for ever": "forever", "towards": "toward", "had a go at": "took a swing at", "might have a go at": "might take a crack at", "might have a go": "might give it a try", "has a go at": "tries", "given me a go of": "given me a turn of", "in the wardrobe": "in the closet", "number plate": "license plate", "number plates": "license plates", "colour": "color", "colours": "colors", "coloured": "colored", "colouring": "coloring", "favourite": "favorite", "favourites": "favorites",
     "greys": "grays", "greyer": "grayer", "honour": "honor", "honours": "honors", "honoured": "honored", "neighbour": "neighbor", "neighbours": "neighbors",
     "harbour": "harbor", "harbours": "harbors", "rumour": "rumor", "rumours": "rumors", "humour": "humor", "flavour": "flavor", "flavours": "flavors", "flavoured": "flavored",
     "behaviour": "behavior", "centre": "center", "centres": "centers", "theatre": "theater", "theatres": "theaters", "programme": "program", "programmes": "programs",

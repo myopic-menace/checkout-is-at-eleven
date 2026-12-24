@@ -10,7 +10,7 @@ const ALL := {
 	"pond": ["A duck pond", 75, "There's a hole already. It only wants the wet part.", Vector3(28.4, 0, 56.0), "The ducks came with the water. There was a slip to sign."],
 	"you": ["A statue of you", 95, "Everybody's chipped in. You've chipped in the most.", Vector3(19.0, 0, 46.6), "They got your nose right. It took three goes. The other two are behind the diner."],
 	"band": ["A bandstand", 115, "There's no band. There's nowhere for one to stand. You see the problem.", Vector3(36.0, 0, 53.8), "A band turned up inside the hour. Nobody'd called."],
-	"balloon": ["A balloon", 135, "The kind you can go up in. It comes down again. That's the expensive part.", Vector3(43.4, 0, 54.6), "It's tied on. Walt tied it. So it's either there for good, or it isn't."],
+	"balloon": ["A balloon", 135, "The kind you can go up in. It comes down again. That's the expensive part.", Vector3(44.8, 0, 53.6), "It's tied on. Walt tied it. So it's either there for good, or it isn't."],
 	"clock": ["A town clock", 155, "It'd be nice to know. Not that anybody'd change anything.", Vector3(11.6, 0, 49.6), "It says eleven. It said eleven when it was in the box. Nobody's got the heart."],
 	"mill": ["A windmill", 180, "It doesn't grind anything. It only likes the wind.", Vector3(20.6, 0, 56.2), "It's going round the wrong way. It says it's everything else."],
 	"light": ["A lighthouse", 210, "It's sixty miles to the sea. You can't be too careful.", Vector3(4.2, 0, 53.6), "No ships so far. So it's working."],

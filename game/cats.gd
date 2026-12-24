@@ -146,6 +146,7 @@ func _nook(d: Dream, rng: RandomNumberGenerator) -> Vector3:
 			if tried > 24: break
 			var way := p.path(from, at)
 			if way.is_empty() or way[-1].distance_to(at) > 0.36: continue
+		if turn < 200 and p.behind(at + Vector3(0, y, 0), 0.4) != "": continue
 		at.y = y
 		return at
 	return Vector3.INF
