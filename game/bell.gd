@@ -64,7 +64,7 @@ func start() -> void:
 	_pane.bell = self
 	g.ui.add_child(_pane)
 	g.ui.move_child(_pane, 1)
-	_step = {"id": "night", "place": "town", "goal": "Mind the night bell", "sub": "Fetch what they want from the tables. You've got two hands.", "at": [], "stay": true, "hide": true, "do": use, "arrow": arrow}
+	_step = {"id": "night", "place": "town", "goal": "Mind the night bell", "sub": "It's all on the tables. You've got two hands.", "at": [], "stay": true, "hide": true, "do": use, "arrow": arrow}
 	s.now = _step
 	s.show_goal()
 	Sound.play("ding")
@@ -306,7 +306,7 @@ class Pane extends Control:
 		queue_redraw()
 
 	func _draw() -> void:
-		var y := 122.0
+		var y := Game.me.ui.goal_box.position.y + Game.me.ui.goal_box.size.y + 8.0
 		for q: Dictionary in bell.asks:
 			var k: float = q.t / q.all
 			var a := Rect2(16, y, 270, 42)

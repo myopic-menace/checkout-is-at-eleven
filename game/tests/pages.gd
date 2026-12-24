@@ -41,6 +41,31 @@ func _ready() -> void:
 func _open(what: String, more: String) -> void:
 	var day := g.story.rounds.day
 	match what:
+		"night", "week", "room":
+			Record.back()
+			G.flags["shelf"] = [0, 1, 2, 3, 4, 5, 6, 7]
+			G.flags["rested"] = 6
+			G.flags["rooms"] = [{"key": "dog", "room": 7, "seed": 5, "twist": "gold", "done": true}]
+			G.step_id = "rest"
+			G.save()
+			g.towns = {}
+			await g.begin(true)
+			while g.busy > 0: await get_tree().process_frame
+			if what == "room": g.put_you(Vector3(51.6, 0, 8.6))
+			if what == "week":
+				G.flags["week"] = {"n": 0, "got": 21, "rooms": 25, "bells": 44, "from": 0.0}
+				G.tips = 96.5
+				g.story.rounds.season.sum_up()
+			if what == "night":
+				g.story.rounds.bell.start()
+				g.story.rounds.bell.night = 8
+				g.story.rounds.bell.hand = [0, 2]
+				g.story.rounds.bell._carry()
+				for i in 4: g.story.rounds.bell._ask()
+				g.story.rounds.bell._let_out()
+				await get_tree().create_timer(5.0).timeout
+				g.put_you(Vector3(27, 0, 17.5), 225.0)
+			await get_tree().create_timer(3.0).timeout
 		"title": g.title()
 		"calendar": day.calendar(more)
 		"day":

@@ -427,15 +427,13 @@ func oneday() -> void:
 	G.save()
 	var was := JSON.stringify(G.saved())
 	await press(JOY_BUTTON_START)
-	await press(JOY_BUTTON_DPAD_UP)
-	await press(JOY_BUTTON_A)
+	await pick("To the title")
 	await frames(30)
 	was = JSON.stringify(G.saved())
 	var row := -1
 	for i in page().rows.size(): if page().rows[i][0] is String and page().rows[i][0] == "Dream of the day": row = i
 	check(row > 0, "there's a dream of the day, once there have been dreams")
-	for i in row: await press(JOY_BUTTON_DPAD_DOWN)
-	await press(JOY_BUTTON_A)
+	await pick("Dream of the day")
 	await frames(5)
 	check(page() is OneDay.Calendar, "and a calendar for them")
 	var n: int = page().n
