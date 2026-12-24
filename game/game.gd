@@ -25,6 +25,7 @@ var playing := false # past the title
 var towns := {} # places that are kept once they're made
 var push := Vector3.ZERO # what the floor is doing about it
 var boost := 1.0 # breakfast
+var steer := 1.0 # less than nothing, and left is right
 var jump := 0.0 # how far off the ground, in the middle of a leap
 var _trail: Array[Vector3] = []
 var _glow_on: Node3D
@@ -70,6 +71,9 @@ func _exit_tree() -> void:
 
 func title() -> void:
 	playing = false
+	Record.back()
+	Record.look(G.saved())
+	Record.look(G.old())
 	Sound.music("title")
 	var rows := []
 	if not G.saved().is_empty():
@@ -77,6 +81,7 @@ func title() -> void:
 	rows.append(["New housekeeper", _new])
 	if not G.old().is_empty() and not G.saved().is_empty():
 		rows.append(["The one before", func() -> void: G.swap_old(); _from_title(true)])
+	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar()])
 	rows.append(["Settings", settings])
 	rows.append(["Leave", func() -> void: leave()])
 	ui.over.add_child(TitlePage.new({"rows": rows, "left": true, "shade": 0.0}))
@@ -195,6 +200,7 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	route = PackedVector3Array()
 	route_use = ""
 	push = Vector3.ZERO
+	steer = 1.0
 	Sound.play("steps", -8.0)
 	await ui.fade(1.0, 0.35)
 	ui.quiet()
@@ -355,6 +361,9 @@ func postcard() -> void:
 
 
 func tip(dollars: float) -> void:
+	if story.rounds.day.on():
+		story.rounds.day.tipped(dollars)
+		return
 	G.tips += dollars
 	Sound.play("ding", -4.0)
 	ui.toast("Tip: $%.2f" % dollars, "", UI.TEAL)
@@ -499,7 +508,7 @@ func _carry(dt: float) -> void:
 		_hop = 1.0
 		if f > _y: Sound.play("boot", -16.0, 1.3)
 	_hop = maxf(0.0, _hop - dt * 4.0)
-	if jump <= 0.0: _y = move_toward(_y, f, dt * maxf(4.0, absf(f - _y) * 9.0))
+	if jump <= 0.0 or busy == 0: _y = move_toward(_y, f, dt * maxf(4.0, absf(f - _y) * 9.0))
 	you.position.y = _y + jump + sin(_hop * PI) * 0.22 + (ride_y if riding else 0.0)
 	if riding:
 		riding.position = Vector3(you.position.x, _y + absf(sin(Time.get_ticks_msec() * 0.012)) * 0.25 * clampf(you.speed / 6.0, 0, 1), you.position.z)
@@ -509,7 +518,7 @@ func _carry(dt: float) -> void:
 
 
 func _move(dt: float) -> void:
-	var s := Controls.stick()
+	var s := Controls.stick() * steer
 	var run := Input.is_action_pressed("g_run")
 	var pace := (5.0 if run else 3.1) * boost
 	if riding: pace = 10.5

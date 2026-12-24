@@ -92,6 +92,7 @@ func start() -> void:
 	if n > 0: # the first morning has an entrance of its own
 		await g.go(st.get("place", "town"), spot, 45.0)
 	await begin_step()
+	rounds.day.pay()
 
 
 func stop() -> void:
@@ -267,6 +268,7 @@ func _arrow() -> void:
 	if now.has("arrow"):
 		var to: Variant = now.arrow.call()
 		if to != null: g.ui.target = to
+	if rounds.day.rule() == "lost": g.ui.target = null
 	var d := dream()
 	if d and d.p == g.place and g.ui.target != null:
 		var first := d.via(g.ui.target)
@@ -281,6 +283,7 @@ func with_cart() -> bool:
 
 
 func clock() -> String:
+	if rounds.day.on(): return rounds.day.clock()
 	if G.place == "hall": return "--:--"
 	var h := G.hour
 	return "Day %d   %d:%02d %s" % [G.day + int(G.flags.get("rested", 0)), 12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]

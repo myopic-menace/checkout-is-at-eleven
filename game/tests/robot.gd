@@ -18,6 +18,7 @@ var aim := ""
 var quick := false
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
+var days := 0 # how many dreams of the day
 var mash := 0 # every room a mix of two, starting from this one
 
 
@@ -30,12 +31,21 @@ func _ready() -> void:
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
 		if a.begins_with("--rounds="): rounds = int(a.get_slice("=", 1))
 		if a.begins_with("--seed="): seed_ = int(a.get_slice("=", 1))
+		if a.begins_with("--days="): days = int(a.get_slice("=", 1))
+		if a.begins_with("--level="): Settings.level = int(a.get_slice("=", 1))
 		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
 		if a == "--quick": extras = false
 	_start.call_deferred()
 
 
 func _start() -> void:
+	if days > 0:
+		Record.path = "user://robot-record.json"
+		Record.all = {"v": 1, "met": {}}
+		for k: String in g.story.dreams: Record.all.met[k] = 1
+		g.story.rounds.hand(g)
+		g.story.rounds.day.begin(OneDay.date_of(OneDay.number("2027-01-01") + seed_))
+		return
 	if from == "":
 		g.begin(false)
 		return
@@ -68,8 +78,22 @@ func pair_up(rooms: Array) -> void:
 		print("MIX ", q.key, " with ", q["with"])
 
 
+## A robot's quicker on its feet than anybody. `left` is how it would have been at a person's pace, more or less.
+func day_over(date: String, q: Dictionary, sum: int, in_time: int) -> void:
+	var they := 300 - (300 - in_time) * 2.6
+	print("DAY ", date, " ", q.key, " ", q.rule, " ", q.get("with", ""), ": ", sum, " points, ", in_time, " seconds left. A person: about ", int(sum - in_time + maxf(they, 0)), ", with ", int(they), " left")
+	days -= 1
+	if days == 0:
+		print("ROBOT DONE with the days")
+		get_tree().quit()
+		return
+	g.story.rounds.day.begin(OneDay.date_of(OneDay.number(date) + 1))
+
+
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why)
+	var c := g.story.rounds.chase
+	if c and not c.left.is_empty(): print("STILL LOOSE: ", c.left.map(func(q: Array) -> Array: return [q[0].position, g.place.path(g.you.position, q[0].position).size(), g.story.dream().via(q[0].position)]), " route ", g.route, " push ", g.push, " free ", g.place.nearest_free(g.you.position))
 	get_tree().quit(1)
 	set_process(false)
 

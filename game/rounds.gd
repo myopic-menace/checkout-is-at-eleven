@@ -8,6 +8,7 @@ var g: Game
 var s: Story
 var chase: Chase
 var mash: Mash
+var day: OneDay
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
 var _fly := 0.0
@@ -54,12 +55,16 @@ const MESSES := [["a stain", "d_stain", "spray", "Lemon wins.", 1.0], ["glitter"
 func _init() -> void:
 	mash = Mash.new()
 	mash.r = self
+	day = OneDay.new()
+	day.r = self
 
 
 func hand(game: Game) -> void:
 	g = game
 	mash.g = game
 	mash.s = s
+	day.g = game
+	day.s = s
 
 
 func morning() -> void:
@@ -158,6 +163,9 @@ func add_steps() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(r.seed)
 	var lines: Array = GUESTS[r.key]
+	if day.on():
+		_put_in(day.steps(rng))
+		return
 	if mash.on():
 		_put_in(mash.steps(rng))
 		return
@@ -188,7 +196,7 @@ func _job(k: String, i: int, rng: RandomNumberGenerator) -> Array:
 	match k:
 		"chase":
 			var q: Array = RUNAWAYS[a % RUNAWAYS.size()]
-			var n := 5 + a % 5
+			var n := 5 + a % 5 if not day.on() else 4
 			var goal := "Catch %d %s" % [n, q[0]]
 			return [{"id": id, "goal": goal, "sub": "They're loose. They're enjoying it.", "start": _start_chase.bind(goal, q, n, a), "live": func(dt: float) -> bool: return chase != null and chase.tick(dt), "bot": func() -> Vector3: return chase.nearest(), "arrow": func() -> Vector3: return chase.nearest() + Vector3(0, 1.8, 0)}]
 		"clean":
@@ -230,7 +238,7 @@ func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0) -> V
 		if taken.any(func(q: Vector3) -> bool: return q.distance_to(at) < near): continue
 		if l.is_empty():
 			var way := d.p.path(from, at)
-			if way.is_empty() or way[-1].distance_to(at) > 0.8: continue
+			if way.is_empty() or way[-1].distance_to(at) > 0.36: continue # any farther, and it could be the other side of a drop
 		taken.append(at)
 		return at
 	print("NOWHERE TO PUT IT in ", d.key)
@@ -257,7 +265,7 @@ func dress(d: Dream) -> void:
 	rng.seed = int(G.flags.round.seed) + 7
 	if mash.on():
 		mash.dress(d)
-		return
+		if not day.on(): return
 	match String(G.flags.round.twist):
 		"night":
 			d.p.glow *= 0.5
@@ -273,13 +281,14 @@ func dress(d: Dream) -> void:
 			d.p.tint = Color("50a0c0")
 			d.p.light = d.p.light.merged({"bg": Color("0a3040")}, true)
 			for i in 30: d.add("d_bubbles", rng.randf_range(0, d.p.w), rng.randf_range(0, d.p.d), i * 30, {}, {"s": 1.3})
-			for i in 9: d.add("d_card", rng.randf_range(0, d.p.w), rng.randf_range(0, d.p.d), i * 37, {"c": ["ff9a4a", "8ae0ff", "ffe06a"][i % 3], "g": 0.4, "y": 0.0, "s": 1.6, "hang": false}, {}).position.y = rng.randf_range(4, 8)
+			for i in 9: d.add("d_card", rng.randf_range(0, d.p.w), rng.randf_range(0, d.p.d), i * 37, {"c": ["ff9a4a", "8ae0ff", "ffe06a"][i % 3], "g": 0.4, "y": 0.02, "s": 1.6, "hang": false}, {}).position.y = rng.randf_range(4, 8)
 
 
 func after_go() -> void:
+	if day.on(): day.arrive()
 	if mash.on():
 		mash.arrive()
-		return
+		if not day.on(): return
 	match String(G.flags.round.twist):
 		"small": g.you.scale = Vector3.ONE * g.you.tall * 0.5
 		"big": g.you.scale = Vector3.ONE * g.you.tall * 1.9
@@ -500,6 +509,7 @@ func finish(name_: String, line: String) -> void:
 
 func tick(dt: float) -> void:
 	_t += dt
+	day.tick(dt)
 
 
 ## How many beds have been made since the story paused for breath.
