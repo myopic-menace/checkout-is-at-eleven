@@ -2,6 +2,20 @@ name: Check
 on:
   pull_request:
 jobs:
+  story: # shared between four machines, since one slow one can't do all of it in time
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [0/4, 1/4, 2/4, 3/4]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - name: Build the zip
+        run: tools/package.sh
+      - name: A robot plays the whole story in the built game
+        run: SHARE=${{ matrix.share }} tools/play_through.sh build/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64
   check:
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -12,8 +26,6 @@ jobs:
         run: python3 tools/american.py
       - name: Build the zip
         run: tools/package.sh
-      - name: A robot plays the whole story in the built game
-        run: tools/play_through.sh build/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64
       - name: Menus, controller, small games, saving and loading
         run: |
           timeout 200 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
