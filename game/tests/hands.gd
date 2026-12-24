@@ -1365,6 +1365,16 @@ func motel() -> void:
 		await press(JOY_BUTTON_A)
 		await frames(8)
 	check(g.story.now.id == "rest" and l.all().size() == 1 and l.putting().is_empty(), "it can be left for another day")
+	G.flags["trouble"] = {"k": "gnomes", "seed": 3, "day": g.story.rounds.season.rested(), "done": false}
+	G.flags["fixing"] = true
+	g.story.rounds.trouble.add_steps()
+	g.story.n = g.story.index["o_0"]
+	await g.story.begin_step()
+	await frames(20)
+	await press(JOY_BUTTON_START)
+	await pick("Leave this job")
+	await frames(40)
+	check(g.story.now.id == "rest" and page() == null and g.busy == 0 and not g.story.rounds.trouble.on(), "and so can any errand, from the pause menu")
 
 
 func s_(id: String) -> Variant: return g.place.things.get(id)

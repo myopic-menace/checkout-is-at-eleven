@@ -236,6 +236,7 @@ func pause(why := "It'll wait for you.") -> void:
 			out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
 	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag(), 0, "Things from dreams, postcards, and who wants what."])
 	if story.rounds.bell.on and not midway: rows.append(["That's enough bells", func() -> void: out.call(); story.rounds.bell.left = 0.0, 0, "The night's added up, and you go to bed."])
+	if G.step_id.begins_with("o_") and not midway: rows.append(["Leave this job", func() -> void: out.call(); story.rounds.leave_off(), 0, "It'll keep, or it won't."])
 	rows.append(["What was said", func() -> void: _over(Said.new({"back": close_top})), 0, "In case somebody was talking while you were."])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
 	if not midway:
