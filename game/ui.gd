@@ -515,6 +515,7 @@ func _buttons() -> void:
 	if talk_more.text != "": talk_more.text = _next_words()
 
 
+var _settle := 0.0
 var _later: Array = [] # news there's no room for yet
 
 
@@ -618,7 +619,6 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 
 func _process(dt: float) -> void:
 	_buttons()
-	toasts.offset_bottom = move_toward(toasts.offset_bottom, -128.0 if hints.text != "" else -60.0, dt * 400.0) # news goes up a bit, over anything worth knowing
 	_asked += dt
 	saved = maxf(0.0, saved - dt)
 	_saved.modulate.a = minf(1.0, saved * 2.0)
@@ -664,7 +664,15 @@ func _process(dt: float) -> void:
 	var low := -60.0
 	if talk.visible: low = minf(low, talk.global_position.y - size.y - 14.0)
 	elif hints.text != "" and hints.is_visible_in_tree() and size.x / 2 - Kit.ui.get_string_size(hints.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x / 2 < 450.0: low = hints.offset_top - 8.0 # there's something being said along there
-	toasts.offset_bottom = move_toward(toasts.offset_bottom, low, dt * 2600.0)
+	var news := Vector2.ZERO # how big it all is
+	for c: Control in toasts.get_children(): news = Vector2(maxf(news.x, c.size.x), news.y + c.size.y + 6.0)
+	var over_it := false # and it keeps off whatever there is to press, down in that corner
+	if prompt.visible and news.y > 0.0:
+		var b := prompt.get_rect().grow(6.0)
+		over_it = b.intersects(Rect2(toasts.position.x, size.y + toasts.offset_bottom - news.y, news.x, news.y))
+		if b.intersects(Rect2(toasts.position.x, size.y + low - news.y, news.x, news.y)): low = b.position.y - size.y
+	_settle = _settle + dt if low > toasts.offset_bottom else 0.0 # up at once, but not down again in the gap between one line and the next
+	if _settle == 0.0 or _settle > 0.4 or over_it: toasts.offset_bottom = move_toward(toasts.offset_bottom, low, dt * 2600.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
 	_arrow.queue_redraw()
 
