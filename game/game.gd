@@ -1003,9 +1003,11 @@ func _reach() -> void:
 	near = ""
 	if busy == 0 and not aloft:
 		var best := 90.0
+		var jobs: Array = story.town.errands() if G.place == "town" else []
 		for id: String in place.things:
 			var d := _in_reach(id)
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
+			elif d < 90.0 and id in jobs: d -= 2.0 # and then the pink ones
 			if d < best and story.usable(id):
 				best = d
 				near = id

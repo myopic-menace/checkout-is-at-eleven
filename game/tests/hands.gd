@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "riding", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, riding, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
+	if only in ["sticks", "finds", "games", "cart", "riding", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, finds, games, cart, riding, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -255,6 +255,92 @@ func pages() -> void:
 
 
 ## Every row on the settings page does something you'd notice, and it's still so the next time.
+## A real stick: never quite straight, and never quite still.
+func shove(v: Vector2, long: int) -> void:
+	for i in long:
+		stick(v + Vector2(sin(i * 1.7), cos(i * 2.3)) * 0.06)
+		await frames(1)
+	stick(Vector2.ZERO)
+	await frames(3)
+
+
+func sticks() -> void:
+	await press(JOY_BUTTON_START)
+	await pick("Settings")
+	await frames(3)
+	var m := page() as Mini.Menu
+	m.at_ = 0
+	await shove(Vector2(0.3, 0.9), 14)
+	check(m.at_ == 1, "a crooked push of a real stick is one row down, and nothing sideways")
+	await shove(Vector2(0.0, 0.95), 70)
+	check(m.at_ > 4, "holding it runs on")
+	await shove(Vector2(0.0, 0.95), 260)
+	check(m.at_ == m.rows.size() - 1, "and stops at the end")
+	await shove(Vector2(0.0, 0.95), 14)
+	check(m.at_ == 0, "and another push goes round")
+	m.at_ = 1
+	var was := Settings.music
+	Settings.music = 0.0
+	down(JOY_BUTTON_DPAD_RIGHT, true)
+	await frames(80)
+	down(JOY_BUTTON_DPAD_RIGHT, false)
+	await frames(3)
+	check(Settings.music > 0.35, "the music goes on getting louder while you hold it")
+	Settings.music = was
+	await press(JOY_BUTTON_B)
+	await press(JOY_BUTTON_B)
+	check(page() == null and not get_tree().paused, "and out")
+	var bed := Small.Bed.new()
+	g.play(bed)
+	await frames(60)
+	check(g.way_out() and g.ui.leave.text != "", "a small game says there's a way out")
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	check(get_tree().paused and page() is Mini.Menu, "B's the way out of it")
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	check(not get_tree().paused and is_instance_valid(bed) and not bed.ended, "B again, and it's still there")
+	await press(JOY_BUTTON_B)
+	await pick("Skip this bit")
+	for i in 600:
+		if not g.way_out() and page() == null: break
+		await frames(1)
+	check(page() == null, "and it can be skipped")
+
+
+## Something found, whose it is, and which of it all the arrow goes after.
+func finds() -> void:
+	await jump("room5")
+	await beside("lost_camera")
+	await press(JOY_BUTTON_A)
+	await read_on()
+	await frames(4)
+	check(G.has("camera") and g.ui.extra.size() == 1, "a camera, and a pink arrow to whoever's missing it")
+	var story := g.ui.target as Vector3
+	var goal: String = g.ui.goal_label.text
+	await press(JOY_BUTTON_Y)
+	(page() as Bag).turn_to(2)
+	var b := page() as Bag
+	check(b.notes.any(func(q: Array) -> bool: return "Sol" in q[0] and "camera" in q[0]), "the notes say whose it is")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await snap("notes-follow")
+	await press(JOY_BUTTON_A)
+	check(b.followed(1), "and it can be picked for the arrow")
+	await press(JOY_BUTTON_B)
+	await frames(6)
+	check(g.ui.target != story and "Sol" in g.ui.goal_label.text and g.ui.extra.is_empty(), "so the yellow arrow goes there, and the corner says so")
+	G.save()
+	g.begin(true)
+	await frames(60)
+	await read_on()
+	check("Sol" in g.ui.goal_label.text, "it's still picked after coming back")
+	await beside("@Sol")
+	await press(JOY_BUTTON_A)
+	await read_on()
+	await frames(6)
+	check(G.did("back_camera") and g.ui.goal_label.text == goal and not G.flags.has("follow"), "and once it's given back it's the story again")
+
+
 func settings() -> void:
 	var was := {}
 	for k: String in Settings.USUAL: was[k] = Settings.get(k)
