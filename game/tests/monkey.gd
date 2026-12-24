@@ -42,6 +42,16 @@ func _ready() -> void:
 	get_tree().quit(bad)
 
 
+var _was := 0
+
+
+func _process(_dt: float) -> void: # somebody's finished something twice
+	if g and g.busy < 0 and _was >= 0:
+		bad += 1
+		print("BELOW NOTHING at ", g.story.now.get("id", "nothing"), " in ", G.place)
+	if g: _was = g.busy
+
+
 func _land(id: String) -> void:
 	get_tree().paused = false
 	if g.playing: # the way anybody would
@@ -104,7 +114,7 @@ func _fiddle(long: int) -> void:
 ## Everything shut, everybody finished talking: can you still walk?
 func _settle(id: String, again := true) -> void:
 	for i in 1500:
-		if i % 50 == 0: Controls.reset() # it might have been in the middle of moving one
+		Controls.reset() # it might have been in the middle of moving one
 		if not g.playing: # it's gone to the title, and that's allowed
 			if g.busy > 0: # half way through making somebody new
 				await _pad(JOY_BUTTON_B)
@@ -114,6 +124,7 @@ func _settle(id: String, again := true) -> void:
 		if get_tree().paused or g.ui.over.get_child_count() > 0 and not g.game_on: await _pad(JOY_BUTTON_B)
 		elif g.ui.over.get_child_count() > 0: g.game_on.robot = true
 		elif g.busy == 0: break
+		if g.ui._asking and rng.randf() < 0.6: await _pad(JOY_BUTTON_DPAD_DOWN) # some of them only take the right answer
 		if (g.ui.talk.visible or g.busy > 0) and not get_tree().paused: await _pad(JOY_BUTTON_A)
 		for k in 4: await get_tree().process_frame
 	for i in 60: await get_tree().process_frame # and the lights to come up
