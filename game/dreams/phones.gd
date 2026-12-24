@@ -36,7 +36,9 @@ func build() -> void:
 		var at_ := Vector2(3.0 + fmod(i * 23.7, 70.0), 3.0 + fmod(i * 13.9, 54.0))
 		if clear.any(func(q: Vector2) -> bool: return q.distance_to(at_) < (9.5 if q == BIG else 4.6) or (absf((at_.x - q.x) - (at_.y - q.y)) < 5.0 and at_.x > q.x and at_.x < q.x + (12.0 if q == BIG else 8.0))): continue
 		add("d_phonetree", at_.x, at_.y, i * 60, {"n": i % 8, "dark": i % 3 > 0}, {"s": 1.0 + (i % 4) * 0.35, "solid": true})
-	for i in 70: add("mushroom", 2.0 + fmod(i * 17.9, 72.0), 2.0 + fmod(i * 7.3, 56.0), i * 40, {}, {"s": 0.6 + (i % 3) * 0.5})
+	for i in 70:
+		var at_ := Vector2(2.0 + fmod(i * 17.9, 72.0), 2.0 + fmod(i * 7.3, 56.0))
+		if at_.distance_to(BIG) > 8.5: add("mushroom", at_.x, at_.y, i * 40, {}, {"s": 0.6 + (i % 3) * 0.5})
 	add("d_bigphone", BIG.x, BIG.y, 40, {}, {"id": "big", "name": "The big phone", "s": 4.0}); p.things["big"].reach = 9.4
 	who("Theo", 58.4, 44.4, 45, "ground")
 	add("table", 58.4, 43.8, 0, {}, {"s": 1.4}); add("d_lampwave", 60.2, 43.4, 0, {"c": "ffd8a0"}, {"solid": true})

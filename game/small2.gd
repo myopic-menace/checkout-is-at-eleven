@@ -48,7 +48,7 @@ class Pairs extends Mini:
 		Sound.play("paper", -10.0, 1.1)
 		if up.size() == 2:
 			tries += 1
-			hold = 1.15 if Settings.easy else 0.85
+			hold = Settings.by(1.15, 0.85)
 
 	func _input(e: InputEvent) -> void:
 		for i in 4:
@@ -123,8 +123,8 @@ class Basket extends Mini:
 			x = clampf(x + Controls.stick().x * dt * 720.0, -380.0, 380.0)
 		next -= dt
 		if next <= 0.0:
-			next = (1.05 if Settings.easy else 0.82) - minf(got, 10) * 0.02
-			falling.append([randf_range(-360, 360), -250.0, randf_range(230, 320) * (0.8 if Settings.easy else 1.0), randf() < 0.24, randf() * TAU])
+			next = Settings.by(1.05, 0.82) - minf(got, 10) * 0.02
+			falling.append([randf_range(-360, 360), -250.0, randf_range(230, 320) * Settings.by(0.8, 1.0), randf() < 0.24, randf() * TAU])
 		for q: Array in falling.duplicate():
 			q[1] += q[2] * dt
 			q[4] += dt * 1.4
@@ -185,7 +185,7 @@ class Chop extends Mini:
 	const WHAT := ["e8782e", "8ab858", "e8482e", "8a2a4a", "f0e8d0"]
 
 	func begin() -> void:
-		var beat := 0.62 if Settings.easy else 0.5
+		var beat := Settings.by(0.62, 0.5)
 		var k := 0.0
 		for bar: String in o.get("tune", ["x-x-", "x-xx", "x-x-", "xxx-", "x-x-", "x-xx", "xxxx", "x---"]):
 			for q in bar:
@@ -222,7 +222,7 @@ class Chop extends Mini:
 		if ended: return
 		knife = 1.0
 		for q: Array in notes:
-			if q[2] == 0 and absf(clock - q[0]) < (0.2 if Settings.easy else 0.15):
+			if q[2] == 0 and absf(clock - q[0]) < Settings.by(0.2, 0.15):
 				q[2] = 1
 				good += 1
 				run += 1
@@ -272,7 +272,7 @@ class Balance extends Mini:
 		ouch = maxf(0.0, ouch - dt)
 		if ended or ouch > 0.0: return
 		clock += dt
-		var hard := 0.7 if Settings.easy else 1.0
+		var hard := Settings.by(0.7, 1.0)
 		pace += (lean * 2.3 + sin(clock * 1.3) * 0.55 + sin(clock * 2.9 + 1.0) * 0.4 * (0.4 + gone)) * hard * dt
 		pace += Controls.stick().x * dt * 4.2
 		pace *= exp(-dt * 0.9)

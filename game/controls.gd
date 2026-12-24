@@ -5,14 +5,14 @@ static var pad := false
 const KEYS := {
 	"left": [KEY_A, KEY_LEFT], "right": [KEY_D, KEY_RIGHT], "up": [KEY_W, KEY_UP], "down": [KEY_S, KEY_DOWN],
 	"use": [KEY_E, KEY_SPACE, KEY_ENTER], "back": [KEY_ESCAPE, KEY_BACKSPACE], "run": [KEY_SHIFT], "tool": [KEY_F],
-	"next": [KEY_PERIOD, KEY_R], "prev": [KEY_COMMA, KEY_Q], "bag": [KEY_I, KEY_TAB], "pause": [KEY_ESCAPE, KEY_P], "near": [KEY_EQUAL], "farther": [KEY_MINUS]}
+	"next": [KEY_PERIOD, KEY_R], "prev": [KEY_COMMA, KEY_Q], "bag": [KEY_I, KEY_TAB], "pause": [KEY_ESCAPE, KEY_P], "map": [KEY_M], "near": [KEY_EQUAL], "farther": [KEY_MINUS]}
 const PAD := {
 	"use": [JOY_BUTTON_A], "back": [JOY_BUTTON_B], "tool": [JOY_BUTTON_X], "bag": [JOY_BUTTON_Y], "next": [JOY_BUTTON_RIGHT_SHOULDER], "prev": [JOY_BUTTON_LEFT_SHOULDER],
-	"pause": [JOY_BUTTON_START], "left": [JOY_BUTTON_DPAD_LEFT], "right": [JOY_BUTTON_DPAD_RIGHT], "up": [JOY_BUTTON_DPAD_UP], "down": [JOY_BUTTON_DPAD_DOWN]}
+	"pause": [JOY_BUTTON_START], "map": [JOY_BUTTON_BACK], "left": [JOY_BUTTON_DPAD_LEFT], "right": [JOY_BUTTON_DPAD_RIGHT], "up": [JOY_BUTTON_DPAD_UP], "down": [JOY_BUTTON_DPAD_DOWN]}
 const AXES := {"left": [JOY_AXIS_LEFT_X, -1.0], "right": [JOY_AXIS_LEFT_X, 1.0], "up": [JOY_AXIS_LEFT_Y, -1.0], "down": [JOY_AXIS_LEFT_Y, 1.0],
 	"run": [JOY_AXIS_TRIGGER_RIGHT, 1.0], "near": [JOY_AXIS_RIGHT_Y, -1.0], "farther": [JOY_AXIS_RIGHT_Y, 1.0]}
 const NAMES := {"use": ["E", "A"], "back": ["Esc", "B"], "run": ["Shift", "RT"], "tool": ["F", "X"], "next": ["R", "RB"], "prev": ["Q", "LB"], "bag": ["I", "Y"],
-	"pause": ["Esc", "Start"], "move": ["WASD", "Left stick"], "zoom": ["+ and -", "Right stick"]}
+	"pause": ["Esc", "Start"], "map": ["M", "View"], "move": ["WASD", "Left stick"], "zoom": ["+ and -", "Right stick"]}
 
 
 static func set_up() -> void:

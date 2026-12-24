@@ -52,7 +52,7 @@ func build() -> void:
 	add("desk", 75.0, 50.0, 40, {}, {"id": "stall", "name": "Gil's stall", "solid": true, "look": "EVERYTHING MUST GO. (It's crossed out \"GO\". It's put \"COST SOMETHING\".)"})
 	add("crate", 72.6, 47.0, 10, {}, {"id": "basket", "name": "The big basket", "solid": true, "s": 1.3})
 	for i in 5: add("d_pricetag", TAGS[i].x, TAGS[i].y, 40, {"words": ["$9", "$14", "50c", "$3", "$99"][i]}, {"id": "tag%d" % i, "name": ["On the breeze", "On a robin", "On the shade", "On some moss", "On the sunset"][i], "fix": true, "free": true, "s": 1.5, "look": ["$9. THE BREEZE. (Per gust.)", "$14. ROBIN. (Batteries included.) The robin looks embarrassed.", "50c. SHADE. (Discount after dark.)", "$3. MOSS. (Hand reared.)", "$99. THE SUNSET. (Ask about our layaway.)"][i]}); p.things["tag%d" % i].reach = 2.6
-	add("d_scales", 66.0, 36.6, 0, {}, {"id": "scales", "name": "The weighing machine", "solid": true, "look": "You get on. \"ELEVEN,\" it says. It doesn't say eleven what."})
+	add("d_scales", 56.0, 35.6, 0, {}, {"id": "scales", "name": "The weighing machine", "solid": true, "look": "You get on. \"ELEVEN,\" it says. It doesn't say eleven what."})
 	for i in 7: add("lamppost", [88, 72, 58, 44, 30, 18, 90][i], [50, 58, 48, 42, 42, 38, 30][i], 0, {}, {"solid": true})
 	bed(48.0, 26.0, 0, "a8b840", true)
 	sock(90.0, 12.0)

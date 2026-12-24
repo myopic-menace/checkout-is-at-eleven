@@ -248,9 +248,13 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		n.set_meta("wall", true)
 	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
 		block(n.position, s * float(use.get("s", 1.0)), turn, n)
+	if s.x > 0.3 and s.z > 0.3 and s.y > 0.3 and use.get("y", 0.0) < 0.3 and not n.has_meta("wall"): stood.append([kind, n.position, turn, Vector2(s.x, s.z) * float(use.get("s", 1.0))])
 	if use.has("id"):
 		add_thing(use["id"], n, use.get("name", kind.capitalize()), use.get("look", ""), use.get("reach", 0.75 + maxf(s.x, s.z) * 0.5))
 	return n
+
+
+var stood := [] # what's standing where, and how much room it takes: tests/apart.gd looks for things in one another
 
 
 func add_thing(id: String, n: Node3D, name_: String, look := "", reach := 1.2) -> void:
@@ -700,6 +704,14 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	for q in grid.get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true):
 		out.append(Vector3(q.x, 0, q.y))
 	return out
+
+
+## What colour the ground is, for the map.
+func paint(x: int, z: int) -> Color: return _ground_c[z * w + x]
+
+
+func underfoot(p: Vector3) -> int:
+	return _ground_p[clampi(floori(p.z), 0, d - 1) * w + clampi(floori(p.x), 0, w - 1)]
 
 
 func room_of(p: Vector3) -> int:

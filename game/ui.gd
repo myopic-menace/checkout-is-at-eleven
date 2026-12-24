@@ -52,6 +52,9 @@ var _choice := 0
 var _asking := false
 var _arrow: Control
 var speed := 46.0
+var _breath := 0.0 # a stop at the end of a sentence
+var _asked := 9.0 # seconds since the question was put
+var _options: Array = []
 var extra: Array = [] # and for a side job, where that is
 var target: Variant = null # where the goal is, on screen
 var stage: Stage
@@ -123,11 +126,11 @@ func _ready() -> void:
 	clock.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.1, 0.92))
 	clock.add_theme_constant_override("outline_size", 9)
 	_place(clock, [1, 0, 1, 0], [-300, 14, -22, 46])
-	hints = words("", 19, Color("d2d8cf"))
+	hints = words("", 24, AMBER)
 	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hints.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # it's often over a sunny pavement
-	hints.add_theme_constant_override("outline_size", 7)
-	_place(hints, [0, 1, 1, 1], [0, -38, 0, -10])
+	hints.add_theme_constant_override("outline_size", 9)
+	_place(hints, [0, 1, 1, 1], [0, -112, 0, -78])
 	prompt = panel(Color(0.06, 0.035, 0.09, 0.9), Color(0.48, 0.91, 0.85, 0.6), 7)
 	prompt_label = words("", 21)
 	prompt.add_child(prompt_label)
@@ -308,14 +311,23 @@ func _heat(text: String) -> float:
 	return clampf(hot + text.count("!") * 0.3 - (0.5 if text.begins_with("...") else 0.0), 0.0, 1.0)
 
 
+const PACE := [30.0, 46.0, 80.0, 100000.0] # letters a second, by Settings.reading
+
+
 func say(who: String, text: String, alias := "") -> void:
+	speed = PACE[Settings.reading]
+	_breath = 0.0
 	talk.visible = true
 	_mood = "wow" if _heat(text) >= 0.6 else ""
 	_set_face(who)
 	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if painted.visible else SubViewport.UPDATE_ALWAYS
-	talk_name.text = alias if alias != "" else Cast.called(who)
+	var aloud := alias != "*" # or it's only been noticed
+	talk_name.text = "" if not aloud else alias if alias != "" else Cast.called(who)
+	talk_name.visible = aloud
+	talk_text.add_theme_color_override("font_color", TEXT if aloud else Color("e6cfae"))
 	talk_name.add_theme_color_override("font_color", Cast.ink(who))
 	talk_text.text = text
+	Said.note(talk_name.text, text, Cast.ink(who))
 	talk_text.visible_characters = 0
 	_shown = 0.0
 	_full = false
@@ -325,7 +337,7 @@ func say(who: String, text: String, alias := "") -> void:
 		c.queue_free()
 	talk_more.text = ""
 	if _face_person:
-		_face_person.talking = 9.0
+		_face_person.talking = 9.0 if aloud else 0.0
 
 
 func finish_line() -> void:
@@ -343,6 +355,8 @@ func line_done() -> bool:
 
 func ask(options: Array) -> void:
 	_asking = true
+	_asked = 0.0
+	_options = options
 	talk.visible = true
 	finish_line()
 	talk_more.text = ""
@@ -357,7 +371,7 @@ func ask(options: Array) -> void:
 		b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.add_theme_font_size_override("font_size", 24)
 		b.mouse_entered.connect(func() -> void: _choice = i; _mark())
-		b.pressed.connect(_pick.bind(i))
+		b.pressed.connect(func() -> void: if not _too_soon(): _pick(i))
 		choices.add_child(b)
 	_mark.call_deferred()
 
@@ -378,9 +392,15 @@ func _mark() -> void:
 		i += 1
 
 
+## Still pressing through what they said. That's not an answer.
+func _too_soon() -> bool:
+	return _asked < 0.35
+
+
 func _pick(i: int) -> void:
 	if not _asking:
 		return
+	if i < _options.size(): Said.note("", "> " + str(_options[i]), DIM)
 	_asking = false
 	Sound.play("pick", -8.0)
 	for c in choices.get_children():
@@ -396,6 +416,9 @@ func hush() -> void:
 
 func handle(e: InputEvent) -> bool:
 	if not talk.visible:
+		if card.modulate.a > 0.4 and (e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed)): # they've read it
+			for t: Tween in _showing: if t.is_valid(): t.set_speed_scale(7.0)
+			return true
 		return false
 	if _asking:
 		var n := 0
@@ -411,7 +434,7 @@ func handle(e: InputEvent) -> bool:
 			_choice = (_choice + n - 1) % n
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_use"):
-			_pick(_choice)
+			if not _too_soon(): _pick(_choice)
 			return true
 		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + n:
 			_pick(e.keycode - KEY_1)
@@ -516,8 +539,12 @@ func fade(to: float, secs := 0.5, c := Color.BLACK) -> void:
 	await t.finished
 
 
+var _showing: Array[Tween] = [] # what a press hurries along
+
+
 ## A few words on black, or under a painting.
 func title(small: String, big: String, secs := 2.6, over_ : Texture2D = null) -> void:
+	_showing = []
 	card_small.text = small
 	card_big.text = big
 	card.alignment = BoxContainer.ALIGNMENT_END if over_ else BoxContainer.ALIGNMENT_CENTER
@@ -525,6 +552,7 @@ func title(small: String, big: String, secs := 2.6, over_ : Texture2D = null) ->
 	if over_:
 		look_at_view(over_, secs + 1.0)
 	var t := create_tween()
+	_showing.append(t)
 	t.tween_property(card, "modulate:a", 1.0, 0.5)
 	t.tween_interval(secs)
 	t.tween_property(card, "modulate:a", 0.0, 0.5)
@@ -537,6 +565,7 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 	view.pivot_offset = size / 2
 	view.scale = Vector2.ONE * 1.06
 	var t := create_tween()
+	_showing.append(t)
 	t.tween_property(view, "modulate:a", 1.0, 0.35)
 	t.parallel().tween_property(view, "scale", Vector2.ONE, secs + 0.4)
 	t.tween_interval(maxf(0.0, secs - 0.9 - 0.4))
@@ -547,6 +576,7 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 
 func _process(dt: float) -> void:
 	_buttons()
+	_asked += dt
 	if painted.visible and talk.visible: # it nods along while it talks, leans in when it's loud, and sinks when it trails off
 		_bob = _bob + dt * (11.0 + _loud * 7.0) if not _full else 0.0
 		_pop = maxf(0.0, _pop - dt * 5.0)
@@ -556,8 +586,17 @@ func _process(dt: float) -> void:
 		painted.scale = painted.scale.lerp(Vector2(near - up * 0.008, near + up * (0.022 + _loud * 0.02)), minf(1.0, dt * 16.0))
 		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * (0.012 + _loud * 0.02) if not _full else 0.0, minf(1.0, dt * 10.0))
 	if talk.visible and not _full:
-		_shown += dt * speed
-		talk_text.visible_characters = int(_shown)
+		_breath -= dt
+		if _breath <= 0.0:
+			var was := int(_shown)
+			_shown += dt * speed
+			var s := talk_text.text
+			for i in range(was, mini(int(_shown), s.length() - 1)): # people breathe
+				if s[i] in ".!?,:" and s[i + 1] == " " and Settings.reading < 3:
+					_shown = i + 1.0
+					_breath = (0.09 if s[i] in ",:" else 0.2) * 46.0 / speed
+					break
+			talk_text.visible_characters = int(_shown)
 		if _shown >= talk_text.text.length():
 			finish_line()
 	for b: Array in barks.duplicate():

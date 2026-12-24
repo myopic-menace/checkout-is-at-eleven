@@ -33,6 +33,18 @@ func press(b: JoyButton) -> void:
 		await frames(2)
 
 
+## Goes down a menu to the row that says that, and picks it.
+func pick(label: String, then := JOY_BUTTON_A) -> void:
+	var m := page() as Mini.Menu
+	for i in m.rows.size():
+		var s: String = m.rows[m.at_][0].call() if m.rows[m.at_][0] is Callable else m.rows[m.at_][0]
+		if s.begins_with(label):
+			await press(then)
+			return
+		await press(JOY_BUTTON_DPAD_DOWN)
+	check(false, "there's a row called " + label)
+
+
 func stick(v: Vector2) -> void:
 	for a in 2:
 		var e := InputEventJoypadMotion.new()
@@ -160,15 +172,21 @@ func pages() -> void:
 	await press(JOY_BUTTON_START)
 	check(page() is Mini.Menu, "start pauses")
 	await snap("pause")
-	await press(JOY_BUTTON_DPAD_DOWN)
-	await press(JOY_BUTTON_DPAD_DOWN)
-	await press(JOY_BUTTON_A)
+	await pick("What was said")
+	check(page() is Said and not Said.lines.is_empty(), "what was said can be read again")
+	await snap("said")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	await pick("Settings")
 	check(page().head == "Settings", "settings open")
 	await snap("settings")
-	await press(JOY_BUTTON_DPAD_DOWN)
-	await press(JOY_BUTTON_DPAD_DOWN)
+	await pick("Buttons")
+	check(page() is Said.Buttons, "and the buttons are written down")
+	await snap("buttons")
+	await press(JOY_BUTTON_B)
+	await frames(4)
 	var was: int = Settings.pixels
-	await press(JOY_BUTTON_DPAD_RIGHT)
+	await pick("Picture", JOY_BUTTON_DPAD_RIGHT)
 	check(Settings.pixels != was, "right changes a setting")
 	while Settings.pixels != was: await press(JOY_BUTTON_DPAD_RIGHT)
 	var hard := Settings.level
@@ -179,7 +197,30 @@ func pages() -> void:
 	await press(JOY_BUTTON_B)
 	await press(JOY_BUTTON_B)
 	await frames(4)
-	check(page() == null and g.busy == 0, "and B goes all the way back")
+	check(page() == null and g.busy == 0 and not get_tree().paused, "and B goes all the way back")
+	# the map, and going by it
+	await jump("room5")
+	await press(JOY_BUTTON_BACK)
+	check(page() is Bag and (page() as Bag).tab == 3, "View opens the map")
+	await snap("map")
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	check(page() == null and g.busy == 0 and g.near == "door5", "and it goes straight to where you're wanted (%s)" % g.near)
+	await jump("maureen")
+	await press(JOY_BUTTON_BACK)
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	check(g.near == "@Maureen", "indoors as well (%s)" % g.near)
+	# stopping in the middle of something
+	await press(JOY_BUTTON_A)
+	await frames(10)
+	var words: String = g.ui.talk_text.text
+	await press(JOY_BUTTON_START)
+	check(get_tree().paused and page() is Mini.Menu and g.ui.talk.visible, "start pauses in the middle of a sentence")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(not get_tree().paused and g.ui.talk_text.text == words, "and it's picked up again")
+	await read_on()
 
 
 func games() -> void:
@@ -187,8 +228,14 @@ func games() -> void:
 	var run := func(m: Mini) -> void:
 		score[0] = -1.0
 		score[0] = await g.play(m)
+	run.call(Small.Spot.new({"lines": ["One.", "Two.", "Three."]}))
+	await frames(60)
+	await press(JOY_BUTTON_START)
+	await pick("Skip this bit")
+	await frames(300)
+	check(score[0] >= 0.0 and page() == null, "a small game can be skipped")
 	run.call(Small.Bed.new({}))
-	await frames(20)
+	await frames(70)
 	await snap("bed")
 	var bed := page() as Small.Bed
 	while not bed.ended: await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][bed.todo[bed.n]])
@@ -218,7 +265,7 @@ func games() -> void:
 	check(sled.ended and sled.got > 0, "a tray can be ridden to the bottom, with %d mittens" % sled.got)
 	await frames(200)
 	run.call(Small.Wheel.new({"prizes": ["One.", "Two.", "Three."]}))
-	await frames(60)
+	await frames(110)
 	var wheel := page() as Small.Wheel
 	await press(JOY_BUTTON_A)
 	for i in 600:
@@ -245,10 +292,54 @@ func games() -> void:
 	check(stack.ended, "pillows can be stacked")
 	await frames(200)
 	run.call(Small.Swing.new({"head": "The first"}))
-	await frames(40)
+	await frames(80)
 	var swing := page() as Small.Swing
 	await press(JOY_BUTTON_A)
 	check(swing.ended, "a golf ball can be hit")
+	await frames(120)
+	run.call(Small2.Pairs.new({"n": 4}))
+	await frames(60)
+	var pairs := page() as Small2.Pairs
+	for i in 60: # looking where every one of them is would be cheating, so this is
+		if pairs.ended: break
+		var to := pairs.cards.find_custom(func(q: Array) -> bool: return not q[2]) if pairs.up.is_empty() else -1
+		for k in pairs.cards.size(): if to < 0 and k != pairs.up[0] and pairs.cards[k][0] == pairs.cards[pairs.up[0]][0]: to = k
+		while pairs.at != to: await press(JOY_BUTTON_DPAD_RIGHT if pairs.at % Small2.Pairs.ACROSS != to % Small2.Pairs.ACROSS and pairs.at + 1 < pairs.cards.size() else JOY_BUTTON_DPAD_DOWN if pairs.at / Small2.Pairs.ACROSS != to / Small2.Pairs.ACROSS else JOY_BUTTON_DPAD_LEFT)
+		await press(JOY_BUTTON_A)
+		await frames(80)
+	check(pairs.ended and score[0] != 0.0, "socks can be paired up with the d-pad")
+	await frames(120)
+	run.call(Small2.Basket.new({"n": 4}))
+	await frames(4)
+	var basket := page() as Small2.Basket
+	for i in 5400:
+		if basket.ended: break
+		var low: Array = []
+		for q: Array in basket.falling: if not q[3] and (low.is_empty() or q[1] > low[1]) and q[1] < 200.0: low = q
+		stick(Vector2(clampf((low[0] - basket.x) / 30.0, -1, 1) if not low.is_empty() else 0.0, 0))
+		await frames(1)
+	stick(Vector2.ZERO)
+	check(basket.ended, "pears can be caught")
+	await frames(120)
+	run.call(Small2.Chop.new({"tune": ["x-x-", "x-xx"]}))
+	await frames(4)
+	var chop := page() as Small2.Chop
+	for i in 1800:
+		if chop.ended: break
+		var due := chop.notes.filter(func(q: Array) -> bool: return q[2] == 0)
+		if not due.is_empty() and absf(chop.clock - due[0][0]) < 0.06: await press(JOY_BUTTON_A)
+		await frames(1)
+	check(chop.ended and chop.good >= 4, "a carrot can be chopped in time (%d of %d)" % [chop.good, chop.notes.size()])
+	await frames(160)
+	run.call(Small2.Balance.new({"n": 9}))
+	await frames(4)
+	var arm := page() as Small2.Balance
+	for i in 3600:
+		if arm.ended: break
+		stick(Vector2(clampf(-(arm.lean * 3.0 + arm.pace * 1.6), -1, 1), 0))
+		await frames(1)
+	stick(Vector2.ZERO)
+	check(arm.ended and arm.drops < 3, "nine plates can be carried, dropping them %d times" % arm.drops)
 	await frames(120)
 	# the real star and switchboard games, as they are in the dreams
 	await jump("laundry_peg")
@@ -335,8 +426,7 @@ func saving() -> void:
 	await jump("room7")
 	G.tips = 12.5
 	await press(JOY_BUTTON_START)
-	await press(JOY_BUTTON_DPAD_UP)
-	await press(JOY_BUTTON_A)
+	await pick("To the title")
 	await frames(30)
 	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 4, "back at the title, with a game to go back to")
 	G.wipe()
@@ -345,8 +435,7 @@ func saving() -> void:
 	await read_on()
 	check(g.playing and g.story.now.id == "room7" and G.tips == 12.5 and G.called == "Robin", "going back picks up where you were")
 	await press(JOY_BUTTON_START)
-	await press(JOY_BUTTON_DPAD_UP)
-	await press(JOY_BUTTON_A)
+	await pick("To the title")
 	await frames(30)
 	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_A)
@@ -360,8 +449,7 @@ func saving() -> void:
 	await read_on()
 	check(g.story.now.id == "maureen" and G.old().get("step_id", "") == "room7", "and the old one's put to one side")
 	await press(JOY_BUTTON_START)
-	await press(JOY_BUTTON_DPAD_UP)
-	await press(JOY_BUTTON_A)
+	await pick("To the title")
 	await frames(30)
 	check(page().rows.size() == 5, "The one before is on the title")
 	await press(JOY_BUTTON_DPAD_DOWN)
