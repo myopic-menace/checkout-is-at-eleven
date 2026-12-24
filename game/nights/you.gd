@@ -62,7 +62,7 @@ func evening() -> Array:
 		{"id": "form", "goal": "Talk to Maureen", "sub": "She's got something behind her back.", "at": "@Maureen", "do": _form},
 		{"id": "supper", "goal": "Sit down", "sub": "They've put the tables out, in the road. There's a chair with your name on it.", "at": "seat", "verb": "Sit down", "hour": 19.4, "do": _supper},
 		{"id": "night", "goal": "Go to bed", "sub": "You didn't wash up. They wouldn't let you see the sink.", "at": "yourbed", "verb": "Have a look", "hour": 21.5, "do": _fold},
-		{"id": "hall", "place": "hall", "goal": "Say goodnight to Room 11", "at": "door11", "verb": "Knock", "do": _hall},
+		{"id": "hall", "place": "hall", "goal": "Say goodnight to Room 11", "sub": "Down the hall. Keep going.", "at": "door11", "verb": "Knock", "do": _hall},
 		{"id": "bye", "goal": "Go and see Maureen", "sub": "It's twenty past eleven. In the MORNING.", "at": "@Maureen", "hour": 11.35, "do": _bye}]
 
 
@@ -219,6 +219,10 @@ func put_right(id: String) -> void:
 
 
 func _come() -> void:
+	lines.merge({"@Harlan": [[["Harlan", "I've got this end. You've got no end. That's the arrangement."]]], "@June": [[["June", "I'm giving it an eight. I'm not telling you what for."]]], "@Odette": [[["Odette", "I folded capes for thirty years. A sheet's only a cape that's calmed down."]]],
+		"@Aldo": [[["Aldo", "It's got four corners, and I've lost two of them. Don't help. I've got it. I've got ONE."]]], "@Professor Abara": [[["Professor Abara", "I've calculated the best way to fold it. It's to let Mavis do it."]]], "@Mavis": [[["Mavis", "Off your feet, dear. I'm eighty-one, and I'm enjoying it."]]],
+		"@Reggie": [[["Reggie", "One doesn't make a bed. One introduces it to its sheets."]]], "@Flo": [[["Flo", "I've walked round this one twice. It's flat! You don't get many flat ones!"]]], "@The Sea": [[["The Sea", "I've only got the one way of doing it. It does seem to come out smooth."]]],
+		"@The Full Moon": [[["The Full Moon", "I'm just holding the light. I'm good at that."]]], "@Winter": [[["Winter", "I've brought a white one. I've always got a white one."]]], "@Biscuit": ["He's got a pillowcase. He isn't giving it back. He's helping."]}, true)
 	for q: Array in HELP: if not p.folk.has(q[0]): who(q[0], q[1], q[2], q[3])
 	me("The Sea", 9.0, 37.0, 70, 1.2, {"n": 1})
 	me("The Full Moon", 55.0, 33.0, 300, 1.0, {})

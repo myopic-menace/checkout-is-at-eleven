@@ -873,7 +873,7 @@ func _would_help(tip_: String) -> bool:
 		"bag": return not G.keeps.is_empty()
 		"tool": return tool_id() != "" and place.bright and near != "" and story.now.has("tool")
 		"swap": return tools().size() > 1 and place.bright
-		"map": return G.place == "town" and G.did("tool_vacuum")
+		"map": return G.place == "town" and G.did("tool_vacuum") and not story.now.has("live")
 		"pink": return G.place == "town" and Keeps.LOST.keys().any(func(k: String) -> bool: return G.has(k))
 		"follow": return G.did("told_pink") and G.place == "town" and not story.town.jobs().is_empty() and not G.flags.has("follow")
 		"zoom": return G.seconds > 420.0

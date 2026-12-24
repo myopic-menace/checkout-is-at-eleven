@@ -414,6 +414,9 @@ func _arrow() -> void:
 	if now.has("arrow"):
 		var to: Variant = now.arrow.call()
 		if to != null: g.ui.target = to
+	if now.has("live") and not _pushed.is_empty() and is_instance_valid(_pushed[0]) and absf(G.seconds - _pushed[1]) < 0.5: # first to what wants pushing, and then to where it goes
+		var it: Vector3 = _pushed[0].position
+		if (it - g.you.position).length() > _pushed[2]: g.ui.target = it + Vector3(0, 2.6, 0)
 	if rounds.day.rule() == "lost": g.ui.target = null
 	var d := dream()
 	if d and d.p == g.place and g.ui.target != null:
@@ -457,9 +460,12 @@ func _homeward(at: Vector3, home: Vector3) -> Vector3:
 
 
 ## Something too big to carry, that goes where it's pushed from. Whether it's home yet. It'd rather go home than not.
+var _pushed := [] # what's being pushed about, when it last was, and how near is near enough to be getting on with it
+
 func herd(n: Node3D, home: Vector3, dt: float, near_ := 4.2, pace := 1.7, there := 3.0, wide := 1.4) -> bool:
 	if n == null or not is_instance_valid(n): return false
 	_way_t -= dt
+	_pushed = [n, G.seconds, near_ + 3.0]
 	var p := g.place
 	var at := n.position * Vector3(1, 0, 1)
 	var d := at - g.you.position * Vector3(1, 0, 1)
