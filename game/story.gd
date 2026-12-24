@@ -19,6 +19,8 @@ var steps: Array = []
 var index := {}
 var n := 0
 var now := {}
+var _after := "" # what the arrow is on, when there are a few
+var _think := 0.0 # when it looks for a nearer one
 var dreams := {}
 var town: Town
 var days: Days
@@ -328,18 +330,35 @@ func _finish_live() -> void:
 	await advance()
 
 
+## Which of these is least of a walk. In a dream with stairs, what looks nearest can be twice round the outside.
+func _least(l: Array) -> String:
+	var me := g.you.position
+	var near := func(a: String, b: String) -> bool: return g.place.things[a].at.distance_to(me) < g.place.things[b].at.distance_to(me)
+	l.sort_custom(near)
+	if l.size() == 1 or dream() == null or g.place.things[l[0]].at.distance_to(me) < 3.0:
+		_after = l[0]
+		return _after
+	if not _after in l or G.seconds > _think or G.seconds < _think - 2.0:
+		_think = G.seconds + 1.5
+		var best := INF
+		var was := _after
+		for id: String in l.slice(0, 8):
+			var d := g.place.trek(me, g.place.things[id].at) * (0.7 if id == was else 1.0)
+			if d < best:
+				best = d
+				_after = id
+	return _after
+
+
 func _arrow() -> void:
 	g.ui.target = null
 	g.ui.extra = []
 	if g.busy > 0: return
-	var best := INF
-	for id: String in targets(now) if not now.get("hide", false) else []:
-		if wants(id) and g.place.things.has(id):
-			var q: Dictionary = g.place.things[id]
-			var far: float = q.at.distance_to(g.you.position)
-			if far < best:
-				best = far
-				g.ui.target = q.at + Vector3(0, 2.3 if id.begins_with("@") else g._top_of(q) + 0.3, 0)
+	var l: Array = targets(now).filter(func(id: String) -> bool: return wants(id) and g.place.things.has(id)) if not now.get("hide", false) else []
+	if not l.is_empty():
+		var id := _least(l)
+		var q: Dictionary = g.place.things[id]
+		g.ui.target = q.at + Vector3(0, 2.3 if id.begins_with("@") else g._top_of(q) + 0.3, 0)
 	if now.has("arrow"):
 		var to: Variant = now.arrow.call()
 		if to != null: g.ui.target = to

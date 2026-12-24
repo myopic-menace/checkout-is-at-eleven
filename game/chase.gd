@@ -11,6 +11,7 @@ var barks: Array = []
 var fly := 0.35 # how high they hop
 var _t := 0.0
 var _aim: Node3D
+var _think := 0.0 # when to look round for a nearer one
 
 
 ## `make` puts one of them at a spot. It's told which one it is, and says what it made.
@@ -25,18 +26,26 @@ static func on(game: Game, goal: String, spots: Array, make: Callable, said: Arr
 	return c
 
 
-## It keeps to the same one till that's caught, or there's another right here. Otherwise it changes its mind halfway round a hill.
+## The one that's least of a walk. It keeps to that till it's caught, or there's another right here, and thinks again now and then.
 func nearest() -> Vector3:
-	var best := INF
-	var next: Node3D = null
+	var me := g.you.position
 	for q: Array in left:
-		var d: float = q[0].position.distance_to(g.you.position)
-		if q[0] == _aim: d = d * 0.4 - 2.0
-		if d < best:
-			best = d
-			next = q[0]
-	_aim = next
-	return (next.position if next else g.you.position) * Vector3(1, 0, 1)
+		if q[0] != _aim and q[0].position.distance_to(me) < 3.0 and (not _still(_aim) or _aim.position.distance_to(me) > 6.0): _aim = q[0]
+	if not _still(_aim) or _t > _think:
+		_think = _t + 2.0
+		var best := INF
+		var next: Node3D = null
+		for q: Array in left:
+			var d := g.place.trek(me, q[0].position)
+			if q[0] == _aim: d = d * 0.6 - 2.0
+			if d < best:
+				best = d
+				next = q[0]
+		_aim = next
+	return (_aim.position if _aim else me) * Vector3(1, 0, 1)
+
+
+func _still(n: Variant) -> bool: return is_instance_valid(n) and left.any(func(q: Array) -> bool: return q[0] == n)
 
 
 ## Whether that's all of them.

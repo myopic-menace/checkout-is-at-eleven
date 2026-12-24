@@ -206,9 +206,27 @@ func _roll(v: Vector3, i: int) -> void:
 		_v *= exp(-dt * 0.75 * drag)
 		b.rotate(Vector3(_v.z, 0.001, -_v.x).normalized(), _v.length() * dt)
 		if _v.length() < 0.35: break
-	_put(b.position * Vector3(1, 0, 1))
+	_put(_clear(b.position * Vector3(1, 0, 1), hole[1]))
 	b.rotation = Vector3.ZERO
 	g.cam_back()
+
+
+## A club's length, no penalty: it's never left where nobody could stand behind it. Not when it's in, or nearly.
+func _clear(at_: Vector3, hole: Vector3) -> Vector3:
+	if at_.distance_to(hole) < 1.5 or _roomy(at_): return at_
+	for r: float in [0.5, 1.0, 1.5, 2.0, 2.5]:
+		for k in 16:
+			var to := at_ + Vector3(r, 0, 0).rotated(Vector3.UP, k * TAU / 16)
+			if _roomy(to) and not p.hits((to + at_) / 2, 0.2) and _reachable(to): return to
+	return at_
+
+
+## Whether there's room to stand on any side of it.
+func _roomy(at_: Vector3) -> bool:
+	for k in 8:
+		var by := at_ + Vector3(1.3, 0, 0).rotated(Vector3.UP, k * TAU / 8)
+		if p.hits(by, 0.36) or p.floor_at(by) < -0.1: return false
+	return true
 
 
 ## In at the front, and out at the back.

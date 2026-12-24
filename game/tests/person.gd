@@ -2,7 +2,7 @@ extends Node
 ## Plays the way a person does: with a pretend controller's stick and buttons and nothing else, at the speed people walk and run,
 ## reading as it goes, and following the arrow. It's got none of the robot's shortcuts, so it finds what the robot steps over.
 ## Small games are handed over once they've opened, since tests/hands.gd plays those.
-## godot --headless --fixed-fps 30 --path game res://tests/person.tscn -- [--from=step] [--until=step] [--each] [--gait=run|walk|mixed|nosy] [--seed=1] [--rounds=days] [--cabins=key,key] [--sandbox=0] [--loud]
+## godot --headless --fixed-fps 30 --path game res://tests/person.tscn -- [--from=step] [--until=step] [--each] [--gait=run|walk|mixed|nosy] [--seed=1] [--rounds=days] [--cabins=key,key] [--sandbox=0] [--again=1] [--loud]
 
 const GIVE_UP := 210.0 # seconds of getting nowhere
 var g: Game
@@ -14,6 +14,7 @@ var loud := false
 var rounds := 0
 var stays := []
 var sandbox := -1
+var again := 0 # the second time round, and which mix
 var n := 0
 var held := {} # button: when to let go
 var step := ""
@@ -47,6 +48,7 @@ func _ready() -> void:
 		if a.begins_with("--rounds="): rounds = int(v)
 		if a.begins_with("--sandbox="): sandbox = int(v)
 		if a.begins_with("--cabins="): stays = Array(v.split(","))
+		if a.begins_with("--again="): again = int(v)
 		if a == "--each": each = true
 		if a == "--loud": loud = true
 	Game.tame = true
@@ -58,9 +60,9 @@ func _ready() -> void:
 	for i in 30: await get_tree().process_frame
 	for c in g.ui.over.get_children(): c.free()
 	g.busy = 0
-	if from == "" and stays.is_empty() and sandbox < 0:
+	if from == "" and stays.is_empty() and sandbox < 0 and again == 0:
 		g.begin(false)
-	else: _land(from if from != "" else "rest")
+	else: _land(from if from != "" else "rest" if again == 0 else g.story.steps[0].id)
 	ready_ = true
 
 
@@ -85,7 +87,11 @@ func _land(id: String) -> void:
 	if not stays.is_empty():
 		G.flags["fixed"] = {}
 		for f: String in Fixup.JOBS: G.flags.fixed[f] = true
+	if again > 0: G.flags["again"] = again
 	G.save()
+	if again > 0:
+		g.story.rounds.hand(g)
+		g.story.rounds.again.weave()
 	g.begin(true)
 
 

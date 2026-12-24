@@ -743,6 +743,16 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	return out
 
 
+## How far it is on foot, which isn't how far it is. Where there's no way on, the rest of it counts for a lot.
+func trek(a: Vector3, b: Vector3) -> float:
+	var out := 0.0
+	var was := a * Vector3(1, 0, 1)
+	for q in path(a, b):
+		out += was.distance_to(q)
+		was = q
+	return out + was.distance_to(b * Vector3(1, 0, 1)) * 4.0
+
+
 ## What colour the ground is, for the map.
 func paint(x: int, z: int) -> Color: return _ground_c[z * w + x]
 
