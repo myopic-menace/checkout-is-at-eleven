@@ -16,7 +16,7 @@ const LEAFLETS := [
 	"LULL. It's all little squares. Somebody's started filling them in. It's going to be a room key.",
 	"THE CLAUS FILE. It's a red folder, and it's been stamped, and stamped again. There's glitter in it. There's always going to be glitter in it.",
 	"They're all printed by the same people, it turns out. M. MENACE & CO. There's a small thumbprint by it."]
-const VAN := ["It's orange, mostly. One of the doors is blue, and used to be on something else. There's a flamingo on the roof. The number plate says OOPS.",
+const VAN := ["It's orange, mostly. One of the doors is blue, and used to be on something else. There's a flamingo on the roof. The license plate says OOPS.",
 	"There's a note in the window. \"BACK IN FIVE MINUTES. WE'VE GONE TO ASK.\" Under that, in different writing: \"I SAID IT WAS THE NEXT EXIT.\"",
 	"There's a map across both the front seats. It's been unfolded so far that it's got into the back.",
 	"It ticks as it cools down. It sounds like it's counting. It gets to nine, and starts again."]

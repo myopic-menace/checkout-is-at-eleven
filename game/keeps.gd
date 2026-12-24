@@ -4,7 +4,7 @@ class_name Keeps
 ## id: [name, picture, what it says about it]
 const ALL := {
 	"key5": ["Key to Room 5", "keep-cherry-key", "It smells of cherries. Everything Harlan touches does."],
-	"key7": ["Key to Room 7", "keep-pine-key", "A pine tree. Biscuit has had a go at it."],
+	"key7": ["Key to Room 7", "keep-pine-key", "A pine tree. Biscuit has took a swing at it."],
 	"key2": ["Key to Room 2", "keep-moon-key", "Always a bit cold."],
 	"key9": ["Key to Room 9", "keep-pool-key", "It's been to Lisbon without you."],
 	"key3": ["Key to Room 3", "keep-fish-key", "If you hold it to your ear, you're put on hold."],

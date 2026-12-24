@@ -149,7 +149,7 @@ func _otis(_id: String) -> void:
 	await g.talk(["He's standing on the walk in his socks. He's looking at the sky as if somebody had just had it done.", ["Otis", "It's BLUE."], ["You", "It does that."], ["Otis", "I'd seen pictures."], ["Otis", "There was a fellow came out of 10, and he went past me, and he said, \"Morning.\" And I said it BACK."]])
 	g.give("globe_beacon")
 	g.tip(11.0)
-	await g.talk([["Otis", "I'll do tonight. I want to do tonight. And then I thought I might have a go at... what comes after? Tuesdays? DAYTIME ones?"]])
+	await g.talk([["Otis", "I'll do tonight. I want to do tonight. And then I thought I might take a crack at... what comes after? Tuesdays? DAYTIME ones?"]])
 
 
 func _list11(_id: String) -> void:
