@@ -312,6 +312,13 @@ func _regulars() -> void:
 	var l: Array = Stories.ALL.keys().filter(func(k: String) -> bool: return not g.story.regulars.done(k) and (only == "" or k in only.split(",")))
 	if l.is_empty(): return done()
 	G.flags["rooms"] = [{"key": l[0], "room": g.story.dreams[l[0]].room, "seed": g.story.regulars.stays(l[0]) * 7919 + 12, "twist": "gold", "done": false}]
+func _pay_for(k: String) -> void:
+	set_process(false)
+	await g.story.rounds.sandbox.field._buy(k)
+	if not g.place.things.has("field_" + k): return fail("it never went up")
+	set_process(true)
+
+
 ## Everything else there is to do in a day, with no story to be getting on with.
 func _in_town() -> bool:
 	var rs := g.story.rounds
@@ -320,6 +327,14 @@ func _in_town() -> bool:
 	if rs.trouble.waiting():
 		_use("@" + rs.trouble.who())
 		return true
+	var field := rs.sandbox.field
+	for k: String in Field.ALL:
+		if not field.has(k) and G.tips >= Field.ALL[k][1]:
+			_pay_for(k)
+			return true
+		if field.has(k) and not tried.has("field %s%d" % [k, rs.season.rested()]) and (rs.season.rested() + field.got().find(k)) % 4 == 0:
+			if _use("field_" + k): tried["field %s%d" % [k, rs.season.rested()]] = true
+			return true
 	var l := rs.loose.all()
 	if l.size() > 2 or not l.is_empty() and rs.season.rested() % 3 == 2:
 		_use("@" + String(g.story.dreams[l[0].key].guest))

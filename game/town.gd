@@ -153,6 +153,7 @@ func build() -> Place:
 		hat.rotation.z = -0.12
 	s.fixup.build(p)
 	s.manner.build(p)
+	s.rounds.sandbox.field.build(p)
 	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)
@@ -328,7 +329,7 @@ func use(id: String) -> bool:
 	if id.begins_with("@"):
 		await chat(id.substr(1))
 		return true
-	if await s.strays.use(id) or s.rounds.sandbox.use(id): return true
+	if await s.strays.use(id) or await s.rounds.sandbox.use(id): return true
 	match id:
 		"mirror":
 			await mirror()

@@ -86,6 +86,7 @@ func _init() -> void:
 	sandbox = Sandbox.new()
 	sandbox.r = self
 	sandbox.nosy.r = self
+	sandbox.field.r = self
 	trouble = Trouble.new()
 	trouble.r = self
 
@@ -102,7 +103,7 @@ func hand(game: Game) -> void:
 	bell.s = s
 	again.g = game
 	again.s = s
-	for q: RefCounted in [loose, sandbox, trouble, sandbox.nosy]:
+	for q: RefCounted in [loose, sandbox, trouble, sandbox.nosy, sandbox.field]:
 		q.g = game
 		q.s = s
 

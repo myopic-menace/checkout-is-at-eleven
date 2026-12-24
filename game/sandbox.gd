@@ -9,6 +9,7 @@ var s: Story
 var r: Rounds
 var pending := {} # what's been picked, while somebody's being made to live in it
 var nosy := Nosy.new()
+var field := Field.new()
 var _nodes: Array = []
 var _for := ""
 
@@ -48,7 +49,7 @@ const RULES := {
 ## Things worth doing, in no order. Each is worth a stamp: [what's counted, how many, what it says on the card]
 const AIMS := [["rooms", 3, "Make three beds"], ["back", 1, "Walk a dream back to bed"], ["caught", 10, "Catch ten things in the street"], ["trouble", 1, "Put one thing right that went wrong"], ["rooms", 15, "Make fifteen beds"], ["mixed", 1, "Let two dreams find each other"],
 	["back", 5, "Walk five dreams back to bed"], ["trouble", 5, "Put five things right"], ["weeks", 1, "See a week out"], ["whims", 3, "Do three things for The Squirrel, if it's ever in charge"], ["caught", 50, "Catch fifty things in the street"], ["rooms", 50, "Make fifty beds"], ["out", 12, "Let a dozen dreams out. It's not a competition"],
-	["mixed", 6, "Let six pairs of dreams find each other"], ["back", 20, "Walk twenty dreams back to bed"], ["trouble", 20, "Put twenty things right"], ["weeks", 4, "See a month out"], ["rooms", 150, "Make a hundred and fifty beds"], ["caught", 200, "Catch two hundred things in the street"], ["weeks", 11, "Eleven weeks. Of course it's eleven"]]
+	["mixed", 6, "Let six pairs of dreams find each other"], ["back", 20, "Walk twenty dreams back to bed"], ["trouble", 20, "Put twenty things right"], ["weeks", 4, "See a month out"], ["rooms", 150, "Make a hundred and fifty beds"], ["field", 10, "Fill the field over the road"], ["weeks", 11, "Eleven weeks. Of course it's eleven"]]
 
 
 func on() -> bool: return G.flags.has("sandbox")
@@ -243,10 +244,12 @@ func guests(here: Dictionary) -> void:
 			if not here.has(who) and Town.SPOTS[who].has(s.town.part()):
 				var q: Array = spots(Town.SPOTS).get(who, {}).get(s.town.part(), [])
 				if not q.is_empty(): here[who] = q.slice(0, 3) + ["asleep"]
+	field.guests(here)
 
 
 func tick(dt: float) -> void:
 	nosy.tick(dt)
+	field.tick(dt)
 	if not on() or G.place != "town" or g.busy > 0 or g.robot or r.loose._in != "" or r.bell.on: return
 	if rule("wind"): g.push = Vector3(1, 0, 0).rotated(Vector3.UP, r._t * 0.11) * 0.8 * (0.5 + 0.5 * sin(r._t * 0.9))
 	if rule("bounce"): g.jump = absf(sin(r._t * 7.0)) * 0.5 * clampf(g.you.speed / 3.0, 0.0, 1.0)
@@ -343,9 +346,21 @@ func morning() -> void:
 
 
 func use(id: String) -> bool:
-	if id != "sand_board": return false
-	page(false)
+	if id != "sand_board": return await field.use(id)
+	board()
 	return true
+
+
+func board() -> void:
+	g._over(Mini.Menu.new({"head": "The noticeboard", "sub": "There's a pin for everything.", "rows": [
+		["What sort of town it is", _then.bind(page.bind(false)), 0, "How strange, how nosy, how unlucky. All of it can be changed."],
+		["The field over the road", _then.bind(field.page.bind(_then.bind(board))), 0, "%d of %d things in it. There's $%d in the jar." % [field.got().size(), Field.ALL.size(), int(G.tips)]],
+		["Leave it", g.close_top]], "back": g.close_top, "shade": 0.8}))
+
+
+func _then(what: Callable) -> void:
+	g.close_top()
+	what.call()
 
 
 func register() -> Array:
