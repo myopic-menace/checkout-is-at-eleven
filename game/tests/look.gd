@@ -122,6 +122,7 @@ func _open(g: Game, what: String) -> void:
 		"board": g.story.rounds.sandbox.page(false)
 		"motel": g.story.rounds.sandbox.page(true)
 		"field": g.story.rounds.sandbox.field.page(g.close_top)
+		_ when what.begins_with("say "): g.ui.say(what.trim_prefix("say "), "Hello. This is about as much as anybody says at once, so that you can see my face.")
 		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()

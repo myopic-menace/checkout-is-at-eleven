@@ -194,7 +194,7 @@ func _off() -> void:
 	_reach_dad(3.0)
 	for i in _tied.size():
 		var n: Node3D = _tied[i]
-		n.position = Vector3(48.0 + [-2.6, 2.6, -2.6, 2.6, 0.0][i], 0.9, 18.0 + [-2.4, -2.4, 2.2, 2.2, -4.2][i])
+		n.position = Vector3(48.0 + [-3.0, 0.4, -3.6, 1.8, -1.2][i], [1.4, 1.2, 1.2, 1.6, 2.6][i], 18.0 + [-2.4, -4.6, 0.6, -2.4, -5.0][i])
 
 
 func _tie(i: int) -> void:
