@@ -92,7 +92,7 @@ func build() -> Place:
 	p.put("bed", 78.6, 10.4, 0, {"c": "8ab0e0"}, {"solid": true}); p.put("monitors", 81.4, 9.8, 0, {}, {"id": "needles", "name": "The machine", "look": "Eight needles, all drawing the same slow hill. She says it isn't plugged into anybody."})
 	p.put("desk", 85.0, 10.6, 0, {}, {"solid": true}); p.put("filing", 86.4, 13.4, 270, {}, {"solid": true}); add("chart", 83.4, 9.1, 0)
 	add("tube", 82, 13, 0, {"lc": "e0f4ff", "e": 1.7, "r": 8.0}, {"y": 2.4})
-	add("sign", 79.0, 18.0, 0, {"t": "SLEEP CLINIC"})
+	add("sign", 79.0, 18.0, 0, {"t": "SLEEP\nCLINIC"})
 	# Main Street
 	p.house("diner", 57, 25, 15, 11, {"c": "2f8a80", "p": 13, "rc": "c8c0b8", "roof": "flat"})
 	p.room("diner", "Diner", 57, 25, 15, 11, Color("e8e0d0"), 5, Color("e0a080"), 13)
