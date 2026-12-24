@@ -190,6 +190,7 @@ func begin(old_one: bool) -> void:
 		if is_instance_valid(p) and p != place: p.queue_free()
 	towns = {}
 	playing = true
+	_talking = false
 	Settings.take_theirs()
 	busy -= 1
 	await story.start()
@@ -485,10 +486,14 @@ func say(who: String, text: String, alias := "") -> void:
 ## Several lines: [who, what] each. A plain string is somebody noticing something: nobody says it, so there's no name on it.
 func talk(lines: Array) -> void:
 	busy += 1
+	await _floor()
 	_wordy = {}
 	for l: Variant in lines: if l is Array and l[0] != "You": _wordy[l[0]] = _wordy.get(l[0], 0) + 1
 	for l: Variant in lines:
-		if l is Callable: await l.call()
+		if l is Callable:
+			_talking = false # it might have something to say itself
+			await l.call()
+			await _floor()
 		elif l is String: await say("You", l, "*")
 		else: await say(l[0], l[1], l[2] if l.size() > 2 else "")
 	_wordy = {}
@@ -497,8 +502,17 @@ func talk(lines: Array) -> void:
 		stage.watch = _was_on[0] if is_instance_valid(_was_on[0]) else null
 		stage.want_zoom = _was_on[1]
 	_peek = false
+	_talking = false
 	busy -= 1
 
+
+## One at a time. If two things were said at once, the first to finish would shut the box on the other, and it'd wait there for good.
+func _floor() -> void:
+	while _talking: await get_tree().process_frame
+	_talking = true
+
+
+var _talking := false
 
 var _was_on := [null, 0.0]
 var _peek := false # the picture's gone to somebody for as long as they're talking
