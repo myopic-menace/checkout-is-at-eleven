@@ -24,12 +24,12 @@ const CAKE := Vector3(27.5, 0, 40.8)
 const DOORS := [[Vector3(20.0, 0, 18.4), "e85a7a"], [Vector3(84.0, 0, 39.6), "e85a7a"], [Vector3(57.4, 0, 39.0), "3aa0c8"], [Vector3(20.0, 0, 48.0), "3aa0c8"]]
 const POPS := ["It had a yawn in it. You've caught it.", "Somebody's whistling, in this one. Now it's you.", "A smell of toast. Yours, if you want it.", "It said \"finally\".", "There was a very small room in there, with the bed made.", "The end of a joke. It was a good one, too.",
 	"\"...and THAT'S where I left them.\"", "It had last Tuesday in it.", "Somebody's good idea. It's gone up over the diner.", "Nothing. It was a decoy.", "A whole second of quiet."]
-const CALLS := [[["The Phone", "Is that you?"], ["You", "Yes."], ["The Phone", "Oh, good. It's me. I'm only ringing to say I got there."], "It hangs up. It sounds pleased."],
+const CALLS := [[["The Phone", "Is that you?"], ["You", "Yes."], ["The Phone", "Oh, good. It's me. I'm only calling to say I got there."], "It hangs up. It sounds pleased."],
 	[["The Phone", "Hello, is that the motel? What time's checkout?"], ["You", "Eleven."], ["The Phone", "I KNEW it. I've had a bet on. Thank you."]],
 	[["The Phone", "Have you got a room with a view?"], ["You", "Which view?"], ["The Phone", "Any. I've been in a telephone."]],
 	[["The Phone", "This is a recording. If you'd like to speak to a person, so would I."], "You stay on for a bit. It doesn't say anything else. It doesn't hang up, either."],
 	[["The Phone", "Don't look round."], ["You", "Why not?"], ["The Phone", "There's nothing there. I didn't want you to be let down."]],
-	[["The Phone", "Wrong number."], ["You", "You rang me."], ["The Phone", "I know. I'm telling you what you're going to say when I ask for Gerald."]]]
+	[["The Phone", "Wrong number."], ["You", "You called me."], ["The Phone", "I know. I'm telling you what you're going to say when I ask for Gerald."]]]
 
 const SOLID := ["d_bigdoor", "d_tallphone", "u_moon", "d_snowman"]
 
