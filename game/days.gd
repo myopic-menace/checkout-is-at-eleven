@@ -21,7 +21,7 @@ func steps() -> Array:
 	out += _dream("dog")
 	out += [
 		{"id": "biscuit", "goal": "Check Biscuit out", "at": "@Biscuit", "cart": true, "day": 1, "hour": 11.0, "do": _biscuit},
-		{"id": "why", "goal": "Ask why everybody dreams here", "sub": "They'll all know. That's the trouble.", "at": ["@Bev", "@Gil", "@Dr. Lindqvist"], "hour": 14.0, "do": _why},
+		{"id": "why", "goal": "Ask why everybody dreams here", "sub": "Bev, Gil and Dr. Lindqvist. They'll all know. That's the trouble.", "at": ["@Bev", "@Gil", "@Dr. Lindqvist"], "hour": 14.0, "do": _why},
 		{"id": "otis", "goal": "Get your own room key", "sub": "Otis has the desk in the evenings.", "at": "@Otis", "hour": 20.5, "do": _otis},
 		{"id": "sleep1", "goal": "Go to bed", "sub": "Room 0, behind the lobby.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
 		{"id": "hall1", "place": "hall", "goal": "Find your way back", "at": "door11", "verb": "Try the door", "do": _hall1},
@@ -51,8 +51,8 @@ func steps() -> Array:
 	out += _dream("opera")
 	out += [
 		{"id": "iggy", "goal": "See Iggy off", "at": "@Iggy", "cart": true, "day": 3, "hour": 11.0, "do": _iggy},
-		{"id": "yawns", "goal": "Find out what's going round", "sub": "The whole town's at it.", "at": ["@Bev", "@Lou", "@Pim"], "hour": 15.0, "do": _yawns},
-		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "She's gone out to look at the edge.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
+		{"id": "yawns", "goal": "Find out what's going round", "sub": "Ask Bev, Lou and Pim. The whole town's at it.", "at": ["@Bev", "@Lou", "@Pim"], "hour": 15.0, "do": _yawns},
+		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "She's gone out to look at the edge of town.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
 		{"id": "sleep3", "goal": "Go to bed", "sub": "You know what's coming. You brush your teeth anyway.", "at": "yourbed", "verb": "Go to sleep", "hour": 21.0, "do": _sleep},
 		{"id": "hall3", "place": "hall", "goal": "Room 11", "at": "door11", "verb": "Go in", "do": _hall3},
 		{"id": "eleven", "place": "eleven", "goal": "Say hello", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven}]
@@ -163,7 +163,7 @@ func _why(id: String) -> void:
 	match id:
 		"@Bev": await g.talk([["Bev", "Why does everybody dream here? It's the water, hon. Comes up warm. I make the coffee with it."], ["Bev", "My grandmother said don't drink it after nine. My grandmother also married a man she'd only met asleep."], ["Bev", "Have a look at the menu while you're in. What you eat out here, you're still full of in there."]])
 		"@Gil": await g.talk([["Gil", "The dreams? Pillows. It's MY pillows. Don't listen to Bev."], ["Gil", "Stuffed with local air! Twelve dollars. Fourteen with the case. The case is where the air is."], ["You", "What did people dream on before you?"], ["Gil", "Rolled-up coats. Terrible. All their dreams had buttons."]])
-		"@Dr. Lindqvist": await g.talk([["Dr. Lindqvist", "Ah, the staff! I am measuring. Eleven years I am measuring. Nobody in this town will tell me the same reason twice."], ["Dr. Lindqvist", "Water. Pillows. Magnets. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
+		"@Dr. Lindqvist": await g.talk([["Dr. Lindqvist", "Ah, the staff! I am measuring. I have been measuring for eleven years. Nobody in this town will tell me the same reason twice."], ["Dr. Lindqvist", "Water. Pillows. Magnets. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
 			["Dr. Lindqvist", "I have only this. When one person here falls asleep, the next one falls asleep faster. As with yawning. You understand? It is CATCHING."], ["You", "Catching from who?"], ["Dr. Lindqvist", "...That is an excellent question, and I have had to sit down."]])
 
 

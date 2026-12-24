@@ -36,7 +36,7 @@ func dream_name() -> String: return "No School Today"
 func day() -> Array:
 	return [
 		{"id": "meet", "goal": "Meet the new guest", "sub": "At the bus stop. They won't come in.", "at": "@Winter", "hour": 9.5, "do": _meet},
-		{"id": "ask", "goal": "Ask who likes the winter", "sub": "There must be somebody.", "at": ["@Bev", "@June", "@Kit"], "hour": 10.0, "do": _ask},
+		{"id": "ask", "goal": "Ask who likes the winter", "sub": "Ask Bev, June and Kit. There must be somebody.", "at": ["@Bev", "@June", "@Kit"], "hour": 10.0, "do": _ask},
 		{"id": "tell", "goal": "Bring Winter in", "at": "@Winter", "do": _bring},
 		{"id": "go", "goal": "See to Room 12", "sub": "There's frost on the handle. It's in the shape of a sorry.", "at": "door12", "verb": "Go in", "cart": true, "do": enter}]
 

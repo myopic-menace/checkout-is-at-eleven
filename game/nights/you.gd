@@ -49,7 +49,7 @@ func steps() -> Array:
 
 func day() -> Array:
 	return [
-		{"id": "work", "goal": "Find something to do", "sub": "There's bound to be something.", "at": ["@Bev", "@Walt", "@Doris"], "hour": 9.5, "do": _work},
+		{"id": "work", "goal": "Find something to do", "sub": "Ask Bev, Walt and Doris. There's bound to be something.", "at": ["@Bev", "@Walt", "@Doris"], "hour": 9.5, "do": _work},
 		{"id": "cart", "goal": "Get your cart back", "sub": "It isn't where you left it. Otis is on the desk, and it's daytime.", "at": "@Otis", "hour": 11.0, "do": _cart},
 		{"id": "hang", "goal": "Hang the sign on your door", "sub": "It's light work. It's the only job going.", "at": "hanger", "verb": "Hang it up", "do": _hang},
 		{"id": "go", "goal": "Lie down", "sub": "It's ten past twelve. In the DAY.", "at": "yourbed", "verb": "Lie down, I suppose", "hour": 12.2, "do": _lie}]
