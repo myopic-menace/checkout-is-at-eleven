@@ -385,6 +385,30 @@ func _handy(l: Array, n: int) -> Array:
 	return out
 
 
+## All in the one piece of it, where a dream's in pieces, since nothing says which piece to look in: the piece you're on.
+func _together(n: int, seed_: int) -> Array:
+	var d := s.dream()
+	var here := {}
+	for q: Array in d.nooks(): here[(Vector3(q[0], 0, q[1])).distance_to(g.you.position * Vector3(1, 0, 1))] = q
+	if here.is_empty(): return _handy(_spots(n * 3, seed_), n)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = seed_
+	var out := []
+	var ways: Array = here.keys()
+	ways.sort()
+	for far: float in ways: # if it's too full, the next one
+		var q: Array = here[far]
+		out = []
+		for turn in 200:
+			var at := Vector3(q[0] + rng.randf_range(-q[2], q[2]), 0, q[1] + rng.randf_range(-q[2], q[2]))
+			if d.p.floor_at(at) <= Place.NONE + 1.0 or d.p.hits(at, 0.9): continue
+			if out.any(func(o: Vector3) -> bool: return o.distance_to(at) < 1.9): continue
+			if d.p.things.values().any(func(t: Dictionary) -> bool: return t.get("use", true) and (t.at * Vector3(1, 0, 1)).distance_to(at) < 1.7): continue
+			out.append(at)
+			if out.size() == n: return out
+	return _handy(_spots(n * 3, seed_), n)
+
+
 ## Somewhere to stand that nobody's standing in already.
 func by_nobody(seed_: int) -> Vector3:
 	var at := Vector3.ZERO
@@ -508,7 +532,7 @@ func _returned(_id: String, who_: String) -> void:
 func _put_odd(id: String, a: int) -> void:
 	_odd = a % 5
 	if g.place.things.has(id + "_0"): return
-	var l := _spots(5, a + 13)
+	var l := _together(5, a + 13)
 	var kind := (a / 8) % 4
 	for i in 5:
 		var o := [{"n": 8, "hat": 1}, {"c": "ff7ab0", "face": 1}, {"n": 2, "face": 0}, {"n": 1}][kind] as Dictionary
@@ -534,7 +558,7 @@ func _put_sheep(n: int, a: int) -> void:
 	if _things.has("count"): return
 	_things["count"] = null
 	for i in 9: s.dream().gone("r_flock%d" % i) # they'd only muddle it
-	var l := _spots(n, a + 17, 4.0)
+	var l := _handy(_spots(n * 2, a + 17, 4.0), n)
 	for i in n: s.dream().add("d_sheep", l[i].x, l[i].z, i * 50, {"n": 0, "hat": [0, 0, 2, 0, 3][i % 5]}, {"id": "r_sheep%d" % i, "name": "A sheep", "look": "It holds very still, so as to be fair.", "free": true, "s": 1.2})
 
 
