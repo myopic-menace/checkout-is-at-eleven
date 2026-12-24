@@ -62,6 +62,11 @@ func start() -> void:
 		g.place.put("n_table", SPOTS[i][0], SPOTS[i][1], 45, {"n": i, "c": THINGS[i][2]}, {"id": id, "name": THINGS[i][0].capitalize(), "free": true, "look": "."})
 		g.place.things[id].reach = 1.7
 		g.place.things[id].verb = "Take " + THINGS[i][0]
+	for f: Person in g.place.folk.values(): # whoever's still up isn't stood in the towels
+		var by := f.position
+		for i in 16:
+			if f.pose != "stand" or SPOTS.all(func(q: Array) -> bool: return Vector2(f.position.x - q[0], f.position.z - q[1]).length() > 1.5): break
+			f.position = g.place.nearest_free(by + Vector3.RIGHT.rotated(Vector3.UP, i * 0.785) * (1.8 + i / 8 * 0.8))
 	g.put_you(Vector3(29.5, 0, 19.5), 45.0)
 	g.stage.want_zoom = 17.0
 	_pane = Pane.new()
@@ -104,6 +109,7 @@ func _end() -> void:
 	g.ui.goal("")
 	var big := r.season.dow() == 6
 	var tips := snappedf(score / 100.0 * (2.0 if big else 1.0), 0.25)
+	r.season.earned(tips)
 	G.tips += tips
 	var w := r.season.week()
 	w["bells"] = int(w.bells) + answered

@@ -47,6 +47,11 @@ const RULED := {
 	"quiet": ["They've all gone to the coast. I missed the coach. I was on the wrong side of a sandwich.", "You can hear the ice machine think."]}
 ## True, all of them: [the question, the answers, which one's right, what's said about it]
 const FACTS := [
+	["How many bones are there in a giraffe's neck?", ["Seven.", "Forty.", "It's all one bone."], 0, "Seven. Same as you. They've just been roomier about it."],
+	["Whose fingerprints could you mistake for a person's?", ["A crab's.", "A koala's.", "A glove's."], 1, "A koala's. So if there's a window broken, and it smells of eucalyptus..."],
+	["What color's a polar bear, under the fur?", ["White.", "Pink.", "Black."], 2, "Black. It's all just a very good coat."],
+	["How many teeth has a snail got?", ["None. It's got gums.", "Thousands.", "One, and it's proud of it."], 1, "Thousands. And not one toothbrush among them."],
+	["How does a bee tell the others where the flowers are?", ["It does a dance.", "It leaves a note.", "It's a secret."], 0, "It dances. The better the flowers, the longer the dance. I've known people like that."],
 	["How many hearts has an octopus got?", ["One.", "Three.", "One in each leg."], 1, "Three. And it's still shy."],
 	["What are a wombat's droppings shaped like?", ["Cubes.", "Commas.", "Wombats."], 0, "Cubes. They stack them. They're very proud."],
 	["What's the longest anybody's stayed awake for an experiment at school?", ["Four days.", "Eleven days.", "Till the bus came."], 1, "Eleven days, in 1964. Then he slept for fourteen hours and got up for a wee."],

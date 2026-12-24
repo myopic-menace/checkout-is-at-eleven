@@ -147,6 +147,19 @@ func start() -> void:
 	await rounds.sandbox.welcome()
 
 
+## Another saved game, so nobody's met you yet today, whatever they said to whoever was playing before.
+func strangers() -> void:
+	_seen_lines = {}
+	_after = ""
+	town._seen = {}
+	rounds.more.let_go()
+	rounds.loose._said = {}
+	rounds.sandbox._talked = {}
+	rounds.sandbox.nosy._said = []
+	rounds.sandbox.field._seen = {}
+	Said.lines.clear()
+
+
 func stop() -> void:
 	running = false
 	goes += 1

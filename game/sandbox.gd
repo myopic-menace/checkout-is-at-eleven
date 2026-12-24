@@ -305,7 +305,9 @@ func whim() -> Dictionary:
 	if w.is_empty() or int(w.day) != n:
 		var i := hash("whim%d%d" % [n, int(set_().get("seed", 1))]) % WHIMS.size()
 		if WHIMS[i][0] in ["back", "caught"] and r.loose.all().is_empty(): i = 0
-		if WHIMS[i][0] == "trouble" and dial("unlucky") < 3: i = 5
+		if WHIMS[i][0] == "caught" and r.loose.all().reduce(func(left: int, q: Dictionary) -> int: return left + maxi(0, 6 - int(q.got)), 0) < WHIMS[i][1]: i = 0
+		if WHIMS[i][0] == "trouble" and r.trouble.now().is_empty(): i = 5
+		if WHIMS[i][0] == "rooms" and G.flags.get("rooms", []).size() < WHIMS[i][1]: i = 0
 		w = {"day": n, "k": WHIMS[i][0], "n": WHIMS[i][1], "words": WHIMS[i][2], "got": 0, "done": false}
 		G.flags["whim"] = w
 	return w

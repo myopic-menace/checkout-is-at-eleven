@@ -49,6 +49,7 @@ func _ready() -> void:
 		if a.begins_with("--sandbox="): sandbox = int(v)
 		if a.begins_with("--cabins="): stays = Array(v.split(","))
 		if a.begins_with("--again="): again = int(v)
+		if a.begins_with("--jobs="): More.only = Array(v.split(","))
 		if a == "--each": each = true
 		if a == "--loud": loud = true
 	Game.tame = true

@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.9.10"
+const VERSION := "0.9.11"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -112,7 +112,7 @@ func title() -> void:
 	if kept > 0:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
 	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "New game plus. The same town, and the dreams have gone odd."])
-	rows.append(["New housekeeper", _new, 0, "Start from the first morning, as whoever you like." + (" The others stay as they are." if kept > 0 else "")])
+	rows.append(["New housekeeper", func() -> void: story.rounds.sandbox.pending = {}; _new(), 0, "Start from the first morning, as whoever you like." + (" The others stay as they are." if kept > 0 else "")])
 	rows.append(["Just the motel", func() -> void: story.rounds.hand(self); story.rounds.sandbox.page(true), 0, "No story. As many days as you like, in a town that's set up how you want it."])
 	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d. Swap, name, copy or delete them." % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
@@ -137,7 +137,10 @@ func _new() -> void:
 		G.path = Slots.file(to)
 		_from_title(false)
 		return
-	_over(Mini.Menu.new({"head": "It's full up", "sub": "There are eight saved games. Delete one, and there'll be room.", "rows": [["Saved games", func() -> void: close_top(); _over(Slots.new({"game": self}))], ["Never mind", close_top]], "back": close_top}))
+	var never := func() -> void:
+		story.rounds.sandbox.pending = {}
+		close_top()
+	_over(Mini.Menu.new({"head": "It's full up", "sub": "There are eight saved games. Delete one, and there'll be room.", "rows": [["Saved games", func() -> void: close_top(); _over(Slots.new({"game": self}))], ["Never mind", never]], "back": never}))
 
 
 func _from_title(old_one: bool) -> void:
@@ -168,6 +171,10 @@ func begin(old_one: bool) -> void:
 			return
 		if not story.rounds.sandbox.pending.is_empty(): story.rounds.sandbox.open_up()
 		ui.black.color = Color.BLACK
+	if you and is_instance_valid(you): # and somebody else to be in it
+		dress()
+		dress_cart()
+	story.strangers()
 	for p: Variant in towns.values(): # another game, another town
 		if is_instance_valid(p) and p != place: p.queue_free()
 	towns = {}
@@ -496,6 +503,7 @@ func tip(dollars: float) -> void:
 	if story.rounds.day.on():
 		story.rounds.day.tipped(dollars)
 		return
+	story.rounds.season.earned(dollars)
 	G.tips += dollars
 	Sound.play("ding", -4.0)
 	ui.toast("Tip: $%.2f" % dollars, "", UI.TEAL)

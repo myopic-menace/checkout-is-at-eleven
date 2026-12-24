@@ -414,7 +414,7 @@ func breakfast() -> void:
 
 ## What breakfast does, once you're in somebody's dream.
 func fed(dreaming: bool) -> void:
-	var a: String = G.flags.get("ate", "") if dreaming else ""
+	var a: String = G.flags.get("ate", "") if dreaming and G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))) else "" # today's, and nobody else's
 	g.boost = 1.3 if a == "toast" else 1.1 if a == "coffee" else 1.0
 	g.you.scale = Vector3.ONE * g.you.tall * (1.0 if dreaming else s.rounds.sandbox.size()) * (1.45 if a == "pie" else 0.62 if a == "soup" else 1.0)
 	s.fixup.served(a)
