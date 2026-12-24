@@ -25,11 +25,14 @@ var days: Days
 var week: Week
 var later: Later
 var staff: Staff
+var finale: Finale
 var strays: Strays
 var rounds: Rounds
 var fixup: Fixup # mending the place
 var cabins: Cabins # and who comes to stay in the rest of it
 var regulars: Regulars # and who comes back
+var between: Between # and what goes on between them
+var manner: Manner # what sort of a place it's got to be
 var running := false
 var _seen_lines := {}
 
@@ -45,6 +48,8 @@ func _init() -> void:
 	later.s = self
 	staff = Staff.new()
 	staff.s = self
+	finale = Finale.new()
+	finale.s = self
 	strays = Strays.new()
 	strays.s = self
 	rounds = Rounds.new()
@@ -55,9 +60,14 @@ func _init() -> void:
 	cabins.s = self
 	regulars = Regulars.new()
 	regulars.s = self
+	between = Between.new()
+	between.s = self
+	manner = Manner.new()
+	manner.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
-			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new()]:
+			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new(), Balloon.new(), Lift.new(), Museum.new(), Beacon.new(), China.new(), SleepingBag.new(), Eleven.new()]:
 		d.s = self
+		d.own = d.guest
 		dreams[d.key] = d
 	steps = days.steps()
 	for i in steps.size():
@@ -66,7 +76,7 @@ func _init() -> void:
 
 
 ## Where a story that thought it was over picks up again: [what's been seen by the end of it, the step it starts at]
-const MORE := [["nine", "seven"], ["twelve", "ten"]]
+const MORE := [["nine", "seven"], ["twelve", "ten"], ["fifteen", "thirteen"]]
 
 
 func targets(st: Dictionary) -> Array:
@@ -96,7 +106,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, strays, fixup, cabins, regulars]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, fixup, cabins, regulars, between, manner]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 
@@ -104,7 +114,9 @@ func _hand_out() -> void:
 ## Carries on from wherever the saved game says, or from the beginning.
 func start() -> void:
 	_hand_out()
-	for d: Dream in dreams.values(): d.g = g
+	for d: Dream in dreams.values():
+		d.g = g
+		d.guest = d.own
 	fixup.fresh()
 	rounds.clear_steps()
 	rounds.again.weave()
@@ -229,22 +241,22 @@ func use(id: String) -> void:
 		await g.talk([g.place.things[id].look])
 
 
+## Whether it'd come to anything.
+func takes(id: String) -> bool:
+	var d := dream()
+	return wants(id) or g.place.things[id].get("fix", false) or d != null and d.p == g.place and d.fixes.has(id)
+
+
 func tool(id: String, with: String) -> void:
 	if wants(id) and now.has("tool"):
 		if now.tool == with: await _do(id)
-		else: await g.talk([now.get("no", {}).get(with, WRONG[with][randi() % WRONG[with].size()])])
+		else: await g.talk([now.get("no", {}).get(with, Facts.with(with))])
 		return
 	var d := dream()
 	var f: Variant = d.fixes.get(id, {}).get(with) if d else null
 	if f is Callable: await f.call()
 	elif f is Array: await g.talk(f)
-	else: g.bark(WRONG[with][randi() % WRONG[with].size()])
-
-
-const WRONG := {"vacuum": ["It's too big. The vacuum gave me a look.", "That's not coming up.", "I've just vacuumed it for nothing. It's cleaner, I suppose."],
-	"iron": ["It's as flat as it's going to get.", "Now it's warm.", "Not everything wants pressing."],
-	"spray": ["Now it's wet.", "It smells of lemons. That's all that's happened.", "A light mist. Very atmospheric."],
-	"duster": ["It's ticklish. It's pretending it isn't.", "Dusted.", "There. It was fine before."]}
+	else: g.bark(Facts.with(with))
 
 
 func _do(id: String) -> void:
@@ -279,6 +291,7 @@ func tick(dt: float) -> void:
 		later.tick(dt)
 		staff.tick(dt)
 		if G.place == "town": strays.tick()
+		between.tick(dt)
 	rounds.tick(dt)
 	fixup.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
@@ -318,7 +331,7 @@ func _arrow() -> void:
 		var first := d.via(g.ui.target)
 		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
 	if G.place == "town":
-		for id: String in town.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
+		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
 			if g.place.things.has(id): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
 
 

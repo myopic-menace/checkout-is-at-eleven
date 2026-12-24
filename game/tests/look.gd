@@ -23,6 +23,12 @@ func _ready() -> void:
 			G.flags["regulars"] = {}
 			for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
 		if a.begins_with("--flags="): G.flags.merge(JSON.parse_string(a.trim_prefix("--flags=")), true) # anything else that's to be so
+		if a.begins_with("--kind="): # and what's out of the catalogue, and who's speaking to whom
+			for spot: String in Manner.SPOTS: G.flags.get_or_add("manner", {"own": [], "out": {}}).out[spot] = a.get_slice("=", 1)
+			G.flags["manner"].own = ["doors_cozy", "lot_cozy", "roof_odd"] + Manner.SPOTS.keys().map(func(k: String) -> String: return k + "_" + a.get_slice("=", 1))
+			G.flags["visitors"] = {}
+			for k: String in Visitors.ALL: G.flags.visitors[k] = 3
+			G.tips = 21.5
 	g.playing = true
 	g.ui.black.color.a = 0.0
 	var i := 0
@@ -42,21 +48,26 @@ func _ready() -> void:
 			G.hour = st.get("hour", G.hour)
 		if f.size() > 4: G.hour = f[4].to_float()
 		g.towns = {}
-		if f[1].begins_with("dream_") and not g.story.dreams.has(f[1].trim_prefix("dream_")): # dream_fog:1 is a cabin, and the second visit to it
+		G.flags["fifteen"] = f[0] == "rest"
+		if f[1].begins_with("dream_") and not g.story.dreams.has(f[1].trim_prefix("dream_").get_slice(":", 0)): # dream_fog:1 is a cabin, and the second visit to it
 			var stay := f[1].trim_prefix("dream_").split(":")
 			f[1] = "dream_" + stay[0]
 			G.flags["stay"] = {"key": stay[0], "ch": int(stay[1]) if stay.size() > 1 else 0, "back": "rest", "hour": 9.0, "door": "door21", "seed": 3}
 			g.story.cabins.add_steps()
 			for st: Dictionary in g.story.steps: # everything it puts out, all at once
 				if st.id.begins_with("v_") and st.has("start"): late.append(st.start)
+		if ":" in f[1]: # dream_tide:pearl is somebody who's been lent it
+			var d: Dream = g.story.dreams[f[1].get_slice(":", 0).trim_prefix("dream_")]
+			d.guest = Visitors.ALL[f[1].get_slice(":", 1)].who
+			f[1] = f[1].get_slice(":", 0)
 		G.flags["choices"] = {}
 		if a.ends_with("=loose"): # everything that's been left on a pillow, out in the street
 			for key: String in Strays.ALL: G.flags.choices[key] = ["loose", 1]
 		g.busy = 0
-		g.robot = Node.new() # no waiting about
+		g.robot = Nobody.new() # no waiting about
 		var spot: Variant = f[2]
 		if "," in f[2]: spot = Vector3(f[2].get_slice(",", 0).to_float(), 0, f[2].get_slice(",", 1).to_float())
-		await g.go(f[1], spot, 20.0)
+		await g.go(f[1], spot if f[2] != "by" else "in", 20.0)
 		g.ui.black.color.a = 0.0
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
@@ -67,7 +78,8 @@ func _ready() -> void:
 			g.story.town.fed(false)
 		for c: Callable in late: c.call()
 		late.clear()
-		if f[0] in ["ears", "lead", "pegs", "pie"]: g.story.now.start.call()
+		if f[2] == "by" and g.story.dream(): g.put_you(g.story.dream().at("@" + g.story.dream().guest) * Vector3(1, 0, 1) + Vector3(1.6, 0, 0.4)) # next to whoever's asleep in it
+		if f[0] in ["ears", "lead", "pegs", "pie", "wave", "beds"]: g.story.now.start.call()
 		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
 		for k in 14: await get_tree().process_frame
 		if f.size() > 3 and f[3] != "": g.stage.zoom = f[3].to_float()
@@ -138,6 +150,40 @@ func _open(g: Game, what: String) -> void:
 		"dive": g.play(Works.Dive.new({}))
 		"rush": g.play(Works.Rush.new({}))
 		"guests": g.play(Works.Guests.new({"who": g.story.regulars.board()}))
+		"other": # the back of the guest board
+			g.play(Works.Guests.new({"who": g.story.regulars.board(), "more": g.story.manner.board()}))
+			g.ui.over.get_child(-1).side = 1
+			g.ui.over.get_child(-1).at = 4
+		"strings":
+			g.story.between.wake()
+			var b: Dictionary = G.flags.between
+			for i in b.ties.size(): b.ties[i].merge({"warm": [3, -3, 1, -1][i], "sweet": i == 0}, true)
+			b.known[b.ties[0].a] = {"tea": 1, "joke": -1}
+			b.known[b.ties[0].b] = {"plain": 0}
+			b.past = [{"a": "breakfast", "b": "tide", "warm": -2, "sweet": false, "n": 0}]
+			g.play(Works2.Strings.new(g.story.between.board()))
+		"catalogue": g.play(Works2.Catalogue.new({"m": g.story.manner, "at": [1, 1]}))
+		"catalogue2": g.play(Works2.Catalogue.new({"m": g.story.manner, "at": [5, 2]}))
+		"cocoa":
+			g.play(Works2.Cocoa.new({"head": "Cocoa, for anybody"}))
+			g.ui.over.get_child(-1).full = 0.44
+			g.ui.over.get_child(-1).pour = true
+		"cocoa2":
+			g.play(Works2.Cocoa.new({"head": "Cocoa, for anybody"}))
+			g.ui.over.get_child(-1).full = 0.7
+			g.ui.over.get_child(-1).part = 1
+		"arrivals":
+			g.play(Works2.Arrivals.new({"head": "The arrivals"}))
+			g.ui.over.get_child(-1).many = 6
+			g.ui.over.get_child(-1)._next()
+			g.ui.over.get_child(-1).part = 2
+			g.ui.over.get_child(-1)._ask()
+		"moved":
+			g.play(Works2.Moved.new({"head": "What's moved?"}))
+			g.ui.over.get_child(-1).found = 7
+			g.ui.over.get_child(-1)._next()
+			g.ui.over.get_child(-1)._swap()
+			g.ui.over.get_child(-1).part = 2
 		"spot": g.play(Small.Spot.new({"lines": ["He's doing the walk."]}))
 		"ask":
 			Settings.big = true
@@ -168,3 +214,11 @@ func _open(g: Game, what: String) -> void:
 	for k in 8: await get_tree().process_frame
 	if g.ui.over.get_child_count() > 0: g.ui.over.get_child(-1).robot = false
 	for m in g.ui.over.get_children(): m.t = maxf(m.t, 3.0)
+
+
+## Stands in for the robot, and does nothing at all.
+class Nobody extends Node:
+	var pace := 11.0
+	var aim := ""
+	func heard(_who: String, _text: String) -> void: pass
+	func choose(_options: Array) -> int: return 0

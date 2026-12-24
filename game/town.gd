@@ -145,7 +145,14 @@ func build() -> Place:
 	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
 	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
 	if s.past("light") and not s.rounds.sandbox.on(): s.later.hang_moon()
+	if G.did("fifteen") and not s.rounds.sandbox.on(): # there's two of them now, and they're next to each other
+		add("d_mesa", 56, -13, 70, {}, {"s": 2.0})
+		add("d_mesa", 90, -13, 20, {}, {"s": 2.0})
+		var hat := add("d_hillhat", 74, -10, 30, {}, {"s": 0.8, "free": true})
+		hat.position.y = 11.0
+		hat.rotation.z = -0.12
 	s.fixup.build(p)
+	s.manner.build(p)
 	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)
@@ -225,7 +232,7 @@ func notes() -> Array:
 		out.append(["Kit does things for carts, if you've got tips to spend", false])
 	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
 	out = s.rounds.trouble.notes() + s.rounds.sandbox.notes() + out + s.rounds.loose.notes()
-	out += s.rounds.season.notes() + s.rounds.again.notes()
+	out += s.rounds.season.notes() + s.manner.notes() + s.between.notes() + s.rounds.again.notes()
 	if G.flags.has("pairs"): out.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	out.append(["Postcards: %d of 12" % cards, cards == 12])
@@ -235,6 +242,7 @@ func notes() -> Array:
 		if s.strays.count(q[0]) > 0: out.append([q[1] % s.strays.count(q[0]), true])
 	if not s.strays.letters().is_empty(): out.insert(1, ["There's a letter for you in the mailbox, out on the street", false])
 	if not s.strays.undecided().is_empty(): out.insert(1, ["Otis has a box in the lobby: things left on pillows", false])
+	if not s.rounds.sandbox.on(): out += After.so_far(s)
 	return out
 
 
@@ -270,6 +278,7 @@ func settle() -> void:
 	for r: Node3D in _rails: r.visible = not s.past("lou") or s.rounds.sandbox.on() # Lou took it down
 	var extra: Dictionary = s.days.guests()
 	s.rounds.sandbox.guests(extra)
+	s.between.guests(extra)
 	s.rounds.loose.guests(extra)
 	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
@@ -285,6 +294,7 @@ func settle() -> void:
 				add(Cast.THINGS[who][0], extra[who][0], extra[who][1], extra[who][2], {}, {"id": "@" + who, "name": who, "free": true, "s": extra[who][3] if extra[who].size() > 3 else 1.0})
 		elif extra[who].is_empty(): p.drop(who)
 		else: _stand(who, extra[who])
+	s.between.mark()
 
 
 func _stand(who: String, q: Array) -> void:
@@ -308,7 +318,7 @@ func tick(dt: float) -> void:
 
 func use(id: String) -> bool:
 	if G.place == "hall": return false
-	if await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id): return true
+	if await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id): return true
 	if id.begins_with("lost_"):
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
@@ -406,6 +416,7 @@ func chat(who: String) -> void:
 			G.save()
 			return
 	if await s.rounds.again.feeling(who): return
+	if await s.between.chat(who): return
 	var more := s.rounds.loose.remark(who)
 	if more.is_empty(): more = s.strays.remark(who)
 	if not more.is_empty():

@@ -3,6 +3,7 @@ extends RefCounted
 ## Guests who come back. Twelve of them have something going on, and every time one of them stays there's a bit more of it:
 ## a different hello, a job that's only theirs, and a card pinned to the board in the lobby. After five, they leave something behind for good.
 ## What they say is in stories.gd. The rounds do the rest: see weave() and bye().
+## The ones who only come because of what sort of motel it is are in visitors.gd, and go just the same way, three times each.
 
 var g: Game
 var s: Story
@@ -24,17 +25,25 @@ func due(last: Array, rng: RandomNumberGenerator) -> String:
 
 
 ## Whether this round's one of their stays.
-func on(r: Dictionary) -> bool: return Stories.ALL.has(r.key) and not done(r.key) and r.get("plain", true)
+func on(r: Dictionary) -> bool:
+	if r.has("as"): return been(r) < tale(r).ch.size()
+	return Stories.ALL.has(r.key) and not done(r.key) and r.get("plain", true)
+
+
+## Whoever's staying: all there is to say about them, and how many times they've been.
+func tale(r: Dictionary) -> Dictionary: return Visitors.ALL[r["as"]] if r.has("as") else Stories.ALL[r.key]
+func been(r: Dictionary) -> int: return s.manner.stays(r["as"]) if r.has("as") else stays(r.key)
 
 
 ## Puts their part of it into a round, in place of the hello and one of the jobs.
 func weave(out: Array, r: Dictionary, d: Dream) -> Array:
 	if not on(r): return out
-	var c: Dictionary = Stories.ALL[r.key].ch[stays(r.key)]
+	var c: Dictionary = tale(r).ch[been(r)]
+	var hello: Array = c.h if not r.has("as") else c.h.map(func(l: Variant) -> Variant: return [l[0], String(l[1]).replace("{b}", d.own)] if l is Array else String(l).replace("{b}", d.own))
 	var mine := []
 	var put := false
 	for st: Dictionary in out:
-		if st.id == "r_hello": st.do = _say.bind(c.h)
+		if st.id == "r_hello": st.do = _say.bind(hello)
 		if st.id.begins_with("r_1"):
 			if not put: mine += _job(c.j, d, int(r.seed))
 			put = true
@@ -172,17 +181,19 @@ func _leading(dt: float) -> bool:
 ## What they say on the step, if this was one of theirs.
 func bye(r: Dictionary) -> bool:
 	if not on(r): return false
-	var q: Dictionary = Stories.ALL[r.key]
-	var k := stays(r.key)
-	var all: Dictionary = G.flags.get("regulars", {})
-	all[r.key] = k + 1
-	G.flags["regulars"] = all
+	var q := tale(r)
+	var k := been(r)
+	var book := "visitors" if r.has("as") else "regulars"
+	var key: String = r["as"] if r.has("as") else r.key
+	var all: Dictionary = G.flags.get(book, {})
+	all[key] = k + 1
+	G.flags[book] = all
 	await g.talk(q.ch[k].b)
 	if not G.did("board_told"):
 		G.done("board_told")
 		await g.talk([["Maureen", "That one's been before, you know. Some of them do. I've put a board up, by the door in the lobby. They send cards."]])
-	if done(r.key):
-		if s.town.p: _leave(r.key, s.town.p, true)
+	if k + 1 >= q.ch.size():
+		if s.town.p: _leave(key, s.town.p, q.gift, true)
 		Sound.play("win")
 		g.postcard()
 		g.ui.toast("%s left something behind" % q.who, q.gift.told, UI.AMBER)
@@ -190,8 +201,7 @@ func bye(r: Dictionary) -> bool:
 	return true
 
 
-func _leave(key: String, p: Place, now := false) -> void:
-	var q: Dictionary = Stories.ALL[key].gift
+func _leave(key: String, p: Place, q: Dictionary, now := false) -> void:
 	var id := "gift_" + key
 	if p.things.has(id): return
 	p.put(q.prop, q.at[0], q.at[1], q.at[2], q.get("o", {}), {"id": id, "name": q.name, "free": not q.get("solid", true)})
@@ -202,12 +212,15 @@ func _leave(key: String, p: Place, now := false) -> void:
 
 func leavings(p: Place) -> void:
 	for k: String in Stories.ALL:
-		if done(k): _leave(k, p)
+		if done(k): _leave(k, p, Stories.ALL[k].gift)
+	for k: String in Visitors.ALL:
+		if s.manner.stays(k) >= Visitors.ALL[k].ch.size(): _leave(k, p, Visitors.ALL[k].gift)
 
 
 func use(id: String) -> bool:
 	if not id.begins_with("gift_"): return false
-	var l: Array = Stories.ALL[id.trim_prefix("gift_")].gift.says
+	var who := id.trim_prefix("gift_")
+	var l: Array = (Visitors.ALL[who] if Visitors.ALL.has(who) else Stories.ALL[who]).gift.says
 	var k: int = G.flags.get("used_" + id, 0)
 	G.flags["used_" + id] = k + 1
 	var line: Variant = l[k % l.size()]
@@ -221,7 +234,7 @@ func board() -> Array:
 	for k: String in Stories.ALL:
 		var q: Dictionary = Stories.ALL[k]
 		var n := stays(k)
-		out.append({"name": q.who, "letter": String(q.who).left(1), "met": n > 0, "got": n, "all": q.ch.size(), "about": q.about if n > 0 else "There's a pin here, and nothing on it yet.", "note": q.ch[n - 1].n if n > 0 else ""})
+		out.append({"name": q.who, "letter": String(q.who).left(1), "met": n > 0, "got": n, "all": q.ch.size(), "about": q.about if n > 0 else "There's a pin here, and nothing on it yet.", "note": q.ch[n - 1 - int(n == q.ch.size() and G.flags.has("sandbox"))].n if n > 0 else ""}) # the last one's about somebody who isn't in a sandbox
 	for d: Cabin in s.cabins.dreams.values():
 		var n: int = mini(s.cabins.visits(d.key), 3)
 		out.append({"name": d.guest, "letter": d.guest.trim_prefix("The ").trim_prefix("Mrs. ").left(1), "met": n > 0, "got": n, "all": 3, "about": "Stays in the cabins. %s." % ["", "Been once", "Been twice", "Practically lives here"][n] if n > 0 else "There's a pin here, and it's humming.", "note": ""})

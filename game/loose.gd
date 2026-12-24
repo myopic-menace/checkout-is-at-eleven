@@ -134,7 +134,7 @@ func spill(q: Dictionary, quietly := false) -> void:
 	await g.talk(["Room %d's door bulges, and says \"excuse me\", and %s comes out." % [int(q.room), _the(called(e))], "It's settled round %s. It looks comfortable." % AREAS[int(e.area)][0]] if not G.did("told_out") else ["%s is out. It's gone and sat down round %s." % [_up(_the(called(e))), AREAS[int(e.area)][0]]])
 	if not G.did("told_out"):
 		G.done("told_out")
-		await g.talk([["Maureen", "That's what happens when a room's left, love. No harm done. People like a look at one, and they tip."], ["Maureen", "But they grow, and if there's two of them, they'll find each other. %s is in the middle of it, fast asleep. Have a word when you want it back in bed." % s.dreams[e.key].guest]])
+		await g.talk([["Maureen", "That's what happens when a room's left, love. No harm done. People like a look at one, and they tip."], ["Maureen", "But they grow, and if there's two of them, they'll find each other. %s is in the middle of it, fast asleep. Have a word when you want it back in bed." % s.dreams[e.key].own]])
 	g.cam_back()
 	g.busy -= 1
 
@@ -195,7 +195,7 @@ func dress() -> void:
 	for k: int in warm() if about() else {}: _doorstep(p, k, warm()[k])
 	var c := Color.WHITE
 	for q: Dictionary in l:
-		for k: String in whose(q): c = c.lerp(Cast.ink(s.dreams[k].guest), 0.5)
+		for k: String in whose(q): c = c.lerp(Cast.ink(s.dreams[k].own), 0.5)
 	p.light["dream"] = Color(c, minf(0.42, 0.16 + 0.08 * l.size() + 0.03 * l.reduce(func(n: int, q: Dictionary) -> int: return n + int(q.nights), 0))) if not l.is_empty() else Color(0, 0, 0, 0)
 	if g.place == p: g.stage.relight()
 
@@ -235,7 +235,7 @@ func _dress(p: Place, q: Dictionary) -> void:
 			var w: Array = leak[(i / keys.size() + area) % leak.size()]
 			_put(p, w[0], _spot(rng, area, taken, 2.6), rng.randi() % 360, w[1], float(w[2]) * rng.randf_range(0.8, 1.15))
 		for i in 3:
-			var ink := Cast.ink(s.dreams[keys[i % keys.size()]].guest).to_html(false)
+			var ink := Cast.ink(s.dreams[keys[i % keys.size()]].own).to_html(false)
 			var at: Vector3 = AREAS[area][1] + Vector3(4.6, 0, 0).rotated(Vector3.UP, i * 2.1 + area)
 			_put(p, "d_spill", at, i * 120, {"c": ink, "g": 0.5}, 1.5)
 			if i == 0 or covers(q).size() == 1: _put(p, "bulb", at, 0, {"lc": ink, "e": 1.7, "r": 8.0}, 1.0, 2.2)
@@ -269,7 +269,7 @@ func _doorstep(p: Place, room: int, wait: int) -> void:
 		var at: Vector3 = p.spots["door%d" % room]
 		var side := Vector3(1.1, 0, -0.5) if room > 4 else Vector3(-0.5, 0, 1.1)
 		var leak: Array = Mash.MIND[q.key].leak
-		var ink := Cast.ink(s.dreams[q.key].guest).to_html(false)
+		var ink := Cast.ink(s.dreams[q.key].own).to_html(false)
 		_put(p, "d_spill", at + Vector3(0, 0, -0.9) if room > 4 else at + Vector3(-0.9, 0, 0), 0 if room > 4 else 90, {"c": ink, "g": 0.9}, 0.6 if wait > 0 else 1.0)
 		for i in 1 if wait > 0 else 3: _put(p, leak[i][0], at + side * (1.0 if i != 1 else -1.0) + Vector3(0.0, 0, 0.7 if i == 2 else 0.0), i * 80, leak[i][1], float(leak[i][2]) * (0.35 if wait > 0 else 0.5))
 
@@ -288,14 +288,14 @@ func guests(here: Dictionary) -> void:
 		var l := whose(q)
 		for i in l.size():
 			var at := _bed_at(q, i)
-			var who: String = s.dreams[l[i]].guest
+			var who: String = s.dreams[l[i]].own
 			here[who] = [at.x, at.z, 45, "asleep"] if not Cast.THINGS.has(who) else [at.x, at.z, 45]
 
 
 func _of(who: String) -> Dictionary:
 	if not about(): return {}
 	for q: Dictionary in all():
-		for k: String in whose(q): if s.dreams[k].guest == who: return q
+		for k: String in whose(q): if s.dreams[k].own == who: return q
 	return {}
 
 
@@ -418,7 +418,7 @@ func chat(who: String) -> bool:
 	if s.now.id != "rest":
 		await g.talk([[who, "Zzz." if who != "Biscuit" else "ZZZ. BALL. ZZZ."]])
 		return true
-	var line: String = Mash.say(Mash.MIND[q.key].voice, {"stuff": "a town"}, who) if who == s.dreams[q.key].guest else Mash.say(Mash.MIND[q["with"]].lost, {"place": "the street"}, who)
+	var line: String = Mash.say(Mash.MIND[q.key].voice, {"stuff": "a town"}, who) if who == s.dreams[q.key].own else Mash.say(Mash.MIND[q["with"]].lost, {"place": "the street"}, who)
 	await g.talk([[who, "(asleep) " + line]])
 	var i := await g.ask("You", "%s is having a lovely time out here." % _up(_the(called(q))), ["Come on. Let's get you both back to bed." if q["with"] != "" else "Come on. Back to bed.", "Let it be for now. It's doing no harm."])
 	if i == 1: return true
@@ -450,7 +450,7 @@ func add_steps() -> void:
 	if int(q.got) < 6 or mixed: out += _job("run", q, rng.randi())
 	if mixed: out += _job("whose", q, rng.randi())
 	out += _job(kinds[rng.randi() % kinds.size()], q, rng.randi())
-	out.append({"goal": "Walk %s back to Room %d" % ["them both" if mixed else Cast.called(s.dreams[q.key].guest), _home(q)], "sub": "They're asleep. Don't get too far ahead.", "start": _wake, "live": _walking, "bot": _lead, "arrow": func() -> Vector3: return _lead() + Vector3(0, 2.4, 0), "do": _in_bed})
+	out.append({"goal": "Walk %s back to Room %d" % ["them both" if mixed else Cast.called(s.dreams[q.key].own), _home(q)], "sub": "They're asleep. Don't get too far ahead.", "start": _wake, "live": _walking, "bot": _lead, "arrow": func() -> Vector3: return _lead() + Vector3(0, 2.4, 0), "do": _in_bed})
 	r.put_out(out)
 
 
@@ -493,7 +493,7 @@ func _job(k: String, q: Dictionary, a: int) -> Array:
 			var l := _folk(q, a)
 			if l.size() == 3: return [{"goal": "See who's got some of it on them", "sub": "It's %s. It gets everywhere." % m.stuff, "at": l.map(func(w: String) -> String: return "@" + w), "do": _unstuck.bind(a)}]
 	var w: Array = m.leak[a % 2]
-	return [{"goal": "Push the biggest bit back to Room %d" % _home(q), "sub": "Get behind it. It knows the way, more or less.", "start": _start_big.bind(w, q), "live": func(dt: float) -> bool: return s.herd(_herd, _step_of(q), dt, 4.4, 1.9, 3.2, 0.9), "bot": func() -> Vector3: return s.behind(_herd, _step_of(q), 2.4), "arrow": func() -> Vector3: return (_herd.position if is_instance_valid(_herd) else g.you.position) + Vector3(0, 3.0, 0), "do": _gone_in}]
+	return [{"goal": "Push the biggest bit back to Room %d" % _home(q), "sub": "Get behind it. It knows the way, more or less.", "start": _start_big.bind(w, q), "live": func(dt: float) -> bool: return herding(_herd, _step_of(q), dt), "bot": func() -> Vector3: return s.behind(_herd, _step_of(q), 2.4), "arrow": func() -> Vector3: return (_herd.position if is_instance_valid(_herd) else g.you.position) + Vector3(0, 3.0, 0), "do": _gone_in}]
 
 
 func _step_of(q: Dictionary) -> Vector3: return s.town.p.spots["door%d" % _home(q)]
@@ -505,7 +505,7 @@ func _rng(a: int) -> RandomNumberGenerator:
 
 ## Three people who are up and about, and can be got to. The same three for as long as the job lasts.
 func _folk(q: Dictionary, a: int) -> Array:
-	if not q.has("folk"): q["folk"] = people(3, a, whose(q).map(func(k: String) -> String: return s.dreams[k].guest))
+	if not q.has("folk"): q["folk"] = people(3, a, whose(q).map(func(k: String) -> String: return s.dreams[k].own))
 	return q.folk
 
 
@@ -562,7 +562,7 @@ var _mine: Array = []
 
 func _whose(id: String, q: Dictionary) -> void:
 	var w: Array = _mine[int(id.right(1))]
-	var them := whose(q).map(func(k: String) -> String: return s.dreams[k].guest)
+	var them := whose(q).map(func(k: String) -> String: return s.dreams[k].own)
 	var i := await g.ask("You", "%s. Whose is this?" % w[3], ["%s's." % Cast.called(them[0]), "%s's." % Cast.called(them[1])])
 	if g.robot: i = int(w[4])
 	if i == int(w[4]):
@@ -581,7 +581,7 @@ func _seams(ids: Array, q: Dictionary, a: int) -> void:
 	for i in ids.size():
 		var at := _spot(rng, covers(q)[i % covers(q).size()], taken, 3.4)
 		if G.did(s.now.id + ":" + ids[i]) or s.town.p.things.has(ids[i]): continue
-		_nodes.append(s.town.add("d_tear", at.x, at.z, 45, {"c": Cast.ink(s.dreams[q.key].guest).to_html(false), "n": i}, {"id": ids[i], "name": "A seam", "free": true}))
+		_nodes.append(s.town.add("d_tear", at.x, at.z, 45, {"c": Cast.ink(s.dreams[q.key].own).to_html(false), "n": i}, {"id": ids[i], "name": "A seam", "free": true}))
 		s.town.p.things[ids[i]].reach = 2.2
 
 
@@ -608,6 +608,16 @@ func _start_big(w: Array, q: Dictionary) -> void:
 	_nodes.append(_herd)
 
 
+## Pushes it along. If it's been pushed into a corner there's no getting behind, it finds its own way out.
+func herding(n: Node3D, home: Vector3, dt: float) -> bool:
+	if not is_instance_valid(n): return false
+	if n.position.x > 90.0 or n.position.x < 3.0 or n.position.z > 57.0 or n.position.z < 3.0:
+		var at := roomy(n.position.clamp(Vector3(10, 0, 10), Vector3(82, 0, 50)) * Vector3(1, 0, 1), home)
+		n.position = Vector3(at.x, n.position.y, at.z)
+		g.bark("It had a look at the edge, and it's come back.")
+	return s.herd(n, home, dt, 4.4, 1.9, 3.2, 0.9)
+
+
 ## Somewhere near there with space all round it, and a way out of it wide enough for something big.
 func roomy(near_: Vector3, home: Vector3) -> Vector3:
 	var p := s.town.p
@@ -630,7 +640,7 @@ func _gone_in(_id: String) -> void:
 
 func _wake() -> void:
 	var q := putting()
-	_walk = {"who": whose(q).map(func(k: String) -> String: return s.dreams[k].guest), "gone": 0.0, "stop": [], "look": false, "way": PackedVector3Array(), "to": _step_of(q)}
+	_walk = {"who": whose(q).map(func(k: String) -> String: return s.dreams[k].own), "gone": 0.0, "stop": [], "look": false, "way": PackedVector3Array(), "to": _step_of(q)}
 	for i in roundi(Settings.by(1.0, 2.0)): _walk.stop.append(9.0 + i * 13.0)
 
 
@@ -700,7 +710,7 @@ func _follow(n: Node3D, to: Vector3, dt: float, k: String) -> void:
 func _in_bed(_id: String) -> void:
 	var q := putting()
 	var keys := whose(q)
-	var who: String = s.dreams[q.key].guest
+	var who: String = s.dreams[q.key].own
 	Sound.play("door")
 	await g.ui.fade(1.0, 0.5)
 	await g.play(Small.Bed.new({"who": who}))

@@ -110,7 +110,31 @@ const ALL := {
 	"orbit": {"name": "A crumb of toast, in orbit", "draw": ["d_toastrock", {"n": 1}, 0.16, 0.9], "found": ["There's a crumb. You go to brush it off, and it goes round your hand.", "It goes round it again. It's found something to go round. It's delighted."],
 		"keep": "It goes round your head all day. People keep saying you look well.", "shelf": "The crumb's going round the lamp. It's got a very small season. It's spring.",
 		"back": "You leave it in Bev's apron pocket. It goes round the pencil.", "post": "\"Hon, it goes round the coffee pot, and I just stand there and WATCH it. I let two tables go cold. They were watching too. Bev.\"",
-		"loose": "You give it a push. It picks a lamppost, and leans into the bend.", "at": [77.6, 38.8], "look": ["Round it goes. It's got a year. It's nine seconds. You wish it a happy birthday.", "A moth's going round with it. They're holding hands, or whatever it is."], "says": ["Mavis", "There's a bit of toast going round the lamp, dear. I counted it. It's a hundred and four."]}}
+		"loose": "You give it a push. It picks a lamppost, and leans into the bend.", "at": [77.6, 38.8], "look": ["Round it goes. It's got a year. It's nine seconds. You wish it a happy birthday.", "A moth's going round with it. They're holding hands, or whatever it is."], "says": ["Mavis", "There's a bit of toast going round the lamp, dear. I counted it. It's a hundred and four."]},
+	"balloon": {"name": "A balloon with nothing on it", "draw": ["d_balloon", {"a": "7ac8d8", "b": "f4e8d0"}, 0.34, 0.0], "found": ["There's one balloon left, tied to the bedpost. Nobody's written on it.", "It isn't NO news. It just hasn't happened yet."],
+		"keep": "You tie it to the lamp in your room. It goes to bed when you do.", "shelf": "The balloon's still blank. You look at it, and you think, well, anything, then.",
+		"back": "You tie it to the handlebars of Pim's bike. The front wheel comes up a bit.", "post": "\"EXTRA! I went to write something on it and I couldn't think of ANYTHING WRONG. So I drew a dog. It's the best one I've ever done. PIM.\"",
+		"loose": "You undo the string. It goes up, and stops, about as high as a person would like.", "at": [50.6, 33.2], "look": ["Somebody's written \"HELLO\" on it. It's a different person's writing from yesterday's hello.", "Today it says \"LOST: ONE BALLOON. FOUND IT.\""], "says": ["Gil", "It said \"NICE HAT\" on that balloon this morning. I haven't GOT a hat. I went and bought one off myself."]},
+	"lift": {"name": "A button that says YOURS", "draw": ["d_bigbutton", {}, 0.24, 0.0], "found": ["There's a button on the pillow. It isn't off a shirt. It's off a lift.", "There isn't a number on it. It says \"YOURS\"."],
+		"keep": "You stick it on the wall, by your bed. You press it. \"Going nowhere,\" says somebody nice. The doors don't open. Good.", "shelf": "You press the button. \"Your floor,\" it says. You look down. So it is.",
+		"back": "You put it on Nell's switchboard, in the hole there's always been.", "post": "\"I pressed it, dear, and Peg PICKED UP. She'd been pressing hers. We didn't say a word for a minute. We just went up. Nell.\"",
+		"loose": "You leave it on a wall outside. Whoever presses it gets where they were going.", "at": [80.0, 20.4], "look": ["You press it. You're here. You were going here. It's very good.", "A man presses it. \"Oh,\" he says. \"HOME.\" He goes home."], "says": ["Walt", "There's a button on that wall, and it isn't wired to a thing. I've checked. I've pressed it nine times."]},
+	"museum": {"name": "A label with nothing to go on", "draw": ["d_label", {}, 0.5, 0.0], "found": ["There's a label stood on the pillow. There isn't anything by it, except you.", "\"ON LOAN,\" it says. \"DO TOUCH.\""],
+		"keep": "You stand it at the end of your bed. You wake up on show. You've never slept so tidily.", "shelf": "The label's behind the soap today. \"SOAP,\" it says. \"HALF WAY THROUGH. LOVELY.\"",
+		"back": "You stand it by Kit's till, facing in.", "post": "\"People keep reading it, and then looking at me, and going \"mm\". A man took his hat off. I've started standing up straighter. Kit.\"",
+		"loose": "You put it down outside, and it goes to stand next to things.", "at": [44.6, 24.4], "look": ["It's by a crack in the walk. \"CRACK,\" it says. \"IT'S COMING ON.\" You have a proper look. It is.", "It's by a puddle. \"SKY,\" it says. \"(DETAIL.)\""], "says": ["Dr. Lindqvist", "It stood beside me, on the walk. It said, \"ONE OF ONE\". I have had to rewrite a chapter."]},
+	"beacon": {"name": "The end of the beam", "draw": ["d_beamend", {}, 0.8, 0.0], "found": ["You turned the light off. You did it right. But there's a bit left on the pillow, about so long.", "It's the very end of the beam. It hadn't heard. It was a long way out."],
+		"keep": "You put it in your sock drawer. You'll never wonder which one's black again.", "shelf": "There's a line of light under the drawer. Good night, you say. It dips.",
+		"back": "You leave it under the desk, in Otis's slippers. One each foot. It'll sort itself out.", "post": "\"I got up for a glass of water. I didn't put a lamp on. It came along the hall in front of me. I went back to BED. In the NIGHT. Otis.\"",
+		"loose": "You let it out. It goes all the way up the road, and has a look, and comes back.", "at": [92.0, 39.4], "look": ["It's going along the road, a bit at a time. It's found a glove. It's staying with it till somebody comes.", "It looks at you. It looks at your shoes. Your lace is undone. It's KIND about it."], "says": ["Odette", "Something lit up my doorstep, exactly as I was going to miss it. I said \"thank you\". I don't know who to."]},
+	"china": {"name": "A saucer with a gold line in it", "draw": ["d_platepad", {}, 0.2, 0.12], "found": ["You go to do the pillow, and something chinks. It's a saucer. It's got one gold crack, all the way over.", "Somebody dropped it once. It's the best bit."],
+		"keep": "You keep your buttons in it. You dropped it on Tuesday. It's got TWO gold lines now. It's thrilled.", "shelf": "You put the saucer down without looking. It chinks. It's fine. It was always going to be fine.",
+		"back": "You put it on the front desk, under Maureen's cup. You don't use both hands.", "post": "\"I've had the good set out, love. On a TUESDAY. For the MILKMAN. There's four left. We had such a nice time. Maureen.\"",
+		"loose": "You put it out on the step. It rolls away on its edge, singing one note.", "at": [38.0, 24.8], "look": ["A sparrow's having a bath in it. It isn't being careful at all.", "It's got a bit of rain in. There's a bit of sky in the rain. There's a gold line in the sky."], "says": ["Bev", "I dropped a plate, hon, and I heard this little clap. It was a SAUCER. It was in the doorway. It was so proud of me."]},
+	"bag": {"name": "The other end of the zip", "draw": ["d_bagfind", {"n": 2}, 0.8, 0.0], "found": ["You've got right down to the bottom, and there's one more thing in the toe.", "It's small, and it's warm, and it's been looked for since 1998. \"Oh,\" it says. \"Is it morning?\" \"No,\" you say. \"Oh, GOOD.\""],
+		"keep": "It goes in the bottom of your bed. Your feet haven't been cold since.", "shelf": "You put your hand down the side of the chair, for no reason. It's there. It squeezes back.",
+		"back": "You put it back in the bag with Cal. He doesn't wake up. He moves over.", "post": "It's written very large, and it goes off the edge. \"Zzz. FOUND it. Zzz. Barnaby says hello. Zzz.\" There's a bit of drool on it.",
+		"loose": "You put it out on the grass, in the sun. It turns round three times.", "at": [24.0, 36.8], "look": ["It's asleep. There's a dog asleep on it. There's a cat asleep on the dog.", "You only meant to look. You've been sat here twenty minutes. Your shoulders have come down."], "says": ["Leon", "I had a nap. In the DAY. On the VERGE. I don't even LIKE lying down. There was somebody there already, and they budged up."]}}
 
 
 func choices() -> Dictionary:
@@ -125,7 +149,7 @@ func today() -> int: return G.day + int(G.flags.get("rested", 0))
 
 ## On the pillow, just before you go: which way is it to be?
 func choose(key: String) -> void:
-	if not ALL.has(key) or choices().has(key): return
+	if not ALL.has(key) or choices().has(key) or s.dreams[key].guest != s.dreams[key].own: return
 	var q: Dictionary = ALL[key]
 	var d: Dream = s.dream()
 	var n: Node3D = null
@@ -136,7 +160,7 @@ func choose(key: String) -> void:
 		g.cam(n, 9.0)
 	Sound.play("chime", -8.0)
 	await g.talk(q.found)
-	await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].guest, "Set it loose"], n)
+	await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].own, "Set it loose"], n)
 	g.cam_back()
 
 
@@ -210,7 +234,7 @@ func use(id: String) -> bool:
 		for key: String in l:
 			G.done("post_" + key)
 			Sound.play("paper")
-			await g.talk(["There's one from %s." % s.dreams[key].guest, ALL[key].post])
+			await g.talk(["There's one from %s." % s.dreams[key].own, ALL[key].post])
 			g.tip(3.0 + key.length() * 0.25)
 		return true
 	if id == "leftbox":
@@ -219,7 +243,7 @@ func use(id: String) -> bool:
 		G.done("saw_leftbox")
 		for key: String in l:
 			await g.talk([ALL[key].found[-1]])
-			if not await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].guest, "Set it loose", "Leave it for now"]): break
+			if not await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].own, "Set it loose", "Leave it for now"]): break
 		if undecided().is_empty(): s.town.p.remove("leftbox")
 		return true
 	return false

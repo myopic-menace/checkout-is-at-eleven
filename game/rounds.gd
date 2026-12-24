@@ -46,6 +46,12 @@ const GUESTS := {
 	"exam": [["It is a resit. I have failed on purpose. I wished to come back.", "It has asked ME to set the questions. I have put, \"How are you?\""], ["Everybody passed. I gave a mark to the moon."]],
 	"garden": [["They're having a fete. I'm judging. They're all so NERVOUS.", "The Mayor's up for re-election. He's against chutney."], ["Said a few words. Said a few more. Couldn't stop."]],
 	"orbit": [["There's a new regular, hon. It's a black hole. It's had SIXTEEN waffles.", "Somebody's left the gravity on."], ["I had the special. I sat DOWN for it."]],
+	"balloon": [["There's a balloon that just says \"UM\". It's holding up the whole BRIDGE.", "It's a slow news day. They're all going really SLOWLY."], ["Late edition! I was in it! I was the PICTURE!"]],
+	"lift": [["It's stuck between floors, dear. It says it's thinking.", "Peg's here. She's pressed ALL of them."], ["Top floor, haberdashery, sisters. Ever such a nice ride."]],
+	"museum": [["We've got a new exhibit. It's a Wednesday.", "The attendant's sat down, and now it won't get UP."], ["Nobody bought a thing. I had to put out more benches."]],
+	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a queue. I don't know what for."], ["All in. Light's off. I watched it come up. Again."]],
+	"china": [["The heron's got tap shoes, love. I GAVE it them.", "Somebody's been putting it back in the cabinet. I think it's me."], ["Three cups, a gravy boat, and I never even looked round."]],
+	"bag": [["Zzz. It's gone lumpy. Zzz. I think it's Nebraska.", "Zzz. Barnaby says there's somebody in the hood. Zzz."], ["Zzz. That's better. Zzz. (He's never once opened his eyes.)"]],
 	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look."], ["I fell over twice. I'd recommend it."]]}
 
 ## What's different this time: [what the door says, what it does]
@@ -102,6 +108,7 @@ func hand(game: Game) -> void:
 
 func morning() -> void:
 	G.hour = maxf(G.hour, 9.0)
+	s.between.wake()
 	if not G.flags.has("rooms") or G.flags["rooms"].is_empty():
 		deal()
 		trouble.deal()
@@ -112,11 +119,12 @@ func morning() -> void:
 func deal() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
-	var keys: Array = s.dreams.keys().filter(func(k: String) -> bool: return not loose.has(k)) # those are in the street
+	var keys: Array = GUESTS.keys().filter(func(k: String) -> bool: return not loose.has(k)) # those are in the street
+	if g.robot and g.robot.only != "" and not g.robot.visitors and not g.robot.regulars: keys = g.robot.only.split(",") # it's been told which ones to look at
 	var last: Array = G.flags.get("last_rooms", [])
 	var out := []
 	var rooms := []
-	var back := s.regulars.due(last, rng) # one of them's for somebody with something going on
+	var back := s.regulars.due(last, rng) if keys.size() > 6 else "" # one of them's for somebody with something going on
 	for turn in 60:
 		var k: String = back if turn == 0 and back != "" else keys[rng.randi() % keys.size()]
 		var r: int = s.dreams[k].room
@@ -131,6 +139,8 @@ func deal() -> void:
 		if q["with"] != "": q["plain"] = false
 	season.deal(out, rng)
 	sandbox.deal(out, rng)
+	s.manner.deal(out, rng, back)
+	s.between.deal(out)
 	loose.fuses(out, rng)
 	sandbox.hurry(out)
 	if g.robot and g.robot.mash > 0: g.robot.pair_up(out)
@@ -217,6 +227,7 @@ func clear_steps() -> void:
 	while s.steps[-1].id.begins_with("r_"):
 		s.index.erase(s.steps[-1].id)
 		s.steps.pop_back()
+	for d: Dream in s.dreams.values(): d.guest = d.own # whoever was lent a room has given it back
 
 
 func add_steps() -> void:
@@ -225,7 +236,8 @@ func add_steps() -> void:
 	var d: Dream = s.dreams[r.key]
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(r.seed)
-	var lines: Array = GUESTS[r.key]
+	d.guest = s.manner.sleeper(r, d)
+	var lines: Array = GUESTS[r.key] if not r.has("as") else [Visitors.ALL[r["as"]].again, ["It's left just as it was, only better. There's a thank-you on the pillow."]]
 	if day.on():
 		_put_in(day.steps(rng))
 		return
@@ -239,7 +251,7 @@ func add_steps() -> void:
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
 		out += _job(k, i, rng)
 	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][0])})
-	_put_in(s.regulars.weave(out, r, d))
+	_put_in(s.between.weave(s.regulars.weave(out, r, d), r))
 
 
 ## Steps that happen out in town, on an ordinary day of rounds: "o_0", "o_1" and on.
@@ -603,7 +615,9 @@ func finish(name_: String, line: String) -> void:
 	s.now = s.steps[s.n]
 	G.step_id = "rest"
 	await g.go("town", "door%d" % int(r.room), 20.0)
-	if not await s.regulars.bye(r): await g.talk([[name_, line]])
+	if not await s.regulars.bye(r): await g.talk([[name_, line]] if not r.has("as") else [line])
+	await s.between.bye(r)
+	s.manner.tips()
 	if two: await mash.morning_after()
 	G.flags["round"] = {}
 	g.tip(4.0 + int(r.seed) % 9 * 0.75)

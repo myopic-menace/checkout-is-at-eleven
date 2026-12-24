@@ -344,4 +344,4 @@ func use(id: String) -> bool:
 
 func register() -> Array:
 	var l: Array = G.flags.get("rooms", [])
-	return ["The register. Today: " + ", ".join(l.map(func(q: Dictionary) -> String: return "%s in Room %d%s" % [s.dreams[q.key].guest, int(q.room), " (done)" if q.done else ""])) + ".", "Under \"Reason for visit\" they've all put \"sleep\"."]
+	return ["The register. Today: " + ", ".join(l.map(func(q: Dictionary) -> String: return "%s in Room %d%s" % [s.dreams[q.key].own, int(q.room), " (done)" if q.done else ""])) + ".", "Under \"Reason for visit\" they've all put \"sleep\"."]

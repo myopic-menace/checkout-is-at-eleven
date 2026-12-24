@@ -681,6 +681,81 @@ def orbit():
     t.save('orbit', 0.2)
 
 
+def balloon():
+    # beep beep
+    t = Tune(64, 132)
+    back(t, 'F F Bb F C7 C7 F C7 F F Bb F Bb F C7 F', 4, tuba, pluck, 0.26, 0.1)
+    t.line(brass, 'F4:.5 A4:.5 C5:.5 F5:.5 E5:.5 C5:1 A4:.5 D5:1 C5:.5 A4:.5 F4:2 D5:.5 F5:.5 A#5:1 A5:.5 F5:.5 D5:1 C5:1.5 A4:.5 F4:2 E4:.5 G4:.5 C5:1 A#4:.5 G4:.5 E4:1 G4:1 A#4:1 D5:.5 C5:.5 A#4:1 A4:.5 C5:.5 F5:1 C5:1 A4:1 G4:.5 A4:.5 G4:3', 0.11, 0, -0.15, swing=0.08)
+    t.line(reed, 'C6:1 A5:.5 F5:.5 C5:1 F5:1 A5:1.5 G5:.5 F5:2 D5:.5 F5:.5 A#5:.5 D6:.5 C6:1 A#5:1 A5:1 F5:1 C5:2 A#5:1 D6:.5 A#5:.5 F5:1 D5:1 C5:.5 F5:.5 A5:.5 C6:.5 A5:2 G5:1 E5:.5 G5:.5 A#5:1 G5:1 F5:1 -:1 F5:1 -:1', 0.12, 32, 0.15, swing=0.08)
+    t.beat_(brush, '-x-x', 1, 0.11, 0.3)
+    t.beat_(kick, 'x-x-', 1, 0.17)
+    t.beat_(block, '------x-x-------', .5, 0.07, -0.4)
+    t.save('balloon', 0.19)
+
+
+def lift():
+    # going up
+    t = Tune(64, 96)
+    back(t, 'Cmaj Dm7 Em Fmaj G7 Am7 Bdim Cmaj Fmaj Em Dm7 G7 Cmaj Fmaj G7 Cmaj', 4, bass, ep, 0.24, 0.08, 'roll')
+    t.line(mar, 'C5:.5 E5:.5 G5:1 E5:1 G5:1 D5:.5 F5:.5 A5:1 F5:1 A5:1 E5:.5 G5:.5 B5:1 G5:1 B5:1 F5:.5 A5:.5 C6:2 A5:1 B5:1 G5:1 D5:1 G5:1 C6:1 A5:1 E5:2 D6:1 B5:1 F5:1 B5:1 C6:3 -:1', 0.17, 0, 0.1)
+    t.line(slide, 'A5:2 F5:1 A5:1 G5:3 E5:1 F5:2 A5:2 G5:1 F5:1 D5:2 E5:2 G5:1 C6:1 A5:2 F5:2 G5:1 F5:1 D5:1 B4:1 C5:4', 0.11, 32, -0.2)
+    t.beat_(brush, 'x-xx', 1, 0.07, 0.3)
+    t.save('lift', 0.19)
+
+
+def museum():
+    # mind the rope
+    t = Tune(64, 92)
+    back(t, 'D A7 D G D A7 D A7 Bm G D A7 G D A7 D', 4, pizz, ep, 0.28, 0.07)
+    t.line(brass, 'D5:2 F#5:1 A5:1 G5:1.5 F#5:.5 E5:2 F#5:1 D5:1 A4:1 D5:1 B4:3 -:1 D5:2 F#5:1 A5:1 C#6:1.5 B5:.5 A5:2 F#5:1 A5:1 D5:1 F#5:1 E5:3 -:1', 0.09, 0, -0.15)
+    t.line(reed, 'B5:1.5 A5:.5 F#5:1 D5:1 G5:1 B5:1 D6:2 A5:1.5 F#5:.5 D5:1 F#5:1 E5:1 C#5:1 A4:2 B4:1 D5:1 G5:1 B5:1 A5:1 F#5:1 D5:2 E5:1 G5:1 F#5:1 E5:1 D5:3 -:1', 0.12, 32, 0.15)
+    t.beat_(block, 'x---x-x-', .5, 0.06, -0.35)
+    t.beat_(brush, '-x-x', 1, 0.06, 0.3)
+    t.save('museum', 0.19)
+
+
+def beacon():
+    # nights
+    t = Tune(72, 76)
+    back(t, 'Am7 Dm7 G7 Cmaj Fmaj Bdim E7 Am7 Am7 Dm7 G7 Cmaj Fmaj E7 Am7 E7 Fmaj G7 Cmaj Am7 Dm7 E7 Am7 Am7', 3, bass, pad, 0.24, 0.1, 'waltz')
+    t.line(squeeze, 'E5:2 C5:1 D5:2 F5:1 B4:2 D5:1 C5:3 A4:2 C5:1 D5:2 F5:1 E5:3 -:3 E5:1 A5:1 C6:1 A5:2 F5:1 D5:2 B4:1 E5:3 C5:2 A4:1 B4:2 G#4:1 A4:3 -:3', 0.11, 0, -0.15)
+    t.line(bell, 'A5:2 C6:1 B5:2 D6:1 E6:3 C6:3 F5:1 A5:1 D6:1 B5:2 G#5:1 A5:3 -:3', 0.09, 48, 0.25)
+    t.beat_(brush, 'x--', 1, 0.05, 0.3)
+    t.save('beacon', 0.2)
+
+
+def china():
+    # tiptoe, and then don't
+    t = Tune(64, 104)
+    back(t, 'Em Em Am B7 Em C Am B7 G D Em C Am B7 Em B7', 4, pizz, pizz, 0.26, 0.09)
+    t.line(box, 'E6:.5 -:.5 B5:.5 -:.5 G5:1 -:1 F#5:.5 G5:.5 B5:1 E5:2 A5:.5 -:.5 C6:.5 -:.5 E6:1 C6:1 B5:.5 A5:.5 F#5:1 D#5:2 E5:.5 G5:.5 B5:.5 E6:.5 D6:1 B5:1 C6:1 G5:1 E5:2 A5:.5 C6:.5 F#5:1 A5:1 C6:1 B5:2 -:2', 0.16, 0, 0.1)
+    t.line(reed, 'D5:1 G5:1 B5:1.5 A5:.5 F#5:1 A5:1 D6:2 B5:1 G5:.5 F#5:.5 E5:1 G5:1 C6:1.5 B5:.5 G5:2 A5:1 C6:1 E6:1 C6:1 B5:1 A5:.5 F#5:.5 D#5:1 F#5:1 E5:2 G5:1 B4:1 D#5:2 -:2', 0.12, 32, -0.15)
+    t.beat_(block, 'x-------x--x----', .5, 0.05, -0.35)
+    t.save('china', 0.19)
+
+
+def bag():
+    # zzz
+    t = Tune(72, 66)
+    back(t, 'Fmaj Dm7 Bb C7 Fmaj Am7 Bb C7 Fmaj Dm7 Gm C7 Bb C7 F F Bb Am7 Gm C7 Fmaj Bb C7 F', 3, bass, ep, 0.24, 0.09, 'waltz')
+    t.line(slide, 'A5:3 F5:2 D5:1 F5:2 A#5:1 G5:3 A5:3 C6:2 A5:1 A#5:1 A5:1 F5:1 G5:3 C6:3 A5:2 F5:1 D5:2 G5:1 E5:3 D5:1 F5:1 A#5:1 G5:2 E5:1 F5:3 -:3', 0.12, 0, -0.15)
+    t.line(box, 'D6:1 A#5:1 F5:1 C6:1 A5:1 E5:1 A#5:1 G5:1 D5:1 G5:2 E5:1 F5:1 A5:1 C6:1 D6:2 A#5:1 C6:1 A#5:1 G5:1 A5:3', 0.13, 48, 0.2)
+    t.beat_(brush, 'x-x', 1, 0.045, 0.3)
+    t.save('bag', 0.2)
+
+
+def eleven():
+    # button eleven, all the way through, with the other half of it
+    t = Tune(96, 72)
+    back(t, 'Cmaj G7 Am7 Em Fmaj Cmaj Dm7 G7 Cmaj G7 Am7 Em Fmaj G7 Cmaj Cmaj Fmaj Fm Cmaj Am7 Dm7 G7 Cmaj G7 Cmaj G7 Am7 Em Fmaj G7 Cmaj Cmaj', 3, bass, pad, 0.24, 0.11, 'waltz')
+    t.line(box, 'E5:2 G5:1 D5:3 C5:2 E5:1 B4:3 A4:1 C5:1 F5:1 E5:3 D5:1 F5:1 A5:1 G5:3 E5:2 G5:1 D6:3 C6:2 E5:1 G5:3 A5:1 C6:1 A5:1 G5:1 F5:1 D5:1 C5:3 -:3', 0.17, 0, -0.1)
+    t.line(slide, 'A5:2 F5:1 G#5:3 G5:2 E5:1 C5:3 D5:1 F5:1 A5:1 B5:2 G5:1 E5:3 D5:3', 0.12, 48, 0.2)
+    t.line(squeeze, 'C5:2 E5:1 B4:3 A4:2 C5:1 G4:3 F4:1 A4:1 C5:1 B4:1 A4:1 F4:1 E4:3 -:3', 0.1, 72, 0.25)
+    t.line(box, 'E5:2 G5:1 D6:3 C6:2 E5:1 G5:3 A5:1 C6:1 A5:1 G5:1 F5:1 D5:1 C5:3 -:3', 0.15, 72, -0.15)
+    t.beat_(brush, 'x-x', 1, 0.05, 0.3)
+    t.save('eleven', 0.2)
+
+
 # ------------------------------------------------------------ and noises
 
 def noises():
@@ -705,7 +780,7 @@ def noises():
     put('sounds', 'aah', choir_note(hz(midi('F4')), 0.55) * 0.42)
 
 
-ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, noises]
+ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, lift, museum, beacon, china, bag, eleven, noises]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:
