@@ -25,6 +25,7 @@ var _lids: Node3D
 var _tail: Array[Node3D] = []
 var _leg: Array[Node3D] = [] # front left, front right, back left, back right
 var _face := 0.0
+var _y := 0.25 # how high up the middle is meant to be
 
 
 static func make(name_: String) -> Kitty:
@@ -119,6 +120,26 @@ func turn(a: float, now := false) -> void:
 var look_at_ := Vector3.INF
 
 
+## How far down it goes, all but the tail. Everything's near enough an egg: [middle, how big].
+const EGGS := [[Vector3(0, 0, -0.1), Vector3(0.108, 0.108, 0.15)], [Vector3(0, 0, 0.09), Vector3(0.095, 0.1, 0.15)], [Vector3(0, 0.05, 0.2), Vector3(0.07, 0.085, 0.08)]]
+const HEAD := [[Vector3(0, 0.04, 0.02), Vector3(0.1, 0.09, 0.088)], [Vector3(0.082, 0.172, 0), Vector3(0.006, 0.006, 0.006)], [Vector3(-0.082, 0.172, 0), Vector3(0.006, 0.006, 0.006)]]
+const FOOT := [Vector3(0, -0.2, 0.014), Vector3(0.032, 0.022, 0.042)]
+
+
+func _lowest() -> float:
+	var y := INF
+	for e: Array in EGGS: y = minf(y, _down(_body.transform, e))
+	var h := _body.transform * _head.transform
+	for e: Array in HEAD: y = minf(y, _down(h, e))
+	for l in _leg: y = minf(y, _down(_body.transform * l.transform, FOOT))
+	return y
+
+
+static func _down(t: Transform3D, e: Array) -> float:
+	var r: Vector3 = e[1]
+	return (t * (e[0] as Vector3)).y - Vector3(t.basis.x.y * r.x, t.basis.y.y * r.y, t.basis.z.y * r.z).length()
+
+
 func _process(dt: float) -> void:
 	_t += dt
 	var k := 1.0 - exp(-dt * 9.0)
@@ -146,7 +167,7 @@ func _process(dt: float) -> void:
 			legs = [0.72, 0.72, -0.5, -0.5]
 			tall = [1.12, 1.12, 0.35, 0.35]
 			nod = 0.6
-			tail = [-0.5, 0.35, 0.25, 0.15, 0.05]
+			tail = [0.56, 0.05, 0.02, 0.0, 0.0] # out along the floor
 			side = 0.42
 		"loaf":
 			y = 0.115 + sin(_t * 1.6) * 0.004
@@ -163,12 +184,11 @@ func _process(dt: float) -> void:
 			tail = [0.5, 0.4, 0.3, 0.2, 0.2]
 			wag = 0.3
 		"roll":
-			y = 0.13 + 0.03 * absf(sin(tilt))
 			for i in 4: legs[i] = sin(_t * 3.0 + i * 1.9) * 0.6
-			tail = [0.1, 0.1, 0.1, 0.1, 0.1]
-			wag = 0.4
+			for i in 5: tail[i] = 0.1 * cos(tilt)
+			wag = 0.4 * absf(cos(tilt)) # the way that isn't into the floor
 			nod = -0.2
-	_body.position.y = lerpf(_body.position.y, y, k)
+	_y = lerpf(_y, y, k)
 	_body.rotation.x = lerp_angle(_body.rotation.x, pitch, k)
 	_body.rotation.z = tilt if going == "roll" else lerp_angle(_body.rotation.z, 0.0, k)
 	for i in 4:
@@ -179,6 +199,9 @@ func _process(dt: float) -> void:
 		var d := look_at_ - global_position
 		to = clampf(wrapf(atan2(d.x, d.z) - rotation.y, -PI, PI), -1.1, 1.1)
 	_head.rotation = Vector3(lerp_angle(_head.rotation.x, nod - (0.35 if bold else 0.0), k), lerp_angle(_head.rotation.y, to, k * 0.6), 0)
+	_body.position.y = _y
+	var low := _lowest()
+	if going == "roll" or low < 0.0: _body.position.y -= low # whichever bit of it's underneath is on the floor, and not in it
 	for i in _tail.size():
 		_tail[i].rotation.x = lerp_angle(_tail[i].rotation.x, tail[i], k)
 		_tail[i].rotation.y = lerp_angle(_tail[i].rotation.y, side + sin(_t * 1.9 - i * 0.7) * wag, k)

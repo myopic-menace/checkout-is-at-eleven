@@ -44,7 +44,7 @@ func build() -> void:
 	add("couch", 76, 22, 270, {"c": "a86a8a"}, {"s": 6.0, "solid": true})
 	add("lamp", 82, 10, 0, {}, {"s": 5.0, "solid": true})
 	add("d_hydrant", 40, 30, 40, {}, {"id": "hydrant", "name": "THE hydrant", "s": 2.2}); p.things["hydrant"].reach = 4.4
-	add("d_hydrant", 56, 8, 40, {}, {"s": 1.4, "solid": true}); add("d_hydrant", 14, 56, 40, {}, {"s": 1.6, "solid": true})
+	add("d_hydrant", 69, 6.4, 40, {}, {"s": 1.4, "solid": true}); add("d_hydrant", 14, 56, 40, {}, {"s": 1.6, "solid": true})
 	add("mailbox", 30, 40, 40, {}, {"id": "mail", "name": "The mailbox", "s": 3.4}); p.things["mail"].reach = 3.6
 	add("doghouse", 30, 60, 200, {}, {"s": 3.0, "solid": true})
 	add("d_ball", 60, 40, 30, {"r": 1.6}, {"id": "ball_first", "name": "The first ball"})

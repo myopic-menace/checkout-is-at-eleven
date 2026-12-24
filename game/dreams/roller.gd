@@ -43,8 +43,11 @@ func build() -> void:
 	for i in 36:
 		var a := i * TAU / 36
 		var gate := absf(wrapf(a - 0.785, -PI, PI)) < 0.22
-		if not gate: add("rail", MID.x + cos(a) * (R + 0.9), MID.y + sin(a) * (R + 0.9), 90 - rad_to_deg(a), {}, {"solid": true, "s": 1.0})
 		if i % 3 == 0 and not gate: add("lamppost", MID.x + cos(a) * (R + 2.6), MID.y + sin(a) * (R + 2.6), 0, {}, {"solid": true})
+	for i in 88: # all the way round, but for the way in, and where the skate's come through it
+		var a := i * TAU / 88
+		var at_ := MID + Vector2.from_angle(a) * (R + 0.9)
+		if absf(wrapf(a - 0.785, -PI, PI)) > 0.17 and at_.distance_to(Vector2(52, 10.6)) > 6.4: add("rail", at_.x, at_.y, 90 - rad_to_deg(a), {}, {"solid": true})
 	add("d_skate", 34, 32, 60, {}, {"id": "skate", "name": "A skate", "s": 1.6, "solid": true, "look": "A roller skate as big as a bus. Size eleven, it says inside. Then it says THOUSAND."}); p.things["skate"].reach = 7.0
 	add("d_skate", 52, 10.6, 110, {}, {"s": 1.6, "solid": true})
 	add("mirrorball", 44, 40, 0, {}, {"id": "ball", "name": "The mirror ball", "s": 8.0, "free": true}); node("ball").position.y = 1.0

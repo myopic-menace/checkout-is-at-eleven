@@ -32,7 +32,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 	match kind:
 		"d_num":
 			m.cyl(v(0, 0, 0), 0.01, 0.01, 0.01, WHITE)
-			m.box(v(0, 1.62, 0.02), v(0.42, 0.36, 0.05), Color("2a2430")).say(v(0, 1.62, 0.06), v(0, 0, 0), str(n), 0.32, Color("ffe6a0"))
+			m.box(v(0, 1.62, 0.02), v(0.56, 0.48, 0.05), Color("2a2430")).say(v(0, 1.62, 0.06), v(0, 0, 0), str(n), 0.46, Color("ffe6a0"))
 			m.box(v(0.68, 1.75, 0.05), v(0.14, 0.24, 0.12), Color("ffd890"), 0, 1.5).light(v(0.68, 1.6, 0.6), Color("ffc880"), 0.7, 3.2)
 		"d_leak":
 			m.box(v(0, 0.03, 0.12), v(0.98, 0.05, 0.22), c, 0, 1.7).light(v(0, 0.6, 0.9), c, 2.3, 4.2)

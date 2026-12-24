@@ -57,7 +57,7 @@ func build() -> void:
 		me("The Painter", 60.0, 48.4, 300, 1.6, {"n": 1})
 		add("m_easel", 62.0, 49.4, 300, {}, {"id": "easel", "name": "The easel", "solid": true, "look": "It's blank. It's got \"VIEW, ALLEGEDLY\" written on the back."})
 	_puffs = []
-	for i in 34: _puffs.append(add("d_steam", 4.0 + fmod(i * 19.7, 78.0), 4.0 + fmod(i * 11.9, 40.0), i * 40, {}, {"s": 1.6, "y": 0.0}))
+	for i in 34: _puffs.append(add("d_steam", 4.0 + fmod(i * 19.7, 78.0), 4.0 + fmod(i * 11.9, 36.0), i * 40, {}, {"s": 1.6, "y": 0.0}))
 	bed(74.0, 49.0, 0, "c05a7a")
 	lines = {"@Mrs. Fog": [[["Mrs. Fog", "I'm sorry, dear, am I in your way? I'm in everybody's way. I'm in most of Tuesday."]]], "@The Painter": [[["The Painter", "Hold still. No, not you. The sea."]]]}
 	fixes = {"@Mrs. Fog": {"vacuum": [["Mrs. Fog", "Ooh! That's my elbow. That's my other elbow."], "You put her back. Most of her."], "iron": [["Mrs. Fog", "You are kind. I do crease, round the headlands."]]}}

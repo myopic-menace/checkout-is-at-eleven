@@ -74,6 +74,11 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			ring(m, v(-2.0, 0.26, 1.1), 0.42, 0.15, Color("ff9ac0"), 0.1, 14, true)
 			m.soft(v(1.0, 0.24, 1.6), v(1.9, 0.2, 0.8), 0.1, Color("ffd060"), 8, 0.1).soft(v(1.75, 0.36, 1.6), v(0.4, 0.16, 0.7), 0.08, Color("fff0b0"))
 		"m_parasol":
+			if o.get("shut", 0): # lying down, with its strap done up
+				m.size = v(2.6, 0.5, 0.5)
+				m.bar(v(-1.3, 0.16, 0), v(1.2, 0.16, 0), 0.035, Color("e8e0d0"))
+				for i in 4: m.bar(v(-0.1 + i * 0.3, 0.18, 0), v(0.2 + i * 0.3, 0.18, 0), 0.17 - i * 0.03, c if i % 2 else WHITE, 15)
+				return true
 			m.size = v(0.5, 2.4, 0.5)
 			m.cyl(v(0, 0, 0), 0.26, 0.26, 0.1, Color("d0c8b8")).cyl(v(0, 0, 0), 0.035, 0.035, 2.3, Color("e8e0d0"))
 			for i in 10:
@@ -333,7 +338,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 2.0, 0), v(6.0, 4.0, 4.0), Color("f0c8a0"), 9, 0.05).gable(v(0, 4.0, 0), v(6.8, 2.0, 5.0), Color("b84a3a"), 3, Color("f0c8a0"), 9)
 			m.box(v(-1.0, 1.7, 2.02), v(3.2, 1.7, 0.08), Color("ffe8a8"), 0, 1.3).box(v(1.9, 1.2, 2.04), v(1.1, 2.4, 0.1), Color("3a6a5a"), 1)
 			for i in 9: m.box(v(-2.8 + i * 0.7, 3.0 - 0.12, 2.5), v(0.7, 0.1, 1.1), Color("e85a5a") if i % 2 else WHITE, 15, 0.1)
-			m.box(v(0, 3.6, 2.08), v(4.0, 0.6, 0.1), Color("5a2a2a")).say(v(0, 3.6, 2.15), v(0, 0, 0), "BUNS", 0.55, GOLD, "title")
+			m.box(v(0, 3.72, 2.66), v(4.0, 0.9, 0.12), Color("5a2a2a")).say(v(0, 3.72, 2.74), v(0, 0, 0), "BUNS", 0.75, GOLD, "title")
 			for i in 5: m.ball(v(-2.2 + i * 0.6, 1.16, 2.18), v(0.23, 0.16, 0.2), Color("d89a4a").lightened((i % 2) * 0.08), 0, 0.2)
 			m.light(v(-1.0, 2.0, 3.4), Color("ffd890"), 3.4, 10.0)
 		"m_bun":

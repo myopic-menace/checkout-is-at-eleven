@@ -132,7 +132,7 @@ func _top(_id: String) -> void:
 
 
 func _sit(_id: String) -> void:
-	g.you.pose = "sit"
+	sit_on("seat")
 	g.cam(Vector3(36, 0, 38), 62.0)
 	Sound.music("")
 	await g.wait(1.6)
@@ -141,7 +141,7 @@ func _sit(_id: String) -> void:
 	g.cam_back()
 	await g.talk([["Flo", "My mom used to say it. \"You've got there, Florence. Sit DOWN.\" I'd be on to the next one with my mouth full."], ["Flo", "..."], ["Flo", "There isn't any more of it, is there? It's stopped."], "It has. The hem's come down soft all round, like when somebody's finished shaking out a sheet.", "Then, a long way underneath, the whole mountain moves. Just a bit. The way a knee does.",
 		["Flo", "Did you feel that?"], ["You", "Somebody getting comfy."]])
-	g.you.pose = "stand"
+	stand_up()
 	await g.talk([["Flo", "Race you down. No! No, not race. What's the other one? When you go together?"]])
 
 

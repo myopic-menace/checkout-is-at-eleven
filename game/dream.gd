@@ -181,6 +181,24 @@ func pond(x: float, z: float, rx: float, rz: float, c: String, deep := 0.35) -> 
 			if q.length() < 1.0 + sin(q.angle() * 3.0 + x) * 0.16 and i >= 0 and j >= 0 and i < p.w and j < p.d: river(i, j, 1, 1, c, deep)
 
 
+## Down on something with a seat, facing the way it faces. "forward" and "turn" are for one that isn't in the middle.
+var _up_from := Vector3.INF
+func sit_on(id: String, forward := 0.0, turn := 0.0) -> void:
+	_up_from = g.you.position
+	var n := node(id)
+	var way := n.rotation.y
+	g.you.position = n.position + Vector3(sin(way), 0, cos(way)) * forward
+	g.you.turn(way + turn, true)
+	g.you.pose = "sit"
+
+
+## And up again, where there was room to stand.
+func stand_up() -> void:
+	g.you.pose = "stand"
+	if _up_from != Vector3.INF: g.you.position = _up_from
+	_up_from = Vector3.INF
+
+
 ## Goodbye to a thing that was in the way.
 func gone(id: String) -> void:
 	if p.things.has(id):

@@ -58,7 +58,7 @@ func build() -> void:
 	add("d_moon", 14, 6.4, 20, {}, {"s": 1.5}); add("d_house", 46, 7.6, 0, {}, {"s": 1.2, "solid": true})
 	add("d_piano", 16, 27, 200, {}, {"id": "piano", "name": "The piano", "s": 1.6}); add("coatrack", 62, 12, 0, {}, {"s": 1.6, "solid": true}); add("d_boat", 14.6, 19.6, 60, {}, {"s": 1.2, "solid": true})
 	add("mannequin", 64.6, 15, 40, {}, {"s": 1.3, "solid": true}); add("dresser", 67, 10.4, 0, {}, {"s": 1.6, "solid": true})
-	add("d_prop", 64, 18.6, 30, {"n": 0}, {"id": "hat", "name": "A hat", "s": 1.6}); add("d_prop", 22, 28.6, 30, {"n": 1}, {"id": "sword", "name": "A sword", "s": 1.6}); add("d_prop", 53.4, 43.4, 30, {"n": 2}, {"id": "tache", "name": "A mustache", "s": 1.6, "y": 0.1})
+	add("d_prop", 64, 18.6, 30, {"n": 0}, {"id": "hat", "name": "A hat", "s": 1.6}); add("d_prop", 22, 28.6, 30, {"n": 1}, {"id": "sword", "name": "A sword", "s": 1.6}); add("d_prop", 52.0, 43.4, 30, {"n": 2}, {"id": "tache", "name": "A mustache", "s": 1.6, "y": 0.1})
 	for q: Array in [[24, 19], [38, 17], [50, 14]]: add("bulb", q[0], q[1], 0, {"lc": "ffe0a8", "e": 2.6, "r": 14.0}, {"y": 6.0})
 	add("d_chandelier", 34, 44, 0, {}, {"y": 15.0, "s": 1.6})
 	bed(40, 17.6, 0, "a81a3a", true)

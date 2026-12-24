@@ -54,7 +54,7 @@ func build() -> void:
 	add("d_bigspoon", 88, 40, 45, {}, {"id": "spoon", "name": "A spoon", "y": 0.0}); node("spoon").position.y = -4.0
 	for i in 6: add("rock", 78.6 + fmod(i * 7.3, 19.0), 50.4 + fmod(i * 5.9, 17.0), i * 60, {}, {"solid": true})
 	for i in 5: add("pine", [80, 97, 96, 84, 90][i], [62, 57, 50, 67, 49][i], i * 40, {"n": i % 3}, {"solid": true, "s": 1.2})
-	add("d_fruit", 71.0, 47.6, 20, {"n": 0}, {"s": 0.5}); add("d_fruit", 48.4, 56.0, 60, {"n": 1}, {"s": 0.5}); add("d_berry", 34.0, 37.0, 0, {}, {"s": 1.0})
+	add("d_fruit", 71.0, 47.6, 20, {"n": 0}, {"s": 0.5}); add("d_fruit", 48.4, 56.0, 60, {"n": 1}, {"s": 0.5}); add("d_berry", 33.0, 35.6, 0, {}, {"s": 1.0})
 	for i in 24: add("d_bubbles", fmod(i * 17.3, 100.0), fmod(i * 11.9, 70.0), i * 30, {}, {"y": 0.0}).position.y = -6.0
 	bed(30.0, 14.6, 0, "ff8ab0", true)
 	sock(47.8, 20.4)

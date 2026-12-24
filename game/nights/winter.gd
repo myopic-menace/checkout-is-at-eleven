@@ -102,6 +102,7 @@ func town_tick(step: String, dt: float) -> void:
 		q[3] -= dt * q[4]
 		if q[3] < 0.0: q[3] += 9.0
 		q[0].position = Vector3(g.you.position.x + q[1] + sin(_t + q[1]) * 0.5, q[3], g.you.position.z + q[2] + cos(_t * 0.8 + q[2]) * 0.4)
+		q[0].visible = not s.town.p.over_home(q[0].position)
 
 
 func says(step: String, who: String) -> Variant:

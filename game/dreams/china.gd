@@ -5,7 +5,7 @@ extends Dream
 var _t := 0.0
 var _broken := 0
 const CRACKED := [1, 2, 3, 5]
-const CUPS := [[80, 58], [76, 62], [84, 62], [56, 57], [51, 53], [32, 58], [37, 53], [17, 40], [20, 47], [38, 32], [44, 36]]
+const CUPS := [[80, 58], [76, 62], [84, 62], [56, 57], [51, 53], [32, 58], [37, 58.6], [17, 40], [20, 47], [38, 32], [44, 36]]
 
 
 func _init() -> void:
@@ -28,7 +28,7 @@ func steps() -> Array:
 
 func build() -> void:
 	dreamland(96, 72, "2a5a7a", 19, "7a90c0", 0.46, {"bg": Color("0e2a48"), "sun": Color("ffa868"), "se": 0.95, "rot": Vector3(-24, 62, 0), "sat": 1.14}, "china", 17.0)
-	p.beyond = false
+	p.beyond_y = -0.7 # it's sea all the way
 	p.spots = {"in": Vector3(84, 0, 55)}
 	p.raise(0, 0, p.w, p.d, -0.7, Color("24557a"), 19)
 	p.walk(0, 0, p.w, p.d, Place.NONE)
@@ -47,16 +47,16 @@ func build() -> void:
 	add("d_heron", 70.0, 22.6, 24, {}, {"free": true}).set_meta("always", true)
 	p.add_thing("@The Heron", _heron_node(), "The Heron", "", 4.4)
 	p.things["@The Heron"].at = Vector3(64.6, 0, 27.4)
-	add("d_bigteapot", 33.6, 58.0 - 5.4, 0, {}, {"id": "pot", "name": "The pot", "solid": true, "s": 0.8, "look": "It's Sunday best. It's never seen a Sunday."}); p.things["pot"].reach = 3.8
+	add("d_bigteapot", 35.6, 52.2, 0, {}, {"id": "pot", "name": "The pot", "solid": true, "s": 0.8, "look": "It's Sunday best. It's never seen a Sunday."}); p.things["pot"].reach = 3.8
 	who("Maureen", 78.0, 55.0, 40)
-	add("sign", 86.0, 52.0, 40, {}, {"id": "sign", "name": "A sign", "look": "DO NOT TOUCH. DO NOT TOUCH. DO NOT TOUCH. (It's been underlined by four different people.)"})
+	add("sign", 83.4, 51.4, 20, {"t": "DO NOT\nTOUCH", "w": 1.9, "h": 1.0}, {"id": "sign", "name": "A sign", "look": "DO NOT TOUCH. DO NOT TOUCH. DO NOT TOUCH. (It's been underlined by four different people.)"})
 	for i in 11: add("d_teacup", CUPS[i][0], CUPS[i][1], i * 40, {}, {"id": "tea%d" % i, "name": "A cup", "free": true, "s": 1.2, "look": "It's so thin that you can see your fingers through it. You put your fingers away."})
 	for i in 26:
 		var q := Vector3(4.0 + fmod(i * 37.3, 88.0), 0, 6.0 + fmod(i * 23.9, 62.0))
 		if isles.all(func(l: Array) -> bool: return Vector2(q.x - l[0], q.z - l[1]).length() > float(l[2]) + 2.6):
 			add(["reeds", "d_platepad", "d_lotus", "reeds"][i % 4], q.x, q.z, i * 50, {"r": 1.2 + (i % 3) * 0.6}, {"s": 1.6 if i % 4 != 1 else 1.0}).position.y = -0.5
 	add("lamppost", 87.0, 60.0, 0, {}, {"solid": true}); add("lamppost", 73.6, 62.0, 0, {}, {"solid": true}); add("bush", 80.4, 63.4, 0, {}, {"solid": true})
-	for i in 5: add(["reeds", "flowerbed"][i % 2], [73.4, 75.0, 87.4, 81.0, 72.6][i], [54.4, 64.6, 55.6, 65.6, 59.6][i], i * 40, {}, {})
+	for i in 5: add(["reeds", "flowerbed"][i % 2], [73.4, 76.4, 87.4, 81.8, 72.6][i], [54.4, 63.6, 55.6, 65.2, 59.6][i], 0 if i % 2 else i * 40, {}, {})
 	bed(58.0, 33.0, 0, "c88a28", true)
 	sock(15.4, 47.0)
 	_broken = 0
@@ -87,7 +87,7 @@ func after(id: String) -> void:
 	if id.begins_with("china_cracks:"):
 		var i := int(id.right(1))
 		gone("crack%d" % i)
-		add("d_goldcrack", isles[i][0], isles[i][1], 0, {"r": isles[i][2]})
+		add("d_goldcrack", isles[i][0], isles[i][1], 0, {"r": isles[i][2] + 0.1})
 
 
 func tick(dt: float) -> void:
@@ -112,7 +112,7 @@ func _crack(id: String) -> void:
 
 func _pour(_id: String) -> void:
 	await g.talk(["You put your arms round the handle. It comes out like a bath. It's hot. It's been hot since 1911.", ["Maureen", "(a long way off, in a whisper that you can hear in Kansas) MIND THE SAUCERS."]])
-	var k := await g.play(Small2.Balance.new({"head": "Eleven cups. Don't chink", "n": 11}))
+	var k := await g.play(Small2.Balance.new({"head": "Eleven cups. Don't chink", "n": 11, "tea": true}))
 	await g.talk(["You got there. Nobody breathed. Not even the reeds." if k > 0.9 else "One of them went over. It didn't break. It bounced. You look at it. It looks at you. Neither of you is going to say."])
 
 

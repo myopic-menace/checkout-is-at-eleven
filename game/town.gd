@@ -92,7 +92,7 @@ func build() -> Place:
 	p.put("bed", 78.6, 10.4, 0, {"c": "8ab0e0"}, {"solid": true}); p.put("monitors", 81.4, 9.8, 0, {}, {"id": "needles", "name": "The machine", "look": "Eight needles, all drawing the same slow hill. She says it isn't plugged into anybody."})
 	p.put("desk", 85.0, 10.6, 0, {}, {"solid": true}); p.put("filing", 86.4, 13.4, 270, {}, {"solid": true}); add("chart", 83.4, 9.1, 0)
 	add("tube", 82, 13, 0, {"lc": "e0f4ff", "e": 1.7, "r": 8.0}, {"y": 2.4})
-	add("sign", 79.0, 18.0, 0, {"t": "SLEEP\nCLINIC"})
+	add("sign", 79.0, 18.0, 0, {"t": "SLEEP\nCLINIC", "w": 2.1, "h": 1.25})
 	# Main Street
 	p.house("diner", 57, 25, 15, 11, {"c": "2f8a80", "p": 13, "rc": "c8c0b8", "roof": "flat"})
 	p.room("diner", "Diner", 57, 25, 15, 11, Color("e8e0d0"), 5, Color("e0a080"), 13)
@@ -123,11 +123,11 @@ func build() -> Place:
 	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
-	add("sign", 86.0, 46.0, 0, {"t": "RANGER"}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. They've got a sort of crease along the top, like something under a blanket."})
+	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. They've got a sort of crease along the top, like something under a blanket."})
 	for i in 24:
 		if absf(1.5 + i * 2.4 - 41) > 3.4: _rails.append(p.put("rail", 92.2, 1.5 + i * 2.4, 90))
 	for i in 3: p.put("crate", 91.6, 39.0 + i * 1.9, 0, {}, {"solid": true})
-	add("bigsign", 88.6, 36.6, 30, {"t": "THE GAP\nMIND IT"}, {"id": "gapsign", "name": "The sign", "look": "THE GAP. MIND IT. Under that: 1 MILE WIDE. ? DEEP. And in pencil: \"warm air comes up at night\"."})
+	add("bigsign", 88.6, 36.6, 30, {"t": "THE GAP\nMIND IT", "w": 2.3, "h": 1.2}, {"id": "gapsign", "name": "The sign", "look": "THE GAP. MIND IT. Under that: 1 MILE WIDE. ? DEEP. And in pencil: \"warm air comes up at night\"."})
 	for q: Array in [[15.8, 24.6], [47.4, 17.2], [22.0, 36.6], [50.0, 24.0], [56.0, 37.2], [76.6, 37.2], [88.0, 26.0], [74.4, 18.8], [30.0, 45.6], [66.0, 45.6]]: p.put("lamppost", q[0], q[1], 0, {}, {"solid": true})
 	if not s.fixup.did("garden"):
 		for q: Array in [[53.0, 19.4], [57.6, 19.2], [59.6, 19.2]]: add("flowerbed", q[0], q[1])
@@ -135,7 +135,7 @@ func build() -> Place:
 	add("bench", 70.0, 37.2, 0); add("mailbox", 49.2, 37.0, 0, {}, {"id": "post", "name": "The mailbox", "solid": true}); p.things["post"].use = true
 	# somebody else's sleep, coming out from under the doors
 	add("d_moon", 9.4, 25.0, 20, {}, {"y": 2.9}); add("d_whale", 33.0, 9.4, 12, {}, {"y": 5.4})
-	add("d_vine", 19.9, 13.15, 0); add("d_vine", 21.3, 13.15, 0)
+	add("d_vine", 20.5, 13.15, 0); add("d_vine", 21.9, 13.15, 0)
 	add("d_bubbles", 33.6, 13.4, 0); add("d_card", 48.9, 15.8, 20, {"c": "ff9a4a", "y": 1.0, "s": 0.8, "g": 0.3, "hang": false})
 	add("bed", 31.0, 24.4, 60, {"c": "e8909a"}, {"y": -0.02, "s": 1.1})
 	# far off
