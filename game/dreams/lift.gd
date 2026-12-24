@@ -21,15 +21,15 @@ func steps() -> Array:
 		{"id": "nell", "goal": "Find Nell", "sub": "Going up?", "at": "@Nell", "do": _nell},
 		{"id": "riders", "goal": "Get everybody to the right floor", "sub": "They'll tell you where. More or less.", "at": RIDERS.map(func(q: String) -> String: return "@" + q), "verb": "Going up?", "do": _rider},
 		{"id": "calls", "goal": "Mind the switchboard", "sub": "All the floors are ringing. Nell's only got the two ears.", "at": "board", "verb": "Put them through", "do": _calls},
-		{"id": "button", "goal": "Dust the top button", "sub": "It's at the back of the lift. Nobody's pressed it in thirty years.", "at": "button", "tool": "duster", "do": _button, "no": {"vacuum": "It takes the number off. You put it back.", "spray": "It gets shinier. It's still stuck. There's a lot of old quiet in it.", "iron": "It's a button. It says \"OW\"."}},
-		{"id": "top", "goal": "Go to the top", "sub": "Take the lift. Nell's coming. She's got her coat on, so she must be.", "at": "phone", "verb": "Pick it up", "do": _top},
+		{"id": "button", "goal": "Dust the top button", "sub": "It's at the back of the elevator. Nobody's pressed it in thirty years.", "at": "button", "tool": "duster", "do": _button, "no": {"vacuum": "It takes the number off. You put it back.", "spray": "It gets shinier. It's still stuck. There's a lot of old quiet in it.", "iron": "It's a button. It says \"OW\"."}},
+		{"id": "top", "goal": "Go to the top", "sub": "Take the elevator. Nell's coming. She's got her coat on, so she must be.", "at": "phone", "verb": "Pick it up", "do": _top},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's got the best view in the building.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
 func build() -> void:
 	dreamland(96, 72, "24324a", 13, "8088b8", 0.44, {"bg": Color("142a48"), "sun": Color("ffb070"), "se": 1.0, "rot": Vector3(-30, 60, 0), "sat": 1.16}, "lift", 17.0)
 	p.beyond = false
-	p.spots = {"in": Vector3(82, 0, 61)}
+	p.spots = {"in": Vector3(78, 0, 62)}
 	p.low = -1.6
 	p.hole(0, 0, p.w, p.d)
 	isles = [[80.0, 56.0, 9.0], [52.0, 60.0, 8.6], [24.0, 56.0, 8.6], [16.0, 28.0, 8.6], [44.0, 34.0, 8.6], [74.0, 24.0, 8.0]]
@@ -40,7 +40,7 @@ func build() -> void:
 			for x in range(int(q[0] - q[2]), int(q[0] + q[2])):
 				if Vector2(x + 0.5 - q[0], z + 0.5 - q[1]).length() < q[2] - 0.2: p.raise(x, z, 1, 1, 0.0, floor_[i][0], floor_[i][1])
 		add("d_arch", q[0], q[1] + 6.2, 0, {"w": 11.0}).position.y = -1.4
-		add("d_liftcage", q[0], q[1] - 3.0, 0, {}, {"id": "lift%d" % i, "name": "The lift", "free": true}).set_meta("always", true)
+		add("d_liftcage", q[0], q[1] - 3.0, 0, {}, {"id": "lift%d" % i, "name": "The elevator", "free": true}).set_meta("always", true)
 		p.things["lift%d" % i].use = false
 		for k in 2: add("lamppost", q[0] + [-6.4, 6.4][k], q[1] + 2.4, 0, {}, {"solid": true})
 	# the lobby
@@ -53,7 +53,7 @@ func build() -> void:
 	for z in range(61, 68): for x in range(46, 59): if p.floor_at(Vector3(x + 0.5, 0, z + 0.5)) > -1.0 and z > 64: river(x, z, 1, 1, "3a8ab0", 0.3)
 	add("d_umbrella", 56.6, 59.6, 0, {"c": "e84a5a"}, {"solid": true, "s": 1.3}); add("rowboat", 47.4, 62.4, 30, {}, {"solid": true}); add("lawnchair", 55.0, 62.4, 200, {}, {"solid": true})
 	add("d_cactus", 19.0, 58.0, 0, {}, {"solid": true}); add("d_cactus", 29.4, 53.6, 60, {}, {"solid": true, "s": 0.8}); add("rock", 21.0, 61.0, 0, {}, {"solid": true, "s": 1.6}); add("d_mesa", 8.0, 44.0, 0, {}, {"s": 0.6}).position.y = -4.0
-	add("d_snowman", 11.6, 30.4, 30, {}, {"id": "snowman", "name": "A snowman", "solid": true, "look": "He's holding the lift for somebody. He's been holding it since March. He's got so much to tell them."}); add("pine", 20.8, 24.0, 0, {}, {"solid": true}); add("pine", 11.0, 24.4, 0, {"n": 1}, {"solid": true})
+	add("d_snowman", 11.6, 30.4, 30, {}, {"id": "snowman", "name": "A snowman", "solid": true, "look": "He's holding the elevator for somebody. He's been holding it since March. He's got so much to tell them."}); add("pine", 20.8, 24.0, 0, {}, {"solid": true}); add("pine", 11.0, 24.4, 0, {"n": 1}, {"solid": true})
 	for i in 5: add(["tree", "pine", "bush", "tree", "mushroom"][i], [38.6, 49.6, 38.0, 50.0, 46.8][i], [30.0, 30.6, 37.6, 37.8, 39.6][i], i * 60, {"n": i % 3}, {"solid": true})
 	add("campfire", 40.6, 39.0, 0, {}, {"solid": true})
 	add("d_tallphone", 74.0, 27.4, 20, {}, {"id": "phone", "name": "The phone at the top", "solid": true, "look": "It's clean. Somebody's been up and polished it. There's nobody up here."}); p.things["phone"].reach = 2.6
@@ -61,7 +61,7 @@ func build() -> void:
 	for i in 14: add("d_cloudbank", fmod(i * 27.7, 96.0), fmod(i * 17.3, 72.0), i * 40, {}, {"s": 0.8 + (i % 3) * 0.2}).position.y = -13.0 - (i % 3) * 2.0
 	bed(78.6, 27.6, 0, "1f6a66", true)
 	sock(17.0, 32.8)
-	lines = {"@Nell": [[["Nell", "One moment, caller. ...That's the lift, dear, not you."]]], "@The Penguin": [[["The Penguin", "It's perfect. Are these shorts all right?"]]], "@The Cactus": [[["The Cactus", "Dry as a bone. Oh, that's NICE."]]], "@The Deckchair": [[["The Deckchair", "Sit down! Go on! Sit!"]]], "@The Owl": [[["The Owl", "I'm in a meeting. It's with a mouse."]]]}
+	lines = {"@Nell": [[["Nell", "One moment, caller. ...That's the elevator, dear, not you."]]], "@The Penguin": [[["The Penguin", "It's perfect. Are these shorts all right?"]]], "@The Cactus": [[["The Cactus", "Dry as a bone. Oh, that's NICE."]]], "@The Deckchair": [[["The Deckchair", "Sit down! Go on! Sit!"]]], "@The Owl": [[["The Owl", "I'm in a meeting. It's with a mouse."]]]}
 	fixes = {"@Nell": {"duster": [["Nell", "Ha! Oh! You've disconnected BOLIVIA!"]]}, "@The Cactus": {"spray": [["The Cactus", "Not a DROP more. I'll be up all night."]]}, "@The Deckchair": {"iron": [["The Deckchair", "Ooh, get the crease. Left a bit."]]}}
 
 
@@ -124,7 +124,7 @@ func _nell(_id: String) -> void:
 	await g.talk(["Room 3 goes \"ding\". There's a gate across it. It's brass.", "It's a building with no building in it. It's only the floors. There's one with a beach on. There's one that's snowing."])
 	g.cam_back()
 	await g.talk([["Nell", "Yawning Gap, hold the line. Yawning Gap, hold the line. Yawning G... oh, it's YOU, dear. Thank goodness. Which floor?"], ["You", "What have you got?"], ["Nell", "All of them. I've been putting people through to all of these for thirty years. I'd never SEEN them. Isn't the snow WHITE?"], ["You", "Have you been up?"], ["Nell", "Me? I'm on the BOARD."],
-		["Nell", "You couldn't take these four? They've been stood there since the gate opened. They won't say where. They just keep giving me HINTS."]])
+		["Nell", "You couldn't take these four? They've been standing there since the gate opened. They won't say where. They just keep giving me HINTS."]])
 
 
 func _rider(id: String) -> void:
@@ -149,10 +149,10 @@ func _rider(id: String) -> void:
 
 
 func _calls(_id: String) -> void:
-	await g.talk([["Nell", "They're all ringing DOWN, now. Sit here. Listen to what they WANT, not what they say. That's all it is, dear. That's all it's ever been."]])
+	await g.talk([["Nell", "They're all calling down, now. Sit here. Listen to what they WANT, not what they say. That's all it is, dear. That's all it's ever been."]])
 	await g.play(Small.Board.new({"to": ["The seaside", "The desert", "The snow", "The woods", "The lobby"], "calls": [
 		["I can HEAR it, but I can't see it. It's coming out of a shell.", 0, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a parcel for a Mr. Tumbleweed. He keeps leaving.", 1, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 2, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
-		["It's about the tree. It fell over, and nobody heard. I'm ringing to SAY.", 3, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 4, "\"Send him down.\" It creaks. You can hear it from here."]],
+		["It's about the tree. It fell over, and nobody heard. I'm calling to say.", 3, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 4, "\"Send him down.\" It creaks. You can hear it from here."]],
 		"wrong": ["\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night.", "\"There's nobody on the couch, dear.\" Not that one."]}))
 	await g.talk([["Nell", "You've got the ear for it. You let them finish."], "There's one little lamp still on. It's at the very top of the board, on its own.", ["You", "Who's that?"], ["Nell", "That's nobody, dear. That's an old line."], ["You", "It's lit up."], ["Nell", "It's ALWAYS lit up. You get so you can't see it."]])
 
@@ -171,7 +171,7 @@ func _top(_id: String) -> void:
 		["Nell", "I've done four hundred thousand calls. I've done a man in a submarine. I've never once..."], ["You", "What would you say to her, if she was somebody else's sister?"], "She thinks about it. She puts her headset straight.", ["Nell", "I'd say, \"Hold the line, caller. I'm connecting you now.\""]])
 	Sound.play("ring", -4.0)
 	await g.wait(1.0)
-	await g.talk(["It rings once.", "It doesn't even ring once. It rings about a half.", "\"...Nell?\" says somebody. \"Is it about the hat?\"", ["Nell", "It was a LOVELY hat, Peg."], "\"It was a horrible hat. I only wore it because you'd gone QUIET.\"", ["Nell", "..."], "\"I've been sat by this phone since nineteen... are you CRYING? Are you on the CLOCK?\""])
+	await g.talk(["It rings once.", "It doesn't even ring once. It rings about a half.", "\"...Nell?\" says somebody. \"Is it about the hat?\"", ["Nell", "It was a LOVELY hat, Peg."], "\"It was a horrible hat. I only wore it because you'd gone QUIET.\"", ["Nell", "..."], "\"I've been sitting by this phone since nineteen... are you CRYING? Are you on the CLOCK?\""])
 	Sound.play("chime")
 	await g.talk([["Nell", "I'm on my BREAK."], "You go and look at the view. It's a very good view. It takes about an hour."])
 	after("lift_top")

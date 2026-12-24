@@ -82,10 +82,10 @@ func hidden(p: Place, at: Vector3, high := 0.8) -> String:
 			var r := Rect2(p.houses[id].rect)
 			if p.houses[id].o.get("roof", "") != "none" and q.y < 3.1 and r.has_point(Vector2(q.x, q.z)) and not r.has_point(Vector2(at.x, at.z)): return id
 		for s: Array in p.stood:
-			if s[0] == "d_stand" or s[4] < 1.7 or s[3].x < 0.9 or s[3].y < 0.5 or s[1].distance_to(at) < 0.5: continue
+			if s[0] == "d_stand" or s[5] < 1.7 or s[3].x < 0.9 or s[3].y < 0.5 or s[1].distance_to(at) < 0.5: continue
 			var v := Vector2(q.x - s[1].x, q.z - s[1].z).rotated(deg_to_rad(s[2]))
 			var thin := 0.3 if s[0] in ["pine", "tree"] else 0.45
-			if absf(v.x) < s[3].x * thin and absf(v.y) < s[3].y * thin and q.y - s[1].y < s[4] * 0.8: return s[0]
+			if absf(v.x) < s[3].x * thin and absf(v.y) < s[3].y * thin and q.y - s[1].y < s[5] * 0.8: return s[0]
 	return ""
 
 

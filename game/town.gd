@@ -82,7 +82,7 @@ func build() -> Place:
 	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
 	p.door(68, 17, 0, {"c": "2a7a72"}); p.window(70, 17, 0, 3)
-	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going round. There's nobody's washing in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
+	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going round. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
 	p.put("table", 70.6, 12.6, 0, {}, {"solid": true}); add("laundry", 70.4, 12.6, 0, {}, {"y": 0.75}); add("laundry", 66.4, 14.6, 40); add("d_line", 69.6, 10.4, 0, {}, {"s": 0.45})
 	add("tube", 69.5, 12.5, 0, {"lc": "f0ffe0", "e": 1.6, "r": 8.0}, {"y": 2.4})
 	# the sleep clinic
@@ -120,7 +120,7 @@ func build() -> Place:
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
 	p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
-	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: crisps. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
+	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
 	add("sign", 86.0, 46.0, 0, {"t": "RANGER"}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. They've got a sort of crease along the top, like something under a blanket."})

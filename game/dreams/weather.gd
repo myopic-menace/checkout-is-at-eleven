@@ -18,10 +18,10 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "aldo", "goal": "Find Aldo", "sub": "He's by the trolleys. He's glowing. It's the sunburn.", "at": "@Aldo", "do": _aldo},
-		{"id": "till", "goal": "Ask at the till", "sub": "Take a number. It's eleven.", "at": "@The Cashier", "do": _till},
+		{"id": "aldo", "goal": "Find Aldo", "sub": "He's by the carts. He's glowing. It's the sunburn.", "at": "@Aldo", "do": _aldo},
+		{"id": "till", "goal": "Ask at the register", "sub": "Take a number. It's eleven.", "at": "@The Cashier", "do": _till},
 		{"id": "jars", "goal": "Get the things on the list", "sub": "One of each. Every aisle's got its own weather.", "at": ["jar0", "jar1", "jar2", "jar3"], "verb": "Take it", "do": _jar},
-		{"id": "pay", "goal": "Take them to the till", "at": "@The Cashier", "do": _pay},
+		{"id": "pay", "goal": "Take them to the register", "at": "@The Cashier", "do": _pay},
 		{"id": "storm", "goal": "Catch the thunder", "sub": "It's not dangerous. It's only little. It's VERY cross.", "start": _spill, "live": func(dt: float) -> bool: return _loose != null and _loose.tick(dt), "bot": func() -> Vector3: return _loose.nearest() if _loose else you(), "arrow": func() -> Vector3: return (_loose.nearest() if _loose else you()) + Vector3(0, 1.8, 0), "do": _caught},
 		{"id": "brian", "goal": "See what's under the shelf", "sub": "Something's sniffing.", "at": "@The Little Cloud", "do": _brian},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's in Homewares. It's under Drizzle.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -90,7 +90,7 @@ func _aldo(_id: String) -> void:
 	g.cam(Vector3(40, 4, 26), 56.0)
 	await g.talk(["Room 12's got a sliding door now. It goes \"shhhk\".", "It's a shop. It's the length of a town, and there's no roof on it, and every shelf has got weather in it, in jars, with the lids on tight."])
 	g.cam_back()
-	await g.talk([["Aldo", "Oh, thank goodness. Staff. I'm after a cloud."], ["You", "What sort?"], ["Aldo", "Small. To go over one man. I'm not greedy. I've been out in that sun nine days, and I only came on holiday to stop my wife worrying about me."], ["You", "Is she here?"],
+	await g.talk([["Aldo", "Oh, thank goodness. Staff. I'm after a cloud."], ["You", "What sort?"], ["Aldo", "Small. To go over one man. I'm not greedy. I've been out in that sun nine days, and I only came on vacation to stop my wife worrying about me."], ["You", "Is she here?"],
 		["Aldo", "She's at home. She's having a lovely time. She's got the fan."], ["Aldo", "They say you can't just buy a cloud. You've got to have the ingredients. I went down one aisle, and I came out in a scarf."]])
 
 
@@ -116,7 +116,7 @@ func _spill() -> void:
 	if _loose and not _loose.left.is_empty() and is_instance_valid(_loose.left[0][0]): return
 	_loose = Chase.on(g, "Catch the thunder", [Vector3(48, 0, 44), Vector3(46, 0, 31), Vector3(50, 0, 22), Vector3(30, 0, 45), Vector3(58, 0, 40)],
 		func(i: int, at_: Vector3) -> Node3D: return add("d_cloud", at_.x, at_.z, i * 70, {"c": "5a4a88"}, {"s": 0.6}),
-		["Grr. It fits in a pocket. It's trying to be bigger.", "You've been rained on, but only up to the knee.", "It said \"rumble\". It just SAID it.", "One more. It's hiding behind a till roll.", "All in. The jar's going \"hmph\"."], 4.6)
+		["Grr. It fits in a pocket. It's trying to be bigger.", "You've been rained on, but only up to the knee.", "It said \"rumble\". It just SAID it.", "One more. It's hiding behind a roll of receipts.", "All in. The jar's going \"hmph\"."], 4.6)
 	_loose.fly = 0.7
 
 
@@ -134,7 +134,7 @@ func _brian(_id: String) -> void:
 	g.cam_back()
 	after("weather_brian")
 	Sound.play("chime")
-	await g.talk([["Aldo", "Oh. OH. Is that... is it going to stop there?"], ["The Little Cloud", "If that's all right."], "It rains on him. Just on him. It goes \"tsss\".", ["Aldo", "..."], ["Aldo", "She always holds the umbrella over me, you know. My wife. She holds it over ME, and she gets wet."], ["Aldo", "I never said. I should ring her up and say."], ["Aldo", "I'm going to call you Brian."], ["The Little Cloud", "(thunder, very small, and extremely happy)"]])
+	await g.talk([["Aldo", "Oh. OH. Is that... is it going to stop there?"], ["The Little Cloud", "If that's all right."], "It rains on him. Just on him. It goes \"tsss\".", ["Aldo", "..."], ["Aldo", "She always holds the umbrella over me, you know. My wife. She holds it over ME, and she gets wet."], ["Aldo", "I never said. I should call her up and say."], ["Aldo", "I'm going to call you Brian."], ["The Little Cloud", "(thunder, very small, and extremely happy)"]])
 	Sound.play("boom", -14.0, 1.8)
 
 

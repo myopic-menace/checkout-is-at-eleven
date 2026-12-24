@@ -159,7 +159,7 @@ class Paint extends Mini:
 			draw_circle(s + Vector2(x * way + 3 * way, -14), 5, Color.WHITE)
 			draw_circle(s + Vector2(x * way + 4 * way, -14), 2.4, UI.BACK)
 		if cross > 0.0:
-			var said: String = ["Excuse me.", "I LIVE here.", "It's not my colour."][(dabs - 1) % 3]
+			var said: String = ["Excuse me.", "I LIVE here.", "It's not my color."][(dabs - 1) % 3]
 			var r := Rect2(s + Vector2(-70, -66), Vector2(140, 34))
 			draw_rect(r, Color("fff4dc"))
 			middle(r.get_center() + Vector2(0, 8), said, 21, UI.BACK, Kit.bold)

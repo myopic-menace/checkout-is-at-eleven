@@ -35,7 +35,7 @@ const ALL := {
 	"globe_garden": ["Snow globe: The Vegetable Garden", "keep-globe-garden", "Hold it up to your nose. Somebody's started with an onion."],
 	"globe_orbit": ["Snow globe: Breakfast, in Orbit", "keep-globe-orbit", "You've got to shake it gently, or she gets it all down her."],
 	"globe_balloon": ["Snow globe: Balloon Traffic", "keep-globe-balloon", "Give it a shake, and it all moves up one."],
-	"globe_lift": ["Snow globe: The Sky Elevator", "keep-globe-lift", "Hold it level. There's somebody in the lift with a tray."],
+	"globe_lift": ["Snow globe: The Sky Elevator", "keep-globe-lift", "Hold it level. There's somebody in the elevator with a tray."],
 	"globe_museum": ["Snow globe: The Ordinary Museum", "keep-globe-museum", "The label says, \"FROM KIT. IT WAS RAINING. YOU HAD THE CART.\""],
 	"globe_beacon": ["Snow globe: The Cloud Lighthouse", "keep-globe-beacon", "The light looks at whoever's holding it. It's off in the daytime, now."],
 	"globe_china": ["Snow globe: The China Marsh", "keep-globe-china", "It's got a chip in it. She did that herself. She's signed it."],
@@ -57,7 +57,7 @@ const ALL := {
 	"sock_clock": ["Sock, wind-up", "keep-sock-clock", "It ticks when it's on. It's never once been late."],
 	"sock_pears": ["Sock, reduced", "keep-sock-pears", "Was $9. Was $4. Was a dollar. Now it's just a sock, and it's a lot happier."],
 	"sock_exam": ["Sock, revised", "keep-sock-exam", "It's got the answers written round the ankle. They're all \"SOCK\"."],
-	"sock_garden": ["Sock, home grown", "keep-sock-garden", "It came up in a row with the beetroot."],
+	"sock_garden": ["Sock, home grown", "keep-sock-garden", "It came up in a row with the beet."],
 	"sock_orbit": ["Sock, weightless", "keep-sock-orbit", "You have to put a shoe on it, or it goes up to the ceiling."],
 	"sock_balloon": ["Sock, full of hot air", "keep-sock-balloon", "FOUND: ONE SOCK, it says. It's very pleased about it."],
 	"sock_lift": ["Sock, going up", "keep-sock-lift", "It started at the ankle. It's at the knee. It's still going."],
@@ -90,7 +90,7 @@ const SOCKS := ["sock_tide", "sock_train", "sock_mountain", "sock_jelly", "sock_
 const CARDS := ["card_breakfast", "card_wildlife", "card_laundry", "card_towels", "card_silence", "card_vacancy", "card_sleep", "card_pool", "card_view", "card_parking", "card_return", "card_checkout"]
 ## What's lost: who it belongs to, and what they say to get it back
 const LOST := {
-	"denture": ["Reggie", ["Ah. My travelling pair. I never wear them, they're for emphasis.", "Observe. (He winds them up. They finish his sentence.)"]],
+	"denture": ["Reggie", ["Ah. My traveling pair. I never wear them, they're for emphasis.", "Observe. (He winds them up. They finish his sentence.)"]],
 	"slipper": ["Dotty", ["LEFTY! Oh, she does this. Every new town. She just wants to see it.", "Righty never goes anywhere. Righty's very bitter."]],
 	"hearing": ["Mavis", ["Is that mine? Oh good. I've been agreeing to things for two days.", "I think I'm in a band."]],
 	"glasses": ["June", ["Those are mine. I see you've smudged them.", "...The view is adequate. I'll be adding half a star."]],

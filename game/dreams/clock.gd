@@ -13,7 +13,7 @@ var _hour: Node3D
 var _sec: Node3D
 const MID := Vector3(46, 0, 34)
 const R := 25.0
-const DOCK := Vector3(58.5, 0, 55.7)
+const DOCK := Vector3(62.6, 0, 52.7) # clear of the five, so it can be seen
 
 
 func _init() -> void:
@@ -28,7 +28,7 @@ func steps() -> Array:
 		{"id": "walt", "goal": "Find Walt", "sub": "He's got the back off something.", "at": "@Walt", "do": _walt},
 		{"id": "boat", "goal": "Get in the boat", "sub": "It's called \"Presently\".", "at": "boat", "verb": "Climb in", "do": _board},
 		{"id": "hours", "goal": "Haul in the lost minutes", "sub": "Five went over the side. They float, but they're sulking.", "at": ["min0", "min1", "min2", "min3", "min4"], "verb": "Haul it in", "do": _haul},
-		{"id": "hub", "goal": "See to the middle", "sub": "Row up to it. Something for a squeak, Walt says.", "at": "@The Clock", "tool": "spray", "do": _hub, "no": {"vacuum": "It hoovers up a second. It has to give it back.", "duster": "It sneezes. It's five past, for a second, and then it isn't.", "iron": "It's a clock. You're not pressing a clock."}},
+		{"id": "hub", "goal": "See to the middle", "sub": "Row up to it. Something for a squeak, Walt says.", "at": "@The Clock", "tool": "spray", "do": _hub, "no": {"vacuum": "It vacuums up a second. It has to give it back.", "duster": "It sneezes. It's five past, for a second, and then it isn't.", "iron": "It's a clock. You're not pressing a clock."}},
 		{"id": "land", "goal": "Row back to Walt", "sub": "He's on the bank, by the five.", "live": func(_dt: float) -> bool: return you().distance_to(_on(150.0, R - 3.0)) < 3.4, "bot": func() -> Vector3: return _on(150.0, R - 3.0), "arrow": func() -> Vector3: return _on(150.0, R - 1.0) + Vector3(0, 1.6, 0), "do": _land},
 		{"id": "push", "goal": "Push the big hand round to eleven", "sub": "Get on the rim, behind it, and walk. When the red one comes round, stand by a number.", "live": _pushing, "bot": _bot, "arrow": func() -> Vector3: return _on(_hand) + Vector3(0, 2.4, 0), "do": _struck},
 		{"id": "watch", "goal": "Go and see Walt", "sub": "He's not got his tools out. You've never seen that.", "at": "@Walt", "do": _watch},
@@ -67,7 +67,7 @@ func build() -> void:
 	add("d_rowboat", DOCK.x, DOCK.z, 200, {}, {"id": "boat", "name": "Presently", "free": true}); p.things["boat"].reach = 2.4
 	node("boat").position.y = 0.1
 	node("boat").set_meta("id", "boat"); node("boat").set_meta("always", true)
-	add("toolbox", 65.0, 58.0, 30, {}, {"id": "tools", "name": "Walt's tools", "look": "Forty years of spanners. There's a label on each one. The labels are all \"SPANNER\"."})
+	add("toolbox", 65.0, 58.0, 30, {}, {"id": "tools", "name": "Walt's tools", "look": "Forty years of wrenches. There's a label on each one. The labels are all \"WRENCH\"."})
 	for i in 5:
 		var a := 20.0 + i * 71.0
 		var q := _on(a, 9.0 + (i * 5) % 11)
@@ -168,7 +168,7 @@ func _haul(id: String) -> void:
 func _hub(_id: String) -> void:
 	Sound.play("fizz")
 	g.cam(node("@The Clock"), 17.0)
-	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I've not stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a torch."],
+	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I've not stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a flashlight."],
 		["The Clock", "Do you know what happens when I get to eleven?"], ["You", "Everybody checks out."], ["The Clock", "Everybody goes HOME. Every day. I do all that, I go all the way round, I get to the top, I ring my bell. And they pick up their bags."], ["The Clock", "So I thought, what if I didn't."],
 		["The Clock", "It's nice, ten to eleven. The coffee's on. Nobody's looking for their shoes."], ["You", "But then nobody can come BACK, either."], ["The Clock", "..."], ["The Clock", "How do you mean, back?"], ["You", "If they never leave. There's never a next one. There's nobody ever walks in the door."], "It thinks about this. You can hear it. It goes tk, tk, tk.",
 		["The Clock", "...I do like it when they walk in the door."], ["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She's not sat down since 1911, and she's FURIOUS."]])
@@ -178,7 +178,7 @@ func _hub(_id: String) -> void:
 
 func _land(_id: String) -> void:
 	_ashore()
-	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the ESCAPEMENT?"], ["You", "It didn't want everybody to go."], ["Walt", "..."], ["Walt", "There's not a spanner for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
+	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the ESCAPEMENT?"], ["You", "It didn't want everybody to go."], ["Walt", "..."], ["Walt", "There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
 
 
 func _angle() -> float:

@@ -70,7 +70,7 @@ func _hello(_id: String) -> void:
 
 func _ask(id: String) -> void:
 	match id:
-		"@Monday": await g.talk([["Monday", "Tuesday? No. After me it's Wednesday. It feels like Wednesday. I mean, I'd KNOW, everybody's stopped being cross with me by then."], ["You", "There's one in between."], ["Monday", "Is there? Who's been doing all the washing-up, then?"], "..."])
+		"@Monday": await g.talk([["Monday", "Tuesday? No. After me it's Wednesday. It feels like Wednesday. I mean, I'd KNOW, everybody's stopped being mad at me by then."], ["You", "There's one in between."], ["Monday", "Is there? Who's been doing all the dishes, then?"], "..."])
 		"@Friday": await g.talk([["Friday", "WOOO! Who? Tuesday? Is that the new place by the station?"], ["You", "It's a day. It comes after Monday."], ["Friday", "Babe. NOTHING comes after Monday. You just lie there."]])
 		_: await g.talk([["Sunday", "I remember somebody. Quiet. Carried the chairs in last time. And the time before."], ["Sunday", "Lovely manners. I did wonder who it was. I thought it was the venue."]])
 
@@ -81,22 +81,22 @@ func _card(_id: String) -> void:
 
 
 func _table(_id: String) -> void:
-	var i := await g.ask("You", "You've got a pencil. What does it say?", ["Tuesday", "The One Who Carries the Chairs", "Guest of Honour"])
+	var i := await g.ask("You", "You've got a pencil. What does it say?", ["Tuesday", "The One Who Carries the Chairs", "Guest of Honor"])
 	Sound.play("snip", -8.0)
 	await g.talk(["You put it down in between Monday and Wednesday. There's just room. There was always just room."])
 	me("Tuesday", 43.8, 36.6, 180, 1.25, {})
 	Sound.play("chime")
-	await g.talk([["Tuesday", ["It's got my name on.", "Oh, they NOTICED. Oh, it's you. You noticed.", "Whose? Mine? I haven't done anything!"][i]], ["Monday", "Budge up, everyone. ...Have you always been this WARM?"], ["Wednesday", "I've been sat in a draught for four thousand years, and it was YOU?"], ["Friday", "WOOOO! TUESDAY! ...That actually works!"]])
+	await g.talk([["Tuesday", ["It's got my name on.", "Oh, they NOTICED. Oh, it's you. You noticed.", "Whose? Mine? I haven't done anything!"][i]], ["Monday", "Budge up, everyone. ...Have you always been this WARM?"], ["Wednesday", "I've been sitting in a draft for four thousand years, and it was YOU?"], ["Friday", "WOOOO! TUESDAY! ...That actually works!"]])
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["Tuesday", "I've got a seat now! It's a chair. It was always there. But I'm IN it."], ["Tuesday", "Only they've started going round the table, saying what they've done. Saturday did weddings. Sunday did the whole of rest. And it got to me, and I said \"bins\"."], ["You", "Bins is good."], ["Tuesday", "Bins is Thursday, some places."],
+	await g.talk([["Tuesday", "I've got a seat now! It's a chair. It was always there. But I'm IN it."], ["Tuesday", "Only they've started going round the table, saying what they've done. Saturday did weddings. Sunday did the whole of rest. And it got to me, and I said \"trash\"."], ["You", "Trash is good."], ["Tuesday", "Trash is Thursday, some places."],
 		["Tuesday", "I must have had SOMETHING happen on me. It'll be about. I never tidy up. I don't like to make a fuss."]])
 
 
 func _found(id: String) -> void:
 	Sound.play("chime", -8.0, 1.2)
-	await g.talk({"found0": ["A letter. \"Dear Sir. We are pleased to\". It's been folded and unfolded so often it's gone soft.", "It's dated. It was a Tuesday."], "found1": ["A cup of coffee. Two people meant to have it and go.", "They're still married. It was a Tuesday."], "found2": ["One small sock, very small. Somebody took their first step in it. It was only going to the biscuits.", "Tuesday."],
+	await g.talk({"found0": ["A letter. \"Dear Sir. We are pleased to\". It's been folded and unfolded so often it's gone soft.", "It's dated. It was a Tuesday."], "found1": ["A cup of coffee. Two people meant to have it and go.", "They're still married. It was a Tuesday."], "found2": ["One small sock, very small. Somebody took their first step in it. It was only going to the cookies.", "Tuesday."],
 		"found3": ["A telephone. It rang. It was the hospital, and it was all right. It was all right!", "Somebody sat down on the stairs and laughed. It was ten past four, on a Tuesday."], "found4": ["A lamp. Nobody did anything under it. Somebody read a book and somebody else was in the room.", "That's all. It was one of the best ones. It was a Tuesday."]}[id])
 
 
@@ -109,7 +109,7 @@ func _back(_id: String) -> void:
 
 
 func _hush(_id: String) -> void:
-	await g.talk([["Wednesday", "Psst. Don't look at Tuesday. You're looking. DON'T."], ["Wednesday", "We've been doing the sums. Four thousand years, and nobody's ever done anything for Tuesday's birthday."], ["You", "When is it?"], ["Wednesday", "It's a Tuesday. It's EVERY Tuesday. That's fifty-two a year. We're two hundred thousand cakes behind."],
+	await g.talk([["Wednesday", "Psst. Don't look at Tuesday. You're looking. DON'T."], ["Wednesday", "We've been doing the math. Four thousand years, and nobody's ever done anything for Tuesday's birthday."], ["You", "When is it?"], ["Wednesday", "It's a Tuesday. It's EVERY Tuesday. That's fifty-two a year. We're two hundred thousand cakes behind."],
 		["Wednesday", "Friday's done balloons. Friday's also let go of the balloons."], ["Friday", "WOOOO! ...Sorry."]])
 
 
@@ -122,11 +122,11 @@ func _loose() -> void:
 
 
 func _tied(_id: String) -> void:
-	await g.talk([["Wednesday", "Tie them to Thursday. Thursday won't mind."], ["Thursday", "I'm very reliable."], ["Wednesday", "Right. Lights. Everybody behind the cake. Go and get Tuesday. Say it's the bins."]])
+	await g.talk([["Wednesday", "Tie them to Thursday. Thursday won't mind."], ["Thursday", "I'm very reliable."], ["Wednesday", "Right. Lights. Everybody behind the cake. Go and get Tuesday. Say it's the trash."]])
 
 
 func _fetch(_id: String) -> void:
-	await g.talk([["Tuesday", "They're all behind the cake. I've counted the feet. Have I done something?"], ["You", "It's about the bins."], ["Tuesday", "Oh. Right. I'll get my gloves."]])
+	await g.talk([["Tuesday", "They're all behind the cake. I've counted the feet. Have I done something?"], ["You", "It's about the trash."], ["Tuesday", "Oh. Right. I'll get my gloves."]])
 	_gather()
 	g.cam(Vector3(44, 1, 34), 15.0)
 	Sound.play("cheer")
@@ -153,7 +153,7 @@ func bye() -> Array:
 
 func chats(v: int) -> Array:
 	var l := ["It's a nice ordinary day. I should know.", "Pim interviewed me for the paper. The headline's \"TUESDAY CONTINUES\"."]
-	if v > 1: l.append("Somebody rang the desk to say they'd got the job. On a Tuesday! I had to go and stand behind the icebox.")
+	if v > 1: l.append("Somebody called the desk to say they'd got the job. On a Tuesday! I had to go and stand behind the icebox.")
 	if v > 2: l.append("There's a big fellow on his way here. He asked Thursday what day he'd be in. Thursday said, \"What day would you like?\" He said, \"A quiet one.\" So I've put myself down.")
 	return l
 

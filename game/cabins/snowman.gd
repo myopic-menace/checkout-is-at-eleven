@@ -19,7 +19,7 @@ func visit() -> Array:
 	return [[
 		{"id": "hello", "goal": "Find The Snowman", "sub": "He's got a towel down.", "at": "@The Snowman", "do": _hello},
 		{"id": "shade", "goal": "Put up three parasols", "sub": "All round him. Quickly, but without saying why.", "at": ["shade0", "shade1", "shade2"], "verb": "Put it up", "do": _shade},
-		{"id": "lolly", "goal": "Fetch an ice lolly", "sub": "They're as big as you are.", "at": ["lolly0", "lolly1", "lolly2"], "verb": "Take it", "do": _lolly},
+		{"id": "lolly", "goal": "Fetch a popsicle", "sub": "They're as big as you are.", "at": ["lolly0", "lolly1", "lolly2"], "verb": "Take it", "do": _lolly},
 		{"id": "sit", "goal": "Sit down with The Snowman", "at": "@The Snowman", "do": _sit}], [
 		{"id": "hello1", "goal": "See how The Snowman is", "sub": "He's got a letter.", "at": "@The Snowman", "do": _hello1},
 		{"id": "pails", "goal": "Fetch three buckets of sand", "sub": "Damp. Not wet. He was very clear about it.", "at": ["pail0", "pail1", "pail2"], "verb": "Fill it", "do": _pail},
@@ -47,7 +47,7 @@ func build() -> void:
 		for i in 3:
 			add("m_log", [31.0, 37.0, 34.0][i], [26.0, 25.4, 24.4][i], i * 50, {}, {"id": "shade%d" % i, "name": "A parasol, shut", "free": true, "s": 0.8})
 			p.things["shade%d" % i].reach = 1.8
-			add("m_lolly", LOLLIES[i].x, LOLLIES[i].y, 45, {"c": ["ff6a8a", "ffb04a", "8ae06a"][i]}, {"id": "lolly%d" % i, "name": "An ice lolly", "free": true, "s": 0.8})
+			add("m_lolly", LOLLIES[i].x, LOLLIES[i].y, 45, {"c": ["ff6a8a", "ffb04a", "8ae06a"][i]}, {"id": "lolly%d" % i, "name": "A popsicle", "free": true, "s": 0.8})
 			p.things["lolly%d" % i].reach = 1.9
 	if ch == 1:
 		for i in 3: add("bin", PAILS[i].x, PAILS[i].y, 0, {}, {"id": "pail%d" % i, "name": "A bucket", "free": true, "s": 0.7})
@@ -157,7 +157,7 @@ func _fit(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["The Snowman", "I slept in the bath! With the taps on! Cold! It was like being TUCKED IN!"]], [["The Snowman", "Clive's taken the room next door. We've got the window open in between. There's a lovely draught."]], [["The Snowman", "I've shaken hands with everybody. I did Otis twice. I did the ice machine. We're cousins."]], [["The Snowman", "I'm about four inches down on yesterday! I've never felt better!"]]][ch]
+	return [[["The Snowman", "I slept in the bath! With the faucets on! Cold! It was like being TUCKED IN!"]], [["The Snowman", "Clive's taken the room next door. We've got the window open in between. There's a lovely draft."]], [["The Snowman", "I've shaken hands with everybody. I did Otis twice. I did the ice machine. We're cousins."]], [["The Snowman", "I'm about four inches down on yesterday! I've never felt better!"]]][ch]
 
 
 func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}

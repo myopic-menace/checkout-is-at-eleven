@@ -6,10 +6,10 @@ const NAMES := ["Robin", "Sam", "Alex", "Jo", "Frankie", "Pat", "Casey", "Bernie
 const SKIN := ["f4cdb4", "ecc0a0", "e0ac88", "cf9570", "b57a54", "94603f", "744830", "573524"]
 const HAIR := ["1c1614", "3a261c", "5e3c26", "8a5a34", "c08a4a", "e8c878", "c8582a", "9a9490", "e8e4dc", "d84a7a", "7a5ad0", "2f9a8a", "4a8ad8"]
 const STYLES := [["short", "Short"], ["long", "Long"], ["pony", "Ponytail"], ["bun", "Bun"], ["afro", "Big and round"], ["curlers", "Still in curlers"], ["beehive", "Beehive"], ["spike", "Spiky"], ["ring", "Mostly gone"], ["swan", "Swan"], ["tower", "Radio tower"], ["layers", "Layers"], ["", "None"]]
-const BEARD := [["", "None"], ["tache", "Moustache"], ["full", "Full"], ["neck", "It's below the chin"]]
+const BEARD := [["", "None"], ["tache", "Mustache"], ["full", "Full"], ["neck", "It's below the chin"]]
 const GLASSES := [["", "None"], ["22222a", "Black"], ["c83a5a", "Red"], ["e8c040", "Gold"], ["3a9a9a", "Teal"]]
 const HATS := [["", "None"], ["cap", "Cap"], ["hairnet", "Hairnet"], ["scarf", "Headscarf"], ["visor", "Visor"], ["nightcap", "Nightcap"], ["mask", "Sleep mask"], ["straw", "Straw hat"], ["tophat", "Top hat"], ["propeller", "Propeller"], ["lampshade", "Lampshade"], ["cone", "Traffic cone"], ["crown", "Crown"]]
-const CUT := [["pants", "Tunic and trousers"], ["shorts", "Tunic and shorts"], ["dress", "Dress"], ["overalls", "Overalls"]]
+const CUT := [["pants", "Tunic and pants"], ["shorts", "Tunic and shorts"], ["dress", "Dress"], ["overalls", "Overalls"]]
 const CLOTH := ["2f8a80", "c84a3a", "7a5ab0", "d8a030", "3a6ab0", "e07a9a", "5a8a4a", "e8e0d0", "3a3440"]
 const PAT := [[15, "Plain"], [8, "Stripes"], [16, "Tartan"], [18, "Cow"], [9, "Pleats"]]
 const APRON := [["f4ecdc", "White"], ["ffb0c0", "Pink"], ["8ad8d0", "Mint"], ["2a2430", "Black"], ["", "None"]]
@@ -19,7 +19,7 @@ const SHOES := ["f0f0f0", "2a2430", "d83a3a", "e8b03a", "4aa0a0", "e88aa0"]
 
 var pick := {"name": 0, "skin": 2, "hair": 1, "style": 0, "beard": 0, "glasses": 0, "hat": 0, "cut": 0, "cloth": 0, "pat": 0, "apron": 0, "build": 1, "tall": 2, "shoes": 0}
 var called := NAMES[0]
-var rows := [["name", "Name"], ["skin", "Skin"], ["style", "Hair"], ["hair", "Hair colour"], ["beard", "Beard"], ["glasses", "Glasses"], ["hat", "Hat"], ["build", "Build"], ["tall", "Height"], ["cut", "Uniform"], ["cloth", "Uniform colour"], ["pat", "Pattern"], ["apron", "Apron"], ["shoes", "Shoes"], ["any", "Surprise me"], ["done", "That's me"]]
+var rows := [["name", "Name"], ["skin", "Skin"], ["style", "Hair"], ["hair", "Hair color"], ["beard", "Beard"], ["glasses", "Glasses"], ["hat", "Hat"], ["build", "Build"], ["tall", "Height"], ["cut", "Uniform"], ["cloth", "Uniform color"], ["pat", "Pattern"], ["apron", "Apron"], ["shoes", "Shoes"], ["any", "Surprise me"], ["done", "That's me"]]
 var at := 0
 var spin := 0.0
 var _view: SubViewport

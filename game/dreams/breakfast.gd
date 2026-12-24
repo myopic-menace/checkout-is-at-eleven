@@ -114,7 +114,7 @@ func _sunny(_id: String) -> void:
 func _bacon(_id: String) -> void:
 	Sound.play("fizz")
 	await g.wait(0.7)
-	await g.talk(["You press the bacon. It sighs, all forty feet of it, and lies down across the coffee.", ["Sunny", "It's a MOTORWAY! Oh, that's beautiful work. Look at those edges."]])
+	await g.talk(["You press the bacon. It sighs, all forty feet of it, and lies down across the coffee.", ["Sunny", "It's a FREEWAY! Oh, that's beautiful work. Look at those edges."]])
 
 
 func _steam(id: String) -> void:
@@ -147,7 +147,7 @@ func _ring(_id: String) -> void:
 	await g.wait(0.7)
 	Sound.play("boom", -8.0)
 	g.cam(Vector3(CUP.x, 6, CUP.y), 34.0)
-	await g.talk([["The Bell", "TABLE ONE! HE'S FULL!"], "Somewhere past the edge of the table, an enormous kitchen says \"RIGHT YOU ARE\" and turns off the hob.", "Nineteen years of breakfasts let out their belts."])
+	await g.talk([["The Bell", "TABLE ONE! HE'S FULL!"], "Somewhere past the edge of the table, an enormous kitchen says \"RIGHT YOU ARE\" and turns off the stove.", "Nineteen years of breakfasts let out their belts."])
 	g.cam_back()
 	await g.talk([["Harlan", "Full. So that's what that is."], ["Harlan", "I might just shut my eyes a minute."], "The butter's melted. There was a bed under it the whole time."])
 

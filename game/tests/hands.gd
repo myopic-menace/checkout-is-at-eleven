@@ -521,6 +521,15 @@ func facts() -> void:
 	G.flags["facts"] = {}
 	await press(JOY_BUTTON_X)
 	check(Facts.told() == 1, "the tool button says something you happen to know")
+	var who: Person = g.place.folk["Bev"] # straight through where somebody's stood
+	var least := 9.0
+	for i in 60:
+		g.put_you(who.position + Vector3(-1.5 + i * 0.05, 0, 0.05), 90.0)
+		await frames(1)
+		least = minf(least, ((who._hips.global_position - g.you.position) * Vector3(1, 0, 1)).length())
+	check(least > 0.4, "people step out of your way, by %.2f" % least)
+	await frames(30)
+	check(((who._hips.global_position - who.position) * Vector3(1, 0, 1)).length() < 0.1, "and back again")
 	var twice := []
 	var lists := Facts.BY.merged(Facts.HERE).merged(Facts.WITH).merged({"any": Facts.ANY})
 	var n := 0

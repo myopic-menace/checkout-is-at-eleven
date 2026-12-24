@@ -27,8 +27,8 @@ func steps() -> Array:
 	out += [
 		{"id": "walt2", "goal": "See how Walt is", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
 		{"id": "list7", "goal": "Go and see Otis", "sub": "Number seven. He says it isn't asking for anything. He's read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
-		{"id": "pegs", "goal": "Peg out the big one", "sub": "It's a pillowcase. It was a marquee. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Peg it", "do": _peg},
-		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean washing, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
+		{"id": "pegs", "goal": "Peg out the big one", "sub": "It's a pillowcase. It was a circus tent. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Peg it", "do": _peg},
+		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall10", "place": "hall", "goal": "Say thank you to Room 11", "at": "door11", "verb": "Say thank you", "do": _hall10},
 		# ------------------------------------------------ day eleven
 		{"id": "elevens", "goal": "See what Maureen's got for you", "at": "@Maureen", "day": 11, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day eleven", "It had to happen"), "do": _elevens},
@@ -96,22 +96,22 @@ func _ten(_id: String) -> void:
 
 
 func _doris(_id: String) -> void:
-	await g.talk([["Doris", "I had a LIE IN, dear. On a WEEKDAY."], ["You", "Did you sleep?"], ["Doris", "Like a peg in a bag."], "She's got a brown sock in each hand. They match. She keeps looking at them, one and then the other.", ["Doris", "They were on the pillow. Left AND right."], ["Doris", "And this. It's got wool on it. It says to say the curtains came up lovely."]])
+	await g.talk([["Doris", "I slept IN, dear. On a WEEKDAY."], ["You", "Did you sleep?"], ["Doris", "Like a peg in a bag."], "She's got a brown sock in each hand. They match. She keeps looking at them, one and then the other.", ["Doris", "They were on the pillow. Left AND right."], ["Doris", "And this. It's got wool on it. It says to say the curtains came up lovely."]])
 	g.give("globe_socks")
 	g.tip(11.0)
 	await g.talk([["Doris", "I'm not going to pair them up. I'm going to WEAR them. It's a cold floor, in that laundry. He was always telling me."]])
 
 
 func _walt(_id: String) -> void:
-	await g.talk([["Walt", "What time is it?"], ["You", "Eleven."], ["Walt", "Is it."], "He doesn't look. He's got a white stripe round his wrist, where the sun's never been.", ["Walt", "I've left my watch in there. I'm not going back for it. It's got a lake."], ["Walt", "This was in the toolbox, though. Under \"SPANNER\"."]])
+	await g.talk([["Walt", "What time is it?"], ["You", "Eleven."], ["Walt", "Is it."], "He doesn't look. He's got a white stripe round his wrist, where the sun's never been.", ["Walt", "I've left my watch in there. I'm not going back for it. It's got a lake."], ["Walt", "This was in the toolbox, though. Under \"WRENCH\"."]])
 	g.give("globe_clock")
 	g.tip(10.5)
 	await g.talk([["Walt", "I'm going to go and sit on some stairs. Not for anything. Just to see if anybody comes in."]])
 
 
 func _list7(_id: String) -> void:
-	await g.talk([["Otis", "It isn't a want. All the other ones are wants."], "\"7. IS THERE ANY WASHING I COULD HELP WITH. I'VE ONLY BEEN LYING HERE.\"", ["Otis", "It's EMBARRASSED."], ["You", "It wants to be useful."], ["Otis", "It's holding up FOUR COUNTIES."], ["You", "I don't think anybody's ever told it."],
-		["Otis", "Well, what's it going to... it's the size of a... what washing have we got that's THAT size?"], "Out of the window, by the pool, there's Doris. She's got a marquee, and she's looking for the corners."])
+	await g.talk([["Otis", "It isn't a want. All the other ones are wants."], "\"7. IS THERE ANY LAUNDRY I COULD HELP WITH. I'VE ONLY BEEN LYING HERE.\"", ["Otis", "It's EMBARRASSED."], ["You", "It wants to be useful."], ["Otis", "It's holding up FOUR COUNTIES."], ["You", "I don't think anybody's ever told it."],
+		["Otis", "Well, what's it going to... it's the size of a... what laundry have we got that's THAT size?"], "Out of the window, by the pool, there's Doris. She's got a circus tent, and she's looking for the corners."])
 
 
 func _line() -> void:
@@ -164,8 +164,8 @@ func _hall10(_id: String) -> void:
 # ---------------------------------------------------------------- day eleven
 
 func _elevens(_id: String) -> void:
-	await g.talk([["Maureen", "There's a FINGERPRINT on my pool."], ["You", "It was helping with the washing."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it FENCED."], "She's got a calendar out. She looks at the day. She turns it round, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
-		["Maureen", "I've not got my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging HIMSELF. And the doctor's in 4, and she told me she's only going in to take READINGS. She had her pyjamas on, love. They've got needles on them."]])
+	await g.talk([["Maureen", "There's a FINGERPRINT on my pool."], ["You", "It was helping with the laundry."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it FENCED."], "She's got a calendar out. She looks at the day. She turns it round, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
+		["Maureen", "I've not got my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging HIMSELF. And the doctor's in 4, and she told me she's only going in to take READINGS. She had her pajamas on, love. They've got needles on them."]])
 
 
 func _gil(_id: String) -> void:
@@ -246,7 +246,7 @@ func _twelve(_id: String) -> void:
 
 
 func _mae(_id: String) -> void:
-	await g.talk([["Mae", "I rang my mum."], ["You", "What did she say?"], ["Mae", "She said, \"Who's this?\" I said, it's Mae. She said, \"It can't be. Mae doesn't ring. Mae sends SOUP.\""], ["Mae", "We were on for an hour. I did most of it."], "That's four sentences in a row. She looks as surprised as you do.",
+	await g.talk([["Mae", "I called my mom."], ["You", "What did she say?"], ["Mae", "She said, \"Who's this?\" I said, it's Mae. She said, \"It can't be. Mae doesn't call. Mae sends SOUP.\""], ["Mae", "We were on for an hour. I did most of it."], "That's four sentences in a row. She looks as surprised as you do.",
 		["Mae", "This was in my boot. There's somebody in it, waving. I think it's a leek."]])
 	g.give("globe_garden")
 	g.tip(6.0)
@@ -257,7 +257,7 @@ func _bev(_id: String) -> void:
 	await g.talk([["Bev", "I had BREAKFAST, hon."], ["You", "I know. I was there."], ["Bev", "I had it SITTING DOWN. It's a whole different MEAL!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was SAYING."], ["Bev", "This was in my apron. It's still warm. I'm giving it to you, and then I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
 	g.give("globe_orbit")
 	g.tip(9.99)
-	await g.talk(["She does. It takes four minutes. It's Pim. He's stood on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"]])
+	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"]])
 
 
 func _list9(_id: String) -> void:
@@ -284,7 +284,7 @@ func _pushing(dt: float) -> bool:
 	if moved.length() > 0.005:
 		_pie.rotation.y = lerp_angle(_pie.rotation.y, atan2(moved.x, moved.z), dt * 3.0)
 		if randf() < dt * 1.5: Sound.play("squeak", -18.0, 0.6)
-		if randf() < dt * 0.09: g.bark(["It smells so good that a door's opened by itself.", "\"Is that the PIE?\" \"That's the PIE.\"", "There's a small queue behind you. It's got forks.", "The goose is walking in front of it. It's cleared the road."].pick_random(), _pie, 3.0)
+		if randf() < dt * 0.09: g.bark(["It smells so good that a door's opened by itself.", "\"Is that the PIE?\" \"That's the PIE.\"", "There's a small line behind you. It's got forks.", "The goose is walking in front of it. It's cleared the road."].pick_random(), _pie, 3.0)
 	return done
 
 
@@ -323,32 +323,32 @@ func _hall12(_id: String) -> void:
 
 func news() -> Array:
 	return {10: ["THE YAWNER. Hushed edition.", "TOWN GOES TO BED. First time since records began. (The records were kept by somebody who was up.)", "PILLOW ON LOAN \"SETTLING IN\".", "Situations vacant: somebody to listen all night. No longer required."],
-		11: ["THE YAWNER. All the ones.", "FINGER HELPS WITH WASHING. \"Lovely nail,\" say onlookers.", "COULD YOU HOLD UP A TOWN? Take our quiz.", "Weather: tingling, from the left."],
+		11: ["THE YAWNER. All the ones.", "FINGER HELPS WITH LAUNDRY. \"Lovely nail,\" say onlookers.", "COULD YOU HOLD UP A TOWN? Take our quiz.", "Weather: tingling, from the left."],
 		12: ["THE YAWNER. Eighteen inches to the west.", "MAIN STREET WIGGLES. Nobody spills.", "DINER UNSTAFFED. Man makes own trifle, wins prize, gives it to himself.", "Letters: \"Sir, when's lunch?\" We've had eleven of these. One's nine feet tall."]}[G.day]
 
 
 const TALK := {
-	"Maureen": {10: ["I had a dream, love. Me. I was a deckchair. It was MARVELLOUS."], 11: ["I looked at the calendar, and I thought, oh, get on with it."], 12: ["I've measured. It's eighteen and a half. I've had to move the path."]},
+	"Maureen": {10: ["I had a dream, love. Me. I was a deckchair. It was MARVELOUS."], 11: ["I looked at the calendar, and I thought, oh, get on with it."], 12: ["I've measured. It's eighteen and a half. I've had to move the path."]},
 	"Otis": {10: ["I'm the night clerk, and there's nobody up. I put my feet on the desk. Nothing happened. I put them on it again."], 11: ["It rang the bell for me last night. Just the once. I said, \"Front desk.\" It said, \"...just checking.\""], 12: ["I read it the menu. All of it. It wanted to know what a \"side\" was."]},
-	"Nell": {10: ["No calls. Not ONE. I rang the speaking clock, to see if it was all right."], 11: ["Everybody's booked in for a night. The whole street. I've put us down as \"the locals\"."], 12: ["That long-distance line's ringing on the HOUR. I pick up, and it's boots."]},
-	"Walt": {10: ["I don't know what time it is. Ask me. Go on. I don't KNOW."], 11: ["Pressure's up in the hot tap. It's got a pulse. Seventy-two. That's a healthy tap."], 12: ["I've put everything on wheels. Just in case. The clinic, the diner. The mailbox."]},
+	"Nell": {10: ["No calls. Not ONE. I called the time lady, to see if it was all right."], 11: ["Everybody's booked in for a night. The whole street. I've put us down as \"the locals\"."], 12: ["That long-distance line's ringing on the HOUR. I pick up, and it's boots."]},
+	"Walt": {10: ["I don't know what time it is. Ask me. Go on. I don't KNOW."], 11: ["Pressure's up in the hot faucet. It's got a pulse. Seventy-two. That's a healthy faucet."], 12: ["I've put everything on wheels. Just in case. The clinic, the diner. The mailbox."]},
 	"Mae": {10: ["Two more in the oven. Small ones. You could only get a cow in."], 11: ["It'll want feeding, a thing that size. When did it last... oh, love."], 12: ["I start with an onion. I tell people now. I told the MILKMAN."]},
-	"Bev": {10: ["Doris had a lie in, hon. I took her tea. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. WEST."], 12: ["I'm sat down. Look at me. I've been sat down for eleven minutes."]},
+	"Bev": {10: ["Doris slept in, hon. I took her tea. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. WEST."], 12: ["I'm sitting down. Look at me. I've been sitting down for eleven minutes."]},
 	"Kit": {10: ["I'm knitting. I don't knit. I woke up, and I was ALREADY DOING IT."], 11: ["I've got a new card. \"WISH YOU WERE HERE. OH! YOU ARE.\""], 12: ["The whole shop did a hop last night. Every snow globe's snowing."]},
 	"Gil": {10: ["They're all in there DREAMING, for NOTHING. ...What's it like?"], 11: ["Go on, take a jar. It's only air. I got it for free."], 12: ["I gave away eleven things today. I feel sick. I'm going to do it again tomorrow."]},
-	"Dr. Lindqvist": {10: ["Everybody is asleep, and I am awake, with a clipboard. This has been the whole of my career."], 11: ["It has a foot. I have waited for thirty years to write \"it has a foot\"."], 12: ["The second needle is not pointing at Nebraska. It is pointing at KANSAS. Then I had a biscuit, and it was pointing at less of Kansas."]},
+	"Dr. Lindqvist": {10: ["Everybody is asleep, and I am awake, with a clipboard. This has been the whole of my career."], 11: ["It has a foot. I have waited for thirty years to write \"it has a foot\"."], 12: ["The second needle is not pointing at Nebraska. It is pointing at KANSAS. Then I had a cookie, and it was pointing at less of Kansas."]},
 	"Lou": {10: ["There's a mesa on the skyline that isn't on the map. I've put it on the map. It's moved."], 11: ["I've walked over that foot every day for twenty years. I never once said excuse me."], 12: ["You'll want to look east, about sundown. There's a hill. It's got a hat on."]},
-	"Doris": {10: ["Both feet warm. BOTH."], 11: ["That marquee came up like a cloud. It ironed it with its THUMB."], 12: ["I've started on a second pillowcase. I'm using the sky. No, I'm not. I'm using a parachute."]},
+	"Doris": {10: ["Both feet warm. BOTH."], 11: ["That tent came up like a cloud. It ironed it with its THUMB."], 12: ["I've started on a second pillowcase. I'm using the sky. No, I'm not. I'm using a parachute."]},
 	"Pim": {10: ["Everybody's asleep. I could write ANYTHING. I wrote \"BUM\". I took it out again."], 11: ["It's the ELEVENTH. Of the ELEVENS. I've got eleven pencils. I'm READY."], 12: ["ORDER UP! I'm a waiter now. I'm also press. I ask people how it was, and then I PRINT it."]},
 	"Mavis": {10: ["It's ever so quiet. I can hear the moon, dear. It's a bit flat."], 11: ["I did a stamp in the bath. The bath did one back."], 12: ["It was my slippers that did it. I'm not one to boast. I've told everybody."]},
 	"Leon": {10: ["There's a sign on the pool: LAUNDRY. I've been swimming round a finger."], 11: ["Its nail's got a little white moon in it. I did six lengths of the moon."], 12: ["The water's gone all savoury. I'm not complaining. I've had thirds."]},
 	"Flo": {10: ["I had a day off. On PURPOSE. Then I didn't know what to do, so I had another one."], 11: ["I've been walking on a FOOT. I've been walking up a foot for TWELVE DAYS. It's all the same foot!"], 12: ["I danced on it. I've got a blister. I've NAMED it."]},
 	"Aldo": {10: ["She's HERE! She got off the bus, and Brian rained on her, and she said, \"Oh, he's LOVELY.\""], 11: ["We went and looked at the edge. She held my hand. It didn't even sting."], 12: ["Brian's gone very still. He says there's something coming with its own weather."]},
-	"June": {10: ["The silence was well judged. Eleven."], 11: ["Group stamping. Raw. Untrained. I was in the second row. I'm told I was magnificent."], 12: ["The trifle had a sense of humour. It fell off. Eleven."]},
+	"June": {10: ["The silence was well judged. Eleven."], 11: ["Group stamping. Raw. Untrained. I was in the second row. I'm told I was magnificent."], 12: ["The trifle had a sense of humor. It fell off. Eleven."]},
 	"Cal": {10: ["...zzz... good chair... zzz..."], 11: ["...zzz... left a bit... left foot... zzz..."], 12: ["...zzz... save me some pie... save them some, too... zzz..."]},
-	"Reggie": {10: ["I'm in my dressing gown. At noon. One feels like a duke."], 11: ["I led off with the right. I was alone in that. It was the LEFT that wanted it. One apologised."], 12: ["I've written a toast for the pie. It's four pages. It ate the pie."]},
+	"Reggie": {10: ["I'm in my bathrobe. At noon. One feels like a duke."], 11: ["I led off with the right. I was alone in that. It was the LEFT that wanted it. One apologized."], 12: ["I've written a toast for the pie. It's four pages. It ate the pie."]},
 	"Vera": {10: ["Everybody asleep but one. That's how you know it's nearly the last chapter."], 11: ["Chapter eleven. I'd been putting it off."], 12: ["\"And from a long way down the road, somebody was singing.\" I wrote that YESTERDAY."]},
 	"Dotty": {10: ["They're all asleep, dear, and I'm UP! I've had to be quiet for EVERYBODY!"], 11: ["The sheep's asleep on my foot. So I knew just how it felt."], 12: ["There's a lovely smell of onions, and it's three in the morning! Isn't it WONDERFUL?"]},
 	"Imani": {10: ["The finger went PINK. She said \"aren't you good\" and it went PINK. I had to lie down."], 11: ["It's TICKLISH. I felt it. When Mavis did the little ones. It's so TICKLISH."], 12: ["Something wiggled its toes, and I was ON it. I'm going to be telling people that till I'm ninety."]},
 	"Sol": {10: ["She's in there. Under that arm. I can hear her purring. It's coming up through the ice machine."], 11: ["I've stopped taking pictures. I do a drawing. It takes longer. That's what's good about it."], 12: ["There's a flock gone over. All white. All going west to east. They've gone to MEET somebody."]},
-	"Burt": {10: ["I'd like to report that I've nothing to report. I've filled that in, too. It's a lovely form."], 11: ["Somebody trod on my toe. I said, \"No, no, my fault.\" I heard myself SAY it."], 12: ["Two bowls. I had TWO BOWLS. And then I rang my mother."]}}
+	"Burt": {10: ["I'd like to report that I've nothing to report. I've filled that in, too. It's a lovely form."], 11: ["Somebody trod on my toe. I said, \"No, no, my fault.\" I heard myself SAY it."], 12: ["Two bowls. I had TWO BOWLS. And then I called my mother."]}}

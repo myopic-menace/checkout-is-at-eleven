@@ -201,7 +201,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.at(v(0, 1.0, 0), v(12, 0, 0)).box(v(0, 0, 0), v(1.5, 0.1, 1.0), Color("b87a48"), 1).box(v(0, 0.07, 0.05), v(0.7, 0.02, 0.62), WHITE, 0, 0.35).at()
 			for x: float in [-1.0, 1.0]: m.bar(v(x * 0.66, 0.95, 0.4), v(x * 0.66, 0, 0.4), 0.04, INKY).bar(v(x * 0.66, 0.95, -0.4), v(x * 0.66, 0, -0.4), 0.04, INKY)
 			m.box(v(0, 0.55, 0.95), v(0.8, 0.08, 0.6), Color("a06a3c"), 1).box(v(0, 1.0, 1.24), v(0.8, 0.5, 0.07), Color("a06a3c"), 1).bar(v(0, 0.55, 0.95), v(0, 0, 0.95), 0.06, INKY)
-		"d_invigilator": # a metronome, with views
+		"d_proctor": # a metronome, with views
 			m.size = v(2.6, 5, 2.2)
 			m.at(v(0, 0, 0), v(0, 45, 0)).cyl(v(0, 0.4, 0), 2.1, 1.0, 4.4, Color("7a4430"), 1, 0.05, 4).at()
 			m.box(v(0, 0.25, 0), v(3.4, 0.5, 3.4), Color("4a281c"), 1).box(v(0, 4.9, 0), v(1.6, 0.24, 1.6), Color("4a281c"), 1)
