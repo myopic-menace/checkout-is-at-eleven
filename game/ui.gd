@@ -679,13 +679,17 @@ func clear_of(c: Control) -> void:
 	if tool_box.visible: l.append(tool_box.get_rect())
 	if c != prompt and prompt.visible: l.append(prompt.get_rect())
 	var way := 0.0 # once it's gone up or down it keeps going, or it'd be sent back and forth between two of them
-	for i in 4:
+	for i in 8:
 		var hit := false
 		for q in l:
 			if not Rect2(c.position, c.size).intersects(q.grow(2.0)): continue
 			hit = true
 			if way == 0.0: way = 1.0 if q.position.y - c.size.y - 4.0 < 8.0 else -1.0
 			c.position.y = roundf(q.end.y + 4.0) if way > 0.0 else roundf(q.position.y - c.size.y - 4.0)
+		if way < 0.0 and c.position.y < 8.0: # it's run out of screen going up, so it goes under all of it
+			way = 1.0
+			hit = true
+			c.position.y = 8.0
 		if not hit: return
 
 
