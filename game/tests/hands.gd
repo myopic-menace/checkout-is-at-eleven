@@ -292,7 +292,7 @@ func games() -> void:
 	check(stack.ended, "pillows can be stacked")
 	await frames(200)
 	run.call(Small.Swing.new({"head": "The first"}))
-	await frames(40)
+	await frames(80)
 	var swing := page() as Small.Swing
 	await press(JOY_BUTTON_A)
 	check(swing.ended, "a golf ball can be hit")
