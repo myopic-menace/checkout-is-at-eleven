@@ -350,14 +350,16 @@ func games() -> void:
 	run.call(Small2.Pairs.new({"n": 4}))
 	await frames(60)
 	var pairs := page() as Small2.Pairs
+	var paired := [false] # it's gone soon after it's finished
+	pairs.tree_exiting.connect(func() -> void: paired[0] = pairs.ended)
 	for i in 60: # looking where every one of them is would be cheating, so this is
-		if pairs.ended: break
+		if not is_instance_valid(pairs) or pairs.ended: break
 		var to := pairs.cards.find_custom(func(q: Array) -> bool: return not q[2]) if pairs.up.is_empty() else -1
 		for k in pairs.cards.size(): if to < 0 and k != pairs.up[0] and pairs.cards[k][0] == pairs.cards[pairs.up[0]][0]: to = k
 		while pairs.at != to: await press(JOY_BUTTON_DPAD_RIGHT if pairs.at % pairs.across != to % pairs.across and pairs.at + 1 < pairs.cards.size() else JOY_BUTTON_DPAD_DOWN if pairs.at / pairs.across != to / pairs.across else JOY_BUTTON_DPAD_LEFT)
 		await press(JOY_BUTTON_A)
 		await frames(80)
-	check(pairs.ended and score[0] != 0.0, "socks can be paired up with the d-pad")
+	check((paired[0] or is_instance_valid(pairs) and pairs.ended) and score[0] != 0.0, "socks can be paired up with the d-pad")
 	await frames(120)
 	run.call(Small2.Basket.new({"n": 4}))
 	await frames(4)
