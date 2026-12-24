@@ -271,17 +271,30 @@ class Spot extends Mini:
 		var q := area.position
 		draw_rect(area, Color("1a0a16"))
 		for i in 22: draw_rect(Rect2(q + Vector2(i * 40, 0), Vector2(38, 420)), Color("4a0e22") if i % 2 else Color("3c0a1c"))
-		draw_rect(Rect2(q + Vector2(0, 400), Vector2(880, 140)), Color("3a2214"))
-		draw_circle(q + light, 112, Color(1.0, 0.93, 0.7, 0.16))
-		draw_circle(q + light, 92, Color(1.0, 0.93, 0.7, 0.22))
-		draw_colored_polygon(PackedVector2Array([q + Vector2(430, 0), q + Vector2(450, 0), q + light + Vector2(92, 0), q + light - Vector2(92, 0)]), Color(1.0, 0.93, 0.7, 0.07))
+		for i in 22: # the folds
+			draw_rect(Rect2(q + Vector2(i * 40, 0), Vector2(9, 412)), Color(0, 0, 0, 0.28))
+			draw_rect(Rect2(q + Vector2(i * 40 + 20, 0), Vector2(7, 412)), Color(1.0, 0.5, 0.5, 0.07))
+		for i in 11: # and the frill along the top, with gold on
+			var at := q + Vector2(40 + i * 80, 0)
+			var pts := PackedVector2Array([at + Vector2(-40, 0)])
+			for k in 13: pts.append(at + Vector2(-40 + k * 80.0 / 12.0, 12 + sin(k * PI / 12.0) * 13.0))
+			pts.append(at + Vector2(40, 0))
+			draw_colored_polygon(pts, Color("5e1430"))
+			draw_polyline(pts.slice(1, 14), Color("d8a04a"), 4.0, true)
+		draw_rect(Rect2(q + Vector2(0, 412), Vector2(880, 128)), Color("4a2c1a"))
+		for i in 5: draw_rect(Rect2(q + Vector2(0, 412 + i * 26), Vector2(880, 2)), Color(0, 0, 0, 0.25))
+		draw_rect(Rect2(q + Vector2(0, 408), Vector2(880, 6)), Color("7a4c2a"))
+		var beam := PackedVector2Array([q + Vector2(430, 0), q + Vector2(450, 0)])
+		for k in 17: beam.append(q + light + Vector2.from_angle(k * PI / 16.0) * 94.0) # round the bottom of the pool, so there's no edge across it
+		draw_colored_polygon(beam, Color(1.0, 0.93, 0.7, 0.07))
+		for r: Array in [[116.0, 0.08], [106.0, 0.1], [94.0, 0.2]]: draw_circle(q + light, r[0], Color(1.0, 0.93, 0.7, r[1]))
 		var pic := Art.face("Iggy", "wow" if fmod(t, 3.0) > 2.0 else "")
 		var lit := light.distance_to(him) < 100
 		var r := Rect2(q + him - Vector2(56, 56) + Vector2(0, -absf(sin(t * 9.0)) * 9.0), Vector2(112, 112))
 		if pic: draw_texture_rect(pic, r, false, Color.WHITE if lit else Color(0.3, 0.25, 0.4))
 		else: draw_circle(r.get_center(), 50, UI.PINK)
 		draw_rect(r, Color("ffe08a") if lit else Color("50405c"), false, 3)
-		text(q + Vector2(26, 50), "Keep the light on Iggy", 44, UI.PINK, Kit.neon)
+		text(q + Vector2(26, 74), "Keep the light on Iggy", 44, UI.PINK, Kit.neon)
 		bar(q + Vector2(240, 516), 400, won, UI.AMBER)
 		middle(q + Vector2(440, 486), said, 25, UI.TEXT)
 		middle(q + Vector2(440, 572), "Move the light: %s" % Controls.key("move"), 21, UI.TEXT)
@@ -295,6 +308,8 @@ class Sled extends Mini:
 	var hurt := 0.0
 	var got := 0
 	var things: Array = [] # [how far down, how far across, 0 for good and 1 to 3 for not, had]
+	var _been := PackedVector2Array() # [how far across, how far down]
+	var _bits: Array = [] # snow in the air: [where, which way, how much of it's left]
 	const LONG := 100.0
 
 	func begin() -> void:
@@ -310,7 +325,14 @@ class Sled extends Mini:
 		var pace := (7.0 + gone * 0.05) * Settings.by(0.7, 1.0) * (0.35 if hurt > 0.0 else 1.0)
 		gone += pace * dt * (1.0 if not robot else 20.0)
 		lean = lerpf(lean, Controls.stick().x, minf(1.0, dt * 5.0))
-		x = clampf(x + lean * dt * 1.9, -1.15, 1.15)
+		x = clampf(x + lean * dt * 1.9, -1.05, 1.05)
+		if _been.is_empty() or gone - _been[-1].y > 0.12: _been.append(Vector2(x, gone))
+		while _been.size() > 60: _been.remove_at(0)
+		for q: Array in _bits:
+			q[0] += q[1] * dt
+			q[2] -= dt * 2.4
+		_bits = _bits.filter(func(q: Array) -> bool: return q[2] > 0.0)
+		if absf(lean) > 0.35 and _bits.size() < 60: _spray(1, Vector2(-signf(lean) * 150.0, -70.0), 60.0)
 		for q: Array in things:
 			if q[3] or absf(q[0] - gone) > 0.8: continue
 			if absf(q[1] - x) < (0.24 if q[2] == 0 else 0.17):
@@ -320,57 +342,136 @@ class Sled extends Mini:
 					Sound.play("chime", -6.0, 0.8 + got * 0.06)
 				elif hurt <= 0.0:
 					hurt = 0.8
+					_spray(18, Vector2(0, -60), 260.0)
 					Sound.play("bonk", -4.0)
 		if gone >= LONG: end(got / 13.0, 0.5 if not robot else 0.0)
 
 	func auto() -> void: pass
 
-	func _down(d: float) -> float: return area.position.y + 150.0 + (d - gone) * 34.0
+	func _spray(n: int, way: Vector2, wide: float) -> void:
+		for i in n: _bits.append([Vector2(area.get_center().x + x * 330.0, _down(gone) + 20.0), way + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * wide, randf_range(0.6, 1.0)])
+
+	func _down(d: float) -> float: return area.position.y + 190.0 + (d - gone) * 40.0
+
+	## Something soft-edged and round that the light's coming past, from the top left.
+	func _shade(at: Vector2, w: float, h: float) -> void:
+		draw_set_transform(at, 0.0, Vector2(1.0, h / w))
+		draw_circle(Vector2.ZERO, w, Color(0.28, 0.3, 0.56, 0.22))
+		draw_circle(Vector2.ZERO, w * 0.72, Color(0.28, 0.3, 0.56, 0.2))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	func _pine(at: Vector2, big: float) -> void:
+		_shade(at + Vector2(20, 12) * big, 34 * big, 13 * big)
+		draw_rect(Rect2(at + Vector2(-5, 8) * big, Vector2(10, 14) * big), Color("5a3a26"))
+		for k in 4:
+			var y := -62.0 + k * 19.0
+			var w := 15.0 + k * 8.0
+			draw_colored_polygon(PackedVector2Array([at + Vector2(0, y) * big, at + Vector2(-w, y + 32) * big, at + Vector2(0, y + 38) * big, at + Vector2(w, y + 32) * big]), Color("1f4238").lightened(0.05 * (3 - k)))
+			draw_colored_polygon(PackedVector2Array([at + Vector2(0, y) * big, at + Vector2(-w, y + 32) * big, at + Vector2(-w * 0.35, y + 25) * big]), Color("e8eefc", 0.85))
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.02, 0.08, 0.8))
-		draw_rect(area, Color("aab4dc"))
-		for i in 15: # folds in the linen going by
-			var y := area.position.y + fposmod(i * 40.0 - gone * 34.0, 600.0) - 30.0
-			if y < area.position.y or y > area.end.y - 6: continue
-			var l := PackedVector2Array()
-			for k in 23: l.append(Vector2(area.position.x + k * 40, clampf(y + sin(k * 0.7 + i * 2.0) * 12.0, area.position.y, area.end.y)))
-			draw_polyline(l, Color("8c94c4") if i % 2 else Color("d4daf2"), 5)
+		var jolt := Vector2(sin(t * 61.0), cos(t * 53.0)) * 6.0 * clampf(hurt - 0.45, 0.0, 0.35) / 0.35
 		var c := area.get_center().x
+		var top := area.position.y
+		var low := area.end.y
+		draw_polygon(PackedVector2Array([area.position, Vector2(area.end.x, top), area.end, Vector2(area.position.x, low)]), PackedColorArray([Color("c4cdee"), Color("b4bee4"), Color("e2e8fa"), Color("d2d9f4")]))
+		for i in 12: # folds in the linen going by, each lit along the top and shaded underneath
+			var y := top + fposmod(i * 60.0 - gone * 40.0, 720.0) - 90.0
+			var up := PackedVector2Array()
+			var under_ := PackedVector2Array()
+			for k in 23:
+				var hump := sin(k * 0.45 + i * 2.3) * 16.0 + sin(k * 0.9 + i) * 5.0
+				up.append(Vector2(area.position.x + k * 40, clampf(y + hump, top, low)))
+				under_.append(Vector2(area.position.x + k * 40, clampf(y + hump + 9.0 + 9.0 * absf(sin(k * 0.3 + i)), top, low)))
+			if y < top - 20 or y > low - 24: continue
+			for k in 22: if under_[k].y - up[k].y > 1.0 and under_[k + 1].y - up[k + 1].y > 1.0: draw_colored_polygon(PackedVector2Array([up[k], up[k + 1], under_[k + 1], under_[k]]), Color(0.42, 0.46, 0.76, 0.2))
+			draw_polyline(up, Color(1, 1, 1, 0.6), 3.0, true)
+		for w: float in [-11.0, 11.0]: # where you've been
+			var l := PackedVector2Array()
+			for q: Vector2 in _been:
+				var y := _down(q.y)
+				if y > top + 62: l.append(Vector2(c + q.x * 330.0 + w, y))
+			if l.size() > 1: draw_polyline(l, Color(0.4, 0.44, 0.72, 0.4), 5.0, true)
+		for side: float in [-1.0, 1.0]: # trees along both edges, so it goes by
+			for i in 7:
+				var y := top + fposmod(i * 97.0 + (40.0 if side > 0.0 else 0.0) - gone * 40.0, 679.0) - 20.0
+				if y > top + 40 and y < low - 24: _pine(Vector2(c + side * (406.0 - 5.0 * (i % 2)), y), 0.6)
 		for q: Array in things:
 			var at := Vector2(c + q[1] * 330.0, _down(q[0]))
-			if q[3] and q[2] == 0 or at.y < area.position.y + 20 or at.y > area.end.y - 30: continue
+			if q[3] and q[2] == 0 or at.y < top + 20 or at.y > low - 34: continue
 			match q[2]:
 				0:
-					draw_rect(Rect2(at + Vector2(-15, -22), Vector2(30, 36)), Color("c8303a"))
-					draw_circle(at + Vector2(0, -22), 15, Color("c8303a"))
-					draw_circle(at + Vector2(19, -6), 9, Color("c8303a"))
-					draw_rect(Rect2(at + Vector2(-18, 12), Vector2(36, 10)), UI.TEXT)
-				1: # a pine
-					for k in 3: draw_colored_polygon(PackedVector2Array([at + Vector2(0, -52 + k * 18), at + Vector2(-16 - k * 7, -20 + k * 18), at + Vector2(16 + k * 7, -20 + k * 18)]), Color("24483e").lightened(0.06 * k))
+					_shade(at + Vector2(5, 26), 22, 8)
+					at.y += sin(t * 5.0 + q[0]) * 4.0 - 4.0
+					draw_circle(at, 34, Color(1.0, 0.85, 0.5, 0.22))
+					for r: Array in [[3.0, Color("7a1420")], [0.0, Color("d83a44")]]:
+						draw_circle(at + Vector2(0, -20), 15 + r[0], r[1])
+						draw_circle(at + Vector2(18, -5), 9 + r[0], r[1])
+						draw_rect(Rect2(at + Vector2(-15, -20), Vector2(30, 34)).grow(r[0]), r[1])
+					draw_line(at + Vector2(-8, -24), at + Vector2(-8, 4), Color("f08088"), 4)
+					draw_rect(Rect2(at + Vector2(-19, 11), Vector2(38, 12)), Color("fff4e4"))
+				1: _pine(at, 1.0)
 				2: # a pillow, minding its own business
-					draw_rect(Rect2(at + Vector2(-32, -18), Vector2(64, 36)), Color("f4eee0"))
-					draw_rect(Rect2(at + Vector2(-32, -18), Vector2(64, 36)), Color("c8a878"), false, 3)
+					_shade(at + Vector2(8, 20), 38, 12)
+					var pts := PackedVector2Array()
+					for k in 24:
+						var v := Vector2.from_angle(k * TAU / 24.0)
+						pts.append(at + Vector2(signf(v.x) * pow(absf(v.x), 0.45) * 36.0, signf(v.y) * pow(absf(v.y), 0.5) * 21.0))
+					draw_colored_polygon(pts, Color("fbf6ea"))
+					pts.append(pts[0])
+					draw_polyline(pts, Color("c8a878"), 3.0, true)
+					for k: float in [-1.0, 1.0]: draw_line(at + Vector2(k * 9.0, 3), at + Vector2(k * 17.0, 3), Color("6a5a70"), 2.5)
 				_: # and an alarm clock
-					draw_circle(at, 25, Color("b8863a"))
-					draw_circle(at, 19, Color("fff4dc"))
-					draw_line(at, at + Vector2(0, -13), UI.BACK, 3)
-					draw_line(at, at + Vector2(9, -8), UI.BACK, 3)
-					draw_circle(at + Vector2(-17, -23), 8, Color("b8863a"))
-					draw_circle(at + Vector2(17, -23), 8, Color("b8863a"))
-		var me := Vector2(c + x * 330.0, _down(gone) + (sin(t * 40.0) * 5.0 if hurt > 0.0 else 0.0))
-		draw_set_transform(me, -lean * 0.45, Vector2.ONE)
-		draw_rect(Rect2(-22, -34, 44, 68), Color("7a8498"))
-		draw_rect(Rect2(-17, -29, 34, 58), Color("c8ccd8"))
-		draw_circle(Vector2(0, -4), 15, Color(G.looks.get("top", "2f8a80")) if G.looks.get("top") is String else UI.TEAL)
-		draw_circle(Vector2(0, -16), 10, Color("ecc0a4"))
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+					_shade(at + Vector2(8, 24), 28, 10)
+					var shy := Vector2(sin(t * 50.0 + q[0]) * 2.0, 0)
+					for k: float in [-1.0, 1.0]:
+						draw_line(at + Vector2(k * 12, 18), at + Vector2(k * 18, 29), Color("7a5420"), 5)
+						draw_circle(at + shy + Vector2(k * 16, -24), 10, Color("d8a04a"))
+					draw_circle(at + shy, 27, Color("8a5e24"))
+					draw_circle(at + shy, 24, Color("d8a04a"))
+					draw_circle(at + shy, 19, Color("fff4dc"))
+					draw_line(at + shy, at + shy + Vector2(0, -13), UI.BACK, 3)
+					draw_line(at + shy, at + shy + Vector2(9, -8), UI.BACK, 3)
+		_rider(Vector2(c + x * 330.0, _down(gone)) + jolt)
+		for q: Array in _bits: if q[0].y > top + 62 and q[0].y < low - 6: draw_circle(q[0], 5.0 * q[2] + 1.0, Color(1, 1, 1, 0.85 * q[2]))
 		draw_rect(area, UI.LINE, false, 3)
 		draw_rect(Rect2(area.position, Vector2(880, 62)), Color(0.08, 0.04, 0.12, 0.85))
 		text(area.position + Vector2(24, 44), o.get("head", "Downhill"), 38, UI.PINK, Kit.neon)
 		text(area.position + Vector2(700, 42), "%s %d" % [o.get("what", "Mittens"), got], 26, UI.AMBER, Kit.bold)
 		bar(area.position + Vector2(360, 26), 300, gone / LONG, UI.TEAL)
-		middle(Vector2(c, area.end.y - 16), "Steer: %s" % Controls.key("move"), 21, Color("2a2444"), Kit.bold)
+		var how := "Steer: %s" % Controls.key("move")
+		var w := Kit.bold.get_string_size(how, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
+		draw_rect(Rect2(c - w / 2 - 14, low - 42, w + 28, 34), Color(1, 1, 1, 0.7))
+		middle(Vector2(c, low - 18), how, 21, Color("2a2444"), Kit.bold)
+
+	## You, sat on a tea tray, going away from yourself.
+	func _rider(me: Vector2) -> void:
+		var top_: Color = Color(G.looks.top) if G.looks.get("top") is String else UI.TEAL
+		_shade(me + Vector2(12, 16), 36, 26)
+		draw_set_transform(me, -lean * 0.45 + (sin(t * 30.0) * 0.25 if hurt > 0.0 else 0.0), Vector2.ONE)
+		var tray := PackedVector2Array()
+		for k in 28:
+			var v := Vector2.from_angle(k * TAU / 28.0)
+			tray.append(Vector2(signf(v.x) * pow(absf(v.x), 0.6) * 27.0, signf(v.y) * pow(absf(v.y), 0.6) * 39.0))
+		draw_colored_polygon(tray, Color("8a93a8"))
+		var rim := tray.duplicate()
+		rim.append(tray[0])
+		draw_polyline(rim, Color("eef2fc"), 3.0, true)
+		for k: float in [-1.0, 1.0]: # knees, and holding on
+			draw_line(Vector2(k * 8, 4), Vector2(k * 10, 27), Color("2c3448"), 10)
+			draw_circle(Vector2(k * 10, 28), 7, Color("20222e"))
+			draw_line(Vector2(k * 13, -10), Vector2(k * 23, 8), top_.darkened(0.15), 8)
+			draw_circle(Vector2(k * 23, 9), 5, Color("ecc0a4"))
+		draw_circle(Vector2(0, -4), 16, top_)
+		draw_rect(Rect2(-16, -4, 32, 13), top_)
+		var fly := PackedVector2Array() # a scarf, in the wind
+		for k in 6: fly.append(Vector2(6 + lean * k * 5.0 + sin(t * 14.0 - k) * k * 1.4, -16 - k * 7.0))
+		draw_polyline(fly, Color("e8b040"), 7.0, true)
+		draw_circle(Vector2(0, -14), 12, Color("5a3a28"))
+		draw_circle(Vector2(0, -10), 9, Color("ecc0a4"))
+		draw_line(Vector2(-9, -3), Vector2(9, -3), Color("e8b040"), 6)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
 ## Round and round. `prizes` are what's on it, and the score is which one it stopped at.
