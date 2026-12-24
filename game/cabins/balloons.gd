@@ -54,13 +54,13 @@ func build() -> void:
 		var k := i * TAU / 34.0
 		var q := Vector2(clampf(40.0 + cos(k) * 58.0, -0.6, 80.6), clampf(31.0 + sin(k) * 47.0, -0.6, 62.6))
 		add("p_puff", q.x, q.y, 90.0 if absf(q.x - 40.0) > 40.4 else 0.0, {"n": i}, {"s": 1.0 + (i % 3) * 0.18})
-	add("p_cake", 60.0, 41.6, 0, {}, {"id": "cake", "name": "The cake", "free": true, "solid": true, "look": "There's nine candles. Nobody's nine. Nobody's blown them out, either. You don't, up here. You'd be calling somebody names."}); p.things["cake"].reach = 2.6
+	add("p_cake", 60.0, 41.6, 0, {}, {"id": "cake", "name": "The cake", "solid": true, "look": "There's nine candles. Nobody's nine. Nobody's blown them out, either. You don't, up here. You'd be calling somebody names."}); p.things["cake"].reach = 2.6
 	# the big ones, that only come out for parades. They're on ropes, off the edge
 	for q: Array in [[0, 34.0, -10.0, 25.0, 1.0, -2.5], [1, 66.0, -11.0, 10.0, 1.1, -3.0], [2, 90.0, -4.0, -10.0, 1.0, -1.0], [2, -9.0, 44.0, 60.0, 0.9, -2.0], [1, -10.0, 26.0, 70.0, 0.8, -3.0]]:
 		var n := add("p_giant", q[1], q[2], q[3], {"n": q[0], "far": 1}, {"s": q[4]})
 		n.position.y = q[5]
 		_bob.append([n, q[5], 0.7, 0.4])
-	add("p_castle", 14.0, 12.0, 20, {}, {"id": "castle", "name": "The bouncy castle", "free": true, "solid": true, "look": "It's asleep. It's going up and down. Everybody's keeping their voices down, and their shoes off."}); p.things["castle"].reach = 6.0
+	add("p_castle", 14.0, 12.0, 20, {}, {"id": "castle", "name": "The bouncy castle", "solid": true, "look": "It's asleep. It's going up and down. Everybody's keeping their voices down, and their shoes off."}); p.things["castle"].reach = 6.0
 	add("p_arch", 40.0, 50.0, 0, {}, {})
 	add("p_arch", 74.6, 42.0, 90, {}, {"s": 0.8}) # the gate
 	add("p_banner", 40.0, 25.0, 0, {"n": 0 if ch else 1}, {"id": "banner", "name": "A banner", "free": true, "look": "HI, SWEETHEART. He says it when he answers the phone. He says it when he doesn't know who it is."}); p.things["banner"].reach = 3.0
@@ -86,7 +86,7 @@ func build() -> void:
 	me("The Long One", 71.0, 25.0, 0, 1.2, {})
 	for x: String in ["Number Nine", "Get Well Soon", "The Long One"]: _bob.append([node("@" + x), 0.0, 0.14, 1.0 + x.length() * 0.05])
 	add("p_thermo", 69.0, 20.0, 20, {"n": 1 if ch == 1 else 0}, {"id": "heat", "name": "The thermostat", "free": true, "look": "DO NOT TOUCH. He's written it on the front. He's written it on the back, for anybody who comes round that way."}); p.things["heat"].reach = 2.4
-	add("p_boat", 48.0, 18.0, 180, {"n": 1 if ch > 2 else 0}, {"id": "boat", "name": "The boat" if ch > 2 else "Something under a sheet", "free": true, "solid": ch < 2, "look": "It's boat-sized. It's boat-shaped. There's a sign on it that says NOT A BOAT."}); p.things["boat"].reach = 4.0
+	add("p_boat", 48.0, 18.0, 180, {"n": 1 if ch > 2 else 0}, {"id": "boat", "name": "The boat" if ch > 2 else "Something under a sheet", "solid": true, "look": "It's boat-sized. It's boat-shaped. There's a sign on it that says NOT A BOAT."}); p.things["boat"].reach = 4.0
 	if ch == 3: _away()
 	match ch:
 		0:
@@ -95,7 +95,7 @@ func build() -> void:
 			me("The Pin", 72.0, 42.0, 270, 1.2, {})
 		1:
 			who("Wren", 34.6, 38.0, 60)
-			me("Dad", 40.0, 35.0, 10, 1.1, {"big": 3.2, "n": 1})
+			_cat(me("Dad", 40.0, 35.0, 10, 1.1, {"big": 3.2, "n": 1}), Vector3(0.3, 9.26, 0.2), 2.6)
 			me("The Pin", 46.4, 26.0, 0, 1.2, {"n": 1})
 			_reach_dad(5.0)
 		2:
@@ -113,6 +113,15 @@ func build() -> void:
 	fixes = {"@Dad": {"vacuum": [["Dad", "Whoa! Good suction. What's that, twelve amps?"]], "iron": [["Dad", "Let's keep that over there, kiddo."]], "spray": [["Dad", "Ah! Refreshing. I'm shiny now. How's that? Am I shiny?"]], "duster": [["Dad", "Ha! Ha ha! Not the knot! Not the KNOT!"]]}, "@The Pin": {"iron": [["The Pin", "I'm straight already. It's all I've got."]]}}
 
 
+## One of the motel's own. He was after the string.
+func _cat(on: Node3D, at_: Vector3, size: float, how := "loaf") -> void:
+	var c := Kitty.make("Magnus")
+	c.pose = how
+	on.add_child(c)
+	c.position = at_
+	c.scale = Vector3.ONE * size
+
+
 func _reach_dad(r: float) -> void: p.things["@Dad"].reach = r
 
 
@@ -120,6 +129,7 @@ func _reach_dad(r: float) -> void: p.things["@Dad"].reach = r
 func _away() -> void:
 	if not p.things.has("boat"): return
 	var n := node("boat")
+	p.unblock(n)
 	n.position = Vector3(30, 5.0, -4.0)
 	n.rotation.y = 0.9
 	_bob.append([n, 5.0, 0.4, 0.5])
@@ -133,12 +143,16 @@ func put_right(id: String) -> void:
 			me("The Pin", 46.4, 26.0, 0, 1.2, {"n": 1})
 		"heat":
 			swap("heat", "p_thermo", {"n": 0})
-			me("Dad", 40.0, 35.0, 10, 1.1, {"big": 1.7, "n": 1})
+			_cat(me("Dad", 40.0, 35.0, 10, 1.1, {"big": 1.7, "n": 1}), Vector3(0.2, 5.42, 0.15), 2.0)
 			_reach_dad(3.0)
 		"static":
 			me("Dad", 40.0, 35.0, 10, 1.1, {"big": 1.3})
+			if node("boat").get_child_count() < 2: _cat(node("boat"), Vector3(0, 1.8, -1.4), 1.5)
 		"news":
+			p.unblock(node("boat"))
 			swap("boat", "p_boat", {"n": 1})
+			p.block(node("boat").position, Vector3(2.4, 1.6, 5.6), 180.0, node("boat"))
+			paths()
 			p.things["boat"].name = "The boat"
 		"tell":
 			me("Dad", 34.0, 34.0, 20, 1.1, {"big": 1.9})
@@ -275,7 +289,7 @@ func _banner(_id: String) -> void:
 
 func _hello1(_id: String) -> void:
 	g.cam(Vector3(40, 5, 32), 21.0)
-	await g.talk([["Dad", "HI, SWEETHEART!"], "It moves your hair.", ["You", "You've got bigger."], ["Dad", "Warm air! It's only science! Somebody's touched the THERMOSTAT!"], ["Wren", "He's rubbed on the carpet, as well. He's got a menu on him. That's somebody's sock."], ["Dad", "That's MY sock. I've been wondering. I don't know why I packed them."], ["You", "Is that a cat?"], ["Dad", "I haven't liked to ask. It's settled."]])
+	await g.talk([["Dad", "HI, SWEETHEART!"], "It moves your hair.", ["You", "You've got bigger."], ["Dad", "Warm air! It's only science! Somebody's touched the THERMOSTAT!"], ["Wren", "He's rubbed on the carpet, as well. He's got a menu on him. That's somebody's sock."], ["Dad", "That's MY sock. I've been wondering. I don't know why I packed them."], ["You", "Is that a CAT?"], ["Dad", "He was after my string. I haven't liked to say anything. He's settled."]])
 	g.cam_back()
 
 

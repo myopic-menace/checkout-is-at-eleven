@@ -48,8 +48,6 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if n: # what's stuck to him
 				m.at(at_ + v(-0.78 * b, 0.1 * b, 0.62 * b), v(0, -50, 20)).soft(v(0, 0, 0), v(0.18, 0.44, 0.06) * b, 0.03, Color("f0c040"), 16).soft(v(0.1 * b, -0.2 * b, 0), v(0.32, 0.16, 0.06) * b, 0.03, Color("f0c040"), 16)
 				m.at(at_ + v(0.82 * b, 0.36 * b, 0.5 * b), v(0, 56, -14)).box(v(0, 0, 0), v(0.4, 0.52, 0.02) * b, Color("f8f0dc")).say(v(0, 0.08 * b, 0.02 * b), Vector3.ZERO, "MENU", 0.12 * b, INKY)
-				m.at(at_ + v(0.15 * b, 1.16 * b, 0.1 * b)).ball(v(0, 0.1 * b, 0), v(0.3, 0.18, 0.2) * b, Color("d8a860"), 15).ball(v(0.27 * b, 0.22 * b, 0.05 * b), Vector3.ONE * 0.14 * b, Color("d8a860"), 15)
-				for x: float in [0.2, 0.34]: m.cyl(v(x * b, 0.32 * b, 0.05 * b), 0.05 * b, 0.0, 0.12 * b, Color("c89850"), 0, 0, 4)
 				m.at()
 			m.light(at_ + v(0, 0, b * 1.4), Color("ffb0a0"), 1.6, 4.0 + b * 3.0)
 		"p_balloon": # somebody small, with a face. n is the look on it
