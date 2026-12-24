@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.4.0"
+const VERSION := "0.5.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -140,6 +140,9 @@ func begin(old_one: bool) -> void:
 			title()
 			return
 		ui.black.color = Color.BLACK
+	for p: Variant in towns.values(): # another game, another town
+		if is_instance_valid(p) and p != place: p.queue_free()
+	towns = {}
 	playing = true
 	busy -= 1
 	await story.start()

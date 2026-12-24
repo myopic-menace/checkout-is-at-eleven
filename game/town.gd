@@ -131,7 +131,7 @@ func build() -> Place:
 	for q: Array in [[15.8, 24.6], [44.6, 16.6], [22.0, 36.6], [50.0, 24.0], [56.0, 37.2], [74.0, 37.2], [88.0, 26.0], [74.4, 18.8], [30.0, 45.6], [66.0, 45.6]]: p.put("lamppost", q[0], q[1], 0, {}, {"solid": true})
 	for q: Array in [[53.0, 19.4], [57.6, 19.2], [59.6, 19.2]]: add("flowerbed", q[0], q[1])
 	add("newsbox", 49.4, 19.4, 0, {}, {"id": "news", "name": "The Yawner"}); p.things["news"].use = true
-	add("bench", 70.0, 37.2, 0); add("mailbox", 49.2, 37.0, 0)
+	add("bench", 70.0, 37.2, 0); add("mailbox", 49.2, 37.0, 0, {}, {"id": "post", "name": "The mailbox", "solid": true}); p.things["post"].use = true
 	# somebody else's sleep, coming out from under the doors
 	add("d_moon", 9.4, 25.0, 20, {}, {"y": 2.9}); add("d_whale", 33.0, 9.4, 12, {}, {"y": 5.4})
 	add("d_vine", 19.9, 13.15, 0); add("d_vine", 21.3, 13.15, 0)
@@ -145,6 +145,7 @@ func build() -> Place:
 	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
 	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
 	if s.past("light"): s.later.hang_moon()
+	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)
 	s.rounds.again.wall(p)
@@ -227,6 +228,10 @@ func notes() -> Array:
 	out.append(["Postcards: %d of 12" % cards, cards == 12])
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): out.append(["Had breakfast at the diner today", true])
 	else: out.append(["The diner's menu does something to your dreams, they say", false])
+	for q: Array in [[Strays.KEEP, "Left on pillows, and kept: %d"], [Strays.BACK, "Left on pillows, and given back: %d"], [Strays.LOOSE, "Left on pillows, and set loose: %d"]]:
+		if s.strays.count(q[0]) > 0: out.append([q[1] % s.strays.count(q[0]), true])
+	if not s.strays.letters().is_empty(): out.insert(1, ["There's a letter for you in the mailbox, out on the street", false])
+	if not s.strays.undecided().is_empty(): out.insert(1, ["Otis has a box in the lobby: things left on pillows", false])
 	return out
 
 
@@ -255,6 +260,7 @@ func settle() -> void:
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
+	s.strays.settle()
 	for r: Node3D in _rails: r.visible = not s.past("lou") # Lou took it down
 	var extra: Dictionary = s.days.guests()
 	for who: String in p.folk.keys():
@@ -300,6 +306,7 @@ func use(id: String) -> bool:
 	if id.begins_with("@"):
 		await chat(id.substr(1))
 		return true
+	if await s.strays.use(id): return true
 	match id:
 		"mirror":
 			await mirror()
@@ -313,6 +320,7 @@ func use(id: String) -> bool:
 		"shelf":
 			var l := G.keeps.filter(func(k: String) -> bool: return k in ["egg", "pear", "moth", "ticket", "storm", "lily"] or k.begins_with("globe_"))
 			await g.talk(["An empty shelf. It looks hopeful." if l.is_empty() else "On your shelf: %s." % ", ".join(l.map(func(k: String) -> String: return Keeps.called(k).to_lower()))])
+			for key: String in s.strays.shelf(): await g.talk([Strays.ALL[key].shelf])
 			return true
 		"yourbed":
 			if G.step_id == "rest":
@@ -374,6 +382,10 @@ func chat(who: String) -> void:
 			G.save()
 			return
 	if await s.rounds.again.feeling(who): return
+	var more := s.strays.remark(who)
+	if not more.is_empty():
+		await g.talk(more)
+		return
 	var l: Array = s.days.lines(who)
 	var k := "%s%d%s" % [who, G.day, part()]
 	var i: int = _seen.get(k, 0)
@@ -415,7 +427,7 @@ func hall() -> Place:
 const HALLWAY := ["This motel doesn't have a hallway.", "10. 12. 10. 12.", "It's carpet. It's a bit warm. It's going up and down, very slowly, about as much as a chest does.", "10. 12. The cart isn't with you. You hadn't noticed it go.", "Something is humming the jukebox song.", "There's no way of telling how long you've been walking. Long enough to have opinions about the wallpaper."]
 
 
-func hall_long() -> int: return 2 + G.day
+func hall_long() -> int: return 2 + G.day if G.day < 4 else 2 # it knows you by now
 
 
 ## Walk far enough and it moves you back, without a word. After enough of that, there's an end to it.

@@ -103,8 +103,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "saving", "oneday", "again"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, saving, oneday, again]:
+	if only in ["games", "cart", "left", "saving", "oneday", "again"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, left, saving, oneday, again]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -347,6 +347,50 @@ func games() -> void:
 	await press(JOY_BUTTON_A)
 	check(swing.ended, "a golf ball can be hit")
 	await frames(120)
+	run.call(Small2.Pairs.new({"n": 4}))
+	await frames(60)
+	var pairs := page() as Small2.Pairs
+	for i in 60: # looking where every one of them is would be cheating, so this is
+		if pairs.ended: break
+		var to := pairs.cards.find_custom(func(q: Array) -> bool: return not q[2]) if pairs.up.is_empty() else -1
+		for k in pairs.cards.size(): if to < 0 and k != pairs.up[0] and pairs.cards[k][0] == pairs.cards[pairs.up[0]][0]: to = k
+		while pairs.at != to: await press(JOY_BUTTON_DPAD_RIGHT if pairs.at % pairs.across != to % pairs.across and pairs.at + 1 < pairs.cards.size() else JOY_BUTTON_DPAD_DOWN if pairs.at / pairs.across != to / pairs.across else JOY_BUTTON_DPAD_LEFT)
+		await press(JOY_BUTTON_A)
+		await frames(80)
+	check(pairs.ended and score[0] != 0.0, "socks can be paired up with the d-pad")
+	await frames(120)
+	run.call(Small2.Basket.new({"n": 4}))
+	await frames(4)
+	var basket := page() as Small2.Basket
+	for i in 5400:
+		if basket.ended: break
+		var low: Array = []
+		for q: Array in basket.falling: if not q[3] and (low.is_empty() or q[1] > low[1]) and q[1] < 200.0: low = q
+		stick(Vector2(clampf((low[0] - basket.x) / 30.0, -1, 1) if not low.is_empty() else 0.0, 0))
+		await frames(1)
+	stick(Vector2.ZERO)
+	check(basket.ended, "pears can be caught")
+	await frames(120)
+	run.call(Small2.Chop.new({"tune": ["x-x-", "x-xx"]}))
+	await frames(4)
+	var chop := page() as Small2.Chop
+	for i in 1800:
+		if chop.ended: break
+		var due := chop.notes.filter(func(q: Array) -> bool: return q[2] == 0)
+		if not due.is_empty() and absf(chop.clock - due[0][0]) < 0.06: await press(JOY_BUTTON_A)
+		await frames(1)
+	check(chop.ended and chop.good >= 4, "a carrot can be chopped in time (%d of %d)" % [chop.good, chop.notes.size()])
+	await frames(160)
+	run.call(Small2.Balance.new({"n": 9}))
+	await frames(4)
+	var arm := page() as Small2.Balance
+	for i in 3600:
+		if arm.ended: break
+		stick(Vector2(clampf(-(arm.lean * 3.0 + arm.pace * 1.6), -1, 1), 0))
+		await frames(1)
+	stick(Vector2.ZERO)
+	check(arm.ended and arm.drops < 3, "nine plates can be carried, dropping them %d times" % arm.drops)
+	await frames(120)
 	# the real star and switchboard games, as they are in the dreams
 	await jump("laundry_peg")
 	await _use_target()
@@ -410,6 +454,37 @@ func _use_target() -> void:
 	await beside(id)
 	check(g.near == id, "%s is in reach (%s)" % [id, g.near])
 	await press(JOY_BUTTON_X if g.story.now.has("tool") else JOY_BUTTON_A)
+
+
+## What's been left on pillows: one kept, one given back, one let go, and a box of the rest.
+func left() -> void:
+	await jump("vera")
+	G.flags["choices"] = {"breakfast": ["back", 1], "dog": ["loose", 1], "laundry": ["keep", 1]}
+	G.save()
+	g.begin(true)
+	await frames(60)
+	await read_on()
+	var t := g.place.things
+	check(t.has("stray_dog"), "what's been set loose is out in the street")
+	await beside("stray_dog")
+	await press(JOY_BUTTON_A)
+	await frames(6)
+	check(int(G.flags.get("seen_stray_dog", 0)) == 1, "and it can be played with")
+	await read_on()
+	await beside("post")
+	check(t.post.name == "You've got post", "a letter comes")
+	await press(JOY_BUTTON_A)
+	await frames(6)
+	await read_on()
+	check(G.did("post_breakfast") and g.story.strays.letters().is_empty(), "and it's been read")
+	var many := g.story.strays.undecided().size()
+	check(t.has("leftbox") and many == 10, "Otis has a box of the rest, %d of them" % many)
+	await beside("leftbox")
+	await press(JOY_BUTTON_A)
+	await frames(6)
+	await read_on(400)
+	check(g.story.strays.undecided().is_empty() and not t.has("leftbox"), "and every one of them can be settled")
+	check(not g.story.strays.remark("Pim").is_empty() and g.story.strays.shelf().size() == 11, "somebody mentions it, and the shelf's got the ones that were kept")
 
 
 func cart() -> void:

@@ -122,7 +122,7 @@ func steps(rng: RandomNumberGenerator) -> Array:
 	else:
 		out.append({"id": "r_hello", "goal": "See how %s is" % d.guest, "sub": RULES[q.rule][1], "at": "@" + d.guest, "do": r._say.bind(d.guest, Rounds.GUESTS[q.key][0][rng.randi() % 2])})
 		var kinds := ["chase", "clean", "lost", "odd", "count", "race", "stars", "sled"]
-		if q.key in ["jelly", "train"]: kinds.erase("race")
+		if q.key in Mash.PIECES: kinds.erase("race")
 		for i in 4: out += r._job(kinds.pop_at(rng.randi() % kinds.size()), i, rng)
 	out.append({"id": "r_bed", "goal": "Make the bed", "sub": "And that's that.", "at": "bed", "verb": "Make it", "do": func(_id: String) -> void: await s.dream().tuck(over)})
 	return out

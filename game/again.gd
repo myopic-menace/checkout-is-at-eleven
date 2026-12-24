@@ -107,6 +107,10 @@ func weave() -> void:
 	for i in s.steps.size(): s.index[s.steps[i].id] = i
 
 
+## Whoever turns up in somebody else's dream already, being somebody else.
+const IN_IT := {"pears": ["orbit", "choir", "golf"]}
+
+
 ## Where to go on from when a step that was slipped in isn't there any more: that dream's bed.
 func lost_step() -> int:
 	for i in s.steps.size():
@@ -124,7 +128,7 @@ func now() -> Dictionary:
 	if Mash.has(k):
 		var mix: Dictionary = G.flags.get("mix", {}) # once it's mixed it stays mixed, however many dreams there come to be
 		if not s.dreams.has(mix.get(k, "")):
-			var l: Array = s.dreams.keys().filter(func(q: String) -> bool: return q != k and Mash.has(q))
+			var l: Array = s.dreams.keys().filter(func(q: String) -> bool: return q != k and Mash.has(q) and not q in IN_IT.get(k, []))
 			mix[k] = l[rng.randi() % l.size()]
 			G.flags["mix"] = mix
 		out["with"] = mix[k]
@@ -146,7 +150,7 @@ func _steps(k: String) -> Array:
 	var b: Dream = s.dreams[q["with"]]
 	out.append({"id": id + "other", "goal": "See who that is", "sub": "Somebody's lost. This didn't happen last time.", "at": "@" + b.guest, "start": _within_reach.bind(b.guest), "do": m._lost.bind(Mash.say(Mash.MIND[b.key].lost, Mash.MIND[k], b.guest))})
 	var kinds := ["tears", "sort", "chase", "hold"]
-	var whole := d.nooks().is_empty() and k != "train"
+	var whole := not k in Mash.PIECES
 	if not whole: kinds.erase("hold")
 	for i in 1 if whole else 2:
 		var j: String = kinds.pop_at(rng.randi() % kinds.size())

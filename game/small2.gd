@@ -1,0 +1,319 @@
+class_name Small2
+## More small games: matching socks, catching pears, chopping in time and carrying too many plates.
+
+
+## Socks, face down. Turn two over; if they match they're a pair. `n` is how many pairs there are.
+class Pairs extends Mini:
+	var across := 6
+	var cards: Array = [] # [which sock, how far it's turned over, whether it's been paired]
+	var at := 0
+	var up: Array = []
+	var hold := 0.0
+	var tries := 0
+	var said := ""
+
+	func begin() -> void:
+		var n: int = o.get("n", 6)
+		for i in n * 2: cards.append([i / 2, 0.0, false])
+		cards.shuffle()
+		across = 6 if n < 7 else 8
+
+	func auto() -> void:
+		if hold > 0.0: return
+		if up.is_empty(): _turn(cards.find_custom(func(q: Array) -> bool: return not q[2]))
+		else:
+			for i in cards.size():
+				if i != up[0] and cards[i][0] == cards[up[0]][0]: _turn(i)
+
+	func step(dt: float) -> void:
+		for i in cards.size(): cards[i][1] = move_toward(cards[i][1], 1.0 if i in up or cards[i][2] else 0.0, dt * 5.0 * (1.0 if not robot else 30.0))
+		if hold <= 0.0: return
+		hold -= dt * (1.0 if not robot else 30.0)
+		if hold > 0.0: return
+		if cards[up[0]][0] == cards[up[1]][0]:
+			for i: int in up: cards[i][2] = true
+			Sound.play("chime", -6.0)
+			said = ["Together at last.", "They've not stopped talking.", "They did meet once, in a sleeve.", "One's shrunk. They don't mind.", "Snap."].pick_random()
+			if cards.all(func(q: Array) -> bool: return q[2]):
+				said = "All paired."
+				Sound.play("win", -6.0)
+				end(clampf(float(cards.size()) / maxf(tries * 2.0, 1.0), 0.0, 1.0), 1.2 if not robot else 0.0)
+		else:
+			Sound.play("rustle", -10.0, 0.8)
+			said = ["Not a pair. They shake hands. They haven't got hands.", "No. But they've swapped addresses.", "Different feet entirely.", "They say it's not you."].pick_random()
+		up = []
+
+	func _turn(i: int) -> void:
+		if ended or hold > 0.0 or i in up or cards[i][2]: return
+		up.append(i)
+		Sound.play("paper", -10.0, 1.1)
+		if up.size() == 2:
+			tries += 1
+			hold = Settings.by(1.15, 0.85)
+
+	func _input(e: InputEvent) -> void:
+		for i in 4:
+			if e.is_action_pressed("g_" + Small.WAYS[i][0]):
+				get_viewport().set_input_as_handled()
+				var d: Vector2 = Small.WAYS[i][1]
+				var rows := ceili(cards.size() / float(across))
+				at = posmod(at % across + int(d.x), across) + posmod(at / across + int(d.y), rows) * across
+				at = mini(at, cards.size() - 1)
+				Sound.play("tick", -14.0)
+				return
+		if e is InputEventMouse:
+			for i in cards.size():
+				if _spot(i).has_point(e.position): at = i
+			if not (e is InputEventMouseButton): return
+		if pressed(e):
+			get_viewport().set_input_as_handled()
+			_turn(at)
+
+	func _spot(i: int) -> Rect2:
+		var rows := ceili(cards.size() / float(across))
+		var wide := 816.0 / across
+		var s := Vector2(wide - 12, 128)
+		return Rect2(area.get_center() + Vector2((i % across - (across - 1) / 2.0) * wide - s.x / 2, (i / across - (rows - 1) / 2.0) * 140 - s.y / 2 + 10), s)
+
+	func _draw() -> void:
+		frame(o.get("head", "Odd socks"), "%s to look, %s to turn it over" % [Controls.key("move"), Controls.key("use")])
+		text(area.position + Vector2(320, 38), said, 21, UI.DIM)
+		for i in cards.size():
+			var r := _spot(i)
+			var k: float = cards[i][1]
+			var w := absf(k * 2.0 - 1.0)
+			var q := Rect2(r.get_center().x - r.size.x * w / 2, r.position.y, r.size.x * w, r.size.y)
+			draw_rect(q, Color("f0e4cc") if k > 0.5 else Color("6a4a8a"))
+			if k <= 0.5:
+				for j in 5: draw_line(q.position + Vector2(0, 16 + j * 24), q.position + Vector2(q.size.x, 16 + j * 24), Color("8a68ac"), 5)
+			else: _sock(q.get_center(), w, cards[i][0])
+			if cards[i][2]: draw_rect(q, UI.TEAL, false, 3)
+			if i == at: draw_rect(r.grow(5), UI.AMBER, false, 4)
+
+	func _sock(c: Vector2, w: float, n: int) -> void:
+		var a := Color.from_hsv(fposmod(n * 0.29 + 0.02, 1.0), 0.62, 0.8)
+		var b := Color.from_hsv(fposmod(n * 0.29 + 0.45, 1.0), 0.3, 0.95)
+		var pts := PackedVector2Array()
+		for q: Vector2 in [Vector2(-22, -48), Vector2(14, -48), Vector2(14, 6), Vector2(38, 24), Vector2(40, 42), Vector2(26, 48), Vector2(-6, 44), Vector2(-22, 24)]: pts.append(c + q * Vector2(w, 1))
+		draw_colored_polygon(pts, a)
+		for j in 3:
+			if n % 3 == 0: draw_line(c + Vector2(-22 * w, -36 + j * 16), c + Vector2(14 * w, -36 + j * 16), b, 7)
+			elif n % 3 == 1: draw_circle(c + Vector2((-10 + (j % 2) * 14) * w, -32 + j * 17), 5, b)
+			else: draw_line(c + Vector2((-14 + j * 10) * w, -46), c + Vector2((-14 + j * 10) * w, 12), b, 5)
+		draw_circle(c + Vector2(33 * w, 38), 9, b)
+
+
+## Things coming down, and a basket. `n` is how many to catch, `what` is what they are.
+class Basket extends Mini:
+	var x := 0.0
+	var falling: Array = [] # [x, y, how fast, whether it's a bad one, turn]
+	var got := 0
+	var bad := 0
+	var next := 0.6
+	var bump := 0.0
+
+	func auto() -> void:
+		for q: Array in falling: if not q[3]:
+			x = q[0]
+			return
+
+	func step(dt: float) -> void:
+		bump = maxf(0.0, bump - dt * 3.0)
+		if ended: return
+		if robot: dt *= 6.0
+		else:
+			x = clampf(x + Controls.stick().x * dt * 720.0, -380.0, 380.0)
+		next -= dt
+		if next <= 0.0:
+			next = Settings.by(1.05, 0.82) - minf(got, 10) * 0.02
+			falling.append([randf_range(-360, 360), -250.0, randf_range(230, 320) * Settings.by(0.8, 1.0), randf() < 0.24, randf() * TAU])
+		for q: Array in falling.duplicate():
+			q[1] += q[2] * dt
+			q[4] += dt * 1.4
+			if q[1] > 170.0 and q[1] < 215.0 and absf(q[0] - x) < 78.0:
+				falling.erase(q)
+				bump = 1.0
+				if q[3]:
+					got = maxi(0, got - 1)
+					bad += 1
+					Sound.play("bonk", -4.0)
+				else:
+					got += 1
+					Sound.play("pop", -4.0, 0.8 + got * 0.04)
+					if got >= int(o.get("n", 11)):
+						Sound.play("win", -6.0)
+						end(1.0 / (1.0 + bad * 0.3), 0.9 if not robot else 0.0)
+			elif q[1] > 290.0: falling.erase(q)
+
+	func _gui_input(e: InputEvent) -> void:
+		if e is InputEventMouseMotion: x = clampf(e.position.x - area.get_center().x, -380, 380)
+
+	func _pear(at: Vector2, turn: float, spoiled: bool) -> void:
+		draw_set_transform(at, sin(turn) * 0.4, Vector2.ONE)
+		if spoiled: # a price tag
+			draw_rect(Rect2(-26, -20, 52, 40), Color("ffd84a"))
+			draw_circle(Vector2(-17, 0), 4, UI.BACK)
+			draw_string(Kit.bold, Vector2(-9, 9), "$9", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("a82a2a"))
+		else:
+			draw_circle(Vector2(0, 10), 27, Color("a8b840"))
+			draw_circle(Vector2(0, -14), 17, Color("b8c44a"))
+			draw_circle(Vector2(11, 12), 12, Color("c88a4a"))
+			draw_line(Vector2(0, -28), Vector2(4, -42), Color("5a4030"), 5)
+			draw_colored_polygon(PackedVector2Array([Vector2(4, -38), Vector2(24, -46), Vector2(30, -34), Vector2(14, -30)]), Color("4a7a3a"))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	func _draw() -> void:
+		frame(o.get("head", "Catch them"), "Move the basket: %s" % Controls.key("move"))
+		var c := area.get_center()
+		draw_rect(Rect2(area.position + Vector2(0, 56), Vector2(880, 440)), Color("22406a"))
+		draw_rect(Rect2(area.position + Vector2(0, 430), Vector2(880, 66)), Color("3e6a34"))
+		for i in 15: draw_circle(area.position + Vector2(34 + i * 58, 84 + (i % 3) * 7), 31, Color("3e6a34") if i % 2 else Color("4a7a3a"))
+		for q: Array in falling: _pear(c + Vector2(q[0], q[1]), q[4], q[3])
+		var b := c + Vector2(x, 200 + bump * 6)
+		draw_colored_polygon(PackedVector2Array([b + Vector2(-80, -26), b + Vector2(80, -26), b + Vector2(60, 34), b + Vector2(-60, 34)]), Color("a87844"))
+		for i in 6: draw_line(b + Vector2(-70 + i * 28, -24), b + Vector2(-54 + i * 21.6, 32), Color("7a5430"), 4)
+		draw_rect(Rect2(b + Vector2(-86, -34), Vector2(172, 13)), Color("c89458"))
+		text(area.position + Vector2(690, 40), "%d of %d" % [got, int(o.get("n", 11))], 26, UI.AMBER, Kit.bold)
+
+
+## Chopping in time. They come along the board; press as each gets under the knife.
+class Chop extends Mini:
+	var notes: Array = [] # [when, which vegetable, 0 to come, 1 chopped, -1 missed]
+	var clock := -2.2
+	var knife := 0.0
+	var good := 0
+	var run := 0
+	var said := ""
+	const WHAT := ["e8782e", "8ab858", "e8482e", "8a2a4a", "f0e8d0"]
+
+	func begin() -> void:
+		var beat := Settings.by(0.62, 0.5)
+		var k := 0.0
+		for bar: String in o.get("tune", ["x-x-", "x-xx", "x-x-", "xxx-", "x-x-", "x-xx", "xxxx", "x---"]):
+			for q in bar:
+				if q == "x": notes.append([k, notes.size() % 5, 0])
+				k += beat
+
+	func auto() -> void:
+		for q: Array in notes: if q[2] == 0:
+			clock = q[0]
+			_chop()
+			return
+
+	func step(dt: float) -> void:
+		knife = maxf(0.0, knife - dt * 6.0)
+		if ended: return
+		clock += dt
+		for q: Array in notes:
+			if q[2] == 0 and clock > q[0] + 0.2:
+				q[2] = -1
+				run = 0
+				said = ["It rolled on by. It's waving.", "That one's a free vegetable.", "It'll go in whole."].pick_random()
+		if notes[-1][2] != 0:
+			var k := float(good) / notes.size()
+			said = "Every one!" if k == 1.0 else "That's soup." if k > 0.6 else "Rustic."
+			Sound.play("win", -6.0)
+			end(k, 1.3 if not robot else 0.0)
+
+	func _input(e: InputEvent) -> void:
+		if not pressed(e): return
+		get_viewport().set_input_as_handled()
+		_chop()
+
+	func _chop() -> void:
+		if ended: return
+		knife = 1.0
+		for q: Array in notes:
+			if q[2] == 0 and absf(clock - q[0]) < Settings.by(0.2, 0.15):
+				q[2] = 1
+				good += 1
+				run += 1
+				said = "Lovely." if run < 4 else "She's HUMMING." if run < 9 else "The whole kitchen's stopped to watch."
+				Sound.play("snip", -2.0, 0.9 + (good % 4) * 0.1)
+				Sound.play("thump", -10.0, 1.5)
+				return
+		run = 0
+		Sound.play("bonk", -14.0)
+
+	func _draw() -> void:
+		frame(o.get("head", "In time"), "%s as it gets to the knife" % Controls.key("use"))
+		var c := area.get_center()
+		draw_rect(Rect2(area.position + Vector2(20, 230), Vector2(840, 150)), Color("b8844e"))
+		for i in 5: draw_line(area.position + Vector2(20, 250 + i * 28), area.position + Vector2(860, 254 + i * 28), Color("a87444"), 3)
+		var spot := Vector2(c.x - 180, area.position.y + 300)
+		draw_rect(Rect2(spot - Vector2(46, 70), Vector2(92, 150)), Color(1, 1, 1, 0.14))
+		for q: Array in notes:
+			var x: float = spot.x + (q[0] - clock) * 330.0
+			if x < area.position.x + 40 or x > area.end.x - 40: continue
+			var k := Color(WHAT[q[1]])
+			if q[2] == 1:
+				for i in 4: draw_circle(Vector2(x + (i - 1.5) * 24, spot.y + 14), 12, k)
+			else:
+				draw_circle(Vector2(x, spot.y), 32, k if q[2] == 0 else Color(k, 0.4))
+				draw_circle(Vector2(x - 9, spot.y - 6), 5, UI.BACK); draw_circle(Vector2(x + 9, spot.y - 6), 5, UI.BACK)
+				draw_line(Vector2(x, spot.y - 30), Vector2(x + 4, spot.y - 46), Color("4a7a3a"), 6)
+		var y := spot.y - 150 + knife * 96
+		draw_rect(Rect2(spot.x - 9, y, 18, 92), Color("d8e0e8"))
+		draw_rect(Rect2(spot.x - 12, y - 74, 24, 78), Color("3a2a30"))
+		var bowl := area.position + Vector2(730, 452)
+		for i in good: draw_circle(bowl + Vector2(sin(i * 2.4) * (16 + i * 2.6), -34 - (i % 5) * 7 - i * 0.7), 10, Color(WHAT[i % 5]))
+		draw_colored_polygon(PackedVector2Array([bowl + Vector2(-100, -34), bowl + Vector2(100, -34), bowl + Vector2(64, 30), bowl + Vector2(-64, 30)]), Color("3a8a8a"))
+		text(area.position + Vector2(24, 446), said, 26, UI.PINK if run < 4 else UI.TEAL, Kit.bold)
+		text(area.position + Vector2(730, 40), "%d of %d" % [good, notes.size()], 26, UI.AMBER, Kit.bold)
+
+
+## Too many plates, on one arm. Lean against the way they're going till you're there.
+class Balance extends Mini:
+	var lean := 0.0
+	var pace := 0.0
+	var gone := 0.0
+	var drops := 0
+	var clock := 0.0
+	var ouch := 0.0
+
+	func auto() -> void: gone = 1.0
+
+	func step(dt: float) -> void:
+		ouch = maxf(0.0, ouch - dt)
+		if ended or ouch > 0.0: return
+		clock += dt
+		var hard := Settings.by(0.7, 1.0)
+		pace += (lean * 2.3 + sin(clock * 1.3) * 0.55 + sin(clock * 2.9 + 1.0) * 0.4 * (0.4 + gone)) * hard * dt
+		pace += Controls.stick().x * dt * 4.2
+		pace *= exp(-dt * 0.9)
+		lean += pace * dt
+		gone += dt * 0.055
+		if absf(lean) > 1.0:
+			drops += 1
+			ouch = 1.1
+			lean = 0.0
+			pace = 0.0
+			gone = maxf(0.0, gone - 0.12)
+			Sound.play("clunk", 0.0, 1.4)
+		if gone >= 1.0:
+			Sound.play("cheer", -4.0)
+			end(1.0 / (1.0 + drops * 0.5), 1.0 if not robot else 0.0)
+
+	func _draw() -> void:
+		frame(o.get("head", "Order up"), "Lean the other way: %s" % Controls.key("move"))
+		var foot := Vector2(area.get_center().x, area.position.y + 440)
+		for i in 26: draw_circle(area.position + Vector2(fposmod(i * 137.0 - gone * 900.0, 860.0) + 10, 70 + (i * 71) % 360), 2 + i % 3, Color(1, 1, 1, 0.5))
+		draw_line(area.position + Vector2(20, 446), area.position + Vector2(860, 446), Color("8a98a8"), 8)
+		var arm := foot + Vector2(0, -90)
+		draw_line(foot, arm, Color("2f8a80"), 34)
+		draw_circle(foot + Vector2(0, -112), 24, Color("ecc0a4"))
+		draw_circle(foot + Vector2(0, -134), 22, Color("c0bab4"))
+		var n: int = o.get("n", 9)
+		var at := foot + Vector2(0, -160)
+		for i in n: # the higher it is, the further it's gone
+			var q := at + Vector2(lean * i * i * 2.6, -i * 26)
+			if ouch > 0.0: q = Vector2(at.x + (i - n / 2.0) * 70, foot.y - 6 - absf(sin(ouch * 9.0 + i)) * 40.0 * ouch)
+			var w := 62.0
+			draw_set_transform(q, lean * i * 0.05, Vector2.ONE)
+			draw_colored_polygon(PackedVector2Array([Vector2(-w, -5), Vector2(w, -5), Vector2(w * 0.6, 7), Vector2(-w * 0.6, 7)]), Color("fff8ec"))
+			draw_circle(Vector2(-14, -10), 11, Color("ffb428") if i % 3 == 0 else Color("d89850") if i % 3 == 1 else Color("c86a3a"))
+			draw_circle(Vector2(12, -9), 9, Color("fff0d8") if i % 2 else Color("e87a5a"))
+			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		bar(area.position + Vector2(400, 26), 280, gone, UI.TEAL)
+		text(area.position + Vector2(700, 42), "nearly there" if gone > 0.7 else "table eleven", 20, UI.DIM)
+		if ouch > 0.0: middle(area.get_center() - Vector2(0, 120), "It's all right. Nothing falls very fast up here.", 26, UI.PINK, Kit.bold)

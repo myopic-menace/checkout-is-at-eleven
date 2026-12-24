@@ -25,6 +25,7 @@ func _ready() -> void:
 		g.story.week.g = g
 		g.story.rounds.hand(g)
 		g.story.later.g = g
+		g.story.staff.g = g
 		for d: Dream in g.story.dreams.values(): d.g = g
 		g.story.n = g.story.index[f[0]]
 		g.story.now = g.story.steps[g.story.n]
@@ -35,6 +36,9 @@ func _ready() -> void:
 			G.hour = st.get("hour", G.hour)
 		if f.size() > 4: G.hour = f[4].to_float()
 		g.towns = {}
+		G.flags["choices"] = {}
+		if a.ends_with("=loose"): # everything that's been left on a pillow, out in the street
+			for key: String in Strays.ALL: G.flags.choices[key] = ["loose", 1]
 		g.busy = 0
 		g.robot = Node.new() # no waiting about
 		var spot: Variant = f[2]
@@ -44,7 +48,7 @@ func _ready() -> void:
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
 		g.story.running = true
-		if f[0] in ["ears", "lead"]: g.story.now.start.call()
+		if f[0] in ["ears", "lead", "pegs", "pie"]: g.story.now.start.call()
 		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
 		for k in 14: await get_tree().process_frame
 		if f.size() > 3 and f[3] != "": g.stage.zoom = f[3].to_float()
@@ -65,6 +69,7 @@ func _open(g: Game, what: String) -> void:
 	get_tree().paused = false
 	g.robot = null # nobody plays it by itself
 	match what:
+		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()
 			g.bag(what.right(1).to_int())
@@ -96,6 +101,10 @@ func _open(g: Game, what: String) -> void:
 		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
 		"stack": g.play(Small.Stack.new({"head": "Best white", "n": 7}))
 		"swing": g.play(Small.Swing.new({"head": "The first"}))
+		"pairs": g.play(Small2.Pairs.new({"head": "Eight pairs, in there somewhere", "n": 8}))
+		"basket": g.play(Small2.Basket.new({"head": "Mind your head", "n": 11}))
+		"chop": g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
+		"balance": g.play(Small2.Balance.new({"head": "Nine plates, no gravity", "n": 9}))
 		"sled": g.play(Small.Sled.new({}))
 		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another go", "One size down", "Eleven of something"]}))
 		"cart": # everything Kit sells

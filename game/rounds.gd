@@ -37,6 +37,12 @@ const GUESTS := {
 	"weather": [["There's a sale on. Everything's got a bit of fog on it.", "Brian's brought his friends. I'm soaked. I've never been so popular."], ["Two for one on breezes. I've got one in each pocket."]],
 	"cake": [["It's an anniversary. I've been asked BACK.", "Somebody's had a slice of the north side. We've put up a sign."], ["I danced twice. I was asked both times."]],
 	"golf": [["Volcano's in a mood. I'd club down.", "Windmill's going the other way today. It says it fancied a change."], ["Didn't keep score. First time ever. Shot a nice view."]],
+	"socks": [["There's been a sandstorm. It's fluff. It's got in EVERYTHING.", "The Moth's having people round. I said I'd do the cloths."], ["All paired. I had one left over, and it was only shy."]],
+	"clock": [["It's gone half past. It says it wanted to see what it was like.", "The red one's asked me out in the boat. She doesn't half go."], ["Didn't look at the time once. Lovely evening. I think it was an evening."]],
+	"pears": [["It's windfalls. They're all going FREE. I'm fine. I'm breathing.", "She's grown another one. It's got her chin."], ["I sold nothing. Not a thing. I had a CROWD."]],
+	"exam": [["It is a resit. I have failed on purpose. I wished to come back.", "It has asked ME to set the questions. I have put, \"How are you?\""], ["Everybody passed. I gave a mark to the moon."]],
+	"garden": [["They're having a fete. I'm judging. They're all so NERVOUS.", "The Mayor's up for re-election. He's against chutney."], ["Said a few words. Said a few more. Couldn't stop."]],
+	"orbit": [["There's a new regular, hon. It's a black hole. It's had SIXTEEN waffles.", "Somebody's left the gravity on."], ["I had the special. I sat DOWN for it."]],
 	"roller": [["They've made me a judge. I've given everybody eleven. There's been a riot.", "I've had my skates done. Don't look. Look."], ["I fell over twice. I'd recommend it."]]}
 
 ## What's different this time: [what the door says, what it does]
@@ -202,7 +208,7 @@ func add_steps() -> void:
 		return
 	var out := [{"id": "r_hello", "goal": "See how %s is" % d.guest, "sub": TWISTS[r.twist][1], "at": "@" + d.guest, "do": _say.bind(d.guest, lines[0][rng.randi() % lines[0].size()])}]
 	var kinds := ["chase", "clean", "lost", "odd", "count", "race", "stars", "sled"]
-	kinds.erase("race" if r.key in ["jelly", "train"] else "")
+	if r.key in Mash.PIECES: kinds.erase("race")
 	for i in int(r.get("jobs", 3)):
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
 		out += _job(k, i, rng)

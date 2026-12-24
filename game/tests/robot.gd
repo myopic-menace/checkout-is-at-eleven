@@ -72,7 +72,7 @@ func _start() -> void:
 	var n: int = g.story.index[from]
 	for q: Array in [["cart", "vacuum"], ["breakfast_sunny", "iron"], ["dog_hello", "duster"], ["two", "spray"]]:
 		if g.story.index[q[0]] < n: G.done("tool_" + q[1])
-	if from == "rest": G.flags["nine"] = true
+	for q: Array in Story.MORE: if g.story.index[q[1]] < g.story.index[from]: G.flags[q[0]] = true
 	if seed_ > 0: G.flags["rested"] = seed_
 	G.save()
 	g.begin(true)
@@ -104,6 +104,7 @@ func day_over(date: String, q: Dictionary, sum: int, in_time: int) -> void:
 
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why)
+	if g.you: print("ROUTE ", g.route.slice(0, 4), " push ", g.push, " boost ", g.boost, " free ", g.place.nearest_free(g.you.position), " hits ", g.place.hits(g.you.position, 0.3), " busy ", g.busy, " steer ", g.steer, " bot ", g.story.now.bot.call() if g.story.now.has("bot") else null)
 	var c := g.story.rounds.chase
 	if c and not c.left.is_empty(): print("STILL LOOSE: ", c.left.map(func(q: Array) -> Array: return [q[0].position, g.place.path(g.you.position, q[0].position).size(), g.story.dream().via(q[0].position)]), " route ", g.route, " push ", g.push, " free ", g.place.nearest_free(g.you.position))
 	get_tree().quit(1)
