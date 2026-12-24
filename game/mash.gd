@@ -123,6 +123,7 @@ static func pair(a: String, b: String) -> String: return a + "+" + b if a < b el
 
 ## Somebody to leak into this one: whoever it hasn't met yet, for as long as there is one.
 func partner(k: String, rng: RandomNumberGenerator, not_these: Array) -> String:
+	if not has(k): return ""
 	var l: Array = s.dreams.keys().filter(func(q: String) -> bool: return q != k and has(q) and not q in not_these)
 	if l.is_empty(): return ""
 	var seen: Dictionary = G.flags.get("pairs", {})
