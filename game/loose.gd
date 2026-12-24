@@ -271,9 +271,9 @@ func _somebodys(at: Vector3) -> bool:
 func _spot(rng: RandomNumberGenerator, area: int, taken: Array, apart := 2.4) -> Vector3:
 	var p := s.town.p
 	var a: Array = AREAS[area]
-	for i in 80:
+	for i in 80: # half the tries keep a good way off from walls and what's been bought for the field
 		var at: Vector3 = a[1] + Vector3(rng.randf_range(-1, 1), 0, rng.randf_range(-1, 1)) * float(a[2])
-		if p.room_of(at) >= 0 or p.hits(at, 0.6) or _somebodys(at) or taken.any(func(q: Vector3) -> bool: return q.distance_to(at) < apart * (1.0 - i / 100.0)): continue
+		if p.room_of(at) >= 0 or p.hits(at, 1.6 if i < 40 else 0.6) or _somebodys(at) or taken.any(func(q: Vector3) -> bool: return q.distance_to(at) < apart * (1.0 - i / 100.0)): continue
 		var way := p.path(p.spots.street, at)
 		if way.is_empty() or way[-1].distance_to(at) > 0.6: continue
 		if i < 60 and p.behind(at, 0.5) != "": continue # nothing's to be looked for behind the diner

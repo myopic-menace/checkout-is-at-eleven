@@ -248,6 +248,9 @@ func today() -> String: return s.fixup.today()
 ## Once a day, and it's a different game for each sort of place.
 func tonight() -> void:
 	var k := kind()
+	if s.nights.on():
+		await g.talk(["The chalk's been wiped off. There's something on this evening, all right. It just isn't up here."])
+		return
 	if k == "" or level(k) < 4:
 		await g.talk([["It's a board, for what's on this evening. NOTHING, it says. Somebody's drawn a daisy.", "\"IF IT WAS MORE OF A PLACE,\" it says, very small, \"THERE'D BE MORE ON.\""][int(k != "")]])
 		return

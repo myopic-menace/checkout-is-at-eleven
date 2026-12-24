@@ -14,6 +14,7 @@ var stuck := 0.0
 var uses := 0 # in this step
 var lines := 0
 var shots := 0
+var tries := {}
 var tried := {} # what's been looked at, so nothing's tried twice
 var extras := true
 var aim := ""
@@ -246,7 +247,7 @@ func _process(dt: float) -> void:
 		return
 	stuck += dt
 	if watch and Engine.get_process_frames() % 20 == 0 and g.place and g.playing: _look_about()
-	if stuck > 240.0: fail("nothing's happened for four minutes")
+	if stuck > 240.0: fail("nothing's happened for four minutes, stuck in something %s, pushed %s, busy %d, pages %s, talking %s" % [g.place.hits(g.you.position, 0.24), g.push, g.busy, g.ui.over.get_children().map(func(c: Node) -> String: return str(c.get("head"))), g.ui.talk_text.text.left(50) if g.ui.talk.visible else "no"])
 	if not g.playing or g.busy > 0 or g.place == null or not g.story.running: return
 	if g.ui.over.get_child_count() > 0 or g.story.now.is_empty(): return
 	var st: Dictionary = g.story.now
@@ -516,6 +517,9 @@ func _extra() -> bool:
 			if id.begins_with("soap_") or id.begins_with("sock_") or id.begins_with("lost_"): continue
 			if G.place == "town" and not g.place.things[id].has("door"): print("CAN'T GET TO ", id, " at ", g.place.things[id].at, " from ", g.you.position, " door ", G.hour)
 			continue
+		if aim != id: # something indoors can't be seen from the street, and it won't go in and out all day
+			tries[key] = tries.get(key, 0) + 1
+			if tries[key] > 6: tried[key] = true
 		if _use(id, "", true): tried[key] = true
 		return true
 	return false

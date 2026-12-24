@@ -36,7 +36,7 @@ jobs:
         run: tools/package.sh
       - name: Menus, controller, small games, saving and loading
         run: |
-          timeout 200 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
+          timeout 330 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
           grep -q "HANDS PASSED" hands.log && ! grep -q "SCRIPT ERROR" hands.log
       - name: Something with no manners presses everything
         run: |

@@ -8,7 +8,10 @@ const BACK := 0.35 # and how far it has to come back
 const WAIT := 0.38 # seconds before it carries on
 const EVERY := 0.095
 
+static var again := false # this press is only something that's still being held
+
 var g: Game
+var _pulled := {} # triggers with something on them: {action: true}
 var _x := 0.0
 var _y := 0.0
 var _way := ""
@@ -23,6 +26,12 @@ func _init(game: Game) -> void:
 
 func _input(e: InputEvent) -> void:
 	if not e is InputEventJoypadMotion: return
+	if e.axis >= JOY_AXIS_TRIGGER_LEFT:
+		var top := g.ui.over.get_child(-1) if g.ui.over.get_child_count() > 0 else null
+		if top is ButtonsPage and top.asking: return # it's listening for a trigger
+		get_viewport().set_input_as_handled()
+		_trigger(e)
+		return
 	var first := JOY_AXIS_RIGHT_X if Controls.picked.get("stick", 0) else JOY_AXIS_LEFT_X
 	if e.axis != first and e.axis != first + 1: return
 	get_viewport().set_input_as_handled() # what's held still counts: that's looked up, not heard
@@ -37,10 +46,10 @@ func _input(e: InputEvent) -> void:
 	_press.call_deferred(to)
 
 
-func _press(way: String) -> void:
+func _press(way: String, on := true) -> void:
 	var e := InputEventAction.new()
 	e.action = "g_" + way
-	e.pressed = true
+	e.pressed = on
 	get_viewport().push_input(e)
 
 
@@ -58,7 +67,26 @@ func _process(dt: float) -> void:
 	_for += dt
 	if _for < WAIT: return
 	_for -= EVERY
+	again = true
 	_press(way)
+	again = false
+
+
+## From one place in a list to another. A press goes round the end of it, and holding on stops there.
+static func along(at: int, by: int, many: int) -> int:
+	return clampi(at + by, 0, many - 1) if again else posmod(at + by, many)
+
+
+## Anything can be put on a trigger, and pulling one is one press too, however slowly it's pulled.
+func _trigger(e: InputEventJoypadMotion) -> void:
+	for a: String in Controls.KEYS:
+		if Controls.button(a, 1) != Controls.TRIGGER + e.axis: continue
+		if e.axis_value > 0.5 and not _pulled.has(a):
+			_pulled[a] = true
+			_press.call_deferred(a)
+		elif e.axis_value < 0.3 and _pulled.has(a):
+			_pulled.erase(a)
+			_press.call_deferred(a, false)
 
 
 ## A list, or a question. Never a game: there, holding it means something else.
