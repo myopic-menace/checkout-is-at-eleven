@@ -134,7 +134,8 @@ func _draw_map() -> void:
 			var c := p.paint(x, z)
 			var r: int = p.room_at[z * p.w + x]
 			if r >= 0: c = Color(p.houses[p.rooms[r].house].o.get("rc", "9a3a34")).lerp(Color(p.houses[p.rooms[r].house].o.get("c", "e0c0a0")), 0.25)
-			img.set_pixel(x, z, c if c.a > 0.0 else Color("120a1c"))
+			if c.a <= 0.0: c = Color("6a3448") if x > p.w - 3 - (z * 7 / 5) % 2 else Color("4a2540") # down the Gap
+			img.set_pixel(x, z, c)
 	for x in 9:
 		for z in 5: img.set_pixel(25 + x, 22 + z, Color("4ac0c8")) # the pool
 	_map = ImageTexture.create_from_image(img)
@@ -151,7 +152,7 @@ func _town(a: Rect2) -> void:
 	var from := a.position + Vector2(18, 76)
 	draw_texture_rect(_map, Rect2(from, Vector2(g.place.w, g.place.d) * MAP), false)
 	draw_rect(Rect2(from, Vector2(g.place.w, g.place.d) * MAP), UI.LINE, false, 2)
-	for q: Array in g.story.town.ways():
+	for q: Array in g.story.town.ways() + [["Cabins", null, Vector2(66, 52.5)]]:
 		if q[2] == Vector2.INF: continue
 		var at_: Vector2 = from + (q[2] as Vector2) * MAP
 		var name_: String = q[0].trim_prefix("The ")
@@ -166,6 +167,10 @@ func _town(a: Rect2) -> void:
 	draw_circle(me, 9, Color(0, 0, 0, 0.8))
 	draw_circle(me, 6, UI.TEAL)
 	text(a.position + Vector2(868, 46), "Go straight to" if not ways.is_empty() else "Not just now", 22, UI.AMBER if not ways.is_empty() else UI.DIM, Kit.bold)
+	for q: Array in [[UI.AMBER, "Where you're wanted"], [UI.PINK, "Something you could do"]]: # what the arrows are
+		var k := a.position + Vector2(882, 558 if q[0] == UI.AMBER else 584)
+		_pin(k + Vector2(0, 4), q[0])
+		text(k + Vector2(18, 3), q[1], 18, UI.DIM)
 	for i in ways.size():
 		var r := way_rect(i)
 		draw_rect(r, Color(1.0, 0.5, 0.66, 0.22) if i == at else Color(1, 1, 1, 0.04))

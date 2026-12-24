@@ -164,8 +164,8 @@ func _draw() -> void:
 	_controller(box.position + Vector2(884, 250))
 	var x := box.position.x + 690
 	text(Vector2(x, box.position.y + 494), "Mouse", 21, UI.TEXT, Kit.bold)
-	for l: Array in [[0, "Click where you'd like to go"], [1, "Hold it down to keep walking"], [2, "Click a thing or a person to use it"], [3, "Wheel: closer and farther off"]]:
-		text(Vector2(x, box.position.y + 526 + l[0] * 29), l[1], 21, UI.DIM.lightened(0.15))
+	for l: Array in [[0, "Click where you'd like to go"], [1, "Hold it down to keep walking"], [2, "Click a thing or a person to use it"], [3, "Right click: use your tool, or go back"], [4, "Wheel: closer and farther off"]]:
+		text(Vector2(x, box.position.y + 522 + l[0] * 26), l[1], 21, UI.DIM.lightened(0.15))
 
 
 func _button(r: Rect2, words: String, on: bool, dim: bool) -> void:

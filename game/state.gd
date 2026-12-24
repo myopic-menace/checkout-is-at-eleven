@@ -1,5 +1,6 @@
 extends Node
 ## Everything the game remembers. Saved whole at each step of the story.
+signal kept(ok: bool) # it's been written down, or it couldn't be
 
 const PATH := "user://save.json"
 const KEPT := ["step_id", "flags", "keeps", "looks", "called", "place", "at", "hour", "day", "seconds", "tool", "tips", "label"]
@@ -43,14 +44,17 @@ func save() -> void:
 	d["when"] = int(Time.get_unix_time_from_system())
 	var f := FileAccess.open(path + ".new", FileAccess.WRITE)
 	if f == null:
+		kept.emit(false)
 		return
 	f.store_string(JSON.stringify(d))
 	f.close()
 	if _read(path + ".new").is_empty():
+		kept.emit(false)
 		return # it didn't all get written: what's there already is better
 	if not _read(path).is_empty(): # never let a broken one push out the last good one
 		DirAccess.rename_absolute(path, path + ".bak")
 	DirAccess.rename_absolute(path + ".new", path)
+	kept.emit(true)
 
 
 ## A saved game, if there's a whole one in that file.

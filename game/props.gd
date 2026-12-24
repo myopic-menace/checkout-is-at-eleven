@@ -180,6 +180,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.bar(v(0, 2.7, 0), v(0, 2.2, 0), 0.01, BLACK)
 			m.ball(v(0, 2.14, 0), v(0.07, 0.09, 0.07), Color("ffe9b0"), 0, 2.5)
 			m.light(v(0, 2.05, 0), Color(o.get("lc", "ffd08a")), o.get("e", 1.6), o.get("r", 7.0))
+		"hangbulb": # only to look at
+			m.size = v(0.1, 2.5, 0.1)
+			m.bar(v(0, 2.56, 0), v(0, 2.2, 0), 0.01, BLACK)
+			m.ball(v(0, 2.14, 0), v(0.07, 0.09, 0.07), Color("ffe9b0"), 0, 2.5)
 		"tube":
 			m.size = v(0.1, 2.6, 0.1)
 			m.light(v(0, 2.2, 0), Color(o.get("lc", "dfeeff")), o.get("e", 1.5), o.get("r", 7.0))

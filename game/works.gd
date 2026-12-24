@@ -27,10 +27,10 @@ class List extends Mini:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(-1.0)
 		elif e is InputEventMouseMotion:
 			for i in ids.size():
-				if row(i).has_point(e.position): at = i
+				if row(i).has_point(under(e.position)): at = i
 			return
 		elif pressed(e):
-			if e is InputEventMouseButton and not row(at).has_point(e.position): return
+			if e is InputEventMouseButton and not row(at).has_point(under(e.position)): return
 			if o.f.can(ids[at]): end(at)
 			else: Sound.play("bonk", -10.0)
 		else: return
@@ -38,6 +38,7 @@ class List extends Mini:
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.02, 0.07, 0.8))
+		fit(Vector2(1210, 690))
 		var a := Rect2(size / 2 - Vector2(590, 330), Vector2(1180, 660))
 		draw_rect(a, Color("1a1022"))
 		draw_rect(a, UI.LINE, false, 2)
@@ -129,7 +130,7 @@ class Paint extends Mini:
 				dabs += 1
 				way = signf(snail.x - at.x) if snail.x != at.x else 1.0
 				Sound.play("bonk", -6.0, 1.5)
-		if done >= W * H * (Settings.by(0.9, 0.96)):
+		if done >= W * H * minf(0.98, Settings.by(0.9, 0.96)):
 			wet.fill(1)
 			done = W * H
 			Sound.play("win", -4.0)
@@ -474,7 +475,7 @@ class Guests extends Mini:
 		elif e.is_action_pressed("g_up"): at = at - COLS if at >= COLS else at
 		elif e is InputEventMouseMotion:
 			for i in n:
-				if cell(i).has_point(e.position): at = i
+				if cell(i).has_point(under(e.position)): at = i
 			return
 		else: return
 		if at != was: Sound.play("tick", -14.0)
@@ -482,6 +483,7 @@ class Guests extends Mini:
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.02, 0.07, 0.8))
+		fit(Vector2(1210, 690))
 		var a := Rect2(size / 2 - Vector2(590, 330), Vector2(1180, 660))
 		draw_rect(a, Color("3a2418"))
 		draw_rect(a, Color("8a5a3a"), false, 5)

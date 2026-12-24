@@ -10,6 +10,7 @@ var area := Rect2()
 var robot := false
 var page_only := false # something to read, rather than something to win: it opens at once, and there is no skipping it
 var _soon := 0.0 # till it starts
+var _fits := 1.0
 
 
 func _init(opts := {}) -> void:
@@ -85,6 +86,16 @@ func text(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	var ff := f if f else Kit.ui
 	draw_string(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, c)
+
+
+## Draws what comes next smaller, round the middle, if a page this big wouldn't fit. Bigger words leave less room.
+func fit(want: Vector2) -> void:
+	_fits = minf(1.0, minf(size.x / want.x, size.y / want.y))
+	draw_set_transform(size / 2 * (1.0 - _fits), 0.0, Vector2(_fits, _fits))
+
+
+## Where the mouse is, on a page that had to fit.
+func under(at: Vector2) -> Vector2: return (at - size / 2) / _fits + size / 2
 
 
 func bar(at: Vector2, w: float, k: float, c: Color) -> void:
@@ -245,6 +256,15 @@ class Menu extends Mini:
 			draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, shade))
 		if get_index() != get_parent().get_child_count() - 1: return # something's on top of it
 		var top := row_rect(0).position
+		if head != "" and not left: # something dark to stand on, or a neon sign behind it wins
+			var wide := maxf(560.0, maxf(Kit.neon.get_string_size(head, HORIZONTAL_ALIGNMENT_LEFT, -1, 52).x, Kit.ui.get_string_size(sub, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x) + 70)
+			for r: Array in rows:
+				if r.size() > 3 and r[3] is String: wide = maxf(wide, Kit.ui.get_string_size(r[3], HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x + 60)
+			var tall := row_rect(rows.size() - 1).end.y + (52 if rows.any(func(r: Array) -> bool: return r.size() > 3) else 26)
+			var back := Rect2(size.x / 2 - wide / 2, maxf(4.0, top.y - 112), wide, 0)
+			back.end.y = minf(size.y - 4, tall)
+			draw_rect(back, Color("1a1022", 0.94))
+			draw_rect(back, UI.LINE, false, 2)
 		if head != "":
 			if left:
 				text(top + Vector2(0, -34), head, 30, UI.TEAL, Kit.bold)
@@ -267,3 +287,35 @@ class Menu extends Mini:
 		if rows[at_].size() > 3: middle(Vector2(size.x / 2, y), about_words(), 22, UI.AMBER)
 
 	func about_words() -> String: return rows[at_][3].call() if rows[at_][3] is Callable else rows[at_][3]
+
+
+## Who made it, and what with.
+class Credits extends Mini:
+	const LINES := [["Made by", "Myopic Menace, with Claude"], ["Paintings", "ChatGPT, who has never seen a motel either"], ["Lettering", "Yellowtail, Barlow, Bowlby One, Kalam and VT323"], ["Engine", "Godot, which is free, and so are its licences: they're in LICENSES.txt"],
+		["Thanks to", "Everybody who's ever left the towels in one heap"], ["Also thanks to", "You. That's a very well made bed."]]
+	var line := ""
+
+	func _init(opts := {}) -> void:
+		super(opts)
+		page_only = true
+
+	func begin() -> void:
+		var all: Array = Facts.ANY
+		line = all[randi() % all.size()]
+
+	func _input(e: InputEvent) -> void:
+		if ended or get_index() != get_parent().get_child_count() - 1: return
+		if not (pressed(e) or e.is_action_pressed("g_back") or e.is_action_pressed("g_pause")): return
+		get_viewport().set_input_as_handled()
+		Sound.play("pick", -10.0)
+		ended = true
+		o.back.call()
+
+	func _draw() -> void:
+		frame("Who made it", "%s: close" % Controls.key("back"))
+		draw_rect(area.grow(-2), Color("1a1022"), false, 4)
+		for i in LINES.size():
+			var y := area.position.y + 112 + i * 52
+			text(Vector2(area.position.x + 40, y), LINES[i][0], 22, UI.AMBER, Kit.bold)
+			text(Vector2(area.position.x + 220, y), LINES[i][1], 22, UI.TEXT)
+		middle(Vector2(area.get_center().x, area.end.y - 66), line, 20, UI.TEAL)
