@@ -629,7 +629,7 @@ func _until_page() -> void:
 func _use_target() -> void:
 	var id: String = g.story.targets(g.story.now)[0]
 	await beside(id)
-	check(g.near == id, "%s is in reach (%s)" % [id, g.near])
+	check(g.near == id, "%s is in reach (%s, busy %d, over %s, aloft %s, talk %s, at %s)" % [id, g.near, g.busy, g.ui.over.get_children(), g.aloft, g._talking, g.you.position])
 	await press(JOY_BUTTON_X if g.story.now.has("tool") else JOY_BUTTON_A)
 
 
