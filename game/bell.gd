@@ -3,7 +3,10 @@ extends RefCounted
 ## Minding the night bell. It's midnight, everybody's in, and everybody wants something: out in the lot there's a table for
 ## each thing, you've got two hands, and they'll only wait so long. It's over at six, whatever happens, and nothing's lost by it.
 
-signal over
+
+## One night. A night that's walked out on goes, and whatever was waiting for it to end goes with it.
+class Night extends RefCounted:
+	signal over
 
 const LONG := 160.0
 ## [what it's called, what they say, its colour]
@@ -33,6 +36,7 @@ var _pane: Pane
 var _load: Node3D
 var _step := {}
 var _t := 0.0
+var _night: Night
 
 
 func start() -> void:
@@ -69,13 +73,15 @@ func start() -> void:
 	s.show_goal()
 	Sound.play("ding")
 	g.boost = 1.25
-	await over
+	_night = Night.new()
+	await _night.over
 	await _end()
 
 
 ## Whether it's halfway through or not: the tables go in, and it's quiet.
 func clean() -> void:
 	on = false
+	if g and not g.playing: _night = null
 	for q: Dictionary in asks:
 		if is_instance_valid(q.node): q.node.queue_free()
 	asks = []
@@ -262,7 +268,7 @@ func tick(dt: float) -> void:
 			_drop(q)
 	if left <= 0.0:
 		on = false
-		over.emit()
+		_night.over.emit()
 
 
 func _wander(q: Dictionary, dt: float) -> void:

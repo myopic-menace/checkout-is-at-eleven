@@ -106,12 +106,12 @@ func _ready() -> void:
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await frames(150)
-	check(page() is Game.TitlePage and page().rows.size() == 3, "the title is showing, with nothing to go back to")
+	check(page() is Game.TitlePage and page().rows.size() == 4, "the title is showing, with nothing to go back to")
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "left", "facts", "endings", "saving", "oneday", "again"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, left, facts, endings, saving, oneday, again]:
+	if only in ["games", "cart", "quick", "left", "facts", "endings", "saving", "oneday", "again"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, quick, left, facts, endings, saving, oneday, again]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -559,6 +559,38 @@ func endings() -> void:
 		print(l.filter(func(q: Variant) -> bool: return q is String)[0])
 
 
+## What a quick thumb does: out of a page before it's finished arriving, and out of a night before it's over.
+func quick() -> void:
+	await jump("room7")
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	await pick("New housekeeper")
+	await press(JOY_BUTTON_B)
+	await frames(60)
+	check(page() is Game.TitlePage and g.busy == 0, "changing your mind straight away gets you back to the title")
+	await jump("rest")
+	G.flags["week"] = {"n": 0, "got": 2, "rooms": 3, "bells": 4, "from": 0.0}
+	g.story.rounds.season.sum_up()
+	await frames(4)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.busy == 0 and page() == null, "and a week can be got past as quickly")
+	g.story.rounds.bell.start()
+	await frames(120)
+	var night := g.story.rounds.bell
+	check(night.on, "the night bell's ringing")
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	check(not night.on and page() is Game.TitlePage, "it stops if you go")
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.playing and g.busy == 0 and not night.on, "and you can come back")
+
+
 func left() -> void:
 	await jump("vera")
 	G.flags["choices"] = {"breakfast": ["back", 1], "dog": ["loose", 1], "laundry": ["keep", 1]}
@@ -603,6 +635,18 @@ func cart() -> void:
 	await snap("talk")
 	await read_on()
 	check(g.story.now.id != "breakfast_harlan" and g.busy == 0, "and the story goes on")
+	await jump("maureen")
+	await _use_target()
+	var e := InputEventJoypadButton.new()
+	e.button_index = JOY_BUTTON_A
+	e.pressed = true
+	Input.parse_input_event(e)
+	await frames(330)
+	check(g.busy == 0 and g.story.now.id == "cart", "holding A hurries everybody along")
+	e = e.duplicate()
+	e.pressed = false
+	Input.parse_input_event(e)
+	await frames(3)
 
 
 func saving() -> void:
@@ -611,7 +655,7 @@ func saving() -> void:
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 5, "back at the title, with a game to go back to")
+	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 6, "back at the title, with a game to go back to")
 	G.wipe()
 	await press(JOY_BUTTON_A)
 	await frames(90)

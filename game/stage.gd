@@ -181,7 +181,7 @@ func _process(dt: float) -> void:
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and (place.sky or place.beyond) else 0.0))
 	var target := focus
 	shake = maxf(0.0, shake - dt * 1.4)
-	if shake > 0.0:
+	if shake > 0.0 and Settings.wobble:
 		target += Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * shake * 0.6
 	var b := cam.global_basis
 	var per := zoom / view.size.y # metres to one drawn dot

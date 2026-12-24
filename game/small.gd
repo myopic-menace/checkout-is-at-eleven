@@ -54,12 +54,13 @@ class Bed extends Mini:
 				get_viewport().set_input_as_handled()
 				_go(i)
 				return
-		if e is InputEventMouseButton and e.pressed:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			var d: Vector2 = e.position - area.get_center()
 			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) else (2 if d.y > 0 else 0))
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.03, 0.09, 0.72))
+		fit(Vector2(1280, 790))
 		var c := size / 2 + Vector2(0, 20)
 		middle(Vector2(c.x, c.y - 270), "Make the bed", 58, UI.PINK, Kit.neon)
 		var w := Vector2(250, 190)
@@ -412,7 +413,7 @@ class Wheel extends Mini:
 
 	func _draw() -> void:
 		frame(o.get("head", "The Wheel"), "%s stops it. Eventually." % Controls.key("use"))
-		var c := area.get_center() + Vector2(0, -6)
+		var c := area.get_center() + Vector2(0, -14)
 		var n: int = o.prizes.size()
 		for i in n:
 			var a := turn - PI / 2 + i * TAU / n
@@ -423,7 +424,7 @@ class Wheel extends Mini:
 			draw_circle(c + Vector2.from_angle(a) * 196.0, 7, Color("fff0a0"))
 		draw_circle(c, 34, UI.AMBER)
 		draw_colored_polygon(PackedVector2Array([c + Vector2(-16, -218), c + Vector2(16, -218), c + Vector2(0, -184)]), UI.TEXT)
-		middle(Vector2(c.x, area.end.y - 48), o.prizes[at], 32, UI.AMBER, Kit.bold)
+		middle(Vector2(c.x, area.end.y - 46), o.prizes[at], 32, UI.AMBER, Kit.bold)
 
 
 ## A tune, one bit longer each time. Whoever's singing lights up: do it back. `who` is who's up, right, down and left, and `rounds` how long each go is.
@@ -488,16 +489,16 @@ class Choir extends Mini:
 				get_viewport().set_input_as_handled()
 				_go(i)
 				return
-		if e is InputEventMouseButton and e.pressed:
+		if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			var d: Vector2 = e.position - area.get_center()
 			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) * 1.4 else (2 if d.y > 0 else 0))
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.05, 0.12, 0.84))
-		var c := size / 2 + Vector2(0, 14)
-		middle(Vector2(c.x, 78), o.get("head", "From the top"), 56, UI.PINK, Kit.neon)
+		var c := size / 2 + Vector2(0, 14 if size.y > 760 else 26)
+		middle(Vector2(c.x, 78 if size.y > 760 else 56), o.get("head", "From the top"), 56 if size.y > 760 else 44, UI.PINK, Kit.neon)
 		for i in 4:
-			var at: Vector2 = c + WAYS[i][1] * Vector2(330, 188)
+			var at: Vector2 = c + WAYS[i][1] * Vector2(330, minf(188.0, size.y / 2 - 190))
 			var on := glow if lit == i else 0.0
 			var hot := Color.from_hsv([0.12, 0.5, 0.75, 0.94][i], 0.45, 0.7 + on * 0.3)
 			if on > 0.0: draw_circle(at, 92 + on * 26.0, Color(hot, 0.25 * on))

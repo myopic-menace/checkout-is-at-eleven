@@ -24,7 +24,7 @@ class Strings extends Mini:
 		elif e.is_action_pressed("g_down"): at = at + 2 if at + 2 < n else at
 		elif e.is_action_pressed("g_up"): at = at - 2 if at >= 2 else at
 		elif e is InputEventMouseMotion:
-			for i in n: if cell(i).has_point(e.position): at = i
+			for i in n: if cell(i).has_point(under(e.position)): at = i
 			return
 		else: return
 		if at != was: Sound.play("tick", -14.0)
@@ -61,6 +61,7 @@ class Strings extends Mini:
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.02, 0.07, 0.8))
+		fit(Vector2(1210, 690))
 		var a := Rect2(size / 2 - Vector2(590, 330), Vector2(1180, 660))
 		draw_rect(a, Color("6e4c30"))
 		for i in 60: draw_circle(a.position + Vector2(fmod(i * 197.0, 1180.0), fmod(i * 131.0, 660.0)), 3 + i % 3, Color("7e5a3a"))
@@ -200,12 +201,12 @@ class Catalogue extends Mini:
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(-1.0)
 		elif e is InputEventMouseMotion:
 			for i in 18:
-				if cell(i / 3, i % 3).has_point(e.position):
+				if cell(i / 3, i % 3).has_point(under(e.position)):
 					row = i / 3
 					col = i % 3
 			return
 		elif pressed(e):
-			if e is InputEventMouseButton and not cell(row, col).has_point(e.position): return
+			if e is InputEventMouseButton and not cell(row, col).has_point(under(e.position)): return
 			var spot: String = Manner.SPOTS.keys()[row]
 			if o.m.owns(spot, Manner.KINDS[col]) or G.tips >= o.m.cost(spot, Manner.KINDS[col]): end(row * 3 + col)
 			else: Sound.play("bonk", -10.0)
@@ -218,6 +219,7 @@ class Catalogue extends Mini:
 	func _draw() -> void:
 		if robot: return
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.02, 0.07, 0.8))
+		fit(Vector2(1210, 690))
 		var a := Rect2(size / 2 - Vector2(590, 330), Vector2(1180, 660))
 		draw_rect(a, Color("1a1022"))
 		draw_rect(a, UI.LINE, false, 2)

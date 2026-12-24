@@ -53,7 +53,7 @@ func build(p: Place) -> void:
 	# the cabins, over the road
 	for i in 4: _cabin(p, i)
 	p.ground(52, 53, 29, 1, Color("b8a890"), 12)
-	if did("sign"): t.add("m_some", 36.0, 34.4, 14, {}, {})
+	if did("sign"): t.add("m_some", 34.0, 34.4, 14, {}, {})
 	if did("garden"):
 		for q: Array in [[51.6, 18.7, 3.0], [57.4, 18.7, 4.4], [20.4, 13.9, 2.4], [35.4, 13.9, 2.4], [70.5, 17.7, 3.4], [82.6, 17.7, 3.2]]: t.add("m_bed_tall", q[0], q[1], 0, {"w": q[2]}, {})
 	if did("pool"):
@@ -72,7 +72,7 @@ func build(p: Place) -> void:
 		p.things["rush"].use = true
 		p.things["rush"].reach = 2.0
 	if did("lights"):
-		for i in 3: t.add("stringlights", 25.0 + i * 0.5, 17.4 + i * 6.6, 0, {"w": 18.0}, {})
+		for q: Array in [[25.0, 18.8, 18.0], [25.5, 23.6, 18.0], [27.8, 30.6, 15.0]]: t.add("stringlights", q[0], q[1], 0, {"w": q[2]}, {})
 	if did("fire"):
 		t.add("m_fire", 66.6, 57.0, 0, {"n": 1}, {"id": "fire", "name": "The fire", "solid": true})
 		p.things["fire"].use = true

@@ -237,8 +237,13 @@ func lock(id: String, why: String) -> void:
 
 ## Puts a prop down. Options: id, name, look (makes it something to use), y, free (does not block), s (size).
 func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:
+	var up := float(use.get("y", 0.0))
+	if kind == "bulb" and up >= 1.0: # it's the light that's up there. The bulb hangs from the ceiling, if there is one
+		if x >= 0 and z >= 0 and x < w and z < d and room_at[int(z) * w + int(x)] >= 0: put("hangbulb", x, z)
+		kind = "tube"
+		up -= 0.15
 	var n := Kit.prop(kind, o)
-	n.position = Vector3(x, float(use.get("y", 0.0)) + maxf(floor_at(Vector3(x, 0, z)), -9.0), z)
+	n.position = Vector3(x, up + maxf(floor_at(Vector3(x, 0, z)), -9.0), z)
 	n.rotation.y = deg_to_rad(turn)
 	if use.has("s"):
 		n.scale = Vector3.ONE * float(use["s"])
@@ -561,6 +566,7 @@ func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
 	var e: Dictionary = edges[k]
 	var front := _side(k, true, h)
 	var back := _side(k, false, h)
+	var indoors := room_at[mini(k.y, d - 1) * w + mini(k.x, w - 1)] >= 0 # the front of it is
 	var t := 0.06
 	var spans: Array = [[0.0, tall]]
 	if e.kind == "door":
@@ -598,7 +604,8 @@ func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
 			if k.z == 1:
 				p1 = x - o2 * sg
 				p2 = x + o2 * sg
-			m.quad(p1 + lo, p2 + lo, p2 + hi, p1 + hi, (front[0] as Color).darkened(0.1), 0)
+			var in_ := along * -sg * 0.004 # or it'd fight with the wall it meets
+			m.quad(p1 + lo + in_, p2 + lo + in_, p2 + hi + in_, p1 + hi + in_, ((back if indoors else front)[0] as Color).darkened(0.1), 0)
 	if e.kind == "window" and tall > 2.0:
 		var mid := a + along * 0.5
 		var frame := Color("d8d2c2") if h.o.get("roof", "") != "none" else Color("c9c2d6")

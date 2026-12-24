@@ -18,6 +18,12 @@ jobs:
         run: |
           timeout 200 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
           grep -q "HANDS PASSED" hands.log && ! grep -q "SCRIPT ERROR" hands.log
+      - name: Something with no manners presses everything
+        run: |
+          for s in 21 22; do
+            HOME=$(mktemp -d) timeout 150 godot --headless --fixed-fps 30 --path game res://tests/monkey.tscn -- --seed=$s --goes=30 --long=700 2>&1 | tee monkey.log
+            grep -q "MONKEY PASSED" monkey.log && ! grep -q "SCRIPT ERROR" monkey.log || exit 1
+          done
       - name: Nothing's standing in anything else
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/apart.tscn -- --window 2>&1 | tee apart.log

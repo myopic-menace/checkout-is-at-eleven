@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.8.1"
+const VERSION := "0.8.2"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -54,6 +54,14 @@ func _ready() -> void:
 	get_window().window_input.connect(Controls.note) # before any page takes it
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Controls.set_up()
+	Input.joy_connection_changed.connect(func(_id: int, there: bool) -> void:
+		if there or not Controls.pad or not Input.get_connected_joypads().is_empty() or not playing or robot: return
+		pause() # flat batteries, or somebody's sat on the wire
+		ui.toast("Your controller's nodded off", "It's all stopped till it's back. A keyboard does just as well.", UI.AMBER))
+	G.kept.connect(func(ok: bool) -> void:
+		if not playing or robot: return
+		if ok: ui.saved = 1.6
+		else: ui.toast("That didn't save", "There may be no room left on the disk. It'll have another go at the next thing you do.", UI.PINK))
 	stage = Stage.new()
 	add_child(stage)
 	ui = UI.new()
@@ -66,7 +74,17 @@ func _ready() -> void:
 			robot = load("res://tests/robot.gd").new()
 			add_child(robot)
 			return
-	title()
+	if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().has("--window"): title()
+	else: _studio()
+
+
+## Who made it, before anything else. The title comes into focus out of it.
+func _studio() -> void:
+	Art.pic("title")
+	var intro: CanvasLayer = load("res://studio/intro.gd").new()
+	intro.volume_db = Sound._db(Settings.sound)
+	intro.opening.connect(title)
+	add_child(intro)
 
 
 ## The places that aren't on screen aren't in the tree, so nothing else would tidy them away.
@@ -97,6 +115,7 @@ func title() -> void:
 	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d. Swap, name, copy or delete them." % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
+	rows.append(["Who made it", func() -> void: _over(Mini.Credits.new({"back": close_top})), 0, "And what with."])
 	rows.append(["Leave", func() -> void: leave(), 0, "Everything's saved. The key's under the mat."])
 	ui.over.add_child(TitlePage.new({"rows": rows, "left": true, "shade": 0.0}))
 
@@ -126,12 +145,15 @@ func _from_title(old_one: bool) -> void:
 func begin(old_one: bool) -> void:
 	busy += 1
 	ui.black.color = Color.BLACK
+	_told = {}
+	_walked = 0.0
+	_ran = 0.0
 	if not (old_one and G.restore()):
 		G.wipe()
 		var m := Maker.new()
 		Sound.music("motel")
 		ui.over.add_child(m)
-		await ui.fade(0.0, 0.4)
+		ui.fade(0.0, 0.4) # not waited for: somebody quick would be done before it was, and that was never heard
 		if robot: m.robot = true
 		var made: float = await m.over
 		m.queue_free()
@@ -154,7 +176,11 @@ func _keep() -> void:
 	G.save()
 
 
+static var tame := false # a test that presses anything at all, and mustn't shut the game
+
+
 static func leave(code := 0) -> void:
+	if tame: return
 	(Engine.get_main_loop() as SceneTree).quit(code)
 
 
@@ -235,6 +261,8 @@ func settings() -> void:
 			Settings.speed = l[posmod(l.find(Settings.speed) + way, 4)]
 			Settings.save(), 1, "Pictures a second. Fewer is kinder to a battery."],
 		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), 1],
+		[func() -> String: return "Wobbles: " + on.call(Settings.wobble), flip.call("wobble"), 1, "When something enormous lands, the picture jumps. Or not."],
+		["Put them back how they were", func() -> void: Settings.back_to_usual(), 0, "Everything on this page. Your buttons stay where you put them."],
 		["Done", close_top]]
 	_over(Mini.Menu.new({"head": "Settings", "rows": rows, "back": close_top, "shade": 0.8}))
 

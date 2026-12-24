@@ -25,6 +25,9 @@ func _ready() -> void:
 		q.merge({"best": 540 + i * 23, "towels": 1 + i % 3, "goes": 1}, true)
 		Record.box("days")[date] = q
 	var out := "/tmp/pages"
+	if "--big" in OS.get_cmdline_user_args():
+		Settings.big = true
+		Settings.apply()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--out="): out = a.get_slice("=", 1)
 		if a.begins_with("--"): continue
