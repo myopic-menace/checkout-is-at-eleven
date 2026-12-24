@@ -33,8 +33,8 @@ const OUT := {
 	"opera": ["", "MAN BUYS STAMP TO STANDING OVATION.", ["I dropped a spoon and got three curtain calls.", "I went to say good morning, and there was an orchestra UNDER it."]],
 	"tide": ["float", "TIDE COMES IN, SIXTY MILES FROM SEA.", ["I waved at a man. He was a jellyfish. He waved back. He had a lot to do it with.", "High water's at ten past four. I've got it on my hand."]],
 	"train": ["", "SHEEP REFUSE TO SAY WHERE THEY'RE GOING.", ["One of them showed me its ticket. It's a return.", "Mind the doors, somebody said. I minded them. Lovely doors."]],
-	"jelly": ["hop", "STREET SETS NICELY.", ["I tripped, and it was the best part of my week.", "The kerb told me a joke. I've been laughing since Tuesday. It's still Tuesday."]],
-	"mountain": ["wind", "SUMMIT REACHED, NEXT TO DINER.", ["I've planted a flag on the kerb. Somebody has to be first.", "It's a bit of a climb to the postbox. The view's worth it."]],
+	"jelly": ["hop", "STREET SETS NICELY.", ["I tripped, and it was the best part of my week.", "The curb told me a joke. I've been laughing since Tuesday. It's still Tuesday."]],
+	"mountain": ["wind", "SUMMIT REACHED, NEXT TO DINER.", ["I've planted a flag on the curb. Somebody has to be first.", "It's a bit of a climb to the mailbox. The view's worth it."]],
 	"gameshow": ["", "LOCAL WOMAN WINS CAR, WAS HER CAR.", ["I got asked the capital of Peru. I only wanted to cross the road.", "I've won a year's supply of something. It wouldn't say what. It winked."]],
 	"roller": ["ice", "NOBODY IN TOWN CAN STOP.", ["I went for a sit-down, and I'm still going for it.", "I've been round the block nine times. I live over there."]],
 	"library": ["", "SILENCE FALLS, IS SHELVED UNDER S.", ["I got shushed. In my own garden. By a cliff.", "I've borrowed a cloud. It's due back on the fourth."]],
@@ -48,7 +48,13 @@ const OUT := {
 	"pears": ["", "PRICE OF FRUIT FALLS, BOUNCES.", ["One landed on my hat. It's an improvement.", "I shook hands with a pear. It's got a very good grip."]],
 	"exam": ["small", "TOWN SITS DOWN, TURNS OVER ITS PAPER.", ["I've not revised. I'm sixty-one, I run a car park, and I've not REVISED.", "It only asked how I was. I put \"see over\"."]],
 	"garden": ["small", "CARROT STANDS FOR COUNCIL.", ["I've been canvassed by a turnip. It made some good points.", "They've put a bench up. It's four inches long. It's a lovely gesture."]],
-	"orbit": ["float", "DINER LEAVES GROUND, STILL DOING LUNCH.", ["My coffee went past me. I said good morning to it.", "I jumped off the step an hour ago. I'll let you know."]]}
+	"orbit": ["float", "DINER LEAVES GROUND, STILL DOING LUNCH.", ["My coffee went past me. I said good morning to it.", "I jumped off the step an hour ago. I'll let you know."]],
+	"balloon": ["float", "HEADLINE DRIFTS OVER TOWN. DETAILS TO FOLLOW, SLOWLY.", ["I read the news today. I had to jump for it.", "There was a jam on Main Street. It was all balloons. They were very polite about it."]],
+	"lift": ["hop", "SMALL TOWN NOW HAS FOUR FLOORS, NO STAIRS.", ["I leaned on a tree, and it said \"going up\".", "I said good morning to a fella, and the doors shut on him. There weren't any doors."]],
+	"museum": ["small", "TOWN DECLARED MUSEUM. NOTHING CHANGED.", ["There's a card by my car. It says \"Car\". It says when.", "I stood still too long, and somebody read about me."]],
+	"beacon": ["slow", "FOG LIFTS, LOOKS ROUND, SITS BACK DOWN.", ["A light went over me. I felt very seen. Then it went over a mailbox.", "I gave a moth directions. It didn't want directions. It wanted the porch."]],
+	"china": ["slow", "WHOLE TOWN ON TIPTOE.", ["I walked across there with my elbows in. I've never broken anything, and I'm not starting with a street.", "I trod on a saucer. I said sorry. I said sorry to a SAUCER."]],
+	"bag": ["slow", "LAWN UNZIPPED. WARM INSIDE.", ["I only sat down on it for a minute. It did itself up.", "The road's gone all quilted. I've never parked so gently."]]}
 ## For any dream nobody's written about yet, and for when there's more than one.
 const ANY := ["It's very nice, whatever it is. It's got its feet on my lawn.", "Somebody's dream is out. I'm not complaining. I've had my photo taken with it.", "You'll want to walk that back to bed, love. Or not. It's company.", "I went round it. Then I went back and went through it. You would, wouldn't you?"]
 const BOTH := ["There's two of them now, and they've got on. That's never good.", "I can't tell where one stops. I asked. Neither can they.", "It was a dream about one thing. Now it's a dream about an argument between two things."]
