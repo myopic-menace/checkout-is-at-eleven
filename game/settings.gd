@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed", "reading", "run_on", "rumble", "near", "big"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed", "reading", "run_on", "rumble", "near", "big", "buttons"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -18,6 +18,7 @@ var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 a
 var run_on := false # one press and you keep running, till you stop
 var rumble := true
 var near := 1.0 # how much closer or farther than usual you like to look
+var buttons := {} # what's been moved, see controls.gd
 var big := false # bigger words, and bigger everything they're written on
 
 

@@ -180,11 +180,7 @@ func pages() -> void:
 	await pick("Settings")
 	check(page().head == "Settings", "settings open")
 	await snap("settings")
-	await pick("Buttons")
-	check(page() is Said.Buttons, "and the buttons are written down")
-	await snap("buttons")
-	await press(JOY_BUTTON_B)
-	await frames(4)
+	await buttons()
 	var was: int = Settings.pixels
 	await pick("Picture", JOY_BUTTON_DPAD_RIGHT)
 	check(Settings.pixels != was, "right changes a setting")
@@ -221,6 +217,52 @@ func pages() -> void:
 	await frames(4)
 	check(not get_tree().paused and g.ui.talk_text.text == words, "and it's picked up again")
 	await read_on()
+
+
+## The controls page, from the top of Settings: what's on it, moving things about, and putting them back.
+func buttons() -> void:
+	await pick("Controls")
+	await frames(3)
+	check(page() is ButtonsPage, "the controls are in the settings")
+	await snap("buttons")
+	var p: ButtonsPage = page()
+	for a: String in Controls.KEYS:
+		check(a in ButtonsPage.WALK or ButtonsPage.LIST.any(func(l: Array) -> bool: return l[0] == a), "the controls page has " + a)
+	while ButtonsPage.LIST[p.row][0] != "tool": await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	check(p.asking, "A asks for the new button")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	check(p.asking, "the d-pad can't be had")
+	await press(JOY_BUTTON_Y)
+	check(not p.asking and Controls.button("tool", 1) == JOY_BUTTON_Y and Controls.button("bag", 1) == JOY_BUTTON_X, "the tool moves to Y, and what was there gets X")
+	check(Controls.key("tool") == "Y" and Controls.words("{bag}") == "X", "and the words on screen follow")
+	await snap("buttons-moved")
+	var e := InputEventJoypadButton.new()
+	e.button_index = JOY_BUTTON_Y
+	e.pressed = true
+	check(e.is_action_pressed("g_tool") and not e.is_action_pressed("g_bag"), "Y does it")
+	Controls.put("use", 1, JOY_BUTTON_X)
+	Controls.put("run", 1, JOY_BUTTON_LEFT_SHOULDER)
+	Controls.put("tool", 0, KEY_SPACE)
+	var on := {}
+	for a: String in Controls.KEYS:
+		if Controls.button(a, 1) >= 0 and a not in Controls.PAGES:
+			check(not on.has(Controls.button(a, 1)), a + " has a button to itself")
+			on[Controls.button(a, 1)] = a
+	var k := InputEventKey.new()
+	k.physical_keycode = KEY_SPACE
+	k.pressed = true
+	check(k.is_action_pressed("g_tool") and not k.is_action_pressed("g_use"), "a spare key goes to whoever asks for it")
+	k.physical_keycode = KEY_ENTER
+	check(k.is_action_pressed("g_use"), "Enter always works")
+	Settings._ready()
+	Controls.set_up()
+	check(Controls.button("tool", 1) == JOY_BUTTON_Y, "it's kept for next time")
+	while p.row != ButtonsPage.LIST.size(): await press(JOY_BUTTON_DPAD_DOWN)
+	for i in 2: await press(JOY_BUTTON_X)
+	check(Controls.button("tool", 1) == JOY_BUTTON_X and Controls.button("use", 1) == JOY_BUTTON_A and Settings.buttons.is_empty(), "and it can all be put back")
+	await press(JOY_BUTTON_B)
+	await frames(4)
 
 
 func games() -> void:
