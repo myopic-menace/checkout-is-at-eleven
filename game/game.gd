@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.9.12"
+const VERSION := "0.9.13"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -22,12 +22,16 @@ var route := PackedVector3Array()
 var route_use := ""
 var robot: Node
 var playing := false # past the title
+var away := 0 # days since this game was last played
 var towns := {} # places that are kept once they're made
 var push := Vector3.ZERO # what the floor is doing about it
 var boost := 1.0 # breakfast
 var steer := 1.0 # less than nothing, and left is right
 var jump := 0.0 # how far off the ground, in the middle of a leap
 var _trail: Array[Vector3] = []
+var heeding := ""
+var heed: Node3D # who's got something to say to you, and has to be seen saying it
+const EARSHOT := 32.0 # any farther and it's somebody shouting
 var _glow_on: Node3D
 var _stuck := 0.0
 var _hop := 0.0
@@ -155,6 +159,8 @@ func begin(old_one: bool) -> void:
 	_told = {}
 	_walked = 0.0
 	_ran = 0.0
+	var last := int(G.saved().get("when", 0)) if old_one else 0
+	away = (int(Time.get_unix_time_from_system()) - last) / 86400 if last > 0 and robot == null else 0
 	if not (old_one and G.restore()):
 		G.wipe()
 		var m := Maker.new()
@@ -179,6 +185,7 @@ func begin(old_one: bool) -> void:
 		if is_instance_valid(p) and p != place: p.queue_free()
 	towns = {}
 	playing = true
+	Settings.take_theirs()
 	busy -= 1
 	await story.start()
 
@@ -263,7 +270,11 @@ func settings() -> void:
 		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
 		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
 		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
-		[func() -> String: return "Bigger words: " + on.call(Settings.big), flip.call("big"), 1, "And bigger everything they're written on."],
+		[func() -> String: return "Bigger words: " + ("off" if not Settings.big else "on" if not Settings.huge else "as big as they go"), func(way: int) -> void:
+			var to := posmod((0 if not Settings.big else 1 if not Settings.huge else 2) + way, 3)
+			Settings.big = to > 0
+			Settings.huge = to == 2
+			Settings.save(), 1, func() -> String: return "What people say, what's wanted and what's worth knowing, bigger again." if Settings.huge else "And bigger everything they're written on."],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "With one press, you run until you stop."],
 		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
@@ -277,7 +288,7 @@ func settings() -> void:
 		[func() -> String: return "Wobbles: " + on.call(Settings.wobble), flip.call("wobble"), 1, "When something enormous lands, the picture jumps. Or not."],
 		["Put them back how they were", func() -> void: Settings.back_to_usual(), 0, "Everything on this page. Your buttons stay where you put them."],
 		["Done", close_top]]
-	_over(Mini.Menu.new({"head": "Settings", "rows": rows, "back": close_top, "shade": 0.8}))
+	_over(Mini.Menu.new({"head": "Settings", "sub": "Challenge, words, talking, running and buttons go with your saved game." if playing else "", "rows": rows, "back": close_top, "shade": 0.8}))
 
 
 func bag(tab := 0) -> void:
@@ -330,6 +341,7 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	if dreaming: story.rounds.after_go()
 	stage.relight()
 	stage.watch = null
+	stage.lean = Vector3.ZERO
 	stage.zoom = home_zoom() * 1.12
 	stage.want_zoom = home_zoom()
 	Sound.music(p.tune)
@@ -422,6 +434,15 @@ func wait(s: float) -> void:
 
 func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
+	if _wordy.get(who, 0) > 1:
+		heed = body(who)
+		heeding = who
+		if not _fetch(who) and heed and not shouting(who) and heed != stage.watch:
+			var on: Node3D = stage.watch if stage.watch and is_instance_valid(stage.watch) else you
+			if heed.global_position.distance_to(on.global_position) > maxf(17.0, stage.want_zoom * 0.9): # they can't come to you, so the picture goes to them
+				if not _peek: _was_on = [stage.watch, stage.want_zoom]
+				cam(heed)
+				_peek = true
 	var p: Person = place.folk.get(who) if place else null
 	if who == "You": p = you
 	if p and alias != "*": p.talking = 0.6 + text.length() * 0.03
@@ -434,12 +455,89 @@ func say(who: String, text: String, alias := "") -> void:
 ## Several lines: [who, what] each. A plain string is somebody noticing something: nobody says it, so there's no name on it.
 func talk(lines: Array) -> void:
 	busy += 1
+	_wordy = {}
+	for l: Variant in lines: if l is Array and l[0] != "You": _wordy[l[0]] = _wordy.get(l[0], 0) + 1
 	for l: Variant in lines:
 		if l is Callable: await l.call()
 		elif l is String: await say("You", l, "*")
 		else: await say(l[0], l[1], l[2] if l.size() > 2 else "")
+	_wordy = {}
 	ui.hush()
+	if _peek and stage.watch == heed: # and back to whatever it was on
+		stage.watch = _was_on[0] if is_instance_valid(_was_on[0]) else null
+		stage.want_zoom = _was_on[1]
+	_peek = false
 	busy -= 1
+
+
+var _was_on := [null, 0.0]
+var _peek := false # the picture's gone to somebody for as long as they're talking
+var _wordy := {} # how many lines each of them has got, this time
+
+
+## Whoever that is, if they're here and can be looked at.
+func body(who: String) -> Node3D:
+	if place == null: return null
+	var n: Node3D = place.folk.get(who)
+	if n == null and place.things.has("@" + who): n = place.things["@" + who].node
+	return n if is_instance_valid(n) and n.is_visible_in_tree() else null
+
+
+## Whether they're meant to be out of sight.
+func shouting(who: String) -> bool:
+	var d: Dream = story.dreams.get(G.place.trim_prefix("dream_"))
+	return d != null and who in d.far_off
+
+
+## Somebody with a few things to say who's nowhere near comes hurrying up, from just off the picture.
+func _fetch(who: String) -> bool:
+	var p: Person = place.folk.get(who)
+	if p == null or p != heed or p.pose != "stand" or riding or not G.place.begins_with("dream_") or shouting(who): return false
+	if p.position.distance_to(you.position) < 17.0 or absf(place.floor_at(p.position) - place.floor_at(you.position)) > 2.0: return false
+	var corners := place.path(you.position, p.position)
+	if corners.size() < 2: return false
+	var way: Array[Vector3] = [corners[0]] # a step at a time, all the way
+	for i in range(1, corners.size()):
+		var n := maxi(1, ceili(corners[i].distance_to(corners[i - 1])))
+		for k in n: way.append(corners[i - 1].lerp(corners[i], (k + 1.0) / n))
+	var stop := Vector3.INF
+	var from := Vector3.INF
+	var gone := 0.0
+	for i in range(1, way.size()):
+		gone += way[i].distance_to(way[i - 1])
+		if stop == Vector3.INF and gone > 2.6: stop = way[i]
+		if gone > stage.want_zoom * 0.95 and place.floor_at(way[i]) > -8.0: # out of the picture, whichever way it is
+			from = way[i]
+			break
+	if from == Vector3.INF or stop == Vector3.INF: return false
+	p.position = Vector3(from.x, place.floor_at(from), from.z)
+	_come(p, who, stop)
+	return true
+
+
+func _come(p: Person, who: String, to: Vector3) -> void:
+	await walk(p, to, 8.5)
+	if not is_instance_valid(p): return
+	p.face_to(you.position)
+	if place.things.has("@" + who): place.things["@" + who].at = p.position
+
+
+## Somewhere about the face of them.
+func _face_of(n: Node3D) -> Vector3:
+	if n is Person: return n.global_position + Vector3(0, 1.3, 0)
+	var top := 1.6
+	for id: String in place.things: if place.things[id].node == n: top = _top_of(place.things[id])
+	return n.global_position + Vector3(0, top * 0.7, 0)
+
+
+## The camera moves over a bit when somebody's talking from the edge of the picture, or from behind the words.
+func _lean(dt: float) -> void:
+	var to := Vector3.ZERO
+	if not ui.talk.visible or not is_instance_valid(heed) or not heed.is_visible_in_tree() or game_on: heed = null
+	if heed:
+		var at := _face_of(heed)
+		if at.distance_to(stage.focus) < EARSHOT: to = stage.over_to(stage.focus, [you.global_position + Vector3(0, 0.9, 0), at])
+	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
 
 func ask(who: String, text: String, options: Array) -> int:
@@ -642,6 +740,7 @@ func _process(dt: float) -> void:
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
+	_lean(dt)
 	if busy == 0:
 		var closer := Input.get_axis("g_near", "g_farther")
 		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))
@@ -657,7 +756,7 @@ func _process(dt: float) -> void:
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
 const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
 	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
-	["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
+	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0
 var _told := {} # how long each has been up
@@ -688,6 +787,7 @@ func _would_help(tip_: String) -> bool:
 	match tip_:
 		"walk", "run": return G.day == 1 or story.rounds.sandbox.on() and story.rounds.season.rested() == 0
 		"arrow": return ui.target != null
+		"run_on": return _ran > 45.0 and not Settings.run_on
 		"bag": return not G.keeps.is_empty()
 		"tool": return tool_id() != "" and place.bright and near != "" and story.now.has("tool")
 		"swap": return tools().size() > 1 and place.bright

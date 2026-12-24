@@ -122,8 +122,9 @@ func tick(dt: float) -> void:
 	for i in _up.size():
 		var n: Node3D = _up[i][0]
 		n.rotation.z = sin(_t * 0.7 + i) * 0.05
-		n.position.y = 0.0 if not free else 3.0 + sin(_t * 0.5 + i) * 0.6
+		if free: n.position.y = 3.0 + sin(_t * 0.5 + i) * 0.6
 		if free: n.position.x = fposmod(n.position.x + dt * (2.0 + i % 3), 94.0)
+	if not free: make_way(you(), dt)
 	for id: String in ["string", "string2"]: node(id).rotation.z = sin(_t * 1.4) * 0.08
 	if node("grey"): node("grey").rotation.z = sin(_t * 0.4) * 0.02
 	if g.busy > 0: return
@@ -135,6 +136,19 @@ func tick(dt: float) -> void:
 			Sound.play("whoosh", -8.0)
 			g.leap(q[1], 6.0, 1.8)
 			return
+
+
+## They're polite. If you're behind one it goes up a bit, till you can be seen under it.
+func make_way(at_: Vector3, dt: float) -> void:
+	for q: Array in _up + ([[node("grey"), Vector3.ZERO]] if node("grey") and G.step_id != "balloon_big" else []):
+		var n: Node3D = q[0]
+		var r: float = 5.4 if n == node("grey") else 2.6 + (_up.find(q) % 3) * 0.6
+		var d := (n.position - at_) * Vector3(1, 0, 1)
+		var along := (d.x + d.z) * 0.7071
+		var to := 0.0
+		if absf(d.x - d.z) * 0.7071 < r + 1.6 and along > -1.0: # that's which way the camera is
+			to = clampf(at_.y + 0.4 + along * 0.625 + (r + 1.6) * 1.18 - 3.4 - r, 0.0, 14.0) if along < 15.0 + r else 0.0
+		n.position.y = lerpf(n.position.y, to, 1.0 - exp(-dt * 2.2))
 
 
 func _pim(_id: String) -> void:

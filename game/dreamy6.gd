@@ -51,7 +51,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var q := i * TAU / 12
 				m.ball(up + v(sin(q), 0, cos(q)) * r * 0.26, v(r * 0.78, r * 1.06, r * 0.78), a if i % 2 else b, 15, 0.16, 9, 14)
 			if o.has("words"):
-				m.box(up + v(0, 0, r * 1.03), v(r * 1.75, r * 0.62, 0.12), Color("fff8e8"), 15, 0.3).say(up + v(0, 0, r * 1.03 + 0.08), v(0, 0, 0), str(o.words), r * 0.26, INKY)
+				m.box(up + v(0, 0, r * 1.03), v(r * maxf(1.75, str(o.words).length() * 0.112 + 0.1), r * 0.62, 0.12), Color("fff8e8"), 15, 0.3).say(up + v(0, 0, r * 1.03 + 0.08), v(0, 0, 0), str(o.words), r * 0.26, INKY)
 			m.cyl(up + v(0, -r * 1.16, 0), 0.24, 0.4, 0.4, a, 15, 0.1, 10)
 			m.bar(v(0, 0, 0), up + v(0, -r * 1.12, 0), 0.05, Color("e8d8b0"))
 			m.light(up + v(0, 0, r), a.lightened(0.4), 1.4, r * 2.6)
@@ -88,6 +88,20 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.bar(v(0, 4.6, 0), v(0, 40, 0), 0.07, INKY).light(v(0, 2.8, 0), Color("ffd070"), 2.6, 8.0)
 			m.box(v(1.3, 1.3, 0.9), v(0.4, 0.9, 0.1), Color("6a3a24"), 1)
 			for i in 6: m.ball(v(1.22 + (i % 2) * 0.16, 1.0 + (i / 2) * 0.26, 0.97), Vector3.ONE * 0.06, Color("ffe8a0"), 0, 1.4)
+		"d_shaftrail": # what it runs up, with a rung every so often to count
+			m.size = v(0, 0, 0)
+			var rh: float = o.get("h", 40.0) + 6.0
+			for x: float in [-1.0, 1.0]: m.bar(v(-1.75 + x * 1.5, -5, -1.75 - x * 1.5), v(-1.75 + x * 1.5, rh, -1.75 - x * 1.5), 0.09, INKY)
+			for i in int((rh + 5.0) / 1.6): m.bar(v(-3.25, -5 + i * 1.6, -0.25), v(-0.25, -5 + i * 1.6, -3.25), 0.05, GOLD.darkened(0.45))
+		"d_landing": # a floor, seen from the elevator: it's all on the far side of it
+			m.size = v(0, 0, 0)
+			var gc := Color(str(o.get("c", "8a3a40")))
+			m.cyl(v(-5.0, -0.5, -5.0), 5.6, 5.4, 1.0, gc, int(o.get("pat", 4)), 0.05, 28)
+			m.cyl(v(-5.0, -1.1, -5.0), 5.2, 3.6, 0.5, gc.darkened(0.4), 9, 0.05, 28)
+			for x: float in [-1.4, 1.4]: # and the gate
+				m.bar(v(-1.45 + x, 0, -1.45 - x), v(-1.45 + x, 2.6, -1.45 - x), 0.08, GOLD, 0, 0.2)
+			m.bar(v(-2.85, 2.6, -0.05), v(-0.05, 2.6, -2.85), 0.09, GOLD, 0, 0.2).ball(v(-1.45, 2.9, -1.45), Vector3.ONE * 0.24, Color("ffe08a"), 0, 1.4)
+			m.light(v(-4.4, 3.4, -4.4), Color("ffd8a0"), 2.0, 9.0)
 		"d_arch": # what's holding the floors up
 			m.size = v(0, 0, 0)
 			var w: float = o.get("w", 12.0)
@@ -131,7 +145,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(w, 1.4, w)
 			for i in 3: m.box(v(0, 0.24 + i * 0.44, 0), v(w - i * 0.9, 0.46, w - i * 0.9), Color("b8a888").lightened(i * 0.08), 13)
 			for x: float in [-1.0, 1.0]: m.ball(v(x * w * 0.4, 1.0, w * 0.4), Vector3.ONE * 0.24, Color("ffd080"), 0, 1.6)
-			if o.has("words"): m.box(v(0, 0.55, w / 2 + 0.04), v(w * 0.62, 0.62, 0.1), GOLD, 0, 0.15).say(v(0, 0.55, w / 2 + 0.11), v(0, 0, 0), str(o.words), 0.42, INKY)
+			if o.has("words"): m.box(v(0, 0.55, w / 2 + 0.04), v(w * 0.8, 0.95, 0.1), GOLD, 0, 0.15).say(v(0, 0.55, w / 2 + 0.11), v(0, 0, 0), str(o.words), 0.78, INKY)
 			m.light(v(0, 2.0, w * 0.5), Color("ffc878"), 2.4, w * 1.6)
 		"d_bigspoonup":
 			m.size = v(0, 0, 0)

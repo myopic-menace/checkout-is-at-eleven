@@ -35,7 +35,8 @@ func build() -> void:
 		var x := 4.0 + fmod(i * 23.9, 62.0)
 		var z := 4.0 + fmod(i * 14.3, 52.0)
 		if Vector2(x, z).distance_to(Vector2(60, 50)) > 5.0 and Vector2(x, z).distance_to(Vector2(52, 44)) > 4.0: add("m_wheat", x, z, i * 37, {"w": 5.0})
-	for i in 6: add("m_hutch", [12.0, 20.0, 34.0, 56.0, 62.0, 8.0][i], [12.0, 6.6, 8.0, 10.0, 22.0, 44.0][i], [30, 10, 0, -10, -40, 60][i], {"n": i * 2 + 1 if i == 2 else i * 2}, {"solid": true, "id": "house" if i == 2 else "hutch%d" % i, "name": "The dark house" if i == 2 else "A house with its light on", "look": "Somebody's in. Somebody's doing a crossword."})
+	for i in 6: add("m_hutch", [12.0, 20.0, 34.0, 56.0, 62.0, 8.0][i], [12.0, 6.6, 8.0, 10.0, 22.0, 44.0][i], [30, 10, 0, -10, -40, 60][i], {"n": i * 2 + 1 if i == 2 else i * 2, "dark": i == 2}, {"solid": true, "id": "house" if i == 2 else "hutch%d" % i, "name": "The dark house" if i == 2 else "A house with its light on", "look": "Somebody's in. Somebody's doing a crossword."})
+	p.things["house"].at = Vector3(34.0, p.floor_at(Vector3(34, 0, 9.9)), 9.9) # the front step
 	for i in 4: add("m_postlamp", LAMPS[i].x, LAMPS[i].y, 0, {"n": 1 if ch else 0}, {"id": "lamp%d" % i, "name": "A lamp", "solid": true})
 	me("The Lighthouse", 52, 44, 60, 1.6, {"lit": 1})
 	add("d_moon", 10, 26, 30, {}, {"y": 0.0, "s": 0.8}).position.y = 9.0

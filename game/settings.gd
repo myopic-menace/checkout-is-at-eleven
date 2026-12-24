@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed", "reading", "run_on", "rumble", "near", "big", "buttons", "wobble"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed", "reading", "run_on", "rumble", "near", "big", "huge", "buttons", "wobble"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -20,11 +20,39 @@ var rumble := true
 var near := 1.0 # how much closer or farther than usual you like to look
 var buttons := {} # what's been moved, see controls.gd
 var wobble := true # the picture jumps when something big lands
+var huge := false # and bigger again, for what's said, what's wanted and what's worth knowing
 var big := false # bigger words, and bigger everything they're written on
 
 
 ## How everything on the page was to begin with. The buttons have a page, and a way back, of their own.
-const USUAL := {"music": 0.6, "sound": 0.8, "pixels": 2, "outlines": true, "level": 1, "full": true, "speed": 0, "reading": 1, "run_on": false, "rumble": true, "big": false, "wobble": true}
+const USUAL := {"music": 0.6, "sound": 0.8, "pixels": 2, "outlines": true, "level": 1, "full": true, "speed": 0, "reading": 1, "run_on": false, "rumble": true, "big": false, "huge": false, "wobble": true}
+
+
+## What goes with a saved game, and not with the computer: two people can share one, and neither gets the other's.
+const THEIRS := ["level", "big", "huge", "reading", "run_on", "buttons"]
+var _changed_at_home := {} # what's been changed on the title page, which goes for whichever game's opened next
+
+
+func note_theirs(playing: bool) -> void:
+	var l := {}
+	for k: String in THEIRS: l[k] = get(k).duplicate(true) if get(k) is Dictionary else get(k)
+	if playing: G.flags["ways"] = l
+	else: _changed_at_home = l
+
+
+## A saved game's been opened: everything how they like it. One that's never said keeps what's here now.
+func take_theirs() -> void:
+	var l: Dictionary = _changed_at_home if not _changed_at_home.is_empty() else G.flags.get("ways", {})
+	_changed_at_home = {}
+	for k: String in THEIRS:
+		if not l.has(k): continue
+		if get(k) is int: set(k, int(l[k]))
+		elif typeof(l[k]) == typeof(get(k)): set(k, l[k].duplicate(true) if l[k] is Dictionary else l[k])
+	level = clampi(level, 0, LEVELS.size() - 1)
+	reading = clampi(reading, 0, 3)
+	note_theirs(true)
+	Controls.set_up()
+	save()
 
 
 func back_to_usual() -> void:
@@ -51,6 +79,7 @@ func by(gentle: float, regular: float) -> float:
 
 
 func save() -> void:
+	if Game.me and Game.me.robot == null: note_theirs(Game.me.playing)
 	var f := ConfigFile.new()
 	for k: String in KEPT:
 		f.set_value("game", k, get(k))

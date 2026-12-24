@@ -11,6 +11,7 @@ func _init() -> void:
 	key = "tide"
 	room = 4
 	guest = "Leon"
+	far_off = ["Leon"] # you're racing back to him
 	called = "Low Tide"
 
 
@@ -106,7 +107,7 @@ func _boat(id: String) -> void:
 
 func _press(id: String) -> void:
 	Sound.play("fizz")
-	g.bark({"wave0": "Flat calm.", "wave1": "It broke, very politely, on the butter dish.", "wave2": "That was a small one. It's gone to be a napkin."}[id])
+	g.bark(["It broke, very politely, on the butter dish.", "That was a small one. It's gone to be a napkin.", "Flat calm."][clampi(so_many("tide_cloth"), 0, 2)])
 	await g.wait(0.5)
 
 

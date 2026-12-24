@@ -191,8 +191,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				for z: float in [-1.0, 1.0]:
 					for i in int(w / 0.62): 
 						if (i * 7 + j * 3) % 11 != 0: m.cyl(v(-w / 2 + 0.4 + i * 0.62, 0.4 + j * 1.05, z * 0.45), 0.22, 0.2, 0.5, cs[(i + j) % 2].darkened((i * 5 % 4) * 0.09), 0, 0.55, 6).cyl(v(-w / 2 + 0.4 + i * 0.62, 0.9 + j * 1.05, z * 0.45), 0.2, 0.2, 0.08, Color("e8dcc0"), 0, 0, 6)
-			m.box(v(0, 4.9, 0), v(3.4, 0.9, 0.2), Color("fff4dc"), 0, 0.5)
-			for z: float in [-1.0, 1.0]: m.say(v(0, 4.9, z * 0.13), v(0, 0 if z > 0 else 180, 0), ["SUN", "RAIN", "SNOW", "THUNDER"][n % 4], 0.62, Color("6a2a34"), "bold")
+			m.box(v(0, 5.4, 0), v(5.2, 1.5, 0.2), Color("fff4dc"), 0, 0.5) # clear of the snow
+			for z: float in [-1.0, 1.0]: m.say(v(0, 5.4, z * 0.13), v(0, 0 if z > 0 else 180, 0), ["SUN", "RAIN", "SNOW", "THUNDER"][n % 4], 1.05, Color("6a2a34"), "bold")
 			if n % 4 == 2:
 				for i in int(w / 1.4): m.ball(v(-w / 2 + 0.7 + i * 1.4, 4.5, 0), v(0.95, 0.26, 0.9), WHITE, 15, 0.14, 5, 9)
 			m.light(v(0, 3.4, 3.0), cs[1], 2.4, 11.0)

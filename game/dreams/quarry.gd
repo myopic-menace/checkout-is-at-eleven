@@ -97,7 +97,7 @@ func _sol(_id: String) -> void:
 
 func _oil(id: String) -> void:
 	Sound.play("fizz", -8.0)
-	g.bark({"wheel0": "Pssst. It stops, in the middle of an \"ee\".", "wheel1": "Lemon-fresh, and silent as a cheese.", "wheel2": "That's the lot. Listen. No. LISTEN."}[id])
+	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese.", "That's the lot. Listen. No. LISTEN."][clampi(so_many("quarry_oil"), 0, 2)])
 	await g.wait(0.6)
 
 

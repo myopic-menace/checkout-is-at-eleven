@@ -24,6 +24,10 @@ func after(_id: String) -> void: pass
 func tick(_dt: float) -> void: pass
 ## What's to be moved when the dream's had a second time, for rounds.gd.
 func again() -> void: pass
+## Who's a long way off on purpose, and stays there to shout. Anybody else comes over when they've something to say.
+var far_off := []
+## Anything that moves over when you're behind it, so you can be seen. How long it's been, or a great deal for at once.
+func make_way(_at: Vector3, _dt: float) -> void: pass
 ## Something in it's been used that it sees to by itself. Whether it has.
 func pressed(_id: String) -> bool: return false
 ## Where to head first, on the way to somewhere that can't just be walked to.
@@ -37,7 +41,7 @@ var _new := {} # everything it remembers, as it was before anybody had set foot 
 func _forget() -> void:
 	var first := _new.is_empty()
 	for q: Dictionary in get_property_list():
-		if not int(q.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE or q.name in ["g", "s", "p", "key", "room", "guest", "own", "called", "lines", "fixes", "ch", "titles", "stand", "_new"]: continue
+		if not int(q.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE or q.name in ["g", "s", "p", "key", "room", "guest", "own", "called", "lines", "fixes", "ch", "titles", "stand", "_new", "far_off"]: continue
 		var is_: Variant = _new.get(q.name) if not first else get(q.name)
 		if is_ is Array or is_ is Dictionary: is_ = is_.duplicate(true)
 		if first: _new[q.name] = is_
@@ -124,7 +128,9 @@ func sock(x: float, z: float) -> void:
 		add("d_oddsock", x, z, 45, {"n": Keeps.SOCKS.find("sock_" + key)}, {"id": "sock_" + key, "name": "An odd sock", "free": true, "s": 1.3})
 
 
+var _cover := "d85a6a" # what colour its blanket is
 func bed(x: float, z: float, turn := 0.0, c := "d85a6a", hidden := false) -> void:
+	_cover = c
 	var n := add("bed", x, z, turn, {"c": c}, {"id": "bed", "name": "The bed", "s": 1.35, "free": true})
 	p.things["bed"].reach = 2.0
 	n.visible = not hidden
@@ -133,6 +139,20 @@ func bed(x: float, z: float, turn := 0.0, c := "d85a6a", hidden := false) -> voi
 func at(id: String) -> Vector3: return p.things[id].at if p.things.has(id) else Vector3.ZERO
 func node(id: String) -> Node3D: return p.things[id].node if p.things.has(id) else null
 func you() -> Vector3: return g.you.position
+
+
+## How many of a step's things were done before this one. What's said about the last of them ought to be said last.
+func so_many(step: String) -> int:
+	return G.flags.keys().filter(func(k: String) -> bool: return k.begins_with(step + ":")).size()
+
+
+var _hats := {}
+## One of these, and not one that's been said lately: they all get a turn first.
+func pick(hat: String, l: Array) -> String:
+	if _hats.get(hat, []).is_empty():
+		_hats[hat] = l.duplicate()
+		_hats[hat].shuffle()
+	return _hats[hat].pop_back()
 
 
 ## Grows something, or shrinks it to nothing.
@@ -240,7 +260,7 @@ func hop(high := 5.0, secs := 1.2) -> void:
 func tuck(back: Callable) -> void:
 	var n := node("bed")
 	g.cam(n, g.home_zoom() * 0.62)
-	await g.play(Small.Bed.new({"who": guest}))
+	await g.play(Beds.make(guest, key, _cover))
 	G.done("dream_" + key)
 	Sound.play("win")
 	await s.strays.choose(key)

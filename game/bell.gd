@@ -8,13 +8,23 @@ extends RefCounted
 class Night extends RefCounted:
 	signal over
 
-const LONG := 160.0
+const LONG := 135.0
 ## [what it's called, what they say, its colour]
 const THINGS := [["towels", "They're all wet, and so's the wall.", "ff7fa8"], ["ice", "It's for the dream. It's boiling in there.", "8ae0ff"], ["cocoa", "The big mug. The BIG mug.", "e09a50"], ["a pillow", "This one's got somebody else's dream in it.", "f4ead6"]]
 const SPOTS := [[24.5, 19.0], [44.4, 16.4], [35.0, 18.0], [16.4, 21.5]]
 const LOOSE := [["a small whale", "d_whale", {}, 0.3], ["an alarm clock", "d_ringing", {}, 0.8], ["a sheep", "d_sheep", {"n": 0, "hat": 1}, 1.0], ["a wild cushion", "d_pillowblock", {"n": 1, "w": 1.4}, 0.6], ["somebody's left mitten", "d_mitten", {"c": "ff7ab0", "face": 1}, 1.0]]
 const DOORS := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
-const THANKS := ["Oh, you're a dream.", "Bless you. Goodnight.", "Is it morning? No? Good.", "That's the one. Mmf.", "You're very quick. Do you sleep?", "I'd have come myself, but I'm in the sea."]
+const THANKS := ["Oh, you're a dream.", "Bless you. Goodnight.", "Is it morning? No? Good.", "That's the one. Mmf.", "You're very quick. Do you sleep?", "I'd have come myself, but I'm in the sea.",
+	"Shh. It's only just gone back to sleep.", "Put it on the end of the bed. There IS an end. Keep walking.", "I'd tip you, but I've only got dream money. It's all got my face on.", "Oh, lovely. Is it still today?", "You've saved a sheep's life. I'll explain in the morning.", "I'll take it from here. Wherever here is.", "Thank you. And thank whoever's behind you.",
+	"Perfect. It was a very specific emergency.", "I've rung the bell twice. Once was me, once was the bell.", "Goodnight. Or good morning. Good something.", "I'd get up, but there's a lot of me asleep.", "Ah. That's what I was missing. That, and my shoes.", "You were here before I rang. I've written it down.", "Tell the front desk they're doing a lovely job. That's you, isn't it?",
+	"I was going to manage without. I managed for eleven minutes.", "Somebody in here asked for it. It might've been me.", "Leave it on the cloud, would you?", "That's twice you've saved the evening. I missed the first one.", "Marvelous. Mind the third step. It's mine.", "Mmf. Mmf mmf. (That was a thank you.)", "I'll sleep like a log. Like a whole forest.",
+	"Is it raining, or is that in here?", "You've got a kind knock.", "I'll never forget this. I will. But it was very nice of you.", "It's just how I dreamed it. Exactly how.", "There's a spare one for you, if you ever stop."]
+## And some are always in the same room: said there, now and then.
+const OWN := {1: "Come in, dear. No, don't. Lovely. Hum a bit on your way out.", 2: "Careful, it's a long way down. It's a long way up, too.", 3: "Sorry, I was on the other line.", 4: "Just leave it at the shallow end.", 5: "You wouldn't have any syrup? No. No, it's late.", 6: "Forty-one. Forty-two. Thank you. Forty... oh.", 7: "I'd put that on a card, if I still did cards.",
+	8: "It's gone off a bit, over in the corner. It'll be sunny by four.", 9: "I'm not asleep. I'm practicing.", 10: "Zzz. (He's got his hand out for it already.)", 12: "Mind the cups. There aren't any cups. Mind them anyway."}
+## What goes by while you're out there.
+const BY := ["A sleepwalker goes by, carrying their own pillow, like a cat being taken to the vet.", "The ice machine says something in its sleep.", "There's a light on in the pool. There isn't a light in the pool.", "Somebody's left a pair of slippers outside a door, for polishing.", "A dream's got out under a door. It has a look at the lot, and goes back in.", "The sign buzzes. It's trying to hum.", "Two moths are having a disagreement about a lamp.", "An owl asks who. You tell it.",
+	"The vending machine drops something, all by itself. It sounds pleased.", "Far off, a train that doesn't stop here thinks about it.", "There's a smell of toast. Nobody's making toast.", "The whole motel breathes in. You wait. There it goes."]
 const GONE := ["They've nodded off again. They'll have forgotten by morning.", "Too late. It's all gone quiet in there.", "There's snoring. That's a sort of answer."]
 
 var g: Game
@@ -37,6 +47,10 @@ var _load: Node3D
 var _step := {}
 var _t := 0.0
 var _night: Night
+var _thanks: Array = []
+var _by: Array = []
+var _owned: Array = [] # rooms that have said their own thing tonight
+var _odd := 0.0
 
 
 func start() -> void:
@@ -53,6 +67,8 @@ func start() -> void:
 	missed = 0
 	_next = 1.5
 	_three = false
+	_owned = []
+	_odd = 14.0
 	_t = 0.0
 	G.hour = 23.0
 	s.town.settle()
@@ -186,8 +202,18 @@ func use(id: String) -> void:
 			return
 		hand.erase(q.what)
 		_carry()
-		_did(q, THANKS[randi() % THANKS.size()])
+		var own: bool = OWN.has(n) and randf() < 0.3 and not n in _owned
+		if own: _owned.append(n)
+		_did(q, OWN[n] if own else _next_of(_thanks, THANKS))
 		return
+
+
+## The next one out of the hat. It's not filled up again till they've all been said, however many nights that takes.
+func _next_of(hat: Array, l: Array) -> String:
+	if hat.is_empty():
+		hat.append_array(l)
+		hat.shuffle()
+	return hat.pop_back()
 
 
 func _did(q: Dictionary, words: String) -> void:
@@ -253,6 +279,10 @@ func tick(dt: float) -> void:
 	left -= dt
 	g.stage.want_zoom = maxf(g.stage.want_zoom, 15.0)
 	var through := 1.0 - left / LONG
+	_odd -= dt
+	if _odd <= 0.0 and g.ui.barks.is_empty(): # it's quiet enough to notice things
+		_odd = randf_range(20.0, 32.0)
+		g.bark(_next_of(_by, BY))
 	if left > 8.0: _next -= dt
 	if _next <= 0.0:
 		_next = maxf(3.0, Settings.by(9.5, 7.6) - hard() * 0.22 - through * 2.4)

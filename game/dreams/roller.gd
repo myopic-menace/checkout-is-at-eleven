@@ -129,7 +129,7 @@ func _june(_id: String) -> void:
 
 func _glitter(id: String) -> void:
 	Sound.play("vacuum", -6.0)
-	g.bark({"glitter0": "Up it goes. The vacuum's got a disco in it now.", "glitter1": "Some of that was sequins. One was a tooth.", "glitter2": "Done. It's very slippery underneath. Oh. It's VERY slippery."}[id])
+	g.bark(["Up it goes. The vacuum's got a disco in it now.", "Some of that was sequins. One was a tooth.", "Done. It's very slippery underneath. Oh. It's VERY slippery."][clampi(so_many("roller_glitter"), 0, 2)])
 	await g.wait(0.6)
 
 
@@ -168,7 +168,7 @@ func _pair(dt: float) -> bool:
 	var near_ := you().distance_to(at("@June")) < Settings.by(6.5, 5.0)
 	if near_: _near += dt * (1.0 if g.robot == null else 8.0)
 	var was := int(_near / 4.0)
-	g.ui.goal("Stay with June", ["She's holding on to nothing, with both hands.", "She's let go of the notebook.", "She's humming.", "She's gone BACKWARDS.", "She's stopped looking at the judges."][mini(int(_near / 3.2), 4)] if near_ else "Catch up! She's off!")
+	g.ui.goal("Stay with June", ["She's holding on to nothing, with both hands.", "She's let go of the notebook.", "She's humming.", "She's gone BACKWARDS.", "She's stopped looking at the judges."][mini(int(_near / 3.2), 4)] if near_ else ["Catch up! She's off!", "She's looking round for you.", "She's doing a slow bit. It's so you can catch up.", "She's left a gap. It's you-shaped."][int(_near / 3.2) % 4])
 	if int(_near / 4.0) != was: Sound.play("chime", -8.0)
 	return _near >= 16.0
 

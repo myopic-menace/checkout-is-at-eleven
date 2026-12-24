@@ -11,6 +11,7 @@ var place: Place
 var world: Node3D
 var focus := Vector3.ZERO
 var watch: Node3D # what the camera follows, instead of the player
+var lean := Vector3.ZERO # how far it's moved over, so that whoever's talking can be seen
 var zoom := 11.5
 var want_zoom := 11.5
 var shake := 0.0
@@ -188,7 +189,7 @@ func _process(dt: float) -> void:
 	cam.size = zoom
 	var bg := env.background_color.srgb_to_linear()
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and (place.sky or place.beyond) else 0.0))
-	var target := focus
+	var target := focus + lean
 	shake = maxf(0.0, shake - dt * 1.4)
 	if shake > 0.0 and Settings.wobble:
 		target += Vector3(randf() - 0.5, randf() - 0.5, randf() - 0.5) * shake * 0.6
@@ -203,6 +204,22 @@ func _process(dt: float) -> void:
 	var s := size.y / float(get_tree().root.size.y) * _dots
 	_shot.size = Vector2(view.size) * s
 	_shot.position = Vector2(-s - (x - sx) * s, -s + (y - sy) * s)
+
+
+## How far to move over for all of these to be well in the picture, clear of the edges and of what's being said. The last ones matter most.
+func over_to(at: Vector3, all: Array[Vector3]) -> Vector3:
+	var b := cam.global_basis
+	var wide := want_zoom * float(view.size.x) / view.size.y
+	var x := 0.0
+	var y := 0.0
+	for q in all:
+		var v := q - at
+		x += _into(v.dot(b.x) - x, -wide * 0.38, wide * 0.38)
+		y += _into(v.dot(b.y) - y, -want_zoom * 0.1, want_zoom * 0.34)
+	return b.x * x + b.y * y
+
+
+static func _into(v: float, lo: float, hi: float) -> float: return minf(v - lo, 0.0) + maxf(v - hi, 0.0)
 
 
 func to_screen(p: Vector3) -> Vector2:

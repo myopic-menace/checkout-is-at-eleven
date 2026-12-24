@@ -140,7 +140,7 @@ func _label(id: String) -> void:
 		tries += 1
 		if i == q[2] or tries > 3: break
 	Sound.play("paper", -4.0)
-	g.bark("You write it out in your best. It takes up the whole card.")
+	g.bark(pick("card", ["You write it out in your best. It takes up the whole card.", "You do a border. It's only little dots, but they're your dots.", "The ink's wet. You blow on it. The card says thank you, in very small print.", "You underline it once. Twice would be showing off."]))
 
 
 func _doors() -> void:

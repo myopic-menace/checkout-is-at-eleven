@@ -16,6 +16,7 @@ func _init() -> void:
 	key = "luggage"
 	room = 9
 	guest = "Odette"
+	far_off = ["The Case"] # you're inside it, for some of what it says
 	called = "Lost Luggage"
 
 

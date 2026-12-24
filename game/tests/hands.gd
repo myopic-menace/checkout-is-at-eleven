@@ -128,6 +128,16 @@ func making() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(40)
 	check(page() is Maker, "a new housekeeper gets made")
+	await press(JOY_BUTTON_DPAD_UP) # round to the bottom and back
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(page() is Slots.Naming, "A on the name opens the letters")
+	var spell := page() as Slots.Naming
+	spell.name_ = Array("Megan     ".split(""))
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(page() is Maker and (page() as Maker).called == "Megan", "and any name at all can be spelled")
 	await press(JOY_BUTTON_B)
 	await frames(10)
 	check(page() is Game.TitlePage and g.busy == 0, "B goes back to the title")
@@ -352,6 +362,23 @@ func games() -> void:
 		else: await frames(1)
 	await frames(180)
 	check(score[0] == 1.0, "somebody big can be got off to sleep")
+	for way: String in ["lumps", "shake", "chase", "pair", "all"]: # and all the other ways
+		run.call(Beds.of(way, {"who": "Walt"}))
+		await frames(70)
+		var tuck := page() as Beds.Tuck
+		var took := 0
+		for i in 3600:
+			if tuck.ended: break
+			match way:
+				"lumps", "chase": stick(((tuck.lumps[0][0] - tuck.hand) / 40.0).limit_length(1.0) if not tuck.lumps.is_empty() else Vector2.ZERO)
+				"pair": stick(Vector2(0, clampf((tuck.hers - tuck.mine) * 6.0, -1.0, 1.0)))
+				"shake": if tuck._low() and i % 12 == 0: await press(JOY_BUTTON_A)
+				"all": await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][tuck.ROUND[mini(tuck.n, 7)][1]])
+			await frames(1)
+			took = i / 60
+		stick(Vector2.ZERO)
+		await frames(130)
+		check(score[0] == 1.0, "a bed can be made, the way that's called %s, in %d seconds" % [way, took])
 	run.call(Small.Spot.new({"lines": ["One.", "Two.", "Three."]}))
 	await frames(4)
 	var spot := page() as Small.Spot
@@ -365,6 +392,27 @@ func games() -> void:
 	stick(Vector2.ZERO)
 	await frames(120)
 	check(score[0] == 1.0, "an actor can be kept lit, in %d seconds" % secs)
+	for how: String in ["riders", "calls", "top"]: # up and down in Room 3
+		G.place = "dream_lift"
+		run.call(Lift.shaft(g, how))
+		await frames(50)
+		var lift := page() as Shaft
+		var secs_ := 0
+		var stops := 0
+		var level_ := 0
+		for i in 9000:
+			if lift.ended: break
+			var to: float = (lift.fares[0].to if not lift.fares.is_empty() else 5 if how == "top" else lift.last) * Shaft.GAP
+			var off := to - lift.y
+			stick(Vector2(0, -signf(off)) if absf(off) > 0.5 + lift.speed * lift.speed / 30.0 and lift.landed != roundi(to / Shaft.GAP) else Vector2.ZERO)
+			await frames(1)
+			secs_ = i / 60
+			stops = lift.lands
+			level_ = lift.level_
+		stick(Vector2.ZERO)
+		await frames(90)
+		check(score[0] == 1.0, "the elevator can be driven (%s), in %d seconds, with %d stops, %d of them level" % [how, secs_, stops, level_])
+	g.cam_back()
 	run.call(Small.Sled.new({}))
 	await frames(4)
 	var sled := page() as Small.Sled
@@ -716,6 +764,14 @@ func saving() -> void:
 	await frames(90)
 	await read_on()
 	check(g.playing and g.story.now.id == "room7" and G.tips == 12.5 and G.called == "Robin", "going back picks up where you were")
+	Settings.level = 0 # how they like it goes with their game
+	Settings.save()
+	G.save()
+	Settings.level = 2 # and somebody else has had a go since
+	Settings.take_theirs()
+	check(Settings.level == 0, "and it's as hard as they'd set it, whoever's played since")
+	Settings.level = 1
+	Settings.save()
 	# somebody who put one to one side, the way it used to be
 	var f := FileAccess.open("user://hands.json.old", FileAccess.WRITE)
 	f.store_string(JSON.stringify({"step_id": "two", "called": "Before", "flags": {}, "day": 2}))
