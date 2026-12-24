@@ -194,8 +194,9 @@ func _look_about() -> void:
 		if not all[i][1] is Person: continue
 		for q: Array in g.place.stood:
 			if not is_instance_valid(q[4]) or not q[4].is_visible_in_tree() or q[4] == all[i][1]: continue
-			if absf(at.y - q[1].y) > 0.6 or q[0] in ["bed", "chair", "couch", "stool", "bench"]: continue
-			var in_ := Vector2(at.x - q[1].x, at.z - q[1].z).rotated(deg_to_rad(q[2])).abs()
+			var where: Vector3 = q[4].global_position # some of them move
+			if absf(at.y - where.y) > 0.6 or q[0] in ["bed", "chair", "couch", "stool", "bench"]: continue
+			var in_ := Vector2(at.x - where.x, at.z - where.z).rotated(deg_to_rad(q[2])).abs()
 			if in_.x < q[3].x * 0.5 - 0.12 and in_.y < q[3].y * 0.5 - 0.12: _saw("%s in a %s" % [all[i][0], q[0]], at)
 		var floor_ := g.place.floor_at(at)
 		if g.busy == 0 and absf(at.y - floor_) > 0.6: _saw("%s off the floor by %.1f" % [all[i][0], at.y - floor_], at)
