@@ -135,6 +135,8 @@ func _draw_map() -> void:
 			var r: int = p.room_at[z * p.w + x]
 			if r >= 0: c = Color(p.houses[p.rooms[r].house].o.get("rc", "9a3a34")).lerp(Color(p.houses[p.rooms[r].house].o.get("c", "e0c0a0")), 0.25)
 			img.set_pixel(x, z, c if c.a > 0.0 else Color("120a1c"))
+	for x in 9:
+		for z in 5: img.set_pixel(25 + x, 22 + z, Color("4ac0c8")) # the pool
 	_map = ImageTexture.create_from_image(img)
 
 

@@ -74,7 +74,7 @@ func frame(title: String, hint: String) -> void:
 	draw_rect(area.grow(4), Color(0, 0, 0, 0.5))
 	draw_rect(area, Color("1a1022"))
 	draw_rect(area, UI.LINE, false, 2.0)
-	text(area.position + Vector2(24, 40), title, 30, UI.TEAL, Kit.bold)
+	text(area.position + Vector2(24, 44), title, 38, UI.PINK, Kit.neon)
 	middle(Vector2(area.get_center().x, area.end.y - 18), hint, 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0))) # brighter while it's news
 
 

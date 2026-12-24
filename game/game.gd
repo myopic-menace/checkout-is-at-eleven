@@ -368,19 +368,19 @@ func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
 	var p: Person = place.folk.get(who) if place else null
 	if who == "You": p = you
-	if p: p.talking = 0.6 + text.length() * 0.03
+	if p and alias != "*": p.talking = 0.6 + text.length() * 0.03
 	if robot:
 		await robot.heard(who, text)
 		return
 	await ui.advanced
 
 
-## Several lines: [who, what] each. A plain string is somebody noticing something: nobody says it.
+## Several lines: [who, what] each. A plain string is somebody noticing something: nobody says it, so there's no name on it.
 func talk(lines: Array) -> void:
 	busy += 1
 	for l: Variant in lines:
 		if l is Callable: await l.call()
-		elif l is String: await say("You", l)
+		elif l is String: await say("You", l, "*")
 		else: await say(l[0], l[1], l[2] if l.size() > 2 else "")
 	ui.hush()
 	busy -= 1

@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--read] [--film=folder]
 
 var g: Game
 var until := ""
@@ -15,6 +15,7 @@ var tried := {} # what's been looked at, so nothing's tried twice
 var extras := true
 var aim := ""
 var quick := false
+var read := false # writes down everything that's said
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
 
@@ -29,6 +30,7 @@ func _ready() -> void:
 		if a.begins_with("--rounds="): rounds = int(a.get_slice("=", 1))
 		if a.begins_with("--seed="): seed_ = int(a.get_slice("=", 1))
 		if a == "--quick": extras = false
+		if a == "--read": read = true
 	_start.call_deferred()
 
 
@@ -67,6 +69,7 @@ func snap(what: String) -> void:
 
 func heard(who: String, text: String) -> void:
 	lines += 1
+	if read: print("SAID ", who, ": ", text)
 	if text.contains("\u2014") or text.contains("\u2013"): print("DASH: ", text)
 	if text.length() > 330: print("LONG: ", text)
 	if who != "You" and Art.face(who, "") == null and not Cast.THINGS.has(who) and not Cast.LOOKS.has(who) and not who in ["The Salt", "The Pepper", "The Phone", "Room 11", "The Whale"]: print("NOBODY CALLED: ", who)

@@ -173,7 +173,7 @@ func _lost() -> void:
 
 ## Places on the map that can be gone straight to: [its name, where you'd stand, where it's written].
 func ways() -> Array:
-	var out := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(9, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
+	var out := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(8, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
 		["The clinic", Vector3(80.5, 0, 18.8), Vector2(82, 13)], ["The diner", Vector3(64.5, 0, 37.4), Vector2(64.5, 30.5)], ["The gift shop", Vector3(80.5, 0, 37.4), Vector2(80.5, 31)], ["The pool", Vector3(30.0, 0, 29.6), Vector2(29, 24)],
 		["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(89.6, 33)]]
 	var to: Variant = wanted()

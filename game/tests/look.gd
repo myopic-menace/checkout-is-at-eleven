@@ -51,7 +51,7 @@ func _ready() -> void:
 		for k in 3: await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("%s-%02d.jpg" % [out, i], 0.9)
-		print("SHOT ", a.left(60), " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		print("SHOT ", a.left(60), " \"", g.ui.hints.text, "\"", " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 		for c in g.ui.over.get_children(): c.free()
 		g.ui.hush()
 		i += 1
@@ -91,7 +91,13 @@ func _open(g: Game, what: String) -> void:
 		"cart": # everything Kit sells
 			G.flags["cart"] = {"gold": true, "duck": true, "bell": true, "flag": true, "lamp": true, "ball": true, "wings": true}
 			g.dress_cart()
+		"hint": # the first thing it would tell you here
+			for k in 6: await get_tree().process_frame
 		"spot": g.play(Small.Spot.new({"lines": ["He's doing the walk."]}))
+		"note":
+			g.say("You", "You press the bacon. It sighs, all forty feet of it, and lies down across the coffee.", "*")
+			for k in 30: await get_tree().process_frame
+			g.ui.finish_line()
 		"talk":
 			g.use(g.story.targets(g.story.now)[0])
 			for k in 60: await get_tree().process_frame

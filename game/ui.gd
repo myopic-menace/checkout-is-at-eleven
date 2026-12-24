@@ -321,7 +321,10 @@ func say(who: String, text: String, alias := "") -> void:
 	_mood = "wow" if _heat(text) >= 0.6 else ""
 	_set_face(who)
 	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if painted.visible else SubViewport.UPDATE_ALWAYS
-	talk_name.text = alias if alias != "" else Cast.called(who)
+	var aloud := alias != "*" # or it's only been noticed
+	talk_name.text = "" if not aloud else alias if alias != "" else Cast.called(who)
+	talk_name.visible = aloud
+	talk_text.add_theme_color_override("font_color", TEXT if aloud else Color("e6cfae"))
 	talk_name.add_theme_color_override("font_color", Cast.ink(who))
 	talk_text.text = text
 	Said.note(talk_name.text, text, Cast.ink(who))
@@ -334,7 +337,7 @@ func say(who: String, text: String, alias := "") -> void:
 		c.queue_free()
 	talk_more.text = ""
 	if _face_person:
-		_face_person.talking = 9.0
+		_face_person.talking = 9.0 if aloud else 0.0
 
 
 func finish_line() -> void:
