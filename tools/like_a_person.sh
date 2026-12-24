@@ -18,6 +18,8 @@ parts=(
   "fourth --from=thirteen --gait=run --seed=6"
   "cabins --cabins=light,tuesday,general,fog,traffic,umbrella,echo,snowman,balloons --gait=nosy --seed=7"
   "days --from=rest --rounds=3 --gait=nosy --seed=8"
+  "again1 --again=1 --from=two --until=four --gait=mixed --seed=71" # and the second time round
+  "again2 --again=3 --from=eleven --until=thirteen --gait=nosy --seed=73"
   "motel --sandbox=1 --rounds=3 --gait=nosy --seed=9"
 )
 for q in "${parts[@]}"; do

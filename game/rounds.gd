@@ -334,7 +334,7 @@ func _job(k: String, i: Variant, rng: RandomNumberGenerator) -> Array:
 
 
 ## Somewhere that can be walked to, and isn't on top of anything.
-func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0) -> Vector3:
+func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0, spare := false) -> Vector3:
 	var l := d.nooks()
 	var from: Vector3 = d.p.spots["in"] if on() or g.place != d.p else g.you.position
 	for turn in 160:
@@ -350,11 +350,12 @@ func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0) -> V
 			if way.is_empty() or way[-1].distance_to(at) > 0.36: continue # any farther, and it could be the other side of a drop
 		taken.append(at)
 		return at
+	if spare: return Vector3.INF
 	print("NOWHERE TO PUT IT in ", d.key)
 	return d.p.nearest_free(from)
 
 
-func _spots(n: int, seed_: int, apart := 7.0) -> Array:
+func _spots(n: int, seed_: int, apart := 7.0, more := 0) -> Array: # and some more to pick from, if there's the room
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_
 	var d := s.dream()
@@ -363,6 +364,10 @@ func _spots(n: int, seed_: int, apart := 7.0) -> Array:
 		if d.p.things.has(id): taken.append(d.p.things[id].at * Vector3(1, 0, 1))
 	var out := []
 	for i in n: out.append(spot(d, rng, taken, apart))
+	for i in more:
+		var at := spot(d, rng, taken, apart, true)
+		if at == Vector3.INF: break
+		out.append(at)
 	return out
 
 
@@ -390,7 +395,7 @@ func _together(n: int, seed_: int) -> Array:
 	var d := s.dream()
 	var here := {}
 	for q: Array in d.nooks(): here[(Vector3(q[0], 0, q[1])).distance_to(g.you.position * Vector3(1, 0, 1))] = q
-	if here.is_empty(): return _handy(_spots(n * 3, seed_), n)
+	if here.is_empty(): return _handy(_spots(n, seed_, 7.0, n * 2), n)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = seed_
 	var out := []
@@ -406,7 +411,7 @@ func _together(n: int, seed_: int) -> Array:
 			if d.p.things.values().any(func(t: Dictionary) -> bool: return t.get("use", true) and (t.at * Vector3(1, 0, 1)).distance_to(at) < 1.7): continue
 			out.append(at)
 			if out.size() == n: return out
-	return _handy(_spots(n * 3, seed_), n)
+	return _handy(_spots(n, seed_, 7.0, n * 2), n)
 
 
 ## Somewhere to stand that nobody's standing in already.
@@ -479,7 +484,7 @@ func _clock_or(kind: String, i: int) -> Array:
 func _start_chase(goal: String, q: Array, n: int, a: int) -> void:
 	if chase and not chase.left.is_empty() and is_instance_valid(chase.left[0][0]): return
 	var size: float = {"d_mitten": 0.6, "d_whale": 0.28, "d_toast": 0.5, "clock_": 0.7, "d_globe": 1.4, "d_oddsock": 1.3}.get(q[1], 1.2)
-	chase = Chase.on(g, goal, _handy(_spots(n * 3, a, 5.0), n), func(i: int, at: Vector3) -> Node3D:
+	chase = Chase.on(g, goal, _handy(_spots(n, a, 5.0, n * 2), n), func(i: int, at: Vector3) -> Node3D:
 		var k := _clock_or(q[1], i)
 		return s.dream().add(k[0], at.x, at.z, i * 50, k[1], {"s": size, "y": 0.4 if q[1] in ["d_whale", "d_star"] else 0.0}), [q[2], "Gotcha.", "In the pocket.", "Come here. Come HERE.", "It's laughing at me.", "That one gave itself up."], 3.4 + (a % 3) * 0.5)
 
@@ -558,7 +563,7 @@ func _put_sheep(n: int, a: int) -> void:
 	if _things.has("count"): return
 	_things["count"] = null
 	for i in 9: s.dream().gone("r_flock%d" % i) # they'd only muddle it
-	var l := _handy(_spots(n * 2, a + 17, 4.0), n)
+	var l := _handy(_spots(n, a + 17, 4.0, n), n)
 	for i in n: s.dream().add("d_sheep", l[i].x, l[i].z, i * 50, {"n": 0, "hat": [0, 0, 2, 0, 3][i % 5]}, {"id": "r_sheep%d" % i, "name": "A sheep", "look": "It holds very still, so as to be fair.", "free": true, "s": 1.2})
 
 
