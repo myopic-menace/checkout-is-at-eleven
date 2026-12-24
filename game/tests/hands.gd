@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["sticks", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
+	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -306,6 +306,33 @@ func sticks() -> void:
 		if not g.way_out() and page() == null: break
 		await frames(1)
 	check(page() == null, "and it can be skipped")
+	g.play(Tucked.new()) # the one that's won by not pressing anything
+	await frames(60)
+	await press(JOY_BUTTON_B)
+	await frames(3)
+	check(get_tree().paused, "even the one where you don't press anything")
+	await pick("Skip this bit")
+	for i in 600:
+		if not g.way_out() and page() == null: break
+		await frames(1)
+	check(page() == null, "and that's skipped too")
+
+
+## Something that wants pushing somewhere: the arrow's on it till you've got to it, and then on where it goes.
+func pushing() -> void:
+	await jump("room5")
+	var home := Vector3(60, 0, 20)
+	var was: Dictionary = g.story.now
+	var it := Node3D.new()
+	g.place.add_child(it)
+	g.story.now = {"id": "x", "live": true, "arrow": func() -> Vector3: return home}
+	for far: float in [14.0, 5.0]:
+		it.position = g.you.position + Vector3(far, 0, 0)
+		g.story.herd(it, home, 0.01)
+		g.story._arrow()
+		check((g.ui.target as Vector3).distance_to(home if far < 6.0 else it.position) < 3.0, "the arrow's on the right one of them, from %d away" % far)
+	it.free()
+	g.story.now = was
 
 
 ## Something found, whose it is, and which of it all the arrow goes after.
