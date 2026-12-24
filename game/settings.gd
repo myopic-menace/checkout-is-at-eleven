@@ -2,7 +2,7 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
-const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed", "reading", "run_on", "rumble", "near", "big", "huge", "buttons", "wobble"]
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed", "reading", "run_on", "hop", "rumble", "near", "big", "huge", "buttons", "wobble"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
@@ -15,6 +15,7 @@ var easy: bool: # the gentlest. New things use by()
 var full := true
 var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is kinder to a battery.
 var reading := 1 # how fast people talk: 0 unhurried, 1 as they do, 2 quick, 3 all at once
+var hop := true # onto the cart, when you've been running a bit
 var run_on := false # one press and you keep running, till you stop
 var rumble := true
 var near := 1.0 # how much closer or farther than usual you like to look
@@ -25,11 +26,11 @@ var big := false # bigger words, and bigger everything they're written on
 
 
 ## How everything on the page was to begin with. The buttons have a page, and a way back, of their own.
-const USUAL := {"music": 0.6, "sound": 0.8, "pixels": 2, "outlines": true, "level": 1, "full": true, "speed": 0, "reading": 1, "run_on": false, "rumble": true, "big": false, "huge": false, "wobble": true}
+const USUAL := {"music": 0.6, "sound": 0.8, "pixels": 2, "outlines": true, "level": 1, "full": true, "speed": 0, "reading": 1, "run_on": false, "hop": true, "rumble": true, "big": false, "huge": false, "wobble": true}
 
 
 ## What goes with a saved game, and not with the computer: two people can share one, and neither gets the other's.
-const THEIRS := ["level", "big", "huge", "reading", "run_on", "buttons"]
+const THEIRS := ["level", "big", "huge", "reading", "run_on", "hop", "buttons"]
 var _changed_at_home := {} # what's been changed on the title page, which goes for whichever game's opened next
 
 

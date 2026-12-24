@@ -39,6 +39,7 @@ var manner: Manner # what sort of a place it's got to be
 var cats: Cats # there are five
 var nods: Nods # and there's somebody else's van
 var running := false
+var starts := 0 # and this only counts those
 var goes := 0 # how many times somebody has stopped and gone back to the title
 var _seen_lines := {}
 
@@ -144,12 +145,15 @@ func start() -> void:
 	var spot: Variant = st.get("spot", "in")
 	if G.at.size() == 3 and G.place == st.get("place", "town"): spot = Vector3(G.at[0], 0, G.at[2])
 	var mine := goes
+	var turn := starts
 	if n > 0: # the first morning has an entrance of its own
 		await g.go(st.get("place", "town"), spot, 45.0)
 		if goes != mine: return # they were out of the door again before the lights were up
 	if g.away >= 3: await g.play(Remind.new({"days": g.away, "story": self}))
 	g.away = 0
+	if turn != starts: return
 	await begin_step()
+	if turn != starts: return # and nobody's told about the town once they've gone back to the title
 	rounds.day.pay()
 	await rounds.sandbox.welcome()
 	await nights.morning()
@@ -170,6 +174,7 @@ func strangers() -> void:
 func stop() -> void:
 	running = false
 	goes += 1
+	starts += 1
 	rounds.bell.clean()
 	now = {}
 
@@ -204,7 +209,25 @@ func begin_step() -> void:
 		await advance()
 
 
+## What's been picked in the notes for the yellow arrow to follow. {} is the story, and so is anything that's finished with.
+func follow() -> Dictionary:
+	var id: String = G.flags.get("follow", "")
+	if id == "" or rounds.day.on() or rounds.bell.on: return {}
+	for q: Dictionary in town.jobs():
+		if q.id == id: return q if G.place == "town" and not now.has("live") and g.place.things.has(q.at) else {}
+	G.flags.erase("follow")
+	return {}
+
+
+var _shown := ""
+
 func show_goal() -> void:
+	var f := follow()
+	_shown = f.get("goal", "")
+	if _shown != "":
+		var near := town.whereabouts(f.at)
+		g.ui.goal(_shown, ("By %s." % near if near != "" else "") + ("  After that: %s" % now.goal if now.get("goal", "") != "" else ""))
+		return
 	var l := targets(now)
 	var sub: String = now.get("sub", "")
 	if now.id == "rest": sub = ("All done. Have a wander, or go to bed. The night bell's by it." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
@@ -228,8 +251,10 @@ func wants(id: String) -> bool:
 
 func usable(id: String) -> bool:
 	if wants(id): return true
+	if rounds.bell.on: return false # you've two hands, and they're both spoken for
 	if id == "yourbed" and now.get("id", "").left(2) in ["re", "o_"]: return true # whenever you've had enough
 	var q: Dictionary = g.place.things[id]
+	if not q.has("person") and is_instance_valid(q.node) and not q.node.visible: return false # it hasn't turned up yet
 	return id.begins_with("@") or id.begins_with("soap_") or id.begins_with("sock_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
 
 
@@ -276,6 +301,9 @@ func use(id: String) -> void:
 		await g.talk(["I'll want something off the cart for this. (%s uses it, %s and %s swap it.)" % [Controls.key("tool"), Controls.key("prev"), Controls.key("next")]])
 	elif g.place.things.has(id) and g.place.things[id].look != "":
 		await g.talk([g.place.things[id].look])
+	elif g.place.things.has(id) and g.place.things[id].get("fix", false): # and it isn't its turn
+		await g.talk(["%s. It'll want something off the cart, when you get to it." % g.place.things[id].name])
+	elif id.begins_with("@"): g.bark("Not just now.")
 
 
 ## Whether it'd come to anything.
@@ -376,6 +404,8 @@ func _arrow() -> void:
 	g.ui.target = null
 	g.ui.extra = []
 	if g.busy > 0: return
+	var f := follow()
+	if _shown != f.get("goal", ""): show_goal()
 	var l: Array = targets(now).filter(func(id: String) -> bool: return wants(id) and g.place.things.has(id)) if not now.get("hide", false) else []
 	if not l.is_empty():
 		var id := _least(l)
@@ -384,14 +414,18 @@ func _arrow() -> void:
 	if now.has("arrow"):
 		var to: Variant = now.arrow.call()
 		if to != null: g.ui.target = to
+	if now.has("live") and not _pushed.is_empty() and is_instance_valid(_pushed[0]) and absf(G.seconds - _pushed[1]) < 0.5: # first to what wants pushing, and then to where it goes
+		var it: Vector3 = _pushed[0].position
+		if (it - g.you.position).length() > _pushed[2]: g.ui.target = it + Vector3(0, 2.6, 0)
 	if rounds.day.rule() == "lost": g.ui.target = null
 	var d := dream()
 	if d and d.p == g.place and g.ui.target != null:
 		var first := d.via(g.ui.target)
 		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
-	if G.place == "town":
+	if not f.is_empty(): g.ui.target = g.place.things[f.at].at + Vector3(0, 2.4, 0)
+	if G.place == "town" and not rounds.bell.on:
 		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
-			if g.place.things.has(id): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
+			if g.place.things.has(id) and id != f.get("at", ""): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
 
 
 func with_cart() -> bool:
@@ -426,9 +460,12 @@ func _homeward(at: Vector3, home: Vector3) -> Vector3:
 
 
 ## Something too big to carry, that goes where it's pushed from. Whether it's home yet. It'd rather go home than not.
+var _pushed := [] # what's being pushed about, when it last was, and how near is near enough to be getting on with it
+
 func herd(n: Node3D, home: Vector3, dt: float, near_ := 4.2, pace := 1.7, there := 3.0, wide := 1.4) -> bool:
 	if n == null or not is_instance_valid(n): return false
 	_way_t -= dt
+	_pushed = [n, G.seconds, near_ + 3.0]
 	var p := g.place
 	var at := n.position * Vector3(1, 0, 1)
 	var d := at - g.you.position * Vector3(1, 0, 1)

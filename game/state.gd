@@ -39,43 +39,24 @@ func wipe() -> void:
 	label = ""
 
 
-func save() -> void:
+## Whether it got written down.
+func save() -> bool:
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)
 	d["when"] = int(Time.get_unix_time_from_system())
-	var f := FileAccess.open(path + ".new", FileAccess.WRITE)
-	if f == null:
-		kept.emit(false)
-		return
-	f.store_string(JSON.stringify(d))
-	f.close()
-	if _read(path + ".new").is_empty():
-		kept.emit(false)
-		return # it didn't all get written: what's there already is better
-	if not _read(path).is_empty(): # never let a broken one push out the last good one
-		DirAccess.rename_absolute(path, path + ".bak")
-	DirAccess.rename_absolute(path + ".new", path)
-	kept.emit(true)
+	var ok := Disk.put(path, d)
+	kept.emit(ok)
+	return ok
 
 
-## A saved game, if there's a whole one in that file.
-func _read(from: String) -> Dictionary:
-	if not FileAccess.file_exists(from):
-		return {}
-	var j := JSON.new()
-	if j.parse(FileAccess.get_file_as_string(from)) != OK:
-		return {}
-	return j.data if j.data is Dictionary and j.data.has("step_id") else {}
+## Whether that's a saved game, and not only a bit of one.
+static func fits(d: Dictionary) -> bool:
+	return d.get("step_id") is String and d.step_id != "" and d.get("flags") is Dictionary and d.get("looks", {}) is Dictionary and d.get("keeps", []) is Array
 
 
 ## The saved game. If that one's been damaged, the one before it.
-func saved() -> Dictionary:
-	for end: String in ["", ".new", ".bak"]:
-		var d := _read(path + end)
-		if not d.is_empty():
-			return d
-	return {}
+func saved() -> Dictionary: return Disk.best(path, fits)
 
 
 func restore() -> bool:

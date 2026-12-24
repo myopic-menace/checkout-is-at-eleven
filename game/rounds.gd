@@ -181,9 +181,9 @@ func use(id: String) -> void:
 
 func to_bed() -> void:
 	if not doors() == ["yourbed"]:
-		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "They won't keep. They'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."]) == 0: return
+		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "They won't keep. They'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."], 0) == 0: return
 	else:
-		var i := await g.ask("You", "That's the lot. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit.", "Not yet."])
+		var i := await g.ask("You", "That's the lot. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit.", "Not yet."], 2)
 		if i == 2: return
 		if i == 1:
 			var was := g.busy # it's to be walked about in

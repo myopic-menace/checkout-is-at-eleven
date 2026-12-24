@@ -20,8 +20,8 @@ func steps() -> Array:
 		{"id": "theo", "goal": "Find the guest in Room 3", "sub": "He's under something.", "at": "@Theo", "do": _theo},
 		{"id": "answer", "goal": "Answer some phones", "sub": "Somebody's got to.", "at": ["ph0", "ph1", "ph2"], "verb": "Pick up", "do": _answer},
 		{"id": "board", "goal": "Help The Operator", "sub": "It's got eight arms and nine callers.", "at": "@The Operator", "do": _board},
-		{"id": "red", "goal": "Answer the other phone", "sub": "It isn't on the switchboard.", "at": "red", "verb": "Pick up", "start": _hush, "do": _red},
-		{"id": "storm", "goal": "Clear the line", "sub": "There's weather on it.", "at": ["storm0", "storm1", "storm2"], "tool": "vacuum", "do": _storm, "no": {"duster": "It's a thunderstorm. It isn't dusty.", "iron": "You've ironed out the thunder. The lightning's still creased.", "spray": "You've made it rain up."}},
+		{"id": "red", "goal": "Answer the other phone", "sub": "It isn't on the switchboard. Follow the ringing.", "at": "red", "verb": "Pick up", "start": _hush, "do": _red},
+		{"id": "storm", "goal": "Clear the line", "sub": "There's weather on it. It's blowing about.", "at": ["storm0", "storm1", "storm2"], "tool": "vacuum", "do": _storm, "no": {"duster": "It's a thunderstorm. It isn't dusty.", "iron": "You've ironed out the thunder. The lightning's still creased.", "spray": "You've made it rain up."}},
 		{"id": "fetch", "goal": "Tell Theo there's one he should take", "at": "@Theo", "do": _fetch},
 		{"id": "call", "goal": "Go with him to the big phone", "at": "big", "verb": "Pick up", "do": _call},
 		{"id": "bed", "goal": "Make the bed", "sub": "On the receiver, where it's flat.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -86,6 +86,61 @@ func tick(dt: float) -> void:
 		Sound.play("ring", -20.0, randf_range(0.9, 1.2))
 
 
+	if s.now.get("id", "") == "phones_red" and g.busy == 0: _follow(dt)
+	if G.step_id == "phones_storm": _blow(dt)
+
+
+var _lost := 0.0 # how long you've been listening for it
+var _next := 0.0
+var _warm := -1
+
+
+## There's one phone ringing, in the dark. It's louder the nearer you are, and quicker, and you can feel it in your hands.
+func _follow(dt: float) -> void:
+	_lost += dt
+	var far := (at("red") - you()).length()
+	s.now = s.now.duplicate()
+	s.now["hide"] = _lost < 30.0 and g.robot == null # and after that it shows you
+	_next -= dt
+	var near_ := clampf(1.0 - far / 60.0, 0.0, 1.0)
+	node("red").rotation.z = sin(_t * 50.0) * 0.1 * near_ if fmod(_t, 1.2) < 0.7 else 0.0
+	if _next <= 0.0:
+		_next = lerpf(2.8, 0.75, near_ * near_)
+		Sound.play("ring", lerpf(-22.0, -3.0, near_), 0.5)
+		if Controls.pad and Settings.rumble: for j in Input.get_connected_joypads(): Input.start_joy_vibration(j, near_ * near_ * 0.5, near_ * 0.6, 0.25)
+	var warm := 0 if far > 40.0 else 1 if far > 24.0 else 2 if far > 11.0 else 3
+	if warm != _warm:
+		g.ui.goal("Answer the other phone", ["It's a long way off. Listen.", "That's louder. You're going the right way.", "It's close. The mushrooms are humming.", "It's right here."][warm] if warm > _warm or _warm < 0 else "It's getting fainter. Not that way.")
+		_warm = warm
+
+
+var _homes: Array = []
+var _puff := 0.0 # how long they've been at it
+
+
+## The weather doesn't care to be cleared. It blows off when you come near, not very far, and it gets out of breath.
+func _blow(dt: float) -> void:
+	if _homes.is_empty(): _homes = [at("storm0"), at("storm1"), at("storm2")]
+	if g.busy > 0 or g.robot: return
+	var close := false
+	for i in 3:
+		var id := "storm%d" % i
+		if not p.things.has(id): continue
+		var n := node(id)
+		var from := (n.position - you()) * Vector3(1, 0, 1)
+		var home: Vector3 = _homes[i]
+		var way := (home + Vector3(cos(_t * 0.5 + i * 2.0), 0, sin(_t * 0.7 + i)) * 2.0 - n.position) * Vector3(1, 0, 1) * 0.5
+		if from.length() < 6.5:
+			close = true
+			way = from.normalized() * lerpf(6.4, 0.6, clampf(_puff / 7.0, 0.0, 1.0)) + from.normalized().cross(Vector3.UP) * 1.6
+			if (n.position - home).length() > 8.0: way = way.slide((n.position - home).normalized()) # it's on a line, after all
+		var to := n.position + way * dt
+		if to.x > 3.0 and to.z > 3.0 and to.x < p.w - 3.0 and to.z < p.d - 3.0: n.position = Vector3(to.x, n.position.y, to.z)
+		n.rotation.z = sin(_t * 4.0 + i) * 0.08
+		p.things[id].at = n.position
+	_puff = _puff + dt if close else maxf(0.0, _puff - dt * 0.3)
+
+
 func _theo(_id: String) -> void:
 	await g.talk(["There's a man in a good suit underneath a table, in a forest of telephones. Every one of them is ringing."])
 	await g.talk([["Theo", "If it's for me, I'm out."], ["You", "It's all for you, I think."], ["Theo", "I know. Two hundred and fourteen. I counted them once and I've been under here since."], ["You", "Who are they?"], ["Theo", "Well, you don't answer one. You're busy. Then it's been a week, so you'd have to say sorry. Then it's been a year, and you'd need a REASON."],
@@ -125,6 +180,7 @@ func _red(_id: String) -> void:
 
 
 func _storm(id: String) -> void:
+	_puff = 0.0
 	await g.wait(0.5)
 	g.bark(["Six years of \"I'll call him on the weekend\". Gone.", "It thunders in the bag for a bit, then has a nap.", "The line hums. It's clear all the way through."][clampi(so_many("phones_storm"), 0, 2)])
 

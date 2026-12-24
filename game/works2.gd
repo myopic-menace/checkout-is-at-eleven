@@ -14,6 +14,8 @@ class Strings extends Mini:
 
 	func cell(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-566 + (i % 2) * 318, -226 + i / 2 * 168), Vector2(306, 156))
 
+	func carries(_way: String) -> bool: return true
+
 	func _input(e: InputEvent) -> void:
 		if ended: return
 		var n: int = o.rows.size()
@@ -192,6 +194,8 @@ class Catalogue extends Mini:
 
 	func cell(r: int, c: int) -> Rect2: return Rect2(size / 2 + Vector2(-566 + c * 218, -192 + r * 78), Vector2(210, 60))
 
+	func carries(_way: String) -> bool: return true
+
 	func _input(e: InputEvent) -> void:
 		if ended: return
 		if e.is_action_pressed("g_down"): row = (row + 1) % 6
@@ -265,6 +269,8 @@ class Catalogue extends Mini:
 
 ## Hold to pour, let go at the line, and then put the right thing on the top. It's a minute, and people keep coming.
 class Cocoa extends Mini:
+	func way_words() -> String: return "that'll do"
+
 	const TOPS := [["Marshmallows", "fff4f0"], ["Cinnamon", "d8783a"], ["A small umbrella", "f07ab0"], ["Nothing. It's perfect", "8a5a40"]] # up, right, down, left
 	const WHO := ["Harlan", "Odette", "Theo", "Leon", "Dotty", "Imani", "Flo", "Burt", "June", "Vera", "Mavis", "Sol", "Aldo", "Reggie", "Lou", "Doris", "Walt", "Gil", "Otis", "Mae"]
 	const WANTS := ["Up to %s, please.", "I'll have it to %s. I've thought about it.", "%s. I'm in my slippers.", "Is it too late? To %s, if it isn't."]
@@ -348,7 +354,8 @@ class Cocoa extends Mini:
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
-		if part == 0 and pressed(e): pour = true
+		if e.is_action_pressed("g_back"): end(cups) # whichever half of it you're in
+		elif part == 0 and pressed(e): pour = true
 		elif part == 0 and pour and (e.is_action_released("g_use") or e is InputEventMouseButton and not e.pressed and e.button_index == MOUSE_BUTTON_LEFT): _stop()
 		elif part == 1 and e is InputEventMouseButton and e.pressed:
 			for i in 4: if e.position.distance_to(tray(i)) < 60.0: _put(i)
@@ -357,7 +364,6 @@ class Cocoa extends Mini:
 			for k in 4: if e.is_action_pressed("g_" + Small.WAYS[k][0]): i = k
 			if i < 0: return
 			_put(i)
-		elif e.is_action_pressed("g_back"): end(cups)
 		else: return
 		get_viewport().set_input_as_handled()
 
@@ -422,6 +428,8 @@ class Cocoa extends Mini:
 
 ## Long names. You get a look, and then you've got to say it, a bit at a time, to a room full of people.
 class Arrivals extends Mini:
+	func way_words() -> String: return "that'll do"
+
 	const FIRST := ["The Dowager", "Sir", "His Late Majesty's", "The Right Reverend", "Lady", "The Honourable", "Major", "The Twice Honourable", "Madame", "The Acting"]
 	const NAME := ["Hortensia", "Crispin", "Araminta", "Peregrine", "Otto", "Philippa", "Barnaby", "Clementine", "Montague", "Dave"]
 	const MORE := ["Fitz-Teacup", "Ponsonby", "de Trop", "von Umlaut", "Biscuit-Barrel", "Featherstone", "O'Clock", "Marchbanks", "Butterworth", "Le Pillow"]
@@ -495,7 +503,7 @@ class Arrivals extends Mini:
 		else: _ask()
 
 	func _input(e: InputEvent) -> void:
-		if ended or wait > 0.0: return
+		if ended or wait > 0.0 and not e.is_action_pressed("g_back"): return
 		if e.is_action_pressed("g_back"): end(many)
 		elif part < 0 and pressed(e): look = 0.0 # got it
 		elif e is InputEventMouseButton and e.pressed and part >= 0:
@@ -533,6 +541,8 @@ class Arrivals extends Mini:
 
 ## A room full of things. The lights go, and they come back, and one of them's not how it was.
 class Moved extends Mini:
+	func way_words() -> String: return "that'll do"
+
 	const COLS := 5
 	const INKS := ["ffb04a", "7be8d8", "ff8ab0", "b8a0ff", "ffe08a", "8ad878"]
 	const SAID := ["It says it was always like that.", "It goes and stands where it was. It's sulking.", "\"Oh, you're GOOD,\" it says.", "It blushes. It wasn't a thing that could blush."]

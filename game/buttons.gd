@@ -48,6 +48,9 @@ func fixed(i: int, h: int) -> bool:
 	return h == 1 and LIST[i][0] in ["near", "farther"]
 
 
+func carries(way: String) -> bool: return not asking and way in ["up", "down"]
+
+
 func _input(e: InputEvent) -> void:
 	if ended or get_index() != get_parent().get_child_count() - 1: return
 	if asking:
@@ -59,9 +62,9 @@ func _input(e: InputEvent) -> void:
 		ended = true
 		back.call()
 	elif e.is_action_pressed("g_down") or e.is_action_pressed("g_up"):
-		row = posmod(row + (1 if e.is_action_pressed("g_down") else -1), LIST.size() + 1)
+		row = Nudge.along(row, 1 if e.is_action_pressed("g_down") else -1, LIST.size() + 1)
 		_moved()
-	elif e.is_action_pressed("g_left") or e.is_action_pressed("g_right"):
+	elif (e.is_action_pressed("g_left") or e.is_action_pressed("g_right")) and not Nudge.again:
 		hand = 1 - hand
 		_moved()
 	elif e.is_action_pressed("g_use"):

@@ -41,7 +41,7 @@ func errand() -> Array: return ["@Maureen"] if waiting() else []
 
 func notes() -> Array:
 	var out := []
-	if waiting(): out.append(["Maureen would like a word, at the desk", false])
+	if waiting(): out.append(["Maureen would like a word, at the desk", false, "night"])
 	for i in done(): out.append([dreams[ORDER[i]].so_far, true])
 	return out
 

@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.10.0"
+const VERSION := "0.10.1"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -27,6 +27,10 @@ var towns := {} # places that are kept once they're made
 var push := Vector3.ZERO # what the floor is doing about it
 var boost := 1.0 # breakfast
 var steer := 1.0 # less than nothing, and left is right
+var aloft := false # bouncing, so the button's for that
+var _ahead := Vector3.ZERO
+var ride: Ride
+var puffs: Puffs
 var jump := 0.0 # how far off the ground, in the middle of a leap
 var _trail: Array[Vector3] = []
 var heeding := ""
@@ -53,8 +57,10 @@ func _notification(what: int) -> void:
 
 
 func _ready() -> void:
+	ride = Ride.new(self)
 	me = self
 	get_tree().auto_accept_quit = false # so it can be saved first
+	get_tree().root.add_child.call_deferred(Nudge.new(self))
 	get_window().window_input.connect(Controls.note) # before any page takes it
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Controls.set_up()
@@ -185,15 +191,16 @@ func begin(old_one: bool) -> void:
 		if is_instance_valid(p) and p != place: p.queue_free()
 	towns = {}
 	playing = true
+	_talking = false
 	Settings.take_theirs()
 	busy -= 1
 	await story.start()
 
 
 ## Saved, wherever you're standing.
-func _keep() -> void:
+func _keep() -> bool:
 	if you and place and G.place == "town" and not story.now.has("live"): G.at = [you.position.x, 0, you.position.z]
-	G.save()
+	return G.save()
 
 
 static var tame := false # a test that presses anything at all, and mustn't shut the game
@@ -224,20 +231,39 @@ func pause(why := "It'll wait for you.") -> void:
 	var rows: Array = [["Back to it", out]]
 	if game_on and not game_on.ended and not game_on.page_only:
 		var m := game_on
-		rows.append(["Skip this bit", func() -> void: m.robot = true; out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
+		rows.append(["Skip this bit", func() -> void:
+			if is_instance_valid(m): m.robot = true
+			out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
 	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag(), 0, "Things from dreams, postcards, and who wants what."])
+	if story.rounds.bell.on and not midway: rows.append(["That's enough bells", func() -> void: out.call(); story.rounds.bell.left = 0.0, 0, "The night's added up, and you go to bed."])
+	if G.step_id.begins_with("o_") and not midway: rows.append(["Leave this job", func() -> void: out.call(); story.rounds.leave_off(), 0, "It'll keep, or it won't."])
 	rows.append(["What was said", func() -> void: _over(Said.new({"back": close_top})), 0, "In case somebody was talking while you were."])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
 	if not midway:
 		rows.append(["To the title", func() -> void:
 			out.call()
-			_keep()
-			_leave_place()
-			title(), 0, "It's saved on the way."])
+			_kept_or(func() -> void:
+				_leave_place()
+				title()), 0, "It's saved on the way."])
 	rows.append(["Stop for today", func() -> void:
-		if not midway: _keep()
-		leave(), 0, "Saves, and shuts the game." if not midway else "Next time starts from just before this bit."])
+		if midway: leave()
+		else:
+			close_top()
+			get_tree().paused = false
+			_kept_or(leave), 0, "Saves, and shuts the game." if not midway else "Next time starts from just before this bit."])
 	_over(Mini.Menu.new({"head": "On your break", "sub": why, "rows": rows, "back": out}))
+
+
+## Saves, and then does that. If it couldn't be saved, they hear about it first.
+func _kept_or(then: Callable) -> void:
+	if _keep():
+		then.call()
+		return
+	Sound.play("bad")
+	get_tree().paused = true
+	var out := func() -> void: get_tree().paused = false; close_top()
+	_over(Mini.Menu.new({"head": "It wouldn't save", "sub": "There might be no room left on the disk. The last time it did save is still there.", "back": out,
+		"rows": [["Try again", func() -> void: out.call(); _kept_or(then)], ["Carry on playing", out], ["Go anyway", func() -> void: out.call(); then.call(), 0, "You'd start from the last time it saved."]]}))
 
 
 ## A page that goes on while everything else has stopped.
@@ -248,6 +274,10 @@ func _over(m: Mini) -> void:
 
 func _leave_place() -> void:
 	playing = false
+	push = Vector3.ZERO # nothing one game was doing to them goes into the next
+	jump = 0.0
+	steer = 1.0
+	boost = 1.0
 	story.stop()
 	ui.hush()
 	ui.quiet()
@@ -277,6 +307,7 @@ func settings() -> void:
 			Settings.save(), 1, func() -> String: return "What people say, what's wanted and what's worth knowing, bigger again." if Settings.huge else "And bigger everything they're written on."],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "With one press, you run until you stop."],
+		[func() -> String: return "The cart: " + ("hop on after a run" if Settings.hop else "stay off it"), flip.call("hop"), 1, "Keep running and you're on it. It's quicker, and there's a breeze."],
 		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
 		[func() -> String: return "Picture: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
 		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line round everything."],
@@ -332,6 +363,10 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 		if cart.get_parent(): cart.get_parent().remove_child(cart)
 		p.add_child(cart)
 	riding = null
+	ride.off()
+	ride.fetched = false
+	jump = 0.0
+	aloft = false
 	var at: Vector3 = spot if spot is Vector3 else p.spots.get(spot, Vector3(p.w / 2.0, 0, p.d / 2.0))
 	put_you(at, turn)
 	G.place = which
@@ -385,9 +420,27 @@ const DREAM_AIR := {"dream_dog": "airday", "dream_mountain": "airday", "dream_go
 
 
 func _footstep() -> void:
-	if place == null or riding: return
+	if place == null or riding or ride.on: return
 	var n: String = UNDERFOOT.get(place.underfoot(you.position), "step")
 	Sound.play(n, SCUFF.get(n, 0.0) + (-20.0 if you.speed < 4.4 else -14.0), randf_range(0.88, 1.12))
+	if you.speed > 4.8 and place.floor_at(you.position) > -8.0:
+		_dusty().puff(you.position - you.facing() * 0.2 + Vector3(0, 0.08, 0), -you.facing() * 0.5 + Vector3(randf() - 0.5, 0.5, randf() - 0.5) * 0.7, 0.11, _floor_color())
+
+
+## A ring of dust, where you've come down.
+func dust(big: float) -> void:
+	if robot or place == null or place.floor_at(you.position) < -8.0: return
+	_dusty().ring(Vector3(you.position.x, place.floor_at(you.position), you.position.z), big, _floor_color())
+
+
+func _dusty() -> Puffs:
+	if puffs == null or not is_instance_valid(puffs):
+		puffs = Puffs.new()
+		stage.world.add_child(puffs)
+	return puffs
+
+
+func _floor_color() -> Color: return place.paint(clampi(int(you.position.x), 0, place.w - 1), clampi(int(you.position.z), 0, place.d - 1))
 
 
 func _air() -> String:
@@ -415,7 +468,7 @@ func put_you(at: Vector3, turn := 45.0) -> void:
 	_y = at.y
 	_going = Vector3.ZERO
 	_trail = []
-	cart.position = at - you.facing() * 1.1
+	cart.position = place.slide(at, you.facing() * -1.1)
 	cart.position.y = at.y
 	stage.focus = at + Vector3(0, 0.8, 0)
 
@@ -455,10 +508,14 @@ func say(who: String, text: String, alias := "") -> void:
 ## Several lines: [who, what] each. A plain string is somebody noticing something: nobody says it, so there's no name on it.
 func talk(lines: Array) -> void:
 	busy += 1
+	await _floor()
 	_wordy = {}
 	for l: Variant in lines: if l is Array and l[0] != "You": _wordy[l[0]] = _wordy.get(l[0], 0) + 1
 	for l: Variant in lines:
-		if l is Callable: await l.call()
+		if l is Callable:
+			_talking = false # it might have something to say itself
+			await l.call()
+			await _floor()
 		elif l is String: await say("You", l, "*")
 		else: await say(l[0], l[1], l[2] if l.size() > 2 else "")
 	_wordy = {}
@@ -467,8 +524,17 @@ func talk(lines: Array) -> void:
 		stage.watch = _was_on[0] if is_instance_valid(_was_on[0]) else null
 		stage.want_zoom = _was_on[1]
 	_peek = false
+	_talking = false
 	busy -= 1
 
+
+## One at a time. If two things were said at once, the first to finish would shut the box on the other, and it'd wait there for good.
+func _floor() -> void:
+	while _talking: await get_tree().process_frame
+	_talking = true
+
+
+var _talking := false
 
 var _was_on := [null, 0.0]
 var _peek := false # the picture's gone to somebody for as long as they're talking
@@ -540,12 +606,14 @@ func _lean(dt: float) -> void:
 	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
 
-func ask(who: String, text: String, options: Array) -> int:
+## With `out`, B gets them out of it, and that's what it answers.
+func ask(who: String, text: String, options: Array, out := -1) -> int:
 	busy += 1
+	await _floor()
 	ui.say(who, text)
 	if not robot:
 		while not ui.line_done(): await get_tree().process_frame
-	ui.ask(options)
+	ui.ask(options, out)
 	var i: int = 0
 	if robot:
 		await get_tree().process_frame
@@ -553,6 +621,7 @@ func ask(who: String, text: String, options: Array) -> int:
 		ui._pick(i)
 	else: i = await ui.picked
 	ui.hush()
+	_talking = false
 	busy -= 1
 	return i
 
@@ -563,6 +632,7 @@ func bark(text: String, who: Node3D = null, lift := 2.05) -> void:
 
 func play(m: Mini) -> float:
 	busy += 1
+	while get_tree().paused: await get_tree().process_frame # or it'd open on top of your break, and neither could be shut
 	m.robot = robot != null
 	game_on = m
 	if not m.page_only and robot == null: m.hold_on(0.7)
@@ -574,12 +644,17 @@ func play(m: Mini) -> float:
 	return s
 
 
+## Whether there's a small game on that the back button stops.
+func way_out() -> bool: return playing and is_instance_valid(game_on) and not game_on.ended and not game_on.own_way() and not get_tree().paused
+
+
 func give(id: String) -> void:
 	if G.has(id): return
 	G.keeps.append(id)
 	Sound.play("item")
 	var soap: bool = id in Keeps.SOAPS
 	ui.toast(Keeps.called(id), Keeps.ALL[id][2] if not soap else "%d of %d soaps. %s" % [G.keeps.filter(func(k: String) -> bool: return k in Keeps.SOAPS).size(), Keeps.SOAPS.size(), Keeps.ALL[id][2]], UI.AMBER)
+	if soap and Keeps.SOAPS.all(func(k: String) -> bool: return G.has(k)): postcard()
 
 
 func take(id: String) -> void:
@@ -635,6 +710,7 @@ func leap(to: Vector3, high := 5.0, secs := 1.1) -> void:
 	t.tween_method(fly, 0.0, 1.0, secs if robot == null else 0.05)
 	await t.finished
 	jump = 0.0
+	dust(1.2)
 	_going = Vector3.ZERO
 	_hop = 0.0
 	_trail = []
@@ -727,21 +803,26 @@ func _process(dt: float) -> void:
 	if place == null or you == null: return
 	dt = minf(dt, 0.1)
 	if playing: G.seconds += dt
-	if busy == 0: _move(dt)
+	if busy == 0 and ui.over.get_child_count() == 0: _move(dt)
 	else:
+		ride.off()
 		_going = Vector3.ZERO
 		if you.speed > 0.0 and riding == null: you.speed = 0.0
 	story.tick(dt)
 	_carry(dt)
 	place.tick(dt, you.position)
+	ride.settle(dt)
 	_push_cart(dt)
 	_reach()
 	stage.light(story.rounds.sandbox.hour())
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
+	_ahead = _ahead.lerp(_going * 0.32 if eye == null and riding == null and robot == null else Vector3.ZERO, 1.0 - exp(-dt * 1.7)) # a bit more of where you're off to
+	if eye == null: to += _ahead
+	stage.want_close = 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.09 if ride.on else 1.0
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
 	_lean(dt)
-	if busy == 0:
+	if busy == 0 and ui.over.get_child_count() == 0:
 		var closer := Input.get_axis("g_near", "g_farther")
 		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))
 	if playing: Sound.air(_air(), 1.0 if not ui.talk.visible else 0.5)
@@ -749,14 +830,15 @@ func _process(dt: float) -> void:
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("player_at", you.global_position)
 	_show_tool(dt)
+	Sound.hushed = ui.talk.visible and playing
 	ui.clock.text = story.clock() if playing else ""
 	ui.hints.text = _teach(dt)
 
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
-const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
+const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "The yellow arrow is where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
 	["tool", 14.0, "{tool} uses what's in your hand, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} swap what's in your hand"], ["map", 14.0, "{map} for the map. It's quicker from there"],
-	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
+	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["follow", 10.0, "{bag}, then Notes, to pick what the yellow arrow follows"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0
 var _told := {} # how long each has been up
@@ -786,13 +868,15 @@ func _would_help(tip_: String) -> bool:
 	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
 	match tip_:
 		"walk", "run": return G.day == 1 or story.rounds.sandbox.on() and story.rounds.season.rested() == 0
+		"ride": return G.did("told_run") and cart.visible and ride.may() and you.speed > 2.0
 		"arrow": return ui.target != null
 		"run_on": return _ran > 45.0 and not Settings.run_on
 		"bag": return not G.keeps.is_empty()
 		"tool": return tool_id() != "" and place.bright and near != "" and story.now.has("tool")
 		"swap": return tools().size() > 1 and place.bright
-		"map": return G.place == "town" and G.did("tool_vacuum")
-		"pink": return not ui.extra.is_empty()
+		"map": return G.place == "town" and G.did("tool_vacuum") and not story.now.has("live")
+		"pink": return G.place == "town" and Keeps.LOST.keys().any(func(k: String) -> bool: return G.has(k))
+		"follow": return G.did("told_pink") and G.place == "town" and not story.town.jobs().is_empty() and not G.flags.has("follow")
 		"zoom": return G.seconds > 420.0
 	return false
 
@@ -814,7 +898,7 @@ func _carry(dt: float) -> void:
 		if f > _y: Sound.play("boot", -16.0, 1.3)
 	_hop = maxf(0.0, _hop - dt * 4.0)
 	if jump <= 0.0 or busy == 0: _y = move_toward(_y, f, dt * maxf(4.0, absf(f - _y) * 9.0))
-	you.position.y = _y + jump + sin(_hop * PI) * 0.22 + (ride_y if riding else 0.0)
+	you.position.y = _y + jump + sin(_hop * PI) * 0.22 + (ride_y if riding else ride.up)
 	if riding:
 		riding.position = Vector3(you.position.x, _y + absf(sin(Time.get_ticks_msec() * 0.012)) * 0.25 * clampf(you.speed / 6.0, 0, 1), you.position.z)
 		riding.rotation.y = lerp_angle(riding.rotation.y, you.rotation.y, minf(1.0, dt * 10.0))
@@ -844,13 +928,15 @@ func _move(dt: float) -> void:
 	var run := _running if Settings.run_on else Input.is_action_pressed("g_run")
 	var pace := (RUN if run else WALK) * boost
 	if riding: pace = 10.5
+	ride.tick(dt, run and (s.length() > 0.6 or not route.is_empty()))
+	if ride.on: pace = Ride.FAST * boost
 	if robot: pace = robot.pace
 	var step := Vector3.ZERO
 	if s.length() > 0.1:
 		route = PackedVector3Array()
 		route_use = ""
 		var to := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized() * pace * minf(1.0, s.length())
-		_going = _going.move_toward(to, dt * 24.0) if robot == null else to
+		_going = _going.move_toward(to, dt * (24.0 if not ride.on else 19.0)) if robot == null else to
 		step = _going * dt
 	elif not route.is_empty():
 		var d := (route[0] - you.position) * Vector3(1, 0, 1)
@@ -863,7 +949,7 @@ func _move(dt: float) -> void:
 			_stuck += dt
 			if _stuck > 1.2: route = PackedVector3Array()
 	elif _going.length() > 0.3 and route_use == "" and robot == null:
-		_going = _going.move_toward(Vector3.ZERO, dt * 30.0)
+		_going = _going.move_toward(Vector3.ZERO, dt * (30.0 if not ride.on else 17.0 if near == "" else 34.0))
 		step = _going * dt
 	elif route_use != "":
 		var id := route_use
@@ -901,8 +987,8 @@ func _go_round() -> void:
 
 ## The cart comes along by itself. Nobody's ever asked it to.
 func _push_cart(dt: float) -> void:
-	cart.visible = story.with_cart() and riding == null
-	if not cart.visible: return
+	cart.visible = (story.with_cart() or ride.fetched) and riding == null
+	if not cart.visible or ride.on: return
 	if _trail.is_empty() or _trail[-1].distance_to(you.position) > 0.25: _trail.append(you.position)
 	var long := 0.0
 	for i in range(_trail.size() - 1, 0, -1):
@@ -934,11 +1020,13 @@ func _in_reach(id: String) -> float:
 
 func _reach() -> void:
 	near = ""
-	if busy == 0:
+	if busy == 0 and not aloft:
 		var best := 90.0
+		var jobs: Array = story.town.errands() if G.place == "town" else []
 		for id: String in place.things:
 			var d := _in_reach(id)
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
+			elif d < 90.0 and id in jobs: d -= 2.0 # and then the pink ones
 			if d < best and story.usable(id):
 				best = d
 				near = id
@@ -1002,6 +1090,10 @@ func _unhandled_input(e: InputEvent) -> void:
 	if e.is_action_pressed("g_pause") and playing:
 		get_viewport().set_input_as_handled()
 		pause()
+		return
+	if e.is_action_pressed("g_back") and way_out(): # nobody gets shut in with a small game
+		get_viewport().set_input_as_handled()
+		pause("It'll wait for you, or it can be skipped.")
 		return
 	if not playing or ui.over.get_child_count() > 0: return
 	if ui.handle(e): return

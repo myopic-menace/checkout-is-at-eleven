@@ -1,0 +1,119 @@
+class_name Ride
+extends RefCounted
+## Run for long enough with the cart and you end up on it. Stop running and it carries on a bit by itself, the way they do.
+## Nobody has to: it can be switched off in Settings. It stays out of anything with a race or a chase in it, or it'd win them.
+
+const FAST := 8.6 # metres a second. Running's 5.8
+const AFTER := 0.9 # seconds of running
+
+var g: Game
+var on := false
+var fetched := false # it doesn't come into town by itself, but it'll come if it's wanted
+var up := 0.0 # how far off the floor you are, stood on it
+var _ran := 0.0
+var _slow := 0.0
+var _was := 0.0
+var _lean := 0.0
+var _roll := 0.0
+var _whee := 0.0
+var _got := 0.0 # it doesn't jump round to the front, it swings
+
+const WHEE := ["Mind the ducks!", "No running! ...Is that running?", "Whose brakes are those? ...Has it got brakes?", "I used to do that. I used to have knees.", "She's off again. He's off again. They're off again.", "That's not what it's for! ...It's not NOT what it's for.",
+	"Ding ding!", "I felt a breeze. It had towels on it.", "You'll have somebody's eye out! Not mine. I've moved it.", "Left a bit! ...Your other left.", "Do it again! I wasn't looking.", "Somebody should put a bell on that.", "That's going to end in a hedge.", "If you're going past the shop, get milk."]
+
+
+func _init(game: Game) -> void: g = game
+
+
+func may() -> bool:
+	return Settings.hop and G.did("tool_vacuum") and g.busy == 0 and g.riding == null and g.robot == null and not g.aloft and g.jump <= 0.0 and g.steer > 0.0 and g.push.length() < 2.0 \
+		and not G.place in ["hall", "eleven"] and not g.story.now.has("live") and not g.you.sneaking and (g.place.inside < 0 or g.place.bright)
+
+
+## Every frame there's walking to be done in. running is whether they'd like to be.
+func tick(dt: float, running: bool) -> void:
+	_whee = maxf(0.0, _whee - dt)
+	if not may():
+		off()
+		_ran = 0.0
+		return
+	if not on:
+		_ran = _ran + dt if running and g.you.speed > Game.RUN * g.boost * 0.8 else 0.0
+		if _ran > AFTER: _hop_on()
+		return
+	var top := FAST * g.boost
+	_slow = _slow + dt if running and g.you.speed < top * 0.4 else 0.0
+	if _slow > 0.16: _bump()
+	elif not running and g.you.speed < 3.0: off()
+	if on: _along(dt, top)
+
+
+func _hop_on() -> void:
+	on = true
+	_got = 0.0
+	_slow = -0.5 # it takes a bit to get going
+	_was = g.you.rotation.y
+	if not g.cart.visible: # it was round the corner
+		fetched = true
+		g.cart.position = g.you.position - g.you.facing() * 2.4
+	Sound.play("boot", -13.0, 1.2)
+	Sound.play("squeak", -15.0, 1.3)
+	g.knows("ride")
+
+
+func off() -> void:
+	if not on: return
+	on = false
+	_ran = 0.0
+	if g.you.pose == "scoot": g.you.pose = "stand"
+	g.cart.rotation.x = 0.0
+	g._trail = []
+	Sound.play("boot", -15.0, 0.95)
+
+
+func _bump() -> void:
+	off()
+	g._going = Vector3.ZERO
+	g.cart.position = g.you.position - g.you.facing() * 1.0
+	g.cart.position.y = g.place.floor_at(g.cart.position) if g.place.floor_at(g.cart.position) > -8.0 else g.you.position.y
+	g.dust(0.7)
+	Sound.play("clunk", -9.0, 1.1)
+
+
+func _along(dt: float, top: float) -> void:
+	var you := g.you
+	you.pose = "scoot"
+	var turned := angle_difference(_was, you.rotation.y) / maxf(dt, 0.001)
+	_was = you.rotation.y
+	_lean = lerpf(_lean, clampf(-turned * 0.07, -0.26, 0.26), 1.0 - exp(-dt * 7.0))
+	_roll -= dt * you.speed / top
+	if _roll <= 0.0:
+		_roll = 0.19
+		var hard: String = g.UNDERFOOT.get(g.place.underfoot(you.position), "step")
+		Sound.play("tick", -25.0 if hard == "stepsoft" else -20.0, randf_range(0.55, 0.7))
+		if randf() < 0.12: Sound.play("squeak", -23.0, randf_range(0.9, 1.3))
+		if absf(_lean) > 0.1 or randf() < 0.4: g._dusty().puff(g.cart.position - you.facing() * 0.6 + Vector3(0, 0.08, 0), -you.facing() * 0.8 + Vector3(randf() - 0.5, 0.5, randf() - 0.5), 0.13, g._floor_color())
+	if _whee <= 0.0 and G.place == "town": _heard()
+
+
+## Somebody on the sidewalk's got something to say about it.
+func _heard() -> void:
+	for id: String in g.place.things:
+		if not id.begins_with("@"): continue
+		var p := g.place.things[id].node as Person
+		if p == null or not is_instance_valid(p) or not p.is_visible_in_tree() or p.pose in ["asleep", "lie"] or p.position.distance_to(g.you.position) > 3.4: continue
+		_whee = 14.0
+		if randf() < 0.6: g.bark(WHEE.pick_random(), p)
+		return
+
+
+## Once you've moved: up onto it or down again, and the cart goes in front, the other way round from when it's following.
+func settle(dt: float) -> void:
+	up = move_toward(up, 0.24 if on else 0.0, dt * 1.6)
+	if not on: return
+	_got = minf(1.0, _got + dt * 5.0)
+	var to := g.you.position + g.you.facing() * 1.02
+	to.y = g._y
+	g.cart.position = g.cart.position.lerp(to, _got)
+	g.cart.rotation.y = lerp_angle(g.cart.rotation.y, g.you.rotation.y - PI / 2, maxf(_got * 0.5, 1.0 - exp(-dt * 16.0)))
+	g.cart.rotation.x = -_lean

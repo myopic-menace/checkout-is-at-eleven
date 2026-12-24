@@ -67,19 +67,35 @@ func way_rect(i: int) -> Rect2: # closer together when there's a dream or two ou
 
 func over_what(p: Vector2) -> int:
 	for i in many():
-		if tab == 3 and way_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
+		if tab == 3 and way_rect(i).has_point(p) or tab == 2 and i >= top and i < top + int(SHOWN[2]) and note_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
 	return -1
 
 
 func move(by: int) -> void:
 	var was := at
-	if tab == 2: top = clampi(top + signi(by), 0, maxi(0, notes.size() - SHOWN[2]))
-	else: at = clampi(at + by, 0, maxi(0, many() - 1))
+	at = clampi(at + by, 0, maxi(0, many() - 1))
+	if tab == 2: top = clampi(top, at - int(SHOWN[2]) + 1, at)
 	if tab < 2: top = clampi(top, at / cols() - int(SHOWN[tab]) + 1, at / cols())
 	if at != was: Sound.play("tick", -16.0)
 
 
+## Whether the arrow can be sent after this one.
+func can_follow(i: int) -> bool: return tab == 2 and i < notes.size() and notes[i].size() > 2
+
+
+func followed(i: int) -> bool: return can_follow(i) and notes[i][2] == G.flags.get("follow", "story")
+
+
+func note_rect(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-536, -300 + 114 + (i - top) * 36 - 27), Vector2(1060, 36))
+
+
 func choose() -> void:
+	if can_follow(at):
+		if notes[at][2] == "story": G.flags.erase("follow")
+		else: G.flags["follow"] = notes[at][2]
+		Sound.play("pick", -8.0)
+		Game.me.story.show_goal()
+		return
 	if tab == 1 and at < many(): big = true
 	elif tab == 3 and at < many():
 		to = ways[at][1]
@@ -87,13 +103,16 @@ func choose() -> void:
 		end(1.0)
 
 
+func carries(_way: String) -> bool: return true
+
+
 func _input(e: InputEvent) -> void:
 	if ended: return
 	var n := many()
 	if big:
-		if e.is_action_pressed("g_right") or e.is_action_pressed("g_next"): at = (at + 1) % n
-		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_prev"): at = (at + n - 1) % n
-		elif pressed(e) or e.is_action_pressed("g_back"): big = false
+		if e.is_action_pressed("g_right") or e.is_action_pressed("g_next"): at = Nudge.along(at, 1, n)
+		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_prev"): at = Nudge.along(at, -1, n)
+		elif pressed(e) or e.is_action_pressed("g_back") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_pause"): big = false
 		else: return
 		move(0)
 	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_pause"): end(1.0)
@@ -167,10 +186,11 @@ func _town(a: Rect2) -> void:
 		said.append(Rect2(at_ - Vector2(wide / 2, 11), Vector2(wide, 22)))
 		draw_string_outline(Kit.bold, at_ - Vector2(wide / 2, -6), name_, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, 7, Color(0.08, 0.04, 0.1, 0.9))
 		middle(at_ + Vector2(0, 6), name_, 19, UI.TEXT, Kit.bold)
+	var f: Dictionary = g.story.follow()
 	for id: String in g.story.town.errands():
-		if g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.PINK)
-	for id: String in g.story.targets(g.story.now):
-		if g.story.wants(id) and g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP + Vector2(0, sin(t * 4.0) * 3.0), UI.AMBER)
+		if id != f.get("at", "") and g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP, UI.PINK)
+	for id: String in g.story.targets(g.story.now) if f.is_empty() else [f.at]:
+		if (g.story.wants(id) or not f.is_empty()) and g.place.things.has(id): _pin(from + Vector2(g.place.things[id].at.x, g.place.things[id].at.z) * MAP + Vector2(0, sin(t * 4.0) * 3.0), UI.AMBER)
 	var me := from + Vector2(g.you.position.x, g.you.position.z) * MAP
 	draw_circle(me, 9, Color(0, 0, 0, 0.8))
 	draw_circle(me, 6, UI.TEAL)
@@ -207,8 +227,8 @@ func _draw() -> void:
 		if i == tab: draw_rect(r, Color(1.0, 0.3, 0.42, 0.5))
 		middle(r.get_center() + Vector2(0, 9), TABS[i], 25, UI.TEXT if i == tab else UI.DIM, Kit.bold)
 	if tab != 3: text(a.position + Vector2(930, 46), "Tips $%.2f" % G.tips, 24, UI.AMBER, Kit.bold)
-	var what: String = ["", "%s  look closer     " % Controls.key("use"), "", "%s  go there     " % Controls.key("use")][tab] if many() > 0 else ""
-	middle(Vector2(size.x / 2, a.end.y + 34), "%s%s %s  turn the page     %s  close" % [what, Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, UI.TEXT)
+	var what: String = ["", "%s  look closer     " % Controls.key("use"), "%s  follow this one     " % Controls.key("use") if can_follow(at) and not followed(at) else "", "%s  go there     " % Controls.key("use")][tab] if many() > 0 else ""
+	if not big: middle(Vector2(size.x / 2, a.end.y + 34), "%s%s %s  turn the page     %s  close" % [what, Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, UI.TEXT)
 	if tab == 3:
 		_town(a)
 		return
@@ -216,7 +236,9 @@ func _draw() -> void:
 	if tab == 2:
 		for i in range(top, mini(notes.size(), top + 13)):
 			var y := 114.0 + (i - top) * 36
-			draw_circle(a.position + Vector2(40, y - 8), 7, UI.TEAL if notes[i][1] else UI.PINK)
+			if i == at: draw_rect(note_rect(i), Color(1, 1, 1, 0.06))
+			if followed(i): _pin(a.position + Vector2(40, y), UI.AMBER)
+			else: draw_circle(a.position + Vector2(40, y - 8), 7, UI.TEAL if notes[i][1] else UI.PINK)
 			text(a.position + Vector2(62, y), notes[i][0], 23, UI.DIM if notes[i][1] else UI.TEXT)
 		return
 	var l := items()
@@ -238,11 +260,16 @@ func _draw() -> void:
 			var k := 300.0 / maxf(pic.get_width(), pic.get_height())
 			var s := Vector2(pic.get_size()) * k
 			draw_texture_rect(pic, Rect2(x + Vector2(168, 150) - s / 2, s), false)
-		text(x + Vector2(0, 350), Keeps.called(l[at]), 27, UI.AMBER, Kit.bold)
-		para(Kit.ui, x + Vector2(0, 384), Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22, -1, UI.TEXT)
+		var tall := Kit.bold.get_multiline_string_size(Keeps.called(l[at]), HORIZONTAL_ALIGNMENT_LEFT, 336, 27).y
+		para(Kit.bold, x + Vector2(0, 350), Keeps.called(l[at]), HORIZONTAL_ALIGNMENT_LEFT, 336, 27, -1, UI.AMBER)
+		para(Kit.ui, x + Vector2(0, 384 + tall - Kit.bold.get_height(27)), Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22, -1, UI.TEXT)
 	if big and at < l.size():
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.02, 0.05, 0.9))
 		var pic := Keeps.pic(l[at])
 		var k := minf((size.x - 80) / pic.get_width(), (size.y - 80) / pic.get_height())
 		var s := Vector2(pic.get_size()) * k
 		draw_texture_rect(pic, Rect2((size - s) / 2, s), false)
+		var words := "%s %s  the next one     %s  put it down" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")]
+		var w := Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 36
+		draw_rect(Rect2(size.x / 2 - w / 2, size.y - 50, w, 36), Color(0.05, 0.03, 0.08, 0.86))
+		middle(Vector2(size.x / 2, size.y - 25), words, 21, UI.TEXT)

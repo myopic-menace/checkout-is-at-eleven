@@ -42,6 +42,7 @@ var hints: Label
 var clock: Label
 var saved := 0.0 # it's just been written down: how much longer to say so
 var _saved: Label
+var leave: Label # the way out of a small game
 var over: Control # minigames and full screens live here
 var barks: Array = []
 var _face_view: SubViewport
@@ -161,6 +162,11 @@ func _ready() -> void:
 	over.set_anchors_preset(Control.PRESET_FULL_RECT)
 	over.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(over)
+	leave = words("", 19, TEXT) # on top of a small game, down in the corner
+	leave.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	leave.add_theme_color_override("font_outline_color", Color(0.08, 0.04, 0.1, 0.92))
+	leave.add_theme_constant_override("outline_size", 7)
+	_place(leave, [1, 1, 1, 1], [-300, -38, -22, -10])
 	black = ColorRect.new()
 	black.color = Color(0, 0, 0, 0)
 	black.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -377,6 +383,7 @@ func finish_line() -> void:
 
 
 func _next_words() -> String:
+	if _asking: return "%s  %s" % [Controls.key("back"), "never mind"] if _out != -1 else ""
 	var long := Said.lines.size() > 12 and not G.did("told_hurry") # they might like to know
 	return "%s  next%s" % [Controls.key("use"), ", or hold it down to hurry" if long else ""]
 
@@ -385,13 +392,17 @@ func line_done() -> bool:
 	return _full
 
 
-func ask(options: Array) -> void:
+var _out := -1 # what B says, if it says anything
+
+
+func ask(options: Array, out := -1) -> void:
 	_asking = true
+	_out = out
 	_asked = 0.0
 	_options = options
 	talk.visible = true
 	finish_line()
-	talk_more.text = ""
+	talk_more.text = _next_words()
 	_choice = 0
 	for c in choices.get_children():
 		c.queue_free()
@@ -432,7 +443,7 @@ func _too_soon() -> bool:
 func _pick(i: int) -> void:
 	if not _asking:
 		return
-	if i < _options.size(): Said.note("", "> " + str(_options[i]), DIM)
+	if i >= 0 and i < _options.size(): Said.note("", "> " + str(_options[i]), DIM)
 	_asking = false
 	Sound.play("pick", -8.0)
 	for c in choices.get_children():
@@ -460,13 +471,16 @@ func handle(e: InputEvent) -> bool:
 		if n == 0:
 			return true
 		if e.is_action_pressed("g_down"):
-			_choice = (_choice + 1) % n
+			_choice = Nudge.along(_choice, 1, n)
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_up"):
-			_choice = (_choice + n - 1) % n
+			_choice = Nudge.along(_choice, -1, n)
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_use"):
 			if not _too_soon(): _pick(_choice)
+			return true
+		elif e.is_action_pressed("g_back") and _out != -1:
+			if not _too_soon(): _pick(_out)
 			return true
 		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + n:
 			_pick(e.keycode - KEY_1)
@@ -504,13 +518,14 @@ func goal(text: String, sub := "") -> void:
 
 
 var _goal_words := "" # with the buttons still to be filled in
-var _was_pad := false
+var _was_on := 0
 
 
 ## He's put the keyboard down, or picked it up.
 func _buttons() -> void:
-	if _was_pad == Controls.pad: return
-	_was_pad = Controls.pad
+	var now := Controls.now()
+	if _was_on == now: return
+	_was_on = now
 	goal_sub.text = Controls.words(_goal_words)
 	if talk_more.text != "": talk_more.text = _next_words()
 
@@ -630,6 +645,7 @@ func _process(dt: float) -> void:
 		var near := 1.05 + _loud * 0.1 + _pop * _loud * 0.08
 		painted.scale = painted.scale.lerp(Vector2(near - up * 0.008, near + up * (0.022 + _loud * 0.02)), minf(1.0, dt * 16.0))
 		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * (0.012 + _loud * 0.02) if not _full else 0.0, minf(1.0, dt * 10.0))
+	leave.text = "%s  %s" % [Controls.key("back"), Game.me.game_on.way_words()] if Game.me and Game.me.way_out() else ""
 	_hurry(dt)
 	if talk.visible and not _full:
 		_breath -= dt
@@ -685,6 +701,9 @@ func clear_of(c: Control) -> void:
 		var w := clock.get_theme_font("font").get_string_size(clock.text, HORIZONTAL_ALIGNMENT_LEFT, -1, clock.get_theme_font_size("font_size")).x
 		l.append(Rect2(clock.get_rect().end.x - w, clock.position.y, w, clock.size.y))
 	if tool_box.visible: l.append(tool_box.get_rect())
+	if hints.text != "" and hints.is_visible_in_tree():
+		var w := hints.get_theme_font("font").get_string_size(hints.text, HORIZONTAL_ALIGNMENT_LEFT, -1, hints.get_theme_font_size("font_size")).x
+		l.append(Rect2(size.x / 2 - w / 2, hints.position.y, w, hints.size.y))
 	if c != prompt and prompt.visible: l.append(prompt.get_rect())
 	var way := 0.0 # once it's gone up or down it keeps going, or it'd be sent back and forth between two of them
 	for i in 8:
@@ -722,7 +741,7 @@ func _point(at: Vector3, col: Color) -> void:
 		var d := (p - c).normalized()
 		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
 		var q := c + d * k + d * sin(t * 4.0) * 4.0
-		var s := d.orthogonal() * 12
-		var tri := PackedVector2Array([q - d * 10 + s, q - d * 10 - s, q + d * 10])
+		var s := d.orthogonal() * 15
+		var tri := PackedVector2Array([q - d * 13 + s, q - d * 13 - s, q + d * 13])
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
