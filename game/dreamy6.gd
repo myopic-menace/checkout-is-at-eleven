@@ -88,6 +88,20 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.bar(v(0, 4.6, 0), v(0, 40, 0), 0.07, INKY).light(v(0, 2.8, 0), Color("ffd070"), 2.6, 8.0)
 			m.box(v(1.3, 1.3, 0.9), v(0.4, 0.9, 0.1), Color("6a3a24"), 1)
 			for i in 6: m.ball(v(1.22 + (i % 2) * 0.16, 1.0 + (i / 2) * 0.26, 0.97), Vector3.ONE * 0.06, Color("ffe8a0"), 0, 1.4)
+		"d_shaftrail": # what it runs up, with a rung every so often to count
+			m.size = v(0, 0, 0)
+			var rh: float = o.get("h", 40.0) + 6.0
+			for x: float in [-1.0, 1.0]: m.bar(v(-1.75 + x * 1.5, -5, -1.75 - x * 1.5), v(-1.75 + x * 1.5, rh, -1.75 - x * 1.5), 0.09, INKY)
+			for i in int((rh + 5.0) / 1.6): m.bar(v(-3.25, -5 + i * 1.6, -0.25), v(-0.25, -5 + i * 1.6, -3.25), 0.05, GOLD.darkened(0.45))
+		"d_landing": # a floor, seen from the elevator: it's all on the far side of it
+			m.size = v(0, 0, 0)
+			var gc := Color(str(o.get("c", "8a3a40")))
+			m.cyl(v(-5.0, -0.5, -5.0), 5.6, 5.4, 1.0, gc, int(o.get("pat", 4)), 0.05, 28)
+			m.cyl(v(-5.0, -1.1, -5.0), 5.2, 3.6, 0.5, gc.darkened(0.4), 9, 0.05, 28)
+			for x: float in [-1.4, 1.4]: # and the gate
+				m.bar(v(-1.45 + x, 0, -1.45 - x), v(-1.45 + x, 2.6, -1.45 - x), 0.08, GOLD, 0, 0.2)
+			m.bar(v(-2.85, 2.6, -0.05), v(-0.05, 2.6, -2.85), 0.09, GOLD, 0, 0.2).ball(v(-1.45, 2.9, -1.45), Vector3.ONE * 0.24, Color("ffe08a"), 0, 1.4)
+			m.light(v(-4.4, 3.4, -4.4), Color("ffd8a0"), 2.0, 9.0)
 		"d_arch": # what's holding the floors up
 			m.size = v(0, 0, 0)
 			var w: float = o.get("w", 12.0)

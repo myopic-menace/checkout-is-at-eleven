@@ -160,6 +160,14 @@ func _open(g: Game, what: String) -> void:
 			g.play(Remind.new({"days": 14, "story": g.story}))
 		"bed": g.play(Small.Bed.new({}))
 		"bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all": g.play(Beds.of(what.get_slice("_", 1), {"who": "Dr. Lindqvist", "c": ["3a7a72", "e0a030", "5a5ab8", "c84a4a", "8a5a9a"][["bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all"].find(what)], "motif": ["bed_all", "bed_lumps", "bed_shake", "bed_chase", "bed_pair"].find(what)}))
+		"shaft", "shaft_calls", "shaft_top", "shaft_1", "shaft_2", "shaft_3", "shaft_4":
+			var sh := Lift.shaft(g, {"shaft_calls": "calls", "shaft_top": "top"}.get(what, "riders"))
+			g.play(sh)
+			for k in 50: await get_tree().process_frame
+			if what.right(1).is_valid_int():
+				sh.y = what.right(1).to_int() * Shaft.GAP
+				sh.landed = -1
+			for k in 60: await get_tree().process_frame
 		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
 		"stack": g.play(Small.Stack.new({"head": "Best white", "n": 7}))
 		"swing": g.play(Small.Swing.new({"head": "The first"}))

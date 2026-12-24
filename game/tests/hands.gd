@@ -372,6 +372,27 @@ func games() -> void:
 	stick(Vector2.ZERO)
 	await frames(120)
 	check(score[0] == 1.0, "an actor can be kept lit, in %d seconds" % secs)
+	for how: String in ["riders", "calls", "top"]: # up and down in Room 3
+		G.place = "dream_lift"
+		run.call(Lift.shaft(g, how))
+		await frames(50)
+		var lift := page() as Shaft
+		var secs_ := 0
+		var stops := 0
+		var level_ := 0
+		for i in 9000:
+			if lift.ended: break
+			var to: float = (lift.fares[0].to if not lift.fares.is_empty() else 5 if how == "top" else lift.last) * Shaft.GAP
+			var off := to - lift.y
+			stick(Vector2(0, -signf(off)) if absf(off) > 0.5 + lift.speed * lift.speed / 30.0 and lift.landed != roundi(to / Shaft.GAP) else Vector2.ZERO)
+			await frames(1)
+			secs_ = i / 60
+			stops = lift.lands
+			level_ = lift.level_
+		stick(Vector2.ZERO)
+		await frames(90)
+		check(score[0] == 1.0, "the elevator can be driven (%s), in %d seconds, with %d stops, %d of them level" % [how, secs_, stops, level_])
+	g.cam_back()
 	run.call(Small.Sled.new({}))
 	await frames(4)
 	var sled := page() as Small.Sled
