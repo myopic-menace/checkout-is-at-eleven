@@ -62,6 +62,10 @@ func _process(dt: float) -> void:
 	queue_redraw()
 
 
+## Whether holding that way goes on down the list (see nudge.gd). Not in a game: there it means something else.
+func carries(_way: String) -> bool: return false
+
+
 func auto() -> void:
 	end(1.0)
 
@@ -225,6 +229,8 @@ class Menu extends Mini:
 
 	func auto() -> void:
 		if o.has("auto"): go(o.auto, 1)
+
+	func carries(way: String) -> bool: return way in ["up", "down"] or turns(at_) and rows[at_][0] is Callable and "%" in String(rows[at_][0].call())
 
 	func turns(i: int) -> bool:
 		return rows[i].size() > 2 and int(rows[i][2]) == 1

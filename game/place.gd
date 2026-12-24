@@ -253,7 +253,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 		n.scale = Vector3.ONE * float(use["s"])
 	_still.add_child(n)
 	var s: Vector3 = n.get_meta("size")
-	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "d_num", "d_keys", "d_leak", "d_ajar", "m_guests", "m_review", "m_boards", "m_porch", "m_winbox", "h_strings"]:
+	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "d_num", "d_keys", "d_leak", "d_ajar", "m_guests", "m_review", "m_boards", "m_porch", "m_winbox", "h_strings", "x_hanger", "x_rota"]:
 		n.set_meta("wall", true)
 	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
 		block(n.position, s * float(use.get("s", 1.0)), turn, n)
@@ -472,6 +472,9 @@ func _make_ground() -> void:
 func _make_beyond() -> void:
 	var far := 14 if beyond_y >= 0.0 else 40
 	var m := Kit.Mesher.new()
+	var sunk := func(i: int, j: int) -> float: # water that comes up to the edge carries on, as low as it was
+		var y := _ground_h[j * w + i]
+		return y if y > -2.0 and y < 0.0 else 0.0
 	var strip := func(x: float, z: float, ww: float, dd: float, i: int, j: int) -> void:
 		var c := _ground_c[j * w + i]
 		var p := _ground_p[j * w + i]
@@ -479,7 +482,12 @@ func _make_beyond() -> void:
 			c = _ground_c[0]
 			p = _ground_p[0]
 		if c.a > 0.0:
-			m.quad(Vector3(x, beyond_y, z + dd), Vector3(x + ww, beyond_y, z + dd), Vector3(x + ww, beyond_y, z), Vector3(x, beyond_y, z), c, p, 0.0, Vector2(x, -z - dd))
+			var y := minf(beyond_y, sunk.call(i, j))
+			m.quad(Vector3(x, y, z + dd), Vector3(x + ww, y, z + dd), Vector3(x + ww, y, z), Vector3(x, y, z), c, p, 0.0, Vector2(x, -z - dd))
+			var up: float = minf(beyond_y, sunk.call(i, j - 1)) - y if dd == 1.0 and j > 0 else 0.0 # the bank behind it
+			if up > 0.05: m.quad(Vector3(x, y, z), Vector3(x + ww, y, z), Vector3(x + ww, y + up, z), Vector3(x, y + up, z), _ground_c[(j - 1) * w + i].darkened(0.25), 0)
+			up = minf(beyond_y, sunk.call(i - 1, j)) - y if ww == 1.0 and i > 0 else 0.0
+			if up > 0.05: m.quad(Vector3(x, y, z + dd), Vector3(x, y, z), Vector3(x, y + up, z), Vector3(x, y + up, z + dd), _ground_c[j * w + i - 1].darkened(0.25), 0)
 	for i in w:
 		strip.call(i, -far, 1, far, i, 0)
 		strip.call(i, d, 1, far, i, d - 1)
@@ -850,7 +858,7 @@ func tick(dt: float, at: Vector3) -> void:
 	if not bright: _look(dt, at)
 	for n: String in folk:
 		var p: Person = folk[n]
-		if things.has("@" + n): things["@" + n]["at"] = p.position
+		if things.has("@" + n): things["@" + n]["at"] = p.get_meta("below", p.position) # somebody on a roof's talked to from underneath
 		_give_way(p, at)
 		p.visible = seen(p.position) or p.has_meta("always")
 	_was_at = at

@@ -81,7 +81,7 @@ func chat(w: String) -> bool:
 	if now().k == "card": said = said % _whose()
 	var card: Array = now().get("folk", [])
 	await g.talk([[w, said]])
-	if await g.ask("You", "It'd only take a few minutes.", ["Leave it with me.", "Not just now."]) == 1: return true
+	if await g.ask("You", "It'd only take a few minutes.", ["Leave it with me.", "Not just now."], 1) == 1: return true
 	G.flags["fixing"] = true
 	G.flags.erase("stood")
 	for them: String in card + [w]: r.loose.hold(them)

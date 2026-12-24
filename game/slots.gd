@@ -54,24 +54,19 @@ static func open() -> void:
 	G.path = file(best)
 
 
-static func write(i: int, d: Dictionary) -> bool:
-	var f := FileAccess.open(file(i), FileAccess.WRITE)
-	if f == null: return false
-	f.store_string(JSON.stringify(d))
-	f.close()
-	return not read(i).is_empty()
+static func write(i: int, d: Dictionary) -> bool: return Disk.put(file(i), d)
 
 
 ## It isn't wiped off the disk, only put where the game won't look: file.gone.
-static func away(i: int) -> void:
+static func away(i: int) -> bool:
 	var d := read(i)
-	if d.is_empty(): return
-	var f := FileAccess.open(file(i) + ".gone", FileAccess.WRITE)
-	if f == null: return
-	f.store_string(JSON.stringify(d))
-	f.close()
-	for end_: String in ["", ".new", ".bak"]:
-		if FileAccess.file_exists(file(i) + end_): DirAccess.remove_absolute(file(i) + end_)
+	return d.is_empty() or Disk.away(file(i), d)
+
+
+## When there's no room left, or it isn't allowed. Nothing's lost by it.
+static func sorry(g: Game, what: String) -> void:
+	Sound.play("bad")
+	g.ui.over.add_child(Mini.Menu.new({"head": "That didn't work", "sub": what + " There might be no room left on the disk. What was there before is still there.", "rows": [["All right", g.close_top]], "back": g.close_top, "shade": 0.8}))
 
 
 static func label(d: Dictionary) -> String:
@@ -99,6 +94,9 @@ func look() -> void:
 
 func box() -> Rect2: return Rect2(size / 2 - Vector2(560, 300), Vector2(1120, 600))
 func cell(i: int) -> Rect2: return Rect2(box().position + Vector2(24 + (i % 2) * 540, 84 + i / 2 * 122), Vector2(532, 114))
+
+
+func carries(_way: String) -> bool: return true
 
 
 func _input(e: InputEvent) -> void:
@@ -150,19 +148,21 @@ func _copy(i: int) -> void:
 	var d: Dictionary = all[i].duplicate(true)
 	d["label"] = (label(d).left(8) + " 2").left(10)
 	d["when"] = when(i, all[i]) - 1
-	write(to, d)
+	var ok := write(to, d)
 	game.close_top()
 	look()
-	at = to
+	if ok: at = to
+	else: sorry(game, "It couldn't be copied.")
 
 
 func _delete(i: int) -> void:
 	game.close_top()
 	game.ui.over.add_child(Mini.Menu.new({"head": "Delete %s?" % label(all[i]), "sub": "The other saved games stay as they are.", "rows": [["Delete it", func() -> void:
-		away(i)
-		Sound.play("paper")
+		var ok := away(i)
 		game.close_top()
-		look()], ["Keep it", game.close_top]], "back": game.close_top, "at": 1, "shade": 0.8}))
+		look()
+		if ok: Sound.play("paper")
+		else: sorry(game, "It couldn't be deleted.")], ["Keep it", game.close_top]], "back": game.close_top, "at": 1, "shade": 0.8}))
 
 
 func _draw() -> void:
@@ -272,10 +272,12 @@ class Naming extends Mini:
 		var d: Dictionary = o.page.all[o.slot].duplicate(true)
 		d["label"] = words()
 		if not d.has("when"): d["when"] = Slots.when(o.slot, d)
-		Slots.write(o.slot, d)
-		Sound.play("item")
+		var ok := Slots.write(o.slot, d)
 		o.page.look()
+		var g: Game = o.page.game
 		out()
+		if ok: Sound.play("item")
+		else: Slots.sorry(g, "The name wouldn't stick.")
 
 	func out() -> void:
 		ended = true

@@ -39,7 +39,7 @@ func build() -> void:
 	for who_: String in WHERE: being(who_, WHERE[who_][0], WHERE[who_][1], 20, 1.25)
 	add("m_table", 44.0, 33.0, 0, {"c": "ffe8f0"}, {"id": "table", "name": "The table", "solid": true, "look": "Seven chairs. Six of them have got a name on. It's always been six and a chair."})
 	p.things["table"].reach = 3.0
-	for i in 7: add("chair", 41.4 + i * 0.86 if i < 5 else 41.0 + (i - 5) * 6.0, 35.0 if i < 5 else 33.0, 180 if i < 5 else [90, 270][i - 5], {}, {"solid": true})
+	for i in 7: add("chair", 41.7 + i * 1.15 if i < 5 else 41.0 + (i - 5) * 6.0, 35.0 if i < 5 else 33.0, 180 if i < 5 else [90, 270][i - 5], {}, {"solid": true})
 	me("Tuesday", 52, 42, 60, 1.25, {})
 	if ch == 0:
 		add("d_note", 31.0, 9.4, 40, {}, {"id": "card", "name": "A small white card", "free": true, "s": 0.5})

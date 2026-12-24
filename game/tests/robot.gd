@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--nights] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
 ## Just the motel: --sandbox=which way of starting [--rules=a,b] [--trouble=kind] --rounds=days
 ## The rooms after the story, with the jobs picked for them: --jobs=hide,order,steady
 
@@ -29,6 +29,7 @@ var visits := 0 # how many times to do every cabin, and nothing else
 var repairs := false # everything on Walt's list, then everything it brings, and nothing else
 var house := false # everything in the catalogue, and all that goes on between people, and nothing else
 var cats := false # all five, everywhere they get to
+var nights := false # the four chapters after the end, each on its day
 var visitors := false # who comes because of it, all three times each
 var regulars := false # the guests who come back, all five times each, and nothing else
 var only := "" # and whose, if it's only one
@@ -68,6 +69,7 @@ func _ready() -> void:
 		if a == "--regulars": regulars = true
 		if a == "--house": house = true
 		if a == "--visitors": visitors = true
+		if a == "--nights": nights = true
 		if a == "--cats": cats = true
 		if a.begins_with("--only="): only = a.get_slice("=", 1)
 		if a == "--read": read = true
@@ -120,6 +122,8 @@ func _start() -> void:
 		if g.story.index[q[0]] < n: G.done("tool_" + q[1])
 	for q: Array in Story.MORE: if g.story.index[q[1]] < g.story.index[from]: G.flags[q[0]] = true
 	if seed_ > 0: G.flags["rested"] = seed_
+	if nights: G.done("fifteen")
+	if nights and only != "": G.flags["nights"] = Nights.ORDER.find(only)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--kind="): # what sort of motel it is by now
 			for spot: String in Manner.SPOTS:
@@ -204,7 +208,7 @@ func _look_about() -> void:
 			var in_ := Vector2(at.x - where.x, at.z - where.z).rotated(deg_to_rad(q[2])).abs()
 			if in_.x < q[3].x * 0.5 - 0.12 and in_.y < q[3].y * 0.5 - 0.12: _saw("%s in a %s" % [all[i][0], q[0]], at)
 		var floor_ := g.place.floor_at(at)
-		if g.busy == 0 and absf(at.y - floor_) > 0.6: _saw("%s off the floor by %.1f" % [all[i][0], at.y - floor_], at)
+		if g.busy == 0 and not all[i][1].has_meta("below") and absf(at.y - floor_) > 0.6: _saw("%s off the floor by %.1f" % [all[i][0], at.y - floor_], at)
 
 
 func _stands(n: Node3D) -> Vector3: return n.global_position if not n is Person else Vector3(n._hips.global_position.x, n.global_position.y, n._hips.global_position.z)
@@ -224,6 +228,7 @@ func _saw(what: String, at: Vector3) -> void:
 func choose(options: Array) -> int:
 	if options.is_empty(): fail("nothing to choose")
 	lines += 1 # or it asks for the same thing for ever
+	if options[0] == "I'll see to it.": return 0
 	return (lines if sandbox < 0 else randi()) % options.size()
 
 
@@ -245,7 +250,7 @@ func _process(dt: float) -> void:
 	if not g.playing or g.busy > 0 or g.place == null or not g.story.running: return
 	if g.ui.over.get_child_count() > 0 or g.story.now.is_empty(): return
 	var st: Dictionary = g.story.now
-	if st.id == until or st.id == "rest" and not extras and rounds == 0: return done()
+	if st.id == until or st.id == "rest" and not extras and rounds == 0 and not nights: return done()
 	if visits > 0 and G.place == "town": return _stays()
 	if repairs:
 		_repairs()
@@ -257,6 +262,7 @@ func _process(dt: float) -> void:
 		_house()
 		return
 	if visitors and st.id == "rest": return _visitors()
+	if nights and st.id == "rest": return _nights()
 	if regulars and st.id == "rest": return _regulars()
 	if st.id != "night" and extras and _extra(): return
 	if st.id == "rest" and int(G.flags.get("rested", 0)) - seed_ >= rounds: return done()
@@ -470,6 +476,14 @@ func _visitors() -> void:
 	G.flags["rooms"] = [{"key": key, "as": l[0], "with": "", "room": g.story.dreams[key].room, "seed": i * 7919 + 12, "twist": "gold", "done": false}]
 
 
+## Whoever's at the desk, and an ordinary day in between, with nothing done in it.
+func _nights() -> void:
+	var l := g.story.nights
+	if l.done() >= (Nights.ORDER.find(only) + 1 if only != "" else Nights.ORDER.size()): return done()
+	if l.waiting(): _use("@Maureen")
+	else: G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+
+
 func done() -> void:
 	set_process(false)
 	var cards := G.keeps.filter(func(k: String) -> bool: return k in Keeps.CARDS).size()
@@ -492,7 +506,7 @@ func _extra() -> bool:
 		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id + str((g.you.position / 9.0).round()) if id.begins_with("soap_") or id.begins_with("sock_") else "")
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
 		if id.begins_with("lift") and G.place == "dream_lift": continue # it rides those by standing in them
-		if G.step_id.begins_with("r_") and not id.begins_with("w_") or G.step_id.begins_with("v_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
+		if G.step_id.begins_with("r_") and not id.begins_with("w_") or G.step_id.begins_with("v_") or G.step_id.begins_with("x_") and G.place != "town" or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
 		if G.place != "town" and not id.begins_with("soap_") and not id.begins_with("sock_") and id != aim and not _near_enough(id): continue
 		if id == "@The Squirrel" and G.step_id == "dog_chase": continue
 		if id == "sand_board": continue # a page, and tests/hands.gd turns everything on it

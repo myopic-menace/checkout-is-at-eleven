@@ -312,6 +312,8 @@ class Calendar extends Mini:
 
 	func play_() -> Rect2: return Rect2(box().position + Vector2(650, 520), Vector2(440, 50))
 
+	func carries(_way: String) -> bool: return true
+
 	func _input(e: InputEvent) -> void:
 		if ended or get_index() != get_parent().get_child_count() - 1: return
 		if e.is_action_pressed("g_right"): go(1)

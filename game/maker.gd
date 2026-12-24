@@ -144,6 +144,9 @@ func _spell() -> void:
 	get_parent().add_child(Slots.Naming.new({"was": called, "head": "What do they call you?", "then": func(to: String) -> void: called = to}))
 
 
+func carries(way: String) -> bool: return way in ["up", "down"]
+
+
 func _input(e: InputEvent) -> void:
 	if ended or get_index() != get_parent().get_child_count() - 1: return
 	# the name can be typed as well

@@ -521,6 +521,13 @@ func _process(dt: float) -> void:
 			hip.y = 0.52 if not alien else 0.42
 			l0 = Vector3(-1.5, 0, -0.12); l1 = Vector3(-1.5, 0, 0.12); s0 = Vector3(1.45, 0, 0); s1 = Vector3(1.45, 0, 0)
 			a0 = Vector3(-0.35, 0, -0.1); a1 = Vector3(-0.35, 0, 0.1); f0.x = -0.8; f1.x = -0.8
+		"scoot": # stood on the back of the cart, holding on. A push with one foot, now and then
+			var kick := maxf(0.0, sin(_t * 5.0)) if fmod(_t, 3.8) < 1.3 else 0.0
+			tor = Vector3(0.3 + kick * 0.12, 0, 0); head = Vector3(-0.22, sin(_t * 0.8) * 0.12, 0)
+			hip.y = _hip_y - 0.05 - kick * 0.04
+			l0 = Vector3(-0.22, 0, -0.04); s0 = Vector3(0.3, 0, 0)
+			l1 = Vector3(0.35 + sin(_t * 2.3) * 0.08 + kick * 0.5, 0, 0.04); s1 = Vector3(0.75 - kick * 0.7, 0, 0)
+			a0 = Vector3(-1.15, 0.1, -0.12); a1 = Vector3(-1.15, -0.1, 0.12); f0 = Vector3(-0.35, 0, 0); f1 = Vector3(-0.35, 0, 0)
 		"type":
 			hip.y = 0.52
 			l0 = Vector3(-1.5, 0, -0.12); l1 = Vector3(-1.5, 0, 0.12); s0 = Vector3(1.45, 0, 0); s1 = Vector3(1.45, 0, 0)

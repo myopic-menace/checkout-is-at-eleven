@@ -481,7 +481,7 @@ func chat(who: String) -> bool:
 		return true
 	var line: String = Mash.say(Mash.MIND[q.key].voice, {"stuff": "a town"}, who) if who == s.dreams[q.key].own else Mash.say(Mash.MIND[q["with"]].lost, {"place": "the street"}, who)
 	await g.talk([[who, "(asleep) " + line]])
-	var i := await g.ask("You", "%s is having a lovely time out here." % _up(_the(called(q))), ["Come on. Let's get you both back to bed." if q["with"] != "" else "Come on. Back to bed.", "Let it be for now. It's doing no harm."])
+	var i := await g.ask("You", "%s is having a lovely time out here." % _up(_the(called(q))), ["Come on. Let's get you both back to bed." if q["with"] != "" else "Come on. Back to bed.", "Let it be for now. It's doing no harm."], 1)
 	if i == 1: return true
 	begin(all().find(q))
 	await s.begin_step()

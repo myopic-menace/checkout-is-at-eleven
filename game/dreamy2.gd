@@ -179,16 +179,19 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		# ---- breakfast, bigger
 		"d_pancakes":
 			var h: float = o.get("h", 0.6)
+			var only := int(o.get("only", -1)) # just the one of them
 			for i in n:
+				if only >= 0 and i != only: continue
 				var r: float = o.r - i * float(o.dr)
 				var k := Color("c98a42") if i % 2 else Color("e0a457")
 				m.cyl(v(0, h * i, 0), r - 0.05, r + 0.22, h * 0.3, k.darkened(0.12), 15, 0, 48).cyl(v(0, h * (i + 0.3), 0), r + 0.22, r + 0.22, h * 0.4, k, 15, 0, 48).cyl(v(0, h * (i + 0.7), 0), r + 0.22, r - 0.02, h * 0.3, k.lightened(0.1), 15, 0, 48).cyl(v(0, h * (i + 1) - 0.03, 0), r - 0.3, r - 0.36, 0.05, Color("b06c30") if i % 2 else Color("bd7a3a"), 12, 0.0, 48)
 			for q: Array in [[0.3, 6], [0.95, 9], [1.45, 4], [2.4, 7], [-0.6, 8], [3.5, 6], [5.0, 7]]: # syrup, going over the edge of every one of them
 				for i in range(n - 1, n - 1 - q[1], -1):
+					if only >= 0 and i != only: continue
 					var r: float = o.r - i * float(o.dr) + 0.2
 					var a := v(cos(q[0]), 0, sin(q[0]))
 					m.bar(a * r + v(0, h * (i + 1) + 0.03, 0), a * r + v(0, h * i, 0), 0.42, Color("8a3510"), 0, 0.12, 8).ball(a * (r + 0.4) + v(0, h * i + 0.05, 0), v(0.75, 0.09, 0.75), Color("8a3510"), 0, 0.12)
-			m.cyl(v(0, h * n - 0.02, 0), float(o.r) - n * float(o.dr) + 0.5, float(o.r) - n * float(o.dr) + 0.3, 0.05, Color("8a3a12"), 0, 0.12, 30)
+			if only < 0 or only == n - 1: m.cyl(v(0, h * n - 0.02, 0), float(o.r) - n * float(o.dr) + 0.5, float(o.r) - n * float(o.dr) + 0.3, 0.05, Color("8a3a12"), 0, 0.12, 30)
 		"d_knife": # it does for a bridge
 			m.soft(v(1.0, 0.0, 0), v(9.0, 0.2, 2.1), 0.1, Color("d0d8e4"), 0, 0.12).soft(v(-5.4, 0.05, 0), v(5.0, 0.6, 1.3), 0.28, Color("e85a6a"), 0, 0.1).bar(v(-7.4, 0.3, 0), v(-7.0, 0.42, 0), 0.2, GOLD)
 		"d_butter": m.soft(v(0, 0.5, 0), v(2.8, 1.1, 2.6), 0.2, Color("ffe88a"), 0, 0.2).ball(v(0, 0.03, 0), v(2.0, 0.05, 1.9), Color("ffdc6a"), 0, 0.2)

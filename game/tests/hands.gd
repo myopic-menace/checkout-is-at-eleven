@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
+	if only in ["games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -342,6 +342,26 @@ func games() -> void:
 	while not bed.ended: await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][bed.todo[bed.n]])
 	await frames(90)
 	check(score[0] == 1.0, "a bed can be made")
+	run.call(Tucked.new({}))
+	await frames(70)
+	var tucked := page() as Tucked
+	await press(JOY_BUTTON_DPAD_UP)
+	await press(JOY_BUTTON_A)
+	check(tucked.n == 0 and tucked.tries == 2, "a bed that's being made for you takes no help")
+	for i in 1200:
+		if tucked.ended: break
+		await frames(1)
+	await frames(120)
+	check(score[0] == 1.0, "and it gets made by itself")
+	run.call(Lull.new({"n": 4}))
+	await frames(70)
+	var lull := page() as Lull
+	for i in 3000:
+		if lull.ended: break
+		if lull.turn_off() < 0.15: await press(JOY_BUTTON_A)
+		else: await frames(1)
+	await frames(180)
+	check(score[0] == 1.0, "somebody big can be got off to sleep")
 	for way: String in ["lumps", "shake", "chase", "pair", "all"]: # and all the other ways
 		run.call(Beds.of(way, {"who": "Walt"}))
 		await frames(70)
@@ -393,6 +413,23 @@ func games() -> void:
 		await frames(90)
 		check(score[0] == 1.0, "the elevator can be driven (%s), in %d seconds, with %d stops, %d of them level" % [how, secs_, stops, level_])
 	g.cam_back()
+	await jump("jelly_words")
+	g.put_you(Vector3(52, 0, 22), 45.0)
+	var jelly := g.story.dreams["jelly"] as Jelly
+	var most := 0
+	var took_ := 0
+	for i in 2400: # bounce, and steer for whatever's next, and press as you land
+		if g.story.now.id != "jelly_words" or jelly._bits.is_empty(): break
+		var d := jelly._next_bit() - g.you.position
+		stick(Vector2(d.x - d.z, d.x + d.z).limit_length(1.0) if (d * Vector3(1, 0, 1)).length() > 0.5 else Vector2.ZERO)
+		if jelly.spring.vy < 0.0 and jelly.spring.up < 0.5 and jelly.spring.pressed > 0.4: await press(JOY_BUTTON_A)
+		else: await frames(1)
+		most = maxi(most, jelly.spring.go)
+		took_ = i / 60
+	stick(Vector2.ZERO)
+	await frames(60)
+	check(jelly._bits.is_empty() and most >= 3, "a joke can be caught by bouncing, in %d seconds, %d good ones in a row" % [took_, most])
+	await frames(30)
 	run.call(Small.Sled.new({}))
 	await frames(4)
 	var sled := page() as Small.Sled
@@ -730,6 +767,118 @@ func cart() -> void:
 	e.pressed = false
 	Input.parse_input_event(e)
 	await frames(3)
+
+
+func nudging() -> void:
+	g.settings()
+	await frames(4)
+	var m: Mini.Menu = page()
+	m.at_ = 1
+	for v: float in [0.4, 0.6, 0.7, 0.66, 0.8, 1.0, 0.9]:
+		await stick(Vector2(0.45 * v, v))
+		await frames(1)
+	check(m.at_ == 2, "a push of the stick is one step down, however it wobbles (%d)" % m.at_)
+	await stick(Vector2.ZERO)
+	await frames(3)
+	await stick(Vector2(0, 1))
+	await frames(90)
+	await stick(Vector2.ZERO)
+	await frames(3)
+	var far := m.at_
+	check(far > 7, "holding it goes on down (%d)" % far)
+	await frames(40)
+	check(m.at_ == far, "and stops when it's let go")
+	down(JOY_BUTTON_DPAD_UP, true)
+	await frames(70)
+	down(JOY_BUTTON_DPAD_UP, false)
+	check(m.at_ < far - 3, "so do the arrows")
+	await frames(10)
+	Settings.outlines = true
+	for i in m.rows.size(): if m.rows[i][0] is Callable and "Outlines" in m.rows[i][0].call(): m.at_ = i
+	down(JOY_BUTTON_DPAD_RIGHT, true)
+	await frames(90)
+	down(JOY_BUTTON_DPAD_RIGHT, false)
+	check(not Settings.outlines, "but a switch only switches once (%s)" % [m.rows[m.at_][0].call()])
+	Settings.outlines = true
+	g.close_top()
+	await frames(4)
+	await jump("rest") # B gets you out of a question that needn't be answered, and nothing's been spent
+	G.tips = 90.0
+	g.story.town.breakfast()
+	for i in 400:
+		await frames(1)
+		if g.ui._asking: break
+	await frames(40)
+	check(g.ui._asking and "never mind" in g.ui.talk_more.text, "Bev asks (%s, %s, busy %d, %s)" % [g.ui.talk_text.text.left(40), g.ui.talk_more.text, g.busy, g._talking])
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(g.busy == 0 and not G.flags.has("ate"), "and B leaves it")
+	g.story.fixup.mend("doors")
+	for i in 400:
+		await frames(1)
+		if g.ui._asking: break
+	await frames(40)
+	await press(JOY_BUTTON_B)
+	await frames(10)
+	check(g.busy == 0 and G.tips == 90.0 and not g.story.fixup.did("doors"), "and so with paint")
+	g.story.rounds.sandbox.board() # nobody walks off from behind a page
+	await frames(5)
+	var at := g.you.position
+	await stick(Vector2(1, 0))
+	await frames(40)
+	await stick(Vector2.ZERO)
+	check(at.distance_to(g.you.position) < 0.1, "you stay put behind the noticeboard")
+	g.close_top()
+	await frames(4)
+	g.story.rounds.bell.start() # and nobody starts something else with the bell going
+	await frames(10)
+	var l := g.place.things.keys().filter(func(id: String) -> bool: return g.story.usable(id) and not id.begins_with("n_") and not id.begins_with("door"))
+	check(g.story.rounds.bell.on and l.is_empty() and not g.story.fixup.quiet(), "the bell's all there is, while it's on %s" % [l])
+	await press(JOY_BUTTON_START)
+	await frames(3)
+	await pick("That's enough bells")
+	for i in 300:
+		await frames(1)
+		if page() or g.ui.talk.visible: break
+	check(not g.story.rounds.bell.on, "and it can be stopped")
+
+
+## Run far enough and you're on the cart. Let go and you're off it, near enough where you let go.
+func riding() -> void:
+	await jump("rest")
+	for go in ["does", "never"]:
+		Settings.hop = go == "does"
+		await frames(5)
+		g.put_you(g.place.nearest_free(Vector3(20, 0, 43)), 90.0)
+		Input.action_press("g_run")
+		stick(Vector2(0.707, 0.707)) # along the road
+		await frames(30)
+		check(not g.ride.on, "you don't hop on straight away")
+		await frames(50)
+		check(g.ride.on == (go == "does"), "a bit of a run %s get you onto the cart" % go)
+		if go == "never": break
+		check(g.you.speed > 7.0 and g.cart.visible, "it's quicker than running (%.1f)" % g.you.speed)
+		await snap("ride")
+		var was := g.you.position
+		stick(Vector2.ZERO)
+		await frames(60)
+		check(not g.ride.on and g.you.speed == 0.0 and g.you.pose == "stand" and was.distance_to(g.you.position) < 3.0, "it stops when you do (%.1f m)" % was.distance_to(g.you.position))
+		stick(Vector2(0.707, 0.707))
+		await frames(70)
+		check(g.ride.on, "and you can get back on")
+		await press(JOY_BUTTON_START)
+		await frames(3)
+		check(get_tree().paused, "you can stop for a break on it")
+		await press(JOY_BUTTON_B)
+		await frames(5)
+		g.busy += 1
+		await frames(3)
+		check(not g.ride.on and g.you.pose == "stand", "you get off to talk")
+		g.busy -= 1
+	stick(Vector2.ZERO)
+	Input.action_release("g_run")
+	Settings.hop = true
+	await frames(10)
 
 
 func saving() -> void:
