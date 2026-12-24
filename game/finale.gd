@@ -238,21 +238,32 @@ func way() -> String:
 
 
 const ENDS := {
-	"keep": ["Shelf", "You'd left your door open. They've come across the lot on their own, everything off your shelf: a fried egg, a star, half an hour of June. They go up the quilt in a line, holding on to each other.", "They get in along the headboard, and they light up, one after another, low, the way you'd leave a landing light.",
+	"keep": ["Shelf", "You'd left your door open. They've come across the lot on their own, everything off your shelf: {a}, {b}, {c}. They go up the quilt in a line, holding on to each other.", "They get in along the headboard, and they light up, one after another, low, the way you'd leave a landing light.",
 		["Room 11", "...whose are those?..."], ["You", "Mine. They're only a lend."], ["Room 11", "...did you look after ALL of them?..."], ["You", "It's what I do."], ["Room 11", "...yes. yes, it is, isn't it..."]],
 	"back": ["Post", "There's a rustling. It's the post. It's everybody you ever gave a thing back to. They've all written, and they've all brought it themselves, and they're stood along the edge of the bed with their glasses on.", "They read them out. Harlan does his about the lake. Theo does the one with the dinner in. It's only small things. It's soup, and socks, and who rang whom.",
 		["Room 11", "...all that was going on? on top of me?..."], ["You", "All the time."], ["The Other One", "That's better than the SEA."], ["Room 11", "...read the one about the goose again..."]],
-	"loose": ["Parade", "Something goes past you. It's a ball, throwing itself. There's a suitcase with nothing in it, and a pair of skates, and a very small cloud. It's everything you ever opened the door for. They've got the profiterole doing the conga.", "They go round the bed, and over it, and off down the road with the lamps, and wherever they've been it's a bit less like a town that's waiting, and a bit more like a town.",
+	"loose": ["Parade", "Something goes past you. It's {a}. There's {b}, and {c}, and {d}, and they've got hold of each other, in a line. It's everything you ever opened the door for. They're doing the conga.", "They go round the bed, and over it, and off down the road with the lamps, and wherever they've been it's a bit less like a town that's waiting, and a bit more like a town.",
 		["Room 11", "...where are they all GOING?..."], ["You", "I don't know. I never asked."], ["The Other One", "That's the way to do it."], "The Lamplighter picks up his ladder. Mr. Tuttle picks up his brushes. The Misses Pell have gone on ahead. They're running."],
 	"all": ["Ordinary", "They're all here. There's some off your shelf, lighting up the headboard. There's some come with a letter. There's some come through the window, since nobody'd told them about doors.", "You never did have a rule about it. You'd just look at the thing, in your hand, and you'd think: what would YOU like?",
 		["Room 11", "...is it always like this? with people?..."], ["You", "It's different every room."], ["Room 11", "...how do you know what to DO?..."], ["You", "You knock. And then you see."]]}
+
+
+## The things in it are the ones you had.
+func _named(line: Variant) -> Variant:
+	if not line is String or not "{" in line: return line
+	var mine := s.strays.choices().keys().filter(func(k: String) -> bool: return s.strays.what(k) == G.flags.ending)
+	var said := {}
+	for i in 4:
+		var n: String = Strays.ALL[mine[i * (mine.size() - 1) / 3]].name if mine.size() > 3 else ["A small fried egg", "An eighth star", "Half an hour of June", "A wobble"][i]
+		said["abcd"[i]] = n[0].to_lower() + n.substr(1)
+	return line.format(said)
 
 
 func ending() -> void:
 	var w := way()
 	G.flags["ending"] = w
 	var e: Array = ENDS[w]
-	await g.talk(e.slice(1))
+	await g.talk(e.slice(1).map(_named))
 	Sound.play("chime")
 	await g.talk([["Ada", "Well, that's the last one in. I think I might go up, myself."], "She gives you the ring of keys. She has a look at the clock. It says a minute PAST.", ["Ada", "Ooh. I've never seen it do THAT."], "And then there's only the hill, and the hill next to it, and the one blanket.",
 		["The Other One", "Budge up a bit more."], ["Room 11", "...i'm ON the edge..."], ["The Other One", "Night, then."], ["Room 11", "...night..."], ["Room 11", "..."], ["Room 11", "...%s? are you still there?..." % G.called.to_lower()], ["You", "I'm still here."], ["Room 11", "...you've been ever so nice. what do we owe you?..."],

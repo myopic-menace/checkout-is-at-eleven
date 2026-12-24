@@ -103,8 +103,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "left", "facts", "saving", "oneday"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, left, facts, saving, oneday]:
+	if only in ["games", "cart", "left", "facts", "endings", "saving", "oneday"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, left, facts, endings, saving, oneday]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	G.forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -471,6 +471,20 @@ func facts() -> void:
 	var odd := []
 	for k: String in g.story.dreams: if not Facts.HERE.has(k): odd.append(k)
 	check(odd.is_empty(), "there's something to say in every dream %s" % [odd])
+
+
+func endings() -> void:
+	await jump("maureen")
+	var keys := Strays.ALL.keys()
+	check(keys.size() == g.story.dreams.keys().filter(func(k: String) -> bool: return k != "eleven").size(), "there's something to choose about in every dream, all %d" % keys.size())
+	for way: String in ["keep", "back", "loose", "all"]:
+		G.flags["choices"] = {}
+		for i in keys.size(): G.flags.choices[keys[i]] = [["keep", "back", "loose"][i % 3] if way == "all" or i % 5 == 0 else way, 1]
+		check(g.story.finale.way() == way, "it can end the way that's called " + way)
+		G.flags["ending"] = way
+		var l: Array = Finale.ENDS[way].slice(1).map(g.story.finale._named)
+		check(l.all(func(q: Variant) -> bool: return not q is String or not "{" in q), "and it's got your own things in it")
+		print(l.filter(func(q: Variant) -> bool: return q is String)[0])
 
 
 func left() -> void:
