@@ -92,7 +92,7 @@ class Timing extends Mini:
 
 	## The green. It's wider the second time round.
 	func wide() -> float:
-		return minf(0.6, float(o.rounds[n][1]) * (1.7 if Settings.easy else 1.3) * (1.3 if again else 1.0))
+		return minf(0.6, float(o.rounds[n][1]) * Settings.by(1.7, 1.3) * (1.3 if again else 1.0))
 
 	func begin() -> void:
 		for r in o.rounds:
@@ -114,7 +114,7 @@ class Timing extends Mini:
 					n = o.rounds.size() - 1
 					end(float(hits) / o.rounds.size(), 0.2)
 			return
-		pos = fmod(pos + dt * float(o.rounds[n][2]) * (0.6 if Settings.easy else 0.82), 2.0)
+		pos = fmod(pos + dt * float(o.rounds[n][2]) * Settings.by(0.6, 0.82), 2.0)
 
 	func at() -> float:
 		return pos if pos < 1.0 else 2.0 - pos

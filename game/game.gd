@@ -169,7 +169,7 @@ func settings() -> void:
 		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), true],
 		[func() -> String: return "Picture: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), true],
 		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), true],
-		[func() -> String: return "Easier small games: " + on.call(Settings.easy), flip.call("easy"), true],
+		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
 		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), true],
 		[func() -> String: return "Pictures a second: " + (str(Settings.speed) if Settings.speed else "as many as it can"), func(way: int) -> void:
 			var l := [0, 30, 40, 60]

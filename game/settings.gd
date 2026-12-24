@@ -2,11 +2,16 @@ extends Node
 ## Choices the player makes about the game itself, kept between runs.
 signal changed
 const PATH := "user://settings.cfg"
+const KEPT := ["music", "sound", "pixels", "outlines", "level", "full", "speed"]
 var music := 0.6
 var sound := 0.8
 var pixels := 2 # screen dots to one drawn dot, on an 800 line screen
 var outlines := true
-var easy := false # experiments and sneaking forgive more
+## How hard the small games, the races and anything with a clock are. It can be changed at any time, and nothing's ever lost by it.
+const LEVELS := [["Gentle", "Slow clocks, wide targets, and everything lets itself be caught."], ["Regular", "How it comes."], ["Tricky", "Smaller, quicker, and it's had a coffee."], ["Extra spicy", "It's had all the coffee."]]
+var level := 1 # one of LEVELS
+var easy: bool: # the gentlest. New things use by()
+	get: return level == 0
 var full := true
 var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is kinder to a battery.
 
@@ -14,14 +19,24 @@ var speed := 0 # pictures a second, at most. 0 is as many as it can. Fewer is ki
 func _ready() -> void:
 	var f := ConfigFile.new()
 	if f.load(PATH) == OK:
-		for k: String in ["music", "sound", "pixels", "outlines", "easy", "full", "speed"]:
+		for k: String in KEPT:
 			set(k, f.get_value("game", k, get(k)))
+		if not f.has_section_key("game", "level") and f.get_value("game", "easy", false): level = 0 # it used to be on or off
+	level = clampi(level, 0, LEVELS.size() - 1)
 	apply()
+
+
+## A number that depends on how hard they like it: what it is on Gentle, and on Regular. Tricky goes half as far again the
+## other way, and Extra spicy all the way. So by(1.5, 1.0) is 1.5, 1, 0.82 or 0.67, and by(0.75, 1.0) is 0.75, 1, 1.15 or 1.33.
+func by(gentle: float, regular: float) -> float:
+	if level == 0: return gentle
+	if level == 1 or gentle == 0.0 or regular == 0.0: return regular
+	return regular * pow(regular / gentle, 0.5 if level == 2 else 1.0)
 
 
 func save() -> void:
 	var f := ConfigFile.new()
-	for k: String in ["music", "sound", "pixels", "outlines", "easy", "full", "speed"]:
+	for k: String in KEPT:
 		f.set_value("game", k, get(k))
 	f.save(PATH)
 	apply()

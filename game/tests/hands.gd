@@ -171,6 +171,11 @@ func pages() -> void:
 	await press(JOY_BUTTON_DPAD_RIGHT)
 	check(Settings.pixels != was, "right changes a setting")
 	while Settings.pixels != was: await press(JOY_BUTTON_DPAD_RIGHT)
+	var hard := Settings.level
+	for q: Array in [[0, 0.75, 1.5], [1, 1.0, 1.0], [2, 1.155, 0.816], [3, 1.333, 0.667]]:
+		Settings.level = q[0]
+		check(absf(Settings.by(0.75, 1.0) - q[1]) < 0.01 and absf(Settings.by(1.5, 1.0) - q[2]) < 0.01, "challenge: " + Settings.LEVELS[q[0]][0])
+	Settings.level = hard
 	await press(JOY_BUTTON_B)
 	await press(JOY_BUTTON_B)
 	await frames(4)
