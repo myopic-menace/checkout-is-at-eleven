@@ -28,6 +28,7 @@ func tick(dt: float, on: bool) -> void:
 	if Input.is_action_just_pressed("g_use"): pressed = 0.0
 	if up <= 0.0 and vy <= 0.0 and not on:
 		go = 0
+		g.aloft = false
 		return
 	if pressed == 0.0 and since < 0.14 and vy > 0.0 and not boosted: _boost() # only just late still counts
 	vy -= 24.0 * dt
@@ -43,9 +44,11 @@ func tick(dt: float, on: bool) -> void:
 		if pressed < Settings.by(0.34, 0.24): _boost()
 		else:
 			go = maxi(0, go - 1)
+			g.dust(0.7)
 			vy = low + go * more
 			Sound.play("boing", -15.0, 0.8 + go * 0.08)
 	g.jump = maxf(up, 0.001)
+	g.aloft = true
 
 
 func _boost() -> void:
@@ -53,6 +56,7 @@ func _boost() -> void:
 	go = mini(go + 1, 4)
 	vy = low + go * more
 	pressed = 9.0
+	g.dust(0.8 + go * 0.2)
 	g.stage.shake = 0.05 * go
 	Sound.play("boing", -6.0, 0.9 + go * 0.14)
 
@@ -73,3 +77,4 @@ func stop() -> void:
 	vy = 0.0
 	go = 0
 	g.jump = 0.0
+	g.aloft = false

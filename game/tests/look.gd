@@ -181,6 +181,11 @@ func _open(g: Game, what: String) -> void:
 			(g.story.dream() as Jelly).spring.vy = 14.0
 			(g.story.dream() as Jelly).spring.up = 0.1
 			for k in 25: await get_tree().process_frame
+		"dust":
+			g.dust(1.6)
+			for k in 3: g._dusty().puff(g.you.position + Vector3(-0.5 - k * 0.5, 0.1, 0.5 + k * 0.5), Vector3(0, 0.4, 0), 0.13, g._floor_color())
+			g.puffs._process(0.13)
+			g.puffs.set_process(false)
 		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
 		"stack": g.play(Small.Stack.new({"head": "Best white", "n": 7}))
 		"swing": g.play(Small.Swing.new({"head": "The first"}))

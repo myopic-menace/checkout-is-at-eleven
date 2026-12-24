@@ -27,6 +27,9 @@ var towns := {} # places that are kept once they're made
 var push := Vector3.ZERO # what the floor is doing about it
 var boost := 1.0 # breakfast
 var steer := 1.0 # less than nothing, and left is right
+var aloft := false # bouncing, so the button's for that
+var _ahead := Vector3.ZERO
+var puffs: Puffs
 var jump := 0.0 # how far off the ground, in the middle of a leap
 var _trail: Array[Vector3] = []
 var heeding := ""
@@ -224,7 +227,9 @@ func pause(why := "It'll wait for you.") -> void:
 	var rows: Array = [["Back to it", out]]
 	if game_on and not game_on.ended and not game_on.page_only:
 		var m := game_on
-		rows.append(["Skip this bit", func() -> void: m.robot = true; out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
+		rows.append(["Skip this bit", func() -> void:
+			if is_instance_valid(m): m.robot = true
+			out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
 	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag(), 0, "Things from dreams, postcards, and who wants what."])
 	rows.append(["What was said", func() -> void: _over(Said.new({"back": close_top})), 0, "In case somebody was talking while you were."])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
@@ -332,6 +337,8 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 		if cart.get_parent(): cart.get_parent().remove_child(cart)
 		p.add_child(cart)
 	riding = null
+	jump = 0.0
+	aloft = false
 	var at: Vector3 = spot if spot is Vector3 else p.spots.get(spot, Vector3(p.w / 2.0, 0, p.d / 2.0))
 	put_you(at, turn)
 	G.place = which
@@ -388,6 +395,24 @@ func _footstep() -> void:
 	if place == null or riding: return
 	var n: String = UNDERFOOT.get(place.underfoot(you.position), "step")
 	Sound.play(n, SCUFF.get(n, 0.0) + (-20.0 if you.speed < 4.4 else -14.0), randf_range(0.88, 1.12))
+	if you.speed > 4.8 and place.floor_at(you.position) > -8.0:
+		_dusty().puff(you.position - you.facing() * 0.2 + Vector3(0, 0.08, 0), -you.facing() * 0.5 + Vector3(randf() - 0.5, 0.5, randf() - 0.5) * 0.7, 0.11, _floor_color())
+
+
+## A ring of dust, where you've come down.
+func dust(big: float) -> void:
+	if robot or place == null or place.floor_at(you.position) < -8.0: return
+	_dusty().ring(Vector3(you.position.x, place.floor_at(you.position), you.position.z), big, _floor_color())
+
+
+func _dusty() -> Puffs:
+	if puffs == null or not is_instance_valid(puffs):
+		puffs = Puffs.new()
+		stage.world.add_child(puffs)
+	return puffs
+
+
+func _floor_color() -> Color: return place.paint(clampi(int(you.position.x), 0, place.w - 1), clampi(int(you.position.z), 0, place.d - 1))
 
 
 func _air() -> String:
@@ -563,6 +588,7 @@ func bark(text: String, who: Node3D = null, lift := 2.05) -> void:
 
 func play(m: Mini) -> float:
 	busy += 1
+	while get_tree().paused: await get_tree().process_frame # or it'd open on top of your break, and neither could be shut
 	m.robot = robot != null
 	game_on = m
 	if not m.page_only and robot == null: m.hold_on(0.7)
@@ -635,6 +661,7 @@ func leap(to: Vector3, high := 5.0, secs := 1.1) -> void:
 	t.tween_method(fly, 0.0, 1.0, secs if robot == null else 0.05)
 	await t.finished
 	jump = 0.0
+	dust(1.2)
 	_going = Vector3.ZERO
 	_hop = 0.0
 	_trail = []
@@ -739,6 +766,9 @@ func _process(dt: float) -> void:
 	stage.light(story.rounds.sandbox.hour())
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
+	_ahead = _ahead.lerp(_going * 0.32 if eye == null and riding == null and robot == null else Vector3.ZERO, 1.0 - exp(-dt * 1.7)) # a bit more of where you're off to
+	if eye == null: to += _ahead
+	stage.want_close = 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.0
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
 	_lean(dt)
 	if busy == 0:
@@ -749,6 +779,7 @@ func _process(dt: float) -> void:
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("player_at", you.global_position)
 	_show_tool(dt)
+	Sound.hushed = ui.talk.visible and playing
 	ui.clock.text = story.clock() if playing else ""
 	ui.hints.text = _teach(dt)
 
@@ -934,7 +965,7 @@ func _in_reach(id: String) -> float:
 
 func _reach() -> void:
 	near = ""
-	if busy == 0:
+	if busy == 0 and not aloft:
 		var best := 90.0
 		for id: String in place.things:
 			var d := _in_reach(id)
