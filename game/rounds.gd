@@ -581,7 +581,7 @@ func _ceiling(_id: String, who_: String, a: int) -> void:
 
 const SHAPES := [["The Lesser Teapot", [[0.2, 0.3], [0.05, 0.5], [0.25, 0.7], [0.3, 0.95], [0.7, 0.95], [0.78, 0.6], [0.98, 0.35], [0.7, 0.3], [0.45, 0.1]], "The Teapot! It pours to the west. That's why it's damp."], ["The Bed, Unmade", [[0.05, 0.2], [0.08, 0.9], [0.3, 0.7], [0.9, 0.75], [0.95, 0.95], [0.97, 0.5], [0.5, 0.4], [0.2, 0.45]], "The Bed. Sailors used to steer by it. They were very late."],
 	["The Goose", [[0.1, 0.35], [0.22, 0.2], [0.3, 0.55], [0.5, 0.6], [0.95, 0.35], [0.8, 0.8], [0.55, 0.92], [0.3, 0.8], [0.18, 0.4]], "It's a goose. It was always going to be a goose."], ["The Left Shoe", [[0.15, 0.05], [0.15, 0.7], [0.1, 0.95], [0.9, 0.95], [0.92, 0.7], [0.55, 0.55], [0.45, 0.05]], "The Left Shoe. Nobody's found the right one. They've got telescopes."],
-	["The Key to Something", [[0.05, 0.4], [0.2, 0.15], [0.35, 0.4], [0.95, 0.42], [0.95, 0.75], [0.82, 0.6], [0.7, 0.75], [0.6, 0.58], [0.2, 0.7]], "It's a key. It's got a number on it. It's too far away to read."], ["The Second Mesa", [[0.05, 0.95], [0.2, 0.3], [0.42, 0.28], [0.5, 0.7], [0.6, 0.35], [0.85, 0.32], [0.98, 0.95]], "Two hills. Or somebody's knees. It depends how you're lying."]]
+	["The Key to Something", [[0.05, 0.4], [0.2, 0.15], [0.35, 0.4], [0.95, 0.42], [0.95, 0.75], [0.82, 0.6], [0.7, 0.75], [0.6, 0.58], [0.2, 0.7]], "It's a key. It's got a number on it. It's too far away to read."], ["The Second Mesa", [[0.05, 0.95], [0.2, 0.3], [0.42, 0.28], [0.5, 0.7], [0.6, 0.35], [0.85, 0.32], [0.98, 0.95]], "Two hills. Nobody ever steered by it. You'd only have hit the hills."]]
 
 
 func _put_tray(id: String, a: int) -> void:

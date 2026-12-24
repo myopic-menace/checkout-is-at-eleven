@@ -87,6 +87,26 @@ const BY := {
 	"d_paperboat": ["Paper boats go wherever they like. That's why nobody insures them."],
 	"d_sheep": ["Sheep count people to get to sleep. It takes them longer. We don't line up."],
 	"d_pillow": ["Shake it by the corners, never the middle. You wouldn't like it.", "Geese are born with a pillow's worth. They'd rather keep it."],
+	# what gets out, and what goes wrong in the street
+	"gnome": ["A gnome can keep still for eleven years. It's only showing off after two.", "They were invented to help in the garden. Nobody's ever seen one lift a finger. He's got a rod.", "He's smiling. He knows where the trowel is."],
+	"cow": ["Cows lie down when it's going to rain. They also lie down when it isn't. It keeps you guessing.", "A cow's got one stomach with four rooms in it. That's a better motel than some.", "You can lead a cow upstairs. It's down she won't do. Ask me how I know."],
+	"dinosaur": ["We're nearer to that than that was to the other kind. Sixty million years, and nobody left a note.", "Most of them were about the size of a chicken. They never put that one on the lunchbox.", "It wouldn't fit in Room 6. I've measured. I had a slow Wednesday."],
+	"tractor": ["A tractor's got a top speed, and it's behind you.", "Big wheels at the back, little ones at the front. It's always going slightly uphill, in its heart."],
+	"statue": ["They cleaned a statue in Paris once, and it turned out to be smiling.", "It's somebody. They'll come back for it.", "You never see a statue of anybody looking for their glasses."],
+	"d_piano": ["A piano's got eighty-eight keys, and I haven't got a door for any of them.", "There's about twenty tons of pull in those strings. It's just sitting there, being polite about it.", "It takes four people to move a piano, and one to say \"left a bit\"."],
+	"d_flagpole": ["If you plant a flag on something, it's yours. I did one on the last bun."],
+	"d_plug": ["Three prongs. One's live, one's not, and one's just there for its friends."],
+	"d_pancakes": ["The record for flipping one's over thirty feet up. It's not on the record who caught it.", "The first one's for the pan. The last one's for whoever's washing up."],
+	"d_cactus": ["A big one holds a ton of water. It doesn't like to be asked.", "They only grow arms after about seventy years. Before that they've nothing to say."],
+	"d_bigspoon": ["You could stir a pool with that. Leon's asked.", "It was a normal spoon. Somebody was hungry."],
+	"d_bigdoor": ["It's a door to the same place. It just makes more of it."],
+	"d_oddsock": ["It's not odd. It's the only one here that's sure of itself."],
+	"d_mitten": ["A mitten's a glove that's stayed friends."],
+	"d_globe": ["The snow in those used to be made of bone china. Now it's not, and it's stopped rattling.", "If you shake it, it's winter. If you put it down, it's April. You're very powerful."],
+	"d_bubbles": ["A bubble's always round. You can blow it through a square. I've sat up trying."],
+	"lavalamp": ["It was an egg timer, to begin with. Somebody watched it, and missed the egg."],
+	"d_umbrella": ["There's more left on trains than there are trains."],
+	"cork": ["Cork's bark. They take it off every nine years, and the tree says nothing, and does another.", "Anything pinned at eye level is important. Anything lower's a cat."],
 	"d_giantclock": ["It's right twice a day. The rest of the time it's just being sociable."]}
 
 ## By where you are: the town, the hallway, or whose dream it is.
@@ -135,7 +155,7 @@ const HERE := {
 	"eleven": ["I've got the right shoes on. I don't know why that helps.", "It's a big room. It's just a very big room.", "Somebody's got to do it. It's on the sheet."]}
 
 ## When there's nothing special about where you are.
-const ANY := ["Housekeeping's ninety percent corners.", "You can tell everything about a person from how they leave a towel.", "There's a right way to fold a fitted sheet. There's one woman who knows it, and she's not telling.", "The quickest way to find something's to clean something else.", "Never knock twice. The first one's a question. The second one's a remark.",
+const ANY := ["The oldest bed anybody's found is seventy-seven thousand years old. It's leaves. They'd changed the leaves.", "You're a quarter inch taller in the morning. By checkout it's gone.", "Tall people don't sleep any longer. They just take up more of it.", "Snails can sleep for three years. I've knocked. You don't get an answer.", "If you've ever felt yourself fall just as you drop off, that's most people. Nobody's ever landed.", "Cats sleep fifteen hours a day, and they still look at you as if YOU'VE let things slide.", "Before alarm clocks, you could pay somebody to come round and tap on your window with a stick. I'd have been good at that.", "Housekeeping's ninety percent corners.", "You can tell everything about a person from how they leave a towel.", "There's a right way to fold a fitted sheet. There's one woman who knows it, and she's not telling.", "The quickest way to find something's to clean something else.", "Never knock twice. The first one's a question. The second one's a remark.",
 	"I've made four thousand beds. I've slept in about three.", "The little shampoos aren't little. They're far away.", "A mint on the pillow means \"we were here\". Two mints means \"sorry about the lamp\".", "People who say \"don't mind the mess\" would like you to mind it a bit.", "If a guest says it was like that when they got here, it was like that just after they got here.",
 	"You should always lift the lid. You should always be ready to put it down again.", "Lemon's the smell of somebody having made an effort.", "You can't dust the air. I've been told to stop.", "One squeaky wheel means it's working. Four means it's singing.", "Rubber gloves come in pairs, like penguins.",
 	"You never finish the washing. You just get ahead of it for a minute.", "Everybody hums. Hoovering just tells you what key you're in.", "The ice machine makes four hundred pounds a day. Nobody's ever asked it why.", "If you find a tooth, don't put it with the lost property. Put it with the regrets.", "Turn the mattress in the spring and the fall. It likes to know how you've been.",
@@ -194,6 +214,7 @@ static func here(g: Game) -> String:
 			near_ = q[0]
 	if near_ != "": return _next(BY[near_], near_)
 	var where := G.place.trim_prefix("dream_")
+	if where == "town" and g.story.rounds.loose._in != "": where = g.story.rounds.loose._in # it's come out to you
 	if HERE.has(where) and _fresh(HERE[where], where) and told() % 3 != 2: return _next(HERE[where], where)
 	return _next(ANY, "any")
 

@@ -20,7 +20,7 @@ var _herd: Node3D
 var _was := Vector3.ZERO
 
 ## Where they settle: [what it's called, the middle of it, how far across, where that's written on the map]
-const AREAS := [["the car park", Vector3(32, 0, 31), 8.0], ["the diner", Vector3(65, 0, 41), 7.0], ["the lobby steps", Vector3(56, 0, 22.5), 6.0], ["the bus stop", Vector3(16, 0, 49), 8.0], ["the big pillow", Vector3(42, 0, 51), 7.0], ["the ranger's hut", Vector3(80, 0, 46), 8.0], ["the pines", Vector3(60, 0, 52), 7.0], ["the laundry", Vector3(72, 0, 21.5), 5.0]]
+const AREAS := [["the car park", Vector3(32, 0, 31), 8.0], ["the diner", Vector3(65, 0, 41), 7.0], ["the lobby steps", Vector3(52.5, 0, 23), 5.5], ["the bus stop", Vector3(16, 0, 49), 8.0], ["the big pillow", Vector3(42, 0, 51), 7.0], ["the ranger's hut", Vector3(80, 0, 46), 8.0], ["the cabins", Vector3(65, 0, 55.4), 6.0], ["the laundry", Vector3(72, 0, 21.5), 5.0]]
 const MOST := 4 # any more, and there'd be no town
 
 ## For each dream: what it does to you while you're standing in it, what The Yawner makes of it, and what people say.
@@ -38,7 +38,7 @@ const OUT := {
 	"gameshow": ["", "LOCAL WOMAN WINS CAR, WAS HER CAR.", ["I got asked the capital of Peru. I only wanted to cross the road.", "I've won a year's supply of something. It wouldn't say what. It winked."]],
 	"roller": ["ice", "NOBODY IN TOWN CAN STOP.", ["I went for a sit-down, and I'm still going for it.", "I've been round the block nine times. I live over there."]],
 	"library": ["", "SILENCE FALLS, IS SHELVED UNDER S.", ["I got shushed. In my own garden. By a cliff.", "I've borrowed a cloud. It's due back on the fourth."]],
-	"choir": ["", "MESA FLAT, HUM NEIGHBOURS.", ["I had a sneeze coming, and it came out in B minor.", "They're doing the one that goes hm hm hmmm. I did the low bit."]],
+	"choir": ["", "MESA FLAT, HUM NEIGHBORS.", ["I had a sneeze coming, and it came out in B minor.", "They're doing the one that goes hm hm hmmm. I did the low bit."]],
 	"quarry": ["small", "EVERYBODY WHISPERING. NOBODY KNOWS WHY.", ["(whispering) I don't know why I'm whispering.", "(whispering) There's a cushion watching the shop. It hasn't blinked."]],
 	"weather": ["wind", "SCATTERED SHOWERS, NOW HALF PRICE.", ["I bought a breeze. It's got away from me. Typical.", "It was sunny on my left all morning."]],
 	"cake": ["big", "WEDDING BLOCKS ROAD. EVERYBODY INVITED.", ["I caught the bouquet. I wasn't trying. I was carrying a lamp.", "I've been to a wedding today. I went for a stamp."]],
@@ -104,6 +104,13 @@ func hint() -> String:
 	for k: int in w: if w[k] == 0: return "Room %d's coming out under the door." % k
 	for k: int in w: if w[k] == 1: return "Room %d won't wait long." % k
 	return ""
+
+
+## And when there's nothing left to do but them.
+func still() -> String:
+	if all().is_empty(): return ""
+	var q: Dictionary = all()[0]
+	return "%s's dream is still out, round %s." % [s.dreams[q.key].own, AREAS[int(q.area)][0]] if all().size() == 1 else "There are %d dreams still out. They're on the map." % all().size()
 
 
 ## It's out. `q` is one of today's rooms, and nobody has to clean that one any more.
@@ -284,6 +291,7 @@ func _bed_at(q: Dictionary, i: int) -> Vector3:
 ## Told as the town puts everybody where they belong.
 func guests(here: Dictionary) -> void:
 	if not about(): return
+	if G.step_id.begins_with("o_"): here.merge(G.flags.get("stood", {}), true)
 	for q: Dictionary in all():
 		var l := whose(q)
 		for i in l.size():
@@ -432,6 +440,8 @@ func putting() -> Dictionary: return all()[int(G.flags.putting)] if G.flags.has(
 
 func begin(i: int) -> void:
 	G.flags["putting"] = i
+	all()[i].erase("folk")
+	G.flags.erase("stood")
 	for f: String in G.flags.keys(): if f.begins_with("o_"): G.flags.erase(f)
 	add_steps()
 	s.n = s.index["o_0"]
@@ -509,6 +519,12 @@ func _folk(q: Dictionary, a: int) -> Array:
 	return q.folk
 
 
+## Asks somebody to stop where they are till it's all been seen to, whatever they'd planned.
+func hold(who: String) -> void:
+	var f: Person = s.town.p.folk.get(who)
+	if f: G.flags.get_or_add("stood", {})[who] = [f.position.x, f.position.z, rad_to_deg(f.rotation.y), f.pose]
+
+
 ## Some people who are up and about, and can be got to, other than the ones that are no good for it.
 func people(n: int, a: int, keys: Array) -> Array:
 	var out := []
@@ -520,6 +536,7 @@ func people(n: int, a: int, keys: Array) -> Array:
 		var way := s.town.p.path(s.town.p.spots.street, f.position)
 		if way.is_empty() or way[-1].distance_to(f.position) > 2.0: continue
 		out.append(who)
+		hold(who)
 		if out.size() == n: break
 	return out
 

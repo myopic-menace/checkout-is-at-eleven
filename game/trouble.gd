@@ -79,9 +79,12 @@ func chat(w: String) -> bool:
 	var q: Array = ALL[now().k]
 	var said: String = q[2]
 	if now().k == "card": said = said % _whose()
+	var card: Array = now().get("folk", [])
 	await g.talk([[w, said]])
 	if await g.ask("You", "It'd only take a few minutes.", ["Leave it with me.", "Not just now."]) == 1: return true
 	G.flags["fixing"] = true
+	G.flags.erase("stood")
+	for them: String in card + [w]: r.loose.hold(them)
 	for f: String in G.flags.keys(): if f.begins_with("o_"): G.flags.erase(f)
 	add_steps()
 	s.n = s.index["o_0"]
@@ -285,7 +288,13 @@ func _whose() -> String:
 
 
 func _signers() -> Array:
-	if not now().has("folk"): now()["folk"] = r.loose.people(4, int(now().seed), ["Pim", "Maureen"])
+	if not now().has("folk"):
+		var l: Array = r.loose.people(4, int(now().seed), ["Pim", "Maureen"])
+		for w: String in ["Bev", "Kit", "Gil", "Lou", "Walt", "Mae"]: # there's always somebody behind a counter
+			if l.size() < 4 and not w in l and s.town.p.folk.has(w) and r.loose._of(w).is_empty():
+				l.push_front(w)
+				r.loose.hold(w)
+		now()["folk"] = l
 	return now().folk.slice(0, now().folk.size() - 1)
 
 
@@ -363,7 +372,7 @@ func _racing(dt: float) -> bool:
 		r.loose_go(_race.poles[int(_race.at)])
 		_race.at = int(_race.at) + 1
 		if int(_race.at) == 5: return true
-	_race.gone = float(_race.gone) + dt * Settings.by(4.5, 5.25)
+	_race.gone = float(_race.gone) + dt * Settings.by(4.2, 4.95)
 	var to := minf(_race.gone, _race.long)
 	var way: PackedVector3Array = _race.way
 	g.ui.goal("Beat Leon round the flags", "%d of 5.  Leon's %s" % [int(_race.at), "nearly done!" if to > float(_race.long) * 0.85 else "on number %d" % (1 + int(5.0 * to / float(_race.long)))])
