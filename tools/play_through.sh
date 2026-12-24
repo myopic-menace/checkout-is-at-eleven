@@ -1,0 +1,27 @@
+#!/bin/bash
+# A robot plays the whole story, from the first morning to the end. tools/play_through.sh [built game]
+set -uo pipefail
+cd "$(dirname "$0")/.."
+if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
+part() { # name, options
+  local home; home=$(mktemp -d); SECONDS=0
+  HOME=$home XDG_DATA_HOME=$home timeout 600 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
+  if grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
+    echo "$1: FAILED after ${SECONDS}s"; grep -A3 "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
+}
+mkdir -p build
+parts=(
+  "whole" # everything there is to find, in one go
+  "quick --quick" # nothing but the story
+  "day1 --until=two"
+  "day2 --from=two --until=three"
+  "day3 --from=three"
+)
+rm -f build/robot-*
+for q in "${parts[@]}"; do
+  while [ "$(jobs -rp | wc -l)" -ge "$(nproc)" ]; do wait -n; done
+  # shellcheck disable=SC2086
+  { part $q && touch "build/robot-${q%% *}.ok"; } &
+done
+wait
+[ "$(ls build/robot-*.ok 2>/dev/null | wc -l)" = "${#parts[@]}" ]

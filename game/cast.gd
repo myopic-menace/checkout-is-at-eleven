@@ -1,0 +1,55 @@
+class_name Cast
+## Who lives in Yawning Gap, who's only staying, and what they've got on.
+
+const LOOKS := {
+	# the motel, and the town
+	"Nell": {"skin": "ecc0a4", "hair": "c0b4ac", "hair_style": "beehive", "coat": "1f6a66", "top": "f0e4d0", "legs": "1f6a66", "badge": 1, "shoes": "3a2430", "tall": 1.0, "ink": "8ae0d4"},
+	"Walt": {"skin": "d8a284", "hair": "8a7a68", "beard": "full", "hat": "cap", "top": "6a5a4c", "legs": "3e5070", "straps": "3e5070", "belly": 0.3, "shoes": "4a3424", "tall": 1.02, "ink": "ff9a7a"},
+	"Mae": {"skin": "8a5a40", "hair": "221816", "hair_style": "curlers", "hat": "scarf", "dress": "d8584e", "apron": "f4ead8", "belly": 0.5, "shoes": "f0f0f0", "tall": 0.95, "ink": "ff8a7a"},
+	"Kit": {"skin": "e4b890", "hair": "241c1a", "hair_style": "short", "top": "3a5a4c", "pat": 16, "legs": "5a4438", "glasses": "c8a860", "tie": "8a2a34", "shoes": "5a3424", "tall": 1.03, "ink": "9ad88a"},
+	"Lou": {"skin": "c08a66", "hair": "2a1e1a", "hair_style": "long", "hat": "sheriff", "top": "9a8456", "legs": "6a5a3c", "badge": 1, "shoes": "4a3020", "tall": 1.02, "ink": "e0c878"},
+	"Doris": {"skin": "ecc0a8", "hair": "b8a0d8", "hair_style": "curlers", "dress": "a890cc", "pat": 15, "apron": "f4ecdc", "belly": 0.6, "shoes": "f0e8f0", "tall": 0.9, "ink": "d0b0ff"},
+	"Maureen": {"skin": "ecc0a0", "hair": "8a8480", "hair_style": "bun", "top": "f0e8d8", "coat": "c88a28", "legs": "5a4438", "glasses": "8a5a2a", "belly": 0.5, "shoes": "4a2a20", "tall": 0.92, "ink": "ffd070"},
+	"Otis": {"skin": "dca884", "hair": "2a1e18", "hair_style": "afro", "beard": "tache", "top": "a8b8c8", "legs": "3a3a4a", "tie": "7a2030", "shoes": "e8e0d0", "tall": 1.12, "ink": "a8b8ff"},
+	"Bev": {"skin": "ecc0a4", "hair": "c0bab4", "hair_style": "beehive", "dress": "2f8a80", "apron": "f0ead8", "shoes": "f0f0f0", "tall": 1.0, "ink": "7ae8d8"},
+	"Gil": {"skin": "e08a70", "hair": "a88858", "hair_style": "ring", "beard": "tache", "hat": "visor", "top": "e08a7a", "pat": 16, "legs": "7a9ac0", "shorts": true, "belly": 0.7, "sandals": true, "tall": 0.98, "ink": "9af0a0"},
+	"Dr. Lindqvist": {"skin": "f0c8ac", "hair": "d8d0c0", "hair_style": "long", "coat": "f4f0e8", "top": "5a7ab0", "pat": 8, "legs": "5a7ab0", "shoes": "e88aa0", "tall": 1.04, "ink": "c0e0ff"},
+	"Pim": {"skin": "f0bc98", "hair": "c8602a", "hair_style": "short", "hat": "bikehelmet", "top": "4a6a90", "legs": "8a7a58", "shorts": true, "socks": "f0f0f0", "shoes": "f0c040", "tall": 0.68, "ink": "ffb070"},
+	# with a dream each
+	"Harlan": {"skin": "7a4e36", "hair": "5a5450", "beard": "full", "hair_style": "short", "top": "b83a2a", "pat": 16, "legs": "3a4a6a", "belly": 0.8, "shoes": "4a3424", "tall": 1.08, "ink": "ff9a80"},
+	"Odette": {"skin": "f0c4a4", "hair": "1c1618", "hair_style": "long", "coat": "c02a2a", "top": "e8d0a8", "legs": "2a2430", "shoes": "1c1420", "tall": 1.0, "ink": "ff8a90"},
+	"Professor Abara": {"skin": "6a4430", "hair": "b8b4b8", "hair_style": "afro", "coat": "6a2a50", "top": "2a3470", "legs": "3a2a3a", "glasses": "e8c040", "shoes": "3a2420", "tall": 0.95, "ink": "c0b8ff"},
+	"Theo": {"skin": "e4b494", "hair": "6a5442", "hair_style": "ring", "coat": "6e4c34", "top": "e0d0b8", "legs": "6e4c34", "tie": "8a3a34", "shoes": "2a2420", "tall": 1.04, "ink": "d8c0a0"},
+	"Iggy": {"skin": "ecc0a4", "hair": "d8d4d0", "hair_style": "long", "beard": "tache", "coat": "6a1430", "top": "f0e4d0", "legs": "2a1c30", "shoes": "1c1420", "tall": 1.06, "ink": "ff90b8"},
+	# only staying
+	"Mavis": {"skin": "f0ccb8", "hair": "d8d4cc", "hair_style": "curlers", "dress": "a84a58", "pat": 15, "glasses": "6a3424", "belly": 0.3, "shoes": "e8a0b0", "tall": 0.86, "ink": "ffa8b8"},
+	"Leon": {"skin": "6a4430", "hair": "1c1412", "hair_style": "short", "beard": "tache", "top": "3a5a8a", "pat": 8, "legs": "3a5a8a", "shorts": true, "sleeves": false, "belly": 0.5, "glasses": "e8c030", "sandals": true, "socks": "6a4430", "tall": 1.12, "ink": "8ac0ff"},
+	"Flo": {"skin": "f0c4a4", "hair": "c8602a", "hair_style": "long", "hat": "straw", "top": "c8b080", "legs": "7a6a44", "shoes": "5a3c26", "tall": 1.0, "ink": "ffb070"},
+	"Aldo": {"skin": "d8705a", "hair": "2a201c", "hair_style": "ring", "top": "e8dcc0", "legs": "b8a888", "shorts": true, "belly": 0.6, "sandals": true, "tall": 0.98, "ink": "ff9a80"},
+	"June": {"skin": "ecc8a8", "hair": "1a1414", "hair_style": "short", "dress": "5a5a3a", "pat": 15, "shoes": "2a2020", "tall": 0.9, "ink": "d0d0a0"},
+	"Cal": {"skin": "e0b090", "hair": "241a16", "hair_style": "afro", "top": "8a7050", "legs": "5a5a6a", "shoes": "d0d0d0", "tall": 1.02, "ink": "90b0e0"},
+	"Reggie": {"skin": "7a4e36", "hair": "e0dcd4", "hair_style": "ring", "beard": "tache", "coat": "f0c830", "top": "e8dcc0", "legs": "f0c830", "tie": "e8a020", "shoes": "f8f0e0", "tall": 1.02, "ink": "ffe050"},
+	"Vera": {"skin": "ecc0a4", "hair": "3a261e", "hair_style": "pony", "top": "f0e4d0", "straps": "7a3038", "legs": "7a3038", "shoes": "3a2420", "tall": 0.98, "ink": "e0a0a8"},
+	"Dotty": {"skin": "f4c8b8", "hair": "d8d4d8", "hair_style": "bun", "hat": "mask", "dress": "b8a0e0", "pat": 15, "belly": 1.0, "jowl": 0.8, "shoes": "f0a0c0", "tall": 0.93, "ink": "d8b8ff"},
+	"Imani": {"skin": "8a5638", "hair": "3a7a3a", "hair_style": "beehive", "dress": "4a7a3a", "glasses": "e08a30", "shoes": "8a5a30", "tall": 0.98, "ink": "a0e080"},
+	"Sol": {"skin": "b88058", "hair": "7a7068", "beard": "full", "hat": "straw", "top": "8a7048", "legs": "5a4c38", "shoes": "4a3424", "tall": 1.0, "ink": "d8c090"},
+	"Burt": {"skin": "ecbca0", "hair": "8a7a68", "hair_style": "spike", "top": "e85a3a", "pat": 16, "legs": "d8c8a0", "shorts": true, "sandals": true, "tall": 1.08, "ink": "ff8a5a"}}
+
+## People who are things: [the prop, how high its face is, how much of it to show, options]
+const THINGS := {"Biscuit": ["d_dog", 0.72, 1.0], "Sunny": ["d_sunny", 1.1, 2.6], "The Bell": ["d_bell", 1.6, 4.2], "The Sock": ["d_sock", 1.3, 2.4], "The Clerk": ["d_clerk", 1.7, 2.6], "The Prompter": ["d_swan", 1.6, 3.0],
+	"The Moon": ["d_littlemoon", 0.6, 1.8], "The Boots": ["d_boot", 1.5, 6.0], "The Squirrel": ["d_squirrel", 2.6, 4.4], "The Operator": ["d_operator", 1.6, 2.6], "The Case": ["d_smallcase", 0.5, 1.6], "The Cart": ["d_cart", 0.8, 2.2]}
+const INKS := {"Biscuit": "ffc070", "Sunny": "ffd840", "The Bell": "ffe0a0", "The Sock": "ffb0c0", "The Clerk": "a0e0b0", "The Prompter": "fff0f0", "The Moon": "fff0c0", "The Boots": "a0b8e8", "The Squirrel": "ffc060", "The Operator": "90f0c0", "The Case": "ffa0a0", "Room 11": "c8b0ff", "The Cart": "b0d0e0"}
+
+
+static func look(who: String) -> Dictionary:
+	if who == "You": return G.looks if not G.looks.is_empty() else Maker.usual()
+	return LOOKS.get(who, {})
+
+
+static func called(who: String) -> String:
+	return (G.called if G.called != "" else "You") if who == "You" else who
+
+
+static func ink(who: String) -> Color:
+	if who == "You": return UI.TEAL
+	return Color(INKS.get(who, LOOKS.get(who, {}).get("ink", "f0d8c8")))

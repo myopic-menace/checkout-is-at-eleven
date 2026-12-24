@@ -1,0 +1,942 @@
+class_name Place
+extends Node3D
+## A map: ground, buildings, props, people, what blocks the way and what can be seen.
+## One tile is one metre. Walls stand on the edges between tiles.
+
+const TALL := 2.6
+const CUT := 0.32
+
+var key := ""
+var w := 40
+var d := 40
+var sky := true # false aboard ships and underground
+var tint := Color("8fa0c8") # the light that is always there
+var glow := 0.35 # how strong it is
+var tune := "" # music
+var beyond := true # the ground goes on past the edge of the map
+var trees: Array = [] # and this is what stands on it: [[prop, options]]
+var bright := false # a dream: nothing is hidden
+var light := {} # and its light: bg, sun, se, rot, amb, ae, sat
+var zoom := 0.0 # how far off to look from, when it isn't the usual
+var cliff := Color(0, 0, 0, 0) # what the ground is made of, seen from the side
+var cliff_p := 12
+var low := 0.0 # how far down the sides go at the edge of everything
+var glows := {} # ground patterns that light up: pattern -> how much
+var hi := PackedFloat32Array() # how high the floor is, by the half metre. Empty where it's flat
+var snow := false # under a foot of it
+var _white: ImageTexture # where it lies: everywhere there is no roof
+var rooms: Array[Dictionary] = []
+var room_at := PackedInt32Array()
+var edges := {} # Vector3i(x, z, dir): dir 0 lies along x on the north side of the tile, 1 along z on its west side
+var houses := {}
+var blocks := {} # tile -> [Rect2]
+var things := {} # id -> Dictionary(node, at, name, reach, look)
+var folk := {} # name -> Person
+var spots := {} # name -> Vector3
+var doors: Array[Dictionary] = []
+var grid := AStarGrid2D.new()
+var inside := -2
+var inside_house := ""
+
+var _ground_c := PackedColorArray()
+var _ground_p := PackedByteArray()
+var _ground_h := PackedFloat32Array()
+var _seen_now := PackedByteArray()
+var _seen_ever := PackedByteArray()
+var _img: PackedByteArray
+var _old: PackedByteArray
+var _tex: Array[ImageTexture] = []
+var _flip := 0
+var _ray := 0
+var _mix := 1.0
+var _still: Node3D # props that never move, by the hundred
+var _outdoors: Array = [] # shop signs, which go when their house is opened up
+var _indoors: Array = [] # props under a roof, hidden until their spot has been seen
+var _tufts: Array[Transform3D] = []
+
+
+func size_up(name_: String, ww: int, dd: int, c: Color, pat: int) -> void:
+	key = name_
+	name = name_
+	w = ww
+	d = dd
+	room_at.resize(w * d)
+	room_at.fill(-1)
+	_ground_c.resize(w * d)
+	_ground_c.fill(c)
+	_ground_p.resize(w * d)
+	_ground_p.fill(pat)
+	_ground_h.resize(w * d)
+	_ground_h.fill(0.0)
+	_still = Node3D.new()
+	add_child(_still)
+
+
+func ground(x: int, z: int, ww: int, dd: int, c: Color, pat: int) -> void:
+	for j in range(maxi(z, 0), mini(z + dd, d)):
+		for i in range(maxi(x, 0), mini(x + ww, w)):
+			_ground_c[j * w + i] = c
+			_ground_p[j * w + i] = pat
+
+
+# ---------------------------------------------------------------- high and low
+
+const STEP := 0.72 # how high a step can be hopped up
+const NONE := -99.0 # no floor at all
+
+
+func _heights() -> void:
+	if hi.is_empty():
+		hi.resize(w * d * 4)
+		hi.fill(0.0)
+
+
+## Lifts a block of ground, sides and all.
+func raise(x: int, z: int, ww: int, dd: int, h: float, c := Color(0, 0, 0, 0), pat := -1) -> void:
+	walk(x, z, ww, dd, h)
+	for j in range(maxi(z, 0), mini(z + dd, d)):
+		for i in range(maxi(x, 0), mini(x + ww, w)):
+			_ground_h[j * w + i] = h
+			if pat >= 0:
+				_ground_c[j * w + i] = c
+				_ground_p[j * w + i] = pat
+
+
+## The same, round.
+func mound(cx: float, cz: float, r: float, h: float, c := Color(0, 0, 0, 0), pat := -1) -> void:
+	for j in range(maxi(floori(cz - r), 0), mini(ceili(cz + r), d)):
+		for i in range(maxi(floori(cx - r), 0), mini(ceili(cx + r), w)):
+			if Vector2(i + 0.5 - cx, j + 0.5 - cz).length() <= r:
+				raise(i, j, 1, 1, h, c, pat)
+
+
+## Where the feet go on top of something that's drawn some other way.
+func walk(x: float, z: float, ww: float, dd: float, h: float) -> void:
+	_heights()
+	for j in range(maxi(roundi(z * 2), 0), mini(roundi((z + dd) * 2), d * 2)):
+		for i in range(maxi(roundi(x * 2), 0), mini(roundi((x + ww) * 2), w * 2)):
+			hi[j * w * 2 + i] = h
+
+
+func walk_round(cx: float, cz: float, r: float, h: float) -> void:
+	_heights()
+	for j in range(maxi(floori((cz - r) * 2), 0), mini(ceili((cz + r) * 2), d * 2)):
+		for i in range(maxi(floori((cx - r) * 2), 0), mini(ceili((cx + r) * 2), w * 2)):
+			if Vector2(i * 0.5 + 0.25 - cx, j * 0.5 + 0.25 - cz).length() <= r:
+				hi[j * w * 2 + i] = h
+
+
+## A slope, from h0 at the low end of x (or z) to h1 at the high end.
+func ramp(x: float, z: float, ww: float, dd: float, h0: float, h1: float, along_x := true) -> void:
+	_heights()
+	for j in range(maxi(roundi(z * 2), 0), mini(roundi((z + dd) * 2), d * 2)):
+		for i in range(maxi(roundi(x * 2), 0), mini(roundi((x + ww) * 2), w * 2)):
+			var k := (i * 0.5 + 0.25 - x) / ww if along_x else (j * 0.5 + 0.25 - z) / dd
+			hi[j * w * 2 + i] = lerpf(h0, h1, clampf(k, 0, 1))
+
+
+## Nothing there: the sky, or the sea.
+func hole(x: int, z: int, ww: int, dd: int) -> void:
+	raise(x, z, ww, dd, NONE, Color(0, 0, 0, 0), 0)
+
+
+func floor_at(p: Vector3) -> float:
+	if hi.is_empty(): return 0.0
+	return hi[clampi(floori(p.z * 2), 0, d * 2 - 1) * w * 2 + clampi(floori(p.x * 2), 0, w * 2 - 1)]
+
+
+func steep(a: Vector3, b: Vector3) -> bool:
+	return not hi.is_empty() and absf(floor_at(b) - floor_at(a)) > STEP
+
+
+# ---------------------------------------------------------------- buildings
+
+func house(id: String, x: int, z: int, ww: int, dd: int, o := {}) -> void:
+	houses[id] = {"rect": Rect2i(x, z, ww, dd), "o": o, "lines": [], "roof": null}
+
+
+func room(house_: String, name_: String, x: int, z: int, ww: int, dd: int, floor_c: Color, floor_p: int, wall_c: Color, wall_p := 0) -> void:
+	var n := rooms.size()
+	rooms.append({"name": name_, "house": house_, "rect": Rect2i(x, z, ww, dd), "wall": wall_c, "wall_p": wall_p})
+	ground(x, z, ww, dd, floor_c, floor_p)
+	for j in range(z, z + dd):
+		for i in range(x, x + ww):
+			room_at[j * w + i] = n
+	for i in range(x, x + ww):
+		_edge(i, z, 0, house_)
+		_edge(i, z + dd, 0, house_)
+	for j in range(z, z + dd):
+		_edge(x, j, 1, house_)
+		_edge(x + ww, j, 1, house_)
+
+
+func _edge(x: int, z: int, dir: int, house_: String) -> void:
+	var k := Vector3i(x, z, dir)
+	if not edges.has(k):
+		edges[k] = {"kind": "wall", "house": house_}
+
+
+func door(x: int, z: int, dir: int, o := {}) -> void:
+	var k := Vector3i(x, z, dir)
+	assert(edges.has(k), "no wall for a door at %s in %s" % [k, key])
+	edges[k]["kind"] = "door"
+	var leaf := Node3D.new()
+	leaf.position = Vector3(x, 0, z)
+	leaf.rotation.y = 0.0 if dir == 0 else -PI / 2
+	add_child(leaf)
+	var m := Kit.Mesher.new()
+	var c := Color(o.get("c", "7a5638"))
+	if o.get("style", "") == "ship":
+		m.soft(Vector3(0.5, 1.05, 0), Vector3(0.96, 2.08, 0.09), 0.04, Color(o.get("c", "b8b0cc")))
+		m.box(Vector3(0.5, 1.05, 0), Vector3(0.04, 1.9, 0.11), Color("5a4a6a"))
+		m.ball(Vector3(0.8, 1.1, 0), Vector3(0.05, 0.05, 0.07), Color("8affc8"), 0, 1.5)
+	else:
+		m.box(Vector3(0.5, 1.03, 0), Vector3(0.94, 2.06, 0.06), c, 1)
+		for y: float in [0.55, 1.5]:
+			m.box(Vector3(0.5, y, 0), Vector3(0.66, 0.7, 0.08), c.lightened(0.07), 1)
+		m.ball(Vector3(0.86, 1.0, 0), Vector3(0.04, 0.04, 0.07), Color("d0a848"))
+	var mesh := Kit.show(m.done(), true)
+	leaf.add_child(mesh)
+	var dd := {"edge": k, "leaf": leaf, "open": 0.0, "lock": o.get("lock", ""), "id": o.get("id", ""), "style": o.get("style", ""), "at": Vector3(x + (0.5 if dir == 0 else 0.0), 0, z + (0.5 if dir == 1 else 0.0)), "house": edges[k]["house"]}
+	doors.append(dd)
+	if dd.id != "":
+		things[dd.id] = {"node": leaf, "at": dd.at, "name": o.get("name", "Door"), "reach": 1.3, "look": o.get("look", ""), "door": dd}
+
+
+func window(x: int, z: int, dir: int, n := 1) -> void:
+	for i in n:
+		var k := Vector3i(x + (i if dir == 0 else 0), z + (i if dir == 1 else 0), dir)
+		if edges.has(k):
+			edges[k]["kind"] = "window"
+
+
+func gap(x: int, z: int, dir: int, n := 1) -> void:
+	for i in n:
+		edges.erase(Vector3i(x + (i if dir == 0 else 0), z + (i if dir == 1 else 0), dir))
+
+
+func unlock(id: String) -> void:
+	for dd in doors:
+		if dd.id == id and dd.lock != "":
+			dd.lock = ""
+			_mark_paths()
+
+
+func lock(id: String, why: String) -> void:
+	for dd in doors:
+		if dd.id == id:
+			dd.lock = why
+			_mark_paths()
+
+
+# ---------------------------------------------------------------- props and people
+
+## Puts a prop down. Options: id, name, look (makes it something to use), y, free (does not block), s (size).
+func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:
+	var n := Kit.prop(kind, o)
+	n.position = Vector3(x, float(use.get("y", 0.0)) + maxf(floor_at(Vector3(x, 0, z)), -9.0), z)
+	n.rotation.y = deg_to_rad(turn)
+	if use.has("s"):
+		n.scale = Vector3.ONE * float(use["s"])
+	_still.add_child(n)
+	var s: Vector3 = n.get_meta("size")
+	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "d_num", "d_keys", "d_leak", "d_ajar"]:
+		n.set_meta("wall", true)
+	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
+		block(n.position, s * float(use.get("s", 1.0)), turn, n)
+	if use.has("id"):
+		add_thing(use["id"], n, use.get("name", kind.capitalize()), use.get("look", ""), use.get("reach", 0.75 + maxf(s.x, s.z) * 0.5))
+	return n
+
+
+func add_thing(id: String, n: Node3D, name_: String, look := "", reach := 1.2) -> void:
+	things[id] = {"node": n, "at": n.position, "name": name_, "reach": reach, "look": look}
+
+
+func block(at: Vector3, s: Vector3, turn := 0.0, owner_: Node = null) -> void:
+	var side := absf(sin(deg_to_rad(turn))) > 0.7
+	var sx := s.z if side else s.x
+	var sz := s.x if side else s.z
+	var r := Rect2(at.x - sx / 2, at.z - sz / 2, sx, sz)
+	for j in range(floori(r.position.y), floori(r.end.y) + 1):
+		for i in range(floori(r.position.x), floori(r.end.x) + 1):
+			var t := Vector2i(i, j)
+			if not blocks.has(t):
+				blocks[t] = []
+			blocks[t].append([r, owner_])
+
+
+## Takes a prop away, and whatever it blocked with it.
+func remove(id: String) -> void:
+	if not things.has(id):
+		return
+	var n: Node3D = things[id]["node"]
+	things.erase(id)
+	unblock(n)
+	n.queue_free()
+
+
+func unblock(n: Node) -> void:
+	for t: Vector2i in blocks:
+		blocks[t] = blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
+	if grid.region.size.x > 0:
+		_mark_paths()
+
+
+func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_ := "") -> Person:
+	var p := Person.make(name_ if name_ != "" else who, Cast.look(who))
+	p.position = Vector3(x, floor_at(Vector3(x, 0, z)), z)
+	p.turn(deg_to_rad(turn), true)
+	p.pose = pose
+	add_child(p)
+	var id := p.who
+	if folk.has(id):
+		drop(id)
+	folk[id] = p
+	things["@" + id] = {"node": p, "at": p.position, "name": id, "reach": 1.4, "look": "", "person": p}
+	return p
+
+
+func drop(who: String) -> void:
+	if folk.has(who):
+		folk[who].queue_free()
+		folk.erase(who)
+		things.erase("@" + who)
+
+
+func corn(x: int, z: int, ww: int, dd: int, paths: Array = []) -> void:
+	for j in range(z, z + dd):
+		for i in range(x, x + ww):
+			var clear := false
+			for r: Rect2i in paths:
+				if r.has_point(Vector2i(i, j)):
+					clear = true
+			if clear:
+				continue
+			put("corn", i + 0.5, j + 0.5, 0, {"n": (i * 7 + j * 3) % 5})
+			block(Vector3(i + 0.5, 0, j + 0.5), Vector3(1, 1, 1))
+
+
+# ---------------------------------------------------------------- making it solid
+
+func finish() -> void:
+	_make_ground()
+	if beyond:
+		_make_beyond()
+	for id: String in houses:
+		_make_house(id)
+	for k: Vector3i in edges:
+		var e: Dictionary = edges[k]
+		if e.kind != "door":
+			var at := Vector3(k.x + 0.5, 0, k.y) if k.z == 0 else Vector3(k.x, 0, k.y + 0.5)
+			block(at, Vector3(1, 1, 0.12) if k.z == 0 else Vector3(0.12, 1, 1))
+	grid.region = Rect2i(0, 0, w * 2, d * 2)
+	grid.cell_size = Vector2(0.5, 0.5)
+	grid.offset = Vector2(0.25, 0.25)
+	grid.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	grid.update()
+	_mark_paths()
+	_seen_now.resize(w * d * 4)
+	_seen_ever.resize(w * d * 4)
+	_img.resize(w * d * 4)
+	for i in 2:
+		_tex.append(ImageTexture.create_from_image(Image.create_from_data(w * 2, d * 2, false, Image.FORMAT_R8, _img)))
+	for n: Node3D in _still.get_children():
+		if n.has_meta("wall") and room_of(n.position + n.basis.z.normalized() * 0.3) < 0:
+			var back := room_of(n.position - n.basis.z.normalized() * 0.3)
+			if back >= 0:
+				_outdoors.append([n, rooms[back].house])
+		var big: Vector3 = n.get_meta("size", Vector3.ZERO)
+		if sky and big.x >= 2.0 and big.y >= 2.0 and room_of(n.position) < 0: # a stall by the front wall would hide the rooms behind it
+			for id: String in houses:
+				var f := Rect2(houses[id].rect)
+				if f.grow_individual(0, 0, 3, 3).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])
+		var at := n.position + n.basis.z.normalized() * 0.3
+		var r := room_of(at)
+		if r < 0:
+			continue
+		var hang: Variant = null
+		if n.has_meta("wall") and r >= 0:
+			var side := absf(n.basis.z.normalized().x) > 0.7
+			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
+		_indoors.append([n, cell(at), hang])
+	if snow:
+		var im := Image.create(w, d, false, Image.FORMAT_R8)
+		for z in d:
+			for x in w: im.set_pixel(x, z, Color.WHITE if room_at[z * w + x] < 0 else Color.BLACK)
+		_white = ImageTexture.create_from_image(im)
+		_tufts.clear()
+	if not _tufts.is_empty():
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		var m := Kit.Mesher.new()
+		Props.build("tuft", m, {})
+		mm.mesh = m.done()
+		mm.instance_count = _tufts.size()
+		for i in _tufts.size():
+			mm.set_instance_transform(i, _tufts[i])
+		var mi := MultiMeshInstance3D.new()
+		mi.multimesh = mm
+		mi.material_override = Kit.solid
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		add_child(mi)
+
+
+func _make_ground() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(key)
+	for cz in range(0, d, 16):
+		for cx in range(0, w, 16):
+			var m := Kit.Mesher.new()
+			for j in range(cz, mini(cz + 16, d)):
+				for i in range(cx, mini(cx + 16, w)):
+					var c := _ground_c[j * w + i]
+					var p := _ground_p[j * w + i]
+					if c.a == 0.0: continue
+					var y := _ground_h[j * w + i]
+					m.quad(Vector3(i, y, j + 1), Vector3(i + 1, y, j + 1), Vector3(i + 1, y, j), Vector3(i, y, j), c, p, glows.get(p, 0.0), Vector2(i, -j - 1))
+					var side := cliff if cliff.a > 0.0 else c.darkened(0.28)
+					var yx := low if i == w - 1 else _ground_h[j * w + i + 1] if _ground_c[j * w + i + 1].a > 0.0 else low
+					var yz := low if j == d - 1 else _ground_h[(j + 1) * w + i] if _ground_c[(j + 1) * w + i].a > 0.0 else low
+					if y - yx > 8.0: # a cliff, in layers
+						for b in 7:
+							var y1 := lerpf(y, yx, b / 7.0)
+							var y0 := lerpf(y, yx, (b + 1) / 7.0)
+							m.quad(Vector3(i + 1, y0, j + 1), Vector3(i + 1, y0, j), Vector3(i + 1, y1, j), Vector3(i + 1, y1, j + 1), [side, side.lightened(0.16), side.darkened(0.14), side.lightened(0.06)][b % 4].darkened(b * 0.06), cliff_p, 0.0, Vector2(j, y0))
+					elif yx < y: m.quad(Vector3(i + 1, yx, j + 1), Vector3(i + 1, yx, j), Vector3(i + 1, y, j), Vector3(i + 1, y, j + 1), side, cliff_p, 0.0, Vector2(j, yx))
+					if yz < y: m.quad(Vector3(i, yz, j + 1), Vector3(i + 1, yz, j + 1), Vector3(i + 1, y, j + 1), Vector3(i, y, j + 1), side.lightened(0.08), cliff_p, 0.0, Vector2(i, yz))
+					if p == 6 and room_at[j * w + i] < 0 and rng.randf() < 0.3:
+						_tufts.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.6, 1.15)), Vector3(i + rng.randf(), 0, j + rng.randf())))
+			var mi := Kit.show(m.done())
+			if hi.is_empty(): mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			add_child(mi)
+
+
+## What's past the edge of the map: more of the same, with trees on it, going off into the dark. Nobody can walk there.
+func _make_beyond() -> void:
+	var far := 14
+	var m := Kit.Mesher.new()
+	var strip := func(x: float, z: float, ww: float, dd: float, i: int, j: int) -> void:
+		var c := _ground_c[j * w + i]
+		var p := _ground_p[j * w + i]
+		if room_at[j * w + i] >= 0: # the wall of something
+			c = _ground_c[0]
+			p = _ground_p[0]
+		if c.a > 0.0:
+			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, p, 0.0, Vector2(x, -z - dd))
+	for i in w:
+		strip.call(i, -far, 1, far, i, 0)
+		strip.call(i, d, 1, far, i, d - 1)
+	for j in d:
+		strip.call(-far, j, far, 1, 0, j)
+		strip.call(w, j, far, 1, w - 1, j)
+	strip.call(w, d, far, far, w - 1, d - 1)
+	strip.call(-far, -far, far, far, 0, 0)
+	strip.call(w, -far, far, far, w - 1, 0)
+	strip.call(-far, d, far, far, 0, d - 1)
+	var mi := Kit.show(m.done())
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(mi)
+	var kinds: Array = trees
+	if kinds.is_empty():
+		return
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash(key) + 5
+	var stood := []
+	for k in kinds:
+		stood.append([])
+	for n in int((w + d) * 1.6):
+		var x := rng.randf_range(-9, w + 9)
+		var z := rng.randf_range(-9, d + 9)
+		if rng.randf() < 0.5: # half of them along each pair of sides
+			x = rng.randf_range(-9, -1) if rng.randf() < 0.5 else rng.randf_range(w + 1, w + 9)
+		else:
+			z = rng.randf_range(-9, -1) if rng.randf() < 0.5 else rng.randf_range(d + 1, d + 9)
+		var k := rng.randi() % kinds.size()
+		var turn := rng.randf() * TAU
+		if maxf(x - w, z - d) > 0.0 and maxf(x - w, z - d) < 5.0 and kinds[k][0] != "bush": # it'd stand in front of everything
+			k = kinds.size() - 1
+			if kinds[k][0] != "bush": continue
+		var road := false
+		for q: Vector2 in [Vector2.ZERO, Vector2(1.5, 0), Vector2(-1.5, 0), Vector2(0, 1.5), Vector2(0, -1.5)]:
+			if _ground_p[clampi(floori(z + q.y), 0, d - 1) * w + clampi(floori(x + q.x), 0, w - 1)] != 6: road = true
+		for o: Transform3D in stood[k]:
+			if o.origin.distance_to(Vector3(x, 0, z)) < 2.0: road = true
+		if not road:
+			stood[k].append(Transform3D(Basis(Vector3.UP, turn), Vector3(x, 0, z)))
+	for k in kinds.size():
+		if stood[k].is_empty():
+			continue
+		var t := Kit.Mesher.new()
+		Props.build(kinds[k][0], t, kinds[k][1])
+		var mm := MultiMesh.new()
+		mm.transform_format = MultiMesh.TRANSFORM_3D
+		mm.mesh = t.done()
+		mm.instance_count = stood[k].size()
+		for i in stood[k].size():
+			mm.set_instance_transform(i, stood[k][i])
+		var many := MultiMeshInstance3D.new()
+		many.multimesh = mm
+		many.material_override = Kit.through
+		add_child(many)
+
+
+func _side(k: Vector3i, front: bool, h: Dictionary) -> Array:
+	# the paint on one side of a wall: the room it faces, or the outside of the house
+	var x := k.x if k.z == 0 else (k.x if front else k.x - 1)
+	var z := (k.y if front else k.y - 1) if k.z == 0 else k.y
+	if x >= 0 and z >= 0 and x < w and z < d:
+		var r := room_at[z * w + x]
+		if r >= 0:
+			return [rooms[r].wall, rooms[r].wall_p]
+	return [Color(h.o.get("c", "a8a090")), int(h.o.get("p", 9))]
+
+
+func _make_house(id: String) -> void:
+	var h: Dictionary = houses[id]
+	var lines := {}
+	for k: Vector3i in edges:
+		if edges[k].house == id:
+			var lk := Vector2i(k.z, k.y if k.z == 0 else k.x)
+			if not lines.has(lk):
+				lines[lk] = []
+			lines[lk].append(k)
+	for lk: Vector2i in lines:
+		var full := Kit.Mesher.new()
+		var low := Kit.Mesher.new()
+		for k: Vector3i in lines[lk]:
+			_make_wall(full, k, h, TALL)
+			_make_wall(low, k, h, CUT)
+		var mesh := full.done()
+		var f := Kit.show(mesh, true)
+		f.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		var c := Kit.show(low.done())
+		c.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		c.visible = false
+		var s := Kit.show(mesh)
+		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+		for n: Node3D in [f, c, s]:
+			add_child(n)
+		h.lines.append({"dir": lk.x, "at": lk.y, "full": f, "low": c})
+	var o: Dictionary = h.o
+	if o.get("roof", "gable") != "none":
+		var r: Rect2i = h.rect
+		var m := Kit.Mesher.new()
+		var rc := Color(o.get("rc", "5a4a48"))
+		var mid := Vector3(r.position.x + r.size.x / 2.0, TALL, r.position.y + r.size.y / 2.0)
+		if o.get("roof", "gable") == "gable":
+			var along := r.size.x >= r.size.y
+			var span := (r.size.y if along else r.size.x) + 0.9
+			var long := (r.size.x if along else r.size.y) + 0.9
+			m.at(mid, Vector3(0, 0 if along else 90, 0)).gable(Vector3.ZERO, Vector3(long, span * 0.36, span), rc, 3, Color(o.get("c", "a8a090")), int(o.get("p", 9)))
+			if o.get("chimney", false):
+				m.box(Vector3(long * 0.28, span * 0.3, -span * 0.2), Vector3(0.6, 1.5, 0.6), Color("8a5a4a"), 2)
+			m.at()
+		else:
+			m.box(mid + Vector3(0, 0.08, 0), Vector3(r.size.x + 0.16, 0.16, r.size.y + 0.16), rc, 13)
+			for q: Array in [[0, -1], [0, 1], [-1, 0], [1, 0]]:
+				var along: bool = q[0] == 0
+				m.box(mid + Vector3(q[0] * (r.size.x / 2.0 + 0.05), 0.3, q[1] * (r.size.y / 2.0 + 0.05)), Vector3(r.size.x + 0.4 if along else 0.2, 0.55, 0.2 if along else r.size.y + 0.4), Color(o.get("c", "a8a090")).darkened(0.1), 13)
+			m.box(mid + Vector3(r.size.x * 0.2, 0.5, -r.size.y * 0.15), Vector3(1.3, 0.8, 1.0), Props.STEEL.darkened(0.2))
+			m.cyl(mid + Vector3(-r.size.x * 0.25, 0.15, -r.size.y * 0.2), 0.16, 0.16, 0.7, Props.STEEL)
+		var n := Kit.show(m.done(), true)
+		n.layers = 2 # the lamps inside don't shine on it
+		add_child(n)
+		h.roof = n
+
+
+func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
+	var e: Dictionary = edges[k]
+	var front := _side(k, true, h)
+	var back := _side(k, false, h)
+	var t := 0.06
+	var spans: Array = [[0.0, tall]]
+	if e.kind == "door":
+		spans = [[2.1, tall]] if tall > 2.1 else []
+	elif e.kind == "window":
+		spans = [[0.0, minf(0.95, tall)]] + ([[2.0, tall]] if tall > 2.0 else [])
+	var a := Vector3(k.x, 0, k.y)
+	var along := Vector3(1, 0, 0) if k.z == 0 else Vector3(0, 0, 1)
+	var out := Vector3(0, 0, 1) if k.z == 0 else Vector3(1, 0, 0) # towards the "front" side
+	# walls run a little past their tile so that corners close
+	var a0 := a - along * t
+	var b0 := a + along * (1.0 + t)
+	var cap := Color("1d1a1c")
+	for s: Array in spans:
+		var lo := Vector3(0, s[0], 0)
+		var hi := Vector3(0, s[1], 0)
+		var u := float(k.x if k.z == 0 else k.y)
+		var paint := func(p: Vector3, q: Vector3, side: Array, sgn: float) -> void:
+			var o := out * t * sgn
+			if (sgn > 0) == (k.z == 0):
+				m.quad(p + o + lo, q + o + lo, q + o + hi, p + o + hi, side[0], side[1], 0.0, Vector2(u, s[0]))
+			else:
+				m.quad(q + o + lo, p + o + lo, p + o + hi, q + o + hi, side[0], side[1], 0.0, Vector2(u, s[0]))
+		paint.call(a0, b0, front, 1.0)
+		paint.call(a0, b0, back, -1.0)
+		var o2 := out * t
+		m.quad(a0 + o2 + hi, b0 + o2 + hi, b0 - o2 + hi, a0 - o2 + hi, cap if s[1] == tall else (front[0] as Color).lightened(0.15)) if k.z == 0 else m.quad(b0 + o2 + hi, a0 + o2 + hi, a0 - o2 + hi, b0 - o2 + hi, cap if s[1] == tall else (front[0] as Color).lightened(0.15))
+		if s[0] > 0.0:
+			m.quad(a0 - o2 + lo, b0 - o2 + lo, b0 + o2 + lo, a0 + o2 + lo, (front[0] as Color).darkened(0.4))
+		for end: Vector3 in [a0, b0]:
+			var sg := -1.0 if end == a0 else 1.0
+			var x := end
+			var p1 := x + o2 * sg
+			var p2 := x - o2 * sg
+			if k.z == 1:
+				p1 = x - o2 * sg
+				p2 = x + o2 * sg
+			m.quad(p1 + lo, p2 + lo, p2 + hi, p1 + hi, (front[0] as Color).darkened(0.1), 0)
+	if e.kind == "window" and tall > 2.0:
+		var mid := a + along * 0.5
+		var frame := Color("d8d2c2") if h.o.get("roof", "") != "none" else Color("c9c2d6")
+		var s1 := Vector3(1, 0, 0) if k.z == 0 else Vector3(0, 0, 1)
+		m.box(mid + Vector3(0, 1.47, 0), s1 * 1.0 + Vector3(0, 1.05, 0) + out * 0.03, Color("5f7f92"), 0, 0.12)
+		m.box(mid + Vector3(0, 1.47, 0), s1 * 0.05 + Vector3(0, 1.05, 0) + out * 0.1, frame)
+		m.box(mid + Vector3(0, 1.5, 0), s1 * 1.0 + Vector3(0, 0.05, 0) + out * 0.1, frame)
+		m.box(mid + Vector3(0, 0.96, 0), s1 * 1.1 + Vector3(0, 0.06, 0) + out * 0.24, frame)
+		m.box(mid + Vector3(0, 2.0, 0), s1 * 1.1 + Vector3(0, 0.07, 0) + out * 0.18, frame)
+		for q: float in [-0.48, 0.48]:
+			m.box(mid + along * q + Vector3(0, 1.48, 0), s1 * 0.07 + Vector3(0, 1.05, 0) + out * 0.16, frame)
+
+
+# ---------------------------------------------------------------- walking about
+
+func hits(p: Vector3, r: float) -> bool:
+	if p.x < r or p.z < r or p.x > w - r or p.z > d - r:
+		return true
+	for j in range(floori(p.z - r), floori(p.z + r) + 1):
+		for i in range(floori(p.x - r), floori(p.x + r) + 1):
+			for b: Array in blocks.get(Vector2i(i, j), []):
+				var q: Rect2 = b[0]
+				var c := Vector2(clampf(p.x, q.position.x, q.end.x), clampf(p.z, q.position.y, q.end.y))
+				if c.distance_squared_to(Vector2(p.x, p.z)) < r * r:
+					return true
+	for dd in doors:
+		if dd.lock != "" and Vector2(dd.at.x - p.x, dd.at.z - p.z).length() < 0.9:
+			var k: Vector3i = dd.edge
+			var c := Vector2(clampf(p.x, k.x, k.x + 1), k.y) if k.z == 0 else Vector2(k.x, clampf(p.z, k.y, k.y + 1))
+			if c.distance_to(Vector2(p.x, p.z)) < r + 0.05:
+				return true
+	return false
+
+
+## Moves something round along `step`, sliding on what it meets.
+func slide(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
+	if hits(p, r): # already stuck in something: let it walk out
+		var free := nearest_free(p)
+		return p.move_toward(free, step.length() + 0.02)
+	var n := maxi(1, ceili(step.length() / 0.15))
+	for i in n:
+		var s := step / n
+		var reach_ := s.normalized() * 0.2
+		if not hits(p + s, r) and not steep(p, p + s) and not steep(p, p + reach_):
+			p += s
+		elif not hits(p + Vector3(s.x, 0, 0), r) and not steep(p, p + Vector3(s.x + signf(s.x) * 0.15, 0, 0)):
+			p.x += s.x
+		elif not hits(p + Vector3(0, 0, s.z), r) and not steep(p, p + Vector3(0, 0, s.z + signf(s.z) * 0.15)):
+			p.z += s.z
+	return p
+
+
+func _mark_paths() -> void:
+	grid.fill_solid_region(grid.region, false)
+	var seen := {}
+	for t: Vector2i in blocks:
+		for b: Array in blocks[t]:
+			var r: Rect2 = (b[0] as Rect2).grow(0.245)
+			if seen.has(r):
+				continue
+			seen[r] = true
+			for j in range(maxi(0, ceili(r.position.y * 2 - 0.5)), mini(d * 2, floori(r.end.y * 2 - 0.5) + 1)):
+				for i in range(maxi(0, ceili(r.position.x * 2 - 0.5)), mini(w * 2, floori(r.end.x * 2 - 0.5) + 1)):
+					grid.set_point_solid(Vector2i(i, j))
+	if not hi.is_empty():
+		for j in d * 2:
+			for i in w * 2:
+				var h := hi[j * w * 2 + i]
+				if h <= NONE or (i > 0 and absf(h - hi[j * w * 2 + i - 1]) > STEP) or (i < w * 2 - 1 and absf(h - hi[j * w * 2 + i + 1]) > STEP) or (j > 0 and absf(h - hi[(j - 1) * w * 2 + i]) > STEP) or (j < d * 2 - 1 and absf(h - hi[(j + 1) * w * 2 + i]) > STEP):
+					grid.set_point_solid(Vector2i(i, j))
+	for dd in doors:
+		if dd.lock != "":
+			var k: Vector3i = dd.edge
+			for i in 2:
+				var c := Vector2i(k.x * 2 + i, k.y * 2) if k.z == 0 else Vector2i(k.x * 2, k.y * 2 + i)
+				for q: Vector2i in [c, c - (Vector2i(0, 1) if k.z == 0 else Vector2i(1, 0))]:
+					if grid.is_in_boundsv(q):
+						grid.set_point_solid(q)
+
+
+func cell(p: Vector3) -> Vector2i:
+	return Vector2i(clampi(floori(p.x * 2), 0, w * 2 - 1), clampi(floori(p.z * 2), 0, d * 2 - 1))
+
+
+func nearest_free(p: Vector3) -> Vector3:
+	var c := cell(p)
+	if not grid.is_point_solid(c):
+		return Vector3(c.x * 0.5 + 0.25, 0, c.y * 0.5 + 0.25)
+	var best := p
+	var far := INF
+	for r in range(1, 9):
+		for j in range(-r, r + 1):
+			for i in range(-r, r + 1):
+				var q := c + Vector2i(i, j)
+				if maxi(absi(i), absi(j)) == r and grid.is_in_boundsv(q) and not grid.is_point_solid(q):
+					var at := Vector3(q.x * 0.5 + 0.25, 0, q.y * 0.5 + 0.25)
+					if at.distance_to(p) < far:
+						far = at.distance_to(p)
+						best = at
+		if far < INF:
+			return best
+	return best
+
+
+func path(a: Vector3, b: Vector3) -> PackedVector3Array:
+	var out := PackedVector3Array()
+	for q in grid.get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true):
+		out.append(Vector3(q.x, 0, q.y))
+	return out
+
+
+func room_of(p: Vector3) -> int:
+	var x := floori(p.x)
+	var z := floori(p.z)
+	return room_at[z * w + x] if x >= 0 and z >= 0 and x < w and z < d else -1
+
+
+## Can something at `a` see `b`? Walls and shut doors are in the way, windows are not.
+func clear(a: Vector3, b: Vector3) -> bool:
+	var s := b - a
+	var n := ceili(s.length() / 0.2)
+	var p := a
+	for i in n:
+		var q := a + s * (float(i + 1) / n)
+		if _crosses(p, q):
+			return false
+		p = q
+	return true
+
+
+func _crosses(p: Vector3, q: Vector3) -> bool:
+	var px := floori(p.x); var pz := floori(p.z); var qx := floori(q.x); var qz := floori(q.z)
+	if px != qx and _shut(Vector3i(maxi(px, qx), pz, 1)):
+		return true
+	if pz != qz and _shut(Vector3i(qx, maxi(pz, qz), 0)):
+		return true
+	return false
+
+
+func _shut(k: Vector3i) -> bool:
+	var e: Variant = edges.get(k)
+	if e == null or e.kind == "window":
+		return false
+	return e.kind == "wall" or e.get("shut", true)
+
+
+# ---------------------------------------------------------------- every frame
+
+func tick(dt: float, at: Vector3) -> void:
+	for dd in doors:
+		var near := false
+		if dd.lock == "":
+			near = Vector2(dd.at.x - at.x, dd.at.z - at.z).length() < 1.25
+			if not near:
+				for n: String in folk:
+					if (folk[n] as Person).speed > 0.1 and folk[n].position.distance_to(dd.at) < 1.1:
+						near = true
+		var was: float = dd.open
+		dd.open = move_toward(dd.open, 1.0 if near else 0.0, dt * 4.5)
+		if was == 0.0 and dd.open > 0.0 and absf(dd.at.x - at.x) + absf(dd.at.z - at.z) < 9.0:
+			Sound.play("whoosh" if dd.style == "ship" else "door", -10.0)
+		edges[dd.edge]["shut"] = dd.open < 0.5
+		var leaf: Node3D = dd.leaf
+		var e: float = ease(dd.open, -1.8)
+		if dd.style == "ship":
+			leaf.get_child(0).position.x = e * 0.92
+		else:
+			leaf.get_child(0).rotation.y = e * 1.65
+	var r := room_of(at)
+	var hs: String = rooms[r].house if r >= 0 else ""
+	if r != inside:
+		inside = r
+		if hs != inside_house:
+			_open_house(inside_house, false)
+			inside_house = hs
+		if hs != "":
+			_open_house(hs, true)
+	if not bright: _look(dt, at)
+	for n: String in folk:
+		var p: Person = folk[n]
+		if things.has("@" + n): things["@" + n]["at"] = p.position
+		p.visible = seen(p.position) or p.has_meta("always")
+
+
+func _open_house(id: String, open: bool) -> void:
+	if not houses.has(id):
+		return
+	var h: Dictionary = houses[id]
+	for q: Array in _outdoors:
+		if q[1] == id:
+			(q[0] as Node3D).visible = not open
+	if h.roof:
+		(h.roof as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if open else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+	var r := Rect2i()
+	if open:
+		r = rooms[inside].rect
+	for l: Dictionary in h.lines:
+		var full := true
+		if open:
+			full = l.at <= (r.position.y if l.dir == 0 else r.position.x)
+		l.full.visible = full
+		l.low.visible = not full
+	for dd in doors:
+		if dd.house == id:
+			var k: Vector3i = dd.edge
+			var full := true
+			if open:
+				full = (k.y <= r.position.y) if k.z == 0 else (k.x <= r.position.x)
+			(dd.leaf as Node3D).scale.y = 1.0 if full else 0.16
+
+
+func seen(p: Vector3) -> bool:
+	if bright: return true
+	var c := cell(p)
+	return not _img.is_empty() and maxi(_img[c.y * w * 2 + c.x], _old[c.y * w * 2 + c.x] if not _old.is_empty() else 0) > 140
+
+
+## Works out what can be seen, a quarter of the circle each frame, and paints it on the vision map.
+func _look(dt: float, at: Vector3) -> void:
+	_mix = minf(1.0, _mix + dt * 9.0)
+	RenderingServer.global_shader_parameter_set("vision_mix", _mix if _flip == 0 else 1.0 - _mix)
+	var n := 220
+	var reach := 18.5 if sky else 14.5 # the last three metres fade
+	var ww := w * 2
+	for i in range(_ray, _ray + n / 4):
+		var a := TAU * i / n
+		var dir := Vector2(cos(a), sin(a))
+		var p := Vector2(at.x, at.z)
+		var step := dir * 0.33
+		var x := floori(p.x); var z := floori(p.y)
+		for s in int(reach / 0.33):
+			p += step
+			var nx := floori(p.x); var nz := floori(p.y)
+			if nx != x and _shut(Vector3i(maxi(nx, x), z, 1)):
+				break
+			if nz != z and _shut(Vector3i(nx, maxi(nz, z), 0)):
+				break
+			x = nx; z = nz
+			if x < 0 or z < 0 or x >= w or z >= d:
+				break
+			var c := floori(p.y * 2) * ww + floori(p.x * 2)
+			_seen_now[c] = 1
+	_ray += n / 4
+	if _ray < n:
+		return
+	_ray = 0
+	if _mix < 1.0:
+		return
+	var me := cell(at)
+	for j in range(-1, 2):
+		for i in range(-1, 2):
+			if grid.is_in_boundsv(me + Vector2i(i, j)):
+				_seen_now[(me.y + j) * ww + me.x + i] = 1
+	_old = _img.duplicate()
+	var r := int(reach) * 2 + 8
+	var out := 105 if sky else 0
+	for j in range(maxi(0, me.y - r), mini(d * 2, me.y + r)):
+		var row := j * ww
+		for i in range(maxi(0, me.x - r), mini(ww, me.x + r)):
+			var c := row + i
+			var v := 0
+			if _seen_now[c]:
+				v = maxi(maxi(out, 46), int(255.0 * clampf((reach - Vector2(i * 0.5 + 0.25 - at.x, j * 0.5 + 0.25 - at.z).length()) / 3.0, 0.0, 1.0)))
+			if v == 0:
+				# fill the pinholes between rays
+				if i > 0 and i < ww - 1 and _seen_now[c - 1] and _seen_now[c + 1]:
+					v = maxi(_img[c - 1], 46) # as its neighbour, which has just been done
+				elif room_at[(j >> 1) * w + (i >> 1)] < 0 and sky:
+					v = out
+				elif _seen_ever[c]:
+					v = 46
+				elif sky and _open_top(rooms[room_at[(j >> 1) * w + (i >> 1)]].house):
+					v = 28 # a room he hasn't been in: there, but only just
+			else:
+				_seen_ever[c] = 1
+			_img[c] = v
+	_seen_now.fill(0)
+	_flip = 1 - _flip
+	_tex[_flip].update(Image.create_from_data(ww, d * 2, false, Image.FORMAT_R8, _img))
+	_hide_unseen()
+	# a is the older picture when _flip is 0
+	_mix = 0.0
+	RenderingServer.global_shader_parameter_set("vision_mix", 0.0 if _flip == 0 else 1.0)
+
+
+## Whether a house can be looked down into: the one he's in, and any that never had a roof.
+func _open_top(id: String) -> bool:
+	return id == inside_house or houses[id].roof == null
+
+
+func _hide_unseen() -> void:
+	for q: Array in _indoors:
+		if not is_instance_valid(q[0]): # taken away
+			continue
+		var n: Node3D = q[0]
+		var c: Vector2i = q[1]
+		var on := false
+		for o: Vector2i in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var z := c + o
+			if z.x >= 0 and z.y >= 0 and z.x < w * 2 and z.y < d * 2 and _img[z.y * w * 2 + z.x] >= (40 if room_at[(z.y >> 1) * w + (z.x >> 1)] >= 0 else 300):
+				on = true
+				break
+		if on and q[2] != null and q[2][0] == inside_house and inside >= 0:
+			var r: Rect2i = rooms[inside].rect
+			on = q[2][2] <= (r.position.y if q[2][1] == 0 else r.position.x)
+		n.visible = on
+
+
+## He's jumped somewhere else in the same room: looks all the way round at once.
+func look_round(at: Vector3) -> void:
+	_ray = 0
+	for i in 8: _look(0.2, at)
+
+
+## Shows this place: its vision map takes over from the last one.
+func enter(at: Vector3) -> void:
+	inside = -2
+	for id: String in houses:
+		_open_house(id, false)
+	inside_house = ""
+	if sky:
+		_img.fill(105)
+		for z in d * 2:
+			for x in w * 2:
+				var q := room_at[(z >> 1) * w + (x >> 1)]
+				if q >= 0:
+					_img[z * w * 2 + x] = 28 if _open_top(rooms[q].house) else 0
+	else:
+		_img.fill(0)
+	for t in _tex:
+		t.update(Image.create_from_data(w * 2, d * 2, false, Image.FORMAT_R8, _img))
+	var rs := RenderingServer
+	rs.global_shader_parameter_set("vision_a", _tex[1])
+	rs.global_shader_parameter_set("vision_b", _tex[0])
+	rs.global_shader_parameter_set("vision_rect", Vector4(0, 0, w, d))
+	rs.global_shader_parameter_set("open_sky", 0.85 if sky else 0.0)
+	rs.global_shader_parameter_set("snow", 1.0 if snow else 0.0)
+	if snow: rs.global_shader_parameter_set("snow_mask", _white)
+	_mix = 1.0
+	if bright:
+		reveal()
+		return
+	for i in 6:
+		_look(0.2, at)
+
+
+## Shows everything at once, for pictures and for when he looks from above.
+func reveal() -> void:
+	for q: Array in _indoors:
+		(q[0] as Node3D).visible = true
+	_img.fill(255)
+	for t in _tex:
+		t.update(Image.create_from_data(w * 2, d * 2, false, Image.FORMAT_R8, _img))

@@ -1,0 +1,88 @@
+extends Node
+## Pictures of places, as they are at a step of the story.
+## godot --rendering-driver vulkan --path game res://tests/look.tscn -- --window --out=/tmp/x step@place@x,z@zoom@hour step@place@spot ...
+## A page can be put after an equals sign: maureen@town@in=bag1. They are listed in _open.
+
+
+func _ready() -> void:
+	var g: Game = load("res://main.tscn").instantiate()
+	add_child(g)
+	for c in g.ui.over.get_children(): c.queue_free()
+	var out := "/tmp/look"
+	G.path = "user://look.json"
+	G.looks = Maker.usual()
+	G.called = "Robin"
+	for t: Array in Game.TOOLS: G.done("tool_" + t[0])
+	g.playing = true
+	g.ui.black.color.a = 0.0
+	var i := 0
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--out="): out = a.get_slice("=", 1)
+		if a.begins_with("--"): continue
+		var f := a.get_slice("=", 0).split("@")
+		g.story.town.g = g
+		g.story.days.g = g
+		for d: Dream in g.story.dreams.values(): d.g = g
+		g.story.n = g.story.index[f[0]]
+		g.story.now = g.story.steps[g.story.n]
+		G.step_id = f[0]
+		for q in g.story.n + 1:
+			var st: Dictionary = g.story.steps[q]
+			G.day = st.get("day", G.day)
+			G.hour = st.get("hour", G.hour)
+		if f.size() > 4: G.hour = f[4].to_float()
+		g.towns = {}
+		g.busy = 0
+		g.robot = Node.new() # no waiting about
+		var spot: Variant = f[2]
+		if "," in f[2]: spot = Vector3(f[2].get_slice(",", 0).to_float(), 0, f[2].get_slice(",", 1).to_float())
+		await g.go(f[1], spot, 20.0)
+		g.ui.black.color.a = 0.0
+		if G.place == "town": g.story.town.settle()
+		g.story.show_goal()
+		g.story.running = true
+		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
+		for k in 14: await get_tree().process_frame
+		if f.size() > 3 and f[3] != "": g.stage.zoom = f[3].to_float()
+		if "=" in a: await _open(g, a.get_slice("=", 1))
+		g.ui.black.color.a = 0.0
+		for k in 3: await get_tree().process_frame
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg("%s-%02d.jpg" % [out, i], 0.9)
+		print("SHOT ", a, " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
+		for c in g.ui.over.get_children(): c.free()
+		g.ui.hush()
+		i += 1
+	get_tree().quit()
+
+
+func _open(g: Game, what: String) -> void:
+	Controls.pad = true
+	g.robot = null # nobody plays it by itself
+	match what:
+		"bag0", "bag1", "bag2":
+			G.keeps = Keeps.ALL.keys()
+			g.bag(what.right(1).to_int())
+		"card":
+			G.keeps = Keeps.ALL.keys()
+			g.bag(1)
+			g.ui.over.get_child(-1).big = true
+		"pause": g.pause()
+		"settings": g.settings()
+		"maker": g.play(Maker.new())
+		"title": g.title()
+		"bed": g.play(Small.Bed.new({}))
+		"spot": g.play(Small.Spot.new({"lines": ["He's doing the walk."]}))
+		"talk":
+			g.use(g.story.targets(g.story.now)[0])
+			for k in 60: await get_tree().process_frame
+			g.ui.finish_line()
+		"do": # whatever this step does, up to the page it opens
+			g.story._do(g.story.targets(g.story.now)[0])
+			for k in 900:
+				await get_tree().process_frame
+				if g.ui.over.get_child_count() > 0: break
+				g.ui.advanced.emit()
+	for k in 8: await get_tree().process_frame
+	if g.ui.over.get_child_count() > 0: g.ui.over.get_child(-1).robot = false
+	for m in g.ui.over.get_children(): m.t = maxf(m.t, 3.0)

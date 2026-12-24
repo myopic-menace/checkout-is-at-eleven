@@ -1,0 +1,165 @@
+extends Node
+## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
+## that's lost, takes it back, finds the soaps, and talks to everybody.
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--film=folder]
+
+var g: Game
+var until := ""
+var from := ""
+var film := ""
+var last := ""
+var stuck := 0.0
+var lines := 0
+var shots := 0
+var tried := {} # what's been looked at, so nothing's tried twice
+var extras := true
+var aim := ""
+var quick := false
+
+
+func _ready() -> void:
+	g = get_parent()
+	G.path = "user://robot.json"
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--until="): until = a.get_slice("=", 1)
+		if a.begins_with("--from="): from = a.get_slice("=", 1)
+		if a.begins_with("--film="): film = a.get_slice("=", 1)
+		if a == "--quick": extras = false
+	_start.call_deferred()
+
+
+func _start() -> void:
+	if from == "":
+		g.begin(false)
+		return
+	G.wipe()
+	G.looks = Maker.usual()
+	G.called = "Robin"
+	G.step_id = from
+	for i in g.story.index[from]: # as it would be by then
+		var st: Dictionary = g.story.steps[i]
+		if st.has("day"): G.day = st.day
+		if st.has("hour"): G.hour = st.hour
+	var n: int = g.story.index[from]
+	for q: Array in [["cart", "vacuum"], ["breakfast_sunny", "iron"], ["dog_hello", "duster"], ["two", "spray"]]:
+		if g.story.index[q[0]] < n: G.done("tool_" + q[1])
+	G.save()
+	g.begin(true)
+
+
+func fail(why: String) -> void:
+	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, ": ", why)
+	get_tree().quit(1)
+	set_process(false)
+
+
+func snap(what: String) -> void:
+	for i in 3: await get_tree().process_frame
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png("%s/%03d-%s-%s.png" % [film, shots, G.step_id, what])
+	shots += 1
+
+
+func heard(who: String, text: String) -> void:
+	lines += 1
+	if text.contains("\u2014") or text.contains("\u2013"): print("DASH: ", text)
+	if text.length() > 330: print("LONG: ", text)
+	if who != "You" and Art.face(who, "") == null and not Cast.THINGS.has(who) and not Cast.LOOKS.has(who) and not who in ["The Salt", "The Pepper", "The Phone", "Room 11", "The Whale"]: print("NOBODY CALLED: ", who)
+	if film != "" and lines % 9 == 1: await snap("say")
+	else: await get_tree().process_frame
+
+
+func choose(options: Array) -> int:
+	if options.is_empty(): fail("nothing to choose")
+	return lines % options.size()
+
+
+func _process(dt: float) -> void:
+	if last != G.step_id and g.story.running:
+		last = G.step_id
+		stuck = 0.0
+		print("STEP ", last, " day ", G.day, " ", snappedf(G.hour, 0.1), " in ", G.place, " frame ", Engine.get_process_frames())
+		if film != "" and g.busy == 0: snap("step")
+	stuck += dt
+	if stuck > 240.0: fail("nothing's happened for four minutes")
+	if not g.playing or g.busy > 0 or g.place == null or not g.story.running: return
+	if g.ui.over.get_child_count() > 0 or g.story.now.is_empty(): return
+	var st: Dictionary = g.story.now
+	if st.id == until or st.id == "after" and not extras: return done()
+	if extras and _extra(): return
+	if st.id == "after": return done()
+	if st.has("bot"): return _to(st.bot.call())
+	if not st.has("at"): return
+	for id: String in g.story.targets(st):
+		if g.story.wants(id):
+			if G.place == "hall" and not g.place.things.has(id): return _to(g.you.position + Vector3(0, 0, -20))
+			if not g.place.things.has(id): return fail("there's no " + id)
+			return _use(id, st.get("tool", ""))
+
+
+func done() -> void:
+	set_process(false)
+	var cards := G.keeps.filter(func(k: String) -> bool: return k in Keeps.CARDS).size()
+	var soaps := G.keeps.filter(func(k: String) -> bool: return k in Keeps.SOAPS).size()
+	print("ROBOT DONE at ", G.step_id, ": ", lines, " lines, ", cards, " postcards, ", soaps, " soaps, $", G.tips, ", ", G.seconds, " seconds")
+	if from == "" and until == "" and extras and (cards != 12 or soaps != 6): return fail("something's not been found")
+	if film != "": await snap("end")
+	get_tree().quit()
+
+
+## Lost things, soaps and conversation. Never anything the story's waiting for.
+func _extra() -> bool:
+	if g.riding or G.place == "hall" or G.place == "eleven": return false
+	var ids: Array = g.place.things.keys()
+	if aim in ids: # it finishes what it started
+		ids.erase(aim)
+		ids.push_front(aim)
+	for id: String in ids:
+		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id if id.begins_with("soap_") else "")
+		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
+		if id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
+		if G.place != "town" and not id.begins_with("soap_") and id != aim and not _near_enough(id): continue
+		if id == "@The Squirrel" and G.step_id == "dog_chase": continue
+		var way := g.place.path(g.you.position, g.place.things[id].at)
+		if way.is_empty() or way[-1].distance_to(g.place.things[id].at * Vector3(1, 0, 1)) > g.place.things[id].reach + 0.3:
+			tried[key] = true # not from here
+			if id.begins_with("soap_") or id.begins_with("lost_"): continue
+			if G.place == "town" and not g.place.things[id].has("door"): print("CAN'T GET TO ", id)
+			continue
+		if _use(id, "", true): tried[key] = true
+		return true
+	return false
+
+
+func _near_enough(id: String) -> bool:
+	return g.place.things[id].at.distance_to(g.you.position) < 14.0
+
+
+func _to(at: Vector3) -> void:
+	if g.route.is_empty() or Engine.get_process_frames() % 15 == 0:
+		g.route = g.place.path(g.you.position, at)
+		if not g.route.is_empty(): g.route.remove_at(0)
+
+
+func _use(id: String, with := "", maybe := false) -> bool:
+	if aim != id:
+		aim = id
+		g.route = PackedVector3Array()
+	if g._in_reach(id) < 90.0:
+		g.route = PackedVector3Array()
+		g.you.face_to(g.place.things[id].at)
+		aim = ""
+		if with == "": g.use(id)
+		else:
+			for i in Game.TOOLS.size():
+				if Game.TOOLS[i][0] == with: G.tool = i
+			if not G.did("tool_" + with):
+				fail("there's no " + with + " yet")
+				return false
+			if g.near != id and not maybe:
+				g._reach()
+				if g.near != id: print("PROMPT is on ", g.near, " instead of ", id)
+			g.use_tool(id)
+		return true
+	_to(g.place.things[id].at)
+	return false

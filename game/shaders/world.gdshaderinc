@@ -1,0 +1,138 @@
+// The one material every solid thing in the game wears. Vertex colour gives the paint, UV gives
+// metres across the surface, UV2.x picks a drawn pattern and UV2.y makes it glow.
+global uniform sampler2D vision_a : filter_linear, repeat_disable;
+global uniform sampler2D vision_b : filter_linear, repeat_disable;
+global uniform float vision_mix;
+global uniform vec4 vision_rect;
+global uniform vec3 player_at;
+global uniform float peek;
+global uniform float open_sky;
+global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
+global uniform float snow;
+global uniform vec4 far_off; // the dark past the edge of the map, and whether things fade into it
+instance uniform float dry = 0.0; // people shake it off
+instance uniform vec4 flash : source_color = vec4(0.0);
+varying vec3 world_at;
+varying vec3 world_n;
+
+float hash(vec2 p) {
+	p = fract(p * vec2(0.1031, 0.1030) + 0.137);
+	p += dot(p, p.yx + 33.33);
+	return fract((p.x + p.y) * p.y * 7.31);
+}
+
+vec3 pattern(int k, vec3 c, vec2 uv) {
+	c = pow(c, vec3(1.75)); // paint is picked by eye, light is not
+	vec2 t = floor(uv * 28.0); // little squares, 28 to the metre
+	float n = hash(t);
+	float big = hash(floor(uv * 2.0));
+	if (k == 1) { // floorboards
+		float row = floor(uv.y * 5.0);
+		float x = uv.x + hash(vec2(row, 3.0)) * 3.0;
+		float board = hash(vec2(row, floor(x / 1.7)));
+		c *= 0.86 + board * 0.22 + (hash(vec2(t.x * 0.13 + row, row * 7.0)) - 0.5) * 0.10;
+		if (fract(uv.y * 5.0) < 0.12 || fract(x / 1.7) < 0.02) c *= 0.66;
+	} else if (k == 2) { // bricks
+		float row = floor(uv.y * 7.0);
+		float x = uv.x * 3.0 + mod(row, 2.0) * 0.5;
+		c *= 0.84 + hash(vec2(floor(x), row)) * 0.3;
+		if (fract(uv.y * 7.0) < 0.16 || fract(x) < 0.07) c = mix(c, vec3(0.42, 0.40, 0.38), 0.6);
+	} else if (k == 3) { // roof shingles
+		float row = floor(uv.y * 4.0);
+		float x = uv.x * 3.0 + mod(row, 2.0) * 0.5;
+		c *= 0.80 + hash(vec2(floor(x), row)) * 0.3;
+		c *= 0.72 + 0.42 * fract(uv.y * 4.0);
+		if (fract(x) < 0.08) c *= 0.75;
+	} else if (k == 4) { // carpet
+		c *= 0.86 + n * 0.24;
+		if (big > 0.93) c *= 0.9;
+	} else if (k == 5) { // checked tiles
+		vec2 q = floor(uv * 2.0);
+		c = mod(q.x + q.y, 2.0) < 1.0 ? c : c * 0.62;
+		vec2 f = fract(uv * 2.0);
+		if (f.x < 0.05 || f.y < 0.05) c *= 0.8;
+		c *= 0.95 + n * 0.08;
+	} else if (k == 6) { // grass
+		float g = hash(floor(uv * 9.0));
+		c *= 0.80 + n * 0.22 + g * 0.16;
+		if (hash(floor(uv * 0.7)) > 0.6) c *= vec3(1.06, 1.0, 0.86);
+		if (n > 0.985) c *= 1.35;
+	} else if (k == 7) { // asphalt
+		c *= 0.84 + n * 0.26;
+		if (hash(floor(uv * 1.3)) > 0.86) c *= 0.88;
+	} else if (k == 8) { // striped wallpaper
+		float s = fract(uv.x * 3.0);
+		if (s < 0.5) c *= 0.90;
+		if (s < 0.06 || abs(s - 0.5) < 0.03) c *= 1.12;
+		c *= 0.97 + n * 0.05;
+		if (uv.y < 0.14) c = vec3(0.50, 0.44, 0.36) * (0.9 + n * 0.1);
+	} else if (k == 9) { // house siding
+		float f = fract(uv.y * 5.0);
+		c *= 0.86 + f * 0.2;
+		if (f < 0.12) c *= 0.7;
+		c *= 0.95 + n * 0.07;
+	} else if (k == 10) { // ship panels
+		vec2 q = uv * vec2(1.0, 1.0);
+		vec2 f = fract(q);
+		c *= 0.90 + hash(floor(q)) * 0.14;
+		if (f.x < 0.035 || f.y < 0.035) c *= 0.55;
+		if (length(abs(f - 0.5) - 0.42) < 0.03) c *= 1.35;
+	} else if (k == 11) { // living, squashy floor of the Vleem
+		vec2 q = uv * 1.6;
+		float d = 9.0; float d2 = 9.0;
+		for (int i = -1; i <= 1; i++) for (int j = -1; j <= 1; j++) {
+			vec2 g = floor(q) + vec2(float(i), float(j));
+			float e = length(q - g - vec2(hash(g), hash(g + 7.7)));
+			if (e < d) { d2 = d; d = e; } else if (e < d2) d2 = e;
+		}
+		c *= 0.78 + smoothstep(0.0, 0.25, d2 - d) * 0.3;
+		c *= 0.95 + n * 0.08;
+	} else if (k == 12) { // bare earth
+		c *= 0.76 + n * 0.3 + hash(floor(uv * 5.0)) * 0.14;
+		if (n > 0.97) c *= 1.3;
+	} else if (k == 13) { // concrete, stained
+		c *= 0.88 + n * 0.12 + (hash(floor(uv * 4.0)) - 0.5) * 0.06;
+		if (big > 0.88) c *= 0.88;
+	} else if (k == 14) { // small square tiles
+		vec2 f = fract(uv * 4.0);
+		c *= 0.93 + hash(floor(uv * 4.0)) * 0.12;
+		if (f.x < 0.1 || f.y < 0.1) c *= 0.75;
+	} else if (k == 15) { // cloth
+		c *= 0.92 + (mod(t.x + t.y, 2.0)) * 0.07 + n * 0.05;
+	} else if (k == 16) { // tartan
+		vec2 f = fract(uv * 3.0);
+		if (f.x < 0.3) c *= 0.72;
+		if (f.y < 0.3) c *= 0.78;
+		if (abs(f.x - 0.65) < 0.05 || abs(f.y - 0.65) < 0.05) c *= 1.5;
+	} else if (k == 17) { // wood panelling, upright
+		float x = floor(uv.x * 5.0);
+		c *= 0.84 + hash(vec2(x, 4.0)) * 0.2 + (hash(vec2(x, floor(uv.y * 7.0))) - 0.5) * 0.08;
+		if (fract(uv.x * 5.0) < 0.1) c *= 0.55;
+	} else if (k == 18) { // cow
+		vec2 q = uv * 1.7;
+		float s = hash(floor(q)) * 0.5 + hash(floor(q * 2.0)) * 0.5;
+		c = s > 0.56 ? vec3(0.13, 0.11, 0.11) : c;
+	} else if (k == 19) { // water
+		c *= 0.85 + 0.25 * hash(floor(uv * 6.0 + vec2(TIME * 0.7, sin(TIME) * 0.4)));
+	} else {
+		c *= 0.96 + n * 0.06;
+	}
+	return c;
+}
+
+// Past the edge of the map things go off into the dark.
+void fade_out(inout vec3 paint, inout vec3 light) {
+	vec2 past = max(vision_rect.xy - world_at.xz, world_at.xz - vision_rect.xy - vision_rect.zw);
+	float left = 1.0 - clamp(length(max(past, vec2(0.0))) / 12.5, 0.0, 1.0);
+	float gone = (1.0 - left * left) * far_off.a; // quick at first, so that the edge can be told
+	paint *= 1.0 - gone;
+	light = mix(light, far_off.rgb, gone);
+}
+
+// How well he can see a spot. Four looks a little apart, so that the edges don't come out as stairs.
+float sight(vec2 at) {
+	vec2 o = 0.22 / vision_rect.zw;
+	float a = texture(vision_a, at + o).r + texture(vision_a, at - o).r + texture(vision_a, at + vec2(o.x, -o.y)).r + texture(vision_a, at + vec2(-o.x, o.y)).r;
+	float b = texture(vision_b, at + o).r + texture(vision_b, at - o).r + texture(vision_b, at + vec2(o.x, -o.y)).r + texture(vision_b, at + vec2(-o.x, o.y)).r;
+	return mix(a, b, vision_mix) * 0.25;
+}

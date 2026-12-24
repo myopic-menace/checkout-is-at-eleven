@@ -1,0 +1,27 @@
+name: Check
+on:
+  pull_request:
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - name: Build the zip
+        run: tools/package.sh
+      - name: A robot plays the whole story in the built game
+        run: tools/play_through.sh build/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64
+      - name: Menus, controller, small games, saving and loading
+        run: |
+          timeout 200 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
+          grep -q "HANDS PASSED" hands.log && ! grep -q "SCRIPT ERROR" hands.log
+      - name: A spoiled save comes back
+        run: |
+          HOME=$(mktemp -d) timeout 100 godot --headless --path game -s res://tests/saves.gd 2>&1 | tee saves.log
+          grep -q "SAVES PASSED" saves.log
+      - name: Try the installer
+        run: |
+          export HOME=$(mktemp -d)
+          bash release/install-checkout-is-at-eleven.sh --native --no-steam "$PWD"/build/CheckoutIsAtEleven-*-Linux.zip
+          test -x "$HOME/Games/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64"

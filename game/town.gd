@@ -1,0 +1,416 @@
+class_name Town
+extends RefCounted
+## Yawning Gap: the motel, Main Street, the edge, and everybody in it. Also the hallway the motel hasn't got.
+
+var g: Game
+var s: Story
+var p: Place
+var lines := {}
+var _seen := {}
+var _part := ""
+var loops := 0 # how far down the hallway
+var _breath := 0.0
+var _fog: Array = [] # it comes up at night
+
+
+func make(which: String) -> Place:
+	match which:
+		"hall": return hall()
+		"eleven": return eleven()
+	return build()
+
+
+func add(k: String, x: float, z: float, t := 0.0, o := {}, use := {}) -> Node3D:
+	return p.put(k, x, z, t, o, use if use.has("free") or use.has("id") or use.get("solid", false) else use.merged({"free": true}))
+
+
+func build() -> Place:
+	_fog = []
+	p = Place.new()
+	p.size_up("town", 100, 60, Color("8a7a4a"), 6)
+	p.tune = "motel"
+	p.trees = [["pine", {"n": 0}], ["pine", {"n": 1, "s": 1.25}], ["pine", {"n": 2, "s": 1.1}], ["bush", {}]]
+	p.zoom = 14.0
+	p.low = -14.0
+	p.cliff = Color("b8603a")
+	var tar := Color("5a5660")
+	p.ground(12, 14, 36, 22, tar, 7)
+	p.ground(0, 38, 93, 6, Color("46444e"), 7)
+	p.ground(24, 34, 8, 5, tar, 7)
+	p.ground(12, 13, 77, 1, Color("b8a8a0"), 13)
+	p.ground(12, 13, 1, 20, Color("b8a8a0"), 13)
+	p.ground(48, 18, 41, 2, Color("b8a8a0"), 13)
+	p.ground(52, 20, 3, 17, Color("b8a8a0"), 13)
+	p.ground(48, 36, 41, 2, Color("b8a8a0"), 13)
+	p.hole(93, 0, 7, 60)
+	# the motel: an L, one storey, every door outside
+	var wall := {"c": "ecd09a", "p": 13, "rc": "9a3a34", "roof": "flat"}
+	p.house("wing", 12, 7, 35, 6, wall)
+	p.house("side", 6, 13, 6, 20, wall)
+	var carpet := Color("8a6a5a")
+	for i in 7: p.room("wing", "r%d" % i, 12 + i * 5, 7, 5, 6, carpet, 4, Color("c8a0a0"), 8)
+	for i in 4: p.room("side", "s%d" % i, 6, 13 + i * 5, 6, 5, carpet, 4, Color("a0b0c8"), 8)
+	var numbers := [5, 6, 7, 8, 9, 10, 12]
+	for i in 7: _room(numbers[i], 13 + i * 5, 13, 0)
+	for i in 4: _room(4 - i, 12, 14 + i * 5, 1)
+	# the lobby, with your room at the back
+	p.house("lobby", 50, 4, 12, 14, {"c": "e8c088", "p": 13, "rc": "9a3a34", "roof": "flat"})
+	p.room("lobby", "Lobby", 50, 10, 12, 8, Color("8a3038"), 4, Color("2f6a64"), 17)
+	p.room("lobby", "Room 0", 50, 4, 6, 6, Color("6a4a5a"), 4, Color("e0c0a0"), 8)
+	p.room("lobby", "Office", 56, 4, 6, 6, Color("6a5040"), 1, Color("8a9a80"), 17)
+	p.door(54, 18, 0, {"c": "2a7a72"})
+	p.window(51, 18, 0, 2); p.window(57, 18, 0, 4); p.window(62, 12, 1, 3)
+	p.door(52, 10, 0, {"c": "2a7a72"})
+	p.door(58, 10, 0, {"c": "4a3a30", "lock": "shut", "id": "office", "name": "Office", "look": "MANAGER. There's a second word underneath, painted over. It's the same word."})
+	for q: Array in [[56.2, 12.4, 0], [58.2, 12.4, 0]]: p.put("counter", q[0], q[1], 0, {}, {"solid": true})
+	add("d_keys", 54.6, 10.08, 0, {}, {"id": "keys", "name": "The key board", "look": "Twelve hooks. Eleven keys. 10, then 12. Nobody's drawn attention to it, which is a way of drawing attention to it.", "free": true})
+	add("d_bellsmall", 55.6, 12.5, 0, {}, {"id": "bell", "name": "The bell", "y": 0.95, "free": true})
+	add("d_register", 57.6, 12.5, -10, {}, {"id": "register", "name": "The register", "y": 0.95, "free": true})
+	p.put("couch", 51.2, 14.6, 90, {"c": "b86a3a"}, {"solid": true}); p.put("armchair", 53.0, 16.6, 200, {"c": "4a7a70"}, {"solid": true})
+	add("rug", 53.4, 14.6, 0); add("lamp", 50.8, 16.8, 0); add("plant", 61.2, 17.0, 0); add("plant", 61.2, 10.8, 0)
+	add("clock", 57.0, 10.08, 0, {}, {"id": "clock", "name": "The clock", "look": "It's a good clock. It waits till you've finished.", "free": true})
+	add("bulb", 54, 14, 0, {"lc": "ffd8a0", "e": 1.7, "r": 7.0}, {"y": 2.3}); add("bulb", 59, 14, 0, {"lc": "ffd8a0", "e": 1.7, "r": 7.0}, {"y": 2.3})
+	add("picture", 60.4, 10.08, 0, {}, {"id": "oldpic", "name": "An old photograph", "look": "The motel, 1911. The same doors. The same sign. Eleven people wave from the lot. Behind them the two mesas are... closer together?", "free": true})
+	# Room 0
+	add("bed", 51.5, 5.6, 0, {"c": "4a90a0"}, {"id": "yourbed", "name": "Your bed"})
+	p.put("dresser", 54.8, 4.6, 0, {}, {"id": "mirror", "name": "The mirror", "look": "."}); p.things["mirror"].use = true
+	add("rug", 53.0, 7.6, 0); add("bulb", 53, 7.4, 0, {"lc": "ffc890", "e": 1.6, "r": 6.0}, {"y": 2.3})
+	add("shelf", 55.4, 8.6, 270, {}, {"id": "shelf", "name": "Your shelf"})
+	# the laundry
+	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
+	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
+	p.door(68, 17, 0, {"c": "2a7a72"}); p.window(70, 17, 0, 3)
+	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going round. There's nobody's washing in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
+	p.put("table", 70.6, 12.6, 0, {}, {"solid": true}); add("laundry", 70.4, 12.6, 0, {}, {"y": 0.75}); add("laundry", 66.4, 14.6, 40); add("d_line", 69.6, 10.4, 0, {}, {"s": 0.45})
+	add("tube", 69.5, 12.5, 0, {"lc": "f0ffe0", "e": 1.6, "r": 8.0}, {"y": 2.4})
+	# the sleep clinic
+	p.house("clinic", 77, 9, 10, 8, {"c": "d8e0e0", "p": 9, "rc": "5a7a88", "roof": "flat"})
+	p.room("clinic", "Clinic", 77, 9, 10, 8, Color("a8b8b8"), 14, Color("b0c8d0"), 14)
+	p.door(80, 17, 0, {"c": "4a7a90"}); p.window(82, 17, 0, 3)
+	p.put("bed", 78.6, 10.4, 0, {"c": "8ab0e0"}, {"solid": true}); p.put("monitors", 81.4, 9.8, 0, {}, {"id": "needles", "name": "The machine", "look": "Eight needles, all drawing the same slow hill. She says it isn't plugged into anybody."})
+	p.put("desk", 85.0, 10.6, 0, {}, {"solid": true}); p.put("filing", 86.4, 13.4, 270, {}, {"solid": true}); add("chart", 83.4, 9.1, 0)
+	add("tube", 82, 13, 0, {"lc": "e0f4ff", "e": 1.7, "r": 8.0}, {"y": 2.4})
+	add("sign", 79.0, 18.0, 0, {"t": "SLEEP CLINIC"})
+	# Main Street
+	p.house("diner", 57, 25, 15, 11, {"c": "2f8a80", "p": 13, "rc": "c8c0b8", "roof": "flat"})
+	p.room("diner", "Diner", 57, 25, 15, 11, Color("e8e0d0"), 5, Color("e0a080"), 13)
+	p.door(64, 36, 0, {"c": "c83a3a"}); p.window(58, 36, 0, 5); p.window(66, 36, 0, 5); p.window(72, 28, 1, 6)
+	for i in 6: p.put("bar", 60.0 + i * 1.5, 28.4, 0, {}, {"solid": true})
+	for i in 6: p.put("stool", 60.0 + i * 1.5, 29.6, 0, {"c": "c83a3a"}, {"solid": true})
+	p.put("stove", 60.4, 25.7, 0, {}, {"solid": true}); p.put("fridge", 62.2, 25.7, 0, {}, {"solid": true}); p.put("counter", 65.0, 25.7, 0, {}, {"solid": true}); add("coffee", 65.0, 25.7, 0, {}, {"y": 0.95})
+	for i in 3: p.put("booth", 59.4 + i * 3.4, 33.4, 0, {"c": "b83038"}, {"solid": true})
+	add("jukebox", 71.0, 26.0, 0, {}, {"id": "jukebox", "name": "The jukebox", "look": "All eleven buttons play the same song. It's a lullaby, sort of. The locals hum it without noticing."})
+	add("board", 66.8, 25.1, 0, {"t": "DREAMS ALL DAY"}, {"id": "menu", "name": "The menu", "free": true}); p.things["menu"].reach = 4.4; p.things["menu"].use = true
+	for q: Array in [[60, 31], [65, 31], [70, 31]]: add("bulb", q[0], q[1], 0, {"lc": "ffd090", "e": 1.8, "r": 7.5}, {"y": 2.3})
+	add("neon", 73.4, 36.8, 0, {"t": "DINER", "c": "ff5a7a"}, {"y": 1.4}); add("bulb", 73.4, 38.0, 0, {"lc": "ff6a8a", "e": 2.6, "r": 7.0}, {"y": 2.8})
+	for i in 9: _fog.append(add("d_steam", 97.0 + (i % 3) * 1.4, 3.0 + i * 6.6, i * 40, {}, {"y": -1.0, "s": 1.7}))
+	p.house("shop", 75, 26, 11, 10, {"c": "b8604a", "p": 2, "rc": "6a4a44", "roof": "flat"})
+	p.room("shop", "Gift shop", 75, 26, 11, 10, Color("8a5a3a"), 1, Color("4a9088"), 13)
+	p.door(80, 36, 0, {"c": "2a6a5a"}); p.window(76, 36, 0, 3); p.window(82, 36, 0, 3)
+	for i in 3: p.put("bigshelf", 77.4 + i * 3.0, 26.8, 0, {}, {"solid": true})
+	p.put("counter", 83.6, 30.4, 90, {}, {"solid": true}); p.put("d_cards", 78.0, 32.0, 20, {}, {"id": "cards", "name": "The postcard rack", "look": "WISH YOU WERE HERE. WISH YOU WERE THERE. I'M NOT SURE WHERE YOU ARE."})
+	add("d_globes", 80.4, 30.0, 0, {}, {"id": "globes", "name": "Snow globes", "look": "Each one's got the motel in it. In one of them there's somebody looking at a snow globe."})
+	add("bulb", 80, 31, 0, {"lc": "ffdca0", "e": 1.8, "r": 8.0}, {"y": 2.3})
+	add("sign", 82.6, 37.0, 0, {"t": "GIFTS"})
+	# outside
+	add("d_sign", 36.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
+	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
+	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
+	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [20.6, 30.0, 90, "e8d8a0"], [41.0, 20.0, 0, "5aa0b8"], [41.0, 24.4, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
+	p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
+	add("vending", 46.0, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: crisps. B1 to B9: the feeling you've left the stove on."}); add("icebox", 44.6, 13.6, 0)
+	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
+	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
+	add("sign", 86.0, 46.0, 0, {"t": "RANGER"}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. They've got a sort of crease along the top, like something under a blanket."})
+	for i in 24:
+		if absf(1.5 + i * 2.4 - 41) > 3.4: p.put("rail", 92.2, 1.5 + i * 2.4, 90)
+	for i in 3: p.put("crate", 91.6, 39.0 + i * 1.9, 0, {}, {"solid": true})
+	add("bigsign", 88.6, 36.6, 30, {"t": "THE GAP\nMIND IT"}, {"id": "gapsign", "name": "The sign", "look": "THE GAP. MIND IT. Under that: 1 MILE WIDE. ? DEEP. And in pencil: \"warm air comes up at night\"."})
+	for q: Array in [[15.8, 24.6], [44.6, 16.6], [22.0, 36.6], [50.0, 24.0], [56.0, 37.2], [74.0, 37.2], [88.0, 26.0], [74.4, 18.8], [30.0, 45.6], [66.0, 45.6]]: p.put("lamppost", q[0], q[1], 0, {}, {"solid": true})
+	for q: Array in [[53.0, 19.4], [57.6, 19.2], [59.6, 19.2]]: add("flowerbed", q[0], q[1])
+	add("newsbox", 49.4, 19.4, 0, {}, {"id": "news", "name": "The Yawner"}); p.things["news"].use = true
+	add("bench", 70.0, 37.2, 0); add("mailbox", 49.2, 37.0, 0)
+	# somebody else's sleep, coming out from under the doors
+	add("d_moon", 9.4, 25.0, 20, {}, {"y": 2.9}); add("d_whale", 33.0, 9.4, 12, {}, {"y": 5.4})
+	add("d_vine", 19.9, 13.15, 0); add("d_vine", 21.3, 13.15, 0)
+	add("d_bubbles", 33.6, 13.4, 0); add("d_card", 46.4, 14.8, 20, {"c": "ff9a4a", "y": 1.0, "s": 0.8, "g": 0.3, "hang": false})
+	add("bed", 31.0, 24.4, 60, {"c": "e8909a"}, {"y": -0.02, "s": 1.1})
+	# far off
+	for q: Array in [[6, -9, 2.0], [40, -16, 2.6], [74, -10, 2.0], [-15, 22, 2.4]]: add("d_mesa", q[0], q[1], q[0] * 20, {}, {"s": q[2]})
+	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [74, 54], [58, 55], [24, 54], [12, 53], [4, 56]]: add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
+	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [52, 50], [80, 50]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
+	p.spots = {"in": Vector3(11, 0, 42), "lot": Vector3(35, 0, 32), "lobby": Vector3(54.5, 0, 15), "bed": Vector3(52.8, 0, 6.4), "diner": Vector3(64.5, 0, 34.6), "street": Vector3(56, 0, 40), "edge": Vector3(88, 0, 33)}
+	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
+	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
+	_lost()
+	p.finish()
+	return p
+
+
+const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody.", 2: "It's cold round the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
+	7: "Scratching. Then a sort of happy thump thump thump.", 8: "Burt. \"IF THAT'S ABOUT THE REFUND, YES.\"", 9: "An announcement, a long way off. \"Would the last passenger...\"", 10: "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it.", 12: "Applause. It stops when you knock, and then there's a cough."}
+
+
+func _room(n: int, x: int, z: int, dir: int) -> void:
+	p.door(x, z, dir, {"c": "2a7a72", "lock": "shut", "id": "door%d" % n, "name": "Room %d" % n, "look": KNOCK[n]})
+	p.window(x + 2 if dir == 0 else x, z if dir == 0 else z + 2, dir, 2)
+	var along := 1.35 if dir == 0 else -0.3
+	add("d_num", x + along if dir == 0 else x + 0.07, z + 0.07 if dir == 0 else z + along, 0 if dir == 0 else 90, {"n": n})
+	var c: String = {5: "ffb04a", 7: "8aff5a", 2: "8a9aff", 9: "ff7a5a", 3: "ff70d0", 12: "ffe070", 6: "d8b0ff", 4: "40c8ff"}.get(n, "")
+	if c != "": add("d_leak", x + 0.5 if dir == 0 else x + 0.1, z + 0.1 if dir == 0 else z + 0.5, 0 if dir == 0 else 90, {"c": c})
+
+
+# ---------------------------------------------------------------- lost, and found
+
+const WHERE := {"denture": [33.6, 28.6], "slipper": [47.4, 25.6], "hearing": [90.2, 24.0], "glasses": [73.4, 23.0], "mitten": [73.0, 15.8], "camera": [34.0, 51.0]}
+
+
+func _lost() -> void:
+	for id: String in WHERE:
+		if G.has(id) or G.did("back_" + id): continue
+		add("d_lost", WHERE[id][0], WHERE[id][1], 30, {"n": WHERE.keys().find(id)}, {"id": "lost_" + id, "name": Keeps.called(id), "look": ".", "free": true})
+
+
+## Who to go to with what's been found.
+func errands() -> Array:
+	var out := []
+	for id: String in Keeps.LOST:
+		if G.has(id): out.append("@" + Keeps.LOST[id][0])
+	return out
+
+
+func notes() -> Array:
+	var out := []
+	if s.now.get("goal", "") != "": out.append([s.now.goal, false])
+	for id: String in Keeps.LOST:
+		if G.did("back_" + id): out.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
+		elif G.has(id): out.append(["Somebody has lost this: " + Keeps.called(id).to_lower(), false])
+	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
+	out.append(["Soaps found, one in every dream: %d of 6" % soaps, soaps == 6])
+	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
+	out.append(["Postcards: %d of 12" % cards, cards == 12])
+	if G.did("ate_%d" % G.day): out.append(["Had breakfast at the diner today", true])
+	else: out.append(["The diner's menu does something to your dreams, they say", false])
+	return out
+
+
+# ---------------------------------------------------------------- everybody, and where they are
+
+## [x, z, which way, how]. By the time of day: morning, afternoon, evening.
+const SPOTS := {
+	"Maureen": {"am": [56.8, 11.4, 0], "pm": [48.8, 21.0, 60], "eve": [56.8, 11.4, 0]}, "Otis": {"eve": [58.2, 11.4, 0], "pm": [59.8, 21.4, 30, "bored"]},
+	"Nell": {"am": [60.4, 14.6, 270], "pm": [58.2, 11.4, 0]}, "Walt": {"am": [44.2, 15.4, 200], "pm": [70.8, 15.2, 200], "eve": [70.8, 15.2, 200]},
+	"Bev": {"am": [63.6, 27.0, 0], "pm": [63.6, 27.0, 0], "eve": [63.6, 27.0, 0]}, "Mae": {"am": [61.2, 27.0, 0], "pm": [68.4, 27.0, 0], "eve": [61.2, 27.0, 0]},
+	"Kit": {"am": [84.8, 30.4, 270], "pm": [84.8, 30.4, 270], "eve": [84.8, 30.4, 270]}, "Gil": {"am": [44.0, 44.9, 30], "pm": [44.0, 44.9, 30], "eve": [44.0, 44.9, 30]},
+	"Dr. Lindqvist": {"am": [83.0, 12.4, 0], "pm": [83.4, 19.4, 40], "eve": [83.0, 12.4, 0]}, "Lou": {"am": [88.8, 45.8, 20], "pm": [88.8, 45.8, 20], "eve": [90.4, 30.0, 90]},
+	"Doris": {"am": [70.6, 14.0, 0], "pm": [68.2, 10.8, 0], "eve": [70.6, 14.0, 0]}, "Pim": {"am": [48.4, 20.4, 20], "pm": [66.8, 38.6, 0], "eve": [51.0, 39.6, 30]},
+	"Mavis": {"am": [14.2, 28.2, 90], "pm": [58.6, 32.4, 0, "sit"], "eve": [14.2, 28.2, 90]}, "Leon": {"am": [23.0, 23.6, 90], "pm": [23.0, 23.6, 90], "eve": [34.8, 23.0, 270]}, "Flo": {"am": [50.6, 41.0, 40], "pm": [89.6, 28.6, 90], "eve": [46.8, 34.0, 40]},
+	"Aldo": {"am": [27.8, 29.6, 0], "pm": [27.8, 29.6, 0], "eve": [38.0, 16.0, 0]}, "June": {"am": [73.4, 34.0, 60], "pm": [76.2, 38.2, 0], "eve": [40.0, 15.0, 20]}, "Cal": {"am": [37.4, 14.8, 0, "asleep"], "pm": [37.4, 14.8, 0, "asleep"], "eve": [37.4, 14.8, 0, "asleep"]},
+	"Reggie": {"am": [33.8, 17.0, 20], "pm": [70.2, 30.8, 180], "eve": [52.0, 16.0, 60]}, "Vera": {"am": [52.4, 13.0, 90, "sit"], "pm": [49.4, 33.4, 0], "eve": [16.0, 16.6, 40]}, "Dotty": {"am": [21.0, 14.8, 0], "pm": [31.4, 29.6, 0], "eve": [21.0, 14.8, 0]},
+	"Imani": {"am": [66.6, 31.0, 180], "pm": [79.0, 34.0, 200], "eve": [66.6, 31.0, 180]}, "Sol": {"am": [39.0, 46.0, 0], "pm": [48.0, 50.0, 20], "eve": [84.6, 40.6, 0]}, "Burt": {"am": [28.6, 14.8, 0], "pm": [50.4, 21.6, 20], "eve": [28.6, 14.8, 0]}}
+
+
+func part() -> String: return "am" if G.hour < 12.0 else "pm" if G.hour < 18.5 else "eve"
+
+
+## Puts everybody where they'd be by now.
+func settle() -> void:
+	if p == null or not is_instance_valid(p): return
+	var k := "%d%s%s" % [G.day, part(), G.step_id]
+	if k == _part and p.folk.size() > 0: return
+	_part = k
+	var extra: Dictionary = s.days.guests()
+	for who: String in p.folk.keys():
+		if not (SPOTS.has(who) and SPOTS[who].has(part())) and not extra.has(who): p.drop(who)
+	for who: String in SPOTS:
+		if not extra.has(who) and SPOTS[who].has(part()): _stand(who, SPOTS[who][part()])
+	for who: String in extra:
+		if Cast.THINGS.has(who):
+			p.remove("@" + who)
+			if not extra[who].is_empty():
+				add(Cast.THINGS[who][0], extra[who][0], extra[who][1], extra[who][2], {}, {"id": "@" + who, "name": who, "free": true})
+		elif extra[who].is_empty(): p.drop(who)
+		else: _stand(who, extra[who])
+
+
+func _stand(who: String, q: Array) -> void:
+	var f: Person = p.folk.get(who)
+	var pose: String = q[3] if q.size() > 3 else "stand"
+	if f == null: f = p.person(who, q[0], q[1], q[2], pose)
+	f.position = p.nearest_free(Vector3(q[0], 0, q[1])) if pose == "stand" else Vector3(q[0], 0, q[1])
+	f.turn(deg_to_rad(q[2]), true)
+	f.pose = pose
+
+
+func tick(dt: float) -> void:
+	_breath += dt
+	if p and p.things.has("pool"): # it goes up and down. Pools don't
+		var n: Node3D = p.things["pool"].node
+		n.position.y = sin(_breath * TAU / 22.0) * 0.05
+		for f: Node3D in _fog: f.position.y = -11.0 + sin(_breath * TAU / 22.0) * 1.6
+
+
+# ---------------------------------------------------------------- using things
+
+func use(id: String) -> bool:
+	if G.place == "hall": return false
+	if id.begins_with("lost_"):
+		var k := id.trim_prefix("lost_")
+		p.remove(id)
+		g.give(k)
+		await g.talk(["%s. That's somebody's." % Keeps.called(k)])
+		return true
+	if id.begins_with("@"):
+		await chat(id.substr(1))
+		return true
+	match id:
+		"mirror":
+			await mirror()
+			return true
+		"menu":
+			await breakfast()
+			return true
+		"news":
+			await g.talk(s.days.news())
+			return true
+		"shelf":
+			var l := G.keeps.filter(func(k: String) -> bool: return k in ["egg", "pear", "moth", "ticket", "storm", "lily"])
+			await g.talk(["An empty shelf. It looks hopeful." if l.is_empty() else "On your shelf: %s." % ", ".join(l.map(func(k: String) -> String: return Keeps.called(k).to_lower()))])
+			return true
+		"yourbed":
+			await g.talk(["Not yet. The sheets are cold, and there's things to do."])
+			return true
+		"bell":
+			Sound.play("ding")
+			await g.talk(["Ding.", ["The Cart", "(squeak)"]] if g.cart.visible else ["Ding. Somewhere a long way under the floor, something turns over."])
+			return true
+		"register":
+			await g.talk(s.days.register())
+			return true
+	return false
+
+
+func mirror() -> void:
+	var m := Maker.new({"pick": G.flags.get("made", {}), "called": G.called})
+	await g.play(m)
+	g.dress()
+	G.save()
+
+
+const MENU := [["Pie, all of it", "pie", "You feel bigger. You feel like you'd have to duck."], ["The small soup", "soup", "The spoon seems to be getting heavier. Or you're getting lighter."], ["Toast, urgent", "toast", "Your feet would like to get going."], ["Just coffee", "coffee", "It's coffee. It's really good coffee."]]
+
+
+func breakfast() -> void:
+	if G.did("ate_%d" % G.day):
+		await g.talk([["Bev", "One a day, hon. I'm not cleaning that up twice."]])
+		return
+	var i := await g.ask("Bev", "Dream breakfasts. Whatever you have, you'll have it in there with you. What'll it be?", MENU.map(func(q: Array) -> String: return q[0]))
+	G.done("ate_%d" % G.day)
+	G.flags["ate"] = MENU[i][1]
+	Sound.play("munch")
+	await g.talk([MENU[i][2]])
+
+
+## What breakfast does, once you're in somebody's dream.
+func fed(dreaming: bool) -> void:
+	var a: String = G.flags.get("ate", "") if dreaming else ""
+	g.boost = 1.3 if a == "toast" else 1.1 if a == "coffee" else 1.0
+	g.you.scale = Vector3.ONE * g.you.tall * (1.45 if a == "pie" else 0.62 if a == "soup" else 1.0)
+
+
+func chat(who: String) -> void:
+	for id: String in Keeps.LOST:
+		if Keeps.LOST[id][0] == who and G.has(id):
+			g.take(id)
+			G.done("back_" + id)
+			await g.talk([["You", "I think this is yours."]] + Keeps.LOST[id][1].map(func(t: String) -> Array: return [who, t]))
+			g.tip(2.0 + (id.length() % 4) * 0.75)
+			g.postcard()
+			G.save()
+			return
+	var l: Array = s.days.lines(who)
+	var k := "%s%d%s" % [who, G.day, part()]
+	var i: int = _seen.get(k, 0)
+	_seen[k] = i + 1
+	if l.is_empty(): return
+	var line: Variant = l[i % l.size()]
+	await g.talk(line if line is Array else [[who, line]])
+
+
+# ---------------------------------------------------------------- the hallway
+
+const LONG := 90
+
+
+func hall() -> Place:
+	p = Place.new()
+	p.size_up("hall", 10, LONG, Color("0a0608"), 0)
+	p.sky = false
+	p.beyond = false
+	p.tint = Color("b88a70")
+	p.glow = 0.36
+	p.light = {"bg": Color("050308")}
+	p.tune = "hallway"
+	p.zoom = 11.0
+	p.house("h", 2, 2, 5, LONG - 4, {"roof": "none"})
+	p.room("h", "Hallway", 2, 2, 5, LONG - 4, Color("8a2430"), 4, Color("d8a850"), 8)
+	for i in range(0, LONG - 8, 5): # the same, over and over, so that nobody can tell where they are
+		var z := 4 + i
+		var ten := (i / 5) % 2 == 0
+		add("d_halldoor", 2.08, z + 1.0, 90, {"n": 10 if ten else 12})
+		if ten: add("bulb", 4.5, z + 1.0, 0, {"lc": "ffc878", "e": 1.5, "r": 6.5}, {"y": 2.2})
+		else: add("d_sconce", 2.1, z + 3.4, 90)
+	p.spots = {"in": Vector3(4.5, 0, LONG - 12)}
+	loops = 0
+	p.finish()
+	return p
+
+
+const HALLWAY := ["This motel doesn't have a hallway.", "10. 12. 10. 12.", "It's carpet. It's a bit warm. It's going up and down, very slowly, about as much as a chest does.", "10. 12. The cart isn't with you. You hadn't noticed it go.", "Something is humming the jukebox song.", "There's no way of telling how long you've been walking. Long enough to have opinions about the wallpaper."]
+
+
+func hall_long() -> int: return 2 + G.day
+
+
+## Walk far enough and it moves you back, without a word. After enough of that, there's an end to it.
+func tick_hall(dt: float) -> void:
+	_breath += dt
+	if g.place != p or not is_instance_valid(p): return
+	g.stage.want_zoom = 11.0 + sin(_breath * 0.8) * 0.35
+	if g.you.position.z > 34.0 or loops > hall_long(): return
+	loops += 1
+	if loops <= hall_long():
+		var by := Vector3(0, 0, 30)
+		g.you.position += by
+		g.stage.focus += by
+		for i in g.route.size(): g.route[i] += by
+		if loops - 1 < HALLWAY.size(): g.bark(HALLWAY[(loops + G.day - 2) % HALLWAY.size()])
+		p.look_round(g.you.position)
+		if loops == hall_long():
+			add("d_halldoor", 4.5, 26.0, 0, {"n": 11, "end": 1, "open": G.day == 3}, {"id": "door11", "name": "Room 11", "look": ".", "free": true})
+			p.things["door11"].reach = 2.0
+			p.block(Vector3(4.5, 0, 25.7), Vector3(5, 3, 0.4))
+			p._mark_paths()
+
+
+## What's in it.
+func eleven() -> Place:
+	p = Place.new()
+	p.size_up("eleven", 80, 70, Color("5a3a5a"), 4)
+	p.sky = false
+	p.bright = true
+	p.tint = Color("7a6ab0")
+	p.glow = 0.5
+	p.zoom = 24.0
+	p.light = {"bg": Color("120a20"), "sun": Color("ffd8a0"), "se": 0.55, "rot": Vector3(-30, 40, 0), "sat": 1.12}
+	p.tune = "hallway"
+	add("d_giantbed", 32, 22, 0)
+	add("d_halldoor", 61.5, 52.0, 225, {"n": 11, "end": 1, "open": true})
+	add("d_giantlamp", 60, 16, 0); add("d_giantclock", 50, 12, 0)
+	add("d_giantslipper", 56, 40, 20)
+	add("d_note", 47.0, 41.0, 20, {}, {"id": "note", "name": "A card on the blanket", "look": ".", "free": true})
+	p.things["note"].reach = 2.0
+	p.block(Vector3(28, 0, 20), Vector3(38, 6, 36))
+	p.spots = {"in": Vector3(57, 0, 48.6)}
+	p.finish()
+	return p

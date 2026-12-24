@@ -1,0 +1,52 @@
+class_name Keeps
+## Everything there is to keep, find and give back.
+
+## id: [name, picture, what it says about it]
+const ALL := {
+	"key5": ["Key to Room 5", "keep-cherry-key", "It smells of cherries. Everything Harlan touches does."],
+	"key7": ["Key to Room 7", "keep-pine-key", "A pine tree. Biscuit has had a go at it."],
+	"key2": ["Key to Room 2", "keep-moon-key", "Always a bit cold."],
+	"key9": ["Key to Room 9", "keep-pool-key", "It's been to Lisbon without you."],
+	"key3": ["Key to Room 3", "keep-fish-key", "If you hold it to your ear, you're put on hold."],
+	"key12": ["Key to Room 12", "keep-master-key", "A gold star. Iggy asked for it specially."],
+	# what a dream leaves behind
+	"egg": ["Ringed egg", "keep-ringed-egg", "Still warm. It has its own small gravity, and one moon, which is a caper."],
+	"pear": ["Moon pear", "keep-moon-pear", "Biscuit dug this up for you. He is very proud. There was no pear tree."],
+	"moth": ["Glass moth", "keep-glass-moth", "It was in the lint trap. It likes the lamp."],
+	"ticket": ["One-way ticket", "keep-train-ticket", "Both halves say \"HERE\"."],
+	"storm": ["Tiny storm", "keep-tiny-storm", "It got left on hold. It rumbles when it's hungry."],
+	"lily": ["Velvet lily", "keep-velvet-lily", "Somebody in the balcony threw it. The balcony was painted on."],
+	# lost, and somebody's
+	"denture": ["Teeth, wind-up", "keep-denture", "Found by the pool. They were chasing something."],
+	"slipper": ["One pink slipper", "keep-slipper", "Left foot. It's been outside all night and won't talk about it."],
+	"hearing": ["Hearing aid", "keep-hearing-aid", "If you put it near the ground, it hums along to something."],
+	"glasses": ["Cat-eye glasses", "keep-glasses", "Very strong. Everything looks slightly disappointed."],
+	"mitten": ["Red mitten", "keep-mitten", "Walt says the washer makes them. Walt doesn't say it happily."],
+	"camera": ["Camera", "keep-camera", "The last picture on it is of you, picking it up."],
+	# soaps
+	"soap_peach": ["Peach soap", "keep-peach-soap", "Do not eat. (There's a bite out of it.)"],
+	"soap_shell": ["Shell soap", "keep-shell-soap", "You can hear the shower."],
+	"soap_duck": ["Duck soap", "keep-duck-soap", "It's a duck, and soap, and it holds both against you."],
+	"soap_cloud": ["Cloud soap", "keep-cloud-soap", "Gets smaller every time it rains."],
+	"soap_mint": ["Mint soap", "keep-mint-soap", "Fresh. Suspicious, but fresh."],
+	"soap_rose": ["Rose soap", "keep-rose-soap", "To my darling, it says underneath. It doesn't say whose."],
+	# postcards
+	"card_vacancy": ["Vacancy in the Sky", "card-vacancy", ""], "card_sleep": ["Sleep Loudly", "card-sleep", ""], "card_pool": ["No Diving in Bed", "card-pool", ""],
+	"card_view": ["The View Stares Back", "card-view", ""], "card_towels": ["Towels Migrate South", "card-towels", ""], "card_breakfast": ["Breakfast Gets Away", "card-breakfast", ""],
+	"card_parking": ["Free Parking Above", "card-parking", ""], "card_wildlife": ["Do Not Feed the Pillows", "card-wildlife", ""], "card_laundry": ["Socks Go Solo", "card-laundry", ""],
+	"card_silence": ["Quiet Hours Roar", "card-silence", ""], "card_return": ["Wish You Were Awake", "card-return", ""], "card_checkout": ["Even Ghosts Check Out", "card-checkout", ""]}
+
+const SOAPS := ["soap_peach", "soap_shell", "soap_duck", "soap_cloud", "soap_mint", "soap_rose"]
+const CARDS := ["card_breakfast", "card_wildlife", "card_laundry", "card_towels", "card_silence", "card_vacancy", "card_sleep", "card_pool", "card_view", "card_parking", "card_return", "card_checkout"]
+## What's lost: who it belongs to, and what they say to get it back
+const LOST := {
+	"denture": ["Reggie", ["Ah. My travelling pair. I never wear them, they're for emphasis.", "Observe. (He winds them up. They finish his sentence.)"]],
+	"slipper": ["Dotty", ["LEFTY! Oh, she does this. Every new town. She just wants to see it.", "Righty never goes anywhere. Righty's very bitter."]],
+	"hearing": ["Mavis", ["Is that mine? Oh good. I've been agreeing to things for two days.", "I think I'm in a band."]],
+	"glasses": ["June", ["Those are mine. I see you've smudged them.", "...The view is adequate. I'll be adding half a star."]],
+	"mitten": ["Flo", ["A mitten! Is there another one? No? That's all right, I've only got the one cold hand.", "I'll wear it to the top of the mesa. I'll wave. You'll know it's me, it'll be red."]],
+	"camera": ["Sol", ["My camera! Eleven days I've been waiting to photograph a pillow in the wild.", "It says there's one picture taken. It's of you. You look like someone who gives cameras back."]]}
+
+
+static func called(id: String) -> String: return ALL[id][0]
+static func pic(id: String) -> Texture2D: return Art.pic(ALL[id][1])
