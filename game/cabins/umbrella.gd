@@ -38,8 +38,8 @@ func build() -> void:
 	for i in 8: add("m_hutch", 6.0 + i * 9.6, 5.6, 0, {"n": i}, {"solid": true, "s": 1.4})
 	for i in 7: add("d_umbrella", [10.0, 24.0, 38.0, 56.0, 70.0, 72.0, 8.0][i], [44.0, 11.0, 32.0, 12.0, 20.0, 52.0, 14.0][i], i * 50, {"c": ["f0b040", "3a8ab0", "8a5ac0"][i % 3]}, {"solid": true})
 	for i in 7: add("lamppost", [12, 30, 48, 66, 68, 10, 38][i], [28, 14, 24, 16, 48, 50, 45][i], 0, {}, {"solid": true})
-	add("table", 26.0, 48.0, 0, {}, {"solid": true}); add("m_parasol", 27.6, 47.0, 0, {"c": "3a7a8a"}, {"solid": true, "s": 1.3})
-	me("The Umbrella", 28.6, 49.0, 45, 1.3, {"n": 0})
+	add("table", 26.0, 48.0, 0, {}, {"solid": true}); add("m_parasol", 26.0, 48.0, 0, {"c": "3a7a8a"}, {"solid": true, "s": 1.3})
+	me("The Umbrella", 27.0, 49.2, 45, 1.3, {"n": 0})
 	if ch == 0:
 		for i in 3: add("d_basket", TOWELS[i].x, TOWELS[i].y, i * 40, {}, {"id": "towel%d" % i, "name": "A dry towel", "free": true, "s": 0.8})
 	if ch == 1:

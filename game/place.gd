@@ -4,6 +4,7 @@ extends Node3D
 ## One tile is one metre. Walls stand on the edges between tiles.
 
 const TALL := 2.6
+const SHUT := 14 # a room you've never seen into, in a building with its roof off
 const CUT := 0.32
 
 var key := ""
@@ -14,6 +15,7 @@ var tint := Color("8fa0c8") # the light that is always there
 var glow := 0.35 # how strong it is
 var tune := "" # music
 var beyond := true # the ground goes on past the edge of the map
+var beyond_y := 0.0 # how high up it is out there. Below nothing it's the sea, and that goes a long way
 var trees: Array = [] # and this is what stands on it: [[prop, options]]
 var bright := false # a dream: nothing is hidden
 var light := {} # and its light: bg, sun, se, rot, amb, ae, sat
@@ -51,6 +53,8 @@ var _ray := 0
 var _mix := 1.0
 var _still: Node3D # props that never move, by the hundred
 var _outdoors: Array = [] # shop signs, which go when their house is opened up
+var _writing: Array = [] # words out of doors, which don't go dark by themselves
+var _hushed := false
 var _indoors: Array = [] # props under a roof, hidden until their spot has been seen
 var _tufts: Array[Transform3D] = []
 
@@ -147,6 +151,16 @@ func hole(x: int, z: int, ww: int, dd: int) -> void:
 func floor_at(p: Vector3) -> float:
 	if hi.is_empty(): return 0.0
 	return hi[clampi(floori(p.z * 2), 0, d * 2 - 1) * w * 2 + clampi(floori(p.x * 2), 0, w * 2 - 1)]
+
+
+## Whether something up in the air is in the building you're in, or between you and the picture of it. No weather there.
+func over_home(at: Vector3) -> bool:
+	if inside_house == "": return false
+	var r := Rect2(houses[inside_house].rect).grow(0.2)
+	for i in 6:
+		var low := at.y * i / 5.0 * 1.13 # the way it's looked at, on its way down to the floor
+		if r.has_point(Vector2(at.x - low, at.z - low)): return true
+	return false
 
 
 func steep(a: Vector3, b: Vector3) -> bool:
@@ -384,6 +398,9 @@ func finish() -> void:
 			for id: String in houses:
 				var f := Rect2(houses[id].rect)
 				if f.grow_individual(0, 0, 3, 3).has_point(Vector2(n.position.x, n.position.z)): _outdoors.append([n, id])
+		elif sky and big.y >= 1.4 and not n.has_meta("wall") and not n.has_meta("roof") and room_of(n.position) < 0:
+			for id: String in houses:
+				if _over(n, big * n.scale, id): _outdoors.append([n, id])
 		var at := n.position + n.basis.z.normalized() * 0.3
 		var r := room_of(at)
 		if r < 0:
@@ -418,6 +435,19 @@ func finish() -> void:
 		add_child(mi)
 
 
+## Whether a pole or a sign out in front comes between the camera and the floor of a house.
+func _over(n: Node3D, big: Vector3, id: String) -> bool:
+	if houses[id].o.get("roof", "") == "none": return false
+	var f := Rect2(houses[id].rect)
+	var along := n.basis.x.normalized() * big.x * 0.5
+	for i in range(2, 13):
+		var up := big.y * i / 12.0
+		for side: float in [-1.0, 0.0, 1.0]:
+			var q := n.position + along * side - EYE * (up / EYE.y)
+			if f.has_point(Vector2(q.x, q.z)): return true
+	return false
+
+
 func _make_ground() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(key)
@@ -450,8 +480,11 @@ func _make_ground() -> void:
 
 ## What's past the edge of the map: more of the same, with trees on it, going off into the dark. Nobody can walk there.
 func _make_beyond() -> void:
-	var far := 14
+	var far := 14 if beyond_y >= 0.0 else 40
 	var m := Kit.Mesher.new()
+	var sunk := func(i: int, j: int) -> float: # water that comes up to the edge carries on, as low as it was
+		var y := _ground_h[j * w + i]
+		return y if y > -2.0 and y < 0.0 else 0.0
 	var strip := func(x: float, z: float, ww: float, dd: float, i: int, j: int) -> void:
 		var c := _ground_c[j * w + i]
 		var p := _ground_p[j * w + i]
@@ -459,7 +492,12 @@ func _make_beyond() -> void:
 			c = _ground_c[0]
 			p = _ground_p[0]
 		if c.a > 0.0:
-			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, p, 0.0, Vector2(x, -z - dd))
+			var y := minf(beyond_y, sunk.call(i, j))
+			m.quad(Vector3(x, y, z + dd), Vector3(x + ww, y, z + dd), Vector3(x + ww, y, z), Vector3(x, y, z), c, p, 0.0, Vector2(x, -z - dd))
+			var up: float = minf(beyond_y, sunk.call(i, j - 1)) - y if dd == 1.0 and j > 0 else 0.0 # the bank behind it
+			if up > 0.05: m.quad(Vector3(x, y, z), Vector3(x + ww, y, z), Vector3(x + ww, y + up, z), Vector3(x, y + up, z), _ground_c[(j - 1) * w + i].darkened(0.25), 0)
+			up = minf(beyond_y, sunk.call(i - 1, j)) - y if ww == 1.0 and i > 0 else 0.0
+			if up > 0.05: m.quad(Vector3(x, y, z + dd), Vector3(x, y, z), Vector3(x, y + up, z), Vector3(x, y + up, z + dd), _ground_c[j * w + i - 1].darkened(0.25), 0)
 	for i in w:
 		strip.call(i, -far, 1, far, i, 0)
 		strip.call(i, d, 1, far, i, d - 1)
@@ -945,7 +983,7 @@ func _look(dt: float, at: Vector3) -> void:
 				elif _seen_ever[c]:
 					v = 46
 				elif sky and _open_top(rooms[room_at[(j >> 1) * w + (i >> 1)]].house):
-					v = 28 # a room he hasn't been in: there, but only just
+					v = SHUT # a room he hasn't been in: there, but only just
 			else:
 				_seen_ever[c] = 1
 			_img[c] = v
@@ -987,9 +1025,26 @@ func look_round(at: Vector3) -> void:
 	for i in 8: _look(0.2, at)
 
 
+## Whether you're in a building with an outside to keep out. `eye` is what a scene is looking at, if it isn't you.
+func sheltered(eye := Vector3.INF) -> bool:
+	if not sky or inside < 0 or not houses.has(inside_house): return false
+	return eye == Vector3.INF or Rect2(houses[inside_house].rect).grow(0.3).has_point(Vector2(eye.x, eye.z))
+
+
+## Signs outside can't be read from in here.
+func hush(on: bool) -> void:
+	if on == _hushed: return
+	_hushed = on
+	if on:
+		_writing = [] if not sky else find_children("*", "Label3D", true, false).filter(func(n: Label3D) -> bool: return n.layers == 1 and room_of(n.global_position + n.global_basis.z.normalized() * 0.3) < 0)
+	for n: Variant in _writing:
+		if is_instance_valid(n): (n as Label3D).layers = 0 if on else 1
+
+
 ## Shows this place: its vision map takes over from the last one.
 func enter(at: Vector3) -> void:
 	inside = -2
+	hush(false)
 	for id: String in houses:
 		_open_house(id, false)
 	inside_house = ""
@@ -999,7 +1054,7 @@ func enter(at: Vector3) -> void:
 			for x in w * 2:
 				var q := room_at[(z >> 1) * w + (x >> 1)]
 				if q >= 0:
-					_img[z * w * 2 + x] = 28 if _open_top(rooms[q].house) else 0
+					_img[z * w * 2 + x] = SHUT if _open_top(rooms[q].house) else 0
 	else:
 		_img.fill(0)
 	for t in _tex:

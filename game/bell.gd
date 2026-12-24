@@ -75,9 +75,10 @@ func start() -> void:
 	for i in THINGS.size():
 		var id := "n_%d" % i
 		if g.place.things.has(id): g.place.remove(id)
-		g.place.put("n_table", SPOTS[i][0], SPOTS[i][1], 45, {"n": i, "c": THINGS[i][2]}, {"id": id, "name": THINGS[i][0].capitalize(), "free": true, "look": "."})
+		g.place.put("n_table", SPOTS[i][0], SPOTS[i][1], 45, {"n": i, "c": THINGS[i][2]}, {"id": id, "name": THINGS[i][0].capitalize(), "look": "."})
 		g.place.things[id].reach = 1.7
 		g.place.things[id].verb = "Take " + THINGS[i][0]
+	g.place._mark_paths() # they're solid, so there's a way round them
 	for f: Person in g.place.folk.values(): # whoever's still up isn't stood in the towels
 		var by := f.position
 		for i in 16:

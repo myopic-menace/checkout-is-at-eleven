@@ -71,8 +71,8 @@ func build() -> void:
 	# a Sunday, some time ago
 	isle(3, 3, 26, 22, "7ac05a", 6)
 	add("tree", PICNIC.x - 4, PICNIC.y - 4, 0, {"n": 1}, {"s": 2.6, "solid": true}); add("d_picnic", PICNIC.x, PICNIC.y, 20, {}, {"id": "picnic", "name": "A blanket", "free": true}); p.things["picnic"].reach = 2.6
-	for k in 11: add("picket", 4.0 + k * 2.4, 4.0, 0, {}, {})
-	for k in 14: add("flowerbed", 5.0 + fmod(k * 7.7, 22.0), 6.0 + fmod(k * 5.3, 17.0), k * 30, {}, {})
+	for k in 25: add("picket", 4.0 + k, 4.0, 0, {}, {})
+	for k in 12: add("flowerbed", 4.8 + k * 2.1, 4.8, 0, {}, {}) # all along the fence
 	add("swing", 24, 8, 30, {}, {"solid": true}); add("birdbath", 9, 20, 0, {}, {"solid": true}); add("d_cat", 20.2, 15.4, 30, {}, {"id": "cat", "name": "A cat"})
 	add("d_sun", 6, 5, 45, {}, {"y": 9.0}); add("bulb", 16, 14, 0, {"lc": "ffe8a0", "e": 3.0, "r": 20.0}, {"y": 7.0})
 	bed(24, 19, 0, "ffe08a", true)

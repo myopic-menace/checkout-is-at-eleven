@@ -51,7 +51,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var q := i * TAU / 12
 				m.ball(up + v(sin(q), 0, cos(q)) * r * 0.26, v(r * 0.78, r * 1.06, r * 0.78), a if i % 2 else b, 15, 0.16, 9, 14)
 			if o.has("words"):
-				m.box(up + v(0, 0, r * 1.03), v(r * maxf(1.75, str(o.words).length() * 0.112 + 0.1), r * 0.62, 0.12), Color("fff8e8"), 15, 0.3).say(up + v(0, 0, r * 1.03 + 0.08), v(0, 0, 0), str(o.words), r * 0.26, INKY)
+				m.box(up + v(0, 0, r * 1.03), v(r * maxf(1.75, str(o.words).length() * 0.128 + 0.1), r * 0.62, 0.12), Color("fff8e8"), 15, 0.3).say(up + v(0, 0, r * 1.03 + 0.08), v(0, 0, 0), str(o.words), r * 0.26, INKY)
 			m.cyl(up + v(0, -r * 1.16, 0), 0.24, 0.4, 0.4, a, 15, 0.1, 10)
 			m.bar(v(0, 0, 0), up + v(0, -r * 1.12, 0), 0.05, Color("e8d8b0"))
 			m.light(up + v(0, 0, r), a.lightened(0.4), 1.4, r * 2.6)

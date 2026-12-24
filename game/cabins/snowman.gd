@@ -40,12 +40,12 @@ func build() -> void:
 	add("rug", 34.6, 30.0, 20, {}, {}); add("lawnchair", 37.0, 27.4, 200, {}, {"solid": true}); add("radio", 32.4, 29.4, 0, {}, {})
 	for i in 10:
 		var q := Vector2(6.0 + fmod(i * 27.0, 70.0), 14.0 + fmod(i * 17.0, 32.0))
-		if q.distance_to(Vector2(34, 28)) > 7.0: add("m_parasol", q.x, q.y, 0, {"c": ["e8604a", "3a90b0", "f0b040", "6aa86a"][i % 4]}, {"solid": true, "s": 1.2})
+		if q.distance_to(Vector2(34, 28)) > 7.0 and q.distance_to(Vector2(50, 34)) > 7.0: add("m_parasol", q.x, q.y, 0, {"c": ["e8604a", "3a90b0", "f0b040", "6aa86a"][i % 4]}, {"solid": true, "s": 1.2})
 	add("m_castle", 58.0, 46.0, 30, {}, {"solid": true})
 	add("rowboat", 22.0, 11.6, 60, {}, {"solid": true}); add("icebox", 72.0, 46.0, 200, {}, {"solid": true})
 	if ch == 0:
 		for i in 3:
-			add("m_log", [31.0, 37.0, 34.0][i], [26.0, 25.4, 24.4][i], i * 50, {}, {"id": "shade%d" % i, "name": "A parasol, shut", "free": true, "s": 0.8})
+			add("m_parasol", [31.0, 37.0, 34.0][i], [26.0, 25.4, 24.4][i], i * 50 - 25, {"shut": 1, "c": ["e8604a", "3a90b0", "f0b040"][i]}, {"id": "shade%d" % i, "name": "A parasol, shut", "free": true})
 			p.things["shade%d" % i].reach = 1.8
 			add("m_lolly", LOLLIES[i].x, LOLLIES[i].y, 45, {"c": ["ff6a8a", "ffb04a", "8ae06a"][i]}, {"id": "lolly%d" % i, "name": "A popsicle", "free": true, "s": 0.8})
 			p.things["lolly%d" % i].reach = 1.9
@@ -96,7 +96,7 @@ func _lolly(id: String) -> void:
 
 
 func _sit(_id: String) -> void:
-	g.you.pose = "sit"
+	g.you.pose = "ground" # there's only snow to sit on
 	Sound.play("munch")
 	await g.talk([["The Snowman", "Three! One each, and one to look at!"], "You sit. He holds his up against his face. A bit of him goes firm again.", ["The Snowman", "D'you know what the best bit is? Everybody's in a good mood. In the winter they run past me with their heads down. Here they LIE DOWN."], ["You", "Don't you mind? Melting?"]])
 	var i := await g.ask("The Snowman", "Where d'you think it goes?", ["\"In the sea.\"", "\"Up. And then down again.\"", "\"I don't know.\""])

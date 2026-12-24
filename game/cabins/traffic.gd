@@ -46,7 +46,7 @@ func build() -> void:
 	for i in 8: # it isn't cars that wait here
 		var near := i % 2 == 0 or ch > 0
 		add(who_[i][0], [26.0, 30.0, 34.0, 60.0, 64.0, 69.0, 22.0, 75.0][i], 45.6 if near else 17.4, 180 if near else 0, who_[i][1], {"id": "wait%d" % i, "name": "Somebody waiting", "solid": true, "look": ["\"I've been here since it opened.\"", "It's a sofa. It's looking both ways. It hasn't got a neck, so it's doing it with its whole self.", "It hums a bit. In B flat. It's trying to be patient.", "The little light's on inside. It's reading."][i % 4]})
-	for i in 6: add("lamppost", 8.0 + i * 15.0 + (12.0 if i == 3 else 0.0), 44.6 if i % 2 else 17.8, 0, {}, {"solid": true})
+	for i in 6: add("lamppost", 8.0 + i * 15.0 + (12.0 if i == 3 else -4.0 if i == 2 else 0.0), 44.6 if i % 2 else 17.8, 0, {}, {"solid": true})
 	for i in 5: add("stop", [6.0, 14.0, 80.0, 88.0, 86.0][i], [46.0, 16.0, 46.0, 15.0, 52.0][i], 0, {}, {"solid": true})
 	for i in 9: if i != 4: add("tree", 6.0 + i * 10.0, 6.0 + (i % 3) * 2.0, i * 40, {}, {"solid": true})
 	pond(46, 7, 6, 3.4, "4a90b0")

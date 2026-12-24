@@ -215,7 +215,14 @@ func _open(g: Game, what: String) -> void:
 		"basket": g.play(Small2.Basket.new({"head": "Mind your head", "n": 11}))
 		"chop": g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
 		"balance": g.play(Small2.Balance.new({"head": "Nine plates, no gravity", "n": 9}))
-		"sled": g.play(Small.Sled.new({}))
+		"sled":
+			var sl := Small.Sled.new({})
+			g.play(sl)
+			for k in 60:
+				Input.action_press("g_right" if k > 35 else "g_left", 0.8)
+				Input.action_release("g_left" if k > 35 else "g_right")
+				await get_tree().process_frame
+			for k: String in ["g_left", "g_right"]: Input.action_release(k)
 		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another go", "One size down", "Eleven of something"]}))
 		"cart": # everything Kit sells
 			G.flags["cart"] = {"gold": true, "duck": true, "bell": true, "flag": true, "lamp": true, "ball": true, "wings": true}

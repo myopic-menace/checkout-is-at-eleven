@@ -22,6 +22,8 @@ var _edge: MeshInstance3D
 var _dots := 2
 var _hour := -1.0
 var screen: ColorRect
+var indoors := 0.0 # how much you're in a building with an outside, which is then held back
+var _landed := false
 
 
 func _init() -> void:
@@ -118,6 +120,7 @@ func show_place(p: Place) -> void:
 	if place and place != p:
 		world.remove_child(place)
 	place = p
+	_landed = true
 	if p.get_parent() != world:
 		world.add_child(p)
 	_hour = -1.0
@@ -190,7 +193,8 @@ func _process(dt: float) -> void:
 	close = lerpf(close, want_close, 1.0 - exp(-dt * 3.0))
 	zoom = lerpf(zoom, want_zoom * close, 1.0 - exp(-dt * 6.0))
 	cam.size = zoom
-	var bg := env.background_color.srgb_to_linear()
+	_shelter(dt)
+	var bg := env.background_color.srgb_to_linear() * env.background_energy_multiplier
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and (place.sky or place.beyond) else 0.0))
 	var target := focus + lean
 	shake = maxf(0.0, shake - dt * 1.4)
@@ -207,6 +211,22 @@ func _process(dt: float) -> void:
 	var s := size.y / float(get_tree().root.size.y) * _dots
 	_shot.size = Vector2(view.size) * s
 	_shot.position = Vector2(-s - (x - sx) * s, -s + (y - sy) * s)
+
+
+## Eases between out of doors and in. When the picture's on something outside, the outside is what there is to see.
+func _shelter(dt: float) -> void:
+	if place == null: return
+	var at := place.sheltered(watch.global_position if watch and is_instance_valid(watch) else Vector3.INF)
+	if place.inside != -2 and _landed: # you've only just got here, so there's nothing to ease from
+		_landed = false
+		indoors = 1.0 if at else 0.0
+	indoors = move_toward(indoors, 1.0 if at else 0.0, dt * 3.5)
+	if at:
+		var r: Rect2i = place.houses[place.inside_house].rect
+		RenderingServer.global_shader_parameter_set("home_rect", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
+	RenderingServer.global_shader_parameter_set("indoors", smoothstep(0.0, 1.0, indoors))
+	env.background_energy_multiplier = 1.0 - 0.8 * indoors
+	place.hush(indoors > 0.5)
 
 
 ## How far to move over for all of these to be well in the picture, clear of the edges and of what's being said. The last ones matter most.
