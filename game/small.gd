@@ -75,7 +75,7 @@ class Bed extends Mini:
 			draw_circle(at, 50, Color(0.06, 0.03, 0.09, 0.9))
 			draw_arc(at, 50, 0, TAU, 40, UI.TEAL if miss <= 0.0 else UI.PINK, 4)
 			Small.arrow(self, at, way, 27, UI.TEAL if miss <= 0.0 else UI.PINK)
-		else: middle(Vector2(c.x, c.y + 60), "Perfect.", 74, Color("fff0dc"), Kit.neon)
+		else: middle(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
 		under_it(c)
 		for i in todo.size(): draw_circle(Vector2(c.x + (i - 3) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
 		middle(Vector2(c.x, c.y + 336), hint(), 21, UI.TEXT)
@@ -139,7 +139,7 @@ class Stars extends Mini:
 			_peg()
 
 	func _draw() -> void:
-		frame("", "%s to a star, %s to peg it. Follow the numbers on the laundry tags." % [Controls.key("move"), Controls.key("use")])
+		frame("", "" if ended else "%s to a star, %s to peg it. Follow the numbers on the laundry tags." % [Controls.key("move"), Controls.key("use")])
 		text(area.position + Vector2(26, 50), o.head, 44, UI.PINK, Kit.neon)
 		for i in 60: draw_circle(area.position + Vector2(fmod(i * 173.0, 860) + 10, fmod(i * 97.0, 440) + 62), 1.6, Color(1, 1, 1, 0.12 + 0.12 * sin(t * 2.0 + i)))
 		for i in range(1, n): draw_line(where(i - 1), where(i), Color("ffe08a", 0.9), 4)
@@ -201,7 +201,9 @@ class Board extends Mini:
 		if ended: return
 		if hold > 0.0:
 			if pressed(e) and hold < 90.0: hold = minf(hold, 0.02)
-			return
+			if good or not (e.is_action_pressed("g_down") or e.is_action_pressed("g_up")): return
+			hold = 0.0 # that's them told: on to somebody else
+			said = ""
 		if e.is_action_pressed("g_down"): at = (at + 1) % o.to.size(); Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_up"): at = (at + o.to.size() - 1) % o.to.size(); Sound.play("tick", -14.0)
 		elif e is InputEventMouseMotion:
@@ -529,12 +531,21 @@ class Choir extends Mini:
 	var glow := 0.0
 	var wrong := 0.0
 	var slips := 0
+	var known := 0 # how much of it's the same as last time, where it grows
+	var from_ := 0
 
 	func begin() -> void: _deal()
 
 	func _deal() -> void:
+		known = line.size() if o.get("grow", false) else 0
+		if known > 0: # it's the same one, with a bit on the end
+			for i in range(known, int(o.rounds[go])): line.append(TUNE[(from_ + i) % TUNE.size()])
+			showing = -0.9
+			got = 0
+			return
 		line = []
 		var off := randi() % TUNE.size()
+		from_ = off
 		for i in int(o.rounds[go]): line.append(TUNE[(off + i + go * 3) % TUNE.size()])
 		showing = -0.9
 		got = 0
@@ -552,7 +563,7 @@ class Choir extends Mini:
 		wrong = maxf(0.0, wrong - dt * 1.4)
 		if ended or showing >= line.size(): return
 		var was := floori(showing)
-		showing += dt * (1.35 if Settings.easy else 1.75) * (1.0 if not robot else 30.0)
+		showing += dt * Settings.by(1.35, 1.75) * (1.7 if showing >= 0.0 and showing < known else 1.0) * (1.0 if not robot else 30.0) # over the bit you know it goes quicker
 		var now := floori(showing)
 		if now != was and now >= 0 and now < line.size(): _light(line[now])
 
@@ -608,8 +619,8 @@ class Choir extends Mini:
 			for x: float in [-20.0, 20.0]: draw_arc(at + Vector2(x, -14), 10, 0.2, PI - 0.2, 10, UI.BACK, 4)
 			draw_circle(at + Vector2(0, 22), 7.0 + on * 17.0, UI.BACK)
 		var mine := showing >= line.size()
-		for i in line.size(): draw_circle(Vector2(c.x + (i - (line.size() - 1) / 2.0) * 30, c.y + 4), 9, UI.TEAL if mine and i < got else UI.AMBER if not mine and i <= showing else Color(1, 1, 1, 0.2))
-		middle(Vector2(c.x, c.y - 24), "Ooh. Not quite. Listen again." if wrong > 0.0 or showing < -0.9 else "Now you" if mine else "Listen", 28, UI.PINK if wrong > 0.0 else UI.TEAL if mine else UI.AMBER, Kit.bold)
+		for i in line.size(): draw_circle(Vector2(c.x + (i - (line.size() - 1) / 2.0) * 30, c.y + 4), 9, UI.TEAL if mine and i < got else UI.AMBER if not mine and i <= showing else Color(UI.TEAL, 0.45) if i < known else Color(1, 1, 1, 0.2))
+		middle(Vector2(c.x, c.y - 24), "Ooh. Not quite. Listen again." if wrong > 0.0 or showing < -0.9 else "Now you" if mine else "You know this bit" if known > 0 and showing < known else "And now the new bit" if known > 0 else "Listen", 28, UI.PINK if wrong > 0.0 else UI.TEAL if mine else UI.AMBER, Kit.bold)
 		middle(Vector2(c.x, size.y - 34), "Go %d of %d.  Point at who's next: %s" % [mini(go + 1, o.rounds.size()), o.rounds.size(), Controls.key("move")], 21, UI.TEXT)
 
 
@@ -626,7 +637,7 @@ class Stack extends Mini:
 
 	func auto() -> void: _drop()
 
-	func _top() -> float: return area.end.y - 62.0 - pile.size() * H
+	func _top() -> float: return area.end.y - 96.0 - pile.size() * H
 
 	func _input(e: InputEvent) -> void:
 		if not pressed(e): return
@@ -647,12 +658,12 @@ class Stack extends Mini:
 			q[2] += dt * 2.0
 		if ended: return
 		if fall < 0.0:
-			x = sin(clock * (1.3 + pile.size() * 0.13) * (0.75 if Settings.easy else 1.0)) * 300.0
+			x = sin(clock * (1.3 + pile.size() * 0.13) * Settings.by(0.75, 1.0)) * 300.0
 			return
 		fall += dt * (7.0 + fall * 6.0) * (1.0 if not robot else 20.0)
 		if fall < 1.0: return
 		var off: float = x - (pile[-1] if not pile.is_empty() else 0.0)
-		if absf(off) < W * (0.62 if Settings.easy else 0.5):
+		if pile.is_empty() or absf(off) < W * Settings.by(0.62, 0.5): # the first can go anywhere
 			pile.append(x)
 			Sound.play("land", -6.0, 0.8 + pile.size() * 0.05)
 			if absf(off) < 14.0: Sound.play("chime", -10.0)
@@ -673,18 +684,33 @@ class Stack extends Mini:
 		for i in 33:
 			var a := i * TAU / 32
 			pts.append(Vector2(signf(cos(a)) * pow(absf(cos(a)), 0.4) * W / 2, signf(sin(a)) * pow(absf(sin(a)), 0.55) * H / 2))
-		draw_colored_polygon(pts, Color("f8f0e2"))
-		draw_polyline(pts, Color("b89a78"), 3)
-		draw_line(Vector2(-W * 0.3, 3), Vector2(W * 0.3, 5), Color("dccab0"), 4)
+		draw_colored_polygon(pts.slice(0, 32), Color("dccfc4"))
+		draw_set_transform(at + Vector2(-2, -4).rotated(tilt), tilt, Vector2(0.95, 0.8))
+		draw_colored_polygon(pts.slice(0, 32), Color("fbf6ea"))
+		draw_set_transform(at, tilt, Vector2.ONE)
+		draw_polyline(pts, Color("b89a78"), 3, true)
+		for q: float in [-1.0, 1.0]: draw_line(Vector2(q * W * 0.42, 0), Vector2(q * W * 0.26, 4 * q), Color("dccab0"), 3, true)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.08, 0.8))
-		draw_rect(area, Color("22345a"))
-		for i in 5: draw_rect(Rect2(area.position + Vector2(0, 300 + i * 48), Vector2(880, 48)), Color("4a5276").lerp(Color("8a7a88"), i / 4.0))
+		Small3.sky(self, area, Color("1c2a5a"), Color("c88a84"))
+		for i in 30: draw_circle(area.position + Vector2(fmod(i * 197.0, 860.0) + 8, 84 + fmod(i * 71.0, 150.0)), 1.5 + i % 2, Color(1, 1, 1, 0.5))
+		for i in 4: # the way down into it, cut in steps
+			for q: float in [-1.0, 1.0]:
+				var wide := 300.0 - i * 62.0
+				var x0 := area.position.x if q < 0.0 else area.end.x - wide
+				var y0 := area.position.y + 250.0 + i * 58.0
+				draw_rect(Rect2(x0, y0, wide, area.end.y - y0), Color("8a7a96").lerp(Color("d8c0b0"), i / 3.0))
+				draw_rect(Rect2(x0, y0, wide, 9), Color("f4ead8", 0.75))
+				for k in 4: draw_line(Vector2(x0 + 30 + k * wide / 4.0, y0 + 18), Vector2(x0 + 24 + k * wide / 4.0, y0 + 50), Color(0.3, 0.2, 0.36, 0.22), 3)
 		var c := area.get_center().x
-		draw_rect(Rect2(c - 170, area.end.y - 40, 340, 40), Color("d8ccc0"))
-		for i in pile.size(): _pillow(Vector2(c + pile[i], area.end.y - 62.0 - i * H))
+		draw_rect(Rect2(area.position.x, area.end.y - 52, 880, 52), Color("5a4a5c"))
+		for i in 11: draw_rect(Rect2(c - 326 + i * 60, area.end.y - 62, 30, 18), Color("6a4630")) # a good big pallet
+		draw_rect(Rect2(c - 340, area.end.y - 74, 680, 13), Color("c8935a"))
+		draw_rect(Rect2(c - 340, area.end.y - 74, 680, 4), Color("ecc08a"))
+		draw_rect(Rect2(c - 340, area.end.y - 48, 680, 8), Color("8a5e3c"))
+		for i in pile.size(): _pillow(Vector2(c + pile[i], area.end.y - 96.0 - i * H))
 		var up := area.position.y + 122.0
 		var y := up if fall < 0.0 else lerpf(up, _top(), clampf(fall, 0.0, 1.0))
 		draw_rect(Rect2(area.position + Vector2(0, 62), Vector2(880, 12)), Color("c89a48"))
@@ -695,38 +721,47 @@ class Stack extends Mini:
 				for q: float in [-1.0, 1.0]: draw_line(Vector2(c + x, y - 34), Vector2(c + x + q * 60, y - 14), Color("a87a4a"), 4)
 			_pillow(Vector2(c + x, y))
 		for q: Array in tumble:
-			if q[0].y < area.end.y - 20: _pillow(Vector2(c + q[0].x, q[0].y), q[2])
+			if q[0].y < area.end.y - 66: _pillow(Vector2(c + q[0].x, q[0].y), q[2])
 		draw_rect(area, UI.LINE, false, 3)
 		draw_rect(Rect2(area.position, Vector2(880, 52)), Color(0.08, 0.04, 0.12, 0.9))
 		text(area.position + Vector2(20, 38), o.get("head", "Best white"), 32, UI.PINK, Kit.neon)
 		text(area.position + Vector2(730, 37), "%d of %d" % [pile.size(), int(o.get("n", 7))], 26, UI.AMBER, Kit.bold)
-		middle(Vector2(c, area.end.y - 12), "%s lets go.%s" % [Controls.key("use"), "" if lost == 0 else "  (It's only a pillow.)"], 21, Color("2a2444"), Kit.bold)
+		draw_rect(Rect2(area.position.x + 2, area.end.y - 38, 876, 36), Color("1a1022"))
+		middle(Vector2(c, area.end.y - 13), "%s lets go.%s" % [Controls.key("use"), "" if lost == 0 else "  (It's only a pillow.)"], 21, UI.TEXT)
 
 
-## How hard to hit a ball. Up it goes and down it comes: the score's how hard.
+## How hard to hit a ball, and a bit to one side or the other. `show` is told both each time they change, and draws where it'd go. The score's how hard.
 class Swing extends Mini:
-	var k := 0.0
-	var clock := 0.0
+	var k := 0.35
+	var turn := 0.0
+	var _shown := Vector2(-1, 0)
 
 	func _input(e: InputEvent) -> void:
-		if ended or t < 0.2: return
-		if e.is_action_pressed("g_back"): return
-		if not pressed(e): return
+		if ended: return
+		if e is InputEventMouseMotion:
+			k = clampf(k - e.relative.y * 0.0028, 0.0, 1.0)
+			turn = clampf(turn + e.relative.x * 0.0022, -0.6, 0.6)
+			return
+		if t < 0.2 or not pressed(e): return
 		get_viewport().set_input_as_handled()
-		end(k, 0.25)
+		end(k, 0.15)
 
 	func step(dt: float) -> void:
-		if ended: return
-		clock += dt * (0.55 if Settings.easy else 0.75)
-		k = 1.0 - absf(fposmod(clock, 2.0) - 1.0)
+		if not ended:
+			var s := Controls.stick()
+			k = clampf(k - s.y * dt * 0.5, 0.0, 1.0)
+			turn = clampf(turn + s.x * dt * 0.5, -0.6, 0.6)
+		if _shown != Vector2(k, turn) and o.has("show"):
+			_shown = Vector2(k, turn)
+			o.show.call(k, turn)
 
 	func _draw() -> void:
-		var r := Rect2(size.x / 2 - 260, size.y - 190, 520, 116)
+		var r := Rect2(size.x / 2 - 260, size.y - 196, 520, 122)
 		draw_rect(r, Color("1a1022"))
 		draw_rect(r, UI.LINE, false, 2.0)
 		text(r.position + Vector2(18, 34), o.get("head", "Hit it"), 25, UI.TEAL, Kit.bold)
-		var b := Rect2(r.position + Vector2(18, 48), Vector2(484, 26))
-		for i in 44: draw_rect(Rect2(b.position + Vector2(i * 11, 0), Vector2(10, 26)), Color("5ad8a0").lerp(Color("ffb04a"), i / 44.0).lerp(Color("e8405a"), maxf(0.0, i / 22.0 - 1.0)) if i / 44.0 <= k else Color(1, 1, 1, 0.1))
-		text(r.position + Vector2(18, 102), "A tap", 20, UI.DIM)
-		text(r.position + Vector2(424, 102), "A wallop", 20, UI.DIM)
-		middle(Vector2(size.x / 2, r.end.y - 14), "%s to hit it" % Controls.key("use"), 21, UI.TEXT)
+		var b := Rect2(r.position + Vector2(18, 48), Vector2(484, 22))
+		for i in 44: draw_rect(Rect2(b.position + Vector2(i * 11, 0), Vector2(10, 22)), Color("5ad8a0").lerp(Color("ffb04a"), i / 44.0).lerp(Color("e8405a"), maxf(0.0, i / 22.0 - 1.0)) if i / 44.0 <= k else Color(1, 1, 1, 0.1))
+		text(r.position + Vector2(18, 92), "A tap", 20, UI.DIM)
+		text(r.position + Vector2(424, 92), "A wallop", 20, UI.DIM)
+		middle(Vector2(size.x / 2, r.end.y - 9), "How hard, and which way: %s.  Hit it: %s" % [Controls.key("move"), Controls.key("use")], 20, UI.TEXT)

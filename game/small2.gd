@@ -77,7 +77,7 @@ class Pairs extends Mini:
 
 	func _draw() -> void:
 		frame(o.get("head", "Odd socks"), "%s to look, %s to turn it over" % [Controls.key("move"), Controls.key("use")])
-		text(area.position + Vector2(320, 38), said, 21, UI.DIM)
+		middle(Vector2(area.get_center().x, area.position.y + 102), said, 25, UI.AMBER)
 		for i in cards.size():
 			var r := _spot(i)
 			var k: float = cards[i][1]
@@ -111,6 +111,7 @@ class Basket extends Mini:
 	var bad := 0
 	var next := 0.6
 	var bump := 0.0
+	var down: Array = [] # what got past: [x, how it's lying, how much of it's left, whether it's a bad one]
 
 	func auto() -> void:
 		for q: Array in falling: if not q[3]:
@@ -126,11 +127,11 @@ class Basket extends Mini:
 		next -= dt
 		if next <= 0.0:
 			next = Settings.by(1.05, 0.82) - minf(got, 10) * 0.02
-			falling.append([randf_range(-360, 360), -250.0, randf_range(230, 320) * Settings.by(0.8, 1.0), randf() < 0.24, randf() * TAU])
+			falling.append([randf_range(-360, 360), -190.0, randf_range(230, 320) * Settings.by(0.8, 1.0), randf() < 0.24, randf() * TAU])
 		for q: Array in falling.duplicate():
 			q[1] += q[2] * dt
 			q[4] += dt * 1.4
-			if q[1] > 170.0 and q[1] < 215.0 and absf(q[0] - x) < 78.0:
+			if q[1] > 146.0 and q[1] < 191.0 and absf(q[0] - x) < 78.0:
 				falling.erase(q)
 				bump = 1.0
 				if q[3]:
@@ -143,21 +144,30 @@ class Basket extends Mini:
 					if got >= int(o.get("n", 11)):
 						Sound.play("win", -6.0)
 						end(1.0 / (1.0 + bad * 0.3), 0.9 if not robot else 0.0)
-			elif q[1] > 290.0: falling.erase(q)
+			elif q[1] > 196.0:
+				falling.erase(q)
+				down.append([q[0], q[4], 1.0, q[3]])
+				Sound.play("land", -18.0, 1.3)
+		for q: Array in down: q[2] -= dt * 0.7
+		down = down.filter(func(q: Array) -> bool: return q[2] > 0.0)
 
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion: x = clampf(e.position.x - area.get_center().x, -380, 380)
 
-	func _pear(at: Vector2, turn: float, spoiled: bool) -> void:
-		draw_set_transform(at, sin(turn) * 0.4, Vector2.ONE)
+	func _pear(at: Vector2, turn: float, spoiled: bool, big := 1.0) -> void:
+		draw_set_transform(at, sin(turn) * 0.4, Vector2(big, big))
 		if spoiled: # a price tag
 			draw_rect(Rect2(-26, -20, 52, 40), Color("ffd84a"))
 			draw_circle(Vector2(-17, 0), 4, UI.BACK)
 			draw_string(Kit.bold, Vector2(-9, 9), "$9", HORIZONTAL_ALIGNMENT_LEFT, -1, 25, Color("a82a2a"))
 		else:
-			draw_circle(Vector2(0, 10), 27, Color("a8b840"))
-			draw_circle(Vector2(0, -14), 17, Color("b8c44a"))
-			draw_circle(Vector2(11, 12), 12, Color("c88a4a"))
+			for r: Array in [[3.0, Color("5e6a1e")], [0.0, Color("9aac38")]]:
+				draw_circle(Vector2(0, 10), 27 + r[0], r[1])
+				draw_circle(Vector2(0, -14), 17 + r[0], r[1])
+			draw_circle(Vector2(-4, 7), 21, Color("b8c44a"))
+			draw_circle(Vector2(-3, -15), 13, Color("b8c44a"))
+			draw_circle(Vector2(13, 14), 11, Color("d08a4a", 0.7))
+			draw_circle(Vector2(-11, 0), 6, Color("e8f0a0", 0.8))
 			draw_line(Vector2(0, -28), Vector2(4, -42), Color("5a4030"), 5)
 			draw_colored_polygon(PackedVector2Array([Vector2(4, -38), Vector2(24, -46), Vector2(30, -34), Vector2(14, -30)]), Color("4a7a3a"))
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
@@ -165,14 +175,36 @@ class Basket extends Mini:
 	func _draw() -> void:
 		frame(o.get("head", "Catch them"), "Move the basket: %s" % Controls.key("move"))
 		var c := area.get_center()
-		draw_rect(Rect2(area.position + Vector2(0, 56), Vector2(880, 440)), Color("22406a"))
-		draw_rect(Rect2(area.position + Vector2(0, 430), Vector2(880, 66)), Color("3e6a34"))
-		for i in 15: draw_circle(area.position + Vector2(34 + i * 58, 84 + (i % 3) * 7), 31, Color("3e6a34") if i % 2 else Color("4a7a3a"))
-		for q: Array in falling: _pear(c + Vector2(q[0], q[1]), q[4], q[3])
-		var b := c + Vector2(x, 200 + bump * 6)
-		draw_colored_polygon(PackedVector2Array([b + Vector2(-80, -26), b + Vector2(80, -26), b + Vector2(60, 34), b + Vector2(-60, 34)]), Color("a87844"))
-		for i in 6: draw_line(b + Vector2(-70 + i * 28, -24), b + Vector2(-54 + i * 21.6, 32), Color("7a5430"), 4)
-		draw_rect(Rect2(b + Vector2(-86, -34), Vector2(172, 13)), Color("c89458"))
+		Small3.sky(self, Rect2(area.position + Vector2(2, 58), Vector2(876, 440)), Color("26406e"), Color("e0a080"))
+		for i in 7: # the hills, and the rest of the orchard
+			var h := area.position + Vector2(72 + i * 122, 430)
+			var top := 96.0 + (i * 37) % 60
+			draw_colored_polygon(PackedVector2Array([h + Vector2(-68, 0), h + Vector2(-50, -top * 0.7), h + Vector2(0, -top), h + Vector2(50, -top * 0.75), h + Vector2(68, 0)]), Color("6a5a80"))
+		for i in 6:
+			var h := area.position + Vector2(90 + i * 140, 430)
+			draw_rect(Rect2(h + Vector2(-5, -44), Vector2(10, 44)), Color("4a3630"))
+			for q: Vector2 in [Vector2(-18, -52), Vector2(18, -54), Vector2(0, -72)]: draw_circle(h + q, 25, Color("3c5a48"))
+		Small3.sky(self, Rect2(area.position + Vector2(2, 428), Vector2(876, 70)), Color("6a9a48"), Color("33582e"))
+		for i in 44: draw_line(area.position + Vector2(14 + i * 19.6, 440 + (i * 23) % 46), area.position + Vector2(17 + i * 19.6 + sin(t + i) * 2.0, 428 + (i * 23) % 46), Color("8aba58"), 3)
+		for q: Array in down: _pear(c + Vector2(q[0], 184), q[1], q[3], minf(1.0, q[2] * 3.0))
+		for q: Array in falling:
+			Small3.shade(self, Vector2(c.x + q[0], c.y + 212), 12 + 16 * clampf((q[1] + 190.0) / 390.0, 0.0, 1.0), 7) # where it's coming down
+			_pear(c + Vector2(q[0], q[1]), q[4], q[3])
+		draw_line(area.position + Vector2(2, 74), area.position + Vector2(878, 66), Color("5a4030"), 20)
+		for i in 32: # and the one it's all coming off
+			var at_ := area.position + Vector2(30 + i * 26.4, 74 + (i * 29) % 34 + sin(t * 1.3 + i) * 2.0)
+			draw_circle(at_, 24 - (i % 3) * 3, [Color("2e5230"), Color("3e6a34"), Color("4a7a3a"), Color("5c8e42")][(i * 7) % 4])
+			draw_circle(at_ + Vector2(-6, -6), 9, Color("7aaa50", 0.45))
+		draw_rect(Rect2(area.position + Vector2(2, 2), Vector2(876, 56)), Color("1a1022"))
+		text(area.position + Vector2(24, 44), o.get("head", "Catch them"), 38, UI.PINK, Kit.neon)
+		var b := c + Vector2(x, 180 + bump * 6)
+		Small3.shade(self, b + Vector2(0, 34), 84, 13)
+		for i in mini(got, 7): draw_circle(b + Vector2(-54 + i * 18, -34 - (i % 2) * 7), 17, Color("b8c44a").darkened(0.12 * (i % 2)))
+		var weave := PackedVector2Array([b + Vector2(-80, -26), b + Vector2(80, -26), b + Vector2(62, 34), b + Vector2(-62, 34)])
+		draw_colored_polygon(weave, Color("a87844"))
+		for i in 9: for k in 4: draw_rect(Rect2(b + Vector2((i - 4) * (17.0 - k * 1.2) - 7, -24 + k * 14), Vector2(13, 11)), Color("c49358") if (i + k) % 2 else Color("8a5e34"))
+		draw_rect(Rect2(b + Vector2(-88, -36), Vector2(176, 14)), Color("8a5e34"))
+		draw_rect(Rect2(b + Vector2(-86, -36), Vector2(172, 9)), Color("d8a468"))
 		text(area.position + Vector2(690, 40), "%d of %d" % [got, int(o.get("n", 11))], 26, UI.AMBER, Kit.bold)
 
 
@@ -238,7 +270,14 @@ class Chop extends Mini:
 	func _draw() -> void:
 		frame(o.get("head", "In time"), "%s as it gets to the knife" % Controls.key("use"))
 		var c := area.get_center()
-		draw_rect(Rect2(area.position + Vector2(20, 230), Vector2(840, 150)), Color("b8844e"))
+		var wall := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
+		draw_rect(wall, Color("31525c"))
+		for i in 5: for k in 12: draw_rect(Rect2(wall.position + Vector2(4 + k * 73, 4 + i * 44), Vector2(69, 40)), Color("3c626c").lightened(0.05 * ((i * 5 + k * 3) % 4))) # tiles
+		draw_rect(Rect2(wall.position + Vector2(0, 222), Vector2(876, 214)), Color("6a4a3a"))
+		draw_rect(Rect2(wall.position + Vector2(0, 222), Vector2(876, 8)), Color("a87a5a"))
+		draw_rect(Rect2(area.position + Vector2(20, 238), Vector2(840, 156)), Color(0, 0, 0, 0.28))
+		draw_rect(Rect2(area.position + Vector2(20, 230), Vector2(840, 150)), Color("c8935a"))
+		draw_rect(Rect2(area.position + Vector2(20, 230), Vector2(840, 8)), Color("ecc08a"))
 		for i in 5: draw_line(area.position + Vector2(20, 250 + i * 28), area.position + Vector2(860, 254 + i * 28), Color("a87444"), 3)
 		var spot := Vector2(c.x - 180, area.position.y + 300)
 		draw_rect(Rect2(spot - Vector2(46, 70), Vector2(92, 150)), Color(1, 1, 1, 0.14))
@@ -249,12 +288,20 @@ class Chop extends Mini:
 			if q[2] == 1:
 				for i in 4: draw_circle(Vector2(x + (i - 1.5) * 24, spot.y + 14), 12, k)
 			else:
-				draw_circle(Vector2(x, spot.y), 32, k if q[2] == 0 else Color(k, 0.4))
+				if q[2] == 0: Small3.shade(self, Vector2(x + 4, spot.y + 28), 32, 10)
+				draw_circle(Vector2(x, spot.y), 32, k.darkened(0.22) if q[2] == 0 else Color(k, 0.4))
+				if q[2] == 0:
+					draw_circle(Vector2(x - 3, spot.y - 3), 28, k)
+					draw_circle(Vector2(x - 13, spot.y - 16), 6, Color(1, 1, 1, 0.4))
 				draw_circle(Vector2(x - 9, spot.y - 6), 5, UI.BACK); draw_circle(Vector2(x + 9, spot.y - 6), 5, UI.BACK)
 				draw_line(Vector2(x, spot.y - 30), Vector2(x + 4, spot.y - 46), Color("4a7a3a"), 6)
 		var y := spot.y - 150 + knife * 96
-		draw_rect(Rect2(spot.x - 9, y, 18, 92), Color("d8e0e8"))
-		draw_rect(Rect2(spot.x - 12, y - 74, 24, 78), Color("3a2a30"))
+		draw_colored_polygon(PackedVector2Array([Vector2(spot.x - 22, y), Vector2(spot.x + 18, y), Vector2(spot.x + 18, y + 84), Vector2(spot.x + 6, y + 92), Vector2(spot.x - 22, y + 92)]), Color("b8c2d0"))
+		draw_rect(Rect2(spot.x - 22, y, 12, 92), Color("f0f4fa"))
+		draw_circle(Vector2(spot.x + 6, y + 12), 4, Color("31525c"))
+		draw_rect(Rect2(spot.x - 12, y - 74, 24, 76), Color("3a2a30"))
+		draw_rect(Rect2(spot.x - 12, y - 74, 7, 76), Color("6a4a50"))
+		for k in 3: draw_circle(Vector2(spot.x + 2, y - 60 + k * 22), 3, Color("d8c0a0"))
 		var bowl := area.position + Vector2(730, 452)
 		for i in good: draw_circle(bowl + Vector2(sin(i * 2.4) * (16 + i * 2.6), -34 - (i % 5) * 7 - i * 0.7), 10, Color(WHAT[i % 5]))
 		draw_colored_polygon(PackedVector2Array([bowl + Vector2(-100, -34), bowl + Vector2(100, -34), bowl + Vector2(64, 30), bowl + Vector2(-64, 30)]), Color("3a8a8a"))
@@ -299,10 +346,7 @@ class Balance extends Mini:
 		var foot := Vector2(area.get_center().x, area.position.y + 440)
 		if not o.has("tea"): for i in 26: draw_circle(area.position + Vector2(fposmod(i * 137.0 - gone * 900.0, 860.0) + 10, 70 + (i * 71) % 360), 2 + i % 3, Color(1, 1, 1, 0.5))
 		draw_line(area.position + Vector2(20, 446), area.position + Vector2(860, 446), Color("8a98a8"), 8)
-		var arm := foot + Vector2(0, -90)
-		draw_line(foot, arm, Color("2f8a80"), 34)
-		draw_circle(foot + Vector2(0, -112), 24, Color("ecc0a4"))
-		draw_circle(foot + Vector2(0, -134), 22, Color("c0bab4"))
+		Small3.you(self, foot - Vector2(32, 0), clock * 6.0 if ouch <= 0.0 else 0.4, clampf(-lean, -1.0, 1.0), Vector2(32, -152)) # one hand, right up over your head
 		var n: int = o.get("n", 9)
 		var at := foot + Vector2(0, -160)
 		for i in n: # the higher it is, the further it's gone

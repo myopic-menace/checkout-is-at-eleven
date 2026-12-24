@@ -144,7 +144,7 @@ func _take(_id: String) -> void:
 
 func _hello2(_id: String) -> void:
 	await g.talk([["The General", "I have been working on the elbow. Every night. When there's nobody about. I've got it to CREAK."], ["The General", "If somebody had some oil. And if somebody were to shout encouraging things."]])
-	await g.play(Mini.Timing.new({"title": "The General's elbow", "yes": "CREEEAK.", "no": "Clonk.", "rounds": [["The shoulder, first", 0.28, 1.0], ["Now the elbow. GENTLY", 0.22, 1.3], ["And the finger. Mind the pigeon", 0.17, 1.6]]}))
+	await g.play(Small3.Ease.new({"head": "The General's elbow", "yes": "CREEEAK.", "no": "Clonk.", "rounds": [["The shoulder, first", 0.88], ["Now the elbow. GENTLY", 0.74], ["And the finger. Mind the pigeon", 0.62]]}))
 	Sound.play("creak", 0.0, 0.7)
 	Sound.play("boom", -6.0, 1.2)
 	g.stage.shake = 0.6

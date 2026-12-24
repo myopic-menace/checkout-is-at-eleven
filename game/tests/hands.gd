@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "days"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, days]:
+	if only in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "days"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, days]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -378,7 +378,7 @@ func settings() -> void:
 	for k: String in Settings.USUAL: was[k] = Settings.get(k)
 	for q: Array in [["Music", "music", func() -> Variant: return Sound._db(Settings.music)], ["Sounds", "sound", func() -> Variant: return Sound._db(Settings.sound)], ["People talk", "reading", func() -> Variant: g.ui.say("You", "Hm."); g.ui.hush(); return g.ui.speed],
 			["Bigger words", "big", func() -> Variant: return get_window().content_scale_factor], ["Picture", "pixels", null], ["Outlines", "outlines", func() -> Variant: return g.stage._edge.visible],
-			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Run", "run_on", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
+			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Run", "run_on", null], ["Repeat beds", "quick_bed", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
 		await press(JOY_BUTTON_START)
 		await pick("Settings")
 		await frames(3)
@@ -442,6 +442,135 @@ func buttons() -> void:
 	await frames(4)
 
 
+## The ones where it isn't a needle.
+func others() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	var kept := G.flags.duplicate(true)
+	var odd := []
+	for k: String in Beds.OWN: # each dream's bed is its own, never the same way twice running, and quick once it's been done
+		G.flags["last_bed"] = ""
+		G.flags.erase("dream_" + k)
+		var first := Beds.make("Walt", k)
+		var second := Beds.make("Walt", k)
+		G.flags["dream_" + k] = true
+		var third := Beds.make("Walt", k)
+		Settings.quick_bed = false
+		var slow := Beds.make("Walt", k)
+		Settings.quick_bed = true
+		if first.o.way != Beds.OWN[k][0] or not second.o.way in Beds.WAYS or second.o.way == first.o.way and k != "bag" or not third is Beds.Quick or slow is Beds.Quick: odd.append(k)
+		for m: Mini in [first, second, third, slow]: m.free()
+	G.flags = kept
+	check(odd.is_empty() and Beds.OWN.size() >= 38, "every bed's made its own way, and quickly the next time %s" % [odd])
+	run.call(Small3.Carry.new({"n": 11}))
+	await frames(60)
+	var tea := page() as Small3.Carry
+	var secs := 0
+	for i in 7200:
+		if tea.ended: break
+		stick(Vector2(0.5 if tea.to_edge() < 0.035 else 0.85, 0))
+		await frames(1)
+		secs = i / 60
+	stick(Vector2.ZERO)
+	await frames(90)
+	check(score[0] == 1.0, "eleven cups can be carried softly, in %d seconds" % secs)
+	run.call(Small3.Carry.new({"n": 11}))
+	await frames(60)
+	tea = page() as Small3.Carry
+	stick(Vector2.RIGHT)
+	var spilled := 0
+	for i in 3600:
+		if tea.ended: break
+		await frames(1)
+		spilled = tea.drops
+	stick(Vector2.ZERO)
+	await frames(90)
+	check(spilled > 0 and score[0] > 0.0, "and at a run some of it's spilled, %d times, and you still get there" % spilled)
+	run.call(Small3.Stoke.new({}))
+	await frames(60)
+	var fire := page() as Small3.Stoke
+	var fed := 0
+	for i in 7200:
+		if fire.ended: break
+		fed = fire.n
+		if fire.room() and fire.toss <= 0.0: await press(JOY_BUTTON_A)
+		await frames(1)
+		secs = i / 60
+	await frames(90)
+	check(score[0] == 1.0, "a fire can be fed, in %d seconds, with %d things" % [secs, fed])
+	run.call(Small3.Ease.new({"rounds": [["One", 0.88], ["Two", 0.74], ["Three", 0.62]]}))
+	await frames(60)
+	var arm := page() as Small3.Ease
+	var on := false
+	for i in 7200:
+		if arm.ended: break
+		var want := arm.strain < arm.most() - (0.06 if on else 0.2)
+		if want != on or arm.held != on: down(JOY_BUTTON_A, want)
+		on = want
+		await frames(1)
+		secs = i / 60
+	down(JOY_BUTTON_A, false)
+	await frames(100)
+	check(score[0] == 1.0, "an elbow can be eased, in %d seconds" % secs)
+	run.call(Small3.Tone.new({"rounds": [["One", "e8483a"], ["Two", "f0b030"], ["Three", "4ac878"]]}))
+	await frames(60)
+	var lamp := page() as Small3.Tone
+	for i in 7200:
+		if lamp.ended: break
+		if lamp.show <= 0.0 and lamp.pause <= 0.0:
+			var off: float = lamp.want[lamp.n] - lamp.k
+			stick(Vector2(clampf(off * 6.0, -1.0, 1.0) if absf(off) > 0.05 else 0.0, 0))
+			if absf(off) <= 0.06: await press(JOY_BUTTON_A)
+		await frames(1)
+		secs = i / 60
+	stick(Vector2.ZERO)
+	await frames(60)
+	check(score[0] == 1.0, "a tone can be found again, in %d seconds" % secs)
+	run.call(Small3.Hush.new({"rounds": ["One.", "Two.", "Three."]}))
+	await frames(60)
+	var room := page() as Small3.Hush
+	await frames(30)
+	await press(JOY_BUTTON_A)
+	check(room.pause > 0.0 and not room.good, "too soon is too soon")
+	for i in 7200:
+		if room.ended: break
+		if room.pause <= 0.0 and room.lean.min() >= 1.0 and room.ready_(): await press(JOY_BUTTON_A)
+		await frames(1)
+		secs = i / 60
+	await frames(60)
+	check(score[0] == 1.0, "a pause can be held till everybody's leaning in, in %d seconds" % secs)
+	run.call(Small3.Horn.new({"rounds": [2, 3, 4, 5]}))
+	await frames(60)
+	var horn := page() as Small3.Horn
+	for i in 7200:
+		if horn.ended: break
+		if not horn.listening() and horn.bye <= 0.0:
+			var long_: bool = horn.tune[horn.mine.size()] == 1
+			down(JOY_BUTTON_A, true)
+			await frames(36 if long_ else 8)
+			down(JOY_BUTTON_A, false)
+			await frames(8)
+		await frames(1)
+		secs = i / 60
+	await frames(90)
+	check(score[0] == 1.0, "long ones and short ones can be said back, in %d seconds" % secs)
+	run.call(Small.Choir.new({"rounds": [3, 4, 5], "grow": true}))
+	await frames(10)
+	var choir := page() as Small.Choir
+	var tunes := {}
+	var slips := 0
+	for i in 5000:
+		if choir.ended: break
+		tunes[choir.line.size()] = choir.line.duplicate()
+		slips = choir.slips
+		if choir.showing >= choir.line.size(): await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][choir.line[choir.got]])
+		await frames(1)
+	await frames(120)
+	check(slips == 0 and score[0] == 1.0 and tunes[5].slice(0, 3) == tunes[3] and tunes[5].slice(0, 4) == tunes[4], "a tune can grow, and it's the same one")
+
+
 func games() -> void:
 	var score := [-1.0]
 	var run := func(m: Mini) -> void:
@@ -480,7 +609,7 @@ func games() -> void:
 		else: await frames(1)
 	await frames(180)
 	check(score[0] == 1.0, "somebody big can be got off to sleep")
-	for way: String in ["lumps", "shake", "chase", "pair", "all"]: # and all the other ways
+	for way: String in ["lumps", "shake", "chase", "pair", "all", "sweep", "roll"]: # and all the other ways
 		run.call(Beds.of(way, {"who": "Walt"}))
 		await frames(70)
 		var tuck := page() as Beds.Tuck
@@ -490,6 +619,14 @@ func games() -> void:
 			match way:
 				"lumps", "chase": stick(((tuck.lumps[0][0] - tuck.hand) / 40.0).limit_length(1.0) if not tuck.lumps.is_empty() else Vector2.ZERO)
 				"pair": stick(Vector2(0, clampf((tuck.hers - tuck.mine) * 6.0, -1.0, 1.0)))
+				"sweep":
+					var left := tuck.bits.filter(func(b: Array) -> bool: return b[4] == 0.0)
+					if not left.is_empty(): # round behind it, and out it goes
+						var b: Vector2 = left[0][0]
+						var side := 1.0 if b.x > 0.0 else -1.0
+						var behind := b - Vector2(side * 45.0, 0)
+						stick((Vector2(side, (b.y - tuck.hand.y) / 30.0) if absf(tuck.hand.y - b.y) < 22.0 and (tuck.hand.x - b.x) * side < 0.0 else (behind - tuck.hand) / 40.0).limit_length(1.0))
+				"roll": stick(Vector2(0, 1.0 if tuck.out + tuck.pace * 0.67 < 0.93 else 0.0))
 				"shake": if tuck._low() and i % 12 == 0: await press(JOY_BUTTON_A)
 				"all": await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][tuck.ROUND[mini(tuck.n, 7)][1]])
 			await frames(1)
@@ -497,6 +634,11 @@ func games() -> void:
 		stick(Vector2.ZERO)
 		await frames(130)
 		check(score[0] == 1.0, "a bed can be made, the way that's called %s, in %d seconds" % [way, took])
+	run.call(Beds.Quick.new({}))
+	await frames(60)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	check(score[0] == 1.0, "a bed you've made before takes one press")
 	run.call(Small.Spot.new({"lines": ["One.", "Two.", "Three."]}))
 	await frames(4)
 	var spot := page() as Small.Spot
@@ -586,9 +728,15 @@ func games() -> void:
 		await frames(1)
 	check(stack.ended, "pillows can be stacked")
 	await frames(200)
-	run.call(Small.Swing.new({"head": "The first"}))
+	var shown := [0.0, 0.0]
+	run.call(Small.Swing.new({"head": "The first", "show": func(k: float, turn: float) -> void: shown[0] = k; shown[1] = turn}))
 	await frames(80)
 	var swing := page() as Small.Swing
+	stick(Vector2(1, -1).limit_length(1.0))
+	await frames(40)
+	stick(Vector2.ZERO)
+	await frames(2)
+	check(shown[0] > 0.5 and shown[1] > 0.2 and swing.k == shown[0], "you choose how hard, and which way, and you're shown")
 	await press(JOY_BUTTON_A)
 	check(swing.ended, "a golf ball can be hit")
 	await frames(120)

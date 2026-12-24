@@ -155,6 +155,8 @@ func _play(_id: String, j: Array) -> void:
 	await g.talk(j[4])
 	var m: Mini
 	match j[3]:
+		"ease": m = Small3.Ease.new(j[5])
+		"hush": m = Small3.Hush.new(j[5])
 		"timing": m = Mini.Timing.new(j[5])
 		"stars": m = Small.Stars.new(j[5])
 		"stack": m = Small.Stack.new(j[5])
