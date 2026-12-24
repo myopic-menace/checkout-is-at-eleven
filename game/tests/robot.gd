@@ -18,6 +18,7 @@ var extras := true
 var aim := ""
 var bound := Vector3.ZERO # where it is, whatever it is
 var quick := false
+var seen := {} # who's been in whom, and for how long: [times running, when last]
 var read := false # writes down everything that's said
 var reload := false # goes out and comes back in again at every step, as anybody might
 var watch := false # keeps an eye out for anybody standing in anybody else
@@ -192,6 +193,7 @@ func _look_about() -> void:
 			if absf(at.y - to.y) < 1.0 and Vector2(at.x - to.x, at.z - to.z).length() < (all[i][2] + all[j][2]) * 0.72: _saw("%s in %s" % [all[i][0], all[j][0]], at)
 		if not all[i][1] is Person: continue
 		for q: Array in g.place.stood:
+			if not is_instance_valid(q[4]) or not q[4].is_visible_in_tree() or q[4] == all[i][1]: continue
 			if absf(at.y - q[1].y) > 0.6 or q[0] in ["bed", "chair", "couch", "stool", "bench"]: continue
 			var in_ := Vector2(at.x - q[1].x, at.z - q[1].z).rotated(deg_to_rad(q[2])).abs()
 			if in_.x < q[3].x * 0.5 - 0.12 and in_.y < q[3].y * 0.5 - 0.12: _saw("%s in a %s" % [all[i][0], q[0]], at)
@@ -204,6 +206,10 @@ func _stands(n: Node3D) -> Vector3: return n.global_position if not n is Person 
 
 func _saw(what: String, at: Vector3) -> void:
 	var key := G.place + what.get_slice(" by ", 0)
+	var now := Engine.get_process_frames()
+	var was: Array = seen.get(key, [0, 0]) # brushing past is one thing, and stopping there's another
+	seen[key] = [was[0] + 1 if now - was[1] <= 20 else 1, now]
+	if seen[key][0] == 8: print("STAYS ", G.step_id, " ", G.place, ": ", what, " at ", at.snappedf(0.1), " busy ", g.busy, " pose ", g.you.pose, " frame ", now)
 	if tried.has("saw " + key): return
 	tried["saw " + key] = true
 	print("ODD ", G.step_id, " ", G.place, ": ", what, " at ", at.snappedf(0.1), " frame ", Engine.get_process_frames())
@@ -482,6 +488,7 @@ func _extra() -> bool:
 		if G.step_id.begins_with("r_") and not id.begins_with("w_") or G.step_id.begins_with("v_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
 		if G.place != "town" and not id.begins_with("soap_") and not id.begins_with("sock_") and id != aim and not _near_enough(id): continue
 		if id == "@The Squirrel" and G.step_id == "dog_chase": continue
+		if id == "sand_board": continue # a page, and tests/hands.gd turns everything on it
 		var way := g.place.path(g.you.position, g.place.things[id].at)
 		if way.is_empty() or way[-1].distance_to(g.place.things[id].at * Vector3(1, 0, 1)) > g.place.things[id].reach + 0.3:
 			tried[key] = true # not from here
