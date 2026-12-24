@@ -232,6 +232,7 @@ func jobs() -> Array:
 	if not s.strays.letters().is_empty(): out.append({"id": "post", "at": "post", "goal": "Read your letter from %s" % s.dreams[s.strays.letters()[0]].own})
 	if not s.strays.undecided().is_empty(): out.append({"id": "box", "at": "leftbox", "goal": "Look in Otis's box of things left on pillows"})
 	for id: String in s.rounds.trouble.errand(): out.append({"id": "trouble", "at": id, "goal": s.rounds.trouble.notes()[0][0]})
+	for id: String in s.rounds.unlike.errand(): out.append({"id": "unlike", "at": id, "goal": s.rounds.unlike.notes()[0][0]})
 	for id: String in s.nights.errand(): out.append({"id": "night", "at": id, "goal": s.nights.notes()[0][0]})
 	return out
 
@@ -262,9 +263,9 @@ func notes() -> Array:
 	if s.now.get("goal", "") != "": now_.append([s.now.goal, false, "story"])
 	for q: Dictionary in jobs():
 		var near := whereabouts(q.at)
-		if q.id in ["trouble", "night"]: continue
+		if q.id in ["trouble", "night", "unlike"]: continue
 		(now_ if q.id in ["post", "box", "first"] else folk).append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
-	sort.call(s.nights.notes() + s.rounds.trouble.notes() + s.rounds.loose.notes(), now_)
+	sort.call(s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])

@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "days"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, days]:
+	if only in ["sticks", "pushing", "finds", "games", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1525,3 +1525,110 @@ func cabinet() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(10)
 	check(page() == null and g.busy == 0, "and B walks away")
+
+
+## Every kind of day there is: it's put out, it can be done, it pays the once, and it's gone in the morning.
+func unlike() -> void:
+	await jump("rest")
+	G.day = Days.DONE
+	G.flags["fifteen"] = true
+	var u := g.story.rounds.unlike
+	for who: String in ["Robin", "Megan"]:
+		for i in 60: if Unlike.which(i, who) == Unlike.which(i + 1, who): check(false, "two days alike, %d" % i)
+	for i in 3: check(range(i * 10, i * 10 + 10).map(func(d: int) -> String: return Unlike.which(d, "Robin")).all(func(k: String) -> bool: return range(i * 10, i * 10 + 10).any(func(d: int) -> bool: return Unlike.which(d, "Robin") == k)), "a bag's got one of each")
+	g.story.n = g.story.index["rest"]
+	g.story.now = g.story.steps[g.story.n]
+	G.step_id = "rest"
+	if G.place != "town": await g.go("town", "lot")
+	for k: String in Unlike.ALL:
+		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+		G.flags["unlike"] = {"day": int(G.flags.rested), "k": k, "got": [], "done": false}
+		g.put_you(g.place.nearest_free(Vector3(40, 0, 36)))
+		await frames(20)
+		var things := func() -> Array: return g.place.things.keys().filter(func(id: String) -> bool: return id.begins_with("u_"))
+		check(not things.call().is_empty() and not u.errand().is_empty() and u.notes().size() == 1, "%s is out" % k)
+		for id: String in things.call(): check(g.place.behind(g.place.things[id].at) == "", "%s can be seen" % id)
+		var tips := G.tips
+		match k:
+			"tune":
+				for i: int in Unlike.TUNE:
+					g.put_you(Vector3(45, 0, 36.5))
+					await frames(3)
+					g.put_you(u._slab(i))
+					await frames(3)
+			"balls", "snow":
+				for turn in 6000:
+					if u.done(): break
+					if u._balls.is_empty() or u._balls.all(func(q: Dictionary) -> bool: return q["in"]):
+						await frames(1)
+						continue
+					var q: Dictionary = u._balls.filter(func(w: Dictionary) -> bool: return not w["in"])[0]
+					var home := Vector3(29, 0, 24) if k == "balls" else Vector3(30, 0, 41)
+					var way: Vector3 = (home - q.at).normalized()
+					way = way.rotated(Vector3.UP, sin(turn * 0.01) * 0.8)
+					if k == "snow": way = way.rotated(Vector3.UP, turn * 0.002)
+					g.you.position = q.at - way * (float(q.r) + 0.2)
+					g.you.speed = 3.0
+					await frames(1)
+			"doors":
+				for i in [0, 3]:
+					await g.use("u_door%d" % i)
+					await frames(5)
+					check(g.you.position.distance_to(Unlike.DOORS[[1, 0, 3, 2][i]][0]) < 5.0, "door %d comes out at the other one" % i)
+			"dominoes":
+				g.put_you(u._row[0].at)
+				for i in 700:
+					if u.done(): break
+					await frames(1)
+				g.put_you(g.place.nearest_free(Vector3(40, 0, 36)))
+				await frames(900)
+				check(u._row.all(func(q: Dictionary) -> bool: return q.a == 0.0), "and they get up again")
+			"bubbles":
+				for i in Unlike.POPS.size():
+					g.you.position = g.place.things["u_bubble%d" % i].at
+					await frames(3)
+			"calls":
+				for i in 3:
+					g.use("u_phone")
+					await frames(3)
+					await read_on()
+					await frames(5)
+			"moon", "sheep":
+				for turn in 12: # till they've been counted right
+					if u.done(): break
+
+					if k == "moon":
+						u._settle_moon()
+						await read_on()
+						await press(JOY_BUTTON_A)
+						await frames(80)
+						for i in 3000:
+							if not page() is Lull or (page() as Lull).ended: break
+							if (page() as Lull).turn_off() < 0.15: await press(JOY_BUTTON_A)
+							else: await frames(1)
+						await frames(200)
+						await read_on()
+					else:
+						u._count()
+						for i in 1200:
+							if g.ui.choices.get_child_count() > 0: break
+							await frames(1)
+						await frames(40)
+						await press(JOY_BUTTON_A)
+						await frames(10)
+						await read_on()
+					await frames(10)
+			"pancake":
+				g.put_you(Unlike.CAKE)
+				for i in 1500:
+					if u.done(): break
+					u._spring.pressed = 0.1
+					await frames(1)
+		await frames(120)
+		check(u.done() and is_equal_approx(G.tips, tips + Unlike.PAY), "%s can be done, and pays once" % k)
+		check(g.busy == 0 and page() == null, "%s leaves nothing open" % k)
+		if u._spring: u._spring.stop()
+	G.flags["rested"] = int(G.flags.rested) + 1
+	G.flags["unlike"] = {"day": int(G.flags.rested), "k": "sheep", "got": [], "done": false}
+	await frames(10)
+	check(g.place.things.keys().filter(func(id: String) -> bool: return id.begins_with("u_")) == ["u_sheep"] and not g.place.snow, "and yesterday's has all gone")

@@ -15,6 +15,7 @@ var again: Again
 var loose: Loose
 var sandbox: Sandbox
 var trouble: Trouble
+var unlike: Unlike # something different every day
 var more: More
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
@@ -92,10 +93,13 @@ func _init() -> void:
 	trouble.r = self
 	more = More.new()
 	more.r = self
+	unlike = Unlike.new()
 
 
 func hand(game: Game) -> void:
 	g = game
+	unlike.g = game
+	unlike.s = s
 	mash.g = game
 	mash.s = s
 	day.g = game
@@ -221,6 +225,7 @@ func lie_down() -> void:
 	await sandbox.morning()
 	await loose.morning()
 	await trouble.morning()
+	await unlike.morning()
 	await s.nights.morning()
 	s.show_goal()
 	s.strays.word()
@@ -712,6 +717,7 @@ func tick(dt: float) -> void:
 	bell.tick(dt)
 	loose.tick(dt)
 	sandbox.tick(dt)
+	unlike.tick(dt)
 
 
 ## How many beds have been made since the story paused for breath.

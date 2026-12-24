@@ -27,6 +27,7 @@ func _ready() -> void:
 		if a == "--gifts":
 			G.flags["regulars"] = {}
 			for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
+		if a.begins_with("--unlike="): G.flags["unlike"] = {"day": int(G.flags.get("rested", 0)), "k": a.get_slice("=", 1), "got": [], "done": false}
 		if a == "--nods": Nods.always = true
 		if a == "--cats": # and they've all been met
 			G.flags["cats"] = {}

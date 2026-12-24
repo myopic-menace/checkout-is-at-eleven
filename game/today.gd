@@ -58,6 +58,7 @@ func rows(with_extra := true) -> Array:
 	for q: Dictionary in G.flags.rooms: out.append(["Room %d, %s" % [int(q.room), s.manner.sleeper(q, s.dreams[q.key])], q.done])
 	var one := extra() if with_extra else ""
 	if one != "": out.append([one, false])
+	if with_extra: for q: Array in s.rounds.unlike.notes(): out.append([q[0], q[1]])
 	return out
 
 

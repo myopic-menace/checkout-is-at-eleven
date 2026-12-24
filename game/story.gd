@@ -295,7 +295,7 @@ func use(id: String) -> void:
 	if id.begins_with("w_"):
 		rounds.season.pick(id)
 		return
-	if await cats.use(id) or await nods.use(id): return
+	if await cats.use(id) or await nods.use(id) or await rounds.unlike.use(id): return
 	if await nights.use(id): return
 	if dream() and dream().p == g.place and await dream().pressed(id): return
 	if G.place == "town" or G.place == "hall":
