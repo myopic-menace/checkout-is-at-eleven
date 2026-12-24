@@ -4,6 +4,7 @@ set -uo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p build
 rm -f build/person-*
+godot --headless --path game --import > build/import.log 2>&1 # without this a fresh copy sits there for good
 part() { # name, options
   local home log; home=$(mktemp -d); log=build/person-$1.log; SECONDS=0
   HOME=$home XDG_DATA_HOME=$home timeout 900 godot --headless --fixed-fps 30 --path game res://tests/person.tscn -- "${@:2}" > "$log" 2>&1
