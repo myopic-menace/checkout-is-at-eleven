@@ -15,6 +15,7 @@ var tint := Color("8fa0c8") # the light that is always there
 var glow := 0.35 # how strong it is
 var tune := "" # music
 var beyond := true # the ground goes on past the edge of the map
+var beyond_y := 0.0 # how high up it is out there. Below nothing it's the sea, and that goes a long way
 var trees: Array = [] # and this is what stands on it: [[prop, options]]
 var bright := false # a dream: nothing is hidden
 var light := {} # and its light: bg, sun, se, rot, amb, ae, sat
@@ -469,7 +470,7 @@ func _make_ground() -> void:
 
 ## What's past the edge of the map: more of the same, with trees on it, going off into the dark. Nobody can walk there.
 func _make_beyond() -> void:
-	var far := 14
+	var far := 14 if beyond_y >= 0.0 else 40
 	var m := Kit.Mesher.new()
 	var strip := func(x: float, z: float, ww: float, dd: float, i: int, j: int) -> void:
 		var c := _ground_c[j * w + i]
@@ -478,7 +479,7 @@ func _make_beyond() -> void:
 			c = _ground_c[0]
 			p = _ground_p[0]
 		if c.a > 0.0:
-			m.quad(Vector3(x, 0, z + dd), Vector3(x + ww, 0, z + dd), Vector3(x + ww, 0, z), Vector3(x, 0, z), c, p, 0.0, Vector2(x, -z - dd))
+			m.quad(Vector3(x, beyond_y, z + dd), Vector3(x + ww, beyond_y, z + dd), Vector3(x + ww, beyond_y, z), Vector3(x, beyond_y, z), c, p, 0.0, Vector2(x, -z - dd))
 	for i in w:
 		strip.call(i, -far, 1, far, i, 0)
 		strip.call(i, d, 1, far, i, d - 1)

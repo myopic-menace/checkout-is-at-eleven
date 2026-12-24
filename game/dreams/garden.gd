@@ -43,7 +43,7 @@ func build() -> void:
 	for i in HOUSES.size():
 		var q: Array = HOUSES[i]
 		add("d_veghouse", q[0], q[1], [20, 10, 30, 30, 10][i], {"n": q[2]}, {"id": "door%d" % i, "name": q[3], "solid": true, "s": 1.5, "look": "They've got their feet up."})
-		p.block(Vector3(q[0], 0, q[1]), Vector3(6, 4, 6)); p.things["door%d" % i].reach = 5.4
+		p.block(Vector3(q[0], 0, q[1]), Vector3(6, 4, 6) if q[2] != 0 else Vector3(8, 4, 8)); p.things["door%d" % i].reach = 5.4
 	for i in 5: add("d_veghouse", [10, 8, 40, 68, 90][i], [12, 34, 8, 56, 36][i], 20, {"n": i + 1}, {"solid": true, "s": 1.1})
 	add("d_pot", POT.x, POT.z, 0, {}, {"id": "pot", "name": "The pot", "look": "It's the town's pot. Everybody's had their feet in it."}); p.block(POT, Vector3(5.6, 4, 5.6))
 	_spoon = add("d_bigspoon", POT.x, POT.z, 0, {}, {"s": 0.8}); _spoon.position.y = 3.0

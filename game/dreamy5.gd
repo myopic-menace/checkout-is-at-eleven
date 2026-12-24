@@ -255,8 +255,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				4:
 					for i in 14: m.ball(v(cos(i * 2.4) * (0.4 + i * 0.12), 3.0 + cos(i * 1.7) * 0.7, sin(i * 2.4) * (0.4 + i * 0.12)), v(1.0, 0.9, 1.0), Color("f0e8d0"), 15, 0.08, 6, 9)
 					for i in 7: m.at(v(cos(i * 0.9) * 1.7, 0.9, sin(i * 0.9) * 1.7), v(0, 90 - rad_to_deg(i * 0.9), 0)).ball(v(0, 0.5, 0.3), v(1.2, 1.5, 0.3), Color("7aa84e"), 15, 0.02, 7, 10).at()
-			door_(m, v(0, 0, 2.35), 1.0)
-			for x: float in [-1.0, 1.0]: m.ball(v(x * 1.5, 2.5, 2.05), v(0.46, 0.5, 0.22), Color("ffce70"), 0, 1.5).bar(v(x * 1.5, 2.0, 2.28), v(x * 1.5, 3.0, 2.28), 0.04, INKY).bar(v(x * 1.5 - 0.46, 2.5, 2.28), v(x * 1.5 + 0.46, 2.5, 2.28), 0.04, INKY)
+			var out := 0.75 if n % 5 == 0 else 0.0 # a pumpkin's got more of a front
+			door_(m, v(0, 0, 2.35 + out), 1.0)
+			for x: float in [-1.0, 1.0]: m.ball(v(x * 1.5, 2.5, 2.05 + out), v(0.46, 0.5, 0.22), Color("ffce70"), 0, 1.5).bar(v(x * 1.5, 2.0, 2.28 + out), v(x * 1.5, 3.0, 2.28 + out), 0.04, INKY).bar(v(x * 1.5 - 0.46, 2.5, 2.28 + out), v(x * 1.5 + 0.46, 2.5, 2.28 + out), 0.04, INKY)
 			m.light(v(0, 2.4, 4.0), Color("ffc880"), 2.4, 9.0)
 		"d_sprout": # a citizen
 			m.size = v(0.9, 1.3, 0.8)

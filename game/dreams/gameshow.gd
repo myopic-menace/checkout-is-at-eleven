@@ -115,7 +115,7 @@ func _door(id: String) -> void:
 	var i := DOORS.find(id.trim_prefix("door_"))
 	Sound.play("creak")
 	g.cam(Vector3(AT[i], 2, 13), 13.0)
-	slide(node(id), Vector3(AT[i], -6.6, 10.0), 0.9)
+	slide(node(id), Vector3(AT[i], -11.6 if i == 2 else -7.8, 10.0), 0.9)
 	await g.wait(0.8)
 	node("behind%d" % i).visible = true
 	match i:

@@ -53,7 +53,7 @@ func build() -> void:
 	being("The Attendant", 62.0, 46.0, 40, 1.3); p.things["@The Attendant"].reach = 2.0
 	add("booth", 86.0, 48.0, 300, {}, {"solid": true})
 	for i in 10: add("lamppost", [84, 70, 58, 42, 34, 62, 68, 30, 14, 92][i], [56, 53, 50, 48, 36, 30, 38, 52, 36, 42][i], 0, {}, {"solid": true})
-	for i in 5: add("bench", [66, 44, 34, 84, 26][i], [22, 27, 31, 34, 54][i], [0, 0, 60, 0, 180][i], {}, {"solid": true})
+	for i in 5: add("bench", [66, 44, 30, 84, 26][i], [22, 27, 35.6, 34, 54][i], [0, 0, 60, 0, 180][i], {}, {"solid": true})
 	for i in 9: add(["flowerbed", "rock", "bush"][i % 3], [94, 74, 56, 38, 8, 40, 64, 92, 10][i], [58, 58, 57, 58, 54, 12, 10, 28, 32][i], i * 40, {}, {"solid": true})
 	bed(64.0, 38.0, 0, "3a5a4c", true)
 	sock(90.0, 9.0)

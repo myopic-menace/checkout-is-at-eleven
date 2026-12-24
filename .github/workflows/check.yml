@@ -48,6 +48,12 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/apart.tscn -- --window 2>&1 | tee apart.log
           grep -q "APART PASSED" apart.log
+      - name: Nobody's coming through their clothes, and no cat's coming through the floor
+        run: |
+          HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/coats.tscn 2>&1 | tee coats.log
+          grep -q "COATS PASSED" coats.log && ! grep -q "SCRIPT ERROR" coats.log
+          HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/cats.tscn 2>&1 | tee cats.log
+          grep -q "CATS PASSED" cats.log && ! grep -q "SCRIPT ERROR" cats.log
       - name: Every page can be read, at every size
         run: |
           for i in 0 1 2 3; do HOME=$(mktemp -d) timeout 150 godot --headless --fixed-fps 60 --path game res://tests/looks.tscn -- --shape=$i > looks$i.log 2>&1 & done; wait

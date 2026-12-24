@@ -297,7 +297,7 @@ class Balance extends Mini:
 	func _draw() -> void:
 		frame(o.get("head", "Order up"), "Lean the other way: %s" % Controls.key("move"))
 		var foot := Vector2(area.get_center().x, area.position.y + 440)
-		for i in 26: draw_circle(area.position + Vector2(fposmod(i * 137.0 - gone * 900.0, 860.0) + 10, 70 + (i * 71) % 360), 2 + i % 3, Color(1, 1, 1, 0.5))
+		if not o.has("tea"): for i in 26: draw_circle(area.position + Vector2(fposmod(i * 137.0 - gone * 900.0, 860.0) + 10, 70 + (i * 71) % 360), 2 + i % 3, Color(1, 1, 1, 0.5))
 		draw_line(area.position + Vector2(20, 446), area.position + Vector2(860, 446), Color("8a98a8"), 8)
 		var arm := foot + Vector2(0, -90)
 		draw_line(foot, arm, Color("2f8a80"), 34)
@@ -306,14 +306,19 @@ class Balance extends Mini:
 		var n: int = o.get("n", 9)
 		var at := foot + Vector2(0, -160)
 		for i in n: # the higher it is, the further it's gone
-			var q := at + Vector2(lean * i * i * 2.6, -i * 26)
+			var q := at + Vector2(lean * i * i * 2.6, -i * minf(26.0, 200.0 / (n - 1)))
 			if ouch > 0.0: q = Vector2(at.x + (i - n / 2.0) * 70, foot.y - 6 - absf(sin(ouch * 9.0 + i)) * 40.0 * ouch)
-			var w := 62.0
+			var w := 62.0 if not o.has("tea") else 40.0
 			draw_set_transform(q, lean * i * 0.05, Vector2.ONE)
 			draw_colored_polygon(PackedVector2Array([Vector2(-w, -5), Vector2(w, -5), Vector2(w * 0.6, 7), Vector2(-w * 0.6, 7)]), Color("fff8ec"))
-			draw_circle(Vector2(-14, -10), 11, Color("ffb428") if i % 3 == 0 else Color("d89850") if i % 3 == 1 else Color("c86a3a"))
-			draw_circle(Vector2(12, -9), 9, Color("fff0d8") if i % 2 else Color("e87a5a"))
+			if o.has("tea"): # a cup on every saucer
+				draw_colored_polygon(PackedVector2Array([Vector2(-22, -16), Vector2(22, -16), Vector2(13, -4), Vector2(-13, -4)]), Color("cfdcf4"))
+				draw_line(Vector2(-20, -11), Vector2(20, -11), Color("3a62b8"), 4)
+				draw_arc(Vector2(24, -12), 6, -1.6, 1.8, 8, Color("e4ecf8"), 3)
+			else:
+				draw_circle(Vector2(-14, -10), 11, Color("ffb428") if i % 3 == 0 else Color("d89850") if i % 3 == 1 else Color("c86a3a"))
+				draw_circle(Vector2(12, -9), 9, Color("fff0d8") if i % 2 else Color("e87a5a"))
 			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 		bar(area.position + Vector2(400, 26), 280, gone, UI.TEAL)
-		text(area.position + Vector2(700, 42), "nearly there" if gone > 0.7 else "table eleven", 20, UI.DIM)
-		if ouch > 0.0: middle(area.get_center() - Vector2(0, 120), "It's all right. Nothing falls very fast up here.", 26, UI.PINK, Kit.bold)
+		text(area.position + Vector2(700, 42), "nearly there" if gone > 0.7 else "the heron" if o.has("tea") else "table eleven", 20, UI.DIM)
+		if ouch > 0.0: middle(area.get_center() - Vector2(0, 120), "It's all right. They bounce. Nobody tell Maureen." if o.has("tea") else "It's all right. Nothing falls very fast up here.", 26, UI.PINK, Kit.bold)

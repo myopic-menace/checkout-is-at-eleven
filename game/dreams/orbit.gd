@@ -44,7 +44,7 @@ func build() -> void:
 		_pad(i, i + 1, "pad%d" % i)
 		_pad(i + 1, i, "back%d" % i)
 	# the counter, and what's behind it
-	for i in 5: add("counter", 56.0 + i * 2.0, 20.4, 0, {}, {"solid": true})
+	for i in 9: add("counter", 56.0 + i, 20.4, 0, {}, {"solid": true})
 	add("stove", 56.0, 16.6, 0, {}, {"solid": true}); add("icebox", 65.0, 17.0, 0, {}, {"solid": true}); add("jukebox", 68.4, 21.0, 300, {}, {"id": "juke", "name": "The jukebox", "solid": true, "look": "It's playing button eleven. Up here you can hear the end."})
 	for i in 5: add("d_stool0", 56.0 + i * 2.0, 22.4, 0, {}, {"solid": true})
 	add("d_plate0", 59.0, 20.4, 0, {"n": 1}, {"id": "pass", "name": "The plates", "y": 1.1}); p.things["pass"].at = Vector3(59, 0, 21.4); p.things["pass"].reach = 2.2

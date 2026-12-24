@@ -69,9 +69,9 @@ func build() -> void:
 		add("d_pane", [64.0, 57.0, 50.0][i], [49.0, 51.0, 47.6][i], [0, 0, 20][i], {"n": 0}, {"id": "pane%d" % i, "name": "A spare pane", "fix": true, "look": "You rub a bit with your sleeve. There's an eye. It's yours."}); p.things["pane%d" % i].reach = 1.8
 	add("d_crank", 66.8, 39.4, 0, {}, {"id": "crank", "name": "The crank", "s": 1.6}); p.things["crank"].reach = 2.0
 	add("d_switch", 67.0, 41.8, 30, {}, {"id": "switch", "name": "The switch", "look": "It says NIGHT. There's a bit of tape over the other side. There's writing on the tape. It says DON'T."}); p.things["switch"].reach = 1.8
-	add("busstop", 80.0, 38.0, 270, {}, {"solid": true})
+	add("busstop", 80.0, 38.0, 90, {}, {"solid": true})
 	for i in 7: add("lamppost", [82, 73, 58, 45, 44, 54, 76][i], [41, 51, 54, 43, 28, 15, 21][i], 0, {}, {"solid": true})
-	for i in 10: add(["rock", "pine", "bush"][i % 3], [82, 50, 43, 45, 66, 72, 80, 56, 69, 52][i], [30, 49, 36, 20, 13, 16, 26, 18, 54, 42][i], i * 40, {"n": i % 3}, {"solid": true})
+	for i in 10: add(["rock", "pine", "bush"][i % 3], [82, 47.6, 43, 45, 66, 72, 80, 56, 69, 52][i], [30, 45.2, 36, 20, 13, 16, 26, 18, 54, 42][i], i * 40, {"n": i % 3}, {"solid": true})
 	bed(75.0, 34.0, 0, "7a2030", true)
 	sock(44.0, 40.6)
 	_on = 0

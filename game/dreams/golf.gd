@@ -6,6 +6,7 @@ var _t := 0.0
 var _v := Vector3.ZERO
 var _from := Vector3.ZERO # where it was hit from, for when it goes in the water
 var _dots: Array = []
+var _ball: Node3D # the middle of it
 var _sails: Node3D
 var _hits := 0
 var _through := false
@@ -47,15 +48,25 @@ func build() -> void:
 	add("d_ajar", 56.0, 15.8, 0, {"c": "ff8a4a"}, {"s": 1.5}) # a cave, with a glow in it
 	add("d_castle", 10.0, 8.0, 0, {}, {"id": "castle", "name": "The castle", "solid": true, "look": "Somebody small is in the top window, holding up a card. It says QUIET PLEASE."}); p.things["castle"].reach = 6.0
 	add("d_club", 91.6, 47.0, 0, {}, {}); add("d_club", 40.0, 11.4, 40, {}, {})
+	for i in 3: p.mound(HOLES[i][1].x, HOLES[i][1].z, 1.9, 0.0, Color("8ac85a"), 15) # no grass growing up through it
 	for i in 3: add("d_golfhole", HOLES[i][1].x, HOLES[i][1].z, 0, {"n": i + 1}, {})
 	add("d_golfball", 80, 52, 0, {}, {"id": "ball", "name": "The ball", "free": true}); p.things["ball"].reach = 1.5
+	var skin := MeshInstance3D.new() # it turns about its middle, not about where it's touching the ground
+	skin.mesh = node("ball").mesh
+	skin.material_override = node("ball").material_override
+	skin.position.y = -0.55
+	_ball = Node3D.new()
+	_ball.position.y = 0.55
+	_ball.add_child(skin)
+	node("ball").add_child(_ball)
+	node("ball").mesh = null
 	_dots = []
 	for i in 7: _dots.append(add("d_spotdot", 0, 0, 0, {}, {}))
 	who("Lou", 76.4, 48.8, 30)
 	for i in 34:
 		var x := 3.0 + fmod(i * 27.7, 92.0)
 		var z := 3.0 + fmod(i * 19.1, 60.0)
-		if p.ground_c(x, z) and Vector2(x, z).distance_to(Vector2(88, 58)) > 6.0 and Vector2(x, z).distance_to(Vector2(58, 10)) > 9.5 and Vector2(x, z).distance_to(Vector2(27, 40)) > 6.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.16})
+		if p.ground_c(x, z) and Vector2(x, z).distance_to(Vector2(88, 58)) > 6.0 and Vector2(x, z).distance_to(Vector2(58, 10)) > 9.5 and Vector2(x, z).distance_to(Vector2(27, 40)) > 6.0 and absf(z - 40.0) > 2.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.16})
 	for i in 7: add("lamppost", [92, 74, 60, 40, 14, 42, 74][i], [54, 45, 62, 42, 48, 28, 28][i], 0, {}, {"solid": true})
 	bed(90.0, 26.4, 200, "4a8a4a", true)
 	sock(94.0, 40.0)
@@ -204,10 +215,10 @@ func _roll(v: Vector3, i: int) -> void:
 			break
 		var drag := 1.0 if p.ground_c(b.position.x, b.position.z) == false else 2.0 # it's slower off the short grass
 		_v *= exp(-dt * 0.75 * drag)
-		b.rotate(Vector3(_v.z, 0.001, -_v.x).normalized(), _v.length() * dt)
+		_ball.rotate(Vector3(_v.z, 0.001, -_v.x).normalized(), _v.length() * dt)
 		if _v.length() < 0.35: break
 	_put(_clear(b.position * Vector3(1, 0, 1), hole[1]))
-	b.rotation = Vector3.ZERO
+	_ball.rotation = Vector3.ZERO
 	g.cam_back()
 
 

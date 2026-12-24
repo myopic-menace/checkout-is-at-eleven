@@ -246,7 +246,7 @@ func _build_human() -> void:
 				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.15, 0.09, 0.15), hair)
 			"beehive":
 				m.ball(Vector3(0, 0.23, -0.02), Vector3(0.165, 0.12, 0.165), hair).soft(Vector3(0, 0.14, -0.08), Vector3(0.31, 0.22, 0.15), 0.06, hair)
-				for i in 5: m.ball(Vector3(0, 0.32 + i * 0.075, -0.04), Vector3(0.165 - i * 0.022, 0.06, 0.165 - i * 0.022), hair.lightened(0.05 * (i % 2)))
+				for i in 5: m.ball(Vector3(0, 0.3 + i * 0.065, -0.04), Vector3(1, 0.42, 1) * [0.178, 0.19, 0.182, 0.156, 0.11][i], hair.lightened(0.05 * (i % 2))) # as full as it goes: a point's a hat
 			"afro":
 				m.ball(Vector3(0, 0.25, -0.05), Vector3(0.27, 0.24, 0.24), hair, 15)
 			"layers": # you can't get this anywhere else

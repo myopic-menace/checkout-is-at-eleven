@@ -238,12 +238,12 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"d_gate":
 			m.size = v(3, 2, 0.6)
 			for i in 9: m.box(v(-1.2 + i * 0.3, 0.55, 0), v(0.16, 1.0, 0.1), Color("d83a3a") if i % 2 else WHITE, 0, 0.1)
-			m.bar(v(-1.4, 1.05, 0), v(1.4, 1.05, 0), 0.08, Color("d83a3a")).box(v(0, 1.7, 0), v(1.8, 0.8, 0.08), INKY).say(v(0, 1.7, 0.06), v(0, 0, 0), "NO FORM\nNO LUGGAGE", 0.3, GOLD)
+			m.bar(v(-1.4, 1.05, 0), v(1.4, 1.05, 0), 0.08, Color("d83a3a")).box(v(0, 1.95, 0), v(2.9, 1.3, 0.08), INKY).say(v(0, 1.95, 0.06), v(0, 0, 0), "NO FORM\nNO LUGGAGE", 0.5, GOLD)
 			for x: float in [-1.4, 1.4]: m.box(v(x, 0.6, 0), v(0.18, 1.2, 0.18), Color("8a8a9a"))
 		"d_board":
 			m.size = v(3.4, 3, 0.5)
 			m.box(v(0, 2.2, 0), v(3.6, 1.9, 0.25), INKY)
-			for i in 4: m.say(v(0, 2.85 - i * 0.42, 0.14), v(0, 0, 0), ["LISBON   NOW", "LISBON   NOW", "HOME  LATER", "HERE  ON TIME"][i], 0.34, Color("ffc84a") if i < 3 else Color("8affc8"), "pc")
+			for i in 3: m.say(v(0, 2.78 - i * 0.58, 0.14), v(0, 0, 0), ["LISBON  NOW", "HOME LATER", "HERE ON TIME"][i], 0.54, Color("ffc84a") if i < 2 else Color("8affc8"), "bold")
 			for x: float in [-1.5, 1.5]: m.box(v(x, 0.65, 0), v(0.12, 1.3, 0.12), Color("8a8a9a"))
 			m.light(v(0, 2.2, 1.4), Color("ffd070"), 1.2, 4.5)
 		"d_picnic":

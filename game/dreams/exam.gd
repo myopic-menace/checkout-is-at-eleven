@@ -59,7 +59,7 @@ func build() -> void:
 			if on_line or q.distance_to(Vector3(47, 0, 55)) < 4.0: continue
 			add("d_desk", q.x, q.z, 270 + (k * 7) % 9, {}, {"solid": true})
 	add("d_desk", DESK.x, DESK.z, 270, {}, {"id": "desk", "name": "Your desk", "solid": true}); p.things["desk"].reach = 2.2
-	who("Dr. Lindqvist", 78.0, 38.0, 60, "sit")
+	who("Dr. Lindqvist", 78.0, 38.0, 60, "ground")
 	add("d_desk", 77.4, 35.6, 270, {}, {"solid": true})
 	add("d_rubber", 58.0, 8.6, 20, {}, {"id": "rubber", "name": "The eraser", "s": 1.6, "solid": true, "look": "It says OOPS. It's been worn right down on one side. That's a lot of oops."})
 	for i in 5: add("d_paperstack", [28, 14, 88, 12, 66][i], [22, 40, 24, 58, 62][i], i * 40, {}, {"solid": true, "s": 1.3})
@@ -103,7 +103,7 @@ func _linda(_id: String) -> void:
 
 
 func _sit(_id: String) -> void:
-	g.you.pose = "sit"
+	sit_on("desk", 0.95, PI)
 	g.cam(node("@The Proctor"), 26.0)
 	await g.talk([["The Proctor", "Tk. You are. Tk. Late."], ["The Proctor", "Tk. You may. Tk. Begin."]])
 	for q: Array in ASK:
@@ -111,7 +111,7 @@ func _sit(_id: String) -> void:
 		Sound.play("pick", -8.0)
 		await g.talk([q[2][i]])
 	g.cam_back()
-	g.you.pose = "stand"
+	stand_up()
 	await g.talk([["Dr. Lindqvist", "(from under a desk) What did you put?"], ["You", "Slippers, mostly."], ["Dr. Lindqvist", "(from under a desk) There is a FOURTH question. Nobody has seen it. It is on the front desk, face down. If I could only read it, I could prepare. For perhaps another thirty years."], ["Dr. Lindqvist", "(from under a desk) It goes to and fro. When it is looking to, you are fro."]])
 
 

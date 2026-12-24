@@ -96,7 +96,7 @@ func _lolly(id: String) -> void:
 
 
 func _sit(_id: String) -> void:
-	g.you.pose = "sit"
+	g.you.pose = "ground" # there's only snow to sit on
 	Sound.play("munch")
 	await g.talk([["The Snowman", "Three! One each, and one to look at!"], "You sit. He holds his up against his face. A bit of him goes firm again.", ["The Snowman", "D'you know what the best bit is? Everybody's in a good mood. In the winter they run past me with their heads down. Here they LIE DOWN."], ["You", "Don't you mind? Melting?"]])
 	var i := await g.ask("The Snowman", "Where d'you think it goes?", ["\"In the sea.\"", "\"Up. And then down again.\"", "\"I don't know.\""])

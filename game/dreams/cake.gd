@@ -63,10 +63,15 @@ func build() -> void:
 		var q := _candle(i)
 		add("d_bigcandle", q.x, q.z, 0, {"n": i}, {"id": "candle%d" % i, "name": "A candle", "solid": true, "look": "It's as tall as a house. It's vanilla."})
 		add("d_flame", q.x, q.z, 0, {}, {"id": "flame%d" % i, "name": "The flame"}); node("flame%d" % i).position.y = q.y + 4.7
-	for i in 22: # everybody's come
+	var here: Array[Vector2] = []
+	for i in 30: # everybody's come, and nobody's on the stairs or up against a candle
 		var a := 0.1 + fmod(i * 0.61, 1.5)
 		var r: float = [23.5, 14.0, 33.0][i % 3]
 		var q := C + Vector2.from_angle(a) * r
+		if range(5).any(func(k: int) -> bool: return Vector2(_candle(k).x, _candle(k).z).distance_to(q) < 2.6): continue
+		if absf(fposmod(p.floor_at(Vector3(q.x, 0, q.y)) + 0.5, UP) - 0.5) > 0.05: continue
+		if here.any(func(at_: Vector2) -> bool: return at_.distance_to(q) < 3.2): continue
+		here.append(q)
 		if q.distance_to(Vector2(60.4, 57)) > 4.0: add("d_choux", q.x, q.y, 45, {}, {"s": 1.0 + (i % 3) * 0.2})
 	for i in 6: add("d_choux", C.x + 3.0 + i * 1.0 - (3.0 if i > 2 else 0.0), C.y + (6.6 if i < 3 else 5.0), 200, {}, {"s": 0.9})
 	for i in 12:

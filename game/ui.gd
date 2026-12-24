@@ -301,6 +301,7 @@ func _set_face(who: String) -> void:
 	if Game.me and Game.me.place:
 		if who == "Room 11" and Game.me.place.things.has("awake"): up_and_about = ["d_sleeper", 6.0, 11.0, {"n": 1}]
 		elif who == "The Other One" and Game.me.place.things.has("friend"): up_and_about = ["d_friend", 9.0, 14.0]
+		elif who == "The Whale" and G.place == "dream_opera": up_and_about = ["d_whale", 0.1, 4.7, {"c": "7a6ad8", "g": 0.25}] # not the one that's only a tail
 	var sig := who + str(up_and_about) + _mood + (str(G.looks) if who == "You" else "")
 	if sig == _face_who:
 		return

@@ -57,7 +57,7 @@ func build() -> void:
 		add("rug", HOLES[i].x, HOLES[i].y, 20, {"c": ["c84a4a", "3a8a8a", "e0a040"][i]}, {"id": "duck%d" % i, "name": "A patch", "free": true, "look": "A nice square patch. It's got a duck on it. All the good ones have."}).visible = false
 	being("The Moth", 45.0, 30.0, 40, 1.3); node("@The Moth").visible = false
 	for i in 5: # somebody's hung a line right across
-		add("lamppost", 88.0 - i * 9.0, 55.0 if i == 0 else 62.0 - i * 5.0 + (i % 2) * 6.0, 0, {}, {"solid": true})
+		add("lamppost", 88.0 - i * 9.0, [55.0, 63.0, 52.0, 57.0, 42.0][i], 0, {}, {"solid": true})
 	for i in 6: add("d_oddsock", [70, 60, 36, 26, 12, 80][i], [58, 20, 40, 60, 42, 44][i], i * 60, {"n": i * 2}, {"s": 2.4})
 	bed(66.0, 30.0, 0, "c84a4a", true)
 	soap("soap_cloud", 90.6, 63.6)

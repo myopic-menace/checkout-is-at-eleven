@@ -48,7 +48,7 @@ func build() -> void:
 	# the lobby
 	add("d_operator", 74.6, 57.4, 60, {}, {"id": "board", "name": "The switchboard", "solid": true, "look": "Nobody's plugged in the one at the top. The hole's got a cobweb in it. The cobweb's quite good."}); p.things["board"].reach = 2.6
 	who("Nell", 77.0, 58.6, 30)
-	add("couch", 85.6, 58.0, 270, {}, {"solid": true}); add("plant", 86.0, 53.0, 0, {}, {"solid": true})
+	add("couch", 87.4, 55.4, 270, {}, {"solid": true}); add("plant", 85.4, 50.6, 0, {}, {"solid": true})
 	add("d_bellsmall", 82.4, 50.6, 0, {}, {"id": "button", "name": "The top button", "s": 1.6, "fix": true, "look": "It says TOP. It's got a doily on it."}); p.things["button"].reach = 2.0
 	for i in 4: _stand(i, 0)
 	# and all the rest of it
@@ -76,7 +76,7 @@ func _stand(i: int, on: int) -> void:
 		p.things[id].use = false
 		return
 	var q: Array = isles[on]
-	being(RIDERS[i], q[0] + ([1.2, 3.2, 5.0, 3.6][i] if on == 0 else 3.4), q[1] + ([4.6, 3.0, 1.0, 5.6][i] if on == 0 else 2.0), 40, 1.1)
+	being(RIDERS[i], q[0] + ([1.2, 3.2, 5.4, 3.6][i] if on == 0 else 3.4), q[1] + ([4.6, 3.0, -0.6, 5.6][i] if on == 0 else 2.0), 40, 1.1)
 	p.things[id].reach = 1.9
 
 

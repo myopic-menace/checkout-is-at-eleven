@@ -114,7 +114,7 @@ func _stack(_id: String) -> void:
 
 
 func _hide(_id: String) -> void:
-	g.you.pose = "sit"
+	sit_on("hide")
 	Sound.music("")
 	g.cam(Vector3(52, 2, 48), 34.0)
 	await g.wait(1.2)
@@ -129,7 +129,7 @@ func _hide(_id: String) -> void:
 	await g.talk(["She looks at the hide. She looks right at the bush.", "Then she lies down, all along the quarry, with a sigh like a town going to bed. And there's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for ME?"]])
 	Sound.music("quarry")
 	g.cam_back()
-	g.you.pose = "stand"
+	stand_up()
 	await g.talk([["The Foreman", "(whispering) She does that for one. Every hundred years or so. There was one before you. Big fellow. She was a bit flatter after."], ["You", "Did he say when he'd be done?"], ["The Foreman", "(whispering) He said he'd only need the corner."]])
 
 
