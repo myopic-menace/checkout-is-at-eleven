@@ -201,7 +201,9 @@ func begin_step() -> void:
 		G.save()
 		if G.place == "town": town.settle()
 	show_goal()
-	if now.has("start"): await now.start.call()
+	if now.has("start"):
+		await now.start.call()
+		if now.get("id", "") == "rest" and not now.get("auto", false): show_goal() # it's the morning that deals the rooms
 	if now.get("auto", false):
 		g.busy += 1
 		await now.do.call("")

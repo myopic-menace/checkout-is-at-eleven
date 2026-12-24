@@ -174,7 +174,7 @@ func _scope(id: String) -> void:
 	Sound.play("creak", -8.0, 1.2)
 	put_right("scopes:" + id)
 	await g.talk({"scope0": ["You turn it round. It looks at the other half of the sky for the first time. It makes a small whirring noise.", "\"There's LOADS of it,\" somebody writes down."], "scope1": ["This one ends up pointing at a hedge. It's thrilled. It's got a nest in it."],
-		"scope2": ["You turn it to the window. There's a woman across the way, practicing the trombone. She plays to it."], "scope3": ["The last one doesn't want to. You put your sleeve over the end, and you wait, and you walk it round like a horse.", "It sees the Earth. It goes very quiet."]}[id])
+		"scope2": ["You turn it to the window. There's a woman across the way, practicing the trombone. She plays to it."], "scope3": ["%s doesn't want to." % ("The last one" if last else "This one"), "You put your sleeve over the end, and you wait, and you walk it round like a horse.", "It sees the Earth. It goes very quiet."]}[id])
 	if last: await g.talk([["The Full Moon", "Nobody's looking."], ["The Full Moon", "Nobody's LOOKING! I could do ANYTHING!"], "It thinks about it.", ["The Full Moon", "I'd quite like to read the mail."]])
 
 

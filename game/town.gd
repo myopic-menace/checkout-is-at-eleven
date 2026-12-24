@@ -506,7 +506,7 @@ func hall() -> Place:
 		var z := 4 + i
 		var ten := (i / 5) % 2 == 0
 		add("d_halldoor", 2.08, z + 1.0, 90, {"n": 10 if ten else 12})
-		if ten: add("bulb", 4.5, z + 1.0, 0, {"lc": "ffc878", "e": 1.5, "r": 6.5}, {"y": 2.2})
+		if ten: add("tube", 4.5, z + 1.0, 0, {"lc": "ffc878", "e": 1.5, "r": 6.5}, {"y": 0.05}) # only the light of it: there's no ceiling to see it hang from
 		else: add("d_sconce", 2.1, z + 3.4, 90)
 	p.spots = {"in": Vector3(4.5, 0, LONG - 12)}
 	loops = 0

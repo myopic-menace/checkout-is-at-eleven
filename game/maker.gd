@@ -141,7 +141,7 @@ func row_rect(i: int) -> Rect2: return Rect2(size.x / 2 - 40, size.y / 2 - 290 +
 
 ## Any name at all, with a stick or with keys.
 func _spell() -> void:
-	get_parent().add_child(Slots.Naming.new({"was": called, "head": "What do they call you?", "then": func(to: String) -> void: called = to}))
+	get_parent().add_child(Slots.Naming.new({"was": called, "fresh": true, "head": "What do they call you?", "then": func(to: String) -> void: called = to}))
 
 
 func carries(way: String) -> bool: return way in ["up", "down"]
