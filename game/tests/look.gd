@@ -252,6 +252,12 @@ func _open(g: Game, what: String) -> void:
 			b.known[b.ties[0].b] = {"plain": 0}
 			b.past = [{"a": "breakfast", "b": "tide", "warm": -2, "sweet": false, "n": 0}]
 			g.play(Works2.Strings.new(g.story.between.board()))
+		"cabinet2": # the second round of something
+			Cabinet.run(g, "stack")
+			g.ui.over.get_child(-1).end(1.0)
+		"cabinet":
+			for k: String in ["pairs", "choir", "sled"]: Cabinet._keep(k, 3 + k.length())
+			g.play(Cabinet.Page.new({"s": g.story, "at": 2}))
 		"catalogue": g.play(Works2.Catalogue.new({"m": g.story.manner, "at": [1, 1]}))
 		"catalogue2": g.play(Works2.Catalogue.new({"m": g.story.manner, "at": [5, 2]}))
 		"cocoa":
