@@ -2,13 +2,13 @@ name: Check
 on:
   pull_request:
 jobs:
-  story: # shared between two machines, since one slow one can't do all of it in time
+  story: # shared between four machines, since one slow one can't do all of it in time
     runs-on: ubuntu-latest
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        share: [0/2, 1/2]
+        share: [0/4, 1/4, 2/4, 3/4]
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/godot
