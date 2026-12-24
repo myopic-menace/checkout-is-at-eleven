@@ -522,7 +522,7 @@ func _move(dt: float) -> void:
 	var run := Input.is_action_pressed("g_run")
 	var pace := (5.0 if run else 3.1) * boost
 	if riding: pace = 10.5
-	if robot: pace = 11.0
+	if robot: pace = robot.pace
 	var step := Vector3.ZERO
 	if s.length() > 0.1:
 		route = PackedVector3Array()

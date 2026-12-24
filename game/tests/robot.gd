@@ -18,6 +18,7 @@ var aim := ""
 var quick := false
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
+var pace := 11.0 # how quick it is on its feet. Anybody else, running, is 5
 var days := 0 # how many dreams of the day
 var mash := 0 # every room a mix of two, starting from this one
 
@@ -31,6 +32,7 @@ func _ready() -> void:
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
 		if a.begins_with("--rounds="): rounds = int(a.get_slice("=", 1))
 		if a.begins_with("--seed="): seed_ = int(a.get_slice("=", 1))
+		if a.begins_with("--pace="): pace = float(a.get_slice("=", 1))
 		if a.begins_with("--days="): days = int(a.get_slice("=", 1))
 		if a.begins_with("--level="): Settings.level = int(a.get_slice("=", 1))
 		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
@@ -133,9 +135,16 @@ func _process(dt: float) -> void:
 	if g.ui.over.get_child_count() > 0 or g.story.now.is_empty(): return
 	var st: Dictionary = g.story.now
 	if st.id == until or st.id == "rest" and not extras and rounds == 0: return done()
-	if extras and _extra(): return
+	if st.id != "night" and extras and _extra(): return
 	if st.id == "rest" and int(G.flags.get("rested", 0)) - seed_ >= rounds: return done()
 	if st.get("one", false): return _use("%s_%d" % [st.id, g.story.rounds._odd])
+	if st.id == "night":
+		var to: Variant = g.story.rounds.bell.pick()
+		if to == null: return
+		stuck = 0.0
+		if to is Vector3: return _to(to)
+		_use(to)
+		return
 	if st.has("bot"): return _to(st.bot.call())
 	if g.story.targets(st).is_empty(): return
 	for id: String in g.story.targets(st):
@@ -166,7 +175,7 @@ func _extra() -> bool:
 	for id: String in ids:
 		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id if id.begins_with("soap_") or id.begins_with("sock_") else "")
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
-		if G.step_id.begins_with("r_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
+		if G.step_id.begins_with("r_") and not id.begins_with("w_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
 		if G.place != "town" and not id.begins_with("soap_") and not id.begins_with("sock_") and id != aim and not _near_enough(id): continue
 		if id == "@The Squirrel" and G.step_id == "dog_chase": continue
 		var way := g.place.path(g.you.position, g.place.things[id].at)

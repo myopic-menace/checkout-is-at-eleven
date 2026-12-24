@@ -146,6 +146,7 @@ func build() -> Place:
 	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
 	if s.past("light"): s.later.hang_moon()
 	_lost()
+	s.rounds.season.shelf(p)
 	p.finish()
 	return p
 
@@ -195,6 +196,7 @@ func notes() -> Array:
 		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
 		out.append(["Kit does things for carts, if you've got tips to spend", false])
 	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
+	out += s.rounds.season.notes()
 	if G.flags.has("pairs"): out.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	out.append(["Postcards: %d of 12" % cards, cards == 12])

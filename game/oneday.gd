@@ -386,7 +386,7 @@ static func towel(on_: CanvasItem, at: Vector2, k: float, got := true) -> void:
 class Done extends Mini.Menu:
 	func auto() -> void: pass
 
-	func row_rect(i: int) -> Rect2: return Rect2(size.x / 2 - 520 + i * 350, size.y / 2 + 224, 340, 50)
+	func row_rect(i: int) -> Rect2: return Rect2(size.x / 2 - 170 + (i - (rows.size() - 1) / 2.0) * 350, size.y / 2 + 224, 340, 50)
 
 	func _input(e: InputEvent) -> void: # they're side by side
 		if e.is_action_pressed("g_right") or e.is_action_pressed("g_left"):
@@ -405,7 +405,7 @@ class Done extends Mini.Menu:
 			draw_texture_rect(pic, Rect2((size - s) / 2, s), false)
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.02, 0.08, 0.72))
 		var c := size / 2
-		middle(c + Vector2(0, -230), "It's eleven", 64, UI.PINK, Kit.neon)
+		middle(c + Vector2(0, -230), o.get("head", "It's eleven"), 64, UI.PINK, Kit.neon)
 		middle(c + Vector2(0, -186), o.name, 25, UI.DIM)
 		for i in 3:
 			var up := clampf((t - 0.3 - i * 0.35) * 5.0, 0.0, 1.0)

@@ -9,6 +9,8 @@ var s: Story
 var chase: Chase
 var mash: Mash
 var day: OneDay
+var season: Season
+var bell: Bell
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
 var _fly := 0.0
@@ -57,6 +59,10 @@ func _init() -> void:
 	mash.r = self
 	day = OneDay.new()
 	day.r = self
+	season = Season.new()
+	season.r = self
+	bell = Bell.new()
+	bell.r = self
 
 
 func hand(game: Game) -> void:
@@ -65,6 +71,10 @@ func hand(game: Game) -> void:
 	mash.s = s
 	day.g = game
 	day.s = s
+	season.g = game
+	season.s = s
+	bell.g = game
+	bell.s = s
 
 
 func morning() -> void:
@@ -73,7 +83,7 @@ func morning() -> void:
 	if s.town.p: s.town.settle()
 
 
-## Three rooms for today, no two the same number.
+## Today's rooms, no two the same number.
 func deal() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
@@ -87,11 +97,12 @@ func deal() -> void:
 		if r in rooms or k in last and turn < 40: continue
 		rooms.append(r)
 		out.append({"key": k, "room": r, "seed": rng.randi() % 1000000, "twist": TWISTS.keys()[rng.randi() % TWISTS.size()], "done": false})
-		if out.size() == 3: break
+		if out.size() == season.rooms(): break
 	if G.flags.has("rested") or made_up() > 2: # one of them's got two dreams in it
 		var q: Dictionary = out[rng.randi() % out.size()]
 		q["with"] = mash.partner(q.key, rng, out.map(func(w: Dictionary) -> String: return w.key))
 		if q["with"] != "": q["plain"] = false
+	season.deal(out, rng)
 	if g.robot and g.robot.mash > 0: g.robot.pair_up(out)
 	G.flags["rooms"] = out
 	G.flags["last_rooms"] = out.map(func(q: Dictionary) -> String: return q.key)
@@ -109,8 +120,7 @@ func use(id: String) -> void:
 	for q: Dictionary in G.flags.rooms:
 		if "door%d" % int(q.room) == id and not q.done:
 			var d: Dream = s.dreams[q.key]
-			var left: int = G.flags.rooms.filter(func(w: Dictionary) -> bool: return not w.done).size()
-			G.hour = [8.5, 8.5, 8.5, 8.5][left]
+			G.hour = 8.5
 			G.flags["round"] = q.duplicate()
 			for f: String in G.flags.keys():
 				if f.begins_with("r_"): G.flags.erase(f)
@@ -126,21 +136,33 @@ func use(id: String) -> void:
 func to_bed() -> void:
 	if not doors() == ["yourbed"]:
 		if await g.ask("You", "There are still rooms to do. They'd keep.", ["Do them. Up you get.", "They'd keep. Goodnight."]) == 0: return
+	else:
+		var i := await g.ask("You", "That's the lot. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit.", "Not yet."])
+		if i == 2: return
+		if i == 1:
+			var was := g.busy # it's to be walked about in
+			g.busy = 0
+			await bell.start()
+			g.busy = was
+			if not g.playing: return
 	g.you.pose = "lie"
 	Sound.play("sleep")
 	await g.wait(1.0)
 	await g.ui.fade(1.0, 1.0)
+	if season.dow() == 6: await season.sum_up()
 	G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
 	G.flags["rooms"] = []
 	G.hour = 9.0
 	Sound.play("ring")
 	g.you.pose = "stand"
 	var n: int = int(G.flags.rested)
-	await g.ui.title("Another morning", ["Fresh towels", "The usual, please", "Clean sheets", "Mostly beds", "Somebody's been dreaming", "Turn down the corner"][n % 6], 0.05 if g.robot else 2.0, Art.pic("view-" + ["overlook", "main-street", "lobby", "diner", "edge"][n % 5]))
+	await g.ui.title(season.morning_name(n)[0], season.morning_name(n)[1], 0.05 if g.robot else 2.0, Art.pic("view-" + ["overlook", "main-street", "lobby", "diner", "edge"][n % 5]))
 	await g.go("town", "bed", 20.0)
 	morning()
+	s.now = s.steps[s.n]
 	s.show_goal()
 	G.save()
+	await season.say()
 
 
 # ---------------------------------------------------------------- a round
@@ -172,7 +194,7 @@ func add_steps() -> void:
 	var out := [{"id": "r_hello", "goal": "See how %s is" % d.guest, "sub": TWISTS[r.twist][1], "at": "@" + d.guest, "do": _say.bind(d.guest, lines[0][rng.randi() % lines[0].size()])}]
 	var kinds := ["chase", "clean", "lost", "odd", "count", "race", "stars", "sled"]
 	kinds.erase("race" if r.key in ["jelly", "train"] else "")
-	for i in 3:
+	for i in int(r.get("jobs", 3)):
 		var k: String = kinds.pop_at(rng.randi() % kinds.size())
 		out += _job(k, i, rng)
 	out.append({"id": "r_bed", "goal": "Make the bed", "at": "bed", "verb": "Make it", "do": _bed.bind(d.guest, lines[1][0])})
@@ -285,6 +307,7 @@ func dress(d: Dream) -> void:
 
 
 func after_go() -> void:
+	season.strew()
 	if day.on(): day.arrive()
 	if mash.on():
 		mash.arrive()
@@ -493,6 +516,7 @@ func finish(name_: String, line: String) -> void:
 	for q: Dictionary in G.flags.rooms:
 		if q.key == r.key: q.done = true
 	var two := mash.on()
+	season.did_room()
 	G.flags["made_up"] = int(G.flags.get("made_up", 0)) + 1
 	clear_steps()
 	s.n = s.index["rest"]
@@ -510,6 +534,7 @@ func finish(name_: String, line: String) -> void:
 func tick(dt: float) -> void:
 	_t += dt
 	day.tick(dt)
+	bell.tick(dt)
 
 
 ## How many beds have been made since the story paused for breath.

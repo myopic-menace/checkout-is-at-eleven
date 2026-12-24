@@ -97,6 +97,7 @@ func start() -> void:
 
 func stop() -> void:
 	running = false
+	rounds.bell.clean()
 	now = {}
 
 
@@ -173,6 +174,9 @@ func use(id: String) -> void:
 	if id.begins_with("soap_") or id.begins_with("sock_"):
 		g.place.remove(id)
 		g.give(id)
+		return
+	if id.begins_with("w_"):
+		rounds.season.pick(id)
 		return
 	if G.place == "town" or G.place == "hall":
 		if await town.use(id): return
@@ -284,6 +288,7 @@ func with_cart() -> bool:
 
 func clock() -> String:
 	if rounds.day.on(): return rounds.day.clock()
+	if rounds.bell.on: return rounds.bell.clock()
 	if G.place == "hall": return "--:--"
 	var h := G.hour
 	return "Day %d   %d:%02d %s" % [G.day + int(G.flags.get("rested", 0)), 12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]
