@@ -94,6 +94,8 @@ func _ready() -> void:
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
 	G.path = "user://hands.json"
 	G.forget()
+	Record.path = "user://hands-record.json"
+	Record.all = {"v": 1}
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await frames(150)
@@ -101,8 +103,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "saving"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, saving]:
+	if only in ["games", "cart", "saving", "oneday"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, saving, oneday]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	G.forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -456,3 +458,51 @@ func saving() -> void:
 	await frames(90)
 	await read_on()
 	check(g.story.now.id == "room7" and G.old().get("step_id", "") == "maureen", "and can be gone back to")
+
+
+## The dream of the day: a game of its own, that leaves the real one just as it was.
+func oneday() -> void:
+	await jump("room7")
+	G.tips = 7.25
+	G.done("dream_breakfast")
+	G.done("dream_dog")
+	G.save()
+	var was := JSON.stringify(G.saved())
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	was = JSON.stringify(G.saved())
+	var row := -1
+	for i in page().rows.size(): if page().rows[i][0] is String and page().rows[i][0] == "Dream of the day": row = i
+	check(row > 0, "there's a dream of the day, once there have been dreams")
+	await pick("Dream of the day")
+	await frames(5)
+	check(page() is OneDay.Calendar, "and a calendar for them")
+	var n: int = page().n
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	check(page().n == n, "tomorrow's isn't out yet")
+	await press(JOY_BUTTON_DPAD_LEFT)
+	check(page().n == n - 1, "yesterday's still there")
+	await snap("calendar")
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	var date := OneDay.date_of(n)
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	check(g.playing and G.flags.get("oneday", "") == date and G.place.begins_with("dream_") and G.path != "user://hands.json", "it starts, somewhere else")
+	var d := g.story.rounds.day
+	d.tipped(2.0)
+	check(d.points == 40 and G.tips == 0.0, "a tip's worth points")
+	d.left = 100.0
+	d.points = 500
+	d.over()
+	await frames(60)
+	check(page() is OneDay.Done and int(Record.box("days")[date].best) >= 550, "how it went is written down")
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_DPAD_RIGHT)
+	await press(JOY_BUTTON_A)
+	await frames(10)
+	check(page() is Game.TitlePage and G.path == "user://hands.json" and JSON.stringify(G.saved()) == was, "and the real game's as it was")
+	await press(JOY_BUTTON_A)
+	await frames(90)
+	await read_on()
+	check(g.story.now.id == "room7" and not d.on() and G.tips >= 9.25, "with something in the tip jar for it")

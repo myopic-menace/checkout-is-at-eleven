@@ -10,6 +10,7 @@ var quick := 4.2
 var barks: Array = []
 var fly := 0.35 # how high they hop
 var _t := 0.0
+var _aim: Node3D
 
 
 ## `make` puts one of them at a spot. It's told which one it is, and says what it made.
@@ -20,19 +21,22 @@ static func on(game: Game, goal: String, spots: Array, make: Callable, said: Arr
 	c.barks = said
 	c.quick = pace
 	c.all = spots.size()
-	for i in spots.size(): c.left.append([make.call(i, spots[i]), 0.0])
+	for i in spots.size(): c.left.append([make.call(i, spots[i] if c._free(spots[i]) else game.place.nearest_free(spots[i])), 0.0])
 	return c
 
 
+## It keeps to the same one till that's caught, or there's another right here. Otherwise it changes its mind halfway round a hill.
 func nearest() -> Vector3:
 	var best := INF
-	var at := g.you.position
+	var next: Node3D = null
 	for q: Array in left:
 		var d: float = q[0].position.distance_to(g.you.position)
+		if q[0] == _aim: d = d * 0.4 - 2.0
 		if d < best:
 			best = d
-			at = q[0].position
-	return at * Vector3(1, 0, 1)
+			next = q[0]
+	_aim = next
+	return (next.position if next else g.you.position) * Vector3(1, 0, 1)
 
 
 ## Whether that's all of them.
@@ -57,7 +61,20 @@ func tick(dt: float) -> bool:
 			q[1] += dt
 			var to := n.position + d.normalized().rotated(Vector3.UP, sin(_t * 3.0 + n.get_instance_id() % 7) * 0.7) * dt * quick * Settings.by(0.75, 1.0)
 			var there := g.place.floor_at(to)
-			if absf(there - y) < 0.5 and there > Place.NONE + 1.0 and not g.place.hits(to * Vector3(1, 0, 1), 0.35): n.position = Vector3(to.x, there + absf(sin(_t * 9.0)) * fly, to.z)
+			if absf(there - y) < 0.5 and there > Place.NONE + 1.0 and not g.place.hits(to * Vector3(1, 0, 1), 0.35) and _free(to) and (_home(to) or not _home(n.position)): n.position = Vector3(to.x, there + absf(sin(_t * 9.0)) * fly, to.z)
 			n.rotation.y = atan2(d.x, d.z)
 		elif d.length() > 7.0: q[1] = maxf(0.0, q[1] - dt)
 	return left.is_empty()
+
+
+## Never into a corner that nobody could follow it to.
+func _free(at: Vector3) -> bool:
+	var c := g.place.cell(at)
+	return g.place.grid.is_in_boundsv(c) and not g.place.grid.is_point_solid(c)
+
+
+## Where a dream's in pieces, it stays off the edges, which is where the ways across are.
+func _home(at: Vector3) -> bool:
+	var d := g.story.dream()
+	var l := d.nooks() if d else []
+	return l.is_empty() or l.any(func(q: Array) -> bool: return absf(at.x - q[0]) <= q[2] and absf(at.z - q[1]) <= q[2])

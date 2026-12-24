@@ -1,0 +1,322 @@
+class_name Bell
+extends RefCounted
+## Minding the night bell. It's midnight, everybody's in, and everybody wants something: out in the lot there's a table for
+## each thing, you've got two hands, and they'll only wait so long. It's over at six, whatever happens, and nothing's lost by it.
+
+signal over
+
+const LONG := 160.0
+## [what it's called, what they say, its colour]
+const THINGS := [["towels", "They're all wet, and so's the wall.", "ff7fa8"], ["ice", "It's for the dream. It's boiling in there.", "8ae0ff"], ["cocoa", "The big mug. The BIG mug.", "e09a50"], ["a pillow", "This one's got somebody else's dream in it.", "f4ead6"]]
+const SPOTS := [[24.5, 19.0], [44.4, 16.4], [35.0, 18.0], [16.4, 21.5]]
+const LOOSE := [["a small whale", "d_whale", {}, 0.3], ["an alarm clock", "d_ringing", {}, 0.8], ["a sheep", "d_sheep", {"n": 0, "hat": 1}, 1.0], ["a wild cushion", "d_pillowblock", {"n": 1, "w": 1.4}, 0.6], ["somebody's left mitten", "d_mitten", {"c": "ff7ab0", "face": 1}, 1.0]]
+const DOORS := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
+const THANKS := ["Oh, you're a dream.", "Bless you. Goodnight.", "Is it morning? No? Good.", "That's the one. Mmf.", "You're very quick. Do you sleep?", "I'd have come myself, but I'm in the sea."]
+const GONE := ["They've nodded off again. They'll have forgotten by morning.", "Too late. It's all gone quiet in there.", "There's snoring. That's a sort of answer."]
+
+var g: Game
+var s: Story
+var r: Rounds
+var on := false
+var asks: Array = [] # {door, what, t, all, node} and what's loose has door 0
+var hand: Array = []
+var left := 0.0
+var score := 0
+var streak := 0
+var run := 0
+var answered := 0
+var missed := 0
+var night := 0 # how many there've been
+var _next := 0.0
+var _three := false
+var _pane: Pane
+var _load: Node3D
+var _step := {}
+var _t := 0.0
+
+
+func start() -> void:
+	on = true
+	night = int(G.flags.get("bells", 0))
+	G.flags["bells"] = night + 1
+	asks = []
+	hand = []
+	left = LONG
+	score = 0
+	streak = 0
+	run = 0
+	answered = 0
+	missed = 0
+	_next = 1.5
+	_three = false
+	_t = 0.0
+	G.hour = 23.0
+	s.town.settle()
+	for i in THINGS.size():
+		var id := "n_%d" % i
+		if g.place.things.has(id): g.place.remove(id)
+		g.place.put("n_table", SPOTS[i][0], SPOTS[i][1], 45, {"n": i, "c": THINGS[i][2]}, {"id": id, "name": THINGS[i][0].capitalize(), "free": true, "look": "."})
+		g.place.things[id].reach = 1.7
+		g.place.things[id].verb = "Take " + THINGS[i][0]
+	g.put_you(Vector3(29.5, 0, 19.5), 45.0)
+	g.stage.want_zoom = 17.0
+	_pane = Pane.new()
+	_pane.bell = self
+	g.ui.add_child(_pane)
+	g.ui.move_child(_pane, 1)
+	_step = {"id": "night", "place": "town", "goal": "Mind the night bell", "sub": "It's all on the tables. You've got two hands.", "at": [], "stay": true, "hide": true, "do": use, "arrow": arrow}
+	s.now = _step
+	s.show_goal()
+	Sound.play("ding")
+	g.boost = 1.25
+	await over
+	await _end()
+
+
+## Whether it's halfway through or not: the tables go in, and it's quiet.
+func clean() -> void:
+	on = false
+	for q: Dictionary in asks:
+		if is_instance_valid(q.node): q.node.queue_free()
+	asks = []
+	hand = []
+	if _pane and is_instance_valid(_pane): _pane.queue_free()
+	if _load and is_instance_valid(_load): _load.queue_free()
+	_pane = null
+	_load = null
+	var p := s.town.p
+	if p and is_instance_valid(p):
+		for i in THINGS.size():
+			if p.things.has("n_%d" % i): p.remove("n_%d" % i)
+	if g: g.boost = 1.0
+
+
+func _end() -> void:
+	clean()
+	g.busy += 1
+	Sound.play("win", -4.0)
+	g.ui.goal("")
+	var big := r.season.dow() == 6
+	var tips := snappedf(score / 100.0 * (2.0 if big else 1.0), 0.25)
+	G.tips += tips
+	var w := r.season.week()
+	w["bells"] = int(w.bells) + answered
+	var b := Record.box("night")
+	var was := int(b.get("best", 0))
+	b["best"] = maxi(was, score)
+	b["answered"] = int(b.get("answered", 0)) + answered
+	Record.save()
+	var of := answered + missed
+	var page := OneDay.Done.new({"head": "Six o'clock", "name": "That's the night over", "key": "lobby", "score": score, "was": was, "towels": 0 if answered == 0 else 3 if missed <= of / 12 else 2 if missed <= of / 4 else 1,
+		"lines": [["Bells answered", "%d of %d" % [answered, of]], ["Most in a row", str(run)], ["Tips" if not big else "Tips, doubled", "$%.2f" % tips]]})
+	page.o["rows"] = [["To bed", func() -> void: page.end()]]
+	await g.ui.fade(1.0, 0.4)
+	g.ui.over.add_child(page)
+	g.ui.fade(0.0, 0.4)
+	if g.robot:
+		print("BELL night ", night, ": ", score, " points, ", answered, " of ", of, ", ", run, " in a row")
+		await g.get_tree().process_frame
+	else: await page.over
+	page.queue_free()
+	g.busy -= 1
+
+
+# ---------------------------------------------------------------- what they want
+
+func hard() -> float: return minf(night, 12.0) # it gets busier the more of them you've done
+
+
+func _ask() -> void:
+	var busy: Array = asks.map(func(q: Dictionary) -> int: return q.door)
+	var free := DOORS.filter(func(n: int) -> bool: return not n in busy)
+	if free.is_empty(): return
+	var n: int = free[randi() % free.size()]
+	var what := randi() % THINGS.size()
+	var all := Settings.by(42.0, 31.0) - hard() * 0.7
+	var at: Vector3 = g.place.things["door%d" % n].at
+	var out := Vector3(0, 0, 0.7) if n > 4 else Vector3(0.7, 0, 0)
+	var node := g.place.put("n_item", at.x + out.x, at.z + out.z, 45, {"n": what, "c": THINGS[what][2], "big": 1}, {"free": true, "s": 1.5})
+	node.set_meta("always", true)
+	asks.append({"door": n, "what": what, "t": all, "all": all, "node": node})
+	Sound.play("ding", -6.0, randf_range(0.9, 1.15))
+	_list()
+
+
+func _let_out() -> void:
+	var q: Array = LOOSE[randi() % LOOSE.size()]
+	var at := g.place.nearest_free(Vector3(randf_range(16, 46), 0, randf_range(16, 33)))
+	var node := g.place.put(q[1], at.x, at.z, 45, q[2], {"free": true, "s": q[3]})
+	node.set_meta("always", true)
+	var all := Settings.by(40.0, 30.0)
+	asks.append({"door": 0, "what": q[0], "t": all, "all": all, "node": node, "way": PackedVector3Array()})
+	Sound.play("squeak")
+
+
+## What there is to use: the tables, and any door that's ringing.
+func _list() -> void:
+	_step["at"] = range(THINGS.size()).map(func(i: int) -> String: return "n_%d" % i) + asks.filter(func(q: Dictionary) -> bool: return q.door > 0).map(func(q: Dictionary) -> String: return "door%d" % q.door)
+
+
+func use(id: String) -> void:
+	if id.begins_with("n_"):
+		var what := int(id.right(1))
+		if hand.size() == 2: hand.pop_front()
+		hand.append(what)
+		Sound.play("pick", -4.0)
+		_carry()
+		return
+	var n := int(id.trim_prefix("door"))
+	for q: Dictionary in asks:
+		if q.door != n: continue
+		if not q.what in hand:
+			Sound.play("thud")
+			g.bark("It's %s they're after." % THINGS[q.what][0])
+			return
+		hand.erase(q.what)
+		_carry()
+		_did(q, THANKS[randi() % THANKS.size()])
+		return
+
+
+func _did(q: Dictionary, words: String) -> void:
+	streak += 1
+	run = maxi(run, streak)
+	answered += 1
+	score += 20 + roundi(30.0 * q.t / q.all) + mini(streak, 10) * 2
+	Sound.play("chime", -3.0, 0.8 + mini(streak, 12) * 0.05)
+	g.bark(words)
+	_drop(q)
+
+
+func _drop(q: Dictionary) -> void:
+	asks.erase(q)
+	var n: Node3D = q.node
+	if is_instance_valid(n):
+		var t := n.create_tween()
+		t.tween_property(n, "scale", Vector3.ONE * 0.01, 0.25)
+		t.tween_callback(n.queue_free)
+	_list()
+
+
+func _carry() -> void:
+	if _load and is_instance_valid(_load): _load.queue_free()
+	_load = Node3D.new()
+	g.you.add_child(_load)
+	for i in hand.size():
+		var n := Kit.prop("n_item", {"n": hand[i], "c": THINGS[hand[i]][2]})
+		n.position = Vector3(0, 1.95 + i * 0.5, 0)
+		_load.add_child(n)
+
+
+func arrow() -> Variant:
+	if Settings.level > 1: return null
+	var q := _urgent()
+	if q.is_empty(): return null
+	if q.door == 0: return q.node.position + Vector3(0, 1.6, 0)
+	if q.what in hand: return g.place.things["door%d" % q.door].at + Vector3(0, 3.6, 0)
+	return g.place.things["n_%d" % q.what].at + Vector3(0, 2.0, 0)
+
+
+## Whoever'd be best to see to next: what's in hand first, and then whoever's waited longest.
+func _urgent() -> Dictionary:
+	var best := {}
+	var least := INF
+	for q: Dictionary in asks:
+		var k: float = q.t - (100.0 if q.door > 0 and q.what in hand else 0.0)
+		if k < least:
+			least = k
+			best = q
+	return best
+
+
+func tick(dt: float) -> void:
+	if not on: return
+	if not g.playing or G.place != "town":
+		clean()
+		return
+	_t += dt
+	for q: Dictionary in asks:
+		if q.door > 0 and is_instance_valid(q.node): q.node.position.y = 2.5 + sin(_t * 3.0 + q.door) * 0.12
+	if g.busy > 0: return
+	left -= dt
+	g.stage.want_zoom = maxf(g.stage.want_zoom, 15.0)
+	var through := 1.0 - left / LONG
+	if left > 8.0: _next -= dt
+	if _next <= 0.0:
+		_next = maxf(3.0, Settings.by(9.5, 7.6) - hard() * 0.22 - through * 2.4)
+		if asks.size() < 3 + int(through * 3.0) + int(hard() / 4.0):
+			if randf() < 0.16 and not asks.any(func(q: Dictionary) -> bool: return q.door == 0): _let_out()
+			else: _ask()
+	if not _three and through > 0.5:
+		_three = true
+		g.bark("Three o'clock. It's always three o'clock.")
+		for i in 2 + int(hard() / 5.0): _ask()
+	for q: Dictionary in asks.duplicate():
+		q.t -= dt
+		if q.door == 0: _wander(q, dt)
+		if q.t <= 0.0 and q in asks:
+			missed += 1
+			streak = 0
+			Sound.play("sleep" if q.door > 0 else "squeak", -4.0)
+			g.bark(GONE[missed % 3] if q.door > 0 else "It's gone under a door. It's somebody's dream now.")
+			_drop(q)
+	if left <= 0.0:
+		on = false
+		over.emit()
+
+
+func _wander(q: Dictionary, dt: float) -> void:
+	var n: Node3D = q.node
+	if (n.position - g.you.position).length() < 1.5:
+		_did(q, "Got you. Back in your dream.")
+		return
+	if q.way.is_empty(): q.way = g.place.path(n.position, g.place.nearest_free(Vector3(randf_range(14, 47), 0, randf_range(15, 34))))
+	if q.way.is_empty(): return
+	var d: Vector3 = (q.way[0] - n.position) * Vector3(1, 0, 1)
+	if d.length() < 0.15: q.way.remove_at(0)
+	else:
+		n.position += d.limit_length(dt * Settings.by(1.6, 2.4))
+		n.position.y = absf(sin(_t * 8.0)) * 0.25
+		n.rotation.y = atan2(d.x, d.z)
+
+
+## For a robot: what to use next, or where to go.
+func pick() -> Variant:
+	var q := _urgent()
+	if q.is_empty(): return null
+	if q.door == 0: return q.node.position * Vector3(1, 0, 1)
+	return "door%d" % q.door if q.what in hand else "n_%d" % q.what
+
+
+func clock() -> String:
+	var h := 6.0 * (1.0 - maxf(left, 0.0) / LONG)
+	return "%d:%02d AM    %d" % [12 if int(h) == 0 else int(h), int(fmod(h, 1.0) * 6) * 10, score]
+
+
+## Who's rung, what for, and how long they'll put up with it.
+class Pane extends Control:
+	var bell: Bell
+
+	func _ready() -> void:
+		set_anchors_preset(Control.PRESET_FULL_RECT)
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+	func _process(_dt: float) -> void:
+		visible = Game.me.ui.over.get_child_count() == 0
+		queue_redraw()
+
+	func _draw() -> void:
+		var y := Game.me.ui.goal_box.position.y + Game.me.ui.goal_box.size.y + 8.0
+		for q: Dictionary in bell.asks:
+			var k: float = q.t / q.all
+			var a := Rect2(16, y, 270, 42)
+			var c := Color(Bell.THINGS[q.what][2]) if q.door > 0 else UI.TEAL
+			var held: bool = q.door > 0 and q.what in bell.hand
+			draw_rect(a, UI.BACK)
+			draw_rect(a, UI.TEAL if held else UI.LINE, false, 2)
+			draw_rect(Rect2(a.position + Vector2(10, 11), Vector2(14, 14)), c)
+			draw_string(Kit.bold, a.position + Vector2(34, 26), "Room %d" % q.door if q.door > 0 else "Loose", HORIZONTAL_ALIGNMENT_LEFT, -1, 21, UI.TEXT)
+			draw_string(Kit.ui, a.position + Vector2(112, 26), Bell.THINGS[q.what][0] if q.door > 0 else q.what, HORIZONTAL_ALIGNMENT_LEFT, 150, 21, c)
+			draw_rect(Rect2(a.position + Vector2(10, 33), Vector2(250, 4)), Color(1, 1, 1, 0.1))
+			draw_rect(Rect2(a.position + Vector2(10, 33), Vector2(250 * k, 4)), UI.TEAL if k > 0.5 else UI.AMBER if k > 0.25 else Color("ff5a5a"))
+			y += 48.0

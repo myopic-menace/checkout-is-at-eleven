@@ -27,6 +27,9 @@ parts=(
   "rounds2 --from=rest --rounds=5 --seed=5"
   "mash1 --from=rest --rounds=3 --seed=3 --mash=1" # two dreams in one room
   "mash2 --from=rest --rounds=3 --seed=8 --mash=10"
+  "week1 --from=rest --rounds=4 --seed=11" # the end of a week, and a night or two on the bell
+  "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
+  "days2 --days=6 --seed=13"
 )
 rm -f build/robot-*
 for q in "${parts[@]}"; do

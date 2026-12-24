@@ -19,6 +19,8 @@ var quick := false
 var read := false # writes down everything that's said
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
+var pace := 11.0 # how quick it is on its feet. Anybody else, running, is 5
+var days := 0 # how many dreams of the day
 var mash := 0 # every room a mix of two, starting from this one
 
 
@@ -31,6 +33,9 @@ func _ready() -> void:
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
 		if a.begins_with("--rounds="): rounds = int(a.get_slice("=", 1))
 		if a.begins_with("--seed="): seed_ = int(a.get_slice("=", 1))
+		if a.begins_with("--pace="): pace = float(a.get_slice("=", 1))
+		if a.begins_with("--days="): days = int(a.get_slice("=", 1))
+		if a.begins_with("--level="): Settings.level = int(a.get_slice("=", 1))
 		if a.begins_with("--mash="): mash = int(a.get_slice("=", 1))
 		if a == "--quick": extras = false
 		if a == "--read": read = true
@@ -38,6 +43,13 @@ func _ready() -> void:
 
 
 func _start() -> void:
+	if days > 0:
+		Record.path = "user://robot-record.json"
+		Record.all = {"v": 1, "met": {}}
+		for k: String in g.story.dreams: Record.all.met[k] = 1
+		g.story.rounds.hand(g)
+		g.story.rounds.day.begin(OneDay.date_of(OneDay.number("2027-01-01") + seed_))
+		return
 	if from == "":
 		g.begin(false)
 		return
@@ -70,8 +82,22 @@ func pair_up(rooms: Array) -> void:
 		print("MIX ", q.key, " with ", q["with"])
 
 
+## A robot's quicker on its feet than anybody. `left` is how it would have been at a person's pace, more or less.
+func day_over(date: String, q: Dictionary, sum: int, in_time: int) -> void:
+	var they := 300 - (300 - in_time) * 2.6
+	print("DAY ", date, " ", q.key, " ", q.rule, " ", q.get("with", ""), ": ", sum, " points, ", in_time, " seconds left. A person: about ", int(sum - in_time + maxf(they, 0)), ", with ", int(they), " left")
+	days -= 1
+	if days == 0:
+		print("ROBOT DONE with the days")
+		get_tree().quit()
+		return
+	g.story.rounds.day.begin(OneDay.date_of(OneDay.number(date) + 1))
+
+
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why)
+	var c := g.story.rounds.chase
+	if c and not c.left.is_empty(): print("STILL LOOSE: ", c.left.map(func(q: Array) -> Array: return [q[0].position, g.place.path(g.you.position, q[0].position).size(), g.story.dream().via(q[0].position)]), " route ", g.route, " push ", g.push, " free ", g.place.nearest_free(g.you.position))
 	get_tree().quit(1)
 	set_process(false)
 
@@ -112,9 +138,16 @@ func _process(dt: float) -> void:
 	if g.ui.over.get_child_count() > 0 or g.story.now.is_empty(): return
 	var st: Dictionary = g.story.now
 	if st.id == until or st.id == "rest" and not extras and rounds == 0: return done()
-	if extras and _extra(): return
+	if st.id != "night" and extras and _extra(): return
 	if st.id == "rest" and int(G.flags.get("rested", 0)) - seed_ >= rounds: return done()
 	if st.get("one", false): return _use("%s_%d" % [st.id, g.story.rounds._odd])
+	if st.id == "night":
+		var to: Variant = g.story.rounds.bell.pick()
+		if to == null: return
+		stuck = 0.0
+		if to is Vector3: return _to(to)
+		_use(to)
+		return
 	if st.has("bot"): return _to(st.bot.call())
 	if g.story.targets(st).is_empty(): return
 	for id: String in g.story.targets(st):
@@ -145,7 +178,7 @@ func _extra() -> bool:
 	for id: String in ids:
 		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id if id.begins_with("soap_") or id.begins_with("sock_") else "")
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
-		if G.step_id.begins_with("r_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
+		if G.step_id.begins_with("r_") and not id.begins_with("w_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
 		if G.place != "town" and not id.begins_with("soap_") and not id.begins_with("sock_") and id != aim and not _near_enough(id): continue
 		if id == "@The Squirrel" and G.step_id == "dog_chase": continue
 		var way := g.place.path(g.you.position, g.place.things[id].at)
