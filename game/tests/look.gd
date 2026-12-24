@@ -22,6 +22,7 @@ func _ready() -> void:
 		if a == "--gifts":
 			G.flags["regulars"] = {}
 			for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
+		if a.begins_with("--flags="): G.flags.merge(JSON.parse_string(a.trim_prefix("--flags=")), true) # anything else that's to be so
 	g.playing = true
 	g.ui.black.color.a = 0.0
 	var i := 0
@@ -60,6 +61,10 @@ func _ready() -> void:
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
 		g.story.running = true
+		if G.place == "town" and (G.flags.has("loose") or G.flags.has("sandbox")):
+			g.story.town._part = ""
+			g.story.town.settle()
+			g.story.town.fed(false)
 		for c: Callable in late: c.call()
 		late.clear()
 		if f[0] in ["ears", "lead", "pegs", "pie"]: g.story.now.start.call()
@@ -83,6 +88,8 @@ func _open(g: Game, what: String) -> void:
 	get_tree().paused = false
 	g.robot = null # nobody plays it by itself
 	match what:
+		"board": g.story.rounds.sandbox.page(false)
+		"motel": g.story.rounds.sandbox.page(true)
 		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()

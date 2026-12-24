@@ -40,6 +40,13 @@ parts=(
   "again1 --again --from=two --until=four" # the second time round, a different mix each
   "again2 --again --from=after --until=six --seed=2"
   "again3 --again --from=seven --until=nine --seed=1"
+  "motel1 --quick --sandbox=0 --rounds=5" # just the motel, set up one way and another
+  "motel2 --quick --sandbox=3 --rounds=3 --seed=3 --rules=swap,boss,tiny"
+  "motel3 --quick --sandbox=4 --rounds=4 --seed=4 --rules=night,paper,sheep"
+  "motel4 --quick --sandbox=5 --rounds=4 --seed=5 --rules=giant,wind,doors"
+  "motel5 --quick --sandbox=5 --rounds=4 --seed=6 --rules=bounce,hurry,dozy"
+  "motel6 --quick --sandbox=2 --rounds=4 --seed=7 --rules=quiet,float,any"
+  "trouble1 --quick --sandbox=1 --rounds=14 --seed=8 --troubles" # everything that goes wrong, a day each
   "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
   "days2 --days=6 --seed=13"
 )

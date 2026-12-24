@@ -164,6 +164,11 @@ func light(hour: float) -> void:
 	fill.light_color = env.ambient_light_color
 	fill.light_energy = 0.10 + up * 0.1
 	env.background_color = Color("1a1626").lerp(Color("4a3a40"), up)
+	var c: Color = place.light.get("dream", Color(0, 0, 0, 0)) # somebody's dream is out in it
+	if c.a > 0.0:
+		env.ambient_light_color = env.ambient_light_color.lerp(c, c.a)
+		sun.light_color = sun.light_color.lerp(c.lightened(0.45), c.a)
+		env.background_color = env.background_color.lerp(c.darkened(0.55), c.a)
 	_lamps(clampf(1.0 - up * 1.4, 0.0, 1.0))
 
 
