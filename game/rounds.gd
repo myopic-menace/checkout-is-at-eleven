@@ -221,8 +221,8 @@ func _put_in(out: Array) -> void:
 func _say(_id: String, name_: String, line: String) -> void: await g.talk([[name_, line]])
 
 
-func _job(k: String, i: int, rng: RandomNumberGenerator) -> Array:
-	var id := "r_%d%s" % [i, k]
+func _job(k: String, i: Variant, rng: RandomNumberGenerator) -> Array:
+	var id := "r_%s%s" % [i, k]
 	var a := rng.randi()
 	match k:
 		"chase":
@@ -318,7 +318,9 @@ func dress(d: Dream) -> void:
 
 
 func after_go() -> void:
-	if on(): season.strew()
+	if on():
+		season.strew()
+		if again.on() and not day.on(): again.leave_note()
 	elif again.on(): again.arrive()
 	else: return
 	if day.on(): day.arrive()

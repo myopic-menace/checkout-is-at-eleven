@@ -97,7 +97,7 @@ func weave() -> void:
 				if s.steps[i].get("place", "") == "dream_" + k and s.steps[i].get("at", "") is String and s.steps[i].get("at", "") == "bed": last = i
 			if last < 0: continue
 			_key = k
-			var l := _steps(k, last)
+			var l := _steps(k)
 			for i in l.size():
 				l[i].place = "dream_" + k
 				l[i].woven = true
@@ -105,6 +105,13 @@ func weave() -> void:
 			_key = ""
 	s.index.clear()
 	for i in s.steps.size(): s.index[s.steps[i].id] = i
+
+
+## Where to go on from when a step that was slipped in isn't there any more: that dream's bed.
+func lost_step() -> int:
+	for i in s.steps.size():
+		if s.steps[i].get("place", "") == G.place and G.place.begins_with("dream_") and s.steps[i].get("at", "") is String and s.steps[i].get("at", "") == "bed": return i
+	return 0
 
 
 ## What a round would have written down about this dream. Mash and Rounds read it when there isn't a round going on.
@@ -115,21 +122,25 @@ func now() -> Dictionary:
 	rng.seed = hash("again%d%s%s" % [int(G.flags.get("again", 0)), G.called, k])
 	var out := {"key": k, "seed": rng.randi() % 1000000, "twist": Rounds.TWISTS.keys()[rng.randi() % Rounds.TWISTS.size()], "with": ""}
 	if Mash.has(k):
-		var l: Array = s.dreams.keys().filter(func(q: String) -> bool: return q != k and Mash.has(q))
-		out["with"] = l[rng.randi() % l.size()]
+		var mix: Dictionary = G.flags.get("mix", {}) # once it's mixed it stays mixed, however many dreams there come to be
+		if not s.dreams.has(mix.get(k, "")):
+			var l: Array = s.dreams.keys().filter(func(q: String) -> bool: return q != k and Mash.has(q))
+			mix[k] = l[rng.randi() % l.size()]
+			G.flags["mix"] = mix
+		out["with"] = mix[k]
 	return out
 
 
-func _steps(k: String, tens: int) -> Array:
+func _steps(k: String) -> Array:
 	var q := now()
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(q.seed)
 	var d: Dream = s.dreams[k]
-	var id := "r_%d" % tens
+	var id := "r_%s_" % k # not a number: the story can grow, and a saved game has to find its way back
 	var out := []
 	if q["with"] == "":
 		var kinds := ["chase", "clean", "lost", "odd", "count", "stars", "sled"]
-		for i in 2: out += r._job(kinds.pop_at(rng.randi() % kinds.size()), tens * 10 + i, rng)
+		for i in 2: out += r._job(kinds.pop_at(rng.randi() % kinds.size()), "%s_%d" % [k, i], rng)
 		return out
 	var m := r.mash
 	var b: Dream = s.dreams[q["with"]]
@@ -169,6 +180,13 @@ func arrive() -> void:
 	if q["with"] != "":
 		r.mash.arrive()
 		_met(q)
+	leave_note()
+
+
+## One in every dream, till it's found. If it was missed in the story, it's still there on the rounds.
+func leave_note() -> void:
+	var q := r.now()
+	if int(G.flags.get("notes", 0)) == 0: g.bark("There's a bit of paper in here somewhere. I can hear it.")
 	if G.did("noted_" + q.key) or g.place.things.has("w_note"): return
 	var at: Vector3 = r._spots(8, int(q.seed) + 90, 12.0)[7]
 	s.dream().add("d_note", at.x, at.z, 20, {}, {"id": "w_note", "name": "A folded note", "look": ".", "free": true})

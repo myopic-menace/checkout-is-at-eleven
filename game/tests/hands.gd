@@ -103,8 +103,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["games", "cart", "saving", "oneday"]: await jump("maureen")
-	for part: Callable in [making, pages, games, cart, saving, oneday]:
+	if only in ["games", "cart", "saving", "oneday", "again"]: await jump("maureen")
+	for part: Callable in [making, pages, games, cart, saving, oneday, again]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -547,3 +547,36 @@ func oneday() -> void:
 	await frames(90)
 	await read_on()
 	check(g.story.now.id == "room7" and not d.on() and G.tips >= 9.25, "with something in the tip jar for it")
+
+
+## Doing it all again: a new game beside the old one, with the cart, the tips and the cards brought along.
+func again() -> void:
+	await jump("rest")
+	G.step_id = "rest" # a new hand's sent back for the days they've missed
+	G.flags["nine"] = true
+	G.flags["cart"] = {"bell": 1}
+	G.tips = 40.0
+	G.keeps = [Keeps.CARDS[0], Keeps.SOAPS[0], Keeps.LOST.keys()[0]]
+	G.save()
+	var home := G.path
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	var was := JSON.stringify(Slots.read(0)) if home == Slots.file(0) else ""
+	await pick("Do it all again")
+	await frames(60)
+	await read_on()
+	check(g.playing and g.story.now.id == "maureen" and G.path != home, "it starts from the first morning, in a place of its own")
+	check(g.story.rounds.again.on() and G.tips == 40.0 and G.flags.cart.has("bell") and G.keeps.size() == 2, "with what's worth keeping")
+	check(was == "" or JSON.stringify(Slots.read(0)) == was, "and the old one's as it was")
+	check(g.story.steps.any(func(st: Dictionary) -> bool: return st.has("woven")), "there's more to do in the dreams")
+	await press(JOY_BUTTON_START)
+	await pick("To the title")
+	await frames(30)
+	await pick("New housekeeper")
+	await frames(40)
+	await press(JOY_BUTTON_START)
+	await press(JOY_BUTTON_A)
+	await frames(60)
+	await read_on()
+	check(not g.story.steps.any(func(st: Dictionary) -> bool: return st.has("woven")), "and none of it for somebody new")

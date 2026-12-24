@@ -86,7 +86,7 @@ func start() -> void:
 	rounds.clear_steps()
 	rounds.again.weave()
 	if rounds.on(): rounds.add_steps()
-	n = index.get(G.step_id, 0)
+	n = index.get(G.step_id, rounds.again.lost_step() if G.step_id.begins_with("r_") else 0)
 	running = true
 	var st: Dictionary = steps[n]
 	var spot: Variant = st.get("spot", "in")
