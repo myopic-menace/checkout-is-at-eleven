@@ -437,7 +437,12 @@ func say(who: String, text: String, alias := "") -> void:
 	if _wordy.get(who, 0) > 1:
 		heed = body(who)
 		heeding = who
-		_fetch(who)
+		if not _fetch(who) and heed and not shouting(who) and heed != stage.watch:
+			var on: Node3D = stage.watch if stage.watch and is_instance_valid(stage.watch) else you
+			if heed.global_position.distance_to(on.global_position) > maxf(17.0, stage.want_zoom * 0.9): # they can't come to you, so the picture goes to them
+				if not _peek: _was_on = [stage.watch, stage.want_zoom]
+				cam(heed)
+				_peek = true
 	var p: Person = place.folk.get(who) if place else null
 	if who == "You": p = you
 	if p and alias != "*": p.talking = 0.6 + text.length() * 0.03
@@ -458,9 +463,15 @@ func talk(lines: Array) -> void:
 		else: await say(l[0], l[1], l[2] if l.size() > 2 else "")
 	_wordy = {}
 	ui.hush()
+	if _peek and stage.watch == heed: # and back to whatever it was on
+		stage.watch = _was_on[0] if is_instance_valid(_was_on[0]) else null
+		stage.want_zoom = _was_on[1]
+	_peek = false
 	busy -= 1
 
 
+var _was_on := [null, 0.0]
+var _peek := false # the picture's gone to somebody for as long as they're talking
 var _wordy := {} # how many lines each of them has got, this time
 
 
@@ -479,12 +490,12 @@ func shouting(who: String) -> bool:
 
 
 ## Somebody with a few things to say who's nowhere near comes hurrying up, from just off the picture.
-func _fetch(who: String) -> void:
+func _fetch(who: String) -> bool:
 	var p: Person = place.folk.get(who)
-	if p == null or p != heed or p.pose != "stand" or riding or not G.place.begins_with("dream_") or shouting(who): return
-	if p.position.distance_to(you.position) < 17.0 or absf(place.floor_at(p.position) - place.floor_at(you.position)) > 2.0: return
+	if p == null or p != heed or p.pose != "stand" or riding or not G.place.begins_with("dream_") or shouting(who): return false
+	if p.position.distance_to(you.position) < 17.0 or absf(place.floor_at(p.position) - place.floor_at(you.position)) > 2.0: return false
 	var corners := place.path(you.position, p.position)
-	if corners.size() < 2: return
+	if corners.size() < 2: return false
 	var way: Array[Vector3] = [corners[0]] # a step at a time, all the way
 	for i in range(1, corners.size()):
 		var n := maxi(1, ceili(corners[i].distance_to(corners[i - 1])))
@@ -498,9 +509,14 @@ func _fetch(who: String) -> void:
 		if gone > stage.want_zoom * 0.95 and place.floor_at(way[i]) > -8.0: # out of the picture, whichever way it is
 			from = way[i]
 			break
-	if from == Vector3.INF or stop == Vector3.INF: return
+	if from == Vector3.INF or stop == Vector3.INF: return false
 	p.position = Vector3(from.x, place.floor_at(from), from.z)
-	await walk(p, stop, 8.5)
+	_come(p, who, stop)
+	return true
+
+
+func _come(p: Person, who: String, to: Vector3) -> void:
+	await walk(p, to, 8.5)
 	if not is_instance_valid(p): return
 	p.face_to(you.position)
 	if place.things.has("@" + who): place.things["@" + who].at = p.position
