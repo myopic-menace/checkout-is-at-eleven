@@ -102,6 +102,9 @@ func _one(id: String, barks: Array) -> void:
 func _visit(who: String, a: int) -> void:
 	if g.place.things.has("@" + who): return
 	var at: Vector3 = s.rounds._spots(2, a + 47, 9.0)[1]
+	for i in 6: # two can turn up in one night, and it's the same spot they'd both choose
+		if not g.place.things.keys().any(func(id: String) -> bool: return id.begins_with("@") and g.place.things[id].node.position.distance_to(at) < 1.8): break
+		at = s.rounds._spots(2, a + 48 + i, 9.0)[1]
 	if Cast.THINGS.has(who): s.dream().being(who, at.x, at.z, 45, 1.2)
 	else: s.dream().who(who, at.x, at.z, 45)
 	g.place.things["@" + who].reach = 2.4

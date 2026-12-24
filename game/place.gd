@@ -305,6 +305,7 @@ func remove(id: String) -> void:
 	var n: Node3D = things[id]["node"]
 	things.erase(id)
 	unblock(n)
+	stood = stood.filter(func(q: Array) -> bool: return q[4] != n) # or you'd get told about it after it's gone
 	n.queue_free()
 
 

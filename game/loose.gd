@@ -247,7 +247,8 @@ func _shuffle(dt: float) -> void:
 		if not is_instance_valid(q[0]): continue
 		if (Engine.get_process_frames() + i) % 24 == 0:
 			q[4] = q[2]
-			for f: Node3D in folk: q[4] = _clear_of(q[4], f.position, q[3])
+			for k in 2: # out of one person's way can be into another's
+				for f: Person in folk: q[4] = _clear_of(q[4], f._hips.global_position, q[3]) # where they are, when they've stepped aside
 		var to := _clear_of(q[4], g.you.position, q[3])
 		if q[0].position.distance_squared_to(to) < 0.0001: continue
 		q[0].position = q[0].position.lerp(to, 1.0 - exp(-dt * 12.0))
