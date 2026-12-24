@@ -125,7 +125,7 @@ func deal() -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("rounds%d%s" % [int(G.flags.get("rested", 0)), G.called])
 	var keys: Array = GUESTS.keys().filter(func(k: String) -> bool: return not loose.has(k)) # those are in the street
-	if g.robot and g.robot.only != "" and g.robot.visits == 0 and not g.robot.visitors and not g.robot.regulars: keys = g.robot.only.split(",") # it's been told which ones to look at
+	if g.robot and g.robot.only != "" and g.robot.visits == 0 and not g.robot.visitors and not g.robot.regulars and not g.robot.nights: keys = g.robot.only.split(",") # it's been told which ones to look at
 	var last: Array = G.flags.get("last_rooms", [])
 	var out := []
 	var rooms := []
@@ -181,9 +181,9 @@ func use(id: String) -> void:
 
 func to_bed() -> void:
 	if not doors() == ["yourbed"]:
-		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "They won't keep. They'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."]) == 0: return
+		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "They won't keep. They'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."], 0) == 0: return
 	else:
-		var i := await g.ask("You", "That's the lot. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit.", "Not yet."])
+		var i := await g.ask("You", "That's the lot. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit.", "Not yet."], 2)
 		if i == 2: return
 		if i == 1:
 			var was := g.busy # it's to be walked about in
@@ -191,6 +191,11 @@ func to_bed() -> void:
 			await bell.start()
 			g.busy = was
 			if not g.playing: return
+	await lie_down()
+
+
+## A night's sleep, and everything that goes on in one.
+func lie_down() -> void:
 	g.you.pose = "lie"
 	Sound.play("sleep")
 	await g.wait(1.0)
@@ -214,6 +219,7 @@ func to_bed() -> void:
 	await sandbox.morning()
 	await loose.morning()
 	await trouble.morning()
+	await s.nights.morning()
 	s.show_goal()
 	G.save()
 

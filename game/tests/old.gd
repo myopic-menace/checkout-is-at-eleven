@@ -43,6 +43,7 @@ func _open(from: String, called: String) -> void:
 	for k: String in was.keeps: if not k in G.keeps: why.append("%s has gone" % k)
 	if not g.playing or g.place == null or g.you == null or g.place.floor_at(g.you.position) <= Place.NONE + 1.0: why.append("there's nowhere to stand in %s" % G.place)
 	if g.ui.goal_label.text == "" and g.busy == 0: why.append("there's nothing to be done")
+	if was.step_id == "rest" and was.flags.get("fifteen", false) and int(was.flags.get("rested", 0)) > 1 and not was.flags.has("sandbox") and not was.flags.has("nights") and not g.story.nights.waiting(): why.append("nobody's come about the night off")
 	if not why.is_empty(): bad += 1
 	print("%s %s%s" % ["WRONG" if not why.is_empty() else "ok   ", called, "" if why.is_empty() else ": " + ", ".join(why)])
 	g._leave_place()

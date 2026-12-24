@@ -122,7 +122,7 @@ func fresh() -> void:
 # ---------------------------------------------------------------- Walt, and his list
 
 ## Whether there's time for it. Not in the middle of a chase.
-func quiet() -> bool: return G.place == "town" and s.dream() == null and not s.now.has("live") and not s.now.get("auto", false)
+func quiet() -> bool: return G.place == "town" and s.dream() == null and not s.now.has("live") and not s.now.get("auto", false) and not s.rounds.bell.on
 
 
 func walt() -> bool:
@@ -164,7 +164,8 @@ func mend(id: String) -> void:
 		var from := 0
 		while true: # six won't fit, so it's three and then the rest
 			var some := l.slice(from, from + 3)
-			var k := await g.ask("Walt", "What color?", some.map(func(q: Array) -> String: return q[0]) + ["What else is there?"])
+			var k := await g.ask("Walt", "What color?", some.map(func(q: Array) -> String: return q[0]) + ["What else is there?"], -2)
+			if k == -2: return # nothing's been paid
 			if k < 3:
 				c = some[k][1]
 				coat = some[k][0]
@@ -265,7 +266,7 @@ func _rush() -> void:
 	Sound.play("ding")
 	await g.talk([["Bev", ["Here they come. Don't make eye contact with the big table.", "Hands washed? Doesn't matter. ORDER UP!", "It's a full house. There's a man brought his own stool."][randi() % 3]]])
 	var fed := int(await g.play(Works.Rush.new({})))
-	G.flags["last_rush"] = today()
+	if fed > 0: G.flags["last_rush"] = today() # nobody's held to one they walked straight out of
 	var best := int(G.flags.get("best_rush", 0))
 	if fed > 0: g.tip(fed * 0.75)
 	G.flags["best_rush"] = maxi(best, fed)
@@ -275,7 +276,9 @@ func _rush() -> void:
 
 ## One story a night. It has to be dark.
 func _fire() -> void:
-	if not quiet(): return
+	if not quiet():
+		await g.talk(["Not now. You've got your hands full."])
+		return
 	var resting: bool = G.step_id == "rest"
 	if _once("fire"):
 		await g.talk(["It's down to the red bits. They're the best bits, but they don't talk."])

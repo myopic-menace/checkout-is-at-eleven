@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.9.13"
+const VERSION := "0.10.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -10,7 +10,6 @@ static var me: Game
 
 var stage: Stage
 var ui: UI
-var steady: Steady
 var story: Story
 var place: Place
 var you: Person
@@ -61,6 +60,7 @@ func _ready() -> void:
 	ride = Ride.new(self)
 	me = self
 	get_tree().auto_accept_quit = false # so it can be saved first
+	get_tree().root.add_child.call_deferred(Nudge.new(self))
 	get_window().window_input.connect(Controls.note) # before any page takes it
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Controls.set_up()
@@ -77,8 +77,6 @@ func _ready() -> void:
 	ui = UI.new()
 	ui.stage = stage
 	add_child(ui)
-	steady = Steady.new(self)
-	get_tree().root.add_child.call_deferred(steady) # last of everything, so the stick goes by it before it gets to a page
 	story = Story.new()
 	stage.dim = func(x: float) -> float: return story.rounds.trouble.dim(x) if story.rounds else 1.0
 	story.g = self
@@ -102,7 +100,6 @@ func _studio() -> void:
 
 ## The places that aren't on screen aren't in the tree, so nothing else would tidy them away.
 func _exit_tree() -> void:
-	if is_instance_valid(steady): steady.queue_free()
 	for p: Variant in towns.values():
 		if is_instance_valid(p) and not p.is_inside_tree(): p.free()
 	towns = {}
@@ -201,9 +198,9 @@ func begin(old_one: bool) -> void:
 
 
 ## Saved, wherever you're standing.
-func _keep() -> void:
+func _keep() -> bool:
 	if you and place and G.place == "town" and not story.now.has("live"): G.at = [you.position.x, 0, you.position.z]
-	G.save()
+	return G.save()
 
 
 static var tame := false # a test that presses anything at all, and mustn't shut the game
@@ -238,18 +235,34 @@ func pause(why := "It'll wait for you.") -> void:
 			if is_instance_valid(m): m.robot = true
 			out.call(), 0, "Nobody will mind. It gets done, and you get on."]) # it knows how to finish by itself
 	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag(), 0, "Things from dreams, postcards, and who wants what."])
+	if story.rounds.bell.on and not midway: rows.append(["That's enough bells", func() -> void: out.call(); story.rounds.bell.left = 0.0, 0, "The night's added up, and you go to bed."])
 	rows.append(["What was said", func() -> void: _over(Said.new({"back": close_top})), 0, "In case somebody was talking while you were."])
 	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
 	if not midway:
 		rows.append(["To the title", func() -> void:
 			out.call()
-			_keep()
-			_leave_place()
-			title(), 0, "It's saved on the way."])
+			_kept_or(func() -> void:
+				_leave_place()
+				title()), 0, "It's saved on the way."])
 	rows.append(["Stop for today", func() -> void:
-		if not midway: _keep()
-		leave(), 0, "Saves, and shuts the game." if not midway else "Next time starts from just before this bit."])
+		if midway: leave()
+		else:
+			close_top()
+			get_tree().paused = false
+			_kept_or(leave), 0, "Saves, and shuts the game." if not midway else "Next time starts from just before this bit."])
 	_over(Mini.Menu.new({"head": "On your break", "sub": why, "rows": rows, "back": out}))
+
+
+## Saves, and then does that. If it couldn't be saved, they hear about it first.
+func _kept_or(then: Callable) -> void:
+	if _keep():
+		then.call()
+		return
+	Sound.play("bad")
+	get_tree().paused = true
+	var out := func() -> void: get_tree().paused = false; close_top()
+	_over(Mini.Menu.new({"head": "It wouldn't save", "sub": "There might be no room left on the disk. The last time it did save is still there.", "back": out,
+		"rows": [["Try again", func() -> void: out.call(); _kept_or(then)], ["Carry on playing", out], ["Go anyway", func() -> void: out.call(); then.call(), 0, "You'd start from the last time it saved."]]}))
 
 
 ## A page that goes on while everything else has stopped.
@@ -260,6 +273,10 @@ func _over(m: Mini) -> void:
 
 func _leave_place() -> void:
 	playing = false
+	push = Vector3.ZERO # nothing one game was doing to them goes into the next
+	jump = 0.0
+	steer = 1.0
+	boost = 1.0
 	story.stop()
 	ui.hush()
 	ui.quiet()
@@ -279,8 +296,8 @@ func settings() -> void:
 	var on := func(k: bool) -> String: return "on" if k else "off"
 	var rows := [
 		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Every button, on a controller and a keyboard. You can move any of them."],
-		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 2],
-		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 2],
+		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
+		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
 		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
 		[func() -> String: return "Bigger words: " + ("off" if not Settings.big else "on" if not Settings.huge else "as big as they go"), func(way: int) -> void:
 			var to := posmod((0 if not Settings.big else 1 if not Settings.huge else 2) + way, 3)
@@ -450,7 +467,7 @@ func put_you(at: Vector3, turn := 45.0) -> void:
 	_y = at.y
 	_going = Vector3.ZERO
 	_trail = []
-	cart.position = at - you.facing() * 1.1
+	cart.position = place.slide(at, you.facing() * -1.1)
 	cart.position.y = at.y
 	stage.focus = at + Vector3(0, 0.8, 0)
 
@@ -588,13 +605,14 @@ func _lean(dt: float) -> void:
 	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
 
-func ask(who: String, text: String, options: Array) -> int:
+## With `out`, B gets them out of it, and that's what it answers.
+func ask(who: String, text: String, options: Array, out := -1) -> int:
 	busy += 1
 	await _floor()
 	ui.say(who, text)
 	if not robot:
 		while not ui.line_done(): await get_tree().process_frame
-	ui.ask(options)
+	ui.ask(options, out)
 	var i: int = 0
 	if robot:
 		await get_tree().process_frame
@@ -784,7 +802,7 @@ func _process(dt: float) -> void:
 	if place == null or you == null: return
 	dt = minf(dt, 0.1)
 	if playing: G.seconds += dt
-	if busy == 0: _move(dt)
+	if busy == 0 and ui.over.get_child_count() == 0: _move(dt)
 	else:
 		ride.off()
 		_going = Vector3.ZERO
@@ -803,7 +821,7 @@ func _process(dt: float) -> void:
 	stage.want_close = 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.09 if ride.on else 1.0
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
 	_lean(dt)
-	if busy == 0:
+	if busy == 0 and ui.over.get_child_count() == 0:
 		var closer := Input.get_axis("g_near", "g_farther")
 		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))
 	if playing: Sound.air(_air(), 1.0 if not ui.talk.visible else 0.5)

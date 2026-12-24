@@ -383,6 +383,7 @@ func finish_line() -> void:
 
 
 func _next_words() -> String:
+	if _asking: return "%s  %s" % [Controls.key("back"), "never mind"] if _out != -1 else ""
 	var long := Said.lines.size() > 12 and not G.did("told_hurry") # they might like to know
 	return "%s  next%s" % [Controls.key("use"), ", or hold it down to hurry" if long else ""]
 
@@ -391,13 +392,17 @@ func line_done() -> bool:
 	return _full
 
 
-func ask(options: Array) -> void:
+var _out := -1 # what B says, if it says anything
+
+
+func ask(options: Array, out := -1) -> void:
 	_asking = true
+	_out = out
 	_asked = 0.0
 	_options = options
 	talk.visible = true
 	finish_line()
-	talk_more.text = ""
+	talk_more.text = _next_words()
 	_choice = 0
 	for c in choices.get_children():
 		c.queue_free()
@@ -438,7 +443,7 @@ func _too_soon() -> bool:
 func _pick(i: int) -> void:
 	if not _asking:
 		return
-	if i < _options.size(): Said.note("", "> " + str(_options[i]), DIM)
+	if i >= 0 and i < _options.size(): Said.note("", "> " + str(_options[i]), DIM)
 	_asking = false
 	Sound.play("pick", -8.0)
 	for c in choices.get_children():
@@ -466,13 +471,16 @@ func handle(e: InputEvent) -> bool:
 		if n == 0:
 			return true
 		if e.is_action_pressed("g_down"):
-			_choice = Steady.along(_choice, 1, n)
+			_choice = Nudge.along(_choice, 1, n)
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_up"):
-			_choice = Steady.along(_choice, -1, n)
+			_choice = Nudge.along(_choice, -1, n)
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_use"):
 			if not _too_soon(): _pick(_choice)
+			return true
+		elif e.is_action_pressed("g_back") and _out != -1:
+			if not _too_soon(): _pick(_out)
 			return true
 		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + n:
 			_pick(e.keycode - KEY_1)
@@ -510,13 +518,14 @@ func goal(text: String, sub := "") -> void:
 
 
 var _goal_words := "" # with the buttons still to be filled in
-var _was_pad := false
+var _was_on := 0
 
 
 ## He's put the keyboard down, or picked it up.
 func _buttons() -> void:
-	if _was_pad == Controls.pad: return
-	_was_pad = Controls.pad
+	var now := Controls.now()
+	if _was_on == now: return
+	_was_on = now
 	goal_sub.text = Controls.words(_goal_words)
 	if talk_more.text != "": talk_more.text = _next_words()
 

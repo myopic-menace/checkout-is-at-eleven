@@ -144,6 +144,9 @@ func _spell() -> void:
 	get_parent().add_child(Slots.Naming.new({"was": called, "head": "What do they call you?", "then": func(to: String) -> void: called = to}))
 
 
+func carries(way: String) -> bool: return way in ["up", "down"]
+
+
 func _input(e: InputEvent) -> void:
 	if ended or get_index() != get_parent().get_child_count() - 1: return
 	# the name can be typed as well
@@ -158,10 +161,10 @@ func _input(e: InputEvent) -> void:
 			return
 	if at == 0 and e is InputEventKey and e.pressed and e.keycode not in [KEY_ENTER, KEY_LEFT, KEY_RIGHT, KEY_UP, KEY_DOWN, KEY_ESCAPE]: return
 	if e.is_action_pressed("g_back") and not e is InputEventMouseButton: end(-1.0)
-	elif e.is_action_pressed("g_down"): at = Steady.along(at, 1, rows.size()); Sound.play("tick", -14.0)
-	elif e.is_action_pressed("g_up"): at = Steady.along(at, -1, rows.size()); Sound.play("tick", -14.0)
-	elif e.is_action_pressed("g_right"): turn(1) if rows[at][0] != "done" and not (Steady.again and rows[at][0] == "any") else null
-	elif e.is_action_pressed("g_left"): turn(-1) if rows[at][0] != "done" and not (Steady.again and rows[at][0] == "any") else null
+	elif e.is_action_pressed("g_down"): at = Nudge.along(at, 1, rows.size()); Sound.play("tick", -14.0)
+	elif e.is_action_pressed("g_up"): at = Nudge.along(at, -1, rows.size()); Sound.play("tick", -14.0)
+	elif e.is_action_pressed("g_right"): turn(1) if rows[at][0] != "done" and not (Nudge.again and rows[at][0] == "any") else null
+	elif e.is_action_pressed("g_left"): turn(-1) if rows[at][0] != "done" and not (Nudge.again and rows[at][0] == "any") else null
 	elif e.is_action_pressed("g_use") and rows[at][0] == "name":
 		Sound.play("pick", -8.0)
 		get_viewport().set_input_as_handled()

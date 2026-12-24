@@ -103,13 +103,16 @@ func choose() -> void:
 		end(1.0)
 
 
+func carries(_way: String) -> bool: return true
+
+
 func _input(e: InputEvent) -> void:
 	if ended: return
 	var n := many()
 	if big:
-		if e.is_action_pressed("g_right") or e.is_action_pressed("g_next"): at = Steady.along(at, 1, n)
-		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_prev"): at = Steady.along(at, -1, n)
-		elif pressed(e) or e.is_action_pressed("g_back"): big = false
+		if e.is_action_pressed("g_right") or e.is_action_pressed("g_next"): at = Nudge.along(at, 1, n)
+		elif e.is_action_pressed("g_left") or e.is_action_pressed("g_prev"): at = Nudge.along(at, -1, n)
+		elif pressed(e) or e.is_action_pressed("g_back") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_pause"): big = false
 		else: return
 		move(0)
 	elif e.is_action_pressed("g_back") or e.is_action_pressed("g_bag") or e.is_action_pressed("g_pause"): end(1.0)
@@ -257,11 +260,16 @@ func _draw() -> void:
 			var k := 300.0 / maxf(pic.get_width(), pic.get_height())
 			var s := Vector2(pic.get_size()) * k
 			draw_texture_rect(pic, Rect2(x + Vector2(168, 150) - s / 2, s), false)
-		text(x + Vector2(0, 350), Keeps.called(l[at]), 27, UI.AMBER, Kit.bold)
-		para(Kit.ui, x + Vector2(0, 384), Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22, -1, UI.TEXT)
+		var tall := Kit.bold.get_multiline_string_size(Keeps.called(l[at]), HORIZONTAL_ALIGNMENT_LEFT, 336, 27).y
+		para(Kit.bold, x + Vector2(0, 350), Keeps.called(l[at]), HORIZONTAL_ALIGNMENT_LEFT, 336, 27, -1, UI.AMBER)
+		para(Kit.ui, x + Vector2(0, 384 + tall - Kit.bold.get_height(27)), Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22, -1, UI.TEXT)
 	if big and at < l.size():
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.02, 0.05, 0.9))
 		var pic := Keeps.pic(l[at])
 		var k := minf((size.x - 80) / pic.get_width(), (size.y - 80) / pic.get_height())
 		var s := Vector2(pic.get_size()) * k
 		draw_texture_rect(pic, Rect2((size - s) / 2, s), false)
+		var words := "%s %s  the next one     %s  put it down" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")]
+		var w := Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 36
+		draw_rect(Rect2(size.x / 2 - w / 2, size.y - 50, w, 36), Color(0.05, 0.03, 0.08, 0.86))
+		middle(Vector2(size.x / 2, size.y - 25), words, 21, UI.TEXT)

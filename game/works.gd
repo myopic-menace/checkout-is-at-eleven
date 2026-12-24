@@ -22,10 +22,12 @@ class List extends Mini:
 
 	func row(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-560, -222 + i * 41), Vector2(470, 37))
 
+	func carries(_way: String) -> bool: return true
+
 	func _input(e: InputEvent) -> void:
 		if ended: return
-		if e.is_action_pressed("g_down"): at = Steady.along(at, 1, ids.size()); Sound.play("tick", -14.0)
-		elif e.is_action_pressed("g_up"): at = Steady.along(at, -1, ids.size()); Sound.play("tick", -14.0)
+		if e.is_action_pressed("g_down"): at = Nudge.along(at, 1, ids.size()); Sound.play("tick", -14.0)
+		elif e.is_action_pressed("g_up"): at = Nudge.along(at, -1, ids.size()); Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(-1.0)
 		elif e is InputEventMouseMotion:
 			for i in ids.size():
@@ -470,6 +472,8 @@ class Guests extends Mini:
 	func cell(i: int) -> Rect2:
 		var w := 690.0 / cols
 		return Rect2(size / 2 + Vector2(-566 + (i % cols) * w, -218 + i / cols * 122), Vector2(w - 8, 114))
+
+	func carries(_way: String) -> bool: return true
 
 	func _input(e: InputEvent) -> void:
 		if ended: return

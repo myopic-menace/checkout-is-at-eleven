@@ -12,6 +12,7 @@ func _ready() -> void:
 	Nods.always = true
 	var all := ["plain", "town", "town", "town", "hall"] # nothing mended, and then once for each sort of motel it can be
 	for d: String in g.story.dreams: all.append("dream_" + d)
+	for d: String in Nights.ORDER: all.append("dream_" + d)
 	G.flags["regulars"] = {} # and everything anybody's ever left there
 	for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
 	G.flags["choices"] = {}
@@ -97,7 +98,20 @@ func town(g: Game) -> int:
 	add_child(p)
 	G.place = "town"
 	var said := {}
+	for k: String in [""] + Nights.ORDER: # the story, and then every chapter that comes after it
+		if k != "":
+			G.flags["night"] = k
+			g.story.nights.add_steps()
+		_steps(g, t, p, said, k)
+	G.flags.erase("night")
+	g.story.nights.clear_steps()
+	for w: String in said: print("town, %s: %s" % [said[w], w])
+	return said.size()
+
+
+func _steps(g: Game, t: Town, p: Place, said: Dictionary, chapter: String) -> void:
 	for st: Dictionary in g.story.steps:
+		if st.id.begins_with("x_") != (chapter != "") or st.get("place", "town") != "town": continue
 		g.story.n = g.story.index[st.id]
 		g.story.now = st
 		G.step_id = st.id
@@ -113,5 +127,3 @@ func town(g: Game) -> int:
 				if f.pose == "stand" and p.hits(f.position, 0.15): said["%s at %s is standing in something" % [a, f.position.snappedf(0.1)]] = st.id
 				for b: String in p.folk:
 					if a < b and f.position.distance_to(p.folk[b].position) < 0.7: said["%s and %s are in one another at %s" % [a, b, f.position.snappedf(0.1)]] = st.id
-	for w: String in said: print("town, %s: %s" % [said[w], w])
-	return said.size()

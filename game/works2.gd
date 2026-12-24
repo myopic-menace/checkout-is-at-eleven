@@ -14,6 +14,8 @@ class Strings extends Mini:
 
 	func cell(i: int) -> Rect2: return Rect2(size / 2 + Vector2(-566 + (i % 2) * 318, -226 + i / 2 * 168), Vector2(306, 156))
 
+	func carries(_way: String) -> bool: return true
+
 	func _input(e: InputEvent) -> void:
 		if ended: return
 		var n: int = o.rows.size()
@@ -191,6 +193,8 @@ class Catalogue extends Mini:
 		if ended: _view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 	func cell(r: int, c: int) -> Rect2: return Rect2(size / 2 + Vector2(-566 + c * 218, -192 + r * 78), Vector2(210, 60))
+
+	func carries(_way: String) -> bool: return true
 
 	func _input(e: InputEvent) -> void:
 		if ended: return

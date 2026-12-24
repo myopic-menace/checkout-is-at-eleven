@@ -769,6 +769,49 @@ def eleven():
     t.save('eleven', 0.2)
 
 
+def sea():
+    # it's come in, and it's had to duck
+    t = Tune(96, 78)
+    back(t, 'G Em C D G Bm C D Em Bm C G Am C D G', 6, bass, pad, 0.24, 0.06, 'long')
+    back(t, 'G Em C D G Bm C D Em Bm C G Am C D G', 6, bass, ep, 0.0, 0.06, 'roll')
+    t.line(squeeze, 'D5:3 B4:2 D5:1 G5:3 E5:3 C5:2 E5:1 G5:2 E5:1 D5:6 B4:2 D5:1 G5:2 A5:1 F#5:3 D5:3 E5:2 G5:1 C5:3 A4:2 B4:1 D5:3', 0.1, 0, -0.2)
+    t.line(slide, 'G5:3 E5:2 G5:1 F#5:3 D5:3 E5:2 C5:1 E5:2 G5:1 D5:3 B4:3 C5:2 E5:1 A5:3 G5:2 E5:1 C5:3 D5:2 E5:1 F#5:2 A5:1 G5:3 -:3', 0.13, 48, -0.1)
+    t.line(box, '-:3 D6:1 G6:1 B6:1 -:6 -:3 E6:1 G6:1 C7:1 -:6 ' * 4, 0.06, 0, 0.5)
+    t.save('sea', 0.21)
+
+
+def moon():
+    # somebody's left the light on
+    t = Tune(72, 62)
+    back(t, 'Cmaj Am7 Fmaj G7 Em Am7 Dm7 G7 Fmaj Fm Cmaj A7 Dm7 G7 Cmaj Cmaj Fmaj Em Dm7 Cmaj Fmaj G7 Cmaj G7', 3, bass, ep, 0.22, 0.1, 'waltz')
+    t.line(box, 'G5:2 E5:1 C6:3 A5:2 F5:1 B5:3 G5:2 B5:1 E6:2 C6:1 A5:1 F5:1 D5:1 G5:3 A5:2 C6:1 G#5:3 G5:2 E5:1 C#6:3 D6:2 A5:1 B5:2 F5:1 E5:3 -:3', 0.14, 0, 0.1)
+    t.line(slide, 'A5:2 F5:1 G5:3 F5:2 D5:1 E5:3 A5:1 C6:1 A5:1 B5:2 G5:1 C6:3 -:3', 0.1, 48, -0.2)
+    t.line(bell, '-:2 G6:1 -:9 ' * 6, 0.035, 0, 0.5)
+    t.save('moon', 0.18)
+
+
+def winter():
+    # it isn't stopping. It's only sat down for a minute
+    t = Tune(64, 84)
+    back(t, 'Am7 Em Fmaj Cmaj Am7 Em Fmaj G7 Cmaj G7 Am7 Fmaj Cmaj G7 Fmaj Cmaj', 4, bass, pad, 0.22, 0.07, 'long')
+    t.line(pizz, 'A3:.5 E4:.5 C4:.5 E4:.5 -:2 E3:.5 B3:.5 G3:.5 B3:.5 -:2 F3:.5 C4:.5 A3:.5 C4:.5 -:2 C4:.5 G4:.5 E4:.5 G4:.5 -:2 ' * 4, 0.13, 0, -0.35)
+    t.line(bell, 'E5:1.5 A5:.5 C6:2 B5:1 G5:1 E5:2 A5:1 C6:1 F5:2 G5:3 -:1 E5:1.5 A5:.5 C6:1 E6:1 D6:1 B5:1 G5:2 A5:1 C6:1 D6:2 B5:3 -:1', 0.09, 0, 0.2)
+    t.line(reed, 'G5:2 E5:1 G5:1 B5:2 D5:2 C5:1 E5:1 A5:2 G5:1 F5:1 C5:2 E5:1.5 D5:.5 E5:1 G5:1 F5:1 D5:1 B4:2 A4:1 C5:1 F5:1 A5:1 G5:3 -:1', 0.085, 32, -0.1)
+    t.beat_(brush, 'x---x---', 1, 0.05, 0.3)
+    t.save('winter', 0.18)
+
+
+def you():
+    # button eleven, for once, for whoever's always been playing it
+    t = Tune(96, 60)
+    back(t, 'Fmaj Cmaj Dm7 Am7 Bb Fmaj Gm C7 Fmaj Cmaj Dm7 Am7 Bb C7 Fmaj Fmaj Bb Am7 Gm Dm7 Bb Am7 Gm C7 Fmaj Cmaj Dm7 Am7 Bb C7 Fmaj Fmaj', 3, bass, ep, 0.22, 0.09, 'waltz')
+    t.line(slide, 'A4:2 C5:1 G4:3 F4:2 A4:1 E4:3 D4:1 F4:1 A#4:1 A4:3 G4:1 A#4:1 D5:1 C5:3 A4:2 C5:1 G5:3 F5:2 A4:1 C5:3 D5:1 F5:1 D5:1 C5:1 A#4:1 G4:1 F4:3 -:3', 0.14, 0, -0.1)
+    t.line(squeeze, 'D5:2 F5:1 E5:3 D5:2 A#4:1 A4:3 A#4:1 D5:1 F5:1 E5:2 C5:1 D5:3 E5:3', 0.07, 48, 0.2)
+    t.line(box, 'A5:2 C6:1 G5:3 F5:2 A5:1 E5:3 D5:1 F5:1 A#5:1 C6:1 A#5:1 G5:1 F5:3 -:3', 0.13, 72, 0.25)
+    t.line(pad, 'A3+C4+F4:6 F3+A3+D4:6 D4+F4+A#4:6 C4+F4+A4:6', 0.04, 72, -0.2)
+    t.save('you', 0.18)
+
+
 # ------------------------------------------------------------ and noises
 
 def noises():
@@ -812,7 +855,7 @@ def cats():
     put('sounds', 'purr', 2.2 * x * np.minimum(1, t / 0.25) * np.minimum(1, (2.6 - t) / 0.5))
 
 
-ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, party, lift, museum, beacon, china, bag, eleven, noises, cats]
+ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, party, lift, museum, beacon, china, bag, eleven, sea, moon, winter, you, noises, cats]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

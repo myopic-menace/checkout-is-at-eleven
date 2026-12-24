@@ -62,6 +62,10 @@ func _process(dt: float) -> void:
 	queue_redraw()
 
 
+## Whether holding that way goes on down the list (see nudge.gd). Not in a game: there it means something else.
+func carries(_way: String) -> bool: return false
+
+
 func auto() -> void:
 	end(1.0)
 
@@ -232,8 +236,10 @@ class Menu extends Mini:
 	func auto() -> void:
 		if o.has("auto"): go(o.auto, 1)
 
+	func carries(way: String) -> bool: return way in ["up", "down"] or turns(at_) and rows[at_][0] is Callable and "%" in String(rows[at_][0].call())
+
 	func turns(i: int) -> bool:
-		return rows[i].size() > 2 and int(rows[i][2]) >= 1
+		return rows[i].size() > 2 and int(rows[i][2]) == 1
 
 	func row_rect(i: int) -> Rect2:
 		var h := minf(46.0, (size.y - 210.0) / rows.size())
@@ -244,17 +250,17 @@ class Menu extends Mini:
 		if ended or not is_visible_in_tree() or get_index() != get_parent().get_child_count() - 1:
 			return
 		if e.is_action_pressed("g_down"):
-			at_ = Steady.along(at_, 1, rows.size())
+			at_ = Nudge.along(at_, 1, rows.size())
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_up"):
-			at_ = Steady.along(at_, -1, rows.size())
+			at_ = Nudge.along(at_, -1, rows.size())
 			Sound.play("tick", -14.0)
 		elif e.is_action_pressed("g_use"):
 			get_viewport().set_input_as_handled()
 			go(at_, 1)
-		elif e.is_action_pressed("g_right") and turns(at_) and (not Steady.again or int(rows[at_][2]) == 2):
+		elif e.is_action_pressed("g_right") and turns(at_):
 			go(at_, 1)
-		elif e.is_action_pressed("g_left") and turns(at_) and (not Steady.again or int(rows[at_][2]) == 2):
+		elif e.is_action_pressed("g_left") and turns(at_):
 			go(at_, -1)
 		elif (e.is_action_pressed("g_back") or e.is_action_pressed("g_pause")) and on_back.is_valid():
 			get_viewport().set_input_as_handled()

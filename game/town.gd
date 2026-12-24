@@ -228,6 +228,7 @@ func jobs() -> Array:
 	var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k)).size()
 	if socks > 0 and not s.rounds.day.on(): out.append({"id": "socks", "at": "@Doris", "goal": "Take Doris %s" % ("an odd sock" if socks == 1 else "%d odd socks" % socks)})
 	for id: String in s.rounds.trouble.errand(): out.append({"id": "trouble", "at": id, "goal": s.rounds.trouble.notes()[0][0]})
+	for id: String in s.nights.errand(): out.append({"id": "night", "at": id, "goal": s.nights.notes()[0][0]})
 	return out
 
 
@@ -251,17 +252,17 @@ func notes() -> Array:
 	if s.now.get("goal", "") != "": out.append([s.now.goal, false, "story"])
 	for q: Dictionary in jobs():
 		var near := whereabouts(q.at)
-		if q.id != "trouble": out.append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
+		if q.id not in ["trouble", "night"]: out.append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): out.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
-	out.append(["Soaps, hidden about in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 else ""], soaps == 6])
+	out.append(["Kinds of soap found, in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 else ""], soaps == 6])
 	if G.day > 3:
 		var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
 		out.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
 		out.append(["Kit does things for carts, if you've got tips to spend", false])
 	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
-	out = s.rounds.trouble.notes() + s.rounds.sandbox.notes() + out + s.rounds.loose.notes()
+	out = s.nights.notes() + s.rounds.trouble.notes() + s.rounds.sandbox.notes() + out + s.rounds.loose.notes()
 	out += s.rounds.season.notes() + s.manner.notes() + s.between.notes() + s.rounds.again.notes() + s.cats.notes()
 	if G.flags.has("pairs"): out.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
@@ -301,6 +302,7 @@ func part() -> String:
 func settle() -> void:
 	if p == null or not is_instance_valid(p): return
 	s.cabins.settle()
+	s.nights.dress()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
@@ -311,6 +313,7 @@ func settle() -> void:
 	s.between.guests(extra)
 	s.nods.guests(extra)
 	s.rounds.loose.guests(extra)
+	s.nights.guests(extra)
 	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
 	var l := s.rounds.sandbox.spots(SPOTS)
@@ -386,6 +389,7 @@ func use(id: String) -> bool:
 			return true
 		"news":
 			var l := s.rounds.loose.news()
+			if not s.nights.news().is_empty(): l = s.nights.news()
 			await g.talk(l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s))
 			return true
 		"shelf":
@@ -398,7 +402,7 @@ func use(id: String) -> bool:
 				await s.rounds.to_bed()
 				return true
 			if G.step_id.begins_with("o_"):
-				if await g.ask("You", "You're in the middle of something.", ["Best get on with it.", "Leave it. It'll keep, or it won't."]) == 1: await s.rounds.leave_off()
+				if await g.ask("You", "You're in the middle of something.", ["Best get on with it.", "Leave it. It'll keep, or it won't."], 0) == 1: await s.rounds.leave_off()
 				return true
 			await g.talk(["Not yet. The sheets are cold, and there's things to do."])
 			return true
@@ -429,10 +433,12 @@ func breakfast() -> void:
 	var all := MENU.duplicate()
 	if s.fixup.did("diner"): all = [MENU[0], MENU[1], MENU[2]] # there's another half to it now
 	var other: Array = [MENU[3]] + Fixup.EXTRAS
-	var i := await g.ask("Bev", "Dream breakfasts. Whatever you have, you'll have it in there with you. What'll it be?", all.map(func(q: Array) -> String: return q[0]) + (["What's on the other half?"] if all.size() == 3 else []))
+	var i := await g.ask("Bev", "Dream breakfasts. Whatever you have, you'll have it in there with you. What'll it be?", all.map(func(q: Array) -> String: return q[0]) + (["What's on the other half?"] if all.size() == 3 else []), -2)
+	if i == -2: return
 	if i >= all.size():
 		all = other
-		i = await g.ask("Bev", "New. I say new. They were in the freezer. One of them was humming.", all.map(func(q: Array) -> String: return q[0]))
+		i = await g.ask("Bev", "New. I say new. They were in the freezer. One of them was humming.", all.map(func(q: Array) -> String: return q[0]), -2)
+		if i == -2: return
 	G.done("ate_%d" % (G.day + int(G.flags.get("rested", 0))))
 	G.flags["ate"] = all[i][1]
 	Sound.play("munch")
@@ -448,7 +454,7 @@ func fed(dreaming: bool) -> void:
 
 
 func chat(who: String) -> void:
-	if await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
+	if await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
 	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await s.week.shop()
