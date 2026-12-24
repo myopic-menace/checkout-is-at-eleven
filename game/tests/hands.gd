@@ -128,6 +128,16 @@ func making() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(40)
 	check(page() is Maker, "a new housekeeper gets made")
+	await press(JOY_BUTTON_DPAD_UP) # round to the bottom and back
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(page() is Slots.Naming, "A on the name opens the letters")
+	var spell := page() as Slots.Naming
+	spell.name_ = Array("Megan     ".split(""))
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(page() is Maker and (page() as Maker).called == "Megan", "and any name at all can be spelled")
 	await press(JOY_BUTTON_B)
 	await frames(10)
 	check(page() is Game.TitlePage and g.busy == 0, "B goes back to the title")
@@ -713,6 +723,14 @@ func saving() -> void:
 	await frames(90)
 	await read_on()
 	check(g.playing and g.story.now.id == "room7" and G.tips == 12.5 and G.called == "Robin", "going back picks up where you were")
+	Settings.level = 0 # how they like it goes with their game
+	Settings.save()
+	G.save()
+	Settings.level = 2 # and somebody else has had a go since
+	Settings.take_theirs()
+	check(Settings.level == 0, "and it's as hard as they'd set it, whoever's played since")
+	Settings.level = 1
+	Settings.save()
 	# somebody who put one to one side, the way it used to be
 	var f := FileAccess.open("user://hands.json.old", FileAccess.WRITE)
 	f.store_string(JSON.stringify({"step_id": "two", "called": "Before", "flags": {}, "day": 2}))

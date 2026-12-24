@@ -202,12 +202,23 @@ class Naming extends Mini:
 	var name_: Array = []
 	var at := 0
 
+	var _held := 0.0 # how long a letter's been being flicked through
+
+	## A saved game's name; or anybody's, with "was" and "then", which is given it.
 	func begin() -> void:
-		var was := Slots.label(o.page.all[o.slot]).left(LONG)
+		var was: String = (o.was if o.has("was") else Slots.label(o.page.all[o.slot])).left(LONG)
 		for i in LONG: name_.append(was[i] if i < was.length() else " ")
 		at = mini(was.length(), LONG - 1)
 
 	func words() -> String: return "".join(name_).strip_edges()
+
+	## Held up or down, the letters run on.
+	func step(dt: float) -> void:
+		var way := int(Input.is_action_pressed("g_up")) - int(Input.is_action_pressed("g_down"))
+		_held = _held + dt if way != 0 else 0.0
+		if _held > 0.4:
+			_held -= 0.075
+			turn(way)
 
 	func cell(i: int) -> Rect2: return Rect2(size.x / 2 - 325 + i * 65, size.y / 2 - 40, 58, 74)
 
@@ -252,8 +263,13 @@ class Naming extends Mini:
 	func done_at() -> Rect2: return Rect2(size.x / 2 - 130, size.y / 2 + 90, 260, 50)
 
 	func done() -> void:
-		var d: Dictionary = o.page.all[o.slot].duplicate(true)
 		if words() == "": return
+		if o.has("then"):
+			o.then.call(words())
+			Sound.play("item")
+			out()
+			return
+		var d: Dictionary = o.page.all[o.slot].duplicate(true)
 		d["label"] = words()
 		if not d.has("when"): d["when"] = Slots.when(o.slot, d)
 		Slots.write(o.slot, d)
@@ -263,11 +279,12 @@ class Naming extends Mini:
 
 	func out() -> void:
 		ended = true
-		o.page.game.close_top()
+		if o.has("then"): queue_free()
+		else: o.page.game.close_top()
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.02, 0.07, 0.95))
-		middle(Vector2(size.x / 2, size.y / 2 - 110), "What's it called?", 46, UI.PINK, Kit.neon)
+		middle(Vector2(size.x / 2, size.y / 2 - 110), o.get("head", "What's it called?"), 46, UI.PINK, Kit.neon)
 		for i in LONG:
 			var c := cell(i)
 			draw_rect(c, Color(1.0, 0.3, 0.42, 0.45) if i == at else Color(1, 1, 1, 0.07))

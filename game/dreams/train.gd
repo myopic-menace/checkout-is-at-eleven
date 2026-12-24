@@ -131,7 +131,7 @@ func _dark() -> void:
 
 func _lamp(id: String) -> void:
 	Sound.play("flutter")
-	g.bark({"lamp0": "It sneezes, and lights.", "lamp1": "There's a moth asleep in it. It's got a ticket.", "lamp2": "On. And there was something in the tunnel. It was a tablecloth."}[id])
+	g.bark(["It sneezes, and lights.", "There's a moth asleep in it. It's got a ticket.", "On. And there was something in the tunnel. It was a tablecloth."][clampi(so_many("train_lamps"), 0, 2)])
 	after("train_lamps:" + id)
 	await g.wait(0.5)
 

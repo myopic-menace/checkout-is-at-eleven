@@ -51,7 +51,7 @@ func build() -> void:
 	for q: Array in FOLK: who(q[0], q[1], q[2], q[3])
 	for i in 12:
 		add(["waitbench", "suitcase", "suitcase"][i % 3], [48, 50, 51.4, 66, 68, 69, 20, 22, 23.4, 38, 40, 41.2][i], [50, 51.4, 50.6, 44, 45.6, 44.6, 50, 51.2, 50.4, 38, 39.4, 38.6][i], i * 20, {}, {"solid": true})
-	for i in 11: add("lamppost", [88, 80, 70, 62, 50, 40, 32, 22, 14, 76, 60][i], [52, 58, 40, 52, 40, 48, 60, 40, 46, 30, 30][i], 0, {}, {"solid": true})
+	for i in 11: add("lamppost", [88, 80, 70, 67, 50, 40, 32, 22, 14, 76, 60][i], [52, 58, 40, 52, 40, 48, 60, 40, 46, 30, 30][i], 0, {}, {"solid": true})
 	for i in 30: add("d_star", fmod(i * 17.7, 100.0), fmod(i * 11.3, 30.0), i * 30, {}, {"s": 0.4 + (i % 3) * 0.2}).position.y = 14.0 + (i % 5) * 2.0
 	p.add_thing("@Room 11", _face(), "Room 11", "", 6.0)
 	p.things["@Room 11"].at = Vector3(38.0, 0, 27.0)
@@ -156,8 +156,10 @@ func _form(_id: String) -> void:
 	G.flags["until"] = till
 	await g.talk([[["Ada", "Five more minutes."], "She licks the pencil. She looks at the hill, and she does a sum on her fingers.", ["Ada", "At that size, that's about nine hundred years."]], [["Ada", "\"Whenever they like.\" There isn't a box for that. I'll draw one."]], [["Ada", "Eleven. Eleven what, dear?"], ["You", "It doesn't say."], ["Ada", "...No. It never did, did it?"]]][till])
 	Sound.play("stamp")
+	g.cam(Vector3(46, 4, 32), 40.0)
 	await g.talk(["She stamps it. It's a big stamp. It's brass, and it's never been used, and it says GRANTED.", ["Room 11", "...is that... am i ALLOWED?..."], ["Ada", "It's been stamped, love."], ["Room 11", "...oh..."], ["Room 11", "...oh, but what about... they're on their WAY. they've walked all that... there's only the one of me in here, and it's..."],
 		["You", "Budge up."], ["Room 11", "...what?..."], ["You", "It zips. There's another half. There's another PILLOW. You've been on the one side of it for a hundred and eleven years. Who did you think that was FOR?"], ["Room 11", "..."], ["Room 11", "...i just always sleep on this side..."]])
+	g.cam_back()
 	Sound.play("chime")
 
 

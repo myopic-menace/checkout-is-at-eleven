@@ -206,12 +206,12 @@ func _pushing(dt: float) -> bool:
 	_hurt = maxf(0.0, _hurt - dt)
 	g.push = Vector3.ZERO
 	if rim and _hurt <= 0.0 and wrapf(was - a, -180, 180) >= 0.0 and wrapf(_red - a, -180, 180) < 0.0 and absf(wrapf(was - a, -180, 180)) < 20.0:
-		if _safe(): g.bark(["Whoosh. She doesn't even look at you.", "Over the top of your hat. \"TICK,\" she says, like it's your fault."].pick_random())
+		if _safe(): g.bark(pick("tick", ["Whoosh. She doesn't even look at you.", "Over the top of your hat. \"TICK,\" she says, like it's your fault.", "You breathe in. She goes by. You breathe out.", "She's singing under her breath. It's all the one note."]))
 		else:
 			_hurt = 0.7
 			Sound.play("bonk")
 			g.stage.shake = 0.4
-			g.bark(["\"TOCK!\" says the red one.", "She sweeps you back a bit. She's very thorough.", "You've been ticked off."].pick_random())
+			g.bark(pick("tock", ["\"TOCK!\" says the red one.", "She sweeps you back a bit. She's very thorough.", "You've been ticked off.", "\"I haven't got all DAY!\" She has. That's all she's got.", "You're a second behind. She's taken it personally.", "That's going to be a bruise at about quarter past."]))
 	if _hurt > 0.0: g.push = (_on(a - 6.0) - _on(a)).normalized() * 7.0
 	elif rim and wrapf(a - _hand, -180, 180) > -5.0 and wrapf(a - _hand, -180, 180) < 9.0: # behind it, or just about under it: it goes where you go
 		var to := minf(_hand + dt * 30.0 * (1.0 if g.robot == null else 4.0), _hand + maxf(0.0, wrapf(a + 5.0 - _hand, -180, 180)))

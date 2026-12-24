@@ -53,6 +53,10 @@ jobs:
           for i in 0 1 2 3; do HOME=$(mktemp -d) timeout 150 godot --headless --fixed-fps 60 --path game res://tests/looks.tscn -- --shape=$i > looks$i.log 2>&1 & done; wait
           cat looks?.log | grep "WRONG\|LOOKS\|SCRIPT ERROR" || true
           [ "$(cat looks?.log | grep -c "LOOKS PASSED")" = 4 ] && ! grep -q "SCRIPT ERROR" looks?.log
+      - name: Nothing you need is hidden behind anything
+        run: |
+          HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 60 --path game res://tests/seen.tscn 2>&1 | tee seen.log
+          grep -q "SEEN: everything" seen.log && ! grep -q "SCRIPT ERROR" seen.log
       - name: Saved games from old versions open where they were
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --fixed-fps 60 --path game res://tests/old.tscn 2>&1 | tee old.log

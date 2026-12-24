@@ -12,6 +12,7 @@ func _ready() -> void:
 	var out := "/tmp/look"
 	if "--big" in OS.get_cmdline_user_args():
 		Settings.big = true
+		Settings.huge = "--huge" in OS.get_cmdline_user_args()
 		Settings.apply()
 	G.path = "user://look.json"
 	G.looks = Maker.usual()
@@ -154,6 +155,9 @@ func _open(g: Game, what: String) -> void:
 			g._over(Said.new({"back": g.close_top}))
 		"maker": g.play(Maker.new())
 		"title": g.title()
+		"remind":
+			G.said = [["Maureen", "You're late. You're not late. I say it to everybody.", "ffffff"]]
+			g.play(Remind.new({"days": 14, "story": g.story}))
 		"bed": g.play(Small.Bed.new({}))
 		"bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all": g.play(Beds.of(what.get_slice("_", 1), {"who": "Dr. Lindqvist", "c": ["3a7a72", "e0a030", "5a5ab8", "c84a4a", "8a5a9a"][["bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all"].find(what)], "motif": ["bed_all", "bed_lumps", "bed_shake", "bed_chase", "bed_pair"].find(what)}))
 		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))

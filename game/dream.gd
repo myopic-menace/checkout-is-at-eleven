@@ -141,6 +141,20 @@ func node(id: String) -> Node3D: return p.things[id].node if p.things.has(id) el
 func you() -> Vector3: return g.you.position
 
 
+## How many of a step's things were done before this one. What's said about the last of them ought to be said last.
+func so_many(step: String) -> int:
+	return G.flags.keys().filter(func(k: String) -> bool: return k.begins_with(step + ":")).size()
+
+
+var _hats := {}
+## One of these, and not one that's been said lately: they all get a turn first.
+func pick(hat: String, l: Array) -> String:
+	if _hats.get(hat, []).is_empty():
+		_hats[hat] = l.duplicate()
+		_hats[hat].shuffle()
+	return _hats[hat].pop_back()
+
+
 ## Grows something, or shrinks it to nothing.
 func grow(n: Node3D, to: float, secs := 0.6) -> void:
 	if n == null or not is_instance_valid(n): return

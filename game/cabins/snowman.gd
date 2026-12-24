@@ -111,7 +111,7 @@ func _hello1(_id: String) -> void:
 func _pail(id: String) -> void:
 	Sound.play("rustle", -4.0, 0.6)
 	gone(id)
-	g.bark({"pail0": "Damp. Not wet. There's a crab in it, supervising.", "pail1": "This lot's got a shell in. It'll do for the front door.", "pail2": "Last one. It came out in the shape of a bucket. Very promising."}[id])
+	g.bark({"pail0": "Damp. Not wet. There's a crab in it, supervising.", "pail1": "This lot's got a shell in. It'll do for the front door.", "pail2": "It came out in the shape of a bucket. Very promising."}[id])
 	await g.wait(0.4)
 	if not ["pail0", "pail1", "pail2"].any(func(q: String) -> bool: return p.things.has(q)):
 		Sound.play("good")

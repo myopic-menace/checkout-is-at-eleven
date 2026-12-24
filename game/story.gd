@@ -142,6 +142,8 @@ func start() -> void:
 	if n > 0: # the first morning has an entrance of its own
 		await g.go(st.get("place", "town"), spot, 45.0)
 		if goes != mine: return # they were out of the door again before the lights were up
+	if g.away >= 3: await g.play(Remind.new({"days": g.away, "story": self}))
+	g.away = 0
 	await begin_step()
 	rounds.day.pay()
 	await rounds.sandbox.welcome()
@@ -157,7 +159,6 @@ func strangers() -> void:
 	rounds.sandbox._talked = {}
 	rounds.sandbox.nosy._said = []
 	rounds.sandbox.field._seen = {}
-	Said.lines.clear()
 
 
 func stop() -> void:

@@ -131,7 +131,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(w, 1.4, w)
 			for i in 3: m.box(v(0, 0.24 + i * 0.44, 0), v(w - i * 0.9, 0.46, w - i * 0.9), Color("b8a888").lightened(i * 0.08), 13)
 			for x: float in [-1.0, 1.0]: m.ball(v(x * w * 0.4, 1.0, w * 0.4), Vector3.ONE * 0.24, Color("ffd080"), 0, 1.6)
-			if o.has("words"): m.box(v(0, 0.55, w / 2 + 0.04), v(w * 0.62, 0.62, 0.1), GOLD, 0, 0.15).say(v(0, 0.55, w / 2 + 0.11), v(0, 0, 0), str(o.words), 0.42, INKY)
+			if o.has("words"): m.box(v(0, 0.55, w / 2 + 0.04), v(w * 0.8, 0.95, 0.1), GOLD, 0, 0.15).say(v(0, 0.55, w / 2 + 0.11), v(0, 0, 0), str(o.words), 0.78, INKY)
 			m.light(v(0, 2.0, w * 0.5), Color("ffc878"), 2.4, w * 1.6)
 		"d_bigspoonup":
 			m.size = v(0, 0, 0)

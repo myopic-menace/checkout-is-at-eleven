@@ -149,7 +149,7 @@ func _rolling(dt: float) -> bool:
 		add("d_yarnbit", m.x, m.z, rad_to_deg(atan2(at_.x - _yarn.x, at_.z - _yarn.z)), {}, {}).position.y = p.floor_at(m) + 0.08
 		_yarn = at_
 	if was.distance_to(_ball.position) > 0.01 and randf() < dt * 1.5: Sound.play("thud", -16.0, 0.6)
-	if randf() < dt * 0.06: g.bark(["Rumble. It's very soft, for a rumble.", "It's unwinding. It's having a lovely time.", "A sock looks up, and gets out of the way."].pick_random())
+	if randf() < dt * 0.06: g.bark(pick("wool", ["Rumble. It's very soft, for a rumble.", "It's unwinding. It's having a lovely time.", "A sock looks up, and gets out of the way.", "It's picked up a button on the way. It isn't saying whose.", "There's a mitten going round in there, waving every time it comes up.", "You've got fluff up to the elbows. You could knit yourself a second you.", "It goes over a small dune, and the dune's wearing a hat now."]))
 	return done
 
 

@@ -201,7 +201,7 @@ func _write(dt: float) -> bool:
 		_line += dt * 0.036 * Settings.by(0.8, 1.0) * (1.0 if g.robot == null else 2.5)
 		while _dots < int(_line * 80.0): _ink(_dots / 80.0)
 		if randf() < dt * 3.0: Sound.play("pick", -16.0, randf_range(0.6, 0.8))
-	elif randf() < dt * 0.3: g.bark("It's stopped. It's waiting for you. It's tapping.")
+	elif randf() < dt * 0.3: g.bark(pick("wait", ["It's stopped. It's waiting for you. It's tapping.", "It draws a small clock in the margin, and looks at you.", "It's got its hand up. It's a pencil. It's ALL hand.", "It writes \"HELLO?\", and rubs it out.", "It's balancing on its point. It's showing off till you get back."]))
 	return _line >= 1.0
 
 

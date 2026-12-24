@@ -126,7 +126,7 @@ func _red(_id: String) -> void:
 
 func _storm(id: String) -> void:
 	await g.wait(0.5)
-	g.bark({"storm0": "Six years of \"I'll call him on the weekend\". Gone.", "storm1": "It thunders in the bag for a bit, then has a nap.", "storm2": "The line hums. It's clear all the way through."}[id])
+	g.bark(["Six years of \"I'll call him on the weekend\". Gone.", "It thunders in the bag for a bit, then has a nap.", "The line hums. It's clear all the way through."][clampi(so_many("phones_storm"), 0, 2)])
 
 
 func _fetch(_id: String) -> void:
