@@ -366,6 +366,15 @@ func _spots(n: int, seed_: int, apart := 7.0) -> Array:
 	return out
 
 
+## Somewhere to stand that nobody's standing in already.
+func by_nobody(seed_: int) -> Vector3:
+	var at := Vector3.ZERO
+	for i in 8:
+		at = _spots(1, seed_ + i * 101)[0]
+		if not g.place.things.keys().any(func(id: String) -> bool: return id.begins_with("@") and (g.place.things[id].at * Vector3(1, 0, 1)).distance_to(at) < 2.4): break
+	return at
+
+
 ## The weather in there, and anything else that's to do with this time and no other.
 func dress(d: Dream) -> void:
 	if not on(): again.dress(d)
@@ -449,7 +458,7 @@ func _cleaned(id: String, q: Array) -> void:
 
 func _put_caller(who_: String, a: int) -> void:
 	if g.place.things.has("@" + who_): return
-	var at: Vector3 = _spots(1, a + 5)[0]
+	var at := by_nobody(a + 5)
 	s.dream().being(who_, at.x, at.z, 45, 1.2)
 	g.place.things["@" + who_].reach = 2.6
 
