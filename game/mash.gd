@@ -53,7 +53,7 @@ const MIND := {
 		"voice": "There's {stuff} in the second act! It's getting a bigger hand than I am!", "lost": "I went off on the LEFT. I've never gone off on the left. Nobody told me it was {place}!", "met": "{who} has NOTES. They're good ones. I've written them on my cuff.", "swap": "Give me {thing}, and I'll give you the performance of a LIFETIME. It needn't be mine."},
 	"tide": {"mix": ["Low", "Tide"], "place": "the seaside, and it's coming in", "stuff": "sea",
 		"leak": [["d_coral", {"c": "ff7a8a"}, 1.1], ["d_paperboat", {}, 1.6], ["d_buoy", {}, 1.4], ["d_weedrock", {"n": 2}, 1.1], ["d_bubbles", {}, 1.3]],
-		"things": [["d_paperboat", {}, 1.0, "A paper boat"], ["d_coral", {"c": "ffb05a"}, 0.6, "A bit of coral"], ["d_buoy", {}, 0.8, "A buoy"]], "run": ["paper boats", "d_paperboat", "It says it was only going round the corner.", 0.9],
+		"things": [["d_paperboat", {}, 1.0, "A paper boat"], ["d_coral", {"c": "ffb05a"}, 0.6, "A bit of coral"], ["d_buoy", {}, 0.8, "A buoy"]], "run": ["paper boats", "d_paperboat", "It says it was only going around the corner.", 0.9],
 		"voice": "I swallowed some {stuff} on length nine. I did stop. I asked whose it was. Nobody KNEW.", "lost": "I came up for air, and it was {place}. Do you know which way the wall is?", "met": "We've been the other side of a wall all week, me and {who}. I knocked. I got a knock BACK.", "swap": "I'd stop swimming for {thing}. I've stopped for less. I stopped for a cookie."},
 	"train": {"mix": ["The Night", "Train"], "place": "a railway, and it's running", "stuff": "sheep",
 		"leak": [["d_sheep", {"n": 0, "hat": 2}, 1.4], ["d_glimlamp", {"lit": 1}, 1.3], ["d_sheep", {"n": 0, "hat": 3}, 1.2], ["d_quilthill", {}, 0.35], ["d_glimlamp", {"lit": 1}, 1.0]],
@@ -102,7 +102,7 @@ const MIND := {
 	"socks": {"mix": ["The Sock", "Desert"], "place": "a desert, and it wants darning", "stuff": "lambswool",
 		"leak": [["d_bigsock", {"c": "c85a4a", "w": "f0e0c0"}, 0.5], ["d_wool", {}, 0.5], ["d_loner", {"n": 1}, 1.4], ["d_oddsock", {"n": 3}, 2.0], ["d_loner", {"n": 3}, 1.2]],
 		"things": [["d_loner", {"n": 0}, 0.8, "A sock, standing up"], ["d_wool", {}, 0.24, "A ball of wool"], ["d_moth", {}, 0.5, "A moth in a bow tie"]], "run": ["odd ones", "d_loner", "It only wanted to be asked.", 0.6],
-		"voice": "There's {stuff} all through the whites, dear. It won't come out. It says it's comfortable.", "lost": "I only leant in to see if there was one left at the back. And I've come out in {place}.", "met": "I've done {who} a bit of darning. They hadn't even noticed the hole. You could see right THROUGH it.", "swap": "That's never {thing}! I'd give you a pair for that. A real pair."},
+		"voice": "There's {stuff} all through the whites, dear. It won't come out. It says it's comfortable.", "lost": "I only leaned in to see if there was one left at the back. And I've come out in {place}.", "met": "I've done {who} a bit of darning. They hadn't even noticed the hole. You could see right THROUGH it.", "swap": "That's never {thing}! I'd give you a pair for that. A real pair."},
 	"clock": {"mix": ["Lake", "Clock"], "place": "a lake, and it's nearly eleven", "stuff": "minutes",
 		"leak": [["d_minute", {}, 1.4], ["d_numeral", {"n": 11}, 0.7], ["d_giantclock", {}, 0.3], ["d_numeral", {"n": 3}, 0.6], ["d_minute", {}, 1.1]],
 		"things": [["d_minute", {}, 0.8, "A minute, in hand"], ["d_numeral", {"n": 5}, 0.35, "A five"], ["toolbox", {}, 0.8, "A box of wrenches"]], "run": ["minutes", "d_minute", "Got one. Take it. Sit down with it.", 0.6],
@@ -111,13 +111,13 @@ const MIND := {
 		"leak": [["d_pear", {}, 1.0], ["d_pricetag", {"words": "$9"}, 1.3], ["d_pear", {}, 0.7], ["d_pricetag", {"words": "FREE"}, 1.3], ["crate", {}, 1.2]],
 		"things": [["d_pear", {}, 0.35, "A pear, very nearly ready"], ["d_pricetag", {"words": "50c"}, 0.7, "A price"], ["crate", {}, 0.7, "A crate, to stand on"]], "run": ["windfalls", "d_pear", "It says Thursday. About four.", 0.24],
 		"voice": "Somebody's gone and put {stuff} on my stall! I could SELL that! I'm not going to. But I COULD.", "lost": "I followed a customer. They said they were just looking. They were just looking at {place}!", "met": "I gave {who} a jar of air. For NOTHING. They opened it! They said it was LOVELY!", "swap": "What d'you want for {thing}? No, hang on. What d'you want for it that ISN'T money?"},
-	"exam": {"mix": ["The Field", "Exam"], "place": "an examination, and I have not revised", "stuff": "pencil shavings",
+	"exam": {"mix": ["The Field", "Exam"], "place": "an examination, and I have not studied", "stuff": "pencil shavings",
 		"leak": [["d_desk", {}, 1.2], ["d_paperstack", {}, 1.4], ["d_rubber", {}, 0.7], ["d_qmark", {}, 0.6], ["d_desk", {}, 1.0]],
 		"things": [["d_paperstack", {}, 0.7, "Some answers"], ["d_rubber", {}, 0.4, "An eraser that says OOPS"], ["d_qmark", {}, 0.32, "A question"]], "run": ["loose questions", "d_qmark", "It doesn't know, either.", 0.26],
 		"voice": "There is {stuff} in the data. I have drawn round it. It is now the best part of the graph.", "lost": "I sat down at the wrong desk. I put up my hand. Nobody came. I am in {place}, I think. I do not KNOW.", "met": "I asked {who}, \"How did you sleep?\", and then I LISTENED. It took an hour. It was very good.", "swap": "Is that {thing}? I should like to study it. I should like to study it by having it."},
 	"garden": {"mix": ["The Vegetable", "Garden"], "place": "somebody's garden, and somebody LIVES in it", "stuff": "soup",
 		"leak": [["d_sprout", {"n": 2}, 1.4], ["d_bigtom", {}, 0.9], ["d_sprout", {"n": 1}, 1.2], ["d_beanpole", {"h": 4.0}, 1.0], ["d_veghouse", {"n": 2}, 0.5]],
-		"things": [["d_sprout", {"n": 3}, 0.8, "An onion, in good spirits"], ["d_bigtom", {}, 0.4, "A tomato"], ["d_sprout", {"n": 4}, 0.7, "A shy beetroot"]], "run": ["vegetables", "d_sprout", "\"I've got a MEETING,\" it says.", 0.7],
+		"things": [["d_sprout", {"n": 3}, 0.8, "An onion, in good spirits"], ["d_bigtom", {}, 0.4, "A tomato"], ["d_sprout", {"n": 4}, 0.7, "A shy beet"]], "run": ["vegetables", "d_sprout", "\"I've got a MEETING,\" it says.", 0.7],
 		"voice": "Found {stuff} in the soup. Left it in. It's better.", "lost": "Went out for a carrot. It's {place}. Didn't get the carrot.", "met": "{who} had two bowls. Said why. We talked. I TALKED.", "swap": "Is that {thing}? ...I'd put that on the hatch. So I could look at it."},
 	"orbit": {"mix": ["Breakfast,", "in Orbit"], "place": "a diner, hon, only there's no DOWN", "stuff": "coffee",
 		"leak": [["d_toastrock", {"n": 1}, 0.6], ["d_stool0", {}, 1.3], ["d_regular", {"n": 2}, 1.0], ["d_plate0", {"n": 1}, 1.8], ["d_star", {"s": 1.6}, 1.0]],
@@ -153,7 +153,7 @@ const PIECES := ["jelly", "train", "orbit", "lift", "china"]
 ## What anybody says about a thing that isn't theirs.
 const NOT_MINE := ["It's very nice. It isn't mine.", "No. Mine had a name on it. It was my name.", "I've never seen it before. It's looking at me as though I have.", "I'd remember that.", "I had one just like it. No, I didn't."]
 const NOT_BIG := ["NOT MINE. I HAVE LICKED IT, SO IT COULD BE.", "NO. BUT I WILL LOOK AFTER IT. FOR EVER.", "THIS IS NOT MINE. THIS SMELLS OF SOMEBODY'S UNCLE."]
-const TORN := ["It's shut. Something on the other side said \"oh\".", "That's pressed flat. It'll have a crease in it, but so has everybody.", "Like a trouser leg. A trouser leg with a noise behind it.", "It hissed, and it went, and it left a very small draft.", "There. You can hardly see the join."]
+const TORN := ["It's shut. Something on the other side said \"oh\".", "That's pressed flat. It'll have a crease in it, but so has everybody.", "Like a pants leg. A pants leg with a noise behind it.", "It hissed, and it went, and it left a very small draft.", "There. You can hardly see the join."]
 const LOOKS := ["Hang on. What's THAT?", "Ooh. Can I just look at this?", "Wait. I've got a stone in my shoe. It's a good one.", "I've stopped. I don't know why.", "Is this bit always like this?"]
 const LOOKS_BIG := ["SMELL. THERE IS A SMELL.", "WAIT. THIS BIT.", "I HAVE TO STOP HERE. IT'S IMPORTANT."]
 

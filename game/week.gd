@@ -104,7 +104,7 @@ func _four(_id: String) -> void:
 
 
 func _leon(_id: String) -> void:
-	await g.talk([["Leon", "I've only done the one length today. I got to the end and there was a chap there, so I asked him how he was."], ["You", "And how was he?"], ["Leon", "He's got a BAD KNEE! He's called Ron! I've been swimming past Ron since MARCH!"], ["Leon", "This was in the sink. I think it's mine, but it's got you in it. You're very small. You're on a table, running."]])
+	await g.talk([["Leon", "I've only done the one length today. I got to the end and there was a fellow there, so I asked him how he was."], ["You", "And how was he?"], ["Leon", "He's got a BAD KNEE! He's called Ron! I've been swimming past Ron since MARCH!"], ["Leon", "This was in the sink. I think it's mine, but it's got you in it. You're very small. You're on a table, running."]])
 	g.give("globe_tide")
 	g.tip(9.5)
 	g.postcard()
@@ -189,7 +189,7 @@ func _flo(_id: String) -> void:
 
 
 func _sol(_id: String) -> void:
-	await g.talk([["Sol", "(whispering) Nobody move. NOBODY MOVE."], ["Gil", "It's GONE! My PILLOW! It's got a PLAQUE!"], ["Sol", "(whispering) It hasn't gone. It's grazing."], "In the road there's a pillow the size of a bus. It's eating the grass along the edge of the tarmac, very slowly, corner by corner.",
+	await g.talk([["Sol", "(whispering) Nobody move. NOBODY MOVE."], ["Gil", "It's GONE! My PILLOW! It's got a PLAQUE!"], ["Sol", "(whispering) It hasn't gone. It's grazing."], "In the road there's a pillow the size of a bus. It's eating the grass along the edge of the asphalt, very slowly, corner by corner.",
 		["Sol", "Forty years I've waited for this. The Great Plains Bolster. They were supposed to have died out with the feather bed."], ["Gil", "I bought it in OHIO!"], ["Sol", "They migrate. They get a feeling. Something's restless under there, and they come to settle it."], ["Sol", "She'll run from you, but she won't run far. Get round behind, and walk her home."]])
 
 
@@ -240,7 +240,7 @@ func _herded(_id: String) -> void:
 
 
 func _corner(_id: String) -> void:
-	await g.talk([["Otis", "It's ticked it off. Look. Number one. It's drawn a little GLASS."], "\"2. COULD SOMEBODY DO THE CORNER BY MY FOOT. THERE'S A DRAFT.\"", ["You", "The corner of what?"], "Otis turns the lamp round and points it out of the window. Past the diner, past the shop. The edge.", ["Otis", "I was a night clerk in Phoenix. It was just drunks."]])
+	await g.talk([["Otis", "It's checked it off. Look. Number one. It's drawn a little GLASS."], "\"2. COULD SOMEBODY DO THE CORNER BY MY FOOT. THERE'S A DRAFT.\"", ["You", "The corner of what?"], "Otis turns the lamp round and points it out of the window. Past the diner, past the shop. The edge.", ["Otis", "I was a night clerk in Phoenix. It was just drunks."]])
 
 
 func _tuckin(_id: String) -> void:
@@ -267,7 +267,7 @@ func _six(_id: String) -> void:
 
 
 func _burt(_id: String) -> void:
-	await g.talk([["Burt", "I've written you a letter."], "It says: \"Dear Sir or Madam. No complaints. Yours, B.\"", ["Burt", "Took me all morning. I had to keep crossing bits out."], ["Burt", "I rang my dad. He's eighty-eight. I said, did you know? When I was asleep in the car? He said, \"Son, you weighed a ton and your eyelids were going like the clappers.\""], ["Burt", "He KNEW."]])
+	await g.talk([["Burt", "I've written you a letter."], "It says: \"Dear Sir or Madam. No complaints. Yours, B.\"", ["Burt", "Took me all morning. I had to keep crossing bits out."], ["Burt", "I called my dad. He's eighty-eight. I said, did you know? When I was asleep in the car? He said, \"Son, you weighed a ton and your eyelids were going like the clappers.\""], ["Burt", "He KNEW."]])
 	g.give("globe_gameshow")
 	g.tip(11.0)
 	g.postcard()
@@ -286,7 +286,7 @@ func _june(_id: String) -> void:
 func _nell(_id: String) -> void:
 	await g.talk([["Nell", "Every line in the valley's lit! They're all half asleep, and they're all saying the same thing! Can you do a switchboard?"], ["You", "I've done one in a forest."], ["Nell", "Then sit DOWN, love."]])
 	await g.play(Small.Board.new({"to": ["The diner", "Washer 2", "The Yawner, news desk", "The gift shop", "Dr. Lindqvist"], "calls": [
-		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else ON it!\""], ["I'm ever so sorry, I've dreamt I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
+		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else ON it!\""], ["I'm ever so sorry, I've dreamed I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
 		["My mitten's come home, and it's brought a friend.", 1, "(happy sloshing)"], ["My snow globe's snowing upwards.", 3, "\"That's a feature,\" says Kit. \"That's two dollars more.\""], ["In. Out. In. Out. I'm not a person, I'm a floor.", 4, "\"FINALLY,\" says Dr. Lindqvist. \"A primary source.\""]],
 		"wrong": ["\"We don't do that before six, hon.\"", "(angry sloshing)", "\"Is it news? Is it a goose?\"", "\"Have you tried shaking it?\"", "\"That is very interesting, but it is not science.\""]}))
 	await g.talk([["Nell", "That's the lot. No. There's one more."], "The last light's the one that isn't labelled. Nell looks at you. You pick it up.", ["Room 11", "...hello. it's only me. i don't want to be a bother..."], ["Room 11", "...number three. could somebody tell me how it all turned out. i dropped off in the middle..."], ["You", "The middle of what?"], ["Room 11", "...everything..."]])
@@ -324,8 +324,8 @@ func news() -> Array:
 
 const TALK := {
 	"Maureen": {4: ["Have a cookie. I'm having a think. I've not had one since my wedding.", "It said PLEASE. Nobody's said please since the ice machine went in."], 5: ["A glass of water. I could kick myself. I'd need somebody to hold my cardigan."], 6: ["I got the good cups out. There's one that's always been too big. I thought it was a planter."]},
-	"Otis": {4: ["I slept! I slept ALL DAY! Somebody else dreamt for me!"], 5: ["It's got lovely handwriting. You just have to stand on the roof."], 6: ["I read it the shipping news last night, through the vent. It said \"ooh\"."]},
-	"Nell": {4: ["Someone rang for Room 11. A long way off. The line was all wind.", "I said they were asleep. It said, \"Still?\""], 5: ["It's a new booking. No name. Under \"arriving\", it says \"presently\".", "It wants a double. I said, we've only the one big bed, and somebody's in it."], 6: ["My hair's gone flat on one side. That's not me. That's a change in the AIR."]},
+	"Otis": {4: ["I slept! I slept ALL DAY! Somebody else dreamed for me!"], 5: ["It's got lovely handwriting. You just have to stand on the roof."], 6: ["I read it the shipping news last night, through the vent. It said \"ooh\"."]},
+	"Nell": {4: ["Someone called for Room 11. A long way off. The line was all wind.", "I said they were asleep. It said, \"Still?\""], 5: ["It's a new booking. No name. Under \"arriving\", it says \"presently\".", "It wants a double. I said, we've only the one big bed, and somebody's in it."], 6: ["My hair's gone flat on one side. That's not me. That's a change in the AIR."]},
 	"Walt": {4: ["That's not a bearing. I've been in washers thirty years. I know a bearing."], 5: ["There's a tide mark round the parking lot. I've got a brush, but I haven't got a BRUSH brush."], 6: ["Every door shuts now. First time. They go \"click\". I stood there an hour, clicking."]},
 	"Mae": {4: ["I had a pan boil over and it was only LUKEWARM. The sea's got into everything."], 5: ["Somebody that size, and we've been sending it SOUP. I'm doing a pie. I'll need the swimming pool."], 6: ["The big pie's in. I've got it in the kiln. We haven't got a kiln. I've got it in the CLINIC."]},
 	"Bev": {4: ["On the house, hon. The house insisted."], 5: ["Its favorite song's button eleven. It's all button eleven. I've had that tune in my head since I was born."], 6: ["It's gone lovely and still. I put a cup down and it STAYED."]},
@@ -333,15 +333,15 @@ const TALK := {
 	"Gil": {4: ["Fifteen dollars. They're rested."], 5: ["If anybody asks, it's always been able to walk. It's EXTRA."], 6: ["WORLD'S LARGEST LIVE PILLOW. Do not feed. Do feed. She likes thistles."]},
 	"Dr. Lindqvist": {4: ["I am publishing. The paper is one word long. It is \"shh\"."], 5: ["It was THIRSTY. Thirty years of science, and nobody has written down \"thirsty\"."], 6: ["There is a second needle moving. On the machine that is pointing at Nebraska."]},
 	"Lou": {4: ["Quiet up there. Good quiet. I left the gate open."], 5: ["I put up a new sign. PLEASE WIPE YOUR FEET. Feels like the least we can do."], 6: ["There's tracks out past the far ridge. Old ones. I had lunch in one. It was a heel."]},
-	"Doris": {4: ["You bring me any odd socks, dear. I've got a drawer. It sighs."], 5: ["All nine mittens took a bottle. I'm shattered."], 6: ["No draft! I can peg out facing EITHER WAY!"]},
+	"Doris": {4: ["You bring me any odd socks, dear. I've got a drawer. It sighs."], 5: ["All nine mittens took a bottle. I'm beat."], 6: ["No draft! I can peg out facing EITHER WAY!"]},
 	"Pim": {4: ["Front page is \"WET\". Page two is \"WHY\"."], 5: ["I measured the pool with a goose. It's one goose down."], 6: ["I've been asked to cover EVERYTHING. That's my whole BEAT!"]},
-	"Mavis": {4: ["Still here! I've extended.", "I dreamt I was in the parking lot. I was very good at it."], 5: ["My teeth moved an inch in the glass. I said good morning to them."], 6: ["I've taken my curlers out. I feel like a flag."]},
+	"Mavis": {4: ["Still here! I've extended.", "I dreamed I was in the parking lot. I was very good at it."], 5: ["My teeth moved an inch in the glass. I said good morning to them."], 6: ["I've taken my curlers out. I feel like a flag."]},
 	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["It's an inch shallower and it's still up to my neck. That's friendship."]},
 	"Flo": {4: ["I waved from the top. Did you see? It waved back. The trees did."], 5: ["Sat down for ten minutes. ELEVEN, now."], 6: ["I've got a blister. From a BENCH. I've never been so proud."]},
 	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["It's a cloud! It's over my bed! It's called Brian!"]},
 	"June": {4: ["Five stars. Don't tell anyone."], 5: ["The snow under Room 7's door is crisp, seasonal, and in my shoe."], 6: ["Eleven."]},
 	"Cal": {4: ["...zzz..."], 5: ["...tell them... zzz... half past..."], 6: ["...there's two of 'em... zzz... one's walking..."]},
-	"Reggie": {4: ["Mustard. I told you to brace yourself."], 5: ["A gentleman never remarks upon a tide mark."], 6: ["I have bought the pillow a cravat. She wears it better than I do. We shan't speak of it."]},
+	"Reggie": {4: ["Mustard. I told you to brace yourself."], 5: ["A gentleman never remarks upon a tide mark."], 6: ["I have bought the pillow a cravat. She wears it better than I do. We won't speak of it."]},
 	"Vera": {4: ["Second draft! There's a bed in it. It's very moving."], 5: ["I've got a character who's late, and I don't know for what. I'm FURIOUS with her."], 6: ["She's not late. They said a TIME, but they never said a DAY. Oh, that's good. I need a pen."]},
 	"Dotty": {4: ["I've been awake for SIX HOURS, dear. Is it always this long?"], 5: ["I waved to a train. It was a truck. He tooted!"], 6: ["I slept straight through, and I woke up just before the good bit. That's never happened."]},
 	"Imani": {4: ["I'm staying another week. The jelly owes me an explanation."], 5: ["\"He lies DOWN\"... HA! No. Stop. I'm fine. HA!"], 6: ["I told it to the diner. The JUKEBOX laughed."]},

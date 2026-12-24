@@ -13,7 +13,7 @@ var _wet := 0.0
 func _init() -> void:
 	key = "umbrella"
 	guest = "The Umbrella"
-	titles = ["It's Raining Up", "Lost Property", "Open", "It's Raining Up, again"]
+	titles = ["It's Raining Up", "Lost and found", "Open", "It's Raining Up, again"]
 	stand = [77.0, 56.0, 0.0]
 
 
@@ -78,7 +78,7 @@ func tick(dt: float) -> void:
 		if k < 0.5 and d.length() < 2.4 and _wet <= 0.0:
 			_wet = 1.4
 			Sound.play("splash", 0.0, 0.9)
-			g.bark(["Right up the trouser leg.", "It's gone up my sleeve. It went PAST my sleeve.", "I'm wet from the knees up. That's never happened.", "It says sorry. It says it wasn't looking down."][randi() % 4])
+			g.bark(["Right up the pants leg.", "It's gone up my sleeve. It went PAST my sleeve.", "I'm wet from the knees up. That's never happened.", "It says sorry. It says it wasn't looking down."][randi() % 4])
 			g.leap(you() + (d.normalized() if d.length() > 0.1 else Vector3(1, 0, 0)) * 3.4, 2.4, 0.6)
 			return
 
@@ -157,7 +157,7 @@ func _open(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["The Umbrella", "I went past a tap this morning. On my own. I said \"good morning\" to it."]], [["The Umbrella", "I've cut my label off. Well, Walt did. I had my eyes shut."]], [["The Umbrella", "Is there any chance of rain? There isn't? Not even a bit? I'll wait."], ["The Umbrella", "I'll stand out here with it OPEN. It might see me."]], [["The Umbrella", "Soaked! Absolutely soaked! What a lovely room!"]]][ch]
+	return [[["The Umbrella", "I went past a faucet this morning. On my own. I said \"good morning\" to it."]], [["The Umbrella", "I've cut my label off. Well, Walt did. I had my eyes shut."]], [["The Umbrella", "Is there any chance of rain? There isn't? Not even a bit? I'll wait."], ["The Umbrella", "I'll stand out here with it OPEN. It might see me."]], [["The Umbrella", "Soaked! Absolutely soaked! What a lovely room!"]]][ch]
 
 
 func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}
@@ -170,4 +170,4 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["It's raining SIDEWAYS! I don't know which way to FACE! It's MARVELLOUS!", "There's a school of small umbrellas come. I've been asked to give a talk. It's called \"Open\".", "The drops are doing a formation. I'm the net."]
+func again_lines() -> Array: return ["It's raining SIDEWAYS! I don't know which way to FACE! It's MARVELOUS!", "There's a school of small umbrellas come. I've been asked to give a talk. It's called \"Open\".", "The drops are doing a formation. I'm the net."]

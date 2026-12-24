@@ -17,7 +17,7 @@ var _race := {}
 ## [whose trouble it is, what the morning says, what they say, what they say afterwards]
 const ALL := {
 	"lights": ["Walt", "All the lights have gone out.", "Something's had the plugs out. ALL the plugs. It's dark as a boot. There's three of them, up and down the street. You couldn't push them back in?", "There she goes. Don't ask me what's on that circuit. I think it's the sky."],
-	"washing": ["Doris", "The washing's made a run for it.", "I only turned my back, dear. I'd pegged them all out, and they looked at each other, and they WENT. Would you?", "That's all of them. I'll use the good pegs."],
+	"washing": ["Doris", "The laundry's made a run for it.", "I only turned my back, dear. I'd pegged them all out, and they looked at each other, and they WENT. Would you?", "That's all of them. I'll use the good pegs."],
 	"gnomes": ["Gil", "Gil's gnomes are playing hide and seek.", "They've got out. The gnomes. They're hiding. They think it's FUNNY. You can hear them giggling when you're close. It goes right through me.", "All present. That one's not mine, but he can stay."],
 	"cases": ["Nell", "There's a coach in, and nobody's carried anything.", "Three suitcases at the bus stop, and somebody's been clever with the labels. They're not numbers. They're SUMS. Could you see them to the right doors?", "All in the right rooms. I've had a word with whoever does the labels. He's five."],
 	"plates": ["Bev", "Bev's short of a pair of hands.", "Hon! I've eleven plates for the pool, and Mae's only got the two arms. Can you walk and hold still at the same time?", "Look at that. I'd have you on the floor any day. I mean serving."],
@@ -120,7 +120,7 @@ func add_steps() -> void:
 	var w := who()
 	match String(now().k):
 		"lights": out = [{"goal": "Push the plugs back in", "sub": "Follow the fizzing.", "at": ["o_plug0", "o_plug1", "o_plug2"], "verb": "Push it in", "start": _put.bind("o_plug", 3, "d_plug", {}, 0.5, "A plug"), "do": _plug}]
-		"washing": out = [{"goal": "Catch the washing", "sub": "It's got a head start, and legs.", "start": _wash, "live": func(dt: float) -> bool: return r.chase != null and r.chase.tick(dt), "bot": func() -> Vector3: return r.chase.nearest() if r.chase else g.you.position, "arrow": func() -> Vector3: return (r.chase.nearest() if r.chase else g.you.position) + Vector3(0, 1.8, 0)}]
+		"washing": out = [{"goal": "Catch the laundry", "sub": "It's got a head start, and legs.", "start": _wash, "live": func(dt: float) -> bool: return r.chase != null and r.chase.tick(dt), "bot": func() -> Vector3: return r.chase.nearest() if r.chase else g.you.position, "arrow": func() -> Vector3: return (r.chase.nearest() if r.chase else g.you.position) + Vector3(0, 1.8, 0)}]
 		"gnomes": out = [{"goal": "Find the gnomes", "sub": "Listen for the giggling.", "start": _hide, "live": _seek, "bot": _nearest_gnome}]
 		"cases":
 			var rng := _rng()
@@ -199,7 +199,7 @@ func _wash() -> void:
 	if r.chase and not r.chase.left.is_empty() and is_instance_valid(r.chase.left[0][0]): return
 	var n := 6 + int(now().seed) % 3
 	var kinds := [["d_oddsock", {"n": 0}, 1.3], ["d_mitten", {"c": "ff7ab0"}, 0.7], ["clothes", {}, 0.8], ["d_oddsock", {"n": 3}, 1.3]]
-	r.chase = Chase.on(g, "Catch the washing", _all_over(n, 3), func(i: int, at: Vector3) -> Node3D: return _add(kinds[i % 4][0], at, i * 50, kinds[i % 4][1], kinds[i % 4][2]), ["Still damp.", "In the basket.", "That's a vest. I think it's a vest.", "It was nearly at the bus stop.", "Come here. You're a TOWEL.", "It says it wanted to see the sea."], 3.8)
+	r.chase = Chase.on(g, "Catch the laundry", _all_over(n, 3), func(i: int, at: Vector3) -> Node3D: return _add(kinds[i % 4][0], at, i * 50, kinds[i % 4][1], kinds[i % 4][2]), ["Still damp.", "In the basket.", "That's a vest. I think it's a vest.", "It was nearly at the bus stop.", "Come here. You're a TOWEL.", "It says it wanted to see the sea."], 3.8)
 
 
 # ---------------------------------------------------------------- hide and seek

@@ -46,7 +46,7 @@ const OUT := {
 	"socks": ["small", "HALF OF EVERYTHING TURNS UP.", ["I found the other glove. I found the other GLOVE. I threw the first one out on Monday.", "A sock asked me if I was seeing anybody."]],
 	"clock": ["slow", "IT'S STILL TEN TO, SAYS EVERYTHING.", ["I walked across there at noon, and I got to the other side at noon.", "I'm not late. I've checked. Nobody is. It's horrible."]],
 	"pears": ["", "PRICE OF FRUIT FALLS, BOUNCES.", ["One landed on my hat. It's an improvement.", "I shook hands with a pear. It's got a very good grip."]],
-	"exam": ["small", "TOWN SITS DOWN, TURNS OVER ITS PAPER.", ["I've not revised. I'm sixty-one, I run a parking lot, and I've not REVISED.", "It only asked how I was. I put \"see over\"."]],
+	"exam": ["small", "TOWN SITS DOWN, TURNS OVER ITS PAPER.", ["I've not studied. I'm sixty-one, I run a parking lot, and I've not studied.", "It only asked how I was. I put \"see over\"."]],
 	"garden": ["small", "CARROT STANDS FOR COUNCIL.", ["I've been canvassed by a turnip. It made some good points.", "They've put a bench up. It's four inches long. It's a lovely gesture."]],
 	"orbit": ["float", "DINER LEAVES GROUND, STILL DOING LUNCH.", ["My coffee went past me. I said good morning to it.", "I jumped off the step an hour ago. I'll let you know."]],
 	"balloon": ["float", "HEADLINE DRIFTS OVER TOWN. DETAILS TO FOLLOW, SLOWLY.", ["I read the news today. I had to jump for it.", "There was a jam on Main Street. It was all balloons. They were very polite about it."]],

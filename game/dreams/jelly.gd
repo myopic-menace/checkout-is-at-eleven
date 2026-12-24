@@ -57,7 +57,7 @@ func build() -> void:
 	bed(30.0, 14.6, 0, "ff8ab0", true)
 	sock(47.8, 20.4)
 	lines = {"@Imani": [[["Imani", "Don't look at it! If you LOOK at it I'll go AGAIN!"]]], "@The Canyon": [[["The Canyon", "Mmmf."], "It's biting its lip. It's about forty feet of lip."]],
-		"@The Cherries": [[["The Cherries", "We're BOTH in it. We're a double act."]]], "@The Grapes": [[["The Grapes", "We had to vote on whether to say hello. Hello."]]], "@The Pineapple": [[["The Pineapple", "I'm from a tin. I've seen things. Mostly syrup."]]],
+		"@The Cherries": [[["The Cherries", "We're BOTH in it. We're a double act."]]], "@The Grapes": [[["The Grapes", "We had to vote on whether to say hello. Hello."]]], "@The Pineapple": [[["The Pineapple", "I'm from a can. I've seen things. Mostly syrup."]]],
 		"spoon": ["DO NOT USE EXCEPT IN CASE OF PUDDING."]}
 	fixes = {"@The Canyon": {"duster": [["The Canyon", "MMMMF! Mm! Mm-mm! (please don't)"]], "spray": [["The Canyon", "Mm. (refreshing)"]]}, "@Imani": {"duster": [["Imani", "HA! No! Stop! HA HA! I'll fall in the CUSTARD!"]]}}
 
@@ -128,7 +128,7 @@ func _fruit(id: String) -> void:
 	Sound.play("squeak", -4.0, 1.2)
 	await g.talk({"@The Cherries": [["The Cherries", "The joke? We've got the START of it!"], ["The Cherries", "\"A very big fellow walks into a motel...\""], ["You", "And?"], ["The Cherries", "And that's when we got set. We've been dining out on it for years. We've been dined ON, some of us."]],
 		"@The Grapes": [["The Grapes", "We have the middle. We had a show of hands. We haven't got hands."], ["The Grapes", "\"...and he says, 'I'd like a wake-up call.' And the girl on the desk says, 'What time?'\""], ["You", "What does he say?"], ["The Grapes", "Oh, we argue about that. It's split the bunch."]],
-		"@The Pineapple": [["The Pineapple", "I've got the bit just before the end. It's the worst bit to have."], ["The Pineapple", "\"...and he lies down, and he thinks about it, and he says...\""], ["The Pineapple", "And then somebody put the lid on."], ["You", "So nobody knows how it finishes."], ["The Pineapple", "Kid, I've been in a tin with that since 1911."]]}[id])
+		"@The Pineapple": [["The Pineapple", "I've got the bit just before the end. It's the worst bit to have."], ["The Pineapple", "\"...and he lies down, and he thinks about it, and he says...\""], ["The Pineapple", "And then somebody put the lid on."], ["You", "So nobody knows how it finishes."], ["The Pineapple", "Kid, I've been in a can with that since 1911."]]}[id])
 
 
 func _steady(id: String) -> void:

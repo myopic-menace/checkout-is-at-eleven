@@ -221,7 +221,7 @@ class Catalogue extends Mini:
 		var a := Rect2(size / 2 - Vector2(590, 330), Vector2(1180, 660))
 		draw_rect(a, Color("1a1022"))
 		draw_rect(a, UI.LINE, false, 2)
-		text(a.position + Vector2(30, 62), "The catalogue", 50, UI.PINK, Kit.neon)
+		text(a.position + Vector2(30, 62), "The catalog", 50, UI.PINK, Kit.neon)
 		var tips := "Tips $%.2f" % G.tips
 		text(Vector2(a.end.x - 30 - Kit.bold.get_string_size(tips, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x, a.position.y + 54), tips, 26, UI.AMBER, Kit.bold)
 		for c in 3:

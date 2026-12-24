@@ -29,7 +29,7 @@ func steps() -> Array:
 func build() -> void:
 	dreamland(96, 72, "24324a", 13, "8088b8", 0.44, {"bg": Color("142a48"), "sun": Color("ffb070"), "se": 1.0, "rot": Vector3(-30, 60, 0), "sat": 1.16}, "lift", 17.0)
 	p.beyond = false
-	p.spots = {"in": Vector3(82, 0, 61)}
+	p.spots = {"in": Vector3(78, 0, 62)}
 	p.low = -1.6
 	p.hole(0, 0, p.w, p.d)
 	isles = [[80.0, 56.0, 9.0], [52.0, 60.0, 8.6], [24.0, 56.0, 8.6], [16.0, 28.0, 8.6], [44.0, 34.0, 8.6], [74.0, 24.0, 8.0]]
@@ -149,10 +149,10 @@ func _rider(id: String) -> void:
 
 
 func _calls(_id: String) -> void:
-	await g.talk([["Nell", "They're all ringing DOWN, now. Sit here. Listen to what they WANT, not what they say. That's all it is, dear. That's all it's ever been."]])
+	await g.talk([["Nell", "They're all calling down, now. Sit here. Listen to what they WANT, not what they say. That's all it is, dear. That's all it's ever been."]])
 	await g.play(Small.Board.new({"to": ["The seaside", "The desert", "The snow", "The woods", "The lobby"], "calls": [
 		["I can HEAR it, but I can't see it. It's coming out of a shell.", 0, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a parcel for a Mr. Tumbleweed. He keeps leaving.", 1, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 2, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
-		["It's about the tree. It fell over, and nobody heard. I'm ringing to SAY.", 3, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 4, "\"Send him down.\" It creaks. You can hear it from here."]],
+		["It's about the tree. It fell over, and nobody heard. I'm calling to say.", 3, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 4, "\"Send him down.\" It creaks. You can hear it from here."]],
 		"wrong": ["\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night.", "\"There's nobody on the couch, dear.\" Not that one."]}))
 	await g.talk([["Nell", "You've got the ear for it. You let them finish."], "There's one little lamp still on. It's at the very top of the board, on its own.", ["You", "Who's that?"], ["Nell", "That's nobody, dear. That's an old line."], ["You", "It's lit up."], ["Nell", "It's ALWAYS lit up. You get so you can't see it."]])
 

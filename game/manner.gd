@@ -64,9 +64,9 @@ func open() -> bool: return G.day >= 4
 ## Told as the town's laid out, before it's made solid. What the visitors leave is put out with everybody else's, in regulars.gd.
 func build(p: Place) -> void:
 	var t := s.town
-	t.add("h_book", 58.7, 12.5, 0, {}, {"id": "catalogue", "name": "The catalogue", "y": 0.95, "look": "."})
+	t.add("h_book", 58.7, 12.5, 0, {}, {"id": "catalogue", "name": "The catalog", "y": 0.95, "look": "."})
 	p.things["catalogue"].use = true
-	p.things["catalogue"].verb = "Look in the catalogue"
+	p.things["catalogue"].verb = "Look in the catalog"
 	t.add("h_strings", 51.0, 10.1, 0, {}, {"id": "strings", "name": "Otis's string", "look": "."})
 	p.things["strings"].use = true
 	p.things["strings"].reach = 1.9
@@ -173,7 +173,7 @@ func _told() -> void:
 	g.ui.toast(called(), "That's what sort of motel it is, for now.", Color(INK.get(k, "7be8d8")))
 	if k == "" or G.did("told_%s%d" % [k, level(k) / 2]): return
 	G.done("told_%s%d" % [k, level(k) / 2])
-	await g.talk({"cozy": [[["Maureen", "It's gone all soft round the edges. I came in for a pen, and I sat down for an hour."], ["Maureen", "There'll be people who've been looking for somewhere like that. You'll see."]], [["Otis", "Somebody rang to ask if we were \"that nice one\". I looked round. I said, \"I think we ARE.\""], ["Otis", "There's cocoa of an evening, now. It's on the board outside."]], [["Maureen", "My mother had a chair like that. No, love, I'm all right. It's only that I'd forgotten the smell of it."]]],
+	await g.talk({"cozy": [[["Maureen", "It's gone all soft round the edges. I came in for a pen, and I sat down for an hour."], ["Maureen", "There'll be people who've been looking for somewhere like that. You'll see."]], [["Otis", "Somebody called to ask if we were \"that nice one\". I looked round. I said, \"I think we ARE.\""], ["Otis", "There's cocoa of an evening, now. It's on the board outside."]], [["Maureen", "My mother had a chair like that. No, love, I'm all right. It's only that I'd forgotten the smell of it."]]],
 		"fancy": [[["Reggie", "One noticed. One said nothing. One went and changed one's socks."], ["Nell", "I've started saying \"good evening\" on the phone. At nine in the MORNING."]], [["Gil", "I've put the word \"bespoke\" on the jars. I don't know what it means. They're nineteen dollars now."], ["Nell", "People keep arriving, and wanting to be ANNOUNCED. It's on the board outside, of an evening. You've got the lungs for it."]], [["June", "I came down for a glass of water, and I was handed it. On a cushion. I have run out of numbers."]]],
 		"odd": [[["Walt", "I'm not saying anything. I walked past it. It said good morning. I said good morning."], ["Walt", "There'll be all sorts, now. There's sorts we haven't had."]], [["Pim", "I wrote \"STRANGE\" and my typewriter said \"GO ON\"."], ["Walt", "Things have started shifting about, of a night. It's on the board. Come and see if you can tell what's moved. I can't."]], [["Dr. Lindqvist", "I have come to observe. I was asked by a lamp if I had a reservation. I said, \"Many.\""]]]}[k][clampi((level(k) - 2) / 2, 0, 2)])
 
@@ -292,7 +292,7 @@ func tonight() -> void:
 func headline() -> String:
 	var k := kind()
 	if k == "": return "WHAT SORT OF MOTEL IS IT? Readers write: \"It's got doors.\""
-	var l: Array = {"cozy": ["MAN SITS DOWN IN LOBBY. Family concerned, then join him.", "MOTEL SO COMFORTABLE, BUS LEAVES EMPTY. Driver also in.", "SLIPPER SHORTAGE. \"They're all being worn,\" says shop."], "fancy": ["GUEST ANNOUNCED TO EMPTY ROOM. \"I felt marvellous,\" says guest.", "FORK FOUND THAT NOBODY CAN IDENTIFY. It's got nine prongs.", "DOG GETS TITLE. He's an earl. He's been told."], "odd": ["LAMP CHECKS IN. Lamp checks out. Different lamp.", "STAIRS SEEN IN LOT. Didn't go anywhere. Neither did witness.", "MAN SAYS GOOD NIGHT TO WALL. Wall says it back, but only to be nice."]}[k]
+	var l: Array = {"cozy": ["MAN SITS DOWN IN LOBBY. Family concerned, then join him.", "MOTEL SO COMFORTABLE, BUS LEAVES EMPTY. Driver also in.", "SLIPPER SHORTAGE. \"They're all being worn,\" says shop."], "fancy": ["GUEST ANNOUNCED TO EMPTY ROOM. \"I felt marvelous,\" says guest.", "FORK FOUND THAT NOBODY CAN IDENTIFY. It's got nine prongs.", "DOG GETS TITLE. He's an earl. He's been told."], "odd": ["LAMP CHECKS IN. Lamp checks out. Different lamp.", "STAIRS SEEN IN LOT. Didn't go anywhere. Neither did witness.", "MAN SAYS GOOD NIGHT TO WALL. Wall says it back, but only to be nice."]}[k]
 	return l[int(G.flags.get("rested", 0)) % l.size()]
 
 

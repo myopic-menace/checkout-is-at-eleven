@@ -134,7 +134,7 @@ func tick(dt: float) -> void:
 
 func _bev(_id: String) -> void:
 	g.cam(Vector3(68, 0, 14), 44.0)
-	await g.talk(["There's a line outside Room 7. It goes round the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going round an egg."])
+	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going round an egg."])
 	g.cam_back()
 	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and I'm not being funny, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on SHIFT."],
 		"She's got a pot in each hand. She hasn't got her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])

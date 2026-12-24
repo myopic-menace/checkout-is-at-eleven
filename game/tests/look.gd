@@ -66,6 +66,7 @@ func _ready() -> void:
 		g.busy = 0
 		g.robot = Nobody.new() # no waiting about
 		var spot: Variant = f[2]
+		if f[2].begins_with("~"): spot = "@" + f[2].substr(1) # by somebody
 		if "," in f[2]: spot = Vector3(f[2].get_slice(",", 0).to_float(), 0, f[2].get_slice(",", 1).to_float())
 		await g.go(f[1], spot if f[2] != "by" else "in", 20.0)
 		g.ui.black.color.a = 0.0

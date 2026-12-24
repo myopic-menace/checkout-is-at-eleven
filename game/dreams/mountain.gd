@@ -153,7 +153,7 @@ func _sled(_id: String) -> void:
 	after("mountain_sled")
 	g.put_you(Vector3(69.0, 0, 83.6), 60)
 	await g.ui.fade(0.0, 0.5, Color.WHITE)
-	await g.talk([["The Left Mitten", "...It WAS you waving."], ["The Right Mitten", "Every day, you daft thing. Eleven o'clock."], "They don't shake hands. They sort of fold up together, the way you'd put them in a drawer.", ["Flo", "I'm going to have a sit. Don't let me get up. If I say \"right then\", stand on my foot."]])
+	await g.talk([["The Left Mitten", "...It WAS you waving."], ["The Right Mitten", "Every day, you silly thing. Eleven o'clock."], "They don't shake hands. They sort of fold up together, the way you'd put them in a drawer.", ["Flo", "I'm going to have a sit. Don't let me get up. If I say \"right then\", stand on my foot."]])
 
 
 func _bed(_id: String) -> void:

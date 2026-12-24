@@ -126,7 +126,7 @@ func _ada(_id: String) -> void:
 
 func _folk(id: String) -> void:
 	await g.talk({"@The Lamplighter": [["The Lamplighter", "Cross? I've got forty lamps, and it's always just dusk. D'you know what I'd have GIVEN for that? I'd get one lit, and I'd turn round, and it'd be morning."], ["The Lamplighter", "It let me see them all on at once. You tell it that. You tell it, all forty."]],
-		"@Mr. Tuttle": [["Mr. Tuttle", "Tuttle. Brushes. Room 10."], ["You", "Do you mind waiting?"], ["Mr. Tuttle", "Young person, I was on the road for thirty-one years. A different bed every night. I'd lie there with my shoes on. And then I put up here, and the chap next door was so QUIET."], ["Mr. Tuttle", "It's the only place that ever asked me to stop."], "He gives you a brush. It's a very good one. It's for you to keep."],
+		"@Mr. Tuttle": [["Mr. Tuttle", "Tuttle. Brushes. Room 10."], ["You", "Do you mind waiting?"], ["Mr. Tuttle", "Young person, I was on the road for thirty-one years. A different bed every night. I'd lie there with my shoes on. And then I put up here, and the fellow next door was so QUIET."], ["Mr. Tuttle", "It's the only place that ever asked me to stop."], "He gives you a brush. It's a very good one. It's for you to keep."],
 		"@The Misses Pell": [["The Misses Pell", "We were only going to stay the one night."], ["The Misses Pell", "We were going to Mother's. We'd have been in the back bedroom. For GOOD."], ["The Misses Pell", "And it's been one long evening, and we've had the window seat."], "They look at each other. They've each got one glove on, off the same pair.",
 			["The Misses Pell", "You might say thank you to it, from us. If it's awake. Which it is."]]}[id])
 
@@ -134,7 +134,7 @@ func _folk(id: String) -> void:
 func _wakes(_id: String) -> void:
 	g.cam(Vector3(34, 5, 20), 34.0)
 	await g.talk(["You go right up. The road stops at its chin.", ["You", "Housekeeping."], ["Room 11", "...zzz..."], ["You", "You're awake."], ["Room 11", "...no i'm not..."], "You sit down on the edge of the quilt. You don't say anything for a bit. It's what you'd do for anybody.",
-		["Room 11", "...is everybody very cross?..."], ["You", "I've been and asked them."], "You tell it. You tell it about the forty lamps. You tell it about the chap with the brushes. You tell it about the window seat."])
+		["Room 11", "...is everybody very cross?..."], ["You", "I've been and asked them."], "You tell it. You tell it about the forty lamps. You tell it about the fellow with the brushes. You tell it about the window seat."])
 	var w := int(G.flags.get("words", 0))
 	await g.talk(["And then you say it. You've been saying it to yourself since the diner.", ["You", Finale.WORDS[w][0]], "It's quiet."])
 	after("eleven_wake")
@@ -143,12 +143,12 @@ func _wakes(_id: String) -> void:
 	await g.wait(1.4)
 	await g.talk(["It opens its eyes.", "They're brown. You don't know why you'd thought they'd be anything else. They're as big as swimming pools, and there's a very small housekeeper in each of them.", ["Room 11", "..."], ["Room 11", "...you're LITTLE..."], ["You", "You're not."], ["Room 11", "...i know. i'm sorry. i do try and lie flat..."],
 		["Room 11", "...is it eleven?..."], ["You", "It's nearly eleven."], ["Room 11", "...then i've got to get up. they said eleven. i've got to get up, and there's a town on me. there's a SCHOOL. i can feel the little chairs..."], "There's a tear. It's about a pond. A duck comes down on it.", ["Room 11", "...i can't get up without tipping them all off. and i can't NOT..."],
-		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was cheek..."], ["You", "I'm housekeeping. Hold on. There's a FORM."]])
+		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was a lot to ask..."], ["You", "I'm housekeeping. Hold on. There's a FORM."]])
 	g.cam_back()
 
 
 func _form(_id: String) -> void:
-	await g.talk([["Ada", "Here. I had it ready the first night. I could see it was tired. And then it never rang down, and I didn't like to push it under the door."], "It's quite an ordinary form. It's in triplicate. At the top it says LATE CHECKOUT."])
+	await g.talk([["Ada", "Here. I had it ready the first night. I could see it was tired. And then it never called down, and I didn't like to push it under the door."], "It's quite an ordinary form. It's in triplicate. At the top it says LATE CHECKOUT."])
 	await g.ask("Ada", "\"Name of guest.\"", ["Room 11", "A friend", "It's never said"])
 	var why := await g.ask("Ada", "\"Reason for late checkout.\"", ["Comfy", "There's a town on the blanket", "Nobody minds"])
 	await g.talk([[["Ada", "That's the best one there is. I'll put it in capitals."], ["Ada", "\"Guest is unable to rise without upsetting school.\" That's quite in order."], ["Ada", "No. They don't, do they? I'll put that. I'll underline it. There've been enough other things underlined."]][why]])
@@ -206,5 +206,5 @@ func _bed(_id: String) -> void:
 	await g.talk(["It takes its boots off. It does it sitting on the edge of the Rockies. It puts them side by side.", "It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way.", "And you go all the way round, with everybody, and you do it properly. Hospital corners."])
 	await g.play(Small.Bed.new({"who": "everybody"}))
 	Sound.play("stamp", 0.0, 0.5)
-	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zip", "(from a very long way down) I'm a WHOLE ZIP!"]])
+	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zipper", "(from a very long way down) I'm a WHOLE ZIPPER!"]])
 	await s.finale.ending()

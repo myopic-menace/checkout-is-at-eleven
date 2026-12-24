@@ -95,7 +95,7 @@ func _iggy(_id: String) -> void:
 	await g.talk(["The lamps turn round to look at you. They're all in evening shades."])
 	g.cam_back()
 	await g.talk([["Iggy", "You're the understudy. Tell me you're the understudy."], ["You", "I'm the housekeeper."], ["Iggy", "We've ALL been the housekeeper, darling, it's a lovely part. Listen. There are two hundred people out there."], ["You", "They're lamps."], ["Iggy", "They're CRITICS. The curtain's up, the sea's on, and I don't know the play. I've never known the play. I've had this dream every night for thirty-one years."],
-		["You", "What usually happens?"], ["Iggy", "I open my mouth, and I look down, and I'm not wearing any trousers."], ["You", "You're wearing them now."], ["Iggy", "...So I am. Oh, that's NEW. Go and ask the Prompter what we're in. Quick, before they wear off."]])
+		["You", "What usually happens?"], ["Iggy", "I open my mouth, and I look down, and I'm not wearing any pants."], ["You", "You're wearing them now."], ["Iggy", "...So I am. Oh, that's NEW. Go and ask the Prompter what we're in. Quick, before they wear off."]])
 
 
 func _swan(_id: String) -> void:
@@ -133,7 +133,7 @@ func _whale(_id: String) -> void:
 
 const SCENE := [["The sea! I look upon the sea! And I say to it...", ["\"You've been ironed.\"", "\"Mother?\"", "\"Room service.\""], ["The house gasps. A lamp in row C switches itself off with emotion.", "A sob, from the balcony. The balcony's painted on.", "They ROAR. The sea takes a bow."]],
 	["And lo, a whale! O whale, what news of my brother?", ["\"He's fine. He's got a dog.\"", "\"He IS the whale.\"", "\"Which brother?\""], ["\"What kind of dog?\" shouts somebody. It brings the scene to life.", "Uproar. Nobody saw it coming, least of all the whale.", "There's a long, terrible, beautiful pause."]],
-	["Then I have but one thing left to say to you all, and it is...", ["\"Thank you for coming.\"", "\"Checkout is at eleven.\"", "\"These ARE my trousers.\""], ["He says it so quietly that two hundred lamps lean in.", "It's the best line in the play. It's the ONLY line in the play.", "They're on their feet. They haven't got feet. They're on them."]]]
+	["Then I have but one thing left to say to you all, and it is...", ["\"Thank you for coming.\"", "\"Checkout is at eleven.\"", "\"These ARE my pants.\""], ["He says it so quietly that two hundred lamps lean in.", "It's the best line in the play. It's the ONLY line in the play.", "They're on their feet. They haven't got feet. They're on them."]]]
 
 
 func _lines(_id: String) -> void:
@@ -148,7 +148,7 @@ func _lines(_id: String) -> void:
 		ig.pose = "cheer"
 		await g.talk([["Iggy", (q[1][i] as String).trim_prefix("\"").trim_suffix("\"").to_upper()], q[2][i]])
 	await g.talk([["The Prompter", "He's off the script! He's off the SCRIPT! There ISN'T a script! Get a light on him!"]])
-	await g.play(Small.Spot.new({"lines": ["\"To sleep! Perchance to... ooh, it's warm in here, isn't it.\"", "He's doing the walk.", "He's fighting the whale. The whale's letting him win.", "He's explaining the trousers.", "He's singing. He can't sing. It's WONDERFUL.", "He's stopped. He's just standing there, and they're all leaning in."]}))
+	await g.play(Small.Spot.new({"lines": ["\"To sleep! Perchance to... ooh, it's warm in here, isn't it.\"", "He's doing the walk.", "He's fighting the whale. The whale's letting him win.", "He's explaining the pants.", "He's singing. He can't sing. It's WONDERFUL.", "He's stopped. He's just standing there, and they're all leaning in."]}))
 	await g.talk([["Iggy", "..."], ["Iggy", "They're listening."], ["Iggy", "They were always just LISTENING."]])
 
 

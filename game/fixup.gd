@@ -9,7 +9,7 @@ var s: Story
 const JOBS := {
 	"sign": ["The sign", 8, "", "It says we've no room. We've always no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
 	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Wants digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
-	"doors": ["Paint the doors", 12, "", "Eleven doors, one tin. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come round to it. Same tin's there if you go off it.", Vector3(24, 0, 18)],
+	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come round to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
 	"cabin1": ["Cabin A", 14, "", "There's four cabins over the road, boarded up since '74. Under the boards there's a perfectly good cabin. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
 	"fire": ["A fire pit", 15, "cabin1", "For the evenings. You get a fire, you get folks sitting round it. You get folks sitting round it, you get stories.", "One story a night. That's not a rule. It's just how long the wood lasts.", Vector3(65.6, 0, 55.6)],
 	"diner": ["The diner's other half", 18, "", "Bev's only ever run half of it. There's a pie case under a sheet. I looked. The pies looked back.", "Three new things on the menu. I had the spaghetti. They had to let me out lengthways.", Vector3(66, 0, 31.4)],
