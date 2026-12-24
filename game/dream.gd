@@ -73,6 +73,7 @@ func _firm_up() -> void:
 		var n: Node3D = q[4]
 		if not is_instance_valid(n) or used.has(n) or not n.visible or minf(q[3].x, q[3].y) < 0.55 or q[5] < 0.5: continue
 		if absf(n.position.y - p.floor_at(n.position)) > 0.3 or n.position.distance_to(q[1]) > 0.3 or p.hits(n.position, 0.2): continue
+		if p.spots.values().any(func(at_: Vector3) -> bool: return Vector2(at_.x - n.position.x, at_.z - n.position.z).length() < maxf(q[3].x, q[3].y) * 0.7 + 0.5): continue # never on the way in
 		p.block(n.position, Vector3(q[3].x, 1.0, q[3].y) * 0.86, q[2], n)
 
 
