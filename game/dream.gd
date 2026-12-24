@@ -28,11 +28,27 @@ func again() -> void: pass
 func via(to: Vector3) -> Vector3: return to
 
 
+var _new := {} # everything it remembers, as it was before anybody had set foot in it
+
+
+## A dream can be come back to: out and in again, or the whole story a second time. It starts afresh, and after() catches it up.
+func _forget() -> void:
+	var first := _new.is_empty()
+	for q: Dictionary in get_property_list():
+		if not int(q.usage) & PROPERTY_USAGE_SCRIPT_VARIABLE or q.name in ["g", "s", "p", "key", "room", "guest", "own", "called", "lines", "fixes", "ch", "titles", "stand", "_new"]: continue
+		var is_: Variant = _new.get(q.name) if not first else get(q.name)
+		if is_ is Array or is_ is Dictionary: is_ = is_.duplicate(true)
+		if first: _new[q.name] = is_
+		else: set(q.name, is_)
+
+
 func make() -> Place:
+	_forget()
 	p = Place.new()
 	lines = {}
 	fixes = {}
 	build()
+	_firm_up()
 	if s.rounds.on(key) or s.rounds.again.on():
 		s.rounds.again._key = key # we're not there yet
 		s.rounds.dress(self)
@@ -40,13 +56,24 @@ func make() -> Place:
 	p.finish()
 	for st: Dictionary in s.steps:
 		if st.get("place", "") != "dream_" + key: continue
+		if st.get("at") is Array:
+			for id: String in st.at: # a bit of it at a time, and then the whole
+				if s.past(st.id) or G.did(st.id + ":" + id): after(st.id + ":" + id)
 		if s.past(st.id): after(st.id)
-		elif st.has("at"):
-			for id: String in s.targets(st):
-				if G.did(st.id + ":" + id): after(st.id + ":" + id)
 	if s.rounds.on(key): again()
 	if guest != own: s.manner.stand_in(self)
 	return p
+
+
+## Anything big enough to bump into that's stood on the floor, and isn't for using, can be bumped into.
+func _firm_up() -> void:
+	var used := {}
+	for id: String in p.things: used[p.things[id].node] = true
+	for q: Array in p.stood:
+		var n: Node3D = q[4]
+		if not is_instance_valid(n) or used.has(n) or not n.visible or minf(q[3].x, q[3].y) < 0.55 or q[5] < 0.5: continue
+		if absf(n.position.y - p.floor_at(n.position)) > 0.3 or n.position.distance_to(q[1]) > 0.3 or p.hits(n.position, 0.2): continue
+		p.block(n.position, Vector3(q[3].x, 1.0, q[3].y) * 0.86, q[2], n)
 
 
 func dreamland(w: int, d: int, c: String, pat: int, tint: String, glow: float, light: Dictionary, tune: String, zoom := 15.0) -> void:

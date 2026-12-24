@@ -35,9 +35,9 @@ func known() -> Array:
 	elif not rooms.is_empty(): l += ["All done for today, then. What'll you do NOW? Where? Who with?", "Finished, are you? I'd have finished, if I'd started."]
 	if G.tips >= 20.0: l.append("There's $%d in that jar of yours. It's a clear jar. I'm not made of stone." % int(G.tips))
 	elif G.tips < 5.0: l.append("I see you've been to the shop. I can see it in your jar.")
-	if r.loose._in != "": l.append("You're stood in somebody's dream. I'm only telling you what everybody's thinking.")
+	if r.loose._in != "": l.append("You're standing in somebody's dream. I'm only telling you what everybody's thinking.")
 	elif r.loose.all().size() > 1: l.append("%d dreams out, and you're having a walk. I would as well." % r.loose.all().size())
-	if G.hour >= 18.0: l += ["You're up late. I know, because so am I.", "Your light went off at ten last night. Then it went on again. Then it was a biscuit."]
+	if G.hour >= 18.0: l += ["You're up late. I know, because so am I.", "Your light went off at ten last night. Then it went on again. Then it was a cookie."]
 	if G.called != "": l += ["There goes %s. I said to them, there goes %s." % [G.called, G.called], "%s. Two sugars, sleeps on the left. Don't ask me how I know." % G.called, "Morning, %s. I've told everybody you were coming." % G.called if G.hour < 12.0 else "Afternoon, %s. You're later than I'd got written down." % G.called]
 	l += ["That wheel's squeaking. I know it's you from four doors down.", "New shoes? No. You've walked them in, then. Good.", "Don't mind me. I'm only looking at everything you do."]
 	return l

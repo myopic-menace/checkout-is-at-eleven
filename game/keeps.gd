@@ -35,7 +35,7 @@ const ALL := {
 	"globe_garden": ["Snow globe: The Vegetable Garden", "keep-globe-garden", "Hold it up to your nose. Somebody's started with an onion."],
 	"globe_orbit": ["Snow globe: Breakfast, in Orbit", "keep-globe-orbit", "You've got to shake it gently, or she gets it all down her."],
 	"globe_balloon": ["Snow globe: Balloon Traffic", "keep-globe-balloon", "Give it a shake, and it all moves up one."],
-	"globe_lift": ["Snow globe: The Sky Elevator", "keep-globe-lift", "Hold it level. There's somebody in the lift with a tray."],
+	"globe_lift": ["Snow globe: The Sky Elevator", "keep-globe-lift", "Hold it level. There's somebody in the elevator with a tray."],
 	"globe_museum": ["Snow globe: The Ordinary Museum", "keep-globe-museum", "The label says, \"FROM KIT. IT WAS RAINING. YOU HAD THE CART.\""],
 	"globe_beacon": ["Snow globe: The Cloud Lighthouse", "keep-globe-beacon", "The light looks at whoever's holding it. It's off in the daytime, now."],
 	"globe_china": ["Snow globe: The China Marsh", "keep-globe-china", "It's got a chip in it. She did that herself. She's signed it."],
@@ -90,7 +90,7 @@ const SOCKS := ["sock_tide", "sock_train", "sock_mountain", "sock_jelly", "sock_
 const CARDS := ["card_breakfast", "card_wildlife", "card_laundry", "card_towels", "card_silence", "card_vacancy", "card_sleep", "card_pool", "card_view", "card_parking", "card_return", "card_checkout"]
 ## What's lost: who it belongs to, and what they say to get it back
 const LOST := {
-	"denture": ["Reggie", ["Ah. My travelling pair. I never wear them, they're for emphasis.", "Observe. (He winds them up. They finish his sentence.)"]],
+	"denture": ["Reggie", ["Ah. My traveling pair. I never wear them, they're for emphasis.", "Observe. (He winds them up. They finish his sentence.)"]],
 	"slipper": ["Dotty", ["LEFTY! Oh, she does this. Every new town. She just wants to see it.", "Righty never goes anywhere. Righty's very bitter."]],
 	"hearing": ["Mavis", ["Is that mine? Oh good. I've been agreeing to things for two days.", "I think I'm in a band."]],
 	"glasses": ["June", ["Those are mine. I see you've smudged them.", "...The view is adequate. I'll be adding half a star."]],

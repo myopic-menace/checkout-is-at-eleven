@@ -26,6 +26,9 @@ var _hip_y := 0.8
 var _turn_to := 0.0
 var _turning := false
 var _zz: Label3D
+var aside := Vector3.ZERO # how far they've stepped out of your way, while they're still where they were
+var _aside := Vector3.ZERO
+var _beside := Vector3.ZERO # the same, the way they're facing
 var _step := 0.0
 signal stepped
 
@@ -363,12 +366,15 @@ func _process(dt: float) -> void:
 		rotation.y = lerp_angle(rotation.y, _turn_to, 1.0 - exp(-dt * 12.0))
 	talking = maxf(0.0, talking - dt)
 	var k := 1.0 - exp(-dt * 14.0)
-	var walk := clampf(speed / 1.6, 0.0, 1.0)
+	var was := _aside
+	_aside = _aside.move_toward(aside, dt * 3.2)
+	var feet := maxf(speed, was.distance_to(_aside) / maxf(dt, 0.001) * 0.6)
+	var walk := clampf(feet / 1.6, 0.0, 1.0)
 	var run := clampf((speed - 2.6) / 1.6, 0.0, 1.0)
 	var pace := (5.2 + run * 3.0) * (1.25 if alien else 1.0)
 	var before := _step
-	if speed > 0.1:
-		_step += dt * pace * clampf(speed / 2.0, 0.7, 1.3)
+	if feet > 0.1:
+		_step += dt * pace * clampf(feet / 2.0, 0.7, 1.3)
 		if floorf(before / PI) != floorf(_step / PI):
 			stepped.emit()
 	var sw := sin(_step) * walk
@@ -464,7 +470,9 @@ func _process(dt: float) -> void:
 		head.z += sin(_t * 5.3) * 0.05
 		if pose == "stand":
 			a1.x -= 0.5 + sin(_t * 4.0) * 0.25; f1.x -= 0.7
-	_hips.position = _hips.position.lerp(hip, k)
+	_hips.position = (_hips.position - _beside).lerp(hip, k)
+	_beside = global_basis.inverse() * _aside
+	_hips.position += _beside
 	_hips.rotation = _hips.rotation.lerp(hipr, k)
 	_torso.rotation = _torso.rotation.lerp(tor, k)
 	_head.rotation = _head.rotation.lerp(head, k)

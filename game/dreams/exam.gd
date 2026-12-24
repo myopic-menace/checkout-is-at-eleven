@@ -16,7 +16,7 @@ const FRONT := Vector3(24, 0, 30)
 const MARK := [Vector2(34, 26), Vector2(36, 19), Vector2(43, 14), Vector2(52, 14), Vector2(59, 19), Vector2(60, 27), Vector2(55, 33), Vector2(49, 37), Vector2(47, 44), Vector2(47, 49)]
 const ASK := [["Question one. How much does a yawn weigh?", ["Eleven", "It depends who's carrying it", "I had it a minute ago"], ["\"Eleven what?\" It writes that down. It gives you a tick for having a number in it.", "It nods. It writes, \"Shows feeling.\"", "It looks under its own desk, in case."]],
 	["Question two. Where do people go when they're asleep?", ["Out", "In", "Room 11"], ["\"Did they take a coat?\" You get a tick, for the coat.", "\"IN,\" it says. \"Hm. I'd not thought of IN.\"", "It stops ticking for a whole second. \"...Next question,\" it says."]],
-	["Question three. If a dream leaves Yawning Gap at eleven, travelling west, what is it wearing?", ["Slippers", "Somebody else's hat", "It isn't travelling, it's stopped for a look"], ["Correct. Obviously.", "Correct. It wants the hat back.", "It takes off its glasses, and wipes them. It says that's the best answer it's had since the war. It doesn't say which."]]]
+	["Question three. If a dream leaves Yawning Gap at eleven, traveling west, what is it wearing?", ["Slippers", "Somebody else's hat", "It isn't traveling, it's stopped for a look"], ["Correct. Obviously.", "Correct. It wants the hat back.", "It takes off its glasses, and wipes them. It says that's the best answer it's had since the war. It doesn't say which."]]]
 
 
 func _init() -> void:
@@ -61,7 +61,7 @@ func build() -> void:
 	add("d_desk", DESK.x, DESK.z, 270, {}, {"id": "desk", "name": "Your desk", "solid": true}); p.things["desk"].reach = 2.2
 	who("Dr. Lindqvist", 78.0, 38.0, 60, "sit")
 	add("d_desk", 77.4, 35.6, 270, {}, {"solid": true})
-	add("d_rubber", 58.0, 8.6, 20, {}, {"id": "rubber", "name": "The rubber", "s": 1.6, "solid": true, "look": "It says OOPS. It's been worn right down on one side. That's a lot of oops."})
+	add("d_rubber", 58.0, 8.6, 20, {}, {"id": "rubber", "name": "The eraser", "s": 1.6, "solid": true, "look": "It says OOPS. It's been worn right down on one side. That's a lot of oops."})
 	for i in 5: add("d_paperstack", [28, 14, 88, 12, 66][i], [22, 40, 24, 58, 62][i], i * 40, {}, {"solid": true, "s": 1.3})
 	for i in 5: add("d_qmark", [10, 90, 14, 30, 6][i], [16, 46, 64, 62, 40][i], 0, {}, {"solid": true, "s": 1.2})
 	for i in 7: add("lamppost", [88, 74, 64, 30, 18, 36, 8][i], [62, 56, 4, 40, 50, 6, 28][i], 0, {}, {"solid": true})
@@ -162,7 +162,7 @@ func _crept(_id: String) -> void:
 
 func _read(_id: String) -> void:
 	await g.talk([["Dr. Lindqvist", "Read it to me. No. Do not read it to me. Read it to me."], ["You", "\"Why do we sleep?\""], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "That is the only question I ever had."], ["Dr. Lindqvist", "I was six. I asked my grandmother. She said, \"So that the morning can get in.\" I said, that is not an ANSWER. I went and got a needle."],
-		["Dr. Lindqvist", "I have eleven thousand nights on paper. I have forty pages of whether it is in COLOUR. And every person I have ever met, I have asked them, \"And how did you sleep?\" And I have written down the NUMBER."], "Behind you, something creaks. It's the pencil. It's picked itself up.",
+		["Dr. Lindqvist", "I have eleven thousand nights on paper. I have forty pages of whether it is in COLOR. And every person I have ever met, I have asked them, \"And how did you sleep?\" And I have written down the NUMBER."], "Behind you, something creaks. It's the pencil. It's picked itself up.",
 		["Dr. Lindqvist", "Oh no. It is starting without us."]])
 	Sound.play("creak", 0.0, 0.5)
 

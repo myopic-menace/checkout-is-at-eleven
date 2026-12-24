@@ -22,7 +22,7 @@ const ALL := {
 	"cases": ["Nell", "There's a coach in, and nobody's carried anything.", "Three suitcases at the bus stop, and somebody's been clever with the labels. They're not numbers. They're SUMS. Could you see them to the right doors?", "All in the right rooms. I've had a word with whoever does the labels. He's five."],
 	"plates": ["Bev", "Bev's short of a pair of hands.", "Hon! I've eleven plates for the pool, and Mae's only got the two arms. Can you walk and hold still at the same time?", "Look at that. I'd have you on the floor any day. I mean serving."],
 	"quiz": ["June", "June's testing the staff.", "I'm marking the staff for general knowledge. It's for the review. Three questions. Don't look at the postcard rack, it doesn't know either.", "I shall put \"well informed\". I've never put that before. I've had to look up how to spell it."],
-	"stray": ["Lou", "There's something big in the road.", "It's just stood there. I've asked it nicely. It wants a push, down to the bus stop. There's one along at noon.", "It's in the queue. It let a lady go first."],
+	"stray": ["Lou", "There's something big in the road.", "It's just stood there. I've asked it nicely. It wants a push, down to the bus stop. There's one along at noon.", "It's in the line. It let a lady go first."],
 	"card": ["Pim", "It's somebody's birthday.", "It's %s's birthday and nobody's signed the CARD! I'd do it, but they can read my writing, so they'd know! Can you get three people?", "That's the best card there's ever been. I drew the goose."],
 	"pairs": ["Doris", "The socks have been shuffled.", "They were in twos, dear, and then somebody opened a window. You've got young eyes.", "Every one of them's got somebody. I'll just be a minute. It's the steam."],
 	"race": ["Leon", "Leon's looking for somebody to beat.", "Round the flags! You and me! There's five of them! I've been stretching since SIX!", ""],
@@ -398,7 +398,7 @@ func _raced(_id: String) -> void:
 	if won:
 		Sound.play("cheer")
 		g.tip(3.0)
-		await g.talk([["Leon", ["You WON! That's all right. I was only doing it for the wind in my moustache.", "I'd have had you, if it wasn't for the running part.", "Again tomorrow? I'll bring different legs."][int(now().seed) % 3]]])
+		await g.talk([["Leon", ["You WON! That's all right. I was only doing it for the wind in my mustache.", "I'd have had you, if it wasn't for the running part.", "Again tomorrow? I'll bring different legs."][int(now().seed) % 3]]])
 	else: await g.talk([["Leon", ["I WON! I've never WON! What do I do? Do I SIT DOWN?", "First! I'm going to need a bigger mantelpiece. I'm going to need A mantelpiece.", "Good race! You nearly had me at the flag! One of the flags!"][int(now().seed) % 3]]])
 	s.town._part = ""
 	s.town.settle()

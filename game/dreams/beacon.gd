@@ -199,7 +199,7 @@ func _switch(_id: String) -> void:
 	g.cam(Vector3(48, 2, 26), 50.0)
 	await g.wait(1.6)
 	Sound.play("chime")
-	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "And then it isn't. There's a line, right along the bottom. It goes pink. It goes a colour that hasn't got a name, since everybody who's seen it was too busy looking.", "It was there the whole time. It was behind the lamp.", ["Otis", "Is it like that EVERY day?"], ["You", "It's called morning."], ["Otis", "I've written that word in the book four thousand TIMES."]])
+	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "And then it isn't. There's a line, right along the bottom. It goes pink. It goes a color that hasn't got a name, since everybody who's seen it was too busy looking.", "It was there the whole time. It was behind the lamp.", ["Otis", "Is it like that EVERY day?"], ["You", "It's called morning."], ["Otis", "I've written that word in the book four thousand TIMES."]])
 	g.cam_back()
 
 

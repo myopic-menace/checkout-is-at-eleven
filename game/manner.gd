@@ -82,9 +82,9 @@ func _dress(p: Place) -> void:
 		"fancy": for i in 7: t.add("h_topiary", 14.75 + i * 5, 13.4, 0, {"n": i}, {})
 		"odd": for i in 7: t.add("h_eyeshroom", 14.8 + i * 5, 13.4, 0, {"n": i}, {})
 	match out("lot"):
-		"cozy": t.add("h_longtable", 37.0, 23.2, 90, {}, _say("lot_out", "The long table", ["There's half a cake on it, and a pack of cards, and a jumper nobody's claimed.", "Somebody's laid a place for you. It's got a daisy on the plate."]))
+		"cozy": t.add("h_longtable", 37.0, 23.2, 90, {}, _say("lot_out", "The long table", ["There's half a cake on it, and a pack of cards, and a sweater nobody's claimed.", "Somebody's laid a place for you. It's got a daisy on the plate."]))
 		"fancy": t.add("h_fountain", 37.0, 23.2, 0, {}, _say("lot_out", "The fountain", ["You throw a penny in. The small stone man looks better for a moment.", "There's eleven dollars in it, and a button."]))
-		"odd": t.add("h_moonrope", 37.0, 23.2, 0, {}, _say("lot_out", "The moon on a rope", ["You give it a pat. It's cold, and it's a bit chalky, and it hums.", "It's had a puncture. It's been mended with a plaster."]))
+		"odd": t.add("h_moonrope", 37.0, 23.2, 0, {}, _say("lot_out", "The moon on a rope", ["You give it a pat. It's cold, and it's a bit chalky, and it hums.", "It's had a puncture. It's been mended with a bandage."]))
 	match out("lobby"):
 		"cozy": t.add("h_quilts", 56.0, 14.4, 0, {}, {"y": 2.5})
 		"fancy": for q: Array in [[54.4, 14.6], [58.8, 14.6]]: t.add("h_crystal", q[0], q[1], 0, {}, {"y": 2.1})
@@ -276,7 +276,7 @@ func tonight() -> void:
 	best[k] = maxi(was, n)
 	G.flags["tonights"] = best
 	if n > 0: g.tip(n * 0.75)
-	await g.talk({"cozy": [["Nell", "Nobody got any. They all went to bed with a biscuit, and hope."] if n == 0 else ["Nell", ["%d cups. You could hear the whole wing go \"ahh\".", "%d. There's a man in Room 8 with a moustache he hasn't got.", "%d of them. I found one asleep on the ice machine, with the mug still upright."][n % 3] % n]],
+	await g.talk({"cozy": [["Nell", "Nobody got any. They all went to bed with a cookie, and hope."] if n == 0 else ["Nell", ["%d cups. You could hear the whole wing go \"ahh\".", "%d. There's a man in Room 8 with a mustache he hasn't got.", "%d of them. I found one asleep on the ice machine, with the mug still upright."][n % 3] % n]],
 		"fancy": [["Reggie", "They've had to come in without names. One of them's crying behind the plant."] if n == 0 else ["Reggie", ["%d, and every syllable. One of them's asked if you do weddings.", "%d. One of them had never heard it said right. She's gone to telephone her mother.", "%d arrivals. One stood on a chair for the last of them."][n % 3] % n]],
 		"odd": [["Walt", "It moved behind you, love. I wasn't going to say."] if n == 0 else ["Walt", ["%d! I got one, and it was my own hat.", "%d. You can hear them all sulking.", "%d. That lamp's never been spotted before. It's gone pink."][n % 3] % n]]}[k])
 	if n > was and was > 0: g.ui.toast("Your best yet", "%s: %d" % [names[k], n], UI.AMBER)

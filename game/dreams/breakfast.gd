@@ -114,7 +114,7 @@ func _sunny(_id: String) -> void:
 func _bacon(_id: String) -> void:
 	Sound.play("fizz")
 	await g.wait(0.7)
-	await g.talk(["You press the bacon. It sighs, all forty feet of it, and lies down across the coffee.", ["Sunny", "It's a MOTORWAY! Oh, that's beautiful work. Look at those edges."]])
+	await g.talk(["You press the bacon. It sighs, all forty feet of it, and lies down across the coffee.", ["Sunny", "It's a FREEWAY! Oh, that's beautiful work. Look at those edges."]])
 
 
 func _steam(id: String) -> void:

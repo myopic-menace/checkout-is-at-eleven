@@ -135,7 +135,7 @@ func _hall13(_id: String) -> void:
 
 func _fourteen(_id: String) -> void:
 	await g.talk([["You", "Maureen. It doesn't WANT to get up."], ["Maureen", "What?"], ["You", "It's comfy. It only thinks it ought to. It thinks it promised."], ["Maureen", "All that time. My mother, with the lamp. \"Don't let it wake.\" And it's lying there going, \"I mustn't sleep in\"."], "She starts to laugh. It isn't a big one. It's rusty. She has to hold on to the bell.",
-		["Maureen", "Well, it can't stop there like that. There's somebody COMING for it. You can see them from the car park, love. You can see the HAT."], ["Maureen", "...Kit's in 1. There's a rope. And you'll never guess who's in 9."], "You look round. There's nobody at the night desk. There's a coffee. It's still going round.", ["Maureen", "He took his SHOES off."]])
+		["Maureen", "Well, it can't stop there like that. There's somebody COMING for it. You can see them from the parking lot, love. You can see the HAT."], ["Maureen", "...Kit's in 1. There's a rope. And you'll never guess who's in 9."], "You look round. There's nobody at the night desk. There's a coffee. It's still going round.", ["Maureen", "He took his SHOES off."]])
 
 
 func _kit(_id: String) -> void:
@@ -146,16 +146,16 @@ func _kit(_id: String) -> void:
 
 
 func _otis(_id: String) -> void:
-	await g.talk(["He's stood on the walk in his socks. He's looking at the sky as if somebody had just had it done.", ["Otis", "It's BLUE."], ["You", "It does that."], ["Otis", "I'd seen pictures."], ["Otis", "There was a chap came out of 10, and he went past me, and he said, \"Morning.\" And I said it BACK."]])
+	await g.talk(["He's standing on the walk in his socks. He's looking at the sky as if somebody had just had it done.", ["Otis", "It's BLUE."], ["You", "It does that."], ["Otis", "I'd seen pictures."], ["Otis", "There was a chap came out of 10, and he went past me, and he said, \"Morning.\" And I said it BACK."]])
 	g.give("globe_beacon")
 	g.tip(11.0)
 	await g.talk([["Otis", "I'll do tonight. I want to do tonight. And then I thought I might have a go at... what comes after? Tuesdays? DAYTIME ones?"]])
 
 
 func _list11(_id: String) -> void:
-	await g.talk([["Otis", "I haven't looked. I've been stood here with my hand over my eyes. I walked into the fern."], "You look up together. It's all the ceiling there is. It's gone on to the walls.", "It must have taken it all day. You can see where it's leant on the pencil. It's the biggest it's ever written, and it's the shortest one there's been.", "\"11. FIVE MORE MINUTES.\"", ["Otis", "..."], ["Otis", "That's IT?"],
-		"There's something else, down by the skirting board. You have to get on your knees for it.", "\"IF THAT'S ALL RIGHT WITH EVERYBODY.\"", ["Otis", "...What's five minutes? To something that size?"], ["You", "I don't know. How long was \"a minute\"?"], ["Otis", "Hundred and eleven years."], "You both do the sum.", ["Otis", "Oh, I LIKE that."],
-		["You", "It can't, though. Somebody's come all this way to fetch it."], ["Otis", "Then you'd better go and have a look at them. Take a torch. Take a biscuit."]])
+	await g.talk([["Otis", "I haven't looked. I've been standing here with my hand over my eyes. I walked into the fern."], "You look up together. It's all the ceiling there is. It's gone on to the walls.", "It must have taken it all day. You can see where it's leant on the pencil. It's the biggest it's ever written, and it's the shortest one there's been.", "\"11. FIVE MORE MINUTES.\"", ["Otis", "..."], ["Otis", "That's IT?"],
+		"There's something else, down by the baseboard. You have to get on your knees for it.", "\"IF THAT'S ALL RIGHT WITH EVERYBODY.\"", ["Otis", "...What's five minutes? To something that size?"], ["You", "I don't know. How long was \"a minute\"?"], ["Otis", "Hundred and eleven years."], "You both do the sum.", ["Otis", "Oh, I LIKE that."],
+		["You", "It can't, though. Somebody's come all this way to fetch it."], ["Otis", "Then you'd better go and have a look at them. Take a flashlight. Take a cookie."]])
 
 
 func _hat() -> void:
@@ -181,7 +181,7 @@ func _wave(_id: String) -> void:
 
 
 func _hall14(_id: String) -> void:
-	await g.talk([["You", "They're here. They're sat outside. They didn't want to wake you."], ["Room 11", "..."], ["Room 11", "...have they still got the hat?..."], ["You", "They've still got the hat."], "There's a snort. It's the start of a laugh, and it's had a hundred and eleven years to get ready. All of the doors open and shut.",
+	await g.talk([["You", "They're here. They're sitting outside. They didn't want to wake you."], ["Room 11", "..."], ["Room 11", "...have they still got the hat?..."], ["You", "They've still got the hat."], "There's a snort. It's the start of a laugh, and it's had a hundred and eleven years to get ready. All of the doors open and shut.",
 		["Room 11", "...what do they look like? are they all right?..."], ["You", "They look tired."], ["Room 11", "...TIRED?..."], "It hadn't thought of that. You can hear it thinking of it. It thinks of it all the way down the hall and back.", ["Room 11", "...but there's only the one bed..."]])
 	Sound.play("sleep", 0.0, 0.6)
 	await s.days._wake()
@@ -195,8 +195,8 @@ func _fifteen(_id: String) -> void:
 
 
 func _maureen(_id: String) -> void:
-	await g.talk([["Maureen", "I've broken my best cup."], ["You", "I know."], ["Maureen", "No, love. The real one. I woke up, and I went to the cabinet, and I got it out, and I looked at it. And then I had my TEA in it."], ["You", "Did it break?"], ["Maureen", "I dropped it doing the washing up. I was DANCING."],
-		"There's a plaster on her finger. She's very proud of it.", ["Maureen", "I've stuck it back. It's got a wobbly bit. I like the wobbly bit. Here, this was in the saucer."]])
+	await g.talk([["Maureen", "I've broken my best cup."], ["You", "I know."], ["Maureen", "No, love. The real one. I woke up, and I went to the cabinet, and I got it out, and I looked at it. And then I had my TEA in it."], ["You", "Did it break?"], ["Maureen", "I dropped it doing the dishes. I was DANCING."],
+		"There's a bandage on her finger. She's very proud of it.", ["Maureen", "I've stuck it back. It's got a wobbly bit. I like the wobbly bit. Here, this was in the saucer."]])
 	g.give("globe_china")
 	g.tip(19.11)
 	await g.talk([["Maureen", "I used to lie there, and I'd think, how do we stop it. Every night. And d'you know what I thought this morning? I thought, I do hope they're both COMFY."]])
@@ -240,7 +240,7 @@ func way() -> String:
 const ENDS := {
 	"keep": ["Shelf", "You'd left your door open. They've come across the lot on their own, everything off your shelf: {a}, {b}, {c}. They go up the quilt in a line, holding on to each other.", "They get in along the headboard, and they light up, one after another, low, the way you'd leave a landing light.",
 		["Room 11", "...whose are those?..."], ["You", "Mine. They're only a lend."], ["Room 11", "...did you look after ALL of them?..."], ["You", "It's what I do."], ["Room 11", "...yes. yes, it is, isn't it..."]],
-	"back": ["Post", "There's a rustling. It's the post. It's everybody you ever gave a thing back to. They've all written, and they've all brought it themselves, and they're stood along the edge of the bed with their glasses on.", "They read them out. Harlan does his about the lake. Theo does the one with the dinner in. It's only small things. It's soup, and socks, and who rang whom.",
+	"back": ["Post", "There's a rustling. It's the post. It's everybody you ever gave a thing back to. They've all written, and they've all brought it themselves, and they're standing along the edge of the bed with their glasses on.", "They read them out. Harlan does his about the lake. Theo does the one with the dinner in. It's only small things. It's soup, and socks, and who rang whom.",
 		["Room 11", "...all that was going on? on top of me?..."], ["You", "All the time."], ["The Other One", "That's better than the SEA."], ["Room 11", "...read the one about the goose again..."]],
 	"loose": ["Parade", "Something goes past you. It's {a}. There's {b}, and {c}, and {d}, and they've got hold of each other, in a line. It's everything you ever opened the door for. They're doing the conga.", "They go round the bed, and over it, and off down the road with the lamps, and wherever they've been it's a bit less like a town that's waiting, and a bit more like a town.",
 		["Room 11", "...where are they all GOING?..."], ["You", "I don't know. I never asked."], ["The Other One", "That's the way to do it."], "The Lamplighter picks up his ladder. Mr. Tuttle picks up his brushes. The Misses Pell have gone on ahead. They're running."],
@@ -282,7 +282,7 @@ func ending() -> void:
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
 	Sound.music("motel")
-	await g.talk(["It's morning. It's gone nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one. It'll be a nice place for a car park.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years."])
+	await g.talk(["It's morning. It's gone nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years."])
 
 
 # ---------------------------------------------------------------- the paper, and what they all say

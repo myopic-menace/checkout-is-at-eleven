@@ -77,7 +77,7 @@ func _clap() -> void: Sound.play("cheer", -4.0, randf_range(0.9, 1.1))
 
 func _burt(_id: String) -> void:
 	g.cam(Vector3(48, 3, 16), 34.0)
-	await g.talk(["Room 8 had one complaint in it. Now it's got a studio audience.", "There are five doors, as tall as trees, cut into the side of a mesa. The front six rows are cactuses. They've got programmes."])
+	await g.talk(["Room 8 had one complaint in it. Now it's got a studio audience.", "There are five doors, as tall as trees, cut into the side of a mesa. The front six rows are cactuses. They've got programs."])
 	g.cam_back()
 	await g.talk([["Burt", "There you are. You're my plus one. I put down \"wife\", and they said I hadn't got one, so I put down \"housekeeping\"."], ["You", "What are we playing for?"], ["Burt", "My ELEVEN SECONDS."], ["Burt", "First night here. Best dream I ever had, it was RIGHT there, and it stopped after eleven seconds. I timed it. I wrote to the management."],
 		["Burt", "They gave me my money back. It didn't help. So now I'm going to win it."], ["Burt", "And don't let me take the money. I always take the money."]])

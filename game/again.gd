@@ -30,7 +30,7 @@ const NOTES := [
 	"People keep asking when I'll do something else. I made four hundred beds this year, and somebody woke up in every one of them, feeling better.",
 	"I'm nearly at the end of the pad. If you've found all these you've looked in every corner, which makes you a proper housekeeper. There's no badge. There's this.",
 	"Tip: when two of them want the same pillow, give it to the one who hasn't asked.",
-	"There's a lift in one of these that goes to a beach. I had my lunch on it. I've never told anybody. I'm telling you.",
+	"There's an elevator in one of these that goes to a beach. I had my lunch on it. I've never told anybody. I'm telling you.",
 	"Somebody asked me what I'd put in a museum. I said the noise a bed makes when you get in it.",
 	"I sat up with one of them till it got light. We didn't say anything. It was the best chat I've had all year.",
 	"I broke a cup today. I've put it back together. It pours out of the side now. I like it more.",

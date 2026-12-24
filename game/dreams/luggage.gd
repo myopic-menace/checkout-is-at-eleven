@@ -76,7 +76,7 @@ func build() -> void:
 	add("d_sun", 6, 5, 45, {}, {"y": 9.0}); add("bulb", 16, 14, 0, {"lc": "ffe8a0", "e": 3.0, "r": 20.0}, {"y": 7.0})
 	bed(24, 19, 0, "ffe08a", true)
 	soap("soap_shell", 95.6, 25.4)
-	lines = {"@Odette": [[["Odette", "I've got a connection in ten minutes. I've always got a connection in ten minutes."]]], "@The Case": [[["The Case", "Not me. I'm carry-on."]], [["The Case", "I've been waiting for my person since the summer. I expect there's a queue."]]],
+	lines = {"@Odette": [[["Odette", "I've got a connection in ten minutes. I've always got a connection in ten minutes."]]], "@The Case": [[["The Case", "Not me. I'm carry-on."]], [["The Case", "I've been waiting for my person since the summer. I expect there's a line."]]],
 		"board": ["LISBON: BOARDING. LISBON: BOARDED. LISBON: BORED. YAWNING GAP: ON TIME."], "cat": ["It's asleep. It's been asleep since 1998. It's very good at it."], "picnic": ["Lemonade, two plates, one crossword, four across missing."]}
 	_still = 0.0
 
@@ -120,7 +120,7 @@ func tick(dt: float) -> void:
 
 func _odette(_id: String) -> void:
 	g.cam(Vector3(66, 2, 32), 44.0)
-	await g.talk(["Room 9 has a queue. The queue has a gift shop."])
+	await g.talk(["Room 9 has a line. The line has a gift shop."])
 	g.cam_back()
 	await g.talk([["Odette", "Are you staff? Finally. They've lost my case."], ["You", "What's in it?"], ["Odette", "Everything. Sixty-one countries. I've a flight to Lisbon, and then one to somewhere after Lisbon, and I can't go without it. I never go without it."], ["You", "What was the best one?"], ["Odette", "The best what?"], ["You", "Country."],
 		["Odette", "...I'd have to look at the photographs. I was mostly taking the photographs."], ["Odette", "It's red. It's got a dent in the corner. It hums when it's nervous. They've given me this form, and it's got three empty boxes on it."]])
@@ -128,7 +128,7 @@ func _odette(_id: String) -> void:
 
 func _stamp(id: String) -> void:
 	await g.talk({"desk0": [["The Clerk", "Window A. Is this about a lost item, or a lost idea?"], ["You", "A suitcase."], ["The Clerk", "Suitcases are Window A. This is Window A. I'll need to see the suitcase."], ["You", "It's lost."], ["The Clerk", "Then how do I know it's a suitcase?"], ["You", "...It hums."], ["The Clerk", "Oh, THAT one. Bless it."]],
-		"desk1": [["The Clerk", "Window B. Good morning. We haven't met."], ["You", "You were just at another window. You've got a moustache on."], ["The Clerk", "I have ALWAYS had this moustache."], "It's a pine needle. It's coming off on one side.", ["The Clerk", "Reason for travel?"], ["You", "I'm the housekeeper."], ["The Clerk", "\"Fleeing\". Lovely."]],
+		"desk1": [["The Clerk", "Window B. Good morning. We haven't met."], ["You", "You were just at another window. You've got a mustache on."], ["The Clerk", "I have ALWAYS had this mustache."], "It's a pine needle. It's coming off on one side.", ["The Clerk", "Reason for travel?"], ["You", "I'm the housekeeper."], ["The Clerk", "\"Fleeing\". Lovely."]],
 		"desk2": [["The Clerk", "Window C. Final checks. Has anyone given you anything to carry?"], ["You", "A small moon. It was on the cart when I got it."], ["The Clerk", "Did you pack your dreams yourself?"], ["You", "They're not mine. I do the beds."], ["The Clerk", "They all say that. Between us: when did she last unpack it?"], ["You", "I don't think she ever has."], ["The Clerk", "No. That's what it's humming about."]]}[id])
 	Sound.play("stamp")
 	g.bark("STAMP.", node(id), 3.4)

@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
 ## Just the motel: --sandbox=which way of starting [--rules=a,b] [--trouble=kind] --rounds=days
 
 var g: Game
@@ -19,6 +19,8 @@ var aim := ""
 var bound := Vector3.ZERO # where it is, whatever it is
 var quick := false
 var read := false # writes down everything that's said
+var reload := false # goes out and comes back in again at every step, as anybody might
+var watch := false # keeps an eye out for anybody standing in anybody else
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
 var visits := 0 # how many times to do every cabin, and nothing else
@@ -61,6 +63,8 @@ func _ready() -> void:
 		if a == "--visitors": visitors = true
 		if a.begins_with("--only="): only = a.get_slice("=", 1)
 		if a == "--read": read = true
+		if a == "--watch": watch = true
+		if a == "--reload": reload = true
 	_start.call_deferred()
 
 
@@ -170,6 +174,39 @@ func heard(who: String, text: String) -> void:
 	else: await get_tree().process_frame
 
 
+## Whoever's about, two at a time. Nobody should be in anybody, or in the furniture, or in mid air.
+func _look_about() -> void:
+	var all := []
+	for id: String in g.place.things:
+		var n: Variant = g.place.things[id].node
+		if not id.begins_with("@") or not is_instance_valid(n) or not n.is_visible_in_tree() or n.scale.x < 0.3: continue
+		var wide: float = Cast.THINGS[id.substr(1)][1] if Cast.THINGS.has(id.substr(1)) else 0.7
+		all.append([id, n, minf(n.get_meta("size", Vector3(wide, 0, wide)).x, n.get_meta("size", Vector3(wide, 0, wide)).z) * n.scale.x * 0.5 if not n is Person else 0.3])
+	if g.you and g.you.visible: all.append(["you", g.you, 0.3])
+	for i in all.size():
+		var at := _stands(all[i][1])
+		for j in range(i + 1, all.size()):
+			var to := _stands(all[j][1])
+			if absf(at.y - to.y) < 1.0 and Vector2(at.x - to.x, at.z - to.z).length() < (all[i][2] + all[j][2]) * 0.72: _saw("%s in %s" % [all[i][0], all[j][0]], at)
+		if not all[i][1] is Person: continue
+		for q: Array in g.place.stood:
+			if absf(at.y - q[1].y) > 0.6 or q[0] in ["bed", "chair", "couch", "stool", "bench"]: continue
+			var in_ := Vector2(at.x - q[1].x, at.z - q[1].z).rotated(deg_to_rad(q[2])).abs()
+			if in_.x < q[3].x * 0.5 - 0.12 and in_.y < q[3].y * 0.5 - 0.12: _saw("%s in a %s" % [all[i][0], q[0]], at)
+		var floor_ := g.place.floor_at(at)
+		if g.busy == 0 and absf(at.y - floor_) > 0.6: _saw("%s off the floor by %.1f" % [all[i][0], at.y - floor_], at)
+
+
+func _stands(n: Node3D) -> Vector3: return n.global_position if not n is Person else Vector3(n._hips.global_position.x, n.global_position.y, n._hips.global_position.z)
+
+
+func _saw(what: String, at: Vector3) -> void:
+	var key := G.place + what.get_slice(" by ", 0)
+	if tried.has("saw " + key): return
+	tried["saw " + key] = true
+	print("ODD ", G.step_id, " ", G.place, ": ", what, " at ", at.snappedf(0.1), " frame ", Engine.get_process_frames())
+
+
 func choose(options: Array) -> int:
 	if options.is_empty(): fail("nothing to choose")
 	lines += 1 # or it asks for the same thing for ever
@@ -183,7 +220,13 @@ func _process(dt: float) -> void:
 		uses = 0
 		print("STEP ", last, " day ", G.day, " ", snappedf(G.hour, 0.1), " in ", G.place, " frame ", Engine.get_process_frames())
 		if film != "" and g.busy == 0: snap("step")
+	if reload and g.playing and g.busy == 0 and g.story.running and g.ui.over.get_child_count() == 0 and not tried.has("back " + G.step_id):
+		tried["back " + G.step_id] = true
+		g._leave_place()
+		g.begin(true)
+		return
 	stuck += dt
+	if watch and Engine.get_process_frames() % 20 == 0 and g.place and g.playing: _look_about()
 	if stuck > 240.0: fail("nothing's happened for four minutes")
 	if not g.playing or g.busy > 0 or g.place == null or not g.story.running: return
 	if g.ui.over.get_child_count() > 0 or g.story.now.is_empty(): return

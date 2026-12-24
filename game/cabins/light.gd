@@ -160,7 +160,7 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["There's fog in the wheat. It's lovely. It's like being hugged by a rumour.", "I've been round eleven times tonight. I waved at everyone. Some of them were scarecrows.", "It's you! I saw you coming. That's what I'm FOR."]
+func again_lines() -> Array: return ["There's fog in the wheat. It's lovely. It's like being hugged by a rumor.", "I've been round eleven times tonight. I waved at everyone. Some of them were scarecrows.", "It's you! I saw you coming. That's what I'm FOR."]
 
 
 ## Turning a light, to bring in six ships. They only come on when they can see where they're going.
