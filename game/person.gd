@@ -252,6 +252,7 @@ func _brim(m: Kit.Mesher, y: float, c: Color, band: Color, pat := 15, glow := 0.
 
 func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 	match hat:
+		"fedora": _brim(m, y, _c("hat_c", "7a5234"), Color("2c2018")) # and he'll tell you it's one
 		"cone":
 			m.box(Vector3(0, y, 0), Vector3(0.4, 0.03, 0.4), Color("e86a2a")).cyl(Vector3(0, y, 0), 0.17, 0.04, 0.42, Color("e86a2a"), 0, 0, 14).cyl(Vector3(0, y + 0.14, 0), 0.128, 0.094, 0.11, Color("f4f0ea"), 0, 0.2, 14)
 		"lampshade":

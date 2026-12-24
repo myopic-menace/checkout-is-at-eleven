@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
 ## Just the motel: --sandbox=which way of starting [--rules=a,b] [--trouble=kind] --rounds=days
 
 var g: Game
@@ -26,6 +26,7 @@ var seed_ := 0
 var visits := 0 # how many times to do every cabin, and nothing else
 var repairs := false # everything on Walt's list, then everything it brings, and nothing else
 var house := false # everything in the catalogue, and all that goes on between people, and nothing else
+var cats := false # all five, everywhere they get to
 var visitors := false # who comes because of it, all three times each
 var regulars := false # the guests who come back, all five times each, and nothing else
 var only := "" # and whose, if it's only one
@@ -61,6 +62,7 @@ func _ready() -> void:
 		if a == "--regulars": regulars = true
 		if a == "--house": house = true
 		if a == "--visitors": visitors = true
+		if a == "--cats": cats = true
 		if a.begins_with("--only="): only = a.get_slice("=", 1)
 		if a == "--read": read = true
 		if a == "--watch": watch = true
@@ -236,6 +238,9 @@ func _process(dt: float) -> void:
 	if repairs:
 		_repairs()
 		return
+	if cats:
+		_cats()
+		return
 	if house:
 		_house()
 		return
@@ -345,6 +350,57 @@ func _in_town() -> bool:
 	return false
 
 
+## Every cat, in every place it might be, and the one in every dream. They've all got to be got to.
+func _cats() -> void:
+	set_process(false)
+	var l := g.story.cats
+	var where := {}
+	for day in 24:
+		G.flags["rested"] = day
+		G.hour = [9.0, 14.0, 20.0][day % 3]
+		g.story.town.settle()
+		for k: String in Cats.ALL:
+			var q: Dictionary = g.place.things["kitty_" + k]
+			where["%s %s" % [k, q.at.snappedf(0.1)]] = true
+			var way := g.place.path(g.place.spots["in"], q.at)
+			if way.is_empty() or way[-1].distance_to(q.at) > q.reach + 0.4: return fail("can't get to %s at %s" % [k, q.at])
+			g.put_you(way[-1])
+			for i in 90: await get_tree().process_frame
+			if not l.here().any(func(c: Dictionary) -> bool: return c.k == k and c.n.visible): return fail("can't see %s at %s" % [k, q.at])
+			await g.use("kitty_" + k)
+			for i in 150: await get_tree().process_frame
+			if day % 6 == 0: print("CAT ", k, " ", g.story.cats.here().map(func(c: Dictionary) -> String: return "%s %s %s" % [c.k, c.n.pose, c.n.position.snappedf(0.1)]))
+	print("SPOTS ", where.size(), " ", where.keys())
+	if l.known() != 5: return fail("not all of them")
+	for day in 12: # the van comes and goes
+		G.flags["rested"] = day
+		G.hour = 14.0
+		g.story.town.settle()
+		if g.place.things.has("van") != (day % 6 == 5): return fail("the van's here on the wrong day")
+	for id: String in ["leaflets", "arcade", "van"]:
+		var t: Dictionary = g.place.things[id]
+		var way := g.place.path(g.place.spots["in"], t.at)
+		if way.is_empty() or way[-1].distance_to(t.at) > t.reach + 0.4: return fail("can't get to the " + id)
+		for i in 9: await g.use(id)
+	var none := []
+	for key: String in g.story.dreams:
+		G.step_id = "rest"
+		await g.go("dream_" + key, "in")
+		if l.here().is_empty():
+			none.append(key)
+			continue
+		var c: Dictionary = l.here()[0]
+		print("DREAM ", key, " ", c.k, " ", c.n.position.snappedf(0.1))
+		g.put_you(c.p.nearest_free(c.n.position + Vector3(0.8, 0, 0.3)))
+		for i in 60: await get_tree().process_frame
+		await g.use("kitty_" + c.k)
+		for i in 120: await get_tree().process_frame
+		if not l.here().any(func(q: Dictionary) -> bool: return q.k == "Ash"): print("NO ASH in ", key)
+	print("NO CAT in ", none)
+	if none != ["eleven"]: return fail("somebody hasn't got a cat")
+	done()
+
+
 ## The motel done up three ways, with the evening that goes with each, and then three weeks of who's speaking to whom.
 func _house() -> void:
 	set_process(false)
@@ -430,7 +486,7 @@ func _extra() -> bool:
 		if way.is_empty() or way[-1].distance_to(g.place.things[id].at * Vector3(1, 0, 1)) > g.place.things[id].reach + 0.3:
 			tried[key] = true # not from here
 			if id.begins_with("soap_") or id.begins_with("sock_") or id.begins_with("lost_"): continue
-			if G.place == "town" and not g.place.things[id].has("door"): print("CAN'T GET TO ", id)
+			if G.place == "town" and not g.place.things[id].has("door"): print("CAN'T GET TO ", id, " at ", g.place.things[id].at, " from ", g.you.position, " door ", G.hour)
 			continue
 		if _use(id, "", true): tried[key] = true
 		return true

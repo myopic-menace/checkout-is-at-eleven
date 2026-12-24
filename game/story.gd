@@ -33,6 +33,8 @@ var cabins: Cabins # and who comes to stay in the rest of it
 var regulars: Regulars # and who comes back
 var between: Between # and what goes on between them
 var manner: Manner # what sort of a place it's got to be
+var cats: Cats # there are five
+var nods: Nods # and there's somebody else's van
 var running := false
 var goes := 0 # how many times somebody has stopped and gone back to the title
 var _seen_lines := {}
@@ -65,6 +67,10 @@ func _init() -> void:
 	between.s = self
 	manner = Manner.new()
 	manner.s = self
+	cats = Cats.new()
+	cats.s = self
+	nods = Nods.new()
+	nods.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
 			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new(), Balloon.new(), Lift.new(), Museum.new(), Beacon.new(), China.new(), SleepingBag.new(), Eleven.new()]:
 		d.s = self
@@ -107,7 +113,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, fixup, cabins, regulars, between, manner]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, fixup, cabins, regulars, between, manner, cats, nods]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 
@@ -233,6 +239,7 @@ func use(id: String) -> void:
 	if id.begins_with("w_"):
 		rounds.season.pick(id)
 		return
+	if await cats.use(id) or await nods.use(id): return
 	if G.place == "town" or G.place == "hall":
 		if await town.use(id): return
 	var l := _lines(id)
@@ -254,6 +261,9 @@ func takes(id: String) -> bool:
 
 
 func tool(id: String, with: String) -> void:
+	if id.begins_with("kitty_"):
+		g.bark(Cats.NO.get(with, "I don't think so."))
+		return
 	if wants(id) and now.has("tool"):
 		if now.tool == with: await _do(id)
 		else: await g.talk([now.get("no", {}).get(with, Facts.with(with))])
@@ -300,6 +310,7 @@ func tick(dt: float) -> void:
 		between.tick(dt)
 	rounds.tick(dt)
 	fixup.tick(dt)
+	cats.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
 	if now.has("live") and g.busy == 0:
 		if now.live.call(dt):

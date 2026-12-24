@@ -62,6 +62,7 @@ func make() -> Place:
 		if s.past(st.id): after(st.id)
 	if s.rounds.on(key): again()
 	if guest != own: s.manner.stand_in(self)
+	s.cats.dream(self) # there's always one
 	return p
 
 
