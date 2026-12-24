@@ -155,7 +155,7 @@ func _snow(p: Place, yes: bool) -> void:
 	p.snow = yes
 	if yes:
 		var im := Image.create(p.w, p.d, false, Image.FORMAT_R8)
-		for z in p.d: for x in p.w: im.set_pixel(x, z, Color.WHITE if p.room_at[z * p.w + x] < 0 else Color.BLACK)
+		for z in p.d: for x in p.w: im.set_pixel(x, z, Color(0.5, 0.5, 0.5) if p.room_at[z * p.w + x] < 0 else Color.BLACK)
 		p._white = ImageTexture.create_from_image(im)
 	if g.place != p: return
 	RenderingServer.global_shader_parameter_set("snow", 1.0 if yes else 0.0)

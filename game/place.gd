@@ -830,7 +830,7 @@ func tick(dt: float, at: Vector3) -> void:
 	if not bright: _look(dt, at)
 	for n: String in folk:
 		var p: Person = folk[n]
-		if things.has("@" + n): things["@" + n]["at"] = p.position
+		if things.has("@" + n): things["@" + n]["at"] = p.get_meta("below", p.position) # somebody on a roof's talked to from underneath
 		_give_way(p, at)
 		p.visible = seen(p.position) or p.has_meta("always")
 	_was_at = at

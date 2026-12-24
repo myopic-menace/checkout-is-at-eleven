@@ -208,7 +208,7 @@ func _look_about() -> void:
 			var in_ := Vector2(at.x - where.x, at.z - where.z).rotated(deg_to_rad(q[2])).abs()
 			if in_.x < q[3].x * 0.5 - 0.12 and in_.y < q[3].y * 0.5 - 0.12: _saw("%s in a %s" % [all[i][0], q[0]], at)
 		var floor_ := g.place.floor_at(at)
-		if g.busy == 0 and absf(at.y - floor_) > 0.6: _saw("%s off the floor by %.1f" % [all[i][0], at.y - floor_], at)
+		if g.busy == 0 and not all[i][1].has_meta("below") and absf(at.y - floor_) > 0.6: _saw("%s off the floor by %.1f" % [all[i][0], at.y - floor_], at)
 
 
 func _stands(n: Node3D) -> Vector3: return n.global_position if not n is Person else Vector3(n._hips.global_position.x, n.global_position.y, n._hips.global_position.z)

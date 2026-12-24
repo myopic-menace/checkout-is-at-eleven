@@ -55,11 +55,15 @@ func guests(step: String) -> Dictionary:
 	match step:
 		"meet", "ask", "tell": return {"Winter": [9.6, 43.6, 30, 1.0]}
 		"plan", "sacks": return {"Walt": [44.0, 15.4, 0]}
-		"shake": return {"Walt": [44.0, 16.6, 0], "Gil": [38.0, 16.6, 0], "Doris": [31.0, 16.6, 0], "Leon": [35.0, 17.8, 0], "Pim": [40.6, 18.6, 0]}
-		"wake": return {"Walt": [47.0, 16.6, 30], "Gil": [38.0, 16.6, 30], "Doris": [31.0, 16.6, 30], "Leon": [35.0, 18.4, 30], "Pim": [40.6, 19.6, 200], "Aldo": [33.0, 20.0, 30], "Otis": [49.0, 20.6, 0], "Mavis": [44.0, 19.4, 0]}
-		"night": return {"Winter": [40.0, 18.6, 30, 1.0], "Pim": [38.4, 19.6, 60], "Aldo": [33.0, 20.0, 30], "Leon": [35.0, 18.4, 30], "Otis": [49.0, 20.6, 0]}
+		"shake": return {"Walt": [44.0, 16.6, 0], "Gil": [38.0, 16.6, 0], "Doris": [31.0, 16.6, 0], "Leon": [35.0, 17.8, 0], "Pim": [37.0, 19.8, 0]}
+		"wake": return {"Walt": [47.0, 16.6, 30], "Gil": [38.0, 16.6, 30], "Doris": [31.0, 16.6, 30], "Leon": [35.0, 18.4, 30], "Pim": [37.2, 20.4, 200], "Aldo": [33.0, 20.0, 30], "Otis": [49.0, 20.6, 0], "Mavis": [44.0, 19.4, 0]}
+		"night": return {"Winter": [44.8, 18.8, 30, 1.0], "Pim": [44.4, 20.8, 60], "Aldo": [33.0, 20.0, 30], "Leon": [35.0, 18.4, 30], "Otis": [49.0, 20.6, 0]}
 		"bye": return {"Winter": [54.0, 21.4, 30, 1.0]}
 	return {}
+
+
+const UP := {"Doris": [31.0, true], "Leon": [34.4, false], "Gil": [38.0, true], "Pim": [41.0, false], "Walt": [44.0, true]} # and whether they stay there
+const ROOF := 3.0
 
 
 func snowing(step: String) -> bool: return step in ["wake", "night"]
@@ -78,14 +82,21 @@ func dress(step: String) -> void:
 			n.set_meta("always", true)
 			_flakes.append([n, fmod(i * 7.31, 26.0) - 13.0, fmod(i * 4.77, 22.0) - 11.0, fmod(i * 1.9, 9.0), 0.8 + (i % 5) * 0.16])
 		for q: Array in [[36, 21, 1.1], [44, 27, 0.8], [22, 32, 1.3], [52, 30, 0.9], [62, 40, 1.2], [80, 21, 0.8]]: put("x_drift", q[0], q[1], q[2] * 90, {}, {"s": q[2] * 0.6})
-	if step == "night":
-		s.nights.rabbit()
-		put("m_snowman", 41.6, 21.4, 30, {"n": 0}, {})
+	if step == "night": s.nights.rabbit()
+	if step in ["night", "bye"]:
+		put("m_snowman", 46.6, 17.8, 30, {"n": 0}, {"id": "snowman", "name": "A snowman", "free": false, "look": "It's wearing somebody's scarf. He's got no idea how lucky he is."})
 
 
 ## It comes down round wherever you are. It's always coming down somewhere, but that's where you'd be looking.
-func town_tick(_step: String, dt: float) -> void:
+func town_tick(step: String, dt: float) -> void:
 	_t += dt
+	for who: String in UP: # along the front edge of the roof. You talk to them from underneath
+		var f: Person = s.town.p.folk.get(who)
+		if f == null: continue
+		if step == "shake" or step == "wake" and UP[who][1]:
+			f.position = Vector3(UP[who][0], ROOF, 13.0 + sin(UP[who][0]) * 0.2)
+			f.set_meta("below", Vector3(UP[who][0], 0, 14.9))
+		elif f.has_meta("below"): f.remove_meta("below")
 	for q: Array in _flakes:
 		if not is_instance_valid(q[0]): continue
 		q[3] -= dt * q[4]
@@ -301,7 +312,12 @@ func _wake(_id: String) -> void:
 	g.cam(Vector3(41, 1, 18), 17.0)
 	await g.wait(1.4)
 	Sound.play("chime", -2.0, 1.2)
-	await g.talk(["The curtain moves. There's a hand on the glass. There's a clear patch, about as big as a nose.", ["Winter", "..."], ["Winter", "It STUCK."], "The door bangs open. They haven't got their shoes on. They run right out into the middle of it, and stop.", "They stand there with their arms out. They tip their head back."])
+	await g.talk(["The curtain moves. There's a hand on the glass. There's a clear patch, about as big as a nose.", ["Winter", "..."], ["Winter", "It STUCK."], "The door bangs open. They haven't got their shoes on."])
+	var them := put("x_winter", 46.4, 15.2, 20, {"n": 1}, {})
+	var run := them.create_tween()
+	run.tween_property(them, "position", Vector3(39.4, 0, 21.4), 1.4).set_trans(Tween.TRANS_SINE)
+	await g.wait(1.4)
+	await g.talk(["They run right out into the middle of it, and stop.", "They stand there with their arms out. They tip their head back."])
 	await g.wait(1.0)
 	await g.talk(["Nobody goes in. Nobody puts their head down. Pim's got a tongue out. So's Mavis.", ["Walt", "(quietly) Doris. I've stopped shaking. I've still got a whole sack here."], ["Doris", "(quietly) So've I."], "It's still coming down."])
 	g.cam_back()
