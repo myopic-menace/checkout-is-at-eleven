@@ -1,6 +1,6 @@
 class_name Said
 extends Mini
-## Two pages for the pause menu: what's been said lately, and what all the buttons do.
+## A page for the pause menu: what's been said lately.
 
 static var lines: Array = [] # [who, words, their colour], oldest first
 
@@ -66,24 +66,3 @@ func _draw() -> void:
 		var k := r.size.y / tall
 		draw_rect(Rect2(r.end.x + 2, r.position.y, 4, r.size.y), Color(1, 1, 1, 0.06))
 		draw_rect(Rect2(r.end.x + 2, r.position.y + (r.size.y - r.size.y * k) * (1.0 - up / (tall - 400.0)), 4, r.size.y * k), UI.TEAL)
-
-
-class Buttons extends Said:
-	const LIST := [["move", "Walk"], ["run", "Run"], ["use", "Use, talk, next"], ["back", "Back, close"], ["tool", "Use what's off the cart"], ["prev", "Swap it, or the page before"], ["next", "Swap it, or the next page"],
-		["bag", "What you've got"], ["map", "The map of the town"], ["zoom", "Closer and farther"], ["pause", "Pause"]]
-
-	func step(_dt: float) -> void:
-		pass
-
-	func _draw() -> void:
-		frame("Buttons", "%s: close" % Controls.key("back"))
-		for i in LIST.size():
-			var at := area.position + Vector2(40 + (i / 6) * 420, 104 + (i % 6) * 58)
-			var k := Controls.key(LIST[i][0])
-			var w := maxf(44.0, Kit.bold.get_string_size(k, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x + 20)
-			draw_rect(Rect2(at + Vector2(0, -24), Vector2(w, 34)), Color("3a2038"))
-			draw_rect(Rect2(at + Vector2(0, -24), Vector2(w, 34)), UI.PINK, false, 1.0)
-			middle(at + Vector2(w / 2, 0), k, 20, UI.TEXT, Kit.bold)
-			text(at + Vector2(136, 0), LIST[i][1], 22, UI.TEXT)
-		if not Controls.pad:
-			middle(Vector2(area.get_center().x, area.end.y - 56), "Or click where you'd like to go, and hold it down to keep walking.", 21, UI.DIM)

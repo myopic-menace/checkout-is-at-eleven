@@ -41,6 +41,16 @@ static func make(name_: String, l: Dictionary) -> Person:
 	return p
 
 
+var _ghost := false # seen, a little, through whatever is in front
+
+
+## Whoever is being played shows as a shape when something hides them.
+func show_through() -> void:
+	_ghost = true
+	for m: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		if m.material_override == Kit.solid: m.material_overlay = Kit.ghost
+
+
 func _part(parent: Node3D, at: Vector3, f: Callable) -> Node3D:
 	var n := Node3D.new()
 	n.position = at
@@ -344,6 +354,7 @@ func wear(l: Dictionary) -> void:
 	alien = l.get("alien", false)
 	tall = l.get("tall", 1.0)
 	_build()
+	if _ghost: show_through()
 
 
 func _process(dt: float) -> void:

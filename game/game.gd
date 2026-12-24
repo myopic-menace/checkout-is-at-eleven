@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.3.1"
+const VERSION := "0.3.2"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -207,6 +207,7 @@ func settings() -> void:
 		Settings.save()
 	var on := func(k: bool) -> String: return "on" if k else "off"
 	var rows := [
+		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Every button, on a controller and a keyboard. You can move any of them."],
 		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
 		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
 		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
@@ -221,7 +222,6 @@ func settings() -> void:
 			Settings.speed = l[posmod(l.find(Settings.speed) + way, 4)]
 			Settings.save(), 1, "Pictures a second. Fewer is kinder to a battery."],
 		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), 1],
-		["Buttons", func() -> void: _over(Said.Buttons.new({"back": close_top})), 0, "What they all do."],
 		["Done", close_top]]
 	_over(Mini.Menu.new({"head": "Settings", "rows": rows, "back": close_top, "shade": 0.8}))
 
@@ -304,6 +304,7 @@ func home_zoom() -> float:
 
 func _make_you() -> void:
 	you = Person.make("You", Cast.look("You"))
+	you.show_through()
 	you.stepped.connect(_footstep)
 	cart = Node3D.new()
 	dress_cart()
@@ -576,7 +577,6 @@ func _process(dt: float) -> void:
 	else: Sound.air("")
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("player_at", you.global_position)
-	rs.global_shader_parameter_set("peek", 1.0 if place.inside < 0 else 0.0)
 	_show_tool(dt)
 	ui.clock.text = story.clock() if playing else ""
 	ui.hints.text = _teach(dt)
