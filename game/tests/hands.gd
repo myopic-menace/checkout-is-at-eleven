@@ -273,6 +273,30 @@ func games() -> void:
 		await frames(1)
 	check(wheel.ended, "The Wheel can be stopped")
 	await frames(200)
+	run.call(Small.Choir.new({"rounds": [3, 4]}))
+	await frames(10)
+	var choir := page() as Small.Choir
+	for i in 3000:
+		if choir.ended: break
+		if choir.showing >= choir.line.size(): await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][choir.line[choir.got]])
+		await frames(1)
+	check(choir.ended and choir.slips == 0, "a choir can be led with the d-pad")
+	await frames(120)
+	run.call(Small.Stack.new({"head": "Best white", "n": 4}))
+	await frames(20)
+	var stack := page() as Small.Stack
+	for i in 6000:
+		if stack.ended: break
+		if stack.fall < 0.0 and absf(stack.x - (stack.pile[-1] if stack.pile.size() else 0.0)) < 30.0: await press(JOY_BUTTON_A)
+		await frames(1)
+	check(stack.ended, "pillows can be stacked")
+	await frames(200)
+	run.call(Small.Swing.new({"head": "The first"}))
+	await frames(40)
+	var swing := page() as Small.Swing
+	await press(JOY_BUTTON_A)
+	check(swing.ended, "a golf ball can be hit")
+	await frames(120)
 	# the real star and switchboard games, as they are in the dreams
 	await jump("laundry_peg")
 	await _use_target()

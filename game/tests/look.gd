@@ -23,6 +23,7 @@ func _ready() -> void:
 		g.story.town.g = g
 		g.story.days.g = g
 		g.story.week.g = g
+		g.story.later.g = g
 		g.story.rounds.g = g
 		for d: Dream in g.story.dreams.values(): d.g = g
 		g.story.n = g.story.index[f[0]]
@@ -43,6 +44,7 @@ func _ready() -> void:
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
 		g.story.running = true
+		if f[0] in ["ears", "lead"]: g.story.now.start.call()
 		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
 		for k in 14: await get_tree().process_frame
 		if f.size() > 3 and f[3] != "": g.stage.zoom = f[3].to_float()
@@ -86,6 +88,9 @@ func _open(g: Game, what: String) -> void:
 		"maker": g.play(Maker.new())
 		"title": g.title()
 		"bed": g.play(Small.Bed.new({}))
+		"choir": g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [4, 5, 5, 6]}))
+		"stack": g.play(Small.Stack.new({"head": "Best white", "n": 7}))
+		"swing": g.play(Small.Swing.new({"head": "The first"}))
 		"sled": g.play(Small.Sled.new({}))
 		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another go", "One size down", "Eleven of something"]}))
 		"cart": # everything Kit sells

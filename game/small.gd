@@ -424,3 +424,218 @@ class Wheel extends Mini:
 		draw_circle(c, 34, UI.AMBER)
 		draw_colored_polygon(PackedVector2Array([c + Vector2(-16, -218), c + Vector2(16, -218), c + Vector2(0, -184)]), UI.TEXT)
 		middle(Vector2(c.x, area.end.y - 48), o.prizes[at], 32, UI.AMBER, Kit.bold)
+
+
+## A tune, one bit longer each time. Whoever's singing lights up: do it back. `who` is who's up, right, down and left, and `rounds` how long each go is.
+class Choir extends Mini:
+	const TUNE := [0, 2, 1, 3, 1, 0, 2, 3, 1, 2]
+	const NOTE := [1.335, 1.122, 0.749, 0.891]
+	var go := 0
+	var line: Array = []
+	var showing := -0.9 # how far through showing it we are
+	var got := 0
+	var lit := -1
+	var glow := 0.0
+	var wrong := 0.0
+	var slips := 0
+
+	func begin() -> void: _deal()
+
+	func _deal() -> void:
+		line = []
+		var off := randi() % TUNE.size()
+		for i in int(o.rounds[go]): line.append(TUNE[(off + i + go * 3) % TUNE.size()])
+		showing = -0.9
+		got = 0
+
+	func auto() -> void:
+		if showing >= line.size(): _go(line[got])
+
+	func _light(i: int, k := 1.0) -> void:
+		lit = i
+		glow = 1.0
+		Sound.play("aah", -3.0, NOTE[i] * k)
+
+	func step(dt: float) -> void:
+		glow = maxf(0.0, glow - dt * 1.9)
+		wrong = maxf(0.0, wrong - dt * 1.4)
+		if ended or showing >= line.size(): return
+		var was := floori(showing)
+		showing += dt * (1.35 if Settings.easy else 1.75) * (1.0 if not robot else 30.0)
+		var now := floori(showing)
+		if now != was and now >= 0 and now < line.size(): _light(line[now])
+
+	func _go(i: int) -> void:
+		if ended or showing < line.size(): return
+		if line[got] == i:
+			_light(i)
+			got += 1
+			if got < line.size(): return
+			go += 1
+			Sound.play("good", -8.0)
+			if go == o.rounds.size(): end(1.0 / (1.0 + slips), 1.2 if not robot else 0.0)
+			else: _deal()
+		else:
+			slips += 1
+			wrong = 1.0
+			_light(i, 0.94)
+			showing = -1.4
+			got = 0
+
+	func _input(e: InputEvent) -> void:
+		for i in 4:
+			if e.is_action_pressed("g_" + WAYS[i][0]):
+				get_viewport().set_input_as_handled()
+				_go(i)
+				return
+		if e is InputEventMouseButton and e.pressed:
+			var d: Vector2 = e.position - area.get_center()
+			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) * 1.4 else (2 if d.y > 0 else 0))
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.04, 0.05, 0.12, 0.84))
+		var c := size / 2 + Vector2(0, 14)
+		middle(Vector2(c.x, 78), o.get("head", "From the top"), 56, UI.PINK, Kit.neon)
+		for i in 4:
+			var at: Vector2 = c + WAYS[i][1] * Vector2(330, 188)
+			var on := glow if lit == i else 0.0
+			var hot := Color.from_hsv([0.12, 0.5, 0.75, 0.94][i], 0.45, 0.7 + on * 0.3)
+			if on > 0.0: draw_circle(at, 92 + on * 26.0, Color(hot, 0.25 * on))
+			var name_: String = o.get("who", ["", "", "", ""])[i]
+			middle(at + Vector2(0, 104), name_, 22, UI.TEXT if on > 0.0 else UI.DIM, Kit.bold)
+			var face := Art.pic("face-%s-wow" % name_.to_lower()) if on > 0.3 else null
+			if face == null: face = Art.pic("face-" + name_.to_lower())
+			if face: # somebody from town
+				var r := 74.0 + on * 10.0
+				draw_texture_rect(face, Rect2(at - Vector2(r, r + 4), Vector2(r, r) * 2), false, Color(1, 1, 1).lerp(Color(0.62, 0.58, 0.7), 1.0 - on))
+				draw_rect(Rect2(at - Vector2(r, r + 4), Vector2(r, r) * 2), hot, false, 3.0 + on * 4.0)
+				continue
+			var pts := PackedVector2Array() # a mountain
+			for q: Vector2 in [Vector2(-104, 74), Vector2(-76, 4), Vector2(-52, -14), Vector2(-26, -70), Vector2(4, -84), Vector2(30, -62), Vector2(58, -8), Vector2(82, 10), Vector2(106, 74)]: pts.append(at + q)
+			draw_colored_polygon(pts, Color("5a4a58").lerp(hot, 0.25 + on * 0.75))
+			draw_colored_polygon(PackedVector2Array([at + Vector2(-26, -70), at + Vector2(4, -84), at + Vector2(30, -62), at + Vector2(12, -50), at + Vector2(-6, -58)]), Color("f4f0f8"))
+			for x: float in [-20.0, 20.0]: draw_arc(at + Vector2(x, -14), 10, 0.2, PI - 0.2, 10, UI.BACK, 4)
+			draw_circle(at + Vector2(0, 22), 7.0 + on * 17.0, UI.BACK)
+		var mine := showing >= line.size()
+		for i in line.size(): draw_circle(Vector2(c.x + (i - (line.size() - 1) / 2.0) * 30, c.y + 4), 9, UI.TEAL if mine and i < got else UI.AMBER if not mine and i <= showing else Color(1, 1, 1, 0.2))
+		middle(Vector2(c.x, c.y - 24), "Ooh. Not quite. Listen again." if wrong > 0.0 or showing < -0.9 else "Now you" if mine else "Listen", 28, UI.PINK if wrong > 0.0 else UI.TEAL if mine else UI.AMBER, Kit.bold)
+		middle(Vector2(c.x, size.y - 34), "Go %d of %d.  Point at who's next: %s" % [mini(go + 1, o.rounds.size()), o.rounds.size(), Controls.key("move")], 21, UI.TEXT)
+
+
+## Pillows off a crane, one on top of another. `n` is how many. What hangs over's not a disaster: it's a pillow.
+class Stack extends Mini:
+	var pile: Array = [] # how far across each one is
+	var x := 0.0
+	var clock := 0.0
+	var fall := -1.0 # how far down the one that's been let go is
+	var lost := 0
+	var tumble: Array = [] # [where, how fast, tilt]
+	const W := 190.0
+	const H := 46.0
+
+	func auto() -> void: _drop()
+
+	func _top() -> float: return area.end.y - 62.0 - pile.size() * H
+
+	func _input(e: InputEvent) -> void:
+		if not pressed(e): return
+		get_viewport().set_input_as_handled()
+		_drop()
+
+	func _drop() -> void:
+		if ended or fall >= 0.0 or clock < 0.25: return
+		if robot: x = pile[-1] if not pile.is_empty() else 0.0
+		fall = 0.0
+		Sound.play("whoosh", -14.0, 1.3)
+
+	func step(dt: float) -> void:
+		clock += dt
+		for q: Array in tumble:
+			q[1] += dt * 900.0
+			q[0].y += q[1] * dt
+			q[2] += dt * 2.0
+		if ended: return
+		if fall < 0.0:
+			x = sin(clock * (1.3 + pile.size() * 0.13) * (0.75 if Settings.easy else 1.0)) * 300.0
+			return
+		fall += dt * (7.0 + fall * 6.0) * (1.0 if not robot else 20.0)
+		if fall < 1.0: return
+		var off: float = x - (pile[-1] if not pile.is_empty() else 0.0)
+		if absf(off) < W * (0.62 if Settings.easy else 0.5):
+			pile.append(x)
+			Sound.play("land", -6.0, 0.8 + pile.size() * 0.05)
+			if absf(off) < 14.0: Sound.play("chime", -10.0)
+			if pile.size() >= int(o.get("n", 7)):
+				var lean := 0.0
+				for i in range(1, pile.size()): lean += absf(pile[i] - pile[i - 1])
+				Sound.play("win", -6.0)
+				end(clampf(1.0 - lean / (pile.size() * W * 0.5), 0.0, 1.0), 1.4 if not robot else 0.0)
+		else:
+			lost += 1
+			tumble.append([Vector2(x, _top()), 0.0, 0.0])
+			Sound.play("rustle", 0.0, 0.7)
+		fall = -1.0
+
+	func _pillow(at: Vector2, tilt := 0.0) -> void:
+		draw_set_transform(at, tilt, Vector2.ONE)
+		var pts := PackedVector2Array()
+		for i in 33:
+			var a := i * TAU / 32
+			pts.append(Vector2(signf(cos(a)) * pow(absf(cos(a)), 0.4) * W / 2, signf(sin(a)) * pow(absf(sin(a)), 0.55) * H / 2))
+		draw_colored_polygon(pts, Color("f8f0e2"))
+		draw_polyline(pts, Color("b89a78"), 3)
+		draw_line(Vector2(-W * 0.3, 3), Vector2(W * 0.3, 5), Color("dccab0"), 4)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.03, 0.08, 0.8))
+		draw_rect(area, Color("22345a"))
+		for i in 5: draw_rect(Rect2(area.position + Vector2(0, 300 + i * 48), Vector2(880, 48)), Color("4a5276").lerp(Color("8a7a88"), i / 4.0))
+		var c := area.get_center().x
+		draw_rect(Rect2(c - 170, area.end.y - 40, 340, 40), Color("d8ccc0"))
+		for i in pile.size(): _pillow(Vector2(c + pile[i], area.end.y - 62.0 - i * H))
+		var up := area.position.y + 122.0
+		var y := up if fall < 0.0 else lerpf(up, _top(), clampf(fall, 0.0, 1.0))
+		draw_rect(Rect2(area.position + Vector2(0, 62), Vector2(880, 12)), Color("c89a48"))
+		draw_rect(Rect2(c + x - 26, area.position.y + 56, 52, 24), Color("8a5a34"))
+		if not ended:
+			if fall < 0.0:
+				draw_line(Vector2(c + x, area.position.y + 78), Vector2(c + x, y - 34), UI.BACK, 4)
+				for q: float in [-1.0, 1.0]: draw_line(Vector2(c + x, y - 34), Vector2(c + x + q * 60, y - 14), Color("a87a4a"), 4)
+			_pillow(Vector2(c + x, y))
+		for q: Array in tumble:
+			if q[0].y < area.end.y - 20: _pillow(Vector2(c + q[0].x, q[0].y), q[2])
+		draw_rect(area, UI.LINE, false, 3)
+		draw_rect(Rect2(area.position, Vector2(880, 52)), Color(0.08, 0.04, 0.12, 0.9))
+		text(area.position + Vector2(20, 38), o.get("head", "Best white"), 32, UI.PINK, Kit.neon)
+		text(area.position + Vector2(730, 37), "%d of %d" % [pile.size(), int(o.get("n", 7))], 26, UI.AMBER, Kit.bold)
+		middle(Vector2(c, area.end.y - 12), "%s lets go.%s" % [Controls.key("use"), "" if lost == 0 else "  (It's only a pillow.)"], 21, Color("2a2444"), Kit.bold)
+
+
+## How hard to hit a ball. Up it goes and down it comes: the score's how hard.
+class Swing extends Mini:
+	var k := 0.0
+	var clock := 0.0
+
+	func _input(e: InputEvent) -> void:
+		if ended or t < 0.2: return
+		if e.is_action_pressed("g_back"): return
+		if not pressed(e): return
+		get_viewport().set_input_as_handled()
+		end(k, 0.25)
+
+	func step(dt: float) -> void:
+		if ended: return
+		clock += dt * (0.55 if Settings.easy else 0.75)
+		k = 1.0 - absf(fposmod(clock, 2.0) - 1.0)
+
+	func _draw() -> void:
+		var r := Rect2(size.x / 2 - 260, size.y - 190, 520, 116)
+		draw_rect(r, Color("1a1022"))
+		draw_rect(r, UI.LINE, false, 2.0)
+		text(r.position + Vector2(18, 34), o.get("head", "Hit it"), 25, UI.TEAL, Kit.bold)
+		var b := Rect2(r.position + Vector2(18, 48), Vector2(484, 26))
+		for i in 44: draw_rect(Rect2(b.position + Vector2(i * 11, 0), Vector2(10, 26)), Color("5ad8a0").lerp(Color("ffb04a"), i / 44.0).lerp(Color("e8405a"), maxf(0.0, i / 22.0 - 1.0)) if i / 44.0 <= k else Color(1, 1, 1, 0.1))
+		text(r.position + Vector2(18, 102), "A tap", 20, UI.DIM)
+		text(r.position + Vector2(424, 102), "A wallop", 20, UI.DIM)
+		middle(Vector2(size.x / 2, r.end.y - 14), "%s to hit it" % Controls.key("use"), 21, UI.TEXT)

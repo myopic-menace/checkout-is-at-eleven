@@ -1,0 +1,262 @@
+class_name Golf
+extends Dream
+## Room 5 again. Lou's mountain golf. The ball goes where it's hit, away from whoever's hitting it.
+
+var _t := 0.0
+var _v := Vector3.ZERO
+var _from := Vector3.ZERO # where it was hit from, for when it goes in the water
+var _dots: Array = []
+var _sails: Node3D
+var _hits := 0
+var _through := false
+## Every hole: where the ball starts, where the cup is, and a way through, if there is one: [the way in, how wide, where it comes out, which way].
+const HOLES := [[Vector3(80, 0, 52), Vector3(54, 0, 55), []], [Vector3(46, 0, 50), Vector3(18, 0, 24), [Vector3(27, 0, 44.4), 1.7, Vector3(27, 0, 33.0), Vector3(-2, 0, -5)]], [Vector3(34, 0, 17), Vector3(84, 0, 19), [Vector3(56, 0, 17.2), 2.4, Vector3(77, 0, 23), Vector3(3, 0, 1)]]]
+
+
+func _init() -> void:
+	key = "golf"
+	room = 5
+	guest = "Lou"
+	called = "Mountain Golf"
+
+
+func steps() -> Array:
+	return [
+		{"id": "lou", "goal": "Find Lou", "sub": "By the first tee. She's got a badge on, and one glove.", "at": "@Lou", "do": _lou},
+		{"id": "one", "goal": "The first hole", "sub": "It goes the way you're not. Stand behind it.", "start": _tee.bind(0), "at": "ball", "verb": "Hit it", "stay": true, "do": _hit},
+		{"id": "two", "goal": "The second hole", "sub": "Through the windmill. Mind the sails.", "start": _tee.bind(1), "at": "ball", "verb": "Hit it", "stay": true, "do": _hit},
+		{"id": "three", "goal": "The third hole", "sub": "Into the volcano. You read that right.", "start": _tee.bind(2), "at": "ball", "verb": "Hit it", "stay": true, "do": _hit},
+		{"id": "last", "goal": "Find Lou", "sub": "She's at the last hole. She's gone quiet.", "at": "@Lou", "do": _last},
+		{"id": "bed", "goal": "Make the bed", "sub": "In the clubhouse. There isn't a clubhouse. There's a bed.", "at": "bed", "verb": "Make it", "do": _bed}]
+
+
+func build() -> void:
+	dreamland(98, 66, "3e6a3c", 6, "8088b0", 0.45, {"bg": Color("122844"), "sun": Color("ffbc80"), "se": 0.9, "rot": Vector3(-28, 62, 0), "sat": 1.16}, "golf", 17.0)
+	p.trees = [["pine", {"n": 0}], ["pine", {"n": 1}], ["pine", {"n": 2}]]
+	p.spots = {"in": Vector3(88, 0, 58)}
+	for q: Array in [[80, 52, 7], [68, 53, 8], [54, 55, 8], [46, 50, 6], [36, 48, 7], [27, 46, 6], [27, 31, 5], [18, 24, 8], [34, 17, 7], [46, 18, 7], [55, 20, 5], [77, 23, 6], [84, 19, 7]]: p.mound(q[0], q[1], q[2], 0.0, Color("6aa84a"), 6)
+	for q: Array in [[54, 55, 4], [18, 24, 4], [84, 19, 4]]: p.mound(q[0], q[1], q[2], 0.0, Color("8ac85a"), 6)
+	pond(67, 59.5, 6, 3, "3a78a8"); pond(41, 56.5, 4, 3, "3a78a8"); pond(8, 34, 5, 4, "3a78a8"); pond(44, 8.5, 6, 3, "3a78a8"); pond(90, 33, 5, 4, "3a78a8")
+	for q: Array in [[60, 48, 2.6], [12, 17, 2.4], [40, 25, 2.6], [88, 13, 2.2]]: p.mound(q[0], q[1], q[2], 0.0, Color("ecd49a"), 12)
+	add("d_mill", 27, 40.0, 0, {}, {"id": "mill", "name": "The windmill", "solid": true, "look": "There's a mouse hole in it as big as a door. It's got a very small WELCOME mat."}); p.things["mill"].reach = 5.0
+	_sails = add("d_sails", 27, 43.2, 0, {}, {}); _sails.position.y = 7.2
+	for i in 5:
+		add("hedge", 23.0 - i * 2.0, 40.0, 0, {}, {"solid": true})
+		add("hedge", 31.0 + i * 2.0, 40.0, 0, {}, {"solid": true})
+	add("d_volcano", 58, 10.0, 0, {}, {"id": "volcano", "name": "The volcano", "solid": true, "look": "PAR 11, it says. It's got a sign up. DO NOT FEED."}); p.things["volcano"].reach = 7.0
+	add("d_ajar", 56.0, 15.8, 0, {"c": "ff8a4a"}, {"s": 1.5}) # a cave, with a glow in it
+	add("d_castle", 10.0, 8.0, 0, {}, {"id": "castle", "name": "The castle", "solid": true, "look": "Somebody small is in the top window, holding up a card. It says QUIET PLEASE."}); p.things["castle"].reach = 6.0
+	add("d_club", 91.6, 47.0, 0, {}, {}); add("d_club", 40.0, 11.4, 40, {}, {})
+	for i in 3: add("d_golfhole", HOLES[i][1].x, HOLES[i][1].z, 0, {"n": i + 1}, {})
+	add("d_golfball", 80, 52, 0, {}, {"id": "ball", "name": "The ball", "free": true}); p.things["ball"].reach = 1.5
+	_dots = []
+	for i in 7: _dots.append(add("d_spotdot", 0, 0, 0, {}, {}))
+	who("Lou", 76.4, 48.8, 30)
+	for i in 34:
+		var x := 3.0 + fmod(i * 27.7, 92.0)
+		var z := 3.0 + fmod(i * 19.1, 60.0)
+		if p.ground_c(x, z) and Vector2(x, z).distance_to(Vector2(88, 58)) > 6.0 and Vector2(x, z).distance_to(Vector2(58, 10)) > 9.5 and Vector2(x, z).distance_to(Vector2(27, 40)) > 6.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.16})
+	for i in 7: add("lamppost", [92, 74, 60, 40, 14, 42, 74][i], [54, 45, 62, 42, 48, 28, 28][i], 0, {}, {"solid": true})
+	bed(90.0, 26.4, 200, "4a8a4a", true)
+	sock(94.0, 40.0)
+	_through = false
+	_hits = 0
+	_v = Vector3.ZERO
+	lines = {"@Lou": [[["Lou", "Keep your head down. Keep your eye on it. If it looks back, that's a bird."]]], "ball": ["It's got your name on it. It's got everybody's."]}
+	fixes = {"@Lou": {"duster": [["Lou", "That's a nine iron if I ever saw one."]]}, "ball": {"vacuum": ["Pock. It's stuck on the end. You've made a very bad lollipop."]}}
+
+
+func _hole() -> int: return {"golf_one": 0, "golf_two": 1, "golf_three": 2}.get(s.now.get("id", ""), -1)
+
+
+func after(id: String) -> void:
+	match id:
+		"golf_one": _lou_to(39.0, 45.0)
+		"golf_two": _lou_to(37.0, 21.4)
+		"golf_three":
+			_lou_to(80.0, 25.4)
+			node("ball").visible = false
+			p.things["ball"].at = Vector3(0, -40, 0)
+		"golf_last": node("bed").visible = true
+
+
+func _lou_to(x: float, z: float) -> void:
+	var f: Person = p.folk["Lou"]
+	f.position = Vector3(x, 0, z)
+	p.things["@Lou"].at = f.position
+
+
+func _put(at_: Vector3) -> void:
+	node("ball").position = at_
+	p.things["ball"].at = at_
+
+
+func _tee(i: int) -> void:
+	_hits = 0
+	_through = false
+	_v = Vector3.ZERO
+	_put(HOLES[i][0])
+
+
+func tick(dt: float) -> void:
+	_t += dt
+	if _sails: _sails.rotation.z = _t * (0.7 if Settings.easy else 1.0)
+	var i := _hole()
+	var b := node("ball")
+	var near_ := i >= 0 and g.busy == 0 and (b.position - you()).length() < 2.4
+	var way := ((b.position - you()) * Vector3(1, 0, 1)).normalized()
+	for k in _dots.size():
+		_dots[k].visible = near_
+		if near_: _dots[k].position = b.position + way * (1.3 + k * 0.9)
+
+
+func _lou(_id: String) -> void:
+	g.cam(Vector3(46, 4, 30), 58.0)
+	await g.talk(["Room 5 has had its carpet mown.", "It's a golf course. It's the whole valley, and there's a windmill, and a castle, and a volcano that's got a flag in it."])
+	g.cam_back()
+	await g.talk([["Lou", "Morning. You're my caddy, I'm told."], ["You", "You're not a guest."], ["Lou", "I was up on the ridge all night. Maureen said take five, and I took it literally. I took Room 5."], ["Lou", "I only came in to follow the tracks. They go right through here. And then I thought, well. Nice morning. One round."],
+		["Lou", "You hit it, I'll do the wise silence. It goes the opposite way from you, so stand behind it. Hold your nerve, let go on the green bit."]])
+
+
+## Whether the mill's door has a sail across it.
+func _shut() -> bool: return absf(fposmod(_sails.rotation.z + PI / 4, PI / 2) - PI / 4) < 0.26
+
+
+func _hit(_id: String) -> void:
+	var i := _hole()
+	var hole: Array = HOLES[i]
+	var b := node("ball")
+	var way := ((b.position - you()) * Vector3(1, 0, 1)).normalized()
+	var power := 0.0
+	if g.robot:
+		var aim := _aim(i)
+		way = ((aim - b.position) * Vector3(1, 0, 1)).normalized()
+		power = clampf(((aim - b.position).length() * 1.2 - 3.0) / 19.0, 0.0, 1.0)
+	else: power = await g.play(Small.Swing.new({"head": ["The first", "The second", "The third"][i]}))
+	_hits += 1
+	_from = b.position
+	g.you.pose = "stand"
+	Sound.play("bonk", -4.0, 1.5)
+	await _roll(way * (4.0 + power * 19.0), i)
+	if (b.position * Vector3(1, 0, 1)).distance_to(hole[1]) < 0.4: await _in(i)
+	elif not _reachable(b.position):
+		g.bark("It's right in the bushes. The bushes hand it back.")
+		_put(_from)
+
+
+## Whether somebody could walk up to it.
+func _reachable(at_: Vector3) -> bool:
+	var way := p.path(you(), at_)
+	return not way.is_empty() and way[-1].distance_to(at_ * Vector3(1, 0, 1)) < 1.2
+
+
+## Where a robot would hit it to: as far along the way there as can be seen.
+func _aim(i: int) -> Vector3:
+	var hole: Array = HOLES[i]
+	var to: Vector3 = hole[1] if hole[2].is_empty() or _through else hole[2][0] - Vector3(0, 0, 1.6)
+	var b := node("ball").position * Vector3(1, 0, 1)
+	var way := p.path(b, to)
+	var best := to
+	for q in way:
+		var ok := true
+		for k in 18:
+			var at_ := b.lerp(q, k / 20.0)
+			if p.hits(at_, 0.5) or p.floor_at(at_) < -0.1: ok = false
+		if ok: best = q
+	return to if b.distance_to(to) < 3.0 else best
+
+
+func _roll(v: Vector3, i: int) -> void:
+	_v = v
+	var b := node("ball")
+	var hole: Array = HOLES[i]
+	g.cam(b, 20.0)
+	for k in 1500:
+		var dt := 1.0 / 60.0
+		if g.robot == null or k % 20 == 0:
+			await g.get_tree().process_frame
+			if g.robot == null: dt = minf(g.get_process_delta_time(), 0.05)
+		for sub in 2: # small steps, or it'd go through a hedge
+			var to := b.position + _v * dt * 0.5
+			if p.hits(Vector3(to.x, 0, b.position.z), 0.45):
+				_v.x *= -0.7
+				Sound.play("bonk", -14.0, 1.2)
+			if p.hits(Vector3(b.position.x, 0, to.z), 0.45):
+				if not hole[2].is_empty() and not _through and absf(b.position.x - hole[2][0].x) < hole[2][1] and b.position.z > hole[2][0].z - 2.6 and _v.z < 0.0:
+					if i == 2 or not _shut() or g.robot:
+						await _under(i)
+						return
+					g.bark("Whap, says the windmill.")
+				_v.z *= -0.7
+				Sound.play("bonk", -14.0, 1.2)
+			b.position += _v * dt * 0.5
+		var left: Vector3 = (hole[1] - b.position) * Vector3(1, 0, 1)
+		if left.length() < 1.25 and _v.length() < 10.0:
+			_put(hole[1])
+			_v = Vector3.ZERO
+			break
+		if p.floor_at(b.position) < -0.1:
+			Sound.play("splash")
+			g.bark("Plop. It comes back up. It's got a fish's opinion on it.")
+			await g.wait(0.7)
+			_put(_from)
+			_v = Vector3.ZERO
+			break
+		var drag := 1.0 if p.ground_c(b.position.x, b.position.z) == false else 2.0 # it's slower off the short grass
+		_v *= exp(-dt * 0.75 * drag)
+		b.rotate(Vector3(_v.z, 0.001, -_v.x).normalized(), _v.length() * dt)
+		if _v.length() < 0.35: break
+	_put(b.position * Vector3(1, 0, 1))
+	b.rotation = Vector3.ZERO
+	g.cam_back()
+
+
+## In at the front, and out at the back.
+func _under(i: int) -> void:
+	var b := node("ball")
+	var hole: Array = HOLES[i]
+	_through = true
+	b.visible = false
+	Sound.play("roll")
+	await g.wait(0.7)
+	if i == 2:
+		g.stage.shake = 1.4
+		Sound.play("boom")
+		g.cam(Vector3(64, 5, 14), 34.0)
+		b.visible = true
+		var t := b.create_tween()
+		t.tween_method(func(k: float) -> void: b.position = Vector3(58, 8, 10).lerp(hole[2][2], k) + Vector3(0, sin(k * PI) * 9.0, 0), 0.0, 1.0, 1.7 if g.robot == null else 0.01)
+		await t.finished
+		Sound.play("thud")
+		g.bark("BLOOP. It's been returned, medium rare.")
+	else: g.bark("Clonk, clonk, clonk, clonk, out. Somebody in there said \"FORE\".")
+	b.visible = true
+	_put(hole[2][2])
+	var before := _from
+	_from = hole[2][2]
+	await _roll(hole[2][3], i)
+	if (b.position * Vector3(1, 0, 1)).distance_to(before) < 0.1: _put(hole[2][2])
+
+
+func _in(i: int) -> void:
+	Sound.play("chime")
+	Sound.play("cheer", -8.0)
+	g.stage.shake = 0.2
+	var said: String = "Hole in one!" if _hits == 1 else "In %d." % _hits
+	await g.talk([[["Lou", said + " " + ("I'd retire now, if I were you. I'd frame your arm." if _hits == 1 else "That's under par. I don't know what par is. I've never told anyone." if _hits < 6 else "The course enjoyed it. It got to see a lot of you.")]], [["Lou", said + " My granddad put that mill up. It's never ground anything but its teeth."]], [["Lou", said + " It's not a real volcano. It's snoring. Hot breath, comes up through the gravel. There's one on every course, if you know where to put your hand."]]][i])
+	await s.advance()
+
+
+func _last(_id: String) -> void:
+	Sound.music("")
+	g.cam(Vector3(84, 0, 24), 30.0)
+	await g.talk([["You", "Is this the last hole?"], ["Lou", "Depends what you call a hole."], "Past the green, the ground dips. It's a long dip, with a round end, and five smaller dips in a row at the other.", ["Lou", "I've had this down as a bunker for twenty years."], ["Lou", "I found one like it out past the far ridge. That one was old. It had an oak in it. I found another one Tuesday, the far side of the interstate, and the grass was still coming back UP."],
+		["You", "They're getting closer."], ["Lou", "One a year, I'd say. One step. My granddad's got them in his notebook, my mother's got them in hers. Everyone thought it was somebody going away."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point HERE."]])
+	var i := await g.ask("Lou", "What do you do, when somebody that size is coming over?", ["\"Fresh towels.\"", "\"Leave the light on.\"", "\"Get the good cups out.\""])
+	Sound.music("golf")
+	await g.talk([["Lou", ["That'll be a lot of towels.", "Yeah. Yeah, that's what you do. That's all there is to do.", "Maureen'll want to know. She'll say, \"What TIME?\" They always say what time."][i]], ["Lou", "I'm going to stand here a bit. Go on, you've got a bed to do. I'll just keep it company."]])
+	g.cam_back()
+
+
+func _bed(_id: String) -> void:
+	await tuck(func() -> void: await s.days.out_of(key))

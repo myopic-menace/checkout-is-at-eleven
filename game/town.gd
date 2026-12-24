@@ -11,6 +11,7 @@ var _part := ""
 var loops := 0 # how far down the hallway
 var _breath := 0.0
 var _fog: Array = [] # it comes up at night
+var _rails: Array = []
 
 
 func make(which: String) -> Place:
@@ -26,6 +27,7 @@ func add(k: String, x: float, z: float, t := 0.0, o := {}, use := {}) -> Node3D:
 
 func build() -> Place:
 	_fog = []
+	_rails = []
 	p = Place.new()
 	p.size_up("town", 100, 60, Color("8a7a4a"), 6)
 	p.tune = "motel"
@@ -123,7 +125,7 @@ func build() -> Place:
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
 	add("sign", 86.0, 46.0, 0, {"t": "RANGER"}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. They've got a sort of crease along the top, like something under a blanket."})
 	for i in 24:
-		if absf(1.5 + i * 2.4 - 41) > 3.4: p.put("rail", 92.2, 1.5 + i * 2.4, 90)
+		if absf(1.5 + i * 2.4 - 41) > 3.4: _rails.append(p.put("rail", 92.2, 1.5 + i * 2.4, 90))
 	for i in 3: p.put("crate", 91.6, 39.0 + i * 1.9, 0, {}, {"solid": true})
 	add("bigsign", 88.6, 36.6, 30, {"t": "THE GAP\nMIND IT"}, {"id": "gapsign", "name": "The sign", "look": "THE GAP. MIND IT. Under that: 1 MILE WIDE. ? DEEP. And in pencil: \"warm air comes up at night\"."})
 	for q: Array in [[15.8, 24.6], [44.6, 16.6], [22.0, 36.6], [50.0, 24.0], [56.0, 37.2], [74.0, 37.2], [88.0, 26.0], [74.4, 18.8], [30.0, 45.6], [66.0, 45.6]]: p.put("lamppost", q[0], q[1], 0, {}, {"solid": true})
@@ -142,12 +144,13 @@ func build() -> Place:
 	p.spots = {"in": Vector3(11, 0, 42), "lot": Vector3(35, 0, 32), "lobby": Vector3(54.5, 0, 15), "bed": Vector3(52.8, 0, 6.4), "diner": Vector3(64.5, 0, 34.6), "street": Vector3(56, 0, 40), "edge": Vector3(88, 0, 33)}
 	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
 	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
+	if s.past("light"): s.later.hang_moon()
 	_lost()
 	p.finish()
 	return p
 
 
-const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody.", 2: "It's cold round the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
+const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind that there's humming. It's got echoes.", 2: "It's cold round the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
 	7: "Scratching. Then a sort of happy thump thump thump.", 8: "Burt. \"IF THAT'S ABOUT THE REFUND, YES.\"", 9: "An announcement, a long way off. \"Would the last passenger...\"", 10: "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it.", 12: "Applause. It stops when you knock, and then there's a cough."}
 
 
@@ -156,7 +159,7 @@ func _room(n: int, x: int, z: int, dir: int) -> void:
 	p.window(x + 2 if dir == 0 else x, z if dir == 0 else z + 2, dir, 2)
 	var along := 1.35 if dir == 0 else -0.3
 	add("d_num", x + along if dir == 0 else x + 0.07, z + 0.07 if dir == 0 else z + along, 0 if dir == 0 else 90, {"n": n})
-	var c: String = {5: "ffb04a", 7: "8aff5a", 2: "8a9aff", 9: "ff7a5a", 3: "ff70d0", 12: "ffe070", 6: "d8b0ff", 4: "40c8ff"}.get(n, "")
+	var c: String = {5: "ffb04a", 7: "8aff5a", 2: "8a9aff", 9: "ff7a5a", 3: "ff70d0", 12: "ffe070", 6: "d8b0ff", 4: "40c8ff", 1: "ffd0e0"}.get(n, "")
 	if c != "": add("d_leak", x + 0.5 if dir == 0 else x + 0.1, z + 0.1 if dir == 0 else z + 0.5, 0 if dir == 0 else 90, {"c": c})
 
 
@@ -248,6 +251,7 @@ func settle() -> void:
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
+	for r: Node3D in _rails: r.visible = not s.past("lou") # Lou took it down
 	var extra: Dictionary = s.days.guests()
 	for who: String in p.folk.keys():
 		if not (SPOTS.has(who) and SPOTS[who].has(part())) and not extra.has(who): p.drop(who)
