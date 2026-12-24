@@ -7,11 +7,12 @@ extends RefCounted
 ##   at      what has to be used: one thing, or a list of them in any order
 ##   tool    which of the cart's tools it has to be used with
 ##   do      what happens then (told which thing it was)
+##   stay    true when it's never over by itself, and "one" when only one of a list is right
 ##   auto    true when it just happens
 ##   live    asked every frame whether it's done yet
 ##   bot     where a robot should walk while that's going on
 ##   hour, day   what the clock says from here on
-## Dreams keep their own steps in dreams/, and the days are in days.gd.
+## Dreams keep their own steps in dreams/, the days are in days.gd and week.gd, and rounds.gd makes them up as it goes.
 
 var g: Game
 var steps: Array = []
@@ -21,6 +22,8 @@ var now := {}
 var dreams := {}
 var town: Town
 var days: Days
+var week: Week
+var rounds: Rounds
 var running := false
 var _seen_lines := {}
 
@@ -30,7 +33,11 @@ func _init() -> void:
 	town.s = self
 	days = Days.new()
 	days.s = self
-	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new()]:
+	week = Week.new()
+	week.s = self
+	rounds = Rounds.new()
+	rounds.s = self
+	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new()]:
 		d.s = self
 		dreams[d.key] = d
 	steps = days.steps()
@@ -40,6 +47,7 @@ func _init() -> void:
 
 
 func targets(st: Dictionary) -> Array:
+	if st.get("id", "") == "rest": return rounds.doors()
 	var a: Variant = st.get("at", [])
 	return a if a is Array else [a]
 
@@ -50,6 +58,8 @@ func past(id: String) -> bool: return index[id] < n
 func make(which: String) -> Place:
 	town.g = g
 	days.g = g
+	week.g = g
+	rounds.g = g
 	if which.begins_with("dream_"):
 		var d: Dream = dreams[which.trim_prefix("dream_")]
 		d.g = g
@@ -65,7 +75,10 @@ func dream() -> Dream:
 func start() -> void:
 	town.g = g
 	days.g = g
+	week.g = g
+	rounds.g = g
 	for d: Dream in dreams.values(): d.g = g
+	if rounds.on(): rounds.add_steps()
 	n = index.get(G.step_id, 0)
 	running = true
 	var st: Dictionary = steps[n]
@@ -104,7 +117,9 @@ func begin_step() -> void:
 func show_goal() -> void:
 	var l := targets(now)
 	var sub: String = now.get("sub", "")
-	if l.size() > 1:
+	if now.id == "rest": sub = "All done. Have a wander, or go to bed." if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size()
+	elif now.get("one", false): pass
+	elif l.size() > 1:
 		sub += ("  " if sub != "" else "") + "%d\u00a0of\u00a0%d" % [l.filter(func(id: String) -> bool: return G.did(now.id + ":" + id)).size(), l.size()]
 	g.ui.goal(now.get("goal", ""), sub)
 
@@ -124,7 +139,7 @@ func wants(id: String) -> bool:
 func usable(id: String) -> bool:
 	if wants(id): return true
 	var q: Dictionary = g.place.things[id]
-	return id.begins_with("@") or id.begins_with("soap_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
+	return id.begins_with("@") or id.begins_with("soap_") or id.begins_with("sock_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
 
 
 func verb(id: String) -> String:
@@ -132,7 +147,7 @@ func verb(id: String) -> String:
 	if wants(id) and now.has("verb"): return now.verb
 	if q.has("verb"): return q.verb
 	if id.begins_with("@"): return "Talk to " + q.name
-	if id.begins_with("soap_") or id.begins_with("lost_"): return "Pick it up"
+	if id.begins_with("soap_") or id.begins_with("sock_") or id.begins_with("lost_"): return "Pick it up"
 	return q.name
 
 
@@ -145,7 +160,7 @@ func use(id: String) -> void:
 	if wants(id) and not now.has("tool"):
 		await _do(id)
 		return
-	if id.begins_with("soap_"):
+	if id.begins_with("soap_") or id.begins_with("sock_"):
 		g.place.remove(id)
 		g.give(id)
 		return
@@ -186,9 +201,12 @@ func _do(id: String) -> void:
 	var me := n
 	if now.has("do"): await now.do.call(id)
 	g.busy -= 1
-	if n != me or not running: return
+	if n != me or not running or now.get("stay", false): return
 	var l := targets(now)
-	if l.size() > 1:
+	if now.get("one", false): # only one of them's right
+		if not G.did("odd_right"): return
+		G.flags.erase("odd_right")
+	elif l.size() > 1:
 		G.done(now.id + ":" + id)
 		var d := dream()
 		if d: d.after(now.id + ":" + id)
@@ -204,7 +222,10 @@ func tick(dt: float) -> void:
 	if not running: return
 	var d := dream()
 	if d and g.place == d.p: d.tick(dt)
-	if G.place == "town": town.tick(dt)
+	if G.place == "town":
+		town.tick(dt)
+		week.tick(dt)
+	rounds.tick(dt)
 	if G.place == "hall": town.tick_hall(dt)
 	if now.has("live") and g.busy == 0:
 		if now.live.call(dt):
@@ -236,6 +257,10 @@ func _arrow() -> void:
 	if now.has("arrow"):
 		var to: Variant = now.arrow.call()
 		if to != null: g.ui.target = to
+	var d := dream()
+	if d and d.p == g.place and g.ui.target != null:
+		var first := d.via(g.ui.target)
+		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
 	if G.place == "town":
 		for id: String in town.errands():
 			if g.place.things.has(id): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
@@ -248,4 +273,4 @@ func with_cart() -> bool:
 func clock() -> String:
 	if G.place == "hall": return "--:--"
 	var h := G.hour
-	return "Day %d   %d:%02d %s" % [G.day, 12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]
+	return "Day %d   %d:%02d %s" % [G.day + int(G.flags.get("rested", 0)), 12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]

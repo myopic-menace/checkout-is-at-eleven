@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--film=folder]
 
 var g: Game
 var until := ""
@@ -15,6 +15,8 @@ var tried := {} # what's been looked at, so nothing's tried twice
 var extras := true
 var aim := ""
 var quick := false
+var rounds := 0 # how many days to go on for, once the story's done
+var seed_ := 0
 
 
 func _ready() -> void:
@@ -24,6 +26,8 @@ func _ready() -> void:
 		if a.begins_with("--until="): until = a.get_slice("=", 1)
 		if a.begins_with("--from="): from = a.get_slice("=", 1)
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
+		if a.begins_with("--rounds="): rounds = int(a.get_slice("=", 1))
+		if a.begins_with("--seed="): seed_ = int(a.get_slice("=", 1))
 		if a == "--quick": extras = false
 	_start.call_deferred()
 
@@ -43,6 +47,7 @@ func _start() -> void:
 	var n: int = g.story.index[from]
 	for q: Array in [["cart", "vacuum"], ["breakfast_sunny", "iron"], ["dog_hello", "duster"], ["two", "spray"]]:
 		if g.story.index[q[0]] < n: G.done("tool_" + q[1])
+	if seed_ > 0: G.flags["rested"] = seed_
 	G.save()
 	g.begin(true)
 
@@ -71,6 +76,7 @@ func heard(who: String, text: String) -> void:
 
 func choose(options: Array) -> int:
 	if options.is_empty(): fail("nothing to choose")
+	lines += 1 # or it asks for the same thing for ever
 	return lines % options.size()
 
 
@@ -85,11 +91,12 @@ func _process(dt: float) -> void:
 	if not g.playing or g.busy > 0 or g.place == null or not g.story.running: return
 	if g.ui.over.get_child_count() > 0 or g.story.now.is_empty(): return
 	var st: Dictionary = g.story.now
-	if st.id == until or st.id == "after" and not extras: return done()
+	if st.id == until or st.id == "rest" and not extras and rounds == 0: return done()
 	if extras and _extra(): return
-	if st.id == "after": return done()
+	if st.id == "rest" and int(G.flags.get("rested", 0)) - seed_ >= rounds: return done()
+	if st.get("one", false): return _use("%s_%d" % [st.id, g.story.rounds._odd])
 	if st.has("bot"): return _to(st.bot.call())
-	if not st.has("at"): return
+	if g.story.targets(st).is_empty(): return
 	for id: String in g.story.targets(st):
 		if g.story.wants(id):
 			if G.place == "hall" and not g.place.things.has(id): return _to(g.you.position + Vector3(0, 0, -20))
@@ -101,8 +108,9 @@ func done() -> void:
 	set_process(false)
 	var cards := G.keeps.filter(func(k: String) -> bool: return k in Keeps.CARDS).size()
 	var soaps := G.keeps.filter(func(k: String) -> bool: return k in Keeps.SOAPS).size()
-	print("ROBOT DONE at ", G.step_id, ": ", lines, " lines, ", cards, " postcards, ", soaps, " soaps, $", G.tips, ", ", G.seconds, " seconds")
-	if from == "" and until == "" and extras and (cards != 12 or soaps != 6): return fail("something's not been found")
+	var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
+	print("ROBOT DONE at ", G.step_id, ": ", lines, " lines, ", cards, " postcards, ", soaps, " soaps, ", socks, " socks, ", g.story.rounds.made_up(), " rounds, $", G.tips, ", ", G.seconds, " seconds")
+	if from == "" and until == "" and extras and (cards != 12 or soaps != 6 or socks != Keeps.SOCKS.size()): return fail("something's not been found")
 	if film != "": await snap("end")
 	get_tree().quit()
 
@@ -115,15 +123,15 @@ func _extra() -> bool:
 		ids.erase(aim)
 		ids.push_front(aim)
 	for id: String in ids:
-		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id if id.begins_with("soap_") else "")
+		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id if id.begins_with("soap_") or id.begins_with("sock_") else "")
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
-		if id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
-		if G.place != "town" and not id.begins_with("soap_") and id != aim and not _near_enough(id): continue
+		if G.step_id.begins_with("r_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
+		if G.place != "town" and not id.begins_with("soap_") and not id.begins_with("sock_") and id != aim and not _near_enough(id): continue
 		if id == "@The Squirrel" and G.step_id == "dog_chase": continue
 		var way := g.place.path(g.you.position, g.place.things[id].at)
 		if way.is_empty() or way[-1].distance_to(g.place.things[id].at * Vector3(1, 0, 1)) > g.place.things[id].reach + 0.3:
 			tried[key] = true # not from here
-			if id.begins_with("soap_") or id.begins_with("lost_"): continue
+			if id.begins_with("soap_") or id.begins_with("sock_") or id.begins_with("lost_"): continue
 			if G.place == "town" and not g.place.things[id].has("door"): print("CAN'T GET TO ", id)
 			continue
 		if _use(id, "", true): tried[key] = true
@@ -136,6 +144,7 @@ func _near_enough(id: String) -> bool:
 
 
 func _to(at: Vector3) -> void:
+	if g.story.dream() and g.story.dream().p == g.place: at = g.story.dream().via(at) * Vector3(1, 0, 1)
 	if g.route.is_empty() or Engine.get_process_frames() % 15 == 0:
 		g.route = g.place.path(g.you.position, at)
 		if not g.route.is_empty(): g.route.remove_at(0)

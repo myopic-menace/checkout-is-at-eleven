@@ -16,6 +16,19 @@ const ALL := {
 	"ticket": ["One-way ticket", "keep-train-ticket", "Both halves say \"HERE\"."],
 	"storm": ["Tiny storm", "keep-tiny-storm", "It got left on hold. It rumbles when it's hungry."],
 	"lily": ["Velvet lily", "keep-velvet-lily", "Somebody in the balcony threw it. The balcony was painted on."],
+	"globe_tide": ["Snow globe: Low Tide", "keep-globe-tide", "If you leave it on its side, the sea goes out."],
+	"globe_train": ["Snow globe: The Night Train", "keep-globe-train", "It's never where you left it. It's one stop further on."],
+	"globe_jelly": ["Snow globe: Jelly Canyon", "keep-globe-jelly", "It giggles when it's shaken. It isn't snow in there. It's sugar."],
+	"globe_mountain": ["Snow globe: Bedsheet Mountain", "keep-globe-mountain", "There's somebody at the top, sitting down."],
+	"globe_gameshow": ["Snow globe: The Desert Game Show", "keep-globe-gameshow", "Put your ear to it, and there's applause. It's for you. It's always for you."],
+	"globe_roller": ["Snow globe: Roller Valley", "keep-globe-roller", "June signed the bottom. \"Eleven.\""],
+	# socks, odd
+	"sock_tide": ["Sock, still damp", "keep-sock-tide", "It's been to sea. It's got a small tattoo of an anchor."],
+	"sock_train": ["Sock, first class", "keep-sock-train", "There's a ticket stub in the toe."],
+	"sock_jelly": ["Sock, set", "keep-sock-jelly", "Strawberry. You haven't tried it. You've thought about it."],
+	"sock_mountain": ["Sock, thermal", "keep-sock-mountain", "It planted a very small flag."],
+	"sock_gameshow": ["Sock, a runner-up", "keep-sock-gameshow", "It came second. The other foot came first."],
+	"sock_roller": ["Sock, sparkly", "keep-sock-roller", "The glitter's never coming out. It doesn't want to."],
 	# lost, and somebody's
 	"denture": ["Teeth, wind-up", "keep-denture", "Found by the pool. They were chasing something."],
 	"slipper": ["One pink slipper", "keep-slipper", "Left foot. It's been outside all night and won't talk about it."],
@@ -37,6 +50,7 @@ const ALL := {
 	"card_silence": ["Quiet Hours Roar", "card-silence", ""], "card_return": ["Wish You Were Awake", "card-return", ""], "card_checkout": ["Even Ghosts Check Out", "card-checkout", ""]}
 
 const SOAPS := ["soap_peach", "soap_shell", "soap_duck", "soap_cloud", "soap_mint", "soap_rose"]
+const SOCKS := ["sock_tide", "sock_train", "sock_mountain", "sock_jelly", "sock_roller", "sock_gameshow"]
 const CARDS := ["card_breakfast", "card_wildlife", "card_laundry", "card_towels", "card_silence", "card_vacancy", "card_sleep", "card_pool", "card_view", "card_parking", "card_return", "card_checkout"]
 ## What's lost: who it belongs to, and what they say to get it back
 const LOST := {

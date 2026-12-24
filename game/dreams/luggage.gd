@@ -95,6 +95,14 @@ func after(id: String) -> void:
 		"luggage_nothing": node("bed").visible = true
 
 
+## She's back in the terminal, and so's the bed. She likes to watch other people run.
+func again() -> void:
+	p.folk["Odette"].position = Vector3(86, 0, 50)
+	p.folk["Odette"].pose = "stand"
+	node("bed").position = Vector3(91.0, 0, 48.0)
+	p.things["bed"].at = Vector3(91.0, 0, 48.0)
+
+
 func tick(dt: float) -> void:
 	_t += dt
 	for k in CASES.size():

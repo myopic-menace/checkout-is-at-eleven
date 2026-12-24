@@ -1,6 +1,6 @@
 class_name Days
 extends RefCounted
-## Three days in Yawning Gap: the steps between the dreams, what's in the paper, and what everybody has to say.
+## The first three days in Yawning Gap: the steps between the dreams, what's in the paper, and what everybody has to say.
 
 var g: Game
 var s: Story
@@ -55,9 +55,8 @@ func steps() -> Array:
 		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "She's gone out to look at the edge.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
 		{"id": "sleep3", "goal": "Go to bed", "sub": "You know what's coming. You brush your teeth anyway.", "at": "yourbed", "verb": "Go to sleep", "hour": 21.0, "do": _sleep},
 		{"id": "hall3", "place": "hall", "goal": "Room 11", "at": "door11", "verb": "Go in", "do": _hall3},
-		{"id": "eleven", "place": "eleven", "goal": "Say hello", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven},
-		{"id": "after", "day": 4, "hour": 9.0, "spot": "bed", "goal": "Have a morning off", "sub": "More rooms are being made up. Lost things, soaps and postcards are still about.", "start": _morning.bind("Day four", "Late start")}]
-	return out
+		{"id": "eleven", "place": "eleven", "goal": "Say hello", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven}]
+	return out + s.week.steps()
 
 
 func _dream(k: String) -> Array:
@@ -79,6 +78,7 @@ func guests() -> Dictionary:
 		"theo": here.Theo = [15.2, 19.4, 60]
 		"iggy": here.Iggy = [44.0, 15.4, 30]
 		"ask": here.Maureen = [90.2, 33.4, 90]
+	s.week.guests(here)
 	return here
 
 
@@ -97,7 +97,7 @@ func _morning(big: String, small: String) -> void:
 	G.done("saw_" + big)
 	g.busy += 1
 	g.ui.black.color = Color.BLACK
-	await g.ui.title(big, small, 0.05 if g.robot else 2.2, Art.pic("view-" + {"Day two": "edge", "Day three": "lobby"}.get(big, "night")))
+	await g.ui.title(big, small, 0.05 if g.robot else 2.2, Art.pic("view-" + {"Day two": "edge", "Day three": "lobby", "Day four": "overlook", "Day five": "diner", "Day six": "main-street"}.get(big, "night")))
 	await g.ui.fade(0.0, 0.5)
 	g.busy -= 1
 
@@ -312,7 +312,6 @@ func _eleven(_id: String) -> void:
 	await g.ui.fade(1.0, 1.4)
 	Sound.music("")
 	await g.ui.title("Checkout", "Is at Eleven", 0.05 if g.robot else 3.4, Art.pic("view-corridor"))
-	await g.ui.title("Thank you for staying", "More mornings are on the way", 0.05 if g.robot else 3.6)
 	G.day = 4
 	G.hour = 9.0
 	await g.go("town", "bed", 20.0)
@@ -321,9 +320,10 @@ func _eleven(_id: String) -> void:
 # ---------------------------------------------------------------- the paper, and the book
 
 func news() -> Array:
+	if G.day > 3: return s.week.news()
 	return {1: ["THE YAWNER. Ten cents, or whatever.", "NEW HOUSEKEEPER ARRIVES, LOOKS AT GUTTERS.", "Weather: some. Lost: one slipper, left. Found: one slipper, left, but it says it isn't hers.", "Letters: \"Sir, my dream was too short and I would like another.\" B., Room 8."],
 		2: ["THE YAWNER. Ten cents, or a good fact.", "TRUCKER NOT IN A HURRY, WITNESSES SAY.", "DOG CHECKS OUT, LEAVES FIVE-STAR REVIEW. (It's a paw print. There are five bits to it.)", "Weather: warm air from the Gap, smelling of linen. Same as ever."],
-		3: ["THE YAWNER. Free today, I've got so many.", "IT'S NEARLY MORNING.", "That's all it says. All four pages."]}.get(G.day, ["THE YAWNER. A holiday number.", "NOTHING HAPPENED, AND IT WAS LOVELY.", "Our editor is having a lie-in."])
+		3: ["THE YAWNER. Free today, I've got so many.", "IT'S NEARLY MORNING.", "That's all it says. All four pages."]}[G.day]
 
 
 func register() -> Array:
@@ -334,31 +334,31 @@ func register() -> Array:
 # ---------------------------------------------------------------- what they've all got to say
 
 const TALK := {
-	"Maureen": {1: ["Beds, love. The beds are the thing.", "If a dream follows you out, don't feed it."], 2: ["Lovely corners on that bed. My mother would've cried. She cried at towels too.", "We don't have a hallway. I'd know. I'd have to clean it."], 3: ["Not now, love. I'm listening.", "Mind how you walk today. Softly."], 4: ["Have your morning off. I'm having a think. I've not had one since my wedding."]},
-	"Otis": {1: ["I had a dream here once. I was the night clerk. It went on for eight hours."], 2: ["The bell rang at three. By itself. I said \"front desk\" and it said \"thank you\"."], 3: ["I'm on the last of the coffee. I can see the bottom of the cup. There's a face. It's mine."], 4: ["I slept! I slept ALL NIGHT! Somebody else dreamt for me!"]},
-	"Nell": {1: ["I do the bookings. We're full till March, and the March after that.", "They ask for a room with a view. I say of what, and they say surprise me."], 2: ["Someone's rung to book Room 11. I said we haven't got one. They said, \"I know, dear, I'm in it.\" I assume a prank."], 3: ["Nobody's rung all day. It's as if everybody's waiting."], 4: ["Quiet. I've filed my nails under N."]},
-	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I levelled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship."], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."], 4: ["Everything's level. I don't trust it."]},
-	"Mae": {1: ["Bev does the talking and I do the food. I put things in the food so I can get a word in."], 2: ["A pancake got away this morning. I let it go. You've got to, sometimes."], 3: ["...zzz... table four... zzz..."], 4: ["I dreamt I was a sandwich. Best I ever felt."]},
-	"Bev": {1: ["Sit anywhere, hon. Not there. That's where the draught sits."], 2: ["You did 5, didn't you? He came in, ordered one egg, and ENJOYED it. I didn't know where to look."], 3: ["Good cups are on the floor. Step over."], 4: ["On the house. The house insisted."]},
-	"Kit": {1: ["Postcards are free if you've done something nice. I just know. It's a gift. It's a gift shop.", "Don't shake that snow globe. They've only just got it all put back."], 2: ["I sold a stuffed trout to a lady who said it looked relaxed. It's not stuffed. It's just relaxed."], 3: ["All the snow globes are snowing. I haven't touched them."], 4: ["I've started a card that says THINKING OF YOU, IN MY SLEEP. Too much?"]},
-	"Gil": {1: ["Twelve dollars! Local air!", "WORLD'S LARGEST PILLOW. There's a bigger one in Finland but it's not a competition. It IS a competition."], 2: ["I had a man give one back. Said it was full of somebody else's dream. I said that's EXTRA."], 3: ["I measured the pillow. It's got a dent in it, this morning. Nine feet across. Head-shaped."], 4: ["Fifteen dollars. They're rested."]},
-	"Dr. Lindqvist": {1: ["Do you dream in colour? In stereo? With a coat on? There are forty pages of this, please sit."], 2: ["In. Out. I have moved my bed to the car. The car goes up and down also."], 3: ["The needles have stopped going up and down. They are going... sideways. I have been a scientist for thirty years and I would like my mother."], 4: ["I am publishing. The paper is one word long. It is \"shh\"."]},
-	"Lou": {1: ["Stay on the trail. Stay off the crease. Don't yodel.", "Edge is that way. It's not going anywhere. That's what I tell people."], 2: ["Folks ask how deep it is. I dropped a pebble in, first week on the job. Something dropped it back."], 3: ["Trail's shut."], 4: ["Quiet up there. Good quiet. I left the gate open."]},
-	"Doris": {1: ["Whites in one, colours in two, regrets in three. Not four, dear, four's shy."], 2: ["You smell of starch and the Milky Way. Room 2? She was a love."], 3: ["All the sheets came out warm this morning. I hadn't put them in yet."], 4: ["I've folded everything. I've folded the folding table. I need a hobby."]},
-	"Pim": {1: ["What's the scoop? If there isn't one, I've got one. It's about a goose.", "I interviewed the ice machine. It was cold."], 2: ["There's no Room 11. I counted. That's either a mistake or a STORY."], 3: ["It's not my headline. I keep telling everyone. It just came OUT."], 4: ["Tomorrow's headline is a surprise. I know because it's blank."]},
-	"Mavis": {1: ["These curlers were on the pillow when I got here, dear. I thought it was a service."], 2: ["I dreamt I was younger and twice as cross. It took me right back."], 3: ["I've put my teeth in for the end of the world. Just in case it's catered."], 4: ["Still here! I've extended."]},
-	"Leon": {1: ["Forty lengths. The pool's nine meters. It's all in the turns. It's ALL turns."], 2: ["The deep end's deeper today. I met a fellow coming up."], 3: ["I floated for an hour and it rocked me. Like a boat. Like a mother. I cried a bit. Goggles hide it."], 4: ["Forty-ONE lengths."]},
-	"Flo": {1: ["I'm walking to the top of the duvet! The mesa. I mean the mesa. Why did I say duvet?"], 2: ["Nobody tells you the ground here's SOFT. I've got no blisters. I've got the opposite."], 3: ["I got halfway and it sort of... shrugged."], 4: ["I waved from the top. Did you see? It waved back. The trees did."]},
-	"Aldo": {1: ["I got this sunburn in BED. There was a sunrise. INDOORS. Seven inches from my face!"], 2: ["I asked for a room without a sunrise. They gave me one with a SUNSET. I'm burnt on the other side."], 3: ["I'm so tired I've stopped going OW."], 4: ["It's peeling. I've got freckles underneath. I never had freckles."]},
-	"June": {1: ["The haunting in my room is adequate.", "Three stars. The third is for the towels."], 2: ["Last night I was chased by a lemon. I've been chased by better."], 3: ["Something breathed on me through the floor. Politely. Four stars."], 4: ["Five stars. Don't tell anyone."]},
-	"Cal": {1: ["...zzz... no, I'm up... zzz..."], 2: ["...is it... zzz... eleven..."], 3: ["...it's... trying to get up... let it... zzz..."], 4: ["...zzz..."]},
-	"Reggie": {1: ["A suit this yellow is a responsibility.", "I require lemons. Not to eat. As colleagues."], 2: ["I dreamt I was in black and white. I woke up SCREAMING."], 3: ["One must dress for the occasion, even when one has no notion what the occasion is."], 4: ["Mustard, tomorrow. Brace yourself."]},
-	"Vera": {1: ["I'm correcting it. My dream. The middle's far too long and nobody has a motive."], 2: ["Page four. A corridor. I crossed it out and it came back LONGER."], 3: ["I've got the ending. I don't know what it's the ending OF."], 4: ["Second draft! There's a bed in it. It's very moving."]},
-	"Dotty": {1: ["This mask works both ways, dear. I can't see you, and you can't see what I'm thinking."], 2: ["I had a lovely one. I was a duchess and a trampoline."], 3: ["I'm going back to bed. I feel somebody ought to keep it company."], 4: ["I've slept so well I've gone round twice."]},
-	"Imani": {1: ["The jelly SPOKE to me. It went (she makes a noise). It was the way it said it!"], 2: ["I laughed so hard in my sleep I woke the people upstairs. There IS no upstairs!"], 3: ["I yawned in the middle of a laugh. Have you ever done that? You nearly turn inside out."], 4: ["I'm staying another week. The jelly owes me an explanation."]},
-	"Sol": {1: ["I found a feather in my room. Foam pillows. FOAM. So something's been in there, and it's got wings, and it's sorry about the mess."], 2: ["The wild pillow is shy, but if you sit very still, and you're tired, they come to you."], 3: ["They've all gone. Every pillow. Flew east at sunrise. Animals know."], 4: ["They're back! One's brought a cushion home."]},
-	"Burt": {1: ["Eleven seconds. My dream was ELEVEN SECONDS. I was a man looking for a refund.", "I'd like to speak to whoever's in charge of sleep."], 2: ["Had a longer one. I was in a queue. Whole night. I want HALF back."], 3: ["I yawned so wide I heard the sea. I'll be wanting something for that."], 4: ["They gave me my money back. I don't know what to do now. I don't know who I am."]}}
+	"Maureen": {1: ["Beds, love. The beds are the thing.", "If a dream follows you out, don't feed it."], 2: ["Lovely corners on that bed. My mother would've cried. She cried at towels too.", "We don't have a hallway. I'd know. I'd have to clean it."], 3: ["Not now, love. I'm listening.", "Mind how you walk today. Softly."]},
+	"Otis": {1: ["I had a dream here once. I was the night clerk. It went on for eight hours."], 2: ["The bell rang at three. By itself. I said \"front desk\" and it said \"thank you\"."], 3: ["I'm on the last of the coffee. I can see the bottom of the cup. There's a face. It's mine."]},
+	"Nell": {1: ["I do the bookings. We're full till March, and the March after that.", "They ask for a room with a view. I say of what, and they say surprise me."], 2: ["Someone's rung to book Room 11. I said we haven't got one. They said, \"I know, dear, I'm in it.\" I assume a prank."], 3: ["Nobody's rung all day. It's as if everybody's waiting."]},
+	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I levelled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship."], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."]},
+	"Mae": {1: ["Bev does the talking and I do the food. I put things in the food so I can get a word in."], 2: ["A pancake got away this morning. I let it go. You've got to, sometimes."], 3: ["...zzz... table four... zzz..."]},
+	"Bev": {1: ["Sit anywhere, hon. Not there. That's where the draught sits."], 2: ["You did 5, didn't you? He came in, ordered one egg, and ENJOYED it. I didn't know where to look."], 3: ["Good cups are on the floor. Step over."]},
+	"Kit": {1: ["Postcards are free if you've done something nice. I just know. It's a gift. It's a gift shop.", "Don't shake that snow globe. They've only just got it all put back."], 2: ["I sold a stuffed trout to a lady who said it looked relaxed. It's not stuffed. It's just relaxed."], 3: ["All the snow globes are snowing. I haven't touched them."]},
+	"Gil": {1: ["Twelve dollars! Local air!", "WORLD'S LARGEST PILLOW. There's a bigger one in Finland but it's not a competition. It IS a competition."], 2: ["I had a man give one back. Said it was full of somebody else's dream. I said that's EXTRA."], 3: ["I measured the pillow. It's got a dent in it, this morning. Nine feet across. Head-shaped."]},
+	"Dr. Lindqvist": {1: ["Do you dream in colour? In stereo? With a coat on? There are forty pages of this, please sit."], 2: ["In. Out. I have moved my bed to the car. The car goes up and down also."], 3: ["The needles have stopped going up and down. They are going... sideways. I have been a scientist for thirty years and I would like my mother."]},
+	"Lou": {1: ["Stay on the trail. Stay off the crease. Don't yodel.", "Edge is that way. It's not going anywhere. That's what I tell people."], 2: ["Folks ask how deep it is. I dropped a pebble in, first week on the job. Something dropped it back."], 3: ["Trail's shut."]},
+	"Doris": {1: ["Whites in one, colours in two, regrets in three. Not four, dear, four's shy."], 2: ["You smell of starch and the Milky Way. Room 2? She was a love."], 3: ["All the sheets came out warm this morning. I hadn't put them in yet."]},
+	"Pim": {1: ["What's the scoop? If there isn't one, I've got one. It's about a goose.", "I interviewed the ice machine. It was cold."], 2: ["There's no Room 11. I counted. That's either a mistake or a STORY."], 3: ["It's not my headline. I keep telling everyone. It just came OUT."]},
+	"Mavis": {1: ["These curlers were on the pillow when I got here, dear. I thought it was a service."], 2: ["I dreamt I was younger and twice as cross. It took me right back."], 3: ["I've put my teeth in for the end of the world. Just in case it's catered."]},
+	"Leon": {1: ["Forty lengths. The pool's nine meters. It's all in the turns. It's ALL turns."], 2: ["The deep end's deeper today. I met a fellow coming up."], 3: ["I floated for an hour and it rocked me. Like a boat. Like a mother. I cried a bit. Goggles hide it."]},
+	"Flo": {1: ["I'm walking to the top of the duvet! The mesa. I mean the mesa. Why did I say duvet?"], 2: ["Nobody tells you the ground here's SOFT. I've got no blisters. I've got the opposite."], 3: ["I got halfway and it sort of... shrugged."]},
+	"Aldo": {1: ["I got this sunburn in BED. There was a sunrise. INDOORS. Seven inches from my face!"], 2: ["I asked for a room without a sunrise. They gave me one with a SUNSET. I'm burnt on the other side."], 3: ["I'm so tired I've stopped going OW."]},
+	"June": {1: ["The haunting in my room is adequate.", "Three stars. The third is for the towels."], 2: ["Last night I was chased by a lemon. I've been chased by better."], 3: ["Something breathed on me through the floor. Politely. Four stars."]},
+	"Cal": {1: ["...zzz... no, I'm up... zzz..."], 2: ["...is it... zzz... eleven..."], 3: ["...it's... trying to get up... let it... zzz..."]},
+	"Reggie": {1: ["A suit this yellow is a responsibility.", "I require lemons. Not to eat. As colleagues."], 2: ["I dreamt I was in black and white. I woke up SCREAMING."], 3: ["One must dress for the occasion, even when one has no notion what the occasion is."]},
+	"Vera": {1: ["I'm correcting it. My dream. The middle's far too long and nobody has a motive."], 2: ["Page four. A corridor. I crossed it out and it came back LONGER."], 3: ["I've got the ending. I don't know what it's the ending OF."]},
+	"Dotty": {1: ["This mask works both ways, dear. I can't see you, and you can't see what I'm thinking."], 2: ["I had a lovely one. I was a duchess and a trampoline."], 3: ["I'm going back to bed. I feel somebody ought to keep it company."]},
+	"Imani": {1: ["The jelly SPOKE to me. It went (she makes a noise). It was the way it said it!"], 2: ["I laughed so hard in my sleep I woke the people upstairs. There IS no upstairs!"], 3: ["I yawned in the middle of a laugh. Have you ever done that? You nearly turn inside out."]},
+	"Sol": {1: ["I found a feather in my room. Foam pillows. FOAM. So something's been in there, and it's got wings, and it's sorry about the mess."], 2: ["The wild pillow is shy, but if you sit very still, and you're tired, they come to you."], 3: ["They've all gone. Every pillow. Flew east at sunrise. Animals know."]},
+	"Burt": {1: ["Eleven seconds. My dream was ELEVEN SECONDS. I was a man looking for a refund.", "I'd like to speak to whoever's in charge of sleep."], 2: ["Had a longer one. I was in a queue. Whole night. I want HALF back."], 3: ["I yawned so wide I heard the sea. I'll be wanting something for that."]}}
 
 
 func lines(who: String) -> Array:
-	return TALK.get(who, {}).get(clampi(G.day, 1, 4), ["Mm."])
+	return TALK.get(who, {}).get(G.day, ["Mm."]) if G.day < 4 else Week.TALK.get(who, {}).get(mini(G.day, 7), ["Mm."])

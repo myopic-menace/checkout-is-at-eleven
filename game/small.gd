@@ -295,3 +295,132 @@ class Spot extends Mini:
 		bar(q + Vector2(240, 516), 400, won, UI.AMBER)
 		middle(q + Vector2(440, 486), said, 25, UI.TEXT)
 		middle(q + Vector2(440, 572), "Move the light: %s" % Controls.key("move"), 21, UI.DIM)
+
+
+## Down a mountain on a tea tray. Left and right, and mind the furniture. `good` is what to pick up and `bad` is what to miss.
+class Sled extends Mini:
+	var x := 0.0
+	var lean := 0.0
+	var gone := 0.0
+	var hurt := 0.0
+	var got := 0
+	var things: Array = [] # [how far down, how far across, 0 for good and 1 to 3 for not, had]
+	const LONG := 100.0
+
+	func begin() -> void:
+		var last := 0.0
+		for i in 38:
+			var good := i % 3 == 1
+			last = clampf(last + randf_range(-0.9, 0.9), -1.0, 1.0) if good else last
+			things.append([8.0 + i * 2.4, last if good else clampf(-last * 0.4 + randf_range(-0.9, 0.9), -1.0, 1.0), 0 if good else 1 + randi() % 3, false])
+
+	func step(dt: float) -> void:
+		if ended: return
+		hurt = maxf(0.0, hurt - dt)
+		var pace := (7.0 + gone * 0.05) * (0.7 if Settings.easy else 1.0) * (0.35 if hurt > 0.0 else 1.0)
+		gone += pace * dt * (1.0 if not robot else 20.0)
+		lean = lerpf(lean, Controls.stick().x, minf(1.0, dt * 5.0))
+		x = clampf(x + lean * dt * 1.9, -1.15, 1.15)
+		for q: Array in things:
+			if q[3] or absf(q[0] - gone) > 0.8: continue
+			if absf(q[1] - x) < (0.24 if q[2] == 0 else 0.17):
+				q[3] = true
+				if q[2] == 0:
+					got += 1
+					Sound.play("chime", -6.0, 0.8 + got * 0.06)
+				elif hurt <= 0.0:
+					hurt = 0.8
+					Sound.play("bonk", -4.0)
+		if gone >= LONG: end(got / 13.0, 0.5 if not robot else 0.0)
+
+	func auto() -> void: pass
+
+	func _down(d: float) -> float: return area.position.y + 150.0 + (d - gone) * 34.0
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.02, 0.08, 0.8))
+		draw_rect(area, Color("aab4dc"))
+		for i in 15: # folds in the linen going by
+			var y := area.position.y + fposmod(i * 40.0 - gone * 34.0, 600.0) - 30.0
+			if y < area.position.y or y > area.end.y - 6: continue
+			var l := PackedVector2Array()
+			for k in 23: l.append(Vector2(area.position.x + k * 40, clampf(y + sin(k * 0.7 + i * 2.0) * 12.0, area.position.y, area.end.y)))
+			draw_polyline(l, Color("8c94c4") if i % 2 else Color("d4daf2"), 5)
+		var c := area.get_center().x
+		for q: Array in things:
+			var at := Vector2(c + q[1] * 330.0, _down(q[0]))
+			if q[3] and q[2] == 0 or at.y < area.position.y + 20 or at.y > area.end.y - 30: continue
+			match q[2]:
+				0:
+					draw_rect(Rect2(at + Vector2(-15, -22), Vector2(30, 36)), Color("c8303a"))
+					draw_circle(at + Vector2(0, -22), 15, Color("c8303a"))
+					draw_circle(at + Vector2(19, -6), 9, Color("c8303a"))
+					draw_rect(Rect2(at + Vector2(-18, 12), Vector2(36, 10)), UI.TEXT)
+				1: # a pine
+					for k in 3: draw_colored_polygon(PackedVector2Array([at + Vector2(0, -52 + k * 18), at + Vector2(-16 - k * 7, -20 + k * 18), at + Vector2(16 + k * 7, -20 + k * 18)]), Color("24483e").lightened(0.06 * k))
+				2: # a pillow, minding its own business
+					draw_rect(Rect2(at + Vector2(-32, -18), Vector2(64, 36)), Color("f4eee0"))
+					draw_rect(Rect2(at + Vector2(-32, -18), Vector2(64, 36)), Color("c8a878"), false, 3)
+				_: # and an alarm clock
+					draw_circle(at, 25, Color("b8863a"))
+					draw_circle(at, 19, Color("fff4dc"))
+					draw_line(at, at + Vector2(0, -13), UI.BACK, 3)
+					draw_line(at, at + Vector2(9, -8), UI.BACK, 3)
+					draw_circle(at + Vector2(-17, -23), 8, Color("b8863a"))
+					draw_circle(at + Vector2(17, -23), 8, Color("b8863a"))
+		var me := Vector2(c + x * 330.0, _down(gone) + (sin(t * 40.0) * 5.0 if hurt > 0.0 else 0.0))
+		draw_set_transform(me, -lean * 0.45, Vector2.ONE)
+		draw_rect(Rect2(-22, -34, 44, 68), Color("7a8498"))
+		draw_rect(Rect2(-17, -29, 34, 58), Color("c8ccd8"))
+		draw_circle(Vector2(0, -4), 15, Color(G.looks.get("top", "2f8a80")) if G.looks.get("top") is String else UI.TEAL)
+		draw_circle(Vector2(0, -16), 10, Color("ecc0a4"))
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		draw_rect(area, UI.LINE, false, 3)
+		draw_rect(Rect2(area.position, Vector2(880, 62)), Color(0.08, 0.04, 0.12, 0.85))
+		text(area.position + Vector2(24, 44), o.get("head", "Downhill"), 38, UI.PINK, Kit.neon)
+		text(area.position + Vector2(700, 42), "%s %d" % [o.get("what", "Mittens"), got], 26, UI.AMBER, Kit.bold)
+		bar(area.position + Vector2(360, 26), 300, gone / LONG, UI.TEAL)
+		middle(Vector2(c, area.end.y - 16), "Steer: %s" % Controls.key("move"), 21, Color("2a2444"), Kit.bold)
+
+
+## Round and round. `prizes` are what's on it, and the score is which one it stopped at.
+class Wheel extends Mini:
+	var turn := 0.0
+	var pace := 5.0
+	var braked := false
+	var at := 0
+
+	func auto() -> void: braked = true
+
+	func _input(e: InputEvent) -> void:
+		if ended or braked or t < 0.5 or not pressed(e): return
+		get_viewport().set_input_as_handled()
+		braked = true
+		Sound.play("clunk")
+
+	func step(dt: float) -> void:
+		if ended: return
+		var n: int = o.prizes.size()
+		if braked: pace = move_toward(pace, 0.0, dt * (2.2 if not robot else 99.0))
+		turn += pace * dt
+		var was := at
+		at = int(fposmod(-turn, TAU) / TAU * n) % n
+		if was != at: Sound.play("tick", -12.0, 0.8 + pace * 0.08)
+		if pace <= 0.0:
+			Sound.play("win")
+			end(float(at), 1.8 if not robot else 0.0)
+
+	func _draw() -> void:
+		frame(o.get("head", "The Wheel"), "%s stops it. Eventually." % Controls.key("use"))
+		var c := area.get_center() + Vector2(0, -6)
+		var n: int = o.prizes.size()
+		for i in n:
+			var a := turn - PI / 2 + i * TAU / n
+			var pts := PackedVector2Array([c])
+			for k in 7: pts.append(c + Vector2.from_angle(a + k * TAU / n / 6.0) * 190.0)
+			draw_colored_polygon(pts, Color.from_hsv(float(i) / n, 0.55, 0.85 if i == at else 0.5))
+			draw_line(c, c + Vector2.from_angle(a) * 190.0, UI.AMBER, 3)
+			draw_circle(c + Vector2.from_angle(a) * 196.0, 7, Color("fff0a0"))
+		draw_circle(c, 34, UI.AMBER)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-16, -218), c + Vector2(16, -218), c + Vector2(0, -184)]), UI.TEXT)
+		middle(Vector2(c.x, area.end.y - 48), o.prizes[at], 32, UI.AMBER, Kit.bold)

@@ -5,10 +5,10 @@ cd "$(dirname "$0")/.."
 if [ -n "${1:-}" ]; then RUN=("$PWD/$1"); else RUN=(godot --path game); fi
 part() { # name, options
   local home; home=$(mktemp -d); SECONDS=0
-  HOME=$home XDG_DATA_HOME=$home timeout 600 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
+  HOME=$home XDG_DATA_HOME=$home timeout 900 "${RUN[@]}" --headless --fixed-fps 30 -- --robot "${@:2}" > "build/robot-$1.log" 2>&1
   local code=$? # it has to shut down properly as well
-  if [ "$code" = 0 ] && grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
-    echo "$1: FAILED after ${SECONDS}s (code $code)"; grep -A3 "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
+  if [ "$code" = 0 ] && grep -q "ROBOT DONE" "build/robot-$1.log" && ! grep -q "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED\|NOWHERE TO PUT IT" "build/robot-$1.log"; then echo "$1: finished in ${SECONDS}s"; else
+    echo "$1: FAILED after ${SECONDS}s (code $code)"; grep -A3 "SCRIPT ERROR\|ROBOT FAILED\|PROMPT\|CAN'T GET TO\|NOBODY CALLED\|NOWHERE TO PUT IT\|STEP" "build/robot-$1.log" | tail -30; return 1; fi
 }
 mkdir -p build
 parts=(
@@ -16,7 +16,12 @@ parts=(
   "quick --quick" # nothing but the story
   "day1 --until=two"
   "day2 --from=two --until=three"
-  "day3 --from=three"
+  "day3 --from=three --until=after"
+  "day4 --from=after --until=five"
+  "day5 --from=five --until=six"
+  "day6 --from=six"
+  "rounds1 --from=rest --rounds=5 --seed=4" # every day after the story is different
+  "rounds2 --from=rest --rounds=5 --seed=5"
 )
 rm -f build/robot-*
 for q in "${parts[@]}"; do
