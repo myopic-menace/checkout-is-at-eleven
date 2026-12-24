@@ -154,6 +154,7 @@ func build() -> Place:
 		hat.rotation.z = -0.12
 	s.fixup.build(p)
 	s.manner.build(p)
+	s.nods.build(p)
 	s.rounds.sandbox.field.build(p)
 	s.strays.dress()
 	_lost()
@@ -234,7 +235,7 @@ func notes() -> Array:
 		out.append(["Kit does things for carts, if you've got tips to spend", false])
 	if s.rounds.made_up() > 0: out.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
 	out = s.rounds.trouble.notes() + s.rounds.sandbox.notes() + out + s.rounds.loose.notes()
-	out += s.rounds.season.notes() + s.manner.notes() + s.between.notes() + s.rounds.again.notes()
+	out += s.rounds.season.notes() + s.manner.notes() + s.between.notes() + s.rounds.again.notes() + s.cats.notes()
 	if G.flags.has("pairs"): out.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	out.append(["Postcards: %d of 12" % cards, cards == 12])
@@ -260,7 +261,7 @@ const SPOTS := {
 	"Doris": {"am": [70.6, 14.0, 0], "pm": [68.2, 10.8, 0], "eve": [70.6, 14.0, 0]}, "Pim": {"am": [48.4, 20.4, 20], "pm": [66.8, 38.6, 0], "eve": [51.0, 39.6, 30]},
 	"Mavis": {"am": [14.2, 28.2, 90], "pm": [58.6, 32.4, 0, "sit"], "eve": [14.2, 28.2, 90]}, "Leon": {"am": [22.6, 22.2, 60], "pm": [22.6, 22.2, 60], "eve": [34.8, 23.0, 270]}, "Flo": {"am": [50.6, 41.0, 40], "pm": [89.6, 28.6, 90], "eve": [46.8, 34.0, 40]},
 	"Aldo": {"am": [27.8, 29.6, 0], "pm": [27.8, 29.6, 0], "eve": [38.0, 16.0, 0]}, "June": {"am": [72.8, 38.6, 20], "pm": [76.2, 38.2, 0], "eve": [40.0, 15.0, 20]}, "Cal": {"am": [37.4, 14.8, 0, "asleep"], "pm": [37.4, 14.8, 0, "asleep"], "eve": [37.4, 14.8, 0, "asleep"]},
-	"Reggie": {"am": [33.8, 17.0, 20], "pm": [70.2, 30.8, 180], "eve": [52.0, 16.0, 60]}, "Vera": {"am": [52.4, 13.0, 90, "sit"], "pm": [49.4, 33.4, 0], "eve": [16.0, 16.6, 40]}, "Dotty": {"am": [21.0, 14.8, 0], "pm": [31.4, 29.6, 0], "eve": [21.0, 14.8, 0]},
+	"Reggie": {"am": [33.8, 17.0, 20], "pm": [70.2, 30.8, 180], "eve": [52.0, 16.0, 60]}, "Vera": {"am": [51.45, 14.2, 90, "sit"], "pm": [49.4, 33.4, 0], "eve": [16.0, 16.6, 40]}, "Dotty": {"am": [21.0, 14.8, 0], "pm": [31.4, 29.6, 0], "eve": [21.0, 14.8, 0]},
 	"Imani": {"am": [66.6, 31.0, 180], "pm": [79.0, 34.0, 200], "eve": [66.6, 31.0, 180]}, "Sol": {"am": [39.0, 46.0, 0], "pm": [48.0, 50.0, 20], "eve": [84.6, 40.6, 0]}, "Burt": {"am": [28.6, 14.8, 0], "pm": [50.4, 21.6, 20], "eve": [28.6, 14.8, 0]}}
 
 
@@ -281,6 +282,7 @@ func settle() -> void:
 	var extra: Dictionary = s.days.guests()
 	s.rounds.sandbox.guests(extra)
 	s.between.guests(extra)
+	s.nods.guests(extra)
 	s.rounds.loose.guests(extra)
 	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
@@ -297,6 +299,8 @@ func settle() -> void:
 		elif extra[who].is_empty(): p.drop(who)
 		else: _stand(who, extra[who])
 	s.between.mark()
+	s.nods.settle()
+	s.cats.settle()
 
 
 func _stand(who: String, q: Array) -> void:

@@ -81,7 +81,10 @@ const BY := {
 	"mushroom": ["Don't eat that one. Don't eat the other one either.", "Mushrooms come up overnight. They're the only ones who like the late shift."],
 	"doghouse": ["It's bigger inside. Dogs know people. They know a fellow.", "It's got a name over the door. It says \"ME\"."],
 	"car": ["You can tell how long somebody's been driving by how they shut the door.", "There's a map in every glovebox, and it's been folded wrong since the day it was bought."],
-	"truck": ["Eighteen wheels. You only miss one if it goes.", "Harlan says a truck's just a small house that's late."],
+	"h_van": ["You can fit eleven suitcases on the roof of one of those. Or ten and a flamingo.", "Nobody's lost if they've got a map. They're just not where the map is."],
+	"d_cards": ["There's always one that's been put in upside down. It's nearly always the best one.", "People always take the one behind the front one. I don't know what they think happened to the front one."],
+	"arcade": ["Most arcade machines only want a quarter and some company.", "If you put your initials in, you're in there for good. I'm in the one in the diner, twice."],
+	"d_truck": ["Eighteen wheels. You only miss one if it goes.", "Harlan says a truck's just a small house that's late."],
 	"d_tenement": ["Six floors, no elevator. The people at the top have got lovely calves.", "There's always one window with a light on. You never find out."],
 	"d_star": ["Stars aren't hot when you get close. They're about the same as a mug.", "You can fold a star in three. It'll never be a square."],
 	"d_paperboat": ["Paper boats go wherever they like. That's why nobody insures them."],
@@ -207,7 +210,17 @@ const ANY := ["A towel's only a very quiet blanket.", "The first pillow was a st
 	"The lost and found box has got nine umbrellas in it, and it hasn't rained since March.", "Somebody left a tuba once. Somebody else came back for it.", "A clean window's a dangerous thing. Ask any pigeon.", "You're never alone with a cart.", "There's no word for the bit of carpet behind the door. I call it Steven.",
 	"My mother always said, \"Do the top first.\" She meant shelves. It works for sandwiches.", "I've got a system. It's a pile.", "Half of cleaning's just putting things where you'd look for them next time.", "Eleven o'clock's when they check out. Five past eleven's when they remember the charger.", "If you can't say anything nice, say something about the curtains.",
 	"Two people can share an umbrella. It takes three to share a towel.", "If two guests aren't speaking, they both call down for the same extra pillow. I bring them one. I leave it in the hall.", "You can't make up with somebody while you're holding a tray. I've started offering to hold trays.", "People say sorry best sideways. That's what benches are for.", "I've seen more friendships start at an ice machine than anywhere. It's the noise. You've got to lean in.",
-	"Nobody's ever fallen out over a cookie that there were two of.", "There's a knock for bad news, and a knock for towels, and they're the same knock. I've started whistling."]
+	"Nobody's ever fallen out over a cookie that there were two of.", "There's a knock for bad news, and a knock for towels, and they're the same knock. I've started whistling.",
+	"A lot of cats together is called a clowder. It's also called \"my chair\".", "Cats can't taste sweet things. They have your ice cream on principle.", "If you want a cat to sit on something, put something important on it."]
+
+## With one of the cats about. Most of these are so.
+const CATS := {
+	"Ash": ["He's got two coats on, one under the other. The top one's for visitors.", "A cat sleeps fifteen hours a day. The rest of the time it's waiting to be asked how it slept.", "Every cat's nose is different, like a fingerprint. Ash would like you to have a proper look at his.", "He's not jealous. He just thinks there's been a mistake.", "Cats get called blue when they're gray. It's marketing."],
+	"Margot": ["Grown cats hardly ever meow at each other. They only do it to us. So that's all for me, that.", "She's got a white shirt front and a black coat. She's either going to the opera or she IS the opera.", "I asked her to keep it down. She'd been keeping it down.", "A cat can make about a hundred different noises. Margot's got one. It's enough.", "She's got a lot to say, and it's all \"now\"."],
+	"Magnus": ["Siamese cats go dark where they're cold. Ears, paws and tail. It's a map of the drafts.", "He's a very clever cat. The tail's cleverer.", "I've had to tuck my laces in, and the mop's asked to be moved.", "Kittens chase their tails to learn how. Magnus has gone back for his degree.", "String isn't a toy. It's a calling."],
+	"Chip": ["All tabbies have got an M on their forehead. It's for \"more\".", "If a cat shows you her tummy, it's trust. It isn't always an invitation. With Chip, it's an invitation.", "A cat's got no collarbone to speak of. That's how they pour.", "She's not fallen over. That's the way up she goes.", "Cats always land on their feet. Somebody ought to tell her."],
+	"Alice": ["Black cats go a bit rusty in the sun. Alice says that wasn't rust, that was jam.", "In some places a black cat's good luck. It's never good luck for the ornaments.", "Cats knock things over to see if anyone's coming. Somebody's always coming.", "A cat's whiskers are as wide as it is. It's so they know what they can get into. She knows.", "I've stopped asking who did it."],
+}
 
 ## When you've tried a tool on something that didn't need it.
 const WITH := {
@@ -247,6 +260,8 @@ static func _fresh(list: Array, name_: String) -> bool: return int(G.flags.get("
 
 ## What there is to say, standing here.
 static func here(g: Game) -> String:
+	var cat := g.story.cats.nearest(3.0)
+	if cat != "" and _fresh(CATS[cat], "cat_" + cat): return _next(CATS[cat], "cat_" + cat)
 	var near_ := ""
 	var best := 3.2
 	for q: Array in g.place.stood:

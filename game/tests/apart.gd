@@ -9,6 +9,7 @@ func _ready() -> void:
 	var g: Game = load("res://main.tscn").instantiate()
 	add_child(g)
 	var bad := 0
+	Nods.always = true
 	var all := ["plain", "town", "town", "town", "hall"] # nothing mended, and then once for each sort of motel it can be
 	for d: String in g.story.dreams: all.append("dream_" + d)
 	G.flags["regulars"] = {} # and everything anybody's ever left there
@@ -29,7 +30,7 @@ func _ready() -> void:
 		add_child(p)
 		if not p.spots.has("in") or p.floor_at(p.spots["in"]) <= Place.NONE + 1.0 or p.hits(p.spots["in"], 0.3):
 			bad += 1
-			print("%s: there's nowhere to come in" % which)
+			print("%s: there's nowhere to come in %s %s" % [which, p.floor_at(p.spots["in"]), p.hits(p.spots["in"], 0.3)])
 		var l := p.stood
 		for i in l.size():
 			for j in range(i + 1, l.size()):
@@ -47,6 +48,15 @@ func _ready() -> void:
 				if way.is_empty() or way[-1].distance_to(at) > t.get("reach", 1.5) + 0.3:
 					bad += 1
 					print("town: can't get to %s at %s" % [id, at.snappedf(0.1)])
+		if which in ["plain", "town"]: # wherever the cats like to be, too
+			for k: String in Cats.ALL:
+				for q: Array in Cats.SPOTS.get(k, Cats.PERCHES):
+					var at := Vector3(q[0], 0, q[1])
+					if k != "Alice": at = p.nearest_free(at)
+					var way := p.path(p.spots["in"], at)
+					if way.is_empty() or way[-1].distance_to(at) > (1.7 if k == "Alice" else 1.25) or at.distance_to(Vector3(q[0], 0, q[1])) > 0.6:
+						bad += 1
+						print("town: %s can't be petted at %s" % [k, q.slice(0, 2)])
 		if which in ["plain", "town"]: bad += unseen(which, p)
 		else: unseen(which, p) # only to be looked at: behind a door can be the joke
 		p.free()
