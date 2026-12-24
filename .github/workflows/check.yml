@@ -48,6 +48,15 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/apart.tscn -- --window 2>&1 | tee apart.log
           grep -q "APART PASSED" apart.log
+      - name: Every page can be read, at every size
+        run: |
+          for i in 0 1 2 3; do HOME=$(mktemp -d) timeout 150 godot --headless --fixed-fps 60 --path game res://tests/looks.tscn -- --shape=$i > looks$i.log 2>&1 & done; wait
+          cat looks?.log | grep "WRONG\|LOOKS\|SCRIPT ERROR" || true
+          [ "$(cat looks?.log | grep -c "LOOKS PASSED")" = 4 ] && ! grep -q "SCRIPT ERROR" looks?.log
+      - name: Saved games from old versions open where they were
+        run: |
+          HOME=$(mktemp -d) timeout 100 godot --headless --fixed-fps 60 --path game res://tests/old.tscn 2>&1 | tee old.log
+          grep -q "OLD PASSED" old.log && ! grep -q "SCRIPT ERROR" old.log
       - name: A spoiled save comes back
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game -s res://tests/saves.gd 2>&1 | tee saves.log

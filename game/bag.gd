@@ -239,7 +239,7 @@ func _draw() -> void:
 			var s := Vector2(pic.get_size()) * k
 			draw_texture_rect(pic, Rect2(x + Vector2(168, 150) - s / 2, s), false)
 		text(x + Vector2(0, 350), Keeps.called(l[at]), 27, UI.AMBER, Kit.bold)
-		draw_multiline_string(Kit.ui, x + Vector2(0, 384), Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22, -1, UI.TEXT)
+		para(Kit.ui, x + Vector2(0, 384), Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22, -1, UI.TEXT)
 	if big and at < l.size():
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.02, 0.05, 0.9))
 		var pic := Keeps.pic(l[at])

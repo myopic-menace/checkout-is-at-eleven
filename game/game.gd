@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.9.11"
+const VERSION := "0.9.12"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -56,8 +56,8 @@ func _ready() -> void:
 	Controls.set_up()
 	Input.joy_connection_changed.connect(func(_id: int, there: bool) -> void:
 		if there or not Controls.pad or not Input.get_connected_joypads().is_empty() or not playing or robot: return
-		pause() # flat batteries, or somebody's sat on the wire
-		ui.toast("Your controller's nodded off", "It's all stopped till it's back. A keyboard does just as well.", UI.AMBER))
+		pause("Your controller's nodded off. It'll all wait till it's back, or a keyboard does just as well.") # flat batteries, or somebody's sat on the wire
+		if not get_tree().paused: ui.toast("Your controller's nodded off", "A keyboard does just as well.", UI.AMBER)) # there's a page up that waits anyway
 	G.kept.connect(func(ok: bool) -> void:
 		if not playing or robot: return
 		if ok: ui.saved = 1.6
@@ -207,7 +207,7 @@ func close_top() -> void:
 			return
 
 
-func pause() -> void:
+func pause(why := "It'll wait for you.") -> void:
 	if not playing or get_tree().paused: return
 	var midway := busy > 0 # somebody's talking, or there's a game on: you can stop, but it isn't a place to save from
 	if midway and ui.over.get_child_count() > 0 and (ui.over.get_child(-1) as Mini).page_only: return
@@ -230,7 +230,7 @@ func pause() -> void:
 	rows.append(["Stop for today", func() -> void:
 		if not midway: _keep()
 		leave(), 0, "Saves, and shuts the game." if not midway else "Next time starts from just before this bit."])
-	_over(Mini.Menu.new({"head": "On your break", "sub": "It'll wait for you.", "rows": rows, "back": out}))
+	_over(Mini.Menu.new({"head": "On your break", "sub": why, "rows": rows, "back": out}))
 
 
 ## A page that goes on while everything else has stopped.
@@ -857,6 +857,7 @@ func _reach() -> void:
 		var p := stage.to_screen(q.at + Vector3(0, 2.1 if near.begins_with("@") else _top_of(q), 0))
 		ui.prompt.reset_size()
 		ui.prompt.position = Vector2(clampf(p.x - ui.prompt.size.x / 2, 12, size.x - ui.prompt.size.x - 12), clampf(p.y - ui.prompt.size.y, 70, size.y - ui.prompt.size.y - 60)).round()
+		ui.clear_of(ui.prompt)
 
 
 func _top_of(q: Dictionary) -> float:

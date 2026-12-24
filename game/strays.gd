@@ -200,8 +200,8 @@ func _put(key: String) -> void:
 func tick() -> void:
 	var t := Time.get_ticks_msec() * 0.001
 	for i in _out.size():
+		if not is_instance_valid(_out[i][0]): continue # that was another game's town
 		var n: Node3D = _out[i][0]
-		if not is_instance_valid(n): continue
 		var hop := absf(sin(t * 2.1 + i * 1.7))
 		n.position = _out[i][1] + Vector3(sin(t * 0.4 + i) * 0.5, hop * 0.12, cos(t * 0.33 + i * 2.0) * 0.4)
 		n.rotation.y = t * 0.5 + i

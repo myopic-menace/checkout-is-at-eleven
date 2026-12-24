@@ -58,6 +58,9 @@ func _ready() -> void:
 	Record.all = {"v": 1}
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
+	var eyes: Node = load("res://tests/eyes.gd").new()
+	eyes.g = g
+	add_child(eyes)
 	for i in 30: await get_tree().process_frame
 	for c in g.ui.over.get_children(): c.free()
 	g.busy = 0

@@ -366,7 +366,7 @@ class Calendar extends Mini:
 		draw_rect(Rect2(x, Vector2(440, 230)), UI.LINE, false, 2)
 		text(x + Vector2(0, 268), day._name(q), 28, UI.AMBER, Kit.bold)
 		text(x + Vector2(0, 304), OneDay.RULES[q.rule][0], 24, UI.TEAL, Kit.bold)
-		draw_multiline_string(Kit.ui, x + Vector2(0, 334), OneDay.RULES[q.rule][1], HORIZONTAL_ALIGNMENT_LEFT, 440, 22, -1, UI.TEXT)
+		para(Kit.ui, x + Vector2(0, 334), OneDay.RULES[q.rule][1], HORIZONTAL_ALIGNMENT_LEFT, 440, 22, -1, UI.TEXT)
 		if int(q.get("goes", 0)) > 0:
 			text(x + Vector2(0, 432), "Best: %d" % int(q.best), 26, UI.TEXT, Kit.bold)
 			for j in 3: OneDay.towel(self, x + Vector2(200 + j * 52, 424), 1.1, j < int(q.towels))

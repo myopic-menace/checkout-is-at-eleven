@@ -640,12 +640,23 @@ func _process(dt: float) -> void:
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
 		if prompt.visible and Rect2(l.position, l.size).intersects(prompt.get_rect()):
 			l.position.y = maxf(8.0, prompt.position.y - l.size.y - 2.0)
+		clear_of(l)
 	if not _later.is_empty(): _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
 		goal_box.size.y = 0
-	toasts.offset_bottom = move_toward(toasts.offset_bottom, minf(-60.0, talk.global_position.y - size.y - 14.0) if talk.visible else -60.0, dt * 2600.0)
+	var low := -60.0
+	if talk.visible: low = minf(low, talk.global_position.y - size.y - 14.0)
+	elif hints.text != "" and hints.is_visible_in_tree() and size.x / 2 - Kit.ui.get_string_size(hints.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x / 2 < 450.0: low = hints.offset_top - 8.0 # there's something being said along there
+	toasts.offset_bottom = move_toward(toasts.offset_bottom, low, dt * 2600.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
 	_arrow.queue_redraw()
+
+
+## Out from under what's to be done, or the clock, when somebody's standing at the top of the screen.
+func clear_of(c: Control) -> void:
+	var r := Rect2(c.position, c.size)
+	if goal_box.visible and r.intersects(goal_box.get_rect()): c.position.y = roundf(goal_box.get_rect().end.y + 6.0)
+	elif r.end.x > size.x - 170.0 and r.position.y < 52.0 and clock.text != "": c.position.y = 54.0
 
 
 func _draw_arrow() -> void:

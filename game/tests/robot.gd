@@ -44,6 +44,9 @@ var mash := 0 # every room a mix of two, starting from this one
 func _ready() -> void:
 	g = get_parent()
 	G.path = "user://robot.json"
+	var eyes: Node = load("res://tests/eyes.gd").new()
+	eyes.g = g
+	add_child(eyes)
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--until="): until = a.get_slice("=", 1)
 		if a.begins_with("--from="): from = a.get_slice("=", 1)

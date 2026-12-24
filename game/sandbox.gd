@@ -356,7 +356,7 @@ func use(id: String) -> bool:
 func board() -> void:
 	g._over(Mini.Menu.new({"head": "The noticeboard", "sub": "There's a pin for everything.", "rows": [
 		["What sort of town it is", _then.bind(page.bind(false)), 0, "How strange, how nosy, how unlucky. All of it can be changed."],
-		["The field over the road", _then.bind(field.page.bind(_then.bind(board))), 0, "%d of %d things in it. There's $%d in the jar." % [field.got().size(), Field.ALL.size(), int(G.tips)]],
+		["The field over the road", _then.bind(field.page.bind(_then.bind(board))), 0, "%d of %d things in it. There's $%.2f in the jar." % [field.got().size(), Field.ALL.size(), G.tips]],
 		["Leave it", g.close_top]], "back": g.close_top, "shade": 0.8}))
 
 

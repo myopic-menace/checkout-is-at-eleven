@@ -59,7 +59,7 @@ class List extends Mini:
 		var id: String = ids[at]
 		text(x, Fixup.JOBS[id][0], 36, UI.AMBER, Kit.bold)
 		var says: String = Fixup.JOBS[id][4] if o.f.did(id) else Fixup.JOBS[id][3]
-		draw_multiline_string(Kit.ui, x + Vector2(0, 48), says, HORIZONTAL_ALIGNMENT_LEFT, 590, 25, -1, UI.TEXT)
+		para(Kit.ui, x + Vector2(0, 48), says, HORIZONTAL_ALIGNMENT_LEFT, 590, 25, -1, UI.TEXT)
 		var want := "Done." if o.f.did(id) else "Needs this first: %s." % Fixup.JOBS[Fixup.JOBS[id][2]][0].to_lower() if not o.f.open(id) else "%s  Do it for $%d" % [Controls.key("use"), Fixup.JOBS[id][1]] if o.f.can(id) else "$%.2f more in tips, and it's yours." % (Fixup.JOBS[id][1] - G.tips)
 		text(x + Vector2(0, 236), want, 26, UI.TEAL if o.f.can(id) or o.f.did(id) else UI.DIM, Kit.bold)
 		var s: float = o.f.stars()
@@ -439,7 +439,7 @@ class Rush extends Mini:
 			var tip: Vector2 = at + Small.WAYS[i][1] * 62
 			if i % 2 == 0: tip = at + Vector2(66, 0)
 			Small.arrow(self, tip, Small.WAYS[i][1], 11, UI.TEAL)
-		if said_t > 0.0: middle(q + Vector2(210, 440), said, 22, UI.TEXT) if said.length() < 30 else draw_multiline_string(Kit.ui, q + Vector2(24, 420), said, HORIZONTAL_ALIGNMENT_LEFT, 210, 22, -1, UI.TEXT)
+		if said_t > 0.0: middle(q + Vector2(210, 440), said, 22, UI.TEXT) if said.length() < 30 else para(Kit.ui, q + Vector2(24, 420), said, HORIZONTAL_ALIGNMENT_LEFT, 210, 22, -1, UI.TEXT)
 		middle(Vector2(area.get_center().x, area.end.y + 30), "Hand it over: %s     Somebody else: %s %s" % [Controls.key("move"), Controls.key("prev"), Controls.key("next")], 21, UI.DIM)
 
 
@@ -507,11 +507,11 @@ class Guests extends Mini:
 		var q: Dictionary = all()[at]
 		var x := size / 2 + Vector2(150, -190)
 		text(x, q.name if q.met else "Nobody yet", 36, UI.AMBER, Kit.bold)
-		draw_multiline_string(Kit.ui, x + Vector2(0, 42), q.about, HORIZONTAL_ALIGNMENT_LEFT, 410, 24, -1, UI.TEXT)
+		para(Kit.ui, x + Vector2(0, 42), q.about, HORIZONTAL_ALIGNMENT_LEFT, 410, 24, -1, UI.TEXT)
 		if q.met and q.note != "":
 			var tall := Kit.hand.get_multiline_string_size(q.note, HORIZONTAL_ALIGNMENT_LEFT, 372, 22).y
 			var c := Rect2(x + Vector2(0, minf(124.0, 418.0 - tall)), Vector2(410, tall + 42))
 			draw_rect(c, Color("fff6e0"))
 			draw_circle(c.position + Vector2(205, 4), 6, Color("3a7ab0"))
-			draw_multiline_string(Kit.hand, c.position + Vector2(20, 40), q.note, HORIZONTAL_ALIGNMENT_LEFT, 372, 22, -1, Color("3a2430"))
+			para(Kit.hand, c.position + Vector2(20, 40), q.note, HORIZONTAL_ALIGNMENT_LEFT, 372, 22, -1, Color("3a2430"))
 		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look round     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("c8a888"))

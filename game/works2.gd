@@ -91,10 +91,10 @@ class Strings extends Mini:
 			var tall := Kit.hand.get_multiline_string_size(q.said, HORIZONTAL_ALIGNMENT_LEFT, 406, 23).y
 			var c := Rect2(x + Vector2(0, 58), Vector2(446, tall + 40))
 			draw_rect(c, Color("fff6e0"))
-			draw_multiline_string(Kit.hand, c.position + Vector2(20, 38), q.said, HORIZONTAL_ALIGNMENT_LEFT, 406, 23, -1, Color("3a2430"))
+			para(Kit.hand, c.position + Vector2(20, 38), q.said, HORIZONTAL_ALIGNMENT_LEFT, 406, 23, -1, Color("3a2430"))
 			var y := maxf(c.end.y + 40, x.y + 226)
 			text(Vector2(x.x, y), "How they like to be told", 22, UI.DIM)
-			for k in 2: draw_multiline_string(Kit.ui, Vector2(x.x, y + 32 + k * 56), "%s: %s" % [[q.a, q.b][k], _known([q.ka, q.kb][k])], HORIZONTAL_ALIGNMENT_LEFT, 450, 22, -1, UI.TEXT)
+			for k in 2: para(Kit.ui, Vector2(x.x, y + 32 + k * 56), "%s: %s" % [[q.a, q.b][k], _known([q.ka, q.kb][k])], HORIZONTAL_ALIGNMENT_LEFT, 450, 22, -1, UI.TEXT)
 			if not o.past.is_empty() and y < a.position.y + 446:
 				text(Vector2(x.x, a.position.y + 560), "Before that", 20, UI.DIM)
 				var p: Dictionary = o.past[at % o.past.size()]
@@ -248,7 +248,7 @@ class Catalogue extends Mini:
 		draw_texture_rect(_view.get_texture(), Rect2(x, Vector2(440, 270)), false)
 		draw_rect(Rect2(x, Vector2(440, 270)), Color(Manner.INK[k]), false, 2)
 		text(x + Vector2(0, 312), Manner.SPOTS[spot][1 + col][0], 32, UI.AMBER, Kit.bold)
-		draw_multiline_string(Kit.ui, x + Vector2(0, 344), Manner.SPOTS[spot][1 + col][2], HORIZONTAL_ALIGNMENT_LEFT, 440, 22, 4, UI.TEXT)
+		para(Kit.ui, x + Vector2(0, 344), Manner.SPOTS[spot][1 + col][2], HORIZONTAL_ALIGNMENT_LEFT, 440, 22, 4, UI.TEXT)
 		var can: bool = o.m.owns(spot, k) or G.tips >= o.m.cost(spot, k)
 		text(x + Vector2(0, 460), "%s  Put it away" % Controls.key("use") if o.m.out(spot) == k else "%s  Put it out" % Controls.key("use") if o.m.owns(spot, k) else "%s  Have it for $%d" % [Controls.key("use"), o.m.cost(spot, k)] if can else "$%.2f more in tips." % (o.m.cost(spot, k) - G.tips), 25, UI.TEAL if can else UI.DIM, Kit.bold)
 		text(x + Vector2(0, 504), "What sort of motel it is: ", 21, UI.DIM)
@@ -375,7 +375,7 @@ class Cocoa extends Mini:
 		text(q + Vector2(34, 266), who, 26, Cast.ink(who), Kit.bold)
 		var line: String = said if part == 2 else (WANTS[turn % WANTS.size()] % HOW[want][0] if part == 0 else ("%s on it, please." % TOPS[top][0] if top != 3 else "And nothing on it. It's perfect."))
 		line = line.left(1).to_upper() + line.substr(1)
-		draw_multiline_string(Kit.ui, q + Vector2(34, 304), line, HORIZONTAL_ALIGNMENT_LEFT, 200, 25, -1, UI.TEXT)
+		para(Kit.ui, q + Vector2(34, 304), line, HORIZONTAL_ALIGNMENT_LEFT, 200, 25, -1, UI.TEXT)
 		# the mug, with everything on it that anybody ever measured by
 		var m := Rect2(q + Vector2(262, 120), Vector2(176, 300))
 		draw_arc(Vector2(m.end.x + 6, m.get_center().y), 62, -PI / 2, PI / 2, 20, Color("e8dcc8"), 24)
