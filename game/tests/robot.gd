@@ -163,7 +163,7 @@ func done() -> void:
 	var soaps := G.keeps.filter(func(k: String) -> bool: return k in Keeps.SOAPS).size()
 	var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
 	print("ROBOT DONE at ", G.step_id, ": ", lines, " lines, ", cards, " postcards, ", soaps, " soaps, ", socks, " socks, ", g.story.rounds.made_up(), " rounds, $", G.tips, ", ", G.seconds, " seconds")
-	if from == "" and until == "" and extras and (cards != 12 or soaps != 6 or socks != Keeps.SOCKS.size()): return fail("something's not been found")
+	if from == "" and until == "" and extras and (cards != 12 or soaps != 6 or socks != Keeps.SOCKS.size()): return fail("something's not been found: %s" % [Keeps.SOCKS.filter(func(k: String) -> bool: return not (G.has(k) or G.did("back_" + k)))])
 	if film != "": await snap("end")
 	get_tree().quit()
 
@@ -176,7 +176,7 @@ func _extra() -> bool:
 		ids.erase(aim)
 		ids.push_front(aim)
 	for id: String in ids:
-		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id if id.begins_with("soap_") or id.begins_with("sock_") else "")
+		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id + str((g.you.position / 9.0).round()) if id.begins_with("soap_") or id.begins_with("sock_") else "")
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
 		if G.step_id.begins_with("r_") and not id.begins_with("w_") or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
 		if G.place != "town" and not id.begins_with("soap_") and not id.begins_with("sock_") and id != aim and not _near_enough(id): continue
