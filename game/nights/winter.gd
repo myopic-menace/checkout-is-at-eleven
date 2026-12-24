@@ -131,7 +131,7 @@ func visit() -> Array:
 		{"id": "mitts", "goal": "Hang the mittens on the line", "sub": "They go up empty. They come down with somebody in.", "at": ["post0", "post1", "post2"], "verb": "Peg one on", "do": _mitt},
 		{"id": "radio", "goal": "Switch the radio on", "sub": "It's nearly six. They read the list out at six.", "at": "radio", "verb": "Switch it on", "do": _radio},
 		{"id": "panes", "goal": "Go and look at the windows", "sub": "Quietly. They're supposed to be asleep.", "at": ["pane0", "pane1", "pane2"], "verb": "Look", "do": _pane},
-		{"id": "tell", "goal": "Tell Winter", "at": "@Winter", "do": _tell}]
+		{"id": "told", "goal": "Tell Winter", "at": "@Winter", "do": _tell}]
 
 
 var _size := 0.7
@@ -191,7 +191,7 @@ func put_right(id: String) -> void:
 				slide(n, Vector3(BIG.x - 2.6, 4.7, BIG.z - 1.4), 1.0)
 				n.scale = Vector3.ONE * 1.5
 			add("d_mitten", BIG.x - 0.7, BIG.z - 0.6, 20, {"c": "d8404a"}, {"s": 0.6}).position.y = 3.0
-		"tell": me("Winter", 38.0, 38.0, 30, 1.25, {"n": 1})
+		"told": me("Winter", 38.0, 38.0, 30, 1.25, {"n": 1})
 
 
 func tick(dt: float) -> void:
@@ -266,7 +266,7 @@ func _tell(_id: String) -> void:
 	Sound.play("cheer", -4.0, 1.2)
 	await g.talk(["And all the doors open.", "They don't run to the car. They run out into the MIDDLE of it, and they stop. They stand there with their arms out, and they tip their heads back, and they open their mouths.", "It's very quiet. You can hear it landing."])
 	g.cam_back()
-	put_right("tell")
+	put_right("told")
 	await g.talk([["Winter", "..."], ["Winter", "That's before. That's what THEY look like before."], ["Winter", "I always go round the back."], "Something hits Winter on the shoulder. It's a snowball. It's a small one, and it's a very good shot.", ["Winter", "...What do I do?"], ["You", "I'd run."]])
 
 

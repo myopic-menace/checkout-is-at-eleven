@@ -83,7 +83,7 @@ func dress(step: String) -> void:
 			put("x_hanger", 53.3, 10.12, 0, {"n": 0 if step in ["cart", "hang"] else 1}, {"id": "hanger", "name": "A hook, by your door", "y": 1.1, "look": "DO NOT DISTURB. It's the right way up."})
 			s.town.p.things["hanger"].at = Vector3(53.3, 0, 10.9)
 	match step:
-		"cart", "hang", "go": put("d_cart", 59.8, 16.2, 200, {}, {"id": "parked", "name": "The cart", "free": false, "look": "It's got its brake on. It's never had its brake on. It's looking straight ahead."})
+		"cart", "hang", "go": put("d_cart", 57.4, 16.6, 200, {}, {"id": "parked", "name": "The cart", "free": false, "look": "It's got its brake on. It's never had its brake on. It's looking straight ahead."})
 		"up", "rota", "form":
 			put("x_rota", 60.2, 10.12, 0, {}, {"id": "rota", "name": "A rota", "y": 1.0, "s": 1.1, "look": "It's got tomorrow filled in already."})
 			s.town.p.things["rota"].at = Vector3(60.2, 0, 10.9)
@@ -91,7 +91,7 @@ func dress(step: String) -> void:
 		"supper":
 			for i in 2: put("d_feast", 57.0 + i * 8.2, 41.3, 0, {}, {"id": "feast%d" % i, "name": "The table", "free": false, "look": "There are four kinds of potato."})
 			put("chair", 61.2, 43.4, 180, {"c": "4a90a0"}, {"id": "seat", "name": "A chair", "look": "It's got your name on it, in chalk."})
-			for i in 7: put("d_glimlamp" if i % 2 else "d_star", 53.0 + i * 2.7, 41.3, i * 40, {}, {"y": 3.4, "s": 0.35})
+			for i in 4: put("bulb", 54.6 + i * 4.4, 41.3, 0, {"lc": "ffc070", "e": 2.2, "r": 8.0}, {"y": 2.4})
 		"bye": s.nights.rabbit()
 
 
@@ -159,20 +159,20 @@ func build() -> void:
 	for q: Array in [[16, 7, 6.5], [48, 7, 6.5]]: p.mound(q[0], q[1], q[2], 0.5, Color("c86a3a"), 16) # where the feet go. There aren't any in it
 	for i in 3: add("x_seam", [10.0, 32.0, 54.0][i], 28.2, 0, {"w": 20.0}, {})
 	add("x_seam", 32.0, 53.4, 0, {"w": 60.0}, {})
-	# the town, about as high as your knee
+	# the town, about as high as your knee, and a bit more in the middle
 	var k := 0
-	for r in 4:
-		for i in 11:
-			var x := 8.0 + i * 4.8 + (r % 2) * 1.6
-			var z := 8.4 + r * 4.4
-			if Vector2(x, z).distance_to(Vector2(32, 8)) < 3.4 or absf(x - 32.0) < 1.6 and r > 1 or x > 58.0: continue
+	for r in 9:
+		for i in 20:
+			var x := 7.4 + i * 2.6 + (r % 2) * 0.7
+			var z := 5.6 + r * 2.15
 			k += 1
-			add("x_little", x, z, (k * 7 % 5 - 2) * 6, {"n": k}, {"s": 1.5 + (k % 3) * 0.3, "solid": true})
-	for i in 5: add("x_little", 28.6 + i * 1.7, 8.0 - absf(i - 2) * 0.7, 0, {"n": i * 4 + 3}, {"s": 1.7 + (2 - absf(i - 2)) * 0.5, "solid": true})
+			if Vector2(x, z).distance_to(Vector2(32, 9)) < 4.0 or absf(x - 32.0) < 1.5 and z > 9.0 or absf(z - 14.2) < 0.9 or k % 9 == 4 or x > 58.6: continue
+			add("x_little", x, z, (k * 7 % 5 - 2) * 6, {"n": k}, {"s": 0.62 + (k % 3) * 0.14, "solid": true})
+	for i in 7: add("x_little", 29.0 + i, 9.2 - absf(i - 3) * 0.7, 0, {"n": i * 4 + 3}, {"s": 0.9 + (3 - absf(i - 3)) * 0.22, "solid": true})
 	for i in 3:
-		add("x_little", DOORS[i].x, DOORS[i].y, 0, {"n": [4, 10, 2][i]}, {"id": "house%d" % i, "name": "A very small house", "s": 1.7, "solid": true, "look": "There's a light on in it. There's always a light on in it."})
-		p.things["house%d" % i].reach = 2.2
-	for i in 10: add("lamppost", 5.0 + i * 6.0, [28.8, 27.6][i % 2], 0, {}, {"s": 0.5})
+		add("x_little", DOORS[i].x, DOORS[i].y, 0, {"n": [4, 10, 2][i]}, {"id": "house%d" % i, "name": "A very small house", "s": 0.8, "solid": true, "look": "There's a light on in it. There's always a light on in it."})
+		p.things["house%d" % i].reach = 1.8
+	for i in 14: add("lamppost", 5.0 + i * 4.2, [28.8, 27.6][i % 2], 0, {}, {"s": 0.3})
 	for i in 14: add("d_star", 3.0 + i * 4.5, 3.0 + (i * 5) % 9, i * 30, {"c": ["ffe08a", "ffc070"][i % 2], "s": 0.7}, {}).position.y = 9.0 + (i * 3) % 5
 	add("d_bigmoon", 40.0, 0.6, 0, {}, {"s": 0.5}).position.y = 9.0
 	add("d_giantlamp", 60.0, 21.0, 0, {}, {"s": 0.7, "solid": true})

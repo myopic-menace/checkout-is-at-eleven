@@ -48,6 +48,12 @@ func _ready() -> void:
 		g.story._hand_out()
 		var inside := f[0] if f[0].begins_with("v_") else "" # v_fog_owl@dream_fog:1 is partway through a cabin
 		if inside != "": f[0] = "rest"
+		if f[0].begins_with("x_"): # x_sea_haul@dream_sea is partway through a chapter
+			G.flags["night"] = f[0].get_slice("_", 1)
+			G.flags["nights"] = Nights.ORDER.find(G.flags.night)
+			G.flags["rested"] = 3
+			G.flags["rooms"] = []
+			g.story.nights.add_steps()
 		for d: Dream in g.story.dreams.values(): d.g = g
 		g.story.n = g.story.index[f[0]]
 		g.story.now = g.story.steps[g.story.n]
@@ -58,8 +64,8 @@ func _ready() -> void:
 			G.hour = st.get("hour", G.hour)
 		if f.size() > 4: G.hour = f[4].to_float()
 		g.towns = {}
-		G.flags["fifteen"] = f[0] == "rest"
-		if f[1].begins_with("dream_") and not g.story.dreams.has(f[1].trim_prefix("dream_").get_slice(":", 0)): # dream_fog:1 is a cabin, and the second visit to it
+		G.flags["fifteen"] = f[0] == "rest" or f[0].begins_with("x_")
+		if f[1].begins_with("dream_") and not f[0].begins_with("x_") and not g.story.dreams.has(f[1].trim_prefix("dream_").get_slice(":", 0)): # dream_fog:1 is a cabin, and the second visit to it
 			var stay := f[1].trim_prefix("dream_").split(":")
 			f[1] = "dream_" + stay[0]
 			G.flags["stay"] = {"key": stay[0], "ch": int(stay[1]) if stay.size() > 1 else 0, "back": "rest", "hour": 9.0, "door": "door21", "seed": 3}
@@ -100,6 +106,7 @@ func _ready() -> void:
 			for k in 110: await get_tree().process_frame
 		if f[2] == "by" and g.story.dream(): g.put_you(g.story.dream().at("@" + g.story.dream().guest) * Vector3(1, 0, 1) + Vector3(1.6, 0, 0.4)) # next to whoever's asleep in it
 		if f[2] == "bed" and g.place.things.has("bed"): g.put_you(g.place.nearest_free(g.place.things.bed.at * Vector3(1, 0, 1) + Vector3(-1.6, 0, 2.0))) # next to where it all ends
+		if f[0].begins_with("x_") and g.story.now.has("start"): g.story.now.start.call()
 		if f[0] in ["ears", "lead", "pegs", "pie", "wave", "beds"]: g.story.now.start.call()
 		if f.size() > 3 and f[3] != "": g.stage.want_zoom = f[3].to_float()
 		for k in 14: await get_tree().process_frame

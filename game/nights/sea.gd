@@ -58,7 +58,7 @@ func evening() -> Array:
 func guests(step: String) -> Dictionary:
 	match step:
 		"meet", "ask", "tell": return {"The Sea": [34.6, 28.8, 30, 1.2]}
-		"lead": return {"The Tide": [TIDE_AT.x, TIDE_AT.z, 60, 1.0]}
+		"lead": return {"Vera": [21.4, 20.6, 220], "The Tide": [TIDE_AT.x, TIDE_AT.z, 60, 1.0]}
 		"walk": return {"Flo": [57.6, 21.4, 200], "Walt": [51.8, 21.2, 160], "Lou": [90.4, 31.0, 250], "Kit": [84.8, 37.8, 300], "Leon": [30.6, 30.0, 45], "Doris": [68.6, 38.0, 0]}
 		"pool": return {"Leon": [30.6, 30.0, 45]}
 		"bye": return {"The Sea": [54.0, 21.4, 30, 1.2]}

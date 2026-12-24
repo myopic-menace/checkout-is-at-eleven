@@ -70,6 +70,7 @@ func add_steps() -> void:
 	for st: Dictionary in d.steps():
 		st.id = "x_%s_%s" % [d.key, st.id]
 		if _first == "": _first = st.id
+		if s.index.has(st.id): push_error("Two steps called " + st.id)
 		s.index[st.id] = s.steps.size()
 		s.steps.append(st)
 
