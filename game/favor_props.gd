@@ -127,6 +127,21 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.say(v(0, 0, 0.02), v(0, 0, 0), o.get("t", ""), 0.1 if n < 2 else 0.085, Color("2a5a3a"), "hand")
 			if n == 1: m.box(v(0, -0.07, 0.012), v(0.3, 0.012, 0.01), Color("2a5a3a"))
 			m.at()
+		"f_lesson": # a mattress in a parking lot, and what's been done to it
+			m.size = v(1.4, 0.6, 2.1)
+			m.soft(v(0, 0.16, 0), v(1.3, 0.3, 2.0), 0.1, Color("d8c8b0"), 15, 0.1)
+			for i in 7: m.at(v(-0.42 + (i % 3) * 0.42, 0.34, -0.7 + (i / 3) * 0.62), v(0, i * 47, i * 31 % 24 - 12)).soft(v(0, 0, 0), v(0.62, 0.14, 0.6), 0.06, WHITE, 15, 0.12).at()
+		"f_corners": # yours, and everybody's had a go. The one at the foot's somebody else's
+			m.size = v(1.4, 0.3, 2.1)
+			for i in 10:
+				var side := -1.0 if i % 2 else 1.0
+				m.at(v(side * 0.62, 0.03, -0.62 + (i / 2) * 0.33), v(0, side * (28 + i * 17 % 30), side * -14)).box(v(0, 0, 0), v(0.3, 0.025, 0.24), [WHITE, Color("f4e8d0"), Color("e8f0ff")][i % 3], 15, 0.14).at()
+			m.bar(v(-0.62, 0.06, -0.28), v(-0.42, 0.06, -0.16), 0.014, STEEL) # Bev's fork
+			m.box(v(0.62, 0.06, 0.04), v(0.09, 0.04, 0.3), Color("a8743e"), 1)
+			for z: float in [-0.04, 0.12]: m.cyl(v(0.62, 0.08, z), 0.02, 0.02, 0.015, STEEL)
+			m.box(v(-0.6, 0.06, 0.4), v(0.12, 0.012, 0.08), Color("ffd84a"), 0, 0.3)
+			m.box(v(0, 0.05, 0.86), v(1.24, 0.035, 0.34), WHITE, 15, 0.2)
+			m.at(v(0, 0.075, 0.74), v(0, 0, 0)).box(v(0, 0, 0), v(1.24, 0.02, 0.05), Color("cfd8ea"), 15, 0.1).at()
 		"f_mint": # somebody's idea of how big a person is
 			m.size = v(0.7, 0.3, 0.7)
 			m.at(v(0, 0.01, 0), v(0, 9, 0)).box(v(0, 0, 0), v(0.98, 0.02, 0.9), WHITE, 15, 0.1).at().at(v(0.42, 0.03, 0.36), v(0, 40, 6)).box(v(0, 0, 0), v(0.26, 0.03, 0.2), Color("ece8dc"), 15, 0.1).at()

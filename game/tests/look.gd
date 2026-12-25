@@ -179,6 +179,12 @@ func _open(g: Game, what: String) -> void:
 			m._soon = 0.0
 			m.t = 15.0 if what == "awake" else 25.0
 			m.open = 0.72 if what == "awake" else 0.24
+		"show": # one corner, slowly
+			g.play(load("res://favors/corners.gd").Show.new({}))
+			var m: Mini = g.ui.over.get_child(-1)
+			m._soon = 0.0
+			m.n = 3
+			m.at = [3.0, 3.0, 3.0, 2.4, 1.9]
 		"far", "far2": # ten cents' worth
 			g.play(load("res://favors/flo.gd").Far.new({"late": what == "far2"}))
 			var m: Mini = g.ui.over.get_child(-1)

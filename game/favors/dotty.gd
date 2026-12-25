@@ -24,7 +24,7 @@ func dress() -> void:
 
 func _asked(id: String) -> void:
 	await g.talk([["Dotty", "Lefty's gone out again, dear. She does it in every town. I wake up, and there's a wet slipper on the mat, looking innocent."], ["Dotty", "And now RIGHTY'S stopped speaking to me. I think she knows something."],
-		"She puts a pink slipper in your hands. It's stiff with not saying anything.", ["You", "Where does Lefty go?"], ["Dotty", "I couldn't tell you. I've slept through forty-one towns. You take Righty round, and see if she looks guilty."]])
+		"She puts a pink slipper in your hands. It's stiff with not saying anything.", ["You", "Where does Lefty go?"], ["Dotty", "I couldn't tell you. I've slept through twenty-nine towns. You take Righty round, and see if she looks guilty."]])
 	got(id)
 
 
@@ -37,8 +37,8 @@ func _seen(id: String) -> void:
 
 func _mail(id: String) -> void:
 	Sound.play("paper", -6.0)
-	await g.talk(["There's a bundle in there, tied up with a pom-pom. Forty-two cards. They've been following somebody from town to town.", "They're all to the same address. \"RIGHTY. THE END OF DOTTY'S OTHER LEG.\"", "Dotty kicks one slipper off in her sleep. She always has. She's never once kicked off the right one.",
-		["You", "You've been in bed for forty-two towns."], "You read them to her, right there on the sidewalk. It doesn't take long. They all say the same thing.", "\"WISH YOU WERE HERE.\""])
+	await g.talk(["There's a bundle in there, tied up with a pom-pom. Thirty cards. They've been following somebody from town to town.", "They're all to the same address. \"RIGHTY. THE END OF DOTTY'S OTHER LEG.\"", "Dotty kicks one slipper off in her sleep. She always has. She's never once kicked off the right one.",
+		["You", "You've been in bed for thirty towns."], "You read them to her, right there on the sidewalk. It doesn't take long. They all say the same thing.", "\"WISH YOU WERE HERE.\""])
 	got(id)
 	g.bark("(It isn't lint, on Righty's toe. It's a bit damp.)")
 

@@ -58,6 +58,7 @@ func _night(id: String) -> void:
 		all.again()
 	room_for(PLACE, 6.5, ["Mavis", "Walt", "Vera", "Gil", "Cal"])
 	g.put_you(Vector3(41.4, 0, 16.9), 60.0)
+	park(Vector3(37.4, 0, 16.6), 90)
 	g.cam(PLACE + Vector3(0.6, 0, 1.6), 6.6)
 	await g.ui.fade(0.0, 0.4)
 	await g.talk([["Walt", "So that's me on the wrench, and the ice machine on the hum. And you, on... what've you got?"], ["Mavis", "A spoon, dear."], ["Walt", "And Mavis on the spoon."],
@@ -71,8 +72,9 @@ func _night(id: String) -> void:
 	await g.wait(0.6)
 	var m := g.body("Mavis") as Person
 	if m:
-		m.position = Vector3(43.0, 0.45, 17.3)
+		m.position = Vector3(43.0, 0.62, 17.3)
 		m.pose = "lie"
+		g.cam(Vector3(43.3, 0.2, 18.0), 4.6)
 	await g.ui.fade(0.0, 0.5)
 	await g.talk(["Mavis is lying on eleven pillows. She's still got hold of the spoon.", ["Vera", "You fell like a DUCHESS."], ["Mavis", "Did I do it right? I've not been murdered before. I'd go again."]])
 	if m:
