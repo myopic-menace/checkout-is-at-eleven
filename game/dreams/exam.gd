@@ -226,14 +226,35 @@ func _write(dt: float) -> bool:
 	return _line >= 1.0
 
 
+## The last of it: up, along a bit, a good look, and down once.
+func _dot() -> void:
+	if g.robot: return
+	var n := node("pencil")
+	var to := Vector3(47, 0.1, 56)
+	g.busy += 1
+	_spot.visible = false
+	g.cam(Vector3(47, 3.0, 54), 30.0)
+	await g.wait(0.6)
+	Sound.play("whoosh", -8.0, 0.6)
+	var t := n.create_tween()
+	t.tween_property(n, "position", Vector3(47, 6.0, 51), 0.9).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(n, "rotation", Vector3(0, 0.6, 0), 0.9)
+	t.tween_property(n, "position", to + Vector3(0, 6.0, 0), 0.8).set_trans(Tween.TRANS_SINE)
+	t.tween_interval(0.7)
+	t.tween_property(n, "position", to, 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	g.busy -= 1
+
+
 func _written(_id: String) -> void:
-	await g.talk(["It lifts up. It goes along a bit. It comes down once, very carefully, like somebody putting down a cup."])
+	await _dot()
 	Sound.play("thud", 0.0, 0.6)
 	g.stage.shake = 0.5
 	after("exam_pencil")
+	await g.wait(0.9)
 	g.cam(Vector3(48, 0, 34), 58.0)
 	await g.wait(2.2)
-	await g.talk([["Dr. Lindqvist", "What does it say? I am too close to it. What does it SAY?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "It does not know EITHER."]])
+	await g.talk(["It put that down very carefully, like somebody putting down a cup.", ["Dr. Lindqvist", "What does it say? I am too close to it. What does it SAY?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "It does not know EITHER."]])
 	g.cam_back()
 
 
