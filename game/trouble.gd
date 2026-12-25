@@ -30,6 +30,22 @@ const ALL := {
 	"chop": ["Mae", "There's soup for forty, and one Mae.", "There's a tour bus wants soup. If you do the chopping, I'll do the worrying. It goes better to a tune.", "That's soup. That's about the most soup there's ever been."],
 	"pears": ["Kit", "It's raining fruit on the gift shop.", "There's fruit coming off the ROOF. I don't sell fruit. We don't have a tree. Here's a basket. I'm not going out there.", "I'll put a sign up. FRUIT, it'll say. MIND."],
 	"tune": ["Mavis", "Mavis is one voice short.", "We have a choir, dear, and nobody to be the other bit. You only have to sing back what they sing. I'd do it, but I'm all the first bit.", "Oh, that was LOVELY. I'd have cried, but it'd get in my ears."]}
+## And when it's happened to them before: [what they say, what they say afterwards]. After that they take turns with the first lot.
+const AGAIN := {
+	"lights": ["They're out again. I followed the cord this time. It goes into the ground, and then there's a tug. Same three plugs. Let it let go first.", "There. I've put a note on the socket. PLEASE ASK."],
+	"washing": ["It's the same sheets, dear. They had such a nice time. They've told the pillowcases.", "I've hung a few up nearer the road. So they can see it."],
+	"gnomes": ["They want a rematch. They sent me a note. It says I'm not allowed to play, because I worry.", "All present. The one that isn't mine's brought a friend."],
+	"cases": ["Another bus, sugar. Same boy on the labels. He's had a birthday since. They've gotten harder.", "All in the right rooms. He's gone very quiet. I think that's respect."],
+	"plates": ["That table's back, hon. It wasn't the food. It was the WALK. They want to see the walk again.", "They clapped. Nobody claps when I do it."],
+	"quiz": ["I've revised the test. I found that I knew the answers, and that can't be right.", "\"Well informed, again.\" I've underlined \"again\"."],
+	"stray": ["There's another one. I think they talk. I think somebody told it the bus stop was nice.", "That's two I've put on that bus. You'd think one of them would write."],
+	"card": ["It's %s's birthday! I KNOW there was one before! People have them ALL THE TIME! I've got a LIST now!", "That's even better than the last one. I drew the goose. He's older."],
+	"pairs": ["I think they've had a dance, dear. Don't laugh. There was music coming out of the drawer.", "All back with their own. One or two of them looked over their shoulder."],
+	"race": ["The flags! Again! I've been learning to go SLOW! I'm really good at it! I want to see if I can still go FAST!", ""],
+	"jars": ["It wasn't the shelf this time. It was me. I opened one, to check. It was a Sunday in there, and I sat down on the shelf.", "Seven high. I've moved the rope back a bit. For me."],
+	"chop": ["That tour bus is back for the soup. They drove around the block first, so it'd be a surprise. Grab a knife.", "They asked what's in it. I said, company."],
+	"pears": ["It's doing it again. I put up a sign that said MIND, and it minded. It waited till I'd gone in.", "I've put a bowl on the roof. If it's going to drop in, it can drop in THERE."],
+	"tune": ["We've left your place empty, dear. We tried it without. It sounds like a house with a door open.", "There. That's the door shut. It's warmer already."]}
 ## The same, when it's their day off or they're out of town. Then it's Maureen's to see to: [what's said about it, what's said when it's done]
 const MINDING := {
 	"lights": ["Walt's away, love, and it's black as a hat out there. It's only plugs. There's three. I'd go, but somebody ought to stand here and say \"oh dear\".", "Look at that. I'd forgotten we had a street."],
@@ -100,7 +116,7 @@ func chat(w: String) -> bool:
 	if on() and s.now.get("id", "").begins_with("o_"): return false
 	if not waiting() or w != who(): return false
 	var q: Array = ALL[now().k]
-	var said: String = q[2] if w == q[0] else MINDING[now().k][0]
+	var said: String = _theirs()[0] if w == q[0] else MINDING[now().k][0]
 	if now().k == "card": said = said % _whose()
 	var card: Array = now().get("folk", [])
 	await g.talk([[w, said]])
@@ -113,6 +129,10 @@ func chat(w: String) -> bool:
 	s.n = s.index["o_0"]
 	await s.begin_step()
 	return true
+
+
+func _again() -> bool: return int(G.flags.get("trouble_n", {}).get(now().k, 0)) % 2 == 1
+func _theirs() -> Array: return AGAIN[now().k] if _again() else ALL[now().k].slice(2)
 
 
 ## Whether it's dark because of it.
@@ -177,14 +197,17 @@ func _and_done(id: String, first: Callable) -> void:
 
 func _done(_id: String) -> void:
 	var w := who()
-	var said: String = ALL[now().k][3] if w == ALL[now().k][0] else MINDING[now().k][1]
+	var said: String = _theirs()[1] if w == ALL[now().k][0] else MINDING[now().k][1]
+	var again := _again() # there's only so many times you can find out who was behind it
+	var times: Dictionary = G.flags.get_or_add("trouble_n", {})
+	times[now().k] = int(times.get(now().k, 0)) + 1
 	now()["done"] = true
 	G.flags.erase("fixing")
 	G.flags["troubles_done"] = int(G.flags.get("troubles_done", 0)) + 1
 	clean()
 	g.stage.relight()
 	if said != "": await g.talk([[w, said]])
-	if w == ALL[now().k][0] and has_method("_after_" + String(now().k)): await call("_after_" + String(now().k), w)
+	if not again and w == ALL[now().k][0] and has_method("_after_" + String(now().k)): await call("_after_" + String(now().k), w)
 	var more: Array = [[w, ["That was one of yours, wasn't it? I could tell. It was so TIDY.", "Who'd think of a thing like that? ...I put \"ooh\" on the back.", "I acted surprised. Did you see? I did it with my eyebrows."][int(now().seed) % 3]]] if now().get("mine", false) else s.favors.of("box").hint(int(G.flags.troubles_done), w)
 	if not more.is_empty(): await g.talk(more)
 	g.tip(4.0 + int(now().seed) % 7 * 0.5 + _well)
