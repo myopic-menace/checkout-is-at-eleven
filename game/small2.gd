@@ -329,7 +329,7 @@ class Balance extends Mini:
 		clock += dt
 		var hard := Settings.by(0.7, 1.0)
 		pace += (lean * 2.3 + sin(clock * 1.3) * 0.55 + sin(clock * 2.9 + 1.0) * 0.4 * (0.4 + gone)) * hard * dt
-		pace += Controls.stick().x * dt * 4.2
+		pace += leaning(area.get_center().x) * dt * 4.2
 		pace *= exp(-dt * 0.9)
 		lean += pace * dt
 		gone += dt * float(o.get("pace", 0.055))

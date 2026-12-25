@@ -1905,6 +1905,30 @@ func clicking() -> void:
 	await frames(6)
 	check(g.ui.talk_text.text != said or not g.ui.talk.visible, "and a click hears the next bit")
 	await read_on()
+	for c: Mini in [Small.Sled.new({}), Small2.Balance.new({})]: # steered by holding the button on one side, and then the other
+		g.play(c)
+		for i in 200:
+			if c.t > 0.0: break
+			await frames(1)
+		var went: Array[float] = []
+		for side: float in [-300.0, 300.0]:
+			for on: bool in [true, false]:
+				var e := InputEventMouseButton.new()
+				e.button_index = MOUSE_BUTTON_LEFT
+				e.pressed = on
+				e.position = get_viewport().get_final_transform() * (c.get_global_transform() * (c.area.get_center() + Vector2(side, 0)))
+				e.global_position = e.position
+				var m := InputEventMouseMotion.new()
+				m.position = e.position
+				m.global_position = e.position
+				Input.parse_input_event(m)
+				Input.parse_input_event(e)
+				await frames(30 if on else 2)
+				if on: went.append(c.lean if c is Small.Sled else c.pace)
+		check(went[0] < -0.2 and went[1] > went[0] + 0.2, "%s goes where the mouse is held (%.2f, %.2f)" % ["the sled" if c is Small.Sled else "a stack of plates", went[0], went[1]])
+		c.end(1.0, 0.0)
+		await frames(10)
+		await read_on()
 
 
 func resting() -> void:

@@ -328,7 +328,7 @@ class Sled extends Mini:
 		hurt = maxf(0.0, hurt - dt)
 		var pace := (7.0 + gone * 0.05) * Settings.by(0.7, 1.0) * (0.35 if hurt > 0.0 else 1.0)
 		gone += pace * dt * (1.0 if not robot else 20.0)
-		lean = lerpf(lean, Controls.stick().x, minf(1.0, dt * 5.0))
+		lean = lerpf(lean, leaning(area.get_center().x + x * 330.0), minf(1.0, dt * 5.0))
 		x = clampf(x + lean * dt * 1.9, -1.05, 1.05)
 		if _been.is_empty() or gone - _been[-1].y > 0.12: _been.append(Vector2(x, gone))
 		while _been.size() > 60: _been.remove_at(0)

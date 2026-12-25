@@ -143,6 +143,13 @@ static func pressed(e: InputEvent) -> bool:
 	return e.is_action_pressed("g_use") or (e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT)
 
 
+## Leaning left or right: the stick or the keys, or holding the mouse button on that side of `from`, further out for more.
+func leaning(from: float, wide := 120.0) -> float:
+	var x := Controls.stick().x
+	if absf(x) < 0.1 and Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): x = clampf((get_local_mouse_position().x - from) / wide, -1.0, 1.0)
+	return x
+
+
 class Timing extends Mini:
 	## A needle swings. Press in the green. `rounds` is a list of [words, width of the green, speed].
 	var n := 0
