@@ -51,6 +51,7 @@ func build() -> void:
 	_yarn = Vector3(50, 0, 41)
 	add("d_drawer", DRAWER.x, DRAWER.z - 3.0, 0, {}, {"id": "drawer", "name": "The odd drawer", "solid": true, "look": "Every house has got one. This is where they all come out."})
 	who("Doris", 76.0, 52.0, 40)
+	_pegged(0)
 	add("crate", 73.0, 49.0, 20, {}, {"id": "basket", "name": "The basket", "solid": true, "s": 1.4})
 	for i in 3:
 		add("d_hole", HOLES[i].x, HOLES[i].y, i * 40, {}, {"id": "hole%d" % i, "name": "A hole in the desert", "fix": true, "free": true, "s": 1.3, "look": "You look down it. There's another desert under this one. It's got a hole in it."}); p.things["hole%d" % i].reach = 2.6
@@ -74,17 +75,27 @@ func nooks() -> Array: return [[76, 50, 8], [50, 40, 9], [30, 40, 8], [62, 24, 6
 
 func after(id: String) -> void:
 	match id:
-		"socks_holes": node("@The Moth").visible = true
+		"socks_holes":
+			node("@The Moth").visible = true
+			_pegged(1)
 		"socks_wool":
 			if is_instance_valid(_ball):
 				_ball.visible = false
 			node("bed").visible = true
 		"socks_odd":
+			_pegged(2)
 			for i in 5: add("d_loner", 70.6 + i * 1.7, 24.0 + (i % 2) * 0.6, 20 - i * 10, {"n": i}, {"free": true})
 	if id.begins_with("socks_holes:"):
 		var i := id.get_slice("hole", 2)
 		gone("hole" + i)
 		node("duck" + i).visible = true
+
+
+## Somebody's been at that line whenever you've had your back turned.
+func _pegged(how: int) -> void:
+	if p.things.has("lefts"): p.remove("lefts")
+	add("d_lefts", 75.0, 43.0, 45, {"how": how}, {"id": "lefts", "name": "A clothesline", "free": true, "look": ["Eleven brown socks. They're all lefts. Whoever hung them up has done it by the toe.", "Eleven brown lefts. They've been done again, by the heel. There's a pin on the ground, where somebody lost their temper.", "Eleven brown lefts, by the cuff, two pins each. They're dead straight."][how]})
+	p.things["lefts"].reach = 3.0
 
 
 func tick(dt: float) -> void:
@@ -109,7 +120,7 @@ func _doris(_id: String) -> void:
 	await g.talk(["The door of Room 5 is warm. It smells of the inside of a drawer.", "It's a desert, and it goes on forever, and all of it's knitted."])
 	g.cam_back()
 	await g.talk([["Doris", "Oh, it's you, dear. Look at it."], ["You", "Is this where they go?"], ["Doris", "Forty-four years I've been putting them in, in twos, and getting them out in ones. I thought it was the filter."], ["Doris", "They come HERE. They're having a lovely time. There's one over there with a DRINK."],
-		["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket wants pairing. You can't leave a basket."]])
+		["Doris", "And that's not my pinning."], "There's a line behind her, with eleven brown socks on it. They've been hung up by the toe.", ["Doris", "Who pins a sock by the toe?"], ["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket wants pairing. You can't leave a basket."]])
 
 
 func _pairs(_id: String) -> void:
@@ -168,6 +179,7 @@ func _loners() -> void:
 	for i in 5:
 		if p.things.has("loner%d" % i): continue
 		add("d_loner", LONERS[i].x, LONERS[i].y, i * 70, {"n": i}, {"id": "loner%d" % i, "name": "An odd one", "free": true, "look": "It looks at its toe."})
+	await g.talk(["You go by the clothesline. The brown ones have been done again, while nobody was looking. They're by the heel now. It's better. It's still wrong."])
 	await g.talk(["That should be everybody. Only it isn't. There are some standing about on their own, a long way apart, being very interested in the ground.", ["Doris", "Those are the odd ones, dear. There's nobody coming for them. They know. They just like to stand where they'd be seen."], ["You", "What happens to them?"], ["Doris", "I've got a drawer."]])
 
 
@@ -211,8 +223,11 @@ func _paired(_id: String) -> void:
 func _frank(_id: String) -> void:
 	await g.talk([["Doris", "You're good at that. You don't rush them."], "She's got one in her hand. It's a man's. It's brown. It's been darned so often that it's mostly darn.", ["Doris", "That's Frank's. It's a left. He only ever lost the LEFT."], ["Doris", "Eleven rights, I've got at home. In the drawer. I said to him, where are they all going? He said, \"They've gone on ahead, Dor. To warm the place up.\""],
 		["Doris", "Six years, it'll be, in the spring. I still put a load in, on a Thursday. There's only me. I put one of his rights in. It's silly. It's just so there's something to... so I'm not doing it for one."], "She turns it over. There's a bit of new wool on the heel. It's hers. It's her stitch. She doesn't remember doing it.",
-		["Doris", "They're all here, aren't they? All eleven."], "They're on the line. They've been on the line the whole time. Eleven brown lefts, all pinned the way she pins.", ["Doris", "He never could pin."], ["You", "He's learned."]])
+		["Doris", "They're all here, aren't they? All eleven."]])
+	g.cam(Vector3(76.4, 1.4, 44.4), 13.0)
+	await g.talk(["They're on the line. They've been on the line the whole time. Eleven brown lefts. And somebody's had another try. They're by the cuff, two pins each, dead straight, the way she does it.", ["Doris", "He never could pin."], ["You", "He's been practicing."]])
 	Sound.play("chime")
+	g.cam_back()
 	await g.talk([["Doris", "..."], ["Doris", "Well. They're dry. I'd better get them in."]])
 
 

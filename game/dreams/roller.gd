@@ -10,7 +10,7 @@ var _along := 0.0 # how far round June is
 var _near := 0.0
 const MID := Vector2(44, 40)
 const R := 27.0
-const CUP := Vector2(66.0, 51.0)
+const CUP := Vector2(64.2, 52.0)
 const HOOPS := [Vector2(56, 54), Vector2(64, 40), Vector2(56, 26), Vector2(43, 38), Vector2(31, 53), Vector2(23, 40), Vector2(37, 24), Vector2(48, 45)]
 
 
@@ -211,7 +211,7 @@ func _marks(_id: String) -> void:
 	await _card("5.5", 0.5)
 	await g.talk(["Five point five. Five point five. Five point five.", ["June", "..."], ["You", "June. How was it?"], ["June", "The left foot was slow. The arms were frankly agricultural."], ["You", "No. How WAS it?"], ["June", "..."], ["June", "It was the best four minutes I've had since I was nine years old."]])
 	Sound.play("paper")
-	await g.talk(["There's a small cough. One of the lamps has turned its card over. There's printing on the back. It's the rules.", ["You", "June. When you were nine. What did you think it was out of?"], ["June", "Ten. Everything's out of ten."], ["You", "It's out of SIX."], ["June", "..."], ["June", "It's out of WHAT?"]])
+	await g.talk(["There's a small cough. One of the lamps is holding its card closer to the light. There's small print along the bottom. It's the rules.", ["You", "June. When you were nine. What did you think it was out of?"], ["June", "Ten. Everything's out of ten."], ["You", "It's out of SIX."], ["June", "..."], ["June", "It's out of WHAT?"]])
 	Sound.play("whoosh", -4.0, 0.7)
 	_cup()
 	var c := node("cup")

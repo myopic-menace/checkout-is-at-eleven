@@ -10,6 +10,7 @@ var _hold := 0.0
 const SHOWS := [["spoon", 36.0, 21.0, "d_bigspoonup", "SPOON", 9.0], ["shoe", 53.0, 17.0, "d_bigshoe", "SHOE", 11.0], ["cup", 71.0, 24.0, "d_bigcuptea", "CUP OF TEA", 9.0], ["button", 30.0, 41.0, "d_bigbutton", "BUTTON", 7.0]]
 const PARTY := ["Mavis", "Leon", "Flo", "Pim"]
 const EMPTY := Vector3(51.0, 0, 38.0)
+const BACK := Vector3(46, 0, 51) # where Kit stands, being a member of the public
 
 
 func _init() -> void:
@@ -70,6 +71,7 @@ func nooks() -> Array: return [[72, 46, 6], [56, 46, 6], [40, 40, 6], [61, 28, 4
 func after(id: String) -> void:
 	if id.begins_with("museum_labels:"): _card(id.get_slice(":", 1).trim_prefix("lab_"))
 	match id:
+		"museum_tour": _rope()
 		"museum_plinth":
 			node("bed").visible = true
 			var i := int(G.flags.get("museum_piece", 0))
@@ -220,6 +222,18 @@ const ARGUE := {"spoon": [[["Leon", "Seven inches."], ["Mavis", "It never is. I'
 	"button": [[["Mavis", "In case of what?"], ["Leon", "In case of a shirt."]], [["Leon", "\"Origin unknown.\" That's what it says on MY file."], "Nobody asks."], [["Flo", "I wasn't going to buy it."], ["Pim", "How much ISN'T it for sale for?"]]]}
 
 
+## The fifth one. They did it while nobody was looking.
+func _rope() -> void:
+	if node("kitcard"): return
+	var k := BACK
+	var f: Person = p.folk["Kit"]
+	f.position = k
+	f.turn(deg_to_rad(45), true)
+	p.things["@Kit"].at = k
+	for i in 2: add("d_barrier", k.x + [-1.5, 1.5][i], k.z, 90, {})
+	add("d_bigcard", k.x + 2.4, k.z - 1.6, 20, {"words": ["THE ONE", "WHO ASKS IF", "YOU HAD A", "NICE TIME"]}, {"id": "kitcard", "name": "A card", "look": "It's in crayon. Under NICE TIME, there's a drawing of Kit. It's all smile."})
+
+
 func _doors() -> void:
 	if not _with.is_empty(): return
 	for i in 4:
@@ -272,6 +286,23 @@ func _say(i: int) -> void:
 
 func _toured(_id: String) -> void:
 	await g.talk(["They don't go home. They sit on the benches, and they talk to each other about spoons.", ["Kit", "They haven't bought ANYTHING."], ["You", "No."], ["Kit", "They haven't taken a single picture. They keep... look at them. They keep looking at each OTHER."]])
+	await g.ui.fade(1.0, 0.25)
+	_rope()
+	g.put_you(BACK + Vector3(-1.9, 0, 1.5), 120)
+	g._trail.clear()
+	g.cart.position = BACK + Vector3(-4.0, 0, 3.4)
+	for i in _with.size():
+		var f: Person = _with[i]
+		f.position = BACK + [Vector3(-2.9, 0, -0.6), Vector3(-1.9, 0, -2.0), Vector3(-4.6, 0, -0.6), Vector3(-3.6, 0, 0.8)][i]
+		f.speed = 0.0
+		f.turn(atan2(BACK.x - f.position.x, BACK.z - f.position.z), true)
+		p.things["@" + f.who].at = f.position
+	g.cam(BACK + Vector3(0.4, -0.8, -0.2), 10.0)
+	await g.ui.fade(0.0, 0.25)
+	Sound.play("flutter")
+	await g.talk([["You", "Kit? You're roped off."], "There's a rope around Kit. It's the good one. There's a card, too. It's in crayon.", ["Kit", "I'm not... I'm only standing at the back. I'm a member of the PUBLIC."], ["Pim", "Shh. You're number FIVE."],
+		"\"THE ONE WHO ASKS IF YOU HAD A NICE TIME,\" says the card. \"AND WAITS FOR YOU TO SAY.\"", ["Mavis", "We thought that somebody ought to put one up, dear. You've been here for years, and there was never a plaque."], ["Leon", "It says you're not for sale."], ["Kit", "..."], ["Kit", "They've spelled everything right."], "Flo leaves something by Kit's hand. It's a cup of tea. She doesn't say anything about it."])
+	g.cam_back()
 
 
 func _plinth(_id: String) -> void:

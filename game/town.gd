@@ -168,17 +168,16 @@ func build() -> Place:
 	return p
 
 
-const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind that there's humming. It's got echoes.", 2: "It's cold around the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
-	7: "Scratching. Then a sort of happy thump thump thump.", 8: "Burt. \"IF THAT'S ABOUT THE REFUND, YES.\"", 9: "An announcement, a long way off. \"Would the last passenger...\"", 10: "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it.", 12: "Applause. It stops when you knock, and then there's a cough."}
+var _under := {} # the light under each door
 
 
 func _room(n: int, x: int, z: int, dir: int) -> void:
-	p.door(x, z, dir, {"c": s.fixup.door_colour(), "lock": "shut", "id": "door%d" % n, "name": "Room %d" % n, "look": KNOCK[n]})
+	p.door(x, z, dir, {"c": s.fixup.door_colour(), "lock": "shut", "id": "door%d" % n, "name": "Room %d" % n, "look": Doors.at(s, n)[0]})
 	p.window(x + 2 if dir == 0 else x, z if dir == 0 else z + 2, dir, 2)
 	var along := 1.35 if dir == 0 else -0.3
 	add("d_num", x + along if dir == 0 else x + 0.07, z + 0.07 if dir == 0 else z + along, 0 if dir == 0 else 90, {"n": n})
 	var c: String = {5: "ffb04a", 7: "8aff5a", 2: "8a9aff", 9: "ff7a5a", 3: "ff70d0", 12: "ffe070", 6: "d8b0ff", 4: "40c8ff", 1: "ffd0e0"}.get(n, "")
-	if c != "": add("d_leak", x + 0.5 if dir == 0 else x + 0.1, z + 0.1 if dir == 0 else z + 0.5, 0 if dir == 0 else 90, {"c": c})
+	if c != "": _under[n] = add("d_leak", x + 0.5 if dir == 0 else x + 0.1, z + 0.1 if dir == 0 else z + 0.5, 0 if dir == 0 else 90, {"c": c})
 
 
 # ---------------------------------------------------------------- lost, and found
@@ -343,6 +342,10 @@ func settle() -> void:
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
+	for n: int in Doors.IN:
+		var q := Doors.at(s, n)
+		p.things["door%d" % n].look = q[0]
+		if is_instance_valid(_under.get(n)): _under[n].visible = q[1] or s.rounds.sandbox.on()
 	s.strays.settle()
 	for r: Node3D in _rails: r.visible = not s.past("lou") or s.rounds.sandbox.on() # Lou took it down
 	var extra: Dictionary = s.days.guests()
