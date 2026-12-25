@@ -395,7 +395,9 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	var at: Vector3 = spot if spot is Vector3 else p.spots.get(spot, Vector3(p.w / 2.0, 0, p.d / 2.0))
 	put_you(at, turn)
 	G.place = which
-	if which == "town": story.town.p = p
+	if which == "town":
+		story.town.p = p
+		story.people()
 	p.enter(you.position)
 	story.town.fed(dreaming)
 	if dreaming: story.rounds.after_go()
