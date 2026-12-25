@@ -352,7 +352,16 @@ func show_goal() -> void:
 	elif now.get("one", false): pass
 	elif l.size() > 1:
 		sub += ("  " if sub != "" else "") + "%d\u00a0of\u00a0%d" % [l.filter(func(id: String) -> bool: return G.did(now.id + ":" + id)).size(), l.size()]
-	g.ui.goal(now.get("goal", ""), sub)
+	_near = _by()
+	g.ui.goal(now.get("goal", ""), sub + ("  " if sub != "" and _near != "" else "") + _near)
+
+
+var _near := "" # where that is, for whoever's got the arrow off
+
+func _by() -> String:
+	if Settings.get("arrow") != false or G.place != "town" or town.p == null or now.get("hide", false): return ""
+	var l := targets(now).filter(wants)
+	return town.address_of(l[0]) + "." if l.size() == 1 and town.p.things.has(l[0]) else ""
 
 
 func advance() -> void:
@@ -526,7 +535,7 @@ func _arrow() -> void:
 	g.ui.extra = []
 	if g.busy > 0 or now.is_empty(): return # or nothing has begun yet
 	var f := follow()
-	if _shown != f.get("goal", ""): show_goal()
+	if _shown != f.get("goal", "") or _shown == "" and _near != _by(): show_goal()
 	var l: Array = targets(now).filter(func(id: String) -> bool: return wants(id) and g.place.things.has(id)) if not now.get("hide", false) else []
 	if not l.is_empty():
 		var id := _least(l)
