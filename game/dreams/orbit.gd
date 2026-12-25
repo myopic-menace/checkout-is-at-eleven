@@ -97,6 +97,7 @@ class Sling extends Mini:
 		draw_set_transform(Vector2.ZERO)
 
 	func _draw() -> void:
+		if area.size.x < 1.0: return # it hasn't been laid out yet
 		frame("Table two", "How hard, and which way: %s.  Throw it: %s" % [Controls.key("move"), Controls.key("use")])
 		for i in 60: draw_circle(area.position + Vector2(fmod(i * 137.3, 868.0) + 6.0, fmod(i * 71.9, 440.0) + 62.0), 1.0 + i % 2, Color(1, 1, 1, 0.12 + 0.1 * (i % 3)))
 		var c := _mid()
