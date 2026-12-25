@@ -25,7 +25,7 @@ func _init() -> void:
 	paper = ["THE YAWNER. Read it by the guest in the lobby.", "MOON SEEN IN SLIPPERS.", "TONIGHT'S MOON: to be announced.", "Weather: dark, then we'll see."]
 	since = {"Dr. Lindqvist": "I have looked at it with instruments for thirty years. I had never once said good evening.", "Lou": "Ours did the whole night by itself. It wobbled a bit at about three. I wobble at three.", "Gil": "WORLD'S SMALLEST MOON. It asked if I could put \"for now\".",
 		"Otis": "It came by the desk to ask what you do with an evening. I said, well, I've only had a few myself.", "Mavis": "It sat with me, dear. We looked at the sun coming up. It had never seen one. It cried all over my shawl.", "Nell": "I had a call from the tides. They wanted to know who was in charge. I said, it's in hand, sugar.",
-		"Kit": "I've got a new postcard. It's of the sky, with a gap in it. Back soon.", "Pim": "I'm the only paper in the world that got an interview. It said, \"I'm not that bright. It's mostly the sun.\"", "Dotty": "I'd never seen it so close, dear. It's got a lovely complexion, considering."}
+		"Kit": "I've got a new postcard. It's of the sky, with a gap in it. BACK SOON.", "Pim": "I'm the only paper in the world that got an interview. It said, \"I'm not that bright. It's mostly the sun.\"", "Dotty": "I'd never seen it so close, dear. It's got a lovely complexion, considering."}
 
 
 func dream_name() -> String: return "The Fridge Door"

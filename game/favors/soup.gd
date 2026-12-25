@@ -47,14 +47,14 @@ func _asked(id: String) -> void:
 func _said(id: String) -> void:
 	match id:
 		"@Burt": await g.talk([["Burt", "I have been spoken to by a soup."], ["You", "What did it say?"], ["Burt", "\"YOU.\""], ["You", "Is that all?"], ["Burt", "It was the way it said it."], ["Burt", "And I hadn't even ordered it. She put it down, and said, \"Somebody's left this, hon.\" Well, who? You don't walk out on a bowl of soup. Not one that's called you \"you\"."], ["Burt", "And I wasn't the only one. Gil had one. He stood up."]])
-		"@Gil": await g.talk([["Gil", "Sit. That's what mine said. In noodles!"], ["You", "What did you do?"], ["Gil", "I sat! I'd never been so sold on anything! I was already sitting, so I had to get up first."], ["Gil", "I'd love to know who it was for. It was on the wrong side of the counter. There isn't a stool on that side. Who has their lunch where there isn't a stool?"], ["Gil", "Vera's got one, too. She won't say what it said. She's got it on a card."]])
+		"@Gil": await g.talk([["Gil", "SIT. That's what mine said. In noodles!"], ["You", "What did you do?"], ["Gil", "I sat! I'd never been so sold on anything! I was already sitting, so I had to get up first."], ["Gil", "I'd love to know who it was for. It was on the wrong side of the counter. There isn't a stool on that side. Who has their lunch where there isn't a stool?"], ["Gil", "Vera's got one, too. She won't say what it said. She's got it on a card."]])
 		_: await g.talk([["Vera", "DOWN."], "She's got it written on a card. She's underlined it.", ["Vera", "It's a threat, or it's a crossword. I was up all night, hoping."], ["You", "Was there anything else?"], ["Vera", "A napkin. It had been folded, with a crease down it. You could have cut yourself."],
 			["Vera", "And I thought, that's not a threat, then. Nobody folds a napkin for somebody they don't like."]])
-	if got(id): g.bark("You. Sit. Down. It's all one soup.")
+	if got(id): g.bark("YOU. SIT. DOWN. It's all one soup.")
 
 
 func _order(id: String) -> void:
-	await g.talk([["You", "Burt got you. Gil got sit. Vera got down."], ["Bev", "Well, put them in order, hon. What's it say?"]])
+	await g.talk([["You", "Burt got YOU. Gil got SIT. Vera got DOWN."], ["Bev", "Well, put them in order, hon. What's it say?"]])
 	var i := await g.ask("You", "It says...", ["\"SIT DOWN, YOU.\"", "\"YOU SIT DOWN.\"", "\"DOWN, YOU. SIT.\""])
 	await g.talk([["Bev", ["That's got a tone.", "That's my mother. That's her to the life.", "That's a soup for a dog. We had one in on Monday, but he had the stew."][i]], ["Bev", "So there's somebody around here who ought to be sitting down, and they're not."], "She looks up the street, and down it. It's full of them.", ["Bev", "Hold these, hon."]])
 	await g.ui.fade(1.0, 0.4)

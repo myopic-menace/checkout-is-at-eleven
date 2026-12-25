@@ -187,7 +187,7 @@ func _wheel(_id: String) -> void:
 	_clap()
 	var said: Array = [[["The Host", "A SMALL COUGH!"], "Somewhere in row three, a cactus coughs. It takes a bow."], [["The Host", "BANKRUPT!"], ["Burt", "I'm not even surprised. I've brought my own barrel."]], [["The Host", "SOMEBODY ELSE'S UMBRELLA!"], "It's got a name in it. It's yours. You lost it in 2009."],
 		[["The Host", "ONE SIZE UP!"], "The stage gets smaller. No. No, it doesn't."], [["The Host", "THE GOOD CHAIR!"], ["Burt", "Where is it?"], ["The Host", "Oh, it's at HOME, Burt! It's always been at home!"]], [["The Host", "BEES!"], "They're very gentle. One of them asks if you've eaten."],
-		[["The Host", "A ROUND OF APPLAUSE!"], "It lasts a bit too long. Everybody's crying. Nobody knows why."], [["The Host", "LUNCH! BUT YESTERDAY'S!"], ["Burt", "That's just lunch."]], [["The Host", "ANOTHER TRY! Which will be the SAME! So we'll SKIP it!"]], [["The Host", "ONE SIZE DOWN!"], "The podium's got taller. Everything's got taller. Oh."], [["The Host", "ELEVEN OF SOMETHING!"], "It doesn't say what. You can hear them, though. They're ticking."]][i]
+		[["The Host", "A ROUND OF APPLAUSE!"], "It lasts a bit too long. Everybody's crying. Nobody knows why."], [["The Host", "LUNCH! BUT YESTERDAY'S!"], ["Burt", "That's just lunch."]], [["The Host", "ANOTHER TRY! Which will be the SAME! So we'll SKIP it!"]], [["The Host", "ONE SIZE DOWN!"], "The podium's gotten taller. Everything's gotten taller. Oh."], [["The Host", "ELEVEN OF SOMETHING!"], "It doesn't say what. You can hear them, though. They're ticking."]][i]
 	G.flags["gameshow_prize"] = i
 	_is = -1
 	await g.talk(said)
@@ -213,7 +213,7 @@ func _door(id: String) -> void:
 			await g.talk(["Behind the blue door it's dark, and it's warm.", "There's a sort of curved wall. It's got a fringe on it, each hair as thick as a broom handle.", "It's an eye. It's shut.", ["The Host", "(whispering) That one's not ours. That one's just always been there. Close it. Close it GENTLY."]])
 	if i != 3 and i != 4: _clap()
 	if G.did("gameshow_doors") == false and ["door_red", "door_teal", "door_green", "door_blue"].filter(func(q: String) -> bool: return G.did("gameshow_doors:" + q)).size() == 3:
-		await g.talk([["The Host", "Which leaves DOOR NUMBER THREE! Burt! You've been on this show ELEVEN TIMES! And you've NEVER picked the gold one!"], ["Burt", "There's a catch. There's always a catch. It's the shiny one. I'm not stupid."], ["You", "I'll do it."]])
+		await g.talk([["The Host", "Which leaves DOOR NUMBER THREE! Burt! You've been on this show NINE TIMES! And you've NEVER picked the gold one!"], ["Burt", "There's a catch. There's always a catch. It's the shiny one. I'm not stupid."], ["You", "I'll do it."]])
 	g.cam_back()
 
 

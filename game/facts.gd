@@ -55,7 +55,7 @@ const BY := {
 	"m_board": ["It's called a springboard. It works all year.", "The trick to diving's to have already gone."],
 	"m_fire": ["A fire's a good listener. It pops in the right places.", "You always sit where the smoke's going to be. It's a gift.", "A marshmallow's done just before you look at it."],
 	"m_log": ["Everybody's got a favorite log. They don't talk about it."],
-	"m_some": ["Some vacancy. That's how I feel on a Monday."],
+	"m_some": ["SOME VACANCY. That's how I feel on a Monday."],
 	"m_griddle": ["The first pancake's always for the pan."],
 	"m_dogbed": ["He only uses it to keep his toys comfy. He sleeps on my foot."],
 	"m_scope": ["A telescope's only a very slow window. You're looking at last Tuesday."],

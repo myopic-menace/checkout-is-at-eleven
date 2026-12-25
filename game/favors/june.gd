@@ -1,9 +1,9 @@
 extends Favor
 ## What June thought of it all, without her glasses on.
 
-const CARDS := {"post": "\"The concierge. Short, in blue, and out in all weathers. Took my letters, and never asked who they were to. Five stars.\"",
-	"pool": "\"The soup. Served cold, outdoors. An enormous portion. There was a man in mine, doing laps. Four stars.\"",
-	"vending": "\"Room service. Tall. Hums. I gave it a dollar. It dropped something, and said no more about it. Five stars.\""}
+const CARDS := {"post": "\"THE CONCIERGE. Short, in blue, and out in all weathers. Took my letters, and never asked who they were to. FIVE STARS.\"",
+	"pool": "\"THE SOUP. Served cold, outdoors. An enormous portion. There was a man in mine, doing laps. FOUR STARS.\"",
+	"vending": "\"ROOM SERVICE. Tall. Hums. I gave it a dollar. It dropped something, and said no more about it. FIVE STARS.\""}
 ## Near misses, once each
 const NOT := {"jukebox": "It's tall. It hums. But you give it a dollar, and it goes on and on about it.", "bell": "It's short. But it's never been out in weather in its life.", "news": "Short, and out in all weathers. But it'd have asked who the letters were to. It'd have printed it.",
 	"bigpillow": "It's an enormous portion of something. It isn't soup.", "busstop": "It's out in all weathers. It's never once taken a letter. It's hardly ever taken a bus.", "truck": "Tall. Hums, in its sleep. She'd have mentioned the wheels.", "register": "It took your name. That's as far as it goes."}
@@ -58,7 +58,7 @@ func pressed(id: String) -> bool:
 	if id == "@June" and over() and int(st().get("wrote", all.today())) < all.today() and not st().get("sister", false):
 		G.flags.favors[key]["sister"] = true
 		await g.talk([["June", "My sister's written back. We hadn't spoken since the year of the fondue."], ["You", "What does she say?"], "June puts her glasses on. Then she takes them off again, and holds it out for you to read.",
-			"\"Your letter. Late, by nineteen years. Sentimental. Two spelling mistakes. Five stars.\"", ["June", "She's never given anything above a two. She's the strict one."]])
+			"\"YOUR LETTER. Late, by nineteen years. Sentimental. Two spelling mistakes. FIVE STARS.\"", ["June", "She's never given anything above a two. She's the strict one."]])
 		return true
 	if id != "@June" or not over() or int(st().day) == all.today() or st().get("said", false): return false
 	G.flags.favors[key]["said"] = true

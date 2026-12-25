@@ -84,7 +84,7 @@ func dress(step: String) -> void:
 func says(step: String, who: String) -> Variant:
 	if who == "The Sea": return "I keep thinking I've left something on. It's Portugal."
 	if who == "The Tide": return ["It looks at the edge of town. It looks at you. It looks at the edge of town."]
-	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "It said good morning to me. I'm wading.", "Maureen": "It asked if there was a charge for the extra bed. I said, love, WHICH extra bed?", "Flo": "I've walked to it. Eleven times. It's never once walked to me.", "Burt": "I complained that the pool was cold. It got in, and put it right. I have nothing left.", "June": "Fluent. Slightly repetitive.",
+	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "It said good morning to me. I'm wading.", "Maureen": "It asked if there was a charge for the extra bed. I said, love, WHICH extra bed?", "Flo": "I've walked to it. Six times. It's never once walked to me.", "Burt": "I complained that the pool was cold. It got in, and put it right. I have nothing left.", "June": "Fluent. Slightly repetitive.",
 		"Mavis": "Somebody's got the faucet on, dear.", "Bev": "It had the chowder, hon. I didn't know where to look.", "Pim": "The sea is here. It's got a suitcase. I've run out of capitals."}.get(who)
 	if step in ["lead", "walk", "pool"]: return {"Flo": "Heel! Oh, it's no good. It's never heard of heels.", "Lou": "Leash law stops at the high-water mark. Go on through.", "Kit": "It went past the window, and all the shells on the shelf stood up.", "Doris": "I've put newspaper down. As far as the bus stop.", "Bev": "It came in, had a look around, and went out again. I've got customers like that.", "Otis": "In, out. In, out. It's like working the desk."}.get(who)
 	return null
@@ -149,7 +149,7 @@ func build() -> void:
 	_water.position.y = 0.1
 	add("bulb", 34, 30, 0, {"lc": "ffd8a0", "e": 2.2, "r": 16.0}, {"y": 5.0, "free": true})
 	lines = {"@The Sea": [[["The Sea", "Is it always this flat, being indoors?"]]], "@The Tide": ["It's having a lovely time with the rug."], "bed": ["It's a bed. It's got a high-water mark."]}
-	fixes = {"@The Sea": {"iron": [["The Sea", "That's how you get a millpond. No, thank you. I went out with one."]], "vacuum": ["You get about eleven gallons. The cart's stopped squeaking. It's sloshing."], "spray": [["The Sea", "That's very kind. I've got some."]]},
+	fixes = {"@The Sea": {"iron": [["The Sea", "That's how you get a millpond. No, thank you. I went out with one."]], "vacuum": ["You get about nine gallons. The cart's stopped squeaking. It's sloshing."], "spray": [["The Sea", "That's very kind. I've got some."]]},
 		"whale": {"duster": ["She likes that. She's lost her place now. She'll have to start being chased again from the beginning."], "spray": ["She turns around, so you can do her back."]}}
 
 

@@ -45,7 +45,7 @@ func _nine(id: String) -> void:
 		["Dr. Lindqvist", "Every evening at ten, Subject Nine lies down. No tossing. No talking. One breath in. It takes seven hours."], ["You", "ONE?"], ["Dr. Lindqvist", "One. They swell to twice their size. I have never seen a person so relaxed."],
 		["Dr. Lindqvist", "And at five in the morning the temperature goes up to four hundred and fifty degrees, and I lose the signal."], ["You", "..."], ["Dr. Lindqvist", "And then the next night they are back! What a constitution!"]])
 	var i := await g.ask("Dr. Lindqvist", "You know everyone. Who sleeps like this?", GUESS)
-	await g.talk([["Dr. Lindqvist", ["I thought so also. I put out honey. A different bear came.", "A baby, at four hundred and fifty degrees? I would have heard it.", "Yes. Somebody with nothing on their mind. A duke."][i]], ["You", "Can't you just look?"], ["Dr. Lindqvist", "Never. Once they have seen the doctor looking, they are only lying down. I have ruined eleven people that way."], ["You", "But you must have wired them up."], ["Dr. Lindqvist", "I threw the wire out of the window in the spring, and I asked for volunteers. In the summer, somebody plugged themselves in."],
+	await g.talk([["Dr. Lindqvist", ["I thought so also. I put out honey. A different bear came.", "A baby, at four hundred and fifty degrees? I would have heard it.", "Yes. Somebody with nothing on their mind. A duke."][i]], ["You", "Can't you just look?"], ["Dr. Lindqvist", "Never. Once they have seen the doctor looking, they are only lying down. I have ruined six people that way."], ["You", "But you must have wired them up."], ["Dr. Lindqvist", "I threw the wire out of the window in the spring, and I asked for volunteers. In the summer, somebody plugged themselves in."],
 		["Dr. Lindqvist", "I have been calling them %s. Please follow the wire. Do not wake them." % NAMED[i]]])
 	got(id, {"named": i})
 
@@ -118,7 +118,7 @@ func pressed(id: String) -> bool:
 
 func news() -> Array:
 	if not over() or all._since(int(st().get("day", 0))) != 1: return []
-	return ["THE YAWNER. Baked fresh.", "LOCAL SLEEPER IS LOAF. \"They'll be missed,\" says Dr. Lindqvist. They'll be back at ten.", "Thanks to everybody who sent flour. We think you meant flowers."]
+	return ["THE YAWNER. Baked fresh.", "LOCAL SLEEPER IS LOAF. \"They'll be missed,\" says Dr. Lindqvist. They'll be back at ten.", "THANKS to everybody who sent flour. We think you meant flowers."]
 
 
 ## A lot of wires, and one of them's ours. You follow it with your eyes, and then you say where it comes out.

@@ -20,8 +20,8 @@ const ALL := {
 const LIVES := 3
 const MORE := ["It's a bit harder. It's a bit pleased.", "It's stopped going easy on you. That was easy.", "It's sat up a little.", "It makes a noise like a small parade.", "It says it knew somebody who got this far. Once.", "A light's come on that Bev's never seen."]
 const AGAIN := ["It's the same round again. It didn't see anything.", "The same one again. It's on your side, really.", "Again. It's told nobody."]
-const HIGH := ["New best. It's asked for your initials. You put them in. They're in there for good.", "New best. The machine's playing a tune. Bev's humming it. She doesn't know she is.", "New best. Somebody in the end booth claps, and goes back to their pie."]
-const LOW := ["GAME OVER, it says. Then, smaller: \"IT WAS LOVELY, THOUGH.\"", "Game over. It gives you your quarter back. It's warm.", "GAME OVER. PLAYER ONE MAY LIE DOWN."]
+const HIGH := ["NEW BEST. It's asked for your initials. You put them in. They're in there for good.", "NEW BEST. The machine's playing a tune. Bev's humming it. She doesn't know she is.", "NEW BEST. Somebody in the end booth claps, and goes back to their pie."]
+const LOW := ["GAME OVER, it says. Then, smaller: \"IT WAS LOVELY, THOUGH.\"", "GAME OVER. It gives you your quarter back. It's warm.", "GAME OVER. PLAYER ONE MAY LIE DOWN."]
 
 
 static func met(s: Story, k: String) -> bool:
@@ -68,7 +68,7 @@ static func deal(k: String, n: int) -> Mini:
 			o["rounds"] = [["The shoulder", 0.86], ["The elbow", 0.76], ["That one finger", 0.68]].slice(0, 2 + mini(n / 2, 1))
 			return Small3.Ease.new(o)
 	o.merge({"rival": "The Machine", "crowd": "guests", "asked": Gameshow.ASKED, "quips": ["BEEP. That was me.", "I am a box, and I knew that.", "I have been here since 1981. I've had time.", "BEEP BEEP.", "I do not have a thumb. Think about that."],
-		"cheers": ["Correct. I'm flashing.", "Yes. A little light's come on.", "Right. I'd clap.", "Correct. Tell nobody.", "Yes. I felt that in my coin slot."], "jump": "Eleven. ...I was adding something up."})
+		"cheers": ["CORRECT. I'm flashing.", "YES. A little light's come on.", "RIGHT. I'd clap.", "CORRECT. Tell nobody.", "YES. I felt that in my coin slot."], "jump": "ELEVEN. ...I was adding something up."})
 	return Buzz.new(o)
 
 
@@ -179,7 +179,7 @@ class Page extends Mini:
 		draw_rect(a, Color("0e1a1c"))
 		draw_rect(a, UI.TEAL, false, 3)
 		text(a.position + Vector2(34, 64), "Again?", 50, UI.PINK, Kit.neon)
-		var small := "Three goes. It gets harder."
+		var small := "Three tries. It gets harder."
 		text(Vector2(a.end.x - 34 - Kit.ui.get_string_size(small, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, a.position.y + 58), small, 24, UI.TEXT)
 		for i in ids.size():
 			var r := cell(i)

@@ -223,7 +223,7 @@ class Dive extends Mini:
 				if tuck: neat *= 0.35
 				var whole := floorf(turns + 0.35)
 				var good := clampf(neat * 0.55 + minf(whole, 3.0) * 0.12 + high * 0.12, 0.05, 1.0)
-				words = "A lovely %s." % ["straight one", "single", "double", "triple", "blur"][clampi(int(whole), 0, 4)] if neat > 0.6 else ["That'll have stung.", "Flat as a tray. Loud, though.", "The pool's half empty. That's you, that is."][int(high * 2.9) % 3]
+				words = "A lovely %s." % ["straight one", "single", "double", "triple", "blur"][clampi(int(whole), 0, 4)] if neat > 0.6 else ["That'll have stung.", "Flat as a tray. Loud, though.", "The pool's half empty. That's all you."][int(high * 2.9) % 3]
 				marks = [snappedf(clampf(good * 10.0 + 0.5, 1, 10), 0.5), 11.0, 9.5]
 				Sound.play("splash", 2.0, 1.2 if neat > 0.6 else 0.7)
 				if neat > 0.6: Sound.play("cheer", -8.0)

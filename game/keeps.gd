@@ -56,7 +56,7 @@ const ALL := {
 	"sock_choir": ["Sock, second tenor", "keep-sock-choir", "Hold it by the cuff, and it holds an E."],
 	"sock_quarry": ["Sock, best white", "keep-sock-quarry", "It isn't really a sock. It's a very young pillow."],
 	"sock_weather": ["Sock, changeable", "keep-sock-weather", "Damp at one end. A sunny spell in the toe."],
-	"sock_cake": ["Sock, for best", "keep-sock-cake", "It's been to eleven weddings. It cried at every one."],
+	"sock_cake": ["Sock, for best", "keep-sock-cake", "It's been to nine weddings. It cried at every one."],
 	"sock_golf": ["Sock, one of a pair of slacks", "keep-sock-golf", "It's got a hole in it. Eighteen, if you count them."],
 	"sock_socks": ["Sock, a right", "keep-sock-socks", "It says \"Frank\" in it, in marker pen. It's gone back to being one of a pair."],
 	"sock_clock": ["Sock, wind-up", "keep-sock-clock", "It ticks when it's on. It's never once been late."],
@@ -90,7 +90,7 @@ const ALL := {
 	"card_parking": ["Free Parking Above", "card-parking", ""], "card_wildlife": ["Do Not Feed the Pillows", "card-wildlife", ""], "card_laundry": ["Socks Go Solo", "card-laundry", ""],
 	"card_silence": ["Quiet Hours Roar", "card-silence", ""], "card_return": ["Wish You Were Awake", "card-return", ""], "card_checkout": ["Even Ghosts Check Out", "card-checkout", ""],
 	# from people in town
-	"presscard": ["Press card", "keep-train-ticket", "Press (housekeeping). It's on a safety pin. It's the only safety pin."],
+	"presscard": ["Press card", "keep-train-ticket", "PRESS (HOUSEKEEPING). It's on a safety pin. It's the only safety pin."],
 	"bigmint": ["Mint, very large", "keep-mint-soap", "It's the size of a hubcap. You've licked it twice. It's not got any smaller."],
 	"townphoto": ["Photograph, from high up", "keep-camera", "The whole town, at night. Your light's on. There's a thumb over the corner."]}
 

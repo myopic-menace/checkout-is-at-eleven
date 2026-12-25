@@ -28,7 +28,7 @@ const UP := {
 
 ## Somebody gets off the bus every day, now. [the prop, its options, how big, which way, who it is, and what goes on]
 const RIDERS := [
-	["suitcase", {}, 1.2, 20, "A suitcase", ["It's here by itself. It takes the cup in its handle.", "\"I've been to eleven airports,\" it says. \"I thought I'd try somewhere on purpose.\""]],
+	["suitcase", {}, 1.2, 20, "A suitcase", ["It's here by itself. It takes the cup in its handle.", "\"I've been to nineteen airports,\" it says. \"I thought I'd try somewhere on purpose.\""]],
 	["gnome", {}, 1.3, 30, "A gnome", ["He's got a very small ticket, and it's been punched so often that it's mostly hole.", "\"I had a lawn,\" he says. \"We've agreed to see other people.\""]],
 	["lavalamp", {}, 2.0, 30, "A lamp", ["It takes its time answering. You can see it thinking. It goes up, and it splits in two, and it comes back down.", "\"Yes, please,\" it says. \"Two sugars.\""]],
 	["scarecrow", {}, 0.85, 40, "A scarecrow", ["\"I've got the week off,\" he says. \"I told the crows. They've made me a card.\"", "It's a good card. They've all signed it. They've all signed it with a foot."]],
@@ -63,7 +63,7 @@ const FAR := ["A lighthouse, a long way from any water. Somebody up there's look
 	"A drive-in movie, forty miles off. You can't hear it. You make up all the words, and it's better.", "Somebody's laundry. It's got a dance going. It'll be sorry when the wind drops.", "The back of a sign. You'll never know what it says. It says WELCOME, though. You can tell by its shoulders."]
 
 const LIT := ["The moths have come. They're all sitting facing it with their wings folded, like it's a movie.", "A trucker's pulled over to look. He says he can see it from the state line. He says he's been driving toward it since Tuesday.", "There's somebody asleep under it who's got a perfectly good bed. You step around them.", "The moon's come up. The two of them look at each other. Neither of them's going to say anything.",
-	"Somebody's left a note on it. Thank you. I'm thirty-four.", "It hums. It's the same tune everybody hums. It knows the whole of it.", "Sol's plumped the big pillow. It didn't need it. He says that it looked like a nice evening for it.", "You put your hand on it. It's as warm as a loaf.", "There's a line of very small shoes beside it. You don't ask.", "Nobody in town leaves a light on now. They don't have to. You did it for them.", "You sit down for a minute. It's a good minute. It goes on for an hour."]
+	"Somebody's left a note on it. THANK YOU. I'M THIRTY-FOUR.", "It hums. It's the same tune everybody hums. It knows the whole of it.", "Sol's plumped the big pillow. It didn't need it. He says that it looked like a nice evening for it.", "You put your hand on it. It's as warm as a loaf.", "There's a line of very small shoes beside it. You don't ask.", "Nobody in town leaves a light on now. They don't have to. You did it for them.", "You sit down for a minute. It's a good minute. It goes on for an hour."]
 
 
 func st() -> Dictionary: return G.flags.get_or_add("cans", {"in": {}, "n": {}, "day": {}})

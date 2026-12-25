@@ -33,7 +33,7 @@ func _hang() -> void: add("j_chips", AT + Vector3(0.48, 1.16, 0.18), 90)
 
 func _stuck(id: String) -> void:
 	await g.talk([["Burt", "A7. In the snack machine, in the laundry. I can't be in the same room as it."], ["You", "What did it do?"], ["Burt", "There's a bag in the window. It's hanging by one corner. It's been hanging there all week, looking at people."],
-		["Burt", "I paid for that. Thursday. It came forward, it got as far as the glass, and it changed its mind."], ["Burt", "I've written to the company. The company's a mailbox in Delaware. So I've written to delaware."]])
+		["Burt", "I paid for that. Thursday. It came forward, it got as far as the glass, and it changed its mind."], ["Burt", "I've written to the company. The company's a mailbox in Delaware. So I've written to Delaware."]])
 	var i := await g.ask("Burt", "And don't say \"push it.\" It weighs what I weigh, and it's got a better grip.", ["I'll push it.", "Buy another one.", "Ask it nicely."])
 	await g.talk([["Burt", ["There's a knack to it. Three people in this town know it. None of them will tell me.", "I did. It's right behind the first one. They're holding on to each other.", "I've been asking it nicely since Thursday. That isn't a snack. That's a government department."][i]],
 		["Burt", "Walt knows a bit. Leon knows a bit. That kid in the gift shop knows a bit. You ask them. They like you. I've seen it happen."]])

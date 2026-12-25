@@ -50,7 +50,7 @@ func hint(times: int, w: String) -> Array:
 
 func _look(id: String) -> void:
 	Sound.play("paper", -4.0)
-	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. Please fold.", "You weren't going to look. It's only that it needed dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
+	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. PLEASE FOLD.", "You weren't going to look. It's only that it needed dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
 		"There's about forty of them. They're all in different handwriting. One's in gravy.", ["You", "..."], ["You", "It's a complaints box. For things that haven't happened yet."]])
 	got(id)
 

@@ -300,7 +300,7 @@ func _late(id: String) -> void:
 
 
 func _switch(_id: String) -> void:
-	await g.talk([["Otis", "My dad did nights. Same desk. He'd come off as I was going out to school. We'd be in the door together, about as long as it takes to get through a door."], ["Otis", "He'd say, \"It's all yours.\" And I never knew what you said back. I'd say, \"Right.\" Eleven years. \"Right.\""], ["Otis", "And then he retired, and I got the desk. And there's nobody coming in the door."],
+	await g.talk([["Otis", "My dad did nights. Same desk. He'd come off as I was going out to school. We'd be in the door together, about as long as it takes to get through a door."], ["Otis", "He'd say, \"It's all yours.\" And I never knew what you said back. I'd say, \"Right.\" Twelve years. \"Right.\""], ["Otis", "And then he retired, and I got the desk. And there's nobody coming in the door."],
 		["The Right Thing To Say", "(it's very quiet, for something so round) You say, \"See you in the morning.\""], ["Otis", "..."], ["Otis", "That's it? That's all it was?"], ["The Right Thing To Say", "It's a good one. It's got everything in it."], "He looks at the switch. There's tape on it. It's his dad's writing.",
 		["Otis", "I've never turned it off. You think, there might be one more. There's always one more. And if there isn't, then what am I... what's the night clerk for?"], ["You", "What happens if you turn it off?"], ["Otis", "I don't know. I'm always in bed by then."]])
 	var i := await g.ask("You", "It's a big switch. It'll want two of you.", ["\"Together. On three.\"", "\"They're all in, Otis.\"", "\"See you in the morning.\""])

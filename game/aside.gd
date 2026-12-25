@@ -96,7 +96,7 @@ const ALL := [
 	["boss", 9, 9, "Lou", "I saluted it. I don't know why. It's got that sort of a stance."],
 	["wire", 1, 4, "Walt", "That pink wire? I've been stepping over it since spring. I thought it was yours."],
 	["wire", 1, 5, "Otis", "There was a hum on it last night. It was sort of a content hum."],
-	["wire", 6, 6, "Mae", "The doctor looked in through the hatch. She took her hat off to the toaster."],
+	["wire", 6, 6, "Mae", "The doctor looked in at the kitchen door. She took her hat off to the toaster."],
 	["wire", 7, 7, "Nell", "She's asked me what you'd wear, sugar. For breakfast. If it was somebody."],
 	["holes", 1, 2, "Walt", "Somebody's had my spade. They've sharpened it. I'm not even mad."],
 	["holes", 1, 3, "Gil", "Is there treasure? If there's treasure, I sold you that spade!"],

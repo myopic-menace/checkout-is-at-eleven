@@ -9,9 +9,9 @@ const LIES := {
 	"f_crates": ["They're waiting for a ship.", "Nobody's allowed to ask.", "That's where we keep the echo."],
 	"f_bench": ["A king sat there.", "Oldest bench still working.", "You have to make a wish."]}
 const BRASS := {
-	"f_rock": ["It fell|out of the sky, on a Tuesday|Nobody was using the spot", "Our founder|He never complained|Please don't lean on him", "THE SECOND BIGGEST|The biggest isn't speaking to us|We don't know what we did"],
-	"f_crates": ["WAITING FOR A SHIP|There's no water|It's running late", "Don't ask|You were going to|We saw your face", "The echo|is kept in here|here, here"],
-	"f_bench": ["A KING SAT HERE|He said it was fine|It was fine", "Still working|The oldest bench that does|No breaks since 1954", "MAKE A WISH|One each. Sit down first|No refunds"]}
+	"f_rock": ["IT FELL|out of the sky, on a Tuesday|Nobody was using the spot", "OUR FOUNDER|He never complained|Please don't lean on him", "THE SECOND BIGGEST|The biggest isn't speaking to us|We don't know what we did"],
+	"f_crates": ["WAITING FOR A SHIP|There's no water|It's running late", "DON'T ASK|You were going to|We saw your face", "THE ECHO|is kept in here|here, here"],
+	"f_bench": ["A KING SAT HERE|He said it was fine|It was fine", "STILL WORKING|The oldest bench that does|No breaks since 1954", "MAKE A WISH|One each. Sit down first|No refunds"]}
 const REMARKS := [["Hal", "Is this still part of it?"], ["Wendell", "\"Road... goes... along.\" Got it."], ["Bernice", "I like a guide who doesn't look back."], ["Hal", "I touched a lamppost!"], ["Bernice", "Is the cart included?"], ["Wendell", "How do you spell \"dust\"?"], ["Hal", "Somebody waved at me. I think I'm famous here."], ["Bernice", "My sister went to Rome. She never got a flag."]]
 
 var _at := {} # where they've gotten to
@@ -51,7 +51,7 @@ func dress() -> void:
 	for k: String in SPOTS:
 		if n() < 5 and not (n() == 2 and k in left()): continue
 		add("j_spot", SPOTS[k], 40, {"t": brass(k) if n() == 5 and not waiting() or over() else ""}, k, {"f_rock": "The rock", "f_crates": "The crates", "f_bench": "The bench"}[k])
-	if n() == 5 and not waiting() or over(): add("j_spot", Vector3(90.8, 0, 31.4), 40, {"t": "Two hills|They're hills|(Our guide likes a joke)"}, "f_hills", "A brass plate")
+	if n() == 5 and not waiting() or over(): add("j_spot", Vector3(90.8, 0, 31.4), 40, {"t": "TWO HILLS|They're hills|(Our guide likes a joke)"}, "f_hills", "A brass plate")
 
 
 func brass(k: String) -> String: return BRASS[k][int(st().get(k, 0))]
@@ -199,7 +199,7 @@ func _line(id: String) -> void:
 	await g.ui.fade(0.0, 0.25)
 	await g.talk([["Burt", "Back of the line's back there."], ["You", "For the rock?"], ["June", "Shh. There are people reading."], "There's a brass plate on two posts. It wasn't here yesterday. It says %s." % words[0], ["Walt", "%s. %s. I've walked past that every day of my life." % [words[1], words[2]]],
 		["You", "I made that up."], ["Burt", "Did you now."], ["You", "Yesterday. For the tour."], ["Burt", "It's in brass. Look at it. They don't put made-up things in brass. It's too heavy."],
-		["June", "It's in the guidebook, too. Wendell's sent forty copies. \"A town that has everything, and doesn't mention it.\""], ["You", "And the hills? I told him about the hills."], "June finds the page. It's a short one.", ["June", "\"Two hills. They are hills. The guide will try to tell you otherwise. The guide has a wonderful sense of humor.\""]])
+		["June", "It's in the guidebook, too. Wendell's sent forty copies. \"A town that has everything, and doesn't mention it.\""], ["You", "And the hills? I told him about the hills."], "June finds the page. It's a short one.", ["June", "\"TWO HILLS. They are hills. The guide will try to tell you otherwise. The guide has a wonderful sense of humor.\""]])
 	Sound.play("honk", -12.0)
 	await g.talk([["Gil", "MAKE ROOM! There's forty on this one! Who's got the flag? Who's got my flag?"], ["Burt", "There's a trick to it. I'll show them. You stand here, and you squint, and you can see where it's been thinking."], "It isn't on the plate, that part. You never said it. You look at the rock.", "You squint."])
 	g.tip(6.0)
@@ -210,7 +210,7 @@ func _line(id: String) -> void:
 
 func pressed(id: String) -> bool:
 	if n() >= 5 and id in SPOTS.keys() + ["f_hills"]:
-		if id == "f_hills": await g.talk(["Two hills. They're hills. (Our guide likes a joke.)", "You look past the plate at the hills. They're a bit closer together than they are in the picture."])
+		if id == "f_hills": await g.talk(["TWO HILLS. They're hills. (Our guide likes a joke.)", "You look past the plate at the hills. They're a bit closer together than they are in the picture."])
 		elif over(): await g.talk(["%s. %s. %s." % Array(brass(id).split("|")), {"f_rock": "Somebody's left it a flower.", "f_crates": "Somebody's put an ear to one of them, and left a bit of ear on it.", "f_bench": "Somebody's polished it. Only the bit where you'd sit."}[id]])
 		else: return false
 		return true

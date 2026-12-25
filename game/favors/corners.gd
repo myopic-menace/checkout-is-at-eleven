@@ -38,7 +38,7 @@ func _doris(id: String) -> void:
 func _cover(id: String) -> void:
 	await g.talk({"@Bev": ["Every fork on the counter's been tucked into its own napkin. They've got corners. One of them's being held shut with a toothpick.", ["Bev", "That's how they do it in Paris, hon."], ["You", "Have you been to Paris?"], ["Bev", "...There's one in Texas."]],
 		"@Walt": ["The ice machine's got a tarp on. It's been tucked in, all around, very tightly, and it's come out again, all around.", ["Walt", "It was cold."], ["You", "It's an ice machine."], ["Walt", "Then it'd know."]],
-		"@Gil": ["There's a sign up. At lunch. There's a leg sticking out from under the stand, and next to it there's most of a pillowcase.", ["Gil", "I'm not here. I'm at lunch."], ["You", "What are you having?"], ["Gil", "...A pillowcase."]]}[id])
+		"@Gil": ["There's a sign up. AT LUNCH. There's a leg sticking out from under the stand, and next to it there's most of a pillowcase.", ["Gil", "I'm not here. I'm at lunch."], ["You", "What are you having?"], ["Gil", "...A pillowcase."]]}[id])
 	if got(id): g.bark("(Pim's just gone by and said \"No comment\". Nobody'd asked.)")
 
 
@@ -72,7 +72,7 @@ func _lesson(id: String) -> void:
 func _bed(id: String) -> void:
 	g.cam(BED + Vector3(0.2, 0, 0.4), 3.6)
 	await g.talk(["Somebody's made your bed.", "You make everybody's. Yours, you get out of in the morning, and it waits."])
-	await g.talk(["One corner's got a crease in it that you could slice cheese on. That's Doris. One's got a fork in it.", "One's been done with two screws and a piece of wood. It's not coming out again. It's not coming out ever.", "One's got a price on, crossed out, and free, crossed out, and then just a sort of a heart. One's a drawing of a corner. There's a goose on it.",
+	await g.talk(["One corner's got a crease in it that you could slice cheese on. That's Doris. One's got a fork in it.", "One's been done with two screws and a piece of wood. It's not coming out again. It's not coming out ever.", "One's got a price on, crossed out, and FREE, crossed out, and then just a sort of a heart. One's a drawing of a corner. There's a goose on it.",
 		"There's a card on the pillow. \"Seven. Points for nerve. J.\"", "You count them. A bed's got four corners. This one's got eleven."])
 	g.cam(BED + Vector3(0.1, -0.2, 1.1), 2.6)
 	Sound.play("clue", -6.0)

@@ -63,7 +63,7 @@ func build() -> void:
 	add("p_castle", 14.0, 12.0, 20, {}, {"id": "castle", "name": "The bouncy castle", "solid": true, "look": "It's asleep. It's going up and down. Everybody's keeping their voices down, and their shoes off."}); p.things["castle"].reach = 6.0
 	add("p_arch", 40.0, 50.0, 0, {}, {})
 	add("p_arch", 74.6, 42.0, 90, {}, {"s": 0.8}) # the gate
-	add("p_banner", 40.0, 25.0, 0, {"n": 0 if ch else 1}, {"id": "banner", "name": "A banner", "free": true, "look": "Hi, sweetheart. He says it when he answers the phone. He says it when he doesn't know who it is."}); p.things["banner"].reach = 3.0
+	add("p_banner", 40.0, 25.0, 0, {"n": 0 if ch else 1}, {"id": "banner", "name": "A banner", "free": true, "look": "HI, SWEETHEART. He says it when he answers the phone. He says it when he doesn't know who it is."}); p.things["banner"].reach = 3.0
 	for i in 5: # tables, held up by what's on them
 		var q: Vector2 = [Vector2(24, 34), Vector2(56, 34), Vector2(30, 42), Vector2(52, 41), Vector2(66, 34)][i]
 		add("table", q.x, q.y, i * 25, {}, {"solid": true})
@@ -252,7 +252,7 @@ func _dad(_id: String) -> void:
 	g.cam(node("@Dad"), 9.0)
 	await g.talk([["Dad", "HI, SWEETHEART!"], ["Wren", "That's not me, Dad. I'm over here."], ["Dad", "I know that! I say it to everybody. That way I've never missed you once."], ["Dad", "You must be Housekeeping. I'm Dad."], ["You", "You're a balloon."], ["Dad", "Hi, a Balloon. I'm Dad."]])
 	var i := await g.ask("Dad", "Did you get that one, or should I go around again?", ["\"I got it.\"", "\"Does it bother you? Being a balloon?\"", "\"Has he always been like this?\""])
-	await g.talk([[["Dad", "You got it! Eleven years I've been waiting for somebody to get it! Wren! Housekeeping got it!"], ["Dad", "Bother me? I've lost weight. I've got a better view. My knees haven't hurt since I stopped having them."], ["Wren", "Yes. He didn't used to be round. Otherwise, yes."]][i]])
+	await g.talk([[["Dad", "You got it! Twenty years I've been waiting for somebody to get it! Wren! Housekeeping got it!"], ["Dad", "Bother me? I've lost weight. I've got a better view. My knees haven't hurt since I stopped having them."], ["Wren", "Yes. He didn't used to be round. Otherwise, yes."]][i]])
 	await g.talk([["You", "What's the suitcase for?"], ["Dad", "It's so I don't float off in the middle of a sentence. I like to finish a sentence."], ["Dad", "Go and say hi to the gang! Tell them I sent you! They'll know! I send everybody!"]])
 	g.cam_back()
 
@@ -260,11 +260,11 @@ func _dad(_id: String) -> void:
 func _party(id: String) -> void:
 	match id:
 		"@Number Nine": await g.talk([["Number Nine", "Is anybody turning nine? Is it you? Are you nine?"], ["You", "Not lately."], ["Number Nine", "That's all right. I've got it narrowed down. It's somebody."], ["Number Nine", "Dad had a birthday. I went along. He wasn't nine. He said, \"I am per leg.\" He hasn't even got legs! He's so good!"]])
-		"@The Poodle": await g.talk([["The Poodle", "I'm a purebred. I'm eleven twists. Do you know who did me? A man at a mall. He did me in nine seconds, and he looked me in the eye the whole time."], ["You", "It's lovely work."], ["The Poodle", "I know. Dad throws a stick for me. I can't bring it back. I'd be a different animal."]])
-		_: await g.talk([["Get Well Soon", "How are you? No, really. How are you?"], ["You", "I'm fine, thanks."], ["Get Well Soon", "It's working."], ["Get Well Soon", "I was got for somebody, and they got well, and nobody took me down. I've been up ever since. I'm the longest thing that's ever gone right for them."]])
+		"@The Poodle": await g.talk([["The Poodle", "I'm a purebred. I'm fourteen twists. Do you know who did me? A man at a mall. He did me in nine seconds, and he looked me in the eye the whole time."], ["You", "It's lovely work."], ["The Poodle", "I know. Dad throws a stick for me. I can't bring it back. I'd be a different animal."]])
+		_: await g.talk([["Get Well Soon", "How are you? No, really. How are you?"], ["You", "I'm fine, thanks."], ["Get Well Soon", "It's working."], ["Get Well Soon", "I was bought for somebody, and they got well, and nobody took me down. I've been up ever since. I'm the longest thing that's ever gone right for them."]])
 	if ["@Number Nine", "@The Poodle", "@Get Well Soon"].filter(func(k: String) -> bool: return not G.did("v_balloons_party:" + k)).size() <= 1:
 		Sound.play("pin", -4.0, 1.4)
-		await g.talk(["Something goes \"tink\", over by the gate.", "The whole party goes up eleven feet, all at once, and stays there."])
+		await g.talk(["Something goes \"tink\", over by the gate.", "The whole party goes up ten feet, all at once, and stays there."])
 
 
 func _pin(_id: String) -> void:
@@ -289,17 +289,17 @@ func _banner(_id: String) -> void:
 
 func _hello1(_id: String) -> void:
 	g.cam(Vector3(40, 5, 32), 21.0)
-	await g.talk([["Dad", "HI, SWEETHEART!"], "It moves your hair.", ["You", "You've got bigger."], ["Dad", "Warm air! It's only science! Somebody's touched the thermostat!"], ["Wren", "He's rubbed on the carpet, as well. He's got a menu on him. That's somebody's sock."], ["Dad", "That's my sock. I've been wondering. I don't know why I packed them."], ["You", "Is that a cat?"], ["Dad", "He was after my string. I haven't liked to say anything. He's settled."]])
+	await g.talk([["Dad", "HI, SWEETHEART!"], "It moves your hair.", ["You", "You've gotten bigger."], ["Dad", "Warm air! It's only science! Somebody's touched the thermostat!"], ["Wren", "He's rubbed on the carpet, as well. He's got a menu on him. That's somebody's sock."], ["Dad", "That's my sock. I've been wondering. I don't know why I packed them."], ["You", "Is that a cat?"], ["Dad", "He was after my string. I haven't liked to say anything. He's settled."]])
 	g.cam_back()
 
 
 func _heat(_id: String) -> void:
-	await g.talk(["It says 91. There's something long and green stood next to it, looking at the sky.", ["The Long One", "I was cold. There's a lot of me."], ["You", "You touched the thermostat."], ["The Long One", "I leaned."]])
+	await g.talk(["It says 91. There's something long and green next to it, looking at the sky.", ["The Long One", "I was cold. There's a lot of me."], ["You", "You touched the thermostat."], ["The Long One", "I leaned."]])
 	Sound.play("tick", 0.0, 0.8)
 	put_right("heat")
 	Sound.play("whoosh", -6.0, 0.7)
 	g.cam(node("@Dad"), 18.0)
-	await g.talk(["Tick. Tick. Sixty-eight. Over there, Dad goes \"ffffff\", and comes down to about the size of a shed.", ["Dad", "I felt that! Who's got that down to sixty-eight? That's a beautiful number! That's money, that is!"]])
+	await g.talk(["Tick. Tick. Sixty-eight. Over there, Dad goes \"ffffff\", and comes down to about the size of a shed.", ["Dad", "I felt that! Who's got that down to sixty-eight? That's a beautiful number! That's money in the bank!"]])
 	g.cam_back()
 
 

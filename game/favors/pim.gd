@@ -178,7 +178,7 @@ func news() -> Array:
 	if n() < 4 or int(st().get("told", 0)) != 0 and int(st().told) != all.today(): return []
 	if n() == 4 and int(st().day) == all.today(): return []
 	if int(st().get("told", 0)) == 0: G.flags.favors[key]["told"] = all.today()
-	return [["THE YAWNER. Still ten cents. Pim's investigations cost extra, and there aren't any.", ["ONE OF EVERYTHING: IT WAS THE HOUSEKEEPER. Page three. \"Very good posture,\" says witness.", "ONE OF EVERYTHING: Solved. Then there's a line so small that it looks like an ant. It's your name.", "ONE OF EVERYTHING: WE KNOW WHO. WE'RE NOT SAYING. WE'RE BEING NICE ABOUT IT."][int(st().get("print", 0))], "Weather: quiet. Lost: nothing. Found: a mint. Nobody's come forward."]][0]
+	return [["THE YAWNER. Still ten cents. Pim's investigations cost extra, and there aren't any.", ["ONE OF EVERYTHING: IT WAS THE HOUSEKEEPER. Page three. \"Very good posture,\" says witness.", "ONE OF EVERYTHING: SOLVED. Then there's a line so small that it looks like an ant. It's your name.", "ONE OF EVERYTHING: WE KNOW WHO. WE'RE NOT SAYING. WE'RE BEING NICE ABOUT IT."][int(st().get("print", 0))], "Weather: quiet. Lost: nothing. Found: a mint. Nobody's come forward."]][0]
 
 
 ## Everybody it happened to has one more thing to say about it, once.

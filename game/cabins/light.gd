@@ -110,7 +110,7 @@ func _ships(_id: String) -> void:
 func _last(_id: String) -> void:
 	Sound.play("thud", -6.0)
 	await g.talk([["The Case", "Who is it?"], ["You", "Housekeeping. Are you lost?"], "There's a very small suitcase at the wheel. It's got a captain's hat on.", ["The Case", "No. I know exactly where I am. I'm here."], ["You", "The Lighthouse is worried about you."], ["The Case", "It is? About me?"],
-		["The Case", "I've been past eleven times. I'm not going anywhere. I just come out to look at it. It's the only thing out here that's always where you left it."], ["The Case", "I didn't think it could see me. I'm only small."], ["You", "It saw you first."]])
+		["The Case", "I've been past nine times. I'm not going anywhere. I just come out to look at it. It's the only thing out here that's always where you left it."], ["The Case", "I didn't think it could see me. I'm only small."], ["You", "It saw you first."]])
 
 
 func _wave(_id: String) -> void:
@@ -163,7 +163,7 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["There's fog in the wheat. It's lovely. It's like being hugged by a rumor.", "I've been around eleven times tonight. I waved at everyone. Some of them were scarecrows.", "It's you! I saw you coming. That's what I'm for."]
+func again_lines() -> Array: return ["There's fog in the wheat. It's lovely. It's like being hugged by a rumor.", "I've been around two hundred times tonight. I waved at everyone. Some of them were scarecrows.", "It's you! I saw you coming. That's what I'm for."]
 
 
 ## Turning a light, to bring in six ships. They only come on when they can see where they're going.

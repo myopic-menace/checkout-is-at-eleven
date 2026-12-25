@@ -126,7 +126,7 @@ func _over(_id: String) -> void: await g.talk(["You're over. Behind you, somebod
 
 func _button(_id: String) -> void:
 	Sound.play("lock")
-	await g.talk(["It lights up. WAIT, it says. And then, a bit later, as if it's just thought of it: Thank you."])
+	await g.talk(["It lights up. WAIT, it says. And then, a bit later, as if it's just thought of it: THANK YOU."])
 	Sound.play("beep", -4.0, 1.4)
 	g.cam(Vector3(46, 1, 32), 42.0)
 	_everybody()

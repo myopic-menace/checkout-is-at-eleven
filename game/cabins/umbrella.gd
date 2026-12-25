@@ -110,7 +110,7 @@ func _hello1(_id: String) -> void:
 
 func _owner(id: String) -> void:
 	match id:
-		"@The Sofa": await g.talk([["The Sofa", "It's mine. I had it down the back. I've got eleven down there, and a man called Keith."], ["You", "Would you use it?"], ["The Sofa", "Use it? No, no. I'd have it."]])
+		"@The Sofa": await g.talk([["The Sofa", "It's mine. I had it down the back. I've got six down there, and a man called Keith."], ["You", "Would you use it?"], ["The Sofa", "Use it? No, no. I'd have it."]])
 		"@The Clerk": await g.talk([["The Clerk", "Umbrella, one, red, unopened. I have a form."], ["You", "What happens to it if it's yours?"], ["The Clerk", "It goes on a shelf. Between a glove and another glove. It'd be perfectly safe. Nothing's ever happened to anything on that shelf."]])
 		_: await g.talk([["A Drop", "I don't own it. I've never owned anything. I'm a drop."], ["You", "Then why have you come?"], ["A Drop", "I was going to land on it. It was my turn. I was on my way down, and I saw it, all rolled up, and it was shaking."], ["A Drop", "So I turned around. And everybody else turned around behind me."],
 			["You", "That's why it's raining up?"], ["A Drop", "It seemed rude not to."]])
@@ -132,7 +132,7 @@ func _loose() -> void:
 	if _falls and not _falls.left.is_empty() and is_instance_valid(_falls.left[0][0]): return
 	_falls = Chase.on(g, "Catch six drops", [Vector3(38, 0, 36), Vector3(22, 0, 28), Vector3(54, 0, 22), Vector3(66, 0, 40), Vector3(34, 0, 12), Vector3(46, 0, 48)],
 		func(i: int, at_: Vector3) -> Node3D: return add("m_drop", at_.x, at_.z, i * 50, {"c": ["8ae0ff", "a0c0ff", "90f0e0"][i % 3], "face": 1}, {"s": 1.2}),
-		["Down you come. Gently.", "It says is she sure.", "It's holding your thumb.", "It wants to know if there's tea after.", "This one's never landed before either.", "Six. They've all gone very quiet."], 3.8)
+		["Down you come. Gently.", "It says is she sure.", "It's holding your thumb.", "It wants to know if there are cookies after.", "This one's never landed before either.", "Six. They've all gone very quiet."], 3.8)
 	_falls.fly = 0.8
 
 

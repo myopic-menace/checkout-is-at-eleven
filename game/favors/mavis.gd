@@ -121,7 +121,7 @@ func pressed(id: String) -> bool:
 	if who == "Mavis" and over() and int(st().day) != all.today() and not who in st().get("said", []):
 		G.flags.favors[key].get_or_add("said", []).append(who)
 		await g.talk([["Mavis", "Can't stop, dear. I'm booked."],
-			"She shows you her appointment book. It's full. It's gone up the sides.", "\"Monday, band. Tuesday, murdered (Vera). Wednesday, Carol's coming to see. Don't let her get tired.\""])
+			"She shows you her appointment book. It's full. It's gone up the sides.", "\"MONDAY, band. TUESDAY, murdered (Vera). WEDNESDAY, Carol's coming to see. Don't let her get tired.\""])
 		return true
 	if not over() or not AFTER.has(who) or who in st().get("said", []) or int(st().day) == all.today(): return false
 	G.flags.favors[key].get_or_add("said", []).append(who)

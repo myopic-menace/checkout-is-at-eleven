@@ -75,7 +75,7 @@ const ALL := {
 	"train": {"love": "tea", "hate": "plain",
 		"pals": ["I dropped off, dear, and when I woke up {b} had put a coat on me. A whole coat!", "{b} and I are doing all the cookies. In order."],
 		"row": ["{b} woke me up. To tell me I was asleep!", "I'd kept {b} the end seat, and {b} went and stood. I've never been so awake."],
-		"sweet": ["{b} asked me to dance, dear. I said I hadn't since 1974. {b} said, \"Well, you'll be rested.\"", "I stayed up till eleven. We only looked at the parking lot. It's a very good parking lot."],
+		"sweet": ["{b} asked me to dance, dear. I said I hadn't since 1974. {b} said, \"Well, you'll be rested.\"", "I stayed up till half past nine. We only looked at the parking lot. It's a very good parking lot."],
 		"yes": ["Oh, is that for me? With the good saucer? I'll take it around to {b}. We'll have half each.", "You can't be mad at a cup of tea in your hand, dear. You'd spill it."], "no": ["You needn't be so brisk, dear. I've only just woken up.", "I'm going to lie down, and I'm going to do it at you."]},
 	"jelly": {"love": "joke", "hate": "plain",
 		"pals": ["{b} said \"pants\", and I was gone. I had to be carried to the ice machine!", "Me and {b} can't sit together at breakfast anymore. Bev says it's the noise."],
@@ -100,7 +100,7 @@ const ALL := {
 	"library": {"love": "plain", "hate": "quiet",
 		"pals": ["{b} read all nine pages, and asked what happened next. I had to look something up. I looked up \"next\".", "{b}'s in the book now. {b} comes in at the end and everybody cheers up."],
 		"row": ["{b} said it could do with a car chase. It's about a teapot.", "I've killed {b} off. Only in the draft. It was very sudden, and nobody missed them."],
-		"sweet": ["I've written \"and then {b} came in\" eleven times, and I can't get past it. {b} keeps coming in.", "{b} lent me a pen. I haven't written with it. I've just been holding it."],
+		"sweet": ["I've written \"and then {b} came in\" forty times, and I can't get past it. {b} keeps coming in.", "{b} lent me a pen. I haven't written with it. I've just been holding it."],
 		"yes": ["See, that's dialogue. Nobody ever just says it. I'll go and say it.", "Cut the middle, get to the point. Yes. I'd have told me the same."], "no": ["You can't just leave a blank page there. What am I supposed to put on it?", "Is that symbolism? I'm done with symbolism."]},
 	"choir": {"love": "tea", "hate": "quiet",
 		"pals": ["{b} sang the low bit, dear, and I did the high bit, and the ice machine came in on the chorus.", "I've done {b} a pair of mittens. {b}'s only small in the thumb."],
@@ -215,7 +215,7 @@ const END := {
 	"new": ["{a} said \"bye, then\" to {b}. {b} was so surprised, it came out as \"thank you\".", "{a} and {b} never did get talking. They both waved, though. They both thought the other one started it.", "{b} left {a} half a packet of crackers. There wasn't a note. It was just \"from 6\".", "{a} held {b}'s bag for a second while the driver found his keys. They've both been standing up straighter since.", "{a} and {b} got in line for the bus, and each of them said the other one was first. The bus is running late.", "{b} asked {a} what the time was. {a} told them. It went very well."]}
 
 const PAPER := {
-	"row": ["{A} and {B} not speaking. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: there's a bend in it. {b} blames {a}.", "{A} CROSSES LOBBY TO AVOID {B}. {b} was crossing it to avoid {a}. They met in the middle."],
-	"pals": ["{A} and {B} seen laughing. Cause unknown. It may have been a goose.", "SECRET CLUB NOT VERY SECRET, SAYS {A}, IN HAT.", "{B} teaches {A} to whistle. Letters, page two. Complaints, pages three to eleven."],
+	"row": ["{A} AND {B} NOT SPEAKING. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: there's a bend in it. {b} blames {a}.", "{A} CROSSES LOBBY TO AVOID {B}. {b} was crossing it to avoid {a}. They met in the middle."],
+	"pals": ["{A} AND {B} SEEN LAUGHING. Cause unknown. It may have been a goose.", "SECRET CLUB NOT VERY SECRET, SAYS {A}, IN HAT.", "{B} TEACHES {A} TO WHISTLE. Letters, page two. Complaints, pages three to nine."],
 	"sweet": ["{A} AND {B}: \"WE'RE JUST LOOKING AT THE PARKING LOT.\" Third night running.", "TWO CUPS, ONE SAUCER. {a} and {b} have no comment, and they had it at the same time.", "ICE MACHINE EMPTY. {a} and {b} keep meeting at it."],
-	"new": ["{A} says \"MORNING\" TO {B}. More as we get it.", "TWO GUESTS NEARLY TALK. {a} was going to. So was {b}.", "{B} HOLDS DOOR FOR {A}. It was held very nicely. The door has no comment.", "ONE EMPTY STOOL BETWEEN {A} AND {B} AT BREAKFAST. Stool hopeful."]}
+	"new": ["{A} SAYS \"MORNING\" TO {B}. More as we get it.", "TWO GUESTS NEARLY TALK. {a} was going to. So was {b}.", "{B} HOLDS DOOR FOR {A}. It was held very nicely. The door has no comment.", "ONE EMPTY STOOL BETWEEN {A} AND {B} AT BREAKFAST. Stool hopeful."]}

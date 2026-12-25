@@ -34,7 +34,7 @@ const MIND := {
 	"dog": {"mix": ["The Good", "Boy"], "place": "a garden with a lot of balls in it", "stuff": "tennis balls",
 		"leak": [["d_ball", {"r": 1.1}, 1.0], ["d_bone", {}, 2.4], ["d_hydrant", {}, 1.5], ["d_ball", {"r": 0.6}, 1.0], ["doghouse", {}, 1.4]],
 		"things": [["d_ball", {"r": 0.5}, 1.0, "A good ball"], ["d_bone", {}, 1.6, "A bone"], ["d_hydrant", {}, 0.8, "A small hydrant"]], "run": ["balls", "d_ball", "Boing.", 1.2],
-		"voice": "THERE IS {stuff}. I HAVE ROLLED IN IT. THIS IS THE BEST DAY.", "lost": "I FOLLOWED A SMELL. NOW I AM IN {place}. I DO NOT LIVE HERE. I COULD LIVE HERE.", "met": "{who} IS MY BEST FRIEND. I HAVE ONLY HAD ELEVEN.", "swap": "IS THAT {thing}? I WOULD LIKE IT. I WOULD GIVE YOU ANYTHING. NOT THE BALL."},
+		"voice": "THERE IS {stuff}. I HAVE ROLLED IN IT. THIS IS THE BEST DAY.", "lost": "I FOLLOWED A SMELL. NOW I AM IN {place}. I DO NOT LIVE HERE. I COULD LIVE HERE.", "met": "{who} IS MY BEST FRIEND. I HAVE ONLY HAD FORTY.", "swap": "IS THAT {thing}? I WOULD LIKE IT. I WOULD GIVE YOU ANYTHING. NOT THE BALL."},
 	"laundry": {"mix": ["Laundry", "Night"], "place": "the sky, and it's damp", "stuff": "stars",
 		"leak": [["d_star", {"s": 2.0}, 1.0], ["d_basket", {"n": 2}, 1.5], ["d_suds", {}, 1.5], ["d_washer", {"c": "8a6ae8", "n": 2, "w": "f0e0d0"}, 1.1], ["d_star", {"c": "8af0ff", "s": 1.4}, 1.0]],
 		"things": [["d_star", {"c": "ffe08a", "s": 1.6}, 1.0, "A small star"], ["d_basket", {"n": 3}, 0.9, "A basket of evening"], ["d_suds", {}, 1.0, "Some suds"]], "run": ["stars", "d_star", "Fizzy.", 1.2],

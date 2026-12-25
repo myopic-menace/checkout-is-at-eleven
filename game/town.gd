@@ -71,7 +71,7 @@ func build() -> Place:
 	p.door(54, 18, 0, {"c": "2a7a72"})
 	p.window(51, 18, 0, 2); p.window(57, 18, 0, 4); p.window(62, 12, 1, 3)
 	p.door(52, 10, 0, {"c": "2a7a72"})
-	p.door(58, 10, 0, {"c": "4a3a30", "lock": "shut", "id": "office", "name": "Office", "look": "Manager. There's a second word underneath, painted over. It's the same word."})
+	p.door(58, 10, 0, {"c": "4a3a30", "lock": "shut", "id": "office", "name": "Office", "look": "MANAGER. There's a second word underneath, painted over. It's the same word."})
 	for q: Array in [[56.2, 12.4, 0], [57.2, 12.4, 0], [58.2, 12.4, 0]]: p.put("counter", q[0], q[1], 0, {}, {"solid": true})
 	add("d_keys", 54.6, 10.08, 0, {}, {"id": "keys", "name": "The key board", "look": "Twelve hooks. Eleven keys. 10, then 12. Nobody's drawn attention to it, which is a way of drawing attention to it.", "free": true})
 	add("d_bellsmall", 55.6, 12.5, 0, {}, {"id": "bell", "name": "The bell", "y": 0.95, "free": true})
@@ -90,7 +90,7 @@ func build() -> Place:
 	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
 	p.door(68, 17, 0, {"c": "2a7a72"}); p.window(70, 17, 0, 3)
-	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going around. There's nobody's laundry in it.", "Mittens only, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
+	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going around. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
 	p.put("table", 70.6, 12.6, 0, {}, {"solid": true}); add("laundry", 70.4, 12.6, 0, {}, {"y": 0.75}); add("laundry", 66.4, 14.6, 40); add("d_line", 69.6, 10.4, 0, {}, {"s": 0.45})
 	add("tube", 69.5, 12.5, 0, {"lc": "f0ffe0", "e": 1.6, "r": 8.0}, {"y": 2.4})
 	# the sleep clinic
@@ -124,11 +124,11 @@ func build() -> Place:
 	add("bulb", 80, 31, 0, {"lc": "ffdca0", "e": 1.8, "r": 8.0}, {"y": 2.3})
 	add("sign", 85.2, 37.0, 0, {"t": "GIFTS"}) # clear of the door
 	# outside
-	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "Vivid dreams. It used to say VACANCY, but there never was one."})
+	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
-	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 41.1, 13.6, 0, {}, {"id": "icebox", "name": "The ice machine", "free": true, "look": "Ice. It hums when nobody's about. It thinks that nobody's about."})
+	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 41.1, 13.6, 0, {}, {"id": "icebox", "name": "The ice machine", "free": true, "look": "ICE. It hums when nobody's about. It thinks that nobody's about."})
 	p.put("lawnchair", CHAIR.x, CHAIR.z, 0, {}, {"id": "calschair", "name": "A folding chair", "solid": true, "look": "It's a nice chair. It's got somebody's shape in it."}) # Cal's, since June. And nothing on the wall between 10 and 12
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
@@ -136,7 +136,7 @@ func build() -> Place:
 	for i in 24:
 		if absf(1.5 + i * 2.4 - 41) > 3.4: _rails.append(p.put("rail", 92.2, 1.5 + i * 2.4, 90))
 	for i in 3: p.put("crate", 91.6, 39.0 + i * 1.9, 0, {}, {"solid": true})
-	add("bigsign", 88.6, 36.6, 30, {"t": "THE GAP\nMIND IT", "w": 2.3, "h": 1.2}, {"id": "gapsign", "name": "The sign", "look": "The gap. Mind it. Under that: 1 mile wide. ? Deep. And in pencil: \"warm air comes up at night\"."})
+	add("bigsign", 88.6, 36.6, 30, {"t": "THE GAP\nMIND IT", "w": 2.3, "h": 1.2}, {"id": "gapsign", "name": "The sign", "look": "THE GAP. MIND IT. Under that: 1 MILE WIDE. ? DEEP. And in pencil: \"warm air comes up at night\"."})
 	for q: Array in [[15.8, 24.6], [47.4, 17.2], [22.0, 36.6], [50.0, 24.0], [56.0, 37.2], [76.6, 37.2], [88.0, 26.0], [74.4, 18.8], [30.0, 45.6], [66.0, 45.6]]: p.put("lamppost", q[0], q[1], 0, {}, {"solid": true})
 	if not s.fixup.did("garden"):
 		for q: Array in [[53.0, 19.4], [57.6, 19.2], [59.6, 19.2]]: add("flowerbed", q[0], q[1])

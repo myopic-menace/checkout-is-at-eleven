@@ -77,7 +77,7 @@ func tick(dt: float) -> void:
 
 
 func _hello(_id: String) -> void:
-	await g.talk(["It's a beach. It's a hot one. There's a snowman on it.", ["The Snowman", "HELLO! Isn't it glorious? I've been saving up! Eleven years, in a garden in Duluth, looking at a fence!"], ["You", "Are you sure you should be..."], ["The Snowman", "I've got a hat."], ["You", "It's just that it's very warm."], ["The Snowman", "I KNOW!"],
+	await g.talk(["It's a beach. It's a hot one. There's a snowman on it.", ["The Snowman", "HELLO! Isn't it glorious? I've been saving up! Nine winters, in a front yard in Duluth, looking at a fence!"], ["You", "Are you sure you should be..."], ["The Snowman", "I've got a hat."], ["You", "It's just that it's very warm."], ["The Snowman", "I KNOW!"],
 		"There's a small puddle around the bottom of him. He's put his towel over it.", ["The Snowman", "They all said, you'll never last. I said, I don't want to last. I want to have been."], ["The Snowman", "...I wouldn't say no to a bit of shade, mind."]])
 
 
@@ -132,8 +132,8 @@ func _together(_id: String) -> void:
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["The Snowman", "Last day of the season. You can smell it. It smells of chips going cold."], ["The Snowman", "I've had a grand time. I only have the one regret. I never got to hold anything. Not to hold. It's the twigs. You offer somebody a twig, and they think you're giving them a twig."],
-		["You", "What did you want to hold?"], ["The Snowman", "Oh, I'm not fussy. A cup. A hand."], "Something red goes by, very low, and extremely fast. It's laughing.", ["The Snowman", "Not again. They come every year. Mittens. They're all over the promenade."]])
+	await g.talk([["The Snowman", "Last day of the season. You can smell it. It smells of fries going cold."], ["The Snowman", "I've had a grand time. I only have the one regret. I never got to hold anything. Not to hold. It's the twigs. You offer somebody a twig, and they think you're giving them a twig."],
+		["You", "What did you want to hold?"], ["The Snowman", "Oh, I'm not fussy. A cup. A hand."], "Something red goes by, very low, and extremely fast. It's laughing.", ["The Snowman", "Not again. They come every year. Mittens. They're all over the boardwalk."]])
 
 
 func _loose() -> void:

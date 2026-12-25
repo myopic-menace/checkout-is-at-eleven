@@ -9,19 +9,19 @@ static var always := false # everything out at once, for looking at
 
 const LEAFLETS := [
 	"THE LAST INN. BED, BREAKFAST, BOO. There's a tall purple house on it, and it's crooked, or the photographer was. \"Always room for one more at supper.\"",
-	"Next exit. It's a fold-out map. Somebody's folded it back wrong. There's a coffee ring around a town, and \"NOT THIS ONE EITHER\".",
+	"NEXT EXIT. It's a fold-out map. Somebody's folded it back wrong. There's a coffee ring around a town, and \"NOT THIS ONE EITHER\".",
 	"\"WHAT'S IN YOUR BASEMENT? A free talk, by Norb. Bring snacks. Bring your own snacks.\" The corners are joined up with red string.",
-	"Fleet. A lot of little ships, flying in close. EVERYBODY HOME, it says. You can keep the badge.",
-	"Envoy. There's a cream and gold ship on the front, going a very long way, quite politely.",
-	"Lull. It's all little squares. Somebody's started filling them in. It's going to be a room key.",
+	"FLEET. A lot of little ships, flying in close. EVERYBODY HOME, it says. You can keep the badge.",
+	"ENVOY. There's a cream and gold ship on the front, going a very long way, quite politely.",
+	"LULL. It's all little squares. Somebody's started filling them in. It's going to be a room key.",
 	"THE CLAUS FILE. It's a red folder, and it's been stamped, and stamped again. There's glitter in it. There's always going to be glitter in it.",
-	"They're all printed by the same people, it turns out. M. Menace & co. There's a small thumbprint by it."]
+	"They're all printed by the same people, it turns out. M. MENACE & CO. There's a small thumbprint by it."]
 const VAN := ["It's orange, mostly. One of the doors is blue, and used to be on something else. There's a flamingo on the roof. The license plate says OOPS.",
 	"There's a note in the window. \"BACK IN FIVE MINUTES. WE'VE GONE TO ASK.\" Under that, in different writing: \"I SAID IT WAS THE NEXT EXIT.\"",
 	"There's a map across both the front seats. It's been unfolded so far that it's got into the back.",
 	"It ticks as it cools down. It sounds like it's counting. It gets to nine, and starts again."]
 const ARCADE := ["FLEET, it says. \"INSERT COIN TO BRING EVERYBODY HOME.\" You put a quarter in. You bring nearly everybody home. You put another quarter in.",
-	"High scores. 1: Norb. 2: Norb. 3: Norb. 4: Mae. She's got his number, and she's got a lunch break.",
+	"HIGH SCORES. 1: NORB. 2: NORB. 3: NORB. 4: MAE. She's got his number, and she's got a lunch break.",
 	"There's another game underneath, if you press both buttons. It's called ENVOY. It's got no shooting in it. You sit, and look at the stars, and the dryer goes around."]
 
 

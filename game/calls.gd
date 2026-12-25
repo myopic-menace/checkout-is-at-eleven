@@ -47,7 +47,7 @@ const SAID := {
 		[["Professor Abara", "It's very slow, whatever it is, and it's coming your way. I ought to be frightened. I've been trying to be, all morning."], ["Professor Abara", "I only keep thinking that somebody should put the kettle on."]]],
 	9: [[["Iggy", "Is that the MOTEL? My car has died. It was a very good death. It went on for a mile."], ["Iggy", "I stood by the road in full costume, and a truck stopped. He said, \"Are you hurt?\" I said, \"Only in Act Two.\""], ["Harlan", "(from a long way off) Tell them hello!"], ["Iggy", "He says hello. He's the best audience I've ever had. He can't leave. He's DRIVING."], "HEARD"],
 		"He'd like a song. What do I give him?", ["\"Something short.\"", "\"The whole opera.\"", "\"Let him do the chorus.\""],
-		[["He does something short. It's eleven notes. The truck's horn does the last one.", ["Iggy", "...In TUNE. Did you hear? He's been carrying that about under the hood."]],
+		[["He does something short. It's six notes. The truck's horn does the last one.", ["Iggy", "...In TUNE. Did you hear? He's been carrying that about under the hood."]],
 			["He does the whole opera. You put the receiver down, and you wipe the telephone, and the pole. When you pick it up again, somebody's dying.", ["Harlan", "(from a long way off) Is he all right?"], ["Iggy", "I'm MARVELOUS!"]],
 			[["Iggy", "Harlan. When I point at you, go \"ho\"."], ["Harlan", "(from a long way off) ...Ho?"], ["Iggy", "...We're going to need a bigger truck."]]],
 		["The money runs out. The last thing you hear is two people going \"ho\"."]],
@@ -62,7 +62,7 @@ const SAID := {
 		[["\"Woof,\" says Biscuit. You seem to have agreed to something. You hope that it isn't a loan."],
 			["There's a gasp. You don't know what you said. He's gone to tell somebody."],
 			["You wait. He waits. It's a very good conversation. He's the first one to laugh. It's more of a sneeze."]],
-		["A long way behind him, a man says, \"Is that the motel again? Ask them if they're sleeping all right.\"", ["You", "I'm sleeping all right."], ["Biscuit", "Woof."], "\"Says they are,\" says the man. \"Good lad. That's all we wanted.\" Click."]],
+		["A long way behind him, a man says, \"Is that the motel again? Ask them if they're sleeping all right.\"", ["You", "I'm sleeping all right."], ["Biscuit", "Woof."], "\"Says they are,\" says the man. \"Good boy. That's all we wanted.\" Click."]],
 	14: [[["Harlan", "It's Harlan. I haven't been to bed. I was on the shoulder till sunup. We all were. There were forty of us in a row, with the engines off."], ["You", "What happened?"], ["Harlan", "There was a hill going by."],
 			["Harlan", "It had its hand out in front, feeling for the road. So as not to tread on anybody. And it couldn't see, on account of our lights."], ["Harlan", "So I got on the radio, and I said, let's have them off, fellas. And they went off, one after another, right back to the state line."],
 			["Harlan", "And then it was dark. And there was this one little light, way out, low down."]],
@@ -112,7 +112,7 @@ const EVE := {
 		"Bev": [[["Bev", "I'm just going to pop in on 7, hon. See if it needs anything."], ["You", "It's empty."], ["Bev", "Then it'll need topping up."]], [["Bev", "I haven't sat down since 1994. I leaned, once."]]]},
 	12: {"Pim": [[["Pim", "I'm doing an undercover. In Room 2. I'm going under the covers. Get it? You can't tell anyone."], ["Pim", "I've told Bev. And Nell. And it's in the paper."]], [["Pim", "What if you go to sleep, and there's news?"]]],
 		"Nell": [[["Nell", "Maureen's put me in 3, sugar. I said, who'll do the lines? She said they're all asleep, Nell. I said, that's when they call."]], [["Nell", "I can put anybody through to anybody. I've just never had anybody ask who's calling."]]]},
-	13: {"Kit": [[["Kit", "I'm trying Room 1. I've brought a few things, to make it feel like mine."], "There are eleven boxes.", ["Kit", "Just the essentials."]], [["Kit", "If I'd sold it all, I wouldn't have anything to remember. If I don't sell it, I can't pay for the shelves."]]],
+	13: {"Kit": [[["Kit", "I'm trying Room 1. I've brought a few things, to make it feel like mine."], "There are nine boxes.", ["Kit", "Just the essentials."]], [["Kit", "If I'd sold it all, I wouldn't have anything to remember. If I don't sell it, I can't pay for the shelves."]]],
 		"Otis": [[["Otis", "She's given me the key to 9. For the morning. I said, what do I do in it? She said, \"You'll think of something.\""], ["Otis", "I've had the one sleep since March. I'm not sure I've still got the knack."]], [["Otis", "What's it like? When it gets light, and you're allowed to be in it?"]]]},
 	14: {"Maureen": [[["Maureen", "I might just put my feet up in 12, tonight, once they're all settled."], ["You", "You've never slept here."], ["Maureen", "I've never slept anywhere, love. Somebody's got to be up."]], [["Maureen", "My mother's cup's still in the cabinet. I dust it. I've never had so much as a sip out of it."]]]}}
 

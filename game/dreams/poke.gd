@@ -37,8 +37,8 @@ const ALL := {
 		"c3": {"duster": "\"I said it's occupied!\" says the case. Then, \"...Down a bit.\""},
 		"c4": {"spray": "It comes up by about an inch. You'd better not do that again, it's carry-on."},
 		"c6": {"duster": "Under the dust it's got a sticker. ROUND TRIP, it says. It's very proud of that."},
-		"cat": {"duster": "It opens one eye. It weighs you. You're found to be a chair.", "vacuum": "It's slept through eleven thousand flights. It isn't going to get up for a hose."},
-		"board": {"spray": "The letters run. Lisbon's gone to nob sli. There's already a line for it."}},
+		"cat": {"duster": "It opens one eye. It weighs you. You're found to be a chair.", "vacuum": "It's slept through nine thousand flights. It isn't going to get up for a hose."},
+		"board": {"spray": "The letters run. LISBON's gone to NOB SLI. There's already a line for it."}},
 	"phones": {
 		"@Theo": {"vacuum": "Is it for me? If it's for me, I'm out.", "iron": "I'm lying low. Any lower and you could do both sides."},
 		"@The Operator": {"duster": "One moment, caller, I'm being dusted. No, I don't know who by. They've got a cart."},
@@ -63,7 +63,7 @@ const ALL := {
 		"loco": {"spray": "It goes \"toot\", very quietly, in a shower cap sort of way.", "duster": "It's got a tickle in its chimney. A little round cloud comes out, and apologizes."},
 		"firebox": {"iron": "You warm the iron on it. Nobody's ever thought to say thank you to the iron."},
 		"sheep1": {"vacuum": "\"One,\" says the vacuum. It's feeling sleepy."},
-		"piano": {"duster": "It plays the bit from the film where somebody's tied to the track. Everybody looks at the track."}},
+		"piano": {"duster": "It plays the part of the movie where somebody's tied to the track. Everybody looks at the track."}},
 	"jelly": {
 		"@Imani": {"spray": "Is that lemon? Do that bit of floor! We'll have a lemon bit!", "iron": "Not near the floor! I live on that!"},
 		"@The Cherries": {"duster": "She did her first! We're on the same stalk!"},
@@ -145,7 +145,7 @@ const ALL := {
 		"@Gil": {"spray": "Is that from the display? That's a tester!", "iron": "Do the banner! No, do me! No, do the banner!"},
 		"@The Largest Pear": {"duster": "Ooh. Nobody's been up here with a feather since I was a blossom."},
 		"stall": {"vacuum": "The vacuum picks up a price tag. It says FIVE CENTS. You'd have thought it was worth more than that. So would the vacuum."},
-		"scales": {"iron": "It says it weighs eleven pounds. It's only being polite."},
+		"scales": {"iron": "It says it weighs six pounds. It's only being polite."},
 		"bouncer": {"duster": "Boing. Hee. Boing. It's the only fruit you've met with a laugh."},
 		"welcome": {"iron": "\"That's pear butter,\" says the pear. \"That's a different stall.\""}},
 	"exam": {
@@ -200,7 +200,7 @@ const ALL := {
 	"china": {
 		"@Maureen": {"iron": "If you've got time for that, there's a stack by the... no. No. Go on. Do the collar.", "vacuum": "Who taught you to do corners like that? ...I did. They're good."},
 		"@The Heron": {"spray": "...is it glaze? do I look glazed?...", "iron": "...no, thank you. I've been fired once..."},
-		"pot": {"duster": "The lid goes tinka-tinka-tinka. Eleven cups look around."},
+		"pot": {"duster": "The lid goes tinka-tinka-tinka. Nine cups look around."},
 		"tea0": {"iron": "Now it's a saucer. It isn't, really. It just wanted to see your face."},
 		"sign": {"duster": "Under the dust there's another sign. It says LOVELY TO SEE IT, THOUGH."}},
 	"bag": {

@@ -46,7 +46,7 @@ const TILL := {
 	14: {
 		"Walt": ["wave", "It walked around my shed", "I've put little flags around my shed. You'd want somebody to tell you, if it was your feet."],
 		"Gil": ["wave", "I asked it", "I'm going to ask about that hat. I've got a ladder, and I've got my indoor voice. I've had to borrow the indoor voice."],
-		"Pim": ["wave", "I interviewed it", "I've got eleven questions for it, and I think I only get one. I've got to pick the best one."],
+		"Pim": ["wave", "I interviewed it", "I've got forty questions for it, and I think I only get one. I've got to pick the best one."],
 		"Mavis": ["wave", "It winked", "I've put my lipstick on, dear. I did it large. I want it to show from up there."],
 		"Leon": ["wave", "I waved my goggles", "I cleared a lane for it. Then I thought about how big it is. I've cleared all the lanes."],
 		"Flo": ["wave", "Its laces", "I've got my good boots on, and I'm not going anywhere. I'm going to stand here and be walked to."],

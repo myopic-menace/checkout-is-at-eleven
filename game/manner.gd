@@ -83,7 +83,7 @@ func _dress(p: Place) -> void:
 		"odd": for i in 7: t.add("h_eyeshroom", 14.8 + i * 5, 13.4, 0, {"n": i}, {})
 	match out("lot"):
 		"cozy": t.add("h_longtable", 37.0, 23.2, 90, {}, _say("lot_out", "The long table", ["There's half a cake on it, and a pack of cards, and a sweater nobody's claimed.", "Somebody's laid a place for you. There's a daisy on the plate."]))
-		"fancy": t.add("h_fountain", 37.0, 23.2, 0, {}, _say("lot_out", "The fountain", ["You throw a penny in. The small stone man looks better for a moment.", "There's eleven dollars in it, and a button."]))
+		"fancy": t.add("h_fountain", 37.0, 23.2, 0, {}, _say("lot_out", "The fountain", ["You throw a penny in. The small stone man looks better for a moment.", "There's four dollars in it, and a button."]))
 		"odd": t.add("h_moonrope", 37.0, 23.2, 0, {}, _say("lot_out", "The moon on a rope", ["You give it a pat. It's cold, and it's a bit chalky, and it hums.", "It's had a flat. It's been mended with a bandage."]))
 	match out("lobby"):
 		"cozy": t.add("h_quilts", 56.0, 14.4, 0, {}, {"y": 2.5})
@@ -258,10 +258,10 @@ func tonight() -> void:
 		await g.talk(["You've got somewhere to be."])
 		return
 	if G.flags.get("last_tonight", "") == today():
-		await g.talk([{"cozy": "All gone. The pan's in soak. There's a skin on it with somebody's face.", "fancy": "EVERYBODY HAS ARRIVED. You can hear them in there, being it.", "odd": "IT'S ALL STOPPED MOVING. It's holding its breath till you've gone."}[k]])
+		await g.talk([{"cozy": "ALL GONE. The pan's in soak. There's a skin on it with somebody's face.", "fancy": "EVERYBODY HAS ARRIVED. You can hear them in there, being it.", "odd": "IT'S ALL STOPPED MOVING. It's holding its breath till you've gone."}[k]])
 		return
 	var names := {"cozy": "Cocoa, for anybody", "fancy": "The arrivals", "odd": "What's moved?"}
-	if await g.ask("You", {"cozy": "COCOA TONIGHT, FOR ANYBODY, it says.", "fancy": "TONIGHT: Arrivals. A person is required to say who they are.", "odd": "TONIGHT, it says, SOMETHING WILL HAVE MOVED."}[k], ["Go on, then.", "Another time."]) == 1: return
+	if await g.ask("You", {"cozy": "COCOA TONIGHT, FOR ANYBODY, it says.", "fancy": "TONIGHT: ARRIVALS. A person is required to say who they are.", "odd": "TONIGHT, it says, SOMETHING WILL HAVE MOVED."}[k], ["Go on, then.", "Another time."]) == 1: return
 	if G.hour < 18.0 and G.step_id == "rest" and s.rounds.doors() == ["yourbed"]:
 		await g.ui.fade(1.0, 0.6)
 		G.hour = 20.5
@@ -295,7 +295,7 @@ func tonight() -> void:
 func headline() -> String:
 	var k := kind()
 	if k == "": return "WHAT SORT OF MOTEL IS IT? Readers write: \"It's got doors.\""
-	var l: Array = {"cozy": ["MAN SITS DOWN IN LOBBY. Family concerned, then join him.", "MOTEL SO COMFORTABLE, BUS LEAVES EMPTY. Driver also in.", "Slipper shortage. \"They're all being worn,\" says shop."], "fancy": ["GUEST ANNOUNCED TO EMPTY ROOM. \"I felt marvelous,\" says guest.", "FORK FOUND THAT NOBODY CAN IDENTIFY. It's got nine prongs.", "DOG GETS TITLE. He's an earl. He's been told."], "odd": ["LAMP CHECKS IN. Lamp checks out. Different lamp.", "STAIRS SEEN IN LOT. Didn't go anywhere. Neither did witness.", "MAN SAYS GOOD NIGHT TO WALL. Wall says it back, but only to be nice."]}[k]
+	var l: Array = {"cozy": ["MAN SITS DOWN IN LOBBY. Family concerned, then join him.", "MOTEL SO COMFORTABLE, BUS LEAVES EMPTY. Driver also in.", "SLIPPER SHORTAGE. \"They're all being worn,\" says shop."], "fancy": ["GUEST ANNOUNCED TO EMPTY ROOM. \"I felt marvelous,\" says guest.", "FORK FOUND THAT NOBODY CAN IDENTIFY. It's got nine prongs.", "DOG GETS TITLE. He's an earl. He's been told."], "odd": ["LAMP CHECKS IN. Lamp checks out. Different lamp.", "STAIRS SEEN IN LOT. Didn't go anywhere. Neither did witness.", "MAN SAYS GOOD NIGHT TO WALL. Wall says it back, but only to be nice."]}[k]
 	return l[int(G.flags.get("rested", 0)) % l.size()]
 
 

@@ -8,7 +8,7 @@ var yarn := Yarn.new()
 
 ## id: [what it's called, how much, what has to be done first, what Walt's written, what he's written since, where to stand and look at it]
 const JOBS := {
-	"sign": ["The sign", 8, "", "It says we have no room. We always have no room. I'd like it to say there's a bit.", "Some vacancy. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
+	"sign": ["The sign", 8, "", "It says we have no room. We always have no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
 	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Needs digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
 	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come around to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
 	"cabin1": ["Cabin A", 14, "", "Over the road, boarded up since '74. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
@@ -105,7 +105,7 @@ func _cabin(p: Place, i: int) -> void:
 		p.spots["door%d" % (21 + i)] = Vector3(x + 3.5, 0, TOP + 7.0)
 	else:
 		p.door(x + 3, TOP + 5, 0, {"c": "6a5a4a", "lock": "shut"})
-		s.town.add("m_boards", x + 3.5, TOP + 5.02, 0, {}, {"id": "cabin%d" % (i + 1), "name": "Cabin " + "ABCD"[i], "look": ["Boarded up. There's a card in the window. Back in 1974.", "Boarded up. There's a tree growing out of it. The tree looks settled.", "Boarded up. It hums, if you lean on it.", "Boarded up. The door's only painted on. The handle's painted warm."][i]})
+		s.town.add("m_boards", x + 3.5, TOP + 5.02, 0, {}, {"id": "cabin%d" % (i + 1), "name": "Cabin " + "ABCD"[i], "look": ["Boarded up. There's a card in the window. BACK IN 1974.", "Boarded up. There's a tree growing out of it. The tree looks settled.", "Boarded up. It hums, if you lean on it.", "Boarded up. The door's only painted on. The handle's painted warm."][i]})
 		for k in 3: s.town.add("m_weeds", x + 0.4 + k * 1.9, TOP + 5.6 + (k % 2) * 0.4, k * 60 + i * 30, {}, {})
 		if i == 1: s.town.add("tree", x + 2.0, TOP + 2.2, 40, {}, {"s": 0.9, "y": 1.6})
 
@@ -246,7 +246,7 @@ func given(id: String) -> void:
 
 
 const SAID := {
-	"sign": [["Walt", "There. Some vacancy. First time in a hundred and eleven years we've said so."], ["Walt", "Seems only polite. You never know who's looking for a place."]],
+	"sign": [["Walt", "There. SOME VACANCY. First time in a hundred and eleven years we've said so."], ["Walt", "Seems only polite. You never know who's looking for a place."]],
 	"garden": [["Walt", "I put the seeds in and I turned around to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
 	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we don't have."]],
 	"cabin1": [["Walt", "Boards are off. There was a kettle on in there. Still warm."], ["Walt", "I had a letter this morning. \"Dear Sir. Is it true you have cabins. I am rather tall. Yours, a Lighthouse.\""], ["You", "A lighthouse?"], ["Walt", "It's enclosed a deposit. In herring."], "There's somebody in Cabin A. You can go in whenever you like, and there's a dream in there to do."],

@@ -79,7 +79,7 @@ func put_right(id: String) -> void:
 
 func _hello(_id: String) -> void:
 	g.cam(Vector3(34, 4, 26), 34.0)
-	await g.talk(["A town square, about teatime. There's a general in the middle of it, on a block. He's pointing. He's got a pigeon on his hat."])
+	await g.talk(["A town square, late in the afternoon. There's a general in the middle of it, on a block. He's pointing. He's got a pigeon on his hat."])
 	g.cam_back()
 	await g.talk([["The General", "HALT!"], "You weren't moving.", ["The General", "Quite right. Neither am I. Bronze. One gets used to it. One hasn't a choice."], ["You", "What did you do, to get a statue?"], ["The General", "I..."], ["The General", "Do you know, it's been so long. I expect it was brave. It's on the plaque. I can't see the plaque. I'm standing on it."],
 		["You", "What are you pointing at?"], ["The General", "THE ENEMY! ...Or possibly the future. My arm knows. It won't say."]])
@@ -149,7 +149,7 @@ func _hello2(_id: String) -> void:
 	Sound.play("creak", 0.0, 0.7)
 	Sound.play("boom", -6.0, 1.2)
 	g.stage.shake = 0.6
-	await g.talk(["It comes down. It comes down an inch at a time, with a noise like a gate remembering something, and there's a hundred years of dust in the elbow, and it goes up like a flock.", ["The General", "It's DOWN!"], ["The General", "I can see my own hand! Hello! It's been pointing at me with the other three!"], ["The General", "Right. By the left. I shall want a hand off this thing. I haven't done a step since the old king."]])
+	await g.talk(["It comes down. It comes down an inch at a time, with a noise like a gate remembering something, and there's a hundred years of dust in the elbow, and it goes up like a flock.", ["The General", "It's DOWN!"], ["The General", "I can see my own hand! Hello! It's been pointing at me with the other three!"], ["The General", "Right. By the left. I shall want a hand off this thing. I haven't taken a step since 1911."]])
 	_march()
 
 
@@ -206,4 +206,4 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["The line's down to eleven. The man with the loaf's gone home! His cab waited!", "They've put somebody else on the plinth. It's a bun.", "Maneuvers! The pigeons are the enemy. They're winning. They've got the hat."]
+func again_lines() -> Array: return ["The line's down to four. The man with the loaf's gone home! His cab waited!", "They've put somebody else on the plinth. It's a bun.", "Maneuvers! The pigeons are the enemy. They're winning. They've got the hat."]
