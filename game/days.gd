@@ -129,7 +129,7 @@ func _hello(_id: String) -> void:
 	await g.go("town", "in", 45.0, "overlook", ["Day one", "Yawning Gap"])
 	await _bus()
 	var pim := s.town.p.person("Pim", 16.0, 42.4, 270)
-	g.cam(pim)
+	g.cam(pim, 8.5)
 	await g.walk(pim, Vector3(12.6, 0, 42.2), 4.2, 270)
 	await g.talk([["Pim", "You got off the bus! Nobody gets off the bus. People get off the bus, but not like that."], ["Pim", "You're the new housekeeper. I can tell. Tourists look at the mesas first. You looked at the gutters."],
 		["Pim", "I'm Pim. I do the paper. I write it and print it and deliver it, and I'm the weather."],
@@ -143,7 +143,7 @@ func _bus() -> void:
 	var t := s.town.p
 	var bus := t.put("bus", 12.6, 47.6, 270, {}, {"free": true})
 	bus.set_meta("always", true)
-	g.cam(Vector3(13.5, 0, 45.0), 15.0)
+	g.cam(Vector3(13.5, 0, 44.4), 12.5)
 	while g.ui.view.modulate.a > 0.05 and is_instance_valid(bus): await g.get_tree().process_frame # the picture's still up
 	if not is_instance_valid(bus): return
 	await g.talk([["The Driver", "Yawning Gap. You're sure?"], ["You", "I've got a job here."], ["The Driver", "I'm not turning the engine off. I shut my eyes at this stop once, just while a lady found her change."],

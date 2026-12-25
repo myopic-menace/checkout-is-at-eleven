@@ -158,7 +158,7 @@ func _along(c: Node3D, to: Vector3) -> void:
 
 func _yours(id: String) -> void:
 	await g.talk(["It's by your bed. It's a bit to one side.", "Your bed's been made. It's got corners on it. They're YOUR corners. Nobody else does the little tuck.", "There's a swan on the seat. It's the best one yet, and it's holding a card, off your own cart. It says HOUSEKEEPING.",
-		"You've done every bed in this motel. It hadn't crossed your mind that there was one nobody did."])
+		"You've made every bed in this motel, and you still don't know where to look when somebody makes yours."])
 	Sound.play("good")
 	park(Vector3(54.4, 0, 6.2))
 	_sit()

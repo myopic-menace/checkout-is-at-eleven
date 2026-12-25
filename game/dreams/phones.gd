@@ -207,7 +207,7 @@ func _call(_id: String) -> void:
 	Sound.play("ring", 0.0, 0.7)
 	await g.talk([func() -> void: _big(true), "Between you, you get the receiver off. It takes both arms and a foot."])
 	Sound.play("clunk")
-	await g.talk([["Theo", "Danny? It's me. I'm sorry, I meant to, I was going to, there was a..."], ["The Phone", "Teddy! You'll never guess. Guess."], ["Theo", "...What?"], ["The Phone", "I found the walkie-talkie. It was in Mom's attic. It still WORKS. I've been talking into it for an hour, but there's nobody on the other one."], ["Theo", "Is that... is that why you called? Six years ago?"], ["The Phone", "Yeah! Why, what did you think it was?"]])
+	await g.talk([g.cam_back, ["Theo", "Danny? It's me. I'm sorry, I meant to, I was going to, there was a..."], ["The Phone", "Teddy! You'll never guess. Guess."], ["Theo", "...What?"], ["The Phone", "I found the walkie-talkie. It was in Mom's attic. It still WORKS. I've been talking into it for an hour, but there's nobody on the other one."], ["Theo", "Is that... is that why you called? Six years ago?"], ["The Phone", "Yeah! Why, what did you think it was?"]])
 	await g.ask("Theo", "(he looks at you, with his hand over the receiver) What do I SAY?", ["\"Over.\"", "\"Come in, Danny.\"", "\"I'm here.\""])
 	await g.talk([["Theo", "Come in, Danny. Reading you. Reading you loud and... I'm here. I'm here. Over."]])
 	if g.robot == null:

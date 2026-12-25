@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.12.12"
+const VERSION := "0.12.13"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -558,7 +558,7 @@ func talk(lines: Array) -> void:
 	await _floor()
 	_wordy = {}
 	for l: Variant in lines: if l is Array and l[0] != "You": _wordy[l[0]] = _wordy.get(l[0], 0) + 1
-	_between.assign(_wordy.keys() if lines.size() > 1 else [])
+	_between.assign(_wordy.keys() if lines.size() > 1 or _came > 0.0 else []) # one more word from somebody it's already on doesn't lose them
 	for l: Variant in lines:
 		if l is Callable:
 			_talking = false # it might have something to say itself
@@ -647,6 +647,7 @@ func _face_of(n: Node3D) -> Vector3:
 
 
 const CLOSE := 7.6 # how much there is to see, up and down, when two people are talking. It's 14 the rest of the time
+const CLOSE_DREAM := 8.6
 var _between: Array[String] = [] # who's in it, besides you
 var _middle := Vector3.ZERO
 var _shown: Array[Node3D] = [] # who the picture's been set up round
@@ -655,11 +656,11 @@ var _how_close := 1.0
 
 
 ## In town, the camera comes in when somebody's got more than a word to say to you, and takes in all of them that are near.
-## A scene that's picked its own view keeps it. Dreams do it their own way.
+## A scene that's picked its own view keeps it. In a dream it doesn't come in as far, and leaves room for whoever's the size of a house.
 func _come_in(dt: float, eye: Node3D) -> float:
 	_came = maxf(0.0, _came - dt)
 	var own := eye != null and (eye is not Person or absf(stage.want_zoom - home_zoom()) > 0.1)
-	if place.bright or own or game_on != null or riding != null: _came = 0.0
+	if own or game_on != null or riding != null: _came = 0.0
 	elif ui.talk.visible and not _between.is_empty():
 		var c: Vector3 = you.global_position if eye == null else eye.global_position
 		var box := AABB(c, Vector3.ZERO)
@@ -671,6 +672,9 @@ func _come_in(dt: float, eye: Node3D) -> float:
 			box = box.expand(b.global_position)
 			all.append(b.global_position)
 			who_.append(b)
+			if place.bright and _size(b) > 2.2:
+				all.append(b.global_position + Vector3(0, _size(b) - 1.6, 0))
+				box = box.expand(all[-1])
 		if all.size() > 1:
 			if _came <= 0.0: _side_step = _beside(body(_between[0]) as Person) if eye == null else Vector3.INF
 			_middle = box.get_center()
@@ -681,10 +685,20 @@ func _come_in(dt: float, eye: Node3D) -> float:
 			for q in all:
 				far = maxf(far, absf((q - _middle).dot(stage.cam.global_basis.x)))
 				deep = maxf(deep, absf((q - _middle).dot(stage.cam.global_basis.y)))
-			_how_close = clampf(maxf(CLOSE, maxf(far * 1.5 + 3.0, deep * 2.6 + 5.4)) * Settings.near / stage.want_zoom, 0.4, 0.98)
+			_how_close = clampf(maxf(CLOSE_DREAM if place.bright else CLOSE, maxf(far * 1.5 + 3.0, deep * 2.6 + 5.4)) * Settings.near / stage.want_zoom, 0.4, 0.98)
 	if _came <= 0.0: _side_step = Vector3.INF
 	elif _side_step != Vector3.INF: _step_over(dt)
 	return _how_close if _came > 0.0 else 1.0
+
+
+## How big somebody is, whichever way's the longest. Measured once.
+func _size(b: Node3D) -> float:
+	if b is Person: return 1.7 * b.scale.y
+	if not b.has_meta("how_big"):
+		var most := 0.0
+		for v: VisualInstance3D in b.find_children("*", "GeometryInstance3D", true, false): most = maxf(most, (v.global_transform * v.get_aabb()).size[(v.global_transform * v.get_aabb()).size.max_axis_index()])
+		b.set_meta("how_big", most)
+	return b.get_meta("how_big")
 
 
 var _side_step := Vector3.INF
