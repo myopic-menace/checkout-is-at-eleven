@@ -192,7 +192,7 @@ func _wall_door(id: String, z: int, end := 0.0) -> void:
 
 func _pair(id: String, x: float, z: float, called: String, turn := 180.0) -> void:
 	_shoes = []
-	for i in 2: _shoes.append(_put("hw_shoe", x - 0.18 + i * 0.36, z, turn, {"n": i}, {"s": 1.35}))
+	for i in 2: _shoes.append(_put("hw_shoe", x - 0.13 + i * 0.26, z, turn, {"n": i}, {"s": 0.85}))
 	p.add_thing(id, _shoes[0], called, "Size nine. They're scuffed on the inside of the left one, from kicking a brake off.", 1.5)
 	p.things[id].at = Vector3(x, 0, z)
 
@@ -545,7 +545,7 @@ func in_town() -> void:
 	if not there:
 		t.remove("nines")
 		return
-	var n := t.put("hw_shoe", at.x, at.z, 20 if at.x < 39.0 else 180, {"n": 0}, {"id": "nines", "name": "A pair of shoes", "free": true, "s": 1.35, "look": "Size nine. They weren't here yesterday. They're side by side by the chair, very neat, looking up at it." if at.x < 39.0 else "Size nine. Their toes are pointing at the door."})
+	var n := t.put("hw_shoe", at.x, at.z, 20 if at.x < 39.0 else 180, {"n": 0}, {"id": "nines", "name": "A pair of shoes", "free": true, "s": 0.85, "look": "Size nine. They weren't here yesterday. They're side by side by the chair, very neat, looking up at it." if at.x < 39.0 else "Size nine. Their toes are pointing at the door."})
 	var b := Kit.prop("hw_shoe", {"n": 1})
 	b.position = Vector3(0.28, 0, 0)
 	n.add_child(b)

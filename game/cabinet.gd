@@ -67,7 +67,7 @@ static func deal(k: String, n: int) -> Mini:
 		"ease":
 			o["rounds"] = [["The shoulder", 0.86], ["The elbow", 0.76], ["That one finger", 0.68]].slice(0, 2 + mini(n / 2, 1))
 			return Small3.Ease.new(o)
-	o.merge({"rival": "The Machine", "asked": Gameshow.ASKED, "quips": ["BEEP. That was me.", "I am a box, and I knew that.", "I have been here since 1981. I've had time.", "BEEP BEEP.", "I do not have a thumb. Think about that."],
+	o.merge({"rival": "The Machine", "crowd": "guests", "asked": Gameshow.ASKED, "quips": ["BEEP. That was me.", "I am a box, and I knew that.", "I have been here since 1981. I've had time.", "BEEP BEEP.", "I do not have a thumb. Think about that."],
 		"cheers": ["CORRECT. I'm flashing.", "YES. A little light's come on.", "RIGHT. I'd clap.", "CORRECT. Tell nobody.", "YES. I felt that in my coin slot."], "jump": "ELEVEN. ...I was adding something up."})
 	return Buzz.new(o)
 

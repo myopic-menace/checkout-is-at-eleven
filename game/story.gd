@@ -39,6 +39,7 @@ var between: Between # and what goes on between them
 var manner: Manner # what sort of a place it's got to be
 var cats: Cats # there are five
 var nods: Nods # and there's somebody else's van
+var neighbors: Neighbors # what they say as you go by
 var calls: Calls # and the telephone in the lot
 var favors: Favors # and what everybody's got going on
 var running := false
@@ -84,6 +85,8 @@ func _init() -> void:
 	cats.s = self
 	nods = Nods.new()
 	nods.s = self
+	neighbors = Neighbors.new()
+	neighbors.s = self
 	calls = Calls.new()
 	calls.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
@@ -157,7 +160,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, calls, favors]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, neighbors, calls, favors]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 	nights.ready()
@@ -344,11 +347,11 @@ func show_goal() -> void:
 	_shown = f.get("goal", "")
 	if _shown != "":
 		var near := town.whereabouts(f.at)
-		g.ui.goal(_shown, ("By %s." % near if near != "" else "") + ("  After that: %s" % now.goal if now.get("goal", "") != "" else ""))
+		g.ui.goal(_shown, ("By %s." % near if near != "" else "") + ("  Then: %s" % now.goal if now.get("goal", "") != "" else ""))
 		return
 	var l := targets(now)
 	var sub: String = now.get("sub", "")
-	if now.id == "rest": sub = ("All done. Have a wander, or go to bed. The night bell's by it." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
+	if now.id == "rest": sub = ("All done. Wander, go to bed, or ring the night bell." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
 	elif now.get("one", false): pass
 	elif l.size() > 1:
 		sub = _still(l, sub)
@@ -498,6 +501,7 @@ func tick(dt: float) -> void:
 		later.tick(dt)
 		staff.tick(dt)
 		if G.place == "town": strays.tick()
+		neighbors.tick(dt)
 		between.tick(dt)
 	rounds.tick(dt)
 	fixup.tick(dt)
@@ -563,9 +567,26 @@ func _arrow() -> void:
 		var first := d.via(g.ui.target) # the arrow goes straight to it all the same
 		if first != g.ui.target: g.ui.next = first
 	if not f.is_empty(): g.ui.target = g.place.things[f.at].at + Vector3(0, 2.4, 0)
-	if G.place == "town" and not rounds.bell.on:
-		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
-			if g.place.things.has(id) and id != f.get("at", ""): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
+	if G.place == "town" and not rounds.bell.on: _pink(f.get("at", ""))
+
+
+var _pinned := "" # who the pink arrow's on
+
+
+## One pink arrow, to the nearest thing there is to do on the side. The rest are on the map. Never right beside the yellow one.
+func _pink(but: String) -> void:
+	var best := INF
+	var was := _pinned
+	_pinned = ""
+	for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
+		if not g.place.things.has(id) or id == but: continue
+		var at: Vector3 = g.place.things[id].at
+		if g.ui.target != null and Vector2(at.x - g.ui.target.x, at.z - g.ui.target.z).length() < 3.0: continue
+		var d := at.distance_to(g.you.position) - (2.0 if id == was else 0.0) # so it doesn't go back and forth between two
+		if d < best:
+			best = d
+			_pinned = id
+	if _pinned != "": g.ui.extra = [g.place.things[_pinned].at + Vector3(0, 2.4, 0)]
 
 
 func with_cart() -> bool:

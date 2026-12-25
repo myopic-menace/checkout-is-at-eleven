@@ -19,7 +19,7 @@ func steps() -> Array:
 		{"id": "burt", "goal": "Find Burt", "sub": "He's up on the stage. He's got a badge on.", "at": "@Burt", "do": _burt},
 		{"id": "quiz", "goal": "Round one", "sub": "You're his plus one. The Host has questions.", "at": "@The Host", "do": _quiz},
 		{"id": "wheel", "goal": "Round two", "sub": "Spin The Wheel. It's got feelings.", "at": "wheel", "verb": "Spin it", "do": _wheel},
-		{"id": "doors", "goal": "Round three", "sub": "Four doors, in any order. Not the gold one. Nobody ever picks the gold one.", "at": ["door_red", "door_teal", "door_green", "door_blue"], "verb": "Open it", "do": _door},
+		{"id": "doors", "goal": "Round three", "sub": "Four doors, in any order. Not the gold one.", "at": ["door_red", "door_teal", "door_green", "door_blue"], "verb": "Open it", "do": _door},
 		{"id": "gold", "goal": "Open the gold door", "sub": "Burt won't. He says there's a catch.", "at": "door_gold", "verb": "Open it", "do": _gold},
 		{"id": "deal", "goal": "Hear what The Host has to offer", "sub": "There's always an offer. It always comes at the worst moment.", "at": "@The Host", "do": _deal},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's come up through the floor, with lights on.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -46,7 +46,8 @@ func build() -> void:
 	for i in 40: # the house. It's full. It's cactuses
 		var side := -1.0 if i % 2 else 1.0
 		var row := i / 2 % 4
-		add("d_cactus", 48.0 + side * (21.5 + row * 3.2 + fmod(i * 0.7, 1.0)), 17.0 + (i / 8) * 4.6 + fmod(i * 1.9, 1.4), i * 40, {"n": i}, {"s": 0.8 + fmod(i * 0.37, 0.5), "solid": true})
+		var seat := Vector2(48.0 + side * (21.5 + row * 3.2 + fmod(i * 0.7, 1.0)), 17.0 + (i / 8) * 4.6 + fmod(i * 1.9, 1.4))
+		if seat.distance_to(Vector2(48.0 + side * 26.0, 14)) > 3.6: add("d_cactus", seat.x, seat.y, i * 40, {"n": i}, {"s": 0.8 + fmod(i * 0.37, 0.5), "solid": true})
 	who("Burt", 40.6, 24.6, 30)
 	add("d_podium", 40.4, 26.4, 0, {"t": "BURT"}, {"solid": true}); add("d_podium", 44.0, 26.4, 0, {"t": "FRIEND"}, {"solid": true})
 	being("The Host", 51.6, 23.6, 20, 1.25)
@@ -152,11 +153,11 @@ func _burt(_id: String) -> void:
 		["Burt", "They gave me my money back. It didn't help. So now I'm going to win it."], ["Burt", "And don't let me take the money. I always take the money."]])
 
 
-const ASKED := [["What time is checkout?", "Eleven.", ["Whenever.", "Tuesday.", "When it stops raining.", "Six, but gently."]], ["What do you say when you knock?", "\"Housekeeping!\"", ["\"Who is it?\"", "Nothing. You hum.", "\"I've got a warrant!\""]],
-	["What's left on the pillow?", "A mint.", ["A small ham.", "The bill.", "Somebody's uncle."]], ["What hangs on the door handle?", "The little sign.", ["A coat. It's yours.", "A bat.", "The other door handle."]],
-	["Finish it off: Do Not...", "Disturb.", ["Iron.", "Worry.", "Feed.", "Lend him money."]], ["What's got four corners and a fitted sheet?", "A bed.", ["Kansas.", "A pie.", "My last marriage."]],
-	["Where's the ice machine?", "Down the hall.", ["In your heart.", "It's shy.", "Ohio."]], ["What do you put out for the birds?", "Seed.", ["A chair.", "The cat.", "A strongly worded card."]],
-	["What's a vacuum FOR?", "The carpet.", ["Company.", "Soup.", "Sundays."]]]
+const ASKED := [["What time is checkout?", "Eleven.", ["Eleven-ish.", "Whenever.", "When it stops raining.", "Six, but gently."]], ["What do you say when you knock?", "\"Housekeeping!\"", ["\"Horsekeeping!\"", "Nothing. You hum.", "\"I've got a warrant!\""]],
+	["What's left on the pillow?", "A mint.", ["A small ham.", "A hint.", "Somebody's uncle."]], ["What hangs on the door handle?", "The little sign.", ["A coat. It's yours.", "The little sigh.", "The other door handle."]],
+	["Finish it off: Do Not...", "Disturb.", ["Iron.", "Disrobe.", "Feed.", "Lend him money."]], ["What's got four corners and a fitted sheet?", "A bed.", ["Kansas.", "A bread.", "My last marriage."]],
+	["Where's the ice machine?", "Down the hall.", ["In your heart.", "Down the wall.", "Ohio."]], ["What do you put out for the birds?", "Seed.", ["Speed.", "The cat.", "A strongly worded card."]],
+	["What's a vacuum FOR?", "The carpet.", ["Company.", "The car. Then the pet.", "Sundays."]]]
 
 
 func _quiz(_id: String) -> void:

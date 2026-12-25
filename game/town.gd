@@ -85,7 +85,7 @@ func build() -> Place:
 	add("bed", 51.5, 5.6, 0, {"c": "4a90a0"}, {"id": "yourbed", "name": "Your bed"})
 	p.put("dresser", 54.8, 4.6, 0, {}, {"id": "mirror", "name": "The mirror", "look": "."}); p.things["mirror"].use = true
 	add("rug", 53.0, 7.6, 0); add("bulb", 53, 7.4, 0, {"lc": "ffc890", "e": 1.6, "r": 6.0}, {"y": 2.3})
-	add("shelf", 55.4, 8.6, 270, {}, {"id": "shelf", "name": "Your shelf"})
+	add("shelf", 53.35, 4.3, 0, {}, {"id": "shelf", "name": "Your shelf"})
 	# the laundry
 	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
@@ -122,13 +122,13 @@ func build() -> Place:
 	p.put("counter", 83.6, 30.4, 90, {}, {"solid": true}); p.put("d_cards", 78.0, 32.0, 20, {}, {"id": "cards", "name": "The postcard rack", "look": "WISH YOU WERE HERE. WISH YOU WERE THERE. I'M NOT SURE WHERE YOU ARE."})
 	add("d_globes", 80.4, 30.0, 0, {}, {"id": "globes", "name": "Snow globes", "look": "Each one's got the motel in it. In one of them there's somebody looking at a snow globe."})
 	add("bulb", 80, 31, 0, {"lc": "ffdca0", "e": 1.8, "r": 8.0}, {"y": 2.3})
-	add("sign", 82.6, 37.0, 0, {"t": "GIFTS"})
+	add("sign", 85.2, 37.0, 0, {"t": "GIFTS"}) # clear of the door
 	# outside
 	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
-	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
+	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 41.1, 13.6, 0) # and nothing on the wall between 10 and 12
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
 	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. There's a goat up there. He looks as if he knows something."})
@@ -337,15 +337,15 @@ func notes() -> Array:
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
-	else: now_.append(["The diner's menu does something to your dreams, they say", false, "at:menu"])
+	else: now_.append(["Eat at the diner. They say it changes your dreams", false, "at:menu"])
 	# people
 	if s.regulars.expecting() != "": folk.append([s.regulars.expecting(), false])
 	sort.call(s.between.notes() + s.calls.notes(), folk)
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
-		folk.append(["Walt's got a list of what needs mending", s.fixup.many() == Fixup.JOBS.size(), "at:works"])
-		folk.append(["Kit does things for carts, if you've got tips to spend", false, "at:@Kit"])
+		folk.append(["Walt's list of what needs mending", s.fixup.many() == Fixup.JOBS.size(), "at:works"])
+		folk.append(["Kit does up carts, for tips", false, "at:@Kit"])
 	# things to find
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Kinds of soap, in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 else ""], soaps == 6])
@@ -355,7 +355,7 @@ func notes() -> Array:
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Postcards: %d of 12" % cards, cards == 12])
 	find += s.rounds.season.notes() + s.rounds.again.notes() + s.cats.notes()
-	if G.flags.has("pairs"): find.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
+	if G.flags.has("pairs"): find.append(["Dreams that have met: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	# and what's behind you
 	if s.rounds.made_up() > 0: far.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
 	far += s.manner.notes() + s.favors.past()
@@ -490,7 +490,9 @@ func _inch() -> void:
 
 func tick(dt: float) -> void:
 	_breath += dt
-	if p and is_instance_valid(p) and g.place == p: strolls.tick(dt)
+	if p and is_instance_valid(p) and g.place == p:
+		strolls.tick(dt)
+		s.favors.tick(dt)
 	if G.step_id == "room7" and g.busy == 0 and not G.flags.has("inch") and not G.did("pool_inch") and not s.rounds.sandbox.on() and p and g.place == p and g.you.position.distance_to(Vector3(31, 0, 26)) < 8.0: _inch()
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
@@ -509,7 +511,7 @@ func use(id: String) -> bool:
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
 		g.give(k)
-		await g.talk([("%s. That's somebody's. " % Keeps.called(k)) + ("(The pink arrow points to whose. It's in your notes, too.)" if UI.arrowed() else "(Your notes say whose.)")])
+		await g.talk(["%s. That's somebody's. (Whose is in your notes, and on the map.)" % Keeps.called(k)])
 		return true
 	if id.begins_with("@"):
 		await chat(id.substr(1))
@@ -548,6 +550,7 @@ func use(id: String) -> bool:
 			return true
 		"bell":
 			Sound.play("ding")
+			s.neighbors.saw("bell")
 			await g.talk(["Ding.", ["The Cart", "(squeak)"]] if g.cart.visible else ["Ding. Somewhere a long way under the floor, something turns over."])
 			return true
 		"register":
@@ -558,7 +561,9 @@ func use(id: String) -> bool:
 
 func mirror() -> void:
 	var m := Maker.new({"pick": G.flags.get("made", {}), "called": G.called})
+	var was := str(G.flags.get("made", {}))
 	await g.play(m)
+	if was != "{}" and str(G.flags.get("made", {})) != was: s.neighbors.saw("look")
 	g.dress()
 	G.save()
 
@@ -634,6 +639,9 @@ func chat(who: String) -> void:
 	had.append(str(new[0]))
 	if had.size() >= l.size(): _seen[k + " all"] = true
 	await g.talk(new[0] if new[0] is Array else [[who, new[0]]])
+
+
+func has_said(who: String, day: int, line: String) -> bool: return line in (_seen.get("%s%d" % [who, day + s.rounds.season.rested()], []) as Array)
 
 
 ## What people do when you come by again, and they've already told you.

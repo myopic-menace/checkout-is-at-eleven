@@ -247,6 +247,25 @@ func _open(g: Game, what: String) -> void:
 			c._soon = 0.0
 			c.n = {"cards": 0, "cards2": 2, "cards3": 1}[what]
 			c.back = what == "cards2"
+		"stop", "stop2", "stop3": # a paddle, and two directions
+			var c: Mini = load("res://favors/cross.gd").Stop.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.side = 1
+			c.gone = {"stop": 0.02, "stop2": 0.55, "stop3": 0.8}[what]
+			c.cars[0].merge({"far": 0.3, "calm": 9.0 if what != "stop" else 0.0, "n": 2 if what == "stop3" else 4}, true)
+			c.cars[1].merge({"far": 0.5, "calm": 9.0 if what == "stop3" else 0.0, "held": 0.8, "n": 1}, true)
+			if what == "stop2":
+				c.hid = 9.0
+				c.said = "HONK. It's gone in. Give it a moment."
+			elif what == "stop3": c.said = "The one on the right has gotten the knitting out."
+		"rock", "rock2", "rock3": # a machine that's got a grip on something
+			var c: Mini = load("res://favors/chips.gd").Rock.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.a = {"rock": 0.0, "rock2": 0.8, "rock3": 0.0}[what]
+			c.slips = {"rock": 0, "rock2": 2, "rock3": 3}[what]
+			if what != "rock": c.said = "It saw you! It's gotten a better grip. Look at something else."
 		"roll", "roll2": # six nights
 			var c: Mini = load("res://favors/sol.gd").Roll.new({})
 			g.play(c)
@@ -420,6 +439,10 @@ func _open(g: Game, what: String) -> void:
 		"basket": g.play(Small2.Basket.new({"head": "Mind your head", "n": 11}))
 		"chop": g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
 		"balance": g.play(Small2.Balance.new({"head": "Nine plates, no gravity", "n": 9}))
+		"balance_town": g.play(Small2.Balance.new({"head": "Eleven plates", "n": 11, "where": "town"}))
+		"stars": g.play(Small.Stars.new({"head": "Pegging out", "name": "The Great Sock", "stars": [Vector2(0.34, 0.04), Vector2(0.36, 0.42), Vector2(0.3, 0.72), Vector2(0.5, 0.94), Vector2(0.78, 0.86), Vector2(0.6, 0.6), Vector2(0.56, 0.06)]}))
+		"calls": g.play(Small.Board.new({"to": ["The vet", "Lost and found", "The weather report", "Theo, aged nine", "The bishop's mother"], "calls": [["Hello, I've lost a glove, a hat and most of March, and I've somebody here who'd like a word about it.", 1, "Good."]], "wrong": ["a", "b", "c", "d", "e"]}))
+		"another": Fuss.again(g)
 		"sled":
 			var sl := Small.Sled.new({})
 			g.play(sl)

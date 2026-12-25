@@ -96,6 +96,7 @@ class Far extends Mini:
 		up = maxf(0.0, up - dt)
 		hers = maxf(0.0, hers - dt)
 		if waves >= 3: count = minf(50.0, count + dt * (4.0 + count * 0.35) * (1.0 if not robot else 9.0))
+		if count >= 50.0 and other <= 0.0: Sound.play("whoosh", -16.0, 0.8) # that isn't either of you
 		if count >= 50.0: other = minf(3.4, other + dt * (1.0 if not robot else 9.0))
 		if other >= 3.4: end(1.0)
 

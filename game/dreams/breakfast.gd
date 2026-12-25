@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "bacon", "goal": "Get over the coffee", "sub": "The bacon would reach, if somebody ironed it flat.", "at": "curl", "tool": "iron", "do": _bacon, "no": {"vacuum": "It got most of the way up the hose and then thought better of it."}},
 		{"id": "steam", "goal": "Clear the steam", "sub": "It's hiding the pancakes. That's one for the vacuum.", "at": ["steam0", "steam1", "steam2"], "tool": "vacuum", "do": _steam, "no": {"iron": "It's made MORE steam."}},
 		{"id": "little", "goal": "See who was in the steam", "sub": "There's somebody very small and very patient by the bottom pancake.", "at": "@The Little Pancake", "do": _little},
-		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them. They're sticky, but they're springy: {use} as you land, and you fly up.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
+		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten. They're springy: {use} as you land, and you fly up.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
 		{"id": "harlan", "goal": "Have a word with Harlan", "sub": "He looks like a man who's only come for the chair.", "at": "@Harlan", "do": _harlan},
 		{"id": "ring", "goal": "Tell the kitchen to stop", "sub": "There's only one bell it listens to.", "at": "@The Bell", "do": _ring},
 		{"id": "late", "goal": "Clear some room on the table", "sub": "Bat the late ones away as they come around.", "at": ["late0", "late1", "late2", "late3", "late4"], "verb": "Bat it away", "do": _late},
@@ -51,6 +51,7 @@ func build() -> void:
 	# this side of the coffee
 	being("Sunny", 54.5, 50.4, 45, 1.5)
 	add("d_curl", 45.0, 46.6, 0, {}, {"id": "curl", "name": "Curly bacon", "fix": true, "free": true})
+	node("curl").position.y = -0.6 # it rests on its curl
 	p.things["curl"].reach = 3.4
 	p.block(Vector3(45, 0, 47.2), Vector3(5, 2, 1))
 	add("d_toast", 66, 50, 10, {"n": 0}, {"solid": true}); add("d_toast", 66, 50, 30, {"n": 1}); add("d_toast", 66, 50, 5, {"n": 2})
@@ -68,7 +69,7 @@ func build() -> void:
 	for i in 24:
 		var x := 3.0 + fmod(i * 13.7, 70.0)
 		var z := 2.0 + fmod(i * 8.3, 56.0)
-		if p.floor_at(Vector3(x, 0, z)) == 0.0 and [[56, 52, 4.0], [54.5, 50.4, 4.4], [38, 54, 3.8], [32, 50.5, 3.4], [66, 12, 6.0], [10, 8, 5.5], [28, 4.4, 3.4], [12, 36.6, 4.0]].all(func(q: Array) -> bool: return Vector2(x - q[0], z - q[1]).length() > q[2]): add("d_berry", x, z, i * 40, {"c": "3a4ab8" if i % 3 else "e83a5a"}, {"s": 1.2 + (i % 4) * 0.5, "solid": true})
+		if p.floor_at(Vector3(x, 0, z)) == 0.0 and [[56, 52, 4.0], [54.5, 50.4, 4.4], [38, 54, 3.8], [32, 50.5, 3.4], [66, 12, 6.0], [10, 8, 5.5], [28, 4.4, 3.4], [12, 36.6, 4.0], [25, 24, 15.0], [40, 34, 6.0], [41.6, 30, 4.6]].all(func(q: Array) -> bool: return Vector2(x - q[0], z - q[1]).length() > q[2]): add("d_berry", x, z, i * 40, {"c": "3a4ab8" if i % 3 else "e83a5a"}, {"s": 1.2 + (i % 4) * 0.5, "solid": true})
 	for i in 3: add("d_steam", [36.6, 41.6, 30.6][i], [38.0, 30.0, 38.6][i], i * 50, {"n": i}, {"id": "steam%d" % i, "name": "Steam", "fix": true, "s": 1.5, "look": "It's lovely and warm and you can't see a thing."})
 	for i in 3: p.things["steam%d" % i].reach = 2.8
 	being("The Little Pancake", FOOT.x, FOOT.y, 45, 1.0)

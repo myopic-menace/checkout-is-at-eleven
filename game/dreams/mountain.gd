@@ -50,7 +50,7 @@ func build() -> void:
 	who("Flo", 70.0, 76.0, 45)
 	being("The Left Mitten", 22.0, 30.6, 45, 1.5)
 	being("The Right Mitten", 18.0, 9.6, 60, 1.5)
-	_more = add("d_drape", 9, 1.0, 0, {"w": 17.0, "h": 15.0})
+	_more = add("d_drape", 9, -2.0, 0, {"w": 17.0, "h": 15.0})
 	_more.position.y = -9.0
 	# the lift: poles all the way up, and a mitten for every seat
 	for i in 5:
@@ -59,8 +59,8 @@ func build() -> void:
 		add("d_liftpole", q.x + (5.0 if i == 0 else 2.0), q.z, 0, {}, {"solid": i != 4})
 	_cars = []
 	for i in 9: _cars.append(add("d_mitten", 0, 0, 0, {}, {"s": 2.0}))
-	for q: Array in [[4, 5, 16, 17, 0], [14, 2, 14, 12, 0], [2, 20, 12, 9, 90], [30, 2, 14, 11, 0], [44, 3, 15, 8, 0], [2, 40, 14, 9, 90], [2, 56, 14, 7, 90], [60, 5, 16, 7, 0]]: add("d_drape", q[0], q[1], q[4], {"w": float(q[2]), "h": float(q[3])}, {})
-	add("d_lodge", 12.6, 4.8, 0, {}, {"id": "lodge", "name": "The lodge", "solid": true, "look": "SUMMIT LODGE. OPEN WHEN SOMEBODY GETS HERE. It's got cobwebs on the register. There's one name in it, in pencil. \"C. Just doing the towels.\""})
+	for q: Array in [[2, -1, 16, 17, 0], [15, -1.6, 14, 12, 0], [2, 20, 12, 9, 90], [30, 2, 14, 11, 0], [44, 3, 15, 8, 0], [2, 40, 14, 9, 90], [2, 56, 14, 7, 90], [60, 5, 16, 7, 0]]: add("d_drape", q[0], q[1], q[4], {"w": float(q[2]), "h": float(q[3])}, {})
+	add("d_lodge", 12.6, 5.6, 0, {}, {"id": "lodge", "name": "The lodge", "solid": true, "look": "SUMMIT LODGE. OPEN WHEN SOMEBODY GETS HERE. It's got cobwebs on the register. There's one name in it, in pencil. \"C. Just doing the towels.\""})
 	p.things["lodge"].reach = 5.0
 	add("d_bench", 17.8, 14.6, 45, {}, {"id": "seat", "name": "A bench", "solid": true}); p.things["seat"].reach = 2.0
 	add("d_tray", 13.0, 21.4, 40, {}, {"id": "tray", "name": "A tea tray"}); p.things["tray"].reach = 2.0
@@ -70,7 +70,7 @@ func build() -> void:
 		var ok := Vector2(x, z).distance_to(Vector2(76, 82)) > 8.0 and maxf(x, z - 4) > 24.0
 		for q: Array in TERRACES:
 			if absf(maxf(x, z - 4) - q[0]) < 3.0 or absf(x - q[2] - 2.5) < 5.0 and z > q[0] and z < q[0] + 18: ok = false
-		if ok: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.2})
+		if ok and Vector2(x, z).distance_to(Vector2(72, 8)) > 8.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.2})
 	for i in 5: add("d_hugepillow", [84, 90, 72, -8, -6][i], [30, 52, 8, 78, 96][i], i * 40, {}, {"y": 0.0, "s": 0.8 + (i % 2) * 0.4})
 	bed(64.0, 85.0, 90, "c8303a", true)
 	sock(7.0, 29.6)
@@ -240,7 +240,7 @@ class Foot extends Mini:
 		_next()
 
 	func _draw() -> void:
-		frame("Sitting down", "%s to stand on her foot, but only if she's getting up." % Controls.key("use"))
+		frame("Sitting down", "%s to stand on her foot, if she's getting up." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		var late := (n + 1.0) / SAID.size()
 		Small3.sky(self, r, Color("3a4a8a").lerp(Color("5a3a7a"), late), Color("f0a070").lerp(Color("ffd0a0"), late))

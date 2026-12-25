@@ -165,7 +165,7 @@ func build() -> void:
 	for i in 22:
 		var q := Vector2(4.0 + fmod(i * 23.9, 64.0), 5.0 + fmod(i * 15.7, 44.0))
 		if q.distance_to(Vector2(38, 40)) > 12.0 and q.distance_to(Vector2(22, 32)) > 9.0 and q.y < 46.0 and not _by_things(q): add("pine", q.x, q.y, i * 40, {"n": i % 3}, {"solid": true, "s": 1.1})
-	for i in 7: add("x_drift", [4.0, 28.0, 46.0, 66.0, 30.0, 68.0, 20.0][i], [30.0, 50.0, 48.0, 44.0, 13.0, 8.0, 46.0][i], i * 50, {}, {})
+	for i in 7: add("x_drift", [4.0, 28.0, 46.0, 71.0, 21.0, 77.0, 20.0][i], [30.0, 50.0, 48.0, 42.0, 14.0, 10.0, 46.0][i], i * 50, {}, {})
 	add("radio", 45.0, 38.0, 200, {}, {"id": "radio", "name": "A radio", "s": 2.2, "look": "It's warming up. So's the man in it."})
 	add("x_drift", 33.0, 18.4, 0, {}, {"id": "sled", "name": "A sled", "s": 0.6, "look": "There's a sled in it. It's been waiting since last year."})
 	p.things["sled"].reach = 2.2
@@ -259,7 +259,7 @@ func _mitt(id: String) -> void:
 
 
 func _radio(_id: String) -> void:
-	Sound.play("static", -14.0)
+	Sound.play("crackle", -14.0)
 	await g.talk(["It crackles. Somebody rustles a very long piece of paper.", "\"...and it's six o'clock, and well, folks. Have you looked out of your window?\"", "\"I've got the list here. Number Four Elementary: closed. Pine Street: closed. Saint Agnes: closed. The dentist: CLOSED.\""])
 	Sound.play("cheer", -14.0, 1.4)
 	await g.talk(["A long way off, in one of the houses, there's a noise. It's a very high noise. It goes on for some time.", ["Winter", "What's that? Is somebody hurt?"], ["You", "No."], "There's another. There's one over there. They're going off all down the valley, like kettles.", ["Winter", "...I'd better go. That'll be the shovels."], ["You", "Stay there. Don't move. I'm going to have a look."]])
