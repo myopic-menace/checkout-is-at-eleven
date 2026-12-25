@@ -638,6 +638,18 @@ func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
 	var a0 := a - along * t
 	var b0 := a + along * (1.0 + t)
 	var cap := Color("1d1a1c")
+	# Whatever ends inside another wall stops a hair short of its face, or the two flicker. The same goes for the top, under a roof.
+	var hair := 0.01
+	var at := Vector3i(k.x, k.y, 1 - k.z)
+	var step := Vector3i(1, 0, 0) if k.z == 0 else Vector3i(0, 1, 0)
+	var over := Vector3i(0, 1, 0) if k.z == 0 else Vector3i(1, 0, 0) # towards the "front" side
+	var a_front := along * (hair if edges.has(at) else 0.0)
+	var a_back := along * (hair if edges.has(at - over) else 0.0)
+	var b_front := along * (hair if edges.has(at + step) else 0.0)
+	var b_back := along * (hair if edges.has(at + step - over) else 0.0)
+	var a_end := a_front.max(a_back)
+	var b_end := b_front.max(b_back)
+	var roofed: bool = tall > CUT and h.o.get("roof", "gable") != "none"
 	for s: Array in spans:
 		var lo := Vector3(0, s[0], 0)
 		var hi := Vector3(0, s[1], 0)
@@ -648,15 +660,21 @@ func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
 				m.quad(p + o + lo, q + o + lo, q + o + hi, p + o + hi, side[0], side[1], 0.0, Vector2(u, s[0]))
 			else:
 				m.quad(q + o + lo, p + o + lo, p + o + hi, q + o + hi, side[0], side[1], 0.0, Vector2(u, s[0]))
-		paint.call(a0, b0, front, 1.0)
-		paint.call(a0, b0, back, -1.0)
+		paint.call(a0 + a_front, b0 - b_front, front, 1.0)
+		paint.call(a0 + a_back, b0 - b_back, back, -1.0)
 		var o2 := out * t
-		m.quad(a0 + o2 + hi, b0 + o2 + hi, b0 - o2 + hi, a0 - o2 + hi, cap if s[1] == tall else (front[0] as Color).lightened(0.15)) if k.z == 0 else m.quad(b0 + o2 + hi, a0 + o2 + hi, a0 - o2 + hi, b0 - o2 + hi, cap if s[1] == tall else (front[0] as Color).lightened(0.15))
+		var o3 := out * (t - (hair if roofed else 0.0))
+		var a1 := a0 + (a_end if roofed else Vector3.ZERO)
+		var b1 := b0 - (b_end if roofed else Vector3.ZERO)
+		var hi1 := hi - Vector3(0, hair * 2.0 if roofed else 0.0, 0) # and lower, so that nothing shows through between
+		var top: Color = cap if s[1] == tall else (front[0] as Color).lightened(0.15)
+		if k.z == 0: m.quad(a1 + o3 + hi1, b1 + o3 + hi1, b1 - o3 + hi1, a1 - o3 + hi1, top)
+		else: m.quad(b1 + o3 + hi1, a1 + o3 + hi1, a1 - o3 + hi1, b1 - o3 + hi1, top)
 		if s[0] > 0.0:
 			m.quad(a0 - o2 + lo, b0 - o2 + lo, b0 + o2 + lo, a0 + o2 + lo, (front[0] as Color).darkened(0.4))
 		for end: Vector3 in [a0, b0]:
 			var sg := -1.0 if end == a0 else 1.0
-			var x := end
+			var x := end + a_end if end == a0 else end - b_end
 			var p1 := x + o2 * sg
 			var p2 := x - o2 * sg
 			if k.z == 1:

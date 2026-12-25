@@ -14,7 +14,8 @@ var story: Story
 var place: Place
 var you: Person
 var cart: Node3D
-var busy := 0 # above nothing, the player can't walk
+var busy := 0: # above nothing, the player can't walk
+	set(n): busy = maxi(0, n) # whatever's let go of twice can't be owed one
 var near := "" # what'd be used
 var riding: Node3D # who's carrying you
 var ride_y := 0.0
@@ -65,6 +66,7 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	Controls.set_up()
 	Input.joy_connection_changed.connect(func(_id: int, there: bool) -> void:
+		if not there: _let_go_of_it()
 		if there or not Controls.pad or not Input.get_connected_joypads().is_empty() or not playing or robot: return
 		pause("Your controller's nodded off. It'll all wait till it's back, or a keyboard does just as well.") # flat batteries, or somebody's sat on the wire
 		if not get_tree().paused: ui.toast("Your controller's nodded off", "A keyboard does just as well.", UI.AMBER)) # there's a page up that waits anyway
@@ -227,6 +229,7 @@ func pause(why := "It'll wait for you.") -> void:
 	var midway := busy > 0 # somebody's talking, or there's a game on: you can stop, but it isn't a place to save from
 	if midway and ui.over.get_child_count() > 0 and (ui.over.get_child(-1) as Mini).page_only: return
 	get_tree().paused = true
+	ui.stand_back()
 	var out := func() -> void: get_tree().paused = false; close_top()
 	Settings.save()
 	var rows: Array = [["Back to it", out]]
@@ -263,9 +266,18 @@ func _kept_or(then: Callable) -> void:
 		return
 	Sound.play("bad")
 	get_tree().paused = true
+	ui.stand_back()
 	var out := func() -> void: get_tree().paused = false; close_top()
 	_over(Mini.Menu.new({"head": "It wouldn't save", "sub": "There might be no room left on the disk. The last time it did save is still there.", "back": out,
 		"rows": [["Try again", func() -> void: out.call(); _kept_or(then)], ["Carry on playing", out], ["Go anyway", func() -> void: out.call(); then.call(), 0, "You'd start from the last time it saved."]]}))
+
+
+## Whatever was being held when the controller went isn't anymore, or you'd walk on into a wall.
+func _let_go_of_it() -> void:
+	for a: StringName in InputMap.get_actions(): if Input.is_action_pressed(a): Input.action_release(a)
+	Nudge.let_go()
+	_running = false
+	_going = Vector3.ZERO
 
 
 ## A page that goes on while everything else has stopped.
@@ -320,7 +332,9 @@ func settings() -> void:
 			Settings.save(), 1, "Pictures a second. Fewer is kinder to a battery."],
 		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), 1],
 		[func() -> String: return "Wobbles: " + on.call(Settings.wobble), flip.call("wobble"), 1, "When something enormous lands, the picture jumps. Or not."],
-		["Put them back how they were", func() -> void: Settings.back_to_usual(), 0, "Everything on this page. Your buttons stay where you put them."],
+		["Put them back how they were", func() -> void:
+			var put := func() -> void: close_top(); Settings.back_to_usual()
+			_over(Mini.Menu.new({"head": "All of them?", "sub": "Everything on the settings page goes back to how it came.", "rows": [["Put them back", put], ["Leave them", close_top]], "back": close_top, "at": 1, "shade": 0.8})), 0, "Everything on this page. Your buttons stay where you put them."],
 		["Done", close_top]]
 	_over(Mini.Menu.new({"head": "Settings", "sub": "Challenge, words, talking, running and buttons go with your saved game." if playing else "", "rows": rows, "back": close_top, "shade": 0.8}))
 
@@ -632,6 +646,8 @@ func ask(who: String, text: String, options: Array, out := -1) -> int:
 
 func bark(text: String, who: Node3D = null, lift := 2.05) -> void:
 	ui.bark(who if who else you, text, UI.TEXT, lift)
+	var name_: String = "You" if who == null or who == you else who.who if who is Person else ""
+	Said.note(Cast.called(name_) if name_ in ["", "You"] else str(place.things.get("@" + name_, {}).get("name", name_)), text, Cast.ink(name_) if name_ != "" else UI.DIM)
 
 
 func play(m: Mini) -> float:
@@ -822,6 +838,7 @@ func _process(dt: float) -> void:
 		ride.off()
 		_going = Vector3.ZERO
 		if you.speed > 0.0 and riding == null: you.speed = 0.0
+	_nobody_left(dt)
 	story.tick(dt)
 	_carry(dt)
 	place.tick(dt, you.position)
@@ -847,6 +864,29 @@ func _process(dt: float) -> void:
 	Sound.hushed = ui.talk.visible and playing
 	ui.clock.text = story.clock() if playing else ""
 	ui.hints.text = _teach(dt)
+
+
+## A safety net. If something's over and forgot to let go of you, nobody should have to shut the game to get out of it. Whatever's
+## really going on says something, moves somebody or has a page up long before this runs out.
+const LONG_ENOUGH := 15.0
+const TOO_LONG := 40.0 # whoever happens to be walking past can't hold it up for longer than this
+var _idle := 0.0
+var _waited := 0.0
+
+func _nobody_left(dt: float) -> void:
+	var on := busy == 0 or not playing or ui.talk.visible or ui.over.get_child_count() > 0 or ui.black.color.a > 0.05 or ui.card.modulate.a > 0.05 or ui.view.modulate.a > 0.05 \
+			or you.speed > 0.0 or jump > 0.0
+	_waited = 0.0 if on else _waited + dt
+	_idle = 0.0 if on or place.folk.values().any(func(p: Variant) -> bool: return is_instance_valid(p) and p is Person and p.speed > 0.0 and p.visible and p.position.distance_to(you.position) < 25.0) else _idle + dt
+	if _idle < LONG_ENOUGH and _waited < TOO_LONG: return
+	_idle = 0.0
+	_waited = 0.0
+	push_warning("nobody let go of you: busy %d, at %s in %s" % [busy, G.step_id, G.place])
+	if robot and robot.has_method("fail"): robot.fail("nobody let go of you, at %s in %s" % [G.step_id, G.place])
+	busy = 0
+	_talking = false
+	cam_back()
+	if riding == null: you.pose = "stand"
 
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.

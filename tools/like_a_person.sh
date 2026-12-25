@@ -8,8 +8,8 @@ godot --headless --path game --import > build/import.log 2>&1 # without this a f
 part() { # name, options
   local home log; home=$(mktemp -d); log=build/person-$1.log; SECONDS=0
   HOME=$home XDG_DATA_HOME=$home timeout 900 godot --headless --fixed-fps 30 --path game res://tests/person.tscn -- "${@:2}" > "$log" 2>&1
-  if grep -q "PERSON PASSED" "$log" && ! grep -q "SCRIPT ERROR\|^LOOK" "$log"; then echo "$1: finished in ${SECONDS}s"; touch "build/person-$1.ok"; else
-    echo "$1: FAILED after ${SECONDS}s"; grep -A3 "SCRIPT ERROR\|^LOOK\|WRONG\|PRESSING\|PERSON FAILED" "$log" | tail -30; fi
+  if grep -q "PERSON PASSED" "$log" && ! grep -q "SCRIPT ERROR\|nobody let go of you\|^LOOK" "$log"; then echo "$1: finished in ${SECONDS}s"; touch "build/person-$1.ok"; else
+    echo "$1: FAILED after ${SECONDS}s"; grep -A3 "SCRIPT ERROR\|^LOOK\|nobody let go of you\|WRONG\|PRESSING\|PERSON FAILED" "$log" | tail -30; fi
 }
 parts=(
   "first --until=five --gait=walk --seed=3"
