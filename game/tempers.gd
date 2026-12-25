@@ -151,7 +151,7 @@ const ALL := {
 		"pals": ["{b} had thirds. And {b} WASHED UP. I've been telling people.", "I made {b}'s mom's soup. I'd never met her. {b} had one spoonful, and had to go outside."],
 		"row": ["{b} put salt on it. Before TASTING it. I was standing right there.", "{b} left the crusts. In a pile. FACING me."],
 		"sweet": ["I did {b}'s pie with a little pastry heart on. I told them it was a leaf.", "{b} came around the back for the recipe. I said there isn't one. We stood there and didn't have a recipe for an hour."],
-		"yes": ["You've made ME one? Nobody makes ME one! Oh, I'll do {b} a crumble. I'll do {b} a crumble this MINUTE.", "That's got love in it, that has. And a bit too much milk. Sit down."], "no": ["Say something, love. Are you hungry? Is that it?", "I can't be doing with a silence. I put a radio in it."]},
+		"yes": ["You've made ME one? Nobody makes ME one! Oh, I'll do {b} a crumble. I'll do {b} a crumble this MINUTE.", "That's got love in it, that has. And a bit too much milk. Sit down."], "no": ["Say something, would you? Are you hungry? Is that it?", "I can't be doing with a silence. I put a radio in it."]},
 	"orbit": {"love": "joke", "hate": "plain",
 		"pals": ["{b} sat at the counter till closing, hon. Didn't order. Just kept me company. I charged for the stool, but only the once.", "I tell {b} everything. It's all right, hon, {b} doesn't listen. It's perfect."],
 		"row": ["{b} snapped their fingers at me. I snapped mine back. We've got a RHYTHM going, but it isn't friendly.", "{b} told Mae the pie was \"fine\". I had to stand in the doorway with my arms out."],
