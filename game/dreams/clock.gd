@@ -171,16 +171,17 @@ func _hub(_id: String) -> void:
 	Sound.play("fizz")
 	g.cam(node("@The Clock"), 17.0)
 	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I've not stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a flashlight."],
-		["The Clock", "Do you know what happens when I get to eleven?"], ["You", "Everybody checks out."], ["The Clock", "Everybody goes HOME. Every day. I do all that, I go all the way round, I get to the top, I ring my bell. And they pick up their bags."], ["The Clock", "So I thought, what if I didn't."],
-		["The Clock", "It's nice, ten to eleven. The coffee's on. Nobody's looking for their shoes."], ["You", "But then nobody can come BACK, either."], ["The Clock", "..."], ["The Clock", "How do you mean, back?"], ["You", "If they never leave. There's never a next one. There's nobody ever walks in the door."], "It thinks about this. You can hear it. It goes tk, tk, tk.",
-		["The Clock", "...I do like it when they walk in the door."], ["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She's not sat down since 1911, and she's FURIOUS."]])
+		["You", "It's been ten to eleven all night."], ["The Clock", "I'm WAITING. I was told to. He said, \"Don't you go to eleven till she's in.\""], ["You", "Who said?"], ["The Clock", "Small. Cold feet. He had me on his knee, and he wound me up with both hands."], ["The Clock", "And then he went away. And nobody's ever said I could stop."],
+		["You", "Till who's in?"], ["The Clock", "He didn't SAY. I assumed there'd be more information."], "It looks at the edge of the lake. It's been looking at the edge of the lake for some time.",
+		["You", "What did she say? The one who's coming?"], ["The Clock", "She said she'd be home at eleven."], ["You", "And you're not letting it be eleven."], ["The Clock", "..."], "It thinks about this. You can hear it. It goes tk, tk, tk.", ["The Clock", "...Oh, that poor WOMAN."],
+		["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She's not sat down since 1911, and she's FURIOUS."]])
 	g.cam_back()
 	_sec.visible = true
 
 
 func _land(_id: String) -> void:
 	_ashore()
-	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the ESCAPEMENT?"], ["You", "It didn't want everybody to go."], ["Walt", "..."], ["Walt", "There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
+	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the ESCAPEMENT?"], ["You", "It's waiting for somebody."], ["Walt", "It's a CLOCK."], ["You", "A boy told it to. He had cold feet."], ["Walt", "..."], ["Walt", "There's no boy. I'd have seen a boy."], "He looks at his boots. He looks at them quite hard.", ["Walt", "Well. There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
 
 
 func _angle() -> float:
@@ -254,9 +255,9 @@ func _struck(_id: String) -> void:
 
 
 func _watch(_id: String) -> void:
-	await g.talk([["Walt", "That was a screen door."], ["You", "I heard it."], ["Walt", "That was OUR screen door. That's the one that sticks."], ["Walt", "My mom drove the night bus. She said, I'll be home at eleven. And I'd sit on the stairs with the kitchen clock, on my knee. I used to wind it, to help."],
-		["You", "Was he ever late?"], ["Walt", "Not once. Eleven o'clock, every night, for nine years. Bang goes the door. \"Is that boy still UP?\""], ["Walt", "That's not the bit that's hard. The bit that's hard is, there was a last time I sat on the stairs. And nobody said. I was twelve, I expect I was tired. I just went to bed."],
-		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", ["Walt", "I've been fixing every blessed clock in this town for twenty-two years. So nobody'd get in, and find it was stopped, and think that nobody'd..."], ["Walt", "...Well."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
+	await g.talk([["Walt", "That was a screen door."], ["You", "I heard it."], ["Walt", "That was OUR screen door. That's the one that sticks."], ["Walt", "My mom drove the night bus. She said, I'll be home at eleven. And I'd sit on the stairs with the kitchen clock on my knee, and wind it, to help. I used to have a word with it."], ["You", "What did you say?"], ["Walt", "...I said, don't you go to eleven till she's in."],
+		["You", "Was she ever late?"], ["Walt", "Not once. Eleven o'clock, every night, for nine years. Bang goes the door. \"Is that boy still UP?\""], ["Walt", "That's not the bit that's hard. The bit that's hard is, there was a last time I sat on the stairs. And nobody said. I was twelve, I expect I was tired. I just went to bed. I never told the CLOCK."],
+		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", "He goes to the edge of the water. He clears his throat.", ["Walt", "She's in. All right? She's in. Thanks for holding on."], "A long way out, something that's been wound up for a very long time goes \"tk\", and lets go.", "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
 
 
 func _bed(_id: String) -> void:
