@@ -132,6 +132,7 @@ func _press(id: String) -> void:
 	g.stage.shake = 0.3
 	g.bark({"fold0": "Hot iron, long hem. There's a staircase under it.", "fold1": "It went flat with a sigh. An actual sigh.", "fold2": "Hospital corners at four thousand feet."}[id])
 	await g.wait(0.7)
+	if so_many("mountain_folds") == 2 and not s.rounds.on(key): await g.talk(["You've ironed some bacon, an ocean, a tablecloth and a canyon. It's the first actual SHEET you've done all week."])
 
 
 func _mitten(_id: String) -> void:

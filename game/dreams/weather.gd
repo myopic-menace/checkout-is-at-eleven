@@ -192,6 +192,7 @@ func _spill() -> void:
 
 func _caught(_id: String) -> void:
 	Sound.play("lock")
+	if not s.rounds.on(key): await g.talk(["That's a squirrel, seven stars, some pants, a joke, and now a storm. Nobody's ever said anything about a net."])
 	await g.talk([["The Cashier", "All in? Lid on? I'll put it all through together, then."]])
 	if G.flags.has("said_weather"): await g.talk([["The Thunder", "(all together, to itself) " + ["Here. I could carry you.", "Stay close. I like company.", "Far enough to wave at."][int(G.flags.said_weather)]]])
 	await _accordion()
