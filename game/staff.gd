@@ -99,7 +99,7 @@ func guests(here: Dictionary) -> void:
 			here.Flo = [63.6, 31.6, 160]
 		"mae2": here.Mae = [20.4, 16.0, 30]
 		"bev2": here.Bev = [25.4, 16.0, 30]
-		"pegs": here.Doris = [35.4, 27.4, 250] # out from behind the sign
+		"pegs": here.Doris = [34.2, 27.6, 160] # out from behind the sign
 		"stamp":
 			var who := ["Bev", "Leon", "Flo", "Gil", "Mavis", "Lou", "Pim", "Doris"]
 			for i in who.size(): here[who[i]] = [STAMPS[i].x + 1.8, STAMPS[i].y - 1.5, 30]

@@ -796,7 +796,10 @@ func _lean(dt: float) -> void:
 	if not ui.talk.visible or not is_instance_valid(heed) or not heed.is_visible_in_tree() or game_on: heed = null
 	if heed:
 		var at := _face_of(heed)
-		if at.distance_to(stage.focus) < EARSHOT and (_came <= 0.0 or not heed in _shown): to = stage.over_to(stage.focus, [you.global_position + Vector3(0, 0.9, 0), at])
+		if at.distance_to(stage.focus) < EARSHOT and (_came <= 0.0 or not heed in _shown):
+			var in_it: Array[Vector3] = [at]
+			if not is_instance_valid(stage.watch) or you.global_position.distance_to(stage.focus) < 12.0: in_it.push_front(you.global_position + Vector3(0, 0.9, 0)) # not if you're watching from a long way off
+			to = stage.over_to(stage.focus, in_it)
 	if _came > 0.0: to -= stage.cam.global_basis.y * stage.want_zoom * stage.want_close * 0.09 # up a bit, clear of the words
 	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
