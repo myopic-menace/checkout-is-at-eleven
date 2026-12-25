@@ -3,9 +3,9 @@ extends Favor
 
 const WRONG_SIDE := Vector3(65.25, 1.06, 28.25) # of the counter: the one with no stools
 const DOWN := {"Walt": "Soup says sit, I sit. I don't argue with a lunch.", "Doris": "I'm only down here till somebody tells me it wasn't me, dear.", "Lou": "I've been told to sit down by a soup. I've put it in the log. I didn't know what to put it under.",
-	"June": "I'm told it's compulsory. The curb is firm. Three stars.", "Pim": "I'm sitting UNDERCOVER.", "Leon": "I'm not very good at it on land.", "Flo": "I've been down here ten MINUTES! Is this what people DO?", "Dotty": "I only sat down to be polite, dear. Now I can't think how it undoes.",
-	"Reggie": "One doesn't SIT on a curb. One perches.", "Burt": "I'd like it put down that I sat first.", "Aldo": "It's lovely and cool! I can feel it right through my PANTS!", "Vera": "If it's a trap, it's a very comfortable one."}
-const REPLIES := [["YOU FIRST", "...I've got a pan on."], ["HELLO MAE", "...Hello."], ["MORE SALT", "There's PLENTY of salt."]]
+	"June": "I'm told it's compulsory. The curb is firm. Three stars.", "Pim": "I'm sitting undercover.", "Leon": "I'm not very good at it on land.", "Flo": "I've been down here ten minutes! Is this what people do?", "Dotty": "I only sat down to be polite, dear. Now I can't think how it undoes.",
+	"Reggie": "One doesn't sit on a curb. One perches.", "Burt": "I'd like it put down that I sat first.", "Aldo": "It's lovely and cool! I can feel it right through my pants!", "Vera": "If it's a trap, it's a very comfortable one."}
+const REPLIES := [["YOU FIRST", "...I've got a pan on."], ["HELLO MAE", "...Hello."], ["MORE SALT", "There's plenty of salt."]]
 
 
 func _init() -> void:
@@ -39,24 +39,24 @@ func dress() -> void:
 
 
 func _asked(id: String) -> void:
-	await g.talk([["Bev", "Hon, can you read?"], ["You", "Mostly."], ["Bev", "It's the soup. It's got letters in. It does a WORD, now and then. It always has. You don't think about it. Only this week it's got BOSSY."], ["You", "What does it say?"], ["Bev", "I don't read other people's soup, hon."],
+	await g.talk([["Bev", "Hon, can you read?"], ["You", "Mostly."], ["Bev", "It's the soup. It's got letters in. It does a word, now and then. It always has. You don't think about it. Only this week it's got bossy."], ["You", "What does it say?"], ["Bev", "I don't read other people's soup, hon."],
 		["Bev", "Burt had one. He wants to see a manager, and I don't know if he means mine or the soup's. Gil had one, and Vera. Go and ask what it wants, would you?"]])
 	got(id)
 
 
 func _said(id: String) -> void:
 	match id:
-		"@Burt": await g.talk([["Burt", "I have been spoken to by a SOUP."], ["You", "What did it say?"], ["Burt", "\"YOU.\""], ["You", "Is that all?"], ["Burt", "It was the way it said it."], ["Burt", "And I hadn't even ORDERED it. She put it down, and said, \"Somebody's left this, hon.\" Well, who? You don't walk out on a bowl of soup. Not one that's called you \"you\"."], ["Burt", "And I wasn't the only one. Gil had one. He stood UP."]])
-		"@Gil": await g.talk([["Gil", "SIT. That's what mine said. In noodles!"], ["You", "What did you do?"], ["Gil", "I sat! I'd never been so sold on anything! I was already sitting, so I had to get up first."], ["Gil", "I'd love to know who it was for. It was on the wrong side of the counter. There isn't a STOOL on that side. Who has their lunch where there isn't a stool?"], ["Gil", "Vera's got one, too. She won't say what it said. She's got it on a CARD."]])
+		"@Burt": await g.talk([["Burt", "I have been spoken to by a soup."], ["You", "What did it say?"], ["Burt", "\"YOU.\""], ["You", "Is that all?"], ["Burt", "It was the way it said it."], ["Burt", "And I hadn't even ordered it. She put it down, and said, \"Somebody's left this, hon.\" Well, who? You don't walk out on a bowl of soup. Not one that's called you \"you\"."], ["Burt", "And I wasn't the only one. Gil had one. He stood up."]])
+		"@Gil": await g.talk([["Gil", "SIT. That's what mine said. In noodles!"], ["You", "What did you do?"], ["Gil", "I sat! I'd never been so sold on anything! I was already sitting, so I had to get up first."], ["Gil", "I'd love to know who it was for. It was on the wrong side of the counter. There isn't a stool on that side. Who has their lunch where there isn't a stool?"], ["Gil", "Vera's got one, too. She won't say what it said. She's got it on a card."]])
 		_: await g.talk([["Vera", "DOWN."], "She's got it written on a card. She's underlined it.", ["Vera", "It's a threat, or it's a crossword. I was up all night, hoping."], ["You", "Was there anything else?"], ["Vera", "A napkin. It had been folded, with a crease down it. You could have cut yourself."],
 			["Vera", "And I thought, that's not a threat, then. Nobody folds a napkin for somebody they don't like."]])
 	if got(id): g.bark("YOU. SIT. DOWN. It's all one soup.")
 
 
 func _order(id: String) -> void:
-	await g.talk([["You", "Burt got YOU. Gil got SIT. Vera got DOWN."], ["Bev", "Well, put them in ORDER, hon. What's it say?"]])
+	await g.talk([["You", "Burt got YOU. Gil got SIT. Vera got DOWN."], ["Bev", "Well, put them in order, hon. What's it say?"]])
 	var i := await g.ask("You", "It says...", ["\"SIT DOWN, YOU.\"", "\"YOU SIT DOWN.\"", "\"DOWN, YOU. SIT.\""])
-	await g.talk([["Bev", ["That's got a TONE.", "That's my mother. That's her to the life.", "That's a soup for a dog. We had one in on Monday, but he had the stew."][i]], ["Bev", "So there's somebody around here who ought to be sitting down, and they're NOT."], "She looks up the street, and down it. It's full of them.", ["Bev", "Hold these, hon."]])
+	await g.talk([["Bev", ["That's got a tone.", "That's my mother. That's her to the life.", "That's a soup for a dog. We had one in on Monday, but he had the stew."][i]], ["Bev", "So there's somebody around here who ought to be sitting down, and they're not."], "She looks up the street, and down it. It's full of them.", ["Bev", "Hold these, hon."]])
 	await g.ui.fade(1.0, 0.4)
 	Sound.play("door")
 	got(id, {"order": i})
@@ -107,12 +107,12 @@ func _mae(id: String) -> void:
 	var b := _bowl(WRONG_SIDE, "NOT HIM")
 	Sound.play("ding")
 	bev.face_to(WRONG_SIDE)
-	await g.talk(["Bev's got four plates on one arm, and a pencil in her teeth. She sees the bowl. She doesn't look IN the bowl.", ["Bev", "Somebody's left this. You look hungry, hon."]])
+	await g.talk(["Bev's got four plates on one arm, and a pencil in her teeth. She sees the bowl. She doesn't look in the bowl.", ["Bev", "Somebody's left this. You look hungry, hon."]])
 	var t := b.create_tween()
 	t.tween_property(b, "position", Vector3(64.5, 1.06, 28.6), 0.6)
 	await t.finished
-	await g.talk(["It goes right past you. You can read it. \"NOT HIM,\" it says.", ["Leon", "...Which him?"], "Mae shuts her eyes.", ["You", "It's for BEV."], ["Mae", "Mm."], ["You", "It's always been for Bev. How long's she been giving it away?"], "Mae holds up three fingers. Then she makes a zero.", ["You", "Thirty DAYS?"], ["Mae", "..."],
-		["You", "Thirty YEARS?"], ["Mae", "Mm."], ["You", "Couldn't you just TELL her?"], ["Mae", "I start to. And then somebody wants ketchup."]])
+	await g.talk(["It goes right past you. You can read it. \"NOT HIM,\" it says.", ["Leon", "...Which him?"], "Mae shuts her eyes.", ["You", "It's for Bev."], ["Mae", "Mm."], ["You", "It's always been for Bev. How long's she been giving it away?"], "Mae holds up three fingers. Then she makes a zero.", ["You", "Thirty days?"], ["Mae", "..."],
+		["You", "Thirty years?"], ["Mae", "Mm."], ["You", "Couldn't you just tell her?"], ["Mae", "I start to. And then somebody wants ketchup."]])
 	got(id)
 	all.again()
 	g.cam_back()
@@ -132,19 +132,19 @@ func _tell(id: String) -> void:
 	g.cam(Vector3(64.7, 0, 28.7), 5.4)
 	await g.ui.fade(0.0, 0.4)
 	await g.talk([["You", "That bowl. The one that somebody's always left on the wrong side."], ["Bev", "Every day, hon, about two. I find it a home."], ["You", "Which is the wrong side?"], ["Bev", "The one with no stools! There's never anybody on that side, hon, there's only..."],
-		"Bev puts down four plates. You've never seen her put down four plates.", ["Bev", "...They're LETTERS."]])
-	await g.talk([["Bev", "There was one that said MY FEET TOO. I gave it to a man from Tucson."], ["Bev", "There was one that said HAPPY BIRTHDAY. Walt had it. He had seconds."], ["Bev", "There was one that just said BEV. I took it all around the room, hon. I said, \"Who's BEV?\""]])
+		"Bev puts down four plates. You've never seen her put down four plates.", ["Bev", "...They're letters."]])
+	await g.talk([["Bev", "There was one that said MY FEET TOO. I gave it to a man from Tucson."], ["Bev", "There was one that said HAPPY BIRTHDAY. Walt had it. He had seconds."], ["Bev", "There was one that just said BEV. I took it all around the room, hon. I said, \"Who's Bev?\""]])
 	await g.talk(["Over by the stove Mae's being very busy with a clean pan.", ["Bev", "I haven't stopped talking since I was nineteen. And I can't think what to say."]])
-	var i := await g.ask("Bev", "What do I PUT?", REPLIES.map(func(q: Array) -> String: return "\"%s.\"" % q[0]))
+	var i := await g.ask("Bev", "What do I put?", REPLIES.map(func(q: Array) -> String: return "\"%s.\"" % q[0]))
 	await g.play(Spell.new({"say": REPLIES[i][0]}))
 	await g.walk(bev, Vector3(64.2, 0, 27.0), 2.0, 0.0)
 	_bowl(Vector3(63.2, 1.06, 28.25), REPLIES[i][0])
 	Sound.play("ding")
 	mae.turn(0.0)
 	bev.face_to(mae.position)
-	await g.talk(["She carries it all the way around, and doesn't spill a letter. She puts it down in front of Mae.", ["Mae", "It's upside down."], ["Bev", "That's how it looks from MY side, hon."],
+	await g.talk(["She carries it all the way around, and doesn't spill a letter. She puts it down in front of Mae.", ["Mae", "It's upside down."], ["Bev", "That's how it looks from my side, hon."],
 		"Mae turns the bowl around. She reads it. It takes her longer than there are letters.", ["Mae", REPLIES[i][1]]])
-	await g.talk([["Bev", "I can't SIT, Mae. I've got tables."], "There's nobody at the tables. There's nobody in."])
+	await g.talk([["Bev", "I can't sit, Mae. I've got tables."], "There's nobody at the tables. There's nobody in."])
 	bev.turn(0.0)
 	await g.wait(0.4)
 	var t := bev.create_tween().set_parallel()
@@ -190,7 +190,7 @@ func pressed(id: String) -> bool:
 	if id == "f_bowl":
 		await g.talk([["\"PEAS,\" it says. Bev's been looking at it since two. She thinks it might just be peas.", "\"NEW PAN,\" it says. There's a napkin next to it, in pencil. \"SAW IT, HON. LOVELY.\"", "\"SALT,\" it says. Somebody's moved three of the noodles. It says \"LAST\" now. It's a conversation."][all.today() % 3]])
 		return true
-	const AFTER := {"Bev": "I leaned again, hon. Twice. I don't want it getting around.", "Mae": "She writes back. ...There's a lot of it. I've had to get a bigger pot.", "Burt": "They've stopped my soup. I got ONE word out of it, and now I have to talk to people."}
+	const AFTER := {"Bev": "I leaned again, hon. Twice. I don't want it getting around.", "Mae": "She writes back. ...There's a lot of it. I've had to get a bigger pot.", "Burt": "They've stopped my soup. I got one word out of it, and now I have to talk to people."}
 	if not AFTER.has(who) or who in st().get("said", []): return false
 	G.flags.favors[key].get_or_add("said", []).append(who)
 	await g.talk([[who, AFTER[who]]])

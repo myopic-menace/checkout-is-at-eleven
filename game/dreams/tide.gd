@@ -92,17 +92,17 @@ func _leon(_id: String) -> void:
 	g.cam(Vector3(40, 3, 24), 44.0)
 	await g.talk(["Room 4 has a bath mat and no bath. Tonight it's got a coast.", "There's a table. It starts at your feet, and it goes to where the sun is."])
 	g.cam_back()
-	await g.talk([["Leon", "Mind the wet sand. No. That's the thing. It isn't."], ["Leon", "I did forty laps of the sea, and I touched the far side, and when I turned around it had GONE."], ["You", "Who's the table for?"],
+	await g.talk([["Leon", "Mind the wet sand. No. That's the thing. It isn't."], ["Leon", "I did forty laps of the sea, and I touched the far side, and when I turned around it had gone."], ["You", "Who's the table for?"],
 		["Leon", "Everybody I ever swam past. There's a lot. I thought I'd have them all to supper and say sorry for the splashing."], ["Leon", "It's laid for two hundred and eighty-eight. Nobody's come."], ["You", "Did they write back?"], ["Leon", "I don't know. I was doing laps."], "There are three paper boats on the sand. They're made of letters. Nobody's unfolded them."])
 
 
 func _boat(id: String) -> void:
 	Sound.play("paper")
-	await g.talk({"boat0": ["\"Dear Leon. Lane 4 here. You passed me every Tuesday for six years. I'd LOVE to come. What does your face look like?\""],
-		"boat1": ["\"Mr. Leon, sir. We are the Minnows, ages six to eight. You said 'well done' to us once, without stopping. We have been telling people. YES PLEASE. Is there dessert?\""],
+	await g.talk({"boat0": ["\"Dear Leon. Lane 4 here. You passed me every Tuesday for six years. I'd love to come. What does your face look like?\""],
+		"boat1": ["\"Mr. Leon, sir. We are the Minnows, ages six to eight. You said 'well done' to us once, without stopping. We have been telling people. Yes please. Is there dessert?\""],
 		"boat2": ["\"Leon. You won't remember me. We were both holding the wall. You nearly said something. So did I. I'll be there. I'll come by sea.\""]}[id])
 	if ["boat0", "boat1", "boat2"].filter(func(q: String) -> bool: return G.did("tide_boats:" + q)).size() == 2:
-		await g.talk([["Leon", "(a long way off) WHAT DO THEY SAY?"], ["You", "They all say YES!"], ["Leon", "...ALL of them?"], ["Leon", "Oh no. The state of that tablecloth."]])
+		await g.talk([["Leon", "(a long way off) WHAT DO THEY SAY?"], ["You", "They all say yes!"], ["Leon", "...all of them?"], ["Leon", "Oh no. The state of that tablecloth."]])
 
 
 func _press(id: String) -> void:
@@ -142,7 +142,7 @@ func _flick() -> void:
 func _whale(_id: String) -> void:
 	Sound.play("whale")
 	g.cam(Vector3(16, 8, 11), 34.0)
-	await g.talk([["The Whale", "Hello."], ["The Whale", "I came. For supper."], ["The Whale", "I was. Early."], ["You", "There's a chain around your tail."], ["The Whale", "Yes. I came. In a hurry. I caught it. On the way past."], ["You", "That's the PLUG. You pulled out the SEA."],
+	await g.talk([["The Whale", "Hello."], ["The Whale", "I came. For supper."], ["The Whale", "I was. Early."], ["You", "There's a chain around your tail."], ["The Whale", "Yes. I came. In a hurry. I caught it. On the way past."], ["You", "That's the plug. You pulled out the sea."],
 		["The Whale", "I did. Wonder."], ["The Whale", "And then. I was the only one here. And everybody. Was looking. At where I'd sat."], ["The Whale", "So I have been. Holding very still."], ["You", "How long?"], ["The Whale", "Since Thursday."]])
 	var i := await g.ask("You", "(She's going pink. There's a great deal of her to go pink.)", ["\"Everybody's done it.\"", "\"Did anybody say anything?\"", "\"Did you bring a dish?\""])
 	G.flags["said_tide"] = i
@@ -157,7 +157,7 @@ func _damp(_id: String) -> void:
 	g.stage.shake = 1.0
 	Sound.play("whale", 0.0, 1.2)
 	g.cam(Vector3(16, 9, 12), 38.0)
-	await g.talk([["The Whale", "Oh. That's nice. Oh. That's. OH."], "The tail goes up, and the chain goes with it."])
+	await g.talk([["The Whale", "Oh. That's nice. Oh. That's. Oh."], "The tail goes up, and the chain goes with it."])
 	await _flick()
 	Sound.play("boom")
 	g.stage.shake = 0.7
@@ -200,7 +200,7 @@ func _home(_id: String) -> void:
 		node("guest%d" % i).visible = true
 		node("guest%d" % i).scale = Vector3.ONE * 0.01
 		grow(node("guest%d" % i), 1.1, 0.6 + i * 0.12)
-	await g.talk(["You're %s. Behind you the sea comes in like somebody pulling up a sheet." % ("bone dry, by about a shoe" if dry else "soaked to the knee, and so is he"), "And on it, all the way back to the sunset, there are little paper boats with a candle in each.", ["Leon", "That's lane 4! Look! LOOK AT HIS FACE! He's got such a nice FACE!"]])
+	await g.talk(["You're %s. Behind you the sea comes in like somebody pulling up a sheet." % ("bone dry, by about a shoe" if dry else "soaked to the knee, and so is he"), "And on it, all the way back to the sunset, there are little paper boats with a candle in each.", ["Leon", "That's lane 4! Look! Look at his face! He's got such a nice face!"]])
 	g.cam_back()
 	await g.talk([["Leon", "I thought if I stopped, I'd sink."], ["You", "And?"], ["Leon", "It's up to my shins. It's warm. There's a child asking me about dessert."], ["The Whale", "Is this seat. Taken?"], "It is now. It's all of them.", ["Leon", "I'm going to stay at the wall a while. I'm going to say hello to everybody. In order."]])
 

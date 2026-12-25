@@ -57,8 +57,8 @@ func build() -> void:
 	for i in 6: add("lamppost", [16, 34, 50, 70, 70, 22][i], [16, 16, 16, 20, 50, 50][i], 0, {}, {"solid": true})
 	for i in 2: add("d_bench", 32.0 + i * 20.0, 48.6, 180, {}, {"solid": true})
 	bed(70.0, 44.0, 0, "5a8a78")
-	lines = {"@The General": [[["The General", "Carry on."], ["The General", "I would. I can't."]]], "@The Major": [[["The Major", "Coo."], ["The Major", "I'm sorry. Coo, SIR."]]], "@The Baker": [[["The Baker", "NEXT!"], "Nobody moves. You can see how that would wear on a person."]], "@The Next Man": [[["The Next Man", "I'm not one to complain."], ["The Next Man", "But."]]]}
-	fixes = {"@The General": {"duster": [["The General", "HA! Hoo! STOP that! ...As you were."]], "spray": [["The General", "Lemon. Haven't been lemon since the unveiling."]]}}
+	lines = {"@The General": [[["The General", "Carry on."], ["The General", "I would. I can't."]]], "@The Major": [[["The Major", "Coo."], ["The Major", "I'm sorry. Coo, sir."]]], "@The Baker": [[["The Baker", "NEXT!"], "Nobody moves. You can see how that would wear on a person."]], "@The Next Man": [[["The Next Man", "I'm not one to complain."], ["The Next Man", "But."]]]}
+	fixes = {"@The General": {"duster": [["The General", "Ha! Hoo! Stop that! ...As you were."]], "spray": [["The General", "Lemon. Haven't been lemon since the unveiling."]]}}
 
 
 ## On his plinth. He's a good deal higher than anybody who wants to talk to him.
@@ -79,7 +79,7 @@ func put_right(id: String) -> void:
 
 func _hello(_id: String) -> void:
 	g.cam(Vector3(34, 4, 26), 34.0)
-	await g.talk(["A town square, about teatime. There's a general in the middle of it, on a block. He's pointing. He's got a pigeon on his hat."])
+	await g.talk(["A town square, late in the afternoon. There's a general in the middle of it, on a block. He's pointing. He's got a pigeon on his hat."])
 	g.cam_back()
 	await g.talk([["The General", "HALT!"], "You weren't moving.", ["The General", "Quite right. Neither am I. Bronze. One gets used to it. One hasn't a choice."], ["You", "What did you do, to get a statue?"], ["The General", "I..."], ["The General", "Do you know, it's been so long. I expect it was brave. It's on the plaque. I can't see the plaque. I'm standing on it."],
 		["You", "What are you pointing at?"], ["The General", "THE ENEMY! ...Or possibly the future. My arm knows. It won't say."]])
@@ -102,16 +102,16 @@ func _plaque(_id: String) -> void:
 func _tell(_id: String) -> void:
 	await g.talk([["The General", "Well? Out with it, soldier. Was it the ridge?"]])
 	var i := await g.ask("The General", "What does it say I did?", ["\"You waited.\"", "\"You stood your ground.\"", "\"It says you were very patient.\""])
-	await g.talk([["The General", ["WAITED? For whom? They must have been frightfully important.", "I did! I DID! I'm doing it now! I can't seem to stop!", "PATIENT? My wife will be astonished."][i]], ["The General", "I remember... I remember a bell. A little one. It went \"ting\". And somebody said \"just a moment, sir\"."], ["The General", "And I've been here ever since."], ["The General", "Come back, won't you? I feel I'm on the edge of something. It's the plinth."]])
+	await g.talk([["The General", ["Waited? For whom? They must have been frightfully important.", "I did! I did! I'm doing it now! I can't seem to stop!", "Patient? My wife will be astonished."][i]], ["The General", "I remember... I remember a bell. A little one. It went \"ting\". And somebody said \"just a moment, sir\"."], ["The General", "And I've been here ever since."], ["The General", "Come back, won't you? I feel I'm on the edge of something. It's the plinth."]])
 	if G.day > 7: await g.talk([["The General", "And look in on the other one, would you? Across the road. There's somebody over there who's waiting, too."], ["The General", "One can always tell. They never once ask what time it is."]])
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["The General", "You! Housekeeping! I've been thinking. Nothing else moves. I have thought it all the way down to my boots."], ["The General", "One doesn't point at an enemy like THIS. Look at the wrist. It's a gentle wrist. That's how a man points when he wants something and doesn't like to make a fuss."], ["You", "Should I go see what's at the other end?"], ["The General", "Straight on. Report back. That's an order. It's a request."]])
+	await g.talk([["The General", "You! Housekeeping! I've been thinking. Nothing else moves. I have thought it all the way down to my boots."], ["The General", "One doesn't point at an enemy like this. Look at the wrist. It's a gentle wrist. That's how a man points when he wants something and doesn't like to make a fuss."], ["You", "Should I go see what's at the other end?"], ["The General", "Straight on. Report back. That's an order. It's a request."]])
 
 
 func _shop(_id: String) -> void:
-	await g.talk([["The Baker", "NEXT!"], ["You", "Hello. I think somebody was in here. A general. A while ago."], ["The Baker", "Big hat? Very polite? He said, \"I'll have one of those, please,\" and I said \"one of WHICH, sir\", and he pointed."], ["The Baker", "And I said \"just a moment, sir\". And I turned around to get a bag."], ["You", "And then?"],
+	await g.talk([["The Baker", "NEXT!"], ["You", "Hello. I think somebody was in here. A general. A while ago."], ["The Baker", "Big hat? Very polite? He said, \"I'll have one of those, please,\" and I said \"one of which, sir\", and he pointed."], ["The Baker", "And I said \"just a moment, sir\". And I turned around to get a bag."], ["You", "And then?"],
 		["The Baker", "And then somebody'd cast him in bronze. It was that sort of a summer."], ["The Baker", "It'll be on the shelf still, the one he wanted. They're good, my buns. They last."]])
 
 
@@ -125,7 +125,7 @@ func _wrong_ones() -> void:
 func _pick(id: String) -> void:
 	if id != "bun_2":
 		Sound.play("bad")
-		await g.talk([["The Baker", ["That's a lovely one. That's not where he's pointing.", "Count again, dear. From the left. HIS left's the same as yours. He's facing the same way.", "Ooh, no. That's one for a Thursday."][int(id.right(1)) % 3]]])
+		await g.talk([["The Baker", ["That's a lovely one. That's not where he's pointing.", "Count again, dear. From the left. His left's the same as yours. He's facing the same way.", "Ooh, no. That's one for a Thursday."][int(id.right(1)) % 3]]])
 		G.flags.erase("v_general_bun:" + id)
 		return
 	Sound.play("win", -4.0)
@@ -135,21 +135,21 @@ func _pick(id: String) -> void:
 
 
 func _queue(_id: String) -> void:
-	await g.talk([["The Next Man", "Excuse me. There's a LINE."], ["You", "It's for him. In front."], ["The Next Man", "...Is he being SERVED?"], "You can hear it go back down the line. \"He's being served.\" \"Who's being served?\" \"HIM.\"", ["The Next Man", "I only came in for a loaf. I have a cab waiting. I expect it's waiting. I expect it's very well bred by now."]])
+	await g.talk([["The Next Man", "Excuse me. There's a line."], ["You", "It's for him. In front."], ["The Next Man", "...Is he being served?"], "You can hear it go back down the line. \"He's being served.\" \"Who's being served?\" \"HIM.\"", ["The Next Man", "I only came in for a loaf. I have a cab waiting. I expect it's waiting. I expect it's very well bred by now."]])
 
 
 func _take(_id: String) -> void:
-	await g.talk([["The General", "Report!"], "You hold it up. It takes him a moment. You see it get there.", ["The General", "...Mm."], ["The General", "THAT'S what it was. It wasn't the ridge. It wasn't anybody. I'd been for a walk, and I'd seen it in the window."], ["You", "You can have it. It's yours."], ["The General", "My dear fellow. I can't. It's the arm. It's stuck at \"please\"."],
+	await g.talk([["The General", "Report!"], "You hold it up. It takes him a moment. You see it get there.", ["The General", "...Mm."], ["The General", "That's what it was. It wasn't the ridge. It wasn't anybody. I'd been for a walk, and I'd seen it in the window."], ["You", "You can have it. It's yours."], ["The General", "My dear fellow. I can't. It's the arm. It's stuck at \"please\"."],
 		"You put it on the plinth, by his boot, where he can nearly see it. The pigeons salute it. None of them touch it.", ["The General", "It's quite all right. It's a great thing, you know. To find out you're not angry. You're only hungry."]])
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["The General", "I have been working on the elbow. Every night. When there's nobody about. I've got it to CREAK."], ["The General", "If somebody had some oil. And if somebody were to shout encouraging things."]])
-	await g.play(Small3.Ease.new({"head": "The General's elbow", "yes": "CREEEAK.", "no": "Clonk.", "rounds": [["The shoulder, first", 0.88], ["Now the elbow. GENTLY", 0.74], ["And the finger. Mind the pigeon", 0.62]]}))
+	await g.talk([["The General", "I have been working on the elbow. Every night. When there's nobody about. I've got it to creak."], ["The General", "If somebody had some oil. And if somebody were to shout encouraging things."]])
+	await g.play(Small3.Ease.new({"head": "The General's elbow", "yes": "CREEEAK.", "no": "Clonk.", "rounds": [["The shoulder, first", 0.88], ["Now the elbow. Gently", 0.74], ["And the finger. Mind the pigeon", 0.62]]}))
 	Sound.play("creak", 0.0, 0.7)
 	Sound.play("boom", -6.0, 1.2)
 	g.stage.shake = 0.6
-	await g.talk(["It comes down. It comes down an inch at a time, with a noise like a gate remembering something, and there's a hundred years of dust in the elbow, and it goes up like a flock.", ["The General", "It's DOWN!"], ["The General", "I can see my own HAND! Hello! It's been pointing at me with the other three!"], ["The General", "Right. By the left. I shall want a hand off this thing. I haven't done a step since the old king."]])
+	await g.talk(["It comes down. It comes down an inch at a time, with a noise like a gate remembering something, and there's a hundred years of dust in the elbow, and it goes up like a flock.", ["The General", "It's DOWN!"], ["The General", "I can see my own hand! Hello! It's been pointing at me with the other three!"], ["The General", "Right. By the left. I shall want a hand off this thing. I haven't taken a step since 1911."]])
 	_march()
 
 
@@ -183,8 +183,8 @@ func _there(_id: String) -> void:
 	put_right("walk")
 	g.cam(Vector3(59, 1, 37), 14.0)
 	await g.talk([["The Baker", "Ne... Oh. It's YOU."], ["The General", "Good afternoon, madam. I'll have one of those, please."], ["The Baker", "One of which, sir?"], "He looks at his hand. He looks at it for quite a time.", ["The General", "The one with the cherry."], ["The Baker", "That'll be four cents."]])
-	var i := await g.ask("The General", "I'm bronze. I don't have any POCKETS.", ["Pay the four cents", "\"He's paid. He's been standing there a hundred years.\"", "\"Try the hat.\""])
-	await g.talk([["The Baker", ["Ooh, that's old money. That's lovely.", "He HAS, hasn't he. On the house, sir. On the whole street.", "There's four pennies in it! And an egg."][i]]])
+	var i := await g.ask("The General", "I'm bronze. I don't have any pockets.", ["Pay the four cents", "\"He's paid. He's been standing there a hundred years.\"", "\"Try the hat.\""])
+	await g.talk([["The Baker", ["Ooh, that's old money. That's lovely.", "He has, hasn't he. On the house, sir. On the whole street.", "There's four pennies in it! And an egg."][i]]])
 	Sound.play("munch")
 	await g.talk(["He eats it. He gets icing on his medals. Nobody says a word.", ["The General", "Mm."], ["The Baker", "NEXT!"]])
 	Sound.play("cheer")
@@ -193,7 +193,7 @@ func _there(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["The General", "Slept like a statue. Ha! ...One has one joke."]], [["The General", "I've kept the bun. It's on the windowsill. I salute it."]], [["The General", "I've had two breakfasts and a scone. I went up and asked for them. With my MOUTH."], ["The General", "The hat's still occupied. We've come to terms."]], [["The General", "All present and correct. I've counted the buns."]]][ch]
+	return [[["The General", "Slept like a statue. Ha! ...One has one joke."]], [["The General", "I've kept the bun. It's on the windowsill. I salute it."]], [["The General", "I've had two breakfasts and a scone. I went up and asked for them. With my mouth."], ["The General", "The hat's still occupied. We've come to terms."]], [["The General", "All present and correct. I've counted the buns."]]][ch]
 
 
 func dressed(v: int) -> Dictionary: return {"n": 1} if v >= 3 else {}
@@ -201,9 +201,9 @@ func dressed(v: int) -> Dictionary: return {"n": 1} if v >= 3 else {}
 
 func chats(v: int) -> Array:
 	var l := ["Splendid motel. I haven't a clue what I'm pointing at. I believe it's Doris.", "One of the pigeons has asked to be transferred to the sign. I've signed the form with my foot."]
-	if v == 2: l = ["It wasn't the enemy! It was a BUN! I've told everybody. I'd tell them more quietly if I had the hinges."]
-	if v > 2: l = ["I've been into the diner. I said \"I'll have one of those\". Then I had one of those. I may do it again.", "Take it from me. If you want a thing, SAY so. Don't stand about pointing at it for a century.", "I saw a fellow on the north road at dawn. Good height. He'd stopped to let a beetle cross. I like the cut of him."]
+	if v == 2: l = ["It wasn't the enemy! It was a bun! I've told everybody. I'd tell them more quietly if I had the hinges."]
+	if v > 2: l = ["I've been into the diner. I said \"I'll have one of those\". Then I had one of those. I may do it again.", "Take it from me. If you want a thing, say so. Don't stand about pointing at it for a century.", "I saw a fellow on the north road at dawn. Good height. He'd stopped to let a beetle cross. I like the cut of him."]
 	return l
 
 
-func again_lines() -> Array: return ["The line's down to eleven. The man with the loaf's gone home! His cab WAITED!", "They've put somebody else on the plinth. It's a bun.", "Maneuvers! The pigeons are the enemy. They're winning. They've got the hat."]
+func again_lines() -> Array: return ["The line's down to four. The man with the loaf's gone home! His cab waited!", "They've put somebody else on the plinth. It's a bun.", "Maneuvers! The pigeons are the enemy. They're winning. They've got the hat."]

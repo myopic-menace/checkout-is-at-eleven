@@ -307,7 +307,7 @@ class Chop extends Mini:
 				q[2] = 1
 				good += 1
 				run += 1
-				said = "Lovely." if run < 4 else "She's HUMMING." if run < 9 else "The whole kitchen's stopped to watch."
+				said = "Lovely." if run < 4 else "She's humming." if run < 9 else "The whole kitchen's stopped to watch."
 				puff(area.position + Vector2(260, 300), Color(WHAT[q[1]]), 6, "dot", 230.0)
 				if run in [5, 10, 15]: cry(area.position + Vector2(260, 200), "%d in a row" % run)
 				Sound.play("snip", -2.0, 0.9 + (good % 4) * 0.1)

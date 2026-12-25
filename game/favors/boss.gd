@@ -36,13 +36,13 @@ func dress() -> void:
 
 func _parcel(id: String) -> void:
 	await g.talk([["Kit", "This came. It isn't for me. I read the label twice, and then I hid behind the counter."], "It's a square parcel, done up with a lot of string. The label says: TO WHOEVER'S IN CHARGE.", ["You", "Of the shop?"], ["Kit", "It doesn't say. That's what's scary about it."]])
-	var i := await g.ask("Kit", "Somebody's got to sign for it. I can't. I'm barely in charge of my hair.", ["Who IS in charge?", "I'll find them.", "Isn't it Maureen?"])
+	var i := await g.ask("Kit", "Somebody's got to sign for it. I can't. I'm barely in charge of my hair.", ["Who is in charge?", "I'll find them.", "Isn't it Maureen?"])
 	await g.talk([["Kit", ["I always thought there was a guy.", "Cool. Take it with you. It's been looking at me.", "She's got the keys. That's not the same thing. I've got keys. They're to a bike I don't have."][i]], ["Kit", "Try Maureen. She owns some of it."]])
 	got(id)
 
 
 func _maureen(id: String) -> void:
-	await g.talk([["Maureen", "In charge? No, love. I OWN the place. That's a different thing. That's just bills."], ["You", "Then who tells everybody what to do?"], ["Maureen", "Bev. Last week she told me to sit down, and I hadn't even come in yet."]])
+	await g.talk([["Maureen", "In charge? No, love. I own the place. That's a different thing. That's just bills."], ["You", "Then who tells everybody what to do?"], ["Maureen", "Bev. Last week she told me to sit down, and I hadn't even come in yet."]])
 	got(id)
 
 
@@ -52,7 +52,7 @@ func _bev(id: String) -> void:
 
 
 func _lou(id: String) -> void:
-	await g.talk([["Lou", "It's a badge for TREES. I can tell a tree what to do. They're good about it. They mostly do what they were doing."], ["Lou", "And one lake. I've got it written down here. I've never found the lake."], ["You", "So who's in charge of the people?"],
+	await g.talk([["Lou", "It's a badge for trees. I can tell a tree what to do. They're good about it. They mostly do what they were doing."], ["Lou", "And one lake. I've got it written down here. I've never found the lake."], ["You", "So who's in charge of the people?"],
 		["Lou", "The doctor's got a clipboard. I'd do anything somebody with a clipboard said."]])
 	got(id)
 
@@ -64,10 +64,10 @@ func _doctor(id: String) -> void:
 
 
 func _open(id: String) -> void:
-	await g.talk([["You", "It's you. You're in charge."], ["Kit", "I'm NOT. Who said?"], ["You", "The doctor. And Lou said the doctor, and Bev said Lou, and Maureen said Bev."], ["Kit", "And I said Maureen."], "You both look at the parcel.", ["Kit", "...Who's been going around telling everybody where to go?"], ["You", "Me."],
+	await g.talk([["You", "It's you. You're in charge."], ["Kit", "I'm not. Who said?"], ["You", "The doctor. And Lou said the doctor, and Bev said Lou, and Maureen said Bev."], ["Kit", "And I said Maureen."], "You both look at the parcel.", ["Kit", "...Who's been going around telling everybody where to go?"], ["You", "Me."],
 		["Kit", "Who did they all do it for?"], ["You", "Oh, no."], ["Kit", "Sign here."]])
 	Sound.play("rustle", -6.0)
-	await g.talk(["There's a hat in it. It's a very good hat. There's gold braid around it, and more gold braid on that. There's a note: \"SORRY THIS IS LATE. WE DIDN'T KNOW WHO TO SEND IT TO.\"", "You put it on, to see.", ["Kit", "Whoa."], ["Kit", "Do I... go on break now? Or do I not?"], ["You", "Do you want to?"], ["Kit", "I want to be TOLD."], ["You", "Go on break."], "It's horrible, how nice it feels."])
+	await g.talk(["There's a hat in it. It's a very good hat. There's gold braid around it, and more gold braid on that. There's a note: \"SORRY THIS IS LATE. WE DIDN'T KNOW WHO TO SEND IT TO.\"", "You put it on, to see.", ["Kit", "Whoa."], ["Kit", "Do I... go on break now? Or do I not?"], ["You", "Do you want to?"], ["Kit", "I want to be told."], ["You", "Go on break."], "It's horrible, how nice it feels."])
 	got(id)
 	g.bark("(You put the hat on the cart. The cart looks very important.)")
 
@@ -76,13 +76,13 @@ func _ruling(id: String) -> void:
 	var i := 0
 	match id:
 		"@Gil":
-			await g.talk([["Gil", "BOSS! You're just who I need! Reggie says a hot dog's a sandwich! I say it's a hot dog! There's eight dollars on it!"]])
-			i = await g.ask("Gil", "What's the RULING?", ["It's a sandwich.", "It's a hot dog.", "It's a very small boat."])
-			await g.talk([["Gil", ["A SANDWICH! Then what's a SANDWICH? I've got a sign that says SANDWICHES! It's got to be twice as BIG now!", "HA! It's what it says it is! That's the kind of leadership I voted for! I didn't vote!", "...It IS. It's got a little captain in it. I can't eat it NOW!"][i]]])
+			await g.talk([["Gil", "Boss! You're just who I need! Reggie says a hot dog's a sandwich! I say it's a hot dog! There's eight dollars on it!"]])
+			i = await g.ask("Gil", "What's the ruling?", ["It's a sandwich.", "It's a hot dog.", "It's a very small boat."])
+			await g.talk([["Gil", ["A sandwich! Then what's a sandwich? I've got a sign that says SANDWICHES! It's got to be twice as big now!", "HA! It's what it says it is! That's the kind of leadership I voted for! I didn't vote!", "...It is. It's got a little captain in it. I can't eat it now!"][i]]])
 		"@Walt":
 			await g.talk([["Walt", "Two of us aren't speaking. It's about paper. In the little rooms. Whether it hangs down the front of the roll, or down the back."]])
 			i = await g.ask("Walt", "Thirty years I've been changing it over. Then somebody changes it back.", ["Down the front.", "Down the back.", "Who changes it back?"])
-			await g.talk([["Walt", ["The front. Good. I'll tell him.", "The back. Right. ...I'll tell him.", "That's just it. I do. I do it one way on a Monday, and by Thursday I think, who did THAT?"][i]], ["You", "Who's the other one?"], ["Walt", "Me. In the evenings."]])
+			await g.talk([["Walt", ["The front. Good. I'll tell him.", "The back. Right. ...I'll tell him.", "That's just it. I do. I do it one way on a Monday, and by Thursday I think, who did that?"][i]], ["You", "Who's the other one?"], ["Walt", "Me. In the evenings."]])
 		_:
 			await g.talk([["Mae", "Is soup a drink? Bev's put it under Drinks. I've put it under Food. We've been crossing each other out since Tuesday."]])
 			i = await g.ask("Mae", "You say. I'll do the menu in pen.", ["It's a drink.", "It's food.", "It depends on the spoon."])
@@ -98,7 +98,7 @@ func _line(id: String) -> void:
 	g.cam(Vector3(58.0, 0, 14.8), 7.0)
 	await g.ui.fade(0.0, 0.25)
 	await g.talk([["Nell", "There you are, sugar. There's a line. It goes out of the door, and around, and in at the other door."], ["You", "What do they all want?"], ["Nell", "Permission."], ["You", "What for?"], ["Nell", "Everything. Nobody's had breakfast. They didn't know if it was allowed."],
-		["Leon", "Can I... stop running?"], ["Burt", "I was HERE first. I want to complain. Is that all right? I've never had to ask before."], "Nell gives you two rubber stamps, and a stool."])
+		["Leon", "Can I... stop running?"], ["Burt", "I was here first. I want to complain. Is that all right? I've never had to ask before."], "Nell gives you two rubber stamps, and a stool."])
 	await g.play(Stamp.new({"soup": int(st().get("Mae", 0)), "roll": int(st().get("Walt", 0))}))
 	await g.talk(["The last one's in your handwriting. You don't remember filling it in.", ["Nell", "Well, it's been approved, sugar. It's official."], ["You", "Then who's in charge?"], ["Nell", "Somebody who won't let it go to their head."], "You look out of the window. There's a traffic cone, across the way, by the road. It's standing very straight. Nobody's ever argued with it."])
 	got(id)
@@ -149,10 +149,10 @@ class Stamp extends Mini:
 	const ALL := [["Leon", "Can I stop running?", "He's sat down. He looks shorter.", "He's gone around again. He's thrilled."],
 		["Burt", "I'd like to complain. Is that all right?", "He's got his list out. It unfolds.", "Now he's got two complaints."],
 		["Doris", "May the odd socks marry?", "There's going to be cake, dear.", "They've eloped. They're behind the dryer."],
-		["Pim", "Can I print something that ISN'T true?", "\"BOSS IS NINE FEET TALL.\" Out by noon.", "The paper's blank today. It's very honest."],
+		["Pim", "Can I print something that isn't true?", "\"BOSS IS NINE FEET TALL.\" Out by noon.", "The paper's blank today. It's very honest."],
 		["Bev", "Is it all right if I burn the toast?", "It was burned already, hon.", "She's holding it over your head till you change your mind."],
 		["Imani", "Can I laugh at this?", "HA!", "She's trying not to. It's making her hum."],
-		["Gil", "Can I sell the air? In JARS?", "Two dollars! It's got that lobby smell!", "He's selling the jars. The air's free."],
+		["Gil", "Can I sell the air? In jars?", "Two dollars! It's got that lobby smell!", "He's selling the jars. The air's free."],
 		["Aldo", "The pool wants to know if it can go home.", "It's gone down a bit. It's packing.", "It's sulking. There's a wave."],
 		["Dotty", "Can I be excused, dear?", "She's gone. She's left her slippers in line.", "She's staying. She's glad you said."],
 		["Reggie", "Might one borrow one's own teeth?", "One's obliged.", "\"Ath you with,\" he says."],
@@ -218,7 +218,7 @@ class Stamp extends Mini:
 			down = 0.0
 
 	func _draw() -> void:
-		frame("In charge", "%s: left for NO, right for YES." % Controls.key("move"))
+		frame("In charge", "%s: left for no, right for yes." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		draw_rect(r, Color("2f6a64"))
 		draw_rect(Rect2(r.position + Vector2(0, 236), Vector2(876, 200)), Color("7a4a2c"))

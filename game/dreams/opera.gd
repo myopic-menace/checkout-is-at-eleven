@@ -67,7 +67,7 @@ func build() -> void:
 	bed(40, 17.6, 0, "a81a3a", true)
 	soap("soap_rose", 6.0, 61.4)
 	lines = {"@Iggy": [[["Iggy", "Do I look like a duke? Do I look like a MAN?"]]], "@The Prompter": [[["The Prompter", "Line?"]], [["The Prompter", "Sorry. Habit."]]], "piano": ["It plays one note. It's F. It's always been F.", "F."]}
-	fixes = {"@Iggy": {"spray": [["Iggy", "My MAKE-UP. ...Do it again."]], "iron": [["Iggy", "Do the collar. Leave the dignity."]]}, "@The Prompter": {"duster": [["The Prompter", "Those are ATTACHED."]]}}
+	fixes = {"@Iggy": {"spray": [["Iggy", "My MAKE-UP. ...Do it again."]], "iron": [["Iggy", "Do the collar. Leave the dignity."]]}, "@The Prompter": {"duster": [["The Prompter", "Those are attached."]]}}
 
 
 func after(id: String) -> void:
@@ -125,7 +125,7 @@ func _iggy(_id: String) -> void:
 
 func _swan(_id: String) -> void:
 	await g.talk([["The Prompter", "Shh! They can hear you in the gods."], ["You", "What's the play?"], ["The Prompter", "\"The Duke of Under-the-Sea\". In nine acts. It was in six, but it's been a long night."], ["You", "What are his lines?"], ["The Prompter", "I don't know. I ate the script. It was mostly bread."],
-		["The Prompter", "It doesn't matter what he SAYS, dear. It's the same two hundred every night. The same seats. They bring SANDWICHES. You'd think they'd have seen it by now."], ["The Prompter", "Get him a hat, a sword and a mustache. Get that sea flat, it's a tripping hazard. And for heaven's sake cheer up the whale."]])
+		["The Prompter", "It doesn't matter what he says, dear. It's the same two hundred every night. The same seats. They bring sandwiches. You'd think they'd have seen it by now."], ["The Prompter", "Get him a hat, a sword and a mustache. Get that sea flat, it's a tripping hazard. And for heaven's sake cheer up the whale."]])
 
 
 func _wear(id: String) -> void:
@@ -146,19 +146,19 @@ func _sea(_id: String) -> void:
 
 func _whale(_id: String) -> void:
 	Sound.play("flutter")
-	await g.talk([["The Whale", "I can't. I can't go on. I'm too BIG for it."], ["You", "Hold still."], ["The Whale", "What are you... no. No! Not under the FIN..."]])
+	await g.talk([["The Whale", "I can't. I can't go on. I'm too big for it."], ["You", "Hold still."], ["The Whale", "What are you... no. No! Not under the fin..."]])
 	Sound.play("splash", 2.0)
 	g.stage.shake = 0.6
 	slide(node("whale"), Vector3(26, 5.4, 9.0), 1.4)
 	g.cam(Vector3(26, 5, 9), 30.0)
 	await g.wait(1.5)
-	await g.talk([["The Whale", "HOOOO! Hoo! Oh, that's better. Oh, I can FLOAT. I'd forgotten I could FLOAT."], "Front row's soaked. They love it."])
+	await g.talk([["The Whale", "HOOOO! Hoo! Oh, that's better. Oh, I can float. I'd forgotten I could float."], "Front row's soaked. They love it."])
 	g.cam_back()
 
 
-const SCENE := [["The sea! I look upon the sea! And I say to it...", ["\"You've been ironed.\"", "\"Mother?\"", "\"Room service.\""], ["The house gasps. A lamp in row C switches itself off with emotion.", "A sob, from the balcony. The balcony's painted on.", "They ROAR. The sea takes a bow."]],
-	["And lo, a whale! O whale, what news of my brother?", ["\"He's fine. He's got a dog.\"", "\"He IS the whale.\"", "\"Which brother?\""], ["\"What kind of dog?\" shouts somebody. It brings the scene to life.", "Uproar. Nobody saw it coming, least of all the whale.", "There's a long, terrible, beautiful pause."]]]
-const LAST := ["Then there's one thing left to say to you all, and it is...", ["\"Thank you for coming.\"", "\"Checkout is at eleven.\"", "\"These ARE my pants.\""], ["He says it so quietly that two hundred lamps lean in to get it.", "It's the best line in the play. A draft goes along the front row, and nobody can say why.", "They're on their feet. They don't have feet. They're ON them."]]
+const SCENE := [["The sea! I look upon the sea! And I say to it...", ["\"You've been ironed.\"", "\"Mother?\"", "\"Room service.\""], ["The house gasps. A lamp in row C switches itself off with emotion.", "A sob, from the balcony. The balcony's painted on.", "They roar. The sea takes a bow."]],
+	["And lo, a whale! O whale, what news of my brother?", ["\"He's fine. He's got a dog.\"", "\"He is the whale.\"", "\"Which brother?\""], ["\"What kind of dog?\" shouts somebody. It brings the scene to life.", "Uproar. Nobody saw it coming, least of all the whale.", "There's a long, terrible, beautiful pause."]]]
+const LAST := ["Then there's one thing left to say to you all, and it is...", ["\"Thank you for coming.\"", "\"Checkout is at eleven.\"", "\"These are my pants.\""], ["He says it so quietly that two hundred lamps lean in to get it.", "It's the best line in the play. A draft goes along the front row, and nobody can say why.", "They're on their feet. They don't have feet. They're on them."]]
 
 
 func _lines(_id: String) -> void:
@@ -180,13 +180,13 @@ func _lines(_id: String) -> void:
 	g.cam(Vector3(34, 1, 36), 26.0)
 	Sound.play("bonk")
 	g.stage.shake = 0.4
-	await g.talk(["\"NO!\" shouts a lamp in row C. \"Not AGAIN!\"", "\"Eleven thousand times we've seen the pants! We've got BABYSITTERS! What HAPPENS?\"", ["Iggy", "...You want to know what HAPPENS?"], "Two hundred lamps go on, all at once. It seems to be a yes."])
+	await g.talk(["\"NO!\" shouts a lamp in row C. \"Not again!\"", "\"Eleven thousand times we've seen the pants! We've got babysitters! What happens?\"", ["Iggy", "...You want to know what HAPPENS?"], "Two hundred lamps go on, all at once. It seems to be a yes."])
 	p.glow = 0.5
 	g.stage.relight()
 	g.cam(ig, 13.0)
 	after("opera_lines")
 	Sound.play("splash", -4.0)
-	await g.talk(["The sea, which is a professional, gets up and stands in front of him.", ["The Prompter", "Housekeeping! The PANTS! I'll keep him under as long as I can!"]])
+	await g.talk(["The sea, which is a professional, gets up and stands in front of him.", ["The Prompter", "Housekeeping! The pants! I'll keep him under as long as I can!"]])
 	g.cam_back()
 
 
@@ -220,7 +220,7 @@ func _after_them(dt: float) -> bool:
 	_goes += 1
 	_hop = 2.0
 	Sound.play("cheer", -6.0)
-	g.bark(["You've got a leg. The rest of them hasn't noticed.", "They hid behind a lamp. The lamp TOLD.", "Got them! The whole house goes up. Somebody in the balcony faints."][_goes - 1])
+	g.bark(["You've got a leg. The rest of them hasn't noticed.", "They hid behind a lamp. The lamp told.", "Got them! The whole house goes up. Somebody in the balcony faints."][_goes - 1])
 	if _goes >= HIDE.size(): return true
 	_let_go()
 	g.ui.goal("Catch the pants", ["They've still got one leg to run on.", "They're getting tired. So's the zipper."][_goes - 1])
@@ -236,7 +236,7 @@ func _second(_id: String) -> void:
 	await g.talk(["He gets dressed behind the sea. There's a good deal of splashing."])
 	gone("wave0")
 	await g.talk([["Iggy", "I've never been this far. What's out here?"], ["You", "Nobody knows. That's why they've still got their coats on."], ["Iggy", "The Duke only comes with the one half. I don't have a second half. There's only me."],
-		"In row C, somebody unwraps a sandwich, very, very quietly.", ["The Prompter", "Then give them HIM, you great goose. And get a LIGHT on it!"]])
+		"In row C, somebody unwraps a sandwich, very, very quietly.", ["The Prompter", "Then give them him, you great goose. And get a light on it!"]])
 	_dress(false)
 	await g.play(Small.Spot.new({"lines": ["He's taken the hat off.", "He's telling them about the bus he came on.", "He's telling them about his landlady's soup.", "He's doing all the voices. One of them's the soup.", "He's stopped doing voices.", "He's just standing there, and they're all leaning in."]}))
 	await g.talk([["Iggy", "...All these years, I thought they came to watch me get it wrong."], ["You", "They came to see how it ends."], ["Iggy", "Well, so did I!"]])

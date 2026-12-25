@@ -8,7 +8,7 @@ const ALL := {
 	"piano": ["A piano", 40, "It's been left out in the rain. It's found its own notes.", Vector3(30.0, 0, 50.4), "It took four people to carry it and one to say \"left a bit\"."],
 	"wheel": ["A wheel of luck", 60, "One try a day. It's fixed, but nobody knows which way.", Vector3(24.0, 0, 48.6), "It went around once on its own, to see what it was like."],
 	"pond": ["A duck pond", 75, "There's a hole already. It only wants the wet part.", Vector3(28.4, 0, 56.0), "The ducks came with the water. There was a slip to sign."],
-	"you": ["A statue of you", 95, "Everybody's chipped in. You've chipped in the most.", Vector3(19.0, 0, 46.6), "They got your nose right. It took three goes. The other two are behind the diner."],
+	"you": ["A statue of you", 95, "Everybody's chipped in. You've chipped in the most.", Vector3(19.0, 0, 46.6), "They got your nose right. It took three tries. The other two are behind the diner."],
 	"band": ["A bandstand", 115, "There's no band. There's nowhere for one to stand. You see the problem.", Vector3(36.0, 0, 53.8), "A band turned up inside the hour. Nobody'd called."],
 	"balloon": ["A balloon", 135, "The kind you can go up in. It comes down again. That's the expensive part.", Vector3(44.8, 0, 53.6), "It's tied on. Walt tied it. So it's either there for good, or it isn't."],
 	"clock": ["A town clock", 155, "It'd be nice to know. Not that anybody'd change anything.", Vector3(11.6, 0, 49.6), "It says eleven. It said eleven when it was in the box. Nobody's got the heart."],
@@ -20,7 +20,7 @@ const SAYS := {
 	"pond": ["You throw a bit of toast in. There's a meeting about it.", "The big duck gives you a look. The look says, \"And?\"", "They're all asleep, going very slowly around. It's like a clock that doesn't mind."],
 	"you": ["It's you, but you've got your shoulders back.", "There's a plate on it. It says HOUSEKEEPING, and under that it says NOT NOW.", "Somebody's put a tiny towel over its arm. It's folded properly. You check."],
 	"band": ["You get up and take a bow. It costs nothing, and it's surprising how much it helps.", "You tap the microphone. The whole town says \"hello\" back.", "They do the one that goes hm hm hmmm. You're on the triangle. You miss it. It's lovely."],
-	"clock": ["It says eleven. It's %s. You look at it. It looks at you. It says eleven.", "%s, and it's eleven. It's very sure of itself, for a clock.", "It's eleven, it says, and all's well. It's %s. All IS well."],
+	"clock": ["It says eleven. It's %s. You look at it. It looks at you. It says eleven.", "%s, and it's eleven. It's very sure of itself, for a clock.", "It's eleven, it says, and all's well. It's %s. All is well."],
 	"mill": ["It turns. That's all it does. You watch it for longer than you'd planned to.", "There's a door in the bottom, and behind it there's a draft, with its feet up.", "It creaks every fourth time around. You wait for it. There it is."],
 	"light": ["It goes around. It lights up the diner, and then a cow, and then you.", "There's a book for ships to sign. A truck's signed it.", "Somebody's knitted it a scarf. It's gone around twice, and it'll need another."],
 	"castle": ["A small flag goes up as you get there. Then it goes down again. It was lunch.", "There's a moat. It's got a duck in it, on secondment.", "You knock. It leaves a bit of a dent. You smooth it over."]}
@@ -176,7 +176,7 @@ func _tune() -> void:
 func _spin() -> void:
 	var day := r.season.rested()
 	if int(G.flags.get("spun", -1)) == day:
-		await g.talk(["It's had its go for today. So have you."])
+		await g.talk(["It's had its turn for today. So have you."])
 		return
 	G.flags["spun"] = day
 	var i := randi() % WINS.size()

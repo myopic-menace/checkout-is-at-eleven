@@ -35,8 +35,8 @@ func guests(extra: Dictionary) -> void: if n() == 4 and not waiting() and not ex
 
 func _asked(id: String) -> void:
 	await g.talk([["Otis", "That's the lost and found. There's a glove in it, and there's a trombone."], ["Otis", "I've got a theory about the glove."], ["You", "Go on."], ["Otis", "...I think it's a glove."]])
-	await g.talk([["Otis", "But look at the other one. It was here when I came. Nobody's ever been in for it."], ["You", "It's very shiny."], ["Otis", "THANK you."], "You can both see your faces in it. They're about a yard long.",
-		["Otis", "I don't polish. And every Wednesday I turn around, and there it is. You could shave in it."], ["You", "So who polishes a trombone, and won't say it's theirs?"], ["Otis", "It's been keeping me up. I was up ANYWAY."]])
+	await g.talk([["Otis", "But look at the other one. It was here when I came. Nobody's ever been in for it."], ["You", "It's very shiny."], ["Otis", "Thank you."], "You can both see your faces in it. They're about a yard long.",
+		["Otis", "I don't polish. And every Wednesday I turn around, and there it is. You could shave in it."], ["You", "So who polishes a trombone, and won't say it's theirs?"], ["Otis", "It's been keeping me up. I was up anyway."]])
 	await g.talk(["There's a tag on it. HANDED IN BY, it says. And then there's a sort of wiggle.", ["Otis", "It's a name, or it's somebody seeing if the pen worked."]])
 	got(id)
 
@@ -44,12 +44,12 @@ func _asked(id: String) -> void:
 func _what(id: String) -> void:
 	match id:
 		"@Pim":
-			await g.talk([["Pim", "Wednesday? That's MOOSE night!"], ["You", "There's a moose?"], ["Pim", "Up on the hill. I've run it eleven times. MOOSE HEARD. MOOSE HEARD AGAIN. Nobody's ever SEEN it."]])
+			await g.talk([["Pim", "Wednesday? That's moose night!"], ["You", "There's a moose?"], ["Pim", "Up on the hill. I've run it six times. MOOSE HEARD. MOOSE HEARD AGAIN. Nobody's ever seen it."]])
 			for q: float in [0.891, 1.059, 0.944]:
 				Sound.play("mwap", -8.0, q * 1.3)
 				await g.wait(0.42)
-			await g.talk([["Pim", "Mwap, mwap, mwaaap! Like that! And then it STOPS. Right before the end. Every time. It's the rudest moose I've ever covered."],
-				["Pim", "And every Thursday, I get a letter. \"Dear Editor. There is no moose. Please do not look for the moose. Yours, nobody at all.\""], ["Pim", "It's from the MOOSE. It's got to be."]])
+			await g.talk([["Pim", "Mwap, mwap, mwaaap! Like that! And then it stops. Right before the end. Every time. It's the rudest moose I've ever covered."],
+				["Pim", "And every Thursday, I get a letter. \"Dear Editor. There is no moose. Please do not look for the moose. Yours, nobody at all.\""], ["Pim", "It's from the moose. It's got to be."]])
 		"@Doris": await g.talk([["Doris", "I get a sock in on a Wednesday, dear. Just the one. It's in the basket when I open up."], "She holds it up. There's a ring pressed into it, about as big around as a soup plate.", ["You", "Whose foot's that?"], ["Doris", "Nobody's. I've done every foot in this town. That's been pushed down something, to keep it quiet."],
 			"She turns it inside out and gives it a shake. A bit of graph paper falls out. There's a wavy line on it.", ["Doris", "And it's somebody who writes on squares."]])
 		_: await g.talk([["Lou", "I've got tracks. Over in the empty lot, across from the diner. The paper says it's a moose."], ["Lou", "Now, a moose has two toes. This one's got a small bow."], ["You", "It could've dressed up."], ["Lou", "It had brought a folding chair."],
@@ -58,21 +58,21 @@ func _what(id: String) -> void:
 
 
 func _who(id: String) -> void:
-	await g.talk([["You", "It writes on squares. It's got bows on its shoes. And it thinks we should all get more sleep."], ["Otis", "...No. She's a doctor of SLEEP. That'd be like a fireman, with a... That'd be like if a lifeguard..."],
-		"He looks at the trombone. He doesn't get to the end of that, either.", ["Otis", "It's the loudest thing in the building. And I've got an ICE machine."], ["Otis", "Go easy on her. She'll say that it's for science."]])
+	await g.talk([["You", "It writes on squares. It's got bows on its shoes. And it thinks we should all get more sleep."], ["Otis", "...No. She's a doctor of sleep. That'd be like a fireman, with a... That'd be like if a lifeguard..."],
+		"He looks at the trombone. He doesn't get to the end of that, either.", ["Otis", "It's the loudest thing in the building. And I've got an ice machine."], ["Otis", "Go easy on her. She'll say that it's for science."]])
 	got(id)
 
 
 func _doctor(id: String) -> void:
-	await g.talk([["Dr. Lindqvist", "There is no moose."], ["You", "I didn't say anything."], ["Dr. Lindqvist", "Good. Because there is not one."], ["You", "Lou found your pamphlet."], ["Dr. Lindqvist", "...The moose may have PICKED IT UP."]])
-	await g.talk(["She looks up the street, and down it. She's got a very small smear of brass polish on her chin.", ["Dr. Lindqvist", "I am a doctor of sleep. I say to people, no coffee, no lamps, no noise. And under my own bed, I had THAT."],
+	await g.talk([["Dr. Lindqvist", "There is no moose."], ["You", "I didn't say anything."], ["Dr. Lindqvist", "Good. Because there is not one."], ["You", "Lou found your pamphlet."], ["Dr. Lindqvist", "...The moose may have picked it up."]])
+	await g.talk(["She looks up the street, and down it. She's got a very small smear of brass polish on her chin.", ["Dr. Lindqvist", "I am a doctor of sleep. I say to people, no coffee, no lamps, no noise. And under my own bed, I had that."],
 		["Dr. Lindqvist", "So I handed it in. Somebody would claim it, and I would be cured. Each Wednesday, I go to see if it has been claimed."], ["You", "And has it?"], ["Dr. Lindqvist", "No. So I take it for a walk."]])
-	await g.talk([["You", "Why does it stop, just before the end?"], "She puts one arm out, as far as it'll go. Then she points at a bit of air, about a hand further on.", ["Dr. Lindqvist", "Because the end is THERE. On a trombone, the low ones are a long way off."],
-		["Dr. Lindqvist", "My father played it, in the kitchen, when I could not sleep. HE had arms."], ["You", "So how does it go? The end?"], ["Dr. Lindqvist", "I do not know."], ["Dr. Lindqvist", "I was always asleep by then."]])
+	await g.talk([["You", "Why does it stop, just before the end?"], "She puts one arm out, as far as it'll go. Then she points at a bit of air, about a hand further on.", ["Dr. Lindqvist", "Because the end is there. On a trombone, the low ones are a long way off."],
+		["Dr. Lindqvist", "My father played it, in the kitchen, when I could not sleep. He had arms."], ["You", "So how does it go? The end?"], ["Dr. Lindqvist", "I do not know."], ["Dr. Lindqvist", "I was always asleep by then."]])
 	await g.talk([["Dr. Lindqvist", "My mother, also. And the dog. I have written to the whole street. There is not one person who was ever awake for it."]])
 	var i := await g.ask("You", "It wants a longer arm.", ["I've got arms.", "What if somebody held the other end?", "We could ask the moose."])
-	await g.talk([["She gets out a tape measure. She measures you twice, and writes it down.", ["Dr. Lindqvist", "You have been using these for TOWELS?"]],
-		[["Dr. Lindqvist", "The other END? It is an instrument. It is not a sofa."], ["Dr. Lindqvist", "...Which end would you like?"]],
+	await g.talk([["She gets out a tape measure. She measures you twice, and writes it down.", ["Dr. Lindqvist", "You have been using these for towels?"]],
+		[["Dr. Lindqvist", "The other end? It is an instrument. It is not a sofa."], ["Dr. Lindqvist", "...Which end would you like?"]],
 		[["Dr. Lindqvist", "There is no m..."], ["Dr. Lindqvist", "...The moose would be very grateful."]]][i] + [["Dr. Lindqvist", "The empty lot, then, when it is dark. Nobody will be there. I shall put up a sign."]])
 	got(id)
 
@@ -94,22 +94,22 @@ func _night(id: String) -> void:
 	park(Vector3(71.8, 0, 54.6), 270)
 	g.cam(Vector3(67.7, 0.2, 59.1), 7.4)
 	await g.ui.fade(0.0, 0.4)
-	await g.talk([["Dr. Lindqvist", "So. We are alone. There is you, and there is me. You take hold of the far end, and when I look at you, you..."], ["Dr. Lindqvist", "...What is THAT?"]])
+	await g.talk([["Dr. Lindqvist", "So. We are alone. There is you, and there is me. You take hold of the far end, and when I look at you, you..."], ["Dr. Lindqvist", "...What is that?"]])
 	await g.ui.fade(1.0, 0.25)
 	for q: Array in EARS:
 		add("d_pillowblock", Vector3(q[1], 0.02, q[2] + 0.1), 0, {"n": int(q[1]) % 3, "w": 0.8}, "", "", 0.5)
 		p.person(q[0], q[1], q[2], rad_to_deg(atan2(HER.x + 1.0 - q[1], HER.z - q[2])), "sit")
 	await g.ui.fade(0.0, 0.25)
-	await g.talk([["Mavis", "We heard that there wasn't a moose, dear. We've come to not see it."], ["Dr. Lindqvist", "You should all be in BED."], ["Doris", "We've brought it with us."], "They have. They've each got a pillow. Pim's got a pillow, a pencil and a net.",
-		["Dr. Lindqvist", "(to you) If they boo, YOU are the moose."], "She breathes in. There's a great deal of it. You take hold of the other end."])
+	await g.talk([["Mavis", "We heard that there wasn't a moose, dear. We've come to not see it."], ["Dr. Lindqvist", "You should all be in bed."], ["Doris", "We've brought it with us."], "They have. They've each got a pillow. Pim's got a pillow, a pencil and a net.",
+		["Dr. Lindqvist", "(to you) If they boo, you are the moose."], "She breathes in. There's a great deal of it. You take hold of the other end."])
 	g.cam(Vector3(67.6, 0.3, 58.8), 7.4)
 	await g.play(Slide.new({}))
 	for q: Array in EARS: if p.folk.has(q[0]): p.folk[q[0]].pose = "asleep"
 	await g.talk(["It goes down, and it sits there. And then there isn't any more of it. That's how it goes.", "Nobody claps."])
 	await g.talk([["Dr. Lindqvist", "They hated it."], ["You", "Doctor."]])
 	if her: her.turn(0.0)
-	await g.talk(["Doris has got her mouth open. Lou's sitting bolt upright, on duty, snoring. Pim's pencil is still going, all down the page and onto the grass.", ["Dr. Lindqvist", "...ALL of them?"], ["You", "Every one."], "She gets out her clipboard, to put down the number. She doesn't put down the number."])
-	await g.talk([["Dr. Lindqvist", "He went right to the end. Each night. And I never once told him that it was good."], ["You", "You were asleep."], ["Dr. Lindqvist", "Yes."], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "So he KNEW."]])
+	await g.talk(["Doris has got her mouth open. Lou's sitting bolt upright, on duty, snoring. Pim's pencil is still going, all down the page and onto the grass.", ["Dr. Lindqvist", "...all of them?"], ["You", "Every one."], "She gets out her clipboard, to put down the number. She doesn't put down the number."])
+	await g.talk([["Dr. Lindqvist", "He went right to the end. Each night. And I never once told him that it was good."], ["You", "You were asleep."], ["Dr. Lindqvist", "Yes."], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "So he knew."]])
 	await g.wait(0.9)
 	Sound.play("mwap", -17.0, 0.707)
 	await g.wait(1.0)
@@ -123,7 +123,7 @@ func _night(id: String) -> void:
 	g.postcard()
 	got(id)
 	await g.ui.fade(0.0, 0.8)
-	g.ui.toast("Moose heard", "Audience asleep.", UI.AMBER)
+	g.ui.toast("MOOSE HEARD", "Audience asleep.", UI.AMBER)
 
 
 func news() -> Array:
@@ -137,7 +137,7 @@ func pressed(id: String) -> bool:
 		if not over(): await g.talk(["There's a trombone in the lost and found. It's extremely shiny, for something nobody wants."])
 		else: await g.talk([["The tag's been filled in. HANDED IN BY: THE MOOSE. CLAIMED BY: THE MOOSE.", "Where's the glove? You look in the box. You look behind it. It's on the trombone. It's holding the far end.", "There's a pamphlet tucked in the bell. TROUBLE SLEEPING? it says. WEDNESDAYS. BRING A PILLOW."][all.today() % 3]])
 		return true
-	const AFTER := {"Pim": "I was there for the whole thing! I've got nine pages of notes! Eight of them are a line!", "Otis": "I've sat up for nineteen years. I've had coffee you could stand on. And I got as far as the second VERSE.", "Lou": "I've torn up the ticket. You can't fine a moose for that. I slept till the TOURISTS came.", "Dr. Lindqvist": "I now give two prescriptions. The pamphlet, and the moose. Nobody has asked for the pamphlet.", "Doris": "The sock's come in with a note on it, dear. \"Not needed.\""}
+	const AFTER := {"Pim": "I was there for the whole thing! I've got nine pages of notes! Eight of them are a line!", "Otis": "I've sat up for nineteen years. I've had coffee you could stand on. And I got as far as the second verse.", "Lou": "I've torn up the ticket. You can't fine a moose for that. I slept till the tourists came.", "Dr. Lindqvist": "I now give two prescriptions. The pamphlet, and the moose. Nobody has asked for the pamphlet.", "Doris": "The sock's come in with a note on it, dear. \"Not needed.\""}
 	var who := id.trim_prefix("@")
 	if not over() or not AFTER.has(who) or who in st().get("said", []) or int(st().day) == all.today(): return false
 	G.flags.favors[key].get_or_add("said", []).append(who)

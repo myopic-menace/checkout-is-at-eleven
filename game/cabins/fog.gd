@@ -108,19 +108,19 @@ func _tooting() -> Variant:
 
 func _hello(_id: String) -> void:
 	await g.talk(["It's a harbor. You think. There's a lamp, and a bit of rail, and after that it's all very soft."])
-	await g.talk([["Mrs. Fog", "Is that somebody? Don't get up. Oh, you're up. I'll go around you."], ["You", "Are you... all of this?"], ["Mrs. Fog", "I'm afraid so. I do spread. It's Mrs. Fog. I only popped in."], ["Mrs. Fog", "They don't like it when I come. They shut the curtains. They go \"oh, SHE'S rolled in\"."],
+	await g.talk([["Mrs. Fog", "Is that somebody? Don't get up. Oh, you're up. I'll go around you."], ["You", "Are you... all of this?"], ["Mrs. Fog", "I'm afraid so. I do spread. It's Mrs. Fog. I only popped in."], ["Mrs. Fog", "They don't like it when I come. They shut the curtains. They go \"oh, she's rolled in\"."],
 		["You", "Why do you come, then?"], ["Mrs. Fog", "..."], ["Mrs. Fog", "Would you find the little boats for me, dear? There's four. I've got them somewhere. I'd never forgive myself."]])
 
 
 func _boat(id: String) -> void:
 	Sound.play("splash", -8.0)
 	put_right("boats:" + id)
-	await g.talk({"boat0": [["The Left Mitten", "Is that land? It's very WOOLLY."], "You point it at the lamps, and give it a push."], "boat1": [["The Clerk", "I have been going around this buoy since Monday. I've filled in a form about it. I gave it to the buoy."]], "boat2": ["There's nobody in this one. It's just having a lovely time.", "You turn it around anyway. It sulks, and goes."],
-		"boat3": [["The Moon", "I only came down to see where everybody'd gone."], ["You", "There's fog."], ["The Moon", "Oh, is THAT who that is? She's lovely. She tucks me in."]]}[id])
+	await g.talk({"boat0": [["The Left Mitten", "Is that land? It's very woolly."], "You point it at the lamps, and give it a push."], "boat1": [["The Clerk", "I have been going around this buoy since Monday. I've filled in a form about it. I gave it to the buoy."]], "boat2": ["There's nobody in this one. It's just having a lovely time.", "You turn it around anyway. It sulks, and goes."],
+		"boat3": [["The Moon", "I only came down to see where everybody'd gone."], ["You", "There's fog."], ["The Moon", "Oh, is that who that is? She's lovely. She tucks me in."]]}[id])
 
 
 func _ask(_id: String) -> void:
-	await g.talk([["You", "Four boats, all in. One of them was the moon."], ["Mrs. Fog", "Oh, that's a weight off. I haven't any. But it is."], ["You", "You didn't say why you come."], ["Mrs. Fog", "It's silly."], ["Mrs. Fog", "It's the LIGHTS, dear. I'm out there on the water, and it's all just gray, and it's all just me. And there's a row of little yellow windows."],
+	await g.talk([["You", "Four boats, all in. One of them was the moon."], ["Mrs. Fog", "Oh, that's a weight off. I haven't any. But it is."], ["You", "You didn't say why you come."], ["Mrs. Fog", "It's silly."], ["Mrs. Fog", "It's the lights, dear. I'm out there on the water, and it's all just gray, and it's all just me. And there's a row of little yellow windows."],
 		["Mrs. Fog", "I only want to be near them. And then I get there, and I've put them all out."], ["You", "They're not out. They just look softer."], ["Mrs. Fog", "Do they?"], "You both have a look. They do. They look like something you'd remember."])
 
 
@@ -132,7 +132,7 @@ func _hello1(_id: String) -> void:
 
 func _horn(id: String) -> void:
 	Sound.play("honk", -2.0, 0.6 + int(id.right(1)) * 0.2)
-	await g.talk({"horn0": [["The Foghorn", "GEEEEET OUUUUUT!"], ["You", "Do you mean it?"], ["The Foghorn", "...I'm a horn. I've got the one word, and it's a noise."]], "horn1": [["The Foghorn", "OUUUUUT OF IIIIT!"], ["You", "She only comes for the lights."], ["The Foghorn", "Oh. OH. Does she? We thought she was casing the place."]],
+	await g.talk({"horn0": [["The Foghorn", "GEEEEET OUUUUUT!"], ["You", "Do you mean it?"], ["The Foghorn", "...I'm a horn. I've got the one word, and it's a noise."]], "horn1": [["The Foghorn", "OUUUUUT OF IIIIT!"], ["You", "She only comes for the lights."], ["The Foghorn", "Oh. Oh. Does she? We thought she was casing the place."]],
 		"horn2": [["The Foghorn", "IIIIIT!"], ["The Foghorn", "I don't even know what my bit's about. I come in on three."], ["You", "Would you all like to learn something else?"], ["The Foghorn", "PLEEEEEASE."]]}[id])
 
 
@@ -145,35 +145,35 @@ func _tune(_id: String) -> void:
 func _come_in(_id: String) -> void:
 	await g.talk([["Mrs. Fog", "Was that... who was that to?"], ["You", "You. It's what they say now."], ["Mrs. Fog", "..."]])
 	Sound.play("honk", -10.0, 0.75)
-	await g.talk(["\"GOOOOOD EEEEEVENING.\"", ["Mrs. Fog", "Good EVENING! Good evening, dears! What a lovely TONE you've got!"], "She comes right in, over the wall and up the steps. And all along the front, one after another, somebody opens their curtains, to see who's being spoken to so nicely."])
+	await g.talk(["\"GOOOOOD EEEEEVENING.\"", ["Mrs. Fog", "Good evening! Good evening, dears! What a lovely tone you've got!"], "She comes right in, over the wall and up the steps. And all along the front, one after another, somebody opens their curtains, to see who's being spoken to so nicely."])
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["Mrs. Fog", "I do pick things up, dear. Going over. I don't mean to. They're out on the line, or they're out on the sea, and I come through, and they come with me."], ["Mrs. Fog", "I've got them all in here. I've been meaning to take them around. Only I can't KNOCK. I just go in under the door, and people scream."],
+	await g.talk([["Mrs. Fog", "I do pick things up, dear. Going over. I don't mean to. They're out on the line, or they're out on the sea, and I come through, and they come with me."], ["Mrs. Fog", "I've got them all in here. I've been meaning to take them around. Only I can't knock. I just go in under the door, and people scream."],
 		"She gives you a kite, a hat with a ribbon, and something wrapped up in paper that's warm.", ["Mrs. Fog", "Would you?"]])
 
 
 func _give(id: String) -> void:
 	Sound.play("thump", -6.0)
-	await g.talk({"house0": [["The Right Mitten", "My KITE! That's my kite from when I was a glove!"], ["The Right Mitten", "I thought she'd eaten it. I've been rude about her for YEARS."]], "house1": [["The Operator", "My good hat. It blew off on my honeymoon."], ["The Operator", "She's kept it DRY. How has she kept it dry? She's WATER."]],
+	await g.talk({"house0": [["The Right Mitten", "My kite! That's my kite from when I was a glove!"], ["The Right Mitten", "I thought she'd eaten it. I've been rude about her for years."]], "house1": [["The Operator", "My good hat. It blew off on my honeymoon."], ["The Operator", "She's kept it dry. How has she kept it dry? She's water."]],
 		"house2": [["The Bell", "What's this? It's warm. It's..."], "It's an afternoon. It's got the sun on it. There's somebody laughing in it, a bit further along the beach.", ["The Bell", "I thought I'd lost that. I thought that was just gone."]]}[id])
 
 
 func _paint(_id: String) -> void:
-	await g.talk([["The Painter", "I am painting the VIEW. There isn't one. She's in it."], ["You", "What if she IS it?"], ["The Painter", "..."], ["The Painter", "One has painted this harbor four hundred times, and one has always waited for her to go."], ["The Painter", "Take the big brush. I'll do the shouting."]])
+	await g.talk([["The Painter", "I am painting the view. There isn't one. She's in it."], ["You", "What if she is it?"], ["The Painter", "..."], ["The Painter", "One has painted this harbor four hundred times, and one has always waited for her to go."], ["The Painter", "Take the big brush. I'll do the shouting."]])
 	await g.play(Works.Paint.new({"c": "d4dfe8", "head": "Mrs. Fog, with harbor"}))
-	await g.talk([["The Painter", "It's white."], ["You", "It's quite a lot like her."], ["The Painter", "It's the best thing I've ever DONE. Look at that bit. That's a LAMP. You'd never know. But you DO."]])
+	await g.talk([["The Painter", "It's white."], ["You", "It's quite a lot like her."], ["The Painter", "It's the best thing I've ever done. Look at that bit. That's a lamp. You'd never know. But you do."]])
 
 
 func _show(_id: String) -> void:
-	await g.talk([["Mrs. Fog", "What's that, dear? Is it a towel?"], ["You", "It's you."], ["Mrs. Fog", "..."], ["Mrs. Fog", "They usually do me as a gap."], "It rains, a very little, just where she is.", ["Mrs. Fog", "That's my good side. I didn't know I had SIDES."]])
+	await g.talk([["Mrs. Fog", "What's that, dear? Is it a towel?"], ["You", "It's you."], ["Mrs. Fog", "..."], ["Mrs. Fog", "They usually do me as a gap."], "It rains, a very little, just where she is.", ["Mrs. Fog", "That's my good side. I didn't know I had sides."]])
 	put_right("show")
 	Sound.play("honk", -8.0, 0.75)
 	await g.talk(["\"GOOOOOD EEEEEVENING,\" say the horns. And somebody comes out on their step, and puts out a chair, and then looks at it, and goes in and gets a wider one."])
 
 
 func bye() -> Array:
-	return [[["Mrs. Fog", "I kept all in the one room, dear. I hope I haven't made the towels limp."]], [["Mrs. Fog", "They said it again when I left. They said \"MIND HOW YOU GO\"."], ["Mrs. Fog", "Nobody's ever minded how I go. They've minded THAT I do."]], [["Mrs. Fog", "It's going in the town hall! Over the fireplace! They've had to take the clock down!"], ["Mrs. Fog", "I shall drift by and look at it. When it's quiet."]], [["Mrs. Fog", "I only popped in."]]][ch]
+	return [[["Mrs. Fog", "I kept all in the one room, dear. I hope I haven't made the towels limp."]], [["Mrs. Fog", "They said it again when I left. They said \"MIND HOW YOU GO\"."], ["Mrs. Fog", "Nobody's ever minded how I go. They've minded that I do."]], [["Mrs. Fog", "It's going in the town hall! Over the fireplace! They've had to take the clock down!"], ["Mrs. Fog", "I shall drift by and look at it. When it's quiet."]], [["Mrs. Fog", "I only popped in."]]][ch]
 
 
 func chats(v: int) -> Array:
@@ -183,4 +183,4 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["They've lit an extra lamp. It says it's for the boats. It's got my NAME on it.", "I've brought the sea a bit nearer. It was asking.", "The horns have learned a second verse. It's mostly \"HOOOOOW ARE YOOOOOU\"."]
+func again_lines() -> Array: return ["They've lit an extra lamp. It says it's for the boats. It's got my name on it.", "I've brought the sea a bit nearer. It was asking.", "The horns have learned a second verse. It's mostly \"HOOOOOW ARE YOOOOOU\"."]

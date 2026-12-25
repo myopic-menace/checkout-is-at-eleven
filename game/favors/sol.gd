@@ -23,7 +23,7 @@ func dress() -> void:
 
 
 func _asked(id: String) -> void:
-	await g.talk([["Sol", "(whispering) I had the picture developed. It's the one of you, picking the camera up."], ["You", "Didn't it come out?"], ["Sol", "(whispering) It came out beautifully. You're in focus. You're in the middle. So who was HOLDING it?"],
+	await g.talk([["Sol", "(whispering) I had the picture developed. It's the one of you, picking the camera up."], ["You", "Didn't it come out?"], ["Sol", "(whispering) It came out beautifully. You're in focus. You're in the middle. So who was holding it?"],
 		"You look. It's a good picture. It's been taken from about eight inches off the ground.", ["Sol", "(whispering) What's eight inches tall, and knows about light?"]])
 	var i := await g.ask("Sol", "(whispering) Think.", ["A cat.", "A very short tourist.", "A pillow."])
 	await g.talk([["Sol", "(whispering) " + ["Cats won't do portraits. They have no interest in anybody else's good side.", "There's one in Room 10. I asked. He'd have got more sky in, he says.", "Don't. Don't say it unless you mean it."][i]], ["Sol", "(whispering) Take it back. Tonight. Put it down exactly where you found it, and walk away, and don't look around. They can tell."]])
@@ -54,11 +54,11 @@ func _fetch(id: String) -> void:
 
 
 func _show(id: String) -> void:
-	await g.talk([["Sol", "(whispering) Don't tell me. Lay them out. Put them in ORDER. You get their habits that way."]])
+	await g.talk([["Sol", "(whispering) Don't tell me. Lay them out. Put them in order. You get their habits that way."]])
 	await g.play(Roll.new({}))
 	await g.talk([["Sol", "(whispering) ...That's my hat."], ["You", "That's every night since you got here."],
-		["Sol", "(whispering) I sit out there so STILL. And I always drop off, and I always think, well, I've missed them again..."], "Sol stops whispering.", ["Sol", "They've been photographing ME."], ["Sol", "Forty years I've been trying to get close enough. How close would you say this is?"], ["You", "About eight inches."],
-		"Sol has to hold on to you for a bit.", ["Sol", "I'm not the photographer. I'm the WILDLIFE."], ["Sol", "What's that one, at the bottom?"], "It's the whole town, at night, from very high up. You can see the sign, and the pool, and a small light in Room 0."] + (["There's a thumb over one corner. There's a different thumb over the other corner. They're each about the size of a bus.", ["Sol", "They're SHARING it. Oh, bless them. They've only just got the one camera."]] if G.did("fifteen") else ["There's a thumb over the corner of the lens. It's a big thumb. There's a lamppost next to it, for scale.", ["Sol", "(whispering) ...Well, that's not a pillow."]]))
+		["Sol", "(whispering) I sit out there so still. And I always drop off, and I always think, well, I've missed them again..."], "Sol stops whispering.", ["Sol", "They've been photographing me."], ["Sol", "Forty years I've been trying to get close enough. How close would you say this is?"], ["You", "About eight inches."],
+		"Sol has to hold on to you for a bit.", ["Sol", "I'm not the photographer. I'm the wildlife."], ["Sol", "What's that one, at the bottom?"], "It's the whole town, at night, from very high up. You can see the sign, and the pool, and a small light in Room 0."] + (["There's a thumb over one corner. There's a different thumb over the other corner. They're each about the size of a bus.", ["Sol", "They're sharing it. Oh, bless them. They've only just got the one camera."]] if G.did("fifteen") else ["There's a thumb over the corner of the lens. It's a big thumb. There's a lamppost next to it, for scale.", ["Sol", "(whispering) ...Well, that's not a pillow."]]))
 	g.give("townphoto")
 	g.tip(7.0)
 	g.postcard()

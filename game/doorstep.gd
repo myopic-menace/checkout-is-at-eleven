@@ -23,20 +23,20 @@ const PLACES := {
 	"sheep": ["On a hill with far too many sheep.", "How many? ...No. That's how they get you."], "bubbles": ["At the bottom of the sea. They'd stopped noticing.", "Was it damp? It sounds damp. Go on."],
 	"gold": ["Somewhere so fancy that the soup had buttons.", "I'd want to sit up straight for that. I'll lie down straight."], "stars": ["In a house with no roof. They liked the company.", "I'd leave a lamp on. So they could see in."]}
 const HEROES := [["a small king with a cold.", "The poor thing. Was it on his chest?"], ["a goose who was owed money.", "They never forget. Go on."], ["a door that only opened on Tuesdays.", "What did it do the rest of the week?"], ["a lamp that was afraid of the dark.", "It's always the ones you wouldn't expect."],
-	["a spoon with ideas.", "I've met that spoon."], ["somebody just like you, only taller.", "How MUCH taller?"]]
+	["a spoon with ideas.", "I've met that spoon."], ["somebody just like you, only taller.", "How much taller?"]]
 const ENDS := [["With everybody home.", "That's the right end. That's the one I'd have had."], ["With a sandwich.", "What was in it? ...No. Let me lie there and wonder."], ["It doesn't. They all just stop for the night.", "Can they do that? ...Can I?"]]
 const TRAIN := [["lavalamp", "a lava lamp"], ["suitcase", "a suitcase"], ["d_teapot", "a teapot"], ["trophycup", "a trophy"], ["d_globe", "a very small town"], ["d_ball", "a ball"], ["d_paperboat", "a paper boat"], ["d_mitten", "a mitten"], ["gnome", "a gnome"], ["d_sheep", "a sheep"], ["d_oddsock", "an odd sock"], ["cat", "a cat"]]
 ## [what's asked, the answers with the right one first, what's said to it, and what's said to anything else]
 const WORDS := [
 	["What do you lose whenever you stand up?", ["Your lap.", "Your keys.", "The argument."], "...Yes. I've just checked. It's gone.", "No. I've still got that."],
-	["What gets wetter the more it dries?", ["A towel.", "The weather.", "A joke."], "There's one in here. It's SOAKED.", "That isn't on my list. My list's got one thing on it."],
-	["What's got a bed, and never sleeps in it?", ["A river.", "You.", "A furniture shop."], "It's nothing BUT bed, and it's up all night.", "That's personal. Try again."],
+	["What gets wetter the more it dries?", ["A towel.", "The weather.", "A joke."], "There's one in here. It's soaked.", "That isn't on my list. My list's got one thing on it."],
+	["What's got a bed, and never sleeps in it?", ["A river.", "You.", "A furniture shop."], "It's nothing but bed, and it's up all night.", "That's personal. Try again."],
 	["What's full of holes, and still holds water?", ["A sponge.", "An alibi.", "This motel."], "Right. It's a wonder it's not on the news.", "It'd leak. I'd know. I'm under it."],
 	["What goes up and never comes down?", ["Your age.", "The elevator.", "The rent."], "Every year. You'd think it'd stop for lunch.", "I've seen that come down. I was in it."],
 	["What can you catch and not throw?", ["A cold.", "A bus.", "My drift."], "Don't bring one in.", "Somebody will have thrown one. There's always somebody."],
 	["What's got hands, and can't clap?", ["A clock.", "A glove shop.", "The night manager."], "That's why it always looks so sorry.", "I've heard it clap. It was only being polite."]]
 ## Where a note might send you: [what it says, where]
-const GONE := [["Gone to see if the water's in.", Vector3(30.0, 0, 30.4)], ["Gone where the socks go. Back in a minute.", Vector3(68.5, 0, 19.4)], ["Gone to catch a bus. If I catch it, I'll let it go again.", Vector3(10.6, 0, 43.0)], ["Gone to look at a pie. Only LOOK.", Vector3(66.6, 0, 38.0)],
+const GONE := [["Gone to see if the water's in.", Vector3(30.0, 0, 30.4)], ["Gone where the socks go. Back in a minute.", Vector3(68.5, 0, 19.4)], ["Gone to catch a bus. If I catch it, I'll let it go again.", Vector3(10.6, 0, 43.0)], ["Gone to look at a pie. Only look.", Vector3(66.6, 0, 38.0)],
 	["Gone to buy a postcard of here. I'm sending it here.", Vector3(80.5, 0, 38.0)], ["Gone to ring the bell on the front desk. I've always wanted to.", Vector3(54.5, 0, 20.4)], ["Gone as far as it goes. It goes quite a way.", Vector3(86.6, 0, 33.0)]]
 const FOUND := ["You read them! Nobody ever reads them. I once left one that said \"HELP\", and somebody corrected the spelling.", "Is it time? I only came out for a second. I think it was a second yesterday.", "I was going to leave one more. It said \"Behind you\"."]
 const HEAVY := [["suitcase", "A suitcase", "It's full of other suitcases."], ["trophycup", "A trophy", "It's for weightlifting. It looks pleased."], ["d_teapot", "A teapot", "It's still got the tea in."], ["rock", "A rock", "It's had nothing on all day."], ["gnome", "A gnome", "Solid. He'll be insufferable about it."], ["toilet", "A toilet", "Nobody says anything about the toilet."]]
@@ -256,7 +256,7 @@ func _steps() -> void:
 		"walker":
 			out = [{"goal": "Steer %s home" % w, "sub": "They're asleep. Get behind them, and they'll walk.", "start": _asleep, "live": _steer, "bot": func() -> Vector3: return s.behind(_node(), _at(), 1.4), "arrow": func() -> Vector3: return _node().position + Vector3(0, 2.6, 0) if _node() else _at(), "do": _home.bind([["Zzz. Is this my stop?"]], "In they go, and the bed creaks. They never opened their eyes.")}]
 		"tiny":
-			out = [{"goal": "Bring %s home" % w, "sub": "They've got very short legs. Don't get too far ahead.", "start": _shrunk, "live": _follow, "bot": _wait_up, "arrow": func() -> Vector3: return _wait_up() + Vector3(0, 1.4 if _wait_up() != _at() else 2.6, 0), "do": _home.bind([["Thank you. It's the curbs. They're CLIFFS."], ["I'll be the right size again once I've lain down. It's only the altitude."]], "They go in under the door. They could have used the door.")}]
+			out = [{"goal": "Bring %s home" % w, "sub": "They've got very short legs. Don't get too far ahead.", "start": _shrunk, "live": _follow, "bot": _wait_up, "arrow": func() -> Vector3: return _wait_up() + Vector3(0, 1.4 if _wait_up() != _at() else 2.6, 0), "do": _home.bind([["Thank you. It's the curbs. They're cliffs."], ["I'll be the right size again once I've lain down. It's only the altitude."]], "They go in under the door. They could have used the door.")}]
 		"trail":
 			var l := _way()
 			for i in 2: out.append({"goal": "\"%s\"" % GONE[l[i]][0], "sub": "That's all the note says.", "at": "o_note%d" % i, "hide": true, "verb": "Read it", "start": _pin.bind(i), "arrow": _nudge.bind("o_note%d" % i), "do": _read.bind(i)})
@@ -342,7 +342,7 @@ func use(id: String) -> bool:
 	if not on() or id != "@" + who(): return false
 	match _k:
 		"walker": g.bark(Fresh.of(MUTTER), _node())
-		"tiny": g.bark("LEAD ON! I'm right BEHIND you!" if _with else "THERE you are!", _node(), 0.9)
+		"tiny": g.bark("LEAD ON! I'm right behind you!" if _with else "There you are!", _node(), 0.9)
 		_: g.bark("Any time you like.", _node())
 	return true
 
@@ -407,7 +407,7 @@ func _parade() -> void:
 	await g.wait(1.9 if g.robot == null else 0.05)
 	g.cam(_at() + _out() * 1.2 + Vector3(0, 0.9, 0), 9.5)
 	_stand()
-	await g.talk([_says("Have they all gone? I only had ONE of them in for a glass of water.")])
+	await g.talk([_says("Have they all gone? I only had one of them in for a glass of water.")])
 	var right := 0
 	var k := 1 + rng.randi() % 3
 	right += await _which("What came out right after %s?" % row[k - 1][1], row[k][1], row, row[k - 1][1], rng)
@@ -439,7 +439,7 @@ func _helper(q: Dictionary) -> void:
 	_stand()
 	await g.talk([_says("I've done it. I thought I'd save you the bother. I've done them all."), "You look in. The bed's made, with the lamp in it. The towels have been folded into something. It might be a swan. It might be a warning."])
 	var i := await g.ask(who(), "Well? You can be honest.", ["It's the best I've ever seen.", "You've made the bed on top of the lamp.", "Is that a swan?"])
-	await g.talk([_says(["I KNEW it. I've been wasted on the other thing.", "He looked tired.", "It's a towel. You're thinking of a different towel."][i]), _says("I've started on the dream, too. There's only a couple of things left. I couldn't reach them.")])
+	await g.talk([_says(["I knew it. I've been wasted on the other thing.", "He looked tired.", "It's a towel. You're thinking of a different towel."][i]), _says("I've started on the dream, too. There's only a couple of things left. I couldn't reach them.")])
 	q["jobs"] = 2
 
 
@@ -458,7 +458,7 @@ func _fort() -> void:
 	await g.talk([[who(), "Halt! This is a fort. It's got rules."], [who(), "There's a question, and then there's the password."]])
 	var q: Array = WORDS[rng.randi() % WORDS.size()]
 	await _riddle(q[0], q[1], q[2], q[3], rng)
-	await _riddle("What's the password?", ["Please?", "Swordfish.", "Housekeeping."], "...Nobody's ever got that. They all try \"swordfish\".", "That's what somebody who didn't KNOW would say.", rng)
+	await _riddle("What's the password?", ["Please?", "Swordfish.", "Housekeeping."], "...Nobody's ever got that. They all try \"swordfish\".", "That's what somebody who didn't know would say.", rng)
 	t.kill()
 	beam.visible = false
 	Sound.play("paper", -6.0, 0.7)
@@ -520,7 +520,7 @@ func _three() -> void:
 			2: n.scale = Vector3.ONE * 0.84 # it's been dreamed from a bit farther off
 	g.bark("It's me!", p.things["o_twin0"].node)
 	await g.wait(0.5)
-	g.bark("No, it's ME!", p.things["o_twin2"].node)
+	g.bark("No, it's me!", p.things["o_twin2"].node)
 
 
 func _chosen(id: String) -> void:
@@ -588,7 +588,7 @@ func _follow(dt: float) -> bool:
 		n.pose = "stand"
 		_trail = [me]
 		Sound.play("squeak", -8.0, 1.6)
-		g.bark("Finally! I've been waving since YESTERDAY!", n, 0.9)
+		g.bark("Finally! I've been waving since yesterday!", n, 0.9)
 	if _trail.is_empty() or _trail[-1].distance_to(me) > 0.3: _trail.append(me)
 	_trail.assign(Regulars.short_cut(_trail, from))
 	var going := false
@@ -604,7 +604,7 @@ func _follow(dt: float) -> bool:
 	s.town.p.things["@" + who()].at = n.position
 	if from.distance_to(me) > 7.0 and _t > 6.0:
 		_t = 0.0
-		g.bark("WAIT for me! I'm doing nine steps to your ONE!", n, 0.9)
+		g.bark("Wait for me! I'm doing nine steps to your one!", n, 0.9)
 	return from.distance_to(_at()) < 2.6
 
 
@@ -690,7 +690,7 @@ func _tied(id: String) -> void:
 	var left := 3 - _tied_on()
 	if left > 0:
 		Sound.play("creak", -10.0, 1.3)
-		g.bark(["", "I can see my feet! ...I can see YOUR feet!", "Lower! I was just getting used to the view!"][left], _node())
+		g.bark(["", "I can see my feet! ...I can see your feet!", "Lower! I was just getting used to the view!"][left], _node())
 
 
 func _landed(_id: String) -> void:

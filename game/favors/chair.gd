@@ -67,7 +67,7 @@ func _made(id: String) -> void:
 		["Walt", "Have a sit. Go on. You'd be the first."]])
 	var i := await g.ask("Walt", "Well?", ["Lovely. It's very still.", "It's leaning a bit. As if it's off somewhere.", "Can I stay here?"])
 	Sound.play("thud", -10.0)
-	await g.talk([["Walt", ["Still. That's what I was going for.", "It IS, isn't it? I've had a level on it. The level says it's straight. The level sounded surprised.", "That's what it's FOR."][i]], "You get up. You've only got six more things to do before lunch.", ["Walt", "I'll leave it out here to dry. It won't go anywhere."]])
+	await g.talk([["Walt", ["Still. That's what I was going for.", "It is, isn't it? I've had a level on it. The level says it's straight. The level sounded surprised.", "That's what it's for."][i]], "You get up. You've only got six more things to do before lunch.", ["Walt", "I'll leave it out here to dry. It won't go anywhere."]])
 	got(id)
 
 
@@ -89,7 +89,7 @@ func _again(id: String) -> void:
 	await g.talk(["Outside the diner, this time. There's another swan. It's got a sugar packet under one wing.", ["Bev", "It was here when I opened up, hon. I thought it was waiting for a table."], ["You", "Did you see who brought it?"], ["Bev", "No. But I heard it. Eek, eek, eek. Then it stopped, about as long as it takes to make a bed. Then eek, eek, eek."],
 		"It doesn't have any wheels. You turn it over to be sure. It's got four legs, and one bolt, and the bolt's nice and shiny."])
 	var i := await g.ask("You", "It'll be off again tonight. How do you catch a chair?", TRAP)
-	await g.talk([["Bev", ["I've got flour. I've got nothing BUT flour. Mind the cat.", "Take the one off the counter. Nobody rings it. They just look at me.", "Aw. You've got nice manners. Say please, hon. Chairs get sat on all day."][i]], "You take it back to Walt's, and you leave it all ready. Walt tells it to stay. He uses the voice that he uses for paint."])
+	await g.talk([["Bev", ["I've got flour. I've got nothing but flour. Mind the cat.", "Take the one off the counter. Nobody rings it. They just look at me.", "Aw. You've got nice manners. Say please, hon. Chairs get sat on all day."][i]], "You take it back to Walt's, and you leave it all ready. Walt tells it to stay. He uses the voice that he uses for paint."])
 	got(id, {"trap": i})
 
 
@@ -98,9 +98,9 @@ func _caught(id: String) -> void:
 	await g.talk([["There's flour all the way here from the laundry. You were hoping for footprints.", "It's four little squares, over and over, in a very straight line. It's stopped at every single door. At Room 9, it's wiped its feet."],
 		["Everybody heard the bell. Nobody got up. They all say the same: it went along the rooms, one at a time. Ding, and a wait. Ding, and a wait.", "\"I thought, oh good,\" says somebody's note, \"and I went back to sleep.\""],
 		["Your note's still on the seat. You'd put, \"Please, where do you go?\"", "It hasn't answered. It's been folded into a swan."]][i])
-	await g.talk([["Pim", "It's GHOSTS! It's a ghost with tired LEGS!"], ["Dr. Lindqvist", "It is the altitude. I have checked. We are the same altitude as yesterday. So, that is suspicious."], ["Sol", "(whispering) It's wild. It's only a young one. It's got its first bolt."]])
+	await g.talk([["Pim", "It's ghosts! It's a ghost with tired legs!"], ["Dr. Lindqvist", "It is the altitude. I have checked. We are the same altitude as yesterday. So, that is suspicious."], ["Sol", "(whispering) It's wild. It's only a young one. It's got its first bolt."]])
 	var k := await g.ask("You", "It stops at every door, for about as long as a bed takes. And it leaves a towel.", ["Somebody's carrying it.", "It's lost. It's looking for its room.", "I've met somebody like that."])
-	await g.talk([[["Dr. Lindqvist", "Then somebody has got four very small feet."], ["Pim", "At EVERY door? That's a lot of lost."], ["Sol", "(whispering) Who?"]][k], ["You", "I'll sit up with it. Tonight."], ["Sol", "(whispering) You can borrow the bush."]])
+	await g.talk([[["Dr. Lindqvist", "Then somebody has got four very small feet."], ["Pim", "At every door? That's a lot of lost."], ["Sol", "(whispering) Who?"]][k], ["You", "I'll sit up with it. Tonight."], ["Sol", "(whispering) You can borrow the bush."]])
 	got(id, {"guess": k})
 
 
@@ -127,7 +127,7 @@ func _night(id: String) -> void:
 		elif door == 10: await g.talk(["Room 10. It isn't long. Whoever it is only sleeps on the one side."])
 		else: await g.talk(["You know this. You know it with your feet. Now it'll go back for the other corner."])
 	g.cam(by(9), 8.0)
-	await g.talk(["It goes back for the other corner.", ["You", "...It's doing the ROUNDS."], "It does the whole row. It doesn't miss one. Then it stops, in the middle of the parking lot, and it seems to be counting on its legs.", "And it turns around, and it goes in at the lobby. There's one more. There's one that's never on the list."])
+	await g.talk(["It goes back for the other corner.", ["You", "...It's doing the rounds."], "It does the whole row. It doesn't miss one. Then it stops, in the middle of the parking lot, and it seems to be counting on its legs.", "And it turns around, and it goes in at the lobby. There's one more. There's one that's never on the list."])
 	await g.ui.fade(1.0, 0.8)
 	bush.queue_free()
 	g.ui.goal_box.modulate.a = 1.0
@@ -157,12 +157,12 @@ func _along(c: Node3D, to: Vector3) -> void:
 
 
 func _yours(id: String) -> void:
-	await g.talk(["It's by your bed. It's a bit to one side.", "Your bed's been made. It's got corners on it. They're YOUR corners. Nobody else does the little tuck.", "There's a swan on the seat. It's the best one yet, and it's holding a card, off your own cart. It says HOUSEKEEPING.",
+	await g.talk(["It's by your bed. It's a bit to one side.", "Your bed's been made. It's got corners on it. They're your corners. Nobody else does the little tuck.", "There's a swan on the seat. It's the best one yet, and it's holding a card, off your own cart. It says HOUSEKEEPING.",
 		"You've made every bed in this motel, and you still don't know where to look when somebody makes yours."])
 	Sound.play("good")
 	park(Vector3(54.4, 0, 6.2))
 	_sit()
-	await g.talk(["You sit down.", "You've got nothing in your hands.", "...", "It's a VERY good chair."])
+	await g.talk(["You sit down.", "You've got nothing in your hands.", "...", "It's a very good chair."])
 	_up()
 	got(id)
 
@@ -185,8 +185,8 @@ func _told(id: String) -> void:
 	await g.talk([["You", "It isn't haunted. It's housekeeping."], ["Walt", "...The bolt."], "He gets down beside your cart, and he looks at the front wheel. There are three bolts in it. There are four holes.", ["Walt", "It must have shaken out, one night, going around. It's done nine hundred doors, that bolt. It wouldn't know what else to be."],
 		["The Cart", "(squeak)"], ["Walt", "By rights, it's yours. I could have it out in a minute, and it'd be an ordinary chair."]])
 	var i := await g.ask("Walt", "What do you think?", ["Leave it. It's good at it.", "Ask the cart.", "Would it still do my room?"])
-	await g.talk([[["Walt", "It is, isn't it? Lovely corners."], "You both look at the cart. The cart rolls about an inch, all by itself, and bumps the chair. It's a very small bump. It's the sort you'd give a kid on their first day.", ["Walt", "I'd say that's the ONLY one it'd do. The rest's just practice."]][i],
-		["Walt", "I'll find you another bolt. ...Not one off the floor."], ["Walt", "I wanted something to go wrong with it, you know. So I'd have something to mend."], ["You", "It never stays where you put it."], "Walt looks at the four small dents in the dirt. He starts to smile.", ["Walt", "It DOESN'T, does it? I'll have to go and get it EVERY DAY."]])
+	await g.talk([[["Walt", "It is, isn't it? Lovely corners."], "You both look at the cart. The cart rolls about an inch, all by itself, and bumps the chair. It's a very small bump. It's the sort you'd give a kid on their first day.", ["Walt", "I'd say that's the only one it'd do. The rest's just practice."]][i],
+		["Walt", "I'll find you another bolt. ...Not one off the floor."], ["Walt", "I wanted something to go wrong with it, you know. So I'd have something to mend."], ["You", "It never stays where you put it."], "Walt looks at the four small dents in the dirt. He starts to smile.", ["Walt", "It doesn't, does it? I'll have to go and get it every day."]])
 	g.tip(9.0)
 	g.postcard()
 	got(id, {"bolt": i})
@@ -205,7 +205,7 @@ func pressed(id: String) -> bool:
 	var i := await g.ask("You", "Walt's chair. It's got a fresh swan on it. It must have been a long night.", ["Sit down for a minute.", "Take the swan in to whoever's room it is.", "Leave it to its work."])
 	if i == 0:
 		_sit()
-		await g.talk(Fresh.of([["You sit. A bird does a bit of something. Nobody wants anything.", "Then you both get back to work."], ["You sit, with the swan on your lap. You nod at a passing goose. It nods back. It thinks you're somebody."], ["You put your feet out in front of you. They're your feet. You'd been meaning to look at them."], ["You sit just long enough to hear Walt coming.", ["Walt", "THERE it is."], "He's been looking since eight. He's having a wonderful morning."]]))
+		await g.talk(Fresh.of([["You sit. A bird does a bit of something. Nobody wants anything.", "Then you both get back to work."], ["You sit, with the swan on your lap. You nod at a passing goose. It nods back. It thinks you're somebody."], ["You put your feet out in front of you. They're your feet. You'd been meaning to look at them."], ["You sit just long enough to hear Walt coming.", ["Walt", "There it is."], "He's been looking since eight. He's having a wonderful morning."]]))
 		_up()
 	elif i == 1: await g.talk(Fresh.of([["You hang it on the door handle. It'll be a nice surprise for somebody with wet hands."], ["Somebody opens up, takes the swan, and says, \"Oh, THANK you.\" They say it to the chair. That's fair."], ["You leave it on the mat. By the time you look back, there's a small hand, and then there isn't a swan."]]))
 	return true

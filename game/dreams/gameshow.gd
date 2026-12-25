@@ -149,7 +149,7 @@ func _burt(_id: String) -> void:
 	g.cam(Vector3(48, 3, 16), 34.0)
 	await g.talk(["Room 8 had one complaint in it. Now it's got a studio audience.", "There are five doors, as tall as trees, cut into the side of a mesa. The front six rows are cactuses. They've got programs."])
 	g.cam_back()
-	await g.talk([["Burt", "You're my plus one. I put down \"wife\", and they said I didn't have one, so I put down \"housekeeping\"."], ["You", "What are we playing for?"], ["Burt", "My ELEVEN SECONDS."], ["Burt", "First night here. Best dream I ever had, it was RIGHT there, and it stopped after eleven seconds. I timed it. I wrote to the management."],
+	await g.talk([["Burt", "You're my plus one. I put down \"wife\", and they said I didn't have one, so I put down \"housekeeping\"."], ["You", "What are we playing for?"], ["Burt", "My ELEVEN SECONDS."], ["Burt", "First night here. Best dream I ever had, it was right there, and it stopped after eleven seconds. I timed it. I wrote to the management."],
 		["Burt", "They gave me my money back. It didn't help. So now I'm going to win it."], ["Burt", "And don't let me take the money. I always take the money."]])
 
 
@@ -157,26 +157,26 @@ const ASKED := [["What time is checkout?", "Eleven.", ["Eleven-ish.", "Whenever.
 	["What's left on the pillow?", "A mint.", ["A small ham.", "A hint.", "Somebody's uncle."]], ["What hangs on the door handle?", "The little sign.", ["A coat. It's yours.", "The little sigh.", "The other door handle."]],
 	["Finish it off: Do Not...", "Disturb.", ["Iron.", "Disrobe.", "Feed.", "Lend him money."]], ["What's got four corners and a fitted sheet?", "A bed.", ["Kansas.", "A bread.", "My last marriage."]],
 	["Where's the ice machine?", "Down the hall.", ["In your heart.", "Down the wall.", "Ohio."]], ["What do you put out for the birds?", "Seed.", ["Speed.", "The cat.", "A strongly worded card."]],
-	["What's a vacuum FOR?", "The carpet.", ["Company.", "The car. Then the pet.", "Sundays."]]]
+	["What's a vacuum for?", "The carpet.", ["Company.", "The car. Then the pet.", "Sundays."]]]
 
 
 func _quiz(_id: String) -> void:
 	_clap()
 	await g.talk([["The Host", "WELCOME BACK to the only show that's on when you're not! I'm The Host! He's Burt! And they are SOMEBODY WITH A CART!"], ["The Host", "Three questions! There are no wrong answers! There are some VERY DISAPPOINTING ones!"]])
 	await g.talk([["The Host", "But FIRST! Fingers on BUZZERS! I read them out, and I'm ALSO playing!"], ["Burt", "He's always also playing."]])
-	var how: float = await g.play(Buzz.new({"rival": "The Host", "asked": ASKED, "quips": ["I KNEW it! I wrote it on my HAND!", "That's ME! I'm so FAST!", "MINE! Is anybody writing this DOWN?", "I got one RIGHT! Somebody ring my MOTHER!", "Too SLOW! It's all in the THUMB!"],
-		"cheers": ["CORRECT! They've done this BEFORE!", "YES! Listen to those PRICKLES!", "RIGHT! I'd have said NINE!", "CORRECT! Who IS this person?", "YES! I'm FURIOUS! I'm DELIGHTED!"], "jump": "TEN! ...That's MY question. I've buzzed at my own QUESTION."}))
+	var how: float = await g.play(Buzz.new({"rival": "The Host", "asked": ASKED, "quips": ["I knew it! I wrote it on my hand!", "That's me! I'm so fast!", "MINE! Is anybody writing this down?", "I got one right! Somebody ring my mother!", "Too slow! It's all in the thumb!"],
+		"cheers": ["CORRECT! They've done this before!", "YES! Listen to those prickles!", "RIGHT! I'd have said NINE!", "CORRECT! Who is this person?", "YES! I'm FURIOUS! I'm DELIGHTED!"], "jump": "TEN! ...That's my question. I've buzzed at my own question."}))
 	_clap()
 	await g.talk([["Burt", "You're good at this. I've never got past the first one. I always ask to see the rules."]] if how > 0.5 else [["The Host", "I WON! I've never WON! Is that ALLOWED?"], ["Burt", "No."]])
 	var i := await g.ask("The Host", "Question one! What's the capital of Tuesday?", ["Wednesday Eve.", "It doesn't have one. It rents.", "Burt?"])
 	_clap()
-	await g.talk([["The Host", ["CORRECT! Population: tired!", "CORRECT! And the landlord's a MONDAY!", "It's BURT! The capital of Tuesday IS Burt! Nobody's EVER got that!"][i]]])
-	i = await g.ask("The Host", "Question two! How many towels is TOO MANY towels?", ["There's no such thing.", "Nine.", "Is this about my cart?"])
+	await g.talk([["The Host", ["CORRECT! Population: tired!", "CORRECT! And the landlord's a Monday!", "It's Burt! The capital of Tuesday is Burt! Nobody's ever got that!"][i]]])
+	i = await g.ask("The Host", "Question two! How many towels is too many towels?", ["There's no such thing.", "Nine.", "Is this about my cart?"])
 	_clap()
-	await g.talk([["The Host", ["The TOWELS say that's right! They're in the BUILDING!", "NINE! Somebody's worked in HOTELS, folks!", "It's ENTIRELY about your cart! CORRECT!"][i]]])
-	i = await g.ask("The Host", "And for the ROUND! Burt! Why did you want your eleven seconds back?", ["Let him answer.", "(Nudge Burt.)", "Take your time."])
+	await g.talk([["The Host", ["The towels say that's right! They're in the building!", "NINE! Somebody's worked in hotels, folks!", "It's entirely about your cart! CORRECT!"][i]]])
+	i = await g.ask("The Host", "And for the round! Burt! Why did you want your eleven seconds back?", ["Let him answer.", "(Nudge Burt.)", "Take your time."])
 	Sound.play("buzzer", -4.0)
-	await g.talk([["Burt", "Because I PAID for them."], ["The Host", "Ooh. The judges are looking at their shoes. They're cactuses, so that's a commitment."], ["The Host", "We'll come BACK to that one! On to THE WHEEL!"]])
+	await g.talk([["Burt", "Because I paid for them."], ["The Host", "Ooh. The judges are looking at their shoes. They're cactuses, so that's a commitment."], ["The Host", "We'll come BACK to that one! On to THE WHEEL!"]])
 
 
 const PRIZES := ["A small cough", "Bankrupt", "Somebody else's umbrella", "One size up", "The good chair", "Bees (gentle)", "A round of applause", "Lunch, but yesterday's", "Another try", "One size down", "Eleven of something"]
@@ -187,7 +187,7 @@ func _wheel(_id: String) -> void:
 	_clap()
 	var said: Array = [[["The Host", "A SMALL COUGH!"], "Somewhere in row three, a cactus coughs. It takes a bow."], [["The Host", "BANKRUPT!"], ["Burt", "I'm not even surprised. I've brought my own barrel."]], [["The Host", "SOMEBODY ELSE'S UMBRELLA!"], "It's got a name in it. It's yours. You lost it in 2009."],
 		[["The Host", "ONE SIZE UP!"], "The stage gets smaller. No. No, it doesn't."], [["The Host", "THE GOOD CHAIR!"], ["Burt", "Where is it?"], ["The Host", "Oh, it's at HOME, Burt! It's always been at home!"]], [["The Host", "BEES!"], "They're very gentle. One of them asks if you've eaten."],
-		[["The Host", "A ROUND OF APPLAUSE!"], "It lasts a bit too long. Everybody's crying. Nobody knows why."], [["The Host", "LUNCH! BUT YESTERDAY'S!"], ["Burt", "That's just lunch."]], [["The Host", "ANOTHER TRY! Which will be the SAME! So we'll SKIP it!"]], [["The Host", "ONE SIZE DOWN!"], "The podium's got taller. Everything's got taller. Oh."], [["The Host", "ELEVEN OF SOMETHING!"], "It doesn't say what. You can hear them, though. They're ticking."]][i]
+		[["The Host", "A ROUND OF APPLAUSE!"], "It lasts a bit too long. Everybody's crying. Nobody knows why."], [["The Host", "LUNCH! BUT YESTERDAY'S!"], ["Burt", "That's just lunch."]], [["The Host", "ANOTHER TRY! Which will be the SAME! So we'll SKIP it!"]], [["The Host", "ONE SIZE DOWN!"], "The podium's gotten taller. Everything's gotten taller. Oh."], [["The Host", "ELEVEN OF SOMETHING!"], "It doesn't say what. You can hear them, though. They're ticking."]][i]
 	G.flags["gameshow_prize"] = i
 	_is = -1
 	await g.talk(said)
@@ -203,17 +203,17 @@ func _door(id: String) -> void:
 	node("behind%d" % i).visible = true
 	_reveal(i)
 	match i:
-		0: await g.talk(["Behind the red door there's a desk. Behind the desk there's Burt, but a bit smaller, and crosser.", ["Small Burt", "COMPLAINTS. Take a number."], ["Burt", "...Is that what I look like?"], ["Small Burt", "THAT'S A COMPLAINT. TAKE A NUMBER."]])
+		0: await g.talk(["Behind the red door there's a desk. Behind the desk there's Burt, but a bit smaller, and crosser.", ["Small Burt", "Complaints. Take a number."], ["Burt", "...Is that what I look like?"], ["Small Burt", "THAT'S A COMPLAINT. TAKE A NUMBER."]])
 		1:
 			Sound.play("splash")
 			await g.talk(["Behind the teal door there's the sea, standing up.", "A fish looks out. It looks at the audience. It goes and gets the other fish."])
-		3: await g.talk(["Behind the green door there's a slightly smaller green door.", "Behind that there's a slightly smaller one.", "This goes on for some time.", "Behind the last one, which you open with a pin, there's an ant in a bathrobe. \"Do you MIND?\""])
+		3: await g.talk(["Behind the green door there's a slightly smaller green door.", "Behind that there's a slightly smaller one.", "This goes on for some time.", "Behind the last one, which you open with a pin, there's an ant in a bathrobe. \"Do you mind?\""])
 		4:
 			Sound.play("sleep")
 			await g.talk(["Behind the blue door it's dark, and it's warm.", "There's a sort of curved wall. It's got a fringe on it, each hair as thick as a broom handle.", "It's an eye. It's shut.", ["The Host", "(whispering) That one's not ours. That one's just always been there. Close it. Close it GENTLY."]])
 	if i != 3 and i != 4: _clap()
 	if G.did("gameshow_doors") == false and ["door_red", "door_teal", "door_green", "door_blue"].filter(func(q: String) -> bool: return G.did("gameshow_doors:" + q)).size() == 3:
-		await g.talk([["The Host", "Which leaves DOOR NUMBER THREE! Burt! You've been on this show ELEVEN TIMES! And you've NEVER picked the gold one!"], ["Burt", "There's a catch. There's always a catch. It's the shiny one. I'm not STUPID."], ["You", "I'll do it."]])
+		await g.talk([["The Host", "Which leaves DOOR NUMBER THREE! Burt! You've been on this show NINE TIMES! And you've NEVER picked the gold one!"], ["Burt", "There's a catch. There's always a catch. It's the shiny one. I'm not stupid."], ["You", "I'll do it."]])
 	g.cam_back()
 
 
@@ -225,10 +225,10 @@ func _gold(_id: String) -> void:
 	g.walk(g.you, Vector3(51.4, 0, 17.6), 3.0)
 	await g.wait(1.4)
 	node("behind2").visible = true
-	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he out?\" and somebody else says, \"He's OUT.\""])
+	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's it. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he out?\" and somebody else says, \"He's OUT.\""])
 	await _home()
 	g.cam(p.folk["Burt"].position + Vector3(1.0, 0.6, 1.0), 13.0)
-	await g.talk(["And a very small Burt, who isn't asleep at all, gets picked up, and carried in out of the rain.", ["Burt", "I was pretending."], ["Burt", "I was seven. I could've walked. I was PRETENDING, so he'd carry me."], ["You", "How long was it?"], ["Burt", "From the car to the front door? It's about eleven seconds."]])
+	await g.talk(["And a very small Burt, who isn't asleep at all, gets picked up, and carried in out of the rain.", ["Burt", "I was pretending."], ["Burt", "I was seven. I could've walked. I was pretending, so he'd carry me."], ["You", "How long was it?"], ["Burt", "From the car to the front door? It's about eleven seconds."]])
 	Sound.music("gameshow")
 	g.cam_back()
 
@@ -316,9 +316,9 @@ func _home() -> void:
 
 
 func _deal(_id: String) -> void:
-	await g.talk([["The Host", "What a MOMENT! Now, Burt! You can KEEP what's behind the gold door! OR! You can have a FULL REFUND!"], ["The Host", "Plus postage!"], ["Burt", "Plus POSTAGE?"], "The cactuses lean in. You can hear them prickle."])
+	await g.talk([["The Host", "What a MOMENT! Now, Burt! You can KEEP what's behind the gold door! OR! You can have a FULL REFUND!"], ["The Host", "Plus postage!"], ["Burt", "Plus postage?"], "The cactuses lean in. You can hear them prickle."])
 	var i := await g.ask("You", "(Burt's looking at the money. He always takes the money.)", ["\"What's it worth, Burt?\"", "Stand on his foot.", "Say nothing. Hum the tune."])
-	await g.talk([["Burt", ["It's worth... it's not worth anything. You couldn't GIVE it away. It's just mine.", "OW. All right. ALL RIGHT.", "...He used to hum that. He was terrible at it."][i]], ["Burt", "Keep the money."], ["The Host", "I'm sorry, could you say that into my FACE?"], ["Burt", "KEEP THE MONEY!"]])
+	await g.talk([["Burt", ["It's worth... it's not worth anything. You couldn't give it away. It's just mine.", "OW. All right. ALL RIGHT.", "...He used to hum that. He was terrible at it."][i]], ["Burt", "Keep the money."], ["The Host", "I'm sorry, could you say that into my FACE?"], ["Burt", "KEEP THE MONEY!"]])
 	_clap()
 	Sound.play("win")
 	p.glow = 0.8

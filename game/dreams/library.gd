@@ -63,7 +63,7 @@ func build() -> void:
 	sock(93.4, 24.0)
 	_said = ""
 	lines = {"@Vera": [[["Vera", "Don't talk to me, I'm nearly having an idea."]]], "@The Librarian": [[["The Librarian", "Shh."]], [["The Librarian", "Shh?"]]], "gap": ["There's a gap on the shelf. It's about one book wide. It's been dusted around."]}
-	fixes = {"@The Librarian": {"vacuum": [["The Librarian", "SHHHHHHHH."], "You've never been shushed that hard. Your hair's moved."], "duster": [["The Librarian", "Ah. AH. Ah... (it doesn't sneeze. It's had a lot of practice.)"]]}, "@Vera": {"iron": [["Vera", "Do the draft. No. Don't. It's meant to be rough. It's CALLED a rough draft."]]}}
+	fixes = {"@The Librarian": {"vacuum": [["The Librarian", "SHHHHHHHH."], "You've never been shushed that hard. Your hair's moved."], "duster": [["The Librarian", "Ah. Ah. Ah... (it doesn't sneeze. It's had a lot of practice.)"]]}, "@Vera": {"iron": [["Vera", "Do the draft. No. Don't. It's meant to be rough. It's called a rough draft."]]}}
 
 
 func after(id: String) -> void:
@@ -129,7 +129,7 @@ func _caught() -> void:
 	g.busy += 1
 	Sound.play("whoosh", 0.0, 0.7)
 	g.stage.shake = 0.6
-	g.bark(Fresh.of(["SHHHHHH.", "Some of us are READING.", "The lamp tuts. It tuts for quite a long time.", "You've been returned. You weren't even overdue."]))
+	g.bark(Fresh.of(["SHHHHHH.", "Some of us are reading.", "The lamp tuts. It tuts for quite a long time.", "You've been returned. You weren't even overdue."]))
 	var back := (you() * Vector3(1, 0, 1) - DESK).normalized() * 9.0
 	await g.leap(p.nearest_free(you() * Vector3(1, 0, 1) + back), 2.0, 0.7)
 	g.busy -= 1
@@ -139,7 +139,7 @@ func _vera(_id: String) -> void:
 	g.cam(Vector3(40, 4, 20), 52.0)
 	await g.talk(["Room 2 had one paperback in the drawer.", "It's had the whole night to think about it. There are cliffs now, all shelves, right up to where the sky starts, and a river of books going around at the top like starlings."])
 	g.cam_back()
-	await g.talk([["Vera", "Don't touch anything! It's all in order! I don't know what order!"], ["You", "Is this your book?"], ["Vera", "It's all THE book. I've done the beginning four hundred times. That's those. I've done the middle. That's the cliff with the damp."], ["Vera", "There's just a gap where the end goes. She's walking, and it's night, and somebody's waiting up for her. And I can't get her there."],
+	await g.talk([["Vera", "Don't touch anything! It's all in order! I don't know what order!"], ["You", "Is this your book?"], ["Vera", "It's all the book. I've done the beginning four hundred times. That's those. I've done the middle. That's the cliff with the damp."], ["Vera", "There's just a gap where the end goes. She's walking, and it's night, and somebody's waiting up for her. And I can't get her there."],
 		["You", "Where's the rest of it?"], ["Vera", "It blew about. One, two and nine. And you'll have to ask at the desk, for endings. They're kept behind the desk."], ["Vera", "Mind The Librarian. It doesn't like it when you... anything."]])
 
 
@@ -157,7 +157,7 @@ func _made_it(_id: String) -> void:
 func _ask(_id: String) -> void:
 	g.cam(Vector3(22, 5, 17), 17.0)
 	await g.talk([["You", "(quietly) I need an ending, please."], ["The Librarian", "(quietly) For whom?"], ["You", "Vera. Room 2."], ["The Librarian", "(quietly) She's been in before. She always takes one out, and she always brings it back. Unread."]])
-	var i := await g.ask("The Librarian", "(quietly) What sort of an ending?", ["A happy one.", "One where she gets there.", "What have you got that's short?", "A LOUD one."])
+	var i := await g.ask("The Librarian", "(quietly) What sort of an ending?", ["A happy one.", "One where she gets there.", "What have you got that's short?", "A loud one."])
 	if i == 3: Sound.play("cheer", -10.0)
 	await g.talk([["The Librarian", ["(quietly) They're all out. They're always all out. People hang on to them.", "(quietly) Ah. The oldest kind. We only have the one copy.", "(quietly) \"She got there.\" That's the whole of it. It's a classic.", "(quietly) ...Oh, go on, then. Nobody's looking. I'm the one who looks."][i]],
 		"It goes along the shelf with one finger of light. It stops. It takes a book down, and it blows on it.", "It's thin. It's got no name on the front. It's a bit warm.", ["You", "When's it due back?"], ["The Librarian", "(quietly) That's the thing. It isn't late. It can't be late. Look at the stamp."], "There's a time on the stamp. It says eleven. Next to it, where the date goes, there's nothing at all.", ["The Librarian", "(quietly) Somebody else took out the other copy. A good while ago. Large feet."]])
@@ -174,9 +174,9 @@ func _gap(_id: String) -> void:
 	g.cam_back()
 	await g.talk([["Vera", "What does it say? No! Don't! ...What does it say?"], ["You", "Should I read you the last line?"], ["Vera", "Just the last one."]])
 	var how: int = G.flags.get("library_asked", -1)
-	if how == 3: await g.talk(["You clear your throat. You did ask for a LOUD one."])
-	await g.talk([["You", "\"AND THE LIGHT WAS STILL ON!\"" if how == 3 else "\"And the light was still on.\""], ["Vera", "...Oh, that's not even... that's just SIX words. I had four HUNDRED pages of WEATHER in there."], ["Vera", "It was only ever about the LIGHT."], ["The Librarian", "Shh."], ["Vera", "(quietly) Sorry."], ["The Librarian", "(quietly) No, no. I was only saying. It's very good."]])
-	if how >= 0: await g.talk([["The Librarian", ["(quietly) That WAS a happy one. I had it down under Lamps.", "(quietly) And she did get there. I've peeked.", "(quietly) And it's short. People will be so pleased.", "(quietly) I felt that one in my SPINE."][how]]])
+	if how == 3: await g.talk(["You clear your throat. You did ask for a loud one."])
+	await g.talk([["You", "\"AND THE LIGHT WAS STILL ON!\"" if how == 3 else "\"And the light was still on.\""], ["Vera", "...Oh, that's not even... that's just six words. I had four hundred pages of weather in there."], ["Vera", "It was only ever about the light."], ["The Librarian", "Shh."], ["Vera", "(quietly) Sorry."], ["The Librarian", "(quietly) No, no. I was only saying. It's very good."]])
+	if how >= 0: await g.talk([["The Librarian", ["(quietly) That was a happy one. I had it down under Lamps.", "(quietly) And she did get there. I've peeked.", "(quietly) And it's short. People will be so pleased.", "(quietly) I felt that one in my spine."][how]]])
 	await _bravo()
 
 
@@ -193,7 +193,7 @@ func _bravo() -> void:
 	Sound.play("cheer", 2.0)
 	Sound.play("boom", -2.0, 1.3)
 	g.stage.shake = 1.0
-	await g.talk([["The Librarian", "BRAVO! BRAVO! OH, WELL DONE! ENCORE!"], ["Vera", "...I didn't know you COULD."], ["The Librarian", "(hoarsely) Neither did I. Is it always so TICKLISH?"]])
+	await g.talk([["The Librarian", "BRAVO! BRAVO! OH, WELL DONE! ENCORE!"], ["Vera", "...I didn't know you could."], ["The Librarian", "(hoarsely) Neither did I. Is it always so ticklish?"]])
 	_clapping = false
 	Sound.music("library")
 	g.cam_back()

@@ -35,7 +35,7 @@ const THOUGHTS := {2: ["There's writing on the wallpaper. It's in pencil, about 
 	11: ["That's all there is of it. There's a number, and then the pencil goes for a walk."]}
 ## Doors that aren't what they ought to be. By the night, and then by how far down.
 const DOORS := {2: {60: {"odd": 1}, 50: {"odd": 1}, 35: {"odd": 1}}, 7: {65: {"words": "10", "ajar": true}, 50: {"words": "12", "ajar": true}, 35: {"words": "10", "ajar": true}}, 12: {45: {"words": "10", "ajar": true}}}
-const PLAIN := ["It's a 10. There's nothing the matter with it. It looks a bit hurt.", "It's a 12. It's just a 12.", "You try the handle. It's a very ordinary handle. It's proud of that.", "It's a door. You've been a housekeeper for two days. You know a door when you see one.", "10. You give it a wipe while you're here."]
+const PLAIN := ["It's a 10. There's nothing the matter with it. It looks a bit hurt.", "It's a 12. It's just a 12.", "You try the handle. It's a very ordinary handle.", "It's a door. You've been a housekeeper for two days. You know a door when you see one.", "10. You give it a wipe while you're here."]
 
 
 ## Which night it is, going by the step that's on.
@@ -276,7 +276,7 @@ func _odd(id: String) -> void:
 			await g.talk(["It's a 12. It's the right number. It's only on its head.", "You turn it the right way up. It squeaks, and it's grateful, and it swings straight back around again.", "You leave it. Some of them are just like that."])
 		"odd1":
 			Sound.play("chitter", -12.0, 1.3)
-			await g.talk(["It comes up to your knee. It doesn't say 10 or 12. It says 1.", "You knock, with one finger. There's a scuffling.", "\"Next along,\" says a very small voice. \"EVERYBODY does that.\""])
+			await g.talk(["It comes up to your knee. It doesn't say 10 or 12. It says 1.", "You knock, with one finger. There's a scuffling.", "\"Next along,\" says a very small voice. \"Everybody does that.\""])
 		"odd2":
 			Sound.play("squeak", -10.0, 0.6)
 			await g.talk(["This one's still wet. Somebody's painted a 12 on it, and they've gone over the edges.", "You have a look under it, with your thumb. There's a 13. Under the 13 there's a bit that says NOBODY HERE.", "Under that it says \"please\"."])
@@ -316,7 +316,7 @@ func _carrying(dt: float) -> bool:
 			_wet = 0.9
 			Sound.play("splash", -8.0, 1.5)
 			_put("hw_ring", y.x + randf_range(-0.6, 0.6), y.z - 0.6, randf() * 360.0, {"r": 0.16})
-			g.bark(["Slop.", "That was Leon's end of it.", "Not the fish tank. Not the FISH TANK.", "It's all right. It's only carpet.", "Walk. You're a professional."][randi() % 5])
+			g.bark(["Slop.", "That was Leon's end of it.", "Not the fish tank. Not the fish tank.", "It's all right. It's only carpet.", "Walk. You're a professional."][randi() % 5])
 	else: _load.rotation.z = move_toward(_load.rotation.z, 0.0, dt)
 	g.ui.goal("Take it down the hall", ("Walk. When the floor comes up, stand still." if not up else "Stand still!") + "  %d%% left" % int(_level * 100))
 	return y.z < END + 5.2
@@ -399,7 +399,7 @@ func _hummed(id: String) -> void:
 	Sound.play("aah", -8.0, 0.8 + int(id.right(1)) * 0.2)
 	await g.talk({"hum0": ["You hum the first bit at the crack in the door. Hm hm hmmm.", "\"Hm,\" says somebody in there. They go back to sleep on it. They've got a lovely \"hm\"."],
 		"hum1": ["This one knows it already. It's doing the low part.", "It's got the words wrong. There aren't any words. It's managed it all the same, and it's put a potato in."],
-		"hum2": ["You've hardly started, and it's all of them. It's every door in the place, open an inch, and coming in on the second bar.", "You've never been good at this. You're SURROUNDED by it. You sound marvelous."]}[id])
+		"hum2": ["You've hardly started, and it's all of them. It's every door in the place, open an inch, and coming in on the second bar.", "You've never been good at this. You're surrounded by it. You sound marvelous."]}[id])
 
 
 # ---------------------------------------------------------------- the eighth: listening
@@ -510,9 +510,9 @@ func _steady(_id: String) -> void:
 # ---------------------------------------------------------------- the twelfth: pie
 
 func _begged(_id: String) -> void:
-	var i := await g.ask("You", "There's a door open, about an inch, down by the floor. \"Excuse us,\" says somebody. \"We can smell PIE.\"", ["Give them a bit of the crust.", "\"It's spoken for.\"", "\"How many of you are there?\""])
+	var i := await g.ask("You", "There's a door open, about an inch, down by the floor. \"Excuse us,\" says somebody. \"We can smell pie.\"", ["Give them a bit of the crust.", "\"It's spoken for.\"", "\"How many of you are there?\""])
 	G.flags["crust"] = i + 1
-	await g.talk([["It's taken in through the crack, very politely, by a great many small hands.", "\"It's BARLEY,\" says somebody. There's a noise like a church emptying."], ["\"Oh,\" they say. \"Who for?\"", ["You", "Next door."], "\"Oh, THEM,\" they say. \"Oh, no, they should have it. They never ask for anything.\"", "Something's pushed out to you, under the door. It's a very small fork."],
+	await g.talk([["It's taken in through the crack, very politely, by a great many small hands.", "\"It's barley,\" says somebody. There's a noise like a church emptying."], ["\"Oh,\" they say. \"Who for?\"", ["You", "Next door."], "\"Oh, them,\" they say. \"Oh, no, they should have it. They never ask for anything.\"", "Something's pushed out to you, under the door. It's a very small fork."],
 		["There's some counting. It goes on for a while. There's an argument about somebody called Clive.", "\"Ten,\" they say. \"Or twelve. It depends which door.\"", "You leave them the crust. It ought to do ten. It'd do twelve if Clive's good."]][i])
 
 

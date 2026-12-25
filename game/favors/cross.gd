@@ -57,14 +57,14 @@ func _held_up(id: String) -> void:
 	await g.talk([["The Driver", "I'd go around. It's a double line."], ["You", "Around what?"], "There's a tortoise in the road. It's going across. You have to look at it for a while to be sure.",
 		["The Driver", "I honked. It stopped, to listen."], ["The Driver", "It's come nine feet since breakfast. I've got two people aboard for Tulsa. One of them's knitting the other one a scarf."]])
 	var i := await g.ask("The Driver", "You've got an apron. That's a uniform. You wouldn't stop the traffic?", ["What traffic?", "Why's it crossing?", "Do I get a sign?"])
-	await g.talk([[["The Driver", "There's always traffic, once you're standing in it."], ["The Driver", "Why does ANYTHING cross a... Huh."], ["The Driver", "I've got a paddle. It says STOP on the one side. It says STOP on the other side, too. They sent me two fronts."]][i]])
+	await g.talk([[["The Driver", "There's always traffic, once you're standing in it."], ["The Driver", "Why does anything cross a... Huh."], ["The Driver", "I've got a paddle. It says STOP on the one side. It says STOP on the other side, too. They sent me two fronts."]][i]])
 	park(Vector3(16.2, 0, 45.4), 90)
 	g.cam(Vector3(X, 0, 40.4), 8.5)
 	await g.play(Stop.new({}))
 	clean()
 	dress_night(1)
 	Sound.play("clunk", -14.0, 1.3)
-	await g.talk(["It gets as far as the line in the middle. It looks at the line. Then the head goes in, and the feet go in, one, two, three, four.", ["You", "That's IT? For the whole DAY?"], ["The Driver", "It's had a big day."],
+	await g.talk(["It gets as far as the line in the middle. It looks at the line. Then the head goes in, and the feet go in, one, two, three, four.", ["You", "That's it? For the whole day?"], ["The Driver", "It's had a big day."],
 		"The Driver turns the engine off, and draws around it in chalk, and writes MON.", ["You", "It isn't Monday."], ["The Driver", "It might be, by the time it moves."]])
 	g.cam_back()
 	got(id)
@@ -80,14 +80,14 @@ func dress_night(k: int) -> void:
 
 func _seats(id: String) -> void:
 	match id:
-		"@June": await g.talk([["June", "It opened slowly."], ["You", "Are you reviewing the TORTOISE?"], ["June", "I'm reviewing the first act. There's one character. Its motives are unclear. I have never been so tense."],
+		"@June": await g.talk([["June", "It opened slowly."], ["You", "Are you reviewing the tortoise?"], ["June", "I'm reviewing the first act. There's one character. Its motives are unclear. I have never been so tense."],
 			["June", "Halfway through, it blinked. A man behind me screamed."]])
-		"@Burt": await g.talk([["Burt", "Why's it crossing? I asked it. I said, \"State your business.\""], ["You", "What did it say?"], ["Burt", "Nothing. For an hour. Then it LOOKED at me, and it put one foot down. I've had whole letters back from the county with less in them."],
+		"@Burt": await g.talk([["Burt", "Why's it crossing? I asked it. I said, \"State your business.\""], ["You", "What did it say?"], ["Burt", "Nothing. For an hour. Then it looked at me, and it put one foot down. I've had whole letters back from the county with less in them."],
 			["Burt", "It's got right of way. I looked it up. Something that slow, it's practically a building."]])
 		_:
-			await g.talk([["Gil", "Place your bets! WHY'S IT CROSSING THE ROAD? Dandelion's two to one! Exercise is nine to one! And there's one more, but nobody's taking it."], ["You", "What is it?"], ["Gil", "\"To get to the other side.\" It's a hundred to one! It's not even a REASON!"]])
+			await g.talk([["Gil", "Place your bets! WHY'S IT CROSSING THE ROAD? Dandelion's two to one! Exercise is nine to one! And there's one more, but nobody's taking it."], ["You", "What is it?"], ["Gil", "\"To get to the other side.\" It's a hundred to one! It's not even a reason!"]])
 			var i := await g.ask("Gil", "One dollar! What'll it be?", WHY)
-			await g.talk([["Gil", ["The smart money! There's a big yellow one, right in line with its nose!", "It does have the legs for it! It's got FOUR!", "Ha! It's your dollar! I'll put you down as \"Joke\"!"][i]]])
+			await g.talk([["Gil", ["The smart money! There's a big yellow one, right in line with its nose!", "It does have the legs for it! It's got four!", "Ha! It's your dollar! I'll put you down as \"Joke\"!"][i]]])
 			G.flags.favors[key]["bet"] = i
 	if got(id): g.bark("(It's moved. Nobody saw it. Everybody was looking straight at it.)")
 
@@ -102,12 +102,12 @@ func _finish(id: String) -> void:
 	g.cam(Vector3(X - 0.6, 0, 44.2), 7.0)
 	await g.ui.fade(0.0, 0.4)
 	await _go(it, Vector3(X, 0, TO - 0.7), 2.6)
-	await g.talk(["It's one foot from the dandelion. Nobody's chewing.", ["June", "I can't look. Describe it to me. Use short words."], ["Gil", "Go ON! It's YELLOW! You LOVE yellow!"], "It sniffs the dandelion. It takes as long as you'd take over a menu."])
+	await g.talk(["It's one foot from the dandelion. Nobody's chewing.", ["June", "I can't look. Describe it to me. Use short words."], ["Gil", "Go on! It's yellow! You love yellow!"], "It sniffs the dandelion. It takes as long as you'd take over a menu."])
 	await _go(it, Vector3(X - 1.6, 0, TO), 1.6)
 	await g.talk(["It walks around it.", ["Burt", "It WHAT?"]])
 	g.cam(Vector3(X - 5.0, 0, 44.4), 9.0)
 	await _go(it, LINE_UP, 3.0)
-	await g.talk(["It goes along the grass, past the chairs, past the front of the bus, and it stops at the bus stop. It faces front.", "It's standing in line.", ["The Driver", "..."], ["The Driver", "I've been BEHIND you for three DAYS."]])
+	await g.talk(["It goes along the grass, past the chairs, past the front of the bus, and it stops at the bus stop. It faces front.", "It's standing in line.", ["The Driver", "..."], ["The Driver", "I've been behind you for three days."]])
 	Sound.play("door", -4.0)
 	await g.talk(["The door opens. There's a click, inside the shell, and a coin rolls out. It's exact change.", ["The Driver", "Where to?"], "The Driver bends down and listens, and then straightens up again, very slowly.", ["The Driver", "It wants the other side of the road."]])
 	it.visible = false
@@ -136,13 +136,13 @@ func _finish(id: String) -> void:
 	g.cam(Vector3(X + 0.9, 0, 40.0), 8.0)
 	await g.ui.fade(0.0, 0.5)
 	var bet := int(st().get("bet", 0))
-	await g.talk(["It gets off. It's about a yard from where it was on Monday.", ["June", "It's a CIRCLE."], ["Burt", "It crossed the road to get the bus that goes back across the road."], ["The Driver", "It bought a weekly."],
-		["Gil", "So it wasn't the dandelion! And it wasn't the exercise! It was to get to the... to the..."], _sat, "Gil looks at the board, and has to sit down on it."])
+	await g.talk(["It gets off. It's about a yard from where it was on Monday.", ["June", "It's a CIRCLE."], ["Burt", "It crossed the road to get the bus that goes back across the road."], ["The Driver", "It bought a weekly pass."],
+		["Gil", "So it wasn't the dandelion! And it wasn't the exercise! It was to get to the... to the..."], _sat, "Gil looks at the board. He looks at it from the other side."])
 	if bet == 2:
-		await g.talk([["Gil", "A hundred to one. I OWE you a hundred DOLLARS."], ["You", "It ended up on the same side."], ["Gil", "It DID! It never got to the other side at ALL! You're a TERRIBLE gambler! Here's nine dollars, and don't tell anybody how it works!"]])
+		await g.talk([["Gil", "A hundred to one. I owe you a hundred dollars."], ["You", "It ended up on the same side."], ["Gil", "It did! It never got to the other side at all! You're a terrible gambler! Here's nine dollars, and don't tell anybody how it works!"]])
 		g.tip(9.0)
 	else:
-		await g.talk([["You", "I had the %s." % ["dandelion", "exercise"][bet]], ["Gil", "Then I'm keeping it! ...No. I can't. I had fifty cents on the dandelion MYSELF. Everybody gets their dollar back. I've never been so moved by an animal."]])
+		await g.talk([["You", "I had the %s." % ["dandelion", "exercise"][bet]], ["Gil", "Then I'm keeping it! ...No. I can't. I had fifty cents on the dandelion myself. Everybody gets their dollar back. I've never been so moved by an animal."]])
 		g.tip(4.0)
 	await _turn(it)
 	await g.talk(["The tortoise looks at the grass on this side. It looks at the grass on the other side.", "It turns around. It puts one foot on the road.", ["The Driver", "Oh, NO."]])

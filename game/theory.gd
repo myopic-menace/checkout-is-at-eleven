@@ -17,7 +17,7 @@ var _down := false
 var _bot := false
 
 const LINE := 0.72
-const SIGHS := ["It sighs.", "It's come out the other side.", "\"Mmf,\" it says. Or you do.", "It's got a knee in there from somewhere.", "It was IN. It was nearly in.", "It's breathing in. Wait for it."]
+const SIGHS := ["It sighs.", "It's come out the other side.", "\"Mmf,\" it says. Or you do.", "It's got a knee in there from somewhere.", "It was in. It was nearly in.", "It's breathing in. Wait for it."]
 const NODS := ["\"I shall now fall asleep. For science.\"", "\"I'm awake. I was awake. That was a...\"", "She isn't even trying to stop."]
 
 

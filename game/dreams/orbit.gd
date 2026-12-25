@@ -11,8 +11,8 @@ const WHO := ["The Comet", "The Satellite", "The Small Moon", "Somebody From Fur
 
 
 ## What they say to somebody else's breakfast.
-const WRONG := {0: {1: ["The Comet", "Ooh! No! It'd be all down my TAIL!"], 2: ["The Comet", "I can't carry that! I don't have HANDS! I've got a TAIL!"]}, 1: {0: ["The Satellite", "Beep. (It's a no. It's a very brave no.)"], 2: ["The Satellite", "...Beep? (It's never been offered a doughnut. It's going to think about it for years.)"]},
-	2: {0: ["The Small Moon", "But it's in a BOX. A box is ALL corners!"], 1: ["The Small Moon", "It WAS round. What have you done to it?"]}, 3: {0: ["Somebody From Further Out", "It is a very nice box. It is not what she is having."], 1: ["Somebody From Further Out", "I have had eggs. I was there for the first one."], 2: ["Somebody From Further Out", "I have come nine hundred years for this. It is not a doughnut."]}}
+const WRONG := {0: {1: ["The Comet", "Ooh! No! It'd be all down my tail!"], 2: ["The Comet", "I can't carry that! I don't have hands! I've got a tail!"]}, 1: {0: ["The Satellite", "Beep. (It's a no. It's a very brave no.)"], 2: ["The Satellite", "...Beep? (It's never been offered a doughnut. It's going to think about it for years.)"]},
+	2: {0: ["The Small Moon", "But it's in a box. A box is all corners!"], 1: ["The Small Moon", "It was round. What have you done to it?"]}, 3: {0: ["Somebody From Further Out", "It is a very nice box. It is not what she is having."], 1: ["Somebody From Further Out", "I have had eggs. I was there for the first one."], 2: ["Somebody From Further Out", "I have come nine hundred years for this. It is not a doughnut."]}}
 
 
 ## Two stacks of pancakes, round the back of an egg. It pulls at whatever goes by: that's how you get round a corner.
@@ -154,9 +154,9 @@ func steps() -> Array:
 	return [
 		{"id": "bev", "goal": "Find Bev", "sub": "It's a long way up. Mind the gap.", "at": "@Bev", "do": _bev},
 		{"id": "orders", "goal": "Take the orders", "sub": "The regulars. They've come a long way.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "What'll it be?", "do": _order},
-		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's EVER ordered that.", "duster": "It goes around it.", "iron": "It hisses. It's toast-flavored."}},
+		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's ever ordered that.", "duster": "It goes around it.", "iron": "It hisses. It's toast-flavored."}},
 		{"id": "plates", "goal": "Pick up the plates", "sub": "There are nine of them. You've got an arm.", "at": "pass", "verb": "All of them", "do": _plates},
-		{"id": "serve", "goal": "Give them their breakfasts", "sub": "One to GO, one BEEP, one with NO CORNERS, and one you couldn't spell.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
+		{"id": "serve", "goal": "Give them their breakfasts", "sub": "One to go, one BEEP, one with no corners, and one you couldn't spell.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
 		{"id": "table", "goal": "See about table two", "sub": "Bev says it's been waiting since the ice age.", "at": "@Bev", "do": _table},
 		{"id": "sit", "goal": "Get Bev to sit down", "sub": "There's an empty stool. There's always been an empty stool.", "at": "@Bev", "do": _sit},
 		{"id": "bed", "goal": "Make the bed", "sub": "Booth eleven. It folds out.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -200,8 +200,8 @@ func build() -> void:
 	for i in 3: add("d_blob", [80.6, 41.0, 29.0][i], [50.0, 59.6, 24.6][i], 0, {"c": "7a4020"}, {"id": "blob%d" % i, "name": "Some coffee", "fix": true, "free": true, "look": "It's about a cupful. It's got away. It's looking in at the windows."}); p.things["blob%d" % i].reach = 2.6
 	bed(66.6, 28.0, 0, "d8404a", true)
 	sock(19.0, 44.6)
-	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no other way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I CAN'T stop! It's a whole THING!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go around, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favorite place. I have been to all of the places."]]]}
-	fixes = {"@The Satellite": {"duster": [["The Satellite", "Beep! Beep beep! (nobody's done that since the launch)"]]}, "@The Comet": {"spray": [["The Comet", "Ooh, I'm ALL ice. Do my back!"]]}}
+	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no other way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I can't stop! It's a whole thing!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go around, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favorite place. I have been to all of the places."]]]}
+	fixes = {"@The Satellite": {"duster": [["The Satellite", "Beep! Beep beep! (nobody's done that since the launch)"]]}, "@The Comet": {"spray": [["The Comet", "Ooh, I'm all ice. Do my back!"]]}}
 
 
 func _pad(from: int, to: int, id: String) -> void:
@@ -272,20 +272,20 @@ func _bev(_id: String) -> void:
 	g.cam(Vector3(68, 0, 14), 44.0)
 	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going around an egg."])
 	g.cam_back()
-	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and that's not a joke, hon, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on shift."],
-		"She's got a pot in each hand. She doesn't have her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])
+	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ice age, and that's not a joke, hon, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on shift."],
+		"She's got a pot in each hand. She doesn't have her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be open."]])
 
 
 func _order(id: String) -> void:
 	Sound.play("pick", -8.0)
-	await g.talk({"@The Comet": [["The Comet", "Hi! Hello! Can't stop! I get in every seventy-six years! Usual!"], ["You", "What's the usual?"], ["The Comet", "Something to GO!"]], "@The Satellite": [["The Satellite", "Beep."], ["You", "Eggs? Over easy?"], ["The Satellite", "(very softly) Beep."], "They stopped listening for it in 1983. It still sends in a report every morning. It's mostly about the eggs."],
-		"@The Small Moon": [["The Small Moon", "Could I have it round? I like it round."], ["You", "What?"], ["The Small Moon", "Anything. I'm not fussy. Just so there isn't a CORNER."]], "@Somebody From Further Out": [["Somebody From Further Out", "I would like to have what SHE is having."], ["You", "Who?"], ["Somebody From Further Out", "The one with the pots. I have been coming for nine hundred years. I have never seen her have anything."]]}[id])
+	await g.talk({"@The Comet": [["The Comet", "Hi! Hello! Can't stop! I get in every seventy-six years! Usual!"], ["You", "What's the usual?"], ["The Comet", "Something to go!"]], "@The Satellite": [["The Satellite", "Beep."], ["You", "Eggs? Over easy?"], ["The Satellite", "(very softly) Beep."], "They stopped listening for it in 1983. It still sends in a report every morning. It's mostly about the eggs."],
+		"@The Small Moon": [["The Small Moon", "Could I have it round? I like it round."], ["You", "What?"], ["The Small Moon", "Anything. I'm not fussy. Just so there isn't a corner."]], "@Somebody From Further Out": [["Somebody From Further Out", "I would like to have what she is having."], ["You", "Who?"], ["Somebody From Further Out", "The one with the pots. I have been coming for nine hundred years. I have never seen her have anything."]]}[id])
 
 
 func _blob(id: String) -> void:
 	Sound.play("vacuum", -6.0, 1.2)
 	var before := clampi(so_many("orbit_coffee"), 0, 2)
-	g.bark(["Shloop. The vacuum's never had coffee before. It's gone a bit bright around the eyes.", "Shloop. It wants to know if you've ever really LOOKED at a carpet.", "Shloop. IT FEELS GREAT. IT COULD DO THE STAIRS."][before])
+	g.bark(["Shloop. The vacuum's never had coffee before. It's gone a bit bright around the eyes.", "Shloop. It wants to know if you've ever really looked at a carpet.", "Shloop. IT FEELS GREAT. IT COULD DO THE STAIRS."][before])
 	await g.wait(0.6)
 	if before == 2 and g.robot == null: await _all_go()
 
@@ -307,7 +307,7 @@ func _all_go() -> void:
 func _plates(_id: String) -> void:
 	await g.talk([["Bev", "ORDER UP! That's nine. Stack them on the inside of your arm, like you're carrying a cat that's made of plates."], ["Bev", "And don't look down, hon. There isn't one."]])
 	var k := await g.play(Small2.Balance.new({"head": "Nine plates, no gravity", "n": 9}))
-	await g.talk([["Bev", "Would you LOOK at that. Thirty years, I've never seen it done first try." if k > 0.9 else "They bounce, up here. That's the one good thing about it."]])
+	await g.talk([["Bev", "Would you look at that. Thirty years, I've never seen it done first try." if k > 0.9 else "They bounce, up here. That's the one good thing about it."]])
 
 
 func _serve(id: String) -> void:
@@ -318,7 +318,7 @@ func _serve(id: String) -> void:
 		for tries in 3: # you took the orders
 			var some: Array = left.map(func(q: int) -> String: return fed[q])
 			if right == 3: some.append("Um.")
-			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that MINE?", 1: "Beep?", 2: "Ooh. Is mine the round one?", 3: "I have my fork."}[right], some)
+			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that mine?", 1: "Beep?", 2: "Ooh. Is mine the round one?", 3: "I have my fork."}[right], some)
 			var got: int = left[i] if i < left.size() else 3
 			if got == right: break
 			left.erase(got)
@@ -326,8 +326,8 @@ func _serve(id: String) -> void:
 			if left.size() == 1 and right != 3: break
 			if left.is_empty(): break
 	Sound.play("munch")
-	await g.talk({"@The Comet": ["Pancakes, in a box, with a lid.", ["The Comet", "To GO! You REMEMBERED! See you in seventy-six years! Save my SEAT!"], "It doesn't go, though. It has a look at the box. It opens one end. It sits down."], "@The Satellite": ["Eggs, over easy.", ["The Satellite", "Beep."], "It's put it in its report. You see it go off, up over the counter, a little blue light. \"ALL WELL,\" it'll say. \"EGGS.\""],
-		"@The Small Moon": ["It's a doughnut.", ["The Small Moon", "Oh, it's ROUND! It's round, and it's round in the MIDDLE!"], "It puts it on its head. It's got a ring, now. It can't stop looking at itself in a spoon."], "@Somebody From Further Out": [["Somebody From Further Out", "And what is SHE having?"], ["You", "I don't know. I'll go and ask."], ["Somebody From Further Out", "I will wait. I have put my name down."]]}[id])
+	await g.talk({"@The Comet": ["Pancakes, in a box, with a lid.", ["The Comet", "To go! You remembered! See you in seventy-six years! Save my seat!"], "It doesn't go, though. It has a look at the box. It opens one end. It sits down."], "@The Satellite": ["Eggs, over easy.", ["The Satellite", "Beep."], "It's put it in its report. You see it go off, up over the counter, a little blue light. \"ALL WELL,\" it'll say. \"EGGS.\""],
+		"@The Small Moon": ["It's a doughnut.", ["The Small Moon", "Oh, it's round! It's round, and it's round in the middle!"], "It puts it on its head. It's got a ring, now. It can't stop looking at itself in a spoon."], "@Somebody From Further Out": [["Somebody From Further Out", "And what is she having?"], ["You", "I don't know. I'll go and ask."], ["Somebody From Further Out", "I will wait. I have put my name down."]]}[id])
 
 
 func _table(_id: String) -> void:
@@ -353,7 +353,7 @@ func _sit(_id: String) -> void:
 	Sound.play("chime")
 	await g.talk([["It's a stack, and it's got a cherry on. She looks at it as if it's going to ask her for something."], ["It's only one egg. You did it slowly. It looks up at her."], ["Nobody's had the corners off it. She counts them. She counts them again."]][i])
 	_seated()
-	await g.talk(["She sits down. She does it a bit at a time, like getting into the sea.", "Nobody says anything. The comet's got its fork down. All the way along the counter, all the way out, everybody who's ever had a breakfast is watching her have one.", ["Bev", "...Oh. Oh, that's... is it always like THIS?"], ["Somebody From Further Out", "Yes."],
+	await g.talk(["She sits down. She does it a bit at a time, like getting into the sea.", "Nobody says anything. The comet's got its fork down. All the way along the counter, all the way out, everybody who's ever had a breakfast is watching her have one.", ["Bev", "...Oh. Oh, that's... is it always like this?"], ["Somebody From Further Out", "Yes."],
 		["Somebody From Further Out", "I will have what she's having."]])
 	Sound.play("cheer", -6.0)
 	await g.talk([["Bev", "Who's on the pots?"], ["You", "I am."], ["Bev", "You're good, hon. You're real good. You want to go around to the left, though."], ["Bev", "...No. No, you know what? Go around however you like."]])

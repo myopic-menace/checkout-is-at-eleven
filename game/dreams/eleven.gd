@@ -57,7 +57,7 @@ func build() -> void:
 	p.add_thing("@Room 11", _face(), "Room 11", "", 6.0)
 	p.things["@Room 11"].at = Vector3(38.0, 0, 27.0)
 	lines = {"@Room 11": ["It's breathing. Your hair goes one way, and then it goes the other."], "@The Other One": ["It looks down at you. It lifts one finger, about as high as a house. That's a wave."], "@Ada": [[["Ada", "Go on, dear. It won't bite. It never even snored at me."]]], "@The Lamplighter": [[["The Lamplighter", "It's nearly light. It's been nearly light forever so long."]]], "@Mr. Tuttle": [[["Mr. Tuttle", "Brushes?"]]], "@The Misses Pell": [[["The Misses Pell", "We'd have had the soup, if we'd known."]]]}
-	fixes = {"@Mr. Tuttle": {"duster": [["Mr. Tuttle", "Now, THAT'S a brush. Whose is that? That's beautiful."]]}, "@Ada": {"spray": [["Ada", "LEMON. Oh, we never had lemon."]]}}
+	fixes = {"@Mr. Tuttle": {"duster": [["Mr. Tuttle", "Now, that's a brush. Whose is that? That's beautiful."]]}, "@Ada": {"spray": [["Ada", "Lemon. Oh, we never had lemon."]]}}
 
 
 const FACE := Vector3(32.0, 6.0, 20.0)
@@ -179,17 +179,17 @@ func tick(dt: float) -> void:
 
 func _ada(_id: String) -> void:
 	g.cam(Vector3(48, 3, 32), 60.0)
-	await g.talk(["You go through the door. You'd thought it would be dark.", "It's a street. It's THE street. It's got gas lamps, and there's nothing on it that you know, apart from all of it.", "It's patchwork, underfoot. There's a hill at the end, and it's got a nightcap on."])
+	await g.talk(["You go through the door. You'd thought it would be dark.", "It's a street. It's the street. It's got gas lamps, and there's nothing on it that you know, apart from all of it.", "It's patchwork, underfoot. There's a hill at the end, and it's got a nightcap on."])
 	g.cam_back()
-	await g.talk([["Ada", "Good evening, dear. One night, is it?"], "She's got a bun, and a pencil in it, and a big ring of keys. She's got Maureen's way of standing, as if there might be a spill.", ["You", "You're Maureen's great-grandmother."], ["Ada", "Am I? How NICE. Is she tidy?"],
-		["Ada", "I'm only what it remembers. We all are. It dropped off, you see, with all of us still up."], ["Ada", "And it thought, I must keep that nice. So here we are. Nobody's checked out. It's never been eleven."], ["You", "Never?"], ["Ada", "It can't look at the clock, poor love. It thinks it's OVERSLEPT."],
-		"There's a noise from the hill. It isn't snoring. It's what you'd do if you were awake, and pretending not to be.", ["Ada", "It thinks everybody's been standing in the road with their hats on, waiting for it to get up. For a hundred and eleven years. It thinks we're all CROSS."], ["You", "Are you?"], ["Ada", "You go and ask them, dear. I'll find the form."]])
+	await g.talk([["Ada", "Good evening, dear. One night, is it?"], "She's got a bun, and a pencil in it, and a big ring of keys. She's got Maureen's way of standing, as if there might be a spill.", ["You", "You're Maureen's great-grandmother."], ["Ada", "Am I? How nice. Is she tidy?"],
+		["Ada", "I'm only what it remembers. We all are. It dropped off, you see, with all of us still up."], ["Ada", "And it thought, I must keep that nice. So here we are. Nobody's checked out. It's never been eleven."], ["You", "Never?"], ["Ada", "It can't look at the clock, poor love. It thinks it's overslept."],
+		"There's a noise from the hill. It isn't snoring. It's what you'd do if you were awake, and pretending not to be.", ["Ada", "It thinks everybody's been standing in the road with their hats on, waiting for it to get up. For a hundred and eleven years. It thinks we're all cross."], ["You", "Are you?"], ["Ada", "You go and ask them, dear. I'll find the form."]])
 
 
 func _folk(id: String) -> void:
-	await g.talk({"@The Lamplighter": [["The Lamplighter", "Cross? I've got forty lamps, and it's always just dusk. D'you know what I'd have GIVEN for that? I'd get one lit, and I'd turn around, and it'd be morning."], ["The Lamplighter", "It let me see them all on at once. You tell it that. You tell it, all forty."]],
-		"@Mr. Tuttle": [["Mr. Tuttle", "Tuttle. Brushes. Room 10."], ["You", "Do you mind waiting?"], ["Mr. Tuttle", "Young person, I was on the road for forty-four years. A different bed every night. I'd lie there with my shoes on. And then I put up here, and the fellow next door was so QUIET."], ["Mr. Tuttle", "It's the only place that ever asked me to stop."], "He gives you a brush. It's a very good one. It's for you to keep."],
-		"@The Misses Pell": [["The Misses Pell", "We were only going to stay the one night."], ["The Misses Pell", "We were going to Mother's. We'd have been in the back bedroom. For GOOD."], ["The Misses Pell", "And it's been one long evening, and we've had the window seat."], "They look at each other. They've each got one glove on, off the same pair.",
+	await g.talk({"@The Lamplighter": [["The Lamplighter", "Cross? I've got forty lamps, and it's always just dusk. D'you know what I'd have given for that? I'd get one lit, and I'd turn around, and it'd be morning."], ["The Lamplighter", "It let me see them all on at once. You tell it that. You tell it, all forty."]],
+		"@Mr. Tuttle": [["Mr. Tuttle", "Tuttle. Brushes. Room 10."], ["You", "Do you mind waiting?"], ["Mr. Tuttle", "Young person, I was on the road for forty-four years. A different bed every night. I'd lie there with my shoes on. And then I put up here, and the fellow next door was so quiet."], ["Mr. Tuttle", "It's the only place that ever asked me to stop."], "He gives you a brush. It's a very good one. It's for you to keep."],
+		"@The Misses Pell": [["The Misses Pell", "We were only going to stay the one night."], ["The Misses Pell", "We were going to Mother's. We'd have been in the back bedroom. For good."], ["The Misses Pell", "And it's been one long evening, and we've had the window seat."], "They look at each other. They've each got one glove on, off the same pair.",
 			["The Misses Pell", "You might say thank you to it, from us. If it's awake. Which it is."]]}[id])
 
 
@@ -207,9 +207,9 @@ func _wakes(_id: String) -> void:
 	g.stage.shake = 0.5
 	await g.wait(1.4)
 	g.you.pose = "stand"
-	await g.talk(["It opens its eyes.", "They're brown. You don't know why you'd thought they'd be anything else. They're as big as swimming pools, and there's a very small housekeeper in each of them.", ["Room 11", "..."], ["Room 11", "...you're LITTLE..."], ["You", "You're not."], ["Room 11", "...i know. i'm sorry. i do try and lie flat..."],
-		["Room 11", "...is it eleven?..."], ["You", "It's nearly eleven."], ["Room 11", "...then i've got to get up. they said eleven. i've got to get up, and there's a town on me. there's a SCHOOL. i can feel the little chairs..."], "There's a tear. It's about a pond. A duck comes down on it.", ["Room 11", "...i can't get up without tipping them all off. and i can't NOT..."],
-		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was a lot to ask..."], ["You", "I'm housekeeping. Hold on. There's a FORM."]])
+	await g.talk(["It opens its eyes.", "They're brown. You don't know why you'd thought they'd be anything else. They're as big as swimming pools, and there's a very small housekeeper in each of them.", ["Room 11", "..."], ["Room 11", "...you're little..."], ["You", "You're not."], ["Room 11", "...i know. i'm sorry. i do try and lie flat..."],
+		["Room 11", "...is it eleven?..."], ["You", "It's nearly eleven."], ["Room 11", "...then i've got to get up. they said eleven. i've got to get up, and there's a town on me. there's a school. i can feel the little chairs..."], "There's a tear. It's about a pond. A duck comes down on it.", ["Room 11", "...i can't get up without tipping them all off. and i can't not..."],
+		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was a lot to ask..."], ["You", "I'm housekeeping. Hold on. There's a form."]])
 	g.cam_back()
 	node("@Room 11").position = FACE
 
@@ -225,8 +225,8 @@ func _form(_id: String) -> void:
 	Sound.play("stamp")
 	node("@Room 11").position = Vector3(33.0, 14.0, 12.0)
 	g.cam(Vector3(44, 5, 26), 46.0)
-	await g.talk(["She stamps it. It's a big stamp. It's brass, and it's never been used, and it says GRANTED.", ["Room 11", "...is that... am i ALLOWED?..."], ["Ada", "It's been stamped, love."], ["Room 11", "...oh..."], ["Room 11", "...oh, but what about... they're on their WAY. they've walked all that... there's only the one of me in here, and it's..."],
-		["You", "Scoot over."], ["Room 11", "...what?..."], ["You", "It zips. There's another half. There's another PILLOW. You've been on the one side of it for a hundred and eleven years. Who did you think that was FOR?"], ["Room 11", "..."], ["Room 11", "...i just always sleep on this side..."]])
+	await g.talk(["She stamps it. It's a big stamp. It's brass, and it's never been used, and it says GRANTED.", ["Room 11", "...is that... am i allowed?..."], ["Ada", "It's been stamped, love."], ["Room 11", "...oh..."], ["Room 11", "...oh, but what about... they're on their way. they've walked all that... there's only the one of me in here, and it's..."],
+		["You", "Scoot over."], ["Room 11", "...what?..."], ["You", "It zips. There's another half. There's another pillow. You've been on the one side of it for a hundred and eleven years. Who did you think that was for?"], ["Room 11", "..."], ["Room 11", "...i just always sleep on this side..."]])
 	g.cam_back()
 	node("@Room 11").position = FACE
 	Sound.play("chime")
@@ -269,8 +269,8 @@ func _corner(id: String) -> void:
 	g.cam(node(id).position + WAY[c] * (2.5 + crew.size() * 0.4), 13.0 + crew.size() * 0.75)
 	await g.talk([["You get both arms around it, and you lean. It's like pulling a field."],
 		["\"HEAVE,\" say the Misses Pell. They've each got a boot up on a lamppost. They've been wanting to do that since 1911."],
-		["There's more people now. There's a row of them. You know that one. That's Harlan. That's Doris, with a clothespin in her mouth.", ["Harlan", "Went to sleep in the truck. Got here, and somebody said PULL."]],
-		["The last one. It's the whole town on it. It's Maureen at the front, and she's not being careful.", ["Maureen", "On THREE, all of you! And if it rips, it RIPS!"]]][mini(n, 3)])
+		["There's more people now. There's a row of them. You know that one. That's Harlan. That's Doris, with a clothespin in her mouth.", ["Harlan", "Went to sleep in the truck. Got here, and somebody said pull."]],
+		["The last one. It's the whole town on it. It's Maureen at the front, and she's not being careful.", ["Maureen", "On three, all of you! And if it rips, it rips!"]]][mini(n, 3)])
 	await g.play(Heave.new({"crew": crew, "corner": node(id), "dir": WAY[c], "beats": [2.4, 2.4, 3.0, 3.6][mini(n, 3)], "late": 1 if n == 0 else 0}))
 	for f: Person in crew: f.rotation.x = 0.0
 	if n == 3: # it comes all at once
@@ -285,7 +285,7 @@ func _corner(id: String) -> void:
 		_budge()
 	await g.talk([["It doesn't move. And then it does, and you look around, and Mr. Tuttle's got hold of it behind you, with his sleeves rolled up.", ["Mr. Tuttle", "Forty-four years carrying brushes up other people's steps. Which way are we going?"]],
 		[["Room 11", "...sorry. sorry. is that my knee?..."]],
-		["They're all here. They've all dropped off. Everybody whose bed you ever made has got hold of the blanket."] + ([] if not G.flags.has("crust") else ["Something's got hold of the hem, too, low down. It's a great many very small hands.", ["\"We had the crust,\" says somebody. \"It's only fair.\"", "\"They never ask for anything,\" says somebody. \"So we thought we'd ask THEM.\"", "\"All ten of us,\" says somebody. \"Twelve! Clive's come!\""][clampi(int(G.flags.crust) - 1, 0, 2)]]),
+		["They're all here. They've all dropped off. Everybody whose bed you ever made has got hold of the blanket."] + ([] if not G.flags.has("crust") else ["Something's got hold of the hem, too, low down. It's a great many very small hands.", ["\"We had the crust,\" says somebody. \"It's only fair.\"", "\"They never ask for anything,\" says somebody. \"So we thought we'd ask them.\"", "\"All ten of us,\" says somebody. \"Twelve! Clive's come!\""][clampi(int(G.flags.crust) - 1, 0, 2)]]),
 		["It comes. It comes all at once, with a noise like the sea turning over, and everybody sits down.", "And the hill goes up on one elbow, and shuffles, and says \"ooh, it's COLD that side\", and lies down again.", "And there's room.", "It isn't half a bed. You could put another whole person in there."]][mini(n, 3)])
 	_let_go()
 	g.you.pose = "stand"
@@ -310,13 +310,13 @@ func _corner(id: String) -> void:
 func _other(_id: String) -> void:
 	Sound.music("eleven")
 	g.cam(Vector3(76, 6, 14), 36.0)
-	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath.", "There's a farm on its shoulder. Someone in it's putting the laundry out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned around to say look, and you weren't THERE."],
-		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of FENCES. I owe Kansas a water tower."]] + _signed())
+	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath.", "There's a farm on its shoulder. Someone in it's putting the laundry out.", ["The Other One", "Sorry. Sorry. Am I late? I got as far as the sea, and I turned around to say look, and you weren't there."],
+		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of fences. I owe Kansas a water tower."]] + _signed())
 	node("@Room 11").position = Vector3(33.0, 14.0, 12.0)
 	g.cam(Vector3(33, 7.5, 12), 44.0)
-	await g.talk([["Room 11", "..."], ["Room 11", "...i only sat down for a minute..."], ["The Other One", "I know you did."], ["Room 11", "...i was going to get up. i was going to be all ready. i've been so... i thought you'd be..."], ["The Other One", "Is that my PILLOW?"], ["Room 11", "..."], ["Room 11", "...i plumped it..."]])
+	await g.talk([["Room 11", "..."], ["Room 11", "...i only sat down for a minute..."], ["The Other One", "I know you did."], ["Room 11", "...i was going to get up. i was going to be all ready. i've been so... i thought you'd be..."], ["The Other One", "Is that my pillow?"], ["Room 11", "..."], ["Room 11", "...i plumped it..."]])
 	g.cam(Vector3(76, 6, 14), 36.0)
-	await g.talk(["It puts the suitcase down. Three counties away, a dog looks up."] + ([] if not G.flags.has("waved") else [["The Other One", ["You're the one who waved! I told a cow about you.", "You're the one with the TOWEL! I thought, well, they've got clean towels.", "You're the one who said shh. I've been ever so good. I only broke the one thing."][int(G.flags.waved) - 1]]]) + [["The Other One", "I've walked to both the oceans. I've been up everything there is to go up. And d'you know what I thought? All the way? I thought, I bet it's nice and WARM in there."], ["The Other One", "Is there room?"], "Everybody looks at the bed. Everybody looks at you.", ["You", "It's been made up."]])
+	await g.talk(["It puts the suitcase down. Three counties away, a dog looks up."] + ([] if not G.flags.has("waved") else [["The Other One", ["You're the one who waved! I told a cow about you.", "You're the one with the towel! I thought, well, they've got clean towels.", "You're the one who said shh. I've been ever so good. I only broke the one thing."][int(G.flags.waved) - 1]]]) + [["The Other One", "I've walked to both the oceans. I've been up everything there is to go up. And d'you know what I thought? All the way? I thought, I bet it's nice and warm in there."], ["The Other One", "Is there room?"], "Everybody looks at the bed. Everybody looks at you.", ["You", "It's been made up."]])
 	Sound.play("win")
 	g.cam_back()
 	node("@Room 11").position = FACE
@@ -327,7 +327,7 @@ func _other(_id: String) -> void:
 func _signed() -> Array:
 	if not G.flags.has("board"): return []
 	var b := str(G.flags.board)
-	return ["It gets something out of its pocket. It's a piece of paper about as big as a field. It's written down what it said on the sign, so as not to get it wrong."] + {"COME IN CLIVE": [["The Other One", "It said COME IN CLIVE. So I waited a bit, by the road. I didn't like to go in front of him."], "There's a cough, from somewhere about the height of your knee.", ["Clive", "Is that sign for ME?"], "He's come out of a very small door. He's got a very small bag. He's been packed for years. Everybody stands back, and he goes in first."],
+	return ["It gets something out of its pocket. It's a piece of paper about as big as a field. It's written down what it said on the sign, so as not to get it wrong."] + {"COME IN CLIVE": [["The Other One", "It said COME IN CLIVE. So I waited a bit, by the road. I didn't like to go in front of him."], "There's a cough, from somewhere about the height of your knee.", ["Clive", "Is that sign for me?"], "He's come out of a very small door. He's got a very small bag. He's been packed for years. Everybody stands back, and he goes in first."],
 		"COME IN ITS DRY": [["The Other One", "It said COME IN, IT'S DRY. I wiped my feet. I'm afraid that was Oklahoma."]], "CANDY COME IN": [["The Other One", "It said CANDY. I thought, that's either very kind, or it's a trap. And I thought, well, I've come this far."]]}.get(b, [["The Other One", "It said \"%s.\"" % b], ["The Other One", "I thought about that all the way from Nebraska."]])
 
 
@@ -340,9 +340,9 @@ func _bed(_id: String) -> void:
 	await g.ui.fade(1.0, 0.4)
 	_gets_in()
 	await g.ui.fade(0.0, 0.5)
-	await g.talk(([] if not G.flags.has("cookie") else ["It feels about in its hatband. It's got half a cookie.", ["The Other One", "I saved you half."], ["Room 11", "...is it OATMEAL?..."], "You could lose it under a fingernail. They both look at it as if it were a cake."]) + ["It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way."] + ([] if int(G.flags.get("toe", 0)) != 2 else ["Doris is there, with the other sock. She's had it by since 1988. It takes eleven of you, and nobody mentions the heel."]) + ["And you go all the way around, with everybody, and you do it properly. Hospital corners."])
+	await g.talk(([] if not G.flags.has("cookie") else ["It feels about in its hatband. It's got half a cookie.", ["The Other One", "I saved you half."], ["Room 11", "...is it oatmeal?..."], "You could lose it under a fingernail. They both look at it as if it were a cake."]) + ["It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are freezing\". There's a bit of the river goes the other way."] + ([] if int(G.flags.get("toe", 0)) != 2 else ["Doris is there, with the other sock. She's had it by since 1988. It takes eleven of you, and nobody mentions the heel."]) + ["And you go all the way around, with everybody, and you do it properly. Hospital corners."])
 	await g.play(Beds.of("all", {"who": "everybody", "c": "8a5a9a", "motif": 4}))
 	_covers()
 	Sound.play("stamp", 0.0, 0.5)
-	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zipper", "(from a very long way down) I'm a WHOLE ZIPPER!"]])
+	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zipper", "(from a very long way down) I'm a whole zipper!"]])
 	await s.finale.ending()
