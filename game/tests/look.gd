@@ -96,6 +96,7 @@ func _ready() -> void:
 		if f[0] in ["lineup", "toe", "toesin", "dawn7", "ring", "listen", "ninth", "slip", "glass", "water"]: g.story.now.start.call() # what the step puts there itself
 		g.ui.black.color.a = 0.0
 		if G.place == "town": g.story.town.settle()
+		if f[0] == "plan": g.story.now.start.call() # there's got to be somebody to hold them
 		g.story.show_goal()
 		g.story.running = true
 		if G.place == "town" and (G.flags.has("loose") or G.flags.has("sandbox")):

@@ -60,7 +60,7 @@ func steps() -> Array:
 	out += d._dream("bag")
 	out += [
 		{"id": "ledger", "goal": "Tell Maureen", "sub": "Somebody's got to. Take the pencil.", "at": "@Maureen", "day": 15, "hour": 12.0, "do": _ledger},
-		{"id": "plan", "goal": "Tell everybody the plan", "sub": "They're all in the lobby. They've all brought a pillow.", "at": "@Maureen", "day": 15, "hour": 20.0, "do": _plan},
+		{"id": "plan", "goal": "Tell everybody the plan", "sub": "They're all in the lobby. They've all brought a pillow.", "at": "@Maureen", "day": 15, "hour": 20.0, "start": _pillows, "do": _plan},
 		{"id": "beds", "goal": "Tuck the town in", "sub": "They're sleeping out. If it's got to budge up, it'll want everybody lying down.", "start": _beds, "at": ["sb0", "sb1", "sb2", "sb3", "sb4"], "verb": "Tuck in", "do": _tuck},
 		{"id": "sleep15", "goal": "Go to bed", "sub": "It's ten to eleven.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall15", "place": "hall", "goal": "Go in", "sub": "It's open. It's been open since the third night. You've still never gone in without knocking.", "at": "door11", "verb": "Go in", "do": _hall15}]
@@ -85,6 +85,8 @@ func guests(here: Dictionary) -> void:
 		"fifteen": here.Otis = [53.4, 11.4, 30]
 		"toesin": here.Walt = [45.0, 16.4, 200]
 		"maureen2": here.Maureen = [44.6, 16.0, 30]
+		"plan":
+			for w: String in ALL: here[w] = ALL[w]
 		"beds", "sleep15":
 			for q: Array in BEDS: here[q[0]] = []
 
@@ -349,11 +351,34 @@ func _ledger(_id: String) -> void:
 	if said > 0: await g.talk([["Maureen", "I'd better say sorry to Constance."] if said == 1 else ["Maureen", "And Pim had you down as saying it was the goose."] if said == 2 else ["Maureen", "You told Pim? On day eleven? And nobody told ME?"]])
 
 
+## Where everybody is, for the plan. There's room to get to the desk.
+const ALL := {"Nell": [59.4, 13.9, 300], "Dr. Lindqvist": [60.9, 13.3, 300], "Lou": [60.7, 15.2, 290], "Gil": [58.9, 15.6, 300], "Leon": [57.3, 15.3, 310], "Mae": [56.9, 16.9, 320],
+	"Kit": [58.2, 17.3, 320], "Walt": [51.6, 12.0, 70], "Otis": [52.9, 11.4, 60], "Bev": [53.4, 13.0, 70], "Pim": [55.0, 14.2, 20], "Doris": [51.5, 17.2, 60]}
+
+
+## One each. They've come as they are.
+func _pillows() -> void:
+	if not s.town.p.things.has("plangoose"): s.town.add("hw_goose", 53.0, 14.6, 60, {}, {"id": "plangoose", "name": "A goose", "look": "It's still got the pencil. It'd like the plan in writing.", "free": true})
+	for i in ALL.size():
+		var f: Person = s.town.p.folk.get(ALL.keys()[i])
+		if f == null or f.has_node("pillow"): continue
+		var q := Kit.prop("hw_pillow", {"n": i})
+		q.name = "pillow"
+		f.add_child(q)
+		q.position = Vector3(0.36, 0.78, 0.12)
+
+
 func _plan(_id: String) -> void:
 	g.give("globe_bag")
-	await g.talk(["They're all here. There's Nell, and the doctor. There's Leon, in a towel. There's a goose. Everybody's talking, and then everybody stops, and they look at you.", ["You", "It zips."], ["Gil", "What does?"], ["You", "The whole... it's a double. The valley. It's been lying on the one side of it. There's a pillow on the other side, and it's had a ribbon around it since 1911."],
+	await g.talk(["They're all here. There's Nell, and the doctor. There's Leon, in his trunks, with a pillow. There's a goose. Everybody's talking, and then everybody stops, and they look at you.", ["You", "It zips."], ["Gil", "What does?"], ["You", "The whole... it's a double. The valley. It's been lying on the one side of it. There's a pillow on the other side, and it's had a ribbon around it since 1911."],
 		"Nobody says anything.", ["You", "It doesn't have to get up. They don't have to go. We don't have to DO anything. It's just got to be told that it's all right, and then it's got to budge up."], ["Dr. Lindqvist", "With the town on it."], ["You", "Yes."], ["Dr. Lindqvist", "How far?"], ["You", "About a bed."], ["Lou", "...I can move the signs."],
 		["Maureen", "Right. Then I want everybody lying down. I'm not having anybody standing on a ladder when it goes. Walt, how many of those beds have got wheels?"], ["Walt", "All of them. I did it Friday. I didn't know why."], ["Maureen", "Main Street. Everybody. Bring a blanket. Bring next door."], ["Maureen", "And you, %s. You do the rounds. And then you go and tell it." % G.called]])
+	await g.ui.fade(1.0, 0.6)
+	Sound.play("roll", -6.0)
+	s.town.p.remove("plangoose")
+	for w: String in ALL:
+		var f: Person = s.town.p.folk.get(w)
+		if f and f.has_node("pillow"): f.get_node("pillow").free()
 
 
 func _beds() -> void:
