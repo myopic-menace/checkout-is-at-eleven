@@ -48,13 +48,13 @@ func _pim(id: String) -> void:
 
 func _gil(id: String) -> void:
 	await g.talk([["Gil", "What's this? COLD. COLD. WARM..."], "He reads the last one, and sits down on a box of air.", ["Gil", "I was seven. We stopped here every August, on my dad's brush route. There was this fella about so high. Green hat. Said he was the best hider in the state."],
-		["Gil", "So I put my face on that lamppost, and I counted. I got all the way to a hundred. I'd never been to a hundred."], ["You", "And?"], ["Gil", "And my dad honked. We had to be in Tulsa."], ["You", "Gil. When was this?"], ["Gil", "...Thirty-six years ago."],
+		["Gil", "So I put my face on that lamppost, and I counted. I got all the way to a hundred. I'd never been to a hundred."], ["You", "And?"], ["Gil", "And my dad honked. We had to be in Tulsa."], ["You", "Gil. When was this?"], ["Gil", "...Fifty-six years ago."],
 		["Gil", "You look. I can't. What do you say to a person?"]])
 	got(id)
 
 
 func _look(id: String) -> void:
-	await g.talk({"busstop": ["There's nobody behind it. A long way off, a very small voice says, \"FREEZING.\"", "It sounds delighted."], "vending": ["Nobody. It's warm back here. \"Brrr,\" says the very small voice. It's had thirty-six years to think of that."],
+	await g.talk({"busstop": ["There's nobody behind it. A long way off, a very small voice says, \"FREEZING.\"", "It sounds delighted."], "vending": ["Nobody. It's warm back here. \"Brrr,\" says the very small voice. It's had fifty-six years to think of that."],
 		"bigpillow": ["You lift a corner. The pillow lets you.", "\"WARM,\" says somebody. \"WARM WARM WARM.\" And then a noise like somebody putting both hands over their own mouth."]}[id])
 	if got(id): g.bark("(It came from the direction of Gil's.)")
 
