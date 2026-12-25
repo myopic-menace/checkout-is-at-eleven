@@ -200,7 +200,7 @@ func build() -> void:
 	for i in 3: add("d_blob", [80.6, 41.0, 29.0][i], [50.0, 59.6, 24.6][i], 0, {"c": "7a4020"}, {"id": "blob%d" % i, "name": "Some coffee", "fix": true, "free": true, "look": "It's about a cupful. It's got away. It's looking in at the windows."}); p.things["blob%d" % i].reach = 2.6
 	bed(66.6, 28.0, 0, "d8404a", true)
 	sock(19.0, 44.6)
-	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no OTHER way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I CAN'T stop! It's a whole THING!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go around, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favorite place. I have been to all of the places."]]]}
+	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no other way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I CAN'T stop! It's a whole THING!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go around, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favorite place. I have been to all of the places."]]]}
 	fixes = {"@The Satellite": {"duster": [["The Satellite", "Beep! Beep beep! (nobody's done that since the launch)"]]}, "@The Comet": {"spray": [["The Comet", "Ooh, I'm ALL ice. Do my back!"]]}}
 
 
@@ -272,7 +272,7 @@ func _bev(_id: String) -> void:
 	g.cam(Vector3(68, 0, 14), 44.0)
 	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going around an egg."])
 	g.cam_back()
-	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and that's not a joke, hon, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on SHIFT."],
+	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and that's not a joke, hon, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on shift."],
 		"She's got a pot in each hand. She hasn't got her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])
 
 
@@ -315,15 +315,15 @@ func _serve(id: String) -> void:
 
 
 func _table(_id: String) -> void:
-	await g.talk([["Bev", "That's the lot, then. Bar table two."], ["You", "Which one's table two?"], ["Bev", "Around the back of the egg. It's ALWAYS around the back of the egg. I've been running after that table since I opened, hon. I've never once caught it up."], ["Bev", "They want two stacks. I've had them keeping warm since the ice went out."],
+	await g.talk([["Bev", "That's the lot, then. Bar table two."], ["You", "Which one's table two?"], ["Bev", "Around the back of the egg. It's always around the back of the egg. I've been running after that table since I opened, hon. I've never once caught it up."], ["Bev", "They want two stacks. I've had them keeping warm since the ice went out."],
 		"She looks at the egg. She looks at the pancakes. She looks at your arm.", ["Bev", "It's all downhill if you get it going fast enough."]])
 	await g.play(Sling.new({}))
 	Sound.play("ding", -4.0)
 	g.cam(_egg, 40.0)
 	await g.talk(["Ding, goes a very small bell, on the far side of breakfast.", ["Bev", "Hold on, hon. I've got a spoon for this."], "She holds it out over the edge, at arm's length. You can see around the back of the egg in it, upside down. It's a table for two.", "Somebody's asleep at it. They've got one enormous cheek on the menu. The other stool hasn't got anybody on it. It's got a coat on it, to save it.",
-		["Bev", "...Oh, HON."], ["You", "They ordered for two."], ["Bev", "They said, we'll start when the other one gets here. They said, any minute."], "One stack's got a hat put over it, to keep it warm. The other one's gone."])
+		["Bev", "...Oh, hon."], ["You", "They ordered for two."], ["Bev", "They said, we'll start when the other one gets here. They said, any minute."], "One stack's got a hat put over it, to keep it warm. The other one's gone."])
 	g.cam_back()
-	await g.talk(["Something comes sailing back round. It's the tip. It's a dime and a penny, and they're both from 1911.", ["Bev", "Well, somebody go and tell them it's on the HOUSE."]])
+	await g.talk(["Something comes sailing back round. It's the tip. It's a dime and a penny, and they're both from 1911.", ["Bev", "Well, somebody go and tell them it's on the house."]])
 
 
 func _seated() -> void:
@@ -332,7 +332,7 @@ func _seated() -> void:
 
 
 func _sit(_id: String) -> void:
-	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what TABLE?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going around.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole COUNTY has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've not ever HAD one. I have the corner off a toast, standing up."]])
+	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what table?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going around.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole county has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've not ever had one. I have the corner off a toast, standing up."]])
 	var i := await g.ask("You", "There's a stool. What do you put in front of her?", ["Pancakes. All of them.", "One egg, looked after.", "Toast. With all four corners."])
 	Sound.play("chime")
 	await g.talk([["It's a stack, and it's got a cherry on. She looks at it as if it's going to ask her for something."], ["It's only one egg. You did it slowly. It looks up at her."], ["Nobody's had the corners off it. She counts them. She counts them again."]][i])

@@ -77,7 +77,7 @@ func build() -> void:
 	_on = 0
 	_dawn = 0.0
 	lines = {"@Otis": [[["Otis", "Evening. Is it? Yes. Evening."]]], "@The Punchline": [[["The Punchline", "Wait for it."]]], "@Tuesday's Sleep": [[["Tuesday's Sleep", "Mmf. I'm early for NEXT Tuesday."]]], "@The Right Thing To Say": [[["The Right Thing To Say", "Oh, you look WELL. See? I'm good at this."]]]}
-	fixes = {"@Otis": {"duster": [["Otis", "Ha! You'll wake the... there's nobody asleep. Carry on."]], "iron": [["Otis", "Nobody's ever seen this shirt from the FRONT, you know. The desk's in the way."]]}}
+	fixes = {"@Otis": {"duster": [["Otis", "Ha! You'll wake the... there's nobody asleep. Carry on."]], "iron": [["Otis", "Nobody's ever seen this shirt from the front, you know. The desk's in the way."]]}}
 
 
 func _out(i: int, r: float) -> Vector3:
@@ -182,7 +182,7 @@ func _otis(_id: String) -> void:
 	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "It's the top of a rock, and there's nothing around it but cloud. It goes off forever. There's a lighthouse. The light's not going around. It's just looking at the door."])
 	g.cam_back()
 	await g.talk([["Otis", "Front desk, good evening. Oh. It's you. You're on days."], ["You", "What are you doing up here?"], ["Otis", "Nights. There's three still to come. It's in the book. \"LATE.\" I can't lock up till they're in."], ["You", "How late are they?"], "He turns the page back. He turns another one back.", ["Otis", "...Quite."],
-		["Otis", "It's the glass. It's gone black. I'd do it, but I can't leave the desk. If you leave the desk, that's when the bell goes. That's not a rule. It's just TRUE."]])
+		["Otis", "It's the glass. It's gone black. I'd do it, but I can't leave the desk. If you leave the desk, that's when the bell goes. That's not a rule. It's just true."]])
 	g.give_tool("spray", "Lemon. For glass, brass and the ends of long nights.")
 
 
@@ -202,29 +202,29 @@ func _crank(_id: String) -> void:
 
 func _in(_id: String) -> void:
 	after("beacon_buses")
-	await g.talk(["They come up out of the cloud with their windows lit. The doors go \"tsss\". Three people get down, one off each. They're all holding a hat.", ["Otis", "It's THEM."], ["Otis", "It's really... I've kept their KEYS."]])
+	await g.talk(["They come up out of the cloud with their windows lit. The doors go \"tsss\". Three people get down, one off each. They're all holding a hat.", ["Otis", "It's them."], ["Otis", "It's really... I've kept their keys."]])
 
 
 func _late(id: String) -> void:
 	Sound.play("ding", -4.0)
 	await g.talk({"@The Punchline": [["The Punchline", "Is this the... am I too late? There was a man, and he walked into a bar."], ["Otis", "When was that?"], ["The Punchline", "1987. I got stuck behind a tractor."], ["The Punchline", "He's been standing there. They've all been STANDING there."], ["You", "Go on, then."], ["The Punchline", "\"OUCH.\""], "It goes very quiet. And then you hear it. It's a long way down, under all the cloud. It's about forty people, and they've waited such a long time.", ["Otis", "Room 4. Hot water's on the left."]],
-		"@Tuesday's Sleep": [["Tuesday's Sleep", "Name of Sleep. I'm for Tuesday. I got the wrong bus."], ["Otis", "Which Tuesday?"], ["Tuesday's Sleep", "All of them. The four in the morning bit. When you lie there, and you think about a thing you said to a dentist."], ["Otis", "I had one of those LAST night."], ["Tuesday's Sleep", "I know, hon. I could see your light."]],
+		"@Tuesday's Sleep": [["Tuesday's Sleep", "Name of Sleep. I'm for Tuesday. I got the wrong bus."], ["Otis", "Which Tuesday?"], ["Tuesday's Sleep", "All of them. The four in the morning bit. When you lie there, and you think about a thing you said to a dentist."], ["Otis", "I had one of those last night."], ["Tuesday's Sleep", "I know, hon. I could see your light."]],
 		"@The Right Thing To Say": [["The Right Thing To Say", "Oh, thank goodness. I ran. I always run. I get there, and they're on the stairs, with their coat on, and the door's just shut."], ["The Right Thing To Say", "I'm for Otis."], ["Otis", "..."], ["Otis", "It's all right. It's, um. It was a long time ago."], ["The Right Thing To Say", "I know it was. I've come all the way."]]}[id])
 
 
 func _switch(_id: String) -> void:
-	await g.talk([["Otis", "My dad did nights. Same desk. He'd come off as I was going out to school. We'd be in the door together, about as long as it takes to get through a door."], ["Otis", "He'd say, \"It's all yours.\" And I never knew what you said BACK. I'd say, \"Right.\" Eleven years. \"Right.\""], ["Otis", "And then he retired, and I got the desk. And there's nobody coming in the door."],
-		["The Right Thing To Say", "(it's very quiet, for something so round) You say, \"See you in the morning.\""], ["Otis", "..."], ["Otis", "That's it? That's ALL it was?"], ["The Right Thing To Say", "It's a good one. It's got everything in it."], "He looks at the switch. There's tape on it. It's his dad's writing.",
+	await g.talk([["Otis", "My dad did nights. Same desk. He'd come off as I was going out to school. We'd be in the door together, about as long as it takes to get through a door."], ["Otis", "He'd say, \"It's all yours.\" And I never knew what you said back. I'd say, \"Right.\" Eleven years. \"Right.\""], ["Otis", "And then he retired, and I got the desk. And there's nobody coming in the door."],
+		["The Right Thing To Say", "(it's very quiet, for something so round) You say, \"See you in the morning.\""], ["Otis", "..."], ["Otis", "That's it? That's all it was?"], ["The Right Thing To Say", "It's a good one. It's got everything in it."], "He looks at the switch. There's tape on it. It's his dad's writing.",
 		["Otis", "I've never turned it off. You think, there might be one more. There's ALWAYS one more. And if there isn't, then what am I... what's the night clerk FOR?"], ["You", "What happens if you turn it off?"], ["Otis", "I don't know. I'm always in bed by then."]])
 	var i := await g.ask("You", "It's a big switch. It'll want two of you.", ["\"Together. On three.\"", "\"They're all in, Otis.\"", "\"See you in the morning.\""])
-	await g.talk([[["Otis", "One. Two. ...Is it ON three, or AFTER thr"]], [["Otis", "They are, aren't they?"], ["Otis", "They're all IN."]], [["Otis", "..."], ["Otis", "See you in the morning."]]][i])
+	await g.talk([[["Otis", "One. Two. ...Is it on three, or after thr"]], [["Otis", "They are, aren't they?"], ["Otis", "They're all IN."]], [["Otis", "..."], ["Otis", "See you in the morning."]]][i])
 	Sound.play("clunk", 2.0, 0.7)
 	after("beacon_switch")
 	_dawn = 0.01
 	g.cam(Vector3(48, 2, 26), 50.0)
 	await g.wait(1.6)
 	Sound.play("chime")
-	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "And then it isn't. There's a line, right along the bottom. It goes pink. It goes a color that hasn't got a name, since everybody who's seen it was too busy looking.", "It was there the whole time. It was behind the lamp.", ["Otis", "Is it like that EVERY day?"], ["You", "It's called morning."], ["Otis", "I've written that word in the book four thousand TIMES."]])
+	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "And then it isn't. There's a line, right along the bottom. It goes pink. It goes a color that hasn't got a name, since everybody who's seen it was too busy looking.", "It was there the whole time. It was behind the lamp.", ["Otis", "Is it like that every day?"], ["You", "It's called morning."], ["Otis", "I've written that word in the book four thousand times."]])
 	g.cam_back()
 
 

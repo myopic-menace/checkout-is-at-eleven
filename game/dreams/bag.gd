@@ -138,7 +138,7 @@ func _cal(_id: String) -> void:
 	await g.talk(["Room 10's open. Cal's not in the bed. There's a sleeping bag ON the bed. It's moving.", "You get in. You keep getting in. There's hills in here. There's a sky, where the lining's gone."])
 	g.cam_back()
 	await g.talk([["Cal", "Zzzzz."], ["You", "Cal?"], ["Cal", "Mm. Hi. I'm asleep."], ["You", "You're talking."], ["Cal", "I do that. Did you want something?"], ["You", "I'm meant to clean your room."], ["Cal", "'S not really a room, is it? It's more of a..."], "He waves an arm at it. There's a small moon over there. It's got somebody's socks on it.",
-		["Cal", "People think I'm lazy. It's just, I can hear it. When I'm down here. Him, or her. Them. The one downstairs. I thought, they've been asleep on their own all that TIME. So I come and do it with them. For company."], ["You", "That's why you're always asleep?"], ["Cal", "Somebody ought to. I only sat down for five minutes. I was doing the towels."], ["Cal", "Has somebody got my cart?"], ["You", "...Me."], ["Cal", "Does it still bite?"], ["You", "Only when it's going downhill."], ["Cal", "Aw. Zzz."],
+		["Cal", "People think I'm lazy. It's just, I can hear it. When I'm down here. Him, or her. Them. The one downstairs. I thought, they've been asleep on their own all that time. So I come and do it with them. For company."], ["You", "That's why you're always asleep?"], ["Cal", "Somebody ought to. I only sat down for five minutes. I was doing the towels."], ["Cal", "Has somebody got my cart?"], ["You", "...Me."], ["Cal", "Does it still bite?"], ["You", "Only when it's going downhill."], ["Cal", "Aw. Zzz."],
 		["Cal", "There's a draft, though. And it's lumpy. I lost a few things down the side. About 1998."]])
 
 
@@ -152,7 +152,7 @@ func _stars(_id: String) -> void:
 	await g.talk(["The lining's come right away. There's all of outer space, and it's getting in down somebody's neck.", "You've got some safety pins. You've got the stars. It's only like curtains."])
 	await g.play(Small.Stars.new({"head": "Pin up the sky", "name": "Two people, under one blanket", "stars": [Vector2(0.06, 0.8), Vector2(0.16, 0.38), Vector2(0.28, 0.2), Vector2(0.4, 0.42), Vector2(0.52, 0.5), Vector2(0.64, 0.36), Vector2(0.76, 0.12), Vector2(0.88, 0.34), Vector2(0.95, 0.8)],
 		"art": [[Vector2(0.06, 0.8), Vector2(0.16, 0.38), Vector2(0.28, 0.2), Vector2(0.4, 0.42), Vector2(0.52, 0.5), Vector2(0.64, 0.36), Vector2(0.76, 0.12), Vector2(0.88, 0.34), Vector2(0.95, 0.8), Vector2(0.06, 0.8)]]}))
-	await g.talk(["You stand back. It's not a bear, and it isn't a plow. It's two people, under one blanket. One's got a hat on.", ["Cal", "Oh, THEM. They've always been up there. Zzz."]])
+	await g.talk(["You stand back. It's not a bear, and it isn't a plow. It's two people, under one blanket. One's got a hat on.", ["Cal", "Oh, them. They've always been up there. Zzz."]])
 
 
 func _zip(_id: String) -> void:
