@@ -90,6 +90,7 @@ func guests(here: Dictionary) -> void:
 		"imani": here.Imani = [17.0, 15.6, 30]
 		"flo": here.Flo = [26.4, 15.8, 30]
 		"sol": here.Sol = [40.0, 45.4, 0]
+		"tuckin": here.Walt = [90.2, 29.4, 80]
 		"burt": here.Burt = [30.0, 15.6, 30]
 		"june": here.June = [35.4, 15.8, 30]
 
@@ -347,14 +348,16 @@ func _goes_in() -> void:
 
 func _tuckin(_id: String) -> void:
 	g.cam(Vector3(93, -2, 27), 26.0)
-	await g.talk(["It's flapping. You've always thought it was the flag.", "An acre of ground, with pines on it, has come untucked at one corner and is hanging down into the Gap.", "Well. You've done smaller. You've done ones with people from Ohio in them."])
+	await g.talk(["It's flapping. You've always thought it was the flag.", "An acre of ground, with pines on it, has come untucked at one corner and is hanging down into the Gap.",
+		"Walt's here. He's got a mouthful of clothespins.", ["Walt", "I do this every night. It works loose. I thought it was a TARP."], ["You", "It's got trees on it, Walt."], ["Walt", "...I thought it was a good tarp."], ["You", "It says it's by its foot."], "Walt looks at where he's been leaning. He takes his elbow off it. \"Pardon me,\" he says.",
+		"Well. You've done smaller. You've done ones with people from Ohio in them."])
 	_untucked()
 	(_flap.get_meta("flapping") as Tween).kill()
 	await g.play(Acre.new({"flap": _flap}))
 	await _goes_in()
 	g.stage.shake = 0.8
 	Sound.play("boom", -8.0, 0.6)
-	await g.talk(["It goes in, pines and all, with a noise like a train going over a hill.", "The draft stops. You hadn't known there was one. All over town, people take their cardigans off.", "Way down in the Gap, something wriggles its toes."])
+	await g.talk(["It goes in, pines and all, with a noise like a train going over a hill.", "The draft stops. You hadn't known there was one. All over town, people take their cardigans off.", ["Walt", "You TUCKED it. ...All these years I've been pinning that up."], "He's still holding a clothespin. He looks at it. He clips it on his own cuff, where there's a draft.", "Way down in the Gap, something wriggles its toes."])
 	g.cam_back()
 
 

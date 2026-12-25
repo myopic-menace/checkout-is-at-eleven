@@ -426,6 +426,8 @@ func _tuck(id: String) -> void:
 	Sound.play("rustle", -4.0)
 	await g.talk({"sb0": [["Otis", "I'm in bed. It's NIGHT, and I'm in BED. Who's on the desk?"], ["You", "Nobody."], ["Otis", "...See you in the morning."]], "sb1": [["Bev", "I've left the sign on, hon. And the pot. In case they want anything."], ["Bev", "You did that corner lovely. I'm not getting up to say so."]], "sb2": [["Walt", "Chocks are off. She'll roll with it."], ["Walt", "No rush."]],
 		"sb3": [["Pim", "I'm not ASLEEP. I'm going to stay awake, for the WHOLE THING, and I'm going to write DOWN every..."], "You take the pencil out of Pim's hand. You put it behind Pim's ear."], "sb4": [["Doris", "Both feet warm, dear. And there's a line out, if they've got any damp."], "She pats the edge. You tuck it in. She was going to do it herself. She lets you."]}[id])
+	if range(5).any(func(i: int) -> bool: return id != "sb%d" % i and not G.did("beds:sb%d" % i)): return
+	await g.talk(["That's everybody. You've done the whole street. You've got one blanket left over.", ["Otis", "Who does yours?"], ["You", "...I'm staff."], "It goes quiet. Then somebody whispers something, three beds down, and it goes all the way along the road, and somebody says \"shh\"."])
 
 
 func _hall15(_id: String) -> void:
@@ -502,7 +504,7 @@ func ending() -> void:
 	g.ui.goal("")
 	if w == "loose": g.put_you(Vector3(53.6, 0, 5.4), 200) # off what's on the floor
 	Sound.music("motel")
-	await g.talk(["It's morning. It's past nine. Nobody woke you."])
+	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You've been tucked in. Three of the corners are very good. The other one's been done with the end of one finger.", "There's a DO NOT DISTURB hung on the end of your bed. Everybody's signed it. One of them starts at the left margin, and doesn't fit."])
 	g.cam(Strays.MORNING[w][0] + (Vector3(1.0, 0, 4.4) if w == "loose" else Vector3(0.6, 0.6, 0)), 7.0 if w == "loose" else 6.0)
 	await g.talk(Strays.MORNING[w][2])
 	g.cam_back()
