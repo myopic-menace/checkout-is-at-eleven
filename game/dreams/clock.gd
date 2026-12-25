@@ -170,7 +170,7 @@ func _slip() -> void:
 
 func _walt(_id: String) -> void:
 	g.cam(MID, 56.0)
-	await g.talk(["Room 10's got a waiting list. It's always had one. Nobody's ever said what for.", "It's a lake. It's got a gold rim, and numbers around it. It isn't going."])
+	await g.talk(["Room 10's got a waiting list. It's always had one. Nobody's ever said what for.", "Your feet are wet. There's a 7 sticking up out of a lake. There's an 8 next to it. The whole lake's got a gold rim, and it isn't going."])
 	g.cam_back()
 	await g.talk([["Walt", "Ten to eleven. It's been ten to eleven since I got here, and I've been here all night."], ["You", "What's wrong with it?"], ["Walt", "Don't know. I can hear it. It's not a clunk. I can do a clunk. It's not a grind."], ["Walt", "It's more of a sigh."],
 		["Walt", "It's shed some minutes, look. There's five of them bobbing about out there. You get those in, I'll look at the drawings."], "He's got the drawings upside down. He's got them upside down on purpose. He doesn't want you to see that he's worried."])

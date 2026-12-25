@@ -153,7 +153,7 @@ func make_way(at_: Vector3, dt: float) -> void:
 
 func _pim(_id: String) -> void:
 	g.cam(Vector3(48, 4, 34), 52.0)
-	await g.talk(["Room 2's got a stop sign on it. It's drawn in crayon.", "It's a city, and it's rush hour, and it's all balloons. They're nose to nose, right up the boulevard. Nobody's getting anywhere."])
+	await g.talk(["Room 2's got a stop sign on it. It's drawn in crayon.", "Something squeaks past your ear. It's a balloon, and it's late for work. There are thousands of them, nose to nose, right up the boulevard. Nobody's getting anywhere."])
 	g.cam_back()
 	await g.talk([["Pim", "PHEEEEP! You! With the cart! KEEP LEFT!"], ["You", "Pim, what is all this?"], ["Pim", "It's the NEWS. It comes in by balloon. It's meant to go UP, and then everybody can see it. Only it's STUCK."],
 		"The nearest one says \"LOST: ONE SHOE\". The one behind it says \"FOUND: ONE SHOE\". They can't see each other.", ["Pim", "The lights are broken, and there's three on the roof that have gone FLAT, and I've got a route to do, and I've only got two LEGS."], ["You", "I've got two."], ["Pim", "..."], ["Pim", "That's FOUR."]])

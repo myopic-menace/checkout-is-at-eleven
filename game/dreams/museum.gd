@@ -158,7 +158,7 @@ func _behind(far: float) -> Vector3:
 
 func _kit(_id: String) -> void:
 	g.cam(Vector3(50, 4, 26), 56.0)
-	await g.talk(["Room 1's got a line barrier. There's nobody in it. You go up and down it anyway.", "It's a park, at sundown. There's a spoon. You have to bend backward to see the end of it. Somebody's lit it from underneath."])
+	await g.talk(["Room 1's got a line barrier. There's nobody in it. You go up and down it anyway.", "Something's shining over the lawn. You bend back, and back. It's a spoon. Somebody's lit it from underneath."])
 	g.cam_back()
 	await g.talk([["Kit", "Welcome! Welcome. It's three dollars. It's free. I haven't decided."], ["You", "Is that a spoon?"], ["Kit", "THE spoon. Everybody's got the good silver somewhere, and there's a museum for that. But there's one spoon in the drawer that you always go for. You don't even know that you do it. And nobody's ever put up a PLAQUE."],
 		"Kit's standing very straight. There's a rosette on. It says CURATOR.", ["Kit", "It's the shop, you see. They come in, and they want something to remember it BY. A globe. A card. And I sell them it. And I think, you were HERE. It was a Tuesday. You had egg on your tie. THAT'S what I'd keep."], ["Kit", "I open at eleven. The labels have blown clean, and nobody's dusted, and the attendant won't sit DOWN."]])
@@ -174,6 +174,46 @@ func _dust(id: String) -> void:
 	Sound.play("flutter", -4.0)
 	g.bark({"spoon": "You do as far as you can reach. The rest does itself, out of pride.", "shoe": "It wriggles. There's a toe in there somewhere, or the memory of one.", "cup": "There's no dust on it. It's never been put down long enough.", "button": "All four holes. You can hear somebody's coat."}[id])
 	await g.wait(0.7)
+	if id == "button" and g.robot == null: await _rolls(node(id))
+
+
+## It's round, it's been polished, and nobody's holding it.
+func _rolls(n: Node3D) -> void:
+	var home := n.position
+	var there := home + Vector3(1.0, -1.35, 5.4)
+	var far := there + Vector3(17.0, 0, 0)
+	var eye := Node3D.new() # it goes around, and the picture oughtn't to
+	p.add_child(eye)
+	eye.position = home
+	g.cam(eye, 24.0)
+	g.stage.shake = 0.3
+	Sound.play("creak")
+	var hop := func(k: float, a: Vector3, b: Vector3) -> void:
+		eye.position = a.lerp(b, k)
+		n.position = eye.position + Vector3(0, sin(k * PI) * 1.6, 0)
+	var roll := func(k: float) -> void:
+		eye.position = there.lerp(far, k)
+		n.rotation.z = -(eye.position.x - there.x) / 2.6
+		n.position = eye.position + Vector3(0, 2.7, 0) - Vector3(0, 2.7, 0).rotated(Vector3.BACK, n.rotation.z) # about its middle
+	var t := n.create_tween()
+	t.tween_method(hop.bind(home, there), 0.0, 1.0, 0.7)
+	t.tween_callback(func() -> void:
+		Sound.play("thud")
+		Sound.play("roll")
+		g.bark("Oh. It's OFF."))
+	t.tween_method(roll, 0.0, 1.0, 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_callback(func() -> void: g.bark("\"NO RUNNING!\" says The Attendant. \"THAT INCLUDES ROLLING!\"", eye, 6.5))
+	t.tween_interval(1.7)
+	t.tween_callback(Sound.play.bind("roll", -6.0, 0.8))
+	t.tween_method(roll, 1.0, 0.0, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_method(hop.bind(there, home), 0.0, 1.0, 0.7)
+	t.tween_callback(Sound.play.bind("thud", -4.0))
+	await t.finished
+	n.rotation.z = 0.0
+	n.position = home
+	g.bark("It gets back up, and faces the front. It's trying to look as if it's been there since the thirties.")
+	g.cam_back()
+	eye.queue_free()
 
 
 ## What to say about a thing. There's one that's true, and two that are only correct.

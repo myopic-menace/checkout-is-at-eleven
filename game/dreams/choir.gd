@@ -78,7 +78,7 @@ func tick(dt: float) -> void:
 
 func _mavis(_id: String) -> void:
 	g.cam(Vector3(46, 7, 18), 54.0)
-	await g.talk(["Room 1 is where the singing's coming from. You'd thought it was the pipes.", "It's mountains. It's a row of them, as big as mountains are, with their eyes shut and their mouths open, holding a note."])
+	await g.talk(["Room 1 is where the singing's coming from. You'd thought it was the pipes.", "There's a mountain with its mouth open. There's another one next to it. There's a whole row, as big as mountains are, with their eyes shut, holding a note."])
 	g.cam_back()
 	await g.talk([["Mavis", "Hello, dear! They asked if I'd do it, and I didn't have my ears in, so I said \"lovely\"."], ["You", "Do what?"], ["Mavis", "Well, I thought it was a raffle. I've got a ticket. Pink. Sixty-six."], "The mountains are looking at her. As much as you can with your eyes shut.", ["Mavis", "They've been holding that one note since I got here. I think they're waiting to be told the next one."],
 		["Mavis", "Only they can't hear me! I said, \"One, two, three,\" very nicely. It's snow. They've got it packed in both sides."], ["You", "So they can't hear you, and you can't hear them."], ["Mavis", "Lovely."]])

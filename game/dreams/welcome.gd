@@ -18,11 +18,29 @@ const ALL := {
 	"museum": ["d_label", {}, 1.0, "A label", "", "\"A VISITOR,\" says the label. \"LATE HOUSEKEEPING PERIOD.\"", "There's some more, lower down. \"CART: ORIGINAL. EXPRESSION: LATER.\""],
 	"balloon": ["d_balloon", {"a": "e8b040", "b": "f4e8d0"}, 0.3, "A small balloon", "hop", "\"BEEP,\" says a small balloon. It hasn't got a horn. It's doing it itself.", "It says MILK'S GONE UP. It has, too. It's about four feet up."]}
 
+## And what they say to somebody who's been before.
+const BACK := {
+	"opera": "\"Don't tell me how it ends,\" says the lamp. \"I've only seen it the once. It was twice as long.\"",
+	"roller": "\"You're the one who can COUNT!\" says the skate. \"Out of six!\"",
+	"gameshow": "\"Returning champion,\" says the cactus. It leans in for a hug. You both think better of it.",
+	"library": "A book comes down, and falls open at the page with you in it.",
+	"choir": "Your cart goes \"squeak\". A long way up, there's a rustle. Everybody's finding the place.",
+	"cake": "\"Family,\" says the bun, and doesn't even look at the list.",
+	"socks": "\"I found one!\" it says. \"She's a mitten. We don't talk about it.\"",
+	"clock": "\"I'm not hiding,\" says the minute. \"I'm early. It's a whole different feeling.\"",
+	"pears": "\"No charge,\" says the pear. \"For you, no charge. Don't tell the others. They're also no charge.\"",
+	"exam": "The desk holds the door for you. It gives you a look that says, \"Me too, pal.\"",
+	"garden": "\"I'm a LEAF taller!\" says the sprout. \"Get your back against me. No, don't duck.\"",
+	"museum": "\"RETURNED,\" says the label. \"BY POPULAR DEMAND. (KIT ASKED.)\"",
+	"balloon": "\"BEEP!\" It's still not got a horn. It's got a lot better at it, though."}
+static var _seen_by := {} # when they last said so: once an evening's enough
+
 var d: Dream
 var n: Node3D
 var row: Array
 var _t := 0.0
 var _said := false
+var _words := "" # in place of the usual
 var _from := Vector3.ZERO
 
 
@@ -33,6 +51,10 @@ static func put(dream: Dream) -> void:
 	w.d = dream
 	w.row = ALL[dream.key]
 	w._said = G.did("dream_" + dream.key) or dream.s.past(dream.key + "_" + str(dream.steps()[0].id))
+	if dream.s.rounds.on(dream.key) and _seen_by.get(dream.key) != G.day:
+		_seen_by[dream.key] = G.day
+		w._said = false
+		w._words = BACK[dream.key]
 	if w.row[0] != "":
 		var at: Vector3 = dream.p.spots["in"] + Vector3(-4.2, 0, -1.4)
 		w.n = dream.add(w.row[0], at.x, at.z, 60, w.row[1], {"id": "welcome", "name": w.row[3], "s": w.row[2], "look": w.row[6], "free": true} if w.row[6] != "" else {"s": w.row[2], "free": true})
@@ -50,7 +72,7 @@ func _process(dt: float) -> void:
 		if d.p.things.has("welcome"): d.p.things["welcome"].at = n.position * Vector3(1, 0, 1)
 	if _said or _t < 0.7: return
 	_said = true
-	d.g.bark(row[5], n, 2.05 if n == null else (3.2 if d.key in ["balloon", "gameshow"] else 1.6))
+	d.g.bark(row[5] if _words == "" else _words, n, 2.05 if n == null else (3.2 if d.key in ["balloon", "gameshow"] else 1.6))
 	if n == null or d.g.robot: return
 	Sound.play("pop", -12.0, 1.4)
 	var t := n.create_tween()

@@ -144,7 +144,7 @@ func _nell(_id: String) -> void:
 	g.cam(Vector3(50, 0, 40), 54.0)
 	await g.talk(["Room 3 goes \"ding\". There's a gate across it. It's brass.", "It's a building with no building in it. It's only the floors. There's one with a beach on. There's one that's snowing."])
 	g.cam_back()
-	await g.talk([["Nell", "Yawning Gap, hold the line. Yawning Gap, hold the line. Yawning G... oh, it's YOU, dear. Thank goodness. Which floor?"], ["You", "What have you got?"], ["Nell", "All of them. I've been putting people through to all of these for thirty years. I'd never SEEN them. Isn't the snow WHITE?"], ["You", "Have you been up?"], ["Nell", "Me? I'm on the BOARD."],
+	await g.talk([["Nell", "Yawning Gap, hold the line. Yawning Gap, hold the line. Yawning G... oh, it's YOU, dear. Which floor?"], ["You", "What have you got?"], ["Nell", "All of them. I've been putting people through to all of these for thirty years. I'd never SEEN them. Isn't the snow WHITE?"], ["You", "Have you been up?"], ["Nell", "Me? I'm on the BOARD."],
 		["Nell", "You couldn't take these four? They've been standing there since the gate opened. They won't say where. They just keep giving me HINTS."]])
 
 

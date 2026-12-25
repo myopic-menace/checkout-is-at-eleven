@@ -117,7 +117,7 @@ func tick(dt: float) -> void:
 
 func _doris(_id: String) -> void:
 	g.cam(Vector3(48, 3, 38), 50.0)
-	await g.talk(["The door of Room 5 is warm. It smells of the inside of a drawer.", "It's a desert, and it goes on forever, and all of it's knitted."])
+	await g.talk(["The door of Room 5 is warm. It smells of the inside of a drawer.", "You step in, and the ground's knitted. So are the hills. So's the horizon. Somebody cast on a desert, and never stopped."])
 	g.cam_back()
 	await g.talk([["Doris", "Oh, it's you, dear. Look at it."], ["You", "Is this where they go?"], ["Doris", "Forty-four years I've been putting them in, in twos, and getting them out in ones. I thought it was the filter."], ["Doris", "They come HERE. They're having a lovely time. There's one over there with a DRINK."],
 		["Doris", "And that's not my pinning."], "There's a line behind her, with eleven brown socks on it. They've been hung up by the toe.", ["Doris", "Who pins a sock by the toe?"], ["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket wants pairing. You can't leave a basket."]])
@@ -133,6 +133,38 @@ func _hole(id: String) -> void:
 	Sound.play("fizz", -8.0, 0.7)
 	g.bark({"hole0": "Hiss. There's a duck on it. It's an excellent patch.", "hole1": "Hiss. Something, underneath, says \"I was USING that.\"", "hole2": "Hiss. Good as new. Better. It's got a duck."}[id])
 	await g.wait(0.6)
+	if so_many("socks_holes") == 2 and g.robot == null: await _ducks(id)
+
+
+## The other two come to see the new one. It's very nice of them. It isn't what they're for.
+func _ducks(id: String) -> void:
+	var new := int(id.right(1))
+	var all: Array = [0, 1, 2].filter(func(i: int) -> bool: return i != new)
+	node("duck%d" % new).visible = true
+	node(id).visible = false
+	var to := node("duck%d" % new).position
+	g.cam(to + Vector3(0, 0, 0), 17.0)
+	await g.wait(0.5)
+	for i: int in all: _waddle(node("duck%d" % i), to + Vector3(-3.4, 0, 1.2).rotated(Vector3.UP, 0.0 if i == all[0] else 1.5), 1.6)
+	Sound.play("flutter", -4.0, 1.2)
+	await g.wait(1.7)
+	g.bark("The other two patches have come to say hello. \"Quack,\" says the new one.")
+	await g.wait(2.2)
+	g.bark("\"And who's minding your HOLES?\" shouts Doris, from a long way off.")
+	await g.wait(1.4)
+	for i: int in all: _waddle(node("duck%d" % i), Vector3(HOLES[i].x, node("duck%d" % i).position.y, HOLES[i].y), 0.9)
+	Sound.play("flutter", 0.0, 1.6)
+	await g.wait(1.0)
+	g.cam_back()
+
+
+func _waddle(n: Node3D, to: Vector3, secs: float) -> void:
+	var from := n.position
+	var turn := n.rotation.y
+	var t := n.create_tween()
+	t.tween_method(func(k: float) -> void:
+		n.position = from.lerp(to, k) + Vector3(0, absf(sin(k * PI * 7.0)) * 0.3, 0)
+		n.rotation.y = turn + sin(k * PI * 7.0) * 0.22, 0.0, 1.0, secs)
 
 
 func _moth(_id: String) -> void:

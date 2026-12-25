@@ -158,9 +158,9 @@ func _candles(dt: float) -> bool:
 
 func _reggie(_id: String) -> void:
 	g.cam(Vector3(48, 8, 50), 72.0)
-	await g.talk(["Room 9 smells of almonds.", "It's a cake. It's four stories, and each story's got streets on it, and lamps, and people going home. They're buns. They've all got hats on."])
+	await g.talk(["Room 9 smells of almonds.", "There's a streetlamp by the bed. It's marzipan. There's a street, and another street on top of it, four stories of them, and people going home in hats. They're buns."])
 	g.cam_back()
-	await g.talk([["Reggie", "There you are. Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I've a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
+	await g.talk([["Reggie", "Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I've a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
 		["You", "And then?"], ["Reggie", "And then one gets one's coat."], ["Reggie", "But there's a difficulty. Someone's put candles on it. It isn't a birthday. They're melting the first floor, and there's a family living there."]])
 
 

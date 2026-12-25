@@ -97,7 +97,7 @@ func tick(dt: float) -> void:
 
 func _maureen(_id: String) -> void:
 	g.cam(Vector3(58, 6, 34), 54.0)
-	await g.talk(["Room 12's right next to where 11 would be. There's a mat out, and it's been vacuumed in a stripe. It isn't one of your stripes.", "It's a marsh, in the evening. The lily pads are plates. The bird's a VASE. It could look in at an upstairs window. It's looking at its feet."])
+	await g.talk(["Room 12's right next to where 11 would be. There's a mat out, and it's been vacuumed in a stripe. It isn't one of your stripes.", "There's a plate on the water. There's another one past it. They go off into the evening, like lily pads. The bird's a VASE. It could look in at an upstairs window. It's looking at its feet."])
 	g.cam_back()
 	await g.talk([["Maureen", "Don't MOVE."], "You don't move.", ["Maureen", "It's the best set. It's my great-grandmother's. It's never been used."], ["You", "Never?"], ["Maureen", "It might get BROKEN."], "She's got a cup in her hands. She's got both hands around it. You don't think she's put it down for some time.",
 		["Maureen", "She gave it to my grandma, and she held it, and she gave it to my mother. Four of us. You don't put it down. You don't run. You keep your VOICE down. That's how it's been kept so NICE."], ["Maureen", "Only I turned around, and there's a crack in it. And then there was another one. And I hadn't even BREATHED."]])
