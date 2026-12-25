@@ -14,6 +14,7 @@ var on := ""
 var dwell := 0.0
 var said := ""
 var shut := 1.0 # the lids
+var _then := 0.0 # when there was only one to go
 var last := 0.0 # how long since the last of the three
 var pane := Control.new()
 
@@ -49,7 +50,7 @@ func step(dt: float) -> void:
 	at += push * dt * 430.0
 	at = at.clamp(Vector2(430, 300), Vector2(1640, 700))
 	var now := ""
-	for q: Array in SIGHTS: if Vector2(q[0], top(q[0]) + q[1]).distance_to(at) < 78.0: now = q[2]
+	for q: Array in SIGHTS: if (q[2] != "goat" or seen.size() == 2) and Vector2(q[0], top(q[0]) + q[1]).distance_to(at) < 78.0: now = q[2]
 	if now != on:
 		on = now
 		dwell = 0.0
@@ -59,6 +60,7 @@ func step(dt: float) -> void:
 	seen[on] = t
 	Sound.play("pick", -8.0)
 	for q: Array in SIGHTS: if q[2] == on: said = q[3]
+	if seen.size() == 2: _then = t
 	if seen.size() == SIGHTS.size(): last = 0.01
 
 
@@ -85,8 +87,9 @@ func _draw() -> void:
 		if t > 2.0: text(Vector2(area.end.x - 110, area.position.y + 42), "%s  next" % Controls.key("use"), 20, UI.DIM)
 		return
 	for i in SIGHTS.size(): draw_circle(area.position + Vector2(800 + i * 24, 36), 7, UI.AMBER if i < seen.size() else Color("3a3050"))
-	if said != "": middle(Vector2(mid, area.end.y - 24), said, 24, UI.TEXT)
-	else: middle(Vector2(mid, area.end.y - 24), "%s: look around. Try the tops, and down the sides, and the dip in the middle." % Controls.key("move"), 22, UI.TEXT)
+	if seen.size() == 2 and t - _then > 3.5: middle(Vector2(mid, area.end.y - 24), "Something's moved. In the dip, in the middle.", 24, UI.TEXT)
+	elif said != "": middle(Vector2(mid, area.end.y - 24), said, 24, UI.TEXT)
+	else: middle(Vector2(mid, area.end.y - 24), "%s: look around." % Controls.key("move") if t < 10.0 else "%s: look around. Try along the tops, and down the sides." % Controls.key("move"), 22, UI.TEXT)
 
 
 func _look() -> void:
@@ -161,7 +164,9 @@ func _valley() -> void:
 		pane.draw_rect(Rect2(p + Vector2(-11, -16), Vector2(22, 18)), Color("3a2a40"))
 		pane.draw_colored_polygon(PackedVector2Array([p + Vector2(-14, -15), p + Vector2(0, -26), p + Vector2(14, -15)]), Color("a03a3a"))
 		pane.draw_rect(Rect2(p + Vector2(-5, -11), Vector2(9, 7)), Color("ffe08a"))
-	_goat(Vector2(812, top(812)))
+	if seen.size() < 2 and not o.has("all"): return # it's only just wandered up
+	var trot := 0.0 if o.has("all") or seen.has("goat") else maxf(0.0, 1.0 - (t - float(seen.values().max())) / 2.6)
+	_goat(Vector2(812 - trot * 60.0, top(812 - trot * 60.0)))
 
 
 func _pine(p: Vector2, s: float) -> void:

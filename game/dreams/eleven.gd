@@ -19,7 +19,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "ada", "goal": "Go up to the front desk", "sub": "There's a light on. There's somebody behind it.", "at": "@Ada", "do": _ada},
+		{"id": "ada", "goal": "Go up to the front desk", "sub": "There's a light on. There's somebody behind it.", "hour": 22.985, "at": "@Ada", "do": _ada},
 		{"id": "folk", "goal": "Ask them if they mind", "sub": "They've been here a while. They've all got their coats on.", "at": FOLK.map(func(q: Array) -> String: return "@" + str(q[0])), "do": _folk},
 		{"id": "wake", "goal": "Wake it up", "sub": "Gently. You know what to say. You worked it out.", "at": "@Room 11", "do": _wakes},
 		{"id": "form", "goal": "Fill in the form", "sub": "Ada's got it. She's had it in the drawer since the first night.", "at": "form", "verb": "Fill it in", "do": _form},
@@ -76,7 +76,9 @@ func after(id: String) -> void:
 			for i in 4:
 				if G.did("eleven_corners:corner%d" % i): continue
 				add("d_quiltcorner", CORNERS[i].x, CORNERS[i].y, i * 90, {"n": i}, {"id": "corner%d" % i, "name": "A corner", "free": true}); p.things["corner%d" % i].reach = 2.6
-		"eleven_corners": _come(true)
+		"eleven_corners":
+			for q: String in ["asleep", "awake"]: if node(q): node(q).position.x = OVER
+			_come(true)
 		"eleven_other":
 			if not p.things.has("bed"):
 				add("d_quiltcorner", 54.0, 30.0, 0, {}, {"id": "bed", "name": "The covers", "free": true, "s": 1.3}); p.things["bed"].reach = 3.0
@@ -91,6 +93,40 @@ func _open(yes: bool) -> void:
 		add("d_sleeper", 30.0, 15.0, 22, {"n": 1}, {"id": "awake", "name": "", "free": true}).set_meta("always", true)
 		p.things["awake"].use = false
 	node("awake").visible = yes
+
+
+## Whose eyes are open. "both", "one" (it's only checking you're still there), or "none".
+func eyes(how: String) -> void:
+	_open(how != "none")
+	if how == "one" and not p.things.has("peek"):
+		add("d_sleeper", node("awake").position.x, 15.0, 22, {"n": 2}, {"id": "peek", "name": "", "free": true}).set_meta("always", true)
+		p.things["peek"].use = false
+	if p.things.has("peek"):
+		node("peek").visible = how == "one"
+		if how == "one": node("awake").visible = false
+	if how != "both" and node("friend") and not p.things.has("friend2"):
+		var f := node("friend")
+		add("d_friend", f.position.x, f.position.z, 18, {"n": 1}, {"id": "friend2", "name": "", "free": true}).set_meta("always", true)
+		p.things["friend2"].use = false
+		node("friend2").position.y = f.position.y
+		f.visible = false
+
+
+## It budges up. It does it on one elbow.
+func _budge() -> void:
+	for id: String in ["asleep", "awake"]:
+		var n := node(id)
+		if n == null: continue
+		var tw := n.create_tween().set_trans(Tween.TRANS_SINE)
+		tw.tween_property(n, "position", Vector3(29.0, 2.4, 15.0), 0.9)
+		tw.parallel().tween_property(n, "rotation:z", 0.16, 0.9)
+		tw.tween_property(n, "position", Vector3(OVER, 1.6, 15.0), 0.9)
+		tw.parallel().tween_property(n, "rotation:z", -0.1, 0.9)
+		tw.tween_property(n, "position", Vector3(OVER, 0.0, 15.0), 0.5)
+		tw.parallel().tween_property(n, "rotation:z", 0.0, 0.5)
+
+
+const OVER := 25.0 # where it's budged up to
 
 
 func _come(now := false) -> void:
@@ -110,8 +146,9 @@ func _come(now := false) -> void:
 
 func tick(dt: float) -> void:
 	_t += dt
-	for id: String in ["asleep", "awake"]:
+	for id: String in ["asleep", "awake", "peek"]:
 		if node(id): node(id).scale = Vector3(1.0, 1.0 + sin(_t * 0.7) * 0.02, 1.0)
+	if node("friend2"): node("friend2").rotation.z = sin(_t * 0.8) * 0.012
 	if node("friend"): node("friend").rotation.z = sin(_t * 0.9) * 0.012
 
 
@@ -166,18 +203,70 @@ func _form(_id: String) -> void:
 	Sound.play("chime")
 
 
+## Who's behind you, corner by corner, and which way there's room to pull.
+const CREW := [["Mr. Tuttle"], ["Mr. Tuttle", "The Misses Pell", "The Lamplighter"], ["Mr. Tuttle", "The Misses Pell", "Harlan", "Doris", "Theo", "Odette", "Dotty", "Iggy"],
+	["Maureen", "Otis", "Bev", "Walt", "Pim", "Nell", "Gil", "Lou", "Flo", "Mae"]]
+const WAY := [Vector3(-0.35, 0, 0.94), Vector3(0.9, 0, 0.43), Vector3(-0.35, 0, 0.94), Vector3(-0.35, 0, 0.94)]
+var crew: Array[Person] = []
+
+
+func _gather(n: int, corner: int) -> void:
+	for w: String in CREW[n]:
+		if p.folk.has(w): p.folk[w].visible = false # there's only one of them
+		var f := Person.make(w, Cast.look(w))
+		p.add_child(f)
+		f.set_meta("always", true)
+		crew.append(f)
+	for i in crew.size():
+		var at: Vector3 = node("corner%d" % corner).position + WAY[corner] * (3.1 + i * 1.05) + WAY[corner].cross(Vector3.UP) * (-0.34 if i % 2 == 0 else 0.34)
+		crew[i].position = Vector3(at.x, p.floor_at(at), at.z)
+		crew[i].turn(atan2(-WAY[corner].x, -WAY[corner].z))
+		crew[i].pose = "hold"
+
+
+func _let_go() -> void:
+	for f: Person in crew: if is_instance_valid(f): f.queue_free()
+	crew = []
+	for w: String in CREW[1]: if p.folk.has(w): p.folk[w].visible = true
+
+
 func _corner(id: String) -> void:
 	Sound.play("rustle", 0.0, 0.6)
 	var n := ["corner0", "corner1", "corner2", "corner3"].filter(func(q: String) -> bool: return G.did("eleven_corners:" + q)).size()
+	var c := int(id.right(1))
 	g.stage.shake = 0.3
-	await g.talk([["You get both arms around it, and you lean. It's like pulling a field.", "It doesn't move. And then it does, and you look around, and Mr. Tuttle's got hold of it behind you, with his sleeves rolled up."],
-		["\"HEAVE,\" say the Misses Pell. They've each got a boot up on a lamppost. They've been wanting to do that since 1911.", ["Room 11", "...sorry. sorry. is that my knee?..."]],
-		["There's more people now. There's a row of them. You know that one. That's Harlan. That's Doris, with a clothespin in her mouth.", ["Harlan", "Went to sleep in the truck. Got here, and somebody said PULL."], "They're all here. They've all dropped off. Everybody whose bed you ever made has got hold of the blanket."] + ([] if not G.flags.has("crust") else ["Something's got hold of the hem, too, low down. It's a great many very small hands.", ["\"We had the crust,\" says somebody. \"It's only fair.\"", "\"They never ask for anything,\" says somebody. \"So we thought we'd ask THEM.\"", "\"All ten of us,\" says somebody. \"Twelve! Clive's come!\""][clampi(int(G.flags.crust) - 1, 0, 2)]]),
-		["The last one. It's the whole town on it. It's Maureen at the front, and she's not being careful.", ["Maureen", "On THREE, you lot! And if it rips, it RIPS!"], "It comes. It comes all at once, with a noise like the sea turning over. And the hill goes up on one elbow, and shuffles, and says \"ooh, it's COLD that side\", and lies down again.", "And there's room.", "It isn't half a bed. You could put another whole person in there."]][mini(n, 3)])
+	_gather(n, c)
+	if n == 0: crew[0].visible = false
+	g.cam(node(id).position + WAY[c] * (2.5 + crew.size() * 0.4), 13.0 + crew.size() * 0.75)
+	await g.talk([["You get both arms around it, and you lean. It's like pulling a field."],
+		["\"HEAVE,\" say the Misses Pell. They've each got a boot up on a lamppost. They've been wanting to do that since 1911."],
+		["There's more people now. There's a row of them. You know that one. That's Harlan. That's Doris, with a clothespin in her mouth.", ["Harlan", "Went to sleep in the truck. Got here, and somebody said PULL."]],
+		["The last one. It's the whole town on it. It's Maureen at the front, and she's not being careful.", ["Maureen", "On THREE, you lot! And if it rips, it RIPS!"]]][mini(n, 3)])
+	await g.play(Heave.new({"crew": crew, "corner": node(id), "dir": WAY[c], "beats": [2.4, 2.4, 3.0, 3.6][mini(n, 3)], "late": 1 if n == 0 else 0}))
+	for f: Person in crew: f.rotation.x = 0.0
+	if n == 3: # it comes all at once
+		for i in crew.size():
+			crew[i].pose = "ground"
+			crew[i].position += WAY[c] * 0.5
+		g.you.pose = "ground"
+		Sound.play("thud")
+		g.stage.shake = 0.9
+		await g.wait(1.1)
+		g.cam(Vector3(34, 5, 20), 44.0)
+		_budge()
+	await g.talk([["It doesn't move. And then it does, and you look around, and Mr. Tuttle's got hold of it behind you, with his sleeves rolled up.", ["Mr. Tuttle", "Forty-four years carrying brushes up other people's steps. Which way are we going?"]],
+		[["Room 11", "...sorry. sorry. is that my knee?..."]],
+		["They're all here. They've all dropped off. Everybody whose bed you ever made has got hold of the blanket."] + ([] if not G.flags.has("crust") else ["Something's got hold of the hem, too, low down. It's a great many very small hands.", ["\"We had the crust,\" says somebody. \"It's only fair.\"", "\"They never ask for anything,\" says somebody. \"So we thought we'd ask THEM.\"", "\"All ten of us,\" says somebody. \"Twelve! Clive's come!\""][clampi(int(G.flags.crust) - 1, 0, 2)]]),
+		["It comes. It comes all at once, with a noise like the sea turning over, and everybody sits down.", "And the hill goes up on one elbow, and shuffles, and says \"ooh, it's COLD that side\", and lies down again.", "And there's room.", "It isn't half a bed. You could put another whole person in there."]][mini(n, 3)])
+	_let_go()
+	g.you.pose = "stand"
+	if n < 3: g.cam_back()
 	if n < 3: return
 	Sound.music("")
 	await g.wait(0.8)
 	Sound.play("ding", 2.0, 0.5)
+	g.cam(Vector3(74, 5, 24), 20.0)
+	G.hour = 23.0
 	await g.talk(["The clock goes. It's been a minute to, ever since there's been a clock.", "BONG. It does all eleven. Nobody says anything. You count them.", "Tup.", "Tup."])
 	_come()
 	g.cam(Vector3(80, 5, 14), 40.0)

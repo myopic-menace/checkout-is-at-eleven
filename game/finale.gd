@@ -62,7 +62,7 @@ func steps() -> Array:
 		{"id": "ledger", "goal": "Tell Maureen", "sub": "Somebody's got to. Take the pencil.", "at": "@Maureen", "day": 15, "hour": 12.0, "do": _ledger},
 		{"id": "plan", "goal": "Tell everybody the plan", "sub": "They're all in the lobby. They've all brought a pillow.", "at": "@Maureen", "day": 15, "hour": 20.0, "start": _pillows, "do": _plan},
 		{"id": "beds", "goal": "Tuck the town in", "sub": "They're sleeping out. If it's got to budge up, it'll want everybody lying down.", "start": _beds, "at": ["sb0", "sb1", "sb2", "sb3", "sb4"], "verb": "Tuck in", "do": _tuck},
-		{"id": "sleep15", "goal": "Go to bed", "sub": "It's ten to eleven.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
+		{"id": "sleep15", "goal": "Go to bed", "sub": "It's ten to eleven.", "hour": 22.84, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall15", "place": "hall", "goal": "Go in", "sub": "It's open. It's been open since the third night. You've still never gone in without knocking.", "at": "door11", "verb": "Go in", "do": _hall15}]
 	out += d._dream("eleven")
 	return out
@@ -434,12 +434,19 @@ func _named(line: Variant) -> Variant:
 func ending() -> void:
 	var w := way()
 	G.flags["ending"] = w
+	G.hour = 23.02 # a minute past
 	var e: Array = ENDS[w]
 	await g.talk(e.slice(1).map(_named))
 	Sound.play("chime")
 	await g.talk([["Ada", "Well, that's the last one in. I think I might go up, myself."], "She gives you the ring of keys. She has a look at the clock. It says a minute PAST.", ["Ada", "Ooh. I've never seen it do THAT."], "And then there's only the hill, and the hill next to it, and the one blanket.",
-		["The Other One", "Budge up a bit more."], ["Room 11", "...i'm ON the edge..."], ["The Other One", "Night, then."], ["Room 11", "...night..."], ["Room 11", "..."], ["Room 11", "...%s? are you still there?..." % G.called.to_lower()], ["You", "I'm still here."], ["Room 11", "...you've been ever so nice. what do we owe you?..."],
+		["The Other One", "Budge up a bit more."], ["Room 11", "...i'm ON the edge..."], ["The Other One", "Night, then."], ["Room 11", "...night..."]])
+	var them: Eleven = s.dreams["eleven"]
+	them.eyes("none")
+	await g.wait(1.6)
+	them.eyes("one")
+	await g.talk(["It opens one eye.", ["Room 11", "...%s? are you still there?..." % G.called.to_lower()], ["You", "I'm still here."], ["Room 11", "...you've been ever so nice. what do we owe you?..."],
 		["You", "Checkout's at eleven. You can settle up then."], ["Room 11", "...eleven WHAT?..."], ["You", "Go to sleep."]])
+	them.eyes("none")
 	Sound.play("sleep", 0.0, 0.6)
 	await g.talk(["In.", "Out.", "And a bit after that, a bit lower down, with a whistle in it: in. Out.", "They're not quite in time. You stand there, with your hand on the door, until they are."])
 	Sound.music("")
