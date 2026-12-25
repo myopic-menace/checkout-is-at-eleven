@@ -261,14 +261,14 @@ func _written(_id: String) -> void:
 	after("exam_pencil")
 	g.cam(Vector3(48, 0, 34), 58.0)
 	await g.wait(2.2)
-	await g.talk(["It put that down very carefully, like somebody putting down a cup.", ["Dr. Lindqvist", "What does it say? I am too close to it. What does it SAY?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "It does not know EITHER."]])
+	await g.talk(["It put that down very carefully, like somebody putting down a cup.", ["Dr. Lindqvist", "What does it say? I am too close to it. What does it SAY?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "...It does not know EITHER."]])
 	g.cam_back()
 
 
 func _hand(_id: String) -> void:
 	await g.talk([["The Proctor", "Tk. Name."], ["You", "Housekeeping. And Dr. Lindqvist. She's behind me. She's got no shoes on."], ["The Proctor", "Tk. Question four."], "She comes out. She stands up straight. She's got grass on her knees.", ["Dr. Lindqvist", "I do not know."]])
 	Sound.music("")
-	await g.talk(["The metronome stops.", ["The Proctor", "..."], ["The Proctor", "Say that again?"], ["Dr. Lindqvist", "Why do we sleep. I do not KNOW. I have studied it for all of my life, and it is the most beautiful thing, and I have no idea. I do not know. I DO NOT KNOW!"],
+	await g.talk(["The metronome stops.", ["The Proctor", "...Say that again?"], ["Dr. Lindqvist", "Why do we sleep. I do not KNOW. I have studied it for all of my life, and it is the most beautiful thing, and I have no idea. I do not know. I DO NOT KNOW!"],
 		"She says it louder each time. She looks better every time she says it.", ["The Proctor", "A hundred and eleven years I've been giving this exam. They write me PAGES."], ["The Proctor", "I only ever wanted to know if anybody ELSE was wondering."]])
 	Sound.music("exam")
 	Sound.play("cheer", -4.0)

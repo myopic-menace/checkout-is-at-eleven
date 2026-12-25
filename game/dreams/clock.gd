@@ -206,7 +206,7 @@ func _hub(_id: String) -> void:
 
 func _land(_id: String) -> void:
 	_ashore()
-	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the escapement? I've got a part for that. I've been carrying it for years. I've never had the pleasure."], ["You", "It's waiting for somebody."], ["Walt", "That's not in the drawings."], ["You", "It says they're for a toaster."], ["Walt", "..."], ["Walt", "It's a very complicated toaster."], ["You", "A boy told it to. He had cold feet."], ["Walt", "..."], ["Walt", "There's no boy. I'd have seen a boy."], "He looks at his boots. He looks at them quite hard.", ["Walt", "Well. There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
+	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the escapement? I've got a part for that. I've been carrying it for years. I've never had the pleasure."], ["You", "It's waiting for somebody."], ["Walt", "That's not in the drawings."], ["You", "It says they're for a toaster."], ["Walt", "...It's a very complicated toaster."], ["You", "A boy told it to. He had cold feet."], ["Walt", "..."], ["Walt", "There's no boy. I'd have seen a boy."], "He looks at his boots. He looks at them quite hard.", ["Walt", "Well. There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
 
 
 func _angle() -> float:

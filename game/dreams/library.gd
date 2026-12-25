@@ -175,7 +175,7 @@ func _gap(_id: String) -> void:
 	await g.talk([["Vera", "What does it say? No! Don't! ...What does it say?"], ["You", "Should I read you the last line?"], ["Vera", "Just the last one."]])
 	var how: int = G.flags.get("library_asked", -1)
 	if how == 3: await g.talk(["You clear your throat. You did ask for a LOUD one."])
-	await g.talk([["You", "\"AND THE LIGHT WAS STILL ON!\"" if how == 3 else "\"And the light was still on.\""], ["Vera", "..."], ["Vera", "Oh, that's not even... that's just SIX words. I had four HUNDRED pages of WEATHER in there."], ["Vera", "It was only ever about the LIGHT."], ["The Librarian", "Shh."], ["Vera", "(quietly) Sorry."], ["The Librarian", "(quietly) No, no. I was only saying. It's very good."]])
+	await g.talk([["You", "\"AND THE LIGHT WAS STILL ON!\"" if how == 3 else "\"And the light was still on.\""], ["Vera", "...Oh, that's not even... that's just SIX words. I had four HUNDRED pages of WEATHER in there."], ["Vera", "It was only ever about the LIGHT."], ["The Librarian", "Shh."], ["Vera", "(quietly) Sorry."], ["The Librarian", "(quietly) No, no. I was only saying. It's very good."]])
 	if how >= 0: await g.talk([["The Librarian", ["(quietly) That WAS a happy one. I had it down under Lamps.", "(quietly) And she did get there. I've peeked.", "(quietly) And it's short. People will be so pleased.", "(quietly) I felt that one in my SPINE."][how]]])
 	await _bravo()
 
@@ -193,7 +193,7 @@ func _bravo() -> void:
 	Sound.play("cheer", 2.0)
 	Sound.play("boom", -2.0, 1.3)
 	g.stage.shake = 1.0
-	await g.talk([["The Librarian", "BRAVO! BRAVO! OH, WELL DONE! ENCORE!"], ["Vera", "..."], ["Vera", "I didn't know you COULD."], ["The Librarian", "(hoarsely) Neither did I. Is it always so TICKLISH?"]])
+	await g.talk([["The Librarian", "BRAVO! BRAVO! OH, WELL DONE! ENCORE!"], ["Vera", "...I didn't know you COULD."], ["The Librarian", "(hoarsely) Neither did I. Is it always so TICKLISH?"]])
 	_clapping = false
 	Sound.music("library")
 	g.cam_back()

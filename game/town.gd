@@ -550,6 +550,7 @@ func use(id: String) -> bool:
 			return true
 		"bell":
 			Sound.play("ding")
+			s.neighbors.saw("bell")
 			await g.talk(["Ding.", ["The Cart", "(squeak)"]] if g.cart.visible else ["Ding. Somewhere a long way under the floor, something turns over."])
 			return true
 		"register":
@@ -560,7 +561,9 @@ func use(id: String) -> bool:
 
 func mirror() -> void:
 	var m := Maker.new({"pick": G.flags.get("made", {}), "called": G.called})
+	var was := str(G.flags.get("made", {}))
 	await g.play(m)
+	if was != "{}" and str(G.flags.get("made", {})) != was: s.neighbors.saw("look")
 	g.dress()
 	G.save()
 
@@ -636,6 +639,9 @@ func chat(who: String) -> void:
 	had.append(str(new[0]))
 	if had.size() >= l.size(): _seen[k + " all"] = true
 	await g.talk(new[0] if new[0] is Array else [[who, new[0]]])
+
+
+func has_said(who: String, day: int, line: String) -> bool: return line in (_seen.get("%s%d" % [who, day + s.rounds.season.rested()], []) as Array)
 
 
 ## What people do when you come by again, and they've already told you.

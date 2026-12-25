@@ -61,7 +61,7 @@ func _saw(id: String) -> void:
 	await g.talk(["Kit does it in capitals, and licks the back, and sticks it on the outside of the glass. Pat, pat. One for each side."])
 	Sound.play("thump", -1.0, 0.5)
 	g.stage.shake = 0.4
-	await g.talk(["Somewhere over the roof, something very big goes \"pat\".", "And then \"pat\".", ["Kit", "..."], ["Kit", "Come back when it's dark."]])
+	await g.talk(["Somewhere over the roof, something very big goes \"pat\".", "And then \"pat\".", ["Kit", "...Come back when it's dark."]])
 	got(id, {"label": i})
 
 

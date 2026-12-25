@@ -312,7 +312,7 @@ func _frank(_id: String) -> void:
 	await g.talk(["They're on the line. You've walked past them all night. Eleven brown lefts. And somebody's had another try. They're by the cuff, two pins each, dead straight, the way she does it.", ["Doris", "He never could pin."], ["You", "He's been practicing."]])
 	Sound.play("chime")
 	g.cam_back()
-	await g.talk([["Doris", "..."], ["Doris", "Well. They're dry. I'd better get them in."]])
+	await g.talk([["Doris", "...Well. They're dry. I'd better get them in."]])
 
 
 func _bed(_id: String) -> void:

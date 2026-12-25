@@ -169,7 +169,7 @@ func _hooped(_id: String) -> void:
 
 
 func _ask(_id: String) -> void:
-	await g.talk([["June", "Your turns are lazy, you wave at people, and at one point I believe you said \"whee\"."], ["You", "Come on, then."], ["June", "I beg your pardon?"], ["You", "Show me how it's done."], ["June", "I told you, I don't..."], ["June", "..."], ["June", "I was very good, you know. I was nine. There was a competition, in the church hall. I went around, and I didn't fall, and I looked up at the judges."],
+	await g.talk([["June", "Your turns are lazy, you wave at people, and at one point I believe you said \"whee\"."], ["You", "Come on, then."], ["June", "I beg your pardon?"], ["You", "Show me how it's done."], ["June", "I told you, I don't..."], ["June", "...I was very good, you know. I was nine. There was a competition, in the church hall. I went around, and I didn't fall, and I looked up at the judges."],
 		["June", "Five point five. All three of them."], ["June", "And I thought, I'd rather be holding the card."], "The jukebox clicks. The last button's lit. JUNE'S CHOICE.", ["June", "...If I fall, it's going in the review."]])
 
 
@@ -212,7 +212,7 @@ func _marks(_id: String) -> void:
 	await _card("5.5", 0.5)
 	await g.talk(["Five point five. Five point five. Five point five.", ["June", "..."], ["You", "June. How was it?"], ["June", "The left foot was slow. The arms were frankly agricultural."], ["You", "No. How WAS it?"], ["June", "..."], ["June", "It was the best four minutes I've had since I was nine years old."]])
 	Sound.play("paper")
-	await g.talk(["There's a small cough. One of the lamps is holding its card closer to the light. There's small print along the bottom. It's the rules.", ["You", "June. When you were nine. What did you think it was out of?"], ["June", "Ten. Everything's out of ten."], ["You", "It's out of SIX."], ["June", "..."], ["June", "It's out of WHAT?"]])
+	await g.talk(["There's a small cough. One of the lamps is holding its card closer to the light. There's small print along the bottom. It's the rules.", ["You", "June. When you were nine. What did you think it was out of?"], ["June", "Ten. Everything's out of ten."], ["You", "It's out of SIX."], ["June", "...It's out of WHAT?"]])
 	Sound.play("whoosh", -4.0, 0.7)
 	_cup()
 	var c := node("cup")
@@ -231,7 +231,7 @@ func _marks(_id: String) -> void:
 	await _card("6.0", 0.3)
 	Sound.play("cheer", -2.0)
 	_glitz()
-	await g.talk([["June", "..."], ["June", "Well, that's just silly. The left foot was SLOW."], "She doesn't tell them to take it down.", ["June", "Would you see to the bed? I've got it booked till closing."]])
+	await g.talk([["June", "...Well, that's just silly. The left foot was SLOW."], "She doesn't tell them to take it down.", ["June", "Would you see to the bed? I've got it booked till closing."]])
 
 
 ## It was all still up there, in the ball.
