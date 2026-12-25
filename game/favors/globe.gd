@@ -55,7 +55,8 @@ func _saw(id: String) -> void:
 	Sound.play("creak", -10.0, 1.3)
 	await g.talk(["Kit screws the top back on. The weather starts up again, where it left off."])
 	if g.place.folk.has("Gil"): await g.talk([["Gil", "(from the street) DID ANYBODY SEE THAT? MY VISOR CAME DOWN! OUT OF THE SKY! IT'S ON %s!" % ("STRAIGHT" if how > 0.8 else "BACKWARD")], ["Kit", "(not turning around) That's nice, Gil."]])
-	var i := await g.ask("Kit", "I'm never shaking it again. But what if somebody picks it up, who doesn't KNOW? It wants a label. What do I put?", ["Please don't shake.", "Mind the people.", "This way up."])
+	await g.talk([["Kit", "If I can do that to them... then somebody could do that to US."], ["Kit", "They ought to be TOLD."]])
+	var i := await g.ask("Kit", "I'm never shaking it again. But whoever's got it next won't KNOW. It needs a label. What do I put?", ["Please don't shake.", "Mind the people.", "This way up."])
 	Sound.play("paper")
 	await g.talk(["Kit does it in capitals, and licks the back, and sticks it on the outside of the glass. Pat, pat. One for each side."])
 	Sound.play("thump", -1.0, 0.5)
@@ -184,8 +185,8 @@ class Tweezers extends Mini:
 	const OOPS := ["(from outside) Did something just go THUD?", "(from outside) Is that HAIL?", "(from outside) Everybody stay where you are!"]
 	var n := 0
 	var held := false
-	var goal := Vector2(20, -170)
-	var tip := Vector2(20, -170)
+	var goal := Vector2(20, -120)
+	var tip := Vector2(20, -120)
 	var fast := 0.0
 	var where: Array = [] # each of the three, as it's lying now
 	var fall := 0.0
@@ -197,8 +198,8 @@ class Tweezers extends Mini:
 
 	func own_way() -> bool: return false
 	func begin() -> void: where = JOBS.map(func(q: Array) -> Vector2: return q[2])
-	func u() -> float: return size.y / 800.0
-	func mid() -> Vector2: return Vector2(size.x / 2, size.y * 0.54)
+	func u() -> float: return size.y / 800.0 * 1.35
+	func mid() -> Vector2: return Vector2(size.x / 2, size.y * 0.42)
 	func hop() -> float: return absf(sin(t * 2.6)) * 30.0 if n == 0 else 0.0
 	func to() -> Vector2: return JOBS[n][3] - Vector2(0, hop() if n == 0 else 0.0)
 	func reach() -> float: return Settings.by(44.0, 32.0)
@@ -215,7 +216,7 @@ class Tweezers extends Mini:
 		get_viewport().set_input_as_handled()
 		_press()
 
-	func _keep(at: Vector2) -> Vector2: return at.clamp(Vector2(-310, -230), Vector2(310, 206))
+	func _keep(at: Vector2) -> Vector2: return at.clamp(Vector2(-310, -170), Vector2(310, 206))
 
 	func _press() -> void:
 		if n >= JOBS.size(): return
@@ -313,11 +314,6 @@ class Tweezers extends Mini:
 		draw_arc(Vector2(172, GROUND - 38), 5, PI, TAU, 10, Color("6a4a3a"), 4, true)
 		for i in 3: _thing(i)
 		if n < JOBS.size(): _ring(to() if held else where[n])
-		if since < 2.6 and said != "" and n > 0 and not said.begins_with("("): # they're only little, and so's what they say
-			var by: Vector2 = [Vector2(-86, 98), Vector2(172, 100), Vector2(258, 100)][n - 1]
-			var w := Kit.ui.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
-			draw_rect(Rect2(by.x - w / 2 - 10 - maxf(0.0, by.x + w / 2 - 290), by.y - 52, w + 20, 34), Color(0.06, 0.03, 0.1, 0.86))
-			draw_string(Kit.ui, Vector2(by.x - w / 2 - maxf(0.0, by.x + w / 2 - 290), by.y - 28), said, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UI.TEXT)
 		draw_arc(Vector2(0, -10), 340, -PI * 0.5 + 0.62, PI * 1.5 - 0.62, 90, Color(1, 1, 1, 0.5), 7, true) # the glass, with the top off
 		draw_arc(Vector2(0, -10), 312, PI * 1.02, PI * 1.2, 24, Color(1, 1, 1, 0.4), 14, true)
 		draw_colored_polygon(PackedVector2Array([Vector2(-222, 252), Vector2(222, 252), Vector2(290, 400), Vector2(-290, 400)]), Color("7a3a34")) # what it stands on
@@ -328,6 +324,11 @@ class Tweezers extends Mini:
 			var knee := tip.lerp(top, 0.42) + Vector2(side * (open + 13), 0)
 			draw_polyline(PackedVector2Array([top + Vector2(side * 9, 0), knee, tip + Vector2(side * open, -2)]), Color("5a6478"), 17, true)
 			draw_polyline(PackedVector2Array([top + Vector2(side * 9, 0), knee, tip + Vector2(side * open, -2)]), Color("c8d2e4"), 10, true)
+		if since < 2.6 and said != "" and n > 0 and not said.begins_with("("): # they're only little, and so's what they say
+			var by: Vector2 = [Vector2(-86, 98), Vector2(172, 100), Vector2(258, 100)][n - 1]
+			var w := Kit.ui.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x
+			draw_rect(Rect2(by.x - w / 2 - 10 - maxf(0.0, by.x + w / 2 - 290), by.y - 52, w + 20, 34), Color(0.06, 0.03, 0.1, 0.86))
+			draw_string(Kit.ui, Vector2(by.x - w / 2 - maxf(0.0, by.x + w / 2 - 290), by.y - 28), said, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UI.TEXT)
 		draw_set_transform(Vector2.ZERO)
 		var hint: String = "..." if n >= JOBS.size() else JOBS[n][1] if held else JOBS[n][0]
 		if n == 0 and not held and t < 7.0: hint = "%s to move, %s to pinch. " % [Controls.key("move"), Controls.key("use")] + hint

@@ -160,7 +160,7 @@ func _forks() -> void:
 func _listen(id: String) -> void:
 	var last := ["pool", "@Mavis", "jukebox"].filter(func(q: String) -> bool: return G.did("listen:" + q)).size() >= 2
 	if id == "jukebox": g.cam(Vector3(64.6, 0, 32.0), 9.0)
-	await g.talk({"pool": ["You hold it out over the water. Slosh. Slosh. Slosh. Turn.", ["Room 11", "...somebody's having a BATH..."], ["You", "That's Leon. He's doing lengths."], ["Room 11", "...lengths of what?..."], "You've never thought about it."],
+	await g.talk({"pool": ["You hold it out over the water. Slosh. Slosh. Slosh. Turn.", ["Room 11", "...somebody's having a BATH..."], ["You", "That's Leon. He's doing laps."], ["Room 11", "...laps of what?..."], "You've never thought about it."],
 		"@Mavis": [["Mavis", "Who is it, dear?"], ["You", "It's Room 11."], "She takes the phone. She pats her hair first.", ["Mavis", "You're very good on the low part."], "There's such a long pause that you check the cord.", ["Room 11", "...nobody ever SAID..."]],
 		"jukebox": ["You hold it up in the middle of the diner. Everybody finds out who it is. Everybody stops talking.", "Nobody can think of a thing to say. Then somebody drops a fork.", ["Room 11", "...what was THAT?..."], ["You", "That was a fork."], ["Room 11", "...do it again..."]]}[id])
 	if id == "jukebox":

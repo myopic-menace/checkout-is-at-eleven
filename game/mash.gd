@@ -54,7 +54,7 @@ const MIND := {
 	"tide": {"mix": ["Low", "Tide"], "place": "the seaside, and it's coming in", "stuff": "sea",
 		"leak": [["d_coral", {"c": "ff7a8a"}, 1.1], ["d_paperboat", {}, 1.6], ["d_buoy", {}, 1.4], ["d_weedrock", {"n": 2}, 1.1], ["d_bubbles", {}, 1.3]],
 		"things": [["d_paperboat", {}, 1.0, "A paper boat"], ["d_coral", {"c": "ffb05a"}, 0.6, "A bit of coral"], ["d_buoy", {}, 0.8, "A buoy"]], "run": ["paper boats", "d_paperboat", "It says it was only going around the corner.", 0.9],
-		"voice": "I swallowed some {stuff} on length nine. I did stop. I asked whose it was. Nobody KNEW.", "lost": "I came up for air, and it was {place}. Do you know which way the wall is?", "met": "We've been the other side of a wall all week, me and {who}. I knocked. I got a knock BACK.", "swap": "I'd stop swimming for {thing}. I've stopped for less. I stopped for a cookie."},
+		"voice": "I swallowed some {stuff} on lap nine. I did stop. I asked whose it was. Nobody KNEW.", "lost": "I came up for air, and it was {place}. Do you know which way the wall is?", "met": "We've been the other side of a wall all week, me and {who}. I knocked. I got a knock BACK.", "swap": "I'd stop swimming for {thing}. I've stopped for less. I stopped for a cookie."},
 	"train": {"mix": ["The Night", "Train"], "place": "a railway, and it's running", "stuff": "sheep",
 		"leak": [["d_sheep", {"n": 0, "hat": 2}, 1.4], ["d_glimlamp", {"lit": 1}, 1.3], ["d_sheep", {"n": 0, "hat": 3}, 1.2], ["d_quilthill", {}, 0.35], ["d_glimlamp", {"lit": 1}, 1.0]],
 		"things": [["d_sheep", {"n": 0, "hat": 1}, 0.9, "A sheep with a ticket"], ["d_glimlamp", {"lit": 1}, 0.9, "A carriage lamp"], ["d_loco", {}, 0.16, "A very small engine"]], "run": ["sheep", "d_sheep", "Baa. It's got a season ticket.", 0.8],

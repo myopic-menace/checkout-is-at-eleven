@@ -300,7 +300,7 @@ func _measure(id: String) -> void:
 	g.cam({"pool": Vector3(31, 0, 26), "vending": Vector3(46, 1, 15), "look": Vector3(94, 0, 33)}[id], 8.0)
 	await g.play(Hark.new({"which": id, "heard": ["pool", "vending", "look"].filter(func(q: String) -> bool: return G.did("measure:" + q)).size()}))
 	match id:
-		"pool": await g.talk(["Eleven up. Eleven down. The water climbs a tile, and then it climbs back.", ["Leon", "It does that. I've stopped timing my lengths."]])
+		"pool": await g.talk(["Eleven up. Eleven down. The water climbs a tile, and then it climbs back.", ["Leon", "It does that. I've stopped timing my laps."]])
 		"vending": await g.talk(["It's a very big room.", "In the wall."])
 		"look": await g.talk(["Your hair comes back down.", "It smells of clean sheets."])
 	g.cam_back()
@@ -458,7 +458,7 @@ const TALK := {
 	"Doris": {1: ["Whites in one, colors in two, regrets in three. Not four, dear, four's shy.", [["Doris", "There's a housekeeper's uniform here, pressed and paid for, and nobody's ever come for it. Since June, the ticket says."], ["You", "Anything in the pockets?"], ["Doris", "A boiled egg, a list of rules, and a yawn."], "She holds the pocket open. You're halfway through one yourself before you can look away."]], 2: ["You smell of starch and the Milky Way. Room 2? She was a love."], 3: ["All the sheets came out warm this morning. I hadn't put them in yet."]},
 	"Pim": {1: [[["Pim", "Did you sleep on the bus? You didn't, did you. Good. You'd know if you had."], ["Pim", "Everybody who sleeps in Yawning Gap has a dream. A BIG one. People drive for days for it. There's a gift shop!"]], "What's the scoop? If there isn't one, I've got one. It's about a goose.", "I interviewed the ice machine. It was cold."], 2: ["There's no Room 11. I counted. That's either a mistake or a STORY."], 3: ["It's not my headline. I keep telling everyone. It just came OUT."]},
 	"Mavis": {1: ["These curlers were on the pillow when I got here, dear. I thought it was a service."], 2: ["I dreamed I was younger and twice as cranky. It took me right back."], 3: ["I've put my teeth in for the end of the world. Just in case it's catered."]},
-	"Leon": {1: ["Forty lengths. The pool's nine meters. It's all in the turns. It's ALL turns."], 2: ["The deep end's deeper today. I met a fellow coming up."], 3: ["I floated for an hour and it rocked me. Like a boat. Like a mother. I cried a bit. Goggles hide it."]},
+	"Leon": {1: ["Forty laps. The pool's nine meters. It's all in the turns. It's ALL turns."], 2: ["The deep end's deeper today. I met a fellow coming up."], 3: ["I floated for an hour and it rocked me. Like a boat. Like a mother. I cried a bit. Goggles hide it."]},
 	"Flo": {1: ["I'm walking to the top of the comforter! The mesa. I mean the mesa. Why did I say comforter?"], 2: ["Nobody tells you the ground here's SOFT. I've got no blisters. I've got the opposite."], 3: ["I got halfway and it sort of... shrugged."]},
 	"Aldo": {1: ["I got this sunburn in BED. There was a sunrise. INDOORS. Seven inches from my face!"], 2: ["I asked for a room without a sunrise. They gave me one with a SUNSET. I'm burnt on the other side."], 3: ["I'm so tired I've stopped going OW."]},
 	"June": {1: ["The haunting in my room is adequate.", "Three stars. The third is for the towels."], 2: ["Last night I was chased by a lemon. I've been chased by better."], 3: ["Something breathed on me through the floor. Politely. Four stars."]},

@@ -565,7 +565,7 @@ func chat(who: String) -> void:
 ## What people do when you come by again, and they've already told you.
 const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still here!", "I haven't thought of another one yet.", "Same as before, only later.", "Come back tomorrow. I'll have more.", "You've had my best one.", "Me again. No, that's you."],
 	"Cal": ["...zzz...", "...zzz... you again... zzz..."], "Mae": ["Mm."], "Sol": ["(a very quiet wave)", "(he points at his lips, then at a cushion)"], "Dotty": ["Hello again, dear. Or is it the first time?"], "Mavis": ["Lovely, dear.", "Pardon? Oh, you didn't say anything."],
-	"Dr. Lindqvist": ["I have no new results. I have an old cookie.", "You are still awake. I have written it down."], "June": ["I've nothing to add. It's a strong nothing."], "Reggie": ["One nods.", "(the hat goes up an inch)"], "Pim": ["NO COMMENT!", "I'm on a DEADLINE!"], "Doris": ["Hello again, dear."],
+	"Dr. Lindqvist": ["I have no new results. I have an old cookie.", "You are still awake. I have written it down."], "June": ["I have nothing to add. It's a strong nothing."], "Reggie": ["One nods.", "(the hat goes up an inch)"], "Pim": ["NO COMMENT!", "I'm on a DEADLINE!"], "Doris": ["Hello again, dear."],
 	"Imani": ["HA! ...No, it was still that one."], "Burt": ["I have no complaints. I'm looking into it."], "Otis": ["Evening. Still."], "Lou": ["Yep.", "Trail's where it was."], "Vera": ["Shh. I'm nearly at a comma."], "Leon": ["(he waves. He goes under a bit)"], "Gil": ["Still twelve dollars!"]}
 
 

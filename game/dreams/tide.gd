@@ -92,8 +92,8 @@ func _leon(_id: String) -> void:
 	g.cam(Vector3(40, 3, 24), 44.0)
 	await g.talk(["Room 4 has a bath mat and no bath. Tonight it's got a coast.", "There's a table. It starts at your feet, and it goes to where the sun is."])
 	g.cam_back()
-	await g.talk([["Leon", "Mind the wet sand. No. That's the thing. It isn't."], ["Leon", "I did forty lengths of the sea, and I touched the far side, and when I turned around it had GONE."], ["You", "Who's the table for?"],
-		["Leon", "Everybody I ever swam past. There's a lot. I thought I'd have them all to supper and say sorry for the splashing."], ["Leon", "It's laid for two hundred and eighty-eight. Nobody's come."], ["You", "Did they write back?"], ["Leon", "I don't know. I was doing lengths."], "There are three paper boats on the sand. They're made of letters. Nobody's unfolded them."])
+	await g.talk([["Leon", "Mind the wet sand. No. That's the thing. It isn't."], ["Leon", "I did forty laps of the sea, and I touched the far side, and when I turned around it had GONE."], ["You", "Who's the table for?"],
+		["Leon", "Everybody I ever swam past. There's a lot. I thought I'd have them all to supper and say sorry for the splashing."], ["Leon", "It's laid for two hundred and eighty-eight. Nobody's come."], ["You", "Did they write back?"], ["Leon", "I don't know. I was doing laps."], "There are three paper boats on the sand. They're made of letters. Nobody's unfolded them."])
 
 
 func _boat(id: String) -> void:
