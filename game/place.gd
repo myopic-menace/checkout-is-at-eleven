@@ -721,6 +721,7 @@ var _moved := false
 
 func _mark_paths() -> void:
 	_moved = false
+	_broad = {}
 	grid.fill_solid_region(grid.region, false)
 	var seen := {}
 	for t: Vector2i in blocks:
@@ -779,6 +780,34 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	if grid.is_point_solid(cell(a)): out.append(a) # tight up against something: it has to step out first, not cut the corner
 	for q in grid.get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true):
 		out.append(Vector3(q.x, 0, q.y))
+	return out
+
+
+var _broad := {} # the same grid, for something this wide: {how wide: grid}
+
+## The way round for something too big to go where a person would. It'll squeeze through a gap if that's the only way, but it'd sooner not.
+func broad_path(a: Vector3, b: Vector3, r: float) -> PackedVector3Array:
+	if _moved: _mark_paths()
+	if not _broad.has(r):
+		var l := AStarGrid2D.new()
+		l.region = grid.region
+		l.cell_size = grid.cell_size
+		l.offset = grid.offset
+		l.diagonal_mode = grid.diagonal_mode
+		l.update()
+		for j in d * 2: for i in w * 2: if grid.is_point_solid(Vector2i(i, j)): l.set_point_solid(Vector2i(i, j))
+		var seen := {}
+		for t: Vector2i in blocks:
+			for q: Array in blocks[t]:
+				var box: Rect2 = (q[0] as Rect2).grow(r + 0.1)
+				if seen.has(box): continue
+				seen[box] = true
+				var from := Vector2i(maxi(0, ceili(box.position.x * 2 - 0.5)), maxi(0, ceili(box.position.y * 2 - 0.5)))
+				var to := Vector2i(mini(w * 2, floori(box.end.x * 2 - 0.5) + 1), mini(d * 2, floori(box.end.y * 2 - 0.5) + 1))
+				if to.x > from.x and to.y > from.y: l.fill_weight_scale_region(Rect2i(from, to - from), 25.0)
+		_broad[r] = l
+	var out := PackedVector3Array()
+	for q: Vector2 in _broad[r].get_point_path(cell(nearest_free(a)), cell(nearest_free(b)), true): out.append(Vector3(q.x, 0, q.y))
 	return out
 
 

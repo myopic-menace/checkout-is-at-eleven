@@ -456,13 +456,14 @@ var _way := PackedVector3Array()
 var _way_t := 0.0
 var _left := 0.0
 var _wedged := 0.0
+var _broad := 1.0 # how wide it is
 
 
 ## Which way is home from here, going round things.
 func _homeward(at: Vector3, home: Vector3) -> Vector3:
 	if _way_t <= 0.0:
 		_way_t = 0.7
-		_way = g.place.path(at, home)
+		_way = g.place.broad_path(at, home, _broad)
 	for q in _way:
 		if (q - at).length() > 2.2: return ((q - at) * Vector3(1, 0, 1)).normalized()
 	return ((home - at) * Vector3(1, 0, 1)).normalized()
@@ -474,6 +475,7 @@ var _pushed := [] # what's being pushed about, when it last was, and how near is
 func herd(n: Node3D, home: Vector3, dt: float, near_ := 4.2, pace := 1.7, there := 3.0, wide := 1.4) -> bool:
 	if n == null or not is_instance_valid(n): return false
 	_way_t -= dt
+	_broad = wide
 	_pushed = [n, G.seconds, near_ + 3.0]
 	var p := g.place
 	var at := n.position * Vector3(1, 0, 1)

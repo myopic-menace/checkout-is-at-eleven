@@ -204,7 +204,7 @@ class Tuck extends Mini:
 				shy = maxf(0.0, shy - dt)
 				var away: Vector2 = l[0] - hand
 				if away.length() < 190.0 or shy > 0.0: run_ = run_.slerp(away.normalized() if away.length() > 1.0 else Vector2.RIGHT, minf(1.0, dt * 5.0)).normalized()
-				var fast := Settings.by(220.0, 350.0) * (1.0 if shy <= 0.0 else 1.9)
+				var fast := minf(430.0, Settings.by(220.0, 350.0)) * clampf(1.4 - clock / 40.0, 0.55, 1.0) * (1.0 if shy <= 0.0 else 1.9)
 				l[0] += run_ * fast * dt * (1.0 if away.length() < 230.0 or shy > 0.0 else 0.25)
 				if absf(l[0].x) > 200.0: run_ = Vector2(-signf(l[0].x) * 0.7, signf(75.0 - l[0].y) * 0.7)
 				if l[0].y < 0.0 or l[0].y > 150.0: run_ = Vector2(signf(-l[0].x) * 0.7 if absf(l[0].x) > 60.0 else run_.x, signf(75.0 - l[0].y) * 0.7)

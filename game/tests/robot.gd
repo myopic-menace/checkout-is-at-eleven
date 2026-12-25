@@ -146,6 +146,7 @@ func pair_up(rooms: Array) -> void:
 		q["with"] = keys[(mash - 1 + 1 + ((mash - 1) / keys.size() * 5 + mash - 1) % (keys.size() - 1)) % keys.size()]
 		q.room = g.story.dreams[q.key].room
 		q.plain = false
+		if q.room == 11: q.erase("wait") # nobody's dealt Room 11, so it's got no door in town to come out under
 		mash += 1
 		print("MIX ", q.key, " with ", q["with"])
 

@@ -764,6 +764,7 @@ class Hush extends Mini:
 ## Long ones and short ones. A horn says it, and you say it back, for as long as it did. `who` is who's got each go, and `rounds` how many there are in it.
 class Horn extends Mini:
 	const LONG := 0.62
+	const GHOST := Color("626a7c")
 	const SHORT := 0.2
 	const GAP := 0.24
 	const PITCH := [0.55, 0.72, 0.92, 0.64]
@@ -894,8 +895,8 @@ class Horn extends Mini:
 				var q := (62.0 if l[i] else 24.0) if on else 24.0
 				if not on and slips < 3: draw_circle(Vector2(x + wide / 2, at_.y), 5, Color(1, 1, 1, 0.3))
 				elif not on: # it's written down for anybody who's had a few goes
-					draw_line(Vector2(x + 12, at_.y), Vector2(x + wide - 11, at_.y), Color(1, 1, 1, 0.3), 24)
-					for e: float in [12.0, wide - 12.0]: draw_circle(Vector2(x + e, at_.y), 12, Color(1, 1, 1, 0.3))
+					draw_line(Vector2(x + 12, at_.y), Vector2(x + wide - 11, at_.y), GHOST, 24)
+					for e: float in [12.0, wide - 12.0]: draw_circle(Vector2(x + e, at_.y), 12, GHOST)
 				else:
 					draw_line(Vector2(x + 12, at_.y), Vector2(x + q - 11, at_.y), col, 24)
 					for e: float in [12.0, q - 12.0]: draw_circle(Vector2(x + e, at_.y), 12, col)

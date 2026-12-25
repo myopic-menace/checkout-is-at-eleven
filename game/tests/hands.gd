@@ -333,6 +333,17 @@ func pushing() -> void:
 		check((g.ui.target as Vector3).distance_to(home if far < 6.0 else it.position) < 3.0, "the arrow's on the right one of them, from %d away" % far)
 	it.free()
 	g.story.now = was
+	await jump("bag_ride") # a corner cut, the whole way down
+	var d := g.story.dream()
+	var arrow_ok := true
+	for i in range(0, 60):
+		if g.story.now.id != "bag_ride" or d._done >= d._track.size(): break
+		var next: int = mini(d._done + (2 if d._done % 5 == 3 else 0), d._track.size() - 1)
+		arrow_ok = arrow_ok and d._ahead().distance_to(d._track[d._done][0]) < 0.1
+		g.put_you(d._track[next][0])
+		await frames(3)
+	check(d._done >= d._track.size() and arrow_ok, "a zipper does itself up past a corner that's been cut (%d of %d)" % [d._done, d._track.size()])
+	await read_on()
 
 
 ## Something found, whose it is, and which of it all the arrow goes after.
