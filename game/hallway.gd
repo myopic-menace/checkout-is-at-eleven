@@ -197,6 +197,15 @@ func _sit() -> void:
 	p.things["oldshoes"].look = "Size nine. They've made themselves at home."
 
 
+## Down on the carpet, with your back against the door.
+func settle(news := false) -> void:
+	g.you.position = Vector3(MID, 0, END + 0.75)
+	g.you.turn(0.0, true)
+	g.you.pose = "ground"
+	Sound.play("rustle", -8.0)
+	if news: g.place.put("hw_news", MID, END + 1.55, 0, {}, {"free": true})
+
+
 # ---------------------------------------------------------------- walking down it
 
 func tick(dt: float) -> void:

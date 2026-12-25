@@ -163,6 +163,7 @@ func _words(_id: String) -> void:
 func _hall13(_id: String) -> void:
 	await g.talk([["Room 11", "...did you see it? number ten?..."], ["You", "I saw it."], ["Room 11", "...is there anything? that you say?..."], ["You", "There is. I'm keeping it, for when you need it."], ["Room 11", "...is it long?..."], ["You", "It's not long."], ["Room 11", "...oh, good. i'd only forget..."]])
 	Sound.play("sleep", 0.0, 0.6)
+	s.days.hallway.settle()
 	await g.talk(["You sit down with your back on the door. The carpet comes up a bit, to be a cushion.", ["Room 11", "...that's where we were off to, you know. the sea. i'd have liked to see it..."], ["You", "What's stopping you?"], ["Room 11", "...i'm so COMFY..."], "It says it very quietly indeed. You can tell that it's never told anyone.", ["Room 11", "...isn't that awful?..."], "Tup. Tup. They're steadier, now. It's somebody who can see a light on."])
 	Sound.play("thud", -2.0, 0.35)
 	await s.days._wake()

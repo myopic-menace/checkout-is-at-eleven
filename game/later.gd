@@ -75,6 +75,8 @@ func guests(here: Dictionary) -> void:
 	match st:
 		"vera": here.Vera = [21.4, 15.8, 30]
 		"mavis": here.Mavis = [15.4, 28.6, 60]
+		"lunch", "plates":
+			for q: Array in [["June", 66.2, 34.2, 180], ["Sol", 66.2, 32.6, 0], ["Burt", 62.8, 32.6, 0], ["Imani", 62.8, 34.2, 180]]: here[q[0]] = [q[1], q[2], q[3], "sit"]
 		"sol2": here.Sol = [17.6, 19.6, 60]
 		"aldo": here.Aldo = [45.0, 15.8, 30]
 		"lou": here.Lou = [27.0, 16.0, 30]
@@ -109,18 +111,58 @@ func _mavis(_id: String) -> void:
 	await g.talk([["Mavis", "That one on the bottom, though. The low one. He knew all the words. I don't think there's anybody left alive that knows all the words."]])
 
 
-const PLATES := {"@June": ["Something you'd have to give a mark to. It's soup, with a rosette on it.", ["June", "The temperature is correct. The spoon is a spoon."], ["June", "Eleven. I can't seem to stop."]], "@Burt": ["A sandwich, with a complaints form in it instead of ham.", ["Burt", "It's exactly what I ordered. I don't know what to DO about that."], "He fills in the form. He puts \"nice\"."],
-	"@Sol": ["Something quiet. It's a boiled egg, in a cozy.", ["Sol", "(whispering) Is it a wild one?"], ["You", "(whispering) Free range."], ["Sol", "(whispering) Oh, WELL done."]], "@Imani": ["A jelly. A small one. It's been told not to.", ["Imani", "Don't. Don't you DARE."], "The jelly goes \"...\"", ["Imani", "HA! It's got TIMING!"]]}
+const WANTS := {"@June": "The one you could give a mark to", "@Burt": "The one you could complain about", "@Sol": "The quiet one", "@Imani": "The one that wobbles"}
+const NO := {"@June": [["June", "This isn't mine. I'd have to be KIND about it."]], "@Burt": [["Burt", "I can't complain about this. I don't know where I'd START."]],
+	"@Sol": [["Sol", "(whispering) That one's looking at me."]], "@Imani": [["Imani", "Oh. It's very SENSIBLE, isn't it? I'd only feel sorry for it."]]}
+const PLATES := {"@June": ["It's soup, with a rosette on it.", ["June", "The temperature is correct. The spoon is a spoon. Eleven."]], "@Burt": ["It's a sandwich, with a complaints form in it instead of ham.", ["Burt", "It's exactly what I ordered. I don't know what to DO about that."], "He fills in the form. He puts \"nice\"."],
+	"@Sol": ["It's a boiled egg, in a cozy.", ["Sol", "(whispering) Is it a wild one?"], ["You", "(whispering) Free range."], ["Sol", "(whispering) Oh, WELL done."]], "@Imani": ["It's a jelly. A small one. It's been told not to.", ["Imani", "Don't. Don't you DARE."], "The jelly goes \"...\"", ["Imani", "HA! It's got TIMING!"]]}
+const HUMS := {"@June": ["She hums, while she blows on it. Hm hm hmmm, hm... She stops. She has a spoonful. She goes back to the start.", ["June", "It's got no ending. I've had to take half a point off, and I don't know who from."]],
+	"@Burt": ["He's humming. Hm hm hmmm, hm... He stops. He turns the form over, and puts something on the back.", "\"TUNE: INCOMPLETE.\""],
+	"@Sol": ["It's the quietest hum you've ever heard. Hm hm hmmm, hm... He stops. He puts up a hand.", ["Sol", "(whispering) Wait for it."], "You both wait for it.", ["Sol", "(whispering) ...No. It's gone again."]],
+	"@Imani": ["She hums at it. Hm hm hmmm, hm... She stops. The jelly does one more.", ["Imani", "It KNOWS something."]]}
+const TUNE := [0.75, 0.84, 1.0, 0.89]
 
 
 func _lunch(_id: String) -> void:
 	await g.talk([["Bev", "Hon. HON. I've got four plates, and one pair of hands, and I've written the orders down by what they'd like instead of what they're called."], ["You", "Who gets what?"], ["Bev", "You've cleaned their heads out, sweetheart. You tell me."]])
 
 
+func _hum(low: float) -> void:
+	for q: float in TUNE:
+		Sound.play("aah", -9.0, q * low)
+		await g.wait(0.42 if g.robot == null else 0.0)
+
+
 func _plate(id: String) -> void:
+	var left := WANTS.keys().filter(func(q: String) -> bool: return q == id or not G.did("plates:" + q))
+	while left.size() > 1:
+		var i := await g.ask("You", "Which one's for %s?" % id.trim_prefix("@"), left.map(func(q: String) -> String: return WANTS[q]))
+		if left[i] == id: break
+		await g.talk(NO[id])
+		left.remove_at(i)
 	await g.talk(PLATES[id])
 	Sound.play("munch")
 	g.tip(1.11)
+	await _hum({"@June": 1.2, "@Burt": 0.7, "@Sol": 0.8, "@Imani": 1.3}[id])
+	await g.talk(HUMS[id])
+	if WANTS.keys().all(func(q: String) -> bool: return q == id or G.did("plates:" + q)): await _where_it_stops()
+
+
+## You've got nothing left to carry, so you hear it.
+func _where_it_stops() -> void:
+	g.you.position = Vector3(65.2, 0, 30.7)
+	g.you.turn(0.0, true)
+	await g.talk(["That's everybody. You get a cloth, and you do the counter.", "They're all at it. June, and Burt, and Sol, and Imani, and a man in the corner that you've never seen before. They don't know that they are. It's all the one tune."])
+	Sound.music("")
+	for q: float in TUNE:
+		for low: float in [0.7, 1.0, 1.3]: Sound.play("aah", -10.0, q * low)
+		await g.wait(0.5 if g.robot == null else 0.0)
+	await g.wait(1.6 if g.robot == null else 0.0)
+	await g.talk(["And they stop. All of them, in the same place. There are five spoons in the air.", "Then everybody has a mouthful, and goes back to the start."])
+	var i := await g.ask("Bev", "Hon? You've stopped wiping. Are you waiting for something?", ["The next bit.", "I think everybody is.", "No. ...Am I?"])
+	await g.talk([[["Bev", "The next bit of what?"]], ["Bev looks at them. She looks at the spoons.", ["Bev", "...Huh."]], [["Bev", "You've got your head on one side, sweetheart."]]][i])
+	await g.talk([["You", "That tune. It stops."], ["Bev", "It doesn't stop, hon. That's just where you breathe."]])
+	Sound.music(g.place.tune)
 
 
 func _list4(_id: String) -> void:
@@ -266,7 +308,7 @@ func hang_board() -> void:
 
 
 func _reggie(_id: String) -> void:
-	await g.talk([["Reggie", "One DANCED."], ["You", "How was it?"], ["Reggie", "One was led. By a profiterole. It was a revelation."], ["Reggie", "I have had eleven invitations on my mantelpiece for thirty years. All from people I was best man to. \"Do come and stay.\" I took it for manners."], ["Reggie", "I've written to all of them. I've said, how about Tuesday."]])
+	await g.talk([["Reggie", "One DANCED."], ["You", "How was it?"], ["Reggie", "One was led. By a profiterole. It was a revelation."], ["Reggie", "I have had eleven invitations on my mantelpiece for thirty years. All from people I was best man to. \"Do come and stay.\" I took it for manners."], ["Reggie", "I've written to all of them. I've said, how about Tuesday. It's my birthday, Tuesday. I've put that in. In brackets."]])
 	g.give("globe_cake")
 	g.tip(11.0)
 	await g.talk([["Reggie", "It did strike me, up there. One stands next to somebody for years, looking straight ahead. All one had to do was turn around."], ["Reggie", "I expect that's what they're for. Mesas."]])

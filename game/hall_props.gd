@@ -109,6 +109,44 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.78, 0), v(0.84, 0.46, 0.52), Color("7ac8e0"), 0, 0.35).box(v(0, 1.0, 0), v(0.86, 0.03, 0.54), Color("d8f4ff"), 0, 0.6)
 			m.ball(v(0.2, 0.8, 0.27), v(0.08, 0.05, 0.02), Color("ff9a4a"), 0, 0.3).ball(v(0.11, 0.8, 0.27), v(0.03, 0.045, 0.015), Color("ff9a4a"), 0, 0.3)
 			for x: float in [-0.25, 0.25]: m.cyl(v(x, 0.19, 0), 0.13, 0.17, 0.26, Color("c8d0d8"), 0, 0.05, 12).cyl(v(x, 0.43, 0), 0.155, 0.155, 0.02, Color("a8e4f8"), 0, 0.5, 12)
+		"hw_dish": # it's been washed. It's been dried. There's a daisy in it
+			m.size = v(0, 0, 0)
+			m.cyl(v(0, 0.5, 0), 1.7, 2.15, 1.0, Color("c8d4dc"), 0, 0.12, 22).cyl(v(0, 1.0, 0), 2.0, 2.0, 0.04, Color("8a96a4"), 0, 0.1, 22)
+			m.bar(v(0.3, 0.9, 0), v(0, 3.0, 0), 0.09, Color("6aa050"), 0, 0.2)
+			for i in 13: m.at(v(0, 3.05, 0.1), v(62, 0, 0)).at(v(sin(i * TAU / 13) * 0.75, 3.1 + cos(i * TAU / 13) * 0.62, 0.12 - cos(i * TAU / 13) * 0.36), v(-30, 0, -i * 360.0 / 13)).ball(v(0, 0, 0), v(0.2, 0.46, 0.07), WHITE, 0, 0.35, 6, 9).at()
+			m.ball(v(0, 3.1, 0.2), v(0.36, 0.34, 0.24), Color("ffc840"), 0, 0.5, 8, 12)
+			m.light(v(0, 3.4, 2.0), Color("fff0c0"), 1.6, 8.0)
+		"hw_fork": # brought from home
+			m.size = v(0, 0, 0)
+			var tin := Color("e4e8f0")
+			m.bar(v(0, 0, 0), v(0, 0.42, 0), 0.022, tin, 0, 0.35).box(v(0, 0.44, 0), v(0.15, 0.04, 0.03), tin, 0, 0.35)
+			for x: float in [-0.06, 0.0, 0.06]: m.bar(v(x, 0.44, 0), v(x, 0.6, 0), 0.014, tin, 0, 0.35)
+		"hw_news": # a hundred and eleven years, on both sides
+			m.size = v(0, 0, 0)
+			for x: float in [-1.0, 1.0]:
+				m.at(v(x * 0.52, 0.5, 0), v(-32, x * -14, 0)).box(v(0, 0, 0), v(1.05, 1.1, 0.02), Color("f4ecd8"), 13, 0.12)
+				m.box(v(0, 0.42, 0.015), v(0.86, 0.1, 0.01), INKY).box(v(0, 0.42, -0.015), v(0.86, 0.1, 0.01), INKY)
+				for i in 6:
+					for z: float in [-0.015, 0.015]: m.box(v(-0.02 * (i % 3), 0.24 - i * 0.13, z), v(0.84 - (i * 5 % 3) * 0.12, 0.035, 0.01), Color(["8a8478", "c8303a", "8a8478", "3a7ab0", "8a8478", "3a9a5a"][i]))
+				m.at()
+			for i in 3: m.at(v(-1.2 + i * 1.1, 0.03, 0.7 + (i % 2) * 0.4), v(0, i * 50, 0)).box(v(0, 0, 0), v(0.9, 0.015, 0.7), Color("ece2cc"), 13, 0.05).at()
+		"hw_card": # what came through the mail slot. It's got its corners up the furniture
+			m.size = v(0, 0, 0)
+			m.box(v(0, 0.03, 0), v(5.2, 0.03, 2.6), Color("f6ecd2"), 13)
+			for x: float in [-1.0, 1.0]:
+				for z: float in [-1.0, 1.0]: m.at(v(x * 2.55, 0.1, z * 1.25), v(z * -22, x * -45, x * 22)).box(v(0, 0, 0), v(0.9, 0.03, 0.6), Color("fff6e0"), 13).at()
+			m.say(v(-0.9, 0.06, -0.8), v(-90, 0, 0), "DEAR HOUSEKEEPING.", 0.42, Color("4a3a4a"), "title").say(v(-0.9, 0.06, -0.1), v(-90, 0, 0), "1. A GLASS OF WATER", 0.38, Color("4a3a4a"), "title")
+			for i in 4: m.bar(v(-2.2 + i * 0.7, 0.06, 0.55), v(-1.7 + i * 0.7, 0.06, 0.52 + (i % 2) * 0.06), 0.025, Color("8a7a7a"))
+			m.at(v(1.75, 0.09, 0.4), v(0, 0, 8)).box(v(0, 0, 0), v(1.5, 0.05, 1.7), Color("e8dab8"), 13).at()
+		"hw_fingertip": # just the end of one, lying down. Somebody's lent it a mitten
+			m.size = v(0, 0, 0)
+			var pink := Color("c87a58")
+			m.at(v(0, 0.62, 0), v(90, 0, 0)).cyl(v(0, -0.12, 0), 0.56, 0.56, 0.3, pink, 12, 0.12, 18).at()
+			m.ball(v(0, 0.62, 0.1), v(0.56, 0.54, 0.75), pink, 12, 0.12, 12, 18)
+			m.ball(v(0, 0.92, 0.2), v(0.42, 0.28, 0.55), Color("f0c8b0"), 0, 0.2, 9, 14).ball(v(0, 0.9, 0.62), v(0.32, 0.18, 0.2), Color("fff0e4"), 0, 0.3, 7, 12)
+			m.soft(v(0, 0.66, 0.98), v(0.42, 0.42, 0.5), 0.18, Color("c8303a"), 15, 0.15, 8, 12).ball(v(0.26, 0.6, 0.9), v(0.1, 0.1, 0.17), Color("c8303a"), 15, 0.15)
+			for i in 7: m.ball(v(cos(i * 0.9) * 0.24, 0.66 + sin(i * 0.9) * 0.24, 0.72), v(0.09, 0.09, 0.09), WHITE, 15, 0.1, 5, 7)
+			m.light(v(0, 1.4, 1.2), Color("ffd8b0"), 1.2, 4.0)
 		"hw_pencil": # it's gone for a walk by itself, along the wall
 			var long: float = o.get("w", 5.0)
 			var k := int(long / 0.25)
