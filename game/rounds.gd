@@ -337,7 +337,7 @@ func _say(_id: String, name_: String, line: String) -> void: await g.talk([[name
 func _job(k: String, i: Variant, rng: RandomNumberGenerator) -> Array:
 	var id := "r_%s%s" % [i, k]
 	var a := rng.randi()
-	if not day.on(): hunch.heard(k, a, s.dreams[now().key].guest)
+	if not day.on() and s.dreams.has(now().get("key", "")): hunch.heard(k, a, s.dreams[now().key].guest)
 	if k in More.KINDS: return more.job(k, id, a)
 	match k:
 		"chase":
