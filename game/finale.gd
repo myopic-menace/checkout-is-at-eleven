@@ -75,18 +75,18 @@ func guests(here: Dictionary) -> void:
 	if st in ["fourteen", "last1"]: here.Kit = []
 	if st in ["fourteen", "last1", "kit2", "last9"]: here.Otis = []
 	if st in ["fifteen", "last12"]: here.Maureen = []
-	if st in ["fifteen", "last12", "maureen2", "toesin", "last10"]: here.Cal = []
+	if st in ["fifteen", "last12", "maureen2", "toesin", "last10", "ledger"]: here.Cal = [] # still in a bed. The chair's empty, and somebody's about to say so
 	match st:
 		"ring", "listen":
 			here.Mavis = [44.6, 24.0, 60]
 			if st == "listen": for w: String in LUNCH: here[w] = LUNCH[w]
 		"pim2": here.Pim = [15.4, 24.0, 60]
 		"nell2": here.Nell = [15.4, 20.0, 60]
-		"kit2": here.Kit = [15.4, 29.0, 60]
 		"otis2": here.Otis = [35.4, 16.0, 30]
 		"fifteen": here.Otis = [53.4, 11.4, 30]
 		"toesin": here.Walt = [45.0, 16.4, 200]
 		"maureen2": here.Maureen = [44.6, 16.0, 30]
+		"ledger": here.Maureen = [56.8, 11.3, 30] # at the desk, with the big ledger under it
 		"plan":
 			for w: String in ALL: here[w] = ALL[w]
 		"beds", "sleep15":
@@ -250,7 +250,7 @@ func _wave(_id: String) -> void:
 	G.flags["waved"] = i + 1
 	_face(true)
 	_mimes([["all", -10.5, 8.0, 4.0, 14.0]] if i < 2 else [["one", 0.0, 2.8, 7.4, 0.0]])
-	await g.talk([["You wave. It thinks about it. It waves back. It does it very small, with one finger, down by its side."], ["You wave the towel. Its whole face goes up. It gets a hanky out. It's a cornfield. It waves that."], ["You go \"shh\". It goes \"shh\" as well. It puts its hand right over its mouth. All the birds in Kansas land."]][i])
+	await g.talk([["You wave. It thinks about it. It waves back. It does it very small, with one finger, down by its side."], ["You wave the towel. Its whole face goes up. It gets a hanky out. It's a cornfield. It waves that."], ["You go \"shh\". It goes \"shh\" too. It puts its hand right over its mouth. All the birds in Kansas land."]][i])
 	_mimes([["three", -10.0, 7.5, 5.0, 0.0]])
 	await g.talk(["It opens its mouth. It looks at the mesas. It shuts it again, and it holds up three fingers.", ["You", "...Three words?"], "It nods. A reservoir slops over."])
 	_mimes([["walk", -11.0, 5.0, 7.5, 0.0]], Vector3(17, 0, 0))
@@ -266,7 +266,7 @@ func _wave(_id: String) -> void:
 	_mimes([["all", -3.0, 3.9, 6.6, -74.0], ["all", -2.6, 2.5, 6.2, -74.0]])
 	_nod_off()
 	await _mime("It puts its hands together, under its cheek. It keeps them there.", [
-		["You want to wake it up", "It shakes its head so hard that its hat goes around."], ["You're asleep as well", "It opens one eye. It very nearly is."], ["You're tired", ""]],
+		["You want to wake it up", "It shakes its head so hard that its hat goes around."], ["You're asleep too", "It opens one eye. It very nearly is."], ["You're tired", ""]],
 		"It goes to tap its nose. It misses.")
 	_mimes([])
 	await g.talk([["You", "I've got a cookie, if that's any good."], "You hold it up. A thumb and a finger come down out of the clouds. They take it as if it were asleep.", "It looks at the cookie for a long time. It breaks it down the middle. It eats the one half, and it puts the other in its hatband."])
@@ -556,7 +556,7 @@ const TALK := {
 	"June": {13: ["I have rated the tremor. I've put \"considerate\"."], 14: ["Punctuality: poor. Everything else: I had to buy a longer pencil."], 15: ["I'm not going to mark tonight. I'm going to be in it."]},
 	"Reggie": {13: ["One hears that it's wearing a HAT. At LAST. Somebody one can talk to."], 14: ["It raised its hat to me. I raised mine. I've never been so outdone in my life. I was THRILLED."], 15: ["White tie. With slippers. I believe that's correct."]},
 	"Vera": {13: ["She's got to the top of the hill. The one who's walking. She can see the light. I've had to put my pen down for a bit."], 14: ["I wrote \"The End\". It looked at me. I crossed out \"The\"."], 15: ["I don't know what happens next. I don't KNOW! Oh, I'd forgotten what this was LIKE!"]},
-	"Dotty": {13: ["The sheep's packed a bag, dear. It's got a toothbrush in it."], 14: ["Stay up late, dear? Tonight? I've had a nap specially. I've had FOUR."], 15: ["I've been asleep for the good bit all my life. I'm going to be asleep for this one as well. But on PURPOSE."]},
+	"Dotty": {13: ["The sheep's packed a bag, dear. It's got a toothbrush in it."], 14: ["Stay up late, dear? Tonight? I've had a nap specially. I've had FOUR."], 15: ["I've been asleep for the good bit all my life. I'm going to be asleep for this one too. But on PURPOSE."]},
 	"Imani": {13: ["It's got a LAUGH, the one that's coming! You can hear it! It's about a mile WIDE!"], 14: ["I told it the one about the big fellow. It said, \"I KNOW him.\" HA! It said it KNEW him!"], 15: ["I'm not going to laugh. It's a solemn... don't LOOK at me. Look at the GOOSE. It's got a NIGHTCAP."]},
 	"Sol": {13: ["(whispering) They've all lined up along the road. Every pillow in the county. They're facing east."], 14: ["(whispering) There was one asleep in the hatband. It's got its foot over its face. I'm never going to be this happy again. I said that on Friday."], 15: ["(whispering) We've got one each, tonight. Nobody asked them. They just CAME."]},
 	"Burt": {13: ["I was asked to complain about the noise. I said, what noise? That's somebody coming HOME."], 14: ["It trod on my car. It left a NOTE. I've had it laminated."], 15: ["I've brought my own pillow. I'm not saying there's anything wrong with yours. I'm sharing."]},

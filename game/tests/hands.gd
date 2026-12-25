@@ -115,8 +115,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "clicking", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, clicking, calling, borrowed, harder, doorsteps, valley]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1885,6 +1885,64 @@ func calling() -> void:
 
 
 ## With a mouse: a click on the ground walks you there, a click on somebody talks to them, and one on the notes goes through to the ground.
+## Whoever you can see walks to where they've got to be next, and stops for you on the way.
+func strolling() -> void:
+	await jump("maureen")
+	var t := g.story.town
+	var f: Person = g.place.folk.Maureen
+	var at_: Variant = g.story.now.at
+	var there := t.strolls.before()
+	f.position = g.place.nearest_free(f.position + Vector3(4, 0, 3))
+	t.strolls.after(there)
+	check(t.strolls.on.is_empty(), "whoever the goal's about is there already")
+	f.position = there.Maureen[1]
+	g.story.now["at"] = "" # and now it's not about them
+	g.put_you(g.place.nearest_free(f.position + Vector3(1.6, 0, 1.6)), 200)
+	await frames(60)
+	var was := t.strolls.before()
+	var to := g.place.nearest_free(f.position + Vector3(4, 0, 3))
+	f.position = to
+	t.strolls.after(was)
+	var most := 0.0
+	var last: Vector3 = was.Maureen[1]
+	for i in 30:
+		await frames(1)
+		most = maxf(most, f.position.distance_to(last))
+		last = f.position
+	check(most < 0.5 and f.position.distance_to(to) > 0.5, "somebody you can see walks, and isn't just somewhere else (%.2f at a time)" % most)
+	g.busy += 1
+	await frames(3)
+	last = f.position
+	await frames(20)
+	check(f.position.distance_to(last) < 0.05, "they stop while there's something going on")
+	g.busy -= 1
+	await frames(240)
+	check(f.position.distance_to(to) < 0.1 and t.strolls.on.is_empty(), "and then they get there")
+	was = t.strolls.before() # and back again, with you right in the middle of the way
+	var back: Vector3 = was.Maureen[1]
+	f.position = g.place.nearest_free(to + Vector3(-4, 0, -3))
+	var way := g.place.path(back, f.position)
+	g.put_you(way[way.size() / 2], 0)
+	var by := 9.0
+	t.strolls.after(was)
+	for i in 240:
+		await frames(1)
+		by = minf(by, ((f._hips.global_position - g.you.position) * Vector3(1, 0, 1)).length())
+	check(by > 0.4 and t.strolls.on.is_empty(), "they go round you, and not through you (%.2f off)" % by)
+	was = t.strolls.before()
+	f.position = was.Maureen[1] + Vector3(-4, 0, -3)
+	f.pose = "asleep"
+	t.strolls.after(was)
+	check(t.strolls.on.is_empty() and f.pose == "asleep", "nobody walks there asleep")
+	f.position = was.Maureen[1]
+	f.pose = "stand"
+	t.strolls.leave("Maureen")
+	check(is_instance_valid(f) and not g.place.folk.has("Maureen"), "and whoever's done for the day walks off")
+	await frames(900)
+	check(not is_instance_valid(f), "till they're out of sight")
+	g.story.now["at"] = at_
+
+
 func clicking() -> void:
 	await jump("maureen")
 	await frames(30)
@@ -2353,6 +2411,9 @@ func unlike() -> void:
 		var things := func() -> Array: return g.place.things.keys().filter(func(id: String) -> bool: return id.begins_with("u_"))
 		check(not things.call().is_empty() and not u.errand().is_empty() and u.notes().size() == 1, "%s is out" % k)
 		for id: String in things.call(): check(g.place.behind(g.place.things[id].at) == "", "%s can be seen" % id)
+		g.story.nights._dressed = "" # as if you'd only just come in
+		g.story.nights.dress()
+		check(g.place.snow == (k == "snow"), "%s has snow on the ground if it's a snowy day, and only then" % k)
 		var tips := G.tips
 		match k:
 			"tune":

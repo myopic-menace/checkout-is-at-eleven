@@ -53,7 +53,7 @@ func rooms() -> int: return ROOMS[dow()]
 func special() -> Array:
 	match dow():
 		3: return ["Two to a room", "Every room's got two dreams in it today. The walls have given up."]
-		5: return ["A coach party", "There's a coach in. Five rooms, and they're all light sleepers. They won't take long."]
+		5: return ["A bus tour", "There's a tour bus in. Five rooms, and they're all light sleepers. They won't take long."]
 		6: return ["The big night", "Everybody's in tonight. If you're minding the bell, it's double tips."]
 	return []
 

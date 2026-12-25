@@ -328,7 +328,7 @@ func found() -> Array: return ["Your bed's made. It's got an extra blanket on it
 
 
 func _bye(_id: String) -> void:
-	await g.talk([["Winter", "I got SNOW in my EAR."], ["You", "How was it?"], ["Winter", "It was COLD!"], "They're laughing. It sounds like a pond.", ["Winter", "I'd better go. I've got a town in Vermont who think that they've got away with it."], ["Winter", "I'm going to do it in the night, the same. And then I'm going to sit on a wall. I'm going to stay for the windows."]])
+	await g.talk([["Winter", "I got SNOW in my EAR."], ["You", "How was it?"], ["Winter", "It was COLD!"], "They're laughing. It sounds like a pond.", ["Winter", "I'd better go. I've got a town in Vermont that thinks it's gotten away with it."], ["Winter", "I'm going to do it in the night, the same. And then I'm going to sit on a wall. I'm going to stay for the windows."]])
 	g.give("globe_winter")
 	g.tip(12.25)
 	await g.talk(["They've left the scarf. It's around the neck of the snowman, outside Room 12. It's June in every direction, and he doesn't have so much as a drip.", ["Winter", "Do you know, you're the first one who's never said it to me. \"Thank goodness that's over.\""], ["You", "I was asleep."], ["Winter", "No, you weren't. You were up. You're always up. I've seen your light."],

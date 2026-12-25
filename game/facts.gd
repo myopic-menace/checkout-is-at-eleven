@@ -229,7 +229,8 @@ const HERE := {
 	"eleven": ["I've got the right shoes on. I don't know why that helps.", "It's a big room. It's just a very big room.", "Somebody's got to do it. It's on the sheet."]}
 
 ## When there's nothing special about where you are.
-const ANY := ["Socks don't get lost in pairs. One goes, and the other one covers for it.", "A map's always right about where the paper is.", "The first person to look under a rug found out what rugs are for.", "Nobody's ever finished a tube of lip balm. They go on ahead.", "Goldfish don't have eyelids, so they think everybody else is winking.",
+const ANY := ["A yawn's the only thing you can catch from a photograph.", "The inside of a pocket's older than the outside. Nobody knows how.", "Trains don't run late. They run, and then it's late.", "A pancake's done when it stops looking surprised.",
+	"Socks don't get lost in pairs. One goes, and the other one covers for it.", "A map's always right about where the paper is.", "The first person to look under a rug found out what rugs are for.", "Nobody's ever finished a tube of lip balm. They go on ahead.", "Goldfish don't have eyelids, so they think everybody else is winking.",
 	"A telescope works both ways. Nobody at the other end's ever been polite about it.", "The most-lost thing on any bus is the second glove. The first one's just been left.", "There's one spoon in every drawer that doesn't match. It thinks the others don't.", "Jigsaw puzzles come with every piece but one. The last one's sold separately, to a dog.", "If you whistle in an empty parking lot, somebody two streets over gets the tune. It's how it travels.", "An umbrella's just a very small roof that's scared of wind.",
 	"The dime was the smallest thing the mint could think of, and then people started losing them.",
 	"A pay phone takes about four hundred dimes before it's full. Nobody's ever told it when it was close.",

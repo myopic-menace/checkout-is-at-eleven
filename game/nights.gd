@@ -136,7 +136,7 @@ func dress() -> void:
 		if q[0] != "": p.remove(q[0])
 		else: q[1].queue_free()
 	_put = []
-	_snow(p, step() != "" and now().snowing(step()))
+	_snow(p, now().snowing(step()) if step() != "" else s.rounds.unlike.k() == "snow") # or it's only that sort of a day
 	if step() != "": now().dress(step())
 	elif done() >= ORDER.size() and s.rounds.season.rested() % 3 == 0 and not s.rounds.sandbox.on(): rabbit()
 

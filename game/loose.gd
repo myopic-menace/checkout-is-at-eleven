@@ -58,8 +58,8 @@ const OUT := {
 ## For any dream nobody's written about yet, and for when there's more than one.
 const ANY := ["It's very nice, whatever it is. It's got its feet on my lawn.", "Somebody's dream is out. I'm not complaining. I've had my photo taken with it.", "You'll want to walk that back to bed, love. Or not. It's company.", "I went around it. Then I went back and went through it. You would, wouldn't you?"]
 const BOTH := ["There's two of them now, and they've got on. That's never good.", "I can't tell where one stops. I asked. Neither can they.", "It was a dream about one thing. Now it's a dream about an argument between two things."]
-const FEELS := {"small": "It's got bigger. No. You've got smaller.", "big": "Everything's come down to about your knees.", "quick": "Your shoes know something you don't.", "ice": "The road's been polished.", "wind": "There's a draft, outdoors.", "float": "Your feet aren't pressing very hard.", "hop": "The ground's got a spring in it.", "drift": "You're standing still. You're standing still over there, now.", "slow": "You feel as if there's plenty of time."}
-const STUCK := [["It's in my HAIR. Is it in my hair? It feels as if it's in my hair.", "You pull. There's a pop. It wasn't even holding on."], ["It followed me home. I've given it a name. You'd better take it, before I give it a room.", "It goes quietly. It waves. They both wave."], ["I sat on it. Then it sat on me. We've come to an arrangement.", "You break up the arrangement."], ["Don't laugh. It's on my back, isn't it? People have been so POLITE.", "It was on their back. It had a hat on."], ["It asked me for directions, and I gave it some, and here we both are.", "You tell it left, then left, then left again. It thanks you both."], ["I've been standing here since nine. I don't want to wake it.", "You lift it off, asleep. It snuffles."]]
+const FEELS := {"small": "It's got bigger. No. You've got smaller.", "big": "Everything's come down to about your knees.", "quick": "You keep getting there before you've left.", "ice": "The road's been polished.", "wind": "There's a draft, outdoors.", "float": "Your feet aren't pressing very hard.", "hop": "The ground's got a spring in it.", "drift": "You're standing still. You're standing still over there, now.", "slow": "You feel as if there's plenty of time."}
+const STUCK := [["It's in my HAIR. Is it in my hair? It feels as if it's in my hair.", "You pull. There's a pop. It wasn't even holding on."], ["It followed me home. I've given it a name. You'd better take it, before I give it a room.", "It goes quietly. It waves. They both wave."], ["I sat on it. Then it sat on me. We're on our third turn each.", "You call it a draw."], ["Don't laugh. It's on my back, isn't it? People have been so POLITE.", "It was on their back. It had a hat on."], ["It asked me for directions, and I gave it some, and here we both are.", "You tell it left, then left, then left again. It thanks you both."], ["I've been standing here since nine. I don't want to wake it.", "You lift it off, asleep. It snuffles."]]
 
 
 # ---------------------------------------------------------------- what's out
@@ -644,7 +644,7 @@ func _whose(id: String, q: Dictionary) -> void:
 		g.bark("Back where it goes.")
 	else:
 		Sound.play("bad")
-		await g.talk([[them[i], "(asleep) That's not mine. Mine had a name on it. It was my name." if them[i] != "Biscuit" else "(ASLEEP) NOT MINE. I HAVE LICKED IT, SO IT COULD BE."], "It was %s's, then." % Cast.called(them[int(w[4])])])
+		await g.talk([[them[i], "(asleep) That's not mine. Mine had a name on it. It was my name." if them[i] != "Biscuit" else "(ASLEEP) NOT MINE. I COULD SLEEP ON IT AND SEE. I AM SLEEPING ON IT."], "It was %s's, then." % Cast.called(them[int(w[4])])])
 	s.town.p.remove(id)
 
 
@@ -660,7 +660,7 @@ func _seams(ids: Array, q: Dictionary, a: int) -> void:
 
 func _pressed(id: String) -> void:
 	Sound.play("fizz")
-	g.bark(["It's shut. Something on the other side said \"oh\".", "That's street again. You can hardly see the join.", "It hissed, and it went, and it left a very small draft."][int(id.right(1))])
+	g.bark(["It's shut. Whoever was peeking through it has gone to peek somewhere else.", "That's street again. There's one square of sidewalk that still dreams a bit, if you stand on it.", "You press it flat. It goes \"mmmf\", like somebody who'd nearly finished a sentence."][int(id.right(1))])
 	s.town.p.remove(id)
 	await g.wait(0.4)
 

@@ -536,7 +536,7 @@ func _chosen(id: String) -> void:
 			s.rounds.loose_go(s.town.p.things[other].node)
 			s.town.p.things.erase(other)
 	Sound.play("win", -6.0)
-	await g.talk([_says("Thank you. I was starting to think it was one of the others."), _says("They were very nice about it. One of them's got my good manners.")])
+	await g.talk([_says("Thank you. I was starting to think it was one of the others."), _says("They all moved up for me. One of them's got my good manners.")])
 	await _done()
 
 

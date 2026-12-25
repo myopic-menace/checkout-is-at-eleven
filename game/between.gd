@@ -584,7 +584,7 @@ func headlines() -> Array:
 	var used := [] # not the same goose twice in one paper
 	for q: Dictionary in all().slice(0, 3):
 		var l: Array = Tempers.PAPER[kind(q)]
-		var i: int = (int(q.over) + hash(q.a)) % l.size()
+		var i: int = (int(q.over) + hash(q.a) + G.day) % l.size()
 		for n in l.size(): if l[i] in used: i = (i + 1) % l.size()
 		used.append(l[i])
 		out.append(fill(l[i], q.a, q.b, int(q.over)))
