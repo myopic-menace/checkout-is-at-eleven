@@ -17,9 +17,9 @@ var _race := {}
 ## [whose trouble it is, what the morning says, what they say, what they say afterwards]
 const ALL := {
 	"lights": ["Walt", "All the lights have gone out.", "Something's had the plugs out. ALL the plugs. It's dark as a boot. There's three of them, up and down the street. You couldn't push them back in?", "There she goes. Don't ask me what's on that circuit. I think it's the sky."],
-	"washing": ["Doris", "The laundry's made a run for it.", "I only turned my back, dear. I'd pegged them all out, and they looked at each other, and they WENT. Would you?", "That's all of them. I'll use the good pegs."],
+	"washing": ["Doris", "The laundry's made a run for it.", "I only turned my back, dear. I'd hung them all out, and they looked at each other, and they WENT. Would you?", "That's all of them. I'll use the good clothespins."],
 	"gnomes": ["Gil", "Gil's gnomes are playing hide and seek.", "They've got out. The gnomes. They're hiding. They think it's FUNNY. You can hear them giggling when you're close. It goes right through me.", "All present. That one's not mine, but he can stay."],
-	"cases": ["Nell", "There's a coach in, and nobody's carried anything.", "Three suitcases at the bus stop, and somebody's been clever with the labels. They're not numbers. They're SUMS. Could you see them to the right doors?", "All in the right rooms. I've had a word with whoever does the labels. He's five."],
+	"cases": ["Nell", "There's a tour bus in, and nobody's carried anything.", "Three suitcases at the bus stop, and somebody's been clever with the labels. They're not numbers. They're SUMS. Could you see them to the right doors?", "All in the right rooms. I've had a word with whoever does the labels. He's five."],
 	"plates": ["Bev", "Bev's short of a pair of hands.", "Hon! I've eleven plates for the pool, and Mae's only got the two arms. Can you walk and hold still at the same time?", "Look at that. I'd have you on the floor any day. I mean serving."],
 	"quiz": ["June", "June's testing the staff.", "I'm marking the staff for general knowledge. It's for the review. Three questions. Don't look at the postcard rack, it doesn't know either.", "I shall put \"well informed\". I've never put that before. I've had to look up how to spell it."],
 	"stray": ["Lou", "There's something big in the road.", "It's just stood there. I've asked it nicely. It wants a push, down to the bus stop. There's one along at noon.", "It's in the line. It let a lady go first."],
@@ -27,7 +27,7 @@ const ALL := {
 	"pairs": ["Doris", "The socks have been shuffled.", "They were in twos, dear, and then somebody opened a window. You've got young eyes.", "Every one of them's got somebody. I'll just be a minute. It's the steam."],
 	"race": ["Leon", "Leon's looking for somebody to beat.", "Round the flags! You and me! There's five of them! I've been stretching since SIX!", ""],
 	"jars": ["Gil", "Gil's shelf has come down.", "The air's all over the floor! I mean the JARS are. The air's all right. Could you stack them? I shake.", "Seven high! I'll put a rope round it and charge."],
-	"chop": ["Mae", "There's soup for forty, and one Mae.", "There's a coach party wants soup. If you do the chopping, I'll do the worrying. It goes better to a tune.", "That's soup. That's about the most soup there's ever been."],
+	"chop": ["Mae", "There's soup for forty, and one Mae.", "There's a tour bus wants soup. If you do the chopping, I'll do the worrying. It goes better to a tune.", "That's soup. That's about the most soup there's ever been."],
 	"pears": ["Kit", "It's raining fruit on the gift shop.", "There's fruit coming off the ROOF. I don't sell fruit. We haven't got a tree. Here's a basket. I'm not going out there.", "I'll put a sign up. FRUIT, it'll say. MIND."],
 	"tune": ["Mavis", "Mavis is one voice short.", "We've a choir, dear, and nobody to be the other bit. You only have to sing back what they sing. I'd do it, but I'm all the first bit.", "Oh, that was LOVELY. I'd have cried, but it'd get in my ears."]}
 const STRAYS := [["cow", "a cow", 1.0], ["dinosaur", "a dinosaur", 0.6], ["d_piano", "a grand piano", 0.8], ["tractor", "a tractor nobody's driving", 0.8], ["d_bigtom", "a tomato", 0.5], ["statue", "a statue of somebody", 0.8], ["d_teapot", "a teapot", 0.0]]
@@ -161,6 +161,7 @@ func _done(_id: String) -> void:
 	clean()
 	g.stage.relight()
 	if said != "": await g.talk([[w, said]])
+	if w == ALL[now().k][0] and has_method("_after_" + String(now().k)): await call("_after_" + String(now().k), w)
 	g.tip(4.0 + int(now().seed) % 7 * 0.5)
 	if int(G.flags.troubles_done) % 5 == 0: g.postcard()
 	r.sandbox.count("trouble")
@@ -171,6 +172,82 @@ func _done(_id: String) -> void:
 	if by_hand:
 		s.n += 1
 		await s.begin_step()
+
+
+# ---------------------------------------------------------------- what was behind it. It's never what it looked like
+
+func _after_lights(w: String) -> void:
+	await g.talk([[w, "Look at these plugs, though. Somebody's been CHEWING. Very small. One tooth."], "There's a note stuck to the last one. It's stuck on with something shiny. It goes on for a yard and a half, and it only says six words.", "\"THERE'S A STAR BEHIND YOUR LIGHTS.\""])
+	var i := await g.ask(w, "...That's the snail's writing. What do I do about that?", ["Put them all off again.", "Leave one off.", "Blame the toaster."])
+	await g.talk([[[w, "Just for a minute, then."], [w, "Mine. I'll leave mine off."], [w, "The toaster's got two slots. It'd be TWO teeth. ...I'll leave mine off."]][i],
+		["One minute, the whole street, dark as a pocket. Nobody complains. They're all looking up.", "Walt takes the bulb out of his own porch, and puts it in his hat.", "Walt takes the bulb out of his own porch, and puts it in his hat."][i], "On the wall by the laundry, somebody very small has stopped halfway up. It'll be there all night. It's the best seat in the house."])
+
+
+func _after_washing(w: String) -> void:
+	await g.talk([["You", "They were all going the same way. West."], [w, "Well, of course, dear. It's sheets. They see a bit of wind, and they think they're SAILS."], "She hangs them all up again, except one. She takes that one round the end of the building, where there's nothing in front of it but the sky.", [w, "That one led. I know its sort. It only wants to have a look."], "It fills up, all the way to the corners. It doesn't go anywhere. It leans."])
+
+
+func _after_gnomes(w: String) -> void:
+	if s.favors.of("gnome").over():
+		await g.talk([["You", "Who were they hiding FROM?"], [w, "Him. Green hat. He says he's counting for everybody now."], "\"Four thousand and nineteen,\" says somebody, into the side of the stand.", [w, "They'll never be found at all, at this rate. They're THRILLED."]])
+		return
+	await g.talk(["You count them. You found five. There's six.", ["You", "Who's that?"], [w, "Never seen him before in my life."], "The sixth one's got a little suitcase, and bus dust on his boots. He's very pink.",
+		["You", "Did you want to be found, too?"], "He nods so hard that his hat goes over his nose. You go around the corner, and count to ten, and come back. He's behind his suitcase.", ["You", "Found you."], "He has to sit down."])
+
+
+func _after_cases(w: String) -> void:
+	await g.talk([[w, "He's done one more. It's for his grandma's case. He says nobody'll ever get it."], "It's a label, in crayon. \"HOW MANY SLEEPS TILL WE HAVE TO GO HOME.\""])
+	var i := await g.ask(w, "It isn't a room. So the case can't go up, and they can't unpack, and then they can't pack. He's thought it all through.", ["\"One more than yesterday.\"", "\"I can't do that one.\"", "\"What does he want it to be?\""])
+	await g.talk([[w, ["That goes UP. That goes up every day. Oh, he's going to love you.", "That's what I said. He shook my hand. Five years old. He said, \"Nobody can.\"", "A hundred. I asked. That's the biggest one he's got."][i]], "She writes it on the label. She puts the case behind the desk, where nobody'll think to look for it till Sunday."])
+
+
+func _after_plates(w: String) -> void:
+	await g.talk([["You", "There were eleven plates. There's ten people at the pool."], [w, "Is there?"], ["You", "I counted them. I had to walk round them."], [w, "Then I guess there's one over."], "She pulls out a stool with her foot. There's a fork by it already. There was a fork by it when you came in.", [w, "I've seen you eat, hon. Standing up, out of a napkin, looking at a door. Sit."]])
+
+
+func _after_quiz(w: String) -> void:
+	await g.talk([[w, "There's a fourth question. It isn't marked."], "She turns to the back of the notebook, and doesn't look up."])
+	var i := await g.ask(w, "In your experience. Does anybody READ them? The reviews.", ["I read all of them.", "Maureen can do them by heart.", "Otis reads them to the ice machine."])
+	await g.talk([[w, ["I see. ALL of them.", "By... which one? The one with the towels? I was rather pleased with the towels.", "And what does it say?"][i]], ["She writes that down. She underlines it, and then goes over the underline.", "She doesn't write that down. She just holds the pencil for a while.", "\"More,\" you say. She writes that down. She gives it a page to itself."][i], [w, "Correct."]])
+
+
+func _after_stray(w: String) -> void:
+	var k := int(G.flags.get("sent_on", 0))
+	G.flags["sent_on"] = k + 1
+	if k % 2 == 1:
+		await g.talk([[w, "There's a card come. No stamp. It's from the last one."], "It's a picture of a field. There's nothing in it but grass, and a whole lot of sky, and a few things standing about that you'd know anywhere.", "On the back it says, \"THERE'S STILL ROOM.\"", [w, "I keep going to throw it out. I've got it on the wall."]])
+		return
+	await g.talk([[w, "That's the fourth this month. They all take the same bus. So I asked the driver where they get off."], ["You", "Where?"], [w, "Field. Middle of nowhere. He says there's nothing there. He says that's what they like about it."], [w, "You spend your life in somebody's way. And then there's a whole field, and you're not."], "The bus comes. It kneels right down, till the step's on the road. It isn't in any hurry."])
+
+
+func _after_card(w: String) -> void:
+	await g.talk([["You", "%s says it isn't anybody's birthday." % _whose()], [w, "..."], [w, "I look in the mailboxes. For the press. And if somebody hasn't had any mail for a really long time, it's their BIRTHDAY."], ["You", "Who decides that?"], [w, "Me. I'm the EDITOR."]])
+	var i := await g.ask("You", "(There's something you'd like to know.)", ["\"When's YOURS, Pim?\"", "\"Who does you?\""])
+	await g.talk([[w, ["It was Tuesday. It's fine. I put it in the paper. Page nine.", "Nobody. I'd know my own writing."][i]], "You haven't got a card. You've got a clean towel. You fold it over, and over again, and stand it up, and put a mint on top.", [w, "Is that a CAKE?"], "Pim holds it in both hands the whole way home, like something that might go out."])
+
+
+func _after_pairs(w: String) -> void:
+	await g.talk([["You", "There's one left."], [w, "There's always one left, dear. That's Gordon."], ["You", "Where's the other one?"], [w, "Oh, there isn't another one. He came like that. He's never lost anybody. He just comes to the sorting because he likes the company."], "She puts Gordon back on top of the machine, where he can see."])
+
+
+func _after_race(w: String) -> void:
+	await g.talk([[w, "I time it, you know. Every day. I'm a second slower than I was in March."], ["You", "Doesn't that bother you?"], [w, "Bother me? That's a whole extra second of running!"]])
+
+
+func _after_jars(w: String) -> void:
+	await g.talk([[w, "Hold on. This one's empty."], ["You", "They're all empty, Gil."], [w, "No. They've got air in. THIS one's EMPTY."], "He holds it up to the light. You hold it up to the light. You can't say how you know, but he's right.", [w, "I'm not selling that one. What would I SAY?"]])
+
+
+func _after_chop(w: String) -> void:
+	await g.talk([["You", "Where are the forty people?"], [w, "There's just the driver. The rest are asleep on the bus. They drove all night, so they could come and sleep here, and they couldn't wait."], "He's carrying the bowls out, two at a time, and putting them down by the seats, and not waking anybody.", [w, "Forty bowls of soup, and nobody to say if it's any good."], [w, "...You can hear them SMILING, though. If you stand by the wheel."]])
+
+
+func _after_pears(w: String) -> void:
+	await g.talk([[w, "I've been up the ladder. There's a squirrel up there. It's got a table, and a cloth on it."], ["You", "A table?"], [w, "It's a SHOP. It's got a little sign. Everything's cheaper than mine."], [w, "I bought a pear. It gave me the right change."]])
+
+
+func _after_tune(w: String) -> void:
+	await g.talk([[w, "How many of us did you make it, dear?"], ["You", "Four. And me. Five."], [w, "I made it six."], "You both listen. It's coming up through the vent. It's about an octave below anything you've ever met.", [w, "Fast asleep, and dead on the note. I wouldn't tell it. It'd only get shy."]])
 
 
 func clean() -> void:

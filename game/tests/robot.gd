@@ -353,7 +353,7 @@ func _favors() -> void:
 		tried["lost"] = true
 		for k: String in Keeps.LOST: G.done("back_" + k)
 		if favors != "all": for k: String in Favors.ALL: if k != favors: G.flags.get_or_add("favors", {})[k] = {"n": 99}
-		if favors == "walt": for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+		if favors in ["walt", "all"]: for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
 		G.save()
 		f.again()
 	for a in OS.get_cmdline_user_args():

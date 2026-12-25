@@ -5,7 +5,7 @@ extends RefCounted
 ## The words and the steps are in favors/, one file each.
 
 ## In the order they're offered.
-const ALL := {"pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "dotty": "res://favors/dotty.gd", "flo": "res://favors/flo.gd", "walt": "res://favors/walt.gd"}
+const ALL := {"pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
 
 var g: Game:
 	set(to):
@@ -38,7 +38,7 @@ func going() -> Array:
 	if not on(): return []
 	var out: Array = _all.values().filter(func(f: Favor) -> bool: return f.n() > 0 and not f.over())
 	for f: Favor in _all.values():
-		if f.n() == 0 and f.opens():
+		if f.n() == 0 and f.opens() and f.left().any(func(id: String) -> bool: return s.town.p.things.has(id)): # and whoever it is has to be in town
 			if out.all(func(q: Favor) -> bool: return q.waiting()): out.append(f) # one thing at a time
 			break
 	return out
