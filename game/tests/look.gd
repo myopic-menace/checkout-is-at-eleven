@@ -188,6 +188,16 @@ func _open(g: Game, what: String) -> void:
 			c.n = {"globe": 0, "globe_in": 1, "globe2": 4}[what]
 			if what == "globe_in": c.deep = 0.62
 			if what == "globe2": c.clear_ = 4
+		"slide", "slide2": # two people and a trombone
+			var c: Mini = load("res://favors/moose.gd").Slide.new({})
+			g.play(c)
+			c._soon = 0.0
+			if what == "slide2":
+				c.n = 10
+				c.k = 1.05
+				c.shut = 5.6
+				c.loud = 1.0
+			else: c.k = 0.3
 		"show": # one corner, slowly
 			g.play(load("res://favors/corners.gd").Show.new({}))
 			var m: Mini = g.ui.over.get_child(-1)
