@@ -242,7 +242,7 @@ func _look_out(d: Vector3, dt: float) -> void:
 
 func _otis(_id: String) -> void:
 	g.cam(Vector3(58, 6, 32), 58.0)
-	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "It's the top of a rock, and there's nothing around it but cloud. It goes off forever. There's a lighthouse. The light's not going around. It's just looking at the door."])
+	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "There's a light on, and it's looking at the door. It's on top of a lighthouse. The lighthouse is on top of a rock. The rock isn't on top of anything. There's only cloud, going off forever."])
 	g.cam_back()
 	await g.talk([["Otis", "Front desk, good evening. Oh. It's you. You're on days."], ["You", "What are you doing up here?"], ["Otis", "Nights. There's three still to come. It's in the book. \"LATE.\" I can't lock up till they're in."], ["You", "How late are they?"], "He turns the page back. He turns another one back.", ["Otis", "...Quite."],
 		["Otis", "It's the glass. It's gone black. I'd do it, but I can't leave the desk. If you leave the desk, that's when the bell goes. That's not a rule. It's just true."]])

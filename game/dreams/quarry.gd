@@ -97,12 +97,12 @@ func _sol(_id: String) -> void:
 
 func _oil(id: String) -> void:
 	Sound.play("fizz", -8.0)
-	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese. There's a tag on the axle. \"OILED. C.\" It must have been a while ago.", "That's the lot. Listen. No. LISTEN."][clampi(so_many("quarry_oil"), 0, 2)])
+	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese. There's a tag on the axle. \"OILED. C.\" It must have been a while ago.", "That's everything. Listen. No. LISTEN."][clampi(so_many("quarry_oil"), 0, 2)])
 	await g.wait(0.6)
 
 
 func _boss(_id: String) -> void:
-	await g.talk([["The Foreman", "(whispering) That's better. That's MUCH better. I've had a headache since 1911."], ["You", "(whispering) When does she come?"], ["The Foreman", "(whispering) When it's ready. There's got to be a stack put out. Seven, best white, one on another. It's manners."], ["The Foreman", "(whispering) I'd do it, only I've not been filled since Thursday, and I've gone all..."], "He goes all. He has to be helped up.",
+	await g.talk([["The Foreman", "(whispering) That's better. That's MUCH better. I've had a headache since 1911."], ["You", "(whispering) When does she come?"], ["The Foreman", "(whispering) When it's ready. There's got to be a stack put out. Seven, best white, one on another. It's manners."], ["The Foreman", "(whispering) I'd do it, only I haven't been filled since Thursday, and I've gone all..."], "He goes all. He has to be helped up.",
 		["The Foreman", "(whispering) You take the levers. If you drop one, don't worry, it's a pillow. If you drop it LOUDLY, worry."]])
 	after("quarry_boss")
 
@@ -110,7 +110,7 @@ func _boss(_id: String) -> void:
 func _stack(_id: String) -> void:
 	var k := await g.play(Small.Stack.new({"head": "Seven of the best white", "n": 7}))
 	Sound.play("sleep", -6.0)
-	await g.talk([["The Foreman", "(whispering) Look at that. Straight as a die." if k > 0.7 else "(whispering) It leans. It's got character. She likes character."], ["The Foreman", "(whispering) Everybody down. Lamps low. Bush: be a bush."]])
+	await g.talk([["The Foreman", "(whispering) Look at that. Straight as an arrow." if k > 0.7 else "(whispering) It leans. It's got character. She likes character."], ["The Foreman", "(whispering) Everybody down. Lamps low. Bush: be a bush."]])
 
 
 func _hide(_id: String) -> void:
@@ -118,13 +118,16 @@ func _hide(_id: String) -> void:
 	Sound.music("")
 	g.cam(Vector3(52, 2, 48), 34.0)
 	await g.wait(1.2)
-	await g.talk(["You sit. You don't rustle.", "It's so quiet you can hear the lamps.", ["Sol", "(not even whispering, just the shape of it) There."]])
+	await g.talk(["You sit. You don't rustle.", "It's so quiet you can hear the lamps.", "And your nose starts to itch."])
+	var i := await g.ask("You", "(Of all the times.)", ["(Hold it.)", "(Think about towels.)", "(Let it out. Very small.)"])
+	if i == 2: Sound.play("pop", -10.0, 1.6)
+	await g.talk([["You hold it. Your ears pop. Sol gives you a thumbs up, from about an inch away."], ["You think about towels. One on another on another. It goes off. So, nearly, do you."], ["Pff.", "\"Bless you,\" says the bush. It's reminded that it's a bush."]][i] + [["Sol", "(not even whispering, just the shape of it) There."]])
 	_her.visible = true
 	_her.position = Vector3(-16, 0.0, 47)
 	slide(_her, Vector3(48, 0.0, 48), 7.0)
 	Sound.play("rustle", -4.0, 0.4)
 	await g.wait(4.0)
-	await g.talk(["She comes over the edge of the quarry like a hill deciding to. She goes on for a long time.", "She's as long as a street. She's got a button, down near the end, and it's been sewn back on by somebody who loved her.", "She looks at the stack. She puts her nose under the top one, and she turns it over, to the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things for forty years. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
+	await g.talk(["She comes over the edge of the quarry like a hill deciding to. She goes on for a long time.", "She's as long as a street. She's got a button, down near the end, and it's been sewn back on by somebody who loved her.", "She looks at the stack. She puts her nose under the top one, and she turns it over, to the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
 	Sound.play("whale", -6.0, 0.7)
 	await g.talk(["She looks at the hide. She looks right at the bush.", "Then she lies down, all along the quarry, with a sigh like a town going to bed. And there's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for ME?"]])
 	Sound.music("quarry")

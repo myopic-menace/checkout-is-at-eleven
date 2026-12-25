@@ -102,7 +102,7 @@ func _bounce() -> void:
 
 func _gil(_id: String) -> void:
 	g.cam(Vector3(40, 4, 30), 50.0)
-	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go around the side.", "It's an orchard, at sunset, and you could live in one of those pears. Somebody's already put a price on it. There's a smell like the first day of vacation."])
+	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go around the side.", "There's a pear. You could live in it. Somebody's already put a price on it. There's an orchard of them, going off into the sunset, and a smell like the first day of vacation."])
 	g.cam_back()
 	await g.talk([["Gil", "ROLL UP! Roll up! Finest orchard in three states! Fifty cents to look, a dollar to say \"ooh\"!"], ["You", "Ooh."], ["Gil", "That's a dollar."], ["You", "What do they taste like?"], ["Gil", "Taste like? They taste... it's on the SIGN."], "It isn't on the sign. It says PEARS.", ["You", "Gil, there's nobody here."], ["Gil", "They'll COME. I've got it all marked up, look. The breeze. The moss. I've done the SUNSET. That took a ladder."],
 		"There's a robin, on a branch. It's got a tag on. It gives you a look.", ["Gil", "Only she won't sell. The big one. World's Largest. I've offered her fifty percent, and she LAUGHED."], ["You", "Maybe it's the tags."], ["Gil", "What's wrong with the TAGS?"], "He turns around to look. There's one on his back, too. You can't read it from here."])
@@ -154,13 +154,16 @@ func _slice(id: String) -> void:
 	Sound.play("munch")
 	await g.talk({"@Bev": [["Bev", "I was only passing. What do I owe you?"], ["You", "Nothing."], ["Bev", "..."], "She has a bite. She holds on to the tree.", ["Bev", "Hon. I've been putting SUGAR on these."]],
 		"@Pim": [["Pim", "Is it a story?"], ["You", "It's a pear."], ["Pim", "(it's a while before Pim can talk) ...It's a FRONT PAGE."]], "@Lou": [["Lou", "Not meant to eat on the trail."], ["You", "It's ten minutes. Then it's soup."], ["Lou", "...I'm off the trail."], "She sits down where she is. She's got juice on her badge."],
-		"@Mavis": [["Mavis", "Is it a soft one, dear? I've not got my teeth in."], ["Mavis", "OH. Oh, it doesn't NEED teeth. It's like eating a TUNE."], "She's brought the goat. The goat's had the plate."]}[id])
+		"@Mavis": [["Mavis", "Is it a soft one, dear? I don't have my teeth in."], ["Mavis", "OH. Oh, it doesn't NEED teeth. It's like eating a TUNE."], "She's brought the goat. The goat's had the plate."]}[id])
 
 
 func _free(_id: String) -> void:
-	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."], ["Gil", "How much?"], ["You", "Gil."], ["Gil", "I don't... I don't have any change."], "He takes it. He holds the plate as if it might go off.",
+	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."]])
+	var i := await g.ask("Gil", "How much?", ["\"It's on the house.\"", "\"What have you got?\"", "\"Gil.\""])
+	await g.talk([[["Gil", "Whose house?"], "You both look up at what's left of the pear."], ["He goes through his pockets. There's a button, a peppermint, and a ticket to his own orchard.", "You take the peppermint. He looks relieved."], [["Gil", "I don't... I don't have any change."]]][i])
+	await g.talk(["He takes it. He holds the plate as if it might go off.",
 		["Gil", "I've never had one."], ["You", "You've never had a slice?"], ["Gil", "I've never had a PEAR. Thirty-six summers. I always said, I'll have the one that doesn't sell."], ["Gil", "They all SOLD! I'm very GOOD at it!"], "He eats a bit of pear.", "Nothing happens to his face for a while. Then all of it does.",
-		["Gil", "...I've been telling people that's worth a DOLLAR."], ["You", "What's it worth?"], ["Gil", "I don't KNOW! I'd have to stop EATING it!"], "There's one tag left. It's been on his back the whole time. You don't know if he knows. You turn it over.", "It says \"FREE\"."])
+		["Gil", "...I've been telling people that's worth a DOLLAR."], ["You", "What's it worth?"], ["Gil", "I don't KNOW! I'd have to stop EATING it!"], "There's one tag left. It's the one on his back. You don't know if he knows. You turn it over.", "It says \"FREE\"."])
 	Sound.play("win", -8.0)
 	await g.talk([["Gil", "Is there any more of that? I'm just ASKING."]])
 

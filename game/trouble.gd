@@ -29,7 +29,7 @@ const ALL := {
 	"jars": ["Gil", "Gil's shelf has come down.", "The air's all over the floor! I mean the JARS are. The air's all right. Could you stack them? I shake.", "Seven high! I'll put a rope around it and charge."],
 	"chop": ["Mae", "There's soup for forty, and one Mae.", "There's a tour bus wants soup. If you do the chopping, I'll do the worrying. It goes better to a tune.", "That's soup. That's about the most soup there's ever been."],
 	"pears": ["Kit", "It's raining fruit on the gift shop.", "There's fruit coming off the ROOF. I don't sell fruit. We don't have a tree. Here's a basket. I'm not going out there.", "I'll put a sign up. FRUIT, it'll say. MIND."],
-	"tune": ["Mavis", "Mavis is one voice short.", "We've a choir, dear, and nobody to be the other bit. You only have to sing back what they sing. I'd do it, but I'm all the first bit.", "Oh, that was LOVELY. I'd have cried, but it'd get in my ears."]}
+	"tune": ["Mavis", "Mavis is one voice short.", "We have a choir, dear, and nobody to be the other bit. You only have to sing back what they sing. I'd do it, but I'm all the first bit.", "Oh, that was LOVELY. I'd have cried, but it'd get in my ears."]}
 const STRAYS := [["cow", "a cow", 1.0], ["dinosaur", "a dinosaur", 0.6], ["d_piano", "a grand piano", 0.8], ["tractor", "a tractor nobody's driving", 0.8], ["d_bigtom", "a tomato", 0.5], ["statue", "a statue of somebody", 0.8], ["d_teapot", "a teapot", 0.0]]
 const CASES := [["Half of a dozen, and then the one after that.", 7], ["As many as a spider's got legs.", 8], ["Two, and two more, and a bit of a think, and take away one.", 3], ["All your fingers. Not the thumbs. And then the thumbs.", 10], ["A cat's lives.", 9], ["A dozen. I got bored.", 12], ["A handful.", 5], ["Wheels on a car. One car.", 4], ["Sides on a snowflake.", 6], ["Moons you can see from here.", 1], ["Socks, if you're lucky.", 2]]
 const SIGNED := ["I put \"Many happy returns\". Then I thought about it, and I put \"but not of the toaster\".", "I've done a drawing. It's a horse. It's a chair now.", "I put my name. Then I put it again, in case they didn't believe me.", "\"To whoever it is.\" There. That's from the heart.", "I wrote the inside of a joke. The outside of it's on last year's.", "I've signed it from my cat. I don't have one. It'll give them something to ask about.", "I put \"You don't look it\". I didn't say what.", "I pressed too hard. It's on the next eleven cards as well."]
@@ -48,14 +48,16 @@ func deal() -> void:
 	rng.seed = hash("trouble%d%s%d" % [n, G.called, int(r.sandbox.set_().get("seed", 0))])
 	var odds: float = [0.0, 0.15, 0.5, 0.8, 1.0][r.sandbox.dial("unlucky")]
 	if not r.sandbox.on() and n < 3 or n == 0 and r.sandbox.dial("unlucky") < 3: odds = 0.0
-	if rng.randf() >= odds: return
+	var asked: String = G.flags.get("box_pick", "") # somebody's put it in the box
+	G.flags.erase("box_pick")
+	if rng.randf() >= odds and asked == "": return
 	var had: Array = G.flags.get("troubles", [])
 	var l := ALL.keys().filter(func(k: String) -> bool: return not k in had)
-	var k: String = l[rng.randi() % l.size()]
+	var k: String = l[rng.randi() % l.size()] if not ALL.has(asked) else asked
 	had.append(k)
 	while had.size() > 9: had.pop_front() # not the same one again for a good while
 	G.flags["troubles"] = had
-	G.flags["trouble"] = {"k": k, "seed": rng.randi() % 1000000, "day": n, "done": false}
+	G.flags["trouble"] = {"k": k, "seed": rng.randi() % 1000000, "day": n, "done": false, "mine": asked != ""}
 
 
 func who() -> String:
@@ -66,7 +68,10 @@ func who() -> String:
 
 func morning() -> void:
 	if not waiting(): return
-	await g.talk([["Maureen", ["%s", "You'll want to know. %s", "I don't want to worry you. %s", "It's started. %s"][int(now().seed) % 4] % ALL[now().k][1]], ["Maureen", "%s is the one to see. If you've a minute. It'll have blown over by tomorrow." % who() if who() != "Maureen" else "I'm the one to see. If you've a minute."]])
+	if now().get("mine", false):
+		await g.talk([["Maureen", "You'll NEVER guess, love. %s" % ALL[now().k][1]], ["You", "No!"], ["Maureen", "I couldn't believe it. I said so. I said it twice, in case. %s is the one to see." % who()]] if who() != "Maureen" else [["Maureen", "You'll NEVER guess, love. %s I couldn't believe it. I said so. I said it twice, in case." % ALL[now().k][1]]])
+		return
+	await g.talk([["Maureen", ["%s", "You'll want to know. %s", "I don't want to worry you. %s", "It's started. %s"][int(now().seed) % 4] % ALL[now().k][1]], ["Maureen", "%s is the one to see. If you have a minute. It'll have blown over by tomorrow." % who() if who() != "Maureen" else "I'm the one to see. If you have a minute."]])
 
 
 func errand() -> Array: return ["@" + who()] if waiting() else []
@@ -162,6 +167,8 @@ func _done(_id: String) -> void:
 	g.stage.relight()
 	if said != "": await g.talk([[w, said]])
 	if w == ALL[now().k][0] and has_method("_after_" + String(now().k)): await call("_after_" + String(now().k), w)
+	var more: Array = [[w, ["That was one of yours, wasn't it? I could tell. It was so TIDY.", "Who'd think of a thing like that? ...I put \"ooh\" on the back.", "I acted surprised. Did you see? I did it with my eyebrows."][int(now().seed) % 3]]] if now().get("mine", false) else s.favors.of("box").hint(int(G.flags.troubles_done), w)
+	if not more.is_empty(): await g.talk(more)
 	g.tip(4.0 + int(now().seed) % 7 * 0.5)
 	if int(G.flags.troubles_done) % 5 == 0: g.postcard()
 	r.sandbox.count("trouble")

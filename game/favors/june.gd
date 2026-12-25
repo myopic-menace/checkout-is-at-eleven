@@ -28,7 +28,7 @@ func notes() -> Array: return left().map(func(k: String) -> Array: return ["What
 
 func _asked(id: String) -> void:
 	await g.talk([["June", "I have made an error. I don't make many, so I've written it down."], ["June", "For two days I reviewed this town without my glasses on. I've now read the reviews. They're KIND."], ["You", "What did you review?"],
-		["June", "That's the difficulty. I've no idea. Everything was a sort of warm smudge."], "She gives you three cards. She holds them by the edges.", CARDS.post, CARDS.pool, CARDS.vending, ["June", "Find out what they are. Discreetly. I've a name for being hard to please, and it took me years."]])
+		["June", "That's the difficulty. I have no idea. Everything was a sort of warm smudge."], "She gives you three cards. She holds them by the edges.", CARDS.post, CARDS.pool, CARDS.vending, ["June", "Find out what they are. Discreetly. I have a name for being hard to please, and it took me years."]])
 	got(id)
 	g.ui.toast("Three reviews of something", "They're in your notes. Go and try whatever you think she meant.", UI.PINK)
 

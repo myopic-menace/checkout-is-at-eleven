@@ -122,7 +122,7 @@ func _flo(_id: String) -> void:
 	g.cam(Vector3(26, 10, 28), 56.0)
 	await g.talk(["Room 7's bed has been slept in. It's been slept in by a mountain.", "It goes up in shelves, all of it cotton, and there's a hem along the top with the sunset caught in it."])
 	g.cam_back()
-	await g.talk([["Flo", "There you are! I need somebody with an iron. I've got crampons, I've got rope, I've got a whistle. I don't have an IRON."], ["You", "How far up is the top?"], ["Flo", "That's what's funny! I've been up it four times tonight. I get there, I've got my hand on it, and there's another bit. There wasn't before. I'd have NOTICED."],
+	await g.talk([["Flo", "An IRON! Is that an IRON? I've got crampons, I've got rope, I've got a whistle. I don't have an iron."], ["You", "How far up is the top?"], ["Flo", "That's what's funny! I've been up it four times tonight. I get there, I've got my hand on it, and there's another bit. There wasn't before. I'd have NOTICED."],
 		["Flo", "So I come down and start again. Properly. You've got to earn it."], ["You", "What do you do when you get there?"], ["Flo", "...How do you mean?"], "She's off. You can hear the whistle."])
 
 
@@ -268,7 +268,7 @@ func _sit(_id: String) -> void:
 	Sound.music("")
 	await g.play(Foot.new({}))
 	await g.wait(1.2)
-	await g.talk(["It's very quiet. You can see all of it. The shelves, the pines, the little red mittens coming up in a line.", ["Flo", "Has that been there the whole TIME?"]])
+	await g.talk(["It's very quiet. You can see all of it. The shelves, the pines, the little red mittens coming up in a line.", ["Flo", "Who put THAT there?"]])
 	Sound.play("sleep", -6.0, 0.8)
 	slide(_more, Vector3(_more.position.x, -9.0, _more.position.z), 3.2)
 	await g.wait(1.6)

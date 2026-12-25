@@ -159,7 +159,7 @@ func _slip() -> void:
 	var to := _on([80.0, 236.0][_slips - 1], 15.0)
 	p.things["min4"].at = Vector3(to.x, -0.35, to.z)
 	Sound.play("splash", -6.0, 1.6)
-	g.bark(["\"Oh, is it LATE? I'm just getting my COAT.\" It's gone under.", "\"I've not said goodbye to EVERYBODY yet!\" Under it goes."][_slips - 1])
+	g.bark(["\"Oh, is it LATE? I'm just getting my COAT.\" It's gone under.", "\"I haven't said goodbye to EVERYBODY yet!\" Under it goes."][_slips - 1])
 	if g.robot: n.position = Vector3(to.x, n.position.y, to.z)
 	else:
 		var t := n.create_tween()
@@ -170,7 +170,7 @@ func _slip() -> void:
 
 func _walt(_id: String) -> void:
 	g.cam(MID, 56.0)
-	await g.talk(["Room 10's got a waiting list. It's always had one. Nobody's ever said what for.", "It's a lake. It's got a gold rim, and numbers around it. It isn't going."])
+	await g.talk(["Room 10's got a waiting list. It's always had one. Nobody's ever said what for.", "Your feet are wet. There's a 7 sticking up out of a lake. There's an 8 next to it. The whole lake's got a gold rim, and it isn't going."])
 	g.cam_back()
 	await g.talk([["Walt", "Ten to eleven. It's been ten to eleven since I got here, and I've been here all night."], ["You", "What's wrong with it?"], ["Walt", "Don't know. I can hear it. It's not a clunk. I can do a clunk. It's not a grind."], ["Walt", "It's more of a sigh."],
 		["Walt", "It's shed some minutes, look. There's five of them bobbing about out there. You get those in, I'll look at the drawings."], "He's got the drawings upside down. He's got them upside down on purpose. He doesn't want you to see that he's worried."])
@@ -190,10 +190,11 @@ func _haul(id: String) -> void:
 func _hub(_id: String) -> void:
 	Sound.play("fizz")
 	g.cam(node("@The Clock"), 17.0)
-	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I've not stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a flashlight."],
+	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I haven't stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a flashlight."],
 		["Walt", "(a long way off) HIT IT WITH SOMETHING!"], ["The Clock", "Who's that?"], ["You", "That's Walt. He's got the drawings."], ["The Clock", "I can see the drawings. They're for a TOASTER."],
-		["You", "It's been ten to eleven all night."], ["The Clock", "I'm WAITING. I was told to. He said, \"Don't you go to eleven till she's in.\""], ["You", "Who said?"], ["The Clock", "Small. Cold feet. He had me on his knee, and he wound me up with both hands."], ["The Clock", "And then he went away. And nobody's ever said I could stop."],
-		["You", "It must be hard."], ["The Clock", "HARD? Have you ever needed to go to eleven, and you CAN'T? I've had my legs crossed since before the interstate."], ["You", "Till who's in?"], ["The Clock", "He didn't SAY. I assumed there'd be more information."], "It looks at the edge of the lake. It's been looking at the edge of the lake for some time.",
+		["You", "It's been ten to eleven all night."], ["The Clock", "I'm WAITING. I was told to. He said, \"Don't you go to eleven till she's in.\""], ["You", "Who said?"], ["The Clock", "Small. Cold feet. He had me on his knee, and he wound me up with both hands."], ["The Clock", "And then he went away. And nobody's ever said I could stop."]])
+	var i := await g.ask("You", "(It's holding on to the ten with both hands.)", ["\"It must be hard.\"", "\"Couldn't you go around it?\"", "\"Can I get you a glass of water?\""])
+	await g.talk([["The Clock", ["HARD? Have you ever needed to go to eleven, and you CAN'T?", "I tried that. It was half past nine for a WEEK. People missed their TRAINS.", "WATER? Have you seen where I'm SITTING?"][i]], ["The Clock", "I've had my legs crossed since before the interstate."], ["You", "Till who's in?"], ["The Clock", "He didn't SAY. I assumed there'd be more information."], "It looks at the edge of the lake. It's been looking at the edge of the lake for some time.",
 		["You", "What did she say? The one who's coming?"], ["The Clock", "She said she'd be home at eleven."], ["You", "And you're not letting it be eleven."], ["The Clock", "..."], "It thinks about this. You can hear it. It goes tk, tk, tk.", ["The Clock", "...Oh, that poor WOMAN."],
 		["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She hasn't sat down since 1911, and she's FURIOUS."]])
 	g.cam_back()

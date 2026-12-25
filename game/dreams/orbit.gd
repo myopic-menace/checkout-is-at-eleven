@@ -284,8 +284,24 @@ func _order(id: String) -> void:
 
 func _blob(id: String) -> void:
 	Sound.play("vacuum", -6.0, 1.2)
-	g.bark({"blob0": "Shloop. The vacuum's never had coffee before. It's gone a bit bright around the eyes.", "blob1": "Shloop. IT FEELS GREAT. IT COULD DO THE STAIRS.", "blob2": "Shloop. It wants to know if you've ever really LOOKED at a carpet."}[id])
+	var before := clampi(so_many("orbit_coffee"), 0, 2)
+	g.bark(["Shloop. The vacuum's never had coffee before. It's gone a bit bright around the eyes.", "Shloop. It wants to know if you've ever really LOOKED at a carpet.", "Shloop. IT FEELS GREAT. IT COULD DO THE STAIRS."][before])
 	await g.wait(0.6)
+	if before == 2 and g.robot == null: await _all_go()
+
+
+## Three cups, in something with wheels.
+func _all_go() -> void:
+	var from := atan2(g.cart.position.z - you().z, g.cart.position.x - you().x)
+	var t := g.create_tween()
+	t.tween_interval(1.0)
+	t.tween_callback(Sound.play.bind("vacuum", -2.0, 1.6))
+	t.tween_method(func(k: float) -> void:
+		var a := from + k * TAU * 4.0
+		g._trail.assign([you() + Vector3(cos(a), 0, sin(a)) * (1.2 + sin(k * PI) * 1.6), you()]), 0.0, 1.0, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await t.finished
+	g.bark("It's stopped. It's got a headache. It's very sorry about the carpet thing.")
+	await g.wait(0.5)
 
 
 func _plates(_id: String) -> void:
@@ -332,7 +348,7 @@ func _seated() -> void:
 
 
 func _sit(_id: String) -> void:
-	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what table?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going around.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole county has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've not ever had one. I have the corner off a toast, standing up."]])
+	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what table?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going around.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole county has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've never had one. I have the corner off a toast, standing up."]])
 	var i := await g.ask("You", "There's a stool. What do you put in front of her?", ["Pancakes. All of them.", "One egg, looked after.", "Toast. With all four corners."])
 	Sound.play("chime")
 	await g.talk([["It's a stack, and it's got a cherry on. She looks at it as if it's going to ask her for something."], ["It's only one egg. You did it slowly. It looks up at her."], ["Nobody's had the corners off it. She counts them. She counts them again."]][i])

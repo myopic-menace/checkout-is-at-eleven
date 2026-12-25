@@ -66,7 +66,7 @@ func build() -> void:
 	for i in 5:
 		var d: Vector2 = DOORS[i]
 		add("mailbox", d.x, d.y, 180 if d.y > 40 else 0, {}, {"id": "door%d" % i, "name": ["Number 1", "Number 14", "Number 9", "Number 40", "Number 11"][i], "look": "There's nothing in it yet. It's got its flap up."})
-		p.things["door%d" % i].reach = 2.8
+		p.things["door%d" % i].reach = 4.6 # you've got an arm
 	add("d_bike", 78.0, 50.6, 60, {}, {"id": "bike", "name": "Pim's bike", "free": true})
 	node("bike").set_meta("always", true)
 	who("Pim", 80.0, 49.0, 40)
@@ -102,7 +102,7 @@ func after(id: String) -> void:
 	if id.begins_with("balloon_sag:"): _off(id.get_slice(":", 1))
 	if id.begins_with("balloon_round:"):
 		var q := at(id.get_slice(":", 1))
-		add("d_news", q.x + 0.8, q.z + 0.4, 20, {}, {"s": 0.7})
+		if id.right(1) in ["0", "3"]: add("d_news", q.x + 0.8, q.z + 0.4, 20, {}, {"s": 0.7})
 
 
 func _off(id: String) -> void:
@@ -128,6 +128,7 @@ func tick(dt: float) -> void:
 	for id: String in ["string", "string2"]: node(id).rotation.z = sin(_t * 1.4) * 0.08
 	if node("grey"): node("grey").rotation.z = sin(_t * 0.4) * 0.02
 	if g.busy > 0: return
+	if g.riding == null and G.step_id == "balloon_round" and node("bike"): _on() # you've been away, and it's still yours
 	if g.riding:
 		g.you.pose = "sit"
 		return
@@ -153,7 +154,7 @@ func make_way(at_: Vector3, dt: float) -> void:
 
 func _pim(_id: String) -> void:
 	g.cam(Vector3(48, 4, 34), 52.0)
-	await g.talk(["Room 2's got a stop sign on it. It's drawn in crayon.", "It's a city, and it's rush hour, and it's all balloons. They're nose to nose, right up the boulevard. Nobody's getting anywhere."])
+	await g.talk(["Room 2's got a stop sign on it. It's drawn in crayon.", "Something squeaks past your ear. It's a balloon, and it's late for work. There are thousands of them, nose to nose, right up the boulevard. Nobody's getting anywhere."])
 	g.cam_back()
 	await g.talk([["Pim", "PHEEEEP! You! With the cart! KEEP LEFT!"], ["You", "Pim, what is all this?"], ["Pim", "It's the NEWS. It comes in by balloon. It's meant to go UP, and then everybody can see it. Only it's STUCK."],
 		"The nearest one says \"LOST: ONE SHOE\". The one behind it says \"FOUND: ONE SHOE\". They can't see each other.", ["Pim", "The lights are broken, and there's three on the roof that have gone FLAT, and I've got a route to do, and I've only got two LEGS."], ["You", "I've got two."], ["Pim", "..."], ["Pim", "That's FOUR."]])
@@ -203,19 +204,58 @@ func _sag(id: String) -> void:
 	await g.wait(0.7)
 
 
-func _bike(_id: String) -> void:
+func _on() -> void:
 	g.riding = node("bike")
 	g.ride_y = 0.62
 	g.you.pose = "sit"
+
+
+func _bike(_id: String) -> void:
+	_on()
 	Sound.play("ding")
 	await g.talk([["Pim", "The bell's THERE. The brake's a bit... there isn't one. You put your FOOT down. Don't scratch her."]])
 
 
 func _deliver(id: String) -> void:
-	Sound.play("paper")
+	await _throw(id)
 	await g.talk({"door0": ["The door opens a crack. \"Is it about the goose?\" says somebody. \"I've been WAITING.\""], "door1": ["It's snatched in before you've let go. There's a scream. \"MARGE! They've done the HOROSCOPES!\""], "door2": ["\"I only get it for the crossword,\" says the mail slot. \"I only get the crossword for the company.\""],
 		"door3": ["Number forty reads it on the step. All of it. She gets to the end, and looks up, and then she goes next door, and knocks."], "door4": ["There isn't a door. There's only the box. You put one in anyway. A long way down, something large says \"...ooh...\"."]}[id])
 	if ["door0", "door1", "door2", "door3", "door4"].filter(func(q: String) -> bool: return G.did("balloon_round:" + q)).size() >= 4: _park()
+
+
+## You don't stop for a paper route. No two of them come down the same way.
+func _throw(id: String) -> void:
+	Sound.play("whoosh", -8.0, 1.5)
+	if g.robot: return
+	var box := at(id) * Vector3(1, 0, 1)
+	var step := box + Vector3(0.8, 0.1, 0.4)
+	var slot := box + Vector3(0, 1.1, 0)
+	var n := add("d_rolled", you().x, you().z, 0)
+	n.set_meta("always", true)
+	n.position.y = 1.6
+	n.scale = Vector3.ONE * 1.7
+	g.cam((box + you()) * 0.5 + Vector3(0, 1.4, 0), 13.0)
+	g.you.face_to(box)
+	var hops: Array = {"door0": [[slot + Vector3(0, 0.6, 0), 1.6, 0.6, "bonk"], [step, 0.8, 0.4, "thud"]], # on the lid, and off
+		"door1": [[slot, 1.4, 0.4, "slam"]], # it's hardly there before it's had
+		"door2": [[box + Vector3(2.4, 0.1, 1.2), 1.4, 0.5, "thud"], [box + Vector3(1.1, 0.1, 0.6), 0.5, 0.3, "pop"], [slot, 0.9, 0.35, "pop"]], # short. Then it thinks about it
+		"door3": [[box + Vector3(-0.6, 4.6, 0.6), 1.0, 0.5, "boing"], [box + Vector3(1.8, 3.8, -0.6), 1.2, 0.45, "boing"], [step, 0.6, 0.5, "thud"]], # off two of the headlines
+		"door4": [[slot + Vector3(0, 0.4, 0), 5.0, 1.1, "paper"]]}[id]
+	for h: Array in hops:
+		var from := n.position
+		var t := n.create_tween()
+		t.tween_method(func(k: float) -> void:
+			n.position = from.lerp(h[0], k) + Vector3.UP * sin(k * PI) * h[1]
+			n.rotation = Vector3(0, k * 9.0, k * 7.0), 0.0, 1.0, h[2])
+		await t.finished
+		Sound.play(h[3], -8.0, 1.2)
+	n.rotation = Vector3(0, 0.6, 0)
+	if id in ["door1", "door2", "door4"]:
+		n.visible = false
+		Sound.play("paper", -8.0)
+		if id == "door4": await g.wait(0.9) # it's still going down
+	n.queue_free()
+	g.cam_back()
 
 
 func _park() -> void:
@@ -230,7 +270,7 @@ func _park() -> void:
 func _grey(_id: String) -> void:
 	g.cam(node("grey"), 26.0)
 	await g.talk(["It takes up the whole of the road. It's the color of a Sunday with nobody in. NOTHING HAPPENS HERE.", ["You", "Pim? Whose is this one?"], ["Pim", "..."], ["Pim", "It's Ned's."], ["You", "Who's Ned?"], ["Pim", "My BROTHER. He went to the city. He's got a job with a LANYARD. And he got on the bus, and I said, why are you going? And he said, because nothing happens here."],
-		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every DAY, so he'd SEE. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. It's been tied there the whole time. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's TWO LANES WIDE."], "You go around the other side.",
+		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every DAY, so he'd SEE. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's TWO LANES WIDE."], "You go around the other side.",
 		"There's writing on it. It's ballpoint. It goes all the way down.", "\"PIM. I read them out at lunch. Everybody comes. We've got a chart up, for the goose. I tell them, that's where I'm from. I should have written. I didn't have any news. NED.\""])
 	Sound.play("chime")
 	await g.talk([["Pim", "..."], ["Pim", "They've got a CHART?"], ["Pim", "He's got NO NEWS. He's in the CITY, and he's got NO NEWS!"], "Pim lets go of the rope. You don't think Pim means to. It goes up past the chimneys, and then there's only sky, and the whole street goes \"OH\", and moves."])

@@ -63,7 +63,7 @@ func build() -> void:
 	sock(93.4, 24.0)
 	_said = ""
 	lines = {"@Vera": [[["Vera", "Don't talk to me, I'm nearly having an idea."]]], "@The Librarian": [[["The Librarian", "Shh."]], [["The Librarian", "Shh?"]]], "gap": ["There's a gap on the shelf. It's about one book wide. It's been dusted around."]}
-	fixes = {"@The Librarian": {"vacuum": [["The Librarian", "SHHHHHHHH."], "You've never been shushed that hard. Your hair's moved."], "duster": [["The Librarian", "Ah. AH. Ah... (it doesn't sneeze. It's got four hundred years of practice.)"]]}, "@Vera": {"iron": [["Vera", "Do the draft. No. Don't. It's meant to be rough. It's CALLED a rough draft."]]}}
+	fixes = {"@The Librarian": {"vacuum": [["The Librarian", "SHHHHHHHH."], "You've never been shushed that hard. Your hair's moved."], "duster": [["The Librarian", "Ah. AH. Ah... (it doesn't sneeze. It's had a lot of practice.)"]]}, "@Vera": {"iron": [["Vera", "Do the draft. No. Don't. It's meant to be rough. It's CALLED a rough draft."]]}}
 
 
 func after(id: String) -> void:
@@ -159,7 +159,7 @@ func _ask(_id: String) -> void:
 	await g.talk([["You", "(quietly) I need an ending, please."], ["The Librarian", "(quietly) For whom?"], ["You", "Vera. Room 2."], ["The Librarian", "(quietly) She's been in before. She always takes one out, and she always brings it back. Unread."]])
 	var i := await g.ask("The Librarian", "(quietly) What sort of an ending?", ["A happy one.", "One where she gets there.", "What have you got that's short?", "A LOUD one."])
 	if i == 3: Sound.play("cheer", -10.0)
-	await g.talk([["The Librarian", ["(quietly) They're all out. They're always all out. People hang on to them.", "(quietly) Ah. The oldest kind. We've only the one copy.", "(quietly) \"She got there.\" That's the whole of it. It's a classic.", "(quietly) ...Oh, go on, then. Nobody's looking. I'm the one who looks."][i]],
+	await g.talk([["The Librarian", ["(quietly) They're all out. They're always all out. People hang on to them.", "(quietly) Ah. The oldest kind. We only have the one copy.", "(quietly) \"She got there.\" That's the whole of it. It's a classic.", "(quietly) ...Oh, go on, then. Nobody's looking. I'm the one who looks."][i]],
 		"It goes along the shelf with one finger of light. It stops. It takes a book down, and it blows on it.", "It's thin. It's got no name on the front. It's a bit warm.", ["You", "When's it due back?"], ["The Librarian", "(quietly) That's the thing. It isn't late. It can't be late. Look at the stamp."], "There's a time on the stamp. It says eleven. Next to it, where the date goes, there's nothing at all.", ["The Librarian", "(quietly) Somebody else took out the other copy. A good while ago. Large feet."]])
 	G.flags["library_asked"] = i
 	g.cam_back()

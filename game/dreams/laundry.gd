@@ -23,9 +23,9 @@ func steps() -> Array:
 		{"id": "stars", "goal": "Catch seven loose stars", "sub": "They'll run, but they're only little.", "start": _loose, "live": _catch, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _caught},
 		{"id": "peg", "goal": "Hang them out in the right order", "sub": "There's a list. Of course there's a list.", "at": "line", "verb": "Hang them out", "do": _peg},
 		{"id": "stains", "goal": "Get the stains out of the night", "sub": "Something pink's been in with the darks.", "at": ["stain0", "stain1", "stain2"], "tool": "spray", "do": _stain, "no": {"vacuum": "It's soaked in. It wants something lemony.", "iron": "You'd set it. Never iron a stain.", "duster": "You're just moving it about."}},
-		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It wants ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
+		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It needs ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
 		{"id": "sock", "goal": "Look behind the last machine", "sub": "Something's humming in there. Small, and woolly.", "at": "@The Sock", "do": _sock},
-		{"id": "pair", "goal": "Bring The Sock to the Professor", "sub": "It had a lot to say, behind there. It's gone shy.", "at": "@Professor Abara", "do": _pair},
+		{"id": "pair", "goal": "Bring The Sock to the Professor", "sub": "It says not to say anything. It says you'll see.", "at": "@Professor Abara", "do": _pair},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's out on the edge, under everything.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -96,7 +96,7 @@ func _abara(_id: String) -> void:
 	g.cam(Vector3(30, 4, 14), 36.0)
 	await g.talk(["Room 2 has a kettle, a chair and a view of the parking lot. It doesn't usually have Jupiter."])
 	g.cam_back()
-	await g.talk([["Professor Abara", "Oh, wonderful. You'll know about this. Is it cold for darks?"], ["You", "What's in there?"], ["Professor Abara", "The sky."], ["Professor Abara", "It was looking so grubby, and I'm retired, so I've the time. I took it down, I put it all in together, and I'm afraid I didn't read the label."],
+	await g.talk([["Professor Abara", "Oh, wonderful. You'll know about this. Is it cold for darks?"], ["You", "What's in there?"], ["Professor Abara", "The sky."], ["Professor Abara", "It was looking so grubby, and I'm retired, so I have the time. I took it down, I put it all in together, and I'm afraid I didn't read the label."],
 		["Professor Abara", "The stars have come out of the dryer in no order at all. Something pink has RUN. And the Moon... well. The Moon was wool."], ["Professor Abara", "Forty years I kept those in order. I could have told you any one of them by its first name."], ["You", "We'll start with the stars."], "Behind you, the dryer goes ping. Seven small bright things look at you, look at each other, and make a run for it."])
 
 
@@ -306,13 +306,30 @@ func _paddle(dt: float, tub: Node3D, all: Array) -> bool:
 
 
 func _sock(_id: String) -> void:
-	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Are those your footprints?"], ["The Sock", "...I used to be REDDER."], ["You", "Whose are you?"], ["The Sock", "HERS. The night she found that constellation, she ran out onto the observatory roof with one sock on. In February."], ["The Sock", "She looked up for nine hours. She never even noticed her foot was cold. That's how good a night it was."],
-		["The Sock", "Then she went and got SENSIBLE. Always both socks. Always indoors by ten. And I thought, well, I'll wait here until she wants the other kind of night."], ["You", "I think it's now."], ["The Sock", "Is it? Have I still got my elastic?"]])
+	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Are those your footprints?"], ["The Sock", "...I used to be REDDER."], ["You", "Whose are you?"], ["The Sock", "HERS."], ["You", "Then what are you doing back here?"], ["The Sock", "Waiting till she's got a cold foot."],
+		["You", "Till she's got a WHAT?"], ["The Sock", "The tide's been in. She's been standing about. It'll be any minute now. Take me over. And don't SAY anything."]])
+	var i := await g.ask("The Sock", "Have I still got my elastic?", ["\"You've got some.\"", "\"You look lovely.\"", "(Ping it.)"])
+	if i == 2: Sound.play("boing", -8.0, 1.6)
+	await g.talk([[["The Sock", "SOME?"]], [["The Sock", "I didn't ask about LOVELY."]], ["Ping.", ["The Sock", "Ow. ...Good. OW."]]][i])
 
 
 func _pair(_id: String) -> void:
-	await g.talk([["Professor Abara", "That's not one of mine, dear, mine are all..."], ["The Sock", "Hello, Professor."], ["Professor Abara", "...Oh."], ["Professor Abara", "I had such cold feet that night. I'd forgotten. I'd kept the notes and the coordinates and the medal, and I'd forgotten my FEET."],
-		["Professor Abara", "I've been so careful to keep it all in order. I don't believe I've LOOKED at it since."], "She sits down on the edge of everything, takes off one shoe, and looks up.", ["Professor Abara", "Would you mind doing the bed? I'll be a minute. I may be nine hours."]])
+	var her := at("@Professor Abara")
+	var n := being("The Sock", you().x + 1.4, you().z + 0.6, 45, 0.7) # it's hopped along behind you
+	var step := (her - n.position) * Vector3(1, 0, 1)
+	g.cam((her + n.position) / 2.0, 10.0)
+	await g.talk([["Professor Abara", "Would you hold this, dear? I've got such a cold foot. It's only the left one. It's gone right through the..."], "She stops. She puts down the comet. She takes off her shoe, and looks at her foot as if it's somebody she used to know.",
+		["Professor Abara", "I've had this before. I've had this very foot."], "You don't say anything. You've been told.", ["Professor Abara", "There was a roof. It was the observatory roof. I'd seen it on the plate, and I'd run up to be sure, and I'd only the one sock on. I meant to look for a minute."],
+		["Professor Abara", "It was light when I came down. NINE HOURS. I never felt the cold at all. When on earth was that?"], ["The Sock", "February."]])
+	if g.robot == null:
+		slide(n, n.position + step * maxf(0.0, 1.0 - 1.3 / maxf(step.length(), 1.4)), 0.8)
+		Sound.play("pop", -8.0, 1.2)
+		await g.wait(0.9)
+	await g.talk([["Professor Abara", "...Oh."], ["Professor Abara", "I looked everywhere for you."], ["The Sock", "You looked in the DRAWER."],
+		["Professor Abara", "I kept the notes, and the coordinates, and the medal. I've been so careful to keep it all in order. I don't believe I've LOOKED at it since."]])
+	gone("@The Sock")
+	await g.talk(["It goes on as if it had never been off. She sits down on the edge of everything, wiggles her toes, and looks up.", ["Professor Abara", "Would you mind doing the bed? I'll be a minute. I may be nine hours."]])
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:

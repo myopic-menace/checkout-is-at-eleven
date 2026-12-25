@@ -22,7 +22,7 @@ func steps() -> Array:
 		{"id": "balls", "goal": "Find the three best balls", "sub": "Biscuit knows them when he smells them.", "at": ["ball_first", "ball_good", "ball_couch"], "verb": "Sniff it", "do": _ball},
 		{"id": "chase", "goal": "Catch The Squirrel", "sub": "Run at it!", "start": _off, "live": _chase, "bot": func() -> Vector3: return at("@The Squirrel"), "arrow": func() -> Vector3: return at("@The Squirrel") + Vector3(0, 6.4, 0), "do": _caught},
 		{"id": "boots", "goal": "Go and ask The Boots", "sub": "They're the biggest thing in the garden. They've got their back to him.", "at": "@The Boots", "do": _boots},
-		{"id": "tickle", "goal": "Get The Boots to say it", "sub": "There must be something on the cart for a person who won't unbend.", "at": "@The Boots", "tool": "duster", "do": _tickle, "no": {"vacuum": "The laces went up, and came back down. Not a word.", "iron": "They've a lovely crease in them now. They still won't bend."}},
+		{"id": "tickle", "goal": "Get The Boots to say it", "sub": "There must be something on the cart for a person who won't unbend.", "at": "@The Boots", "tool": "duster", "do": _tickle, "no": {"vacuum": "The laces went up, and came back down. Not a word.", "iron": "They have a lovely crease in them now. They still won't bend."}},
 		{"id": "bed", "goal": "Make the bed", "sub": "His basket. It's the size of a bandstand.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
