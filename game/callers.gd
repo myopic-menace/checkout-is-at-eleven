@@ -30,7 +30,7 @@ const SAID := {
 	"The Case": {"hi": ["Are you going my way? I don't have a way. I go with whoever's holding me.", "I'm a bit full. I might need help with something."],
 		"got": ["Pop it in. There's room beside the afternoon.", "I'll look after that. I'm VERY good at it. It's the only thing I do."],
 		"hid": ["I got in with some other luggage. I thought, I'll never be found. And then I thought, oh. I know that feeling.", "It was the wheels, wasn't it? I squeaked."],
-		"sky": "It wouldn't fit in the overhead. I did tell it. Can you put it back up?", "won": "I had a feeling. I had it in the side pocket.", "lost": "I'll just go around the carousel again, and have a think."},
+		"sky": "It wouldn't fit in the overhead. I did tell it. Can you put it back up?", "won": "I had a feeling. I had it in the side pocket.", "lost": "I'll just go around the carousel again, and think about it."},
 	"Sunny": {"hi": ["STAFF! Over here! Mind my edges!", "You! With the cart! I'm in a bit of a scramble!"],
 		"got": ["Oh, you're a good egg. That's not a thing I say lightly. I'm related.", "I could just BREAK. I won't. It's a figure of speech. It's a horrible figure of speech."],
 		"hid": ["I went under a napkin! I thought I'd be a mound!", "Did I run? I do that. I can't help it. I'm soft in the middle."],
