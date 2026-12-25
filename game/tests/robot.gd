@@ -582,6 +582,7 @@ func _cats() -> void:
 ## The motel done up three ways, with the evening that goes with each, and then three weeks of who's speaking to whom.
 func _house() -> void:
 	set_process(false)
+	G.flags["nights"] = Nights.ORDER.size() # a chapter beginning halfway sends everybody home
 	var m := g.story.manner
 	var t := g.story.between
 	for id: String in ["catalogue", "strings", "tonight"]: await g.use(id)
