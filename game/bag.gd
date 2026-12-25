@@ -343,7 +343,7 @@ func _draw() -> void:
 	if tab == 3 and on >= 0: what = "%s  follow this one     " % Controls.key("use") if marks[on].id != "" and not marks[on].on else ""
 	if tab == 3 and marks.size() > 1: what = "Left, right  see the others     " + what
 	if tab == 2 and _map and at < notes.size() and notes[at].size() == 3 and marks.any(func(q: Dictionary) -> bool: return notes[at][2].trim_prefix("at:") in [q.id, q.thing]): what += "%s  on the map     " % Controls.key("map")
-	if not big: middle(Vector2(size.x / 2, a.end.y + 34), "%s%s %s  turn the page     %s  close" % [what, Controls.key("prev"), Controls.key("next"), Controls.key("back")], 21, UI.TEXT)
+	if not big: middle(Vector2(size.x / 2, a.end.y + 34), what.strip_edges(), 21, UI.TEXT)
 	if tab == 3:
 		_town(a)
 		return
@@ -392,7 +392,3 @@ func _draw() -> void:
 		var k := minf((size.x - 80) / pic.get_width(), (size.y - 80) / pic.get_height())
 		var s := Vector2(pic.get_size()) * k
 		draw_texture_rect(pic, Rect2((size - s) / 2, s), false)
-		var words := "%s %s  the next one     %s  put it down" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")]
-		var w := Kit.ui.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x + 36
-		draw_rect(Rect2(size.x / 2 - w / 2, size.y - 50, w, 36), Color(0.05, 0.03, 0.08, 0.86))
-		middle(Vector2(size.x / 2, size.y - 25), words, 21, UI.TEXT)

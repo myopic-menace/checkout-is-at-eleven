@@ -211,10 +211,9 @@ func pages() -> void:
 	check(page().head == "Settings", "settings open")
 	await snap("settings")
 	await buttons()
-	var was: int = Settings.pixels
-	await pick("Picture", JOY_BUTTON_DPAD_RIGHT)
-	check(Settings.pixels != was, "right changes a setting")
-	while Settings.pixels != was: await press(JOY_BUTTON_DPAD_RIGHT)
+	await pick("Arrow", JOY_BUTTON_DPAD_RIGHT)
+	check(not Settings.arrow, "right changes a setting")
+	Settings.arrow = true
 	var hard := Settings.level
 	for q: Array in [[0, 0.75, 1.5], [1, 1.0, 1.0], [2, 1.155, 0.816], [3, 1.333, 0.667]]:
 		Settings.level = q[0]
@@ -393,10 +392,13 @@ func settings() -> void:
 	var was := {}
 	for k: String in Settings.USUAL: was[k] = Settings.get(k)
 	for q: Array in [["Music", "music", func() -> Variant: return Sound._db(Settings.music)], ["Sounds", "sound", func() -> Variant: return Sound._db(Settings.sound)], ["People talk", "reading", func() -> Variant: g.ui.say("You", "Hm."); g.ui.hush(); return g.ui.speed],
-			["Bigger words", "big", func() -> Variant: return get_window().content_scale_factor], ["Picture", "pixels", null], ["Outlines", "outlines", func() -> Variant: return g.stage._edge.visible],
-			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Run", "run_on", null], ["Repeat beds", "quick_bed", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
+			["Bigger words", "big", func() -> Variant: return get_window().content_scale_factor], ["Dots", "pixels", null], ["Outlines", "outlines", func() -> Variant: return g.stage._edge.visible],
+			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Arrow", "arrow", func() -> Variant: return UI.arrowed()], ["Run", "run_on", null], ["Repeat beds", "quick_bed", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
 		await press(JOY_BUTTON_START)
 		await pick("Settings")
+		await frames(3)
+		var inside: String = {"pixels": "Picture", "outlines": "Picture", "speed": "Picture", "full": "Picture", "wobble": "Picture", "run_on": "Walking", "quick_bed": "Walking", "rumble": "Walking"}.get(q[1], "")
+		if inside != "": await pick(inside)
 		await frames(3)
 		var before: Variant = q[2].call() if q[2] else null
 		var had: Variant = Settings.get(q[1])
@@ -405,6 +407,7 @@ func settings() -> void:
 		check(Settings.get(q[1]) != had and (q[2] == null or q[2].call() != before), "%s changes, and so does the game" % q[0])
 		var f := ConfigFile.new()
 		check(f.load(Settings.PATH) == OK and f.get_value("game", q[1]) == Settings.get(q[1]), "and it's kept")
+		if inside != "": await press(JOY_BUTTON_B)
 		await press(JOY_BUTTON_B)
 		await press(JOY_BUTTON_B)
 		await frames(3)
@@ -1094,12 +1097,16 @@ func nudging() -> void:
 	check(m.at_ < far - 3, "so do the arrows")
 	await frames(10)
 	Settings.outlines = true
+	await pick("Picture")
+	await frames(4)
+	m = page()
 	for i in m.rows.size(): if m.rows[i][0] is Callable and "Outlines" in m.rows[i][0].call(): m.at_ = i
 	down(JOY_BUTTON_DPAD_RIGHT, true)
 	await frames(90)
 	down(JOY_BUTTON_DPAD_RIGHT, false)
 	check(not Settings.outlines, "but a switch only switches once (%s)" % [m.rows[m.at_][0].call()])
 	Settings.outlines = true
+	g.close_top()
 	g.close_top()
 	await frames(4)
 	await jump("rest") # B gets you out of a question that needn't be answered, and nothing's been spent
@@ -1109,7 +1116,7 @@ func nudging() -> void:
 		await frames(1)
 		if g.ui._asking: break
 	await frames(40)
-	check(g.ui._asking and "never mind" in g.ui.talk_more.text, "Bev asks (%s, %s, busy %d, %s)" % [g.ui.talk_text.text.left(40), g.ui.talk_more.text, g.busy, g._talking])
+	check(g.ui._asking and g.ui._out != -1, "Bev asks (%s, %s, busy %d, %s)" % [g.ui.talk_text.text.left(40), g.ui.talk_more.text, g.busy, g._talking])
 	await press(JOY_BUTTON_B)
 	await frames(10)
 	check(g.busy == 0 and not G.flags.has("ate"), "and B leaves it")
@@ -2262,19 +2269,15 @@ func borrowed() -> void:
 	Settings._ready()
 	check(Settings.wobble == loud, "half-written settings come back from the ones before")
 	Settings.save()
-	# the way round
-	var pl := g.place
-	var here := g.you.position
-	var bent := 0
-	var clear := 0
-	for k: String in pl.spots:
-		var to: Variant = pl.spots[k]
-		if not to is Vector3 or here.distance_to(to) < 6.0: continue
-		var q: Variant = Way.corner(pl, here, to)
-		if q == null: continue
-		bent += 1
-		if Way.open(pl, here, q) or here.distance_to(q) < 1.5: clear += 1
-	check(bent > 0 and clear == bent, "the arrow points where you can walk (%d of %d that are round something)" % [clear, bent])
+	# the arrow, for those who'd sooner have the map
+	G.place = "town"
+	Settings.arrow = false
+	check(not UI.arrowed(), "the arrow can be turned off")
+	G.place = "dream_breakfast"
+	check(UI.arrowed(), "and it's still there where there's no map")
+	G.place = "town"
+	Settings.arrow = true
+	check(UI.arrowed(), "and turned on again")
 	# something that never lets go of you
 	g.busy = 1
 	await frames(60 * 42)

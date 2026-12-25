@@ -66,7 +66,7 @@ static func away(i: int) -> bool:
 ## When there's no room left, or it isn't allowed. Nothing's lost by it.
 static func sorry(g: Game, what: String) -> void:
 	Sound.play("bad")
-	g.ui.over.add_child(Mini.Menu.new({"head": "That didn't work", "sub": what + " The disk may be full. Nothing's been lost.", "rows": [["All right", g.close_top]], "back": g.close_top, "shade": 0.8}))
+	g.ui.over.add_child(Mini.Menu.new({"head": "That didn't work", "sub": what + " The disk may be full. What was there before is still there.", "rows": [["All right", g.close_top]], "back": g.close_top, "shade": 0.8}))
 
 
 static func label(d: Dictionary) -> String:
@@ -184,15 +184,14 @@ func _draw() -> void:
 		if i == at: draw_rect(c, UI.PINK, false, 2)
 		text(c.position + Vector2(18, 40), str(i + 1), 26, UI.DIM, Kit.bold)
 		if d.is_empty():
-			text(c.position + Vector2(58, 65), "Empty", 24, Color(UI.DIM, 0.6))
+			text(c.position + Vector2(58, 65), "Empty" if i != at else "Start a new one here", 24, Color(UI.DIM, 0.6) if i != at else UI.TEXT)
 			continue
 		text(c.position + Vector2(58, 40), label(d), 28, UI.AMBER if i == newest else UI.TEXT, Kit.bold)
-		var far := Game._how_far(d).replace(" on the clock", "")
+		var far := Game._how_far(d)
 		var px := 21
 		while px > 16 and Kit.ui.get_string_size(far, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > c.size.x - 70: px -= 1
 		text(c.position + Vector2(58, 70), far, px, UI.TEXT)
-		text(c.position + Vector2(58, 97), "Played %s" % ago(when(i, d)) + (". This is the one that carries on." if i == newest else "."), 20, UI.DIM)
-	middle(Vector2(size.x / 2, a.end.y + 34), "%s  %s     %s  back" % [Controls.key("use"), "start a new one here" if all[at].is_empty() else "choose", Controls.key("back")], 20, UI.DIM)
+		text(c.position + Vector2(58, 97), "Played %s" % ago(when(i, d)) + (", and carries on" if i == newest else ""), 20, UI.DIM)
 
 
 ## A name of ten letters, with nothing but a controller. Or typed.
