@@ -17,6 +17,7 @@ var sandbox: Sandbox
 var trouble: Trouble
 var unlike: Unlike # something different every day
 var more: More
+var doorstep: Doorstep # not everybody's in bed
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
 var _fly := 0.0
@@ -94,12 +95,15 @@ func _init() -> void:
 	more = More.new()
 	more.r = self
 	unlike = Unlike.new()
+	doorstep = Doorstep.new()
 
 
 func hand(game: Game) -> void:
 	g = game
 	unlike.g = game
 	unlike.s = s
+	doorstep.g = game
+	doorstep.s = s
 	mash.g = game
 	mash.s = s
 	day.g = game
@@ -154,6 +158,7 @@ func deal() -> void:
 	s.between.deal(out)
 	loose.fuses(out, rng)
 	sandbox.hurry(out)
+	doorstep.deal(out, rng, back)
 	if g.robot and g.robot.mash > 0: g.robot.pair_up(out)
 	G.flags["rooms"] = out
 	G.flags["last_rooms"] = out.map(func(q: Dictionary) -> String: return q.key)
@@ -170,6 +175,7 @@ func use(id: String) -> void:
 		return
 	for q: Dictionary in G.flags.rooms:
 		if "door%d" % int(q.room) == id and not q.done:
+			if await doorstep.knock(q) or not g.playing: return
 			var d: Dream = s.dreams[q.key]
 			G.hour = 8.5
 			G.flags["round"] = q.duplicate()
@@ -294,6 +300,7 @@ func put_out(out: Array) -> void:
 func leave_off() -> void:
 	chase = null
 	trouble.clean()
+	doorstep.clean()
 	G.flags.erase("fixing")
 	G.flags.erase("putting")
 	loose.stop()
@@ -718,6 +725,7 @@ func tick(dt: float) -> void:
 	loose.tick(dt)
 	sandbox.tick(dt)
 	unlike.tick(dt)
+	doorstep.tick(dt)
 
 
 ## How many beds have been made since the story paused for breath.

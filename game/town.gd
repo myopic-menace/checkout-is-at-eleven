@@ -337,6 +337,7 @@ func settle() -> void:
 	s.nods.guests(extra)
 	s.rounds.loose.guests(extra)
 	s.nights.guests(extra)
+	s.rounds.doorstep.guests(extra)
 	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
 	var l := s.rounds.sandbox.spots(SPOTS)

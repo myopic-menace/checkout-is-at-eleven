@@ -575,6 +575,9 @@ func _process(dt: float) -> void:
 			head.x = 0.35 + sin(_t * 1.3) * 0.15; head.z = 0.2
 			tor.x = 0.18
 			a0 = Vector3(0, 0, -0.08); a1 = Vector3(0, 0, 0.08)
+		"sleepwalk":
+			a0 = Vector3(-1.45 + breathe * 0.05, 0, 0.1); a1 = Vector3(-1.45 - breathe * 0.05, 0, -0.1); f0 = Vector3.ZERO; f1 = Vector3.ZERO
+			head = Vector3(0.25, 0, 0.2)
 		"asleep":
 			hip.y = 0.2 if not alien else _hip_y - 0.12
 			head = Vector3(0.5 + breathe * 0.05, 0, 0.25)
@@ -607,21 +610,21 @@ func _process(dt: float) -> void:
 		q.rotation.x = way - on
 		var flat := clampf(-_hips.rotation.x / 1.5, 0.0, 1.0) * 0.5
 		q.scale = Vector3(1.0 + sat * (0.2 if look.has("dress") else 0.0), 1.0 + sat * 0.12, 1.0 + minf(apart, 1.0) * 0.6 - sat * (0.2 if look.has("dress") else 0.33) - flat)
-	var shut := 0.12 if fmod(_t, 3.7) < 0.12 or pose == "asleep" else (0.55 if pose == "bored" else 1.0)
+	var shut := 0.12 if fmod(_t, 3.7) < 0.12 or pose in ["asleep", "sleepwalk"] else (0.55 if pose == "bored" else 1.0)
 	for i in _eyes.size():
 		_eyes[i].scale = Vector3(1, shut, 1)
 	for i in _stalks.size():
 		_stalks[i].rotation = Vector3(sin(_t * 1.3 + i * 1.7) * 0.13 - tor.x, 0, cos(_t * 1.1 + i) * 0.14 + (0.7 * (i * 2 - 1) if pose == "asleep" else 0.0))
 	_mouth.scale.y = 1.0 + (absf(sin(_t * 13.0)) * (4.0 if not alien else 2.6) if talking > 0.0 else (3.0 if pose in ["panic", "float"] else 0.0))
-	if pose == "asleep" and _zz == null:
+	if pose in ["asleep", "sleepwalk"] and _zz == null:
 		_zz = Kit.label(Transform3D(Basis(), Vector3(0.2, 1.5, 0)), "z", 0.4, Color("cfe0ff"))
 		_zz.billboard = BaseMaterial3D.BILLBOARD_ENABLED
 		_zz.shaded = false
 		add_child(_zz)
 	if _zz:
-		_zz.visible = pose == "asleep"
+		_zz.visible = pose in ["asleep", "sleepwalk"]
 		_zz.text = "z" if fmod(_t, 1.8) < 0.6 else ("zz" if fmod(_t, 1.8) < 1.2 else "zZz")
-		_zz.position.y = 1.35 + fmod(_t, 1.8) * 0.15
+		_zz.position.y = (1.35 if pose == "asleep" else 2.0) + fmod(_t, 1.8) * 0.15
 
 
 ## A small ball of static that says something is wrong with this person.
