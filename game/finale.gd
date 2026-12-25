@@ -469,6 +469,7 @@ func ending() -> void:
 	var w := way()
 	G.flags["ending"] = w
 	G.hour = 23.02 # a minute past
+	g.ui.goal("") # there isn't one
 	var e: Array = ENDS[w]
 	await g.talk(e.slice(1).map(_named))
 	Sound.play("chime")
@@ -498,9 +499,11 @@ func ending() -> void:
 	G.hour = 9.0
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
+	g.ui.goal("")
+	if w == "loose": g.put_you(Vector3(53.6, 0, 5.4), 200) # off what's on the floor
 	Sound.music("motel")
 	await g.talk(["It's morning. It's past nine. Nobody woke you."])
-	g.cam(Strays.MORNING[w][0] + Vector3(0.6, 0.6, 0), 6.0)
+	g.cam(Strays.MORNING[w][0] + (Vector3(1.0, 0, 4.4) if w == "loose" else Vector3(0.6, 0.6, 0)), 7.0 if w == "loose" else 6.0)
 	await g.talk(Strays.MORNING[w][2])
 	g.cam_back()
 	g.cam(Vector3(74, 13, -6), 30.0)

@@ -185,7 +185,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 						for j in 9: m.at(v(cos(j * TAU / 9 + i * 0.35) * r, 0.08 + i * 0.085, sin(j * TAU / 9 + i * 0.35) * r), v(0, 0, 0)).ball(v(0, 0, 0), v(0.085, 0.05, 0.085), Color("8a5434").lightened((i % 3) * 0.06), 1, 0.05, 5, 7).at()
 					m.ball(v(0, 0.8, 0), v(0.15, 0.13, 0.15), Color("9a6444"), 1)
 					m.ball(v(0, 0.45, 0), v(0.22, 0.4, 0.22), Color("5a3424"), 1).bar(v(0.05, 0.86, 0), v(0.38, 0.55, 0.3), 0.012, Color("d04a4a"))
-					m.at(v(0.42, 0.36, 0.34), v(-12, 20, 8)).box(v(0, 0, 0), v(0.52, 0.34, 0.02), Color("fff6e0"), 13, 0.15).say(v(0, 0.07, 0.02), v(0, 0, 0), "only", 0.13, Color("4a3a4a"), "title").say(v(0, -0.07, 0.02), v(0, 0, 0), "a lend", 0.13, Color("4a3a4a"), "title").at()
+					m.at(v(0.42, 0.36, 0.34), v(-12, 20, 8)).box(v(0, 0, 0), v(0.74, 0.46, 0.02), Color("fff6e0"), 0, 0.15).say(v(0, 0.1, 0.02), v(0, 0, 0), "only", 0.19, Color("4a3a4a"), "title").say(v(0, -0.1, 0.02), v(0, 0, 0), "a lend", 0.19, Color("4a3a4a"), "title").at()
 				"back": # an envelope, as tall as you are, and the handwriting goes up and down
 					m.at(v(0, 0.78, 0), v(-10, 0, 0)).box(v(0, 0, 0), v(2.1, 1.4, 0.05), Color("f6ecd2"), 13, 0.1)
 					for x: float in [-1.0, 1.0]: m.bar(v(x * 1.03, 0.67, 0.035), v(0, -0.02, 0.035), 0.014, Color("b8a888"))

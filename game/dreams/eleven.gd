@@ -222,10 +222,12 @@ func _form(_id: String) -> void:
 	G.flags["until"] = till
 	await g.talk([[["Ada", "Five more minutes."], "She licks the pencil. She looks at the hill, and she does a sum on her fingers.", ["Ada", "At that size, that's about nine hundred years."]], [["Ada", "\"Whenever they like.\" There isn't a box for that. I'll draw one."]], [["Ada", "Eleven. Eleven what, dear?"], ["You", "It doesn't say."], ["Ada", "...No. It never did, did it?"]]][till])
 	Sound.play("stamp")
-	g.cam(Vector3(46, 4, 32), 40.0)
+	node("@Room 11").position = Vector3(33.0, 14.0, 12.0)
+	g.cam(Vector3(44, 5, 26), 46.0)
 	await g.talk(["She stamps it. It's a big stamp. It's brass, and it's never been used, and it says GRANTED.", ["Room 11", "...is that... am i ALLOWED?..."], ["Ada", "It's been stamped, love."], ["Room 11", "...oh..."], ["Room 11", "...oh, but what about... they're on their WAY. they've walked all that... there's only the one of me in here, and it's..."],
 		["You", "Scoot over."], ["Room 11", "...what?..."], ["You", "It zips. There's another half. There's another PILLOW. You've been on the one side of it for a hundred and eleven years. Who did you think that was FOR?"], ["Room 11", "..."], ["Room 11", "...i just always sleep on this side..."]])
 	g.cam_back()
+	node("@Room 11").position = FACE
 	Sound.play("chime")
 
 
