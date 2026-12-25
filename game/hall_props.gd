@@ -109,6 +109,23 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.78, 0), v(0.84, 0.46, 0.52), Color("7ac8e0"), 0, 0.35).box(v(0, 1.0, 0), v(0.86, 0.03, 0.54), Color("d8f4ff"), 0, 0.6)
 			m.ball(v(0.2, 0.8, 0.27), v(0.08, 0.05, 0.02), Color("ff9a4a"), 0, 0.3).ball(v(0.11, 0.8, 0.27), v(0.03, 0.045, 0.015), Color("ff9a4a"), 0, 0.3)
 			for x: float in [-0.25, 0.25]: m.cyl(v(x, 0.19, 0), 0.13, 0.17, 0.26, Color("c8d0d8"), 0, 0.05, 12).cyl(v(x, 0.43, 0), 0.155, 0.155, 0.02, Color("a8e4f8"), 0, 0.5, 12)
+		"hw_card": # what came through the mail slot. It's got its corners up the furniture
+			m.size = v(0, 0, 0)
+			m.box(v(0, 0.03, 0), v(5.2, 0.03, 2.6), Color("f6ecd2"), 13)
+			for x: float in [-1.0, 1.0]:
+				for z: float in [-1.0, 1.0]: m.at(v(x * 2.55, 0.1, z * 1.25), v(z * -22, x * -45, x * 22)).box(v(0, 0, 0), v(0.9, 0.03, 0.6), Color("fff6e0"), 13).at()
+			m.say(v(-0.9, 0.06, -0.8), v(-90, 0, 0), "DEAR HOUSEKEEPING.", 0.42, Color("4a3a4a"), "title").say(v(-0.9, 0.06, -0.1), v(-90, 0, 0), "1. A GLASS OF WATER", 0.38, Color("4a3a4a"), "title")
+			for i in 4: m.bar(v(-2.2 + i * 0.7, 0.06, 0.55), v(-1.7 + i * 0.7, 0.06, 0.52 + (i % 2) * 0.06), 0.025, Color("8a7a7a"))
+			m.at(v(1.75, 0.09, 0.4), v(0, 0, 8)).box(v(0, 0, 0), v(1.5, 0.05, 1.7), Color("e8dab8"), 13).at()
+		"hw_fingertip": # just the end of one, lying down. Somebody's lent it a mitten
+			m.size = v(0, 0, 0)
+			var pink := Color("c87a58")
+			m.at(v(0, 0.62, 0), v(90, 0, 0)).cyl(v(0, -0.12, 0), 0.56, 0.56, 0.3, pink, 12, 0.12, 18).at()
+			m.ball(v(0, 0.62, 0.1), v(0.56, 0.54, 0.75), pink, 12, 0.12, 12, 18)
+			m.ball(v(0, 0.92, 0.2), v(0.42, 0.28, 0.55), Color("f0c8b0"), 0, 0.2, 9, 14).ball(v(0, 0.9, 0.62), v(0.32, 0.18, 0.2), Color("fff0e4"), 0, 0.3, 7, 12)
+			m.soft(v(0, 0.66, 0.98), v(0.42, 0.42, 0.5), 0.18, Color("c8303a"), 15, 0.15, 8, 12).ball(v(0.26, 0.6, 0.9), v(0.1, 0.1, 0.17), Color("c8303a"), 15, 0.15)
+			for i in 7: m.ball(v(cos(i * 0.9) * 0.24, 0.66 + sin(i * 0.9) * 0.24, 0.72), v(0.09, 0.09, 0.09), WHITE, 15, 0.1, 5, 7)
+			m.light(v(0, 1.4, 1.2), Color("ffd8b0"), 1.2, 4.0)
 		"hw_pencil": # it's gone for a walk by itself, along the wall
 			var long: float = o.get("w", 5.0)
 			var k := int(long / 0.25)

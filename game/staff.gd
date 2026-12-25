@@ -163,6 +163,9 @@ func _peg(id: String) -> void:
 	_finger = s.town.add("d_finger", POOL.x, POOL.z + 0.3, 0, {}, {"free": true})
 	_finger.set_meta("always", true)
 	_finger.position.y = -9.0
+	var warm: Node3D = s.town.add("d_mitten", POOL.x, POOL.z + 0.3, 0, {"face": 0, "c": "c8303a"}, {"s": 0.5, "free": true}) # it's still got it on
+	warm.reparent(_finger)
+	warm.position = Vector3(0, 4.6, 0)
 	var t := g.create_tween()
 	t.tween_property(_finger, "position:y", 0.0, 3.0 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)
 	t.parallel().tween_property(wash, "position:y", 1.6, 3.0 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)

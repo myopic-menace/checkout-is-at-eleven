@@ -266,7 +266,7 @@ func hang_board() -> void:
 
 
 func _reggie(_id: String) -> void:
-	await g.talk([["Reggie", "One DANCED."], ["You", "How was it?"], ["Reggie", "One was led. By a profiterole. It was a revelation."], ["Reggie", "I have had eleven invitations on my mantelpiece for thirty years. All from people I was best man to. \"Do come and stay.\" I took it for manners."], ["Reggie", "I've written to all of them. I've said, how about Tuesday."]])
+	await g.talk([["Reggie", "One DANCED."], ["You", "How was it?"], ["Reggie", "One was led. By a profiterole. It was a revelation."], ["Reggie", "I have had eleven invitations on my mantelpiece for thirty years. All from people I was best man to. \"Do come and stay.\" I took it for manners."], ["Reggie", "I've written to all of them. I've said, how about Tuesday. It's my birthday, Tuesday. I've put that in. In brackets."]])
 	g.give("globe_cake")
 	g.tip(11.0)
 	await g.talk([["Reggie", "It did strike me, up there. One stands next to somebody for years, looking straight ahead. All one had to do was turn around."], ["Reggie", "I expect that's what they're for. Mesas."]])
