@@ -86,9 +86,33 @@ func _init() -> void:
 		d.own = d.guest
 		dreams[d.key] = d
 	steps = days.steps()
+	_forward()
 	for i in steps.size():
 		assert(not index.has(steps[i].id), "two steps called " + steps[i].id)
 		index[steps[i].id] = i
+
+
+## The clock waits for you, but it never goes back. There are two rooms a morning, so whoever's out of the first one is seen off
+## around half past nine, and it's eleven once the second's done.
+func _forward() -> void:
+	var was := {} # the last thing that said what time it was
+	for st: Dictionary in steps:
+		if st.has("day") and st.day != was.get("day", st.day): was = {}
+		if not st.has("hour"): continue
+		if st.hour < was.get("hour", 0.0):
+			was.step["hour"] = 9.5
+			st["hour"] = 9.75
+		was = {"hour": st.hour, "step": st, "day": st.get("day", was.get("day", G.day))}
+
+
+## What time it is when you come out of the dream you're in.
+func out_at() -> float:
+	if G.step_id.left(2) in ["r_", "o_"] and not rounds.day.on():
+		var l: Array = G.flags.get("rooms", [])
+		var done := 1 + l.filter(func(q: Dictionary) -> bool: return q.done).size()
+		return maxf(G.hour, 11.0 if done >= l.size() else 8.5 + 2.5 * done / l.size())
+	if dreams.has(G.place.trim_prefix("dream_")) and n + 1 < steps.size() and index.has(G.step_id): return steps[n + 1].get("hour", 11.0)
+	return 11.0
 
 
 ## Where a story that thought it was over picks up again: [what's been seen by the end of it, the step it starts at]
@@ -243,8 +267,9 @@ func begin_step() -> void:
 				now = steps[n]
 				break
 	G.step_id = now.id
+	var same: bool = now.get("day", G.day) == G.day and not now.id.begins_with("x_") # and those four go on all night
 	if now.has("day"): G.day = now.day
-	if now.has("hour"): G.hour = now.hour
+	if now.has("hour"): G.hour = maxf(G.hour, now.hour) if same else now.hour
 	if g.place and G.place != now.get("place", "town"): # a story that has moved on, or a spoiled save
 		var mine := goes
 		await g.go(now.get("place", "town"), now.get("spot", "in"))

@@ -222,7 +222,6 @@ func _lou(_id: String) -> void:
 	g.give("globe_golf")
 	g.tip(6.18)
 	await g.talk([["Lou", "I've gone back through my granddad's notebook. He's got a page for every step. The last one he saw, he wrote next to it: \"Stopped to look at the lake. Nice of 'em.\""], ["Lou", "I'm taking that fence down. The one at the edge. You don't put a fence up when you've got people coming."]])
-	G.hour = 11.5
 
 
 func _reggie(_id: String) -> void:

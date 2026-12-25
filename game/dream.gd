@@ -69,7 +69,7 @@ func make() -> Place:
 	if s.rounds.on(key): again()
 	if guest != own: s.manner.stand_in(self)
 	if s._back: s.put_back(self)
-	s.cats.dream(self) # there's always one
+	s.cats.dream(self) # now and then there's one
 	return p
 
 
@@ -276,7 +276,7 @@ func hop(high := 5.0, secs := 1.2) -> void:
 			return
 
 
-## The last thing in every dream: the corners get tucked in, somebody wakes up, and it's eleven.
+## The last thing in every dream: the corners get tucked in, somebody wakes up, and it's eleven, or getting on for it.
 func tuck(back: Callable) -> void:
 	var n := node("bed")
 	g.cam(n, g.home_zoom() * 0.62)
@@ -284,7 +284,7 @@ func tuck(back: Callable) -> void:
 	G.done("dream_" + key)
 	Sound.play("win")
 	await s.strays.choose(key)
-	G.hour = 11.0
+	G.hour = s.out_at()
 	await g.ui.fade(1.0, 0.8, Color("fff4dc"))
 	g.stage.watch = null
 	await back.call()

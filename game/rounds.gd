@@ -177,7 +177,7 @@ func use(id: String) -> void:
 		if "door%d" % int(q.room) == id and not q.done:
 			if await doorstep.knock(q) or not g.playing: return
 			var d: Dream = s.dreams[q.key]
-			G.hour = 8.5
+			G.hour = maxf(G.hour, 8.5)
 			G.flags["round"] = q.duplicate()
 			G.flags.round["more"] = true # one that was begun before there were these is the same as it was
 			for f: String in G.flags.keys():
