@@ -219,13 +219,17 @@ func _boxes() -> void:
 	var t := s.town
 	for i in 3:
 		if t.p.things.has("ear%d" % i): continue
-		t.add("valve", [24.0, 47.0, 84.0][i], [33.0, 48.4, 26.0][i], 30, {}, {"id": "ear%d" % i, "name": "A listening box", "solid": true, "look": "DO NOT TOUCH, it says. DO LISTEN."})
+		t.add("valve", [24.0, 47.0, 90.6][i], [33.0, 48.4, 28.6][i], 30, {}, {"id": "ear%d" % i, "name": "A listening box", "solid": true, "look": "DO NOT TOUCH, it says. DO LISTEN."})
 		t.p.things["ear%d" % i].reach = 1.8
 
 
 func _ear(id: String) -> void:
-	Sound.play("thud", -10.0, 0.4)
-	await g.talk({"ear0": ["You put your ear on it. It's warm.", "In. Out. That's the one you know.", "And behind that, so low that it's more of an idea: tup."], "ear1": ["In. Out.", "Tup.", "You count. You get to a hundred and eleven. Your knees go. You're about to get up.", "Tup."], "ear2": ["This one's nearest the edge. You can hear the wind in it.", "Tup.", "It isn't a heart. It isn't a drum. It's got a heel on it, and then a toe.", "It's somebody in absolutely no hurry at all."]}[id])
+	await g.talk({"ear0": ["You put your ear on it. It's warm.", "In. Out. That's the one you know."], "ear1": ["You put your ear on it. In. Out."], "ear2": ["This one's nearest the edge. You can hear the wind in it."]}[id])
+	var box: Node3D = s.town.p.things[id].node
+	g.cam(box.position, 8.0)
+	await g.play(Hark.Far.new({"box": int(id.right(1)), "at": box}))
+	await g.talk({"ear0": ["It's so low that it's more of an idea. Tup."], "ear1": ["A hundred and eleven, from one to the next. Your knees have gone."], "ear2": ["It isn't a heart. It isn't a drum. It's got a heel on it, and then a toe.", "It's somebody in absolutely no hurry at all."]}[id])
+	g.cam_back()
 	if ["ear0", "ear1", "ear2"].filter(func(q: String) -> bool: return G.did("ears:" + q)).size() == 2:
 		await g.talk([["You", "It's footsteps."], ["Dr. Lindqvist", "(from her window) How MANY feet?"], ["You", "Two!"], ["Dr. Lindqvist", "(from her window) How BIG?"], "You look at the mesas. You look at how far it is to Nebraska.", ["You", "...Comfortable shoes!"]])
 

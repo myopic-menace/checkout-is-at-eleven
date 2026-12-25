@@ -2334,6 +2334,37 @@ func valley() -> void:
 		check(hk.got > 9.7, "you say when it turns")
 		await frames(330)
 		check(page() == null and g.busy == 0 and g.story.town.swell < 0.0, "and it's a hill, and the pool's a pool again")
+	await jump("tuckin")
+	await frames(60)
+	await read_on()
+	await beside("look")
+	await press(JOY_BUTTON_A)
+	for i in 300:
+		if page() is Acre: break
+		await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+	var ac := page() as Acre
+	await frames(60)
+	for i in 7: await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][ac.todo[i]])
+	check(ac.n == 7, "seven pulls, and it's up")
+	await frames(300)
+	await read_on()
+	check(page() == null and G.did("tuckin") or G.step_id != "tuckin", "and in it goes")
+	await jump("ears")
+	await frames(60)
+	await read_on()
+	for n in 3:
+		g.play(Hark.Far.new({"box": n, "at": g.place.things["ear%d" % n].node}))
+		await frames(60)
+		var fa := page() as Hark.Far
+		await press(JOY_BUTTON_A)
+		check(fa.felt.is_empty() and fa.said != "", "that's only the breathing")
+		for i in fa.wants():
+			var due: float = Hark.Far.FIRST[n] + i * Hark.Far.APART + (Hark.Far.EVERY[n] if n == 1 else 0.0)
+			while fa.t < due: await frames(1)
+			await press(JOY_BUTTON_A)
+		check(fa.felt.size() == fa.wants(), "and that's it, behind it")
+		await frames(150)
+		check(page() == null and g.busy == 0, "and you get up")
 	await jump("ask")
 	await frames(60)
 	await read_on()
