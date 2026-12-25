@@ -26,6 +26,9 @@ func steps() -> Array:
 		{"id": "bed", "goal": "Make the bed", "sub": "His basket. It's the size of a bandstand.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
+const TREES := [[4, 40], [46, 60], [84, 40], [38, 5], [4, 5]] # the big ones
+
+
 func build() -> void:
 	dreamland(88, 66, "4f9448", 6, "7a86b8", 0.58, {"bg": Color("1c3a52"), "sun": Color("ffb070"), "se": 1.15, "rot": Vector3(-26, 62, 0), "sat": 1.12}, "dog", 21.0)
 	p.trees = [["tree", {"n": 0}], ["tree", {"n": 1}], ["bush", {}]]
@@ -56,7 +59,7 @@ func build() -> void:
 		var z := 3.0 + fmod(i * 9.7, 60.0)
 		if Vector2(x, z).distance_to(Vector2(72, 53)) > 5.0 and Vector2(x, z).distance_to(Vector2(11, 20)) > 7.0: add("d_ball", x, z, i * 40, {"r": 0.24 + (i % 5) * 0.09})
 	for i in 14: add("d_bone", 6.0 + fmod(i * 19.1, 76.0), 5.0 + fmod(i * 11.3, 56.0), i * 50, {}, {"s": 1.0 + (i % 3)})
-	for q: Array in [[4, 40], [46, 60], [84, 40], [38, 5], [4, 5]]: add("tree", q[0], q[1], q[0] * 7, {"n": int(q[0]) % 3}, {"s": 2.6, "solid": true})
+	for q: Array in TREES: add("tree", q[0], q[1], q[0] * 7, {"n": int(q[0]) % 3}, {"s": 2.6, "solid": true})
 	for i in 7: # what he'd like to be told
 		var w: String = "GOODBOY"[i]
 		var n := add("d_letter", 24 + i * 5.4 + (3.0 if i > 3 else 0.0), 7.5, 0, {"t": w, "n": i}, {"id": "letter%d" % i, "name": w})
@@ -153,13 +156,28 @@ func _chase(dt: float) -> bool:
 		var n := q + go.limit_length(dt * 7.0)
 		_place("@The Squirrel", Vector3(n.x, 0, n.z))
 		if go.length() < 0.3: _run_to = Vector3.ZERO
-	return d.length() < 4.0
+	return d.length() < 4.0 and (_run_to == Vector3.ZERO or not _under_tree(q) and not _under_tree(you())) # and not where nobody'd see it
+
+
+## Whether one of the big trees comes between that spot and the camera.
+func _under_tree(q: Vector3) -> bool:
+	for t: Array in TREES:
+		var d := Vector2(t[0] - q.x, t[1] - q.z)
+		var near := (d.x + d.y) * 0.7071 # how much nearer the camera it is
+		if absf(d.x - d.y) * 0.7071 < 6.0 and near > -3.0 and near < 20.0: return true
+	return false
+
 
 var _run_to := Vector3.ZERO
 
 
 func _caught(_id: String) -> void:
 	Sound.play("caught")
+	var here := PI / 4 # where it's looked at from. They turn to each other, but not so far that there's only a tail to see
+	var over := at("@The Squirrel") - you()
+	var turn := atan2(over.x, over.z)
+	node("@The Squirrel").rotation.y = here + clampf(angle_difference(here, turn + PI), -0.9, 0.9)
+	g.you.turn(here + clampf(angle_difference(here, turn), -0.9, 0.9))
 	await g.talk([["The Squirrel", "..."], ["Biscuit", "..."], ["The Squirrel", "You caught me."], ["Biscuit", "I CAUGHT YOU."], ["The Squirrel", "Nobody's ever caught me. I don't... what happens now?"], ["Biscuit", "I DON'T KNOW. I NEVER GOT THIS FAR."], ["The Squirrel", "...Do you want to just sit here a bit?"], ["Biscuit", "YES PLEASE."],
 		"They sit there a bit. It's a lovely evening.", ["The Squirrel", "What was it all for, then? The balls, and me?"], ["Biscuit", "I need to ask The Boots something."], ["The Squirrel", "Oh, pal. After all these years. Just ASK them."]])
 

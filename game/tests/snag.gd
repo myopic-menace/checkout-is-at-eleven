@@ -3,7 +3,7 @@ extends Node
 ## half each way, and it counts where you stand still though there's room to go by, an arm's length to the side.
 ## godot --headless --fixed-fps 60 --path game res://tests/snag.tscn -- --window [--only=town,dream_tide] [--list]
 ## With --ride it's on the cart. With --pick it walks up to everything there is to use, and looks at what the button offers.
-## With --press it's the button, a step too soon.
+## With --press it's the button, a step too soon. With --talk it goes up to everybody in town, from four sides, and looks at the picture.
 
 const DT := 1.0 / 60.0
 const SIDE := 0.4
@@ -40,6 +40,7 @@ func _ready() -> void:
 	if has("ride"): await ride()
 	elif has("pick"): await pick()
 	elif has("press"): await press()
+	elif has("talk"): await talk()
 	else: await feet()
 
 
@@ -259,3 +260,51 @@ func press() -> void:
 		g._reach(DT)
 		ok = ok and (g.busy > 0) != late
 	done(ok, "a press that's a step too soon counts, and one that's long gone doesn't")
+
+
+func talk() -> void:
+	var p := await to("town")
+	g.set_process(true)
+	var across := g.stage.cam.global_basis.x
+	var toward := Vector3(1, 0, 1).normalized()
+	var n := 0
+	var far := 0
+	var stuck := 0
+	var hid := 0
+	var cart := 0
+	for hour: float in [9.0, 14.0, 20.0]:
+		G.hour = hour
+		g.story.town.settle()
+		for who: String in p.folk.keys():
+			for side: Vector3 in [toward, -toward, across * Vector3(1, 0, 1), -across * Vector3(1, 0, 1)]:
+				var q: Person = p.folk.get(who)
+				if q == null or not q.is_visible_in_tree(): continue
+				var from := q.position + side.normalized() * 1.3
+				if p.hits(from, 0.26) or not p.clear(from, q.position + side.normalized() * 0.5): continue
+				g.busy = 0
+				g.put_you(from, rad_to_deg(atan2(-side.x, -side.z)))
+				for i in 40: await get_tree().process_frame
+				g.talk([[who, "Beds first. Everything else is only what happens between beds."], ["You", "Right."]])
+				for i in 90: await get_tree().process_frame
+				n += 1
+				var d := (g.you.position - q.position) * Vector3(1, 0, 1)
+				var c := (g.cart.position - q.position) * Vector3(1, 0, 1)
+				var where := "%s at %d, from %s" % [who, int(hour), Vector2(side.x, side.z).snapped(Vector2.ONE * 0.1)]
+				var on: Vector2 = g.stage.cam.unproject_position(q.global_position + Vector3(0, 0.9, 0)) / Vector2(g.stage.cam.get_viewport().get_visible_rect().size)
+				if g._came <= 0.0 or g._how_close >= 0.98 or not Rect2(0.1, 0.05, 0.8, 0.72).has_point(on):
+					far += 1
+					if has("list"): print("  FAR ", where, " ", on, " ", g._how_close)
+				if p.hits(g.you.position, 0.2):
+					stuck += 1
+					if has("list"): print("  IN A WALL ", where)
+				if absf(d.dot(across)) < 0.4 and d.dot(toward) > 0.0:
+					hid += 1
+					if has("list"): print("  YOU ", where)
+				if g.cart.visible and absf(c.dot(across)) < 0.7 and c.dot(toward) > 0.0 and c.dot(toward) < 2.2:
+					cart += 1
+					if has("list"): print("  CART ", where)
+				for i in 12:
+					g.ui.advanced.emit()
+					await get_tree().process_frame
+	print("TALKS %d: %d not in the picture, %d with you in something, %d with you in the way, %d with the cart in the way" % [n, far, stuck, hid, cart])
+	done(n > 40 and far == 0 and stuck == 0 and hid * 12 <= n and cart * 12 <= n, "you can see who you're talking to")
