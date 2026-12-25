@@ -113,11 +113,47 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
+	# harder, doorsteps and errands are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "mapped", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, mapped, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
-		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
+	var parts: Array[Callable] = [ # one to a line, so two people can each add one
+		making,
+		pages,
+		sticks,
+		pushing,
+		finds,
+		games,
+		twists,
+		others,
+		cart,
+		riding,
+		nudging,
+		quick,
+		left,
+		facts,
+		endings,
+		saving,
+		oneday,
+		again,
+		motel,
+		jobs,
+		cabinet,
+		unlike,
+		street,
+		days,
+		mapped,
+		resting,
+		clicking,
+		strolling,
+		calling,
+		borrowed,
+		harder,
+		doorsteps,
+		errands,
+		valley,
+	]
+	if only != "" and not some[0] in ["making", "pages"]: await jump("maureen")
+	for part in parts:
+		if only == "" and not part in [harder, doorsteps, errands] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
 	get_tree().quit(bad)
@@ -133,8 +169,8 @@ func making() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(40)
 	check(page() is Maker, "a new housekeeper gets made")
-	await press(JOY_BUTTON_DPAD_UP) # round to the bottom and back
-	await press(JOY_BUTTON_DPAD_DOWN)
+	check((page() as Maker).rows[(page() as Maker).at][0] == "done", "somebody who'd rather just begin can")
+	await press(JOY_BUTTON_DPAD_DOWN) # round from the bottom to the top
 	await press(JOY_BUTTON_A)
 	await frames(4)
 	check(page() is Slots.Naming, "A on the name opens the letters")
@@ -149,6 +185,7 @@ func making() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(40)
 	var m := page() as Maker
+	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_DPAD_DOWN)
 	var was: int = m.pick.skin
 	await press(JOY_BUTTON_DPAD_RIGHT)
@@ -982,6 +1019,92 @@ func endings() -> void:
 		print(l.filter(func(q: Variant) -> bool: return q is String)[0])
 
 
+## What a small game does back, on every level: a corner that pings off, wind, socks that swap places, somebody sat on the plates, and another go.
+func twists() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	var was := Settings.level
+	var ways := [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT]
+	for level in 4:
+		Settings.level = level
+		run.call(Small.Bed.new({}))
+		await frames(70)
+		var bed := page() as Small.Bed
+		var pressed := 0
+		while not bed.ended and pressed < 60:
+			await press(ways[bed.todo[bed.n]])
+			pressed += 1
+		await frames(100)
+		check(score[0] == 1.0 and page() == null, "level %d: a bed can be made, in %d corners" % [level, pressed])
+		run.call(Small.Stars.new({"head": "Pegging out", "name": "The Sock", "stars": [Vector2(0.1, 0.1), Vector2(0.5, 0.1), Vector2(0.9, 0.1), Vector2(0.9, 0.9), Vector2(0.5, 0.9)]}))
+		await frames(70)
+		var st := page() as Small.Stars
+		st.n = 2
+		st.next_gust = 0.0
+		await frames(20)
+		check(st.gust > 0.0, "level %d: the wind gets up" % level)
+		for i in 400:
+			if st.gust <= 0.0: break
+			await frames(1)
+		check(st.gust <= 0.0, "level %d: and drops" % level)
+		for i in range(2, 5):
+			st.at = i
+			await press(JOY_BUTTON_A)
+		check(st.ended, "level %d: and it can all be pegged" % level)
+		await frames(260)
+		run.call(Small2.Pairs.new({"n": 6}))
+		await frames(70)
+		var pairs := page() as Small2.Pairs
+		var moved := 0
+		for i in 80:
+			if not is_instance_valid(pairs) or pairs.ended: break
+			var to := pairs.cards.find_custom(func(q: Array) -> bool: return not q[2]) if pairs.up.is_empty() else -1
+			for k in pairs.cards.size(): if to < 0 and k != pairs.up[0] and pairs.cards[k][0] == pairs.cards[pairs.up[0]][0]: to = k
+			pairs.at = to
+			await press(JOY_BUTTON_A)
+			await frames(85)
+			if is_instance_valid(pairs): moved = pairs._slid
+		await frames(160)
+		check(score[0] > 0.0 and moved == [0, 1, 1, 2][level], "level %d: socks can be paired, with %d swaps" % [level, moved])
+		run.call(Small2.Balance.new({"n": 9}))
+		await frames(70)
+		var arm := page() as Small2.Balance
+		var sat := 0.0
+		for i in 3600:
+			if arm.ended: break
+			stick(Vector2(clampf(-(arm.lean * 3.0 + arm.pace * 1.6), -1, 1), 0))
+			await frames(1)
+			sat = arm.perch
+		stick(Vector2.ZERO)
+		check(arm.ended and sat >= 1.0 and arm.drops < 3, "level %d: plates can be carried with somebody on them, dropping them %d times" % [level, arm.drops])
+		await frames(160)
+		check(page() == null, "level %d: and that's that" % level)
+	Settings.level = was
+	for yes: bool in [true, false]: # a poor one's offered again, once, and the better one counts
+		run.call(Small2.Balance.new({"n": 9}))
+		await frames(70)
+		var arm := page() as Small2.Balance
+		check(arm.fuss != null, "bits can fly")
+		arm.end(0.2)
+		await frames(60)
+		check(page() is Mini.Menu and score[0] < 0.0, "a poor go can be had again")
+		if not yes: await press(JOY_BUTTON_DPAD_DOWN)
+		await press(JOY_BUTTON_A)
+		await frames(70)
+		if yes:
+			check(page() is Small2.Balance and page() != arm and not page().ended, "and it starts from the beginning")
+			(page() as Mini).end(0.1)
+			await frames(30)
+		check(score[0] == 0.2 and page() == null, "and the better one counts, and it isn't asked twice" if yes else "and it needn't be")
+	run.call(Small2.Balance.new({"n": 9, "once": true}))
+	await frames(70)
+	(page() as Mini).end(0.2)
+	await frames(30)
+	check(score[0] == 0.2 and page() == null, "some are only done once")
+
+
 ## What a quick thumb does: out of a page before it's finished arriving, and out of a night before it's over.
 func quick() -> void:
 	await jump("room7")
@@ -1717,9 +1840,17 @@ func mapped() -> void:
 	check(b.tab == 3 and "camera" in b.marks[b.on].goal, "and show it on the map")
 	await press(JOY_BUTTON_B)
 	G.flags.erase("follow")
-	G.keeps.erase("camera")
+	G.keeps.append_array(["teeth", "slipper", "mitten"])
 	await frames(40)
 	check(page() == null and g.busy == 0, "and it shuts")
+	check(s.town.errands().size() > 1 and g.ui.extra.size() == 1, "however much there is to do, there's one pink arrow")
+	for who: String in s.town.errands():
+		if not g.place.things.has(who): continue
+		g.put_you(g.place.things[who].at + Vector3(0.6, 0, 0.6))
+		await frames(3)
+		var beside_it: bool = g.ui.target != null and Vector2(g.ui.target.x - g.place.things[who].at.x, g.ui.target.z - g.place.things[who].at.z).length() < 3.0
+		check(beside_it != (s._pinned == who), "it's on the nearest, unless the yellow one's there (%s, %s)" % [who, s._pinned])
+	for k: String in ["camera", "teeth", "slipper", "mitten"]: G.keeps.erase(k)
 
 
 ## The machine in the diner: what you've met is on it, it gets harder, three misses is the end of it, and it can be left at any time.
@@ -2049,6 +2180,82 @@ func clicking() -> void:
 		c.end(1.0, 0.0)
 		await frames(10)
 		await read_on()
+
+
+## The jobs that take you farther from the motel: their small games, played well, badly and not at all, and a tour that's got to keep up.
+func errands() -> void:
+	var was := Settings.level
+	for level in 4:
+		Settings.level = level
+		for how: String in ["well", "badly", "asleep"]:
+			var c: Mini = load("res://favors/cross.gd").Stop.new({})
+			add_child(c)
+			c.set_process(false)
+			var secs := 0.0
+			var think := 0.0
+			while not c.ended and secs < 200.0:
+				think -= 1.0 / 60
+				if think < 0.0 and how != "asleep":
+					think = 0.35 if how == "well" else 0.8
+					var worst := 0 if c.cars[0].calm + c.cars[0].far < c.cars[1].calm + c.cars[1].far else 1
+					if how == "badly" and randf() < 0.4: worst = 1 - worst
+					c.side = [-1, 1][worst]
+				c.step(1.0 / 60)
+				secs += 1.0 / 60
+			print("stop, level %d, %s: %.0f seconds, into its shell %d times" % [level, how, secs, c.hides])
+			check(c.ended and (secs < 50.0 if how != "asleep" else true) and (how != "well" or c.hides <= [1, 2, 4, 6][level]), "it gets across, on %d, played %s" % [level, how])
+			c.queue_free()
+			if how == "asleep": continue
+			c = load("res://favors/chips.gd").Rock.new({})
+			add_child(c)
+			c.set_process(false)
+			secs = 0.0
+			think = 0.0
+			var push := InputEventAction.new()
+			push.action = "g_use"
+			push.pressed = true
+			while not c.ended and secs < 200.0:
+				think -= 1.0 / 60
+				if think < 0.0 and c.slips < 3 and (c.v > 0.1 or absf(c.a) < 0.05 and absf(c.v) < 0.1 or how == "badly" and randf() < 0.012):
+					think = 0.9 if how == "well" else 0.5
+					c._input(push)
+				if how == "badly" and c.slips == 3 and c.fell == 0.0 and randf() < 0.003: c._input(push)
+				c.step(1.0 / 60)
+				secs += 1.0 / 60
+			print("rock, level %d, %s: %.0f seconds" % [level, how, secs])
+			check(c.ended and secs < (30.0 if how == "well" else 90.0), "the bag comes down, on %d, played %s" % [level, how])
+			c.queue_free()
+	Settings.level = was
+	await jump("rest")
+	G.flags["favors"] = {"tour": {"n": 2, "day": 0}}
+	g.story.town._part = ""
+	g.story.town.settle()
+	g.put_you(Vector3(10, 0, 43), 90)
+	await frames(30)
+	var p := g.place
+	check(p.folk.has("Bernice") and p.folk.has("Wendell") and p.folk.has("Hal"), "the tour's all there")
+	for to: Vector3 in [Vector3(56, 0, 40), Vector3(64.5, 0, 33), Vector3(79, 0, 49), Vector3(68.5, 0, 14), Vector3(89, 0, 34)]:
+		var bad_ := 0
+		var far := 0.0
+		var way := p.path(g.you.position, p.nearest_free(to))
+		check(way.size() > 1, "there's a way to %s" % to)
+		for q in way:
+			while (q - g.you.position).slide(Vector3.UP).length() > 0.1:
+				g.you.position += ((q - g.you.position) * Vector3(1, 0, 1)).limit_length(4.6 / 60)
+				await frames(1)
+				for who: String in ["Bernice", "Wendell", "Hal"]:
+					far = maxf(far, p.folk[who].position.distance_to(g.you.position))
+					if p.hits(p.folk[who].position, 0.02): bad_ += 1
+		await frames(120)
+		var near: bool = ["Bernice", "Wendell", "Hal"].all(func(who: String) -> bool: return p.folk[who].position.distance_to(g.you.position) < 5.6)
+		check(near and far < 14.0 and bad_ < 20, "they keep up as far as %s (%.1f behind at most, %d times in a wall)" % [to, far, bad_])
+	g.put_you(Vector3(12, 0, 42), 0) # and off you go on the map
+	await frames(30)
+	check(p.folk.Hal.position.distance_to(g.you.position) < 5.0, "and they catch up")
+	g.story.town._part = ""
+	g.story.town.settle()
+	await frames(10)
+	check(p.folk.Hal.position.distance_to(g.you.position) < 5.0, "and stay there, when the time of day moves on")
 
 
 func resting() -> void:
@@ -2656,3 +2863,60 @@ func valley() -> void:
 	await read_on()
 	await frames(20)
 	check(G.did("eleven_corners:corner1") and g.busy == 0 and d.p.folk["Mr. Tuttle"].visible, "it can be skipped, and nobody's gone missing")
+
+
+## What people say about a thing before it's happened and after, and what they say as you go by.
+func street() -> void:
+	var s := g.story
+	for day: int in NotYet.TILL: for who: String in NotYet.TILL[day]:
+		var q: Array = NotYet.TILL[day][who]
+		var l: Array = []
+		for t: Dictionary in [Days.TALK, Week.TALK, Later.TALK, Staff.TALK, Finale.TALK]: l += t.get(who, {}).get(day, [])
+		var those := l.filter(func(w: Variant) -> bool: return w is String and w.begins_with(q[1]))
+		check(s.index.has(q[0]) and those.size() == 1, "day %d, %s waits for \"%s\"" % [day, who, q[0]])
+		if not s.index.has(q[0]) or those.is_empty(): continue
+		G.day = day
+		s.n = s.index[q[0]]
+		var before := s.days.lines(who)
+		s.n += 1
+		check(not those[0] in before and before.size() > 0 and those[0] in s.days.lines(who), "and then says it")
+	await jump("room5b")
+	s = g.story
+	G.day = 5
+	s.town.settle()
+	check(G.place == "town" and G.day == 5, "day five, in town (%s %d)" % [G.place, G.day])
+	var far := []
+	for m: Array in Neighbors.MEET: # somewhere in the day they've got to be near enough to each other
+		var near := ["am", "pm", "eve"].any(func(part: String) -> bool:
+			var a: Array = Town.SPOTS[m[0]].get(part, [])
+			var b: Array = Town.SPOTS[m[1]].get(part, [])
+			return not a.is_empty() and not b.is_empty() and Vector2(a[0], a[1]).distance_to(Vector2(b[0], b[1])) < Neighbors.APART)
+		if not near and not (m[0] + "-" + m[1]) in far: far.append(m[0] + "-" + m[1])
+	check(far.is_empty(), "everybody who talks to somebody can reach them %s" % [far])
+	for what: String in Neighbors.SAW: check(Neighbors.SAW[what].has("") and Neighbors.SAW[what].keys().all(func(w: String) -> bool: return w == "" or Neighbors.PASS.has(w)), "anybody could have seen it: " + what)
+	var nb := s.neighbors
+	s.now = {"id": "rest", "goal": "", "at": "nowhere"}
+	G.flags.erase("street")
+	G.flags.erase("saw")
+	g.put_you(g.place.folk["Bev"].position + Vector3(-1.0, 0, 3.4), 0.0)
+	await frames(30) # whoever's out of sight isn't drawn
+	nb.saw("bell")
+	check(G.flags.get("saw", {}).has("bell"), "somebody saw that")
+	check(nb.brought_up(G.flags.saw.bell[0]) == "", "and doesn't say so right away")
+	nb._hush = 0.0
+	g.ui.quiet()
+	var heard := []
+	for i in 1500:
+		await frames(1)
+		for b: Array in g.ui.barks: if not b[1].text in heard: heard.append(b[1].text)
+	check(heard.size() >= 2 and heard.size() <= 12, "two people carry on talking, and then it's quiet (%s)" % [heard])
+	await snap("street")
+	G.flags.saw = {"bell": ["Bev", 4.0, "eve"]}
+	nb._on = {}
+	nb._hush = 0.0
+	g.ui.quiet()
+	g.put_you(g.place.folk["Bev"].position + Vector3(0, 0, 2.6), 180.0)
+	await frames(8)
+	check(g.ui.barks.size() == 1 and "last night" in g.ui.barks[0][1].text, "and it comes up the day after (%s)" % [g.ui.barks.map(func(b: Array) -> String: return b[1].text)])
+	await snap("street2")
+	check("bell" in G.flags.street, "and only the once")

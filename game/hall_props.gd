@@ -22,6 +22,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if o.get("wet", false): # it's been painted on, and not by anybody with a small brush
 				m.box(v(0, 1.72, 0.145), v(0.5, 0.3, 0.02), c.lightened(0.2)).say(v(0, 1.72, 0.16), v(0, 0, -6), "12", 0.26, WHITE, "title")
 				for i in 4: m.bar(v(-0.18 + i * 0.12, 1.58, 0.15), v(-0.18 + i * 0.12, 1.4 - (i * 7 % 4) * 0.07, 0.15), 0.018, WHITE)
+		"hw_end": # where it stops: a wall to hang the last door on, and nothing at all behind it
+			m.size = v(0, 0, 0)
+			m.box(v(0, 1.3, -0.05), v(5.0, 2.6, 0.1), Color("d8a850"), 8).box(v(0, 0.09, 0.01), v(5.0, 0.18, 0.05), Color("5a2a1a"), 1)
+			m.box(v(-0.05, 1.1, -12.1), v(5.3, 3.1, 24.0), Color("050308"))
 		"hw_writing": # in pencil, on the wallpaper
 			m.box(v(0, 1.3, 0.005), v(1.5, 0.95, 0.01), Color("e8bc62"), 8)
 			m.say(v(-0.5, 1.52, 0.02), v(0, 0, 3), "%d." % n if n > 0 else "", 0.3, Color("4a3a4a"), "title")

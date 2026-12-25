@@ -102,4 +102,14 @@ func _asking() -> void:
 			p._never_mind()
 		check(asked > 5 and long.is_empty(), "there's room to ask for every new %s%s" % [["key", "button"][h], "" if long.is_empty() else ", but not for " + str(long)])
 	Mini.noted = null
+	g.close_top()
+	g.story.rounds.sandbox.page(true)
+	for i in 3: await get_tree().process_frame
+	var m := _page(g) as Mini.Menu
+	var room := m.row_rect(1).size.x - 18 - 54 - 6 # what's left between the edge and the arrows
+	var wide := []
+	for k: String in Sandbox.RULES: for w: String in Sandbox.SAID:
+		var s := "%s: %s" % [w, Sandbox.RULES[k][0].to_lower()]
+		if Kit.ui.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x > room: wide.append(s)
+	check(wide.is_empty(), "every odd rule fits its row%s" % ["" if wide.is_empty() else ", but not " + str(wide)])
 	await _shut(g)

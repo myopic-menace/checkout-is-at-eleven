@@ -66,7 +66,7 @@ static func away(i: int) -> bool:
 ## When there's no room left, or it isn't allowed. Nothing's lost by it.
 static func sorry(g: Game, what: String) -> void:
 	Sound.play("bad")
-	g.ui.over.add_child(Mini.Menu.new({"head": "That didn't work", "sub": what + " The disk may be full. What was there before is still there.", "rows": [["All right", g.close_top]], "back": g.close_top, "shade": 0.8}))
+	g.ui.over.add_child(Mini.Menu.new({"head": "That didn't work", "sub": what + " The disk may be full. Nothing's been lost.", "rows": [["All right", g.close_top]], "back": g.close_top, "shade": 0.8}))
 
 
 static func label(d: Dictionary) -> String:
@@ -271,6 +271,9 @@ class Naming extends Mini:
 
 	func done() -> void:
 		if words() == "":
+			if o.has("then"): # nothing spelled: they keep the name they had
+				out()
+				return
 			_no = 1.6
 			Sound.play("bonk", -10.0)
 			return
@@ -307,6 +310,6 @@ class Naming extends Mini:
 				middle(c.get_center() + Vector2(0, 60), "-", 24, UI.DIM)
 		draw_rect(done_at(), Color(1.0, 0.3, 0.42, 0.85))
 		middle(done_at().get_center() + Vector2(0, 9), "%s   That's it" % ("Enter" if not Controls.pad else Controls.key("use")), 25, Color.WHITE, Kit.bold)
-		var how := "Type it. Enter when it's right, Esc to leave it as it was." if not Controls.pad else "%s: up and down for the letter, across for the next.    %s rubs one out    %s leaves it as it was" % [Controls.key("move"), Controls.key("tool"), Controls.key("back")]
+		var how := "Type it. Enter: done     Esc: leave it" if not Controls.pad else "%s: up and down for the letter, across for the next.    %s rubs one out    %s leaves it as it was" % [Controls.key("move"), Controls.key("tool"), Controls.key("back")]
 		if _no > 0.0: how = "It wants a letter in it. Any will do."
 		middle(Vector2(size.x / 2, size.y / 2 + 190), how, 21, UI.DIM if _no <= 0.0 else UI.AMBER)

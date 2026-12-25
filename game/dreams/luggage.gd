@@ -23,7 +23,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "odette", "goal": "Find the guest in Room 9", "sub": "Look for somebody checking her watch against her other watch.", "at": "@Odette", "do": _odette},
-		{"id": "form", "goal": "Get the claim form stamped", "sub": "Windows A, B and C. The belts go around.", "at": ["desk0", "desk1", "desk2"], "do": _stamp},
+		{"id": "form", "goal": "Get the claim form stamped", "sub": "Windows A, B and C. The belts go around.", "at": ["desk0", "desk1", "desk2"], "arrow": _window, "do": _stamp},
 		{"id": "case", "goal": "Pick out Odette's suitcase", "sub": "Red. A dent in one corner. It hums when it's nervous.", "at": "hers", "hide": true, "arrow": func() -> Variant: return Vector3(HUB.x, 3, HUB.y) if you().distance_to(Vector3(HUB.x, 0, HUB.y)) > 13.0 else null, "verb": "Take this one", "do": _case},
 		{"id": "sit", "goal": "Find Odette somewhere to sit", "sub": "There's a blanket under the tree.", "at": "picnic", "do": _sit},
 		{"id": "nothing", "goal": "Do nothing", "sub": "Just for a bit. Don't touch anything. Stand there.", "start": func() -> void: _still = 0.0, "live": _nothing, "do": _done},
@@ -77,7 +77,7 @@ func build() -> void:
 	add("swing", 24, 8, 30, {}, {"solid": true}); add("birdbath", 9, 20, 0, {}, {"solid": true}); add("d_cat", 20.2, 15.4, 30, {}, {"id": "cat", "name": "A cat"})
 	add("d_sun", 6, 5, 45, {}, {"y": 9.0}); add("bulb", 16, 14, 0, {"lc": "ffe8a0", "e": 3.0, "r": 20.0}, {"y": 7.0})
 	bed(24, 19, 0, "ffe08a", true)
-	soap("soap_shell", 95.6, 25.4)
+	soap("soap_shell", 93.0, 24.0)
 	lines = {"@Odette": [[["Odette", "I've got a connection in ten minutes. I've always got a connection in ten minutes."]]], "@The Case": [[["The Case", "Not me. I'm carry-on."]], [["The Case", "I've been waiting for my person since the summer. I expect there's a line."]]],
 		"board": ["LISBON: BOARDING. LISBON: BOARDED. LISBON: BORED. YAWNING GAP: ON TIME."], "cat": ["It's asleep. It's been asleep since 1989."], "picnic": ["Lemonade, two plates, one crossword, four across missing."]}
 	_still = 0.0
@@ -128,6 +128,12 @@ func _odette(_id: String) -> void:
 		["Odette", "...I'd have to look at the photographs. I was mostly taking the photographs."], ["Odette", "It's red. It's got a dent in the corner. It hums when it's nervous. They've given me this form, and it's got three empty boxes on it."]])
 
 
+## A, then B, then C: it's the way the belts go. Backward's twice the walk.
+func _window() -> Vector3:
+	for i in 3: if not G.did("luggage_form:desk%d" % i): return at("desk%d" % i) + Vector3(0, 4.2, 0)
+	return at("desk2")
+
+
 func _stamp(id: String) -> void:
 	await g.talk({"desk0": [["The Clerk", "Window A. Is this about a lost item, or a lost idea?"], ["You", "A suitcase."], ["The Clerk", "Suitcases are Window A. This is Window A. I'll need to see the suitcase."], ["You", "It's lost."], ["The Clerk", "Then how do I know it's a suitcase?"], ["You", "...It hums."], ["The Clerk", "Oh, THAT one. Bless its heart."]],
 		"desk1": [["The Clerk", "Window B. Good morning. We haven't met."], ["You", "You were just at another window. You've got a mustache on."], ["The Clerk", "I have ALWAYS had this mustache."], "It's a pine needle. It's coming off on one side.", ["The Clerk", "Reason for travel?"], ["You", "I'm the housekeeper."], ["The Clerk", "\"Fleeing\". Lovely."]],
@@ -150,7 +156,7 @@ func _case(_id: String) -> void:
 
 func _sit(_id: String) -> void:
 	after("luggage_sit")
-	await g.talk([["Odette", "I'll just perch. I've got a..."], ["Odette", "..."], ["Odette", "There's no departures board."], ["You", "No."]])
+	await g.talk([["Odette", "I'll just perch. I've got a..."], ["Odette", "...There's no departures board."], ["You", "No."]])
 	var i := await g.ask("Odette", "Then how do I know when it's over?", ["\"You sit there till it is.\"", "\"Somebody gets cold, usually.\"", "\"An ant comes.\""])
 	G.flags["said_luggage"] = i
 	await g.talk([[["Odette", "That's DREADFUL."]], [["Odette", "And then we leave?"], ["You", "Then somebody goes and gets a cardigan."], ["Odette", "And THEN we leave?"], ["You", "Then you've got a cardigan."]], [["Odette", "Is there a schedule?"], ["You", "There's an ant."], "She looks at her watch. She looks at the blanket.", ["Odette", "He's EARLY."]]][i]

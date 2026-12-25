@@ -59,15 +59,16 @@ func begin() -> void:
 	else:
 		pick.name = randi() % NAMES.size()
 		called = NAMES[pick.name]
+		at = rows.size() - 1 # somebody's been made already. Anybody who'd rather just begin can
 	_view = SubViewport.new()
 	_view.size = Vector2i(260, 330)
 	_view.own_world_3d = true
 	add_child(_view)
 	var c := Camera3D.new()
 	c.projection = Camera3D.PROJECTION_ORTHOGONAL
-	c.size = 2.5
+	c.size = 2.95 # room for the tallest of them, in the tallest hat
 	_view.add_child(c)
-	c.look_at_from_position(Vector3(0, 1002.1, 5), Vector3(0, 1001.0, 0))
+	c.look_at_from_position(Vector3(0, 1002.3, 5), Vector3(0, 1001.2, 0))
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = Color("17303a")
@@ -215,4 +216,4 @@ func _draw() -> void:
 				draw_circle(dot, 9.5 if j == pick[k] else 6.5, Color(1, 1, 1, 0.55)) # or the dark ones aren't there at all
 				draw_circle(dot, 8 if j == pick[k] else 5, Color(str(list(k)[j])))
 				if j == pick[k]: draw_arc(dot, 10, 0, TAU, 20, Color.WHITE, 2)
-	middle(Vector2(size.x / 2, size.y / 2 + (340 if size.y < 760 else 350)), "%s to spell your own name, or %s for one of these." % [Controls.key("use"), Controls.key("move")] if at == 0 else "%s to choose, %s for a surprise, %s to leave. You can change your mind at the mirror in your room." % [Controls.key("move"), Controls.key("tool") if Controls.pad else "Surprise me", Controls.key("back")], 20, UI.TEXT)
+	middle(Vector2(size.x / 2, size.y / 2 + (340 if size.y < 760 else 350)), "%s to spell it, or %s for one of these." % [Controls.key("use"), Controls.key("move")] if at == 0 else "%s to choose, %s for a surprise, %s to leave. Your mirror changes it later." % [Controls.key("move"), Controls.key("tool") if Controls.pad else "Surprise me", Controls.key("back")], 20, UI.TEXT)
