@@ -198,12 +198,12 @@ class Nod extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or gone > 0.0 or t < 0.3 or not pressed(e): return
 		get_viewport().set_input_as_handled()
-		if _hit <= 0.0 and absf(k - 0.5) < Settings.by(0.19, 0.12):
+		if _hit <= 0.0 and absf(k - 0.5) < Settings.by(0.23, 0.17):
 			_hit = 0.5
 			got += 1
 			lid = maxf(0.0, lid - 0.3)
 			Sound.play("baa", -6.0, 0.9 + n * 0.05)
-		elif _hit <= 0.0: # that was only you, nodding
+		elif _hit <= 0.0 and (k < 0.5 or k > 0.5 + Settings.by(0.23, 0.17) + 0.08): # that was only you, nodding. A bit late is only late
 			lid = minf(0.9, lid + 0.08)
 			Sound.play("pop", -14.0, 0.6)
 
@@ -238,7 +238,7 @@ class Nod extends Mini:
 		draw_set_transform(Vector2(mid.x, mid.y), 0.0, Vector2(1.7, 1.7)) # all of it from the middle, and big
 		var x := (k - 0.5) * 560.0
 		var y := 40.0 - maxf(0.0, sin(clampf((k - 0.15) / 0.7, 0.0, 1.0) * PI)) * (165.0 if n == 2 else 120.0) # the third can really jump
-		var on := absf(k - 0.5) < Settings.by(0.19, 0.12)
+		var on := absf(k - 0.5) < Settings.by(0.23, 0.17)
 		draw_rect(Rect2(-74, 4, 148, 50), Color("c24a4a")) # it's a fence. Don't tell it that it's a sofa
 		draw_rect(Rect2(-74, 46, 148, 30), Color("a83a3a"))
 		draw_rect(Rect2(-1, 46, 2, 30), Color("7a2028"))
