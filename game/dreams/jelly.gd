@@ -236,7 +236,7 @@ func _tell(_id: String) -> void:
 	await g.talk(["It goes off like a brass band falling into a swimming pool. Every mesa in the canyon goes up, and comes down, and goes up again.", ["The Cherries", "(a long way off) SO THAT'S IT!"], ["The Grapes", "WE SAID SO! SIX OF US SAID SO!"]])
 	g.cam_back()
 	g.stage.shake = 0.4
-	await g.talk([["The Canyon", "Oh. Oh, that's better. Oh, I've needed that."], ["Imani", "(from the rock) WHAT DID IT SAY?"], ["You", "I'll tell you at checkout!"], ["The Canyon", "Do you know, I never felt like I could? Everybody's so careful round here. Everybody whispers."], ["You", "Who told it to you? The joke?"], ["The Canyon", "Him. The big fellow. He said it wasn't finished yet."]])
+	await g.talk([["The Canyon", "Oh. Oh, that's better. Oh, I've needed that."], ["Imani", "(from the rock) WHAT DID IT SAY?"], ["You", "I'll tell you at checkout!"], ["The Canyon", "Do you know, I never felt like I could? Everybody's so careful around here. Everybody whispers."], ["You", "Who told it to you? The joke?"], ["The Canyon", "Him. The big fellow. He said it wasn't finished yet."]])
 
 
 func _bed(_id: String) -> void:

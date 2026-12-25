@@ -25,8 +25,8 @@ func steps() -> Array:
 		{"id": "chair", "goal": "Talk to the attendant", "sub": "It's a folding chair. It's got a hat on.", "at": "@The Attendant", "do": _chair},
 		{"id": "dust", "goal": "Dust the exhibits", "sub": "Start at the bottom. It's a long way to the top.", "at": ["spoon", "shoe", "cup", "button"], "tool": "duster", "do": _dust, "no": {"vacuum": "It gets the plaque off. You press it back on.", "spray": "\"DO NOT POLISH,\" says the chair. \"It'll see ITSELF.\"", "iron": "It's four floors high. You do a bit of the bottom."}},
 		{"id": "labels", "goal": "Write the labels", "sub": "They've all blown clean. Kit had put the wrong thing on them anyway.", "at": ["lab_spoon", "lab_shoe", "lab_cup", "lab_button"], "verb": "Write one", "do": _label},
-		{"id": "tour", "goal": "Show them round", "sub": "They follow whoever's got the cart. Don't lose Leon.", "start": _doors, "live": _touring, "bot": func() -> Vector3: return _stop(), "arrow": func() -> Vector3: return _stop() + Vector3(0, 1.6, 0), "do": _toured},
-		{"id": "plinth", "goal": "Look at the empty plinth", "sub": "There's one with nothing on. Kit keeps walking round it.", "at": "empty", "verb": "Have a look", "do": _plinth},
+		{"id": "tour", "goal": "Show them around", "sub": "They follow whoever's got the cart. Don't lose Leon.", "start": _doors, "live": _touring, "bot": func() -> Vector3: return _stop(), "arrow": func() -> Vector3: return _stop() + Vector3(0, 1.6, 0), "do": _toured},
+		{"id": "plinth", "goal": "Look at the empty plinth", "sub": "There's one with nothing on. Kit keeps walking around it.", "at": "empty", "verb": "Have a look", "do": _plinth},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's an exhibit. You're allowed.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -110,7 +110,7 @@ var _lost := 0 # how many times it's happened
 var _off := PackedVector3Array()
 ## Who goes off after which stop, where to, what's said to you about it, and what they say when you've come for them.
 const STRAY := {1: ["Leon", Vector3(43.4, 0, 27.0), "Leon's gone. He's standing on the wrong side of a bench, looking at the back of it.", "\"It says 'made in Ohio',\" says Leon. \"I've BEEN there.\""],
-	2: ["Mavis", Vector3(65.4, 0, 31.6), "You're one short. It's Mavis. She's found a lamp post, and she's asking it if it's warm enough.", "\"I was only seeing if it was real,\" says Mavis. \"It's as real as I am.\""],
+	2: ["Mavis", Vector3(65.4, 0, 31.6), "You're one short. It's Mavis. She's found a lamppost, and she's asking it if it's warm enough.", "\"I was only seeing if it was real,\" says Mavis. \"It's as real as I am.\""],
 	3: ["Pim", Vector3(45.0, 0, 46.8), "No Pim. There's a sign that says DO NOT TOUCH, and Pim's touching it.", "\"It didn't say WHY,\" says Pim."]}
 
 
@@ -178,7 +178,7 @@ func _dust(id: String) -> void:
 const LABELS := {"spoon": ["It's a spoon. What does it say under it?", ["Stainless steel, 7 in.", "The one you always go for", "PRICELESS"], 1, [["Kit", "That's what it IS. It isn't what it's LIKE."], ["Kit", "That's it. That's the one. It's got a slightly bent neck, and you'd know it in the dark."], ["Kit", "That's what I had. Everybody read it, and nobody looked up."]]],
 	"shoe": ["And the shoe?", ["Took him to work for nineteen years", "Shoe, left, brown", "Please do not try on"], 0, [["Kit", "And home again. Put \"and home again\"."], ["Kit", "I can see it's a SHOE."], ["Kit", "People will only try it on."]]],
 	"cup": ["And the tea?", ["Beverage, hot", "Circa ten to four", "You were tired, and somebody made it for you"], 2, [["Kit", "I feel as if I've been told off."], ["Kit", "Closer. It IS about ten to four. But that's only when. It's not why."], ["Kit", "..."]]],
-	"button": ["What about the button?", ["Kept, in case", "Button, origin unknown", "Not for sale"], 0, [["Kit", "In a jar. With all the others. In case of WHAT? Nobody knows. That's hope, that is. That's what hope LOOKS like."], ["Kit", "They'll walk straight past that. I nearly did."], ["Kit", "Gil's sent somebody round. He's asked what I'd take for it."]]]}
+	"button": ["What about the button?", ["Kept, in case", "Button, origin unknown", "Not for sale"], 0, [["Kit", "In a jar. With all the others. In case of WHAT? Nobody knows. That's hope, that is. That's what hope LOOKS like."], ["Kit", "They'll walk straight past that. I nearly did."], ["Kit", "Gil's sent somebody around. He's asked what I'd take for it."]]]}
 
 
 func _label(id: String) -> void:

@@ -135,7 +135,7 @@ func _hall13(_id: String) -> void:
 
 func _fourteen(_id: String) -> void:
 	await g.talk([["You", "Maureen. It doesn't WANT to get up."], ["Maureen", "What?"], ["You", "It's comfy. It only thinks it ought to. It thinks it promised."], ["Maureen", "All that time. My mother, with the lamp. \"Don't let it wake.\" And it's lying there going, \"I mustn't sleep in\"."], "She starts to laugh. It isn't a big one. It's rusty. She has to hold on to the bell.",
-		["Maureen", "Well, it can't stop there like that. There's somebody COMING for it. You can see them from the parking lot, love. You can see the HAT."], ["Maureen", "...Kit's in 1. There's a rope. And you'll never guess who's in 9."], "You look round. There's nobody at the night desk. There's a coffee. It's still going round.", ["Maureen", "He took his SHOES off."]])
+		["Maureen", "Well, it can't stop there like that. There's somebody COMING for it. You can see them from the parking lot, love. You can see the HAT."], ["Maureen", "...Kit's in 1. There's a rope. And you'll never guess who's in 9."], "You look around. There's nobody at the night desk. There's a coffee. It's still going around.", ["Maureen", "He took his SHOES off."]])
 
 
 func _kit(_id: String) -> void:
@@ -168,7 +168,7 @@ func _hat() -> void:
 func _wave(_id: String) -> void:
 	_hat()
 	g.cam(Vector3(98, 2, 24), 34.0)
-	await g.talk(["There's the edge of town, and there's the Gap, and there's the sunset going on behind you.", "And there's a hill, with a hat on. It's come round the end of the mesas, sideways, so as not to knock anything. It's got a suitcase.", "It sees you. You're about as big as a crumb, and it sees you."])
+	await g.talk(["There's the edge of town, and there's the Gap, and there's the sunset going on behind you.", "And there's a hill, with a hat on. It's come around the end of the mesas, sideways, so as not to knock anything. It's got a suitcase.", "It sees you. You're about as big as a crumb, and it sees you."])
 	Sound.play("thud", 2.0, 0.35)
 	g.stage.shake = 0.6
 	await g.wait(1.0)
@@ -204,7 +204,7 @@ func _maureen(_id: String) -> void:
 
 func _plan(_id: String) -> void:
 	g.give("globe_bag")
-	await g.talk(["They're all here. There's Nell, and the doctor. There's Leon, in a towel. There's a goose. Everybody's talking, and then everybody stops, and they look at you.", ["You", "It zips."], ["Gil", "What does?"], ["You", "The whole... it's a double. The valley. It's been lying on the one side of it. There's a pillow on the other side, and it's had a ribbon round it since 1911."],
+	await g.talk(["They're all here. There's Nell, and the doctor. There's Leon, in a towel. There's a goose. Everybody's talking, and then everybody stops, and they look at you.", ["You", "It zips."], ["Gil", "What does?"], ["You", "The whole... it's a double. The valley. It's been lying on the one side of it. There's a pillow on the other side, and it's had a ribbon around it since 1911."],
 		"Nobody says anything.", ["You", "It doesn't have to get up. They don't have to go. We don't have to DO anything. It's just got to be told that it's all right, and then it's got to budge up."], ["Dr. Lindqvist", "With the town on it."], ["You", "Yes."], ["Dr. Lindqvist", "How far?"], ["You", "About a bed."], ["Lou", "...I can move the signs."],
 		["Maureen", "Right. Then I want everybody lying DOWN. I'm not having anybody standing on a ladder when it goes. Walt, how many of those beds have got wheels?"], ["Walt", "All of them. I did it Friday. I didn't know why."], ["Maureen", "Main Street. Everybody. Bring a blanket. Bring next door."], ["Maureen", "And you, %s. You do the rounds. And then you go and tell it." % G.called]])
 
@@ -242,7 +242,7 @@ const ENDS := {
 		["Room 11", "...whose are those?..."], ["You", "Mine. They're only a lend."], ["Room 11", "...did you look after ALL of them?..."], ["You", "It's what I do."], ["Room 11", "...yes. yes, it is, isn't it..."]],
 	"back": ["Post", "There's a rustling. It's the mail. It's everybody you ever gave a thing back to. They've all written, and they've all brought it themselves, and they're standing along the edge of the bed with their glasses on.", "They read them out. Harlan does his about the lake. Theo does the one with the dinner in. It's only small things. It's soup, and socks, and who called whom.",
 		["Room 11", "...all that was going on? on top of me?..."], ["You", "All the time."], ["The Other One", "That's better than the SEA."], ["Room 11", "...read the one about the goose again..."]],
-	"loose": ["Parade", "Something goes past you. It's {a}. There's {b}, and {c}, and {d}, and they've got hold of each other, in a line. It's everything you ever opened the door for. They're doing the conga.", "They go round the bed, and over it, and off down the road with the lamps, and wherever they've been it's a bit less like a town that's waiting, and a bit more like a town.",
+	"loose": ["Parade", "Something goes past you. It's {a}. There's {b}, and {c}, and {d}, and they've got hold of each other, in a line. It's everything you ever opened the door for. They're doing the conga.", "They go around the bed, and over it, and off down the road with the lamps, and wherever they've been it's a bit less like a town that's waiting, and a bit more like a town.",
 		["Room 11", "...where are they all GOING?..."], ["You", "I don't know. I never asked."], ["The Other One", "That's the way to do it."], "The Lamplighter picks up his ladder. Mr. Tuttle picks up his brushes. The Misses Pell have gone on ahead. They're running."],
 	"all": ["Ordinary", "They're all here. There's some off your shelf, lighting up the headboard. There's some come with a letter. There's some come through the window, since nobody'd told them about doors.", "You never did have a rule about it. You'd just look at the thing, in your hand, and you'd think: what would YOU like?",
 		["Room 11", "...is it always like this? with people?..."], ["You", "It's different every room."], ["Room 11", "...how do you know what to DO?..."], ["You", "You knock. And then you see."]]}
@@ -295,9 +295,9 @@ func news() -> Array:
 
 const TALK := {
 	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["I've had the vacancy sign on for thirty years. I'm wondering if it's big enough."], 15: ["Look at my hands. Look. Nothing in them."]},
-	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting post."], 14: ["Good... what is it? Afternoon! Good AFTERNOON! I've only ever read about those."], 15: ["I've put the kettle on. I didn't know what else you did."]},
+	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Afternoon! Good AFTERNOON! I've only ever read about those."], 15: ["I've put the kettle on. I didn't know what else you did."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from TULSA. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
-	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them."], 14: ["It walked round my shed. It could've walked on it. It went ROUND."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
+	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them."], 14: ["It walked around my shed. It could've walked on it. It went AROUND."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's the bandstand."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},
 	"Bev": {13: ["There's a cup out on the end of the counter, hon. A big one. In case."], 14: ["All the spoons are pointing EAST."], 15: ["I'm not saying goodbye to anybody. I'm saying what I always say. See you in the morning, hon."]},
 	"Kit": {13: ["I've been trying to do a postcard of it. I can't get it all in. I've got an ankle."], 14: ["That hat. It's got a bird's nest in the band. With BIRDS."], 15: ["I'm not keeping anything of today. I'm just going to have it."]},

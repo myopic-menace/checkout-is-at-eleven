@@ -82,7 +82,7 @@ func build() -> Place:
 	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
 	p.door(68, 17, 0, {"c": "2a7a72"}); p.window(70, 17, 0, 3)
-	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going round. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
+	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going around. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
 	p.put("table", 70.6, 12.6, 0, {}, {"solid": true}); add("laundry", 70.4, 12.6, 0, {}, {"y": 0.75}); add("laundry", 66.4, 14.6, 40); add("d_line", 69.6, 10.4, 0, {}, {"s": 0.45})
 	add("tube", 69.5, 12.5, 0, {"lc": "f0ffe0", "e": 1.6, "r": 8.0}, {"y": 2.4})
 	# the sleep clinic
@@ -102,7 +102,7 @@ func build() -> Place:
 	p.put("stove", 60.4, 25.7, 0, {}, {"solid": true}); p.put("fridge", 62.2, 25.7, 0, {}, {"solid": true}); p.put("counter", 65.0, 25.7, 0, {"on": "coffee"}, {"solid": true})
 	for i in 3: p.put("booth", 59.4 + i * 3.4, 33.4, 0, {"c": "b83038"}, {"solid": true})
 	add("jukebox", 71.0, 26.0, 0, {}, {"id": "jukebox", "name": "The jukebox", "look": "All eleven buttons play the same song. It's a lullaby, sort of. The locals hum it without noticing."})
-	add("arcade", 58.0, 30.4, 90, {"t": "AGAIN?", "c": "8a2a5a"}, {"id": "cabinet", "name": "The cabinet", "solid": true}); p.things["cabinet"].use = true; p.things["cabinet"].verb = "Have a go"
+	add("arcade", 58.0, 30.4, 90, {"t": "AGAIN?", "c": "8a2a5a"}, {"id": "cabinet", "name": "The cabinet", "solid": true}); p.things["cabinet"].use = true; p.things["cabinet"].verb = "Give it a try"
 	add("board", 66.8, 25.1, 0, {"t": "DREAMS ALL DAY"}, {"id": "menu", "name": "The menu", "free": true}); p.things["menu"].reach = 4.4; p.things["menu"].use = true
 	for q: Array in [[60, 31], [65, 31], [70, 31]]: add("bulb", q[0], q[1], 0, {"lc": "ffd090", "e": 1.8, "r": 7.5}, {"y": 2.3})
 	add("neon", 73.4, 36.8, 0, {"t": "DINER", "c": "ff5a7a"}, {"y": 1.4}); add("bulb", 73.4, 38.0, 0, {"lc": "ff6a8a", "e": 2.6, "r": 7.0}, {"y": 2.8})
@@ -165,7 +165,7 @@ func build() -> Place:
 	return p
 
 
-const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind that there's humming. It's got echoes.", 2: "It's cold round the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
+const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind that there's humming. It's got echoes.", 2: "It's cold around the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
 	7: "Scratching. Then a sort of happy thump thump thump.", 8: "Burt. \"IF THAT'S ABOUT THE REFUND, YES.\"", 9: "An announcement, a long way off. \"Would the last passenger...\"", 10: "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it.", 12: "Applause. It stops when you knock, and then there's a cough."}
 
 

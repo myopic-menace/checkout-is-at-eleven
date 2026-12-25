@@ -93,7 +93,7 @@ func _first(_id: String) -> void:
 func _peak(_id: String) -> void:
 	await g.talk([["The Smallest Mountain", "I was! I was singing!"], ["You", "Were you?"], ["The Smallest Mountain", "...I was doing the mouth."], ["The Smallest Mountain", "I'm not really a mountain. I'm four hundred feet. I'm a hill with a good coat. They'll HEAR."]])
 	var i := await g.ask("You", "(It's got snow on its boots. It's trying to look taller.)", ["\"I've only been doing this a week.\"", "\"They can't hear you. That's why they stopped.\"", "\"Mavis thought it was a raffle.\""])
-	await g.talk([["The Smallest Mountain", ["A week? And they let you wave the STICK?", "They stopped... for ME?", "...Did she win?"][i]], ["The Smallest Mountain", "There's a note in the middle nobody does. I hear it every time. I thought everybody could hear it, and they were being polite."], ["You", "I think that one's yours."], ["The Smallest Mountain", "..."], ["The Smallest Mountain", "Will you look at me when it's nearly my go? Not a big look."]])
+	await g.talk([["The Smallest Mountain", ["A week? And they let you wave the STICK?", "They stopped... for ME?", "...Did she win?"][i]], ["The Smallest Mountain", "There's a note in the middle nobody does. I hear it every time. I thought everybody could hear it, and they were being polite."], ["You", "I think that one's yours."], ["The Smallest Mountain", "..."], ["The Smallest Mountain", "Will you look at me when it's nearly my turn? Not a big look."]])
 
 
 func _second(_id: String) -> void:

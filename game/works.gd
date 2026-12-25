@@ -172,7 +172,7 @@ class Paint extends Mini:
 		draw_rect(Rect2(p - Vector2(50, 17), Vector2(100, 34)), c.lightened(0.2))
 		draw_rect(Rect2(p - Vector2(50, 17), Vector2(100, 34)), UI.BACK, false, 3)
 		bar(area.position + Vector2(500, 36), 340, float(done) / (W * H), UI.TEAL)
-		middle(Vector2(area.get_center().x, area.end.y - 22), "Roll it on: %s. Go round the snail." % Controls.key("move"), 21, UI.DIM)
+		middle(Vector2(area.get_center().x, area.end.y - 22), "Roll it on: %s. Go around the snail." % Controls.key("move"), 21, UI.DIM)
 
 
 ## Off the board. Press to jump when the board's low, press to tuck, press to open out. Three judges, and one of them's June.
@@ -533,4 +533,4 @@ class Guests extends Mini:
 			draw_rect(c, Color("fff6e0"))
 			draw_circle(c.position + Vector2(205, 4), 6, Color("3a7ab0"))
 			para(Kit.hand, c.position + Vector2(20, 40), q.note, HORIZONTAL_ALIGNMENT_LEFT, 372, 22, -1, Color("3a2430"))
-		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look round     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("c8a888"))
+		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look around     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("c8a888"))

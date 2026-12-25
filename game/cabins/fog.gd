@@ -20,7 +20,7 @@ func _init() -> void:
 func visit() -> Array:
 	return [[
 		{"id": "hello", "goal": "Find Mrs. Fog", "sub": "She's everywhere. The top bit's by the lamp.", "at": "@Mrs. Fog", "do": _hello},
-		{"id": "boats", "goal": "Find four boats", "sub": "You can't see them. They'll toot. Follow the toot.", "at": ["boat0", "boat1", "boat2", "boat3"], "hide": true, "arrow": _tooting, "verb": "Turn it round", "do": _boat},
+		{"id": "boats", "goal": "Find four boats", "sub": "You can't see them. They'll toot. Follow the toot.", "at": ["boat0", "boat1", "boat2", "boat3"], "hide": true, "arrow": _tooting, "verb": "Turn it around", "do": _boat},
 		{"id": "ask", "goal": "Tell Mrs. Fog they're found", "at": "@Mrs. Fog", "do": _ask}], [
 		{"id": "hello1", "goal": "See how Mrs. Fog is", "at": "@Mrs. Fog", "do": _hello1},
 		{"id": "horns", "goal": "Have a word with the horns", "sub": "Three of them. They're not being very nice.", "at": ["horn0", "horn1", "horn2"], "do": _horn},
@@ -60,7 +60,7 @@ func build() -> void:
 	for i in 34: _puffs.append(add("d_steam", 4.0 + fmod(i * 19.7, 78.0), 4.0 + fmod(i * 11.9, 36.0), i * 40, {}, {"s": 1.6, "y": 0.0}))
 	bed(74.0, 49.0, 0, "c05a7a")
 	lines = {"@Mrs. Fog": [[["Mrs. Fog", "I'm sorry, dear, am I in your way? I'm in everybody's way. I'm in most of Tuesday."]]], "@The Painter": [[["The Painter", "Hold still. No, not you. The sea."]]]}
-	fixes = {"@Mrs. Fog": {"vacuum": [["Mrs. Fog", "Ooh! That's my elbow. That's my other elbow."], "You put her back. Most of her."], "iron": [["Mrs. Fog", "You are kind. I do crease, round the headlands."]]}}
+	fixes = {"@Mrs. Fog": {"vacuum": [["Mrs. Fog", "Ooh! That's my elbow. That's my other elbow."], "You put her back. Most of her."], "iron": [["Mrs. Fog", "You are kind. I do crease, around the headlands."]]}}
 
 
 func put_right(id: String) -> void:
@@ -108,14 +108,14 @@ func _tooting() -> Variant:
 
 func _hello(_id: String) -> void:
 	await g.talk(["It's a harbor. You think. There's a lamp, and a bit of rail, and after that it's all very soft."])
-	await g.talk([["Mrs. Fog", "Is that somebody? Don't get up. Oh, you're up. I'll go round you."], ["You", "Are you... all of this?"], ["Mrs. Fog", "I'm afraid so. I do spread. It's Mrs. Fog. I only popped in."], ["Mrs. Fog", "They don't like it when I come. They shut the curtains. They go \"oh, SHE'S rolled in\"."],
+	await g.talk([["Mrs. Fog", "Is that somebody? Don't get up. Oh, you're up. I'll go around you."], ["You", "Are you... all of this?"], ["Mrs. Fog", "I'm afraid so. I do spread. It's Mrs. Fog. I only popped in."], ["Mrs. Fog", "They don't like it when I come. They shut the curtains. They go \"oh, SHE'S rolled in\"."],
 		["You", "Why do you come, then?"], ["Mrs. Fog", "..."], ["Mrs. Fog", "Would you find the little boats for me, dear? There's four. I've got them somewhere. I'd never forgive myself."]])
 
 
 func _boat(id: String) -> void:
 	Sound.play("splash", -8.0)
 	put_right("boats:" + id)
-	await g.talk({"boat0": [["The Left Mitten", "Is that land? It's very WOOLLY."], "You point it at the lamps, and give it a push."], "boat1": [["The Clerk", "I have been going round this buoy since Monday. I've filled in a form about it. I gave it to the buoy."]], "boat2": ["There's nobody in this one. It's just having a lovely time.", "You turn it round anyway. It sulks, and goes."],
+	await g.talk({"boat0": [["The Left Mitten", "Is that land? It's very WOOLLY."], "You point it at the lamps, and give it a push."], "boat1": [["The Clerk", "I have been going around this buoy since Monday. I've filled in a form about it. I gave it to the buoy."]], "boat2": ["There's nobody in this one. It's just having a lovely time.", "You turn it around anyway. It sulks, and goes."],
 		"boat3": [["The Moon", "I only came down to see where everybody'd gone."], ["You", "There's fog."], ["The Moon", "Oh, is THAT who that is? She's lovely. She tucks me in."]]}[id])
 
 
@@ -149,7 +149,7 @@ func _come_in(_id: String) -> void:
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["Mrs. Fog", "I do pick things up, dear. Going over. I don't mean to. They're out on the line, or they're out on the sea, and I come through, and they come with me."], ["Mrs. Fog", "I've got them all in here. I've been meaning to take them round. Only I can't KNOCK. I just go in under the door, and people scream."],
+	await g.talk([["Mrs. Fog", "I do pick things up, dear. Going over. I don't mean to. They're out on the line, or they're out on the sea, and I come through, and they come with me."], ["Mrs. Fog", "I've got them all in here. I've been meaning to take them around. Only I can't KNOCK. I just go in under the door, and people scream."],
 		"She gives you a kite, a hat with a ribbon, and something wrapped up in paper that's warm.", ["Mrs. Fog", "Would you?"]])
 
 
@@ -179,7 +179,7 @@ func bye() -> Array:
 func chats(v: int) -> Array:
 	var l := ["Don't mind me, dear. I'm only passing over.", "Is it my fault the bus is late? It usually is. I do say sorry to it."]
 	if v > 1: l.append("I came in past the edge this morning, and that nice ranger said \"good evening\". It was ten to seven. I didn't correct her.")
-	if v > 2: l.append("I went round somebody on the way here. It took me nearly all night. I thought it was a hill. It said \"oh, that's nice and cool, thank you\". So polite. Going your way, I think.")
+	if v > 2: l.append("I went around somebody on the way here. It took me nearly all night. I thought it was a hill. It said \"oh, that's nice and cool, thank you\". So polite. Going your way, I think.")
 	return l
 
 

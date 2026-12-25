@@ -98,7 +98,7 @@ func _bounce() -> void:
 
 func _gil(_id: String) -> void:
 	g.cam(Vector3(40, 4, 30), 50.0)
-	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go round the side.", "It's an orchard, at sunset, and the pears are as big as cars. There's a smell like the first day of vacation."])
+	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go around the side.", "It's an orchard, at sunset, and the pears are as big as cars. There's a smell like the first day of vacation."])
 	g.cam_back()
 	await g.talk([["Gil", "ROLL UP! Roll up! Finest orchard in three states! Fifty cents to look, a dollar to say \"ooh\"!"], ["You", "Ooh."], ["Gil", "That's a dollar."], ["You", "Gil, there's nobody here."], ["Gil", "They'll COME. I've got it all marked up, look. The breeze. The moss. I've done the SUNSET. That took a ladder."],
 		"There's a robin, on a branch. It's got a tag on. It gives you a look.", ["Gil", "Only she won't sell. The big one. World's Largest. I've offered her fifty percent, and she LAUGHED."], ["You", "Maybe it's the tags."], ["Gil", "What's wrong with the TAGS?"]])

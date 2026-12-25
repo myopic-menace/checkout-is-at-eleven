@@ -28,7 +28,7 @@ const CALLS := [[["The Phone", "Is that you?"], ["You", "Yes."], ["The Phone", "
 	[["The Phone", "Hello, is that the motel? What time's checkout?"], ["You", "Eleven."], ["The Phone", "I KNEW it. I've had a bet on. Thank you."]],
 	[["The Phone", "Have you got a room with a view?"], ["You", "Which view?"], ["The Phone", "Any. I've been in a telephone."]],
 	[["The Phone", "This is a recording. If you'd like to speak to a person, so would I."], "You stay on for a bit. It doesn't say anything else. It doesn't hang up, either."],
-	[["The Phone", "Don't look round."], ["You", "Why not?"], ["The Phone", "There's nothing there. I didn't want you to be let down."]],
+	[["The Phone", "Don't look around."], ["You", "Why not?"], ["The Phone", "There's nothing there. I didn't want you to be let down."]],
 	[["The Phone", "Wrong number."], ["You", "You called me."], ["The Phone", "I know. I'm telling you what you're going to say when I ask for Gerald."]]]
 
 const SOLID := ["d_bigdoor", "d_tallphone", "u_moon", "d_snowman"]
@@ -605,7 +605,7 @@ func _count() -> void:
 	var i := await g.ask("The Sheep", "How many was that? We'd like to know. We'd like to SLEEP.", l.map(func(q: int) -> String: return "%d." % q))
 	g.cam_back()
 	if l[i] != many:
-		await g.talk([["The Sheep", "That's not what I got. I got %d. We'll go round again, if you like." % many if g.robot == null else "Once more."]])
+		await g.talk([["The Sheep", "That's not what I got. I got %d. We'll go around again, if you like." % many if g.robot == null else "Once more."]])
 		_gather()
 		return
 	s.town.p.remove("u_sheep")

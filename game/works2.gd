@@ -101,7 +101,7 @@ class Strings extends Mini:
 				text(Vector2(x.x, a.position.y + 560), "Before that", 20, UI.DIM)
 				var p: Dictionary = o.past[at % o.past.size()]
 				text(Vector2(x.x, a.position.y + 588), "Week %d: %s and %s%s" % [p.n, p.a, p.b, {"row": " didn't speak", "sweet": ", hand in hand", "pals": " got on"}.get(p.kind, " nodded")], 21, UI.TEXT)
-		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look round     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("d8b898"))
+		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look around     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("d8b898"))
 
 	const LIKES := {"joke": "a joke", "tea": "a cup of tea", "plain": "straight talk", "quiet": "a bit of quiet"}
 	func _known(k: Dictionary) -> String:

@@ -139,7 +139,7 @@ func _sit(_id: String) -> void:
 	await g.talk(["It's very quiet. You can see all of it. The shelves, the pines, the little red mittens coming up in a line.", ["Flo", "Oh."], ["Flo", "Oh, it's... has that been there the whole time?"], ["You", "I think it's what the top's for."]])
 	Sound.music("mountain")
 	g.cam_back()
-	await g.talk([["Flo", "My mom used to say it. \"You've got there, Florence. Sit DOWN.\" I'd be on to the next one with my mouth full."], ["Flo", "..."], ["Flo", "There isn't any more of it, is there? It's stopped."], "It has. The hem's come down soft all round, like when somebody's finished shaking out a sheet.", "Then, a long way underneath, the whole mountain moves. Just a bit. The way a knee does.",
+	await g.talk([["Flo", "My mom used to say it. \"You've got there, Florence. Sit DOWN.\" I'd be on to the next one with my mouth full."], ["Flo", "..."], ["Flo", "There isn't any more of it, is there? It's stopped."], "It has. The hem's come down soft all around, like when somebody's finished shaking out a sheet.", "Then, a long way underneath, the whole mountain moves. Just a bit. The way a knee does.",
 		["Flo", "Did you feel that?"], ["You", "Somebody getting comfy."]])
 	stand_up()
 	await g.talk([["Flo", "Race you down. No! No, not race. What's the other one? When you go together?"]])

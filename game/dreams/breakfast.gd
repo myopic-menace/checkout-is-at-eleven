@@ -160,7 +160,7 @@ func _bacon(_id: String) -> void:
 func _steam(id: String) -> void:
 	Sound.play("vacuum")
 	await g.wait(0.5)
-	g.bark(["It goes up the hose with a little whistle.", "The vacuum floats a bit now.", "Gone. The bag's gone all round, like a cloud."][clampi(so_many("breakfast_steam"), 0, 2)])
+	g.bark(["It goes up the hose with a little whistle.", "The vacuum floats a bit now.", "Gone. The bag's gone all around, like a cloud."][clampi(so_many("breakfast_steam"), 0, 2)])
 
 
 func _top(_id: String) -> void:

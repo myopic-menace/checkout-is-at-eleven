@@ -38,7 +38,7 @@ func day() -> Array:
 		{"id": "meet", "goal": "Meet the new guest", "sub": "In the lobby, away from the window.", "at": "@The Full Moon", "hour": 9.5, "do": _meet},
 		{"id": "ask", "goal": "Find somebody to do the night", "sub": "Otis, the doctor, Lou. They'd need to be up late, and visible from France.", "at": ["@Otis", "@Dr. Lindqvist", "@Lou"], "hour": 10.0, "do": _ask},
 		{"id": "ours", "goal": "Ask the little one", "sub": "It's on the last post, where you hung it.", "at": "ourmoon", "verb": "Ask it", "do": _ours},
-		{"id": "go", "goal": "See to Room 2", "sub": "It's bright round the edges.", "at": "door2", "verb": "Go in", "cart": true, "do": enter}]
+		{"id": "go", "goal": "See to Room 2", "sub": "It's bright around the edges.", "at": "door2", "verb": "Go in", "cart": true, "do": enter}]
 
 
 func evening() -> Array:
@@ -106,7 +106,7 @@ func _ours(_id: String) -> void:
 func visit() -> Array:
 	return [
 		{"id": "hello", "goal": "Find The Full Moon", "sub": "Behind the refrigerator.", "at": "@The Full Moon", "do": _hello},
-		{"id": "scopes", "goal": "Turn the telescopes round", "sub": "All four. They mean well.", "at": ["scope0", "scope1", "scope2", "scope3"], "verb": "Turn it round", "do": _scope},
+		{"id": "scopes", "goal": "Turn the telescopes around", "sub": "All four. They mean well.", "at": ["scope0", "scope1", "scope2", "scope3"], "verb": "Turn it around", "do": _scope},
 		{"id": "notes", "goal": "Read the notes", "sub": "They're all over the house. It's the only way they talk.", "at": ["note0", "note1", "note2", "note3"], "verb": "Read it", "do": _note},
 		{"id": "plates", "goal": "Carry the dinners in", "sub": "Two. There's only ever been one.", "at": "stove", "verb": "Dish up", "do": _plates},
 		{"id": "sun", "goal": "Catch The Sun before it goes out", "sub": "It's at the front door, looking for its keys.", "at": "@The Sun", "do": _sun},
@@ -138,7 +138,7 @@ func build() -> void:
 	p.things["note1"].at = Vector3(NOTES[1].x, 0, NOTES[1].y)
 	lines = {"@The Full Moon": [[["The Full Moon", "Is it me they're looking at? Or have I got something behind me?"]]], "@The Sun": [[["The Sun", "Keys, thermos, hat. Keys. Where did I... I'm LATE. I can't be late, there'd be no MORNING."]]], "bed": ["A single. It's always made. Whoever's just got up has made it for whoever's coming in."]}
 	fixes = {"@The Full Moon": {"iron": [["The Full Moon", "Ooh. Not the craters. I'm fond of the craters."]], "duster": [["The Full Moon", "It's been fifty years since anybody walked on that bit. Go on."]]}, "@The Sun": {"spray": ["Tsss.", ["The Sun", "Ha! Try harder!"]]},
-		"stove": {"spray": ["You give it a wipe. Somebody's written \"thank you\" in the grease. It's faded. You go round it."]}}
+		"stove": {"spray": ["You give it a wipe. Somebody's written \"thank you\" in the grease. It's faded. You go around it."]}}
 
 
 func put_right(id: String) -> void:
@@ -165,7 +165,7 @@ func tick(dt: float) -> void:
 
 
 func _hello(_id: String) -> void:
-	await g.talk(["It's a kitchen, at the time of night when it's nobody's turn. There are telescopes in it.", ["The Full Moon", "They've FOUND me. I only came down for a glass of milk."], ["You", "What do they want?"], ["The Full Moon", "Nothing! They just LOOK! They write it down! \"There it is.\" I KNOW I'm here!"], ["You", "I could turn them round."], ["The Full Moon", "...Round to where?"]])
+	await g.talk(["It's a kitchen, at the time of night when it's nobody's turn. There are telescopes in it.", ["The Full Moon", "They've FOUND me. I only came down for a glass of milk."], ["You", "What do they want?"], ["The Full Moon", "Nothing! They just LOOK! They write it down! \"There it is.\" I KNOW I'm here!"], ["You", "I could turn them around."], ["The Full Moon", "...Around to where?"]])
 	put_right("hello")
 
 
@@ -173,8 +173,8 @@ func _scope(id: String) -> void:
 	var last := last_of("scopes")
 	Sound.play("creak", -8.0, 1.2)
 	put_right("scopes:" + id)
-	await g.talk({"scope0": ["You turn it round. It looks at the other half of the sky for the first time. It makes a small whirring noise.", "\"There's LOADS of it,\" somebody writes down."], "scope1": ["This one ends up pointing at a hedge. It's thrilled. It's got a nest in it."],
-		"scope2": ["You turn it to the window. There's a woman across the way, practicing the trombone. She plays to it."], "scope3": ["%s doesn't want to." % ("The last one" if last else "This one"), "You put your sleeve over the end, and you wait, and you walk it round like a horse.", "It sees the Earth. It goes very quiet."]}[id])
+	await g.talk({"scope0": ["You turn it around. It looks at the other half of the sky for the first time. It makes a small whirring noise.", "\"There's LOADS of it,\" somebody writes down."], "scope1": ["This one ends up pointing at a hedge. It's thrilled. It's got a nest in it."],
+		"scope2": ["You turn it to the window. There's a woman across the way, practicing the trombone. She plays to it."], "scope3": ["%s doesn't want to." % ("The last one" if last else "This one"), "You put your sleeve over the end, and you wait, and you walk it around like a horse.", "It sees the Earth. It goes very quiet."]}[id])
 	if last: await g.talk([["The Full Moon", "Nobody's looking."], ["The Full Moon", "Nobody's LOOKING! I could do ANYTHING!"], "It thinks about it.", ["The Full Moon", "I'd quite like to read the mail."]])
 
 
@@ -260,5 +260,5 @@ func _bye(_id: String) -> void:
 		["The Full Moon", "They're not after anything, are they? When they say it. I always thought that I had something on my chin."]])
 	g.give("globe_moon")
 	g.tip(28.0)
-	await g.talk([["The Full Moon", "There's somebody else who goes round. We share a few weeks. Tall. Doesn't say much. Everybody's always so pleased when they've gone."], ["The Full Moon", "I don't think they know that you can hear that."], ["The Full Moon", "I've written them your address. I put it on a window. They'll see it."]])
+	await g.talk([["The Full Moon", "There's somebody else who goes around. We share a few weeks. Tall. Doesn't say much. Everybody's always so pleased when they've gone."], ["The Full Moon", "I don't think they know that you can hear that."], ["The Full Moon", "I've written them your address. I put it on a window. They'll see it."]])
 	await s.nights.finish()

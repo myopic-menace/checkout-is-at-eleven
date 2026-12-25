@@ -22,7 +22,7 @@ func steps() -> Array:
 		{"id": "stars", "goal": "Pin up the lining", "sub": "There's a hole in it. That's where the draft's coming from. That, and the Milky Way.", "at": "rip", "verb": "Pin it up", "do": _stars},
 		{"id": "zip", "goal": "Get on the zipper", "sub": "It's stuck. It's always stuck. It wants somebody to sit on it.", "at": "@The Zipper", "do": _zip},
 		{"id": "ride", "goal": "Do up the zipper", "sub": "All the way to the bottom. Follow the teeth.", "live": _riding, "bot": _ahead, "arrow": func() -> Vector3: return _ahead() + Vector3(0, 2.0, 0), "do": _bottom},
-		{"id": "spare", "goal": "Look at what's in the toe", "sub": "It's warm. It's got a ribbon round it.", "at": "spare", "verb": "Have a look", "do": _spare},
+		{"id": "spare", "goal": "Look at what's in the toe", "sub": "It's warm. It's got a ribbon around it.", "at": "spare", "verb": "Have a look", "do": _spare},
 		{"id": "tell", "goal": "Go and tell Cal", "sub": "Quietly. Or don't. It never makes any difference.", "at": "@Cal", "do": _tell},
 		{"id": "bed", "goal": "Make the bed", "sub": "You just give it a shake.", "at": "bed", "verb": "Shake it", "do": _bed}]
 
@@ -168,7 +168,7 @@ func _bottom(_id: String) -> void:
 
 func _spare(_id: String) -> void:
 	g.cam(node("spare"), 14.0)
-	await g.talk(["It's another pillow. It's never been slept on. It's been plumped, though. It's been plumped every night, for a hundred and eleven years.", "There's a ribbon round it, and there's a label. The writing's as big as you are.", "\"FOR WHEN THEY GET HERE.\""])
+	await g.talk(["It's another pillow. It's never been slept on. It's been plumped, though. It's been plumped every night, for a hundred and eleven years.", "There's a ribbon around it, and there's a label. The writing's as big as you are.", "\"FOR WHEN THEY GET HERE.\""])
 	Sound.play("chime")
 	await g.talk(["You think about it. You've got your hand on the zipper, the half that doesn't go to anything.", "It's not a sleeping bag. It's ONE of a sleeping bag.", ["You", "...They zip TOGETHER."]])
 	g.cam_back()
