@@ -100,7 +100,7 @@ func _hobby(who: String) -> bool:
 	var all_: Dictionary = G.flags.get_or_add("hobbies", {})
 	var l: Array = Hobby.ALL.get(who, [])
 	var i := int(all_.get(who, 0))
-	var when := "%d%s" % [today(), s.town.part()]
+	var when := "%d %s" % [today(), s.town.part()]
 	if G.day < 2 or i >= l.size() or all_.get(who + " when", "") == when: return false
 	all_[who] = i + 1
 	all_[who + " when"] = when
@@ -134,6 +134,17 @@ func news() -> Array:
 	for f: Favor in _all.values():
 		var l := f.news()
 		if not l.is_empty(): return l
+	return []
+
+
+## At the foot of the paper, the morning after somebody's got to the end of whatever they had on. One a day.
+func small_ads() -> Array:
+	var all_: Dictionary = G.flags.get("hobbies", {})
+	for who: String in Hobby.ADS: if int(all_.get(who + " ad", 0)) == today(): return [Hobby.ADS[who]]
+	for who: String in Hobby.ADS:
+		if all_.has(who + " ad") or int(all_.get(who, 0)) < Hobby.ALL[who].size() or str(all_[who + " when"]).to_int() == today(): continue
+		all_[who + " ad"] = today()
+		return [Hobby.ADS[who]]
 	return []
 
 
