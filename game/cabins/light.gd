@@ -99,7 +99,7 @@ func _turn(_id: String) -> void:
 
 
 func _ships(_id: String) -> void:
-	await g.talk([["The Lighthouse", "It's you! I've not been frightened once. Well, once. It was a moth."], ["The Lighthouse", "There's a lot of ships tonight. They come in across the wheat. I can only look one way at a time, and I will keep looking at the lamps. Would you steer?"]])
+	await g.talk([["The Lighthouse", "It's you! I haven't been frightened once. Well, once. It was a moth."], ["The Lighthouse", "There's a lot of ships tonight. They come in across the wheat. I can only look one way at a time, and I will keep looking at the lamps. Would you steer?"]])
 	await g.play(Beam.new({}))
 	g.tip(2.0)
 	await g.talk([["The Lighthouse", "That's five. That's all home but one. There's a small one out there that's just... stopped."], ["The Lighthouse", "It's not on the rocks. It's not on anything. It's looking at me."]])
@@ -121,7 +121,7 @@ func _wave(_id: String) -> void:
 
 
 func _off(_id: String) -> void:
-	await g.talk([["The Lighthouse", "I've had a thought. I've had it for a week. I've not told anybody."], ["The Lighthouse", "I'd like a night off."], ["You", "Who'll look after the ships?"], ["The Lighthouse", "That's it. That's the thought. There weren't any lighthouses, once. And there were ships."], ["The Lighthouse", "So what were they looking AT?"],
+	await g.talk([["The Lighthouse", "I've had a thought. I've had it for a week. I haven't told anybody."], ["The Lighthouse", "I'd like a night off."], ["You", "Who'll look after the ships?"], ["The Lighthouse", "That's it. That's the thought. There weren't any lighthouses, once. And there were ships."], ["The Lighthouse", "So what were they looking AT?"],
 		["You", "...We'll have to put everything out, to see."], ["The Lighthouse", "Everything. Yes. I thought you'd say that. Hold my hand? I don't have one. Hold my rail."]])
 
 

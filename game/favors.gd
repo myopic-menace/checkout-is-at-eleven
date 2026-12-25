@@ -5,7 +5,7 @@ extends RefCounted
 ## The words and the steps are in favors/, one file each.
 
 ## In the order they're offered.
-const ALL := {"halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "soup": "res://favors/soup.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
+const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "soup": "res://favors/soup.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd", "box": "res://favors/box.gd"}
 
 var g: Game:
 	set(to):
@@ -98,7 +98,28 @@ func aside(who: String) -> bool:
 		G.flags.get_or_add("asides", {})[str(i)] = true
 		g.bark(q[4], g.body(who))
 		return true
-	return false
+	return _hobby(who)
+
+
+## And if there's nothing going on, there's whatever they've got on themselves. See hobby.gd.
+func _hobby(who: String) -> bool:
+	var all_: Dictionary = G.flags.get_or_add("hobbies", {})
+	var l: Array = Hobby.ALL.get(who, [])
+	var i := int(all_.get(who, 0))
+	var when := "%d %s" % [today(), s.town.part()]
+	if G.day < Hobby.FROM.get(who, 2) or i >= l.size() or all_.get(who + " when", "") == when: return false
+	var last := str(all_.get(who + " when", "0")).to_int()
+	var many := int(all_.get(who + " many", 0)) if last == today() else 0
+	if many >= 2 or i == l.size() / 2 and _since(last) < 2: return false
+	all_[who] = i + 1
+	all_[who + " when"] = when
+	all_[who + " many"] = many + 1
+	g.bark(l[i], g.body(who))
+	return true
+
+
+## How many days it's been. today() counts story days in thousands, and the ones after in ones.
+func _since(then: int) -> int: return (today() - then) / 1000 + (today() - then) % 1000
 
 
 func use(id: String) -> bool:
@@ -127,6 +148,17 @@ func news() -> Array:
 	for f: Favor in _all.values():
 		var l := f.news()
 		if not l.is_empty(): return l
+	return []
+
+
+## At the foot of the paper, the morning after somebody's got to the end of whatever they had on. One a day.
+func small_ads() -> Array:
+	var all_: Dictionary = G.flags.get("hobbies", {})
+	for who: String in Hobby.ADS: if int(all_.get(who + " ad", 0)) == today(): return [Hobby.ADS[who]]
+	for who: String in Hobby.ADS:
+		if all_.has(who + " ad") or int(all_.get(who, 0)) < Hobby.ALL[who].size() or str(all_[who + " when"]).to_int() == today(): continue
+		all_[who + " ad"] = today()
+		return [Hobby.ADS[who]]
 	return []
 
 

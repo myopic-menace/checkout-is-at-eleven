@@ -173,7 +173,7 @@ func _show(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["Mrs. Fog", "I kept all in the one room, dear. I hope I've not made the towels limp."]], [["Mrs. Fog", "They said it again when I left. They said \"MIND HOW YOU GO\"."], ["Mrs. Fog", "Nobody's ever minded how I go. They've minded THAT I do."]], [["Mrs. Fog", "It's going in the town hall! Over the fireplace! They've had to take the clock down!"], ["Mrs. Fog", "I shall drift by and look at it. When it's quiet."]], [["Mrs. Fog", "I only popped in."]]][ch]
+	return [[["Mrs. Fog", "I kept all in the one room, dear. I hope I haven't made the towels limp."]], [["Mrs. Fog", "They said it again when I left. They said \"MIND HOW YOU GO\"."], ["Mrs. Fog", "Nobody's ever minded how I go. They've minded THAT I do."]], [["Mrs. Fog", "It's going in the town hall! Over the fireplace! They've had to take the clock down!"], ["Mrs. Fog", "I shall drift by and look at it. When it's quiet."]], [["Mrs. Fog", "I only popped in."]]][ch]
 
 
 func chats(v: int) -> Array:

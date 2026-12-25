@@ -44,7 +44,8 @@ func build() -> void:
 	link([[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 5]], "d_lotus", {}, 1.5)
 	for i: int in CRACKED:
 		add("d_shards", isles[i][0] + 1.0, isles[i][1] + 1.0, i * 40, {}, {"id": "crack%d" % i, "name": "A crack", "fix": true, "free": true, "s": 1.3, "look": "It goes right across. Somebody's put a doily over it, and hoped."}); p.things["crack%d" % i].reach = 2.4
-	add("d_heron", 70.0, 22.6, 24, {}, {"free": true}).set_meta("always", true)
+	_wader = add("d_heron", 70.0, 22.6, 24, {}, {"free": true})
+	_wader.set_meta("always", true)
 	p.add_thing("@The Heron", _heron_node(), "The Heron", "", 4.4)
 	p.things["@The Heron"].at = Vector3(64.6, 0, 27.4)
 	add("d_bigteapot", 35.6, 52.2, 0, {}, {"id": "pot", "name": "The pot", "solid": true, "s": 0.8, "look": "It's Sunday best. It's never seen a Sunday."}); p.things["pot"].reach = 3.8
@@ -64,6 +65,7 @@ func build() -> void:
 	fixes = {"@Maureen": {"duster": [["Maureen", "Not NOW. I'm HOLDING something."]]}, "@The Heron": {"duster": [["The Heron", "Oh! Oh, don't, if I laugh I'll... it's my LEGS, they're only CHINA."]]}}
 
 
+var _wader: Node3D
 func _heron_node() -> Node3D: # something as high up as its face, for talking to
 	var n := Node3D.new()
 	n.position = Vector3(71.4, 10.0, 25.0)
@@ -131,12 +133,12 @@ func _cup(_id: String) -> void:
 	var i := await g.ask("You", "She wants to know. And then what?", ["\"Then I'll get the brush.\"", "\"Then you'll have your hands back.\"", "\"Let's see.\""])
 	await g.talk([[["Maureen", "...You would, too."]], [["Maureen", "..."], "She turns one of them over, while it's still around the cup. She looks at the back of it as if she knew it once."], [["Maureen", "Ha."], "It's a very small one. It's got out by itself."]][i])
 	Sound.music("")
-	await g.talk(["She opens her hands.", "It takes a very long time to fall."])
+	await _fall()
 	Sound.play("chime", 2.0, 1.6)
 	Sound.play("ding", 0.0, 1.9)
 	g.stage.shake = 0.3
 	add("d_shards", 79.0, 56.4, 20, {}, {"s": 1.4})
-	await g.wait(1.3)
+	await _rings()
 	await g.talk(["It rings. It isn't a crash. It's a NOTE. It goes out over the water, and every plate it gets to joins in, right out to the mesas.", "Nothing else happens. The sky stays up.", ["Maureen", "..."], ["Maureen", "It's got such a lovely SOUND."], ["Maureen", "A hundred and eleven years. And nobody ever HEARD it."], ["Maureen", "...Are there any more?"]])
 	Sound.music("china")
 
@@ -170,6 +172,68 @@ func _smashing(_dt: float) -> bool:
 	return range(11).all(func(i: int) -> bool: return not p.things.has("tea%d" % i))
 
 
+## A hundred and eleven years, and about four feet.
+func _fall() -> void:
+	if g.robot:
+		await g.talk(["She opens her hands.", "It takes a very long time to fall."])
+		return
+	var m: Person = p.folk["Maureen"]
+	g.cam(m.position + Vector3(0.6, 0.7, 0.6), 6.0)
+	var n := add("d_teacup", m.position.x + 0.5, m.position.z + 0.5, 20, {}, {"s": 0.55})
+	n.set_meta("always", true)
+	n.position.y = 1.35
+	await g.talk(["She opens her hands."])
+	var t := n.create_tween().set_parallel()
+	t.tween_property(n, "position:y", 0.1, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+	t.tween_property(n, "rotation", Vector3(1.9, 2.6, 0.7), 3.4)
+	await t.finished
+	n.queue_free()
+
+
+## And everything it's a set with says so.
+func _rings() -> void:
+	if g.robot: return
+	await g.wait(0.7)
+	g.cam(Vector3(52, 0, 46), 58.0)
+	var here := Vector2(79.0, 56.4)
+	for i in 6:
+		var q := Vector2(isles[i][0], isles[i][1])
+		var late := q.distance_to(here) * 0.035
+		for k in 3:
+			var n := add("d_ringing", q.x, q.y, 0, {"c": ["f4f6ff", "9cc8ff", "ffe0a0"][k]})
+			n.set_meta("always", true)
+			n.position.y = 0.35
+			n.scale = Vector3.ONE * 0.01
+			var t := n.create_tween()
+			t.tween_interval(late + k * 0.45)
+			if k == 0: t.tween_callback(Sound.play.bind("chime", -4.0 - late * 2.0, 1.6 - i * 0.12))
+			t.tween_property(n, "scale", Vector3.ONE * (isles[i][2] * 0.95), 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+			t.tween_callback(n.queue_free)
+	await g.wait(3.8)
+	g.cam_back()
+
+
+## It's got the legs for it. It's always had the legs for it.
+func _paddle() -> void:
+	if g.robot or _wader == null: return
+	g.cam(Vector3(58, 3, 26), 40.0)
+	var spots := [Vector3(62, 0, 19), Vector3(53, 0, 23), Vector3(44, 0, 18), Vector3(48, 0, 24), Vector3(57, 0, 19), Vector3(64, 0, 24), Vector3(70, 0, 22.6)]
+	var y := _wader.position.y
+	for i in spots.size():
+		var from := _wader.position
+		var to: Vector3 = spots[i] + Vector3(0, y, 0)
+		var t := _wader.create_tween()
+		var turn := lerp_angle(_wader.rotation.y, atan2(to.x - from.x, to.z - from.z) if i < 6 else deg_to_rad(24), 1.0)
+		t.tween_method(func(k: float) -> void:
+			_wader.position = from.lerp(to, k) + Vector3.UP * sin(k * PI) * 2.2
+			_wader.rotation.y = lerpf(_wader.rotation.y, turn, 0.2)
+			_wader.rotation.z = sin(k * TAU) * 0.1, 0.0, 1.0, 0.62)
+		await t.finished
+		Sound.play("splash", -5.0, 0.6 + (i % 2) * 0.12)
+		Sound.play("ding", -8.0, [1.0, 1.25, 1.5, 1.25, 1.5, 1.9, 1.5][i])
+		g.stage.shake = 0.25
+
+
 func _smashed(_id: String) -> void:
 	Sound.play("splash", 0.0, 0.6)
 	g.cam(at("@The Heron") + Vector3(0, 1.5, 0), 15.0)
@@ -179,6 +243,7 @@ func _smashed(_id: String) -> void:
 		p.things["@Maureen"].at = m.position
 		m.face_to(you())
 	await g.talk(["The heron puts its foot down. It puts the other one down. It goes right through the marsh, end to end, with its knees up, and it's singing, and it doesn't chip."])
+	await _paddle()
 	g.cam_back()
 	await g.talk([["Maureen", "LOOK at it. Look at it GO."], ["Maureen", "I kept it so still. I thought that's what looking after something WAS."],
 		["Maureen", "Is there any of that tea?"], "There isn't a cup left. You have it out of the lid. She goes first, and it goes down her cardigan, and she doesn't even look."])

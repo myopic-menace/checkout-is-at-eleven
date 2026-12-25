@@ -288,6 +288,25 @@ func _open(g: Game, what: String) -> void:
 			if th: th.level = 0.62
 		"pies": g.play(Pies.new({}))
 		"tugs": g.play(Tugs.new({}))
+		"acre":
+			g.story.now.start.call()
+			(g.story.week._flap.get_meta("flapping") as Tween).kill()
+			var ac := Acre.new({"flap": g.story.week._flap})
+			g.play(ac)
+			for k in 60: await get_tree().process_frame
+			ac.n = 4
+			for k in 40: await get_tree().process_frame
+		"tup0", "tup1", "tup2":
+			var nf := int(what.right(1))
+			var fr := Hark.Far.new({"box": nf, "at": g.place.things["ear%d" % nf].node})
+			g.play(fr)
+			while fr.t < Hark.Far.FIRST[nf] + Hark.Far.EVERY[nf] + 0.9: await get_tree().process_frame
+			fr.marks = fr.about(fr.t - 0.9, 0.7)
+		"hark", "hark_two":
+			var hk := Hark.new({"which": "pool" if what == "hark" else "vending", "heard": 0 if what == "hark" else 2})
+			g.play(hk)
+			for k in 60: await get_tree().process_frame
+			hk.count = 7.4
 		"dime", "dime_hem", "dime_crease":
 			var dm := Dime.new({})
 			g.play(dm)

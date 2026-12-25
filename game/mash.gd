@@ -63,7 +63,7 @@ const MIND := {
 		"leak": [["d_jelly", {"c": "ff5a8a", "y": 1.7}, 1.2], ["d_fruit", {"n": 0}, 1.2], ["d_boing", {}, 0.8], ["d_fruit", {"n": 2}, 1.1], ["d_bigspoon", {}, 0.5]],
 		"things": [["d_fruit", {"n": 0}, 0.7, "A cherry or two"], ["d_jelly", {"c": "ffb04a", "y": 1.6}, 0.8, "A jelly"], ["d_fruit", {"n": 1}, 0.7, "Some grapes"]], "run": ["grapes", "d_fruit", "It's laughing. It can't run and laugh.", 0.6],
 		"voice": "There's {stuff} in the jelly! It's SET in it! I can't... I can't BREATHE!", "lost": "I bounced. I just BOUNCED. And I came down in {place}! Don't make me laugh, I'll go up again!", "met": "I told {who} the joke. Give it a minute. Give it... THERE it goes!", "swap": "Is that {thing}? It's got a funny FACE! It doesn't have a face! That's what's FUNNY!"},
-	"mountain": {"mix": ["Bedsheet", "Mountain"], "place": "a mountain, and it wants ironing", "stuff": "pillowcases",
+	"mountain": {"mix": ["Bedsheet", "Mountain"], "place": "a mountain, and it needs ironing", "stuff": "pillowcases",
 		"leak": [["d_mitten", {"c": "d8404a", "face": 0}, 1.4], ["d_flagpole", {}, 0.8], ["d_tray", {}, 1.4], ["d_pillow", {}, 0.5], ["d_mitten", {"c": "3a7ab0", "face": 0}, 1.1]],
 		"things": [["d_mitten", {"c": "d8404a", "face": 0}, 0.8, "A mitten"], ["d_tray", {}, 0.8, "A tea tray"], ["d_flagpole", {}, 0.4, "A small flag"]], "run": ["mittens", "d_mitten", "Another left.", 0.6],
 		"voice": "I sat down on the bench, and there was {stuff} on it. I've sat in it. I'm not getting UP.", "lost": "I took the short way down. It's {place}. I'd like it noted that I'm sitting.", "met": "I've shown {who} how to sit down. It's a gift. You pass it on.", "swap": "I carried a flag up here. I'd have carried {thing}, if I'd known you could GET one."},
@@ -99,7 +99,7 @@ const MIND := {
 		"leak": [["d_golfball", {}, 1.2], ["d_club", {}, 1.2], ["d_golfhole", {"n": 7}, 1.0], ["d_castle", {}, 0.22], ["d_volcano", {}, 0.14]],
 		"things": [["d_club", {}, 0.8, "A golf club"], ["d_golfball", {}, 0.7, "A golf ball"], ["d_volcano", {}, 0.09, "A volcano, junior size"]], "run": ["golf balls", "d_golfball", "Out of bounds. So am I.", 0.6],
 		"voice": "Found {stuff} on the fourth green. It's not in the rules. I've put up a sign.", "lost": "Sliced it. Went in after it. Now I'm in {place}. I'm calling it a drop shot.", "met": "{who} beat me by two. I've had it put on a sign.", "swap": "That's {thing}. I'd need to see a permit. Or I'd need to HAVE it."},
-	"socks": {"mix": ["The Sock", "Desert"], "place": "a desert, and it wants darning", "stuff": "lambswool",
+	"socks": {"mix": ["The Sock", "Desert"], "place": "a desert, and it needs darning", "stuff": "lambswool",
 		"leak": [["d_bigsock", {"c": "c85a4a", "w": "f0e0c0"}, 0.5], ["d_wool", {}, 0.5], ["d_loner", {"n": 1}, 1.4], ["d_oddsock", {"n": 3}, 2.0], ["d_loner", {"n": 3}, 1.2]],
 		"things": [["d_loner", {"n": 0}, 0.8, "A sock, standing up"], ["d_wool", {}, 0.24, "A ball of wool"], ["d_moth", {}, 0.5, "A moth in a bow tie"]], "run": ["odd ones", "d_loner", "It only wanted to be asked.", 0.6],
 		"voice": "There's {stuff} all through the whites, dear. It won't come out. It says it's comfortable.", "lost": "I only leaned in to see if there was one left at the back. And I've come out in {place}.", "met": "I've done {who} a bit of darning. They hadn't even noticed the hole. You could see right THROUGH it.", "swap": "That's never {thing}! I'd give you a pair for that. A real pair."},
@@ -127,7 +127,7 @@ const MIND := {
 		"leak": [["d_balloon", {"r": 1.6, "a": "4a90c8"}, 1.0], ["d_traffic", {}, 1.0], ["d_news", {}, 1.6], ["d_balloon", {"r": 1.2, "a": "e8b040"}, 1.0], ["d_bike", {}, 1.2]],
 		"things": [["d_news", {}, 1.0, "A late edition"], ["d_balloon", {"r": 0.6, "a": "a85ac8"}, 0.6, "A very small headline"], ["d_bike", {}, 0.8, "A bike, chained to itself"]], "run": ["headlines", "d_news", "It says \"READ ALL ABOUT IT\". It doesn't say what.", 1.0],
 		"voice": "EXTRA! There's {stuff} on the front page and I didn't PUT it there! It's a SCOOP!", "lost": "I turned left at the balloon, and now it's {place}! What's it CALLED? How do you SPELL that?", "met": "I interviewed {who}! They said I ask good questions. I'm putting THAT on a balloon.", "swap": "Can I have {thing}? I'll put your NAME in. I'll put it in BIG."},
-	"lift": {"mix": ["The Sky", "Elevator"], "place": "a floor I've not got a button for", "stuff": "going up",
+	"lift": {"mix": ["The Sky", "Elevator"], "place": "a floor I don't have a button for", "stuff": "going up",
 		"leak": [["d_rider", {"n": 0}, 1.3], ["d_rider", {"n": 3}, 1.3], ["d_bigbutton", {}, 0.5], ["d_rider", {"n": 1}, 1.2], ["d_snowman", {}, 1.0]],
 		"things": [["d_bigbutton", {}, 0.2, "A button for a floor"], ["d_rider", {"n": 2}, 0.6, "Somebody small, waiting"], ["d_snowman", {}, 0.6, "A snowman, for the top"]], "run": ["passengers", "d_rider", "\"Is this going DOWN?\" it says.", 0.7],
 		"voice": "There's {stuff} on the second floor, dear, and it's holding the doors.", "lost": "It went ding, and the doors opened, and I got out, and it's {place}. I'll just wait for the next one.", "met": "I put {who} through to Peg. They've been on for an hour. I've been LISTENING.", "swap": "Ooh, {thing}. I'd have that by the switchboard. I'd have it where I could press it."},
@@ -300,13 +300,13 @@ func _at(id: String) -> Vector3: return g.place.things[id].at * Vector3(1, 0, 1)
 
 func _hello(_id: String, line: String) -> void:
 	var a := host().guest
-	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", Fresh.of(["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first."])]])
+	await g.talk([[a, line], [a, Walls.by(a, Walls.ELSE)], ["You", Fresh.of(Walls.LOOK)]])
 
 
 func _lost(_id: String, line: String) -> void:
 	var a := host()
 	var b := guest()
-	await g.talk([[b.guest, line], ["You", "This is Room %d. Yours is Room %d." % [a.room, b.room]] if a.room != b.room else ["You", "This is Room %d. So's yours. They've gone in on top of each other." % a.room], [b.guest, "The walls are ever so thin." if b.guest != "Biscuit" else "I CAN DO DOORS."]])
+	await g.talk([[b.guest, line], ["You", Fresh.of(Walls.ROOMS) % [a.room, b.room]] if a.room != b.room else ["You", "This is Room %d. So's yours. They've gone in on top of each other." % a.room], [b.guest, Walls.by(b.guest, Walls.THIN)]])
 
 
 # ---------------------------------------------------------------- the seams
@@ -380,19 +380,19 @@ func _whose(id: String) -> void:
 
 func _wants(_id: String, y: Array) -> void:
 	var a := host().guest
-	await g.talk([[a, say(MIND[host().key].swap, {"thing": _lower(y[3])}, a)], ["You", "It's %s's. I could ask." % Cast.called(guest().guest)]])
+	await g.talk([[a, say(MIND[host().key].swap, {"thing": _lower(y[3])}, a)], ["You", Fresh.of(Walls.THEIRS) % Cast.called(guest().guest)]])
 
 
 func _trade(_id: String, x: Array, y: Array) -> void:
 	var b := guest().guest
-	await g.talk([["You", "Would you part with %s?" % _lower(y[3])], [b, "For what?" if b != "Biscuit" else "FOR WHAT? I MEAN YES. I MEAN FOR WHAT?"], [b, say(MIND[guest().key].swap, {"thing": _lower(x[3])}, b)]])
+	await g.talk([["You", Fresh.of(Walls.PART) % _lower(y[3])], [b, Walls.by(b, Walls.SWAP)], [b, say(MIND[guest().key].swap, {"thing": _lower(x[3])}, b)]])
 
 
 func _deal(_id: String, x: Array, y: Array) -> void:
 	var a := host().guest
 	Sound.play("win", -6.0)
 	g.tip(2.0)
-	await g.talk([["You", "It's yours, if %s can have %s." % [Cast.called(guest().guest), _lower(x[3])]], [a, "Is that all? I've got HUNDREDS." if a != "Biscuit" else "DEAL. DEAL DEAL DEAL."], "You carry %s one way, and %s the other. They pass each other on the cart, and nod." % [_lower(x[3].get_slice(",", 0)), _lower(y[3].get_slice(",", 0))]])
+	await g.talk([["You", Fresh.of(Walls.YOURS) % [Cast.called(guest().guest), _lower(x[3])]], [a, Walls.by(a, Walls.DEAL)], Fresh.of(Walls.OVER).format({"x": _lower(x[3].get_slice(",", 0)), "y": _lower(y[3].get_slice(",", 0))})])
 
 
 func _loose(goal: String, q: Array, n: int, a: int) -> void:
@@ -510,7 +510,7 @@ func _walked(_id: String) -> void:
 	if other is Person: (other as Person).speed = 0.0
 	Sound.play("door")
 	g.tip(2.5)
-	await g.talk([[b, "That's me. That's my door. I'd know that draft anywhere." if b != "Biscuit" else "THAT IS MY DOOR. I HAVE SCRATCHED IT. SEE."], [b, "Say goodnight to %s for me." % Cast.called(host().guest) if b != "Biscuit" else "TELL THEM GOODNIGHT. TELL THEM THEY ARE GOOD."]])
+	await g.talk([[b, Walls.by(b, Walls.DOOR)], [b, Walls.by(b, Walls.NIGHT).format({"x": Cast.called(host().guest)})]])
 	G.done("r_home_" + host().key)
 	Sound.play("lock", -6.0)
 	host().grow(other, 0.0, 0.5)

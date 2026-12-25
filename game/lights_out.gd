@@ -27,7 +27,9 @@ func play() -> void:
 	await g.wait(0.5)
 	await g.ui.fade(0.0, 0.7)
 	await g.wait(0.5)
+	g.ui.unseen = true
 	await g.talk(l)
+	g.ui.unseen = false
 	await g.wait(0.3)
 	await g.ui.fade(1.0, 0.7)
 	for n in _made: if is_instance_valid(n): n.queue_free()
@@ -58,7 +60,8 @@ func _who(w: String, x: float, z: float, turn: float, pose := "stand") -> Person
 	return f
 
 
-func _look(x: float, z: float, zoom: float) -> void: g.show_off(Vector3(x, 0.6, z), zoom)
+## A bit below it, so that it's in the top half: the words go along the bottom.
+func _look(x: float, z: float, zoom: float) -> void: g.show_off(Vector3(x + zoom * 0.13, 0.6, z + zoom * 0.13), zoom)
 
 
 func _sound(name_: String, db := -6.0, pitch := 1.0) -> Callable: return func() -> void: Sound.play(name_, db, pitch)
@@ -99,7 +102,7 @@ func _cord() -> Array:
 	_who("Theo", 14.4, 20.2, 90, "ground")
 	_put("hw_phone", 13.7, 21.6, 90)
 	_look(15.4, 21.0, 8.0)
-	return ["Room 3's door is open about as wide as a cord.", "\"No,\" somebody's saying. \"No. YOU hang up.\"", "There's a long pause.", "\"You're still THERE,\" says Theo.", "It's the dentist."]
+	return ["\"No,\" somebody's saying. \"No. YOU hang up.\"", "Room 3's door is open about as wide as a cord.", "There's a long pause.", "\"You're still THERE,\" says Theo.", "It's the dentist."]
 
 
 func _line() -> Array:
@@ -139,7 +142,7 @@ func _ice() -> Array:
 	_alone(Vector3(43, 0, 15), 10.0, ["Cal"])
 	_who("Mavis", 43.2, 15.5, 200)
 	_look(42.6, 15.2, 7.5)
-	return ["The song's still going. Everybody's gone in. It's only that nobody's told the ice machine.", _sound("hum", -6.0, 0.7), "Mavis has come out in her slippers. She's got both ears in.", "It gets to the end, and it doesn't know how to stop. So she does the last note for it, and pats it on the side.",
+	return [_sound("hum", -6.0, 0.7), "Hmm, hm, hmm. Hmm, hm, hmm.", "The song's still going. Everybody's gone in. It's only that nobody's told the ice machine.", "Mavis has come out in her slippers. She's got both ears in.", "It gets to the end, and it doesn't know how to stop. So she does the last note for it, and pats it on the side.",
 		_sound("clunk", -8.0, 0.8), "\"Lovely,\" she says. It's the first time she's heard what she was saying it about."]
 
 
@@ -166,7 +169,7 @@ func _lean() -> Array:
 func _cross() -> Array:
 	_alone(Vector3(47, 0, 33), 13.0)
 	var l: Array[Node3D] = []
-	for i in 2: l.append(_put("hw_shoe", 48.0 + i * 0.36, 36.0, 200, {"n": i}, {"s": 1.35}))
+	for i in 2: l.append(_put("hw_shoe", 49.3 + i * 0.36, 35.8, 200, {"n": i}, {"s": 1.35}))
 	_look(47.0, 35.2, 8.5)
 	var turn := func(a: float) -> Callable: return func() -> void:
 		Sound.play("squeak", -12.0, 1.3)
@@ -204,7 +207,7 @@ func _loose() -> Array:
 	_alone(Vector3(64, 0, 38), 10.0, ["Walt"])
 	_who("Walt", 67.0, 37.6, 200, "type").pose = "hold"
 	_look(65.6, 37.6, 8.5)
-	return ["Walt's out with his wrench, going around the bolts.", _sound("creak", -8.0, 1.4), "He gives this one a good hard turn to the right. He stands there.", g.wait.bind(0.6), _sound("creak", -8.0, 0.9), "He gives it a turn to the left.", _sound("aah", -10.0, 0.8), "\"Ahh,\" says the diner."]
+	return [_sound("creak", -8.0, 1.4), "Eek.", "Walt's out with his wrench, going around the bolts.", "He gives this one a good hard turn to the right. He stands there.", g.wait.bind(0.6), _sound("creak", -8.0, 0.9), "He gives it a turn to the left.", _sound("aah", -10.0, 0.8), "\"Ahh,\" says the diner."]
 
 
 func _fern() -> Array:

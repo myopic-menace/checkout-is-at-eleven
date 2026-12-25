@@ -26,7 +26,7 @@ func known() -> Array:
 	var back := int(t.get("back", 0))
 	var caught := int(t.get("caught", 0))
 	var right := int(t.get("trouble", 0))
-	if beds > 1: l += ["That's %d beds you've made here. I've not been counting. It's %d." % [beds, beds], "%d beds, and never a corner out. I looked." % beds]
+	if beds > 1: l += ["That's %d beds you've made here. I haven't been counting. It's %d." % [beds, beds], "%d beds, and never a corner out. I looked." % beds]
 	if back > 0: l += ["You walked a dream home. I had the curtain open that much.", "That's %s you've taken back to bed. They talk about you." % ("one dream" if back == 1 else "%d dreams" % back)]
 	if caught > 4: l.append("You've caught %d things in that street. I've got it down as sport." % caught)
 	if right > 0: l.append("Somebody said you'd put something right. It was me. I've said it to everybody.")

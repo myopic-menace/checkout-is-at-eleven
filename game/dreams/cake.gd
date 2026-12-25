@@ -160,7 +160,7 @@ func _reggie(_id: String) -> void:
 	g.cam(Vector3(48, 8, 50), 72.0)
 	await g.talk(["Room 9 smells of almonds.", "There's a streetlamp by the bed. It's marzipan. There's a street, and another street on top of it, four stories of them, and people going home in hats. They're buns."])
 	g.cam_back()
-	await g.talk([["Reggie", "Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I've a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
+	await g.talk([["Reggie", "Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I have a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
 		["You", "And then?"], ["Reggie", "And then one gets one's coat."], ["Reggie", "But there's a difficulty. Someone's put candles on it. It isn't a birthday. They're melting the first floor, and there's a family living there."]])
 
 
@@ -209,8 +209,34 @@ func _speech(_id: String) -> void:
 	await g.talk(["The bells go. The big rings on the top turn around, and ring. That's what they were for."])
 	await _birthday()
 	await g.talk(["A bun in a very good hat holds out its hand. It doesn't have a hand. It holds out its cream.", ["Reggie", "Madam. I warn you. I lead."]])
+	await _waltz()
 	g.cam_back()
 	node("bed").visible = true
+
+
+## He does, too. For about a bar.
+func _waltz() -> void:
+	if g.robot: return
+	var f: Person = p.folk["Reggie"]
+	var home := f.position
+	var bun := add("d_choux", home.x + 1.3, home.z, 270, {}, {"s": 1.05})
+	bun.set_meta("always", true)
+	bun.position.y = home.y
+	var mid := home + Vector3(2.2, 0, -1.6)
+	g.cam(mid + Vector3(0, 0.8, 0), 11.0)
+	var t := f.create_tween()
+	t.tween_method(func(k: float) -> void:
+		var a := PI + k * TAU * 3.0
+		var out := Vector3(cos(a), 0, sin(a)) * 0.62
+		var go := mid + Vector3(sin(k * TAU) * 1.3, 0, 0)
+		f.position = go + out + Vector3.UP * absf(sin(k * PI * 9.0)) * 0.16
+		bun.position = go - out + Vector3.UP * absf(cos(k * PI * 9.0)) * (0.16 if k < 0.35 else 0.4)
+		f.rotation.y = atan2(-out.x, -out.z)
+		bun.rotation.y = atan2(out.x, out.z), 0.0, 1.0, 5.4)
+	await t.finished
+	f.position = home
+	p.things["@Reggie"].at = home
+	await g.talk([["Reggie", "Madam. I appear to be being led."]])
 
 
 ## Who were the candles for?

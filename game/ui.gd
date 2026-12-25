@@ -46,6 +46,8 @@ var leave: Label # the way out of a small game
 var over: Control # minigames and full screens live here
 var barks: Array = []
 var _face_view: SubViewport
+var _frame: Control
+var unseen := false # nobody's there to be noticing it, so there's no picture of them doing so
 var _face_root: Node3D
 var _face_who := ""
 var _face_person: Person
@@ -242,6 +244,7 @@ func _make_talk() -> void:
 	talk.add_child(h)
 	var fr := PanelContainer.new()
 	fr.add_theme_stylebox_override("panel", box(Color("1c1226"), LINE, 0))
+	_frame = fr
 	fr.custom_minimum_size = Vector2(190, 190)
 	fr.size_flags_vertical = Control.SIZE_SHRINK_BEGIN # level with the name, however many answers there are
 	h.add_child(fr)
@@ -368,6 +371,7 @@ func say(who: String, text: String, alias := "") -> void:
 	talk.visible = true
 	_mood = "wow" if _heat(text) >= 0.6 else ""
 	_set_face(who)
+	_frame.visible = not (unseen and alias == "*")
 	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if painted.visible else SubViewport.UPDATE_ALWAYS
 	var aloud := alias != "*" # or it's only been noticed
 	talk_name.text = "" if not aloud else alias if alias != "" else Cast.called(who)

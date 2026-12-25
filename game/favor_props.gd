@@ -162,6 +162,11 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if up: m.at(v(0.0, 0.86, 0.06), v(0, 0, -9)).box(v(0, 0, 0), v(0.2, 0.28, 0.012), Color("fff0d0"), 0, 0.3).say(v(0, 0.05, 0.01), v(0, 0, 0), "HANDED IN BY", 0.022, INKY).say(v(0, -0.04, 0.01), v(0, 0, 0), "~vVv~", 0.06, Color("3a3060"), "hand")
 			if n == 1: glove(m.at(v(0.16, far + 0.05, 0.1), v(-70, 0, 0)), v(0, 0, 0), 1.0)
 			m.at()
+		"f_box": # a shoebox, with a slot
+			m.size = v(0.5, 0.3, 0.4)
+			m.box(v(0, 0.13, 0), v(0.52, 0.26, 0.34), Color("d8a868"), 13, 0.12).box(v(0, 0.28, 0), v(0.56, 0.07, 0.38), Color("c84a5a"), 13, 0.15).box(v(0, 0.32, 0), v(0.24, 0.012, 0.035), INKY)
+			m.say(v(0, 0.17, 0.176), v(0, 0, 0), "THINGS THAT", 0.075, INKY).say(v(0, 0.08, 0.176), v(0, 0, 0), "COULD GO WRONG", 0.062, INKY)
+			m.at(v(0.1, 0.35, 0), v(0, 20, 14)).box(v(0, 0, 0), v(0.13, 0.1, 0.008), Color("fff6e0")).at()
 		"f_two": # a table for two, with a pillowcase on it
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0, 0), 0.2, 0.16, 0.05, Color("3a3040"), 0, 0.05, 12).cyl(v(0, 0.05, 0), 0.04, 0.04, 0.62, Color("3a3040"), 0, 0.05, 8)

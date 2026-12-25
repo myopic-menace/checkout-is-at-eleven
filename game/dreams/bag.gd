@@ -156,7 +156,7 @@ func _stars(_id: String) -> void:
 
 
 func _zip(_id: String) -> void:
-	await g.talk([["The Zipper", "I'm not STUCK."], ["You", "You've not moved."], ["The Zipper", "It's a big JOB. It's four hundred miles! And every time I get going, somebody says \"ow\", and I've got a bit of their PAJAMAS."], ["The Zipper", "...It's dark down there. I've never been to the bottom. What if there's a... what if there's a FOOT?"], ["You", "I'll come with you."], ["The Zipper", "Will you? Will you sit on me? Hold on to the tag. If I shut my eyes, you're DRIVING."]])
+	await g.talk([["The Zipper", "I'm not STUCK."], ["You", "You haven't moved."], ["The Zipper", "It's a big JOB. It's four hundred miles! And every time I get going, somebody says \"ow\", and I've got a bit of their PAJAMAS."], ["The Zipper", "...It's dark down there. I've never been to the bottom. What if there's a... what if there's a FOOT?"], ["You", "I'll come with you."], ["The Zipper", "Will you? Will you sit on me? Hold on to the tag. If I shut my eyes, you're DRIVING."]])
 	Sound.play("creak")
 
 
@@ -164,6 +164,8 @@ func _bottom(_id: String) -> void:
 	after("bag_ride")
 	await g.talk([["The Zipper", "I DID it! I'm at the BOTTOM! There's nothing DOWN here! It's just WARM!"], "It is, too. It's warm like the inside of a loaf. The draft's gone. Way back up the valley, Cal turns over, and says \"ahh\".", ["The Zipper", "Hang on. That's funny. There's another set of teeth."], ["You", "Where?"], ["The Zipper", "On the OUTSIDE. All down the edge. They don't go to anything. They look as if they're waiting for..."], "It stops.",
 		["The Zipper", "I'm half a ZIPPER."]])
+	var i := await g.ask("You", "(It's taking this quite hard. It's got a lot of teeth to grit.)", ["\"Since when?\"", "\"Which half?\"", "\"Half of something big, though.\""])
+	await g.talk([[["The Zipper", "Since JUST NOW! I was fine till I got to the BOTTOM!"]], [["The Zipper", "I'd always thought, the GOOD half."]], [["The Zipper", "...Look at the SIZE of me. And that's only HALF."]]][i])
 
 
 func _spare(_id: String) -> void:

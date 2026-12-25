@@ -10,6 +10,7 @@ var _seen := {}
 var _part := ""
 var loops := 0 # how far down the hallway
 var _breath := 0.0
+var swell := -1.0 # how far up it's gone, while somebody's got a glass to the ground (hark.gd)
 var _fog: Array = [] # it comes up at night
 var _rails: Array = []
 
@@ -280,7 +281,7 @@ func notes() -> Array:
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
-		folk.append(["Walt's got a list of what wants mending, by the laundry", s.fixup.many() == Fixup.JOBS.size()])
+		folk.append(["Walt's got a list of what needs mending, by the laundry", s.fixup.many() == Fixup.JOBS.size()])
 		folk.append(["Kit does things for carts, if you've got tips to spend", false])
 	# things to find
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
@@ -403,12 +404,27 @@ func _stand(who: String, q: Array) -> void:
 	f.pose = pose
 
 
+## On the way to your second room. It's the first anybody sees of it, and nobody does.
+func _inch() -> void:
+	if G.day != 1 or s.now.get("id", "") != "room7" or g.busy > 0 or G.did("pool_inch") or not p.things.has("pool") or s.rounds.sandbox.on(): return
+	var n: Node3D = p.things["pool"].node
+	if g.you.position.distance_to(n.position * Vector3(1, 0, 1)) > 8.0: return # not till it's well in the picture
+	G.done("pool_inch")
+	g.bark("The pool goes up an inch. It goes down an inch. Nobody looks.", n, 1.6)
+	var t := n.create_tween()
+	for q: Array in [[1.0, 2.2], [0.0, 2.6], [0.5, 1.4]]: t.tween_property(self, "swell", q[0], q[1]).from(0.5 if q[0] == 1.0 else 1.0 if q[0] == 0.0 else 0.0).set_trans(Tween.TRANS_SINE)
+	t.tween_property(self, "swell", -1.0, 0.0)
+
+
 func tick(dt: float) -> void:
 	_breath += dt
+	if p and g.place == p and g.you: _inch()
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
-		n.position.y = sin(_breath * TAU / 22.0) * 0.05
-		for f: Node3D in _fog: f.position.y = -11.0 + sin(_breath * TAU / 22.0) * 1.6
+		var up := sin(_breath * TAU / 22.0)
+		if swell >= 0.0: up = swell * 2.0 - 1.0
+		n.position.y = up * 0.05 if swell < 0.0 else up * 0.16
+		for f: Node3D in _fog: f.position.y = -11.0 + up * (1.6 if swell < 0.0 else 5.0)
 
 
 # ---------------------------------------------------------------- using things
@@ -440,7 +456,7 @@ func use(id: String) -> bool:
 			var l := s.rounds.loose.news()
 			if l.is_empty(): l = s.favors.news()
 			if not s.nights.news().is_empty(): l = s.nights.news()
-			await g.talk(l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s))
+			await g.talk((l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s)) + s.favors.small_ads())
 			return true
 		"shelf":
 			var l := G.keeps.filter(func(k: String) -> bool: return k in ["egg", "pear", "moth", "ticket", "storm", "lily"] or k.begins_with("globe_"))
@@ -546,10 +562,10 @@ func chat(who: String) -> void:
 
 
 ## What people do when you come by again, and they've already told you.
-const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still here!", "I've not thought of another one yet.", "Same as before, only later.", "Come back tomorrow. I'll have more.", "You've had my best one.", "Me again. No, that's you."],
+const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still here!", "I haven't thought of another one yet.", "Same as before, only later.", "Come back tomorrow. I'll have more.", "You've had my best one.", "Me again. No, that's you."],
 	"Cal": ["...zzz...", "...zzz... you again... zzz..."], "Mae": ["Mm."], "Sol": ["(a very quiet wave)", "(he points at his lips, then at a cushion)"], "Dotty": ["Hello again, dear. Or is it the first time?"], "Mavis": ["Lovely, dear.", "Pardon? Oh, you didn't say anything."],
 	"Dr. Lindqvist": ["I have no new results. I have an old cookie.", "You are still awake. I have written it down."], "June": ["I've nothing to add. It's a strong nothing."], "Reggie": ["One nods.", "(the hat goes up an inch)"], "Pim": ["NO COMMENT!", "I'm on a DEADLINE!"], "Doris": ["Hello again, dear."],
-	"Imani": ["HA! ...No, it was still that one."], "Burt": ["I've no complaints. I'm looking into it."], "Otis": ["Evening. Still."], "Lou": ["Yep.", "Trail's where it was."], "Vera": ["Shh. I'm nearly at a comma."], "Leon": ["(he waves. He goes under a bit)"], "Gil": ["Still twelve dollars!"]}
+	"Imani": ["HA! ...No, it was still that one."], "Burt": ["I have no complaints. I'm looking into it."], "Otis": ["Evening. Still."], "Lou": ["Yep.", "Trail's where it was."], "Vera": ["Shh. I'm nearly at a comma."], "Leon": ["(he waves. He goes under a bit)"], "Gil": ["Still twelve dollars!"]}
 
 
 ## Whether they've said everything they had for today, in the morning or since.

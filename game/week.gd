@@ -41,7 +41,7 @@ func steps() -> Array:
 		{"id": "sol", "goal": "Find out what Sol's shouting about", "sub": "He's whispering, but he's doing it very loudly.", "at": "@Sol", "hour": 14.5, "do": _sol},
 		{"id": "herd", "goal": "Herd the World's Largest Pillow home", "sub": "It'll go the other way from you. Get around behind it.", "start": _loose, "live": _herd, "bot": _behind, "arrow": func() -> Vector3: return (_pill.position * Vector3(1, 0, 1) if is_instance_valid(_pill) else Vector3.ZERO) + Vector3(0, 3.4, 0), "do": _herded},
 		{"id": "corner", "goal": "Look at the next thing on the list", "sub": "It's Room 11's list. Otis has it on the desk. It's also on the floor, and up the wall.", "at": "@Otis", "hour": 20.0, "do": _corner},
-		{"id": "tuckin", "goal": "Tuck in the valley", "sub": "There's a corner loose, at the edge.", "at": "look", "verb": "Tuck it in", "do": _tuckin},
+		{"id": "tuckin", "goal": "Tuck in the valley", "sub": "There's a corner loose, at the edge.", "at": "look", "verb": "Tuck it in", "start": _untucked, "do": _tuckin},
 		{"id": "sleep5", "goal": "Go to bed", "sub": "You tucked the place in yourself. You know it's comfortable.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall5", "place": "hall", "goal": "Listen at Room 11", "sub": "It might be up. It's had a drink.", "at": "door11", "verb": "Listen", "do": _hall5},
 		# ------------------------------------------------ day six
@@ -190,7 +190,7 @@ func _ninth(_id: String) -> void:
 	await g.talk(["When you look around, there isn't a mitten.", "There isn't a hole, either. There's a bit of red wool, sticking out of the paint. It goes in, like spaghetti."])
 	g.tip(4.0)
 	await g.talk(["You take the other eight back to the laundry.", ["Doris", "They'll all go to good homes. I've had a call from a snowman. ...Where's the little one?"], ["You", "It went in the wall."], ["Doris", "..."], ["Doris", "Well. Whoever that's for, dear, they must have cold hands."],
-		["Doris", "There's always the one over, isn't there? I do worry about odd ones. If you find any odd socks in those dreams, you bring them to me. I've got the other halves. I've got a drawer. I've got a drawer that SIGHS."]])
+		["Doris", "There's always the one over, isn't there? I do worry about odd ones."], ["Doris", "If you find any odd socks in those dreams, you bring them to me. I've got the other halves. I've got a drawer. I've got a drawer that SIGHS."]])
 
 
 ## It's the size of a rug. It's trying to take up less room.
@@ -322,13 +322,39 @@ func _corner(_id: String) -> void:
 	await g.talk([["Otis", "It's checked it off. Look. Number one. It's drawn a little glass."], "\"2. COULD SOMEBODY DO THE CORNER BY MY FOOT. THERE'S A DRAFT.\"", ["You", "The corner of what?"], "Otis turns the lamp around and points it out of the window. Past the diner, past the shop. The edge.", ["Otis", "I was a night clerk in Phoenix. It was just drunks."]])
 
 
+var _flap: Node3D
+
+func _untucked() -> void:
+	if is_instance_valid(_flap): return
+	_flap = Kit.prop("hw_flap", {})
+	s.town.p.add_child(_flap)
+	_flap.position = Vector3(93.6, -0.1, 27.0)
+	_flap.rotation_degrees.z = -58.0
+	var tw := _flap.create_tween().set_loops()
+	for q: Array in [[-38.0, 0.9], [-62.0, 0.7], [-50.0, 0.5], [-66.0, 1.1]]: tw.tween_property(_flap, "rotation_degrees:z", q[0], q[1]).set_trans(Tween.TRANS_SINE)
+	_flap.set_meta("flapping", tw)
+
+
+## Up it comes, level, and then in, underneath the rest.
+func _goes_in() -> void:
+	if not is_instance_valid(_flap): return
+	var tw := _flap.create_tween()
+	tw.tween_property(_flap, "rotation_degrees:z", 0.0, 0.3).set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_flap, "position", Vector3(84.0, -4.2, 27.0), 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await tw.finished
+	_flap.queue_free()
+
+
 func _tuckin(_id: String) -> void:
-	g.cam(Vector3(92, -2, 26), 32.0)
+	g.cam(Vector3(93, -2, 27), 26.0)
 	await g.talk(["It's flapping. You've always thought it was the flag.", "An acre of ground, with pines on it, has come untucked at one corner and is hanging down into the Gap.", "Well. You've done smaller. You've done ones with people from Ohio in them."])
-	await g.play(Small.Bed.new({"who": "the valley"}))
+	_untucked()
+	(_flap.get_meta("flapping") as Tween).kill()
+	await g.play(Acre.new({"flap": _flap}))
+	await _goes_in()
 	g.stage.shake = 0.8
 	Sound.play("boom", -8.0, 0.6)
-	await g.talk(["It goes in with a noise like a train going over a hill. All the pines stand up straight.", "The draft stops. You hadn't known there was one. All over town, people take their cardigans off.", "Way down in the Gap, something wriggles its toes."])
+	await g.talk(["It goes in, pines and all, with a noise like a train going over a hill.", "The draft stops. You hadn't known there was one. All over town, people take their cardigans off.", "Way down in the Gap, something wriggles its toes."])
 	g.cam_back()
 
 
@@ -370,7 +396,7 @@ func _nell(_id: String) -> void:
 		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else ON it!\""], ["I'm ever so sorry, I've dreamed I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
 		["My mitten's come home, and it's brought a friend.", 1, "(happy sloshing)"], ["My snow globe's snowing upwards.", 3, "\"That's a feature,\" says Kit. \"That's two dollars more.\""], ["In. Out. In. Out. I'm not a person, I'm a floor.", 4, "\"FINALLY,\" says Dr. Lindqvist. \"A primary source.\""]],
 		"wrong": ["\"We don't do that before six, hon.\"", "(angry sloshing)", "\"Is it news? Is it a goose?\"", "\"Have you tried shaking it?\"", "\"That is very interesting, but it is not science.\""]}))
-	await g.talk([["Nell", "That's the lot. No. There's one more."], "The last light's the one that isn't labelled. Nell looks at you. You pick it up.", ["Room 11", "...hello. it's only me. i don't want to be a bother..."], ["Room 11", "...number three. could somebody tell me how it all turned out. i dropped off in the middle..."], ["You", "The middle of what?"], ["Room 11", "...everything..."]])
+	await g.talk([["Nell", "That's everything. No. There's one more."], "The last light's the one that isn't labelled. Nell looks at you. You pick it up.", ["Room 11", "...hello. it's only me. i don't want to be a bother..."], ["Room 11", "...number three. could somebody tell me how it all turned out. i dropped off in the middle..."], ["You", "The middle of what?"], ["Room 11", "...everything..."]])
 
 
 func _story(_id: String) -> void:
@@ -420,9 +446,9 @@ func news() -> Array:
 
 
 const TALK := {
-	"Maureen": {4: ["Have a cookie. I'm having a think. I've not had one since my wedding.", "It said please. Nobody's said please since the ice machine went in."], 5: ["A glass of water. I could kick myself. I'd need somebody to hold my cardigan."], 6: ["I got the good cups out. There's one that's always been too big. I thought it was a planter."]},
+	"Maureen": {4: ["Have a cookie. I'm having a think. I haven't had one since my wedding.", "It said please. Nobody's said please since the ice machine went in."], 5: ["A glass of water. I could kick myself. I'd need somebody to hold my cardigan."], 6: ["I got the good cups out. There's one that's always been too big. I thought it was a planter."]},
 	"Otis": {4: ["I slept! I slept ALL DAY! Somebody else dreamed for me!"], 5: ["It's got lovely handwriting. You just have to stand on the roof."], 6: ["I read it the shipping news last night, through the vent. It said \"ooh\"."]},
-	"Nell": {4: ["Someone called for Room 11. A long way off. The line was all wind.", "I said they were asleep. It said, \"Still?\""], 5: ["It's a new booking. No name. Under \"arriving\", it says \"presently\".", "It wants a double. I said, we've only the one big bed, and somebody's in it."], 6: ["My hair's gone flat on one side. That's not me. That's a change in the AIR."]},
+	"Nell": {4: ["Someone called for Room 11. A long way off. The line was all wind.", "I said they were asleep. It said, \"Still?\""], 5: ["It's a new booking. No name. Under \"arriving\", it says \"presently\".", "It wants a double. I said, we only have the one big bed, and somebody's in it."], 6: ["My hair's gone flat on one side. That's not me. That's a change in the AIR."]},
 	"Walt": {4: ["That's not a bearing. I've been in washers thirty years. I know a bearing."], 5: ["There's a tide mark around the parking lot. I've got a brush, but I don't have a BRUSH brush."], 6: ["Every door shuts now. First time. They go \"click\". I stood there an hour, clicking."]},
 	"Mae": {4: ["I had a pan boil over and it was only lukewarm. The sea's got into everything."], 5: ["Somebody that size, and we've been sending it soup. I'm doing a pie. I'll need the swimming pool."], 6: ["The big pie's in. I've got it in the kiln. We don't have a kiln. I've got it in the clinic."]},
 	"Bev": {4: ["On the house, hon. The house insisted.", [["Bev", "That plate? That's eggs over easy. I'm keeping it for somebody, hon. They said \"back in five minutes\"."], ["You", "When was that?"], ["Bev", "June."], ["Bev", "I turn it around every morning. So it doesn't think I've forgotten."]]], 5: ["Its favorite song's button eleven. It's all button eleven. I've had that tune in my head since I was born."], 6: ["It's gone lovely and still. I put a cup down and it STAYED."]},

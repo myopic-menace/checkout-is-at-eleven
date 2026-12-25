@@ -136,6 +136,16 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(0, 0, 0)
 			var hem := ["6a4a7a", "4a5a8a", "a84a5a", "4a7a6a", "b08a4a", "5a4a78"]
 			for i in int(o.get("n", 0)) + 3: m.soft(v(0, sin(i * 1.7) * 0.05, 0.4 + i * 1.05), v(0.5, 0.2, 1.12), 0.09, Color(hem[i % 6]).lightened(0.12), 15, 0.1, 6, 10)
+		"hw_flap": # an acre of valley, with the hem showing. It hangs from its near edge
+			m.size = v(0, 0, 0)
+			m.box(v(4.5, -0.3, 0), v(9.0, 0.6, 13.0), Color("c8a848"), 15)
+			for i in 5: # there's patches, once you see the side of it
+				m.box(v(4.5, -0.62, -5.2 + i * 2.6), v(9.0, 0.1, 2.5), Color(["6a4a7a", "a84a5a", "4a7a6a", "b08a4a", "4a5a8a"][i]).lightened(0.1), 15)
+			for i in 12: m.soft(v(9.1, -0.3, -6.0 + i * 1.09), v(0.7, 0.8, 1.16), 0.25, Color(["e8d8b0", "f0b0a0"][i % 2]), 15, 0.08, 6, 10)
+			for q: Array in [[2.4, -4.2, 1.0], [5.6, -2.2, 1.25], [3.0, 0.6, 0.9], [6.6, 2.4, 1.1], [2.6, 4.4, 1.2], [7.2, 5.2, 0.8]]:
+				var tall: float = q[2]
+				m.cyl(v(q[0], 0, q[1]), 0.16 * tall, 0.12 * tall, 0.8 * tall, Color("5a4030"))
+				for k in 3: m.cyl(v(q[0], (0.6 + k * 0.75) * tall, q[1]), (1.05 - k * 0.27) * tall, 0.06, 1.15 * tall, Color("4a7a4a").lightened(k * 0.05), 15, 0, 9)
 		"hw_pillow": # one each
 			m.size = v(0, 0, 0)
 			var pc := Color(["f4ead8", "f0b0a0", "9ac0d8", "c8b0e0", "b0d0a0", "f0d890"][int(o.get("n", 0)) % 6])

@@ -184,6 +184,8 @@ func _clock() -> void:
 
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why, ". ROUTE ", g.route, " BUSY ", g.busy, " OVER ", g.ui.over.get_child_count(), " NOW ", g.story.now.get("id"), " BOT ", g.story.now.bot.call() if g.story.now.has("bot") else null, " WALK ", g.story.rounds.loose._walk, " BIG ", g.story.rounds.loose._herd,  g.story.rounds.loose._herd.position if is_instance_valid(g.story.rounds.loose._herd) else null, " NEAR ", g.place.stood.filter(func(q: Array) -> bool: return q[1].distance_to(g.you.position) < 3.0) if g.you else [])
+	var up := g.story.rounds.doorstep
+	if up and up.on(): print("AT THE DOOR: ", up._k, " room ", up._room, " with ", up._with, " they're at ", up._node().position if up._node() else null, " home's ", up._at(), " trail ", up._trail.slice(0, 5), " of ", up._trail.size())
 	var c := g.story.rounds.chase
 	if c and not c.left.is_empty(): print("STILL LOOSE: ", c.left.map(func(q: Array) -> Array: return [q[0].position, g.place.path(g.you.position, q[0].position).size(), g.story.dream().via(q[0].position)]), " route ", g.route, " push ", g.push, " free ", g.place.nearest_free(g.you.position))
 	get_tree().quit(1)
@@ -366,6 +368,7 @@ func _favors() -> void:
 		if favors in ["walt", "moose", "all"]:
 			for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
 			G.flags.get_or_add("favors", {})["halt"] = {"n": 99} # it's open already
+		if favors in ["box", "all"]: G.flags["troubles_done"] = 3
 		G.save()
 		f.again()
 	for a in OS.get_cmdline_user_args():
@@ -581,6 +584,7 @@ func _cats() -> void:
 ## The motel done up three ways, with the evening that goes with each, and then three weeks of who's speaking to whom.
 func _house() -> void:
 	set_process(false)
+	G.flags["nights"] = Nights.ORDER.size() # a chapter beginning halfway sends everybody home
 	var m := g.story.manner
 	var t := g.story.between
 	for id: String in ["catalogue", "strings", "tonight"]: await g.use(id)
