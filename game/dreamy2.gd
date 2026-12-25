@@ -186,6 +186,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var r: float = o.r - i * float(o.dr)
 				var k := Color("c98a42") if i % 2 else Color("e0a457")
 				m.cyl(v(0, h * i, 0), r - 0.05, r + 0.22, h * 0.3, k.darkened(0.12), 15, 0, 48).cyl(v(0, h * (i + 0.3), 0), r + 0.22, r + 0.22, h * 0.4, k, 15, 0, 48).cyl(v(0, h * (i + 0.7), 0), r + 0.22, r - 0.02, h * 0.3, k.lightened(0.1), 15, 0, 48).cyl(v(0, h * (i + 1) - 0.03, 0), r - 0.3, r - 0.36, 0.05, Color("b06c30") if i % 2 else Color("bd7a3a"), 12, 0.0, 48)
+			if o.get("dry", 0): # nothing on it but a bit of butter
+				m.soft(v(0.1, h * n + 0.1, 0.05), v(0.7, 0.2, 0.6) * maxf(0.6, o.r * 0.4), 0.06, Color("ffe08a"), 0, 0.2)
+				return true
 			for q: Array in [[0.3, 6], [0.95, 9], [1.45, 4], [2.4, 7], [-0.6, 8], [3.5, 6], [5.0, 7]]: # syrup, going over the edge of every one of them
 				for i in range(n - 1, n - 1 - q[1], -1):
 					if only >= 0 and i != only: continue
@@ -193,6 +196,16 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					var a := v(cos(q[0]), 0, sin(q[0]))
 					m.bar(a * r + v(0, h * (i + 1) + 0.03, 0), a * r + v(0, h * i, 0), 0.42, Color("8a3510"), 0, 0.12, 8).ball(a * (r + 0.4) + v(0, h * i + 0.05, 0), v(0.75, 0.09, 0.75), Color("8a3510"), 0, 0.12)
 			if only < 0 or only == n - 1: m.cyl(v(0, h * n - 0.02, 0), float(o.r) - n * float(o.dr) + 0.5, float(o.r) - n * float(o.dr) + 0.3, 0.05, Color("8a3a12"), 0, 0.12, 30)
+		"d_littlecake": # it's meant to be a duck. Nobody's ever said so
+			var k := Color("e2ac62")
+			m.size = v(1.1, 1.2, 0.4)
+			m.at(v(0, 0.12, 0), v(-10, 0, 0))
+			for q: Array in [[0.0, 0.42, 0.46, 0.36], [0.24, 0.72, 0.27, 0.27], [-0.32, 0.5, 0.24, 0.2], [0.1, 0.36, 0.42, 0.28]]: m.ball(v(q[0], q[1], 0), v(q[2], q[3], 0.09), k, 15)
+			m.ball(v(0.52, 0.7, 0), v(0.17, 0.09, 0.07), k.darkened(0.12), 15).ball(v(-0.5, 0.56, 0.01), v(0.12, 0.1, 0.09), Color("4a2c18"), 15)
+			m.ball(v(-0.04, 0.4, 0.05), v(0.3, 0.2, 0.06), Color("f4d8a0"), 0, 0.1).ball(v(-0.22, 0.34, 0.1), v(0.06, 0.085, 0.02), Color("d8a860"))
+			eyes(m, v(0.16, 0.7, 0.1), 0.1, 0.055)
+			m.bar(v(0.1, 0.55, 0.11), v(0.22, 0.55, 0.11), 0.018, INKY).at()
+			for x: float in [-0.12, 0.14]: m.bar(v(x, 0.24, 0), v(x, 0.05, 0), 0.035, k.darkened(0.3)).ball(v(x, 0.04, 0.05), v(0.08, 0.04, 0.12), Color("d88a2a"))
 		"d_knife": # it does for a bridge
 			m.soft(v(1.0, 0.0, 0), v(9.0, 0.2, 2.1), 0.1, Color("d0d8e4"), 0, 0.12).soft(v(-5.4, 0.05, 0), v(5.0, 0.6, 1.3), 0.28, Color("e85a6a"), 0, 0.1).bar(v(-7.4, 0.3, 0), v(-7.0, 0.42, 0), 0.2, GOLD)
 		"d_butter": m.soft(v(0, 0.5, 0), v(2.8, 1.1, 2.6), 0.2, Color("ffe88a"), 0, 0.2).ball(v(0, 0.03, 0), v(2.0, 0.05, 1.9), Color("ffdc6a"), 0, 0.2)
