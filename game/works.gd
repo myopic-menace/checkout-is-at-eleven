@@ -69,7 +69,6 @@ class List extends Mini:
 		var s: float = o.f.stars()
 		text(x + Vector2(0, 338), "How the motel's doing", 23, UI.DIM)
 		for i in 5: Works.star(self, x + Vector2(30 + i * 62, 384), 26, clampf(s - i, 0, 1))
-		middle(Vector2(size.x / 2 + 250, a.end.y - 20), "%s  choose     %s  close" % [Controls.key("move"), Controls.key("back")], 21, UI.DIM)
 
 
 static func star(c: CanvasItem, at: Vector2, r: float, k: float) -> void:
@@ -532,4 +531,3 @@ class Guests extends Mini:
 			draw_rect(c, Color("fff6e0"))
 			draw_circle(c.position + Vector2(205, 4), 6, Color("3a7ab0"))
 			para(Kit.hand, c.position + Vector2(20, 40), q.note, HORIZONTAL_ALIGNMENT_LEFT, 372, 22, -1, Color("3a2430"))
-		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look around     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("c8a888"))
