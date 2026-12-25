@@ -44,12 +44,12 @@ func hint(times: int, w: String) -> Array:
 		1: return [[w, "Was it FUN? ...I mean, what a nuisance. For you."]]
 		2: return ["You go back past the laundry. \"Was it too easy?\" says somebody. \"SHHH,\" says quite a lot of somebody else."]
 		3: return ["There's a bit of paper on the ground. You pick it up. You pick everything up.", "\"THURSDAY: BEV. FRIDAY: ??? ANYBODY? PUT IT IN THE BOX.\""]
-	return []
+	return ["You go in for a clean cloth. There's a box on the front desk, with its lid off. Everybody in the lobby is not looking at it as hard as they can."] if times >= 5 and times % 2 else []
 
 
 func _look(id: String) -> void:
 	Sound.play("paper", -4.0)
-	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. THINGS THAT COULD GO WRONG.", "You weren't going to look. It's only that it wanted dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
+	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. PLEASE FOLD.", "You weren't going to look. It's only that it wanted dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
 		"There's about forty of them. They're all in different handwriting. One's in gravy.", ["You", "..."], ["You", "It's a complaints box. For things that haven't HAPPENED yet."]])
 	got(id)
 
