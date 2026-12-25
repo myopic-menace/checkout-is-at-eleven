@@ -83,7 +83,7 @@ func _night(id: String) -> void:
 		m.pose = "stand"
 		m.position = s.town.p.nearest_free(Vector3(43.4, 0, 15.8))
 		m.face_to(g.you.position)
-	await g.talk([["Walt", "That was good. That was a BAND. Who was that on the bass?"], "Everybody looks at everybody.", ["Gil", "We haven't got a bass."], "You all look at the ice machine. The ice machine has stopped.",
+	await g.talk([["Walt", "That was good. That was a BAND. Who was that on the bass?"], "Everybody looks at everybody.", ["Gil", "We don't have a bass."], "You all look at the ice machine. The ice machine has stopped.",
 		"It goes on for a while, by itself, very low. It's got the tune.", ["Mavis", "Oh, that. I took my ears out for that bit, dear. You don't need them. It comes up through your slippers."]])
 	g.tip(6.0)
 	g.postcard()

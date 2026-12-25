@@ -50,7 +50,7 @@ func build() -> void:
 	for x in range(22, 58): # a carpet, for the dancing, and for rubbing up against
 		for z in range(18, 52):
 			if Vector2(x + 0.5, z + 0.5).distance_to(Vector2(40, 35)) < 16.4: p.ground(x, z, 1, 1, Color("ffc8d4") if Vector2(x + 0.5, z + 0.5).distance_to(Vector2(40, 35)) > 15.0 or (x / 2 + z / 2) % 2 == 0 else Color("fff0d8"), 16)
-	for i in 34: # it hasn't got sides. It's got a gradual loss of confidence
+	for i in 34: # it doesn't have sides. It's got a gradual loss of confidence
 		var k := i * TAU / 34.0
 		var q := Vector2(clampf(40.0 + cos(k) * 58.0, -0.6, 80.6), clampf(31.0 + sin(k) * 47.0, -0.6, 62.6))
 		add("p_puff", q.x, q.y, 90.0 if absf(q.x - 40.0) > 40.4 else 0.0, {"n": i}, {"s": 1.0 + (i % 3) * 0.18})
@@ -271,7 +271,7 @@ func _pin(_id: String) -> void:
 	await g.talk([["The Pin", "Hello. I've brought a card. It says HI. I did it in big letters, so people could read it from a long way off. They mostly are."], ["You", "You're a pin."], ["The Pin", "I've never POPPED anybody! I've never even LEANED on anybody! I just like parties! I can hear them from my cushion!"],
 		["The Pin", "I got as far as the gate, last time. Somebody said \"eek\". It was a very quiet \"eek\". They were being nice about it."]])
 	var i := await g.ask("The Pin", "Should I go? I can go.", ["\"What are you good at?\"", "\"You could stand near me.\"", "\"Did you know the banner's on the floor?\""])
-	await g.talk([["The Pin", ["Notices. I'm VERY good at notices. I once held up a lost cat for a year. They found him. I felt awful, I'd got to like him.", "Near you? How near? ...This near? Oh, that's very near.", "It's on the FLOOR? With all the people it's got to say hi to?"][i]], "You both look at the banner. It's in a heap. A balloon tried it earlier. A balloon hasn't got anything to push with."])
+	await g.talk([["The Pin", ["Notices. I'm VERY good at notices. I once held up a lost cat for a year. They found him. I felt awful, I'd got to like him.", "Near you? How near? ...This near? Oh, that's very near.", "It's on the FLOOR? With all the people it's got to say hi to?"][i]], "You both look at the banner. It's in a heap. A balloon tried it earlier. A balloon doesn't have anything to push with."])
 
 
 func _banner(_id: String) -> void:
@@ -365,7 +365,7 @@ func _tell(_id: String) -> void:
 
 func _all_on(_id: String) -> void:
 	put_right("strings")
-	await g.talk([["Dad", "Tie on! Anywhere! Is that a bowline? That's a BEAUTIFUL bowline, who did that?"], ["The Pin", "I did. I held it while they tied it. I kept ever so still."], ["Dad", "There's five bunches, and one whale, on a rope. That ought to do it. What's a boat weigh?"], ["Wren", "It's written on the side."], ["Dad", "..."], ["You", "It says HI, SWEETHEART."], ["Wren", "It's what it's called."], "He goes up another size. You have to take a step back."])
+	await g.talk([["Dad", "Tie on! Anywhere! Is that a bowline? That's a BEAUTIFUL bowline, who did that?"], ["The Pin", "I did. I held it while they tied it. I didn't even wobble."], ["Dad", "There's five bunches, and one whale, on a rope. That ought to do it. What's a boat weigh?"], ["Wren", "It's written on the side."], ["Dad", "..."], ["You", "It says HI, SWEETHEART."], ["Wren", "It's what it's called."], "He goes up another size. You have to take a step back."])
 
 
 func _launch(_id: String) -> void:

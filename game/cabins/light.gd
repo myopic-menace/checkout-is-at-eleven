@@ -72,7 +72,7 @@ func _hello(_id: String) -> void:
 	await g.talk(["It's a field, at night. It goes on for as long as you like, and then a bit longer."])
 	g.cam_back()
 	await g.talk([["The Lighthouse", "Who's there! Stand in the light! ...Oh. Hello. You've got towels."], ["You", "Housekeeping. Is everything all right?"], ["The Lighthouse", "No. There's something behind me."], ["You", "What is it?"], ["The Lighthouse", "I don't KNOW. I turn around, and it's gone. And then it's behind me again. I've been at this for a hundred and ten years."],
-		["The Lighthouse", "People tell me about it. They say \"thank goodness for you, it's ever so dark out\". What's DARK? Is it big? Does it bite?"], ["You", "I'll go and have a look for you."], ["The Lighthouse", "You'd go IN it?"]])
+		["The Lighthouse", "People tell me about it. They say \"thank goodness for you, it's so dark out\". What's DARK? Is it big? Does it bite?"], ["You", "I'll go and have a look for you."], ["The Lighthouse", "You'd go IN it?"]])
 
 
 func _light(id: String) -> void:
@@ -94,7 +94,7 @@ func _turn(_id: String) -> void:
 	await g.talk([["The Lighthouse", ["WHEAT? I've been frightened of BREAD?", "All of them? All that time? And nobody said?", "...Its shoes off. Oh. Oh, that's not frightening at all, is it."][i]], ["You", "Do you want to see? You'd have to stop going around."], "It stops. You can hear it stop. It's like a fridge going off.", "It turns to face the other way, very slowly, with its eyes shut. And then it opens one."])
 	g.cam(Vector3(36, 3, 24), 44.0)
 	Sound.play("chime")
-	await g.talk([["The Lighthouse", "..."], ["The Lighthouse", "There's little ones. There's little ones of ME."], ["You", "Those are lamps."], ["The Lighthouse", "They're doing ever so well."]])
+	await g.talk([["The Lighthouse", "..."], ["The Lighthouse", "There's little ones. There's little ones of ME."], ["You", "Those are lamps."], ["The Lighthouse", "They're doing a beautiful job."]])
 	g.cam_back()
 
 
@@ -108,7 +108,7 @@ func _ships(_id: String) -> void:
 func _last(_id: String) -> void:
 	Sound.play("thud", -6.0)
 	await g.talk([["The Case", "Who is it?"], ["You", "Housekeeping. Are you lost?"], "There's a very small suitcase at the wheel. It's got a captain's hat on.", ["The Case", "No. I know exactly where I am. I'm here."], ["You", "The Lighthouse is worried about you."], ["The Case", "It is? About ME?"],
-		["The Case", "I've been past eleven times. I'm not going anywhere. I just come out to look at it. It's the only thing out here that's always where you left it."], ["The Case", "I didn't think it could see me. I'm ever so small."], ["You", "It saw you first."]])
+		["The Case", "I've been past eleven times. I'm not going anywhere. I just come out to look at it. It's the only thing out here that's always where you left it."], ["The Case", "I didn't think it could see me. I'm only small."], ["You", "It saw you first."]])
 
 
 func _wave(_id: String) -> void:
@@ -122,7 +122,7 @@ func _wave(_id: String) -> void:
 
 func _off(_id: String) -> void:
 	await g.talk([["The Lighthouse", "I've had a thought. I've had it for a week. I've not told anybody."], ["The Lighthouse", "I'd like a night off."], ["You", "Who'll look after the ships?"], ["The Lighthouse", "That's it. That's the thought. There weren't any lighthouses, once. And there were ships."], ["The Lighthouse", "So what were they looking AT?"],
-		["You", "...We'll have to put everything out, to see."], ["The Lighthouse", "Everything. Yes. I thought you'd say that. Hold my hand? I haven't got one. Hold my rail."]])
+		["You", "...We'll have to put everything out, to see."], ["The Lighthouse", "Everything. Yes. I thought you'd say that. Hold my hand? I don't have one. Hold my rail."]])
 
 
 func _out(id: String) -> void:

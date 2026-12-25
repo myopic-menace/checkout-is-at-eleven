@@ -59,7 +59,7 @@ func done(more := {}) -> void:
 # ---------------------------------------------------------------- how it goes
 
 func _asked() -> Array:
-	return [["Pim", "Your turn!"], ["You", "I haven't got one."], ["Pim", "EVERYBODY'S got one. What did you do today?"], ["You", "I made some beds."], ["Pim", "..."], ["Pim", "We'll come back to you."], func() -> void: done()]
+	return [["Pim", "Your turn!"], ["You", "I don't have one."], ["Pim", "EVERYBODY'S got one. What did you do today?"], ["You", "I made some beds."], ["Pim", "..."], ["Pim", "We'll come back to you."], func() -> void: done()]
 
 
 func _asked_again() -> Array:
