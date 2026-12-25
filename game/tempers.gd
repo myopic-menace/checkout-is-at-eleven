@@ -69,7 +69,7 @@ const ALL := {
 		"yes": ["HA! Oh, you villain. Oh, that's gone right in. Where are they? I shall go down on one KNEE!", "Again! Tell it again! No, I'll tell {b}! I'll do it in a VOICE!"], "no": ["You've gone QUIET. Was it my entrance?", "Is that a pause? Whose line is it?"]},
 	"tide": {"love": "quiet", "hate": "joke",
 		"pals": ["{b} held my towel. The whole forty lengths. You don't know what that MEANS to a swimmer.", "Taught {b} to float. {b} went very quiet, and then {b} said, \"Is this allowed?\""],
-		"row": ["{b} did a bomb in the slow lane. The SLOW lane.", "{b} said it's not a real pool. I've had to go and tell it it is."],
+		"row": ["{b} did a cannonball in the slow lane. The SLOW lane.", "{b} said it's not a real pool. I've had to go and tell it it is."],
 		"sweet": ["{b} said I've got nice shoulders. I went under. I stopped there for a bit.", "I lost count at seven. {b} was sitting on the edge with their feet in."],
 		"yes": ["...Yeah. That's what it's like under the water. Everybody's all right, under the water.", "I'll go and hold the wall next to {b}. That's how you do it."], "no": ["I laughed, and I swallowed some. That's not good for a swimmer.", "Was that about swimming? It sounded like it was about swimming."]},
 	"train": {"love": "tea", "hate": "plain",
