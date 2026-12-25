@@ -204,6 +204,13 @@ func _open(g: Game, what: String) -> void:
 			c.n = {"globe": 0, "globe_in": 1, "globe2": 4}[what]
 			if what == "globe_in": c.deep = 0.62
 			if what == "globe2": c.clear_ = 4
+		"hunch": # the longest there could be
+			var h: Hunch = g.story.rounds.hunch
+			h._all = [["The Eleventh Sheep", "had it all in the wrong order", true], ["The Left Mitten", "lost a very small town", true], ["some fruit that wasn't on the list", "wanted to be looked for", true]]
+			G.flags["rested"] = 40
+			h.ask()
+			await g.wait(0.6)
+			g.ui.finish_line()
 		"tweezers", "tweezers2", "tweezers3":
 			var c: Mini = load("res://favors/globe.gd").Tweezers.new({})
 			g.play(c)

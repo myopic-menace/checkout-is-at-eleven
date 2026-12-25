@@ -17,6 +17,7 @@ var sandbox: Sandbox
 var trouble: Trouble
 var unlike: Unlike # something different every day
 var more: More
+var hunch: Hunch # what you make of it all, once it's over
 var doorstep: Doorstep # not everybody's in bed
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
@@ -94,12 +95,14 @@ func _init() -> void:
 	trouble.r = self
 	more = More.new()
 	more.r = self
+	hunch = Hunch.new()
 	unlike = Unlike.new()
 	doorstep = Doorstep.new()
 
 
 func hand(game: Game) -> void:
 	g = game
+	hunch.g = game
 	unlike.g = game
 	unlike.s = s
 	doorstep.g = game
@@ -259,6 +262,7 @@ func clear_steps() -> void:
 
 func add_steps() -> void:
 	clear_steps()
+	hunch.clear()
 	var r: Dictionary = G.flags.round
 	var d: Dream = s.dreams[r.key]
 	var rng := RandomNumberGenerator.new()
@@ -333,6 +337,7 @@ func _say(_id: String, name_: String, line: String) -> void: await g.talk([[name
 func _job(k: String, i: Variant, rng: RandomNumberGenerator) -> Array:
 	var id := "r_%s%s" % [i, k]
 	var a := rng.randi()
+	if not day.on(): hunch.heard(k, a, s.dreams[now().key].guest)
 	if k in More.KINDS: return more.job(k, id, a)
 	match k:
 		"chase":
@@ -690,6 +695,7 @@ func _slid(id: String) -> void:
 
 
 func _bed(_id: String, name_: String, line: String) -> void:
+	if not mash.on(): await hunch.ask()
 	await s.dream().tuck(finish.bind(name_, line))
 
 

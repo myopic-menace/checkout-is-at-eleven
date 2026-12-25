@@ -456,6 +456,7 @@ func use(id: String) -> bool:
 		"news":
 			var l := s.rounds.loose.news()
 			if l.is_empty(): l = s.favors.news()
+			if l.is_empty(): l = Hunch.news()
 			if not s.nights.news().is_empty(): l = s.nights.news()
 			await g.talk((l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s)) + s.favors.small_ads())
 			return true
