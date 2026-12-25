@@ -168,6 +168,8 @@ func begin(old_one: bool) -> void:
 	busy += 1
 	ui.black.color = Color.BLACK
 	_told = {}
+	_seen = {}
+	_tip = ""
 	_walked = 0.0
 	_ran = 0.0
 	var last := int(G.saved().get("when", 0)) if old_one else 0
