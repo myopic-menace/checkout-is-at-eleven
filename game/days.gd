@@ -397,9 +397,11 @@ func _hall3(_id: String) -> void:
 
 
 func _look_up() -> void:
+	g.busy += 1 # nobody walks off out of this one
 	g.cam(Vector3(33, 7, 24), 62.0)
 	await g.wait(3.4)
 	g.cam_back()
+	g.busy -= 1
 
 
 func _eleven(_id: String) -> void:
