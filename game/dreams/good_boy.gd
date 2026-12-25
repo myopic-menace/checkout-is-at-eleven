@@ -184,8 +184,66 @@ func _tickle(_id: String) -> void:
 		var n := node("letter%d" % i)
 		slide(n, Vector3(n.position.x, 0, n.position.z), 0.5 + i * 0.22)
 	await g.wait(2.6)
-	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) KNEW IT!"], "He goes around the garden eleven times. Then he goes around his basket three times, and lies down."])
+	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) KNEW IT!"]])
+	await _laps()
 	g.cam_back()
+
+
+## There's only one thing to do with news like that.
+func _laps() -> void:
+	if g.robot:
+		await g.talk(["He goes around the garden eleven times. Then he goes around his basket three times, and lies down."])
+		return
+	after("dog_tickle")
+	g.put_you(Vector3(26.4, 0, 30.4), 250)
+	g.cart.position = Vector3(28.6, 0, 32.0)
+	var n := node("@Biscuit")
+	var nut := node("@The Squirrel")
+	var home := n.position
+	var turn := nut.rotation.y
+	g.cam(Vector3(42, 0, 33), 46.0)
+	var been := [0]
+	var run := func(a: float, mid: Vector3, r: Vector2, high: float) -> void:
+		n.position = mid + Vector3(cos(a) * r.x, absf(sin(a * 7.0)) * high, sin(a) * r.y)
+		n.rotation.y = atan2(-sin(a) * r.x, cos(a) * r.y)
+	var garden := func(a: float) -> void:
+		run.call(a, Vector3(43, 0, 34), Vector2(24, 15), 1.5)
+		nut.rotation.y = atan2(n.position.x - nut.position.x, n.position.z - nut.position.z)
+		var k := int(a / TAU)
+		if k > been[0]:
+			been[0] = k
+			Sound.play("boing", -10.0, 0.8 + k * 0.08)
+			g.bark(["", "\"One,\" says The Squirrel.", "\"Two.\"", "\"Three.\"", "\"Four...\"", "\"Five?\"", "\"Six, seven...\"", "\"...seven...\"", "\"EIGHT!\"", "\"Nine!\"", "\"TEN!\"", "\"ELEVEN!\""][k], nut, 5.0)
+	await _to(n, Vector3(67, 0, 34), 1.0)
+	var t := n.create_tween()
+	t.tween_method(garden, 0.0, TAU * 11.0 + 0.01, 9.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	await g.talk([["Biscuit", "AND THE BASKET!"]])
+	var bed_ := at("basket") * Vector3(1, 0, 1)
+	g.cam(bed_ + Vector3(1.5, 0.5, 0.5), 17.0)
+	await _to(n, bed_ + Vector3(5.0, 0, 0), 0.9)
+	t = n.create_tween()
+	t.tween_method(run.bind(bed_, Vector2(5.0, 5.0), 0.5), 0.0, TAU * 3.0 + 1.9, 3.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await t.finished
+	await _to(n, home, 0.4)
+	nut.rotation.y = turn
+	var s_ := n.scale
+	t = n.create_tween() # and flop
+	t.tween_property(n, "scale", Vector3(s_.x * 1.12, s_.y * 0.6, s_.z * 1.12), 0.28).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Sound.play("land", -4.0, 0.7)
+	g.stage.shake = 0.5
+	await t.finished
+	Sound.play("sleep", -6.0, 1.1)
+	await g.wait(1.0)
+	await g.talk([["The Squirrel", "(out of breath) Eleven. And I was only WATCHING."]])
+
+
+func _to(n: Node3D, to: Vector3, secs: float) -> void:
+	var from := n.position
+	n.rotation.y = atan2(to.x - from.x, to.z - from.z)
+	var t := n.create_tween()
+	t.tween_method(func(k: float) -> void: n.position = from.lerp(to, k) + Vector3.UP * absf(sin(k * PI * 4.0)) * 0.9, 0.0, 1.0, secs)
+	await t.finished
 
 
 func _bed(_id: String) -> void:

@@ -223,7 +223,7 @@ func _waltz() -> void:
 	bun.set_meta("always", true)
 	bun.position.y = home.y
 	var mid := home + Vector3(2.2, 0, -1.6)
-	g.cam(mid + Vector3(0, 0.8, 0), 11.0)
+	g.cam(mid + Vector3(0, 0.6, 0), 7.5)
 	var t := f.create_tween()
 	t.tween_method(func(k: float) -> void:
 		var a := PI + k * TAU * 3.0

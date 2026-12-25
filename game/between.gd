@@ -142,8 +142,9 @@ func thing(k: String, i: int) -> String:
 
 
 func fill(t: String, a: String, b: String, i := 0) -> String:
-	var n := named(a)
-	return t.format({"a": n, "b": named(b), "ta": thing(a, i), "tb": thing(b, i / 3), "sa": Mash.MIND[a].stuff, "sb": Mash.MIND[b].stuff})
+	var by := {"a": named(a), "b": named(b), "ta": thing(a, i), "tb": thing(b, i / 3), "sa": Mash.MIND[a].stuff, "sb": Mash.MIND[b].stuff}
+	for k: String in by.keys(): by[k.to_upper()] = str(by[k]).to_upper() # Biscuit only talks loudly
+	return t.format(by)
 
 
 ## What somebody's got to say about how it's going. Their own ways of putting it first, and then the ones anybody might, before any of it comes round again.

@@ -54,6 +54,7 @@ const LOOKS := {
 	"Burt": {"skin": "ecbca0", "hair": "8a7a68", "hair_style": "spike", "top": "e85a3a", "pat": 16, "legs": "d8c8a0", "shorts": true, "sandals": true, "tall": 1.08, "ink": "ff8a5a"},
 	# who it remembers
 	"Ada": {"skin": "ecc0a0", "hair": "4a3428", "hair_style": "bun", "dress": "3a3a5a", "apron": "f4ecdc", "badge": 1, "belly": 0.3, "shoes": "1c1420", "tall": 0.94, "ink": "ffe0a0"},
+	"Clive": {"skin": "f0c8b0", "hair": "c8c4d0", "hair_style": "ring", "hat": "cap", "coat": "5a4a8a", "top": "f0e8d8", "tie": "d8a83a", "legs": "5a4a8a", "shoes": "2a2030", "tall": 0.36, "ink": "b8a0f0"},
 	"The Lamplighter": {"skin": "c08a66", "hair": "3a2a20", "hair_style": "short", "beard": "full", "hat": "cap", "coat": "4a4a3a", "top": "d8c8a0", "legs": "3a3428", "shoes": "2a2018", "tall": 1.1, "ink": "ffd880"},
 	"Mr. Tuttle": {"skin": "f0c4a4", "hair": "8a6a4a", "hair_style": "ring", "beard": "tache", "coat": "7a5a3a", "top": "f0e8d8", "tie": "2a6a5a", "legs": "7a5a3a", "belly": 0.6, "shoes": "2a1c14", "tall": 0.96, "ink": "e0b890"},
 	"The Misses Pell": {"skin": "f4d0bc", "hair": "b06a3a", "hair_style": "bun", "dress": "8a4a7a", "pat": 15, "shoes": "2a2030", "tall": 0.92, "ink": "f0a8e0"}}

@@ -19,7 +19,7 @@ const WORDS := [["It's all right. You were tired.", "It's all right. You were ti
 func steps() -> Array:
 	var d := s.days
 	var out: Array = [
-		{"id": "thirteen", "day": 13, "hour": 7.5, "spot": "bed", "goal": "They sang. Tell Maureen", "sub": "It was the next line. Nobody's ever heard the next line.", "at": "@Maureen", "start": d._morning.bind("Day thirteen", "Unlucky for some"), "do": _thirteen},
+		{"id": "thirteen", "day": 13, "hour": 7.5, "spot": "bed", "goal": "They sang. Tell Maureen", "sub": "Whoever's coming sang the next line. Nobody's ever heard the next line.", "at": "@Maureen", "start": d._morning.bind("Day thirteen", "Unlucky for some"), "do": _thirteen},
 		{"id": "last2", "goal": "Clean Room 2", "sub": "There's a bike outside, chained to itself. That's Pim.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("balloon", "Balloon Traffic")}]
 	out += d._dream("balloon")
 	out += [
@@ -32,7 +32,7 @@ func steps() -> Array:
 		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
 		{"id": "list10", "goal": "Read number ten", "sub": "Room 11's list. Nine done. Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
 		{"id": "how", "goal": "Ask Bev how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": "@Bev", "do": _how},
-		{"id": "words", "goal": "Work out what to say", "sub": "Otis has got a pencil.", "at": "@Otis", "do": _words},
+		{"id": "words", "goal": "Work out what to say", "sub": "It'll be the first thing Room 11 hears, when it wakes up. Otis has got a pencil.", "at": "@Otis", "do": _words},
 		{"id": "sleep13", "goal": "Go to bed", "sub": "You say it over to yourself, on the way.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall13", "place": "hall", "goal": "Sit with Room 11 for a bit", "sub": "It's got something on its mind.", "at": "door11", "verb": "Knock", "do": _hall13},
 		# ------------------------------------------------ day fourteen
@@ -55,7 +55,7 @@ func steps() -> Array:
 	out += d._dream("china")
 	out += [
 		{"id": "maureen2", "goal": "Ask Maureen what the crash was", "sub": "Something broke. Then somebody laughed.", "at": "@Maureen", "cart": true, "day": 15, "hour": 11.0, "do": _maureen},
-		{"id": "toesin", "goal": "Look at the shoes outside Room 10", "sub": "You've met these.", "start": func() -> void: s.days.hallway.in_town(), "at": "nines", "verb": "Pick them up", "cart": true, "do": _toes_in},
+		{"id": "toesin", "goal": "Look at the shoes outside Room 10", "sub": "You've met these. They were in the hallway.", "start": func() -> void: s.days.hallway.in_town(), "at": "nines", "verb": "Pick them up", "cart": true, "do": _toes_in},
 		{"id": "last10", "goal": "Clean Room 10", "sub": "Somebody's finally noticed Cal. They've moved him to a bed. He didn't notice.", "at": "door10", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("bag", "The Sleeping Bag")}]
 	out += d._dream("bag")
 	out += [
@@ -77,7 +77,9 @@ func guests(here: Dictionary) -> void:
 	if st in ["fifteen", "last12"]: here.Maureen = []
 	if st in ["fifteen", "last12", "maureen2", "toesin", "last10"]: here.Cal = []
 	match st:
-		"ring", "listen": here.Mavis = [44.6, 24.0, 60]
+		"ring", "listen":
+			here.Mavis = [44.6, 24.0, 60]
+			if st == "listen": for w: String in LUNCH: here[w] = LUNCH[w]
 		"pim2": here.Pim = [15.4, 24.0, 60]
 		"nell2": here.Nell = [15.4, 20.0, 60]
 		"kit2": here.Kit = [15.4, 29.0, 60]
@@ -128,11 +130,43 @@ func _ring(_id: String) -> void:
 		["Room 11", "...what's that? behind you? that noise..."], "You listen. You can't hear anything.", ["You", "That's just outside. That's just people."], ["Room 11", "...what are they DOING?..."], "You look at the cord. It's in a heap, as high as a chair. Nell never throws anything away."])
 
 
+## Who's in for lunch, the day the telephone comes around.
+const LUNCH := {"Burt": [62.8, 32.6, 0, "sit"], "Flo": [62.8, 34.2, 180, "sit"], "Imani": [66.2, 34.2, 180, "sit"], "June": [66.2, 32.6, 0, "sit"], "Dotty": [59.4, 32.6, 0, "sit"], "Gil": [61.5, 29.7, 180, "sit"], "Kit": [66.0, 29.7, 180, "sit"], "Walt": [64.4, 31.2, 90]}
+
+
+## One each, and then whatever else is on the table.
+func _forks() -> void:
+	var in_: Array = LUNCH.keys().filter(func(w: String) -> bool: return s.town.p.folk.has(w))
+	var gap := 0.42
+	for i in in_.size() * 2:
+		var f: Person = s.town.p.folk[in_[i % in_.size()]]
+		var it := Kit.prop("hw_fork", {})
+		s.town.p.add_child(it)
+		var from := f.position + Vector3(0.45, 1.3, 0.35)
+		it.position = from
+		it.scale = Vector3.ONE * 2.4
+		if i % 3 == 0: g.bark(["Clink.", "Clink.", "Clang.", "Clink.", "Whoops.", "Clink."][i / 3 % 6], f)
+		var tw := it.create_tween()
+		tw.tween_property(it, "position", from - Vector3(0, 1.26, 0), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(it, "rotation:z", 1.5, 0.24)
+		tw.tween_callback(func() -> void: Sound.play("pin" if i % 5 != 4 else "clunk", -4.0, 0.9 + fmod(i * 0.37, 0.5)))
+		tw.tween_interval(2.6)
+		tw.tween_callback(it.queue_free)
+		await g.wait(gap)
+		gap = maxf(0.12, gap * 0.88)
+	await g.wait(0.6)
+
+
 func _listen(id: String) -> void:
 	var last := ["pool", "@Mavis", "jukebox"].filter(func(q: String) -> bool: return G.did("listen:" + q)).size() >= 2
+	if id == "jukebox": g.cam(Vector3(64.6, 0, 32.0), 9.0)
 	await g.talk({"pool": ["You hold it out over the water. Slosh. Slosh. Slosh. Turn.", ["Room 11", "...somebody's having a BATH..."], ["You", "That's Leon. He's doing lengths."], ["Room 11", "...lengths of what?..."], "You've never thought about it."],
 		"@Mavis": [["Mavis", "Who is it, dear?"], ["You", "It's Room 11."], "She takes the phone. She pats her hair first.", ["Mavis", "You're very good on the low part."], "There's such a long pause that you check the cord.", ["Room 11", "...nobody ever SAID..."]],
-		"jukebox": ["You hold it up in the middle of the diner. Everybody finds out who it is. Everybody stops talking.", "Nobody can think of a thing to say. Then somebody drops a fork.", ["Room 11", "...what was THAT?..."], ["You", "That was a fork."], ["Room 11", "...do it again..."], "They all do it. The whole diner. It goes on for some time."]}[id])
+		"jukebox": ["You hold it up in the middle of the diner. Everybody finds out who it is. Everybody stops talking.", "Nobody can think of a thing to say. Then somebody drops a fork.", ["Room 11", "...what was THAT?..."], ["You", "That was a fork."], ["Room 11", "...do it again..."]]}[id])
+	if id == "jukebox":
+		await _forks()
+		await g.talk(["They all do it. The whole diner. It goes on for some time.", ["Room 11", "...that's my FAVORITE..."]])
+		g.cam_back()
 	if not last: return
 	await g.talk([["Room 11", "...is it like that all the time?..."], ["You", "Pretty much."], ["Room 11", "...i thought it'd all have stopped. till i was up. i thought they'd all be out in the road with their coats on..."], ["You", "No. They've just been having days."], ["Room 11", "..."], ["Room 11", "...i've been ever so worried about nothing, haven't i. i'll have to think what to SAY..."], "Click. It puts the phone down very gently. Every window in town goes \"ting\"."])
 	if is_instance_valid(_cord):
@@ -465,7 +499,11 @@ func ending() -> void:
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
 	Sound.music("motel")
-	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one.", "The goat's on the hat. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
+	await g.talk(["It's morning. It's past nine. Nobody woke you."])
+	g.cam(Strays.MORNING[w][0] + Vector3(0.6, 0.6, 0), 6.0)
+	await g.talk(Strays.MORNING[w][2])
+	g.cam_back()
+	await g.talk(["You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one.", "The goat's on the hat. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
 
 
 # ---------------------------------------------------------------- the paper, and what they all say

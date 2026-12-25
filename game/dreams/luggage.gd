@@ -152,6 +152,7 @@ func _sit(_id: String) -> void:
 	after("luggage_sit")
 	await g.talk([["Odette", "I'll just perch. I've got a..."], ["Odette", "..."], ["Odette", "There's no departures board."], ["You", "No."]])
 	var i := await g.ask("Odette", "Then how do I know when it's over?", ["\"You sit there till it is.\"", "\"Somebody gets cold, usually.\"", "\"An ant comes.\""])
+	G.flags["said_luggage"] = i
 	await g.talk([[["Odette", "That's DREADFUL."]], [["Odette", "And then we leave?"], ["You", "Then somebody goes and gets a cardigan."], ["Odette", "And THEN we leave?"], ["You", "Then you've got a cardigan."]], [["Odette", "Is there a schedule?"], ["You", "There's an ant."], "She looks at her watch. She looks at the blanket.", ["Odette", "He's EARLY."]]][i]
 		+ [["Odette", "Will you do it as well? I don't want to be the only one."]])
 

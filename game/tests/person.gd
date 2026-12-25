@@ -38,6 +38,7 @@ var poked := {}
 var off := Vector2.ZERO
 var keys := false
 var mouse := false
+var fiddle := false # changes its mind about the settings, and the shape of the window, while it plays
 var clicked := 0 # when it last did
 var let_go := -1
 var spot := Vector2.ZERO
@@ -62,6 +63,7 @@ func _ready() -> void:
 		if a == "--each": each = true
 		if a == "--loud": loud = true
 		if a == "--keys": keys = true
+		if a == "--fiddle": fiddle = true
 		if a == "--mouse":
 			mouse = true
 			keys = true
@@ -159,6 +161,22 @@ func _button(b: MouseButton, on: bool) -> void:
 	Input.parse_input_event(e)
 
 
+const SHAPES: Array[Vector2i] = [Vector2i(1280, 800), Vector2i(1920, 1080), Vector2i(1024, 768), Vector2i(2560, 1080)]
+func _fiddle() -> void:
+	if randf() < 0.3: get_window().size = SHAPES.pick_random()
+	var k: String = ["big", "huge", "pixels", "outlines", "run_on", "quick_bed", "hop", "level", "reading", "near"].pick_random()
+	match k:
+		"huge":
+			Settings.huge = not Settings.huge
+			Settings.big = Settings.big or Settings.huge
+		"level", "reading", "pixels": Settings.set(k, randi() % 3)
+		"near": Settings.near = randf_range(0.7, 1.5)
+		_: Settings.set(k, not Settings.get(k))
+	Settings.save()
+	Settings.apply()
+	if loud: print("FIDDLE ", k, " ", get_window().size, " big ", Settings.big, " huge ", Settings.huge)
+
+
 ## Where it'd point to use something.
 func _on_it() -> Vector2:
 	var top: Node = g.ui.over.get_child(-1) if g.ui.over.get_child_count() > 0 else null
@@ -219,6 +237,7 @@ func _process(dt: float) -> void:
 			_event(b, false)
 			held.erase(b)
 	if not ready_ or g == null or g.ui == null: return
+	if fiddle and n % 900 == 450: _fiddle()
 	if g.busy < 0: _wrong("it's been finished twice")
 	var id: String = g.story.now.get("id", "")
 	if id != step and id != "":

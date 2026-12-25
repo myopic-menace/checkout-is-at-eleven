@@ -309,6 +309,7 @@ func _sock(_id: String) -> void:
 	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Are those your footprints?"], ["The Sock", "...I used to be REDDER."], ["You", "Whose are you?"], ["The Sock", "HERS."], ["You", "Then what are you doing back here?"], ["The Sock", "Waiting till she's got a cold foot."],
 		["You", "Till she's got a WHAT?"], ["The Sock", "The tide's been in. She's been standing about. It'll be any minute now. Take me over. And don't SAY anything."]])
 	var i := await g.ask("The Sock", "Have I still got my elastic?", ["\"You've got some.\"", "\"You look lovely.\"", "(Ping it.)"])
+	G.flags["said_laundry"] = i
 	if i == 2: Sound.play("boing", -8.0, 1.6)
 	await g.talk([[["The Sock", "SOME?"]], [["The Sock", "I didn't ask about LOVELY."]], ["Ping.", ["The Sock", "Ow. ...Good. OW."]]][i])
 

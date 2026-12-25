@@ -176,6 +176,35 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 8:
 				for z in 3: m.soft(v(-17.5 + i * 5.0, 0.9 + sin(i * 1.3) * 0.15 - z * 0.25, z * 3.0), v(5.2, 2.4 - z * 0.5, 3.4), 0.7, Color(bits[(i * 3 + z * 2) % 7]), 15, 0.12, 6, 10)
 				m.soft(v(-17.5 + i * 5.0, 1.9, -1.9), v(5.2, 0.8, 1.6), 0.35, Color("fff4e4"), 15, 0.18, 6, 10)
+		"hw_left": # what's in your room, the morning after. It depends how you did things
+			m.size = v(0, 0, 0)
+			match o.get("way", "all"):
+				"keep": # a pinecone, with a label tied on
+					for i in 9:
+						var r := 0.3 * sin((i + 1.2) / 10.6 * PI) + 0.05
+						for j in 9: m.at(v(cos(j * TAU / 9 + i * 0.35) * r, 0.08 + i * 0.085, sin(j * TAU / 9 + i * 0.35) * r), v(0, 0, 0)).ball(v(0, 0, 0), v(0.085, 0.05, 0.085), Color("8a5434").lightened((i % 3) * 0.06), 1, 0.05, 5, 7).at()
+					m.ball(v(0, 0.8, 0), v(0.15, 0.13, 0.15), Color("9a6444"), 1)
+					m.ball(v(0, 0.45, 0), v(0.22, 0.4, 0.22), Color("5a3424"), 1).bar(v(0.05, 0.86, 0), v(0.38, 0.55, 0.3), 0.012, Color("d04a4a"))
+					m.at(v(0.42, 0.36, 0.34), v(-12, 20, 8)).box(v(0, 0, 0), v(0.52, 0.34, 0.02), Color("fff6e0"), 13, 0.15).say(v(0, 0.07, 0.02), v(0, 0, 0), "only", 0.13, Color("4a3a4a"), "title").say(v(0, -0.07, 0.02), v(0, 0, 0), "a lend", 0.13, Color("4a3a4a"), "title").at()
+				"back": # an envelope, as tall as you are, and the handwriting goes up and down
+					m.at(v(0, 0.78, 0), v(-10, 0, 0)).box(v(0, 0, 0), v(2.1, 1.4, 0.05), Color("f6ecd2"), 13, 0.1)
+					for x: float in [-1.0, 1.0]: m.bar(v(x * 1.03, 0.67, 0.035), v(0, -0.02, 0.035), 0.014, Color("b8a888"))
+					m.ball(v(0, 0.0, 0.05), v(0.15, 0.15, 0.03), Color("c8303a"), 0, 0.15)
+					for i in 22: m.bar(v(-0.8 + i * 0.075, -0.4 + sin(i * 0.55) * 0.09, 0.035), v(-0.8 + (i + 1) * 0.075, -0.4 + sin((i + 1) * 0.55) * 0.09, 0.035), 0.016, Color("4a3a4a"))
+					m.at()
+				"loose": # everybody's feet, in twos, going out of the door. There's a space
+					for i in 9:
+						if i == 5: continue
+						var big := 1.0 + 0.5 * absf(sin(i * 2.3))
+						for x: float in [-1.0, 1.0]:
+							var at := v(sin(i * 0.8) * 0.3 + x * 0.17, 0.05, 0.1 + i * 0.46 + x * 0.1)
+							m.ball(at, v(0.075, 0.008, 0.13) * big, Color("ffe0a0"), 0, 0.5).ball(at + v(0, 0, -0.17 * big), v(0.055, 0.008, 0.055) * big, Color("ffe0a0"), 0, 0.5)
+				_: # about the size of a loaf. It's asleep
+					m.soft(v(0, 0.07, 0), v(0.95, 0.14, 0.7), 0.06, WHITE, 15)
+					m.ball(v(0, 0.12, 0), v(0.36, 0.3, 0.26), Color("7a9a58"), 12, 0.1, 10, 16)
+					for x: float in [-1.0, 1.0]: m.ball(v(x * 0.12, 0.34, 0.05), v(0.1, 0.13, 0.1), Color("c87a58"), 12, 0.1).box(v(x * 0.1, 0.24, 0.245), v(0.09, 0.016, 0.02), INKY)
+					for i in 7: m.cyl(v(-0.24 + i * 0.08, 0.32 + absf(sin(i * 1.7)) * 0.06, -0.1), 0.045, 0.0, 0.14, Color("2f5a40"))
+					m.box(v(0, 0.12, 0.3), v(0.8, 0.12, 0.1), Color("4a90a0"), 15)
 		"hw_bits": # the pages that went wrong
 			m.size = v(0, 0, 0)
 			for i in 6: m.at(v(sin(i * 2.4) * (0.4 + i * 0.16), 0.02 + i * 0.004, cos(i * 2.4) * (0.4 + i * 0.14)), v(0, i * 67, 0)).box(v(0, 0, 0), v(0.6, 0.015, 0.45), Color("ece2cc").darkened((i % 3) * 0.05), 13, 0.05).box(v(0, 0.01, -0.14), v(0.46, 0.01, 0.06), INKY).at()

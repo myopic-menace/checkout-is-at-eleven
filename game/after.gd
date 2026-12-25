@@ -45,10 +45,10 @@ const SO_FAR := {
 	"hall8": "Day eight: heard footsteps, from Nebraska. Left a light on.",
 	"hall9": "Day nine: lent it the World's Largest Pillow.",
 	"hall10": "Day ten: did its laundry. Doris slept, and so did nearly everybody.",
-	"hall11": "Day eleven: its foot had gone to sleep. The town stamped on it till it woke up.",
+	"hall11": "Day eleven: its foot had gone to sleep. The town stamped on it till it woke up. Still nobody knows who the last housekeeper was.",
 	"hall12": "Day twelve: gave it some pie. Kept some back, for two.",
 	"hall13": "Day thirteen: worked out what you'd say, to somebody who thinks they're late.",
-	"hall14": "Day fourteen: waved to a hill with a hat on. It waved back.",
+	"hall14": "Day fourteen: Room 11 doesn't want to get up. Waved to a hill with a hat on. It waved back.",
 	"eleven_bed": "Day fifteen: late checkout, granted. Everybody scooted over."}
 
 

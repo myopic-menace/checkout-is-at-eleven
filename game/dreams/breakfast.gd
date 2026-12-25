@@ -218,7 +218,7 @@ func _steam(id: String) -> void:
 		g.cam(you() + Vector3(0, 7, 0), 34.0)
 		g.bark("Oh. It's not a cloud. It's a BALLOON.")
 		await g.leap(you(), 13.0, 3.4)
-		Sound.play("sigh", -4.0)
+		Sound.play("fizz", -4.0)
 		g.bark("Pfffffffft. And down again.")
 		g.cam_back()
 
