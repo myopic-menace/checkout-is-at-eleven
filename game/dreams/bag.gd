@@ -178,7 +178,7 @@ func _spare(_id: String) -> void:
 
 
 func _tell(_id: String) -> void:
-	await g.talk([["You", "Cal. CAL. It's a double."], ["Cal", "Mm?"], ["You", "The bag. There's another half. They zip together. It's not meant to wake up and GO. It's meant to budge UP."], ["Cal", "...Oh, yeah."], ["You", "Did you KNOW?"], ["Cal", "I thought everyone knew. That's why it's on the one side."], "You think about it. It is. It's right over on the one side. It's been right over on the one side of the valley since 1911. It's left room.",
+	await g.talk([["You", "Cal. CAL. It's a double."], ["Cal", "Mm?"], ["You", "The bag. There's another half. They zip together. It's not meant to wake up and GO. It's meant to scoot OVER."], ["Cal", "...Oh, yeah."], ["You", "Did you KNOW?"], ["Cal", "I thought everyone knew. That's why it's on the one side."], "You think about it. It is. It's right over on the one side. It's been right over on the one side of the valley since 1911. It's left room.",
 		["Cal", "Zzz."], ["Cal", "Somebody'll have to tell it that it's ALLOWED, though. It'll only worry."], ["Cal", "Zzz. You'd be good."]])
 	after("bag_tell")
 

@@ -155,15 +155,15 @@ func _geese() -> void:
 	g.cam(Vector3(111, 4.5, 21), 27.0)
 	for i in 17:
 		var arm := (i + 1) / 2 * (1 if i % 2 else -1)
-		var n := add("hw_goose", 117.2, 20.0, 270, {}, {"s": 1.9})
+		var n := add("d_flygoose", 117.2, 20.0, 270, {}, {"s": 1.5})
 		n.set_meta("always", true)
 		n.scale = Vector3.ONE * 0.01
 		n.position = Vector3(117.2, 4.0, 20.0)
-		var up := Vector3(103.0 + absi(arm) * 2.3, 6.4 + (i % 3) * 0.3, 21.0 + arm * 2.0)
+		var up := Vector3(103.0 + absi(arm) * 2.3, 6.4 + (i % 3) * 0.2, 20.6 + arm * 1.4)
 		var t := n.create_tween()
 		t.tween_interval(0.3 + i * 0.13)
 		if i % 4 == 0: t.tween_callback(Sound.play.bind("honk", -12.0, 1.3 + i * 0.03))
-		t.tween_property(n, "scale", Vector3.ONE * 1.9, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(n, "scale", Vector3.ONE * 1.5, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.parallel().tween_property(n, "position", up, 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		t.tween_interval((16 - i) * 0.13)
 		t.tween_property(n, "position", up + Vector3(-70, 12, -14), 3.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
@@ -300,7 +300,9 @@ func _count(_id: String) -> void:
 func _jump() -> void:
 	if g.robot: return
 	var sofa := Vector3(7.4, 0, 21.4)
-	if you().distance_to(sofa) < 4.0: await g.walk(g.you, Vector3(13.0, 0, 22.0), 5.0)
+	var lands := Vector3(10.3, 0, 21.4)
+	if minf(you().distance_to(sofa), you().distance_to(lands)) < 4.0: await g.walk(g.you, Vector3(14.6, 0, 22.4), 5.0)
+	if g.cart.position.distance_to(lands) < 4.0 or g.cart.position.distance_to(sofa) < 4.0: g.cart.position = Vector3(16.4, 0, 21.0)
 	var fence := add("couch", sofa.x, sofa.z, 90, {"c": "a83a4a"})
 	fence.scale = Vector3.ONE * 0.01
 	grow(fence, 1.5, 0.4)
@@ -348,7 +350,10 @@ func _jump() -> void:
 	await g.wait(0.9)
 	hat.queue_free()
 	n.queue_free()
-	grow(fence, 0.0, 0.4)
+	var off := fence.create_tween()
+	off.tween_property(fence, "scale", Vector3.ONE * 0.01, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	off.tween_callback(fence.queue_free)
+	await g.wait(0.45)
 	after("train_jumped")
 	g.cam_back()
 

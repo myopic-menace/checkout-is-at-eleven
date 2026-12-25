@@ -210,7 +210,9 @@ func _say(_id: String) -> void:
 	_warm()
 	await g.talk(["The pot's changed color. The smell gets to the back row. Somebody at the back sits down, quite suddenly.", ["The Mayor", "(with his mouth full) I want to call my MOTHER."], ["You", "Mae. THAT'S what you put in."], ["Mae", "What is?"], ["Mae", "I only put in whatever they're short of."],
 		["Mae", "...Is that a recipe? I've never said it before. I thought they knew."], ["Mae", "And if they look like nobody's asked them anything all day, I do a bit more pepper. So they'll have to ask for the water, and then Bev'll come and talk to them."],
-		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) That's the best speech I ever HEARD."], ["Mae", "I haven't done it yet."], ["You", "Mae. That was it. That was a few words."], ["Mae", "...Was it?"]])
+		"Nobody says anything."])
+	await _all_go()
+	await g.talk(["You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) That's the best speech I ever HEARD."], ["Mae", "I haven't done it yet."], ["You", "Mae. That was it. That was a few words."], ["Mae", "...Was it?"]])
 	Sound.play("cheer", -4.0)
 	await _carried()
 	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water."])
@@ -246,6 +248,49 @@ func _warm() -> void:
 		t.tween_property(n, "position", n.position + Vector3(randf_range(-9, 9), randf_range(6, 14), randf_range(-9, 9)), 5.0).set_delay(i * 0.12)
 		t.tween_property(n, "scale", Vector3.ONE * 0.01, 5.0).set_delay(i * 0.12)
 		t.chain().tween_callback(n.queue_free)
+
+
+## The onion first.
+func _all_go() -> void:
+	if g.robot:
+		await g.talk(["Then the onion goes. Then EVERYBODY goes."])
+		return
+	var onion := node("crowd3")
+	if onion == null: return
+	onion.rotation.y = PI / 4.0
+	g.cam(onion.position + Vector3(0, 0.6, 0), 7.0)
+	await g.wait(1.1)
+	Sound.play("honk", -8.0, 1.7)
+	_weep(onion, 9)
+	await g.wait(1.4)
+	g.cam(Vector3(33, 0.5, 27), 25.0)
+	await g.wait(0.7)
+	for i in 16:
+		var n := node("crowd%d" % i)
+		if n == null: continue
+		_weep(n, 6)
+		if i % 3 == 0: Sound.play("honk", -14.0, 0.8 + (i % 5) * 0.2)
+		await g.wait(0.09)
+	_weep(node("@The Mayor"), 10)
+	await g.wait(1.3)
+
+
+func _weep(n: Node3D, many: int) -> void:
+	if n == null: return
+	var w := n.create_tween()
+	for k in 6: w.tween_property(n, "rotation:z", 0.14 if k % 2 else -0.14, 0.14)
+	w.tween_property(n, "rotation:z", 0.0, 0.14)
+	for k in many:
+		var q := n.position + Vector3(0, 1.3 * n.scale.y, 0)
+		var d := add("d_tear", q.x, q.z, 0, {}, {"s": 1.5, "free": true})
+		d.set_meta("always", true)
+		d.visible = false
+		var a := k * 2.4
+		var t := d.create_tween()
+		t.tween_interval(k * 0.13)
+		t.tween_callback(func() -> void: d.visible = true)
+		t.tween_method(func(u: float) -> void: d.position = q + Vector3(cos(a) * u * 1.5, sin(u * PI) * 1.3 - u * u * q.y, sin(a) * u * 1.5), 0.0, 1.0, 0.75)
+		t.tween_callback(d.queue_free)
 
 
 ## Left, right, left, right, and nobody's to sneeze.
