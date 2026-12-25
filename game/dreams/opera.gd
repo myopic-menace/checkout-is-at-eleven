@@ -226,7 +226,7 @@ func _second(_id: String) -> void:
 	await g.talk(["He gets dressed behind the sea. There's a good deal of splashing."])
 	gone("wave0")
 	await g.talk([["Iggy", "I've never been this far. What's out here?"], ["You", "Nobody knows. That's why they've still got their coats on."], ["Iggy", "The Duke only comes with the one half. I haven't got a second half. There's only me."],
-		"In row C, somebody unwraps a sandwich, very, very quietly.", ["The Prompter", "Then give them HIM, you great pudding. And get a LIGHT on it!"]])
+		"In row C, somebody unwraps a sandwich, very, very quietly.", ["The Prompter", "Then give them HIM, you great goose. And get a LIGHT on it!"]])
 	await g.play(Small.Spot.new({"lines": ["He's taken the hat off.", "He's telling them about the bus he came on.", "He's telling them about his landlady's soup.", "He's doing all the voices. One of them's the soup.", "He's stopped doing voices.", "He's just standing there, and they're all leaning in."]}))
 	await g.talk([["Iggy", "..."], ["Iggy", "All these years, I thought they came to watch me get it wrong."], ["You", "They came to see how it ends."], ["Iggy", "Well, so did I!"]])
 	await _say_it(LAST, ig)
