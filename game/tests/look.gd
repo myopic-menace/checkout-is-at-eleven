@@ -92,7 +92,7 @@ func _ready() -> void:
 		if f[2].begins_with("~"): spot = "@" + f[2].substr(1) # by somebody
 		if "," in f[2]: spot = Vector3(f[2].get_slice(",", 0).to_float(), 0, f[2].get_slice(",", 1).to_float())
 		await g.go(f[1], spot if f[2] != "by" else "in", 20.0)
-		if f[0] in ["lineup", "toe", "toesin", "dawn7", "ring", "wave"]: g.story.now.start.call() # what the step puts there itself
+		if f[0] in ["lineup", "toe", "toesin", "dawn7", "ring", "listen"]: g.story.now.start.call() # what the step puts there itself
 		g.ui.black.color.a = 0.0
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
@@ -135,6 +135,18 @@ func _open(g: Game, what: String) -> void:
 		"motel": g.story.rounds.sandbox.page(true)
 		"field": g.story.rounds.sandbox.field.page(g.close_top)
 		_ when what.begins_with("say "): g.ui.say(what.trim_prefix("say "), "Hello. This is about as much as anybody says at once, so that you can see my face.")
+		_ when what.begins_with("mime "): # the hill, acting something out: wave@town@88,34=mime walk
+			var f: Finale = g.story.finale
+			g.robot = Nobody.new()
+			f._hat()
+			f._face(true)
+			f._mimes({"three": [["three", -10.0, 7.5, 5.0, 0.0]], "walk": [["walk", -11.0, 5.0, 7.5, 0.0]], "all": [["all", -3.0, 3.9, 6.6, -74.0], ["all", -2.6, 2.5, 6.2, -74.0]], "one": [["one", -6.4, 4.0, 6.6, -70.0]], "shh": [["one", 0.0, 2.8, 7.4, 0.0]], "wave": [["all", -10.5, 8.0, 4.0, 14.0]]}[what.get_slice(" ", 1)])
+			g.cam(Vector3(100, -1, 24), 34.0)
+			for k in 60: await get_tree().process_frame
+			g.stage.zoom = 34.0
+			g.ui.say("You", "It walks two fingers along the top of the mesas. They go a very long way.")
+			for k in 30: await get_tree().process_frame
+		"seated": g.story.staff.sit_down()
 		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2", "bag3":
 			G.keeps = Keeps.ALL.keys()
