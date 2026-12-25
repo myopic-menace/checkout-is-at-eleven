@@ -2330,6 +2330,9 @@ func unlike() -> void:
 		var things := func() -> Array: return g.place.things.keys().filter(func(id: String) -> bool: return id.begins_with("u_"))
 		check(not things.call().is_empty() and not u.errand().is_empty() and u.notes().size() == 1, "%s is out" % k)
 		for id: String in things.call(): check(g.place.behind(g.place.things[id].at) == "", "%s can be seen" % id)
+		g.story.nights._dressed = "" # as if you'd only just come in
+		g.story.nights.dress()
+		check(g.place.snow == (k == "snow"), "%s has snow on the ground if it's a snowy day, and only then" % k)
 		var tips := G.tips
 		match k:
 			"tune":
