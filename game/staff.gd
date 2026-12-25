@@ -33,7 +33,7 @@ func steps() -> Array:
 		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall10", "place": "hall", "goal": "Say thank you to Room 11", "sub": "It did a whole pillowcase. With one finger.", "at": "door11", "verb": "Say thank you", "do": _hall10},
 		# ------------------------------------------------ day eleven
-		{"id": "elevens", "goal": "See Maureen about the fingerprint", "sub": "It's on the pool.", "at": "@Maureen", "day": 11, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day eleven", "It had to happen"), "do": _elevens},
+		{"id": "elevens", "goal": "See what Maureen's measuring", "sub": "She's out at the pool, with a tape. Room 11 did help with the laundry.", "at": "@Maureen", "day": 11, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day eleven", "It had to happen"), "do": _elevens},
 		{"id": "room8b", "goal": "Clean Room 8", "sub": "There's a turnstile on it. Gil's in there. It's his turnstile.", "at": "door8", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("pears", "The Pear Orchard")}]
 	out += d._dream("pears")
 	out += [
@@ -72,6 +72,8 @@ func steps() -> Array:
 func guests(here: Dictionary) -> void:
 	var st: String = G.step_id
 	if st in ["ten", "room5d"]: here.Doris = []
+	if st == "elevens": here.Maureen = [34.7, 23.6, 270]
+	_printed(G.day == 11 and G.step_id != "toe", st == "elevens")
 	if st in ["ten", "room5d", "doris2", "room10"]: here.Walt = []
 	if st in ["elevens", "room8b"]: here.Gil = []
 	if st in ["elevens", "room8b", "gil2", "room4b"]: here["Dr. Lindqvist"] = []
@@ -190,9 +192,23 @@ func _hall10(_id: String) -> void:
 
 # ---------------------------------------------------------------- day eleven
 
+## What a finger leaves, if it's been in the water. And somebody's measuring it.
+func _printed(on: bool, tape: bool) -> void:
+	var t := s.town
+	if on and not t.p.things.has("print"): t.add("hw_print", POOL.x + 0.4, POOL.z, 14, {}, {"y": 0.34, "id": "print", "name": "", "free": true, "s": 1.15})
+	elif not on and t.p.things.has("print"): t.p.remove("print")
+	if on: t.p.things["print"].use = false
+	if tape and not t.p.things.has("tape"):
+		t.add("hw_tape", 33.8, 23.6, 0, {}, {"y": 0.62, "id": "tape", "name": "", "free": true})
+		t.p.things["tape"].use = false
+	elif not tape and t.p.things.has("tape"): t.p.remove("tape")
+
+
 func _elevens(_id: String) -> void:
-	await g.talk([["Maureen", "There's a fingerprint on my pool."], ["You", "It was helping with the laundry."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it fenced."], "She's got a calendar out. She looks at the day. She turns it around, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
+	g.cam(POOL + Vector3(1, 0, 0), 15.0)
+	await g.talk([["Maureen", "There's a fingerprint on my pool."], "She lets go of the tape. It goes back in its box, all nine feet of it.", ["Maureen", "Nine by six. And that's only the MIDDLE."], ["You", "It was helping with the laundry."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it fenced."], "She's got a calendar out. She looks at the day. She turns it around, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
 		["Maureen", "I've not got my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging himself. And the doctor's in 4, and she told me she's only going in to take readings. She had her pajamas on, love. They've got needles on them."]])
+	g.cam_back()
 
 
 func _gil(_id: String) -> void:

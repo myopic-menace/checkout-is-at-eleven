@@ -43,7 +43,7 @@ func steps() -> Array:
 		{"id": "sleep8", "goal": "Go to bed", "sub": "You can see it from your window.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall8", "place": "hall", "goal": "Tell Room 11 it's on", "sub": "It asked you if anybody would.", "at": "door11", "verb": "Tell it", "do": _hall8},
 		# ------------------------------------------------ day nine
-		{"id": "nine", "goal": "See why Maureen's staring at a cup", "sub": "It was rattling yesterday. It isn't today.", "at": "@Maureen", "day": 9, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day nine", "Somebody left a light on"), "do": _nine},
+		{"id": "nine", "goal": "See what Maureen's looking at", "sub": "She's gone out to the moon you hung up, in her slippers. She's got a cup with her.", "at": "@Maureen", "day": 9, "hour": 7.5, "spot": "bed", "start": _cup, "do": _nine},
 		{"id": "room5c", "goal": "Clean Room 5", "sub": "It isn't let. Somebody's shouting \"FORE\" in it.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("golf", "Mountain Golf")}]
 	out += d._dream("golf")
 	out += [
@@ -70,6 +70,7 @@ func guests(here: Dictionary) -> void:
 	if st in ["seven", "room2b", "vera", "room1"]: here.Mavis = []
 	if st in ["eight", "room3b"]: here.Sol = []
 	if st in ["eight", "room3b", "sol2", "room12b"]: here.Aldo = []
+	if st == "nine": here.Maureen = [89.0, 40.0, 120]
 	if st in ["nine", "room5c"]: here.Lou = []
 	if st in ["nine", "room5c", "lou", "room9c"]: here.Reggie = []
 	match st:
@@ -260,11 +261,26 @@ func _hall8(_id: String) -> void:
 
 # ---------------------------------------------------------------- day nine
 
+## The cup goes with her. It was rattling yesterday.
+func _cup() -> void:
+	var f: Person = s.town.p.folk.get("Maureen")
+	if f and not f.has_node("cup"):
+		var c := Kit.prop("hw_cup")
+		c.name = "cup"
+		f.add_child(c)
+		c.position = Vector3(0.3, 0.98, 0.3)
+	await s.days._morning("Day nine", "Somebody left a light on")
+
+
 func _nine(_id: String) -> void:
+	g.cam(Vector3(90.2, 0.4, 39.4), 9.5)
 	await g.talk([["Maureen", "There's a moon on my fence. I've had nine telephone calls. There's a man in Kansas who wants to know if it does weddings."], ["You", "It's working, though. Somebody waved."], "She doesn't say anything. She holds up a cup, by the handle, and you both watch it.", ["You", "It isn't rattling."], ["Maureen", "It's not rattled since midnight. The doctor's been on the telephone. That needle of hers has gone nearly flat."],
 		["Maureen", "They're getting fainter, love. Whoever it was, they're going the other way."], ["You", "But they WAVED."], ["Maureen", "..."], ["Maureen", "People do wave. When they're leaving."],
 		"Neither of you says anything for a bit. The cup doesn't, either.", ["Maureen", "Lou stood out there waving back all night. She was that worn out I told her, take five. She took it. She's in Room 5, asleep in her hat."],
 		["Maureen", "You'd better do that one. And then Reggie. He's not come down, and there's rice coming out from under Room 9."]])
+	g.cam_back()
+	var f: Person = s.town.p.folk.get("Maureen")
+	if f and f.has_node("cup"): f.get_node("cup").free()
 
 
 func _lou(_id: String) -> void:
