@@ -109,6 +109,18 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.78, 0), v(0.84, 0.46, 0.52), Color("7ac8e0"), 0, 0.35).box(v(0, 1.0, 0), v(0.86, 0.03, 0.54), Color("d8f4ff"), 0, 0.6)
 			m.ball(v(0.2, 0.8, 0.27), v(0.08, 0.05, 0.02), Color("ff9a4a"), 0, 0.3).ball(v(0.11, 0.8, 0.27), v(0.03, 0.045, 0.015), Color("ff9a4a"), 0, 0.3)
 			for x: float in [-0.25, 0.25]: m.cyl(v(x, 0.19, 0), 0.13, 0.17, 0.26, Color("c8d0d8"), 0, 0.05, 12).cyl(v(x, 0.43, 0), 0.155, 0.155, 0.02, Color("a8e4f8"), 0, 0.5, 12)
+		"hw_dish": # it's been washed. It's been dried. There's a daisy in it
+			m.size = v(0, 0, 0)
+			m.cyl(v(0, 0.5, 0), 1.7, 2.15, 1.0, Color("c8d4dc"), 0, 0.12, 22).cyl(v(0, 1.0, 0), 2.0, 2.0, 0.04, Color("8a96a4"), 0, 0.1, 22)
+			m.bar(v(0.3, 0.9, 0), v(0, 3.0, 0), 0.09, Color("6aa050"), 0, 0.2)
+			for i in 13: m.at(v(0, 3.05, 0.1), v(62, 0, 0)).at(v(sin(i * TAU / 13) * 0.75, 3.1 + cos(i * TAU / 13) * 0.62, 0.12 - cos(i * TAU / 13) * 0.36), v(-30, 0, -i * 360.0 / 13)).ball(v(0, 0, 0), v(0.2, 0.46, 0.07), WHITE, 0, 0.35, 6, 9).at()
+			m.ball(v(0, 3.1, 0.2), v(0.36, 0.34, 0.24), Color("ffc840"), 0, 0.5, 8, 12)
+			m.light(v(0, 3.4, 2.0), Color("fff0c0"), 1.6, 8.0)
+		"hw_fork": # brought from home
+			m.size = v(0, 0, 0)
+			var tin := Color("e4e8f0")
+			m.bar(v(0, 0, 0), v(0, 0.42, 0), 0.022, tin, 0, 0.35).box(v(0, 0.44, 0), v(0.15, 0.04, 0.03), tin, 0, 0.35)
+			for x: float in [-0.06, 0.0, 0.06]: m.bar(v(x, 0.44, 0), v(x, 0.6, 0), 0.014, tin, 0, 0.35)
 		"hw_news": # a hundred and eleven years, on both sides
 			m.size = v(0, 0, 0)
 			for x: float in [-1.0, 1.0]:

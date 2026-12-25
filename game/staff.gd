@@ -6,9 +6,11 @@ extends RefCounted
 var g: Game
 var s: Story
 var _pie: Node3D
+var _line_up: Parade
 var _finger: Node3D
 var _step := 0
 const POOL := Vector3(29.0, 0, 24.0)
+const IN_POOL := Vector3(27.4, 0, 23.0)
 const PIE_HOME := Vector3(30.0, 0, 31.0)
 const PIE_FROM := Vector3(80.0, 0, 41.0)
 const STAMPS := [Vector2(48, 41), Vector2(56, 43), Vector2(50, 39.6), Vector2(62, 41.6), Vector2(70, 43), Vector2(64, 39.6), Vector2(76, 41.4), Vector2(82, 43)]
@@ -98,7 +100,9 @@ func guests(here: Dictionary) -> void:
 		"stamp":
 			var who := ["Bev", "Leon", "Flo", "Gil", "Mavis", "Lou", "Pim", "Doris"]
 			for i in who.size(): here[who[i]] = [STAMPS[i].x + 1.8, STAMPS[i].y - 1.5, 30]
-		"pie": here.Mae = [77.4, 38.8, 40]
+		"pie": # they're in the line
+			here.Mae = []
+			for who: String in Parade.LINE: here[who] = []
 
 
 func tick(_dt: float) -> void:
@@ -369,6 +373,7 @@ func _wheel() -> void:
 	if is_instance_valid(_pie): return
 	_pie = s.town.add("d_bigpie", PIE_FROM.x, PIE_FROM.z, 90, {}, {})
 	_pie.set_meta("always", true)
+	_line_up = Parade.behind(g, _pie, Vector3(77.4, 0, 38.8))
 
 
 func _pushing(dt: float) -> bool:
@@ -379,21 +384,46 @@ func _pushing(dt: float) -> bool:
 	if moved.length() > 0.005:
 		_pie.rotation.y = lerp_angle(_pie.rotation.y, atan2(moved.x, moved.z), dt * 3.0)
 		if randf() < dt * 1.5: Sound.play("squeak", -18.0, 0.6)
-		if randf() < dt * 0.09: g.bark(Fresh.of(["It smells so good that a door's opened by itself.", "\"Is that the PIE?\" \"That's the PIE.\"", "There's a small line behind you. It's got forks.", "The goose is walking in front of it. It's cleared the road."]), _pie, 3.0)
+		if randf() < dt * 0.09: g.bark(Fresh.of(["It smells so good that a door's opened by itself.", "\"Is that the PIE?\" \"That's the PIE.\"", "The goose is walking in front of it. It's cleared the road."]), _pie, 3.0)
 	return done
 
 
 func _served(_id: String) -> void:
-	g.cam(POOL + Vector3(0, 1, 3), 26.0)
-	await g.talk([["Mae", "Mind your fingers. Mind its fingers."], "It goes in very gently, with a noise like a duck sitting down. It floats around once, steaming. The pool goes gold.", "And then it isn't there."])
-	if is_instance_valid(_pie): _pie.queue_free()
+	if is_instance_valid(_line_up): _line_up.gather()
+	g.cam(POOL + Vector3(1.5, 0, 0.5), 19.0)
+	var slow := 1.0 if g.robot == null else 0.01
+	await g.talk([["Mae", "Mind your fingers. Mind its fingers."]])
+	if is_instance_valid(_pie):
+		_pie.position = IN_POOL + Vector3(0.4, 1.4, 3.2)
+		_pie.scale = Vector3.ONE * 0.85
+		var t := g.create_tween()
+		t.tween_property(_pie, "position", IN_POOL + Vector3(0, -0.75, 0), 1.6 * slow).set_trans(Tween.TRANS_SINE)
+		t.parallel().tween_property(_pie, "rotation:y", _pie.rotation.y + TAU, 9.0 * slow)
+		await g.wait(1.4 * slow)
+	Sound.play("splash", -8.0, 0.8)
+	await g.talk(["It goes in very gently, with a noise like a duck sitting down. It floats around once, steaming. The pool goes gold."])
+	if is_instance_valid(_pie):
+		var t := g.create_tween()
+		t.tween_property(_pie, "position:y", -5.5, 0.35 * slow).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_BACK)
+		t.tween_callback(_pie.queue_free)
 	_pie = null
 	Sound.play("splash", 0.0, 0.5)
+	await g.wait(0.7 * slow)
+	await g.talk(["And then it isn't there."])
 	await g.wait(1.0)
 	Sound.play("munch", 4.0, 0.4)
 	g.stage.shake = 0.6
-	await g.talk(["Nobody says anything. Everybody's looking at the water.", "The mesas lift up. They hold it. They come all the way down, like somebody's shoulders.", "Then the dish comes back up. Somebody's washed it. There's a daisy in it, the size of a cartwheel.", ["Mae", "..."], ["Mae", "It had the plain bit first."], ["Mae", "...I'd better start another one. There's two of them."]])
+	await g.talk(["Nobody says anything. Everybody's looking at the water.", "The mesas lift up. They hold it. They come all the way down, like somebody's shoulders."])
+	var dish: Node3D = s.town.add("hw_dish", IN_POOL.x, IN_POOL.z, 45, {}, {"free": true, "s": 0.85})
+	dish.set_meta("always", true)
+	dish.position.y = -4.0
+	g.create_tween().tween_property(dish, "position:y", -0.45, 1.8 * slow).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Sound.play("splash", -6.0, 0.9)
+	await g.talk(["Then the dish comes back up. Somebody's washed it. There's a daisy in it, the size of a cartwheel.", ["Mae", "..."], ["Mae", "It had the plain bit first."], ["Mae", "...I'd better start another one. There's two of them."]])
 	g.cam_back()
+	dish.queue_free()
+	if is_instance_valid(_line_up): _line_up.queue_free()
+	_line_up = null
 
 
 func _hall12(_id: String) -> void:
