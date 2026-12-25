@@ -77,6 +77,8 @@ func weave(out: Array, r: Dictionary, d: Dream) -> Array:
 	if not on(r): return out
 	var c: Dictionary = tale(r).ch[been(r)]
 	var hello: Array = c.h if not r.has("as") else c.h.map(func(l: Variant) -> Variant: return [l[0], String(l[1]).replace("{b}", d.own)] if l is Array else String(l).replace("{b}", d.own))
+	var since := _since(r)
+	if not since.is_empty(): hello = hello + since if String(since[0][1]).begins_with("And ") else since + hello
 	var mine := []
 	var put := false
 	for st: Dictionary in out:
@@ -103,7 +105,7 @@ func _job(j: Array, d: Dream, a: int) -> Array:
 		"three":
 			var ids := ["r_c_0", "r_c_1", "r_c_2"]
 			return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": ids, "verb": j[7], "start": _put_three.bind(ids, j, a), "do": _one.bind(j[8])},
-				{"id": "r_cb", "goal": "Go back to %s" % d.guest, "at": me, "do": _say.bind(j[9])}]
+				{"id": "r_cb", "goal": "Go back to %s" % d.guest, "at": me, "do": _say.bind(j[9]) if j.size() < 11 else _picked.bind(j)}]
 		"ask": return [{"id": "r_c", "goal": j[1], "at": me, "do": _ask.bind(d.guest, j)}]
 	return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": me, "do": _play.bind(j)}]
 
@@ -150,6 +152,23 @@ func _one(id: String, barks: Array) -> void:
 	var i := int(id.right(1))
 	s.dream().gone(id)
 	await g.talk([barks[i]])
+
+
+## Some of them want to know what you make of what you've found. They'll have thought about it, by the time they're back.
+func _picked(_id: String, j: Array) -> void:
+	await g.talk(j[9])
+	var i := await g.ask(j[10].q[0], j[10].q[1], j[10].o)
+	await g.talk(j[10].re[i])
+	var r := s.rounds.now()
+	G.flags.get_or_add("picked", {})[r.get("as", r.key)] = [been(r), i]
+
+
+## What came of it: the first thing they say next time, or the last if it starts with "And".
+func _since(r: Dictionary) -> Array:
+	var w: Array = G.flags.get("picked", {}).get(r.get("as", r.key), [])
+	if w.is_empty() or int(w[0]) != been(r) - 1: return []
+	var j: Array = tale(r).ch[int(w[0])].j
+	return j[10].then[int(w[1])] if j.size() > 10 else []
 
 
 func _visit(who: String, a: int) -> void:
