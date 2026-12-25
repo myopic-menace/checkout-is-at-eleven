@@ -87,11 +87,11 @@ func _along(dt: float, top: float) -> void:
 	_was = you.rotation.y
 	_lean = lerpf(_lean, clampf(-turned * 0.07, -0.26, 0.26), 1.0 - exp(-dt * 7.0))
 	_roll -= dt * you.speed / top
+	var hard: String = g.UNDERFOOT.get(g.place.underfoot(you.position), "step")
+	if you.speed > 0.4: Sound.layer("cart", "wheels", -21.0 if hard == "stepsoft" else -14.0, clampf(0.5 + you.speed * 0.08, 0.5, 1.4))
 	if _roll <= 0.0:
 		_roll = 0.19
-		var hard: String = g.UNDERFOOT.get(g.place.underfoot(you.position), "step")
-		Sound.play("tick", -25.0 if hard == "stepsoft" else -20.0, randf_range(0.55, 0.7))
-		if randf() < 0.12: Sound.play("squeak", -23.0, randf_range(0.9, 1.3))
+		if randf() < 0.05: Sound.play("squeak", -23.0, randf_range(0.9, 1.3))
 		if absf(_lean) > 0.1 or randf() < 0.4: g._dusty().puff(g.cart.position - you.facing() * 0.6 + Vector3(0, 0.08, 0), -you.facing() * 0.8 + Vector3(randf() - 0.5, 0.5, randf() - 0.5), 0.13, g._floor_color())
 	if _whee <= 0.0 and G.place == "town": _heard()
 

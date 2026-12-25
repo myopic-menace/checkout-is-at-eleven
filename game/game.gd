@@ -443,7 +443,7 @@ func _make_you() -> void:
 const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal"}
 const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepmetal": -4.0} # these carry
 ## What there is to hear in a dream, behind the music. The others are too busy.
-const DREAM_AIR := {"dream_dog": "airday", "dream_mountain": "airday", "dream_golf": "airday", "dream_choir": "airday", "dream_quarry": "aircave", "dream_library": "airroom", "dream_phones": "airroom", "dream_opera": "airroom", "dream_laundry": "airnight"}
+const DREAM_AIR := {"dream_dog": "airday", "dream_mountain": "airday", "dream_golf": "airday", "dream_choir": "airday", "dream_garden": "airday", "dream_pears": "airday", "dream_exam": "airday", "dream_clock": "airday", "dream_general": "airday", "dream_tuesday": "airday", "dream_snowman": "airday", "dream_quarry": "aircave", "dream_bag": "aircave", "dream_library": "airroom", "dream_phones": "airroom", "dream_opera": "airroom", "dream_museum": "airroom", "dream_lift": "airroom", "dream_china": "airroom", "dream_you": "airroom", "dream_laundry": "airnight", "dream_traffic": "airnight", "dream_tide": "airsea", "dream_sea": "airsea", "dream_beacon": "airsea", "dream_light": "airsea", "dream_fog": "airsea", "dream_balloon": "airwind", "dream_balloons": "airwind", "dream_weather": "airwind", "dream_socks": "airwind", "dream_echo": "airwind", "dream_jelly": "airwind", "dream_moon": "airwind", "dream_winter": "airwind", "dream_train": "airtrain", "dream_umbrella": "airrain"}
 
 
 func _footstep() -> void:
@@ -869,6 +869,8 @@ func _process(dt: float) -> void:
 		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))
 	if playing: Sound.air(_air(), 1.0 if not ui.talk.visible else 0.5)
 	else: Sound.air("")
+	Sound.late = G.hour >= 18.5 or G.hour < 6.0
+	if playing and G.place == "town": Earshot.listen(self)
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("player_at", you.global_position)
 	_show_tool(dt)
@@ -1080,7 +1082,8 @@ func _push_cart(dt: float) -> void:
 	var d := (to - cart.position) * Vector3(1, 0, 1)
 	cart.position = cart.position.lerp(to, minf(1.0, dt * 9.0))
 	if d.length() > 0.05: cart.rotation.y = lerp_angle(cart.rotation.y, atan2(d.x, d.z) + PI / 2, minf(1.0, dt * 8.0))
-	if you.speed > 0.5 and randf() < dt * 0.5: Sound.play("squeak", -22.0, randf_range(0.8, 1.2))
+	if you.speed > 0.5: Sound.layer("cart", "wheels", -25.0, clampf(0.45 + you.speed * 0.07, 0.5, 1.1))
+	if you.speed > 0.5 and randf() < dt * 0.2: Sound.play("squeak", -22.0, randf_range(0.8, 1.2))
 
 
 func _in_reach(id: String) -> float:

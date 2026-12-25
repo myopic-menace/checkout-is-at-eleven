@@ -208,7 +208,9 @@ class Awake extends Mini:
 	func own_way() -> bool: return false
 
 	func _up() -> void:
-		if open > 0.72: sore = 1.2
+		if open > 0.72:
+			sore = 1.2
+			Sound.play("squeak", -14.0, 0.7)
 		fell = 0.0
 		open = minf(1.0, open + (0.5 if sore <= 0.0 else 0.16) * (1.0 - 0.35 * t / LONG))
 		Sound.play("pop", -16.0, 0.7 + open * 0.4)
@@ -225,6 +227,7 @@ class Awake extends Mini:
 		fell += dt
 		open = maxf(0.0, open - dt * (0.1 + 0.3 * t / LONG) * (0.6 + fell * 1.3) * Settings.by(0.7, 1.0))
 		if t > LONG: open = maxf(0.0, open - dt * 1.4)
+		if open <= 0.0 and shut <= 0.0: Sound.play("sleep", -8.0, 1.2)
 		shut = shut + dt if open <= 0.0 else 0.0
 		if shut > 0.9: end(minf(1.0, t / LONG))
 
