@@ -72,7 +72,8 @@ for f in sorted(glob.glob("game/**/*.gd", recursive=True)):
     for n, l in enumerate(open(f), 1):
         new = l
         if not l.lstrip().startswith("#"):
-            for a, b in LINES.items(): new = new.replace(a, b)
+            for a, b in LINES.items():
+                if a in new: new = re.sub((r"(?<![A-Za-z])" if a[0].isalpha() else "") + re.escape(a), lambda m: b, new)  # "round one" isn't the end of "around one"
             new = re.sub(r'"(?:[^"\\]|\\.)*"', right, new)
         if new != l:
             bad += 1
