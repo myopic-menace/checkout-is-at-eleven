@@ -1929,6 +1929,13 @@ func strolling() -> void:
 		await frames(1)
 		by = minf(by, ((f._hips.global_position - g.you.position) * Vector3(1, 0, 1)).length())
 	check(by > 0.4 and t.strolls.on.is_empty(), "they go round you, and not through you (%.2f off)" % by)
+	was = t.strolls.before()
+	f.position = was.Maureen[1] + Vector3(-4, 0, -3)
+	f.pose = "asleep"
+	t.strolls.after(was)
+	check(t.strolls.on.is_empty() and f.pose == "asleep", "nobody walks there asleep")
+	f.position = was.Maureen[1]
+	f.pose = "stand"
 	t.strolls.leave("Maureen")
 	check(is_instance_valid(f) and not g.place.folk.has("Maureen"), "and whoever's done for the day walks off")
 	await frames(900)

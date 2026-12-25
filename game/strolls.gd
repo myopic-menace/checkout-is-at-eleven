@@ -51,7 +51,7 @@ func after(was: Dictionary) -> void:
 	var wanted: Variant = t.s.now.get("at", "")
 	for who: String in t.p.folk:
 		var f: Person = t.p.folk[who]
-		if f.has_meta("going"): continue
+		if f.has_meta("going") or f.pose == "asleep": continue # nobody walks anywhere asleep, only in the hallway
 		if wanted is String and wanted == "@" + who or wanted is Array and "@" + who in wanted: continue # what they've got to say goes with where they'll be, and not with halfway there
 		var from: Vector3 = was[who][1] if was.has(who) else _outside(f.position)
 		if from == Vector3.INF or was.has(who) and (was[who][0] != f or not was[who][3] and not _shown(f.position)) or from.distance_to(f.position) < 1.5: continue
@@ -67,7 +67,7 @@ func after(was: Dictionary) -> void:
 ## Somebody who isn't about anymore. If you're looking, they walk off, and nobody else can talk to them.
 func leave(who: String) -> void:
 	var f: Person = t.p.folk.get(who)
-	if f == null or not _about() or not _shown(f.position):
+	if f == null or f.pose == "asleep" or not _about() or not _shown(f.position):
 		t.p.drop(who)
 		return
 	t.p.folk.erase(who)
@@ -107,10 +107,10 @@ func tick(dt: float) -> void:
 		off.erase(q)
 
 
-## They stop for you: while there's something going on right here, and when you're on your way over to them.
+## They stop for you: while there's something going on right here, when you're on your way over to them, and when you'd be in each other.
 func _wanted(who: String, f: Person) -> bool:
 	var near := f.position.distance_to(g.you.position)
-	return near < 6.0 and (g.busy > 0 or g.route_use == "@" + who)
+	return near < 6.0 and (g.busy > 0 or g.route_use == "@" + who) or near < 0.8 and g.you.speed > 0.1
 
 
 ## One step along, and whether that was the last.
