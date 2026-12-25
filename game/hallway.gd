@@ -59,7 +59,7 @@ func steps(n: int) -> Array:
 		9: return [{"id": "h9_push", "goal": "Get her down the hall", "sub": "She's wider than it is.", "at": "pillow", "verb": "Push", "stay": true, "do": _push}]
 		10: return [{"id": "h10_walkers", "goal": "Turn the sleepwalkers around", "sub": "By the shoulders. Gently. Don't wake them.", "at": ["@Kit", "@Gil", "@Mae"], "verb": "Turn them around", "do": _walker}]
 		11: return [{"id": "h11_pins", "goal": "Get down the hall", "sub": "It's had pins and needles. It's getting over it.", "live": _staggering, "bot": _down, "arrow": _ahead, "do": _steady}]
-		12: return [{"id": "h12_beg", "goal": "See who's whispering", "at": "beg", "verb": "Bend down", "do": _begged}]
+		12: return [{"id": "h12_beg", "goal": "See who's whispering", "sub": "Somebody's up, and it isn't you.", "at": "beg", "verb": "Bend down", "do": _begged}]
 		13: return [{"id": "h13_rule", "goal": "Go down the hall", "sub": "There's a clean bit of wallpaper, and there's a pencil.", "at": "blank", "verb": "Write something", "do": _wrote}]
 		14: return [{"id": "h14_window", "goal": "Look out of the window", "sub": "There's never been a window.", "at": "window", "verb": "Look out", "do": _window}]
 	return []

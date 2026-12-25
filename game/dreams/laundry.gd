@@ -5,6 +5,8 @@ extends Dream
 var _t := 0.0
 var _stars: Array = [] # [node, tired]
 var _got := 0
+var _flood := 0.0 # how far in the tide is
+const HOPS := [Vector2(29.6, 34.0), Vector2(32.4, 32.6), Vector2(35.4, 31.6), Vector2(38.4, 31.2), Vector2(41.4, 30.6), Vector2(44.4, 30.0), Vector2(47.4, 29.2), Vector2(50.2, 28.0), Vector2(53.0, 27.0), Vector2(55.8, 26.4), Vector2(58.4, 25.6), Vector2(61.0, 24.8)]
 const LINE := Vector2(33, 26)
 
 
@@ -54,6 +56,7 @@ func build() -> void:
 	add("d_whale", 60, 6, 200, {"c": "4a5ab8", "g": 0.4}, {"y": 5.0, "s": 1.8})
 	add("d_bigmoon", 27, 30, 0, {}, {"id": "bigmoon", "name": "The Moon", "y": 13.0, "free": true})
 	node("bigmoon").visible = false
+	for i in HOPS.size(): add("d_stain", HOPS[i].x, HOPS[i].y, 20 + i * 4, {"n": 0}, {"id": "hop%d" % i, "free": true, "s": 0.3}).visible = false
 	bed(26, 47, 0, "3a4a9a", true)
 	soap("soap_cloud", 10.6, 40.6)
 	lines = {"@The Moon": [[["The Moon", "Do I look small to you? Be honest. No. Don't."]]], "@The Sock": [[["The Sock", "I'm not odd. I'm just early."]]], "@Professor Abara": [[["Professor Abara", "Mind the comet. It's drip-dry."]]],
@@ -72,6 +75,7 @@ func after(id: String) -> void:
 			if p.things.has("@The Moon"): p.remove("@The Moon")
 			p.glow = 0.72
 			if g.place == p: g.stage.relight()
+			for i in HOPS.size(): node("hop%d" % i).visible = true
 		"laundry_sock":
 			if p.things.has("@The Sock"): p.remove("@The Sock")
 		"laundry_pair": node("bed").visible = true
@@ -81,6 +85,8 @@ func after(id: String) -> void:
 func tick(dt: float) -> void:
 	_t += dt
 	var n := node("bigmoon")
+	if _flood > 0.0: # everything that isn't nailed down
+		for i in 6: node("drum%d" % i).position.y = _flood * (0.9 + sin(_t * 1.8 + i * 1.4) * 0.6)
 	if n and n.visible: n.position.y = 13.0 + sin(_t * 0.5) * 0.4
 	if p.things.has("@The Moon"): node("@The Moon").position.y = 0.15 + absf(sin(_t * 1.6)) * 0.25
 
@@ -145,8 +151,9 @@ func _peg(_id: String) -> void:
 
 func _stain(id: String) -> void:
 	Sound.play("splash")
+	gone(id)
 	await g.wait(0.4)
-	g.bark({"stain0": "It fades to a nice clean dark.", "stain1": "Out it comes. The night's lemon scented now.", "stain2": "Gone. There was a small galaxy in it. It's fine, it's drying."}[id])
+	g.bark(["It fades to a nice clean dark. It's a funny shape, for a stain. It had a HEEL.", "Out it comes. The night's lemon scented now. That one had toes.", "Gone. That's three stains, and they were all of them a left foot."][clampi(so_many("laundry_stains"), 0, 2)])
 
 
 func _moon(_id: String) -> void:
@@ -157,14 +164,48 @@ func _moon(_id: String) -> void:
 	g.cam(Vector3(27, 11, 30), 38.0)
 	node("bigmoon").visible = true
 	grow(node("bigmoon"), 1.0, 0.8)
+	node("@The Moon").visible = false
 	await g.wait(1.6)
-	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the laundry. I'll be lighting you now."], ["The Moon", "Oh, that's sweet. You can see it from up here. Somebody's tucked the whole valley IN."]])
+	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the laundry. I'll be lighting you now."], ["The Moon", "Oh, that's sweet. You can see it from up here. Somebody's tucked the whole valley IN."], ["The Moon", "Right. Stand back. I'm going to see if I've still got it."], ["You", "Got what?"], ["The Moon", "TIDES."]])
+	await _tide()
 	g.cam_back()
 	await g.talk([["Professor Abara", "Everything's up. Everything's in order. And I still feel I've left something in the machine."]])
 
 
+## Every sud in the place comes in, and goes out again.
+func _tide() -> void:
+	var foam: Array[Node3D] = []
+	if g.robot == null:
+		for i in 80:
+			var x := 7.0 + (i % 10) * 6.4 + sin(i * 2.4) * 2.0
+			var z := 11.0 + int(i / 10) * 5.2 + cos(i * 1.7) * 1.6
+			if Vector2(x, z).distance_to(Vector2(you().x, you().z)) < 3.5 or p.floor_at(Vector3(x, 0, z)) < -1.0: continue
+			var n := add("d_suds", x, z, i * 50, {}, {"s": 3.2})
+			n.position.y = -4.6
+			foam.append(n)
+	g.cam(Vector3(32, 2, 27), 46.0)
+	Sound.play("splash", 0.0, 0.5)
+	Sound.play("whoosh", 0.0, 0.5)
+	g.stage.shake = 0.6
+	var t := g.create_tween().set_parallel()
+	t.tween_property(self, "_flood", 1.0, 0.1 if g.robot else 2.4).set_trans(Tween.TRANS_SINE)
+	for n in foam: t.tween_property(n, "position:y", 0.2, 2.4).set_trans(Tween.TRANS_SINE).set_delay((60.0 - n.position.x) * 0.012)
+	await t.finished
+	await g.talk(["It comes in from the edges. It's suds, it's every sud in the universe, and it's up to your apron.", "Jupiter floats by. So does somebody's cardigan. The Professor's standing on a basket, conducting."])
+	Sound.play("whoosh", 0.0, 0.4)
+	t = g.create_tween().set_parallel()
+	t.tween_property(self, "_flood", 0.0, 0.1 if g.robot else 2.0).set_trans(Tween.TRANS_SINE)
+	for n in foam: t.tween_property(n, "position:y", -4.8, 2.0).set_trans(Tween.TRANS_SINE).set_delay(n.position.x * 0.01)
+	await t.finished
+	for n in foam: n.queue_free()
+	Sound.play("cheer", -8.0)
+	for i in HOPS.size(): node("hop%d" % i).visible = true
+	g.cam(Vector3(48, 1, 32), 28.0)
+	await g.talk(["And out again, with the noise of somebody getting to the end of a milkshake.", ["The Moon", "STILL GOT IT!"], "It's left the whole floor clean. There's only one thing it couldn't shift. It's a row of little pink footprints.", "They're all the same foot. Something pink didn't just run. Something pink HOPPED."])
+
+
 func _sock(_id: String) -> void:
-	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Whose are you?"], ["The Sock", "HERS. The night she found that constellation, she ran out onto the observatory roof with one sock on. In February."], ["The Sock", "She looked up for nine hours. She never even noticed her foot was cold. That's how good a night it was."],
+	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Are those your footprints?"], ["The Sock", "...I used to be REDDER."], ["You", "Whose are you?"], ["The Sock", "HERS. The night she found that constellation, she ran out onto the observatory roof with one sock on. In February."], ["The Sock", "She looked up for nine hours. She never even noticed her foot was cold. That's how good a night it was."],
 		["The Sock", "Then she went and got SENSIBLE. Always both socks. Always indoors by ten. And I thought, well, I'll wait here until she wants the other kind of night."], ["You", "I think it's now."], ["The Sock", "Is it? Have I still got my elastic?"]])
 
 

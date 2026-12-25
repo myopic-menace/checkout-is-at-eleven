@@ -48,7 +48,7 @@ func _asked(id: String) -> void:
 func _suspects(id: String) -> void:
 	await g.talk([["Pim", "Report!"], ["You", "Nobody saw it. It squeaks. It knocks first. It says one word with twelve letters in it. It leaves a mint."], "Pim counts on both hands, and then on one of yours.", ["Pim", "\"Pirate\" is only six. So is \"robber\". I've run out of criminals."]])
 	var i := await g.ask("Pim", "Who do YOU think it is?", ["Otis. He's up all night.", "Gil. He'd sell you half of anything.", "Cal. Nobody's THAT asleep."])
-	await g.talk([["Pim", ["I asked him. He says he was at the desk the whole time, and he's got a witness. It's a bell.", "I searched his stand. Everything on it comes in twos, and costs the same as three.", "I drew round Cal in chalk, back in June. Cal's still inside the lines. That's the best alibi I've ever seen."][i]],
+	await g.talk([["Pim", ["I asked him. He says he was at the desk the whole time, and he's got a witness. It's a bell.", "I searched his stand. Everything on it comes in twos, and costs the same as three.", "I drew around Cal in chalk, back in June. Cal's still inside the lines. That's the best alibi I've ever seen."][i]],
 		["Pim", "So there's only one thing for it. We put out TWO of something, and we hide, and we see who can't count."]])
 	var b := await g.ask("Pim", "It's got to be something a thief couldn't walk past. What've we got?", BAIT.map(func(q: Array) -> String: return q[1]))
 	await g.talk([["Pim", ["Good. I'll sit on my hands. If there's one muffin in the morning, it might still be me.", "Good. They can look out for each other.", "Ooh. It'll think it's a restaurant."][b]], ["Pim", "After dark, by the vending machine. Bring a face that's awake."]])

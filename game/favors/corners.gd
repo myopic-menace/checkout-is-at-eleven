@@ -53,7 +53,7 @@ func _lesson(id: String) -> void:
 	park(LOT + Vector3(-0.2, 0, 4.4), 20)
 	g.cam(LOT + Vector3(0.4, 0.2, 1.2), 6.2)
 	await g.ui.fade(0.0, 0.4)
-	await g.talk(["They're all out here in the dark, round one mattress. Nobody's brought a light. They've brought June.", ["June", "Again. And this time nobody lie down on it."], ["Walt", "It's in. I've got it in. It's in. ...It's out."],
+	await g.talk(["They're all out here in the dark, around one mattress. Nobody's brought a light. They've brought June.", ["June", "Again. And this time nobody lie down on it."], ["Walt", "It's in. I've got it in. It's in. ...It's out."],
 		["Bev", "How's it DONE? I've watched it a hundred times. There's a sort of a flick, and then it's just FLAT."], ["Gil", "It's the hands. You'd have to buy the hands."], ["Doris", "I can wash them, and I can dry them. I've never been any use to anybody once they're lying down."]])
 	Sound.play("squeak", -6.0)
 	await g.talk(["That was your cart.", "Everybody freezes. It's six people and a mattress, pretending to be a parking lot."])
@@ -85,7 +85,7 @@ func _bed(id: String) -> void:
 
 
 func pressed(id: String) -> bool:
-	const AFTER := {"Doris": "Sleep well, dear? No reason. I'm only asking everybody. I'm only asking you.", "Gil": "How's your... weather? In your room? On the left-hand side? Down by the foot?", "Bev": "You haven't seen a fork, have you, hon? No? Good. I mean, that's terrible.", "Walt": "If a person wanted to get OUT of a bed, and it was screwed down, I could bring something round. I'm only saying. As a remark.", "June": "Seven is a very good mark for amateurs. If you'd seen the earlier attempts. Which you didn't."}
+	const AFTER := {"Doris": "Sleep well, dear? No reason. I'm only asking everybody. I'm only asking you.", "Gil": "How's your... weather? In your room? On the left-hand side? Down by the foot?", "Bev": "You haven't seen a fork, have you, hon? No? Good. I mean, that's terrible.", "Walt": "If a person wanted to get OUT of a bed, and it was screwed down, I could bring something over. I'm only saying. As a remark.", "June": "Seven is a very good mark for amateurs. If you'd seen the earlier attempts. Which you didn't."}
 	var who := id.trim_prefix("@")
 	if not over() or not AFTER.has(who) or who in st().get("told", []) or int(st().day) == all.today(): return false
 	G.flags.favors[key].get_or_add("told", []).append(who)

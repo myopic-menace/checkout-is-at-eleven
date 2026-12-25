@@ -23,11 +23,11 @@ func steps() -> Array:
 		{"id": "room5d", "goal": "Clean Room 5", "sub": "Doris is in it. She took her own clothespins.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("socks", "The Sock Desert")}]
 	out += d._dream("socks")
 	out += [
-		{"id": "doris2", "goal": "See how Doris is", "sub": "She's got one brown sock in each hand.", "at": "@Doris", "cart": true, "day": 10, "hour": 11.0, "do": _doris},
+		{"id": "doris2", "goal": "See if Doris is up", "sub": "It's a weekday. It's past nine. Nobody's said a word.", "at": "@Doris", "cart": true, "day": 10, "hour": 11.0, "do": _doris},
 		{"id": "room10", "goal": "Clean Room 10", "sub": "You've never been in 10. It's ticking. No, it isn't. That's what's wrong with it.", "at": "door10", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("clock", "Lake Clock")}]
 	out += d._dream("clock")
 	out += [
-		{"id": "walt2", "goal": "See how Walt is", "sub": "He's got a white stripe where his watch was.", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
+		{"id": "walt2", "goal": "Tell Walt what time it is", "sub": "He's only asking to be polite.", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
 		{"id": "list7", "goal": "Read number seven", "sub": "Otis says it isn't asking for anything. He's read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
 		{"id": "pegs", "goal": "Hang up the big one", "sub": "The pillowcase used to be a circus tent. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Hang it", "do": _peg},
 		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
@@ -37,14 +37,14 @@ func steps() -> Array:
 		{"id": "room8b", "goal": "Clean Room 8", "sub": "There's a turnstile on it. Gil's in there. It's his turnstile.", "at": "door8", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("pears", "The Pear Orchard")}]
 	out += d._dream("pears")
 	out += [
-		{"id": "gil2", "goal": "See how Gil is", "sub": "He's holding out a dollar. He's never held one that way around.", "at": "@Gil", "cart": true, "day": 11, "hour": 11.0, "do": _gil},
+		{"id": "gil2", "goal": "See what Gil's giving away", "sub": "That's never been written down before.", "at": "@Gil", "cart": true, "day": 11, "hour": 11.0, "do": _gil},
 		{"id": "suspects", "goal": "See what Pim's shouting about", "sub": "There's a police line-up outside Room 10. There aren't any police.", "at": "@Pim", "start": _suspects_in, "do": _suspects},
 		{"id": "lineup", "goal": "Have a look at the suspects", "sub": "Pim says not to touch the one on the end.", "at": ["sus0", "sus1", "@Cal"], "verb": "Question", "start": _suspects_in, "do": _suspect},
-		{"id": "accuse", "goal": "Tell Pim who it was", "sub": "It goes to press in ten minutes. The pencil's sharpened.", "at": "@Pim", "start": _suspects_in, "do": _accuse},
+		{"id": "accuse", "goal": "Tell Pim who it was", "sub": "Choose carefully. It's going in the paper.", "at": "@Pim", "start": _suspects_in, "do": _accuse},
 		{"id": "room4b", "goal": "Clean Room 4", "sub": "There's a sign on it that says SILENCE. She made it herself.", "at": "door4", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("exam", "The Field Exam")}]
 	out += d._dream("exam")
 	out += [
-		{"id": "linda2", "goal": "See how Dr. Lindqvist is", "sub": "She hasn't written anything down.", "at": "@Dr. Lindqvist", "cart": true, "day": 11, "hour": 11.0, "do": _linda},
+		{"id": "linda2", "goal": "Ask Dr. Lindqvist for a reading", "sub": "She's got a crease down one side of her face, and no needles.", "at": "@Dr. Lindqvist", "cart": true, "day": 11, "hour": 11.0, "do": _linda},
 		{"id": "list8", "goal": "Read number eight", "sub": "Otis has got it. The whole street's got pins and needles.", "at": "@Otis", "hour": 20.0, "do": _list8},
 		{"id": "stamp", "goal": "Stamp where the light is", "sub": "It's got to be woken up gently. In time, if you can.", "start": _gather, "live": _stamping, "bot": _spot, "arrow": func() -> Vector3: return _spot() + Vector3(0, 1.6, 0), "do": _woken},
 		{"id": "toe", "goal": "Do something about the toe", "sub": "It's come up through the road. It's out in the cold.", "at": "toe", "verb": "Well?", "start": _toe_out, "do": _toe},
@@ -56,11 +56,11 @@ func steps() -> Array:
 		{"id": "room6b", "goal": "Clean Room 6", "sub": "Mae's in there. It smells of rain, and onions.", "at": "door6", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("garden", "The Vegetable Garden")}]
 	out += d._dream("garden")
 	out += [
-		{"id": "mae2", "goal": "See how Mae is", "sub": "She's been on the telephone. On purpose.", "at": "@Mae", "cart": true, "day": 12, "hour": 11.0, "do": _mae},
+		{"id": "mae2", "goal": "Hear what Mae's got to say", "sub": "There's more of it than usual.", "at": "@Mae", "cart": true, "day": 12, "hour": 11.0, "do": _mae},
 		{"id": "room7c", "goal": "Clean Room 7", "sub": "Bev only went in to see if it needed anything. That was last night.", "at": "door7", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("orbit", "Breakfast, in Orbit")}]
 	out += d._dream("orbit")
 	out += [
-		{"id": "bev2", "goal": "See how Bev is", "sub": "It's breakfast time. She isn't serving it.", "at": "@Bev", "cart": true, "day": 12, "hour": 11.0, "do": _bev},
+		{"id": "bev2", "goal": "See what Bev's having", "sub": "That's her line. She's never had it said to her.", "at": "@Bev", "cart": true, "day": 12, "hour": 11.0, "do": _bev},
 		{"id": "list9", "goal": "Read number nine", "sub": "It's written very small. Otis has got the ladder out.", "at": "@Otis", "hour": 20.0, "do": _list9},
 		{"id": "askpie", "goal": "Ask Mae about the big pie", "sub": "It's been in the clinic since day six. It's got a pulse.", "at": "@Mae", "do": _askpie},
 		{"id": "pie", "goal": "Push the pie to the pool", "sub": "Get behind it. It's on wheels. Mind the corners: it hasn't got any.", "start": _wheel, "live": _pushing, "bot": func() -> Vector3: return s.behind(_pie, PIE_HOME, 2.8), "arrow": func() -> Vector3: return (_pie.position if is_instance_valid(_pie) else g.you.position) + Vector3(0, 3.0, 0), "do": _served},
@@ -355,14 +355,14 @@ func sit_down() -> void:
 
 func _mae(_id: String) -> void:
 	await g.talk([["Mae", "I called my mom."], ["You", "What did she say?"], ["Mae", "She said, \"Who's this?\" I said, it's Mae. She said, \"It can't be. Mae doesn't call. Mae sends SOUP.\""], ["Mae", "We were on for an hour. I did most of it."], "That's four sentences in a row. She looks as surprised as you do.",
-		["Mae", "This was in my boot. There's somebody in it, waving. I think it's a leek."]])
+		"She holds out a ladle. There's a snow globe in it.", ["Mae", "Careful. It's hot."], "There's somebody in there, waving. It might be a leek."])
 	g.give("globe_garden")
 	g.tip(6.0)
 	await g.talk([["Mae", "I've written it down. The recipe. It's on the wall, by the hatch. It just says, \"LOOK WHO IT IS\"."]])
 
 
 func _bev(_id: String) -> void:
-	await g.talk([["Bev", "I had BREAKFAST, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was saying."], ["Bev", "This was in my apron. It's still warm. I'm giving it to you, and then I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
+	await g.talk([["Bev", "I had BREAKFAST, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was saying."], ["Bev", "Here. That's yours, it's still warm, and don't you dare tip me. I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
 	g.give("globe_orbit")
 	g.tip(9.99)
 	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."]])

@@ -15,11 +15,11 @@ func steps() -> Array:
 		{"id": "room4", "goal": "Clean Room 4", "sub": "On the short side. Bring a towel. Bring a boat.", "at": "door4", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("tide", "Low Tide")}]
 	out += d._dream("tide")
 	out += [
-		{"id": "leon", "goal": "See how Leon is", "sub": "He's holding on to the side of the pool. He's talking to it.", "at": "@Leon", "cart": true, "day": 4, "hour": 11.0, "do": _leon},
+		{"id": "leon", "goal": "Ask Leon how far he got", "sub": "He's dry. You've never seen him dry.", "at": "@Leon", "cart": true, "day": 4, "hour": 11.0, "do": _leon},
 		{"id": "room6", "goal": "Clean Room 6", "sub": "Please have your tickets ready. Again.", "at": "door6", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("train", "The Night Train")}]
 	out += d._dream("train")
 	out += [
-		{"id": "dotty", "goal": "See how Dotty is", "sub": "She's left her mask somewhere. She doesn't seem to want it back.", "at": "@Dotty", "cart": true, "day": 4, "hour": 11.0, "do": _dotty},
+		{"id": "dotty", "goal": "See Dotty in the daylight", "sub": "So she's got a whole face. You'd wondered.", "at": "@Dotty", "cart": true, "day": 4, "hour": 11.0, "do": _dotty},
 		{"id": "doris", "goal": "Help Doris", "sub": "There's shouting in the laundry.", "at": "@Doris", "hour": 14.5, "do": _doris},
 		{"id": "mittens", "goal": "Catch nine mittens", "sub": "Washer 2's had a litter.", "start": _mittens, "live": _catching, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _mittened},
 		{"id": "ninth", "goal": "Find the ninth mitten", "sub": "It wasn't running away. It was going somewhere.", "start": _patting, "at": "ninth", "verb": "Go and get it", "do": _ninth},
@@ -37,23 +37,23 @@ func steps() -> Array:
 		{"id": "room7b", "goal": "Clean Room 7", "sub": "There's snow coming out from under the door.", "at": "door7", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("mountain", "Bedsheet Mountain")}]
 	out += d._dream("mountain")
 	out += [
-		{"id": "flo", "goal": "See how Flo is", "sub": "She's sitting down. Somebody should get a photograph.", "at": "@Flo", "cart": true, "day": 5, "hour": 11.0, "do": _flo},
+		{"id": "flo", "goal": "Check on Flo", "sub": "She's sitting down. Somebody ought to look into it.", "at": "@Flo", "cart": true, "day": 5, "hour": 11.0, "do": _flo},
 		{"id": "sol", "goal": "Find out what Sol's shouting about", "sub": "He's whispering, but he's doing it very loudly.", "at": "@Sol", "hour": 14.5, "do": _sol},
 		{"id": "herd", "goal": "Herd the World's Largest Pillow home", "sub": "It'll go the other way from you. Get around behind it.", "start": _loose, "live": _herd, "bot": _behind, "arrow": func() -> Vector3: return (_pill.position * Vector3(1, 0, 1) if is_instance_valid(_pill) else Vector3.ZERO) + Vector3(0, 3.4, 0), "do": _herded},
 		{"id": "corner", "goal": "Look at the next thing on the list", "sub": "Otis has it on the desk. It's also on the floor, and up the wall.", "at": "@Otis", "hour": 20.0, "do": _corner},
 		{"id": "tuckin", "goal": "Tuck in the valley", "sub": "There's a corner loose, at the edge.", "at": "look", "verb": "Tuck it in", "do": _tuckin},
-		{"id": "sleep5", "goal": "Go to bed", "sub": "The window's rattling. In, and then out.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
+		{"id": "sleep5", "goal": "Go to bed", "sub": "You tucked the place in yourself. You know it's comfortable.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall5", "place": "hall", "goal": "Listen at Room 11", "sub": "It might be up. It's had a drink.", "at": "door11", "verb": "Listen", "do": _hall5},
 		# ------------------------------------------------ day six
 		{"id": "six", "goal": "Tell Maureen somebody's coming", "sub": "At eleven. It dropped off before it could say who.", "at": "@Maureen", "day": 6, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day six", "The good cups"), "do": _six},
 		{"id": "room8", "goal": "Clean Room 8", "sub": "Applause. Then a buzzer. Then more applause.", "at": "door8", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("gameshow", "The Desert Game Show")}]
 	out += d._dream("gameshow")
 	out += [
-		{"id": "burt", "goal": "See how Burt is", "sub": "He's got an envelope. He's very proud of it.", "at": "@Burt", "cart": true, "day": 6, "hour": 11.0, "do": _burt},
+		{"id": "burt", "goal": "Collect Burt's complaint", "sub": "He's written it down. It took him all morning.", "at": "@Burt", "cart": true, "day": 6, "hour": 11.0, "do": _burt},
 		{"id": "room9b", "goal": "Clean Room 9", "sub": "June's in it. She's left a card on the door. It's a review of the door.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("roller", "Roller Valley")}]
 	out += d._dream("roller")
 	out += [
-		{"id": "june", "goal": "See how June is", "sub": "She's been told off. She's given it a score.", "at": "@June", "cart": true, "day": 6, "hour": 11.0, "do": _june},
+		{"id": "june", "goal": "Get June's verdict", "sub": "They've asked her to leave the pool. She was never in it.", "at": "@June", "cart": true, "day": 6, "hour": 11.0, "do": _june},
 		{"id": "nell", "goal": "Help Nell with the phones", "sub": "They've all gone at once.", "at": "@Nell", "hour": 14.5, "do": _nell},
 		{"id": "story", "goal": "Get a bedtime story", "sub": "It's next on the list. Pim's got a printing press.", "at": "@Pim", "hour": 19.5, "do": _story},
 		{"id": "sleep6", "goal": "Go to bed", "sub": "Take the paper.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
