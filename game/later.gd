@@ -239,7 +239,6 @@ func _lou(_id: String) -> void:
 		await g.talk([["Lou", "And who's that for, up on the fence? No. You see it, and you think, ah, somebody left that on for ME. And then what?"]] if i == 0 else [["Lou", "Well, yes. Obviously. But what do you do before the fridge, so nobody hears you at the fridge?"]])
 	await g.talk([["You", "You take your shoes off."], ["Lou", "..."], ["You", "They're not going away. They saw the light. They think we're all asleep."], ["Lou", "They're on TIPTOE?"], "A long way off, very, very softly, something goes: tup.", "And then something else goes clang, and there's a pause, as if somebody was standing there with one foot up, wincing.",
 		["Lou", "I'm taking that fence down. You don't put up a fence when you've got people coming."], ["Lou", "And have a word with Walt about that sign. You read it, if you were them. CHECKOUT AT 11. It tells you when to leave. There's nothing on it about coming in."]])
-	G.hour = 11.5
 
 
 const SAYS := ["COME IN CLIVE", "COME IN ITS DRY", "CANDY COME IN"]
