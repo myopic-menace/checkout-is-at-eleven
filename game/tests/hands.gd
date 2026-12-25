@@ -1795,6 +1795,16 @@ func doorsteps() -> void:
 			check(q.get("upped", false) and G.step_id == "rest" and G.tips > tips and ds._k == "", "%s: all done, and the room's still to do" % named)
 			check(g.story.targets(g.story.now) == [door] and not g.place.things.keys().any(func(id: String) -> bool: return id.begins_with("o_")), "%s: and nothing's left behind" % named)
 			if g.place.folk.has(who): check(g.place.folk[who].scale.x > 0.9 and g.place.folk[who].position.y < 1.0, "%s: %s is the right size, and on the ground" % [named, who])
+	if G.place != "town": await g.go("town", "lot")
+	for room: int in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]: # there's room for it at every door, and nobody's put the other side of a wall
+		G.flags["rooms"] = [{"key": "museum", "room": room, "seed": 7, "twist": "gold", "done": false}]
+		ds._room = room
+		for far: float in [1.9, 3.4]: check(ds._by_door(ds._yours(far)) and ds._yours(far) != ds._at(), "room %d: you've somewhere to stand (%s)" % [room, ds._yours(far)])
+		check(ds._row().all(ds._by_door), "room %d: so have three of them (%s)" % [room, ds._row()])
+		check(ds._by_door(g.place.nearest_free(ds._up())), "room %d: and somebody coming down (%s)" % [room, ds._up()])
+		var off := ds._far()
+		check(g.place.trek(off, ds._at()) < 45.0 and g.place.trek(off, ds._at()) > 12.0, "room %d: it's a fair walk home (%d)" % [room, int(g.place.trek(off, ds._at()))])
+	ds._room = 0
 	G.flags["rooms"] = []
 	Doorstep.only = ""
 	var ups := []

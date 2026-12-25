@@ -108,13 +108,31 @@ func _says(line: String) -> Array:
 	return [who(), line]
 
 
+## Which way there's room, along the front: the two in the corner have a wall on one side, and so has the last one.
+func _side() -> float: return -1.0 if _room == 12 else 1.0
+
+
+## Whether anybody could walk from there to the door in a few steps. If not, it's the other side of a wall.
+func _by_door(at: Vector3) -> bool:
+	var p := s.town.p
+	return not p.hits(at, 0.3) and p.room_of(at) < 0 and not p.path(_at(), at).is_empty() and p.path(_at(), at)[-1].distance_to(at) < 0.7 and p.trek(_at(), at) < at.distance_to(_at()) * 1.6 + 1.0
+
+
+## Where you'd stand: off to the side with nothing going on, or back a bit, wherever there's room.
+func _yours(far: float) -> Vector3:
+	for q: Vector2 in [Vector2(-far, 1.3), Vector2(-far, 2.2), Vector2(-far * 0.7, 2.6), Vector2(-1.0, 3.0), Vector2(0, 3.0), Vector2(0.8, 2.4)]:
+		var at := s.town.p.nearest_free(_at() + _along() * q.x * _side() + _out() * q.y)
+		if _by_door(at): return at
+	return _at()
+
+
 ## Room made on the step, and you standing back a bit: anybody who's in the way has gone for a wander.
 func _stage(near := 9.5) -> void:
 	await g.ui.fade(1.0, 0.25 if g.robot == null else 0.01)
 	staged = true
 	var p := s.town.p
 	for w: String in p.folk.keys(): if w == who() or p.folk[w].position.distance_to(_at()) < (9.0 if near > 0.0 else 5.0): p.drop(w)
-	g.put_you(_at() + _out() * 1.3 - _along() * (1.9 if near > 0.0 else 3.4))
+	g.put_you(_yours(1.9 if near > 0.0 else 3.4))
 	g.you.face_to(_at())
 	if near > 0.0: g.cam(_at() + _out() * 1.2 + Vector3(0, 0.9, 0), near)
 	await g.ui.fade(0.0, 0.25 if g.robot == null else 0.01)
@@ -212,11 +230,15 @@ func _begin() -> void:
 ## Whoever's out there on account of it, for whoever puts people where they stand.
 func guests(extra: Dictionary) -> void:
 	if not on() or _q().is_empty(): return
-	var at := _at() + _along() * 1.5 + _out() * 2.2
+	var at := _up()
 	match _k:
 		"walker", "tiny": at = _far()
 		"trail": at = _clear(GONE[_way()[2]][1])
 	extra[who()] = [at.x, at.z, 45, "stand"]
+
+
+## Where the one with the cord comes down.
+func _up() -> Vector3: return _at() + _along() * 1.5 * _side() + _out() * 2.2
 
 
 func _node() -> Person: return s.town.p.folk.get(who()) if s.town.p and is_instance_valid(s.town.p) and _k != "" else null
@@ -317,7 +339,7 @@ func _parade() -> void:
 	for i in 5: row.append(l.pop_at(rng.randi() % l.size()))
 	await g.talk(["It opens, and out they come. You'd better keep track. Somebody's bound to ask."])
 	var from := _at() + _out() * 1.0
-	g.cam(from + _along() * 2.4, 11.0)
+	g.cam(from + _along() * 2.4 * _side(), 11.0)
 	await g.wait(0.6)
 	var p := s.town.p
 	for q: Array in row:
@@ -331,7 +353,7 @@ func _parade() -> void:
 		Sound.play("pop", -6.0, rng.randf_range(0.8, 1.3))
 		var t := n.create_tween()
 		t.tween_property(n, "scale", Vector3.ONE * _fit(n), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		t.parallel().tween_property(n, "position", from + _along() * 7.0, 2.8)
+		t.parallel().tween_property(n, "position", from + _along() * 7.0 * _side(), 2.8)
 		for hop in 5: # and they hop
 			t.parallel().tween_property(n, "rotation:z", 0.14 * (1 if hop % 2 == 0 else -1), 0.5).set_delay(hop * 0.55)
 		t.tween_property(n, "scale", Vector3.ONE * 0.05, 0.25)
@@ -402,6 +424,14 @@ func _riddle(what: String, answers: Array, yes: String, no: String, rng: RandomN
 
 # ---------------------------------------------------------------- three of them
 
+func _row() -> Array:
+	var l := range(3).map(func(i: int) -> Vector3: return _at() + _out() * 0.8 + _along() * (i - 1) * 1.8)
+	for turn in 8: # along a bit, till none of them's in a wall
+		if l.all(_by_door): break
+		l = l.map(func(v: Vector3) -> Vector3: return v + _along() * 0.45 * _side() + _out() * 0.1)
+	return l
+
+
 func _three() -> void:
 	var p := s.town.p
 	p.drop(who())
@@ -410,8 +440,9 @@ func _three() -> void:
 	var right := int(String(s.now.right).right(1))
 	var tells := [0, 1, 2]
 	tells.remove_at(_rng(3).randi() % 3)
+	var row := _row()
 	for i in 3:
-		var at := _at() + _out() * 0.8 + _along() * (i - 1) * 1.8
+		var at: Vector3 = row[i]
 		var n := Person.make(who(), Cast.look(who()))
 		n.position = at
 		n.turn(0.0 if _room > 4 else PI / 2.0, true)
