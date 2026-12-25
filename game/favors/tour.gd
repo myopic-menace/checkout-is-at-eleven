@@ -131,7 +131,7 @@ func _sold(id: String) -> void:
 	await g.talk([["Gil", "There you are! How are your feet? Can you walk backward? Doesn't matter! You're the tour!"], ["You", "What tour?"], ["Gil", "The tour! Two dollars a head! I sold three tickets off the last bus, and then they asked me when it starts!"],
 		["You", "Where does it go?"], ["Gil", "That's the beauty of it! Nobody's asked!"], "Gil gives you a flag. It says TOUR. On the back it says MATTRESSES, and that's been crossed out."])
 	var i := await g.ask("Gil", "Three stops! Keep it moving! What'll you tell them?", ["The truth.", "I'll think of something.", "What is there to see?"])
-	await g.talk([["Gil", ["No, no, no! They paid!", "That's what I said! In nineteen seventy-one!", "There's a rock! There's some boxes! There's a bench! That's three more things than there were yesterday!"][i]], ["Gil", "Rock's down past the cabins! Boxes are by the edge! The bench is the one outside the diner! They're at the bus stop! Hold the flag up!"]])
+	await g.talk([["Gil", ["No, no, no! They paid!", "That's what I said! In nineteen ninety-one!", "There's a rock! There's some boxes! There's a bench! That's three more things than there were yesterday!"][i]], ["Gil", "Rock's down past the cabins! Boxes are by the edge! The bench is the one outside the diner! They're at the bus stop! Hold the flag up!"]])
 	got(id)
 
 
