@@ -267,7 +267,7 @@ class Dive extends Mini:
 			for i in 3:
 				if wet < 0.5 + i * 0.35: continue
 				var at := q + Vector2(170 + i * 270, 250)
-				var pic := Art.face(WHO[i], "wow" if i == 2 else "")
+				var pic := Figures.pic(WHO[i], i == 2)
 				if pic: draw_texture_rect(pic, Rect2(at - Vector2(58, 58), Vector2(116, 116)), false)
 				draw_rect(Rect2(at + Vector2(-58, 62), Vector2(116, 58)), Color("fff4dc"))
 				middle(at + Vector2(0, 108), ("%.1f" % marks[i]).trim_suffix(".0"), 46, Color("8a2a3a"), Kit.title)
@@ -424,11 +424,10 @@ class Rush extends Mini:
 			var s: Dictionary = seats[i]
 			var at := seat(i)
 			var hot: bool = s.left < s.all * 0.3
-			var pic := Art.face(s.who, "wow" if hot else "")
+			var pic := Figures.pic(s.who, hot)
 			var r := Rect2(at + Vector2(-62 + (sin(t * 40.0) * 3.0 if hot else 0.0), 10), Vector2(124, 124))
 			if pic: draw_texture_rect(pic, r, false)
 			else: draw_circle(r.get_center(), 50, Cast.ink(s.who))
-			draw_rect(r, UI.PINK if i == on else Color(0, 0, 0, 0.5), false, 5 if i == on else 2)
 			var n: int = s.want.size()
 			var b := Rect2(at + Vector2(-26 * n - 8, -94), Vector2(52 * n + 16, 62))
 			draw_rect(b, Color("2a1a34") if i == on else Color("1f2a30"))
@@ -507,11 +506,11 @@ class Guests extends Mini:
 			var r := cell(i)
 			draw_rect(r, Color("f4ead4") if q.met else Color("6a4a34"))
 			if q.met:
-				var pic := Art.face(q.name)
+				var pic := Figures.pic(q.name)
 				var f := Rect2(r.position + Vector2(r.size.x / 2 - 36, 6), Vector2(72, 72))
+				draw_rect(f, Cast.ink(q.name).darkened(0.62))
 				if pic: draw_texture_rect(pic, f, false)
 				else:
-					draw_rect(f, Cast.ink(q.name).darkened(0.35))
 					middle(f.get_center() + Vector2(0, 14), q.letter, 40, Color.WHITE, Kit.title)
 				for k in int(q.all): draw_circle(r.position + Vector2(r.size.x / 2 + (k - (q.all - 1) / 2.0) * 19, 96), 6.5, Color("c83a4a") if k < q.got else Color(0, 0, 0, 0.18))
 			else: middle(r.get_center() + Vector2(0, 14), "?", 42, Color("8a6a50"), Kit.title)

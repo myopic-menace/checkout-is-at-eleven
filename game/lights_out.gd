@@ -27,9 +27,7 @@ func play() -> void:
 	await g.wait(0.5)
 	await g.ui.fade(0.0, 0.7)
 	await g.wait(0.5)
-	g.ui.unseen = true
 	await g.talk(l)
-	g.ui.unseen = false
 	await g.wait(0.3)
 	await g.ui.fade(1.0, 0.7)
 	for n in _made: if is_instance_valid(n): n.queue_free()

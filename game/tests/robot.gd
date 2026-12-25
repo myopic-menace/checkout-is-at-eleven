@@ -152,6 +152,7 @@ func _start() -> void:
 func pair_up(rooms: Array) -> void:
 	var keys: Array = g.story.dreams.keys().filter(func(k: String) -> bool: return k != "eleven") # nobody is ever dealt that one
 	for q: Dictionary in rooms:
+		if q.has("as"): continue # a visitor has a room to themselves
 		q.key = keys[(mash - 1) % keys.size()]
 		q["with"] = keys[(mash - 1 + 1 + ((mash - 1) / keys.size() * 5 + mash - 1) % (keys.size() - 1)) % keys.size()]
 		q.room = g.story.dreams[q.key].room
@@ -204,7 +205,7 @@ func heard(who: String, text: String) -> void:
 	if read: print("SAID ", who, ": ", text)
 	if text.contains("\u2014") or text.contains("\u2013"): print("DASH: ", text)
 	if text.length() > 330: print("LONG: ", text)
-	if who != "You" and Art.face(who, "") == null and not Cast.THINGS.has(who) and not Cast.LOOKS.has(who) and not who in ["The Salt", "The Pepper", "The Phone", "Room 11", "The Whale"]: print("NOBODY CALLED: ", who)
+	if who != "You" and not Cast.THINGS.has(who) and not Cast.LOOKS.has(who) and not who in ["The Salt", "The Pepper", "The Phone", "Room 11", "The Whale"]: print("NOBODY CALLED: ", who)
 	if film != "" and (lines % 9 == 1 or favors != ""): await snap("say")
 	else: await get_tree().process_frame
 

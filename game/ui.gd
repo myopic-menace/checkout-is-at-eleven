@@ -13,11 +13,11 @@ const TEAL := Color("7be8d8")
 const PINK := Color("ff7fa8")
 const AMBER := Color("ffc864")
 
+var figures := Figures.new()
 var talk: PanelContainer
 var talk_name: Label
 var talk_text: Label
 var talk_more: Label
-var face: TextureRect
 var choices: VBoxContainer
 var goal_box: PanelContainer
 var goal_label: Label
@@ -33,11 +33,6 @@ var card_big: Label
 var card_small: Label
 var view: TextureRect # something to look at on the way
 var view_dim: TextureRect
-var painted: TextureRect # his face, or hers, in paint
-var _mood := "" # "wow" for the other painting
-var _bob := 0.0
-var _loud := 0.0 # how worked up this line is, from nothing to one
-var _pop := 0.0
 var hints: Label
 var clock: Label
 var saved := 0.0 # it's just been written down: how much longer to say so
@@ -45,12 +40,6 @@ var _saved: Label
 var leave: Label # the way out of a small game
 var over: Control # minigames and full screens live here
 var barks: Array = []
-var _face_view: SubViewport
-var _frame: Control
-var unseen := false # nobody's there to be noticing it, so there's no picture of them doing so
-var _face_root: Node3D
-var _face_who := ""
-var _face_person: Person
 var _shown := 0.0
 var _full := true
 var _choice := 0
@@ -110,6 +99,7 @@ func _place(c: Control, a: Array, o: Array) -> void:
 
 
 func _ready() -> void:
+	add_child(figures)
 	_arrow = Control.new()
 	_arrow.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -237,63 +227,14 @@ static func px(of: int) -> int: return of if not Settings.huge else roundi(of * 
 
 func _make_talk() -> void:
 	talk = panel(Color(0.085, 0.055, 0.12, 0.94), LINE, 0)
-	_place(talk, [0.5, 1, 0.5, 1], [-520, -236, 520, -44])
+	_place(talk, [0.5, 1, 0.5, 1], [-450, -206, 450, -44])
 	talk.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	var h := HBoxContainer.new()
-	h.add_theme_constant_override("separation", 0)
-	talk.add_child(h)
-	var fr := PanelContainer.new()
-	fr.add_theme_stylebox_override("panel", box(Color("1c1226"), LINE, 0))
-	_frame = fr
-	fr.custom_minimum_size = Vector2(190, 190)
-	fr.size_flags_vertical = Control.SIZE_SHRINK_BEGIN # level with the name, however many answers there are
-	h.add_child(fr)
-	_face_view = SubViewport.new()
-	_face_view.size = Vector2i(96, 96)
-	_face_view.own_world_3d = true
-	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	add_child(_face_view)
-	var c := Camera3D.new()
-	c.projection = Camera3D.PROJECTION_ORTHOGONAL
-	c.size = 0.66
-	c.name = "Cam"
-	_face_root = Node3D.new()
-	_face_root.position.y = 1000.0
-	_face_view.add_child(_face_root)
-	_face_view.add_child(c)
-	var e := Environment.new()
-	e.background_mode = Environment.BG_COLOR
-	e.background_color = Color("1d2628")
-	e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	e.ambient_light_color = Color("9ab0c0")
-	e.ambient_light_energy = 0.7
-	var we := WorldEnvironment.new()
-	we.environment = e
-	_face_view.add_child(we)
-	var s := DirectionalLight3D.new()
-	s.rotation_degrees = Vector3(-32, 60, 0)
-	s.light_color = Color("ffe4c0")
-	s.light_energy = 1.5
-	_face_view.add_child(s)
-	face = TextureRect.new()
-	face.texture = _face_view.get_texture()
-	face.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
-	face.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	face.stretch_mode = TextureRect.STRETCH_SCALE
-	fr.add_child(face)
-	fr.clip_contents = true
-	painted = TextureRect.new()
-	painted.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-	painted.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	painted.stretch_mode = TextureRect.STRETCH_SCALE
-	fr.add_child(painted)
 	var m := MarginContainer.new()
 	for k: String in ["margin_left", "margin_right"]:
 		m.add_theme_constant_override(k, 22)
 	m.add_theme_constant_override("margin_top", 12)
 	m.add_theme_constant_override("margin_bottom", 12)
-	m.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	h.add_child(m)
+	talk.add_child(m)
 	var v := VBoxContainer.new()
 	v.add_theme_constant_override("separation", 8)
 	m.add_child(v)
@@ -301,7 +242,7 @@ func _make_talk() -> void:
 	v.add_child(talk_name)
 	talk_text = words("", 27)
 	talk_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	talk_text.custom_minimum_size.x = 780
+	talk_text.custom_minimum_size.x = 852
 	talk_text.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(talk_text)
 	choices = VBoxContainer.new()
@@ -315,53 +256,6 @@ func _make_talk() -> void:
 
 # ---------------------------------------------------------------- talking
 
-func _set_face(who: String) -> void:
-	var here: Person = Game.me.place.folk.get(who) if Game.me and Game.me.place else null
-	var up_and_about: Array = [] # there's one or two who've only got a face once they've woken up
-	if Game.me and Game.me.place:
-		if who == "Room 11" and Game.me.place.things.has("awake"): up_and_about = ["d_sleeper", 6.0, 11.0, {"n": 1}]
-		elif who == "The Other One" and Game.me.place.things.has("friend"): up_and_about = ["d_friend", 9.0, 14.0]
-		elif who == "The Whale" and G.place == "dream_opera": up_and_about = ["d_whale", 0.1, 4.7, {"c": "7a6ad8", "g": 0.25}] # not the one that's only a tail
-	var sig := who + str(up_and_about) + _mood + (str(G.looks) if who == "You" else str(here.look) if here else "") # somebody can have something else on by now
-	if sig == _face_who:
-		return
-	_face_who = sig
-	painted.texture = Art.face(who, _mood)
-	painted.visible = painted.texture != null
-	for c in _face_root.get_children():
-		c.queue_free()
-	_face_person = null
-	var cam: Camera3D = _face_view.get_node("Cam")
-	var up := _face_root.position
-	if Cast.THINGS.has(who) or not up_and_about.is_empty():
-		var f: Array = Cast.THINGS[who] if up_and_about.is_empty() else up_and_about
-		_face_root.add_child(Kit.prop(f[0], f[3] if f.size() > 3 else {}))
-		cam.size = f[2]
-		cam.far = 100.0
-		cam.look_at_from_position(up + (Vector3(1.4, f[1] + 0.3, 6.0) if up_and_about.is_empty() else Vector3(6.0, f[1] + 2.0, 40.0)), up + Vector3(0, f[1], 0))
-	elif Cast.LOOKS.has(who) or who == "You" or here:
-		_face_person = Person.make(who, here.look if here else Cast.look(who))
-		_face_root.add_child(_face_person)
-		var y: float = 1.62 * _face_person.tall
-		cam.size = 0.64 * _face_person.tall
-		if _face_person.look.get("hat", "") in ["nightcap", "tophat", "lampshade", "cone"]: # and all of what's on top of it
-			cam.size *= 1.3
-			y += 0.1 * _face_person.tall
-		cam.look_at_from_position(up + Vector3(0.75, y + 0.16, 2.0), up + Vector3(0, y - 0.02, 0))
-	else: # somebody who can't be seen: a telephone
-		_face_root.add_child(Kit.prop("d_bigphone", {}))
-		cam.size = 3.4
-		cam.look_at_from_position(up + Vector3(1.0, 2.6, 5.0), up + Vector3(0, 1.1, 0))
-
-
-## Capitals are shouting, and so is an exclamation mark. Trailing off is the other thing.
-func _heat(text: String) -> float:
-	var hot := 0.0
-	for w in text.split(" "):
-		if w.length() > 3 and w == w.to_upper() and w != w.to_lower(): hot += 0.4
-	return clampf(hot + text.count("!") * 0.3 - (0.5 if text.begins_with("...") else 0.0), 0.0, 1.0)
-
-
 const PACE := [30.0, 46.0, 80.0, 100000.0] # letters a second, by Settings.reading
 
 
@@ -369,10 +263,6 @@ func say(who: String, text: String, alias := "") -> void:
 	speed = PACE[Settings.reading]
 	_breath = 0.0
 	talk.visible = true
-	_mood = "wow" if _heat(text) >= 0.6 else ""
-	_set_face(who)
-	_frame.visible = not (unseen and alias == "*")
-	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED if painted.visible else SubViewport.UPDATE_ALWAYS
 	var aloud := alias != "*" # or it's only been noticed
 	talk_name.text = "" if not aloud else alias if alias != "" else Cast.called(who)
 	talk_name.visible = aloud
@@ -383,20 +273,14 @@ func say(who: String, text: String, alias := "") -> void:
 	talk_text.visible_characters = 0
 	_shown = 0.0
 	_full = false
-	_loud = _heat(text)
-	_pop = 1.0
 	for c in choices.get_children():
 		c.queue_free()
 	talk_more.text = ""
-	if _face_person:
-		_face_person.talking = 9.0 if aloud else 0.0
 
 
 func finish_line() -> void:
 	_full = true
 	talk_text.visible_characters = -1
-	if _face_person:
-		_face_person.talking = 0.0
 	if not _asking:
 		talk_more.text = _next_words()
 
@@ -481,7 +365,6 @@ func stand_back() -> void:
 func hush() -> void:
 	talk.visible = false
 	_asking = false
-	_face_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 
 
 func handle(e: InputEvent) -> bool:
@@ -734,14 +617,6 @@ func _process(dt: float) -> void:
 	_asked += dt
 	saved = maxf(0.0, saved - dt)
 	_saved.modulate.a = minf(1.0, saved * 2.0)
-	if painted.visible and talk.visible: # it nods along while it talks, leans in when it's loud, and sinks when it trails off
-		_bob = _bob + dt * (11.0 + _loud * 7.0) if not _full else 0.0
-		_pop = maxf(0.0, _pop - dt * 5.0)
-		painted.pivot_offset = Vector2(painted.size.x / 2, painted.size.y)
-		var up := absf(sin(_bob)) if not _full else 0.0
-		var near := 1.05 + _loud * 0.1 + _pop * _loud * 0.08
-		painted.scale = painted.scale.lerp(Vector2(near - up * 0.008, near + up * (0.022 + _loud * 0.02)), minf(1.0, dt * 16.0))
-		painted.rotation = lerpf(painted.rotation, sin(_bob * 0.5) * (0.012 + _loud * 0.02) if not _full else 0.0, minf(1.0, dt * 10.0))
 	leave.text = "%s  %s" % [Controls.key("back"), Game.me.game_on.way_words()] if Game.me and Game.me.way_out() else ""
 	_hurry(dt)
 	if talk.visible and not _full:

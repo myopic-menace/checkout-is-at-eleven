@@ -438,11 +438,10 @@ class Tuck extends Mini:
 			var at := c + Vector2(way.x * 330, way.y * 170 + 60 if way.x == 0.0 else 60.0) + (Vector2(side * 390, 0) if way.x == 0.0 else Vector2(0, side * 78))
 			if way.y < 0: at.y = c.y - 170
 			if i > n or i == n and ended: continue
-			var face := Art.face(ROUND[i][0])
+			var face := Figures.pic(ROUND[i][0])
 			var r := Rect2(at - Vector2(38, 38), Vector2(76, 76))
-			draw_rect(r.grow(4), UI.TEAL if i < n else UI.DIM)
 			if face: draw_texture_rect(face, r, false, Color.WHITE if i < n else Color(0.45, 0.45, 0.5))
-			else: draw_rect(r, Color("2a2036"))
+			draw_line(r.position + Vector2(0, 76), r.end, UI.TEAL if i < n else UI.DIM, 4)
 			if i == n:
 				var to := c + Vector2(way.x * 205, way.y * 112 + 62)
 				draw_circle(to, 46, Color(0.06, 0.03, 0.09, 0.9))

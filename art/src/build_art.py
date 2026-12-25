@@ -22,10 +22,6 @@ def save(path, name, size, mode='RGB', quality=86):
 
 
 bare = lambda p: os.path.splitext(os.path.basename(p))[0].split('-', 1)[1]
-for p in glob.glob(SRC + '/portraits/*.jpg'): save(p, 'face-' + bare(p), (384, 384))
-for p in glob.glob(SRC + '/faces/*.png'):  # <name>-calm.png and <name>-surprised.png
-    n = os.path.splitext(os.path.basename(p))[0]
-    save(p, 'face-' + n.replace('-calm', '').replace('-surprised', '-wow'), (384, 384))
 # What shows while a place or a dream opens. Two paintings were made of some of them: the one that's used.
 VIEWS = {'main-street': 'places/01-main-street', 'lobby': 'places/02-motel-lobby', 'diner': 'places/03-diner-sunrise', 'overlook': 'places/04-town-overlook', 'night': 'places/01-night-court', 'laundry-room': 'places/03-laundry',
          'gift-shop': 'places/05-gift-shop', 'edge': 'places/07-edge-of-town', 'corridor': 'places/08-corridor', 'breakfast': 'places/05-breakfast-mountains', 'luggage': 'places/06-suitcase-city', 'laundry': 'places/07-cathedral-laundry',

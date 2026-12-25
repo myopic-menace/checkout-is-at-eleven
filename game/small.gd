@@ -292,12 +292,11 @@ class Spot extends Mini:
 		for k in 17: beam.append(q + light + Vector2.from_angle(k * PI / 16.0) * 94.0) # round the bottom of the pool, so there's no edge across it
 		draw_colored_polygon(beam, Color(1.0, 0.93, 0.7, 0.07))
 		for r: Array in [[116.0, 0.08], [106.0, 0.1], [94.0, 0.2]]: draw_circle(q + light, r[0], Color(1.0, 0.93, 0.7, r[1]))
-		var pic := Art.face("Iggy", "wow" if fmod(t, 3.0) > 2.0 else "")
+		var pic := Figures.pic("Iggy", fmod(t, 3.0) > 2.0, true)
 		var lit := light.distance_to(him) < 100
-		var r := Rect2(q + him - Vector2(56, 56) + Vector2(0, -absf(sin(t * 9.0)) * 9.0), Vector2(112, 112))
+		var r := Rect2(q + him - Vector2(84, 84) + Vector2(0, -absf(sin(t * 9.0)) * 9.0), Vector2(168, 168))
 		if pic: draw_texture_rect(pic, r, false, Color.WHITE if lit else Color(0.3, 0.25, 0.4))
 		else: draw_circle(r.get_center(), 50, UI.PINK)
-		draw_rect(r, Color("ffe08a") if lit else Color("50405c"), false, 3)
 		text(q + Vector2(26, 74), "Keep the light on Iggy", 44, UI.PINK, Kit.neon)
 		bar(q + Vector2(240, 516), 400, won, UI.AMBER)
 		middle(q + Vector2(440, 486), said, 25, UI.TEXT)
@@ -609,12 +608,11 @@ class Choir extends Mini:
 			if on > 0.0: draw_circle(at, 92 + on * 26.0, Color(hot, 0.25 * on))
 			var name_: String = o.get("who", ["", "", "", ""])[i]
 			middle(at + Vector2(0, 104), name_, 22, UI.TEXT if on > 0.0 else UI.DIM, Kit.bold)
-			var face := Art.pic("face-%s-wow" % name_.to_lower()) if on > 0.3 else null
-			if face == null: face = Art.pic("face-" + name_.to_lower())
+			var face := Figures.pic(name_, on > 0.3)
 			if face: # somebody from town
 				var r := 74.0 + on * 10.0
 				draw_texture_rect(face, Rect2(at - Vector2(r, r + 4), Vector2(r, r) * 2), false, Color(1, 1, 1).lerp(Color(0.62, 0.58, 0.7), 1.0 - on))
-				draw_rect(Rect2(at - Vector2(r, r + 4), Vector2(r, r) * 2), hot, false, 3.0 + on * 4.0)
+				draw_line(at + Vector2(-r, r - 4), at + Vector2(r, r - 4), hot, 3.0 + on * 4.0)
 				continue
 			var pts := PackedVector2Array() # a mountain
 			for q: Vector2 in [Vector2(-104, 74), Vector2(-76, 4), Vector2(-52, -14), Vector2(-26, -70), Vector2(4, -84), Vector2(30, -62), Vector2(58, -8), Vector2(82, 10), Vector2(106, 74)]: pts.append(at + q)
