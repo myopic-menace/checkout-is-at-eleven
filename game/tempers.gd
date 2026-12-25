@@ -40,7 +40,7 @@ const ALL := {
 	"bag": {"love": "quiet", "hate": "plain",
 		"pals": ["Zzz. {b}'s all right. Zzz. {b} lay down on the next bit of path. Zzz. Good path.", "Zzz. Barnaby likes {b}. Zzz. He doesn't like everyone. Zzz."],
 		"row": ["Zzz. {b} STEPPED on me. Zzz. Said \"sorry, rug\". Zzz.", "Zzz. Tell {b} I'm turning over. Zzz. The OTHER way."],
-		"sweet": ["Zzz. {b}. Zzz. (He's smiling. He's saved a bit of the pillow.)", "Zzz. {b} put a blanket on me. Zzz. I'd got one. Zzz. I've got two. Zzz. I'm never getting up."],
+		"sweet": ["Zzz. {b}. Zzz. (He's smiling. He's saved a bit of the pillow.)", "Zzz. {b} put a blanket on me. Zzz. I had one. Zzz. I've got two. Zzz. I'm never getting up."],
 		"yes": ["Zzz. (He nods. It might only be his head. It's a very friendly nod.)", "Zzz. Yeah. Zzz. Send {b} over. Zzz. There's room."], "no": ["Zzz. Too many words. Zzz. One of them had corners.", "Zzz. (He's pulled the hood up.)"]},
 	"dog": {"love": "quiet", "hate": "plain", "heart": false,
 		"pals": ["{B} DROPPED A SANDWICH. ON PURPOSE. {B} IS THE BEST ONE.", "{B} THROWS IT. I BRING IT. {B} THROWS IT AGAIN. NOBODY HAS EVER UNDERSTOOD ME LIKE THIS."],
