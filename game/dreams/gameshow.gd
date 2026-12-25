@@ -235,12 +235,14 @@ func _gold(_id: String) -> void:
 func _home() -> void:
 	if g.robot: return
 	g.ui.quiet()
+	g.ui.goal_box.modulate.a = 0.0
 	var se: float = p.light.get("se", 0.85)
 	p.glow = 0.16
 	p.light["se"] = 0.12
 	g.stage.relight()
 	var all: Array[Node3D] = []
 	var car := add("car", 48.0, 11.5, 0, {"c": "b0845a"}, {"s": 1.15, "free": true})
+	car.tree_exiting.connect(func() -> void: if is_instance_valid(g.ui): g.ui.goal_box.modulate.a = 1.0) # however this ends
 	var lit := OmniLight3D.new() # the one in the roof, that comes on with the door
 	lit.position = Vector3(-1.9, 1.5, -0.2)
 	lit.light_color = Color("ffd890")

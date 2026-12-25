@@ -297,11 +297,20 @@ func _sled(_id: String) -> void:
 	await g.talk(["They don't shake hands. They sort of fold up together, the way you'd put them in a drawer.", ["Flo", "I came down on the lift. I sat the whole WAY."]])
 
 
+## They look the same as ever, only pleased.
+func _smile(n: Node3D, who_: String) -> void:
+	if not n is MeshInstance3D: return
+	var glad := Kit.prop("d_mitten", {"face": 2, "c": "d8404a" if who_.contains("Right") else "c8303a"})
+	(n as MeshInstance3D).mesh = (glad as MeshInstance3D).mesh
+	glad.free()
+
+
 ## Palm to palm.
 func _fold(secs: float) -> void:
 	for q: Array in [["@The Left Mitten", 0.3, 45.0], ["@The Right Mitten", -0.3, 225.0]]:
 		var n := node(q[0])
 		if n == null: continue
+		_smile(n, q[0])
 		var to := Vector3(59.7 + q[1], 0, 82.8 + q[1])
 		to.y = p.floor_at(to)
 		if secs <= 0.0 or g.robot:
