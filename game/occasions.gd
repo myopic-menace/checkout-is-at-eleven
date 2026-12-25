@@ -35,6 +35,24 @@ const HEARD := [
 	[["{b}", "I've been listening. {a} never said ANY of that."], ["You", "..."], ["{a}", "No. It was awfully well put, though. I wish I had."]],
 	[["{a}", "Is that what I sound like?"], ["You", "..."], ["{b}", "It's what you sound like when somebody else does it."]]]
 
+const FIRST := [[["{a}", "It's the handshake. It's got eleven parts."], ["{b}", "One of them's a sit down."], ["{a}", "Do it right, all the way through, and you're in."], ["You", "In what?"], ["{b}", "We'll have to have a meeting about that."]],
+	["Eleven. You're in. Nobody breathes for a moment, and then everybody does.", ["{a}", "That's THREE members."], ["{b}", "We'll have to get a bigger towel."]]]
+## The second time anybody shows you the handshake, you know it. So does everybody.
+const AGAIN := [
+	[[["{a}", "It's the handshake. It's got eleven parts. You start with..."], "You do the Teapot.", ["{a}", "...Who taught you THAT?"], ["{b}", "We INVENTED that."], ["{a}", "Do the rest. Slowly. I want to see if it's ours."]],
+		["Eleven. It's theirs. It's everybody's.", ["{a}", "So that's FIVE members."], ["{b}", "We're going to need minutes."]]],
+	[[["{a}", "We've got a handshake. You won't have..."], "You sit down.", ["{b}", "That's part SIX. Nobody gets part six on their own."], ["{a}", "All right. From the top. No looking at each other."]],
+		["Eleven. A window goes up across the lot, and somebody applauds.", ["{a}", "%s members, now."], ["{b}", "It was going to be a SECRET club."], ["{a}", "It is. We've all kept it."]]],
+	[["Nobody says anything. {a} holds up a hand, in the shape of a goose.", ["You", "The other one."], ["{b}", "They KNOW."]],
+		["Eleven. You could do it asleep. Somebody here probably has.", ["{b}", "%s of us. There's nobody left to have a handshake AT."], ["{a}", "There's the bus driver."]]]]
+const MANY := ["Three", "Five", "Seven", "Nine", "Eleven", "Thirteen", "Fifteen", "A lot of"]
+
+## How the evening ends, at the table.
+const LAST := [
+	[["{a}", "Same time tomorrow?"], ["{b}", "I was going to say that."], "Neither of them was asking you. You take the tray."],
+	[["{a}", "Same time tomorrow?"], ["{b}", "It's booked. There's a list, for the table."], ["{a}", "Who's on it?"], ["{b}", "Us. I put us down for all of it."]],
+	[["{b}", "Do you do this for everybody?"], ["You", "..."], ["{a}", "Don't answer that. I'd like it to be the candle."]]]
+
 ## What's put down on the table, and what happens to it.
 const DISH := [["Soup, and two spoons.", "One very long noodle.", "A grilled cheese, cut crooked."],
 	["They both wait for the other one to start. It's cold soup now. They say it's the best they've ever had.", "They each start at an end. They're both being very careful not to notice what's in the middle.", "There's a big half and a small half. They push the big half back and forth until it's in the middle, getting cold."]]
@@ -61,7 +79,7 @@ func _mid(q: Dictionary) -> Vector3: return (b.s.town.p.folk[b.named(q.a)].posit
 
 ## What it's come to, if it's come to anything and they haven't had it yet.
 func due(q: Dictionary) -> String:
-	if q.has("big") or not _here(q) or "dog" in [q.a, q.b]: return "" # Biscuit's never not spoken to anybody
+	if q.has("big") or not _here(q) or [q.a, q.b].any(func(k: String) -> bool: return k in ["dog", "bag"]): return "" # Biscuit's never not spoken to anybody, and Cal's asleep
 	if int(q.warm) <= -3: return "row"
 	if int(q.warm) >= 3: return "sweet" if q.sweet else "pals"
 	return ""
@@ -86,6 +104,13 @@ func on(q: Dictionary, k: String) -> bool:
 	return true
 
 
+## How many times you've done one of these before, for anybody. This is one more.
+func _times(what: String) -> int:
+	var all_: Dictionary = G.flags.get_or_add("occasions", {})
+	all_[what] = int(all_.get(what, 0)) + 1
+	return all_[what] - 1
+
+
 func _say(l: Array, a: String, o: String, i := 0) -> Array:
 	return l.map(func(x: Variant) -> Variant: return [b.fill(x[0], a, o), b.fill(x[1], a, o, i)] if x is Array else b.fill(x, a, o, i))
 
@@ -93,7 +118,8 @@ func _say(l: Array, a: String, o: String, i := 0) -> Array:
 func _go_between(q: Dictionary, k: String) -> void:
 	var o := b.other(q, k)
 	var well := 0
-	await b.g.talk(_say(["They're back to back. There's about six feet in it. You're in the six feet."], k, o))
+	var times := _times("row")
+	await b.g.talk(_say(["They're back to back. There's about six feet in it. You're in the six feet." if times == 0 else ["Back to back again, only it's {a} and {b}. You know where to stand. There's a bit of a dent.", "Six feet, back to back. {a} looks at the sky. {b} looks at a drain. They both look as if they'd like you to start."][times % 2]], k, o))
 	for n in 3:
 		var from := k if n != 1 else o
 		var to := o if n != 1 else k
@@ -116,11 +142,14 @@ func _go_between(q: Dictionary, k: String) -> void:
 
 func _shake(q: Dictionary, k: String) -> void:
 	var o := b.other(q, k)
-	await b.g.talk(_say([["{a}", "It's the handshake. It's got eleven parts."], ["{b}", "One of them's a sit down."], ["{a}", "You do it with me first, and then with both of us, and after that you're in."], ["You", "In what?"], ["{b}", "We'll have to have a meeting about that."]], k, o))
-	await b.g.play(Shake.new({"who": b.named(k), "too": b.named(o)}))
+	var times := _times("pals")
+	var l: Array = AGAIN[(times - 1) % AGAIN.size()] if times > 0 else FIRST
+	var many: String = MANY[mini(times, MANY.size() - 1)]
+	await b.g.talk(_say(l[0], k, o))
+	await b.g.play(Shake.new({"who": b.named(k), "too": b.named(o), "known": times > 0}))
 	Sound.play("good")
 	q["big"] = "pals"
-	await b.g.talk(_say(["Eleven. You're in. Nobody breathes for a moment, and then everybody does.", ["{a}", "That's THREE members."], ["{b}", "We'll have to get a bigger towel."]], k, o))
+	await b.g.talk(_say(l[1], k, o).map(func(x: Variant) -> Variant: return [x[0], x[1].replace("%s", many)] if x is Array else x))
 	b.nudge(q, 1, b.fill("{a} and {b} have let housekeeping into the club. There's still a waiting list. It's the goose.", k, o))
 	b.g.tip(3.0)
 
@@ -130,14 +159,15 @@ func _table(q: Dictionary, k: String) -> void:
 	q["big"] = "sweet"
 	dress()
 	Sound.play("item")
-	await b.g.talk(_say(["You find a table. You find a cloth, or a pillowcase. You've got a towel over one arm. You've ALWAYS got a towel over one arm."], k, o))
+	var times := _times("sweet")
+	await b.g.talk(_say(["It's the same table. You keep it behind the ice machine, now. You know which leg to fold the napkin under." if times > 0 else "You find a table. You find a cloth, or a pillowcase. You've got a towel over one arm. You've ALWAYS got a towel over one arm."], k, o))
 	var head := ["What's on the tray?", "It's gone quiet. It's a nice quiet, but it's quiet.", "They both ask for the bill, at the same time."]
 	var three := [DISH, LIGHT, BILL]
 	for n in 3:
 		var i := await b.g.ask("You", head[n], _say(three[n][0], k, o))
 		if n == 1 and i == 0: Sound.play("pop")
 		await b.g.talk(_say([three[n][1][i]], k, o))
-	await b.g.talk(_say([["{a}", "Same time tomorrow?"], ["{b}", "I was going to say that."], "Neither of them was asking you. You take the tray."], k, o))
+	await b.g.talk(_say(LAST[times % LAST.size()], k, o))
 	b.nudge(q, 1, b.fill("{a} and {b} had a table for two, outside, in this weather. It's still there. So were they, till four.", k, o))
 	b.g.tip(4.0)
 
@@ -171,6 +201,7 @@ class Shake extends Mini:
 	const PARTS := [["Teapot", "g_up", Vector2(0, -1)], ["Drain", "g_down", Vector2(0, 1)], ["Goose", "g_left", Vector2(-1, 0)], ["Other Goose", "g_right", Vector2(1, 0)]]
 	const ALL := [0, 1, 2, 0, 3, -1, 2, 1, 3, 0, 2]
 	const SIT := 2.2 # how long a sit down is
+	var parts: Array = ALL.duplicate()
 	var n := 0
 	var met := {}
 	var clap := 0.0 # since the last one landed
@@ -180,8 +211,13 @@ class Shake extends Mini:
 	var rest := 0.0
 	var stuck := false # so they show you again
 
+	func begin() -> void:
+		if not o.get("known", false): return
+		for i in 4: met[i] = true # nobody has to tell you which way. Everybody does them in their own order, though
+		parts = parts.map(func(i: int) -> int: return i if i < 0 else [2, 3, 1, 0][i])
+
 	func own_way() -> bool: return false
-	func _part() -> int: return ALL[n] if n < ALL.size() else -2
+	func _part() -> int: return parts[n] if n < parts.size() else -2
 	func shown() -> bool: return stuck or not met.has(_part())
 	func auto() -> void: if rest <= 0.0 and _part() >= 0: _go(_part())
 
@@ -200,7 +236,7 @@ class Shake extends Mini:
 		var want := _part()
 		if want == -1:
 			sat = 0.0
-			said = "You got up. You have to stay sat."
+			said = "You got up. You have to stay down."
 			Sound.play("bonk", -12.0)
 		elif i == want:
 			said = ""
