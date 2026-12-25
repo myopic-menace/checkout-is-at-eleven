@@ -78,7 +78,7 @@ func _night(id: String) -> void:
 		m.pose = "lie"
 		g.cam(Vector3(43.3, 0.2, 18.0), 4.6)
 	await g.ui.fade(0.0, 0.5)
-	await g.talk(["Mavis is lying on eleven pillows. She's still got hold of the spoon.", ["Vera", "You fell like a DUCHESS."], ["Mavis", "Did I do it right? I've not been murdered before. I'd go again."]])
+	await g.talk(["Mavis is lying on eleven pillows. She's still got hold of the spoon.", ["Vera", "You fell like a DUCHESS."], ["Mavis", "Did I do it right? I haven't been murdered before. I'd go again."]])
 	if m:
 		m.pose = "stand"
 		m.position = s.town.p.nearest_free(Vector3(43.4, 0, 15.8))

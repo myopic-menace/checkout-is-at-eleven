@@ -1794,11 +1794,26 @@ func calling() -> void:
 		if not Cast.LOOKS.has(q[3]) or q[1] < 1 or q[2] >= g.story.favors.of(q[0]).steps.size() or q[1] > q[2]: check(false, "nobody can ever say \"%s\"" % q[4])
 	G.flags["favors"] = {"pim": {"n": 1}}
 	g.story.town.settle()
+	G.flags["box_pick"] = "jars" # what goes in the box comes out of it
+	g.story.rounds.trouble.deal()
+	check(G.flags.trouble.k == "jars" and G.flags.trouble.mine and not G.flags.has("box_pick"), "what's put in the box is what goes wrong")
+	G.flags.erase("trouble")
+	G.flags.erase("troubles")
+	for k_: String in Trouble.ALL: if not load("res://favors/box.gd").OWN.has(k_): check(false, "nobody owns up to the %s" % k_)
+	for k_: String in Hobby.ALL: if not Cast.LOOKS.has(k_) or not Hobby.ADS.has(k_): check(false, "%s isn't anybody" % k_)
 	if g.place.folk.has("Walt"):
 		check(not g.story.favors.aside("Walt"), "nothing's said in passing till they've said today's piece")
 		var k_ := "Walt%d all" % (G.day + g.story.rounds.season.rested())
 		g.story.town._seen[k_] = true
-		check(g.story.favors.aside("Walt") and not g.story.favors.aside("Walt"), "and then it's said, once")
+		check(g.story.favors.aside("Walt") and int(G.flags.get("hobbies", {}).get("Walt", 0)) == 0, "and then it's about what's going on")
+		check(g.story.favors.aside("Walt") and int(G.flags.hobbies.Walt) == 1 and not g.story.favors.aside("Walt"), "and then it's about a ladder, and that's all for this morning")
+		G.flags.hobbies["Walt"] = 99
+		check(g.story.favors.small_ads().is_empty(), "nothing's in the paper the same day")
+		G.flags["rested"] = 1
+		check(g.story.favors.small_ads() == [Hobby.ADS.Walt] and g.story.favors.small_ads() == [Hobby.ADS.Walt], "the next day it is, all day")
+		G.flags["rested"] = 2
+		check(g.story.favors.small_ads().is_empty(), "and then it's old news")
+		G.flags.erase("rested")
 		g.story.town._seen.erase(k_)
 	else: check(false, "Walt's about, to say something in passing")
 	G.flags["favors"] = {"mavis": {"n": 4}}
@@ -2325,6 +2340,21 @@ func unlike() -> void:
 
 ## The hills through the machine at the edge of town, and the blanket, with everybody on it.
 func valley() -> void:
+	await jump("measure")
+	await frames(60)
+	await read_on()
+	for round: Array in [["pool", 0], ["look", 2]]:
+		g.play(Hark.new({"which": round[0], "heard": round[1]}))
+		await frames(60)
+		var hk := page() as Hark
+		await press(JOY_BUTTON_A)
+		check(hk.got < 0.0 and hk.said != "", "too soon, and it says so, and nothing's lost")
+		while hk.count < 10.6 and hk.t < 20.0: await frames(1)
+		check(hk.told() == (round[1] == 0), "it stops telling you the number once you know it")
+		await press(JOY_BUTTON_A)
+		check(hk.got > 9.7, "you say when it turns")
+		await frames(330)
+		check(page() == null and g.busy == 0 and g.story.town.swell < 0.0, "and it's a hill, and the pool's a pool again")
 	await jump("ask")
 	await frames(60)
 	await read_on()
