@@ -313,7 +313,7 @@ func _breath(_id: String) -> void:
 
 func _book(_id: String) -> void:
 	await g.talk([["Otis", "The register? Help yourself. It goes back to the start. Nobody reads it, on account of it being a list of names."], "The first page. 1911. November.", "Room 10, a Mr. Tuttle, brushes. Room 12, the Misses Pell.", "And between them, one line. The ink's gone through six pages. The signature starts at the left margin and doesn't fit.",
-		"\"Room 11. One guest.\" Then there's a smudge. It might be a word. It might be gravy.", "\"Arrived 11:00, 11th of the 11th. Nights: \"", "It's blank. Nights, blank. Checked out, blank.", ["Otis", "Huh. So whoever that is, they're still..."], ["Otis", "..."], ["Otis", "I'm going to get another coffee. I'm going to get it in a different building."]])
+		"\"Room 11. One guest.\" Then there's a smudge. It might be a word. It might be gravy.", "\"Arrived 11:00, 11th of the 11th. Nights: \"", "It's blank. Nights, blank. Checked out, blank.", ["Otis", "Huh. So whoever that is, they're still..."], ["Otis", "...I'm going to get another coffee. I'm going to get it in a different building."]])
 
 
 func _hall2(_id: String) -> void:
@@ -363,7 +363,7 @@ func _yawns(id: String) -> void:
 			if G.flags.has("theory"): await g.talk([["Pim", ["You said it was the WATER. I drank eleven glasses, to check. I didn't dream anything. I was just UP.", "You said it was the pillows. So I slept on a loaf. I dreamed about the loaf.", "You said it goes down the street, like gossip. I've made a map of who yawned at who. It's got everybody on it.", "You said nobody knows. I printed that, and people were FURIOUS. They'd all thought it was only them."][clampi(int(G.flags.theory), 0, 3)]]])
 			var i := await g.ask("Pim", "I need a story that's MINE. What do YOU think happened to the last housekeeper?", THEORIES)
 			G.flags["whogone"] = i + 1
-			await g.talk([["Pim", ["ATE them? In UNIFORM? I'm putting that on the front!", "Where? Who's got a better job than YOU? You've got a CART!", "Around here WHERE? We'd have noticed! We notice EVERYTHING! There's only about nine of us!"][i]], "It's all been written down. There's a bit that's been underlined, and it's \"in uniform\"." if i == 0 else "It's all been written down, with your name next to it, spelled wrong."])
+			await g.talk([["Pim", ["ATE them? In UNIFORM? I'm putting that on the front!", "Where? Who's got a better job than YOU? You've got a CART!", "Around here WHERE? We'd have noticed! We notice EVERYTHING! There's nothing else to DO!"][i]], "It's all been written down. There's a bit that's been underlined, and it's \"in uniform\"." if i == 0 else "It's all been written down, with your name next to it, spelled wrong."])
 
 
 ## You've had the pool, the needles, the register and a smell of clean sheets. It's you who gets to say it.
@@ -473,9 +473,9 @@ const TALK := {
 
 func lines(who: String) -> Array:
 	if G.day >= DONE: return After.lines(who)
-	if G.day == 2 and NEXT.has(who) and G.flags.has("theory"): return [NEXT[who][int(G.flags.theory)]] + TALK[who][2]
+	if G.day == 2 and NEXT.has(who) and G.flags.has("theory"): return [NEXT[who][int(G.flags.theory)]] + NotYet.sift(s, who, TALK[who][2])
 	for t: Dictionary in [TALK, Week.TALK, Later.TALK, Staff.TALK, Finale.TALK]:
-		if t.get(who, {}).has(G.day): return t[who][G.day]
+		if t.get(who, {}).has(G.day): return NotYet.sift(s, who, t[who][G.day])
 	return ["Mm."]
 
 

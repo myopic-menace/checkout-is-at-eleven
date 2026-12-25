@@ -59,6 +59,7 @@ func _hop_on() -> void:
 	Sound.play("boot", -13.0, 1.2)
 	Sound.play("squeak", -15.0, 1.3)
 	g.knows("ride")
+	g.story.neighbors.saw("ride")
 
 
 func off() -> void:
@@ -78,6 +79,7 @@ func _bump() -> void:
 	g.cart.position.y = g.place.floor_at(g.cart.position) if g.place.floor_at(g.cart.position) > -8.0 else g.you.position.y
 	g.dust(0.7)
 	Sound.play("clunk", -9.0, 1.1)
+	g.story.neighbors.saw("bump")
 
 
 func _along(dt: float, top: float) -> void:

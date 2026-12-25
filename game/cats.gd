@@ -400,6 +400,7 @@ func use(id: String) -> bool:
 	if c.is_empty(): return true
 	var n := petted(k)
 	G.flags.get_or_add("cats", {})[k] = n + 1
+	s.neighbors.saw("cat")
 	_named(c)
 	c.n.face_to(g.you.position)
 	Sound.play("meow" if k == "Margot" else "purr", -6.0)

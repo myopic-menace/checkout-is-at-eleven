@@ -353,7 +353,7 @@ func _sit(_id: String) -> void:
 	Sound.play("chime")
 	await g.talk([["It's a stack, and it's got a cherry on. She looks at it as if it's going to ask her for something."], ["It's only one egg. You did it slowly. It looks up at her."], ["Nobody's had the corners off it. She counts them. She counts them again."]][i])
 	_seated()
-	await g.talk(["She sits down. She does it a bit at a time, like getting into the sea.", "Nobody says anything. The comet's got its fork down. All the way along the counter, all the way out, everybody who's ever had a breakfast is watching her have one.", ["Bev", "..."], ["Bev", "Oh. Oh, that's... is it always like THIS?"], ["Somebody From Further Out", "Yes."],
+	await g.talk(["She sits down. She does it a bit at a time, like getting into the sea.", "Nobody says anything. The comet's got its fork down. All the way along the counter, all the way out, everybody who's ever had a breakfast is watching her have one.", ["Bev", "...Oh. Oh, that's... is it always like THIS?"], ["Somebody From Further Out", "Yes."],
 		["Somebody From Further Out", "I will have what she's having."]])
 	Sound.play("cheer", -6.0)
 	await g.talk([["Bev", "Who's on the pots?"], ["You", "I am."], ["Bev", "You're good, hon. You're real good. You want to go around to the left, though."], ["Bev", "...No. No, you know what? Go around however you like."]])

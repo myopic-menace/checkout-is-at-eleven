@@ -115,8 +115,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "street", "days", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, street, days, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -2611,3 +2611,60 @@ func valley() -> void:
 	await read_on()
 	await frames(20)
 	check(G.did("eleven_corners:corner1") and g.busy == 0 and d.p.folk["Mr. Tuttle"].visible, "it can be skipped, and nobody's gone missing")
+
+
+## What people say about a thing before it's happened and after, and what they say as you go by.
+func street() -> void:
+	var s := g.story
+	for day: int in NotYet.TILL: for who: String in NotYet.TILL[day]:
+		var q: Array = NotYet.TILL[day][who]
+		var l: Array = []
+		for t: Dictionary in [Days.TALK, Week.TALK, Later.TALK, Staff.TALK, Finale.TALK]: l += t.get(who, {}).get(day, [])
+		var those := l.filter(func(w: Variant) -> bool: return w is String and w.begins_with(q[1]))
+		check(s.index.has(q[0]) and those.size() == 1, "day %d, %s waits for \"%s\"" % [day, who, q[0]])
+		if not s.index.has(q[0]) or those.is_empty(): continue
+		G.day = day
+		s.n = s.index[q[0]]
+		var before := s.days.lines(who)
+		s.n += 1
+		check(not those[0] in before and before.size() > 0 and those[0] in s.days.lines(who), "and then says it")
+	await jump("room5b")
+	s = g.story
+	G.day = 5
+	s.town.settle()
+	check(G.place == "town" and G.day == 5, "day five, in town (%s %d)" % [G.place, G.day])
+	var far := []
+	for m: Array in Neighbors.MEET: # somewhere in the day they've got to be near enough to each other
+		var near := ["am", "pm", "eve"].any(func(part: String) -> bool:
+			var a: Array = Town.SPOTS[m[0]].get(part, [])
+			var b: Array = Town.SPOTS[m[1]].get(part, [])
+			return not a.is_empty() and not b.is_empty() and Vector2(a[0], a[1]).distance_to(Vector2(b[0], b[1])) < Neighbors.APART)
+		if not near and not (m[0] + "-" + m[1]) in far: far.append(m[0] + "-" + m[1])
+	check(far.is_empty(), "everybody who talks to somebody can reach them %s" % [far])
+	for what: String in Neighbors.SAW: check(Neighbors.SAW[what].has("") and Neighbors.SAW[what].keys().all(func(w: String) -> bool: return w == "" or Neighbors.PASS.has(w)), "anybody could have seen it: " + what)
+	var nb := s.neighbors
+	s.now = {"id": "rest", "goal": "", "at": "nowhere"}
+	G.flags.erase("street")
+	G.flags.erase("saw")
+	g.put_you(g.place.folk["Bev"].position + Vector3(-1.0, 0, 3.4), 0.0)
+	await frames(30) # whoever's out of sight isn't drawn
+	nb.saw("bell")
+	check(G.flags.get("saw", {}).has("bell"), "somebody saw that")
+	check(nb.brought_up(G.flags.saw.bell[0]) == "", "and doesn't say so right away")
+	nb._hush = 0.0
+	g.ui.quiet()
+	var heard := []
+	for i in 1500:
+		await frames(1)
+		for b: Array in g.ui.barks: if not b[1].text in heard: heard.append(b[1].text)
+	check(heard.size() >= 2 and heard.size() <= 12, "two people carry on talking, and then it's quiet (%s)" % [heard])
+	await snap("street")
+	G.flags.saw = {"bell": ["Bev", 4.0, "eve"]}
+	nb._on = {}
+	nb._hush = 0.0
+	g.ui.quiet()
+	g.put_you(g.place.folk["Bev"].position + Vector3(0, 0, 2.6), 180.0)
+	await frames(8)
+	check(g.ui.barks.size() == 1 and "last night" in g.ui.barks[0][1].text, "and it comes up the day after (%s)" % [g.ui.barks.map(func(b: Array) -> String: return b[1].text)])
+	await snap("street2")
+	check("bell" in G.flags.street, "and only the once")

@@ -112,8 +112,7 @@ func _hello(_id: String) -> void:
 	g.cam(node("@Biscuit"), 30.0)
 	await g.talk(["In Room 7 there was a bed and a small brown dog. In here there's a garden, and he's rather more dog."])
 	g.cam_back()
-	await g.talk([["Biscuit", "HELLO. I AM BISCUIT. ARE YOU THE BALL?"], ["You", "I'm the housekeeping."], ["Biscuit", "IS THAT A KIND OF BALL?"], ["You", "What's the matter, Biscuit?"], ["Biscuit", "NOTHING! IT IS ALL GREAT! THERE IS GRASS!"], ["Biscuit", "..."],
-		["Biscuit", "I have a question for The Boots. But I should bring them something. You can't just ASK."], ["Biscuit", "I will bring the three best balls and also The Squirrel. GET ON. GET ON. GET ON."], "There isn't a housekeeping rule about this. There's going to be."])
+	await g.talk([["Biscuit", "HELLO. I AM BISCUIT. ARE YOU THE BALL?"], ["You", "I'm the housekeeping."], ["Biscuit", "IS THAT A KIND OF BALL?"], ["You", "What's the matter, Biscuit?"], ["Biscuit", "NOTHING! IT IS ALL GREAT! THERE IS GRASS!"], ["Biscuit", "...I have a question for The Boots. But I should bring them something. You can't just ASK."], ["Biscuit", "I will bring the three best balls and also The Squirrel. GET ON. GET ON. GET ON."], "There isn't a housekeeping rule about this. There's going to be."])
 	g.give_tool("duster", "It's ticklish. Ask anybody.")
 	Sound.play("cheer")
 

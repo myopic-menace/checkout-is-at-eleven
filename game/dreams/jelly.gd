@@ -247,7 +247,7 @@ func _tell(_id: String) -> void:
 	Sound.music("")
 	g.you.turn(deg_to_rad(-45), true) # sideways on, so it can see
 	g.you.pose = "lie"
-	await g.talk(["You lie down on the strawberry, and shut your eyes. You don't say anything at all.", ["The Canyon", "..."], ["The Canyon", "...What's he doing?"], ["You", "Zzz."], ["The Canyon", "He's ASLEEP?"], ["The Canyon", "He lay down to do the ACTIONS, and he... That wasn't a PAUSE?"]])
+	await g.talk(["You lie down on the strawberry, and shut your eyes. You don't say anything at all.", ["The Canyon", "...What's he doing?"], ["You", "Zzz."], ["The Canyon", "He's ASLEEP?"], ["The Canyon", "He lay down to do the ACTIONS, and he... That wasn't a PAUSE?"]])
 	g.you.pose = "stand"
 	g.stage.shake = 0.5
 	await g.talk([["The Canyon", "I thought it was his TIMING! I've waited a hundred years for the end, and that WAS the end!"], ["The Canyon", "Mm. Mmmmf. MMMMMF. No. No! I can't!"],
@@ -286,7 +286,7 @@ func _loud(_id: String) -> void:
 	await g.talk([["Imani", "Mmf."], ["The Canyon", "Mmf."], ["Imani", "I'm being GOOD. I've had this one in since the grapes. They always say it's a bit much."], ["The Canyon", "They say that to me. I'm a canyon. I'm SUPPOSED to be a bit much."]])
 	var i := await g.ask("You", "They're both looking at you. They've both gone purple.", ["\"You're allowed.\"", "\"He's slept through a hundred years.\"", "\"Shh.\""])
 	Sound.music("")
-	await g.talk([[["Imani", "..."], ["Imani", "Nobody's ever SAID that."]], [["The Canyon", "...He HAS, hasn't he?"]], ["It's the \"shh\" that does it."]][i] + [["Imani", "Pff."], ["The Canyon", "Pfff."], ["Imani", "PfffffffHAHAHAHAHAHAHAHA!"]])
+	await g.talk([[["Imani", "...Nobody's ever SAID that."]], [["The Canyon", "...He HAS, hasn't he?"]], ["It's the \"shh\" that does it."]][i] + [["Imani", "Pff."], ["The Canyon", "Pfff."], ["Imani", "PfffffffHAHAHAHAHAHAHAHA!"]])
 	if p.folk.has(guest): p.folk[guest].pose = "cheer"
 	Sound.play("cheer")
 	Sound.play("boom", -2.0)

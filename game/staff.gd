@@ -178,13 +178,13 @@ func _peg(id: String) -> void:
 	t.tween_property(_finger, "position:y", 0.0, 3.0 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)
 	t.parallel().tween_property(wash, "position:y", 1.6, 3.0 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)
 	await g.wait(3.2)
-	await g.talk(["It comes up in the middle of the pool, one finger, about as big as a grain silo, with a very clean nail.", "It finds the line. It lifts. It does it the way you'd lift up a cat's chin.", ["Doris", "..."], ["Doris", "Left a bit, dear."], "It goes left a bit.", ["Doris", "THERE. Oh, that's perfect. That'll be dry by morning. Aren't you good?"],
+	await g.talk(["It comes up in the middle of the pool, one finger, about as big as a grain silo, with a very clean nail.", "It finds the line. It lifts. It does it the way you'd lift up a cat's chin.", ["Doris", "...Left a bit, dear."], "It goes left a bit.", ["Doris", "THERE. Oh, that's perfect. That'll be dry by morning. Aren't you good?"],
 		"The finger doesn't know what to do with itself. It goes slightly pink."])
 	g.cam_back()
 
 
 func _hall10(_id: String) -> void:
-	await g.talk([["You", "It's dry already. Doris says you're the best prop she's ever had."], ["Room 11", "...oh. it was nothing. i was only lying here..."], ["You", "You're holding up a town. Did you know that?"], ["Room 11", "..."], ["Room 11", "...am i?"], ["You", "There's a hundred and eleven people. There's a diner. They put flowers in, on your left knee."],
+	await g.talk([["You", "It's dry already. Doris says you're the best prop she's ever had."], ["Room 11", "...oh. it was nothing. i was only lying here..."], ["You", "You're holding up a town. Did you know that?"], ["Room 11", "...am i?"], ["You", "There's a hundred and eleven people. There's a diner. They put flowers in, on your left knee."],
 		["Room 11", "...i thought it was moss..."]])
 	Sound.play("sleep", 0.0, 0.6)
 	await g.talk([["Room 11", "...i was a bit ashamed, you know. to have dropped off. everybody else was getting on with it. mountains, and that. i thought they'd all be saying, look at that one, just lying there..."], ["You", "They came from all over. They came because you were lying there."], "It doesn't say anything. But the carpet goes warm, all the way up to the walls.", "And a long way off, under everything, trying ever so hard to be nobody at all:", "Tup."])
@@ -460,7 +460,7 @@ func _served(_id: String) -> void:
 	dish.position.y = -4.0
 	g.create_tween().tween_property(dish, "position:y", -0.45, 1.8 * slow).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	Sound.play("splash", -6.0, 0.9)
-	await g.talk(["Then the dish comes back up. Somebody's washed it. There's a daisy in it, the size of a cartwheel.", ["Mae", "..."], ["Mae", "It had the plain bit first."], ["Mae", "...I'd better start another one. There's two of them."]])
+	await g.talk(["Then the dish comes back up. Somebody's washed it. There's a daisy in it, the size of a cartwheel.", ["Mae", "...It had the plain bit first."], ["Mae", "...I'd better start another one. There's two of them."]])
 	g.cam_back()
 	dish.queue_free()
 	if is_instance_valid(_line_up): _line_up.queue_free()
@@ -475,7 +475,7 @@ func _hall12(_id: String) -> void:
 	Sound.play("whale", 0.0, 0.5)
 	g.stage.shake = 0.5
 	await g.wait(2.4)
-	await g.talk([["Room 11", "..."], ["Room 11", "..."], ["Room 11", "...they've still got that VOICE..."], "Something wet comes under the door. It isn't much. It's about a bathtub. You fetch it a towel.", ["Room 11", "...i'm all right. i'm all right. i'm just going to lie here, and listen to them coming..."], "Hm hm hmmm, hm.", "Hm hm hmmm."])
+	await g.talk([["Room 11", "..."], ["Room 11", "...they've still got that VOICE..."], "Something wet comes under the door. It isn't much. It's about a bathtub. You fetch it a towel.", ["Room 11", "...i'm all right. i'm all right. i'm just going to lie here, and listen to them coming..."], "Hm hm hmmm, hm.", "Hm hm hmmm."])
 	await g.ui.fade(1.0, 1.4)
 	await g.ui.title("Checkout", "Is at Eleven", 0.05 if g.robot else 3.0, Art.pic("view-corridor"))
 	await g.ui.title("Two to go, on the list", "Meanwhile, there are beds", 0.05 if g.robot else 3.6)
@@ -512,9 +512,9 @@ const TALK := {
 	"Aldo": {10: ["She's HERE! She got off the bus, and Brian rained on her, and she said, \"Oh, he's LOVELY.\""], 11: ["We went and looked at the edge. She held my hand. It didn't even sting."], 12: ["Brian's gone very still. He says there's something coming with its own weather."]},
 	"June": {10: ["The silence was well judged. Eleven."], 11: ["Group stamping. Raw. Untrained. I was in the second row. I'm told I was magnificent."], 12: ["The trifle had a sense of humor. It fell off. Eleven."]},
 	"Cal": {10: ["...zzz... good chair... zzz..."], 11: ["...zzz... left a bit... left foot... zzz..."], 12: ["...zzz... save me some pie... save them some, too... zzz..."]},
-	"Reggie": {10: ["I'm in my bathrobe. At noon. One feels like a duke."], 11: ["I led off with the right. I was alone in that. It was the LEFT that wanted it. One apologized."], 12: ["I've written a toast for the pie. It's four pages. It ate the pie."]},
-	"Vera": {10: ["Everybody asleep but one. That's how you know it's nearly the last chapter."], 11: ["Chapter eleven. I'd been putting it off."], 12: ["\"And from a long way down the road, somebody was singing.\" I wrote that YESTERDAY."]},
-	"Dotty": {10: ["They're all asleep, dear, and I'm UP! I've had to be quiet for EVERYBODY!"], 11: ["The sheep's asleep on my foot. So I knew just how it felt."], 12: ["There's a lovely smell of onions, and it's three in the morning! Isn't it WONDERFUL?"]},
+	"Reggie": {10: ["I'm in my bathrobe. OUTDOORS. One feels like a duke."], 11: ["I led off with the right. I was alone in that. It was the LEFT that wanted it. One apologized."], 12: ["I've written a toast for the pie. It's four pages. It ate the pie."]},
+	"Vera": {10: ["Everybody asleep but one. That's how you know it's nearly the last chapter."], 11: ["Chapter eleven. I'd been putting it off."], 12: ["She's got to the top of the hill. The one who's walking. She can see the light. I've had to put my pen down for a bit."]},
+	"Dotty": {10: ["They're all asleep, dear, and I'm UP! I've had to be quiet for EVERYBODY!"], 11: ["The sheep's asleep on my foot. So I knew just how it felt."], 12: ["There's a lovely smell of onions, dear, and I'm AWAKE for it! Isn't it WONDERFUL?"]},
 	"Imani": {10: ["The finger went PINK. She said \"aren't you good\" and it went PINK. I had to lie down."], 11: ["It's TICKLISH. I felt it. When Mavis did the little ones. It's so TICKLISH."], 12: ["Something wiggled its toes, and I was ON it. I'm going to be telling people that till I'm ninety."]},
 	"Sol": {10: ["She's in there. Under that arm. I can hear her purring. It's coming up through the ice machine."], 11: ["I've stopped taking pictures. I do a drawing. It takes longer. That's what's good about it."], 12: ["There's a flock gone over. All white. All going west to east. They've gone to MEET somebody."]},
 	"Burt": {10: ["I'd like to report that I have nothing to report. I've filled that in, too. It's a lovely form."], 11: ["Somebody trod on my toe. I said, \"No, no, my fault.\" I heard myself SAY it."], 12: ["Two bowls. I had TWO BOWLS. And then I called my mother."]}}
