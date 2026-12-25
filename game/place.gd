@@ -801,6 +801,25 @@ func path(a: Vector3, b: Vector3) -> PackedVector3Array:
 	return out
 
 
+## The way to where you could reach something from. The nearest floor to it might be the other side of a wall.
+func way_up_to(a: Vector3, thing: Vector3, reach: float) -> PackedVector3Array:
+	var way := path(a, thing)
+	thing.y = 0.0
+	if not way.is_empty() and way[-1].distance_to(thing) < reach and clear(way[-1], thing): return way
+	var c := cell(thing)
+	var r := ceili(reach * 2)
+	var l := []
+	for j in range(-r, r + 1): for i in range(-r, r + 1):
+		var q := c + Vector2i(i, j)
+		var at := Vector3(q.x * 0.5 + 0.25, 0, q.y * 0.5 + 0.25)
+		if grid.is_in_boundsv(q) and not grid.is_point_solid(q) and at.distance_to(thing) < reach and clear(at, thing): l.append(at)
+	l.sort_custom(func(x: Vector3, y: Vector3) -> bool: return x.distance_to(thing) < y.distance_to(thing))
+	for at: Vector3 in l.slice(0, 12):
+		var other := path(a, at)
+		if not other.is_empty() and other[-1].distance_to(at) < 0.1: return other
+	return way
+
+
 var _broad := {} # the same grid, for something this wide: {how wide: grid}
 
 ## The way round for something too big to go where a person would. It'll squeeze through a gap if that's the only way, but it'd sooner not.
