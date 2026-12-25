@@ -61,7 +61,7 @@ static func again(g: Game) -> bool:
 	var close := func(go: bool) -> void:
 		yes[0] = go
 		it[0].end()
-	var m := Mini.Menu.new({"head": l[0], "sub": l[1], "shade": 0.8, "back": close.bind(false), "rows": [["Another try", close.bind(true)], ["That'll do", close.bind(false)]]})
+	var m := Mini.Menu.new({"head": l[0], "sub": l[1], "shade": 0.8, "at": 1, "back": close.bind(false), "rows": [["Another try", close.bind(true)], ["That'll do", close.bind(false)]]})
 	it[0] = m
 	m.hold_on(0.35) # or they're still pressing something
 	g.ui.over.add_child(m)
