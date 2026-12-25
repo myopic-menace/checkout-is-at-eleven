@@ -313,7 +313,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(v(0, 0.9, -0.3), 0.3, 0.25, 0.7, hue(n * 0.31, 0.5, 0.5), 15).cyl(v(0, 1.6, -0.3), 0.06, 0.06, 0.2, GOLD).cyl(v(0, 1.75, -0.3), 0.52, 0.28, 0.46, hue(n * 0.31, 0.45), 15, 0.9, 14)
 			eyes(m, v(0, 1.92, 0.08), 0.15, 0.085)
 			arm(m, v(0.28, 1.4, -0.2), v(0.62, 1.7, 0.2), hue(n * 0.31, 0.5, 0.5))
-			if o.has("t"): m.box(v(0.62, 2.1, 0.22), v(0.72, 0.6, 0.04), WHITE, 0, 0.5).say(v(0.62, 2.1, 0.25), v(0, 0, 0), o.t, 0.42, INKY)
+			if o.has("t"): m.box(v(0.62, 2.1, 0.22), v(0.72, 0.6, 0.04), WHITE, 0, 0.5).say(v(0.62, 2.1, 0.25), v(0, 0, 0), o.t, 0.42, INKY).say(v(0.62, 2.1, 0.19), v(0, 180, 0), o.t, 0.42, INKY) # you're standing behind them
 			m.light(v(0, 2.2, 0.9), hue(n * 0.31, 0.35), 1.6, 5.0)
 		"d_hoop": # skate through it
 			m.size = v(0, 0, 0)

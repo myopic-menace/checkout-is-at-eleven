@@ -1,10 +1,12 @@
 extends Node
 ## Can you see what you're after? At every step of every dream, looks from what's wanted, and from where you'd stand to use it,
 ## back along the way the camera looks, and says what's in between.
+## And whether what's written on things can be read: the camera never goes around to the other side.
 ## godot --headless --path game res://tests/seen.tscn [-- --only=breakfast,dog --all]
 
 const EYE := Vector3(0.5997, 0.5299, 0.5997) # towards the camera, from anywhere: see stage.gd
 const MEANT := ["breakfast steam", "fog boat"] # steam to be cleared, and boats to be found in fog
+const TURNED := ["library 11", "balloon NORB", "balloons HI", "traffic 2", "snowman ICE", "eleven 11"] # doors from behind, and things that swing about
 var _solid := {} # a mesh -> something that can be asked whether a line goes through it
 var _said := {}
 
@@ -53,6 +55,7 @@ func _ready() -> void:
 			bad += await _look(g, s.nights.dreams[key], st, every)
 		G.flags.erase("night")
 		s.nights.clear_steps()
+	if only == "" or "town" in only.split(","): bad += await _town(g)
 	print("SEEN: %s" % ("everything" if bad == 0 else "%d hidden" % bad))
 	get_tree().quit(0 if bad == 0 else 1)
 
@@ -102,8 +105,52 @@ func _look(g: Game, d: Dream, st: Dictionary, every: bool) -> int:
 				shut += 1
 				by = what
 		if from > 0 and shut > from * 0.7: bad += _tell(d.key, st.id, "you, at %s from %d sides of %d" % [id, shut, from], by)
+	bad += _lettering(p, d.key, st.id)
 	remove_child(p)
 	p.free()
+	return bad
+
+
+## The town, and anywhere else that isn't a dream, once for each day and hour there is.
+func _town(g: Game) -> int:
+	var bad := 0
+	var s := g.story
+	var been := {}
+	for st: Dictionary in s.steps:
+		var where: String = st.get("place", "town")
+		if where.begins_with("dream_"): continue
+		G.day = st.get("day", G.day)
+		G.hour = st.get("hour", G.hour)
+		if been.has([where, G.day, G.hour]): continue
+		been[[where, G.day, G.hour]] = true
+		s.n = s.index[st.id]
+		s.now = st
+		G.step_id = st.id
+		G.place = where
+		var p := s.make(where)
+		g.place = p
+		add_child(p)
+		if st.get("start") is Callable: st.start.call()
+		await get_tree().process_frame
+		await get_tree().process_frame
+		bad += _lettering(p, where, st.id)
+		remove_child(p)
+		p.free()
+	return bad
+
+
+## Anything written on something, if none of its sides that say so are towards you.
+func _lettering(p: Place, key: String, step: String) -> int:
+	var l := p.find_children("*", "Label3D", true, false).filter(func(t: Label3D) -> bool: return t.is_visible_in_tree() and t.billboard == BaseMaterial3D.BILLBOARD_DISABLED)
+	var fine := {}
+	for t: Label3D in l: if t.global_basis.z.normalized().dot(EYE) > 0.12: fine["%d %s" % [t.get_parent().get_instance_id(), t.text]] = true
+	var bad := 0
+	for t: Label3D in l:
+		var says := t.text.replace("\n", " ")
+		if fine.has("%d %s" % [t.get_parent().get_instance_id(), t.text]) or _said.has(key + says) or TURNED.any(func(q: String) -> bool: return (key + " " + says).begins_with(q)): continue
+		_said[key + says] = true
+		print("AWAY %s %s: \"%s\" on %s at %s" % [key, step, says, t.get_parent().get_meta("kind", "something"), t.global_position.snappedf(0.1)])
+		bad += 1
 	return bad
 
 
