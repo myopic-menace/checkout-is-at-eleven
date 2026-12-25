@@ -29,7 +29,7 @@ func steps() -> Array:
 	out += [
 		{"id": "walt2", "goal": "Tell Walt what time it is", "sub": "He's only asking to be polite.", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
 		{"id": "list7", "goal": "Read number seven", "sub": "Six done. This one isn't asking for anything. Otis has read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
-		{"id": "pegs", "goal": "Hang up the big one", "sub": "Room 11 wants to help with the laundry. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Hang it", "do": _peg},
+		{"id": "pegs", "goal": "Hang up the big one", "sub": "Room 11's helping with the laundry. Its pillowcase goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Hang it", "do": _peg},
 		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall10", "place": "hall", "goal": "Say thank you to Room 11", "sub": "It did a whole pillowcase. With one finger.", "at": "door11", "verb": "Say thank you", "do": _hall10},
 		# ------------------------------------------------ day eleven
