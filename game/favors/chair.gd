@@ -187,7 +187,7 @@ func _told(id: String) -> void:
 	var i := await g.ask("Walt", "What do you think?", ["Leave it. It's good at it.", "Ask the cart.", "Would it still do my room?"])
 	await g.talk([[["Walt", "It is, isn't it? Lovely corners."], "You both look at the cart. The cart rolls about an inch, all by itself, and bumps the chair. It's a very small bump. It's the sort you'd give a kid on their first day.", ["Walt", "I'd say that's the ONLY one it'd do. The rest's just practice."]][i],
 		["Walt", "I'll find you another bolt. ...Not one off the floor."], ["Walt", "I wanted something to go wrong with it, you know. So I'd have something to mend."], ["You", "It never stays where you put it."], "Walt looks at the four small dents in the dirt. He starts to smile.", ["Walt", "It DOESN'T, does it? I'll have to go and get it EVERY DAY."]])
-	g.tip(6.0)
+	g.tip(9.0)
 	g.postcard()
 	got(id, {"bolt": i})
 

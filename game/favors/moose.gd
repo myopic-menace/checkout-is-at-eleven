@@ -119,7 +119,7 @@ func _night(id: String) -> void:
 	await g.ui.fade(1.0, 0.8)
 	g.you.pose = "stand"
 	g.cam_back()
-	g.tip(6.0)
+	g.tip(9.0)
 	g.postcard()
 	got(id)
 	await g.ui.fade(0.0, 0.8)

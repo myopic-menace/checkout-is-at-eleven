@@ -73,6 +73,8 @@ func extra() -> String:
 	if s.nights.waiting(): return s.nights.notes()[0][0]
 	if s.rounds.trouble.waiting(): return "See %s, who's got a problem" % s.rounds.trouble.who()
 	if not s.strays.letters().is_empty(): return "There's a letter in the mailbox"
+	var c: String = s.cans.today()
+	if c != "" and int(G.flags.get("rested", 0)) % 3 != 0: return c # two days out of three, somewhere that isn't the motel
 	var k: String = s.fixup.next()
 	if k != "": return "%s, $%d on Walt's list" % [Fixup.JOBS[k][0], Fixup.JOBS[k][1]]
 	var w: Array = s.rounds.season.notes()
