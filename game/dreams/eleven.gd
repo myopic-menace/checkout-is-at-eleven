@@ -6,6 +6,7 @@ extends Dream
 var _t := 0.0
 var _wake := false
 var _here := false # the other one
+var _in := false # and in bed
 const CORNERS := [Vector2(66, 26), Vector2(72, 50), Vector2(28, 54), Vector2(12, 36)]
 const FOLK := [["The Lamplighter", 44.0, 45.0, 30], ["Mr. Tuttle", 58.0, 38.6, 20], ["The Misses Pell", 26.0, 44.0, 40]]
 
@@ -73,6 +74,7 @@ func after(id: String) -> void:
 			if not p.things.has("form"): add("d_form", 60.0, 48.0, 30, {}, {"id": "form", "name": "The form", "solid": true})
 			p.things["form"].reach = 2.4
 		"eleven_form":
+			if p.things.has("form"): gone("form") # it's been stamped
 			for i in 4:
 				if G.did("eleven_corners:corner%d" % i): continue
 				add("d_quiltcorner", CORNERS[i].x, CORNERS[i].y, i * 90, {"n": i}, {"id": "corner%d" % i, "name": "A corner", "free": true}); p.things["corner%d" % i].reach = 2.6
@@ -106,7 +108,7 @@ func eyes(how: String) -> void:
 		if how == "one": node("awake").visible = false
 	if how != "both" and node("friend") and not p.things.has("friend2"):
 		var f := node("friend")
-		add("d_friend", f.position.x, f.position.z, 18, {"n": 1}, {"id": "friend2", "name": "", "free": true}).set_meta("always", true)
+		add("d_friend", f.position.x, f.position.z, 22 if _in else 18, {"n": 3 if _in else 1}, {"id": "friend2", "name": "", "free": true}).set_meta("always", true)
 		p.things["friend2"].use = false
 		node("friend2").position.y = f.position.y
 		f.visible = false
@@ -124,6 +126,25 @@ func _budge() -> void:
 		tw.parallel().tween_property(n, "rotation:z", -0.1, 0.9)
 		tw.tween_property(n, "position", Vector3(OVER, 0.0, 15.0), 0.5)
 		tw.parallel().tween_property(n, "rotation:z", 0.0, 0.5)
+
+
+## Boots off, and in. It's the other side of the same bed.
+func _gets_in() -> void:
+	if _in or node("friend") == null: return
+	_in = true
+	node("friend").free()
+	p.things.erase("friend")
+	add("d_friend", 40.6, 9.0, 22, {"n": 2}, {"id": "friend", "name": "", "free": true}).set_meta("always", true)
+	p.things["friend"].use = false
+	node("friend").position.y = -1.6
+	for id: String in ["@Room 11", "@The Other One"]: if p.things.has(id): node(id).position = Vector3(33.0, 13.0, 12.0) # so the picture's of the both of them, whoever's talking
+
+
+## Up to the chin.
+func _covers() -> void:
+	if p.things.has("double"): return
+	add("hw_double", 34.6, 18.4, 22, {}, {"id": "double", "name": "", "free": true}).set_meta("always", true)
+	p.things["double"].use = false
 
 
 const OVER := 25.0 # where it's budged up to
@@ -301,12 +322,17 @@ func _signed() -> Array:
 
 
 func _bed(_id: String) -> void:
-	g.cam(Vector3(44, 3, 22), 46.0)
+	g.cam(Vector3(41, 8, 17), 46.0)
 	if node("friend"):
 		slide(node("friend"), Vector3(56.0, -1.0, 13.0), 2.6)
 		await g.wait(2.8)
-	await g.talk(["It takes its boots off. It does it sitting on the edge of the Rockies. It puts them side by side."] + ([] if not G.flags.has("cookie") else ["It feels about in its hatband. It's got half a cookie.", ["The Other One", "I saved you half."], ["Room 11", "...is it OATMEAL?..."], "You could lose it under a fingernail. They both look at it as if it were a cake."]) + ["It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way."] + ([] if int(G.flags.get("toe", 0)) != 2 else ["Doris is there, with the other sock. She's had it by since 1988. It takes eleven of you, and nobody mentions the heel."]) + ["And you go all the way around, with everybody, and you do it properly. Hospital corners."])
+	await g.talk(["It takes its boots off. It does it sitting on the edge of the Rockies. It puts them side by side."])
+	await g.ui.fade(1.0, 0.4)
+	_gets_in()
+	await g.ui.fade(0.0, 0.5)
+	await g.talk(([] if not G.flags.has("cookie") else ["It feels about in its hatband. It's got half a cookie.", ["The Other One", "I saved you half."], ["Room 11", "...is it OATMEAL?..."], "You could lose it under a fingernail. They both look at it as if it were a cake."]) + ["It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way."] + ([] if int(G.flags.get("toe", 0)) != 2 else ["Doris is there, with the other sock. She's had it by since 1988. It takes eleven of you, and nobody mentions the heel."]) + ["And you go all the way around, with everybody, and you do it properly. Hospital corners."])
 	await g.play(Beds.of("all", {"who": "everybody", "c": "8a5a9a", "motif": 4}))
+	_covers()
 	Sound.play("stamp", 0.0, 0.5)
 	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zipper", "(from a very long way down) I'm a WHOLE ZIPPER!"]])
 	await s.finale.ending()

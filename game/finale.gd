@@ -19,7 +19,7 @@ const WORDS := [["It's all right. You were tired.", "It's all right. You were ti
 func steps() -> Array:
 	var d := s.days
 	var out: Array = [
-		{"id": "thirteen", "day": 13, "hour": 7.5, "spot": "bed", "goal": "Tell Maureen they sang", "sub": "It was the next line. Nobody's ever heard the next line.", "at": "@Maureen", "start": d._morning.bind("Day thirteen", "Unlucky for some"), "do": _thirteen},
+		{"id": "thirteen", "day": 13, "hour": 7.5, "spot": "bed", "goal": "They sang. Tell Maureen", "sub": "It was the next line. Nobody's ever heard the next line.", "at": "@Maureen", "start": d._morning.bind("Day thirteen", "Unlucky for some"), "do": _thirteen},
 		{"id": "last2", "goal": "Clean Room 2", "sub": "There's a bike outside, chained to itself. That's Pim.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("balloon", "Balloon Traffic")}]
 	out += d._dream("balloon")
 	out += [
@@ -36,7 +36,7 @@ func steps() -> Array:
 		{"id": "sleep13", "goal": "Go to bed", "sub": "You say it over to yourself, on the way.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall13", "place": "hall", "goal": "Sit with Room 11 for a bit", "sub": "It's got something on its mind.", "at": "door11", "verb": "Knock", "do": _hall13},
 		# ------------------------------------------------ day fourteen
-		{"id": "fourteen", "goal": "Tell Maureen its secret", "sub": "It whispered it. It thinks it's awful.", "at": "@Maureen", "day": 14, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day fourteen", "Hat, on the horizon"), "do": _fourteen},
+		{"id": "fourteen", "goal": "Tell Maureen its secret", "sub": "It doesn't want to get up. It only thinks it promised.", "at": "@Maureen", "day": 14, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day fourteen", "Hat, on the horizon"), "do": _fourteen},
 		{"id": "last1", "goal": "Clean Room 1", "sub": "There's a rope across the door. It's velvet. It's Kit.", "at": "door1", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("museum", "The Ordinary Museum")}]
 	out += d._dream("museum")
 	out += [
@@ -59,8 +59,8 @@ func steps() -> Array:
 		{"id": "last10", "goal": "Clean Room 10", "sub": "Somebody's finally noticed Cal. They've moved him to a bed. He didn't notice.", "at": "door10", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("bag", "The Sleeping Bag")}]
 	out += d._dream("bag")
 	out += [
-		{"id": "ledger", "goal": "Tell Maureen", "sub": "Somebody's got to. Take the pencil.", "at": "@Maureen", "day": 15, "hour": 12.0, "do": _ledger},
-		{"id": "plan", "goal": "Tell everybody the plan", "sub": "They're all in the lobby. They've all brought a pillow.", "at": "@Maureen", "day": 15, "hour": 20.0, "start": _pillows, "do": _plan},
+		{"id": "ledger", "goal": "Tell Maureen who it was", "sub": "The last housekeeper's been asleep outside Room 10 the whole time. Take the pencil.", "at": "@Maureen", "day": 15, "hour": 12.0, "do": _ledger},
+		{"id": "plan", "goal": "Tell everybody the plan", "sub": "The bed zips. There's another half. Nobody's got to get up. It's only got to scoot over.", "at": "@Maureen", "day": 15, "hour": 20.0, "start": _pillows, "do": _plan},
 		{"id": "beds", "goal": "Tuck the town in", "sub": "They're sleeping out. If it's got to scoot over, it'll want everybody lying down.", "start": _beds, "at": ["sb0", "sb1", "sb2", "sb3", "sb4"], "verb": "Tuck in", "do": _tuck},
 		{"id": "sleep15", "goal": "Go to bed", "sub": "It's ten to eleven.", "hour": 22.84, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall15", "place": "hall", "goal": "Go in", "sub": "It's open. It's been open since the third night. You've still never gone in without knocking.", "at": "door11", "verb": "Go in", "do": _hall15}]
@@ -438,7 +438,11 @@ func ending() -> void:
 	var e: Array = ENDS[w]
 	await g.talk(e.slice(1).map(_named))
 	Sound.play("chime")
-	await g.talk([["Ada", "Well, that's the last one in. I think I might go up, myself."], "She gives you the ring of keys. She has a look at the clock. It says a minute PAST.", ["Ada", "Ooh. I've never seen it do THAT."], "And then there's only the hill, and the hill next to it, and the one blanket.",
+	var bed: Eleven = s.dreams["eleven"]
+	if bed.p.folk.has("Ada"): g.cam(bed.p.folk["Ada"].position + Vector3(0, 1, 0), 13.0)
+	await g.talk([["Ada", "Well, that's the last one in. I think I might go up, myself."], "She gives you the ring of keys. She has a look at the clock. It says a minute PAST.", ["Ada", "Ooh. I've never seen it do THAT."]])
+	g.cam(Vector3(33, 13, 12), 40.0)
+	await g.talk(["And then there's only the hill, and the hill next to it, and the one blanket.",
 		["The Other One", "Scoot over a bit more."], ["Room 11", "...i'm ON the edge..."], ["The Other One", "Night, then."], ["Room 11", "...night..."]])
 	var them: Eleven = s.dreams["eleven"]
 	them.eyes("none")

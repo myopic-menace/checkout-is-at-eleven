@@ -38,7 +38,7 @@ func steps() -> Array:
 	out += d._dream("pears")
 	out += [
 		{"id": "gil2", "goal": "See what Gil's giving away", "sub": "That's never been written down before.", "at": "@Gil", "cart": true, "day": 11, "hour": 11.0, "do": _gil},
-		{"id": "suspects", "goal": "See what Pim's shouting about", "sub": "There's a police line-up outside Room 10. There aren't any police.", "at": "@Pim", "start": _suspects_in, "do": _suspects},
+		{"id": "suspects", "goal": "Go to the line-up", "sub": "Pim's got one going outside Room 10. There aren't any police.", "at": "@Pim", "start": _suspects_in, "do": _suspects},
 		{"id": "lineup", "goal": "Have a look at the suspects", "sub": "Pim says not to touch the one on the end.", "at": ["sus0", "sus1", "@Cal"], "verb": "Question", "start": _suspects_in, "do": _suspect},
 		{"id": "accuse", "goal": "Tell Pim who it was", "sub": "Choose carefully. It's going in the paper.", "at": "@Pim", "start": _suspects_in, "do": _accuse},
 		{"id": "room4b", "goal": "Clean Room 4", "sub": "There's a sign on it that says SILENCE. She made it herself.", "at": "door4", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("exam", "The Field Exam")}]
@@ -51,7 +51,7 @@ func steps() -> Array:
 		{"id": "sleep11", "goal": "Go to bed", "sub": "Your own feet are lovely and warm.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall11", "place": "hall", "goal": "Ask Room 11 about its foot", "sub": "It went very quiet, after.", "at": "door11", "verb": "Ask", "do": _hall11},
 		# ------------------------------------------------ day twelve
-		{"id": "twelve", "goal": "Tell Maureen it's waking up", "sub": "It only told you about the foot.", "at": "@Maureen", "day": 12, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day twelve", "Something to eat, if it's no trouble"), "do": _twelve},
+		{"id": "twelve", "goal": "It's waking up. Tell Maureen", "sub": "It only told you about the foot.", "at": "@Maureen", "day": 12, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day twelve", "Something to eat, if it's no trouble"), "do": _twelve},
 		{"id": "helping", "goal": "Go and look at the diner", "sub": "The sign says HELP YOURSELF. They're helping themselves.", "at": "@Leon", "hour": 8.0, "do": _helping},
 		{"id": "room6b", "goal": "Clean Room 6", "sub": "Mae's in there. It smells of rain, and onions.", "at": "door6", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("garden", "The Vegetable Garden")}]
 	out += d._dream("garden")

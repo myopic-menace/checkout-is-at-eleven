@@ -401,16 +401,21 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"d_friend": # a hill, with a hat on, and boots
 			m.size = v(0, 0, 0)
 			var k := Color("7a8a5a")
+			if n >= 2: # in bed. That's its pillow. Those are its boots
+				m.soft(v(3.0, 5.0, -6.0), v(17, 8, 7), 3.0, Color("f0d8d0"), 15, 0.14, 9, 20)
+				for x: float in [10.4, 14.6]: m.soft(v(x, 3.0, 5.4), v(3.4, 2.4, 5.0), 0.9, Color("6a4028"), 1, 0.05).cyl(v(x, 3.6, 4.0), 1.7, 1.8, 3.4, Color("6a4028"), 1, 0.05, 16)
+				m.soft(v(16.0, 3.6, -1.0), v(3.4, 3.8, 2.4), 0.6, Color("a8483a"), 16).bar(v(15.2, 5.5, -1.0), v(16.8, 5.5, -1.0), 0.2, INKY)
 			m.ball(v(0, 5.0, 0), v(7.0, 8.0, 5.0), k, 6, 0.06, 14, 24).ball(v(0, 6.2, 4.4), v(1.3, 1.1, 1.0), k.lightened(0.15), 6, 0.1)
 			for x: float in [-1.0, 1.0]:
-				if n == 1: # asleep, at last
+				if n == 1 or n == 3: # asleep, at last
 					for i in 5: m.bar(v(x * (1.6 + i * 0.4), 7.8 - sin(i / 4.0 * PI) * 0.4, 4.7), v(x * (1.55 + i * 0.45), 7.45 - sin(i / 4.0 * PI) * 0.45, 4.8), 0.1, INKY)
 				else: m.ball(v(x * 2.4, 7.8, 3.9), v(1.0, 1.0, 0.6), Color("fff8e8"), 0, 0.5).ball(v(x * 2.2, 7.7, 4.4), v(0.5, 0.5, 0.2), INKY).ball(v(x * 2.1, 7.95, 4.6), Vector3.ONE * 0.15, WHITE, 0, 2.0)
-				m.ball(v(x * 4.2, 5.4, 3.0), v(1.3, 0.9, 0.7), Color("d89a70"), 6, 0.2).soft(v(x * 3.4, 0.4, 3.2), v(4.2, 2.4, 5.0), 0.9, Color("6a4028"), 1, 0.05)
+				m.ball(v(x * 4.2, 5.4, 3.0), v(1.3, 0.9, 0.7), Color("d89a70"), 6, 0.2)
+				if n < 2: m.soft(v(x * 3.4, 0.4, 3.2), v(4.2, 2.4, 5.0), 0.9, Color("6a4028"), 1, 0.05)
 			for i in 6: m.bar(v(-2.0 + i * 0.7, 4.3 - sin(i / 6.0 * PI) * 0.8, 5.0), v(-1.3 + i * 0.7, 4.3 - sin((i + 1) / 6.0 * PI) * 0.8, 5.0), 0.2, INKY)
 			m.cyl(v(0, 12.0, 0), 7.4, 7.0, 0.6, Color("8a5a3a"), 15, 0.05, 26).cyl(v(0, 12.4, 0), 4.6, 3.6, 3.6, Color("8a5a3a"), 15, 0.05, 22); ring(m, v(0, 12.9, 0), 4.6, 0.4, Color("d84a4a"), 0.1, 24, true)
 			m.bar(v(3.6, 14, 1.4), v(5.0, 18, 1.0), 0.16, LEAF).ball(v(5.2, 18.6, 1.0), v(0.9, 1.3, 0.4), Color("f0c040"), 15, 0.2)
-			m.soft(v(-7.4, 2.4, 1.6), v(3.4, 3.8, 2.4), 0.6, Color("a8483a"), 16).bar(v(-8.2, 4.3, 1.6), v(-6.6, 4.3, 1.6), 0.2, INKY)
+			if n < 2: m.soft(v(-7.4, 2.4, 1.6), v(3.4, 3.8, 2.4), 0.6, Color("a8483a"), 16).bar(v(-8.2, 4.3, 1.6), v(-6.6, 4.3, 1.6), 0.2, INKY)
 			m.light(v(0, 8, 9), Color("ffd8a0"), 3.6, 22.0)
 		"d_hillhat": # the same hat, left on the end of the bed
 			m.size = v(0, 0, 0)

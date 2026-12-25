@@ -170,6 +170,12 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					for z: float in [-0.015, 0.015]: m.box(v(-0.02 * (i % 3), 0.24 - i * 0.13, z), v(0.84 - (i * 5 % 3) * 0.12, 0.035, 0.01), Color(["8a8478", "c8303a", "8a8478", "3a7ab0", "8a8478", "3a9a5a"][i]))
 				m.at()
 			for i in 3: m.at(v(-1.2 + i * 1.1, 0.03, 0.7 + (i % 2) * 0.4), v(0, i * 50, 0)).box(v(0, 0, 0), v(0.9, 0.015, 0.7), Color("ece2cc"), 13, 0.05).at()
+		"hw_double": # the one blanket, for the both of them, up to the chin
+			m.size = v(0, 0, 0)
+			var bits := ["d84a5a", "f0e0c0", "3a8a8a", "e0a040", "7a5aa0", "5a8a5a", "e8a0a0"]
+			for i in 8:
+				for z in 3: m.soft(v(-17.5 + i * 5.0, 0.9 + sin(i * 1.3) * 0.15 - z * 0.25, z * 3.0), v(5.2, 2.4 - z * 0.5, 3.4), 0.7, Color(bits[(i * 3 + z * 2) % 7]), 15, 0.12, 6, 10)
+				m.soft(v(-17.5 + i * 5.0, 1.9, -1.9), v(5.2, 0.8, 1.6), 0.35, Color("fff4e4"), 15, 0.18, 6, 10)
 		"hw_bits": # the pages that went wrong
 			m.size = v(0, 0, 0)
 			for i in 6: m.at(v(sin(i * 2.4) * (0.4 + i * 0.16), 0.02 + i * 0.004, cos(i * 2.4) * (0.4 + i * 0.14)), v(0, i * 67, 0)).box(v(0, 0, 0), v(0.6, 0.015, 0.45), Color("ece2cc").darkened((i % 3) * 0.05), 13, 0.05).box(v(0, 0.01, -0.14), v(0.46, 0.01, 0.06), INKY).at()
