@@ -915,25 +915,36 @@ const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to ru
 var _walked := 0.0
 var _ran := 0.0
 var _told := {} # how long each has been up
+var _seen := {} # and how many times
+var _tip := "" # what's up now
 
 
 func knows(tip_: String) -> void: G.flags["told_" + tip_] = true
 
 
 func _teach(dt: float) -> String:
-	if busy > 0 or not playing or robot or ui.talk.visible or ui.over.get_child_count() > 0: return ""
+	if busy > 0 or not playing or robot or ui.talk.visible or ui.over.get_child_count() > 0:
+		_tip = ""
+		return ""
 	_walked += you.speed * dt
 	if you.speed > 4.6: _ran += dt
 	if _walked > 5.0: knows("walk")
 	if _ran > 0.8: knows("run")
 	for q: Array in TIPS:
 		if G.did("told_" + q[0]) or not _would_help(q[0]): continue
+		if q[0] != _tip: # it's come up again. Twice is plenty, whether or not it got its whole time
+			_seen[q[0]] = _seen.get(q[0], 0) + 1
+			if _seen[q[0]] > 2 and _told.get(q[0], 0.0) > 3.0:
+				knows(q[0])
+				continue
+			_tip = q[0]
 		_told[q[0]] = _told.get(q[0], 0.0) + dt
 		if _told[q[0]] > q[1]: knows(q[0])
 		var words: String = q[2]
 		if q[0] == "walk" and not Controls.pad: words += ", or click where you'd like to go"
 		if q[0] == "run" and Settings.run_on: words = "{run} to run"
 		return Controls.words(words)
+	_tip = ""
 	return ""
 
 
