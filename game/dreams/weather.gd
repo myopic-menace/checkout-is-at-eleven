@@ -58,7 +58,7 @@ func build() -> void:
 	being("The Little Cloud", 44.0, 45.0, 40, 1.0); node("@The Little Cloud").visible = false
 	bed(28.0, 56.0, 0, "6aa8d8", true)
 	sock(91.0, 40.6)
-	lines = {"@The Little Cloud": [[["The Little Cloud", "I'm working. I'm WORKING. Look at the shade on that."]]], "@Aldo": [[["Aldo", "I'm browsing. Don't let them sell me a heatwave. I've GOT one."]], [["Aldo", "Excuse me. Sorry. ...It's another umbrella."]]], "@The Cashier": [[["The Cashier", "Unexpected drizzle in the bagging area."]]]}
+	lines = {"@The Little Cloud": [[["The Little Cloud", "I'm working. I'm WORKING. Look at the shade on that."]]], "@Aldo": [[["Aldo", "I'm browsing. Don't let them sell me a heatwave. I've GOT one."]], [["Aldo", "Excuse me. Sorry. ...It's another umbrella."]]], "@The Cashier": [[["The Cashier", "Unexpected drizzle in the bagging area."]], [["The Cashier", "You're not the usual one. We offered the usual one a chair, once. You'd have thought it was on FIRE."]]]}
 	fixes = {"@The Cashier": {"vacuum": [["The Cashier", "Excuse me! That's my BACK!"], "You give it back its back."], "iron": [["The Cashier", "Oh, that's lovely, actually. I've gone all cirrus."]]}, "@Aldo": {"spray": [["Aldo", "AHHH. AHHHHH. ...Lemon?"]], "iron": [["Aldo", "Don't come near me with that. I'm ALREADY DONE."]]}}
 
 

@@ -87,7 +87,7 @@ func build() -> void:
 		"butter": ["There's a bed-shaped lump under it."],
 		"@Harlan": [[["Harlan", "Be with you in a second. I'm just going to finish this one."]]], "@The Bell": [[["The Bell", "One ring for service. Two rings for more service."]]],
 		"@The Little Pancake": [[["The Little Pancake", "I don't mind waiting. I've had practice."]], [["The Little Pancake", "Do I look more like it from the side?"]]],
-		"@Sunny": [[["Sunny", "I'm over easy. It took years."]], [["Sunny", "If you see a piece of toast with a hole in it, tell him I said hi."]]]}
+		"@Sunny": [[["Sunny", "I'm over easy. It took years."]], [["Sunny", "If you see a piece of toast with a hole in it, tell him I said hi."]], [["Sunny", "You're not the usual one, are you? The usual one had a pencil behind one ear."]]]}
 	lines["pepper"][0] = [["The Pepper", "P."]]
 	fixes = {"@Sunny": {"iron": [["Sunny", "NO. No, no, no. I've SEEN what you do to bacon."]], "vacuum": [["Sunny", "Careful, I'm runny!"]]}, "@The Little Pancake": {"iron": [["The Little Pancake", "I'm flat ENOUGH, thank you."]], "duster": [["The Little Pancake", "That's not dust. That's flour. I'm keeping it."]]}, "@The Bell": {"duster": [["The Bell", "(it dings, very quietly, in spite of itself)"]]}, "@Harlan": {"vacuum": ["He's got crumbs in that beard from 2009. The vacuum's asking for a raise."]}}
 

@@ -161,7 +161,7 @@ func _crept(_id: String) -> void:
 
 
 func _read(_id: String) -> void:
-	await g.talk([["Dr. Lindqvist", "Read it to me. No. Do not read it to me. Read it to me."], ["You", "\"Why do we sleep?\""], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "That is the only question I ever had."], ["Dr. Lindqvist", "I was six. I asked my grandmother. She said, \"So that the morning can get in.\" I said, that is not an ANSWER. I went and got a needle."],
+	await g.talk([["Dr. Lindqvist", "Read it to me. No. Do not read it to me. Read it to me."], ["You", "\"Why do we sleep?\""], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "That is the only question I ever had."], ["Dr. Lindqvist", "I was six. I asked my teacher. She said, \"Ask me tomorrow.\" And she yawned. And then the whole CLASS yawned. I went home, and I got a needle."],
 		["Dr. Lindqvist", "I have eleven thousand nights on paper. I have forty pages of whether it is in COLOR. And every person I have ever met, I have asked them, \"And how did you sleep?\" And I have written down the NUMBER."], "Behind you, something creaks. It's the pencil. It's picked itself up.",
 		["Dr. Lindqvist", "Oh no. It is starting without us."]])
 	Sound.play("creak", 0.0, 0.5)

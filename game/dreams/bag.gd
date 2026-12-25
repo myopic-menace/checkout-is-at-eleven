@@ -138,13 +138,13 @@ func _cal(_id: String) -> void:
 	await g.talk(["Room 10's open. Cal's not in the bed. There's a sleeping bag ON the bed. It's moving.", "You get in. You keep getting in. There's hills in here. There's a sky, where the lining's gone."])
 	g.cam_back()
 	await g.talk([["Cal", "Zzzzz."], ["You", "Cal?"], ["Cal", "Mm. Hi. I'm asleep."], ["You", "You're talking."], ["Cal", "I do that. Did you want something?"], ["You", "I'm meant to clean your room."], ["Cal", "'S not really a room, is it? It's more of a..."], "He waves an arm at it. There's a small moon over there. It's got somebody's socks on it.",
-		["Cal", "People think I'm lazy. It's just, I can hear it. When I'm down here. Him, or her. Them. The one downstairs. I thought, they've been asleep on their own all that TIME. So I come and do it with them. For company."], ["You", "That's why you're always asleep?"], ["Cal", "Somebody ought to. Zzz."],
+		["Cal", "People think I'm lazy. It's just, I can hear it. When I'm down here. Him, or her. Them. The one downstairs. I thought, they've been asleep on their own all that TIME. So I come and do it with them. For company."], ["You", "That's why you're always asleep?"], ["Cal", "Somebody ought to. I only sat down for five minutes. I was doing the towels."], ["Cal", "Has somebody got my cart?"], ["You", "...Me."], ["Cal", "Does it still bite?"], ["You", "Only when it's going downhill."], ["Cal", "Aw. Zzz."],
 		["Cal", "There's a draft, though. And it's lumpy. I lost a few things down the side. About 1998."]])
 
 
 func _find(id: String) -> void:
 	Sound.play("rustle")
-	await g.talk({"find0": ["It's a flashlight. It's on. It's been on the whole time, all on its own, reading a comic."], "find1": ["It's a cheese sandwich. It's in a bag. It's got a label on. \"CAL. EMERGENCY.\"", ["Cal", "(a long way off) Is it an EMERGENCY?"]], "find2": ["It's a marshmallow. It's asleep. You tuck it in your top pocket.", "It snores. It's about the size of a snore that you'd get from a marshmallow."],
+	await g.talk({"find0": ["It's a flashlight. It's on. It's been on the whole time, all on its own, reading a comic."], "find1": ["It's a cheese sandwich. It's in a bag. It's got a label on. \"CAL. EMERGENCY.\"", ["Cal", "(a long way off) Is it an EMERGENCY?"], "There's a stub of pencil in with it, worn right down, and a page off a motel notepad.", "\"11. All right. Sit down. Five minutes. C.\""], "find2": ["It's a marshmallow. It's asleep. You tuck it in your top pocket.", "It snores. It's about the size of a snore that you'd get from a marshmallow."],
 		"find3": ["It's a bear. He's had one ear sucked flat. He looks at you as if you've come about something else, and he's too polite to say.", ["Cal", "BARNABY?"], "It's the only time you've ever heard him wake up. It's for about a second."]}[id])
 
 

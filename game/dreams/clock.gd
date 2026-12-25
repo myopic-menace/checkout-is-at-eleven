@@ -254,9 +254,9 @@ func _struck(_id: String) -> void:
 
 
 func _watch(_id: String) -> void:
-	await g.talk([["Walt", "That was a screen door."], ["You", "I heard it."], ["Walt", "That was OUR screen door. That's the one that sticks."], ["Walt", "My dad drove nights. He said, I'll be home at eleven. And I'd sit on the stairs with the kitchen clock, on my knee. I used to wind it, to help."],
+	await g.talk([["Walt", "That was a screen door."], ["You", "I heard it."], ["Walt", "That was OUR screen door. That's the one that sticks."], ["Walt", "My mom drove the night bus. She said, I'll be home at eleven. And I'd sit on the stairs with the kitchen clock, on my knee. I used to wind it, to help."],
 		["You", "Was he ever late?"], ["Walt", "Not once. Eleven o'clock, every night, for nine years. Bang goes the door. \"Is that boy still UP?\""], ["Walt", "That's not the bit that's hard. The bit that's hard is, there was a last time I sat on the stairs. And nobody said. I was twelve, I expect I was tired. I just went to bed."],
-		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", ["Walt", "I've been fixing every blessed clock in this town for forty years. So nobody'd get in, and find it was stopped, and think that nobody'd..."], ["Walt", "...Well."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
+		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", ["Walt", "I've been fixing every blessed clock in this town for twenty-two years. So nobody'd get in, and find it was stopped, and think that nobody'd..."], ["Walt", "...Well."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
 
 
 func _bed(_id: String) -> void:

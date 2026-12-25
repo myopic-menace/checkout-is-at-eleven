@@ -263,7 +263,7 @@ class Foot extends Mini:
 func _sit(_id: String) -> void:
 	sit_on("seat")
 	_flo_sits()
-	await g.talk([["Flo", "Right. I'm sat. I've got the door. If I say \"right then\", stand on my foot."]])
+	await g.talk([["Flo", "Right. I'm sitting. I've got the door. If I say \"right then\", stand on my foot."]])
 	g.cam(Vector3(24, 6, 26), 62.0)
 	Sound.music("")
 	await g.play(Foot.new({}))

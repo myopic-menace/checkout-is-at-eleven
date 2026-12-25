@@ -328,7 +328,7 @@ func _last(_id: String) -> void:
 	Sound.music("")
 	g.cam(Vector3(84, 0, 24), 30.0)
 	await g.talk([["You", "Is this the last hole?"], ["Lou", "Depends what you call a hole."], "Past the green, the ground dips. It's a long dip, with a round end, and five smaller dips in a row at the other.", ["Lou", "I've had this down as a bunker for twenty years."], ["Lou", "I found one like it out past the far ridge. That one was old. It had an oak in it. I found another one Tuesday, the far side of the interstate, and the grass was still coming back UP."],
-		["You", "They're getting closer."], ["Lou", "One a year, I'd say. One step. My granddad's got them in his notebook, my mother's got them in hers. Everyone thought it was somebody going away."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point HERE."]])
+		["You", "They're getting closer."], ["Lou", "One a year, it was. My granddad's got them in his notebook, my mother's got them in hers. Everybody's always said it was somebody going AWAY."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point HERE."], ["Lou", "And that's not one a year. That's Monday's. That's TUESDAY's."], ["You", "They've started to hurry."]])
 	var i := await g.ask("Lou", "What do you do, when somebody that size is coming over?", ["\"Fresh towels.\"", "\"Leave the light on.\"", "\"Get the good cups out.\""])
 	Sound.music("golf")
 	await g.talk([["Lou", ["That'll be a lot of towels.", "Yeah. Yeah, that's what you do. That's all there is to do.", "Maureen'll want to know. She'll say, \"What TIME?\" They always say what time."][i]], ["Lou", "I'm going to stand here a bit. Go on, you've got a bed to do. I'll just keep it company."]])

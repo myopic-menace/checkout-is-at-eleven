@@ -131,7 +131,7 @@ func _chop(_id: String) -> void:
 	after("garden_doors")
 	await g.talk([["Mae", "They've brought me their TOPS. They've all had a trim. Look. It's in bags."], ["Mae", "Don't think about it. Don't look at your hands. Just go where the noise goes."]])
 	var k := await g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
-	await g.talk([["Mae", "Mm." if k < 0.6 else "MM."], ["Mae", "That's how my grandma did it. She'd say, you can always tell a cook. They're the one that's not talking."]])
+	await g.talk([["Mae", "Mm." if k < 0.6 else "MM."], ["Mae", "You can always tell a cook. They're the one that's not talking."]])
 
 
 func _angle() -> float:
@@ -173,7 +173,7 @@ func _say(_id: String) -> void:
 		["Mae", "If they look cold it's barley. If they've had words with somebody, it's two spoons. If they've lost somebody I leave it a bit plain. So there's room."], ["Mae", "I put in whatever they're short of. That's all. That's the recipe. I've never said it before. I thought they KNEW."],
 		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, love?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
 	Sound.play("cheer", -4.0)
-	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "It wants a bit of salt. She doesn't say so. She has two bowls.", ["Mae", "...I ought to call my mom."]])
+	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water.", "The turnip brings it. The turnip pulls up a chair, and asks how her day was.", ["Mae", "...Oh, you CLEVER little so-and-sos."], "She has two bowls.", ["Mae", "...I ought to call my mom."]])
 	after("garden_say")
 	g.cam_back()
 
