@@ -32,6 +32,8 @@ jobs:
       - uses: ./.github/actions/godot
       - name: Everybody's spelling is American
         run: python3 tools/american.py
+      - name: Every sound is there
+        run: python3 tools/sounds.py
       - name: Build the zip
         run: tools/package.sh
       - name: Menus, controller, small games, saving and loading
