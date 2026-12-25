@@ -11,7 +11,7 @@ var _pill: Node3D
 func steps() -> Array:
 	var d := s.days
 	var out: Array = [
-		{"id": "after", "day": 4, "hour": 7.5, "spot": "bed", "goal": "See what Maureen's got for you", "at": "@Maureen", "start": d._morning.bind("Day four", "Low water"), "do": _four},
+		{"id": "after", "day": 4, "hour": 7.5, "spot": "bed", "goal": "Tell Maureen it wants a wake-up call", "sub": "For eleven. It didn't say eleven what.", "at": "@Maureen", "start": d._morning.bind("Day four", "Low water"), "do": _four},
 		{"id": "room4", "goal": "Clean Room 4", "sub": "On the short side. Bring a towel. Bring a boat.", "at": "door4", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("tide", "Low Tide")}]
 	out += d._dream("tide")
 	out += [
@@ -22,12 +22,12 @@ func steps() -> Array:
 		{"id": "dotty", "goal": "See how Dotty is", "at": "@Dotty", "cart": true, "day": 4, "hour": 11.0, "do": _dotty},
 		{"id": "doris", "goal": "Help Doris", "sub": "There's shouting in the laundry.", "at": "@Doris", "hour": 14.5, "do": _doris},
 		{"id": "mittens", "goal": "Catch nine mittens", "sub": "Washer 2's had a litter.", "start": _mittens, "live": _catching, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _mittened},
-		{"id": "slip", "goal": "Go and see Otis", "sub": "Something's come through the mail slot. It's brought the mail slot with it.", "at": "@Otis", "hour": 20.5, "do": _slip},
+		{"id": "slip", "goal": "See what's come through the mail slot", "sub": "It's in the lobby, with Otis. It brought the mail slot with it.", "at": "@Otis", "hour": 20.5, "do": _slip},
 		{"id": "water", "goal": "Fetch a glass of water", "sub": "A big one. You'd better ask the pool.", "at": "pool", "verb": "Fill it up", "do": _water},
 		{"id": "sleep4", "goal": "Go to bed", "sub": "Careful. It's a full glass.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
-		{"id": "hall4", "place": "hall", "goal": "Take it to Room 11", "at": "door11", "verb": "Leave it outside", "do": _hall4},
+		{"id": "hall4", "place": "hall", "goal": "Take it to Room 11", "sub": "Two hands. Don't run.", "at": "door11", "verb": "Leave it outside", "do": _hall4},
 		# ------------------------------------------------ day five
-		{"id": "five", "goal": "Tell Maureen", "at": "@Maureen", "day": 5, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day five", "Somebody was thirsty"), "do": _five},
+		{"id": "five", "goal": "Tell Maureen", "sub": "It said thank you. It said it twice.", "at": "@Maureen", "day": 5, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day five", "Somebody was thirsty"), "do": _five},
 		{"id": "room5b", "goal": "Clean Room 5", "sub": "Imani's moved in. You can hear her from the lobby.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("jelly", "Jelly Canyon")}]
 	out += d._dream("jelly")
 	out += [
@@ -41,9 +41,9 @@ func steps() -> Array:
 		{"id": "corner", "goal": "Look at the next thing on the list", "sub": "Otis has it on the desk. It's also on the floor, and up the wall.", "at": "@Otis", "hour": 20.0, "do": _corner},
 		{"id": "tuckin", "goal": "Tuck in the valley", "sub": "There's a corner loose, at the edge.", "at": "look", "verb": "Tuck it in", "do": _tuckin},
 		{"id": "sleep5", "goal": "Go to bed", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
-		{"id": "hall5", "place": "hall", "goal": "Listen at Room 11", "at": "door11", "verb": "Listen", "do": _hall5},
+		{"id": "hall5", "place": "hall", "goal": "Listen at Room 11", "sub": "It might be up. It's had a drink.", "at": "door11", "verb": "Listen", "do": _hall5},
 		# ------------------------------------------------ day six
-		{"id": "six", "goal": "See what Maureen's got for you", "at": "@Maureen", "day": 6, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day six", "The good cups"), "do": _six},
+		{"id": "six", "goal": "Tell Maureen somebody's coming", "sub": "At eleven. It dropped off before it could say who.", "at": "@Maureen", "day": 6, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day six", "The good cups"), "do": _six},
 		{"id": "room8", "goal": "Clean Room 8", "sub": "Applause. Then a buzzer. Then more applause.", "at": "door8", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("gameshow", "The Desert Game Show")}]
 	out += d._dream("gameshow")
 	out += [
@@ -55,7 +55,7 @@ func steps() -> Array:
 		{"id": "nell", "goal": "Help Nell with the phones", "sub": "They've all gone at once.", "at": "@Nell", "hour": 14.5, "do": _nell},
 		{"id": "story", "goal": "Get a bedtime story", "sub": "It's next on the list. Pim's got a printing press.", "at": "@Pim", "hour": 19.5, "do": _story},
 		{"id": "sleep6", "goal": "Go to bed", "sub": "Take the paper.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
-		{"id": "hall6", "place": "hall", "goal": "Read it to Room 11", "at": "door11", "verb": "Sit down and read", "do": _hall6},
+		{"id": "hall6", "place": "hall", "goal": "Read it to Room 11", "sub": "It's a hundred and eleven years. Start with the headline.", "at": "door11", "verb": "Sit down and read", "do": _hall6},
 		{"id": "dawn7", "place": "hall", "goal": "Wake up", "sub": "You're in the hallway. It's morning in it.", "start": _asleep, "at": "towel", "verb": "Sit up", "do": _dawn},
 	]
 	out += s.later.steps()
