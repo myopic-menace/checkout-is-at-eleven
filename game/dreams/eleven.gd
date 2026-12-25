@@ -190,7 +190,7 @@ func _other(_id: String) -> void:
 	Sound.music("eleven")
 	g.cam(Vector3(76, 6, 14), 36.0)
 	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath. There's a farm on its shoulder. Someone in it's putting the laundry out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned round to say look, and you weren't THERE."],
-		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of FENCES."]])
+		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of FENCES. I owe Kansas a water tower."]] + _signed())
 	g.cam(Vector3(34, 5, 20), 36.0)
 	await g.talk([["Room 11", "..."], ["Room 11", "...i only sat down for a minute..."], ["The Other One", "I know you did."], ["Room 11", "...i was going to get up. i was going to be all ready. i've been so... i thought you'd be..."], ["The Other One", "Is that my PILLOW?"], ["Room 11", "..."], ["Room 11", "...i plumped it..."]])
 	g.cam(Vector3(76, 6, 14), 36.0)
@@ -198,6 +198,14 @@ func _other(_id: String) -> void:
 	Sound.play("win")
 	g.cam_back()
 	after("eleven_other")
+
+
+## It read what you put up out front. It's read it very carefully.
+func _signed() -> Array:
+	if not G.flags.has("board"): return []
+	var b := str(G.flags.board)
+	return ["It gets something out of its pocket. It's a piece of paper about as big as a field. It's written down what it said on the sign, so as not to get it wrong."] + {"COME IN CLIVE": [["The Other One", "It said COME IN CLIVE. So I waited a bit, by the road. I didn't like to go in front of him."], ["You", "...There isn't a Clive."], ["The Other One", "Oh! Well, he's missing out."]],
+		"COME IN ITS DRY": [["The Other One", "It said COME IN, IT'S DRY. I wiped my feet. I'm afraid that was Oklahoma."]], "CANDY COME IN": [["The Other One", "It said CANDY. I thought, that's either very kind, or it's a trap. And I thought, well, I've come this far."]]}.get(b, [["The Other One", "It said \"%s.\"" % b], ["The Other One", "I thought about that all the way from Nebraska."]])
 
 
 func _bed(_id: String) -> void:

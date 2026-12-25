@@ -346,7 +346,7 @@ func _ask11(_id: String) -> void:
 	g.cam_back()
 	await g.talk([["Maureen", "And it lay down, and it yawned. And that's never quite finished, has it. You're looking at it. MIND THE GAP."], ["You", "So everybody who sleeps here..."], ["Maureen", "Catches it. Yes. They're catching, yawns."],
 		["Maureen", "Four generations we've kept it asleep. Warm milk down the drains. That song on the jukebox. Because if it ever wakes up and sits UP..."], ["You", "Maureen. It said sorry. It thinks it's overslept."], ["Maureen", "..."],
-		["You", "The last housekeeper. Did they go in there?"], ["Maureen", "I sent them down with a clean towel."], ["Maureen", "The towel came back."], ["Maureen", "Go to bed, love. Whatever it is you're thinking of doing, you'd have to do it there anyway."]])
+		["You", "The last housekeeper. Did they go in there?"], ["Maureen", "I sent them down with a clean towel."], ["Maureen", "It was one of my good towels."], ["Maureen", "Go to bed, love. Whatever it is you're thinking of doing, you'd have to do it there anyway."]])
 
 
 func _hall3(_id: String) -> void:
