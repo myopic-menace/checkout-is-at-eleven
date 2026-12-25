@@ -167,7 +167,7 @@ func _quiz(_id: String) -> void:
 		"cheers": ["CORRECT! They've done this BEFORE!", "YES! Listen to those PRICKLES!", "RIGHT! I'd have said NINE!", "CORRECT! Who IS this person?", "YES! I'm FURIOUS! I'm DELIGHTED!"], "jump": "TEN! ...That's MY question. I've buzzed at my own QUESTION."}))
 	_clap()
 	await g.talk([["Burt", "You're good at this. I've never got past the first one. I always ask to see the rules."]] if how > 0.5 else [["The Host", "I WON! I've never WON! Is that ALLOWED?"], ["Burt", "No."]])
-	var i := await g.ask("The Host", "Question one! What's the capital of Tuesday?", ["Wednesday Eve.", "It hasn't got one. It rents.", "Burt?"])
+	var i := await g.ask("The Host", "Question one! What's the capital of Tuesday?", ["Wednesday Eve.", "It doesn't have one. It rents.", "Burt?"])
 	_clap()
 	await g.talk([["The Host", ["CORRECT! Population: tired!", "CORRECT! And the landlord's a MONDAY!", "It's BURT! The capital of Tuesday IS Burt! Nobody's EVER got that!"][i]]])
 	i = await g.ask("The Host", "Question two! How many towels is TOO MANY towels?", ["There's no such thing.", "Nine.", "Is this about my cart?"])

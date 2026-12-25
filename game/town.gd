@@ -541,6 +541,7 @@ func chat(who: String) -> void:
 			return
 		new = l
 	had.append(str(new[0]))
+	if had.size() >= l.size(): _seen[k + " all"] = true
 	await g.talk(new[0] if new[0] is Array else [[who, new[0]]])
 
 
@@ -553,9 +554,7 @@ const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still her
 
 ## Whether they've said everything they had for today, in the morning or since.
 func heard(who: String) -> bool:
-	var n := 0
-	for w: String in ["am", "pm", "eve"]: n += int(_seen.get("%s%d%s" % [who, G.day + s.rounds.season.rested(), w], 0))
-	return n >= s.days.lines(who).size()
+	return _seen.has("%s%d all" % [who, G.day + s.rounds.season.rested()]) or s.days.lines(who).is_empty()
 
 
 # ---------------------------------------------------------------- the hallway

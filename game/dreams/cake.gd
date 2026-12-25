@@ -208,7 +208,7 @@ func _speech(_id: String) -> void:
 		for k in 6: _big.create_tween().tween_callback(Sound.play.bind("ding", -4.0 - k, [0.7, 0.9, 0.8][k % 3])).set_delay(0.2 + k * 0.55)
 	await g.talk(["The bells go. The big rings on the top turn around, and ring. That's what they were for."])
 	await _birthday()
-	await g.talk(["A bun in a very good hat holds out its hand. It hasn't got a hand. It holds out its cream.", ["Reggie", "Madam. I warn you. I lead."]])
+	await g.talk(["A bun in a very good hat holds out its hand. It doesn't have a hand. It holds out its cream.", ["Reggie", "Madam. I warn you. I lead."]])
 	g.cam_back()
 	node("bed").visible = true
 

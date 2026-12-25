@@ -311,7 +311,7 @@ func _plinth(_id: String) -> void:
 	var i := await g.ask("You", "What goes on the plinth?", ["Bev's cup. The chipped one.", "A globe with nobody's name on it", "The first thing it asked for"])
 	G.flags["museum_piece"] = i
 	Sound.play("chime")
-	await g.talk([["You haven't got it with you. You've only got to think of it, though, and there it is. There's a bit of lipstick on the rim, and it's still warm."], ["You shake it, and set it down. It isn't a mesa in there. It's just the street, about four in the afternoon, with everybody on it."], ["It's a bit of ceiling. It says, \"1. A GLASS OF WATER, IF YOU'RE UP.\" It says it as if it's sorry to be a bother."]][i])
+	await g.talk([["You don't have it with you. You've only got to think of it, though, and there it is. There's a bit of lipstick on the rim, and it's still warm."], ["You shake it, and set it down. It isn't a mesa in there. It's just the street, about four in the afternoon, with everybody on it."], ["It's a bit of ceiling. It says, \"1. A GLASS OF WATER, IF YOU'RE UP.\" It says it as if it's sorry to be a bother."]][i])
 	after("museum_plinth")
 	await g.talk([["Kit", "Oh."], ["Kit", "That isn't worth ANYTHING."], ["Kit", "Get the rope. Get the GOOD rope."], ["The Attendant", "If I might. If nobody minds. I'd like to look at that one sitting DOWN."], "Nobody knows how it does it. It just sort of leans, and sighs, and is a chair. It's got the best view in the house."])
 

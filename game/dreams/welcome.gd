@@ -16,7 +16,7 @@ const ALL := {
 	"exam": ["d_desk", {}, 1.0, "A desk, on its way out", "creep", "You could swear that desk was further away.", "There's nobody in it. It's edging toward the door. You didn't see a thing."],
 	"garden": ["d_sprout", {"n": 0}, 0.8, "Somebody who's come early", "hop", "\"Are we late? Are we EARLY? I've been up since MARCH!\"", "It's brought a chair, and a blanket, and its mother."],
 	"museum": ["d_label", {}, 1.0, "A label", "", "\"A VISITOR,\" says the label. \"LATE HOUSEKEEPING PERIOD.\"", "There's some more, lower down. \"CART: ORIGINAL. EXPRESSION: LATER.\""],
-	"balloon": ["d_balloon", {"a": "e8b040", "b": "f4e8d0"}, 0.3, "A small balloon", "hop", "\"BEEP,\" says a small balloon. It hasn't got a horn. It's doing it itself.", "It says MILK'S GONE UP. It has, too. It's about four feet up."]}
+	"balloon": ["d_balloon", {"a": "e8b040", "b": "f4e8d0"}, 0.3, "A small balloon", "hop", "\"BEEP,\" says a small balloon. It doesn't have a horn. It's doing it itself.", "It says MILK'S GONE UP. It has, too. It's about four feet up."]}
 
 var d: Dream
 var n: Node3D

@@ -91,7 +91,7 @@ func _bus() -> Array:
 	_who("Odette", 70.0, 37.5, 0, "sit")
 	var bus := _put("d_latebus", 88.0, 41.2, 270)
 	_look(70.0, 38.8, 9.5)
-	return ["There's somebody on the bench by the diner. She hasn't got a suitcase.", func() -> void:
+	return ["There's somebody on the bench by the diner. She doesn't have a suitcase.", func() -> void:
 		Sound.play("whoosh", -10.0, 0.6)
 		await _glide(bus, Vector3(74.0, bus.position.y, 41.2), 2.0), "The last bus stops. It opens its doors. It waits.", func() -> void: _who("Odette", 70.0, 37.5, 0, "sit").pose = "sit", "Odette looks at it the way you'd look at a duck.",
 		func() -> void: await _glide(bus, Vector3(52.0, bus.position.y, 41.2), 2.2), "It goes all the way around the block, and comes past again, slower. It's never been turned down before."]
