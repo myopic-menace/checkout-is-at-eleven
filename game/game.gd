@@ -697,11 +697,11 @@ func _come_in(dt: float, eye: Node3D) -> float:
 ## How big somebody is, whichever way's the longest. Measured once.
 func _size(b: Node3D) -> float:
 	if b is Person: return 1.7 * b.scale.y
-	if not b.has_meta("size"):
+	if not b.has_meta("how_big"):
 		var most := 0.0
 		for v: VisualInstance3D in b.find_children("*", "GeometryInstance3D", true, false): most = maxf(most, (v.global_transform * v.get_aabb()).size[(v.global_transform * v.get_aabb()).size.max_axis_index()])
-		b.set_meta("size", most)
-	return b.get_meta("size")
+		b.set_meta("how_big", most)
+	return b.get_meta("how_big")
 
 
 var _side_step := Vector3.INF
