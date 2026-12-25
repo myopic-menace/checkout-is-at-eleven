@@ -80,7 +80,7 @@ func _mavis(_id: String) -> void:
 	g.cam(Vector3(46, 7, 18), 54.0)
 	await g.talk(["Room 1 is where the singing's coming from. You'd thought it was the pipes.", "It's mountains. It's a row of them, as big as mountains are, with their eyes shut and their mouths open, holding a note."])
 	g.cam_back()
-	await g.talk([["Mavis", "Hello, dear! They asked if I'd do it, and I didn't have my ears in, so I said \"lovely\"."], ["You", "Do what?"], ["Mavis", "Well, I thought it was a raffle. I've got a ticket. Pink. Forty-one."], "The mountains are looking at her. As much as you can with your eyes shut.", ["Mavis", "They've been holding that one note since I got here. I think they're waiting to be told the next one."],
+	await g.talk([["Mavis", "Hello, dear! They asked if I'd do it, and I didn't have my ears in, so I said \"lovely\"."], ["You", "Do what?"], ["Mavis", "Well, I thought it was a raffle. I've got a ticket. Pink. Sixty-six."], "The mountains are looking at her. As much as you can with your eyes shut.", ["Mavis", "They've been holding that one note since I got here. I think they're waiting to be told the next one."],
 		["Mavis", "Only they can't hear me! I said, \"One, two, three,\" very nicely. It's snow. They've got it packed in both sides."], ["You", "So they can't hear you, and you can't hear them."], ["Mavis", "Lovely."]])
 
 
@@ -172,7 +172,7 @@ func _second(_id: String) -> void:
 	await g.talk(["The snow comes off the pines. The river stops to listen. Somewhere a long way below the river, something very large hums the next line, a bit flat, and doesn't wake up.", ["Mavis", "Who's THAT on the bottom?"], ["You", "I think that's Room 11."], ["Mavis", "Well, he can come again."]])
 	g.cam(Vector3(AT[0][0], 4, AT[0][1] + 4.0), 34.0)
 	await g.wait(1.2)
-	await g.talk(["The bass opens one eye. It clears its throat. A road closes, somewhere.", "\"Pink ticket,\" it says. \"Number forty-one.\"", ["Mavis", "That's ME!"], "It WAS a raffle. First prize is the goat."])
+	await g.talk(["The bass opens one eye. It clears its throat. A road closes, somewhere.", "\"Pink ticket,\" it says. \"Number sixty-six.\"", ["Mavis", "That's ME!"], "It WAS a raffle. First prize is the goat."])
 	if int(G.flags.get("choir_told", -1)) == 2: await g.talk([["The Smallest Mountain", "(from a very long way up) She WON! You said! Did she WIN? She WON!"]])
 	g.cam_back()
 
