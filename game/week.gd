@@ -22,7 +22,7 @@ func steps() -> Array:
 		{"id": "dotty", "goal": "See how Dotty is", "at": "@Dotty", "cart": true, "day": 4, "hour": 11.0, "do": _dotty},
 		{"id": "doris", "goal": "Help Doris", "sub": "There's shouting in the laundry.", "at": "@Doris", "hour": 14.5, "do": _doris},
 		{"id": "mittens", "goal": "Catch nine mittens", "sub": "Washer 2's had a litter.", "start": _mittens, "live": _catching, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _mittened},
-		{"id": "slip", "goal": "See what's come through the mail slot", "sub": "It's in the lobby, with Otis. It brought the mail slot with it.", "at": "@Otis", "hour": 20.5, "do": _slip},
+		{"id": "slip", "goal": "See what's come through the mail slot", "sub": "Otis has got it in the lobby. It brought the mail slot with it.", "at": "@Otis", "hour": 20.5, "do": _slip},
 		{"id": "water", "goal": "Fetch a glass of water", "sub": "A big one. You'd better ask the pool.", "at": "pool", "verb": "Fill it up", "do": _water},
 		{"id": "sleep4", "goal": "Go to bed", "sub": "Careful. It's a full glass.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall4", "place": "hall", "goal": "Take it to Room 11", "sub": "Two hands. Don't run.", "at": "door11", "verb": "Leave it outside", "do": _hall4},
@@ -107,7 +107,7 @@ const BIG := "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in
 # ---------------------------------------------------------------- day four
 
 func _four(_id: String) -> void:
-	await g.talk([["Maureen", "You've been in there. In 11. I can tell, you've got a look. My mother had it."], ["You", "It wants a wake-up call. For eleven."], ["Maureen", "Eleven WHEN?"], ["You", "It didn't say."], ["Maureen", "...Then we've got till it does."], ["You", "There's writing on the wall down there. It's signed C."], "She puts the top back on her pen. She does it twice.", ["Maureen", "That'll be Constance."], ["You", "Was Constance the last housekeeper?"], ["Maureen", "We don't discuss Constance."],
+	await g.talk([["Maureen", "You've been in there. In 11. I can tell, you've got a look. My mother had it."], ["You", "It wants a wake-up call. For eleven."], ["Maureen", "Eleven when?"], ["You", "It didn't say."], ["Maureen", "...Then we've got till it does."], ["You", "There's writing on the wall down there. It's signed C."], "She puts the top back on her pen. She does it twice.", ["Maureen", "That'll be Constance."], ["You", "Was Constance the last housekeeper?"], ["Maureen", "We don't discuss Constance."],
 		["Maureen", "I'll tell you what we do. We do the beds. Nothing bad ever happened to anybody while the beds were being done."], ["Maureen", "Leon's not been out for his swim, and there's sand coming under his door. Room 4. Then there's Dotty."]])
 
 
@@ -175,7 +175,7 @@ func _hall4(_id: String) -> void:
 # ---------------------------------------------------------------- day five
 
 func _five(_id: String) -> void:
-	await g.talk([["Maureen", "The pool's an inch down, and there's a ring round the valley. Pim's measured it. What did you do?"], ["You", "I took it a glass of water."], ["Maureen", "You took it..."], ["Maureen", "Four generations. Lullabies in the jukebox, milk down the drains. Nobody opens a window without asking me."], ["Maureen", "And nobody ever took it a glass of WATER?"],
+	await g.talk([["Maureen", "The pool's an inch down, and there's a ring round the valley. Pim's measured it. What did you do?"], ["You", "I took it a glass of water."], ["Maureen", "You took it..."], ["Maureen", "Four generations. Lullabies in the jukebox, milk down the drains. Nobody opens a window without asking me."], ["Maureen", "And nobody ever took it a glass of water?"],
 		["You", "Did anybody ask?"], ["Maureen", "..."], ["Maureen", "Room 5. Imani. She's been laughing since two, and the wall's going in and out. Then Flo's in 7, and she's let the weather in."]])
 
 
@@ -253,7 +253,7 @@ func _corner(_id: String) -> void:
 
 func _tuckin(_id: String) -> void:
 	g.cam(Vector3(92, -2, 26), 32.0)
-	await g.talk(["It's flapping. You've always thought it was the flag.", "It's about an acre of ground, with pines on it, and one corner's come untucked and is hanging down into the Gap.", "Well. You've done smaller. You've done ones with people from Ohio in them."])
+	await g.talk(["It's flapping. You've always thought it was the flag.", "An acre of ground, with pines on it, has come untucked at one corner and is hanging down into the Gap.", "Well. You've done smaller. You've done ones with people from Ohio in them."])
 	await g.play(Small.Bed.new({"who": "the valley"}))
 	g.stage.shake = 0.8
 	Sound.play("boom", -8.0, 0.6)
@@ -346,11 +346,11 @@ func news() -> Array:
 
 
 const TALK := {
-	"Maureen": {4: ["Have a cookie. I'm having a think. I've not had one since my wedding.", "It said PLEASE. Nobody's said please since the ice machine went in."], 5: ["A glass of water. I could kick myself. I'd need somebody to hold my cardigan."], 6: ["I got the good cups out. There's one that's always been too big. I thought it was a planter."]},
+	"Maureen": {4: ["Have a cookie. I'm having a think. I've not had one since my wedding.", "It said please. Nobody's said please since the ice machine went in."], 5: ["A glass of water. I could kick myself. I'd need somebody to hold my cardigan."], 6: ["I got the good cups out. There's one that's always been too big. I thought it was a planter."]},
 	"Otis": {4: ["I slept! I slept ALL DAY! Somebody else dreamed for me!"], 5: ["It's got lovely handwriting. You just have to stand on the roof."], 6: ["I read it the shipping news last night, through the vent. It said \"ooh\"."]},
 	"Nell": {4: ["Someone called for Room 11. A long way off. The line was all wind.", "I said they were asleep. It said, \"Still?\""], 5: ["It's a new booking. No name. Under \"arriving\", it says \"presently\".", "It wants a double. I said, we've only the one big bed, and somebody's in it."], 6: ["My hair's gone flat on one side. That's not me. That's a change in the AIR."]},
 	"Walt": {4: ["That's not a bearing. I've been in washers thirty years. I know a bearing."], 5: ["There's a tide mark round the parking lot. I've got a brush, but I haven't got a BRUSH brush."], 6: ["Every door shuts now. First time. They go \"click\". I stood there an hour, clicking."]},
-	"Mae": {4: ["I had a pan boil over and it was only LUKEWARM. The sea's got into everything."], 5: ["Somebody that size, and we've been sending it SOUP. I'm doing a pie. I'll need the swimming pool."], 6: ["The big pie's in. I've got it in the kiln. We haven't got a kiln. I've got it in the CLINIC."]},
+	"Mae": {4: ["I had a pan boil over and it was only lukewarm. The sea's got into everything."], 5: ["Somebody that size, and we've been sending it soup. I'm doing a pie. I'll need the swimming pool."], 6: ["The big pie's in. I've got it in the kiln. We haven't got a kiln. I've got it in the clinic."]},
 	"Bev": {4: ["On the house, hon. The house insisted.", [["Bev", "That plate? That's eggs over easy. I'm keeping it for somebody, hon. They said \"back in five minutes\"."], ["You", "When was that?"], ["Bev", "June."], ["Bev", "I turn it round every morning. So it doesn't think I've forgotten."]]], 5: ["Its favorite song's button eleven. It's all button eleven. I've had that tune in my head since I was born."], 6: ["It's gone lovely and still. I put a cup down and it STAYED."]},
 	"Kit": {4: ["I've started a card that says THINKING OF YOU, IN MY SLEEP. Too much?", "If you've got tips burning a hole, I do things for carts now. You'd be amazed what people do for a cart."], 5: ["You got a globe out of a DREAM? I get mine from a man in Reno."], 6: ["I've sold out of pillows to a pillow."]},
 	"Gil": {4: ["Fifteen dollars. They're rested."], 5: ["If anybody asks, it's always been able to walk. It's EXTRA."], 6: ["WORLD'S LARGEST LIVE PILLOW. Do not feed. Do feed. She likes thistles."]},
@@ -359,7 +359,7 @@ const TALK := {
 	"Doris": {4: ["You bring me any odd socks, dear. I've got a drawer. It sighs."], 5: ["All nine mittens took a bottle. I'm beat."], 6: ["No draft! I can hang out facing EITHER WAY!"]},
 	"Pim": {4: ["Front page is \"WET\". Page two is \"WHY\"."], 5: ["I measured the pool with a goose. It's one goose down."], 6: ["I've been asked to cover EVERYTHING. That's my whole BEAT!"]},
 	"Mavis": {4: ["Still here! I've extended.", "I dreamed I was in the parking lot. I was very good at it."], 5: ["My teeth moved an inch in the glass. I said good morning to them."], 6: ["I've taken my curlers out. I feel like a flag."]},
-	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["It's an inch shallower and it's still up to my neck. That's friendship."]},
+	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["An inch shallower, and it's still up to my neck. That's friendship."]},
 	"Flo": {4: ["I waved from the top. Did you see? It waved back. The trees did."], 5: ["Sat down for ten minutes. ELEVEN, now."], 6: ["I've got a blister. From a BENCH. I've never been so proud."]},
 	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["It's a cloud! It's over my bed! It's called Brian!"]},
 	"June": {4: ["Five stars. Don't tell anyone."], 5: ["The snow under Room 7's door is crisp, seasonal, and in my shoe."], 6: ["Eleven."]},
