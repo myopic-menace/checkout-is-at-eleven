@@ -210,6 +210,9 @@ func chat(who: String) -> bool:
 	if k != "" and G.flags.get("note", {}).get("to", "") == k: # whoever it's from might have been last week's, and it's still a note
 		await _deliver(_theirs(q, k), k)
 		return true
+	if who == "Nell" and G.flags.get("bags", {}).has("a") and s.rounds.season.rested() > int(G.flags.bags.day) + 1:
+		await _bags_home()
+		return true
 	if q.is_empty(): return await _gossip(who)
 	var o := other(q, k)
 	var day: int = s.rounds.season.rested()
@@ -300,9 +303,6 @@ func _short(t: String) -> String:
 
 ## Somebody who isn't in it, and has an opinion. Once a day each.
 func _gossip(who: String) -> bool:
-	if who == "Nell" and G.flags.get("bags", {}).has("a") and s.rounds.season.rested() > int(G.flags.bags.day) + 1:
-		await _bags_home()
-		return true
 	if who not in Tempers.TELLERS or all().is_empty() or s._seen_lines.has("told_%s%d" % [who, s.rounds.season.rested()]): return false
 	s._seen_lines["told_%s%d" % [who, s.rounds.season.rested()]] = 1
 	var q: Dictionary = all()[(hash(who) + s.rounds.season.rested()) % all().size()]
