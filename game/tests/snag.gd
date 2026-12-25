@@ -265,6 +265,7 @@ func press() -> void:
 func talk() -> void:
 	var p := await to("town")
 	g.set_process(true)
+	g.ride.fetched = true # it's come along
 	var across := g.stage.cam.global_basis.x
 	var toward := Vector3(1, 0, 1).normalized()
 	var n := 0
@@ -284,6 +285,15 @@ func talk() -> void:
 				g.busy = 0
 				g.put_you(from, rad_to_deg(atan2(-side.x, -side.z)))
 				for i in 40: await get_tree().process_frame
+				g.talk([[who, "Beds first."]]) # a word needn't bring the camera in, but the cart moves all the same
+				g.cart.position = q.position + toward * 0.9
+				for i in 60: await get_tree().process_frame
+				if g.cart.visible and absf((g.cart.position - q.position).dot(across)) < 0.7 and (g.cart.position - q.position).dot(toward) > 0.0 and (g.cart.position - q.position).dot(toward) < 2.2:
+					cart += 1
+					if has("list"): print("  CART, one line, ", who, " at ", int(hour))
+				for i in 4:
+					g.ui.advanced.emit()
+					await get_tree().process_frame
 				g.talk([[who, "Beds first. Everything else is only what happens between beds."], ["You", "Right."]])
 				for i in 90: await get_tree().process_frame
 				n += 1
@@ -306,5 +316,23 @@ func talk() -> void:
 				for i in 12:
 					g.ui.advanced.emit()
 					await get_tree().process_frame
+	var spots := 0 # and what you've come for, with the cart parked on it
+	for id: String in p.things.keys():
+		if id.begins_with("@") or not p.things.has(id) or not is_instance_valid(p.things[id].node) or not (p.things[id].node as Node3D).is_visible_in_tree(): continue
+		var at: Vector3 = p.things[id].at * Vector3(1, 0, 1)
+		var from := p.nearest_free(at + toward * 1.0)
+		if from.distance_to(at) > 2.4: continue
+		g.busy = 0
+		g.put_you(from, 225.0)
+		g.story.now = {"id": "ninth", "goal": "", "at": id}
+		g.cart.position = at + toward * 0.3
+		g._trail = []
+		for i in 60: await get_tree().process_frame
+		var c := (g.cart.position - at) * Vector3(1, 0, 1)
+		spots += 1
+		if g.cart.visible and absf(c.dot(across)) < 0.7 and c.dot(toward) > -0.4 and c.dot(toward) < 2.2:
+			cart += 1
+			if has("list"): print("  CART on ", id)
+	print("SPOTS ", spots)
 	print("TALKS %d: %d not in the picture, %d with you in something, %d with you in the way, %d with the cart in the way" % [n, far, stuck, hid, cart])
 	done(n > 40 and far == 0 and stuck == 0 and hid * 12 <= n and cart * 12 <= n, "you can see who you're talking to")

@@ -140,6 +140,14 @@ func _open(g: Game, what: String) -> void:
 		"board": g.story.rounds.sandbox.page(false)
 		"motel": g.story.rounds.sandbox.page(true)
 		"field": g.story.rounds.sandbox.field.page(g.close_top)
+		_ when what.begins_with("with "): # standing with somebody, and they've got something to say
+			var who := what.trim_prefix("with ")
+			g.put_you(g.place.nearest_free(g.place.things["@" + who].at + Vector3(0.9, 0, 0.9)))
+			for k in 20: await get_tree().process_frame
+			g.busy += 1
+			await g._out_of_the_way(g.place.folk[who])
+			g.talk([[who, "Hello. This is about as much as anybody says at once, so that you can see my face."], ["You", "Hello."]])
+			for k in 150: await get_tree().process_frame
 		_ when what.begins_with("say "): g.ui.say(what.trim_prefix("say "), "Hello. This is about as much as anybody says at once, so that you can see my face.")
 		_ when what.begins_with("mime "): # the hill, acting something out: wave@town@88,34=mime walk
 			var f: Finale = g.story.finale
