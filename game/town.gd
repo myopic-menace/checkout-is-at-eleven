@@ -247,18 +247,77 @@ func jobs() -> Array:
 	return out
 
 
+## Where each of the places is, for saying what's by what: [its name, how much of the town it takes up].
+const GROUND := [["the lobby", Rect2(50, 4, 12, 14)], ["Rooms 1 to 4", Rect2(6, 13, 7, 20)], ["Rooms 5 to 12", Rect2(12, 7, 35, 7)], ["the laundry", Rect2(65, 8, 9, 9)], ["the clinic", Rect2(77, 9, 10, 8)], ["the diner", Rect2(57, 25, 15, 11)],
+	["the gift shop", Rect2(75, 26, 11, 10)], ["the pool", Rect2(24, 22, 10, 6)], ["the bus stop", Rect2(7, 44, 3, 3)], ["the edge", Rect2(90, 4, 3, 40)], ["the big pillow", Rect2(35, 46, 4, 4)], ["the cabins", Rect2(53, 47, 29, 7)]]
+
+
 ## The nearest place with a name.
 func whereabouts(id: String) -> String:
-	if G.place != "town" or p == null or not p.things.has(id): return ""
+	return near_to(p.things[id].at) if G.place == "town" and p != null and p.things.has(id) else ""
+
+
+func near_to(at: Vector3) -> String:
 	var best := ""
 	var far := INF
-	for q: Array in PLACES:
-		var d: float = p.things[id].at.distance_to(q[1])
+	for q: Array in GROUND:
+		var r: Rect2 = q[1]
+		var d := Vector2(at.x, at.z).distance_to(Vector2(at.x, at.z).clamp(r.position, r.end))
 		if d < far:
 			far = d
 			best = q[0]
-	if p.things[id].at.z > 41.0 and far > 9.0: return "the road, on the far side"
-	return best if best.begins_with("Rooms") else "the " + best.trim_prefix("The ").to_lower()
+	return best
+
+
+## The same, as an address: "In the diner", "By the pool".
+func address(at: Vector3) -> String:
+	var near := near_to(at)
+	var r := p.room_at[clampi(int(at.z), 0, p.d - 1) * p.w + clampi(int(at.x), 0, p.w - 1)]
+	return ("Out by " if near == "the edge" else "By " if r < 0 else "In ") + near
+
+
+func address_of(id: String) -> String:
+	if G.place != "town" or p == null or not p.things.has(id): return ""
+	return near_to(p.things[id].at) if id.begins_with("door") and not s.cabins.DOORS.has(id) else address(p.things[id].at)
+
+
+## How far it is on foot, and which way: "40 steps east".
+func way_to(at: Vector3) -> String:
+	var me := g.you.position * Vector3(1, 0, 1)
+	var to := at * Vector3(1, 0, 1)
+	if me.distance_to(to) < 3.0: return "Right here"
+	var far := 0.0
+	var was := me
+	for q: Vector3 in p.path(me, to) + PackedVector3Array([to]):
+		far += was.distance_to(q * Vector3(1, 0, 1))
+		was = q * Vector3(1, 0, 1)
+	var points := ["east", "southeast", "south", "southwest", "west", "northwest", "north", "northeast"]
+	return "%d steps %s" % [maxi(5, roundi(far * 1.4 / 5.0) * 5), points[posmod(roundi(atan2(to.z - me.z, to.x - me.x) / (PI / 4)), 8)]]
+
+
+## Everywhere on the map there's something to do: where, what, whose it is, what it is to the arrow, and whether that's what the arrow's on.
+func marks() -> Array:
+	var out := []
+	var f := s.follow()
+	var goal: String = s.now.get("goal", "")
+	var story := []
+	if goal != "" and s.rounds.day.rule() != "lost": # it's no good asking the map, that day
+		for id: String in s.targets(s.now): if not s.now.get("hide", false) and s.wants(id) and p.things.has(id): story.append([id, p.things[id].at])
+		if story.is_empty() and s.now.has("arrow"):
+			var to: Variant = s.now.arrow.call()
+			if to != null: story.append(["", to])
+	for q: Array in story: out.append({"at": q[1], "goal": goal, "name": _short(q[0]), "id": "story", "on": f.is_empty(), "thing": q[0]})
+	if not s.rounds.bell.on:
+		for q: Dictionary in jobs(): if p.things.has(q.at): out.append({"at": p.things[q.at].at, "goal": q.goal, "name": _short(q.at), "id": q.id, "on": q.id == f.get("id", ""), "thing": q.at})
+		var said := {}
+		for q: Array in s.between.notes(): if q.size() == 3: said[q[2].trim_prefix("at:")] = q[0]
+		for id: String in s.between.errands() + (s.cabins.doors() if s.fixup.quiet() else []): if p.things.has(id): out.append({"at": p.things[id].at, "goal": said.get(id, "Look in on " + _short(id)), "name": _short(id), "id": "", "on": false, "thing": id})
+	for q: Dictionary in out: q["far"] = q.at.distance_to(g.you.position)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.on if a.on != b.on else a.far < b.far) # what the arrow's on, and then whatever's nearest
+	return out
+
+
+func _short(id: String) -> String: return "" if not p.things.has(id) else String(p.things[id].name)
 
 
 ## All there is to know, sorted: [what it says, whether it's done, and what it is to the arrow, if the arrow can go there]. The ones with a
@@ -272,22 +331,21 @@ func notes() -> Array:
 		for q: Array in l: (far if q[1] else open_).append(q)
 	if s.now.get("goal", "") != "": now_.append([s.now.goal, false, "story"])
 	for q: Dictionary in jobs():
-		var near := whereabouts(q.at)
 		if q.id in ["trouble", "night", "unlike"]: continue
-		(now_ if q.id in ["post", "box", "first", "call"] else folk).append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
+		(now_ if q.id in ["post", "box", "first", "call"] else folk).append([q.goal, false, q.id])
 	sort.call(s.favors.notes() + s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
-	else: now_.append(["The diner's menu does something to your dreams, they say", false])
+	else: now_.append(["The diner's menu does something to your dreams, they say", false, "at:menu"])
 	# people
 	if s.regulars.expecting() != "": folk.append([s.regulars.expecting(), false])
 	sort.call(s.between.notes() + s.calls.notes(), folk)
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
-		folk.append(["Walt's got a list of what needs mending, by the laundry", s.fixup.many() == Fixup.JOBS.size()])
-		folk.append(["Kit does things for carts, if you've got tips to spend", false])
+		folk.append(["Walt's got a list of what needs mending", s.fixup.many() == Fixup.JOBS.size(), "at:works"])
+		folk.append(["Kit does things for carts, if you've got tips to spend", false, "at:@Kit"])
 	# things to find
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Kinds of soap, in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 else ""], soaps == 6])
@@ -451,7 +509,7 @@ func use(id: String) -> bool:
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
 		g.give(k)
-		await g.talk(["%s. That's somebody's. (The pink arrow points to whose. It's in your notes, too.)" % Keeps.called(k)])
+		await g.talk([("%s. That's somebody's. " % Keeps.called(k)) + ("(The pink arrow points to whose. It's in your notes, too.)" if UI.arrowed() else "(Your notes say whose.)")])
 		return true
 	if id.begins_with("@"):
 		await chat(id.substr(1))

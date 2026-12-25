@@ -101,7 +101,6 @@ class Strings extends Mini:
 				text(Vector2(x.x, a.position.y + 560), "Before that", 20, UI.DIM)
 				var p: Dictionary = o.past[at % o.past.size()]
 				text(Vector2(x.x, a.position.y + 588), "Week %d: %s and %s%s" % [p.n, p.a, p.b, {"row": " didn't speak", "sweet": ", hand in hand", "pals": " got on"}.get(p.kind, " nodded")], 21, UI.TEXT)
-		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look around     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("d8b898"))
 
 	const LIKES := {"joke": "a joke", "tea": "a cup of tea", "plain": "straight talk", "quiet": "a bit of quiet"}
 	func _known(k: Dictionary) -> String:
@@ -264,7 +263,6 @@ class Catalogue extends Mini:
 				if n >= 0 and n < o.m.level(q): had = q
 				n -= o.m.level(q)
 			draw_circle(x + Vector2(10 + i * 26, 528), 9, Color(Manner.INK[had]) if had != "" else Color(1, 1, 1, 0.12))
-		middle(Vector2(size.x / 2 - 240, a.end.y - 16), "%s  choose     %s  close" % [Controls.key("move"), Controls.key("back")], 21, UI.DIM)
 
 
 ## Hold to pour, let go at the line, and then put the right thing on the top. It's a minute, and people keep coming.

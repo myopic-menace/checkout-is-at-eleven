@@ -198,7 +198,7 @@ func _harlan(_id: String) -> void:
 	g.postcard()
 	await g.talk([["Harlan", "I keep thinking about a duck."], ["You", "What sort of a duck?"], ["Harlan", "Burnt."], "He thinks about it some more.", ["Harlan", "I'm going to go sit in the truck a minute, and make a call. I don't know what I'm going to say. I'm going to open with the duck."], "Room 7 is next. There's a card on the door, in very bad handwriting."])
 	g.give("key7")
-	if s.fixup.first(): g.ui.toast("Walt's got an idea for that tip", "He's by the ice machine. The pink arrow's him.", UI.PINK)
+	if s.fixup.first(): g.ui.toast("Walt's got an idea for that tip", "He's by the ice machine." + (" The pink arrow's him." if UI.arrowed() else ""), UI.PINK)
 
 
 func _biscuit(_id: String) -> void:

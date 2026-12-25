@@ -332,7 +332,7 @@ func _act(dt: float) -> void:
 		to = st.bot.call()
 		if g.story.dream() and g.story.dream().p == g.place: to = g.story.dream().via(to)
 	elif want != "" and (st.get("hide", false) or st.get("one", false) or id_of_rest(st)): to = g.place.things[want].at
-	elif g.ui.target != null: to = g.ui.target
+	elif g.ui.target != null: to = g.ui.next if g.ui.next != null else g.ui.target # it can see there's a lift
 	elif want != "" and g.place.things.has(want): to = g.place.things[want].at
 	elif G.place == "hall": to = g.you.position + Vector3(0, 0, -8)
 	if to == null:
