@@ -179,9 +179,11 @@ func _come() -> void:
 	if not is_instance_valid(_ball): return
 	_ball.visible = true
 	if _ball.position.distance_to(HOME) < 4.0: _ball.position = Vector3(60, 4.0, 36)
+	g.busy += 1
 	g.cam(_ball, 26.0)
 	await g.wait(1.6)
 	g.cam_back()
+	g.busy -= 1
 
 
 func _rolling(dt: float) -> bool:
@@ -202,8 +204,11 @@ func _knitted(_id: String) -> void:
 	Sound.play("snip", -4.0, 0.7)
 	await g.talk(["The needles stop. They haven't stopped since anybody can remember. They have a feel of the wool.", "Clickclickclickclickclickclickclick."])
 	await _laid()
+	var moth := node("@The Moth")
+	if not g.robot: moth.position = Vector3(23.6, p.floor_at(Vector3(23.6, 0, 21.4)), 21.4)
+	g.cam(Vector3(25.6, -0.4, 19.6), 11.5)
 	await g.talk(["A tablecloth. Curtains. A hat, for you. A very small hat, for somebody else. And then a bed comes off the end, with the corners already in.",
-		["The Moth", "Oh, I say. OH, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay TWO."], ["Doris", "Well, budge up, then. Did somebody say there was wine?"]])
+		["The Moth", "Oh, I say. OH, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay TWO."], ["Doris", "Well, scoot over, then. Did somebody say there was wine?"]])
 	after("socks_wool")
 	g.cam_back()
 
@@ -223,6 +228,11 @@ func _table(to: float) -> void:
 ## Off the end of the needles they come, one after another, and the bed can't wait.
 func _laid() -> void:
 	if g.robot: return
+	if is_instance_valid(_ball): # in it goes, all of it
+		var w := _ball.create_tween().set_parallel()
+		w.tween_property(_ball, "scale", Vector3.ONE * 0.02, 4.2).set_trans(Tween.TRANS_SINE)
+		w.tween_property(_ball, "position", Vector3(24.0, 1.5, 15.5), 4.2)
+		w.tween_property(_ball, "rotation:x", -14.0, 4.2)
 	_table(0.0)
 	for i in _things.size():
 		grow(_things[i], SUPPER[i][5], 0.35)
@@ -284,6 +294,7 @@ func _paired(_id: String) -> void:
 	g.cam(DRAWER, 16.0)
 	await g.talk(["It says ODD on the front. They stop, and they look at it."])
 	var i := await g.ask("You", "(Five of them, all looking at the label. The glove's lip's going.)", ["\"Shall I cross it out?\"", "\"What's it say on the back?\"", "\"So am I.\""])
+	G.flags["said_socks"] = i
 	await g.talk([["\"What would you PUT?\" says the stripy one. You think about it. You put the pen away."], ["You turn the label over. It says ODD on that side as well.", "\"They really MEANT it,\" says the one with the hole."], ["They look you up and down. They take in the apron.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's FIVE of us.\""])
 	Sound.play("cheer", -4.0)
 	await g.talk(["\"We MATCH!\" says the glove. \"We're all ODD!\"", "It's very noisy in the drawer after that. Somebody's got a trombone."])

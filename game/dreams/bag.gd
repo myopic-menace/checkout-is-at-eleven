@@ -165,6 +165,7 @@ func _bottom(_id: String) -> void:
 	await g.talk([["The Zipper", "I DID it! I'm at the BOTTOM! There's nothing DOWN here! It's just WARM!"], "It is, too. It's warm like the inside of a loaf. The draft's gone. Way back up the valley, Cal turns over, and says \"ahh\".", ["The Zipper", "Hang on. That's funny. There's another set of teeth."], ["You", "Where?"], ["The Zipper", "On the OUTSIDE. All down the edge. They don't go to anything. They look as if they're waiting for..."], "It stops.",
 		["The Zipper", "I'm half a ZIPPER."]])
 	var i := await g.ask("You", "(It's taking this quite hard. It's got a lot of teeth to grit.)", ["\"Since when?\"", "\"Which half?\"", "\"Half of something big, though.\""])
+	G.flags["said_bag"] = i
 	await g.talk([[["The Zipper", "Since JUST NOW! I was fine till I got to the BOTTOM!"]], [["The Zipper", "I'd always thought, the GOOD half."]], [["The Zipper", "...Look at the SIZE of me. And that's only HALF."]]][i])
 
 
@@ -177,7 +178,7 @@ func _spare(_id: String) -> void:
 
 
 func _tell(_id: String) -> void:
-	await g.talk([["You", "Cal. CAL. It's a double."], ["Cal", "Mm?"], ["You", "The bag. There's another half. They zip together. It's not meant to wake up and GO. It's meant to budge UP."], ["Cal", "...Oh, yeah."], ["You", "Did you KNOW?"], ["Cal", "I thought everyone knew. That's why it's on the one side."], "You think about it. It is. It's right over on the one side. It's been right over on the one side of the valley since 1911. It's left room.",
+	await g.talk([["You", "Cal. CAL. It's a double."], ["Cal", "Mm?"], ["You", "The bag. There's another half. They zip together. It's not meant to wake up and GO. It's meant to scoot OVER."], ["Cal", "...Oh, yeah."], ["You", "Did you KNOW?"], ["Cal", "I thought everyone knew. That's why it's on the one side."], "You think about it. It is. It's right over on the one side. It's been right over on the one side of the valley since 1911. It's left room.",
 		["Cal", "Zzz."], ["Cal", "Somebody'll have to tell it that it's ALLOWED, though. It'll only worry."], ["Cal", "Zzz. You'd be good."]])
 	after("bag_tell")
 

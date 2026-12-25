@@ -36,13 +36,32 @@ const ALL := {
 	"bag": [["Cal"], "Cal gets in. He was asleep already. He's only moved it somewhere with corners."]}
 
 
+## And one more thing, by what you said to somebody in there. A save from before it was kept goes without.
+const SAID := {
+	"laundry": ["\"SOME,\" says the Sock, in its sleep. It goes slack, and snaps back. \"Hmph.\"", "\"Lovely,\" says the Sock, very quietly, when it thinks you've gone.", "The foot twitches. Ping. \"Ow,\" says the Sock, happily."],
+	"luggage": ["She'd sat there till it was over. It was a quarter to four.", "Somebody went and got her a cardigan. Nobody left.", "An ant comes by. It looks at its watch, and lets her have another hour."],
+	"tide": ["A long way out, somebody very large is telling somebody else about your bath.", "A long way out, something flashes. It's binoculars. They wave.", "There's a salad on the end of the table, for whoever wakes up first. There's a crab in it. It says it's only looking."],
+	"train": ["It does one more jump, in its sleep. It's about an inch. The whole train does it too.", "\"After you,\" it says, in its sleep. Nobody's there. It's gotten very good at it.", "It counts you, last of all. \"Real,\" it says, and it ticks you off."],
+	"quarry": ["And then you sneeze. It's been waiting since the hide. \"Bless you,\" says a bush. It isn't Sol.", "Your sneeze never did come back. It'll be asleep somewhere, between two towels.", "\"Pff,\" goes Sol, fast asleep. \"Bless you,\" you whisper. Fair's fair."],
+	"pears": ["There's a ticket on the bedpost. ON THE HOUSE, it says. Underneath, in pencil, it says WHOSE?", "You've still got his peppermint. You put it on the pillow. That's what they're for.", "There's a ticket on the bed. There isn't a price on it. It says GIL."],
+	"socks": ["There's a new label on the drawer. It says ODD. Somebody's crossed it out, and thought about it, and put it back.", "Over in the drawer, somebody's turned the label over again, to be sure. There's a cheer.", "They've left the drawer open a bit. There's a space at the end of the row, about your size."],
+	"bag": ["\"Since ALWAYS, then,\" says The Zipper, to nobody. \"I must have been BUSY.\"", "\"I've been thinking,\" says The Zipper. \"They could BOTH be the good half.\"", "\"Half of something big,\" says The Zipper. It says it again, lower, to see how it sounds."]}
+
+
+static func _said(k: String) -> Array:
+	var i := int(G.flags.get("said_" + k, -1))
+	return [SAID[k][i]] if SAID.has(k) and i >= 0 and i < SAID[k].size() else []
+
+
 static func see(d: Dream) -> void:
 	var bed := d.node("bed")
 	if not ALL.has(d.key) or bed == null: return
 	var g := d.g
 	var row: Array = ALL[d.key]
 	if g.robot:
-		if row[1] != "": await g.talk([row[1]])
+		var said := _said(d.key)
+		if row[1] != "": said.push_front(row[1])
+		if not said.is_empty(): await g.talk(said)
 		return
 	g.busy += 1
 	await g.ui.fade(1.0, 0.35, Color("fff4dc"))
@@ -51,7 +70,9 @@ static func see(d: Dream) -> void:
 	g.cam(bed.position + Vector3(0, -0.5, 0), 8.0)
 	Sound.play("sleep", -6.0)
 	await g.ui.fade(0.0, 0.5)
-	if row[1] != "": await g.talk([row[1]])
+	var more := _said(d.key)
+	if row[1] != "": more.push_front(row[1])
+	if not more.is_empty(): await g.talk(more)
 	else: await g.wait(1.6) # some of them have said it already
 	g.cam(bed.position, 8.0)
 	var t := bed.create_tween()

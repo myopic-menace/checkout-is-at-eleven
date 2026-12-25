@@ -117,7 +117,7 @@ func eyes(how: String) -> void:
 		f.visible = false
 
 
-## It budges up. It does it on one elbow.
+## It scoots over. It does it on one elbow.
 func _budge() -> void:
 	for id: String in ["asleep", "awake"]:
 		var n := node(id)
@@ -150,7 +150,7 @@ func _covers() -> void:
 	p.things["double"].use = false
 
 
-const OVER := 25.0 # where it's budged up to
+const OVER := 25.0 # where it's scooted over to
 
 
 func _come(now := false) -> void:

@@ -94,7 +94,7 @@ func _mended() -> Array:
 
 
 func _cousin() -> Array:
-	return ["Burt's got one. Burt's never had one. Everybody budges up.", ["Burt", "This is a TRUE story. This happened to my cousin."], ["Burt", "%s. %s. And the last bit is, %s." % [AT[st().at], WHO[st().who], _small(END[st().end]).replace("I never got my", "he never got his").replace("it was me", "it was him")]],
+	return ["Burt's got one. Burt's never had one. Everybody scoots over.", ["Burt", "This is a TRUE story. This happened to my cousin."], ["Burt", "%s. %s. And the last bit is, %s." % [AT[st().at], WHO[st().who], _small(END[st().end]).replace("I never got my", "he never got his").replace("it was me", "it was him")]],
 		"It's word for word. He even stops where you stopped, because you'd run out of it.", ["You", "Burt, that's m-"], ["Burt", "He was THERE. My cousin. He doesn't like to talk about it."],
 		["Maureen", "Let it go, love. That's what you want. It's been all around town, and it's come home, and it doesn't know you."], "So you ask him what happened next. You really want to know.", ["Burt", "...Nobody's ever asked me that."],
 		func() -> void:

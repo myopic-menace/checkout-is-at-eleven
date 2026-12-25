@@ -134,7 +134,7 @@ const ALL := {
 	"bag": {"name": "The other end of the zipper", "draw": ["d_bagfind", {"n": 2}, 0.8, 0.0], "found": ["You've got right down to the bottom, and there's one more thing in the toe.", "It's small, and it's warm, and it's been looked for since 1998. \"Oh,\" it says. \"Is it morning?\" \"No,\" you say. \"Oh, GOOD.\""],
 		"keep": "It goes in the bottom of your bed. Your feet haven't been cold since.", "shelf": "You put your hand down the side of the chair, for no reason. It's there. It squeezes back.",
 		"back": "You put it back in the bag with Cal. He doesn't wake up. He moves over.", "post": "It's written very large, and it goes off the edge. \"Zzz. FOUND it. Zzz. Barnaby says hello. Zzz.\" There's a bit of drool on it.",
-		"loose": "You put it out on the grass, in the sun. It turns around three times.", "at": [24.0, 36.8], "look": ["It's asleep. There's a dog asleep on it. There's a cat asleep on the dog.", "You only meant to look. You've been sitting here twenty minutes. Your shoulders have come down."], "says": ["Leon", "I had a nap. In the DAY. On the VERGE. I don't even LIKE lying down. There was somebody there already, and they budged up."]}}
+		"loose": "You put it out on the grass, in the sun. It turns around three times.", "at": [24.0, 36.8], "look": ["It's asleep. There's a dog asleep on it. There's a cat asleep on the dog.", "You only meant to look. You've been sitting here twenty minutes. Your shoulders have come down."], "says": ["Leon", "I had a nap. In the DAY. On the VERGE. I don't even LIKE lying down. There was somebody there already, and they scooted over."]}}
 
 
 func choices() -> Dictionary:

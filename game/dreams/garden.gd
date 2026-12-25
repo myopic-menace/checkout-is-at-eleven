@@ -210,9 +210,14 @@ func _say(_id: String) -> void:
 	_warm()
 	await g.talk(["The pot's changed color. The smell gets to the back row. Somebody at the back sits down, quite suddenly.", ["The Mayor", "(with his mouth full) I want to call my MOTHER."], ["You", "Mae. THAT'S what you put in."], ["Mae", "What is?"], ["Mae", "I only put in whatever they're short of."],
 		["Mae", "...Is that a recipe? I've never said it before. I thought they knew."], ["Mae", "And if they look like nobody's asked them anything all day, I do a bit more pepper. So they'll have to ask for the water, and then Bev'll come and talk to them."],
-		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) That's the best speech I ever HEARD."], ["Mae", "I haven't done it yet."], ["You", "Mae. That was it. That was a few words."], ["Mae", "...Was it?"]])
+		"Nobody says anything."])
+	await _all_go()
+	await g.talk(["You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) That's the best speech I ever HEARD."], ["Mae", "I haven't done it yet."], ["You", "Mae. That was it. That was a few words."], ["Mae", "...Was it?"]])
 	Sound.play("cheer", -4.0)
-	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water.", "The turnip brings it. The turnip pulls up a chair, and asks how her day was.", ["Mae", "...Oh, you CLEVER little so-and-sos."], "She has two bowls.", ["Mae", "...I ought to call my mom."]])
+	await _carried()
+	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water."])
+	await _company()
+	await g.talk(["The turnip brings it. The turnip pulls up a chair, and asks how her day was.", ["Mae", "...Oh, you CLEVER little so-and-sos."], "She has two bowls.", ["Mae", "...I ought to call my mom."]])
 	after("garden_say")
 	g.cam_back()
 
@@ -243,6 +248,121 @@ func _warm() -> void:
 		t.tween_property(n, "position", n.position + Vector3(randf_range(-9, 9), randf_range(6, 14), randf_range(-9, 9)), 5.0).set_delay(i * 0.12)
 		t.tween_property(n, "scale", Vector3.ONE * 0.01, 5.0).set_delay(i * 0.12)
 		t.chain().tween_callback(n.queue_free)
+
+
+## The onion first.
+func _all_go() -> void:
+	if g.robot:
+		await g.talk(["Then the onion goes. Then EVERYBODY goes."])
+		return
+	var onion := node("crowd3")
+	if onion == null: return
+	onion.rotation.y = PI / 4.0
+	g.cam(onion.position + Vector3(0, 0.6, 0), 7.0)
+	await g.wait(1.1)
+	Sound.play("honk", -8.0, 1.7)
+	_weep(onion, 9)
+	await g.wait(1.4)
+	g.cam(Vector3(33, 0.5, 27), 25.0)
+	await g.wait(0.7)
+	for i in 16:
+		var n := node("crowd%d" % i)
+		if n == null: continue
+		_weep(n, 6)
+		if i % 3 == 0: Sound.play("honk", -14.0, 0.8 + (i % 5) * 0.2)
+		await g.wait(0.09)
+	_weep(node("@The Mayor"), 10)
+	await g.wait(1.3)
+
+
+func _weep(n: Node3D, many: int) -> void:
+	if n == null: return
+	var w := n.create_tween()
+	for k in 6: w.tween_property(n, "rotation:z", 0.14 if k % 2 else -0.14, 0.14)
+	w.tween_property(n, "rotation:z", 0.0, 0.14)
+	for k in many:
+		var q := n.position + Vector3(0, 1.3 * n.scale.y, 0)
+		var d := add("d_tear", q.x, q.z, 0, {}, {"s": 1.5, "free": true})
+		d.set_meta("always", true)
+		d.visible = false
+		var a := k * 2.4
+		var t := d.create_tween()
+		t.tween_interval(k * 0.13)
+		t.tween_callback(func() -> void: d.visible = true)
+		t.tween_method(func(u: float) -> void: d.position = q + Vector3(cos(a) * u * 1.5, sin(u * PI) * 1.3 - u * u * q.y, sin(a) * u * 1.5), 0.0, 1.0, 0.75)
+		t.tween_callback(d.queue_free)
+
+
+## Left, right, left, right, and nobody's to sneeze.
+var _bowl: Node3D
+func _carried() -> void:
+	if g.robot: return
+	var mae := at("@Mae") * Vector3(1, 0, 1)
+	var from := POT + Vector3(6.0, 0, 5.0)
+	var to := mae + Vector3(-2.3, 0, 1.2)
+	var way := (to - from).normalized()
+	var side := Vector3(way.z, 0, -way.x)
+	_bowl = add("d_soupbowl", from.x, from.z, 0, {}, {"s": 1.25})
+	_bowl.set_meta("always", true)
+	var six: Array = []
+	for i in 6:
+		var n := add("d_sprout", from.x, from.z, rad_to_deg(atan2(way.x, way.z)), {"n": 2}, {"s": 0.62})
+		n.set_meta("always", true)
+		six.append(n)
+	g.cam(mae + Vector3(-1.4, 0.6, 1.0), 12.0)
+	var step := func(k: float) -> void:
+		var here := from.lerp(to, k)
+		_bowl.position = here + Vector3.UP * (1.5 + sin(k * 40.0) * 0.06)
+		_bowl.rotation.z = sin(k * 20.0) * 0.07
+		for i in 6: six[i].position = here + way * (i / 2 - 1) * 0.85 + side * ((i % 2) - 0.5) * 1.3 + Vector3.UP * absf(sin(k * 40.0 + (i % 2) * PI * 0.5)) * 0.16
+	var t := _bowl.create_tween()
+	t.tween_method(step, 0.0, 1.0, 4.2)
+	for i in 7: g.create_tween().tween_callback(Sound.play.bind("boing", -18.0, 1.2 + (i % 2) * 0.2)).set_delay(0.3 + i * 0.55)
+	await t.finished
+	var down := _bowl.create_tween().set_parallel() # one, two, three, and out from under
+	down.tween_property(_bowl, "position:y", 0.05, 0.5).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	down.tween_property(_bowl, "rotation:z", 0.0, 0.3)
+	for i in 6:
+		var a := deg_to_rad(105 + i * 33)
+		var q: Vector3 = to + Vector3(cos(a), 0, sin(a)) * 2.1
+		down.tween_property(six[i], "position", q, 0.45)
+		down.tween_property(six[i], "rotation:y", atan2(to.x - q.x, to.z - q.z), 0.45)
+	await down.finished
+	Sound.play("clunk", -6.0, 0.8)
+	g.cam(mae + Vector3(-0.8, 0.5, 1.3), 8.5)
+	(p.folk["Mae"] as Person).face_to(to)
+
+
+## It's got a glass of water in one hand and a chair in the other, and no hands.
+func _both() -> void:
+	await _carried()
+	await _company()
+
+
+func _company() -> void:
+	if g.robot or _bowl == null: return
+	var mae := at("@Mae") * Vector3(1, 0, 1)
+	var seat := mae + Vector3(0.2, 0, 2.6)
+	var from := seat + Vector3(-3.0, 0, 7.0)
+	var n := add("d_sprout", from.x, from.z, 160, {"n": 3}, {"s": 0.8})
+	var c := add("chair", from.x, from.z, 160, {"c": "6a9a48"}, {"s": 1.1})
+	for q: Node3D in [n, c]: q.set_meta("always", true)
+	var way := (seat - from).normalized()
+	var t := n.create_tween()
+	t.tween_method(func(k: float) -> void:
+		var here := from.lerp(seat, k)
+		n.position = here + Vector3.UP * absf(sin(k * 16.0)) * 0.25
+		c.position = here - way * 1.1 * (1.0 - smoothstep(0.85, 1.0, k)), 0.0, 1.0, 2.2)
+	Sound.play("creak", -12.0, 1.4)
+	await t.finished
+	var look := atan2(mae.x - seat.x, mae.z - seat.z)
+	c.rotation.y = look
+	var up := n.create_tween().set_parallel()
+	up.tween_property(n, "position", seat + Vector3(0, 0.72, 0), 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	up.tween_property(n, "rotation:y", look, 0.3)
+	await up.finished
+	Sound.play("boing", -10.0, 0.9)
+	(p.folk["Mae"] as Person).face_to(seat)
 
 
 func _bed(_id: String) -> void:

@@ -4,8 +4,8 @@ extends RefCounted
 ## be done. A new one's only offered when nobody else is halfway through offering you theirs, and they all wait for as long as it takes.
 ## The words and the steps are in favors/, one file each.
 
-## In the order they're offered.
-const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "soup": "res://favors/soup.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd", "box": "res://favors/box.gd"}
+## In the order they're offered in: never two that go the same way one after the other, if it can be helped.
+const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "sol": "res://favors/sol.gd", "soup": "res://favors/soup.gd", "corners": "res://favors/corners.gd", "globe": "res://favors/globe.gd", "dotty": "res://favors/dotty.gd", "reggie": "res://favors/reggie.gd", "moose": "res://favors/moose.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd", "box": "res://favors/box.gd"}
 
 var g: Game:
 	set(to):
@@ -97,6 +97,12 @@ func aside(who: String) -> bool:
 		if q[3] != who or f.n() < int(q[1]) or f.n() > int(q[2]) or f.over() or said.has(str(i)): continue
 		G.flags.get_or_add("asides", {})[str(i)] = true
 		g.bark(q[4], g.body(who))
+		return true
+	for i in Aside.SINCE.size(): # what's come of the ones that are over
+		var q: Array = Aside.SINCE[i]
+		if q[2] != who or said.has("s%d" % i) or not of(q[0]).over() or _since(int(of(q[0]).st().get("day", 0))) < int(q[1]): continue
+		G.flags.get_or_add("asides", {})["s%d" % i] = true
+		g.bark(q[3], g.body(who))
 		return true
 	return _hobby(who)
 
