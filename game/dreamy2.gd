@@ -157,7 +157,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"d_giantbed":
 			m.size = v(30, 9, 32)
 			m.soft(v(0, 2.0, 2), v(34, 5.0, 36), 1.6, Color("e8dcc8"), 15, 0.03, 8, 24).box(v(0, 6, -17), v(37, 15, 1.6), Color("6a3424"), 1).soft(v(0, 13.4, -17), v(38, 1.6, 2.2), 0.7, Color("8a4a30"), 1)
-			m.at(v(-8, 6.4, -10), v(-12, 4, 0)).soft(v(0, 0, 0), v(14, 5.0, 10), 2.4, Color("fff6e8"), 15, 0.08, 10, 20).at().at(v(8.6, 6.6, -10), v(-14, -5, 0)).soft(v(0, 0, 0), v(14, 5.0, 10), 2.4, Color("fff6e8"), 15, 0.08, 10, 20).at()
+		"d_giantpillow": m.at(v(0, 0, 0), v(-12, 4 if n == 0 else -5, 0)).soft(v(0, 0, 0), v(14, 5.0, 10), 2.4, Color("fff6e8"), 15, 0.08, 10, 20).at()
+		"d_giantquilt":
 			for x in 6: # a quilt, with somebody very large under it
 				for z in 4:
 					var h := 5.4 + 3.6 * exp(-pow((x - 2.5) / 1.7, 2)) + (1.6 if z == 1 else 0.0)

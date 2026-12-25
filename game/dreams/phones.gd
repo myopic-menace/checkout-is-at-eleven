@@ -6,6 +6,7 @@ var _t := 0.0
 var _ring := 0.0
 var _dark := 0.0
 const BIG := Vector2(17, 15)
+const RED := Vector2(10, 46)
 
 
 func _init() -> void:
@@ -19,7 +20,7 @@ func steps() -> Array:
 	return [
 		{"id": "theo", "goal": "Find the guest in Room 3", "sub": "He's under something.", "at": "@Theo", "do": _theo},
 		{"id": "answer", "goal": "Answer some phones", "sub": "Somebody's got to.", "at": ["ph0", "ph1", "ph2"], "verb": "Pick up", "do": _answer},
-		{"id": "board", "goal": "Help The Operator", "sub": "It's got eight arms and nine callers.", "at": "@The Operator", "do": _board},
+		{"id": "board", "goal": "Help The Operator", "sub": "It's got eight arms, and they're all full.", "at": "@The Operator", "do": _board},
 		{"id": "red", "goal": "Answer the other phone", "sub": "It isn't on the switchboard. Follow the ringing.", "at": "red", "verb": "Pick up", "start": _hush, "do": _red},
 		{"id": "storm", "goal": "Clear the line", "sub": "There's weather on it. It's blowing about.", "at": ["storm0", "storm1", "storm2"], "tool": "vacuum", "do": _storm, "no": {"duster": "It's a thunderstorm. It isn't dusty.", "iron": "You've ironed out the thunder. The lightning's still creased.", "spray": "You've made it rain up."}},
 		{"id": "fetch", "goal": "Tell Theo there's one he should take", "sub": "He's still under the table. He's got quite settled.", "at": "@Theo", "do": _fetch},
@@ -31,13 +32,14 @@ func build() -> void:
 	dreamland(76, 60, "3a6a68", 6, "7a7ac8", 0.66, {"bg": Color("0c0a26"), "sun": Color("8a90ff"), "se": 0.4, "sat": 1.15}, "phones", 18.0)
 	p.trees = [["d_phonetree", {"n": 1, "dark": true, "bare": 1}], ["mushroom", {}], ["mushroom", {}]]
 	p.spots = {"in": Vector3(66, 0, 51)}
-	var clear := [Vector2(66, 51), Vector2(58, 44), Vector2(41, 33), BIG, Vector2(44, 50), Vector2(62, 26), Vector2(28, 44), Vector2(10, 46), Vector2(30, 24), Vector2(24, 29), Vector2(34, 17)]
+	var clear := [Vector2(66, 51), Vector2(58, 44), Vector2(41, 33), BIG, Vector2(44, 50), Vector2(62, 26), Vector2(28, 44), RED, Vector2(30, 24), Vector2(24, 29), Vector2(34, 17)]
 	for i in 58:
 		var at_ := Vector2(3.0 + fmod(i * 23.7, 70.0), 3.0 + fmod(i * 13.9, 54.0))
-		if clear.any(func(q: Vector2) -> bool: return q.distance_to(at_) < (9.5 if q == BIG else 4.6) or (absf((at_.x - q.x) - (at_.y - q.y)) < 5.0 and at_.x > q.x and at_.x < q.x + (22.0 if q == BIG else 13.0))): continue
+		if clear.any(func(q: Vector2) -> bool: return q.distance_to(at_) < (9.5 if q == BIG else 4.6) or (absf((at_.x - q.x) - (at_.y - q.y)) < (8.0 if q == RED else 5.0) and at_.x > q.x and at_.x < q.x + (22.0 if q == BIG else 13.0))): continue
 		add("d_phonetree", at_.x, at_.y, i * 60, {"n": i % 8, "dark": i % 3 > 0}, {"s": 1.0 + (i % 4) * 0.35, "solid": true})
 	for i in 70:
 		var at_ := Vector2(2.0 + fmod(i * 17.9, 72.0), 2.0 + fmod(i * 7.3, 56.0))
+		if at_.distance_to(RED) < 2.4 or absf((at_.x - RED.x) - (at_.y - RED.y)) < 4.0 and at_.x > RED.x and at_.x < RED.x + 9.0: continue # or there'd be one in front of it
 		if at_.distance_to(BIG) > 8.5 and at_.distance_to(Vector2(67, 52)) > 3.4 and at_.distance_to(Vector2(59, 45)) > 2.4: add("mushroom", at_.x, at_.y, i * 40, {}, {"s": 0.6 + (i % 3) * 0.5, "solid": i % 3 > 0})
 	add("d_bigphone", BIG.x, BIG.y, 40, {}, {"id": "big", "name": "The big phone", "s": 4.0}); p.things["big"].reach = 9.4
 	who("Theo", 58.4, 44.4, 45, "ground")
@@ -47,7 +49,7 @@ func build() -> void:
 		add("d_ringing", q[1], q[2], 0, {"c": q[3]}, {"id": "r%d" % q[0], "name": "", "s": 1.8})
 	being("The Operator", 41, 33, 45, 1.5)
 	p.things["@The Operator"].reach = 2.8
-	add("d_deskphone", 10, 46, 60, {"c": "a01a2a"}, {"id": "red", "name": "A red phone", "s": 1.6}); p.things["red"].reach = 2.4
+	add("d_deskphone", RED.x, RED.y, 60, {"c": "a01a2a"}, {"id": "red", "name": "A red phone", "s": 1.6}); p.things["red"].reach = 2.4
 	for i in 3: add("d_storm", [30, 24, 34][i], [24, 29, 17][i], i * 60, {"n": i}, {"id": "storm%d" % i, "name": "Bad weather", "fix": true, "free": true, "s": 1.7, "look": ["It's a small thunderstorm. It says SORRY I MISSED YOU, in lightning.", "This one's smaller. It says IT'S ONLY ME, and rumbles a bit, to show there's no hard feelings.", "This one's got as far as SORRY I. It's been trying to finish it for weeks."][i]}); p.things["storm%d" % i].reach = 3.2
 	bed(BIG.x + 9.0, BIG.y + 9.0, 0, "5a5ab8", true)
 	soap("soap_mint", 71.0, 10.4)

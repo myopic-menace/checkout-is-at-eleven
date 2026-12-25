@@ -112,8 +112,8 @@ func after(id: String) -> void:
 
 func _bridge() -> void:
 	if p.things.has("bridge"): return
-	add("d_baconflat", 45.0, 43.0, 90, {}, {"id": "bridge", "name": "Bacon"})
-	p.walk(43.5, 39.5, 3, 7, 0.0)
+	p.walk(43.5, 39.5, 3, 7, 0.0) # first, or it's put on the bottom of the coffee, where nobody's ever seen it
+	add("d_baconflat", 45.0, 43.0, 90, {}, {"id": "bridge", "name": "Bacon", "free": true})
 	for t: Vector2i in p.blocks.keys(): # what stood in front of it
 		p.blocks[t] = p.blocks[t].filter(func(b: Array) -> bool: return not Rect2(42, 46, 6, 2.6).has_point((b[0] as Rect2).get_center()))
 	paths()
@@ -205,6 +205,11 @@ func _sunny(_id: String) -> void:
 func _bacon(_id: String) -> void:
 	Sound.play("fizz")
 	await g.wait(0.7)
+	gone("curl")
+	_bridge()
+	if g.robot == null:
+		node("bridge").scale = Vector3.ONE * 0.05
+		grow(node("bridge"), 1.0, 0.9)
 	await g.talk(["You press the bacon. It sighs, all forty feet of it, and lies down across the coffee.", ["Sunny", "It's a FREEWAY! Oh, that's beautiful work. Look at those edges."]])
 
 

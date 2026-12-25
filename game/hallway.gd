@@ -123,9 +123,9 @@ func build(to: Place) -> void:
 	_heard = 0
 	_shove = 0.0
 	if _n < 2: return # that one never stops, till it does
+	stops(p)
 	if _n != 5: _last(MID, END, 0.0)
 	else: _wall_door("nd3", 0, END)
-	p.block(Vector3(MID, 0, END - 0.3), Vector3(5, 3, 0.4))
 	if _n <= 11: # and what was written there, by whoever was here before
 		var z := 57.5 if _n == 6 else 67.5
 		_put("hw_writing", 2.1, z, 90, {"n": _n})
@@ -168,6 +168,12 @@ func build(to: Place) -> void:
 			var mine := int(G.flags.get("rule", 0))
 			_wall("blank", "A clean bit of wallpaper", "hw_writing", 47.5, {"n": 12 if mine > 0 else 0}, "" if mine == 0 else "\"12. %s\" It's in your writing." % OWN[mine - 1])
 		14: _wall("window", "A window", "hw_window", 47.5)
+
+
+## The end of it, with wallpaper on.
+func stops(to: Place) -> void:
+	to.put("hw_end", MID, END, 0, {}, {"free": true})
+	to.block(Vector3(MID, 0, END - 0.3), Vector3(5, 3, 0.4))
 
 
 ## The one you've come for.

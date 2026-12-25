@@ -76,6 +76,7 @@ func _dream(k: String) -> Array:
 func guests() -> Dictionary:
 	var here := {"Harlan": [], "Biscuit": [], "Professor Abara": [], "Odette": [], "Theo": [], "Iggy": []}
 	match G.step_id:
+		"cart": here.Doris = [66.6, 18.5, 280]
 		"harlan": here.Harlan = [42.6, 33.6, 45]
 		"biscuit": here.Biscuit = [24.0, 16.0, 45]
 		"abara": here["Professor Abara"] = [15.2, 25.0, 60]
@@ -106,7 +107,7 @@ func _morning(big: String, small: String) -> void:
 	G.done("saw_" + big)
 	g.busy += 1
 	g.ui.black.color = Color.BLACK
-	await g.ui.title(big, small, 0.05 if g.robot else 2.2, Art.pic("view-" + {"Day two": "edge", "Day three": "lobby", "Day four": "overlook", "Day five": "diner", "Day six": "main-street"}.get(big, "night")))
+	await g.ui.title(big, small, 0.05 if g.robot else 2.2, Art.pic("view-" + {"Day two": "edge", "Day three": "gift-shop", "Day four": "overlook", "Day five": "diner", "Day six": "main-street"}.get(big, "night")))
 	await g.ui.fade(0.0, 0.5)
 	g.busy -= 1
 
@@ -168,12 +169,25 @@ func _cart_out() -> void:
 
 
 func _cart(_id: String) -> void:
-	s.town.p.remove("newcart")
-	g.give_tool("vacuum", "For steam, fog, weather and crumbs.")
-	g.put_you(g.you.position, 45.0)
-	await g.talk(["A cart. Towels, soap, a small moon somebody left, and one wheel with a mind of its own.", ["The Cart", "(squeak)"], "It's following you. You haven't touched it.", ["Doris", "Oh, it likes you! It bit the last one."],
+	await g.talk(["A cart. Towels, soap, a small moon somebody left, and one wheel with a mind of its own.", _nudge, ["The Cart", "(squeak)"], "It's following you. You haven't touched it.", ["Doris", "Oh, it likes you! It bit the last one."],
 		"There's a notepad on it, on a string. \"TO WHOEVER'S NEXT. Things that nobody's going to tell you.\"", "\"1. Never sit down.\"", "It's in pencil. The rest of the pad's been torn off."])
 	hallway.found(1)
+	var was: Vector3 = s.town.p.things["newcart"].node.position
+	var way: float = s.town.p.things["newcart"].node.rotation.y
+	s.town.p.remove("newcart")
+	g.give_tool("vacuum", "For steam, fog, weather and crumbs.")
+	g.put_you(g.you.position, rad_to_deg(g.you.rotation.y))
+	g.cart.position = was
+	g.cart.rotation.y = way
+
+
+## A bit nearer, by itself.
+func _nudge() -> void:
+	var n: Node3D = s.town.p.things["newcart"].node
+	Sound.play("squeak", -6.0)
+	if g.robot: return
+	var d := (g.you.position - n.position) * Vector3(1, 0, 1)
+	if d.length() > 1.5: await n.create_tween().tween_property(n, "position", n.position + d.normalized() * (d.length() - 1.3), 0.7).set_trans(Tween.TRANS_SINE).finished
 
 
 func _harlan(_id: String) -> void:
@@ -192,8 +206,48 @@ func _biscuit(_id: String) -> void:
 	g.give("pear")
 	g.tip(0.35)
 	g.postcard()
-	await g.talk(["Thirty-five cents, and a cookie. He's signed the register. It's mostly nose.", "A station wagon pulls up. Two enormous boots get out. Well. Ordinary boots.", ["Biscuit", "!!!!!!"], "He doesn't look back once. That's how you know it went well."])
+	await g.talk(["Thirty-five cents, and a cookie. He's signed the register. It's mostly nose.", _wagon, "A station wagon pulls up. Two enormous boots get out. Well. Ordinary boots.", ["Biscuit", "!!!!!!"], _homeward, "He doesn't look back once. That's how you know it went well."])
+	g.cam_back()
 	G.hour = 14.0
+
+
+var _car: Node3D
+
+## In off the road, and up between the parked ones and the pool.
+func _wagon() -> void:
+	if g.robot: return
+	var t := s.town.p
+	_car = t.put("car", 20.3, 42.0, 180, {"c": "6a7a5a"}, {"free": true})
+	_car.set_meta("always", true)
+	g.cam(Vector3(22.4, 0, 20.6), 16.5)
+	await _car.create_tween().tween_property(_car, "position:z", 25.0, 2.4).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).finished
+	Sound.play("door", -8.0, 0.8)
+	t.person("Mr. Alvarez", 21.8, 24.6, 20).set_meta("always", true)
+
+
+## The fastest anybody's ever checked out.
+func _homeward() -> void:
+	var t := s.town.p
+	if g.robot or not is_instance_valid(_car) or not t.things.has("@Biscuit"): return
+	var n: Node3D = t.things["@Biscuit"].node
+	var from := n.position
+	var to := Vector3(22.3, 0, 23.4)
+	n.rotation.y = atan2(to.x - from.x, to.z - from.z)
+	Sound.play("boing", -8.0, 1.4)
+	await _hops(n, from, to, 1.1, 4)
+	await _hops(n, to, to, 0.9, 3) # and again, on the spot
+	if not is_instance_valid(_car): return
+	Sound.play("door", -8.0, 0.8)
+	t.drop("Mr. Alvarez")
+	if is_instance_valid(n): n.visible = false
+	var out := _car.create_tween()
+	out.tween_interval(0.5)
+	out.tween_property(_car, "position:z", 44.0, 2.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	out.tween_callback(_car.queue_free)
+
+
+func _hops(n: Node3D, from: Vector3, to: Vector3, secs: float, times: int) -> void:
+	await n.create_tween().tween_method(func(k: float) -> void: n.position = from.lerp(to, k) + Vector3(0, absf(sin(k * PI * times)) * 0.45, 0), 0.0, 1.0, secs).finished
 
 
 func _why(id: String) -> void:
@@ -350,11 +404,22 @@ func _iggy(_id: String) -> void:
 	G.hour = 15.0
 
 
+## One of the good cups. It knows where the door is.
+func _rolls() -> void:
+	if g.robot: return
+	var n := s.town.p.put("d_cup", 62.2, 30.7, 0, {}, {"free": true, "s": 0.13})
+	n.set_meta("always", true)
+	var tw := n.create_tween()
+	tw.tween_interval(0.9)
+	tw.tween_property(n, "position", Vector3(63.4, 0, 35.2), 3.4).set_trans(Tween.TRANS_SINE)
+	tw.parallel().tween_property(n, "rotation:y", 5.0, 3.4)
+
+
 func _yawns(id: String) -> void:
 	Sound.play("sleep", -4.0)
 	match id:
 		"@Bev":
-			await g.talk([["Bev", "What'll you haaaaaave. Sorry, hon. It's been all morning. Mae's asleep in the pies."], ["Bev", "My grandmother had a word for days like this. \"Turning over,\" she called it. You put the good cups on the floor and you stay off the stairs."], "She puts a cup on the floor. It goes across the diner by itself, and it stops by the door.", ["Bev", "...Hon. The PIES."]])
+			await g.talk([["Bev", "What'll you haaaaaave. Sorry, hon. It's been all morning. Mae's asleep in the pies."], ["Bev", "My grandmother had a word for days like this. \"Turning over,\" she called it. You put the good cups on the floor and you stay off the stairs."], _rolls, "She puts a cup on the floor. It goes across the diner by itself, and it stops by the door.", ["Bev", "...Hon. The PIES."]])
 			var kept := await g.play(Pies.new({}))
 			await g.talk([["Bev", "Not ONE. I've seen people do that job for thirty years, and they've never..."] if kept > 0.99 else ["Bev", "There's floor pie, and there's shelf pie. We've got both, now. It's more of a RANGE."], "Mae's gone the length of the counter and back. She's got a cherry on her nose. She hasn't woken up.", ["Mae", "...zzz... mind the gap... zzz..."]])
 		"@Lou": await g.talk([["Lou", "Trail's shut. I walked the north mesa at dawn. Same path I've walked twenty years."], ["Lou", "It's moved. Both of them have. They're a foot closer together, and the crease on top's gone, like..."], ["Lou", "Like when you pull your knees up. I'm putting \"erosion\". Don't tell the kid."]])
@@ -406,10 +471,11 @@ func _look_up() -> void:
 
 func _eleven(_id: String) -> void:
 	await g.talk(["It's a card. The kind you leave for the front desk. The pencil's as long as a canoe.", "\"WAKE-UP CALL, PLEASE.\"", "\"11:00.\"", "\"IF IT ISN'T ANY TROUBLE.\""])
-	g.stage.want_zoom = 40.0
+	g.cam(Vector3(38, 7, 18), 44.0)
 	await g.wait(1.6)
 	Sound.play("boom", -6.0, 0.5)
 	g.stage.shake = 1.0
+	_stirs()
 	await g.talk(["Behind you, the mesa of pillow goes down on one side.", "Something very large is trying very hard to be no bother.", ["Room 11", "...is it morning?"]])
 	await g.ui.fade(1.0, 1.4)
 	Sound.music("")
@@ -417,6 +483,18 @@ func _eleven(_id: String) -> void:
 	G.day = 4
 	G.hour = 9.0
 	await g.go("town", "bed", 20.0)
+
+
+## Up on one elbow. It's only the elbow you can see the use of.
+func _stirs() -> void:
+	if g.robot: return
+	var pillow: Node3D = g.place.things["bigpillow1"].node
+	var quilt: Node3D = g.place.things["quilt"].node
+	(quilt.get_meta("breath") as Tween).kill()
+	var tw := pillow.create_tween().set_parallel().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(pillow, "rotation:z", -0.24, 1.6)
+	tw.tween_property(pillow, "position:y", pillow.position.y - 1.7, 1.6)
+	tw.tween_property(quilt, "scale:y", 1.32, 3.0).set_trans(Tween.TRANS_SINE)
 
 
 ## What happened to whoever had the cart before. You're asked on the third day, and again when you ought to know.

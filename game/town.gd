@@ -317,7 +317,7 @@ const SPOTS := {
 	"Maureen": {"am": [56.8, 11.4, 0], "pm": [48.8, 21.0, 60], "eve": [56.8, 11.4, 0]}, "Otis": {"eve": [58.2, 11.4, 0], "pm": [59.8, 21.4, 30, "bored"]},
 	"Nell": {"am": [60.4, 14.6, 270], "pm": [58.2, 11.4, 0]}, "Walt": {"am": [39.4, 15.2, 200], "pm": [70.8, 15.2, 200], "eve": [70.8, 15.2, 200]},
 	"Bev": {"am": [63.6, 27.0, 0], "pm": [63.6, 27.0, 0], "eve": [63.6, 27.0, 0]}, "Mae": {"am": [61.2, 27.0, 0], "pm": [68.4, 27.0, 0], "eve": [61.2, 27.0, 0]},
-	"Kit": {"am": [84.8, 30.4, 270], "pm": [84.8, 30.4, 270], "eve": [84.8, 30.4, 270]}, "Gil": {"am": [44.0, 44.9, 30], "pm": [44.0, 44.9, 30], "eve": [44.0, 44.9, 30]},
+	"Kit": {"am": [84.8, 30.4, 270], "pm": [84.8, 30.4, 270], "eve": [84.8, 30.4, 270]}, "Gil": {"am": [46.3, 46.0, 50], "pm": [46.3, 46.0, 50], "eve": [46.3, 46.0, 50]},
 	"Dr. Lindqvist": {"am": [83.0, 12.4, 0], "pm": [83.4, 19.4, 40], "eve": [83.0, 12.4, 0]}, "Lou": {"am": [88.8, 45.8, 20], "pm": [88.8, 45.8, 20], "eve": [90.4, 30.0, 90]},
 	"Doris": {"am": [70.6, 14.0, 0], "pm": [68.2, 10.8, 0], "eve": [70.6, 14.0, 0]}, "Pim": {"am": [48.4, 20.4, 20], "pm": [66.8, 38.6, 0], "eve": [51.0, 39.6, 30]},
 	"Mavis": {"am": [14.2, 28.2, 90], "pm": [58.6, 32.4, 0, "sit"], "eve": [14.2, 28.2, 90]}, "Leon": {"am": [22.6, 22.2, 60], "pm": [22.6, 22.2, 60], "eve": [34.8, 23.0, 270]}, "Flo": {"am": [50.6, 41.0, 40], "pm": [89.6, 28.6, 90], "eve": [46.8, 34.0, 40]},
@@ -646,7 +646,7 @@ func tick_hall(dt: float) -> void:
 		if loops == ROUNDS:
 			add("d_halldoor", 4.5, 26.0, 0, {"n": 11, "end": 1}, {"id": "door11", "name": "Room 11", "look": ".", "free": true})
 			p.things["door11"].reach = 2.0
-			p.block(Vector3(4.5, 0, 25.7), Vector3(5, 3, 0.4))
+			s.days.hallway.stops(p)
 			p._mark_paths()
 
 
@@ -662,10 +662,16 @@ func eleven() -> Place:
 	p.light = {"bg": Color("120a20"), "sun": Color("ffd8a0"), "se": 0.55, "rot": Vector3(-30, 40, 0), "sat": 1.12}
 	p.tune = "hallway"
 	add("d_giantbed", 32, 22, 0)
+	for i in 2: add("d_giantpillow", 24.0 + i * 16.6, 12.0, 0, {"n": i}, {"y": 6.4 + i * 0.2, "id": "bigpillow%d" % i, "name": "", "free": true})
+	add("d_giantquilt", 32, 22, 0, {}, {"id": "quilt", "name": "", "free": true})
+	for id: String in ["bigpillow0", "bigpillow1", "quilt"]: p.things[id].use = false
+	var tw := p.things["quilt"].node.create_tween().set_loops() as Tween # eleven up, eleven down
+	for k: float in [1.05, 1.0]: tw.tween_property(p.things["quilt"].node, "scale:y", k, 5.5).set_trans(Tween.TRANS_SINE)
+	p.things["quilt"].node.set_meta("breath", tw)
 	add("d_halldoor", 61.5, 52.0, 225, {"n": 11, "end": 1, "open": true})
 	add("d_giantlamp", 60, 16, 0); add("d_giantclock", 50, 12, 0)
 	add("d_giantslipper", 56, 40, 20)
-	add("d_note", 47.0, 41.0, 20, {}, {"id": "note", "name": "A card on the blanket", "look": ".", "free": true})
+	add("d_note", 51.0, 45.4, 20, {}, {"id": "note", "name": "A card", "look": ".", "free": true})
 	p.things["note"].reach = 2.0
 	p.block(Vector3(28, 0, 20), Vector3(38, 6, 36))
 	p.spots = {"in": Vector3(57, 0, 48.6)}

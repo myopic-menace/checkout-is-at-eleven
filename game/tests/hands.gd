@@ -133,8 +133,8 @@ func making() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(40)
 	check(page() is Maker, "a new housekeeper gets made")
-	await press(JOY_BUTTON_DPAD_UP) # round to the bottom and back
-	await press(JOY_BUTTON_DPAD_DOWN)
+	check((page() as Maker).rows[(page() as Maker).at][0] == "done", "somebody who'd rather just begin can")
+	await press(JOY_BUTTON_DPAD_DOWN) # round from the bottom to the top
 	await press(JOY_BUTTON_A)
 	await frames(4)
 	check(page() is Slots.Naming, "A on the name opens the letters")
@@ -149,6 +149,7 @@ func making() -> void:
 	await press(JOY_BUTTON_A)
 	await frames(40)
 	var m := page() as Maker
+	await press(JOY_BUTTON_DPAD_DOWN)
 	await press(JOY_BUTTON_DPAD_DOWN)
 	var was: int = m.pick.skin
 	await press(JOY_BUTTON_DPAD_RIGHT)
