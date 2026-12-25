@@ -70,7 +70,7 @@ const SLEEP := {
 const PLAIN := ["Is somebody ELSE in here?", "The walls are awfully thin.", "For what?", "Is that all? I've got HUNDREDS.", "That's me. That's my door. I'd know that draft anywhere."]
 
 ## And what you say, and what you see.
-const LOOK := ["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first."]
+const LOOK := ["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first.", "I'll knock first.", "Don't get up. You're not up. Good.", "I've got a duster and a free morning.", "That's what the cart's for."]
 const ROOMS := ["This is Room %d. Yours is Room %d.", "You're in Room %d. You went to sleep in Room %d.", "Room %d, this is. We'll get you back to Room %d."]
 const THEIRS := ["It's %s's. I could ask.", "That came in with %s. Give me a minute.", "That's %s's. I'll see what I can do."]
 const PART := ["Would you part with %s?", "How fond are you of %s?", "Are you using %s?", "There's somebody next door who'd love %s."]

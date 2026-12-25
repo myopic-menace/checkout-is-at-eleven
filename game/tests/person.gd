@@ -333,7 +333,7 @@ func _act(dt: float) -> void:
 		if g.story.dream() and g.story.dream().p == g.place: to = g.story.dream().via(to)
 	elif want != "" and (st.get("hide", false) or st.get("one", false) or id_of_rest(st)): to = g.place.things[want].at
 	elif g.ui.target != null: to = g.ui.target
-	elif want != "": to = g.place.things[want].at
+	elif want != "" and g.place.things.has(want): to = g.place.things[want].at
 	elif G.place == "hall": to = g.you.position + Vector3(0, 0, -8)
 	if to == null:
 		stick(Vector2.ZERO)

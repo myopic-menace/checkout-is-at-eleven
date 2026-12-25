@@ -162,7 +162,7 @@ func _give(id: String) -> void:
 func _paint(_id: String) -> void:
 	await g.talk([["The Painter", "I am painting the VIEW. There isn't one. She's in it."], ["You", "What if she IS it?"], ["The Painter", "..."], ["The Painter", "One has painted this harbor four hundred times, and one has always waited for her to go."], ["The Painter", "Take the big brush. I'll do the shouting."]])
 	await g.play(Works.Paint.new({"c": "d4dfe8", "head": "Mrs. Fog, with harbor"}))
-	await g.talk([["The Painter", "It's white."], ["You", "It's quite a lot like her."], ["The Painter", "It's the best thing I've ever DONE. Look at that bit. That's a lamp, that is. You'd never know. But you DO."]])
+	await g.talk([["The Painter", "It's white."], ["You", "It's quite a lot like her."], ["The Painter", "It's the best thing I've ever DONE. Look at that bit. That's a LAMP. You'd never know. But you DO."]])
 
 
 func _show(_id: String) -> void:

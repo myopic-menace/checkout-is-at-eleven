@@ -177,7 +177,7 @@ func _listen(id: String) -> void:
 
 
 func _list10(_id: String) -> void:
-	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're mad."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
+	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're CROSS."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
 		["Otis", "And it isn't only them, is it? It's all of us. What do we say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
@@ -216,7 +216,7 @@ func _kit(_id: String) -> void:
 	await g.talk([["Kit", "I've taken the prices off."], ["You", "All of them?"], ["Kit", "I've put labels on instead. Look. That magnet. \"BOUGHT IN THE RAIN, WITH A MAN CALLED PHIL.\" They're just guesses. But they pick them up, and they read them, and then they tell me theirs."]])
 	g.give("globe_museum")
 	g.tip(3.0)
-	await g.talk([["Kit", "And I've got a chair by the door. A folding one. I looked at it this morning, and I said, \"Sit down, why don't you?\" To a chair. I felt ever so silly. It creaked."]])
+	await g.talk([["Kit", "And I've got a chair by the door. A folding one. I looked at it this morning, and I said, \"Sit down, why don't you?\" To a chair. I felt so dumb. It creaked."]])
 
 
 func _otis(_id: String) -> void:
@@ -447,7 +447,7 @@ func way() -> String:
 
 const ENDS := {
 	"keep": ["Shelf", "You'd left your door open. They've come across the lot on their own, everything off your shelf: {a}, {b}, {c}. They go up the quilt in a line, holding on to each other.", "They get in along the headboard, and they light up, one after another, low, the way you'd leave a landing light.",
-		["Room 11", "...whose are those?..."], ["You", "Mine. They're only a lend."], ["Room 11", "...did you look after ALL of them?..."], ["You", "It's what I do."], ["Room 11", "...yes. yes, it is, isn't it..."]],
+		["Room 11", "...whose are those?..."], ["You", "Mine. They're only a loan."], ["Room 11", "...did you look after ALL of them?..."], ["You", "It's what I do."], ["Room 11", "...yes. yes, it is, isn't it..."]],
 	"back": ["Post", "There's a rustling. It's the mail. It's everybody you ever gave a thing back to.", "They've all written, and they've all brought it themselves, and they're standing along the edge of the bed with their glasses on.", "They read them out. Harlan does his about the lake. Theo does the one with the dinner in. It's only small things. It's soup, and socks, and who called whom.",
 		["Room 11", "...all that was going on? on top of me?..."], ["You", "All the time."], ["The Other One", "That's better than the SEA."], ["Room 11", "...read the one about the goose again..."]],
 	"loose": ["Parade", "Something goes past you. It's {a}. There's {b}, and {c}, and {d}, and they've got hold of each other, in a line. It's everything you ever opened the door for. They're doing the conga.", "They go around the bed, and over it, and off down the road with the lamps, and wherever they've been it's a bit less like a town that's waiting, and a bit more like a town.",
@@ -502,9 +502,18 @@ func ending() -> void:
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
 	g.ui.goal("")
-	if w == "loose": g.put_you(Vector3(53.6, 0, 5.4), 200) # off what's on the floor
+	g.you.position = Vector3(51.5, 0, 5.75)
+	g.jump = 0.46 # up on the bed
+	var cover := s.town.add("hw_cover", 51.5, 5.6, 0, {}, {"free": true})
+	g.cam(Vector3(51.9, 0, 7.0), 7.0)
+	g.you.turn(0.0, true)
+	g.you.pose = "lie"
 	Sound.music("motel")
-	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You've been tucked in. Three of the corners are very good. The other one's been done with the end of one finger.", "There's a DO NOT DISTURB hung on the end of your bed. Everybody's signed it. One of them starts at the left margin, and doesn't fit."])
+	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You've been tucked in. Three of the corners are very good. The other one's been done with the end of one finger.", "There's a DO NOT DISTURB hung on the end of your bed. Everybody's signed it."])
+	g.jump = 0.0
+	cover.queue_free()
+	g.you.pose = "stand"
+	g.put_you(Vector3(53.6, 0, 5.4) if w == "loose" else Vector3(52.8, 0, 6.4), 200 if w == "loose" else 20)
 	g.cam(Strays.MORNING[w][0] + (Vector3(1.0, 0, 4.4) if w == "loose" else Vector3(0.6, 0.6, 0)), 7.0 if w == "loose" else 6.0)
 	await g.talk(Strays.MORNING[w][2])
 	g.cam_back()

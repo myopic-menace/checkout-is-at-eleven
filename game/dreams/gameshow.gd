@@ -224,7 +224,7 @@ func _gold(_id: String) -> void:
 	g.walk(g.you, Vector3(51.4, 0, 17.6), 3.0)
 	await g.wait(1.4)
 	node("behind2").visible = true
-	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he off?\" and somebody else says, \"He's right off.\""])
+	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he out?\" and somebody else says, \"He's OUT.\""])
 	await _home()
 	await g.talk(["And a very small Burt, who isn't asleep at all, gets picked up, and carried in out of the rain.", ["Burt", "I was pretending."], ["Burt", "I was seven. I could've walked. I was PRETENDING, so he'd carry me."], ["You", "How long was it?"], ["Burt", "From the car to the front door? It's about eleven seconds."]])
 	Sound.music("gameshow")
@@ -235,12 +235,14 @@ func _gold(_id: String) -> void:
 func _home() -> void:
 	if g.robot: return
 	g.ui.quiet()
+	g.ui.goal_box.modulate.a = 0.0
 	var se: float = p.light.get("se", 0.85)
 	p.glow = 0.16
 	p.light["se"] = 0.12
 	g.stage.relight()
 	var all: Array[Node3D] = []
 	var car := add("car", 48.0, 11.5, 0, {"c": "b0845a"}, {"s": 1.15, "free": true})
+	car.tree_exiting.connect(func() -> void: if is_instance_valid(g.ui): g.ui.goal_box.modulate.a = 1.0) # however this ends
 	var lit := OmniLight3D.new() # the one in the roof, that comes on with the door
 	lit.position = Vector3(-1.9, 1.5, -0.2)
 	lit.light_color = Color("ffd890")
