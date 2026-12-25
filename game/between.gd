@@ -164,8 +164,7 @@ func _of_them(k: String, w: String, i: int) -> String:
 
 
 func _news(q: Dictionary, what: String, i: int) -> String:
-	var l: Array = Tempers.NEWS[what]
-	return fill(l[i % l.size()], q.a if i % 2 else q.b, q.b if i % 2 else q.a, i / 7)
+	return fill(Fresh.of(Tempers.NEWS[what]), q.a if i % 2 else q.b, q.b if i % 2 else q.a, i / 7)
 
 
 ## Moves it along, and says so.
@@ -582,9 +581,13 @@ func _bags_home() -> void:
 
 func headlines() -> Array:
 	var out := []
+	var used := [] # not the same goose twice in one paper
 	for q: Dictionary in all().slice(0, 3):
 		var l: Array = Tempers.PAPER[kind(q)]
-		out.append(fill(l[(int(q.over) + hash(q.a)) % l.size()], q.a, q.b, int(q.over)))
+		var i: int = (int(q.over) + hash(q.a)) % l.size()
+		for n in l.size(): if l[i] in used: i = (i + 1) % l.size()
+		used.append(l[i])
+		out.append(fill(l[i], q.a, q.b, int(q.over)))
 	return out
 
 

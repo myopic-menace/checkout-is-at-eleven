@@ -117,7 +117,7 @@ const ALL := {
 		"loose": "You undo the string. It goes up, and stops, about as high as a person would like.", "at": [50.6, 33.2], "look": ["Somebody's written \"HELLO\" on it. It's a different person's writing from yesterday's hello.", "Today it says \"LOST: ONE BALLOON. FOUND IT.\""], "says": ["Gil", "It said \"NICE HAT\" on that balloon this morning. I don't have a hat. I went and bought one off myself."]},
 	"lift": {"name": "A button that says YOURS", "draw": ["d_bigbutton", {}, 0.24, 0.0], "found": ["There's a button on the pillow. It isn't off a shirt. It's off an elevator.", "There isn't a number on it. It says \"YOURS\"."],
 		"keep": "You stick it on the wall, by your bed. You press it. \"Going nowhere,\" says somebody nice. The doors don't open. Good.", "shelf": "You press the button. \"Your floor,\" it says. You look down. So it is.",
-		"back": "You put it on Nell's switchboard, in the hole there's always been.", "post": "\"I pressed it, dear, and Peg PICKED UP. She'd been pressing hers. We didn't say a word for a minute. We just went up. Nell.\"",
+		"back": "You put it on Nell's switchboard, in the hole there's always been.", "post": "\"I pressed it, sugar, and Peg PICKED UP. She'd been pressing hers. We didn't say a word for a minute. We just went up. Nell.\"",
 		"loose": "You leave it on a wall outside. Whoever presses it gets where they were going.", "at": [80.0, 20.4], "look": ["You press it. You're here. You were going here. It's very good.", "A man presses it. \"Oh,\" he says. \"HOME.\" He goes home."], "says": ["Walt", "There's a button on that wall, and it isn't wired to a thing. I've checked. I've pressed it nine times."]},
 	"museum": {"name": "A label with nothing to go on", "draw": ["d_label", {}, 0.5, 0.0], "found": ["There's a label standing on the pillow. There isn't anything by it, except you.", "\"ON LOAN,\" it says. \"DO TOUCH.\""],
 		"keep": "You stand it at the end of your bed. You wake up on show. You've never slept so tidily.", "shelf": "The label's behind the soap today. \"SOAP,\" it says. \"HALF WAY THROUGH. LOVELY.\"",
@@ -218,6 +218,9 @@ const TOP := [[55.42, 8.98], [55.42, 8.6], [55.42, 8.22]]
 func _show_shelf() -> void:
 	var p := s.town.p
 	if p == null or not is_instance_valid(p): return
+	if not p.is_inside_tree(): # you're in somebody's dream, and it can't be measured till you're home
+		if not p.tree_entered.is_connected(_show_shelf): p.tree_entered.connect(_show_shelf, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+		return
 	for n: Variant in _kept: if is_instance_valid(n): n.free()
 	_kept = []
 	var l := shelf()

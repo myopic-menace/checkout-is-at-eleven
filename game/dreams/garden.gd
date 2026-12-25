@@ -62,7 +62,7 @@ func build() -> void:
 	_up = []
 	_round = 0.0
 	lines = {"@Mae": [[["Mae", "..."], "She shuffles up, so you can sit down."]], "@The Mayor": [[["The Mayor", "Order! Order! No, not THAT kind of order."]]], "pot": ["It says \"MAE'S\" on the side. Somebody's painted it on. It's a bit wobbly. It's a radish's writing."]}
-	fixes = {"@The Mayor": {"spray": [["The Mayor", "Ahh. That's a vote winner, that is."]], "iron": [["The Mayor", "I've got a LUMP. It's DISTINGUISHED."]]}, "@Mae": {"duster": [["Mae", "(she's laughing. She hasn't made any noise)"]]}}
+	fixes = {"@The Mayor": {"spray": [["The Mayor", "Ahh. Now THAT'S a vote winner."]], "iron": [["The Mayor", "I've got a LUMP. It's DISTINGUISHED."]]}, "@Mae": {"duster": [["Mae", "(she's laughing. She hasn't made any noise)"]]}}
 
 
 func nooks() -> Array: return [[80, 52, 7], [60, 44, 7], [36, 46, 7], [44, 26, 5]]

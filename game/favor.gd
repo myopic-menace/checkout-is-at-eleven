@@ -58,7 +58,16 @@ func got(id: String, more := {}) -> bool:
 	G.flags.get_or_add("favors", {})[key] = q
 	G.save()
 	if last: all.again()
+	if last and not brief and g.robot == null: _marked()
 	return last
+
+
+## A small mark at each end of it: that something's begun, and what to call it now it's over.
+func _marked() -> void:
+	if over():
+		Sound.play("chime", -8.0)
+		g.ui.toast(done_ + ("" if done_[-1] in ".!?" else "."), "That's one for the notes.", UI.AMBER)
+	elif n() == 1 and not hidden(): g.ui.toast("Something's going on.", str(now().wait if not_yet() and now().has("wait") else now().goal), UI.PINK)
 
 
 func add(kind: String, at: Vector3, turn: float, o := {}, id := "", name_ := "", size := 1.0) -> Node3D:

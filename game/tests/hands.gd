@@ -1938,6 +1938,22 @@ func clicking() -> void:
 
 
 func resting() -> void:
+	for id: String in ["hello", "otis", "rest"]: # everybody's in town before the lights come up
+		for c in g.ui.over.get_children(): c.free()
+		G.wipe()
+		G.looks = Maker.usual()
+		G.called = "Robin"
+		G.step_id = id
+		G.save()
+		var dark := false
+		g.begin(true)
+		for i in 900:
+			await frames(1)
+			dark = dark or g.ui.black.color.a > 0.99 and G.place == "town" and g.place != null
+			if dark and g.ui.black.color.a < 0.95: break
+		check(dark and g.place.folk.size() > 8, "%d people are in town before the lights come up, at %s" % [g.place.folk.size(), id])
+		await frames(200)
+		await read_on(200)
 	await jump("rest")
 	G.day = Days.DONE
 	for id: String in ["nine", "twelve", "fifteen"]: G.flags[id] = true
