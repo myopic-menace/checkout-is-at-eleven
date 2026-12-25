@@ -143,7 +143,33 @@ func _fire(_id: String) -> void:
 	Sound.play("whistle")
 	_pace = 13.0
 	g.stage.shake = 0.6
+	_geese()
 	await g.talk(["Feathers come out of the chimney and turn into geese. That's how it's meant to work, probably.", "Somebody up front says thank you. It's a very small voice. \"I couldn't reach the shovel!\""])
+	g.cam_back()
+
+
+## Out of the top they go, and back along the train, in the shape geese do.
+func _geese() -> void:
+	if g.robot: return
+	g.cam(Vector3(111, 4.5, 21), 27.0)
+	for i in 17:
+		var arm := (i + 1) / 2 * (1 if i % 2 else -1)
+		var n := add("hw_goose", 117.2, 20.0, 270, {}, {"s": 1.9})
+		n.set_meta("always", true)
+		n.scale = Vector3.ONE * 0.01
+		n.position = Vector3(117.2, 4.0, 20.0)
+		var up := Vector3(103.0 + absi(arm) * 2.3, 6.4 + (i % 3) * 0.3, 21.0 + arm * 2.0)
+		var t := n.create_tween()
+		t.tween_interval(0.3 + i * 0.13)
+		if i % 4 == 0: t.tween_callback(Sound.play.bind("honk", -12.0, 1.3 + i * 0.03))
+		t.tween_property(n, "scale", Vector3.ONE * 1.9, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.parallel().tween_property(n, "position", up, 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+		t.tween_interval((16 - i) * 0.13)
+		t.tween_property(n, "position", up + Vector3(-70, 9, 0), 6.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		t.tween_callback(n.queue_free)
+		var flap := n.create_tween().set_loops(24)
+		flap.tween_property(n, "rotation:z", 0.22, 0.18)
+		flap.tween_property(n, "rotation:z", -0.22, 0.18)
 
 
 func _driver(_id: String) -> void:

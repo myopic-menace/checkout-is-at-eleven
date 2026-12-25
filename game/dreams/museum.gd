@@ -77,11 +77,18 @@ func after(id: String) -> void:
 			var i := int(G.flags.get("museum_piece", 0))
 			var n := add(["d_teacup", "d_globe", "d_letter"][i], EMPTY.x, EMPTY.z, 20, {}, {"s": 1.6 if i < 2 else 2.4})
 			n.position.y = 1.4
+			if g.place != p and node("@The Attendant"): # you've been away, and it hasn't got up
+				_seated = true
+				var a := node("@The Attendant")
+				a.position = SEAT
+				a.rotation = Vector3(-0.32, atan2(EMPTY.x - SEAT.x, EMPTY.z - SEAT.z), 0)
+				a.scale = Vector3(1.55, 0.95, 1.7)
+				p.things["@The Attendant"].at = SEAT
 
 
 func tick(dt: float) -> void:
 	_t += dt
-	if node("@The Attendant"): node("@The Attendant").rotation.x = sin(_t * 1.2) * 0.03
+	if node("@The Attendant") and not _seated: node("@The Attendant").rotation.x = sin(_t * 1.2) * 0.03
 	var fans: Array = _with.filter(func(f: Person) -> bool: return f != _astray)
 	if _kit_comes(): fans = [p.folk["Kit"]]
 	if _astray and is_instance_valid(_astray) and g.busy == 0 and not _found: _wander(dt)
@@ -353,7 +360,43 @@ func _plinth(_id: String) -> void:
 	Sound.play("chime")
 	await g.talk([["You don't have it with you. You've only got to think of it, though, and there it is. There's a bit of lipstick on the rim, and it's still warm."], ["You shake it, and set it down. It isn't a mesa in there. It's just the street, about four in the afternoon, with everybody on it."], ["It's a bit of ceiling. It says, \"1. A GLASS OF WATER, IF YOU'RE UP.\" It says it as if it's sorry to be a bother."]][i])
 	after("museum_plinth")
-	await g.talk([["Kit", "Oh."], ["Kit", "That isn't worth ANYTHING."], ["Kit", "Get the rope. Get the GOOD rope."], ["The Attendant", "If I might. If nobody minds. I'd like to look at that one sitting DOWN."], "Nobody knows how it does it. It just sort of leans, and sighs, and is a chair. It's got the best view in the house."])
+	await g.talk([["Kit", "Oh."], ["Kit", "That isn't worth ANYTHING."], ["Kit", "Get the rope. Get the GOOD rope."], ["The Attendant", "If I might. If nobody minds. I'd like to look at that one sitting DOWN."]])
+	await _sit_down()
+	await g.talk(["Nobody knows how it does it. It just sort of leans, and sighs, and is a chair. It's got the best view in the house."])
+	g.cam_back()
+
+
+const SEAT := Vector3(56.2, 0, 34.6)
+var _seated := false
+
+
+## All day it stands there.
+func _sit_down() -> void:
+	var n := node("@The Attendant")
+	if n == null or g.robot: return
+	g.cam((SEAT + EMPTY) * 0.5 + Vector3(0, 0.8, 0), 12.0)
+	_seated = true
+	var from := n.position
+	for k in 5: # it's never had to go anywhere
+		var to := from.lerp(SEAT, (k + 1) / 5.0)
+		var was := n.position
+		var t := n.create_tween()
+		t.tween_method(func(q: float) -> void: n.position = was.lerp(to, q) + Vector3.UP * sin(q * PI) * 0.45, 0.0, 1.0, 0.3)
+		await t.finished
+		Sound.play("clunk", -10.0, 0.9 + (k % 2) * 0.2)
+	p.things["@The Attendant"].at = SEAT
+	var d := EMPTY - SEAT
+	var turn := n.create_tween()
+	turn.tween_property(n, "rotation:y", atan2(d.x, d.z), 0.5).set_trans(Tween.TRANS_SINE)
+	await turn.finished
+	await g.wait(0.6)
+	Sound.play("creak", -4.0, 0.7)
+	var down := n.create_tween().set_parallel()
+	down.tween_property(n, "rotation:x", -0.32, 1.3).set_trans(Tween.TRANS_SINE)
+	down.tween_property(n, "scale", Vector3(1.55, 0.95, 1.7), 1.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await down.finished
+	Sound.play("sleep", -8.0, 1.2)
+	await g.wait(0.5)
 
 
 func _bed(_id: String) -> void:
