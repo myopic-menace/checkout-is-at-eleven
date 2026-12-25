@@ -241,6 +241,8 @@ func _sleep(_id: String) -> void:
 	Sound.play("sleep")
 	await g.wait(1.0)
 	await g.ui.fade(1.0, 1.2)
+	var late := LightsOut.new(s)
+	await late.play()
 	await g.go("hall", "in", 180.0)
 
 
