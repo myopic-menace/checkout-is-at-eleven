@@ -278,6 +278,22 @@ class Board extends Mini:
 		var r0 := Rect2(area.position + Vector2(2, 66), Vector2(876, 432))
 		draw_rect(r0, Color("3c2430"))
 		for i in 12: draw_line(r0.position + Vector2(0, 36 * i), r0.position + Vector2(876, 36 * i), Color(0, 0, 0, 0.16), 2)
+		# the desk, and what's been left on it: a cup, a bell, and somebody's knitting
+		var desk := Rect2(area.position + Vector2(2, 400), Vector2(876, 98))
+		draw_rect(desk, Color("7a5230"))
+		draw_rect(Rect2(desk.position, Vector2(876, 9)), Color("a87a48"))
+		for i in 3: draw_line(desk.position + Vector2(0, 34 + i * 24), desk.position + Vector2(876, 34 + i * 24), Color("5e3c22"), 2)
+		var cup := desk.position + Vector2(336, 14)
+		draw_arc(cup + Vector2(28, -18), 11, -PI / 2, PI / 2, 10, Color("d8e4e8"), 5, true)
+		draw_rect(Rect2(cup + Vector2(-24, -36), Vector2(50, 36)), Color("e8f0f0"))
+		draw_rect(Rect2(cup + Vector2(-24, -22), Vector2(50, 7)), Color("4a8a9a"))
+		for i in 2: draw_arc(cup + Vector2(-8 + i * 16, -52 - fmod(t * 9.0 + i * 5.0, 10.0)), 6, -1.2, 1.2, 8, Color(1, 1, 1, 0.3), 3, true)
+		var wool := desk.position + Vector2(700, 0)
+		draw_rect(Rect2(wool + Vector2(-130, 2), Vector2(116, 60)), Color("c86a8a"))
+		for i in 4: draw_line(wool + Vector2(-130, 12 + i * 14), wool + Vector2(-14, 12 + i * 14), Color("e89ab0"), 4)
+		draw_polyline(PackedVector2Array([wool + Vector2(-16, 58), wool + Vector2(20, 66), wool + Vector2(44, 34)]), Color("c86a8a"), 4, true)
+		draw_circle(wool + Vector2(56, 22), 28, Color("c86a8a"))
+		for i in 3: draw_arc(wool + Vector2(56, 22), 9.0 + i * 8.0, i * 1.1, i * 1.1 + 2.6, 12, Color("e89ab0"), 3, true)
 		var box := Rect2(area.position + Vector2(28, 84), Vector2(400, 210))
 		draw_rect(box, Color("fff4dc"))
 		draw_colored_polygon(PackedVector2Array([box.end + Vector2(-290, -1), box.end + Vector2(-240, -1), box.end + Vector2(-284, 26)]), Color("fff4dc"))
@@ -325,7 +341,7 @@ class Board extends Mini:
 ## He won't stand still. Keep the light on him.
 class Spot extends Mini:
 	var light := Vector2(440, 260)
-	var him := Vector2(440, 330)
+	var him := Vector2(440, 352) # with his feet on the boards
 	var won := 0.0
 	var said := ""
 	var whale := 0.0 # how far across it's got, once it's on
@@ -339,7 +355,7 @@ class Spot extends Mini:
 		if ended: return
 		var still := smoothstep(0.84, 0.92, won) # and by the end he's standing there
 		_a += dt * 0.8
-		him = him.lerp(Vector2(440 + sin(_a * 1.1) * 300 + sin(_a * 2.7) * 70, 325 + sin(_a * 1.9) * 40).lerp(Vector2(440, 325), still), minf(1.0, dt * 6.0))
+		him = him.lerp(Vector2(440 + sin(_a * 1.1) * 300 + sin(_a * 2.7) * 70, 352 + sin(_a * 1.9) * 14).lerp(Vector2(440, 352), still), minf(1.0, dt * 6.0))
 		if won > 0.4 and whale < 1.0 and not robot:
 			if whale == 0.0: Sound.play("whale", -10.0)
 			whale = minf(1.0, whale + dt / 5.5)
