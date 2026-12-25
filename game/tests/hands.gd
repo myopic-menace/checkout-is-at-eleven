@@ -211,10 +211,9 @@ func pages() -> void:
 	check(page().head == "Settings", "settings open")
 	await snap("settings")
 	await buttons()
-	var was: int = Settings.pixels
-	await pick("Picture", JOY_BUTTON_DPAD_RIGHT)
-	check(Settings.pixels != was, "right changes a setting")
-	while Settings.pixels != was: await press(JOY_BUTTON_DPAD_RIGHT)
+	await pick("Arrow", JOY_BUTTON_DPAD_RIGHT)
+	check(not Settings.arrow, "right changes a setting")
+	Settings.arrow = true
 	var hard := Settings.level
 	for q: Array in [[0, 0.75, 1.5], [1, 1.0, 1.0], [2, 1.155, 0.816], [3, 1.333, 0.667]]:
 		Settings.level = q[0]
