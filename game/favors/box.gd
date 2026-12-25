@@ -49,7 +49,7 @@ func hint(times: int, w: String) -> Array:
 
 func _look(id: String) -> void:
 	Sound.play("paper", -4.0)
-	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. PLEASE FOLD.", "You weren't going to look. It's only that it wanted dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
+	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. PLEASE FOLD.", "You weren't going to look. It's only that it needed dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
 		"There's about forty of them. They're all in different handwriting. One's in gravy.", ["You", "..."], ["You", "It's a complaints box. For things that haven't HAPPENED yet."]])
 	got(id)
 
@@ -90,7 +90,7 @@ func _meeting(id: String) -> void:
 	await g.talk([["Maureen", "You'd finished, love. All thirty beds. And then Walt saw you, down at the bus stop. Looking at the times."], ["Walt", "You had your hand on it."], ["You", "I was DUSTING it."]])
 	await g.wait(0.9)
 	await g.talk([["Bev", "...You were dusting it?"], ["You", "It was dusty."], "Nobody says anything. Somebody puts down a cookie.",
-		["Maureen", "Only, we thought, if there was always some little thing. You'd never go off and leave it half done. You're not the type."], ["You", "I've got a mug here. It's got my name on it. I wasn't going ANYWHERE."]])
+		["Maureen", "Only, we thought, if there was always some little thing. You'd never go off and leave it half done."], ["You", "I've got a mug here. It's got my name on it. I wasn't going ANYWHERE."]])
 	for who: String in THERE:
 		var b := g.body(who) as Person
 		if b: b.pose = "cheer" if who in ["Pim", "Kit", "Bev"] else "hold"
