@@ -206,4 +206,4 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["The line's down to eleven. The man with the loaf's gone home! His cab WAITED!", "They've put somebody else on the plinth. It's a bun.", "Manoeuvres! The pigeons are the enemy. They're winning. They've got the hat."]
+func again_lines() -> Array: return ["The line's down to eleven. The man with the loaf's gone home! His cab WAITED!", "They've put somebody else on the plinth. It's a bun.", "Maneuvers! The pigeons are the enemy. They're winning. They've got the hat."]
