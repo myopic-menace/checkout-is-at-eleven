@@ -103,7 +103,7 @@ func tick(_dt: float) -> void: pass
 
 func _thirteen(_id: String) -> void:
 	await g.talk([["You", "It heard them. They sang the next line."], ["Maureen", "I know. My windows sang it. I was in the bath."], ["You", "They're close, Maureen."], ["Maureen", "Lou's been on the roof with the big glasses. There's a hill the far side of Kansas that wasn't there on Sunday. It's got its sleeves rolled up."],
-		"She isn't wringing her hands. She's got them flat on the desk. She's looking at them.", ["Maureen", "Two to go, on that list. And we've only got the six of us left who've not had a night in one. I drew up a schedule. I was going to put myself last."], ["You", "Are you scared?"], ["Maureen", "Do you know, I'm so tired of it that I can't tell."],
+		"She isn't wringing her hands. She's got them flat on the desk. She's looking at them.", ["Maureen", "Two to go, on that list. And we've only got the five of us left who've not had a night in one. I drew up a schedule. I was going to put myself last."], ["You", "Are you scared?"], ["Maureen", "Do you know, I'm so tired of it that I can't tell."],
 		["Maureen", "Pim's in 2. I read out the rules, and I got as far as \"no running\". And Nell's in 3. She's put a card on the switchboard. It says, \"SORT IT OUT AMONG YOURSELVES.\""]])
 
 
@@ -180,7 +180,7 @@ func _listen(id: String) -> void:
 
 
 func _list10(_id: String) -> void:
-	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're CROSS."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
+	await g.talk(["This one goes right across the ceiling, from the door to the desk. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're CROSS."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
 		["Otis", "And it isn't only them, is it? It's all of us. What do we say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
@@ -565,7 +565,7 @@ const TALK := {
 	"Pim": {13: ["I've got a HEADLINE. I'm not SAYING. It's the best one there's EVER been."], 14: ["I interviewed it. In a WHISPER. I said, \"How was the walk?\" It said, \"Long.\" That's a QUOTE."], 15: ["I'm not writing today down. I'm LOOKING at it. I'll write it down TOMORROW."]},
 	"Mavis": {13: ["I knew that second verse, dear. I'd just thought I'd made it up.", "I'd dropped my teeth in the ice machine, dear. And Maureen said, \"We're so glad you stopped here.\" I haven't left since."], 14: ["It winked at me. I'm eighty-one. I've still GOT it."], 15: ["I won't be a bit of trouble. I shall just lie here and be glad."]},
 	"Leon": {13: ["Pool's got two tides in it now. They're saying hello."], 14: ["I waved my goggles. It waved a barn. It put it back."], 15: ["I'm going to float. If the whole valley scoots over, I want to be the last to know."]},
-	"Flo": {13: ["Somebody who walked to BOTH OCEANS. I've got so many questions. They're all about boots."], 14: ["Its laces were undone. I did one. It took me all day."], 15: ["I always thought the good bit was getting there. It's when you get your boots off."]},
+	"Flo": {13: ["Somebody who walked to BOTH OCEANS. I've got so many questions. They're all about boots."], 14: ["Its laces were undone. I did one. It took me till dark."], 15: ["I always thought the good bit was getting there. It's when you get your boots off."]},
 	"Aldo": {13: ["Brian won't come down. He says he wants to be FIRST to say hello!"], 14: ["She's put the big umbrella up. The BEACH one. She said, \"It'll want some shade, a head like that.\" I love her SO MUCH!"], 15: ["We've got one bed, and one cloud, and one hot water bottle, and I'm not sore ANYWHERE!"]},
 	"June": {13: ["I have rated the tremor. I've put \"considerate\"."], 14: ["Punctuality: poor. Everything else: I had to buy a longer pencil."], 15: ["I'm not going to mark tonight. I'm going to be in it."]},
 	"Reggie": {13: ["One hears that it's wearing a HAT. At LAST. Somebody one can talk to."], 14: ["It raised its hat to me. I raised mine. I've never been so outdone in my life. I was THRILLED."], 15: ["White tie. With slippers. I believe that's correct."]},

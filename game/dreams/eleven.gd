@@ -215,7 +215,7 @@ func _wakes(_id: String) -> void:
 
 
 func _form(_id: String) -> void:
-	await g.talk([["Ada", "Here. I had it ready the first night. I could see it was tired. And then it never called down, and I didn't like to push it under the door."], "It's quite an ordinary form. It's in triplicate. At the top it says LATE CHECKOUT."])
+	await g.talk([["Ada", "Here. I had it ready the first night. I could see it was tired. And then it never called, and I didn't like to push it under the door."], "It's quite an ordinary form. It's in triplicate. At the top it says LATE CHECKOUT."])
 	await g.ask("Ada", "\"Name of guest.\"", ["Room 11", "A friend", "It's never said"])
 	var why := await g.ask("Ada", "\"Reason for late checkout.\"", ["Comfy", "There's a town on the blanket", "Nobody minds"])
 	await g.talk([[["Ada", "That's the best one there is. I'll put it in capitals."], ["Ada", "\"Guest is unable to rise without upsetting school.\" That's quite in order."], ["Ada", "No. They don't, do they? I'll put that. I'll underline it. There've been enough other things underlined."]][why]])

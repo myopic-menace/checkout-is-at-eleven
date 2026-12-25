@@ -212,7 +212,7 @@ func _slip(_id: String) -> void:
 func _glass(id: String) -> void:
 	match id:
 		"@Bev":
-			await g.talk([["You", "Have you got a big glass?"], ["Bev", "How big, hon?"], ["You", "How big have you got?"], "She looks at you. She looks at the fish tank, by the register.", ["Bev", "That's Gerald's."], "Gerald's a goldfish. He looks at you too.", ["You", "It's for Room 11. It's thirsty."], ["Bev", "...Thirty years I've been pouring coffee on top of that poor thing's head."], "She holds a coffee cup up to the glass, for Gerald. Gerald goes and stands at the back.", ["Bev", "He says he's going with it. You tell them, hon. He's not a GARNISH."]])
+			await g.talk([["You", "Have you got a big glass?"], ["Bev", "How big, hon?"], ["You", "How big have you got?"], "She looks at you. She looks at the fish tank, by the coffee.", ["Bev", "That's Gerald's."], "Gerald's a goldfish. He looks at you too.", ["You", "It's for Room 11. It's thirsty."], ["Bev", "...Thirty years I've been pouring coffee on top of that poor thing's head."], "She holds a coffee cup up to the glass, for Gerald. Gerald goes and stands at the back.", ["Bev", "He says he's going with it. You tell them, hon. He's not a GARNISH."]])
 		"@Gil":
 			await g.talk([["Gil", "Twelve dollars."], ["You", "You don't know what I want yet."], ["Gil", "World's Largest Teapot, 1962. I've only got the lid. The teapot's in court."], ["You", "If you turned it over, it'd be a bowl."], ["Gil", "It's not a BOWL. It's a..."], "He turns it over.", ["Gil", "...It's the WORLD'S LARGEST SAUCER."],
 				["Gil", "Take it! Take it, it's on loan! I've got to go and do a SIGN!"]])
@@ -224,6 +224,7 @@ func _glass(id: String) -> void:
 
 func _trolley() -> void:
 	if s.town.p.things.has("trolley"): return
+	s.town.tank(false)
 	s.town.add("hw_tank", 34.6, 24.8, 90, {}, {"id": "trolley", "name": "Three sorts of glass", "look": "Gerald's doing laps. He's checking the edges.", "free": true}).set_meta("always", true)
 
 
@@ -487,7 +488,7 @@ const TALK := {
 	"Bev": {4: ["On the house, hon. The house insisted.", [["Bev", "That plate? That's eggs over easy. I'm keeping it for somebody, hon. They said \"back in five minutes\"."], ["You", "When was that?"], ["Bev", "June."], ["Bev", "I turn it around every morning. So it doesn't think I've forgotten."]]], 5: ["Its favorite song's button eleven. It's all button eleven. I've had that tune in my head since I was born."], 6: ["It's gone lovely and still. I put a cup down and it STAYED."]},
 	"Kit": {4: ["I've started a card that says THINKING OF YOU, IN MY SLEEP. Too much?", "If you've got tips burning a hole, I do things for carts now. You'd be amazed what people do for a cart."], 5: ["You got a globe out of a DREAM? I get mine from a man in Reno."], 6: ["I've sold out of pillows to a pillow."]},
 	"Gil": {4: ["Fifteen dollars. They're rested."], 5: ["If anybody asks, it's always been able to walk. It's EXTRA."], 6: ["WORLD'S LARGEST LIVE PILLOW. Do not feed. Do feed. She likes thistles."]},
-	"Dr. Lindqvist": {4: ["I am publishing. The paper is one word long. It is \"shh\"."], 5: ["It was THIRSTY. Thirty years of science, and nobody has written down \"thirsty\"."], 6: ["There is a second needle moving. On the machine that is pointing at Nebraska."]},
+	"Dr. Lindqvist": {4: ["I am publishing. The paper is one word long. It is \"shh\"."], 5: ["It was THIRSTY. Thirty years of science, and nobody has written down \"thirsty\"."], 6: ["One needle has stopped agreeing with the others. It is the one that is pointing at Nebraska."]},
 	"Lou": {4: ["Quiet up there. Good quiet. I left the gate open."], 5: ["I put up a new sign. PLEASE WIPE YOUR FEET. Feels like the least we can do."], 6: ["There's tracks out past the far ridge. Old ones. I had lunch in one. It was a heel."]},
 	"Doris": {4: ["You bring me any odd socks, dear. I've got a drawer. It sighs."], 5: ["Eight of them took a bottle. I hear that the ninth's settled in. Is it nice, where it is?"], 6: ["No draft! I can hang out facing EITHER WAY!"]},
 	"Pim": {4: ["Front page is \"WET\". Page two is \"WHY\"."], 5: ["I measured the pool with a goose. It's one goose down."], 6: ["I've been asked to cover EVERYTHING. That's my whole BEAT!"]},

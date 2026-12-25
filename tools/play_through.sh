@@ -26,6 +26,7 @@ parts=(
   "regulars2 --from=rest --regulars --only=phones,opera,tide,train"
   "regulars3 --from=rest --regulars --only=jelly,mountain,gameshow,roller"
   "cats --from=rest --cats" # all five, everywhere they get to, and the one in every dream
+  "cans --from=rest --cans" # everything to save up for afterwards, and a month of it
   "house --from=rest --house" # the motel done up every way there is, and three weeks of who's speaking to whom
   "visitors1 --from=rest --visitors --only=pearl,tull,nurse,kettle,duchess,plume" # and who comes because of it
   "visitors2 --from=rest --visitors --only=small,chandelier,nobody,door,number,shadow"

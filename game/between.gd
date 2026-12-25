@@ -382,7 +382,7 @@ func guests(here: Dictionary) -> void:
 	for i in all().size():
 		var q: Dictionary = all()[i]
 		var at: Array = PLACES[(i + s.rounds.season.rested() + (0 if part == "am" else 2)) % PLACES.size()]
-		if "bag" in [q.a, q.b]: at = [[37.4, 14.8], [38.9, 15.3]] if q.a == "bag" else [[38.9, 15.3], [37.4, 14.8]] # Cal's not to be moved
+		if "bag" in [q.a, q.b]: at = [[36.9, 14.8], [38.9, 15.3]] if q.a == "bag" else [[38.9, 15.3], [36.9, 14.8]] # Cal's not to be moved
 		var mid := (Vector2(at[0][0], at[0][1]) + Vector2(at[1][0], at[1][1])) / 2.0
 		for j in 2:
 			var who := named([q.a, q.b][j])
@@ -607,10 +607,10 @@ func _bags_home() -> void:
 	var q: Dictionary = G.flags.bags
 	var said: Array
 	if int(q.how) == 1:
-		said = [["Nell", fill("I've had {a} on the line, dear. They got home, and they opened the suitcase, and it was {b}'s. It had {tb} in it.", q.a, q.b, int(q.over))], ["You", "Oh no."]]
+		said = [["Nell", fill("I've had {a} on the line, sugar. They got home, and they opened the suitcase, and it was {b}'s. It had {tb} in it.", q.a, q.b, int(q.over))], ["You", "Oh no."]]
 		said.append(["Nell", {"row": "They weren't speaking. So they've been not speaking long distance. Three hours, last night. You could hear them both breathing.", "sweet": "They're going to meet halfway, and swap. They got a map out. Halfway's HERE."}.get(q.kind, "They've called each other every night since, to arrange to swap back. They're being very THOROUGH.")])
 	else:
-		said = [["Nell", fill("{a} called, dear. Nobody could tell whose suitcase was whose. So {a} took them both, and {b} got off the bus after them.", q.a, q.b)], ["You", "And?"], ["Nell", fill("{b}'s still there. They've unpacked one, to see. It had {ta} in it. That didn't settle anything.", q.a, q.b, int(q.over))]]
+		said = [["Nell", fill("{a} called, sugar. Nobody could tell whose suitcase was whose. So {a} took them both, and {b} got off the bus after them.", q.a, q.b)], ["You", "And?"], ["Nell", fill("{b}'s still there. They've unpacked one, to see. It had {ta} in it. That didn't settle anything.", q.a, q.b, int(q.over))]]
 	await g.talk(said + [["Nell", "They'd like to know who did the labels."], ["You", "..."], ["Nell", "I said I couldn't think, sugar. They've booked for next week. The pair of them."]])
 	for old: Dictionary in G.flags.get("between", {}).get("past", []):
 		if [old.a, old.b] in [[q.a, q.b], [q.b, q.a]]:
