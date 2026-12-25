@@ -199,6 +199,7 @@ func _tonight() -> Dictionary:
 
 func guests(here: Dictionary) -> void:
 	for who: String in _tonight(): here[who] = _tonight()[who][0]
+	if G.day == 12 and s.town.part() == "eve" and not s.rounds.on(): here["Nell"] = [60.4, 14.6, 270] # she's not usually still about
 
 
 func _eve(who: String) -> Array:
