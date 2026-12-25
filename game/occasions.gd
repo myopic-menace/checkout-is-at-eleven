@@ -240,7 +240,7 @@ class Shake extends Mini:
 			Sound.play("bonk", -12.0)
 		elif i == want:
 			said = ""
-			Sound.play("knock", -6.0, 0.9 + i * 0.12)
+			Sound.play("thump", -6.0, 0.9 + i * 0.12)
 			_next(i)
 		else:
 			said = "That was the %s." % PARTS[i][0]
@@ -254,7 +254,7 @@ class Shake extends Mini:
 		sat += dt * (20.0 if robot else 1.0)
 		if sat >= SIT:
 			said = ""
-			Sound.play("bed", -10.0)
+			Sound.play("creak", -10.0)
 			_next(-1)
 
 	func _input(e: InputEvent) -> void:

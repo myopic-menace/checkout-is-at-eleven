@@ -9,7 +9,7 @@ func _init() -> void:
 	steps = [
 		{"goal": "Hear about the other slipper", "at": "@Dotty", "do": _asked},
 		{"at": ["look", "busstop", "globes"], "goals": {"look": "Has Lefty been at the binoculars?", "busstop": "Has Lefty been on a bus?", "globes": "Has Lefty been in the gift shop?"}, "do": _seen},
-		{"goal": "If it was posted, it's in the mailbox", "at": "post", "do": _mail},
+		{"goal": "If it was mailed, it's in the mailbox", "at": "post", "do": _mail},
 		{"goal": "Find Lefty. Think like a slipper", "at": "f_slipper", "do": _found},
 		{"goal": "Take them both home to Dotty", "at": "@Dotty", "do": _home}]
 

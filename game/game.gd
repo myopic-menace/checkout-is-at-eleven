@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.12.3"
+const VERSION := "0.12.4"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -854,7 +854,7 @@ func _process(dt: float) -> void:
 	_push_cart(dt)
 	_reach()
 	_left_behind = _left_behind + dt if busy == 0 and you.speed > 0.5 and stage.watch and is_instance_valid(stage.watch) and stage.watch != you else 0.0
-	if _left_behind > 1.5: cam_back() # whoever had the picture last forgot to give it back
+	if _left_behind > 0.4: cam_back() # whoever had the picture last forgot to give it back
 	stage.light(story.rounds.sandbox.hour())
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)

@@ -30,11 +30,29 @@ const ALL := {
 	"chop": ["Mae", "There's soup for forty, and one Mae.", "There's a tour bus wants soup. If you do the chopping, I'll do the worrying. It goes better to a tune.", "That's soup. That's about the most soup there's ever been."],
 	"pears": ["Kit", "It's raining fruit on the gift shop.", "There's fruit coming off the ROOF. I don't sell fruit. We don't have a tree. Here's a basket. I'm not going out there.", "I'll put a sign up. FRUIT, it'll say. MIND."],
 	"tune": ["Mavis", "Mavis is one voice short.", "We have a choir, dear, and nobody to be the other bit. You only have to sing back what they sing. I'd do it, but I'm all the first bit.", "Oh, that was LOVELY. I'd have cried, but it'd get in my ears."]}
+## The same, when it's their day off or they're out of town. Then it's Maureen's to see to: [what's said about it, what's said when it's done]
+const MINDING := {
+	"lights": ["Walt's away, love, and it's black as a hat out there. It's only plugs. There's three. I'd go, but somebody ought to stand here and say \"oh dear\".", "Look at that. I'd forgotten we had a street."],
+	"washing": ["It's Doris's day off, love, and the sheets KNOW it. They're halfway to the road.", "I'll fold them. I can't do it like Doris. I'll do it with the light off."],
+	"gnomes": ["Gil's away, and they've got wind of it, love. They're all over the street, giggling. I've been shushed by a wheelbarrow.", "All in. I won't say a word to Gil. THEY will."],
+	"cases": ["Nell's off, so it's me on suitcases, love. The labels are SUMS. I did one on my fingers, and I ran out of fingers.", "You're a marvel. I'd have just put them all in Room 1, and had a cry."],
+	"plates": ["Bev's away, love, and I SAID I could carry eleven plates. I can say it. I can't do it.", "Eleven! And not one on the floor! I'll tell Bev it was me. No, I won't. I'll tell everybody."],
+	"quiz": ["June's left us a test, love. For while June's gone. There's three. It says I'm not to help, and I'm not to make that face.", "I'll slide it under June's door. I've drawn a little star on it. It said not to."],
+	"stray": ["Lou's off, love, and there's something standing in the road. I've waved a towel at it. It took the towel. It wants to be down by the bus stop.", "It's in the line. It's still got my towel. It can keep it."],
+	"card": ["It's %s's birthday, and Pim's not here to boss us, so nobody's signed the card! Can you get three people, love? Don't say who for. I always say who for.", "That's a lovely card. I've signed it twice. One's for Pim."],
+	"pairs": ["Doris is away, and I've dropped the socks, love. I've tried. I've married a stripe to a spot. I don't think it'll last.", "Every one! I'll put them away before I touch them."],
+	"race": ["There's somebody out there in goggles, love, by the flags, looking for a race. I said I had a phone call. Would you?", ""],
+	"jars": ["Gil's shelf's come down, love, and Gil's not here. I said I'd watch it. I DID watch it. It was very quick.", "Seven high. Nobody breathe. Well. That's rather the point of them."],
+	"chop": ["Mae's away, there's a tour bus, and I've told them there's soup, love. There's a carrot. There's a knife. There's you.", "That's SOUP! I've never been in charge of soup! It went to my head! It's in my hair!"],
+	"pears": ["Kit's away, and it's raining fruit on the shop, love. I looked up to see where from, and got a pear. Take the basket. Take a hat.", "I'll do a crumble. I'll do eleven crumbles."],
+	"tune": ["The choir's here, love, and Mavis isn't. They need somebody to sing it back. I tried. They were very nice about it. They asked if I'd like to hold the coats.", "Oh, love. I held the coats so TIGHT."]}
 const STRAYS := [["cow", "a cow", 1.0], ["dinosaur", "a dinosaur", 0.6], ["d_piano", "a grand piano", 0.8], ["tractor", "a tractor nobody's driving", 0.8], ["d_bigtom", "a tomato", 0.5], ["statue", "a statue of somebody", 0.8], ["d_teapot", "a teapot", 0.0]]
 const CASES := [["Half of a dozen, and then the one after that.", 7], ["As many as a spider's got legs.", 8], ["Two, and two more, and a bit of a think, and take away one.", 3], ["All your fingers. Not the thumbs. And then the thumbs.", 10], ["A cat's lives.", 9], ["A dozen. I got bored.", 12], ["A handful.", 5], ["Wheels on a car. One car.", 4], ["Sides on a snowflake.", 6], ["Moons you can see from here.", 1], ["Socks, if you're lucky.", 2]]
+const SIGNING := ["Whose is it? Ooh. Give it here.", "Is it that time already? Do you have a pen? Not THAT pen.", "Don't look. It's bad luck to watch somebody be thoughtful.", "How old? No. I'll put \"again\".", "Where's everybody else signed? I'll go in the corner. I like a corner.", "How do you spell \"happy\"? I know how. I only want to see if you do."]
 const SIGNED := ["I put \"Many happy returns\". Then I thought about it, and I put \"but not of the toaster\".", "I've done a drawing. It's a horse. It's a chair now.", "I put my name. Then I put it again, in case they didn't believe me.", "\"To whoever it is.\" There. That's from the heart.", "I wrote the inside of a joke. The outside of it's on last year's.", "I've signed it from my cat. I don't have one. It'll give them something to ask about.", "I put \"You don't look it\". I didn't say what.", "I pressed too hard. It's on the next eleven cards as well."]
 
 
+var _well := 0.0 # something over, for doing it well. It's paid with the rest
 func now() -> Dictionary: return G.flags.get("trouble", {})
 func waiting() -> bool: return not now().is_empty() and not now().get("done", false) and int(now().day) == r.season.rested() and s.now.get("id", "") == "rest" and not r.day.on()
 func on() -> bool: return G.flags.get("fixing", false) and not now().is_empty()
@@ -82,7 +100,7 @@ func chat(w: String) -> bool:
 	if on() and s.now.get("id", "").begins_with("o_"): return false
 	if not waiting() or w != who(): return false
 	var q: Array = ALL[now().k]
-	var said: String = q[2]
+	var said: String = q[2] if w == q[0] else MINDING[now().k][0]
 	if now().k == "card": said = said % _whose()
 	var card: Array = now().get("folk", [])
 	await g.talk([[w, said]])
@@ -145,7 +163,7 @@ func add_steps() -> void:
 		"quiz": out = [{"goal": "Answer %s's questions" % w, "auto": true, "do": _quiz}]
 		"stray": out = [{"goal": "Push %s to the bus stop" % STRAYS[_stray()][1], "sub": "Get behind it, and lean.", "start": _put_stray, "live": func(dt: float) -> bool: return r.loose.herding(_load, BUS, dt), "bot": func() -> Vector3: return s.behind(_load, BUS, 2.4), "arrow": func() -> Vector3: return (_load.position if is_instance_valid(_load) else g.you.position) + Vector3(0, 3.0, 0)}]
 		"card": out = [{"goal": "Get the card signed", "sub": "Don't tell %s." % _whose(), "at": _signers().map(func(q: String) -> String: return "@" + q), "do": _sign}, {"goal": "Give %s the card" % _whose(), "at": "@" + _whose(), "do": _give}]
-		"race": out = [{"goal": "Beat Leon around the flags", "sub": "Five of them, in order. GO!", "start": _line_up, "live": _racing, "bot": func() -> Vector3: return _flag(), "arrow": func() -> Vector3: return _flag() + Vector3(0, 3.0, 0), "do": _raced}]
+		"race": out = [{"goal": "Beat %s around the flags" % _rival(), "sub": "Five of them, in order. GO!", "start": _line_up, "live": _racing, "bot": func() -> Vector3: return _flag(), "arrow": func() -> Vector3: return _flag() + Vector3(0, 3.0, 0), "do": _raced}]
 		_: out = [{"goal": "Give %s a hand" % w, "auto": true, "do": _play.bind(now().k)}]
 	if not now().k in ["race", "quiz", "card", "plates", "pairs", "jars", "chop", "pears", "tune"]: out.append({"goal": "Tell %s it's done" % w, "at": "@" + w, "do": _done})
 	else: out[-1]["do"] = _and_done.bind(out[-1]["do"])
@@ -158,8 +176,8 @@ func _and_done(id: String, first: Callable) -> void:
 
 
 func _done(_id: String) -> void:
-	var said: String = ALL[now().k][3]
 	var w := who()
+	var said: String = ALL[now().k][3] if w == ALL[now().k][0] else MINDING[now().k][1]
 	now()["done"] = true
 	G.flags.erase("fixing")
 	G.flags["troubles_done"] = int(G.flags.get("troubles_done", 0)) + 1
@@ -169,7 +187,8 @@ func _done(_id: String) -> void:
 	if w == ALL[now().k][0] and has_method("_after_" + String(now().k)): await call("_after_" + String(now().k), w)
 	var more: Array = [[w, ["That was one of yours, wasn't it? I could tell. It was so TIDY.", "Who'd think of a thing like that? ...I put \"ooh\" on the back.", "I acted surprised. Did you see? I did it with my eyebrows."][int(now().seed) % 3]]] if now().get("mine", false) else s.favors.of("box").hint(int(G.flags.troubles_done), w)
 	if not more.is_empty(): await g.talk(more)
-	g.tip(4.0 + int(now().seed) % 7 * 0.5)
+	g.tip(4.0 + int(now().seed) % 7 * 0.5 + _well)
+	_well = 0.0
 	if int(G.flags.troubles_done) % 5 == 0: g.postcard()
 	r.sandbox.count("trouble")
 	var by_hand: bool = s.now.has("at") # those don't go on to the next one by themselves, once this one's gone
@@ -397,7 +416,7 @@ func _signers() -> Array:
 func _sign(id: String) -> void:
 	var i := int(now().seed) / 7 + _signers().find(id.substr(1)) * 3
 	Sound.play("paper")
-	await g.talk([[id.substr(1), "Whose is it? Ooh. Give it here." if i % 2 else "Is it that time already? Have you got a pen? Not THAT pen."], [id.substr(1), SIGNED[i % SIGNED.size()]]])
+	await g.talk([[id.substr(1), Fresh.of(SIGNING)], [id.substr(1), SIGNED[i % SIGNED.size()]]])
 
 
 func _give(_id: String) -> void:
@@ -419,7 +438,7 @@ func _quiz(_id: String) -> void:
 		got += int(a == q[2])
 		Sound.play("good" if a == q[2] else "bad", -6.0)
 		await g.talk([[w, ("Correct. " if a == q[2] else "No. ") + q[3]]])
-	if got == 3: g.tip(3.0)
+	if got == 3: _well = 3.0
 
 
 func _play(_id: String, k: String) -> void:
@@ -432,10 +451,13 @@ func _play(_id: String, k: String) -> void:
 		"pears": m = Small2.Basket.new({"head": "Mind your head", "n": 11})
 		"tune": m = Small.Choir.new({"head": "You're the other bit", "who": ["Doris", "Leon", "Burt", "Mavis"], "rounds": [3, 4, 5]})
 	var how := await g.play(m)
-	if how > 0.7: g.tip(2.0)
+	if how > 0.7: _well = 2.0
 
 
 # ---------------------------------------------------------------- a race
+
+func _rival() -> String: return "Leon" if who() == "Leon" else "The Squirrel"
+
 
 func _line_up() -> void:
 	if not _race.is_empty() and is_instance_valid(_race.node): return
@@ -453,7 +475,7 @@ func _line_up() -> void:
 		way.append_array(s.town.p.path(pts[i - 1], pts[i]))
 	for i in range(1, way.size()): long += way[i].distance_to(way[i - 1])
 	var poles := order.map(func(at: Vector3) -> Node3D: return _add("d_flagpole", at, 45, {}, 1.0))
-	var f: Node3D = _add("d_squirrel", pts[0], 0, {}, 0.5) if r.sandbox.rule("boss") or not s.town.p.folk.has("Leon") else s.town.p.folk["Leon"]
+	var f: Node3D = _add("d_squirrel", pts[0], 0, {}, 0.5) if r.sandbox.rule("boss") or _rival() != "Leon" else s.town.p.folk["Leon"]
 	_race = {"node": f, "way": way, "long": long, "gone": 0.0, "at": 0, "flags": order, "poles": poles}
 	Sound.play("ding")
 
@@ -471,7 +493,7 @@ func _racing(dt: float) -> bool:
 	_race.gone = float(_race.gone) + dt * Settings.by(4.2, 4.95)
 	var to := minf(_race.gone, _race.long)
 	var way: PackedVector3Array = _race.way
-	g.ui.goal("Beat Leon around the flags", "%d of 5.  Leon's %s" % [int(_race.at), "nearly done!" if to > float(_race.long) * 0.85 else "on number %d" % (1 + int(5.0 * to / float(_race.long)))])
+	g.ui.goal("Beat %s around the flags" % _rival(), "%d of 5.  %s's %s" % [int(_race.at), _rival(), "nearly done!" if to > float(_race.long) * 0.85 else "on number %d" % (1 + int(5.0 * to / float(_race.long)))])
 	var n: Node3D = _race.node
 	if not is_instance_valid(n): return false
 	for i in range(1, way.size()):
@@ -493,8 +515,10 @@ func _raced(_id: String) -> void:
 	if _race.node is Person: (_race.node as Person).speed = 0.0
 	if won:
 		Sound.play("cheer")
-		g.tip(3.0)
-		await g.talk([["Leon", ["You WON! That's all right. I was only doing it for the wind in my mustache.", "I'd have had you, if it wasn't for the running part.", "Again tomorrow? I'll bring different legs."][int(now().seed) % 3]]])
+		_well = 3.0
+		if _rival() != "Leon": await g.talk([["The Squirrel", ["That was only my THIRD fastest. I've got others. They're at home.", "It was the goggles. They're not for seeing through."][int(now().seed) % 2]]])
+		else: await g.talk([["Leon", ["You WON! That's all right. I was only doing it for the wind in my mustache.", "I'd have had you, if it wasn't for the running part.", "Again tomorrow? I'll bring different legs."][int(now().seed) % 3]]])
+	elif _rival() != "Leon": await g.talk([["The Squirrel", ["I'd wait, but I've got a tree at half past.", "You run like somebody with a cart. Where IS your cart?"][int(now().seed) % 2]]])
 	else: await g.talk([["Leon", ["I WON! I've never WON! What do I do? Do I SIT DOWN?", "First! I'm going to need a bigger mantelpiece. I'm going to need A mantelpiece.", "Good race! You nearly had me at the flag! One of the flags!"][int(now().seed) % 3]]])
 	s.town._part = ""
 	s.town.settle()

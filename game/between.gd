@@ -142,8 +142,9 @@ func thing(k: String, i: int) -> String:
 
 
 func fill(t: String, a: String, b: String, i := 0) -> String:
-	var n := named(a)
-	return t.format({"a": n, "b": named(b), "ta": thing(a, i), "tb": thing(b, i / 3), "sa": Mash.MIND[a].stuff, "sb": Mash.MIND[b].stuff})
+	var by := {"a": named(a), "b": named(b), "ta": thing(a, i), "tb": thing(b, i / 3), "sa": Mash.MIND[a].stuff, "sb": Mash.MIND[b].stuff}
+	for k: String in by.keys(): by[k.to_upper()] = str(by[k]).to_upper() # Biscuit only talks loudly
+	return t.format(by)
 
 
 ## What somebody's got to say about how it's going. Their own ways of putting it first, and then the ones anybody might, before any of it comes round again.
@@ -190,6 +191,8 @@ func nudge(q: Dictionary, by: int, what := "") -> void:
 
 const WAYS := ["joke", "tea", "plain", "quiet"]
 const SAY := ["Make them laugh.", "Put the kettle on.", "Say it straight.", "Don't say anything. Just stand there."]
+const ALSO := {"joke": ["You do the one about the two owls. You do the voices.", "You tell them the one that Otis told you. You get the end first. It's better."], "tea": ["You put the kettle on, and you turn the handles so they're both pointing in.", "You do two cups, and one plate. There's a cookie on it. There's only the one. That's how you get people talking."],
+	"plain": ["You tell them. It takes about four seconds. They'd been not telling each other for days.", "You say it the way you'd say that somebody's got their shirt on inside out."], "quiet": ["You don't say a word. You straighten a lampshade. Everybody looks at the lampshade.", "You just stop there for a bit, being somebody who isn't in a hurry."]}
 const DID := {"joke": "You tell them the one about the bath and the bishop.", "tea": "You find a kettle. There's always a kettle. You do two cups, and you put them down quite close together.", "plain": "You tell them what you'd want to be told.", "quiet": "You don't say anything. You stand there. You're quite good at it."}
 
 
@@ -207,7 +210,7 @@ func word(q: Dictionary, k: String) -> void:
 	var o := other(q, k)
 	var i := await g.ask("You", "%s and %s. How do you put it?" % [named(k), named(o)], SAY)
 	var way: String = WAYS[i]
-	await g.talk([DID[way]])
+	await g.talk([Fresh.of([DID[way]] + ALSO[way])])
 	var sum := 0
 	for who: String in [k, o]:
 		var v := 1 if Tempers.ALL[who].love == way else -1 if Tempers.ALL[who].hate == way else 0

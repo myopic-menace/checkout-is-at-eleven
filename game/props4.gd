@@ -544,5 +544,17 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			if int(o.get("n", 0)) > 0:
 				m.box(v(0.2, 0.8, 0), v(0.5, 0.03, 0.4), Color("d84a3a"), 16)
 				m.cyl(v(-0.3, 0.78, 0.1), 0.05, 0.05, 0.14, Color("7ae05a"))
+		"toolbox": # with the lid up, and a wrench too long for it
+			m.box(v(0, 0.13, 0), v(0.62, 0.26, 0.3), RED)
+			m.box(v(0, 0.262, 0), v(0.56, 0.02, 0.24), BLACK)
+			m.at(v(0, 0.27, -0.15), v(-105, 0, 0)).box(v(0, 0.0, 0.13), v(0.62, 0.05, 0.26), RED.lightened(0.08))
+			m.at()
+			for i in 5: m.box(v(-0.2 + i * 0.09, 0.3, 0.02), v(0.035, 0.05 + i * 0.012, 0.2), STEEL.darkened(i * 0.05))
+			m.at(v(0.12, 0.34, 0.05), v(0, 18, 24)).box(v(0, 0, 0), v(0.62, 0.035, 0.06), STEEL.lightened(0.15))
+			m.box(v(0.31, 0, 0.05), v(0.1, 0.04, 0.05), STEEL.lightened(0.15))
+			m.box(v(0.31, 0, -0.05), v(0.1, 0.04, 0.05), STEEL.lightened(0.15))
+			m.at()
+			for x: float in [-0.2, 0.2]: m.box(v(x, 0.2, 0.155), v(0.06, 0.07, 0.02), STEEL)
+			m.size = v(0.65, 0.5, 0.35)
 		_:
 			if not FavorProps.build(kind, m, o) and not HallProps.build(kind, m, o) and not NightProps.build(kind, m, o) and not UnlikeProps.build(kind, m, o) and not PartyProps.build(kind, m, o) and not HomeProps.build(kind, m, o) and not MotelProps.build(kind, m, o) and not Dreamy6.build(kind, m, o) and not ReplayProps.build(kind, m, o) and not Dreamy4.build(kind, m, o) and not Dreamy3.build(kind, m, o) and not Dreamy2.build(kind, m, o): Dreamy.build(kind, m, o)

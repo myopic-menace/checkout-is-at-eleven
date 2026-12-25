@@ -970,6 +970,12 @@ func endings() -> void:
 		G.flags["ending"] = way
 		var l: Array = Finale.ENDS[way].slice(1).map(g.story.finale._named)
 		check(l.all(func(q: Variant) -> bool: return not q is String or not "{" in q), "and it's got your own things in it")
+		var day := G.day
+		G.day = Days.DONE
+		g.place.remove("left")
+		g.story.strays.dress()
+		check(g.place.things.has("left") and g.place.things["left"].name == Strays.MORNING[way][1], "and there's something in your room the morning after: " + Strays.MORNING[way][1])
+		G.day = day
 		print(l.filter(func(q: Variant) -> bool: return q is String)[0])
 
 
@@ -1438,6 +1444,16 @@ func again() -> void:
 ## Just the motel, from the title to a dream that's out in the street, and stopping in the middle of putting it back.
 func motel() -> void:
 	await jump("maureen")
+	var gaps := {}
+	for a: String in Tempers.ALL: # everybody, about everybody else, with all the names filled in
+		for b: String in Tempers.ALL:
+			if a == b: continue
+			for w: String in Tempers.ALL[a]:
+				if not Tempers.ALL[a][w] is Array: continue
+				for l: String in Tempers.ALL[a][w] + Tempers.ANYBODY.get(w, []):
+					var said := g.story.between.fill(l.to_upper() if a == "dog" else l, b, b, 1)
+					if "{" in said or a == "dog" and said != said.to_upper(): gaps[said] = true
+	check(gaps.is_empty(), "everybody's name is in what's said about them %s" % [gaps.keys().slice(0, 3)])
 	var other := G.path
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
@@ -1895,6 +1911,30 @@ func clicking() -> void:
 	await frames(6)
 	check(g.ui.talk_text.text != said or not g.ui.talk.visible, "and a click hears the next bit")
 	await read_on()
+	for c: Mini in [Small.Sled.new({}), Small2.Balance.new({})]: # steered by holding the button on one side, and then the other
+		g.play(c)
+		for i in 200:
+			if c.t > 0.0: break
+			await frames(1)
+		var went: Array[float] = []
+		for side: float in [-300.0, 300.0]:
+			for on: bool in [true, false]:
+				var e := InputEventMouseButton.new()
+				e.button_index = MOUSE_BUTTON_LEFT
+				e.pressed = on
+				e.position = get_viewport().get_final_transform() * (c.get_global_transform() * (c.area.get_center() + Vector2(side, 0)))
+				e.global_position = e.position
+				var m := InputEventMouseMotion.new()
+				m.position = e.position
+				m.global_position = e.position
+				Input.parse_input_event(m)
+				Input.parse_input_event(e)
+				await frames(30 if on else 2)
+				if on: went.append(c.lean if c is Small.Sled else c.pace)
+		check(went[0] < -0.2 and went[1] > went[0] + 0.2, "%s goes where the mouse is held (%.2f, %.2f)" % ["the sled" if c is Small.Sled else "a stack of plates", went[0], went[1]])
+		c.end(1.0, 0.0)
+		await frames(10)
+		await read_on()
 
 
 func resting() -> void:

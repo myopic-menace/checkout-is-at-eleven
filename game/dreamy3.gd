@@ -156,6 +156,12 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				1: m.cyl(h + v(0, 0.3, 0), 0.32, 0.32, 0.04, Color("2a3a5a")).cyl(h + v(0, 0.33, 0), 0.24, 0.27, 0.18, Color("2a3a5a")).box(h + v(0, 0.4, 0.26), v(0.16, 0.1, 0.03), GOLD, 0, 0.4)
 				2: m.cyl(h + v(0, 0.3, 0), 0.4, 0.4, 0.03, Color("e0c080")).cyl(h + v(0, 0.33, 0), 0.22, 0.2, 0.16, Color("e0c080")).cyl(h + v(0, 0.33, 0), 0.225, 0.225, 0.05, Color("c83a4a"))
 				3: m.cyl(h + v(0, 0.28, 0), 0.22, 0.02, 0.5, Color("7a5ac8"), 15).ball(h + v(0, 0.8, 0), v(0.08, 0.08, 0.08), WHITE)
+		"d_flygoose": # legs up, neck out, as they should be
+			m.size = v(2.2, 0.6, 1.6)
+			m.ball(v(0, 0.5, -0.1), v(0.24, 0.21, 0.42), WHITE, 0, 0.08).ball(v(0, 0.54, -0.55), v(0.12, 0.07, 0.18), WHITE, 0, 0.08)
+			m.bar(v(0, 0.54, 0.2), v(0, 0.62, 0.82), 0.075, WHITE, 0, 0.08).ball(v(0, 0.65, 0.9), v(0.1, 0.09, 0.13), WHITE, 0, 0.08).ball(v(0, 0.63, 1.05), v(0.05, 0.03, 0.1), Color("f0942a"))
+			for x: float in [-1.0, 1.0]:
+				m.at(v(x * 0.55, 0.62, -0.02), v(0, x * -14, x * 16)).ball(v(0, 0, 0), v(0.5, 0.05, 0.24), Color("e8e4dc"), 0, 0.08).at(v(x * 1.15, 0.72, -0.2), v(0, x * -34, x * 4)).ball(v(0, 0, 0), v(0.4, 0.04, 0.15), Color("b8b4c0"), 0, 0.05).at()
 		"d_driverhat": # by itself, for when it's in the air
 			m.size = v(0.6, 0.3, 0.6)
 			m.cyl(v(0, 0, 0), 0.32, 0.32, 0.04, Color("2a3a5a")).cyl(v(0, 0.03, 0), 0.24, 0.27, 0.18, Color("2a3a5a")).box(v(0, 0.1, 0.26), v(0.16, 0.1, 0.03), GOLD, 0, 0.4)
