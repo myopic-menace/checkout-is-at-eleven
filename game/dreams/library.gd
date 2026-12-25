@@ -172,7 +172,7 @@ func _gap(_id: String) -> void:
 	_landing = true
 	await g.talk(["It goes in as if it had been poured.", "All along the cliffs, one after another, the books straighten up. It sounds like a very long animal lying down.", "The ones in the sky come in to land. They fold themselves. They shuffle up to make room."])
 	g.cam_back()
-	await g.talk([["Vera", "What does it say? No! Don't! ...What does it say?"], ["You", "Shall I read you the last line?"], ["Vera", "Just the last one."]])
+	await g.talk([["Vera", "What does it say? No! Don't! ...What does it say?"], ["You", "Should I read you the last line?"], ["Vera", "Just the last one."]])
 	var how: int = G.flags.get("library_asked", -1)
 	if how == 3: await g.talk(["You clear your throat. You did ask for a LOUD one."])
 	await g.talk([["You", "\"AND THE LIGHT WAS STILL ON!\"" if how == 3 else "\"And the light was still on.\""], ["Vera", "..."], ["Vera", "Oh, that's not even... that's just SIX words. I had four HUNDRED pages of WEATHER in there."], ["Vera", "It was only ever about the LIGHT."], ["The Librarian", "Shh."], ["Vera", "(quietly) Sorry."], ["The Librarian", "(quietly) No, no. I was only saying. It's very good."]])

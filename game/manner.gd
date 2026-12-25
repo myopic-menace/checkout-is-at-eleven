@@ -84,7 +84,7 @@ func _dress(p: Place) -> void:
 	match out("lot"):
 		"cozy": t.add("h_longtable", 37.0, 23.2, 90, {}, _say("lot_out", "The long table", ["There's half a cake on it, and a pack of cards, and a sweater nobody's claimed.", "Somebody's laid a place for you. There's a daisy on the plate."]))
 		"fancy": t.add("h_fountain", 37.0, 23.2, 0, {}, _say("lot_out", "The fountain", ["You throw a penny in. The small stone man looks better for a moment.", "There's eleven dollars in it, and a button."]))
-		"odd": t.add("h_moonrope", 37.0, 23.2, 0, {}, _say("lot_out", "The moon on a rope", ["You give it a pat. It's cold, and it's a bit chalky, and it hums.", "It's had a puncture. It's been mended with a bandage."]))
+		"odd": t.add("h_moonrope", 37.0, 23.2, 0, {}, _say("lot_out", "The moon on a rope", ["You give it a pat. It's cold, and it's a bit chalky, and it hums.", "It's had a flat. It's been mended with a bandage."]))
 	match out("lobby"):
 		"cozy": t.add("h_quilts", 56.0, 14.4, 0, {}, {"y": 2.5})
 		"fancy": for q: Array in [[54.4, 14.6], [58.8, 14.6]]: t.add("h_crystal", q[0], q[1], 0, {}, {"y": 2.1})

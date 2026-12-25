@@ -107,7 +107,7 @@ func _tell(_id: String) -> void:
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["The General", "You! Housekeeping! I've been thinking. Nothing else moves. I have thought it all the way down to my boots."], ["The General", "One doesn't point at an enemy like THIS. Look at the wrist. It's a gentle wrist. That's how a man points when he wants something and doesn't like to make a fuss."], ["You", "Shall I go and see what's at the other end?"], ["The General", "Straight on. Report back. That's an order. It's a request."]])
+	await g.talk([["The General", "You! Housekeeping! I've been thinking. Nothing else moves. I have thought it all the way down to my boots."], ["The General", "One doesn't point at an enemy like THIS. Look at the wrist. It's a gentle wrist. That's how a man points when he wants something and doesn't like to make a fuss."], ["You", "Should I go see what's at the other end?"], ["The General", "Straight on. Report back. That's an order. It's a request."]])
 
 
 func _shop(_id: String) -> void:

@@ -55,7 +55,7 @@ func build() -> void:
 	for i in 4: add("d_basket", 86.0 + i * 3.8, 18.2, i * 30, {"n": i + 1}, {"solid": true})
 	var spot := [[30.2, 20.8, 1, 30], [38.6, 21.6, 2, 60], [51.0, 20.6, 3, 45], [70.0, 21.0, 0, 20], [78.8, 20.4, 2, 70]]
 	for i in 5: add("d_sheep", spot[i][0], spot[i][1], spot[i][3], {"n": i + 1, "hat": spot[i][2]}, {"id": "sheep%d" % (i + 1), "name": "Sheep %d" % (i + 1), "free": true, "s": 1.2, "look": "Sheep %d nods. It's been counted." % (i + 1)})
-	for i in 3: add("d_glimlamp", [33.6, 60.8, 90.8][i], [22.0, 18.0, 21.8][i], 0, {}, {"id": "lamp%d" % i, "name": "A dusty lamp", "fix": true, "free": true, "s": 1.3, "look": "It's got a hundred years of dream on it."})
+	for i in 3: add("d_glimlamp", [33.6, 60.8, 90.8][i], [22.0, 18.0, 21.8][i], 0, {}, {"id": "lamp%d" % i, "name": "A dusty lamp", "fix": true, "free": true, "s": 1.3, "look": ["It's got a hundred years of dream on it.", "Somebody's written CLEAN ME in the dust, and somebody else has written SHH.", "It's so dusty that the moth's given up, and gone to bed on it."][i]})
 	for i in 3: add("d_glimlamp", [33.6, 60.8, 90.8][i], [22.0, 18.0, 21.8][i], 0, {"lit": 1}, {"id": "lit%d" % i, "name": "A lamp", "free": true, "s": 1.3}).visible = false
 	add("stove", 102.7, 17.9, 0, {}, {"id": "firebox", "name": "The firebox", "s": 1.3, "solid": true}); p.things["firebox"].reach = 2.4
 	being("The Eleventh Sheep", 103.0, 21.2, 45, 1.0)
@@ -198,12 +198,12 @@ class Nod extends Mini:
 	func _input(e: InputEvent) -> void:
 		if ended or gone > 0.0 or t < 0.3 or not pressed(e): return
 		get_viewport().set_input_as_handled()
-		if _hit <= 0.0 and absf(k - 0.5) < Settings.by(0.19, 0.12):
+		if _hit <= 0.0 and absf(k - 0.5) < Settings.by(0.23, 0.17):
 			_hit = 0.5
 			got += 1
 			lid = maxf(0.0, lid - 0.3)
 			Sound.play("baa", -6.0, 0.9 + n * 0.05)
-		elif _hit <= 0.0: # that was only you, nodding
+		elif _hit <= 0.0 and (k < 0.5 or k > 0.5 + Settings.by(0.23, 0.17) + 0.08): # that was only you, nodding. A bit late is only late
 			lid = minf(0.9, lid + 0.08)
 			Sound.play("pop", -14.0, 0.6)
 
@@ -238,7 +238,7 @@ class Nod extends Mini:
 		draw_set_transform(Vector2(mid.x, mid.y), 0.0, Vector2(1.7, 1.7)) # all of it from the middle, and big
 		var x := (k - 0.5) * 560.0
 		var y := 40.0 - maxf(0.0, sin(clampf((k - 0.15) / 0.7, 0.0, 1.0) * PI)) * (165.0 if n == 2 else 120.0) # the third can really jump
-		var on := absf(k - 0.5) < Settings.by(0.19, 0.12)
+		var on := absf(k - 0.5) < Settings.by(0.23, 0.17)
 		draw_rect(Rect2(-74, 4, 148, 50), Color("c24a4a")) # it's a fence. Don't tell it that it's a sofa
 		draw_rect(Rect2(-74, 46, 148, 30), Color("a83a3a"))
 		draw_rect(Rect2(-1, 46, 2, 30), Color("7a2028"))

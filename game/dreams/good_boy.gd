@@ -89,7 +89,8 @@ func after(id: String) -> void:
 				g.riding = null
 				g.ride_y = 0.0
 				g.put_you(Vector3(23.5, 0, 28.5), 225)
-			_place("@Biscuit", Vector3(16.0, 0, 31.6))
+			_place("@Biscuit", Vector3(16.4, 0, 25.4))
+			node("@Biscuit").rotation.y = PI / 4.0 # half in it
 	if id.begins_with("dog_balls:"): gone(id.get_slice(":", 1))
 
 
@@ -226,6 +227,7 @@ func _laps() -> void:
 	t.tween_method(run.bind(bed_, Vector2(5.0, 5.0), 0.5), 0.0, TAU * 3.0 + 1.9, 3.6).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await t.finished
 	await _to(n, home, 0.4)
+	n.rotation.y = PI / 4.0
 	nut.rotation.y = turn
 	var s_ := n.scale
 	t = n.create_tween() # and flop

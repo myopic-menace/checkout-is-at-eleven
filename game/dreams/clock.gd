@@ -273,10 +273,56 @@ func _struck(_id: String) -> void:
 		Sound.play("ding", 0.0, 0.4)
 		g.stage.shake = 0.3
 		await g.wait(0.9)
-	await g.talk(["It goes on till eleven. The whole lake hums, the way a bridge does.", "And a door opens. It's a long way off. It's a screen door, and there's a step on the porch, and somebody puts down a bag.", ["The Clock", "...Is that somebody coming IN?"], ["You", "Eleven o'clock. There's always one."]])
+	await g.talk(["It goes on till eleven. The whole lake hums, the way a bridge does."])
+	await _in_she_comes()
+	await g.talk(["That was a door. It's a long way off. It's a screen door, and there's a step on the porch, and somebody's put down a bag.", ["The Clock", "...Is that somebody coming IN?"], ["You", "Eleven o'clock. There's always one."]])
 	Sound.music("clock")
 	after("clock_push")
 	g.cam_back()
+
+
+## On the far side of everything: a porch light, somebody with a bag, and bang goes the door.
+const PORCH := Vector3(12.0, 0, 11.0)
+func _in_she_comes() -> void:
+	if g.robot: return
+	var all: Array[Node3D] = []
+	var door := add("d_ajar", PORCH.x, PORCH.z, 45, {"c": "ffc878"}, {"s": 1.3, "free": true})
+	door.scale = Vector3(0.05, 1.3, 1.3) # it's only open a crack
+	var mom := Person.make("Somebody", {"skin": "ecbca0", "hair": "7a5a40", "hair_style": "bun", "top": "34507a", "legs": "2a3450", "shoes": "2a2020", "hat": "cap", "hat_color": "34507a"})
+	p.add_child(mom)
+	mom.set_meta("always", true)
+	var from := PORCH + Vector3(6.4, 0, -1.2)
+	var to := PORCH + Vector3(0.9, 0, 0.9)
+	mom.position = Vector3(from.x, p.floor_at(from), from.z)
+	mom.face_to(to)
+	var bag := add("suitcase", from.x, from.z, 30, {}, {"s": 0.6, "free": true})
+	bag.visible = false
+	all.append_array([door, mom, bag])
+	g.cam(PORCH + Vector3(2.6, 0, 1.6), 11.5)
+	await g.wait(1.0)
+	var t := mom.create_tween()
+	t.tween_method(func(k: float) -> void:
+		var q := from.lerp(to, k)
+		mom.position = Vector3(q.x, p.floor_at(q), q.z)
+		mom.speed = 1.6, 0.0, 1.0, 3.6)
+	await t.finished
+	mom.speed = 0.0
+	bag.position = to + Vector3(0.9, p.floor_at(to), 0.3)
+	bag.visible = true
+	Sound.play("thud", -10.0, 1.3)
+	await g.wait(0.5)
+	Sound.play("creak", -6.0, 1.3)
+	door.create_tween().tween_property(door, "scale:x", 1.3, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	mom.face_to(PORCH)
+	await g.wait(1.1)
+	mom.visible = false
+	bag.visible = false
+	door.create_tween().tween_property(door, "scale:x", 0.05, 0.12)
+	Sound.play("clunk", 2.0, 0.8)
+	g.stage.shake = 0.15
+	await g.wait(1.0)
+	g.cam(MID, 40.0)
+	for n in all: n.queue_free()
 
 
 func _watch(_id: String) -> void:

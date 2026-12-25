@@ -306,15 +306,15 @@ func _toe(_id: String) -> void:
 		s.town.p.remove("toe")
 		s.town.add("hw_toe", 64.0, 41.6, 20, {"on": "towel"}, {"id": "toe", "name": "The big toe", "solid": true})
 		Sound.play("rustle", -2.0, 0.7)
-		await g.talk(["You put a towel on it. It's a bath towel. It looks like a napkin on a whale."])
-	if i == 2: await g.talk(["You put your arms around it. They don't go around. It's like holding a cold loaf."])
-	else: s.town.p.remove("toe")
+		await g.talk(["You put a towel on it. It's a bath towel. It looks like a napkin on a whale.", "You put another one on. Then Mavis takes off her cardigan."])
+	if i == 2: await g.talk(["You put your arms around it. They don't go around. It's like holding a cold loaf.", "After a while it isn't so cold. After a while there's somebody next to you. It's Bev. Then it's Lou."])
 	if i != 1: await _gather_round()
+	if i != 2: s.town.p.remove("toe")
 	_toe_out()
 	if i < 2: Sound.play("rustle", -2.0, 0.7)
-	await g.talk([["You put another one on. Then Mavis takes off her cardigan. Then there's a line, and everybody's got something.", ["Mavis", "It doesn't want to be covered, dear. It wants to know that somebody's minded."]],
+	await g.talk([["Then there's a line, and everybody's got something.", ["Mavis", "It doesn't want to be covered, dear. It wants to know that somebody's minded."]],
 		[["Doris", "I've got one. It came up out of the wash in 1988, and I've never known who to ask."], "It's brown, with a yellow top. It takes four of you, with a corner each, and Lou on a ladder shouting \"HEEL\". There isn't a heel.", "It fits. There's a hole in it, and the nail looks out.", ["Doris", "...I've got the other one, too. I'll keep it by."]],
-		["After a while it isn't so cold. After a while there's somebody next to you. It's Bev. Then it's Lou. Then it's the whole street, in a ring, not saying anything, holding a toe.", ["Bev", "I've been on worse dates."]]][i])
+		["Then it's the whole street, in a ring, not saying anything, holding a toe.", ["Bev", "I've been on worse dates."]]][i])
 	Sound.play("whale", -8.0, 1.0)
 	await g.talk(["It wriggles. The road gives a sort of a hiccup. It'll go back in by itself, when it thinks that nobody's looking.", "So everybody looks at the sky for a bit, and hums."])
 
@@ -397,7 +397,7 @@ func _bev(_id: String) -> void:
 	await g.talk([["Bev", "I had BREAKFAST, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was saying."], ["Bev", "Here. That's yours, it's still warm, and don't you dare tip me. I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
 	g.give("globe_orbit")
 	g.tip(9.99)
-	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."]])
+	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."], "The hatch goes up an inch.", ["Mae", "You eat?"], ["Bev", "I ate. SITTING. You?"], ["Mae", "...Two bowls."], "They look at each other as if they've both been caught."])
 
 
 func _list9(_id: String) -> void:
@@ -507,7 +507,7 @@ const TALK := {
 	"Doris": {10: ["Both feet warm. BOTH."], 11: ["That tent came up like a cloud. It ironed it with its THUMB.", [["Doris", "Your cart always stops in the same place. By the chair outside 10. I've watched it. You let go, and it rolls over there, and it waits."], ["You", "It's got a bad wheel."], ["Doris", "A bad wheel goes around in circles, dear. That one goes THERE."]]], 12: ["I've started on a second pillowcase. I'm using the sky. No, I'm not. I'm using a parachute."]},
 	"Pim": {10: ["Everybody's asleep. I could write ANYTHING. I wrote \"BUTT\". I took it out again."], 11: ["It's the ELEVENTH. Of the ELEVENS. I've got eleven pencils. I'm READY."], 12: ["ORDER UP! I'm a waiter now. I'm also press. I ask people how it was, and then I PRINT it."]},
 	"Mavis": {10: ["It's ever so quiet. I can hear the moon, dear. It's a bit flat."], 11: ["I did a stamp in the bath. The bath did one back."], 12: ["It was my slippers that did it. I'm not one to boast. I've told everybody."]},
-	"Leon": {10: ["There's a sign on the pool: LAUNDRY. I've been swimming around a finger."], 11: ["Its nail's got a little white moon in it. I did six lengths of the moon."], 12: ["The water's gone all savory. I'm not complaining. I've had thirds."]},
+	"Leon": {10: ["There's a sign on the pool: LAUNDRY. I've been swimming around a finger."], 11: ["Its nail's got a little white moon in it. I did six laps of the moon."], 12: ["The water's gone all savory. I'm not complaining. I've had thirds."]},
 	"Flo": {10: ["I had a day off. On PURPOSE. Then I didn't know what to do, so I had another one."], 11: ["I've been walking on a FOOT. I've been walking up a foot for ELEVEN DAYS. It's all the same foot!"], 12: ["I danced on it. I've got a blister. I've NAMED it."]},
 	"Aldo": {10: ["She's HERE! She got off the bus, and Brian rained on her, and she said, \"Oh, he's LOVELY.\""], 11: ["We went and looked at the edge. She held my hand. It didn't even sting."], 12: ["Brian's gone very still. He says there's something coming with its own weather."]},
 	"June": {10: ["The silence was well judged. Eleven."], 11: ["Group stamping. Raw. Untrained. I was in the second row. I'm told I was magnificent."], 12: ["The trifle had a sense of humor. It fell off. Eleven."]},
@@ -517,4 +517,4 @@ const TALK := {
 	"Dotty": {10: ["They're all asleep, dear, and I'm UP! I've had to be quiet for EVERYBODY!"], 11: ["The sheep's asleep on my foot. So I knew just how it felt."], 12: ["There's a lovely smell of onions, and it's three in the morning! Isn't it WONDERFUL?"]},
 	"Imani": {10: ["The finger went PINK. She said \"aren't you good\" and it went PINK. I had to lie down."], 11: ["It's TICKLISH. I felt it. When Mavis did the little ones. It's so TICKLISH."], 12: ["Something wiggled its toes, and I was ON it. I'm going to be telling people that till I'm ninety."]},
 	"Sol": {10: ["She's in there. Under that arm. I can hear her purring. It's coming up through the ice machine."], 11: ["I've stopped taking pictures. I do a drawing. It takes longer. That's what's good about it."], 12: ["There's a flock gone over. All white. All going west to east. They've gone to MEET somebody."]},
-	"Burt": {10: ["I'd like to report that I've nothing to report. I've filled that in, too. It's a lovely form."], 11: ["Somebody trod on my toe. I said, \"No, no, my fault.\" I heard myself SAY it."], 12: ["Two bowls. I had TWO BOWLS. And then I called my mother."]}}
+	"Burt": {10: ["I'd like to report that I have nothing to report. I've filled that in, too. It's a lovely form."], 11: ["Somebody trod on my toe. I said, \"No, no, my fault.\" I heard myself SAY it."], 12: ["Two bowls. I had TWO BOWLS. And then I called my mother."]}}

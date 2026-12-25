@@ -46,7 +46,7 @@ func build() -> void:
 	who("Leon", 92, 32, 60)
 	for i in 3:
 		add("d_paperboat", [80, 52, 34][i], [38, 36, 17][i], [20, 70, 40][i], {}, {"id": "boat%d" % i, "name": "A paper boat", "s": 1.9, "solid": true}); p.things["boat%d" % i].reach = 3.4
-		add("d_fold", [76, 52, 28][i], 26, 0, {"w": 4.0}, {"id": "wave%d" % i, "name": "The tablecloth", "y": 0.95, "s": 0.62, "fix": true, "free": true, "look": "It's still got a wave in it. You can hear it."}); p.things["wave%d" % i].reach = 3.4
+		add("d_fold", [76, 52, 28][i], 26, 0, {"w": 4.0}, {"id": "wave%d" % i, "name": "The tablecloth", "y": 0.95, "s": 0.62, "fix": true, "free": true, "look": ["It's still got a wave in it. You can hear it.", "This one's got a spoon in it. It's surfing.", "This one's only a ripple. It'd like to be left. It can't be left."][i]}); p.things["wave%d" % i].reach = 3.4
 	add("d_plughole", 26, 46, 0); add("d_plug", 5.4, 18.4, 30, {}, {"id": "plug", "name": "A plug", "s": 1.2, "free": true}); p.things["plug"].reach = 3.6
 	for i in 16: add("d_weedrock", [6, 18, 40, 47, 58, 82, 90, 102, 104, 70, 96, 62, 44, 30, 4, 78][i], [34, 36, 42, 15, 41, 52, 9, 38, 24, 16, 55, 54, 49, 9, 52, 13][i], i * 50, {"n": i}, {"s": 1.0 + (i % 3) * 0.35, "solid": true})
 	for i in 5: add("d_lampwave", [98, 88, 64, 40, 100][i], [36, 44, 34, 34, 18][i], 0, {"c": "ffce80"}, {"s": 1.5, "solid": true})
@@ -92,8 +92,8 @@ func _leon(_id: String) -> void:
 	g.cam(Vector3(40, 3, 24), 44.0)
 	await g.talk(["Room 4 has a bath mat and no bath. Tonight it's got a coast.", "There's a table. It starts at your feet, and it goes to where the sun is."])
 	g.cam_back()
-	await g.talk([["Leon", "Mind the wet sand. No. That's the thing. It isn't."], ["Leon", "I did forty lengths of the sea, and I touched the far side, and when I turned around it had GONE."], ["You", "Who's the table for?"],
-		["Leon", "Everybody I ever swam past. There's a lot. I thought I'd have them all to supper and say sorry for the splashing."], ["Leon", "It's laid for two hundred and eighty-eight. Nobody's come."], ["You", "Did they write back?"], ["Leon", "I don't know. I was doing lengths."], "There are three paper boats on the sand. They're made of letters. Nobody's unfolded them."])
+	await g.talk([["Leon", "Mind the wet sand. No. That's the thing. It isn't."], ["Leon", "I did forty laps of the sea, and I touched the far side, and when I turned around it had GONE."], ["You", "Who's the table for?"],
+		["Leon", "Everybody I ever swam past. There's a lot. I thought I'd have them all to supper and say sorry for the splashing."], ["Leon", "It's laid for two hundred and eighty-eight. Nobody's come."], ["You", "Did they write back?"], ["Leon", "I don't know. I was doing laps."], "There are three paper boats on the sand. They're made of letters. Nobody's unfolded them."])
 
 
 func _boat(id: String) -> void:
@@ -109,6 +109,33 @@ func _press(id: String) -> void:
 	Sound.play("fizz")
 	g.bark(["It broke, very politely, on the butter dish.", "That was a small one. It's gone to be a napkin.", "Flat calm."][clampi(so_many("tide_cloth"), 0, 2)])
 	await g.wait(0.5)
+
+
+## Up goes the tail, down it comes, and the plug goes the long way over.
+func _flick() -> void:
+	var plug := node("plug")
+	var to := Vector3(26, -0.6, 46)
+	if g.robot:
+		plug.position = to
+		return
+	var tail := node("@The Whale")
+	var y := tail.position.y
+	plug.set_meta("always", true)
+	var t := tail.create_tween()
+	t.tween_property(tail, "position:y", y - 1.2, 0.5).set_trans(Tween.TRANS_SINE)
+	t.tween_property(tail, "position:y", y + 3.4, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(tail, "position:y", y, 0.7).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	await g.wait(0.6)
+	Sound.play("whoosh", 0.0, 0.6)
+	g.cam(plug, 34.0)
+	var from := plug.position
+	var turn := plug.rotation
+	var f := plug.create_tween()
+	f.tween_method(func(k: float) -> void:
+		plug.position = from.lerp(to, k) + Vector3(0, sin(k * PI) * 13.0, 0)
+		plug.rotation = turn + Vector3(k * TAU * 2.0, 0, 0), 0.0, 1.0, 2.1)
+	await f.finished
+	plug.rotation = turn
 
 
 func _whale(_id: String) -> void:
@@ -129,13 +156,14 @@ func _damp(_id: String) -> void:
 	g.stage.shake = 1.0
 	Sound.play("whale", 0.0, 1.2)
 	g.cam(Vector3(16, 9, 12), 38.0)
-	await g.talk([["The Whale", "Oh. That's nice. Oh. That's. OH."], "The tail goes up, and the chain goes with it. Four tons of bath plug go over your head, and land exactly where a plug goes."])
-	slide(node("plug"), Vector3(26, -0.6, 46), 1.0)
-	await g.wait(1.1)
+	await g.talk([["The Whale", "Oh. That's nice. Oh. That's. OH."], "The tail goes up, and the chain goes with it."])
+	await _flick()
 	Sound.play("boom")
 	g.stage.shake = 0.7
+	await g.wait(0.7)
+	await g.talk(["Glug.", "That was four tons of bath plug. It's gone in exactly where a plug goes."])
 	g.cam_back()
-	await g.talk(["Glug.", "A long way off, all along the edge of everything, something goes shhhhhhhh.", ["The Whale", "I would. Run."]])
+	await g.talk([ "A long way off, all along the edge of everything, something goes shhhhhhhh.", ["The Whale", "I would. Run."]])
 
 
 func _coming() -> void:

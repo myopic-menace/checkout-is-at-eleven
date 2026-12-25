@@ -42,7 +42,7 @@ func build() -> void:
 			if i == 3 and side == 1: continue # that's where the doors are
 			add("d_aisle", x, ROWS[i], 0, {"w": 38.0, "n": kind}, {"solid": true})
 			p.block(Vector3(x, 0, ROWS[i]), Vector3(38, 3, 1.6))
-	add("d_till", 62.0, 47.4, 0, {}, {"id": "tillbox", "name": "The till", "solid": true, "look": "Everything costs eleven cents. It adds up to eleven cents."})
+	add("d_till", 62.0, 47.4, 0, {}, {"id": "tillbox", "name": "The register", "solid": true, "look": "Everything costs eleven cents. It adds up to eleven cents."})
 	being("The Cashier", 62.6, 45.4, 10, 1.15); p.things["@The Cashier"].reach = 4.0
 	who("Aldo", 74.0, 53.0, 20)
 	for i in 4: add("d_jar", JARS[i].x, JARS[i].y, 0, {"n": i}, {"id": "jar%d" % i, "name": ["A sunny spell", "A soft rain", "A snow day", "A bit of thunder"][i], "free": true, "s": 1.5})
@@ -129,13 +129,48 @@ func _aldo(_id: String) -> void:
 
 func _till(_id: String) -> void:
 	await g.talk([["The Cashier", "Number eleven! ...Number eleven? ...It's you, sir, madam, there's only you."], ["You", "We'd like a cloud, please. A small one."], ["The Cashier", "Ooh. We don't stock them loose. You need one sunny spell, one soft rain, one snow day, and a bit of thunder for body."],
-		["The Cashier", "Sun and rain on the left. Snow and thunder on the right. Do hold on to your hat in Thunder. We've lost several. Hats. And customers."], ["The Cashier", "And if you see who's doing the UMBRELLAS, tell me. Somebody takes one off the shelf, opens it, and leaves it in the way. There's never anybody under it."], ["You", "Do they pay?"], ["The Cashier", "Exact change. It's always wet."]])
+		["The Cashier", "Sun and rain on the left. Snow and thunder on the right. Do hold on to your hat in Thunder. We've lost several. Hats. And customers."]])
+	await _excuse_me()
+	await g.talk([["The Cashier", "And if you see who's doing THAT, tell me. Somebody takes one off the shelf, opens it, and leaves it in the way. There's never anybody under it."], ["You", "Do they pay?"], ["The Cashier", "Exact change. It's always wet."]])
+
+
+## Pop. And he's as polite to it as he'd be to anybody.
+func _excuse_me() -> void:
+	if g.robot: return
+	var f: Person = p.folk["Aldo"]
+	_put_out(_out.size() + 1)
+	var n: Node3D = _out[-1]
+	n.scale = Vector3.ONE * 0.01
+	g.cam(f.position + Vector3(-0.6, 0.2, 0), 9.0)
+	await g.wait(0.9)
+	Sound.play("flutter")
+	Sound.play("pop", -6.0, 0.8)
+	grow(n, 1.25, 0.3)
+	await g.wait(0.7)
+	f.face_to(n.position)
+	g.bark("\"Excuse me,\" says Aldo, to an umbrella.", f)
+	await g.wait(2.2)
+	g.ui.quiet()
+	g.cam_back()
 
 
 func _jar(id: String) -> void:
 	Sound.play("ding", -6.0, 1.2)
 	g.bark({"jar0": "A sunny spell. The lid's not quite on. You've gone warm all down one side.", "jar1": "Soft rain. Somebody's put an umbrella out next to it. There's nobody under that, either. It's got a drip.", "jar2": "One snow day. There's a very small school in there, and it's shut.", "jar3": "A bit of thunder. It's grumbling. It says CONTENTS MAY HAVE OPINIONS."}[id])
 	await g.wait(0.4)
+	if id == "jar3": await _opinions()
+
+
+## What you told the thunder, and what it makes of it. It says it back, later on, a word at a time.
+const NEAR := [["\"Here. I could carry you.\"", ["In your ARMS?", "...I'm a pound and a half. I say I'm more."], ["\"HERE!\" says the first one. You've got wet knees.", "\"I!\" says another.", "\"COULD!\"", "\"CARRY!\" It said it to a shelf. It's practicing.", "\"...you,\" says the last one, and gets in your pocket."]],
+	["\"Stay close. I like company.\"", ["CLOSE? Nobody's ever said CLOSE.", "They say \"it's passing\". They say it to the DOG."], ["\"STAY!\" says the first one. You've got wet knees.", "\"CLOSE!\" says another. It is.", "\"I!\"", "\"LIKE!\" It's got a taste for it now.", "\"...company?\" says the last one, and looks to see if you've gone."]],
+	["\"Far enough to wave at.\"", ["WAVE? With a HAND?", "...Which hand?"], ["\"FAR!\" says the first one. You've got wet knees.", "\"ENOUGH!\" says another.", "\"TO!\" It's only got the one word. It's giving it everything.", "\"WAVE!\"", "\"...at,\" says the last one. It waves."]]]
+func _opinions() -> void:
+	await g.talk(["It won't come off the shelf. It's got hold of the shelf.", ["The Thunder", "NO. I know what you're all like. You COUNT."], ["You", "Count?"],
+		["The Thunder", "One Mississippi. Two Mississippi. I say ONE word, and the whole house starts counting. To see how far AWAY I am."], ["The Thunder", "And they're PLEASED, when it's a lot."]])
+	var i := await g.ask("The Thunder", "So go on. How far away would YOU like me?", NEAR.map(func(q: Array) -> String: return q[0]))
+	G.flags["said_weather"] = i
+	await g.talk([["The Thunder", NEAR[i][1][0]], ["The Thunder", NEAR[i][1][1]], "It lets go of the shelf. All the way to the cart, you can hear it going over that, very low."])
 
 
 func _pay(_id: String) -> void:
@@ -151,13 +186,50 @@ func _spill() -> void:
 	if _loose and not _loose.left.is_empty() and is_instance_valid(_loose.left[0][0]): return
 	_loose = Chase.on(g, "Catch the thunder", [Vector3(48, 0, 44), Vector3(46, 0, 31), Vector3(50, 0, 22), Vector3(30, 0, 45), Vector3(58, 0, 40)],
 		func(i: int, at_: Vector3) -> Node3D: return add("d_cloud", at_.x, at_.z, i * 70, {"c": "5a4a88"}, {"s": 0.6}),
-		["Grr. It fits in a pocket. It's trying to be bigger.", "You've been rained on, but only up to the knee.", "It said \"rumble\". It just SAID it.", "One more. It's hiding behind a roll of receipts.", "All in. The jar's going \"hmph\"."], 4.6)
+		NEAR[int(G.flags.said_weather)][2] if G.flags.has("said_weather") else ["Grr. It fits in a pocket. It's trying to be bigger.", "You've been rained on, but only up to the knee.", "It said \"rumble\". It just SAID it.", "One more. It's hiding behind a roll of receipts.", "All in. The jar's going \"hmph\"."], 4.6)
 	_loose.fly = 0.7
 
 
 func _caught(_id: String) -> void:
 	Sound.play("lock")
-	await g.talk([["The Cashier", "All in? Lid on? I'll put it all through together, then."], "It goes along the belt. It goes through a little curtain. There's a noise like somebody sitting on an accordion.", ["The Cashier", "...That's odd. It's out of stock. It says there's one. It says it's been out the back since before I started."], "Something sniffs. It isn't the Cashier. You could swear it was an umbrella."])
+	await g.talk([["The Cashier", "All in? Lid on? I'll put it all through together, then."]])
+	if G.flags.has("said_weather"): await g.talk([["The Thunder", "(all together, to itself) " + ["Here. I could carry you.", "Stay close. I like company.", "Far enough to wave at."][int(G.flags.said_weather)]]])
+	await _accordion()
+	await g.talk(["That was a noise like somebody sitting on an accordion.", ["The Cashier", "...That's odd. It's out of stock. It says there's one. It says it's been out the back since before I started."], "Something sniffs. It isn't the Cashier. You could swear it was an umbrella."])
+
+
+## Four jars go in at one end. What comes out at the other thinks better of it.
+func _accordion() -> void:
+	if g.robot: return
+	var till := node("tillbox")
+	var top := till.position + Vector3(0, 1.25, 0.1)
+	g.cam(till.position + Vector3(0.4, 0.8, 0), 7.5)
+	await g.wait(0.7)
+	for i in 4:
+		var n := add("d_jar", top.x - 1.1, top.z, 0, {"n": i}, {"s": 0.6, "free": true})
+		n.position = top + Vector3(-1.1, 0, 0)
+		var t := n.create_tween()
+		t.tween_property(n, "position", top + Vector3(1.1, 0, 0), 0.75)
+		t.tween_property(n, "scale", Vector3.ONE * 0.02, 0.12)
+		t.tween_callback(n.queue_free)
+		Sound.play("ding", -10.0, 0.9 + i * 0.12)
+		await g.wait(0.4)
+	await g.wait(0.5)
+	for i in 3:
+		Sound.play("honk", -9.0, 0.5 + i * 0.12)
+		var t := till.create_tween()
+		t.tween_property(till, "scale", Vector3(1.12, 0.72, 1.1), 0.16)
+		t.tween_property(till, "scale", Vector3(0.94, 1.18, 0.96), 0.16)
+		t.tween_property(till, "scale", Vector3.ONE, 0.12)
+		await t.finished
+	var puff := add("d_cloud", top.x + 1.1, top.z, 45, {"c": "f0f4ff", "face": 0}, {"s": 0.1, "free": true})
+	puff.position = top + Vector3(1.1, 0.4, 0)
+	grow(puff, 0.7, 0.5)
+	await g.wait(0.8)
+	grow(puff, 0.0, 0.3)
+	Sound.play("pop")
+	await g.wait(0.6)
+	g.cam_back()
 
 
 ## What Thunder's had off people, and then what's been doing the sniffing.

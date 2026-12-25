@@ -90,6 +90,7 @@ func guests(here: Dictionary) -> void:
 		"imani": here.Imani = [17.0, 15.6, 30]
 		"flo": here.Flo = [26.4, 15.8, 30]
 		"sol": here.Sol = [40.0, 45.4, 0]
+		"tuckin": here.Walt = [90.2, 29.4, 80]
 		"burt": here.Burt = [30.0, 15.6, 30]
 		"june": here.June = [35.4, 15.8, 30]
 
@@ -120,7 +121,7 @@ func _four(_id: String) -> void:
 
 
 func _leon(_id: String) -> void:
-	await g.talk([["Leon", "I've only done the one length today. I got to the end and there was a fellow there, so I asked him how he was."], ["You", "And how was he?"], ["Leon", "He's got a bad knee! He's called Ron! I've been swimming past Ron since March!"], ["Leon", "This was in the sink. I think it's mine, but it's got you in it. You're very small. You're on a table, running."]])
+	await g.talk([["Leon", "I've only done the one lap today. I got to the end and there was a fellow there, so I asked him how he was."], ["You", "And how was he?"], ["Leon", "He's got a bad knee! He's called Ron! I've been swimming past Ron since March!"], ["Leon", "This was in the sink. I think it's mine, but it's got you in it. You're very small. You're on a table, running."]])
 	g.give("globe_tide")
 	g.tip(9.5)
 	g.postcard()
@@ -347,14 +348,16 @@ func _goes_in() -> void:
 
 func _tuckin(_id: String) -> void:
 	g.cam(Vector3(93, -2, 27), 26.0)
-	await g.talk(["It's flapping. You've always thought it was the flag.", "An acre of ground, with pines on it, has come untucked at one corner and is hanging down into the Gap.", "Well. You've done smaller. You've done ones with people from Ohio in them."])
+	await g.talk(["It's flapping. You've always thought it was the flag.", "An acre of ground, with pines on it, has come untucked at one corner and is hanging down into the Gap.",
+		"Walt's here. He's got a mouthful of clothespins.", ["Walt", "I do this every night. It works loose. I thought it was a TARP."], ["You", "It's got trees on it, Walt."], ["Walt", "...I thought it was a good tarp."], ["You", "It says it's by its foot."], "Walt looks at where he's been leaning. He takes his elbow off it. \"Pardon me,\" he says.",
+		"Well. You've done smaller. You've done ones with people from Ohio in them."])
 	_untucked()
 	(_flap.get_meta("flapping") as Tween).kill()
 	await g.play(Acre.new({"flap": _flap}))
 	await _goes_in()
 	g.stage.shake = 0.8
 	Sound.play("boom", -8.0, 0.6)
-	await g.talk(["It goes in, pines and all, with a noise like a train going over a hill.", "The draft stops. You hadn't known there was one. All over town, people take their cardigans off.", "Way down in the Gap, something wriggles its toes."])
+	await g.talk(["It goes in, pines and all, with a noise like a train going over a hill.", "The draft stops. You hadn't known there was one. All over town, people take their cardigans off.", ["Walt", "You TUCKED it. ...All these years I've been pinning that up."], "He's still holding a clothespin. He looks at it. He clips it on his own cuff, where there's a draft.", "Way down in the Gap, something wriggles its toes."])
 	g.cam_back()
 
 
@@ -393,7 +396,7 @@ func _june(_id: String) -> void:
 func _nell(_id: String) -> void:
 	await g.talk([["Nell", "Every line in the valley's lit! They're all half asleep, and they're all saying the same thing! Can you do a switchboard?"], ["You", "I've done one in a forest."], ["Nell", "Then sit down, love."]])
 	await g.play(Small.Board.new({"to": ["The diner", "Washer 2", "The Yawner, news desk", "The gift shop", "Dr. Lindqvist"], "calls": [
-		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else ON it!\""], ["I'm ever so sorry, I've dreamed I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
+		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else ON it!\""], ["I'm awfully sorry, I dreamed I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
 		["My mitten's come home, and it's brought a friend.", 1, "(happy sloshing)"], ["My snow globe's snowing upwards.", 3, "\"That's a feature,\" says Kit. \"That's two dollars more.\""], ["In. Out. In. Out. I'm not a person, I'm a floor.", 4, "\"FINALLY,\" says Dr. Lindqvist. \"A primary source.\""]],
 		"wrong": ["\"We don't do that before six, hon.\"", "(angry sloshing)", "\"Is it news? Is it a goose?\"", "\"Have you tried shaking it?\"", "\"That is very interesting, but it is not science.\""]}))
 	await g.talk([["Nell", "That's everything. No. There's one more."], "The last light's the one that isn't labelled. Nell looks at you. You pick it up.", ["Room 11", "...hello. it's only me. i don't want to be a bother..."], ["Room 11", "...number three. could somebody tell me how it all turned out. i dropped off in the middle..."], ["You", "The middle of what?"], ["Room 11", "...everything..."]])
@@ -477,7 +480,7 @@ const TALK := {
 	"Doris": {4: ["You bring me any odd socks, dear. I've got a drawer. It sighs."], 5: ["Eight of them took a bottle. I hear that the ninth's settled in. Is it nice, where it is?"], 6: ["No draft! I can hang out facing EITHER WAY!"]},
 	"Pim": {4: ["Front page is \"WET\". Page two is \"WHY\"."], 5: ["I measured the pool with a goose. It's one goose down."], 6: ["I've been asked to cover EVERYTHING. That's my whole BEAT!"]},
 	"Mavis": {4: ["Still here! I've extended.", "I dreamed I was in the parking lot. I was very good at it."], 5: ["My teeth moved an inch in the glass. I said good morning to them."], 6: ["I've taken my curlers out. I feel like a flag."]},
-	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["An inch shallower, and it's still up to my neck. That's friendship."]},
+	"Leon": {4: ["Forty-ONE laps. Then a chat. Then no laps."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["An inch shallower, and it's still up to my neck. That's friendship."]},
 	"Flo": {4: ["I waved from the top. Did you see? It waved back. The trees did."], 5: ["Sat down for ten minutes. ELEVEN, now."], 6: ["I've got a blister. From a BENCH. I've never been so proud."]},
 	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["There was a CLOUD! Over the ice machine! It wasn't for me! It was going somewhere!"]},
 	"June": {4: ["Five stars. Don't tell anyone."], 5: ["The snow under Room 7's door is crisp, seasonal, and in my shoe."], 6: ["Eleven."]},
@@ -511,7 +514,7 @@ func shop() -> void:
 		var words := some.map(func(k: String) -> String: return "%s, $%.0f" % [EXTRAS[k][0], EXTRAS[k][1]])
 		if l.size() > 3: words.append("What else have you got?")
 		words.append("Nothing today.")
-		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What does it fancy?" % G.tips, words)
+		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What would it like?" % G.tips, words)
 		if i < some.size():
 			var k: String = some[i]
 			if G.tips < EXTRAS[k][1]:
@@ -540,7 +543,7 @@ func socks() -> bool:
 		G.done("back_" + k)
 		g.tip(3.0)
 	var all := Keeps.SOCKS.filter(func(k: String) -> bool: return G.did("back_" + k)).size()
-	await g.talk([["You", "I found %s." % ("this" if got.size() == 1 else "these")], ["Doris", "OH! Oh, look who it IS!"], "She opens a drawer. Something in it sits up.", ["Doris", "%s. Home." % ("That's one" if all == 1 else "That's %d of them" % all)]] + ([["Doris", "And that's everybody. That's the drawer. Listen."], "It isn't sighing. It's the first time in years.", ["Doris", "Off you go, dear, before I start."]] if all == Keeps.SOCKS.size() else []))
+	await g.talk([["You", "I found %s." % ("this" if got.size() == 1 else "these")], ["Doris", "OH! Oh, look who it IS!"], "She opens a drawer. Something in it sits up.", ["Doris", "%s. Home." % ("That's one" if all == 1 else "That's %s of them" % (["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][all] if all < 11 else str(all)))]] + ([["Doris", "And that's everybody. That's the drawer. Listen."], "It isn't sighing. It's the first time in years.", ["Doris", "Off you go, dear, before I start."]] if all == Keeps.SOCKS.size() else []))
 	if all == Keeps.SOCKS.size(): g.postcard()
 	G.save()
 	return true
