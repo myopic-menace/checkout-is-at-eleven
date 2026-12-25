@@ -70,6 +70,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(0.8, 0.5, 0.7)
 			for i in 6: m.box(v(sin(i * 2.0) * 0.04, 0.05 + i * 0.08, 0), v(0.8, 0.07, 0.6), Color("f0ead8") if i % 2 else Color("ddd4c0"))
 			m.bar(v(-0.42, 0.52, 0), v(0.42, 0.52, 0), 0.025, Color("c83a3a")).say(v(0, 0.54, 0.05), v(-90, 0, 0), "NEWS", 0.22, INKY)
+		"d_rolled": # one paper, for throwing. It's got a rubber band on
+			m.size = v(0.8, 0.3, 0.3)
+			m.at(v(-0.42, 0, 0), v(0, 0, -90)).cyl(v(0, 0, 0), 0.17, 0.17, 0.84, Color("f0ead8"), 0, 0.1, 10).cyl(v(0, 0.38, 0), 0.19, 0.19, 0.08, Color("c83a3a"), 0, 0.1, 10).at()
 		"d_newspress": # and it's got a face, since it's got a mouth
 			m.size = v(5, 3.6, 3)
 			m.soft(v(0, 1.4, 0), v(5.0, 2.6, 2.8), 0.4, Color("2a4a52"), 13).box(v(0, 0.2, 0), v(5.4, 0.4, 3.2), INKY, 13)

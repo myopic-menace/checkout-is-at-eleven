@@ -16,7 +16,7 @@ var _for := ""
 ## What can be set: [its name, and what each of the five notches is called]
 const DIALS := {
 	"strange": ["How strange", ["Hardly", "A bit", "The usual", "Very", "Good grief"], ["Dreams stop in bed. Nothing gets out.", "Now and then a dream gets out, if it's left.", "Leave a room too long and its dream comes out after you.", "Two rooms a day won't wait.", "Hardly anything waits. Bring a coat."]],
-	"nosy": ["How nosy", ["Not at all", "Hardly", "The usual", "Very", "They know already"], ["You could ride through on a horse. Nobody'd look up.", "Somebody might ask how you are.", "They notice things. They'll mention it.", "Everybody's got a window, and they're all at it.", "They've got what you had for lunch in the paper. You've not had lunch."]],
+	"nosy": ["How nosy", ["Not at all", "Hardly", "The usual", "Very", "They know already"], ["You could ride through on a horse. Nobody'd look up.", "Somebody might ask how you are.", "They notice things. They'll mention it.", "Everybody's got a window, and they're all at it.", "They've got what you had for lunch in the paper. You haven't had lunch."]],
 	"unlucky": ["How unlucky", ["Not at all", "Hardly", "The usual", "Very", "Cursed"], ["Nothing ever goes wrong.", "Something goes wrong about once a week.", "Something goes wrong every other day.", "Something goes wrong most days.", "If it can fall off, it's fallen off."]],
 	"busy": ["How busy", ["Quiet", "Steady", "The usual", "Busy", "Heaving"], ["Two rooms a day.", "Three rooms a day.", "Three to five, depending on the day.", "Five rooms a day.", "Six rooms a day, and a line."]],
 	"generous": ["How generous", ["Tight", "Careful", "The usual", "Kind", "Silly with it"], ["Half tips. They'll say thank you.", "Tips are a bit thin.", "What people usually leave.", "Tips and a half.", "Double tips, and they'll come back to add some."]],
@@ -41,7 +41,7 @@ const RULES := {
 	"wind": ["It never stops blowing", "Hold on to your hat. That isn't your hat."],
 	"bounce": ["They've had the road resprung", "The council did it. They'd some mattresses left over."],
 	"doors": ["The numbers have moved", "Room 5's behind Room 9. Room 9's behind Room 2. Knock first."],
-	"hurry": ["Nothing keeps", "Every room there is wants doing now."],
+	"hurry": ["Nothing keeps", "Every room there is needs doing now."],
 	"dozy": ["They've all dropped off", "The whole town's asleep on its feet. It gets on with things. It's rather good at it."],
 	"quiet": ["Half of them have gone to the coast", "It's you, and whoever missed the coach."],
 	"float": ["There isn't much gravity", "They're expecting some more on Thursday."]}
@@ -157,7 +157,7 @@ func welcome() -> void:
 	if not on() or G.did("sand_hello"): return
 	G.done("sand_hello")
 	var who := "Maureen" if not rule("boss") else "The Squirrel"
-	await g.talk([["Maureen", "You'll be the new one. There's no form. There was a form, but it wandered off."], ["Maureen", "Rooms want doing, dreams want putting back, and there's no last day. I looked."],
+	await g.talk([["Maureen", "You'll be the new one. There's no form. There was a form, but it wandered off."], ["Maureen", "Rooms need doing, dreams need putting back, and there's no last day. I looked."],
 		["Maureen", "There's a noticeboard next to the couch, if you'd like the town any different. It listens. It's the only thing here that does."]])
 	for k: String in rules(): await g.talk([["Maureen", RULES[k][0] + ". " + RULES[k][1]]])
 	if who != "Maureen": await g.talk([["The Squirrel", "I'm the owner! Since Tuesday! Do you like nuts? Doesn't matter!"]])

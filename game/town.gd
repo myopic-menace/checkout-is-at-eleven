@@ -281,7 +281,7 @@ func notes() -> Array:
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
-		folk.append(["Walt's got a list of what wants mending, by the laundry", s.fixup.many() == Fixup.JOBS.size()])
+		folk.append(["Walt's got a list of what needs mending, by the laundry", s.fixup.many() == Fixup.JOBS.size()])
 		folk.append(["Kit does things for carts, if you've got tips to spend", false])
 	# things to find
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
@@ -457,7 +457,7 @@ func use(id: String) -> bool:
 			var l := s.rounds.loose.news()
 			if l.is_empty(): l = s.favors.news()
 			if not s.nights.news().is_empty(): l = s.nights.news()
-			await g.talk(l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s))
+			await g.talk((l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s)) + s.favors.small_ads())
 			return true
 		"shelf":
 			var l := G.keeps.filter(func(k: String) -> bool: return k in ["egg", "pear", "moth", "ticket", "storm", "lily"] or k.begins_with("globe_"))
@@ -563,10 +563,10 @@ func chat(who: String) -> void:
 
 
 ## What people do when you come by again, and they've already told you.
-const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still here!", "I've not thought of another one yet.", "Same as before, only later.", "Come back tomorrow. I'll have more.", "You've had my best one.", "Me again. No, that's you."],
+const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still here!", "I haven't thought of another one yet.", "Same as before, only later.", "Come back tomorrow. I'll have more.", "You've had my best one.", "Me again. No, that's you."],
 	"Cal": ["...zzz...", "...zzz... you again... zzz..."], "Mae": ["Mm."], "Sol": ["(a very quiet wave)", "(he points at his lips, then at a cushion)"], "Dotty": ["Hello again, dear. Or is it the first time?"], "Mavis": ["Lovely, dear.", "Pardon? Oh, you didn't say anything."],
 	"Dr. Lindqvist": ["I have no new results. I have an old cookie.", "You are still awake. I have written it down."], "June": ["I've nothing to add. It's a strong nothing."], "Reggie": ["One nods.", "(the hat goes up an inch)"], "Pim": ["NO COMMENT!", "I'm on a DEADLINE!"], "Doris": ["Hello again, dear."],
-	"Imani": ["HA! ...No, it was still that one."], "Burt": ["I've no complaints. I'm looking into it."], "Otis": ["Evening. Still."], "Lou": ["Yep.", "Trail's where it was."], "Vera": ["Shh. I'm nearly at a comma."], "Leon": ["(he waves. He goes under a bit)"], "Gil": ["Still twelve dollars!"]}
+	"Imani": ["HA! ...No, it was still that one."], "Burt": ["I have no complaints. I'm looking into it."], "Otis": ["Evening. Still."], "Lou": ["Yep.", "Trail's where it was."], "Vera": ["Shh. I'm nearly at a comma."], "Leon": ["(he waves. He goes under a bit)"], "Gil": ["Still twelve dollars!"]}
 
 
 ## Whether they've said everything they had for today, in the morning or since.

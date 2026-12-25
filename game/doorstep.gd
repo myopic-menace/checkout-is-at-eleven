@@ -191,7 +191,7 @@ func knock(q: Dictionary) -> bool:
 	await g.talk([ALL[k]])
 	if k in AWAY:
 		if k == "trail": await g.talk(["\"%s\"" % GONE[_way()[0]][0]])
-		if await g.ask("You", {"twins": "Two of them must be dreams that got out early.", "walker": "They ought to be walked home. Gently.", "tiny": "It's a long lot, if you're that size.", "trail": "It's got an arrow on it, and the arrow's got a smile.", "floater": "They're up by the gutter, and they've a cord on their robe."}[k], ["I'll see to it.", "They'll manage. Do the room."], -1) == 1:
+		if await g.ask("You", {"twins": "Two of them must be dreams that got out early.", "walker": "They ought to be walked home. Gently.", "tiny": "It's a long lot, if you're that size.", "trail": "It's got an arrow on it, and the arrow's got a smile.", "floater": "They're up by the gutter, and they have a cord on their robe."}[k], ["I'll see to it.", "They'll manage. Do the room."], -1) == 1:
 			_over(q, false)
 			return false
 		_k = k
@@ -437,7 +437,7 @@ func _fit(n: Node3D) -> float:
 
 func _helper(q: Dictionary) -> void:
 	_stand()
-	await g.talk([_says("I've done it. I thought I'd save you the bother. I've done the lot."), "You look in. The bed's made, with the lamp in it. The towels have been folded into something. It might be a swan. It might be a warning."])
+	await g.talk([_says("I've done it. I thought I'd save you the bother. I've done them all."), "You look in. The bed's made, with the lamp in it. The towels have been folded into something. It might be a swan. It might be a warning."])
 	var i := await g.ask(who(), "Well? You can be honest.", ["It's the best I've ever seen.", "You've made the bed on top of the lamp.", "Is that a swan?"])
 	await g.talk([_says(["I KNEW it. I've been wasted on the other thing.", "He looked tired.", "It's a towel. You're thinking of a different towel."][i]), _says("I've started on the dream, too. There's only a couple of things left. I couldn't reach them.")])
 	q["jobs"] = 2

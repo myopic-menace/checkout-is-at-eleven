@@ -366,6 +366,7 @@ func _favors() -> void:
 		if favors in ["walt", "moose", "all"]:
 			for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
 			G.flags.get_or_add("favors", {})["halt"] = {"n": 99} # it's open already
+		if favors in ["box", "all"]: G.flags["troubles_done"] = 3
 		G.save()
 		f.again()
 	for a in OS.get_cmdline_user_args():
@@ -581,6 +582,7 @@ func _cats() -> void:
 ## The motel done up three ways, with the evening that goes with each, and then three weeks of who's speaking to whom.
 func _house() -> void:
 	set_process(false)
+	G.flags["nights"] = Nights.ORDER.size() # a chapter beginning halfway sends everybody home
 	var m := g.story.manner
 	var t := g.story.between
 	for id: String in ["catalogue", "strings", "tonight"]: await g.use(id)

@@ -11,7 +11,7 @@ const REPLIES := [["YOU FIRST", "...I've got a pan on."], ["HELLO MAE", "...Hell
 func _init() -> void:
 	done_ = "Found out who the soup was talking to"
 	steps = [
-		{"goal": "Bev's got some soup that wants looking at", "at": "@Bev", "do": _asked},
+		{"goal": "Bev's got some soup that needs looking at", "at": "@Bev", "do": _asked},
 		{"at": ["@Burt", "@Gil", "@Vera"], "goals": {"@Burt": "Ask Burt what his soup said", "@Gil": "Ask Gil what his soup said", "@Vera": "Ask Vera what her soup said"}, "do": _said},
 		{"goal": "Tell Bev what the soup said", "at": "@Bev", "do": _order},
 		{"goal": "Ask Mae who the soup's for", "at": "@Mae", "do": _mae},

@@ -16,7 +16,7 @@ const NOTES := [
 	"They told me it was a week's work. That's what they tell everybody. I stopped counting at the second calendar.",
 	"Tip: the guests don't mind you being in their dreams. They mind you moving the furniture.",
 	"I came through this one twice. It was different the second time. So was I. I'd had a sandwich.",
-	"Whoever you are: it's all right to stop and look. The bed'll still want making.",
+	"Whoever you are: it's all right to stop and look. The bed'll still need making.",
 	"I found a sock today. I've left it where it was. Somebody'll need something to find.",
 	"Two of them were in the same dream this morning, arguing about whose it was. I made it with hospital corners and they both went quiet.",
 	"I've started leaving these. It's nice to think of somebody reading them. Hello. You've got something on your sleeve.",

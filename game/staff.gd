@@ -116,8 +116,8 @@ func tick(_dt: float) -> void:
 # ---------------------------------------------------------------- day ten
 
 func _ten(_id: String) -> void:
-	await g.talk([["Maureen", "It's snoring. Have you heard? It's got her in there, and it's snoring."], ["You", "Is that good?"], ["Maureen", "Good? I slept till six. I've never slept till six in my life."], ["Maureen", "There's always been one of us that stops up. My mother. Her mother. You'd sit in the office with a lamp, and you'd listen, in case it..."],
-		["You", "In case it what?"], ["Maureen", "D'you know, nobody ever said."], ["Maureen", "Well. It's got a light on. It's got something to hold. It doesn't want watching."], ["Maureen", "So I've told them all, the whole street. You've lived on top of the best beds in the country all your lives, and there's not one of you that's had a night in one. Staff rates."],
+	await g.talk([["Maureen", "It's snoring. Have you heard? It's got her in there, and it's snoring."], ["You", "Is that good?"], ["Maureen", "Good? I slept till six. I've never slept till six in my life."], ["Maureen", "There's always been one of us that stays up. My mother. Her mother. You'd sit in the office with a lamp, and you'd listen, in case it..."],
+		["You", "In case it what?"], ["Maureen", "D'you know, nobody ever said."], ["Maureen", "Well. It's got a light on. It's got something to hold. It doesn't need watching."], ["Maureen", "So I've told them all, the whole street. You've lived on top of the best beds in the country all your lives, and there's not one of you that's had a night in one. Staff rates."],
 		["Maureen", "Doris went first. She took her own clothespins. And Walt's in 10."], ["You", "Isn't Cal in 10?"], ["Maureen", "Cal's outside it. In a chair. He's not noticed, love."]])
 
 
@@ -209,7 +209,7 @@ func _printed(on: bool, tape: bool) -> void:
 func _elevens(_id: String) -> void:
 	g.cam(POOL + Vector3(1, 0, 0), 15.0)
 	await g.talk([["Maureen", "There's a fingerprint on my pool."], "She lets go of the tape. It goes back in its box, all nine feet of it.", ["Maureen", "Nine by six. And that's only the MIDDLE."], ["You", "It was helping with the laundry."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it fenced."], "She's got a calendar out. She looks at the day. She turns it around, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
-		["Maureen", "I've not got my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging himself."], ["Maureen", "And the doctor's in 4, and she told me she's only going in to take readings. She had her pajamas on, love. They've got needles on them."]])
+		["Maureen", "I don't have my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging himself."], ["Maureen", "And the doctor's in 4, and she told me she's only going in to take readings. She had her pajamas on, love. They've got needles on them."]])
 	g.cam_back()
 
 
@@ -498,8 +498,8 @@ const TALK := {
 	"Otis": {10: ["I'm the night clerk, and there's nobody up. I put my feet on the desk. Nothing happened. I put them on it again."], 11: ["It rang the bell for me last night. Just the once. I said, \"Front desk.\" It said, \"...just checking.\""], 12: ["I read it the menu. All of it. It wanted to know what a \"side\" was."]},
 	"Nell": {10: ["No calls. Not ONE. I called the time lady, to see if it was all right."], 11: ["Everybody's booked in for a night. The whole street. I've put us down as \"the locals\"."], 12: ["That long-distance line's ringing on the HOUR. I pick up, and it's boots."]},
 	"Walt": {10: ["I don't know what time it is. Ask me. Go on. I don't KNOW."], 11: ["Pressure's up in the hot faucet. It's got a pulse. Seventy-two. That's a healthy faucet."], 12: ["I've put everything on wheels. Just in case. The clinic, the diner. The mailbox."]},
-	"Mae": {10: ["Two more in the oven. Small ones. You could only get a cow in."], 11: ["It'll want feeding, a thing that size. When did it last... oh, love."], 12: ["I start with an onion. I tell people now. I told the milkman."]},
-	"Bev": {10: ["Doris slept in, hon. I took her tea. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. WEST."], 12: ["I've had a chair put behind the counter, hon. I've not used it. I just like knowing it's THERE."]},
+	"Mae": {10: ["Two more in the oven. Small ones. You could only get a cow in."], 11: ["It'll need feeding, a thing that size. When did it last... oh, love."], 12: ["I start with an onion. I tell people now. I told the milkman."]},
+	"Bev": {10: ["Doris slept in, hon. I took her tea. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. WEST."], 12: ["I've had a chair put behind the counter, hon. I haven't used it. I just like knowing it's THERE."]},
 	"Kit": {10: ["I'm knitting. I don't knit. I woke up, and I was ALREADY DOING IT."], 11: ["I've got a new card. \"WISH YOU WERE HERE. OH! YOU ARE.\""], 12: ["The whole shop did a hop last night. Every snow globe's snowing."]},
 	"Gil": {10: ["They're all in there DREAMING, for NOTHING. ...What's it like?"], 11: ["Go on, take a jar. It's only air. I got it for free."], 12: ["I gave away eleven things today. I feel sick. I'm going to do it again tomorrow."]},
 	"Dr. Lindqvist": {10: ["Everybody is asleep, and I am awake, with a clipboard. This has been the whole of my career."], 11: ["It has a foot. I have waited for thirty years to write \"it has a foot\"."], 12: ["The second needle is not pointing at Nebraska. It is pointing at KANSAS. Then I had a cookie, and it was pointing at less of Kansas."]},

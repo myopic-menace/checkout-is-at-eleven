@@ -135,7 +135,7 @@ func _pick(id: String) -> void:
 
 
 func _queue(_id: String) -> void:
-	await g.talk([["The Next Man", "Excuse me. There's a LINE."], ["You", "It's for him. In front."], ["The Next Man", "...Is he being SERVED?"], "You can hear it go back down the line. \"He's being served.\" \"Who's being served?\" \"HIM.\"", ["The Next Man", "I only came in for a loaf. I've a cab waiting. I expect it's waiting. I expect it's very well bred by now."]])
+	await g.talk([["The Next Man", "Excuse me. There's a LINE."], ["You", "It's for him. In front."], ["The Next Man", "...Is he being SERVED?"], "You can hear it go back down the line. \"He's being served.\" \"Who's being served?\" \"HIM.\"", ["The Next Man", "I only came in for a loaf. I have a cab waiting. I expect it's waiting. I expect it's very well bred by now."]])
 
 
 func _take(_id: String) -> void:

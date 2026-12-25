@@ -3,6 +3,7 @@ extends RefCounted
 ## The dream of the day. The same for the whole of a date: one dream, one odd rule, four jobs, and it's nearly eleven.
 ## It's a round like any other (see rounds.gd), played out of a saved game of its own.
 
+const OWN := "user://day.json" # where it's kept, and nowhere else
 var g: Game
 var s: Story
 var r: Rounds
@@ -78,7 +79,7 @@ func begin(date: String) -> void:
 		_looks = was.get("looks", {})
 		_called = was.get("called", "")
 		_cart = was.get("flags", {}).get("cart", {})
-	Record.away("user://day.json")
+	Record.away(OWN)
 	var q := deal(date)
 	G.wipe()
 	G.looks = _looks if not _looks.is_empty() else Maker.usual()
