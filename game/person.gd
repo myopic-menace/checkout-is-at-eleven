@@ -4,6 +4,7 @@ extends Node3D
 
 var look := {}
 var alien := false
+var seat := 0.0 # how high up they are, when they've dropped off in a chair
 var pose := "stand" # stand sit lie float panic cower point hold cheer bored asleep type carry
 var speed := 0.0 # metres a second, for the legs
 var sneaking := false
@@ -587,6 +588,9 @@ func _process(dt: float) -> void:
 			head = Vector3(0.5 + breathe * 0.05, 0, 0.25)
 			l0 = Vector3(-1.4, 0, -0.2); l1 = Vector3(-1.4, 0, 0.2); s0 = Vector3.ZERO; s1 = Vector3.ZERO
 			a0 = Vector3(0, 0, -0.15); a1 = Vector3(0, 0, 0.15); tor.x = 0.1
+			if seat > 0.0:
+				hip.y += seat; tor.x = -0.12
+				l0 = Vector3(-1.45, 0, -0.14); l1 = Vector3(-1.45, 0, 0.14); s0.x = 1.15; s1.x = 0.95
 		"arms":
 			a0 = Vector3(-0.75, 0.6, 0.5); a1 = Vector3(-0.75, -0.6, -0.5); f0.x = -1.7; f1.x = -1.7
 		"hips":
@@ -628,7 +632,7 @@ func _process(dt: float) -> void:
 	if _zz:
 		_zz.visible = pose in ["asleep", "sleepwalk"]
 		_zz.text = "z" if fmod(_t, 1.8) < 0.6 else ("zz" if fmod(_t, 1.8) < 1.2 else "zZz")
-		_zz.position.y = (1.35 if pose == "asleep" else 2.0) + fmod(_t, 1.8) * 0.15
+		_zz.position.y = (1.35 + seat if pose == "asleep" else 2.0) + fmod(_t, 1.8) * 0.15
 
 
 ## A small ball of static that says something is wrong with this person.

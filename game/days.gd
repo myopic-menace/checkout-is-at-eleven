@@ -89,7 +89,16 @@ func guests() -> Dictionary:
 	s.staff.guests(here)
 	s.finale.guests(here)
 	hallway.in_town()
+	_packed(G.step_id == "biscuit")
 	return here
+
+
+## Everything he's got, next to him.
+func _packed(there: bool) -> void:
+	var p := s.town.p
+	if there == p.things.has("packed"): return
+	if there: p.put("suitcase", 24.9, 15.3, 30, {}, {"id": "packed", "name": "A very small suitcase", "free": true, "s": 0.6, "look": "It's got a ball in it."})
+	else: p.remove("packed")
 
 
 func _enter(_id: String, key: String, named: String) -> void:
@@ -170,11 +179,15 @@ func _cart_out() -> void:
 
 func _cart(_id: String) -> void:
 	s.town.p.remove("newcart")
+	g.cart.position = Vector3(63.4, 0, 19.0)
+	g.cart.rotation.y = deg_to_rad(20)
+	g.ride.fetched = true # so that it's there while it's being talked about
 	g.give_tool("vacuum", "For steam, fog, weather and crumbs.")
 	g.put_you(g.you.position, 45.0)
 	await g.talk(["A cart. Towels, soap, a small moon somebody left, and one wheel with a mind of its own.", ["The Cart", "(squeak)"], "It's following you. You haven't touched it.", ["Doris", "Oh, it likes you! It bit the last one."],
 		"There's a notepad on it, on a string. \"TO WHOEVER'S NEXT. Things that nobody's going to tell you.\"", "\"1. Never sit down.\"", "It's in pencil. The rest of the pad's been torn off."])
 	hallway.found(1)
+	g.ride.fetched = false
 
 
 func _harlan(_id: String) -> void:
@@ -189,7 +202,7 @@ func _harlan(_id: String) -> void:
 
 
 func _biscuit(_id: String) -> void:
-	await g.talk([["Biscuit", "Woof."], "Biscuit is sitting by a very small suitcase. The suitcase has a ball in it. That's all that's in it.", ["Biscuit", "(He puts something at your feet and looks at you as if it were a car.)"]])
+	await g.talk([["Biscuit", "Woof."], "Biscuit is guarding a very small suitcase. The suitcase has a ball in it. That's all that's in it.", ["Biscuit", "(He puts something at your feet and looks at you as if it were a car.)"]])
 	g.give("pear")
 	g.tip(0.35)
 	g.postcard()

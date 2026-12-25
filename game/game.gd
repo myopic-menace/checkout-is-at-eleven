@@ -1083,16 +1083,23 @@ func _push_cart(dt: float) -> void:
 	if you.speed > 0.5 and randf() < dt * 0.5: Sound.play("squeak", -22.0, randf_range(0.8, 1.2))
 
 
+## How far off you can use it from. If there's a counter in between, it's as far as your side of it.
+func _arm(id: String) -> float:
+	var over := Town.across(place.things[id].at) if G.place == "town" and id.begins_with("@") else Vector3.ZERO
+	return over.length() + 0.15 if over != Vector3.ZERO else float(place.things[id].reach)
+
+
 func _in_reach(id: String) -> float:
 	if riding and riding.get_meta("id", "") == id: return 99.0
 	var q: Dictionary = place.things[id]
 	var d: Vector3 = (q.at - you.position) * Vector3(1, 0, 1)
-	if d.length() > q.reach + 0.4 + (1.2 if riding else 0.0): return 99.0
+	var far := _arm(id)
+	if d.length() > far + 0.4 + (1.2 if riding else 0.0): return 99.0
 	if absf(q.at.y - _y) > 2.2 and not q.has("tall"): return 99.0
 	if q.has("door") and q.door.lock == "" and not story.wants(id): return 99.0
 	var there: Vector3 = q.at + (you.position - q.at).limit_length(0.1)
 	if not q.has("door") and not place.bright and not place.clear(you.position, there): return 99.0
-	return d.length() - q.reach * 0.4 - (0.55 if you.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.4 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
+	return d.length() - far * 0.4 - (0.55 if you.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.4 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
 
 
 func _reach() -> void:
@@ -1209,7 +1216,7 @@ func _click(at: Vector2) -> void:
 		if _in_reach(hit) < 90.0:
 			use(hit)
 			return
-		to = place.things[hit].at
+		to = place.things[hit].at + (Town.across(place.things[hit].at) if G.place == "town" and hit.begins_with("@") else Vector3.ZERO)
 		route_use = hit
 	_led = hit == ""
 	_led_in = 0.2

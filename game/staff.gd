@@ -85,7 +85,7 @@ func guests(here: Dictionary) -> void:
 		"gil2": here.Gil = [30.4, 16.0, 30]
 		"suspects", "lineup", "accuse":
 			here.Pim = [36.8, 19.6, 180]
-			here.Cal = [37.4, 14.8, 0, "asleep"]
+			here.Cal = [36.9, 14.8, 0, "asleep"]
 			here.Walt = [45.0, 16.4, 200]
 			here.Reggie = [27.6, 18.6, 60]
 		"toe":
