@@ -468,7 +468,7 @@ func _ask11(_id: String) -> void:
 
 
 func _hall3(_id: String) -> void:
-	await g.talk(["Room 11. The door's open. Just a crack. There's lamplight in it.", "You've got a cart full of towels, somewhere. You've got a job.", ["You", "Housekeeping."]])
+	await g.talk(["Room 11. The door's open. There's lamplight in it.", "You've got a cart full of towels, somewhere. You've got a job.", ["You", "Housekeeping."]])
 	Sound.play("creak")
 	await g.go("eleven", "in", 225.0)
 

@@ -390,6 +390,9 @@ func pushing() -> void:
 ## Something found, whose it is, and which of it all the arrow goes after.
 func finds() -> void:
 	await jump("room5")
+	G.day = 6 # they aren't all lost on the first day
+	g.story.town._lost()
+	G.day = 1
 	await beside("lost_camera")
 	await press(JOY_BUTTON_A)
 	await read_on()
@@ -2022,6 +2025,7 @@ func calling() -> void:
 		g.story.town._seen.erase(k_)
 	else: check(false, "Walt's about, to say something in passing")
 	G.flags["favors"] = {"mavis": {"n": 4}}
+	G.flags["fav_off"] = {"mavis": g.story.favors.today()} # and that's today's
 	G.hour = 21.0
 	var both: Array = g.story.favors.jobs().map(func(q: Dictionary) -> String: return q.at)
 	G.flags["fav_ends"] = [g.story.favors.today(), 2]

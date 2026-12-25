@@ -455,6 +455,7 @@ func _repairs() -> void:
 	await f.walt()
 	for k: String in Fixup.JOBS:
 		G.tips = Fixup.JOBS[k][1]
+		G.flags.erase("mends") # it's tomorrow
 		if not f.can(k): return fail("can't do " + k)
 		await f.mend(k)
 		if not f.did(k): return fail("didn't do " + k)

@@ -14,7 +14,7 @@ func _init() -> void:
 		{"goal": "Take them both home to Dotty", "at": "@Dotty", "do": _home}]
 
 
-func opens() -> bool: return G.did("back_slipper")
+func opens() -> bool: return G.did("back_slipper") and G.day > 4 # she's only just got it back
 
 
 func dress() -> void:

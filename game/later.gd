@@ -11,7 +11,7 @@ var _trail: Array = []
 func steps() -> Array:
 	var d := s.days
 	var out: Array = [
-		{"id": "seven", "day": 7, "hour": 7.5, "spot": "bed", "goal": "See what Maureen heard", "sub": "Room 11 laughed in the night. The whole street's picking its hats up.", "at": "@Maureen", "start": d._morning.bind("Day seven", "Read all about it"), "do": _seven},
+		{"id": "seven", "day": 7, "hour": 7.5, "spot": "bed", "goal": "See what Maureen heard", "sub": "Room 11 laughed in the night. The whole street's out, picking its hats up. So's she.", "at": "@Maureen", "start": d._morning.bind("Day seven", "Read all about it"), "do": _seven},
 		{"id": "room2b", "goal": "Clean Room 2", "sub": "Vera's in it. Something keeps turning over.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("library", "The Library Cliffs")}]
 	out += d._dream("library")
 	out += [
@@ -37,7 +37,7 @@ func steps() -> Array:
 	out += [
 		{"id": "aldo", "goal": "See what's following Aldo", "sub": "It's keeping very close, and trying to look natural.", "at": "@Aldo", "cart": true, "day": 8, "hour": 11.0, "do": _aldo},
 		{"id": "needle", "goal": "Help Dr. Lindqvist", "sub": "Somebody's coming. She's got a machine for listening to Nebraska.", "at": "@Dr. Lindqvist", "hour": 14.0, "do": _needle},
-		{"id": "ears", "goal": "Listen at the three boxes", "sub": "There's something behind the breathing. Put your ear on. Count.", "start": _boxes, "at": ["ear0", "ear1", "ear2"], "verb": "Listen", "do": _ear},
+		{"id": "ears", "goal": "Listen at the three boxes", "sub": "There's something behind the breathing. Put your ear on. Count.", "start": _boxes, "at": ["ear0", "ear1", "ear2"], "chain": true, "goals": _next_box, "verb": "Listen", "do": _ear},
 		{"id": "list5", "goal": "Read number five", "sub": "Four done, seven to go. Otis has got it by the window.", "at": "@Otis", "hour": 20.5, "do": _list5},
 		{"id": "light", "goal": "Leave a light on", "sub": "Hang it at the edge of town, where whoever's coming will see it.", "at": "look", "verb": "Hang it up", "do": _light},
 		{"id": "sleep8", "goal": "Go to bed", "sub": "You can see it from your window.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
@@ -53,7 +53,7 @@ func steps() -> Array:
 	out += d._dream("cake")
 	out += [
 		{"id": "reggie", "goal": "Ask Reggie how it went", "sub": "He's humming. He isn't a man who hums.", "at": "@Reggie", "cart": true, "day": 9, "hour": 11.0, "do": _reggie},
-		{"id": "list6", "goal": "Read number six", "sub": "Room 11's list. Five done. Otis says this is the hardest one yet.", "at": "@Otis", "hour": 20.0, "do": _list6},
+		{"id": "list6", "goal": "Read number six", "sub": "Room 11's list. Five done. Otis has come out to find you. He's never come out to find you.", "at": "@Otis", "hour": 20.0, "do": _list6},
 		{"id": "askher", "goal": "Ask the World's Largest Pillow", "sub": "If she'd keep Room 11 company tonight. Nicely.", "at": "bigpillow", "verb": "Ask her", "do": _ask_her},
 		{"id": "lead", "goal": "Lead her to the lobby", "sub": "She'll follow you. Don't get too far ahead: she's got short corners.", "start": _come, "live": _lead, "bot": func() -> Vector3: return LOBBY if not _pill or _pill.position.distance_to(g.you.position) < 9.0 else g.you.position, "arrow": func() -> Vector3: return LOBBY + Vector3(0, 2.4, 0), "do": _there},
 		{"id": "sleep9", "goal": "Go to bed", "sub": "She's taken your side.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
@@ -66,6 +66,8 @@ const LOBBY := Vector3(54.5, 0, 17.6)
 
 func guests(here: Dictionary) -> void:
 	var st: String = G.step_id
+	if st == "seven": here.Maureen = [55.4, 38.8, 20] # out in the street, with everybody's hats
+	if st == "list6": here.Otis = [36.4, 18.8, 200]
 	if st in ["seven", "room2b"]: here.Vera = []
 	if st in ["seven", "room2b", "vera", "room1"]: here.Mavis = []
 	if st in ["eight", "room3b"]: here.Sol = []
@@ -274,6 +276,10 @@ func _boxes() -> void:
 		t.p.things["ear%d" % i].reach = 1.8
 
 
+func _next_box(id: String) -> Array:
+	return {"ear1": ["Listen at the next box", "It's louder there. It's over by the pillow stand."], "ear2": ["Listen at the last box", "It's going east. So are you. Tiptoe."]}.get(id, ["Listen at the first box", "There's something behind the breathing. Put your ear on. Count."])
+
+
 func _ear(id: String) -> void:
 	await g.talk({"ear0": ["You put your ear on it. It's warm.", "In. Out. That's the one you know."], "ear1": ["You put your ear on it. In. Out."], "ear2": ["This one's nearest the edge. You can hear the wind in it."]}[id])
 	var box: Node3D = s.town.p.things[id].node
@@ -281,6 +287,8 @@ func _ear(id: String) -> void:
 	await g.play(Hark.Far.new({"box": int(id.right(1)), "at": box}))
 	await g.talk({"ear0": ["It's so low that it's more of an idea. Tup."], "ear1": ["A hundred and eleven, from one to the next. Your knees have gone."], "ear2": ["It isn't a heart. It isn't a drum. It's got a heel on it, and then a toe.", "It's somebody in absolutely no hurry at all."]}[id])
 	g.cam_back()
+	if id == "ear0" and not G.did("ears:ear1"): await g.talk([["Dr. Lindqvist", "(from her window) The needle has JUMPED! It is louder in the NEXT one! By the pillow!"]])
+	if id == "ear1" and not G.did("ears:ear2"): await g.talk([["Dr. Lindqvist", "(from her window) And now the LAST one! By the edge! RUN!"], ["Dr. Lindqvist", "(from her window) No! WALK! They will hear you!"]])
 	if ["ear0", "ear1", "ear2"].filter(func(q: String) -> bool: return G.did("ears:" + q)).size() == 2:
 		await g.talk([["You", "It's footsteps."], ["Dr. Lindqvist", "(from her window) How MANY feet?"], ["You", "Two!"], ["Dr. Lindqvist", "(from her window) How BIG?"], "You look at the mesas. You look at how far it is to Nebraska.", ["You", "...Comfortable shoes!"]])
 
@@ -390,7 +398,7 @@ func _reggie(_id: String) -> void:
 
 
 func _list6(_id: String) -> void:
-	await g.talk(["\"6. I HAD SOMETHING TO HOLD ON TO. I DON'T KNOW WHERE IT WENT. IT DOESN'T MATTER.\"", "It's crossed out \"IT DOESN'T MATTER\". Then it's written it in again.", ["Otis", "I looked in the lost and found. I've got a glove. I've got a trombone. What does something that size hold on to?"], ["You", "Something soft."], ["Otis", "How soft?"], ["You", "...World's Largest?"]])
+	await g.talk([["Otis", "I didn't like to leave it on the desk. It's the hardest one yet."], "\"6. I HAD SOMETHING TO HOLD ON TO. I DON'T KNOW WHERE IT WENT. IT DOESN'T MATTER.\"", "It's crossed out \"IT DOESN'T MATTER\". Then it's written it in again.", ["Otis", "I looked in the lost and found. I've got a glove. I've got a trombone. What does something that size hold on to?"], ["You", "Something soft."], ["Otis", "How soft?"], ["You", "...World's Largest?"]])
 
 
 func _ask_her(_id: String) -> void:

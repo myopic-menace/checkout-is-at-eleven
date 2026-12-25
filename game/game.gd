@@ -87,7 +87,7 @@ func _ready() -> void:
 	story.g = self
 	for a in OS.get_cmdline_user_args():
 		if a == "--robot" or a.begins_with("--robot="):
-			robot = load("res://tests/robot.gd").new()
+			robot = load("res://tests/%s.gd" % ("chart" if "--chart" in OS.get_cmdline_user_args() else "meddle" if "--meddle" in OS.get_cmdline_user_args() else "robot")).new()
 			add_child(robot)
 			return
 	if DisplayServer.get_name() == "headless" or OS.get_cmdline_user_args().has("--window"): title()

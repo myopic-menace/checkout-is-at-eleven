@@ -19,7 +19,7 @@ func _init() -> void:
 		{"goal": "Find whoever that was. He's Boiling", "at": "f_green", "hide": 3, "do": _found}]
 
 
-func opens() -> bool: return G.day > 2 and (Favors.ALL.keys().any(func(k: String) -> bool: return k != "gnome" and not all.of(k).brief and all.of(k).over()) or G.day > 5)
+func opens() -> bool: return G.day > 1
 
 
 func early() -> bool: return true
@@ -27,7 +27,7 @@ func early() -> bool: return true
 
 func dress() -> void:
 	add("gnome", HIM, 270 if over() else -20, {"c": "3a8a5a"}, "f_green", "A gnome in a green hat", 1.25)
-	if n() in [0, 1, 2, 4] and (n() > 0 or opens()) and not waiting():
+	if n() in [0, 1, 2, 4] and (n() > 0 or all.offered(key)) and not waiting():
 		var i := mini(n(), 3)
 		add("f_note", NOTES[i], 0, {"t": SAY[i], "n": i}, "f_note", "A very small note")
 

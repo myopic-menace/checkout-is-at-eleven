@@ -12,7 +12,7 @@ func _init() -> void:
 	done_ = "Found out who the soup was talking to"
 	steps = [
 		{"goal": "Bev's got some soup that needs looking at", "at": "@Bev", "do": _asked},
-		{"at": ["@Burt", "@Gil", "@Vera"], "goals": {"@Burt": "Ask Burt what his soup said", "@Gil": "Ask Gil what his soup said", "@Vera": "Ask Vera what her soup said"}, "do": _said},
+		{"at": ["@Burt", "@Gil", "@Vera"], "chain": true, "goals": {"@Burt": "Ask Burt what his soup said", "@Gil": "Ask Gil what his soup said", "@Vera": "Ask Vera what her soup said"}, "do": _said},
 		{"goal": "Tell Bev what the soup said", "at": "@Bev", "do": _order},
 		{"goal": "Ask Mae who the soup's for", "at": "@Mae", "do": _mae},
 		{"goal": "Tell Bev whose soup it was", "at": "@Bev", "dark": true, "wait": "Tell Bev about the soup when they're closing up, after dark. She'll want to sit down for it. She won't", "do": _tell},
@@ -46,8 +46,8 @@ func _asked(id: String) -> void:
 
 func _said(id: String) -> void:
 	match id:
-		"@Burt": await g.talk([["Burt", "I have been spoken to by a SOUP."], ["You", "What did it say?"], ["Burt", "\"YOU.\""], ["You", "Is that all?"], ["Burt", "It was the way it said it."], ["Burt", "And I hadn't even ORDERED it. She put it down, and said, \"Somebody's left this, hon.\" Well, who? You don't walk out on a bowl of soup. Not one that's called you \"you\"."]])
-		"@Gil": await g.talk([["Gil", "SIT. That's what mine said. In noodles!"], ["You", "What did you do?"], ["Gil", "I sat! I'd never been so sold on anything! I was already sitting, so I had to get up first."], ["Gil", "I'd love to know who it was for. It was on the wrong side of the counter. There isn't a STOOL on that side. Who has their lunch where there isn't a stool?"]])
+		"@Burt": await g.talk([["Burt", "I have been spoken to by a SOUP."], ["You", "What did it say?"], ["Burt", "\"YOU.\""], ["You", "Is that all?"], ["Burt", "It was the way it said it."], ["Burt", "And I hadn't even ORDERED it. She put it down, and said, \"Somebody's left this, hon.\" Well, who? You don't walk out on a bowl of soup. Not one that's called you \"you\"."], ["Burt", "And I wasn't the only one. Gil had one. He stood UP."]])
+		"@Gil": await g.talk([["Gil", "SIT. That's what mine said. In noodles!"], ["You", "What did you do?"], ["Gil", "I sat! I'd never been so sold on anything! I was already sitting, so I had to get up first."], ["Gil", "I'd love to know who it was for. It was on the wrong side of the counter. There isn't a STOOL on that side. Who has their lunch where there isn't a stool?"], ["Gil", "Vera's got one, too. She won't say what it said. She's got it on a CARD."]])
 		_: await g.talk([["Vera", "DOWN."], "She's got it written on a card. She's underlined it.", ["Vera", "It's a threat, or it's a crossword. I was up all night, hoping."], ["You", "Was there anything else?"], ["Vera", "A napkin. It had been folded, with a crease down it. You could have cut yourself."],
 			["Vera", "And I thought, that's not a threat, then. Nobody folds a napkin for somebody they don't like."]])
 	if got(id): g.bark("YOU. SIT. DOWN. It's all one soup.")
