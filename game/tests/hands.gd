@@ -1781,6 +1781,18 @@ func calling() -> void:
 	await jump("yawns")
 	G.day = 3
 	g.story.town.settle()
+	var had: Dictionary = G.flags.get("favors", {}).duplicate(true)
+	G.flags["favors"] = {"mavis": {"n": 3}, "june": {"n": 2}}
+	G.hour = 21.0
+	var both: Array = g.story.favors.jobs().map(func(q: Dictionary) -> String: return q.at)
+	G.flags["fav_ends"] = [g.story.favors.today(), 2]
+	check("@Mavis" in both and g.story.favors.jobs().is_empty() and g.story.favors.notes().count([Favors.LATER, false]) == 1, "two side stories may end in a day, and the others keep till tomorrow (%s %s)" % [both, g.story.favors.notes()])
+	G.day = 4
+	check(g.story.favors.ended() == 0, "and tomorrow there's room again")
+	G.day = 3
+	G.hour = 10.0
+	G.flags.erase("fav_ends")
+	G.flags["favors"] = had
 	check(g.story.calls.waiting() == 3 and "payphone" in g.story.town.errands(), "on day three the telephone rings, and it's in the notes")
 	await beside("payphone")
 	await snap("payphone")

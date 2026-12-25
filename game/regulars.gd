@@ -8,6 +8,8 @@ extends RefCounted
 var g: Game
 var s: Story
 var _with: Node3D # whoever's following
+var _way := {} # what they say on the way, and where they stop to say it
+var _near := {} # what's being listened for
 var _trail: Array[Vector3] = []
 
 
@@ -93,7 +95,7 @@ func _say(_id: String, lines: Array) -> void: await g.talk(lines)
 func _job(j: Array, d: Dream, a: int) -> Array:
 	var me := "@" + d.guest
 	match j[0]:
-		"find": return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": "r_c", "verb": "Pick it up", "start": _put.bind("r_c", j, a), "do": _got.bind(j[7])},
+		"find": return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": "r_c", "verb": "Pick it up", "start": _put.bind("r_c", j, a), "do": _got.bind(j[7])}.merged({"hide": true, "arrow": _hear.bind(j[9])} if j.size() > 9 else {}),
 			{"id": "r_cb", "goal": "Take it to %s" % d.guest, "at": me, "do": _say.bind(j[8])}]
 		"who": return [{"id": "r_c", "goal": j[2], "sub": j[3], "at": "@" + String(j[1]), "start": _visit.bind(j[1], a), "do": _say.bind(j[4])}]
 		"lead": return [{"id": "r_c", "goal": j[1], "sub": j[2], "start": _lead.bind(d.guest, j, a), "live": _leading, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 2.6, 0), "do": _say.bind(j[6])}]
@@ -110,6 +112,21 @@ func _put(id: String, j: Array, a: int) -> void:
 	var at: Vector3 = s.rounds._spots(4, a + 41, 12.0)[3]
 	s.dream().add(j[3], at.x, at.z, 45, j[4], {"id": id, "name": j[6], "s": j[5], "free": true})
 	g.place.things[id].reach = 1.8
+
+
+## The ones you can hear before you see. It goes quicker the nearer you are, and there's no arrow, unless it's taking all night.
+func _hear(q: Dictionary) -> Variant:
+	if not g.place.things.has("r_c"): return null
+	var at: Vector3 = g.place.things["r_c"].at
+	var far := (at - g.you.position).length()
+	if _near.get("it") != g.place.things["r_c"].node: _near = {"it": g.place.things["r_c"].node, "since": G.seconds, "next": G.seconds + 1.2, "said": -1}
+	if G.seconds > _near.next:
+		_near.next = G.seconds + clampf(far * 0.12, 0.7, 3.4)
+		Sound.play(q.sound, clampf(-4.0 - far * 0.7, -22.0, -4.0), q.get("pitch", 1.0) * (1.12 if far < 5.0 else 1.0))
+		var how := 2 if far < 5.0 else 1 if far < 11.0 else 0
+		if how != _near.said: g.bark(q.say[how])
+		_near.said = how
+	return at + Vector3(0, 2.0, 0) if G.seconds - _near.since > 45.0 else null
 
 
 func _got(id: String, words: String) -> void:
@@ -183,12 +200,24 @@ func _next() -> Vector3:
 func _lead(who: String, j: Array, a: int) -> void:
 	_trail = []
 	_with = g.place.things["@" + who].node
+	_way = {"say": j[7] if j.size() > 7 else [], "n": 0, "far": 0.0, "stop": 0.0}
 	if g.place.things.has("r_place"): return
 	var l: Array = s.rounds._spots(6, a + 53, 9.0)
 	var best: Vector3 = l[0]
 	for q: Vector3 in l: # a fair walk, and not a hike
 		if absf(q.distance_to(_with.position) - 24.0) < absf(best.distance_to(_with.position) - 24.0): best = q
 	s.dream().add(j[4], best.x, best.z, 45, j[5], {"id": "r_place", "name": j[3], "free": true})
+
+
+## Three things on the way there. For the middle one they stop, and so should you.
+func _remark(dt: float, left: float) -> void:
+	if _way.is_empty() or _way.say.is_empty(): return
+	if _way.far == 0.0: _way.far = left
+	_way.stop = maxf(0.0, _way.stop - dt)
+	if _way.n < 3 and left < _way.far * [0.88, 0.58, 0.32][_way.n]:
+		g.bark(_way.say[_way.n], _with)
+		if _way.n == 1: _way.stop = 2.6
+		_way.n += 1
 
 
 func _leading(dt: float) -> bool:
@@ -198,7 +227,10 @@ func _leading(dt: float) -> bool:
 	if _trail.is_empty() and at.distance_to(from) < 3.0 or not _trail.is_empty() and _trail[-1].distance_to(at) > 0.3: _trail.append(at)
 	var p := _with as Person
 	var going := false
-	if not _trail.is_empty() and from.distance_to(at) > 1.7:
+	_remark(dt, from.distance_to(_where()))
+	if _way.get("stop", 0.0) > 0.0:
+		if p: p.turn(atan2(at.x - from.x, at.z - from.z))
+	elif not _trail.is_empty() and from.distance_to(at) > 1.7:
 		var d := _trail[0] - from
 		if d.length() < 0.35: _trail.pop_front()
 		else:

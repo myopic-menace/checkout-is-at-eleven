@@ -855,7 +855,18 @@ def cats():
     put('sounds', 'purr', 2.2 * x * np.minimum(1, t / 0.25) * np.minimum(1, (2.6 - t) / 0.5))
 
 
-ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, party, lift, museum, beacon, china, bag, eleven, sea, moon, winter, you, noises, cats]
+def bone():
+    """A trombone, holding one for as long as you like (it goes round), and a short one with a stop on it."""
+    def blow(t, f, wob):
+        p = 2 * np.pi * f * t + wob * np.sin(2 * np.pi * 5.5 * t)
+        x = sum(np.sin(p * n + 0.4 * n * n) * (n / 3.0 if n < 3 else 1.0) * np.exp(-n / 3.4) for n in range(1, 15))
+        return np.tanh(1.5 * x / np.abs(x).max())
+    put('sounds', 'bone', 0.4 * blow(tt(2.0), 233.0, 0.12))
+    t = tt(0.8)
+    put('sounds', 'mwap', 0.42 * low(blow(t, 233.0 * (1 - 0.05 * np.exp(-t * 14)), 0.1), 2600) * np.minimum(1, t / 0.05) * np.minimum(1, (0.8 - t) / 0.3))
+
+
+ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, party, lift, museum, beacon, china, bag, eleven, sea, moon, winter, you, noises, cats, bone]
 if __name__ == '__main__':
     want = sys.argv[1:]
     for f in ALL:

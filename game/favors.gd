@@ -5,7 +5,7 @@ extends RefCounted
 ## The words and the steps are in favors/, one file each.
 
 ## In the order they're offered.
-const ALL := {"pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
+const ALL := {"pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
 
 var g: Game:
 	set(to):
@@ -33,13 +33,16 @@ func on() -> bool:
 	return s != null and G.place == "town" and s.town.p != null and s.fixup.quiet() and not s.rounds.sandbox.on() and not s.rounds.day.on() and not s.nights.on()
 
 
+const LATER := "Somebody in town has got something to show you. It'll keep till tomorrow. You look like a person who's had a day"
+
+
 ## The ones there's something to do in, and one more that hasn't begun.
 func going() -> Array:
 	if not on(): return []
 	var out: Array = _all.values().filter(func(f: Favor) -> bool: return f.n() > 0 and not f.over())
 	for f: Favor in _all.values():
 		if f.n() == 0 and f.opens() and f.left().any(func(id: String) -> bool: return s.town.p.things.has(id)): # and whoever it is has to be in town
-			if out.all(func(q: Favor) -> bool: return q.waiting()): out.append(f) # one thing at a time
+			if out.all(func(q: Favor) -> bool: return q.waiting() and not q.full()): out.append(f) # one thing at a time
 			break
 	return out
 
@@ -47,6 +50,9 @@ func going() -> Array:
 ## Dark enough for somebody up to something. Once the day's rooms are done it can be, any time you like.
 func dark() -> bool: return G.hour >= 18.5 or resting()
 func resting() -> bool: return G.step_id == "rest" and s.rounds.doors() == ["yourbed"]
+## How many have come to an end since this morning, and how many there's room for.
+const MOST := 2
+func ended() -> int: return int(G.flags.get("fav_ends", [0, 0])[1]) if int(G.flags.get("fav_ends", [0, 0])[0]) == today() else 0
 func today() -> int: return G.day * 1000 + int(G.flags.get("rested", 0))
 
 
@@ -63,7 +69,8 @@ func jobs() -> Array:
 ## What can't be done just now, and why not.
 func notes() -> Array:
 	var out := []
-	for f: Favor in going(): out += [[f.now().wait, false]] if f.waiting() else f.notes()
+	for f: Favor in going(): out += [[f.now().wait if f.not_yet() else LATER, false]] if f.waiting() else f.notes()
+	while out.count([LATER, false]) > 1: out.erase([LATER, false])
 	return out
 
 
