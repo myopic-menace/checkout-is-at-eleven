@@ -32,7 +32,8 @@ func _init() -> void:
 		{"goal": "There's a meeting in the lobby. Nobody's told you", "at": "@Maureen", "later": true, "wait": "Everybody's stopped talking whenever you come in. Whatever it is, it's tomorrow", "do": _meeting}]
 
 
-func opens() -> bool: return G.day >= 16 and int(G.flags.get("troubles_done", 0)) >= 3
+## And not on top of the chair: it's one thing in the night at a time.
+func opens() -> bool: return G.day >= 16 and int(G.flags.get("troubles_done", 0)) >= 3 and all.of("chair").over() and all.today() - int(all.of("chair").st().get("day", 0)) > 1
 func early() -> bool: return opens()
 func dress() -> void: add("f_box", AT, 6, {}, "f_box", "A box with a slot in it")
 
@@ -44,12 +45,12 @@ func hint(times: int, w: String) -> Array:
 		1: return [[w, "Was it FUN? ...I mean, what a nuisance. For you."]]
 		2: return ["You go back past the laundry. \"Was it too easy?\" says somebody. \"SHHH,\" says quite a lot of somebody else."]
 		3: return ["There's a bit of paper on the ground. You pick it up. You pick everything up.", "\"THURSDAY: BEV. FRIDAY: ??? ANYBODY? PUT IT IN THE BOX.\""]
-	return []
+	return ["You go in for a clean cloth. There's a box on the front desk, with its lid off. Everybody in the lobby is not looking at it as hard as they can."] if times >= 5 and times % 2 else []
 
 
 func _look(id: String) -> void:
 	Sound.play("paper", -4.0)
-	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. THINGS THAT COULD GO WRONG.", "You weren't going to look. It's only that it wanted dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
+	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. PLEASE FOLD.", "You weren't going to look. It's only that it needed dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
 		"There's about forty of them. They're all in different handwriting. One's in gravy.", ["You", "..."], ["You", "It's a complaints box. For things that haven't HAPPENED yet."]])
 	got(id)
 
@@ -90,7 +91,7 @@ func _meeting(id: String) -> void:
 	await g.talk([["Maureen", "You'd finished, love. All thirty beds. And then Walt saw you, down at the bus stop. Looking at the times."], ["Walt", "You had your hand on it."], ["You", "I was DUSTING it."]])
 	await g.wait(0.9)
 	await g.talk([["Bev", "...You were dusting it?"], ["You", "It was dusty."], "Nobody says anything. Somebody puts down a cookie.",
-		["Maureen", "Only, we thought, if there was always some little thing. You'd never go off and leave it half done. You're not the type."], ["You", "I've got a mug here. It's got my name on it. I wasn't going ANYWHERE."]])
+		["Maureen", "Only, we thought, if there was always some little thing. You'd never go off and leave it half done."], ["You", "I've got a mug here. It's got my name on it. I wasn't going ANYWHERE."]])
 	for who: String in THERE:
 		var b := g.body(who) as Person
 		if b: b.pose = "cheer" if who in ["Pim", "Kit", "Bev"] else "hold"

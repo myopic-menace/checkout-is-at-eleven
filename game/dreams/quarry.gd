@@ -119,9 +119,9 @@ func _hide(_id: String) -> void:
 	g.cam(Vector3(52, 2, 48), 34.0)
 	await g.wait(1.2)
 	await g.talk(["You sit. You don't rustle.", "It's so quiet you can hear the lamps.", "And your nose starts to itch."])
-	var i := await g.ask("You", "(Of all the times.)", ["(Hold it.)", "(Think about towels.)", "(Let it out. Very small.)"])
+	var i := await g.ask("You", "(Of all the times.)", ["(Pinch it.)", "(Think about towels.)", "(Let it out. Very small.)"])
 	if i == 2: Sound.play("pop", -10.0, 1.6)
-	await g.talk([["You hold it. Your ears pop. Sol gives you a thumbs up, from about an inch away."], ["You think about towels. One on another on another. It goes off. So, nearly, do you."], ["Pff.", "\"Bless you,\" says the bush. It's reminded that it's a bush."]][i] + [["Sol", "(not even whispering, just the shape of it) There."]])
+	await g.talk([["You pinch it shut. It looks around for another way out, and Sol hiccups."], ["You think about towels. One on another on another. It goes off. So, nearly, do you."], ["Pff.", "\"Bless you,\" says the bush. It's reminded that it's a bush."]][i] + [["Sol", "(not even whispering, just the shape of it) There."]])
 	_her.visible = true
 	_her.position = Vector3(-16, 0.0, 47)
 	slide(_her, Vector3(48, 0.0, 48), 7.0)
