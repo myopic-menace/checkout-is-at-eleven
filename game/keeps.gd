@@ -64,7 +64,7 @@ const ALL := {
 	"sock_exam": ["Sock, revised", "keep-sock-exam", "It's got the answers written around the ankle. They're all \"SOCK\"."],
 	"sock_garden": ["Sock, home grown", "keep-sock-garden", "It came up in a row with the beet."],
 	"sock_orbit": ["Sock, weightless", "keep-sock-orbit", "You have to put a shoe on it, or it goes up to the ceiling."],
-	"sock_balloon": ["Sock, full of hot air", "keep-sock-balloon", "FOUND: ONE SOCK, it says. It's very pleased about it."],
+	"sock_balloon": ["Sock, full of hot air", "keep-sock-balloon", "FOUND: ONE SOCK, it says. It's laminated."],
 	"sock_lift": ["Sock, going up", "keep-sock-lift", "It started at the ankle. It's at the knee. It's still going."],
 	"sock_museum": ["Sock, exhibit 12", "keep-sock-museum", "It's got a plaque. \"THE COMFY ONE.\""],
 	"sock_beacon": ["Sock, for nights", "keep-sock-beacon", "It's got a hole in the toe. There's a light on in there."],

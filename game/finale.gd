@@ -129,7 +129,7 @@ func _phone_in(out: bool) -> void:
 
 func _ring(_id: String) -> void:
 	Sound.play("ring", -6.0, 0.7)
-	await g.talk([["You", "Housekeeping."], ["Room 11", "...oh. oh, it works..."], ["You", "Did you want something?"], ["Room 11", "...no. i've never called anybody. i only wanted to see if there'd be somebody..."], ["You", "How did you dial?"], ["Room 11", "...i leaned on it..."],
+	await g.talk([["You", "Housekeeping."], ["Room 11", "...oh. oh, it works..."], ["You", "Did you want something?"], ["Room 11", "...no. i only wanted to see if there'd be somebody..."], ["You", "How did you dial?"], ["Room 11", "...i leaned on it..."],
 		["Room 11", "...what's that? behind you? that noise..."], "You listen. You can't hear anything.", ["You", "That's just outside. That's just people."], ["Room 11", "...what are they doing?..."], "You look at the cord. It's in a heap, as high as a chair. Nell never throws anything away."])
 
 
@@ -181,7 +181,7 @@ func _listen(id: String) -> void:
 	if is_instance_valid(_cord):
 		Sound.play("whoosh", -6.0)
 		await _cord.reel()
-		await g.talk(["The cord goes home, all four hundred feet of it, like spaghetti."])
+		await g.talk(["The cord goes home, all four hundred feet of it."])
 	s.town.p.remove("oldphone")
 
 
@@ -294,7 +294,7 @@ func _wave(_id: String) -> void:
 	G.flags["cookie"] = true
 	_face(false)
 	await g.talk(["It looks for somewhere to sit where there isn't anybody. It takes ages. It sits down on the county line, with its suitcase on its knees, like somebody at a station.",
-		"It isn't here to fetch anyone. You can tell. It's just got here. It's worn out."])
+		"It isn't here to fetch anyone. It's worn out."])
 	g.cam_back()
 	g.postcard()
 
@@ -371,7 +371,7 @@ func _hall14(_id: String) -> void:
 # ---------------------------------------------------------------- day fifteen
 
 func _fifteen(_id: String) -> void:
-	await g.talk([["Otis", "She's not here. She left a note."], "It's on the back of a breakfast card. \"GONE TO BED. DON'T LET ANYTHING HAPPEN. DO LET IT, IF IT WANTS TO. M.\"", ["Otis", "I'm on days. Look at me. There was a delivery."], ["You", "They're both tired, Otis. That's all it is. They're both just tired."], ["Otis", "And there's one bed."], ["You", "There's one bed."],
+	await g.talk([["Otis", "She's not here. She left a note."], "It's on the back of a breakfast card. \"GONE TO BED. DON'T LET ANYTHING HAPPEN. DO LET IT, IF IT WANTS TO. M.\"", ["Otis", "I'm on days. Look at me. There was a delivery."], ["You", "They're both tired, Otis. That's all it is."], ["Otis", "And there's one bed."], ["You", "There's one bed."],
 		["Otis", "...Well, that's not eleven o'clock's problem. That's a rooms problem. We're a motel."], ["Otis", "She's in 12. And somebody's found Cal. He's been in that chair since June. They've put him in 10."], ["Otis", "He said, \"Ooh, thanks\", and he didn't open an eye. I'd go and see him. He always seems like a person who'd know about beds."]])
 
 
@@ -394,7 +394,7 @@ func _ledger(_id: String) -> void:
 	await g.talk([["Maureen", "How was he?"], "You put a pencil down on the desk. It's about an inch long. It's been chewed.", ["You", "I know what the N was. It was a nice chair."],
 		["Maureen", "You've lost me, love."], ["You", "Cal's not a guest. Cal's C. He's your last housekeeper."] if int(G.flags.get("accused", 0)) != 3 else ["You", "I told Pim it was Cal. I had it down as a guess. That's his pencil."], "She gets down the big ledger. She turns the pages back, quite slowly, and then quite fast.", ["Maureen", "\"June the eleventh. Young man about the job. Gave him a towel.\""], ["Maureen", "\"June the twelfth. Young man asleep in chair. Eleven dollars.\""], ["Maureen", "\"June the thirteenth. Young man asleep in...\""]])
 	Sound.play("thud", -8.0, 0.6)
-	await g.talk([["Maureen", "I've been charging him. I only met him the once, and he was standing up."], ["You", "He never stopped working, you know. He could hear that it was on its own down there. So he's been asleep with it, ever since, to keep it company."],
+	await g.talk([["Maureen", "I've been charging him. I only met him the once, and he was standing up."], ["You", "He never stopped working, you know. He could hear that it was on its own down there."],
 		"She looks out of the window, at the empty chair, for some time.", ["Maureen", "Four generations of us, frightened to death. And he took it a towel, and he sat down."], "She crosses out GUEST. She does it with a ruler. She writes STAFF. There's a column for hours. She thinks about it, and she puts: ALL OF THEM."])
 	g.tip(11.0)
 	var said := int(G.flags.get("accused", 0))
@@ -558,7 +558,7 @@ func news() -> Array:
 
 const TALK := {
 	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["I've had the vacancy sign on for thirty years. I'm wondering if it's big enough."], 15: ["Look at my hands. Look. Nothing in them."]},
-	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Afternoon! Good afternoon! I've only ever read about those."], 15: ["I've put the kettle on. I didn't know what else you did."]},
+	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Afternoon! Good afternoon! I've only ever read about those."], 15: ["I've made a fresh pot. The other one can finally go home."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from Tulsa. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
 	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked around my shed. It could've walked on it. It went around."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's a wading pool."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},
@@ -569,7 +569,7 @@ const TALK := {
 	"Lou": {13: ["I've done forty miles of fence since breakfast. I've been taking it down."], 14: ["New rule. If it's bigger than you, and it's being careful, you say thank you."], 15: ["Trail's closed. Trail's asleep."]},
 	"Doris": {13: ["What size do you think it takes? In a sock. Roughly. In acres."], 14: ["That hat wants a brush. I'd need a ladder. I'd need a hill."], 15: ["I've aired everything. If they want a clean pair of sheets, there's Ohio."]},
 	"Pim": {13: ["I've got a headline. I'm not saying. It's the best one there's ever been."], 14: ["I interviewed it. In a whisper. I said, \"How was the walk?\" It said, \"Long.\" That's a quote."], 15: ["I'm not writing today down. I'm looking at it. I'll write it down tomorrow."]},
-	"Mavis": {13: ["I knew that second verse, dear. I'd just thought I'd made it up.", "I'd dropped my teeth in the ice machine, dear. And Maureen said, \"We're so glad you stopped here.\" I haven't left since."], 14: ["It winked at me. I'm eighty-one. I've still got it."], 15: ["I won't be a bit of trouble. I shall just lie here and be glad."]},
+	"Mavis": {13: ["I knew that second verse, dear. I'd just thought I'd made it up.", "I only came in to use the phone, dear. And Maureen said, \"We're so glad you stopped here.\" I haven't left since."], 14: ["It winked at me. I'm eighty-one. I've still got it."], 15: ["I won't be a bit of trouble. I shall just lie here and be glad."]},
 	"Leon": {13: ["Pool's got two tides in it now. They're saying hello."], 14: ["I waved my goggles. It waved a barn. It put it back."], 15: ["I'm going to float. If the whole valley scoots over, I want to be the last to know."]},
 	"Flo": {13: ["Somebody who walked to both oceans. I've got so many questions. They're all about boots."], 14: ["Its laces were undone. I did one. It took me till dark."], 15: ["I always thought the good bit was getting there. It's when you get your boots off."]},
 	"Aldo": {13: ["Brian won't come down. He says he wants to be first to say hello!"], 14: ["She's put the big umbrella up. The beach one. She said, \"It'll want some shade, a head like that.\" I love her so much!"], 15: ["We've got one bed, and one cloud, and one hot water bottle, and I'm not sore anywhere!"]},

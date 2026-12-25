@@ -26,8 +26,8 @@ const MOST := 4 # any more, and there'd be no town
 ## For each dream: what it does to you while you're standing in it, what The Yawner makes of it, and what people say.
 const OUT := {
 	"breakfast": ["small", "BREAKFAST GETS OUT. TOWN ASKED TO BRING A PLATE.", ["There's a pancake on my car. It's not on my car. It's parked.", "I had a slice of the street. It wanted salt."]],
-	"dog": ["quick", "EVERYTHING SMELLS AMAZING, SAYS EVERYBODY, SUDDENLY.", ["I chased a van. I don't know what I'd have done if I'd got it.", "Somebody told me I was good. I've been thinking about it all day."]],
-	"laundry": ["float", "NIGHT SKY FOUND ON LAWN, STILL DAMP.", ["I've got the Plow on my clothesline.", "I'm a bit lighter over there. I weighed myself. I weighed the scales as well."]],
+	"dog": ["quick", "EVERYTHING SMELLS AMAZING, SAYS EVERYBODY, SUDDENLY.", ["I chased a van. I don't know what I'd have done if I'd caught it.", "Somebody told me I was good. I've been thinking about it all day."]],
+	"laundry": ["float", "NIGHT SKY FOUND ON LAWN, STILL DAMP.", ["I've got the Big Dipper on my clothesline.", "I'm a bit lighter over there. I weighed myself. I weighed the scales as well."]],
 	"luggage": ["drift", "ALL TOWN NOW BOARDING.", ["I stood still for a minute, and I'd gone to the diner.", "My name's been called. It said it was the final call. It was only lunch."]],
 	"phones": ["", "IT'S FOR YOU, SAYS TREE.", ["I picked up a mushroom, and it was my dentist.", "It rings once, and then it thinks better of it. I know how it feels."]],
 	"opera": ["", "MAN BUYS STAMP TO STANDING OVATION.", ["I dropped a spoon and got three curtain calls.", "I went to say good morning, and there was an orchestra under it."]],
@@ -37,16 +37,16 @@ const OUT := {
 	"mountain": ["wind", "SUMMIT REACHED, NEXT TO DINER.", ["I've planted a flag on the curb. Somebody has to be first.", "It's a bit of a climb to the mailbox. The view's worth it."]],
 	"gameshow": ["", "LOCAL WOMAN WINS CAR, WAS HER CAR.", ["I got asked the capital of Peru. I only wanted to cross the road.", "I've won a year's supply of something. It wouldn't say what. It winked."]],
 	"roller": ["ice", "NOBODY IN TOWN CAN STOP.", ["I went for a sit-down, and I'm still going for it.", "I've been around the block nine times. I live over there."]],
-	"library": ["", "SILENCE FALLS, IS SHELVED UNDER S.", ["I got shushed. In my own garden. By a cliff.", "I've borrowed a cloud. It's due back on the fourth."]],
+	"library": ["", "SILENCE FALLS, IS SHELVED UNDER S.", ["I got shushed. In my own yard. By a cliff.", "I've borrowed a cloud. It's due back on the fourth."]],
 	"choir": ["", "MESA FLAT, HUM NEIGHBORS.", ["I had a sneeze coming, and it came out in B minor.", "They're doing the one that goes hm hm hmmm. I did the low bit."]],
 	"quarry": ["small", "EVERYBODY WHISPERING. NOBODY KNOWS WHY.", ["(whispering) I don't know why I'm whispering.", "(whispering) There's a cushion watching the shop. It hasn't blinked."]],
-	"weather": ["wind", "SCATTERED SHOWERS, NOW HALF PRICE.", ["I bought a breeze. It's got away from me. Typical.", "It was sunny on my left all morning."]],
+	"weather": ["wind", "SCATTERED SHOWERS, NOW HALF PRICE.", ["I bought a breeze. It's got away from me. Typical.", "I had a sunny spell delivered. They left it with the neighbors."]],
 	"cake": ["big", "WEDDING BLOCKS ROAD. EVERYBODY INVITED.", ["I caught the bouquet. I wasn't trying. I was carrying a lamp.", "I've been to a wedding today. I went for a stamp."]],
-	"golf": ["big", "FORE, SAYS MAN. SIX, SAYS OTHER MAN.", ["I'm the size of a golfer. Isn't that funny. I mean in relation.", "There's a flag in the flower bed. I got it in two."]],
+	"golf": ["big", "FORE, SAYS MAN. SIX, SAYS OTHER MAN.", ["A ball went by. I thought it was the moon, and I waved.", "There's a flag in the flower bed. I got it in two."]],
 	"socks": ["small", "HALF OF EVERYTHING TURNS UP.", ["I found the other glove. I found the other glove. I threw the first one out on Monday.", "A sock asked me if I was seeing anybody."]],
 	"clock": ["slow", "IT'S STILL TEN TO, SAYS EVERYTHING.", ["I walked across there at noon, and I got to the other side at noon.", "I'm not late. I've checked. Nobody is. It's horrible."]],
 	"pears": ["", "PRICE OF FRUIT FALLS, BOUNCES.", ["One landed on my hat. It's an improvement.", "I shook hands with a pear. It's got a very good grip."]],
-	"exam": ["small", "TOWN SITS DOWN, TURNS OVER ITS PAPER.", ["I haven't studied. I'm sixty-one, I run a parking lot, and I haven't studied.", "It only asked how I was. I put \"see over\"."]],
+	"exam": ["small", "TOWN SITS DOWN, TURNS OVER ITS PAPER.", ["I haven't studied. I'm sixty-one, I run a parking lot, and I haven't studied.", "It only asked how I was. I put \"see back\"."]],
 	"garden": ["small", "CARROT STANDS FOR COUNCIL.", ["I've been canvassed by a turnip. It made some good points.", "They've put a bench up. It's four inches long. It's a lovely gesture."]],
 	"orbit": ["float", "DINER LEAVES GROUND, STILL DOING LUNCH.", ["My coffee went past me. I had to order it back down.", "I jumped off the step an hour ago. I'll let you know."]],
 	"balloon": ["float", "HEADLINE DRIFTS OVER TOWN. DETAILS TO FOLLOW, SLOWLY.", ["I read the news today. I had to jump for it.", "There was a jam on Main Street. It was all balloons. They were very polite about it."]],
@@ -56,7 +56,7 @@ const OUT := {
 	"china": ["slow", "WHOLE TOWN ON TIPTOE.", ["I walked across there with my elbows in. I've never broken anything, and I'm not starting with a street.", "I stepped on a saucer. I said sorry. To a saucer."]],
 	"bag": ["slow", "LAWN UNZIPPED. WARM INSIDE.", ["I only sat down on it for a minute. It did itself up.", "The road's gone all quilted. I've never parked so gently."]]}
 ## For any dream nobody's written about yet, and for when there's more than one.
-const ANY := ["It's very nice, whatever it is. It's got its feet on my lawn.", "Somebody's dream is out. I'm not complaining. I've had my photo taken with it.", "You'll want to walk that back to bed, love. Or not. It's company.", "I went around it. Then I went back and went through it. You would, wouldn't you?"]
+const ANY := ["It's very nice, whatever it is. It's got its feet on my lawn.", "Somebody's dream is out. I'm not complaining. I've had my photo taken with it.", "You'll want to walk that back to bed. Or not. It's company.", "I went around it. Then I went back and went through it. You would, wouldn't you?"]
 const BOTH := ["There's two of them now, and they've got on. That's never good.", "I can't tell where one stops. I asked. Neither can they.", "It was a dream about one thing. Now it's a dream about an argument between two things."]
 const FEELS := {"small": "It's gotten bigger. No. You've gotten smaller.", "big": "Everything's come down to about your knees.", "quick": "You keep getting there before you've left.", "ice": "The road's been polished.", "wind": "There's a draft, outdoors.", "float": "Your feet aren't pressing very hard.", "hop": "The ground's got a spring in it.", "drift": "You're standing still. You're standing still over there, now.", "slow": "You feel as if there's plenty of time."}
 const STUCK := [["It's in my hair. Is it in my hair? It feels as if it's in my hair.", "You pull. There's a pop. It wasn't even holding on."], ["It followed me home. I've given it a name. You'd better take it, before I give it a room.", "It goes quietly. It waves. They both wave."], ["I sat on it. Then it sat on me. We're on our third turn each.", "You call it a draw."], ["Don't laugh. It's on my back, isn't it? People have been so polite.", "It was on their back. It had a hat on."], ["It asked me for directions, and I gave it some, and here we both are.", "You tell it left, then left, then left again. It thanks you both."], ["I've been standing here since nine. I don't want to wake it.", "You lift it off, asleep. It snuffles."]]
@@ -607,7 +607,7 @@ func _start_run(goal: String, q: Dictionary, n: int) -> void:
 	var taken := []
 	var spots := range(n).map(func(i: int) -> Vector3: return _spot(rng, covers(q)[i % covers(q).size()], taken, 3.0))
 	var w: Array = Mash.MIND[q.key].run
-	r.chase = Chase.on(g, goal, spots, func(i: int, at: Vector3) -> Node3D: return _creature(s.town.p, q, i, at), [w[2], "Got you.", "Back you go.", "Mind the traffic.", "It says it was only posting a letter.", "That one waved."], 3.6)
+	r.chase = Chase.on(g, goal, spots, func(i: int, at: Vector3) -> Node3D: return _creature(s.town.p, q, i, at), [w[2], "Got you.", "Back you go.", "Mind the traffic.", "It says it was only mailing a letter.", "That one waved."], 3.6)
 
 
 func _scatter(ids: Array, q: Dictionary, a: int) -> void:

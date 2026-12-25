@@ -30,8 +30,8 @@ const PERCHES := [[56.3, 12.42, 0, 0.95, "d_cup", {}, 0.075, Vector3(0.38, 0, 0.
 const BED := {"Ash": [51.5, 5.9, 20, 0.62, "loaf"], "Margot": [51.12, 6.42, 40, 0.62, "sit"], "Magnus": [51.88, 6.42, -30, 0.62, "loaf"], "Chip": [51.86, 5.4, 70, 0.62, "loaf"], "Alice": [54.8, 4.7, -10, 0.94, "sit"]}
 
 const MET := {
-	"ASH": ["A gray cat, so gray he's nearly blue. He's been waiting for you to finish whatever that was.", "ASH, it says on his collar. He lifts his chin, so you can read it again."],
-	"MARGOT": ["A black cat, in a white shirt front. \"MAAAAOW,\" she says.", "MARGOT, it says on her collar. You could have guessed it'd be in capitals."],
+	"Ash": ["A gray cat, so gray he's nearly blue. He's been waiting for you to finish whatever that was.", "ASH, it says on his collar. He lifts his chin, so you can read it again."],
+	"Margot": ["A black cat, in a white shirt front. \"MAAAAOW,\" she says.", "MARGOT, it says on her collar. You could have guessed it'd be in capitals."],
 	"Magnus": ["A Siamese cat's going round and round. He's nearly got it. It's his.", "His collar goes by. Then it goes by again. MAGNUS."],
 	"Chip": ["A tabby cat falls over. On purpose, and on your feet.", "You find the collar the third time she comes around. CHIP."],
 	"Alice": ["A black cat's sitting very nicely next to where something was.", "ALICE, says her collar. She gives you a long, slow, innocent blink. Behind you, something else falls over."],

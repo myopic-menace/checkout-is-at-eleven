@@ -423,7 +423,7 @@ func _hall5(_id: String) -> void:
 # ---------------------------------------------------------------- day six
 
 func _six(_id: String) -> void:
-	await g.talk([["You", "It isn't just waking up, Maureen. Somebody's coming to collect it. At eleven."], ["Maureen", "Who's coming?"], ["You", "It fell asleep."], ["Maureen", "Something that size has got a friend?"], "She sits down. She takes her glasses off, and cleans them, and puts them back on the wrong way up.",
+	await g.talk([["You", "It isn't just waking up, Maureen. Somebody's coming to collect it. At eleven."], ["Maureen", "Who's coming?"], ["You", "It fell asleep."], ["Maureen", "Something that size has got a friend?"], "She sits down. She takes her glasses off, and cleans them, and forgets to put them back on.",
 		["Maureen", "My great-grandmother's book. Ada, she was. First one on the desk. There's a line in it nobody could ever make out. \"One guest. The other to follow.\""], ["Maureen", "I thought it was luggage."], ["Maureen", "...Burt's in 8. He's applauding. Then June's in 9, and she's asked me for the word for \"fun\"."]])
 
 
@@ -450,7 +450,7 @@ func _nell(_id: String) -> void:
 		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else on it!\""], ["I'm awfully sorry, I dreamed I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
 		["My mitten's come home, and it's brought a friend.", 1, "(happy sloshing)"], ["My snow globe's snowing upwards.", 3, "\"That's a feature,\" says Kit. \"That's two dollars more.\""], ["In. Out. In. Out. I'm not a person, I'm a floor.", 4, "\"FINALLY,\" says Dr. Lindqvist. \"A primary source.\""]],
 		"wrong": ["\"We don't do that before six, hon.\"", "(angry sloshing)", "\"Is it news? Is it a goose?\"", "\"Have you tried shaking it?\"", "\"That is very interesting, but it is not science.\""]}))
-	await g.talk([["Nell", "That's everything. No. There's one more."], "The last light's the one that isn't labelled. Nell looks at you. You pick it up.", ["Room 11", "...hello. it's only me. i don't want to be a bother..."], ["Room 11", "...number three. could somebody tell me how it all turned out. i dropped off in the middle..."], ["You", "The middle of what?"], ["Room 11", "...everything..."]])
+	await g.talk([["Nell", "That's everything. No. There's one more."], "The last light's the one that isn't labeled. Nell looks at you. You pick it up.", ["Room 11", "...hello. it's only me. i don't want to be a bother..."], ["Room 11", "...number three. could somebody tell me how it all turned out. i dropped off in the middle..."], ["You", "The middle of what?"], ["Room 11", "...everything..."]])
 
 
 func _story(_id: String) -> void:

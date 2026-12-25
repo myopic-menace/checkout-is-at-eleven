@@ -154,7 +154,7 @@ func _line() -> void:
 	if not G.did("doris_line"):
 		G.done("doris_line")
 		g.cam(Vector3(30.4, 0.6, 28.4), 14.0)
-		await g.talk([["Doris", "It's for her, dear. The pillow. She can't lie on it bare, she'll go shiny."], ["Doris", "I've got three pegs. They came off a tent. You do those, and I'll hold my breath."]])
+		await g.talk([["Doris", "It's for her, dear. The pillow. She can't lie on it bare, she'll go shiny."], ["Doris", "I've got three clothespins. They were holding up a tent. You do those, and I'll hold my breath."]])
 		g.cam_back()
 
 
@@ -166,7 +166,7 @@ func _pegs_left() -> Array: return ["peg0", "peg1", "peg2"].filter(func(q: Strin
 
 func _next_peg(id: String) -> Array:
 	if _pegs_left().size() > 1: return ["Hang up the big one", "Room 11 wants to help with the laundry. This is a pillowcase about its size. It goes over the pool.  %d\u00a0of\u00a03" % (3 - _pegs_left().size())]
-	return ["Get the last peg off the goose", "It isn't running away. It's just standing there with it."] if id != "" else ["", ""]
+	return ["Get the last clothespin off the goose", "It isn't running away. It's just standing there with it."] if id != "" else ["", ""]
 
 
 ## The third one's gone for a walk.
@@ -180,7 +180,7 @@ func _goosed() -> void:
 
 
 func _off_the_goose(id: String) -> void:
-	await g.talk(["The goose has got one end of the peg. You take hold of the other. You look at each other.", ["You", "Please."], "Nobody's ever tried that. It has to think about it. It lets go."])
+	await g.talk(["The goose has got one end of the clothespin. You take hold of the other. You look at each other.", ["You", "Please."], "Nobody's ever tried that. It has to think about it. It lets go."])
 	await g.ui.fade(1.0, 0.3)
 	s.town.p.remove("peggoose")
 	g.put_you(Vector3([21.6, 29.0, 36.4][int(id.right(1))], 0, 29.2), 180.0)
@@ -197,7 +197,7 @@ func _peg(id: String) -> void:
 		g.bark(["One end's up. The other end's in the pool.", "Two. It's got the middle wet."][done_ - 1])
 		await g.wait(0.6)
 		if done_ == 2:
-			await g.talk([["Doris", "And there's one by my foot. There was one by my foot."], "The goose goes by, on its way to the parking lot. It's got a clothespin the size of a canoe. It doesn't look at anybody."])
+			await g.talk([["Doris", "And there's one by my foot. There was one by my foot."], "The goose goes by, on its way to the parking lot. It's got a clothespin the size of a park bench. It doesn't look at anybody."])
 			G.done("pegs:" + id)
 			_goosed()
 		return
@@ -430,7 +430,7 @@ func _mae(_id: String) -> void:
 
 
 func _bev(_id: String) -> void:
-	await g.talk([["Bev", "I had breakfast, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was saying."], ["Bev", "Here. That's yours, it's still warm, and don't you dare tip me. I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
+	await g.talk([["Bev", "I had breakfast, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I had no idea what I was saying."], ["Bev", "Here. That's yours, it's still warm, and don't you dare tip me. I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
 	g.give("globe_orbit")
 	g.tip(9.99)
 	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."], "There's a clank from the stove. Mae's put the ladle down.", ["Mae", "You eat?"], ["Bev", "I ate. Sitting. You?"], ["Mae", "...Two bowls."], "They look at each other as if they've both been caught."])
@@ -530,12 +530,12 @@ func news() -> Array:
 
 
 const TALK := {
-	"Maureen": {10: ["I had a dream, love. Me. I was a deckchair. It was marvelous."], 11: ["I looked at the calendar, and I thought, oh, get on with it."], 12: ["I've measured. It's eighteen and a half. I've had to move the path."]},
+	"Maureen": {10: ["I had a dream, love. Me. I was a lawn chair. It was marvelous."], 11: ["I looked at the calendar, and I thought, oh, get on with it."], 12: ["I've measured. It's eighteen and a half. I've had to move the path."]},
 	"Otis": {10: ["I'm the night clerk, and there's nobody up. I put my feet on the desk. Nothing happened. I put them on it again."], 11: ["It rang the bell for me last night. Just the once. I said, \"Front desk.\" It said, \"...just checking.\""], 12: ["I read it the menu. All of it. It wanted to know what a \"side\" was."]},
 	"Nell": {10: ["No calls. Not one. I called the time lady, to see if it was all right."], 11: ["Everybody's booked in for a night. The whole street. I've put us down as \"the locals\"."], 12: ["That long-distance line's ringing on the hour. I pick up, and it's boots."]},
 	"Walt": {10: ["I don't know what time it is. Ask me. Go on. I don't know."], 11: ["Pressure's up in the hot faucet. It's got a pulse. Seventy-two. That's a healthy faucet."], 12: ["I've put everything on wheels. Just in case. The clinic, the diner. The mailbox."]},
 	"Mae": {10: ["Two more in the oven. Small ones. You could only get a cow in."], 11: ["It'll need feeding, a thing that size. When did it last... oh, love."], 12: ["I start with an onion. I tell people now. I told the milkman."]},
-	"Bev": {10: ["Doris slept in, hon. I took her tea. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. East."], 12: ["I've had a chair put behind the counter, hon. I haven't used it. I just like knowing it's there."]},
+	"Bev": {10: ["Doris slept in, hon. I brought her coffee. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. East."], 12: ["I've had a chair put behind the counter, hon. I haven't used it. I just like knowing it's there."]},
 	"Kit": {10: ["I'm knitting. I don't knit. I woke up, and I was ALREADY DOING IT."], 11: ["I've got a new card. \"WISH YOU WERE HERE. OH! YOU ARE.\""], 12: ["The whole shop did a hop last night. The trout's awake."]},
 	"Gil": {10: ["They're all in there dreaming, for nothing. ...What's it like?"], 11: ["Go on, take a jar. It's only air. I got it for free."], 12: ["I gave away eleven things today. I feel sick. I'm going to do it again tomorrow."]},
 	"Dr. Lindqvist": {10: ["Everybody is asleep, and I am awake, with a clipboard. This has been the whole of my career."], 11: ["It has a foot. I have waited for thirty years to write \"it has a foot\"."], 12: ["The second needle is not pointing at Nebraska. It is pointing at Kansas. Then I had a cookie, and it was pointing at less of Kansas."]},
@@ -553,4 +553,4 @@ const TALK := {
 	"Dotty": {10: ["They're all asleep, dear, and I'm up! I've had to be quiet for everybody!"], 11: ["The sheep's asleep on my foot. So I knew just how it felt."], 12: ["There's a lovely smell of onions, dear, and I'm awake for it! Isn't it wonderful?"]},
 	"Imani": {10: ["The finger went pink. She said \"aren't you good\" and it went pink. I had to lie down."], 11: ["It's ticklish. I felt it. When Mavis did the little ones. It's so ticklish."], 12: ["Something wiggled its toes, and I was on it. I'm going to be telling people that till I'm ninety."]},
 	"Sol": {10: ["She's in there. Under that arm. I can hear her purring. It's coming up through the ice machine."], 11: ["I've stopped taking pictures. I do a drawing. It takes longer. That's what's good about it."], 12: ["There's a flock gone over. All white. All going west to east. They've gone to meet somebody."]},
-	"Burt": {10: ["I'd like to report that I have nothing to report. I've filled that in, too. It's a lovely form."], 11: ["Somebody stepped on my toe. I said, \"No, no, my fault.\" I heard myself say it."], 12: ["Two bowls. I had two bowls. And then I called my mother."]}}
+	"Burt": {10: ["I'd like to report that I have nothing to report. I've filled that in, too. It's a lovely form."], 11: ["Somebody stepped on my toe. I said, \"No, no, my fault.\" I heard myself say it."], 12: ["Two bowls. I had two bowls. And then I called my dad, and told him about the bowls."]}}

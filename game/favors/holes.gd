@@ -87,7 +87,7 @@ func pressed(id: String) -> bool:
 	await g.play(m)
 	if m.total <= 0: return true
 	_note(m)
-	await g.talk(["%d. %s" % [m.total, "That's a new record. There's a cheer from the ranger's corner. It's quite a small one, and it's trying to sound official." if was == 0 or m.total < was else "The record's still %d. The flag flaps at you. It isn't being rude. It's a flag." % was]])
+	await g.talk(["%d. %s" % [m.total, "That's a new record. There's a cheer from the ranger's corner. It's quite a small one, and it's trying to sound official." if was == 0 or m.total < was else "The record's still %d. The flag flaps at you." % was]])
 	return true
 
 

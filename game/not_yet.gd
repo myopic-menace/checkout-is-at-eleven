@@ -33,7 +33,7 @@ const TILL := {
 		"Mavis": ["stamp", "I did a stamp", "I've got a tingle, dear. At my age you don't ask. You just enjoy it."],
 		"Reggie": ["stamp", "I led off with", "One's spats are prickling. One has had a word with them."],
 		"Dotty": ["stamp", "The sheep's asleep on my foot", "My foot's gone to sleep without me, dear. After all I've done for it!"],
-		"Imani": ["stamp", "It's TICKLISH", "The sidewalk's fizzy! It's like standing on a soda! It gets you right in the arches!"],
+		"Imani": ["stamp", "It's ticklish", "The sidewalk's fizzy! It's like standing on a soda! It gets you right in the arches!"],
 		"Burt": ["stamp", "Somebody stepped on my toe", "The sidewalk's gone prickly. I'd write to somebody, only it seems sorry."]},
 	12: {
 		"Leon": ["pie", "The water's gone all savory", "I carried a plate this morning. With food on it. I took the turns wide."],
@@ -42,7 +42,7 @@ const TILL := {
 		"June": ["helping", "The trifle had", "There's a crash from the diner about once a minute. I'm keeping a tally."]},
 	13: {
 		"Walt": ["how", "She'd leave the plate", ""],
-		"Mavis": ["how", "I'd dropped my teeth", ""]},
+		"Mavis": ["how", "I only came in to use the phone", ""]},
 	14: {
 		"Walt": ["wave", "It walked around my shed", "I've put little flags around my shed. You'd want somebody to tell you, if it was your feet."],
 		"Gil": ["wave", "I asked it", "I'm going to ask about that hat. I've got a ladder, and I've got my indoor voice. I've had to borrow the indoor voice."],

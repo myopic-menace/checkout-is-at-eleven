@@ -136,8 +136,8 @@ func _finish(id: String) -> void:
 	g.cam(Vector3(X + 0.9, 0, 40.0), 8.0)
 	await g.ui.fade(0.0, 0.5)
 	var bet := int(st().get("bet", 0))
-	await g.talk(["It gets off. It's about a yard from where it was on Monday.", ["June", "It's a CIRCLE."], ["Burt", "It crossed the road to get the bus that goes back across the road."], ["The Driver", "It bought a weekly."],
-		["Gil", "So it wasn't the dandelion! And it wasn't the exercise! It was to get to the... to the..."], _sat, "Gil looks at the board, and has to sit down on it."])
+	await g.talk(["It gets off. It's about a yard from where it was on Monday.", ["June", "It's a CIRCLE."], ["Burt", "It crossed the road to get the bus that goes back across the road."], ["The Driver", "It bought a weekly pass."],
+		["Gil", "So it wasn't the dandelion! And it wasn't the exercise! It was to get to the... to the..."], _sat, "Gil looks at the board. He looks at it from the other side."])
 	if bet == 2:
 		await g.talk([["Gil", "A hundred to one. I owe you a hundred dollars."], ["You", "It ended up on the same side."], ["Gil", "It did! It never got to the other side at all! You're a terrible gambler! Here's nine dollars, and don't tell anybody how it works!"]])
 		g.tip(9.0)

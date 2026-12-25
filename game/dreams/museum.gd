@@ -229,7 +229,7 @@ func _rolls(n: Node3D) -> void:
 const LABELS := {"spoon": ["It's a spoon. What does it say under it?", ["Stainless steel, 7 in.", "The one you always go for", "PRICELESS"], 1, [["Kit", "That's what it is. It isn't what it's like."], ["Kit", "That's it. That's the one. It's got a slightly bent neck, and you'd know it in the dark."], ["Kit", "That's what I had. Everybody read it, and nobody looked up."]]],
 	"shoe": ["And the shoe?", ["Took him to work for seventeen years", "Shoe, left, brown", "Please do not try on"], 0, [["Kit", "And home again. Put \"and home again\"."], ["Kit", "I can see it's a shoe."], ["Kit", "People will only try it on."]]],
 	"cup": ["And the tea?", ["Beverage, hot", "Circa ten to four", "You were tired, and somebody made it for you"], 2, [["Kit", "I feel as if I've been told off."], ["Kit", "Closer. It is about ten to four. But that's only when. It's not why."], ["Kit", "..."]]],
-	"button": ["What about the button?", ["Kept, in case", "Button, origin unknown", "Not for sale"], 0, [["Kit", "In a jar. With all the others. In case of what? Nobody knows. That's hope. That's what hope looks like."], ["Kit", "They'll walk straight past that. I nearly did."], ["Kit", "Gil's sent somebody around. He's asked what I'd take for it."]]]}
+	"button": ["What about the button?", ["Kept, in case", "Button, origin unknown", "Not for sale"], 0, [["Kit", "In a jar. With all the others. In case of what? Nobody knows."], ["Kit", "They'll walk straight past that. I nearly did."], ["Kit", "Gil's sent somebody around. He's asked what I'd take for it."]]]}
 
 
 func _label(id: String) -> void:
@@ -355,12 +355,12 @@ func _toured(_id: String) -> void:
 
 
 func _plinth(_id: String) -> void:
-	await g.talk([["Kit", "That one's for here. For Yawning Gap. The last thing. I've had it empty for years."], ["Kit", "I tried the World's Largest Pillow. It looked like a pillow. I tried a yawn, in a jar. It was only a jar."], ["Kit", "It's waking up, isn't it? The one downstairs. And I thought, I'd better get something. Quick. In case it's all... in case we're only something that people remember."],
+	await g.talk([["Kit", "That one's for here. For Yawning Gap. The last thing. I've had it empty for years."], ["Kit", "I tried the World's Largest Pillow. It looked like a pillow. I tried a yawn, in a jar. It was only a jar."], ["Kit", "It's waking up, isn't it? The one underneath. And I thought, I'd better get something. Quick. In case it's all... in case we're only something that people remember."],
 		["You", "What would they remember?"], ["Kit", "You tell me. You've been in all of the rooms."]])
 	var i := await g.ask("You", "What goes on the plinth?", ["Bev's cup. The chipped one.", "A globe with nobody's name on it", "The first thing it asked for"])
 	G.flags["museum_piece"] = i
 	Sound.play("chime")
-	await g.talk([["You don't have it with you. You've only got to think of it, though, and there it is. There's a bit of lipstick on the rim, and it's still warm."], ["You shake it, and set it down. It isn't a mesa in there. It's just the street, about four in the afternoon, with everybody on it."], ["It's a bit of ceiling. It says, \"1. A GLASS OF WATER, IF YOU'RE UP.\" It says it as if it's sorry to be a bother."]][i])
+	await g.talk([["You don't have it with you. You've only got to think of it, though, and there it is. There's a bit of lipstick on the rim, and it's still warm."], ["You shake it, and set it down. It isn't a mesa in there. It's just the street, about four in the afternoon, with everybody on it."], ["It's a bit of ceiling. It says, \"1. A GLASS OF WATER.\" It says it as if it's sorry to be a bother."]][i])
 	after("museum_plinth")
 	await g.talk([["Kit", "Oh."], ["Kit", "That isn't worth anything."], ["Kit", "Get the rope. Get the good rope."], ["The Attendant", "If I might. If nobody minds. I'd like to look at that one sitting down."]])
 	await _sit_down()

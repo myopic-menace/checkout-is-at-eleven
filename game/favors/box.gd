@@ -87,7 +87,7 @@ func _meeting(id: String) -> void:
 	if did.is_empty(): did = ["lights", "pears"]
 	await g.talk(["Somebody's chair creaks. It goes on for some time."])
 	for k: String in did: await g.talk([["You", OWN[k][0]], [OWN[k][1], OWN[k][2]]])
-	await g.talk([["You", "But why?"], "They all look at Maureen. Maureen looks at the register. It's upside down."])
+	await g.talk([["You", "But why?"], "They all look at Maureen. Maureen looks at the register. It's shut."])
 	await g.talk([["Maureen", "You'd finished, love. All thirty beds. And then Walt saw you, down at the bus stop. Looking at the times."], ["Walt", "You had your hand on it."], ["You", "I was dusting it."]])
 	await g.wait(0.9)
 	await g.talk([["Bev", "...You were dusting it?"], ["You", "It was dusty."], "Nobody says anything. Somebody puts down a cookie.",

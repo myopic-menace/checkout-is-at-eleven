@@ -18,7 +18,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "dotty", "goal": "Find Dotty", "sub": "Back carriage. Mind the gap.", "at": "@Dotty", "do": _dotty},
+		{"id": "dotty", "goal": "Find Dotty", "sub": "Last car. Mind the gap.", "at": "@Dotty", "do": _dotty},
 		{"id": "sheep", "goal": "Check the tickets", "sub": "They're sheep. They're supposed to be counted, and nobody's stayed up.", "at": ["sheep1", "sheep2", "sheep3", "sheep4", "sheep5"], "verb": "Tickets, please", "do": _ticket},
 		{"id": "lamps", "goal": "Dust the lamps", "sub": "There's a tunnel coming. It's the kind with something in it.", "at": ["lamp0", "lamp1", "lamp2"], "tool": "duster", "start": _dark, "do": _lamp, "no": {"vacuum": "The dark went up the hose. More dark came.", "spray": "It hissed. Lamps don't like that.", "iron": "A warm lamp. Still not a light one."}},
 		{"id": "fire", "goal": "See to the engine", "sub": "It runs on feathers, and it's running low.", "at": "firebox", "verb": "Shovel", "do": _fire},

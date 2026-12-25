@@ -23,7 +23,7 @@ func _washer(id: String) -> void:
 		await s.fixup._pocket(int(G.flags.get("pencil", 0)), Fixup.PENCIL.size())
 		await g.talk(["You read them all, one after another. It takes a while to see it. She wasn't mending things. She was loosening them, so he'd have to come back.", ["Walt", "And he knew. Wrong screws. The man was a genius."]])
 	await g.talk([["Walt", "There's one more. It isn't on the list. I never put it on the list."], "He opens his hand. There's a small rubber ring in it. It's gone shiny, from being in a pocket.",
-		["Walt", "I only came here to fix a faucet. The one in the lobby washroom. It's one washer. It's a ten-minute job."], ["You", "How long have you had it?"], ["Walt", "I bought it on the way."], ["Walt", "It's just that if I mend that, I've mended everything. And then I'm a man with a toolbox in somebody else's motel."],
+		["Walt", "I only came here to fix a faucet. The one in the lobby restroom. It's one washer. It's a ten-minute job."], ["You", "How long have you had it?"], ["Walt", "I bought it on the way."], ["Walt", "It's just that if I mend that, I've mended everything. And then I'm a man with a toolbox in somebody else's motel."],
 		["Walt", "You couldn't ask Maureen, could you? Don't ask her. Only see if the drip bothers her."]])
 	if int(G.flags.get("pencil", 0)) < Fixup.PENCIL.size(): G.flags["pencil"] = Fixup.PENCIL.size()
 	got(id)

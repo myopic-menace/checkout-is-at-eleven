@@ -260,7 +260,7 @@ func _aldo(_id: String) -> void:
 	await g.talk([["Aldo", "Look up! It's still here!"], "There's a cloud over him. It's about an armchair wide. It's come out of the dream with him, and it's trying to look as if it was always there.", ["Aldo", "I called my wife. I said, thank you for the umbrella. She said, what umbrella? I said, all of them."], ["Aldo", "She's getting the bus."]])
 	g.give("globe_weather")
 	g.tip(8.5)
-	await g.talk([["Aldo", "It's made for one person, but it's scooted over. Brian. It says there's a big one coming. Not weather. It says it just shades things, like weather."]])
+	await g.talk([["Aldo", "It's made for one person, but it's scooted over. Brian. He says there's a big one coming. I said, a cloud? He said, taller."]])
 
 
 func _needle(_id: String) -> void:
@@ -352,15 +352,8 @@ func _lou(_id: String) -> void:
 	g.give("globe_golf")
 	g.tip(6.18)
 	await g.talk(["She looks out at the mesas. Her hat's on backwards.", ["Lou", "So they're coming here. Toes and all. We've both seen it. Then why's it gone quiet?"]])
-	var tries := [0, 0, 0]
-	while true: # it's yours to work out
-		var i := await g.ask("Lou", "Say it's the middle of the night, and you're home late, and there's one light been left on. What do you do?", ["Turn it off", "Take your shoes off", "See what's in the fridge"])
-		if i == 1: break
-		tries[i] += 1
-		if tries[i] > 1:
-			await g.talk([["Lou", ["You'd turn it off? Again? Somebody's still in bed. Think about your feet.", "", "I know what's in the fridge. It's pie. You've got to get past the squeaky board first. What's on your feet?"][i]]])
-			continue
-		await g.talk([["Lou", "And who's that for, up on the fence? No. You see it, and you think, ah, somebody left that on for me. And then what?"]] if i == 0 else [["Lou", "Well, yes. Obviously. But what do you do before the fridge, so nobody hears you at the fridge?"]])
+	var i := await g.ask("Lou", "Say it's the middle of the night, and you're home late, and there's one light been left on. What do you do?", ["Turn it off", "Take your shoes off", "See what's in the fridge"])
+	if i != 1: await g.talk([["Lou", "And who's that for, up on the fence? No. You see it, and you think, ah, somebody left that on for me. And then what?"]] if i == 0 else [["Lou", "Well, yes. Obviously. But what do you do before the fridge, so nobody hears you at the fridge?"]])
 	await g.talk([["You", "You take your shoes off."], ["Lou", "..."], ["You", "They're not going away. They saw the light. They think we're all asleep."], ["Lou", "They're on tiptoe?"], "A long way off, very, very softly, something goes: tup.", "And then something else goes clang, and there's a pause, as if somebody was standing there with one foot up, wincing.",
 		["Lou", "I'm taking that fence down. You don't put up a fence when you've got people coming."], ["Lou", "And have a word with Walt about that sign. You read it, if you were them. CHECKOUT AT 11. It tells you when to leave. There's nothing on it about coming in."]])
 
@@ -380,7 +373,7 @@ func _board(_id: String) -> void:
 	hang_board()
 	s.town.get_down("Walt")
 	Sound.play("chime")
-	await g.talk(["He hangs it under the other two, and gets down, and you both stand back, and read it with your heads on one side.", ["Walt", "\"%s.\"" % G.flags.board], ["Walt", {0: "I'd come in.", 1: "You can't say fairer than dry.", 2: "I'd still come in. I'd just stand near the door."}.get(i if G.flags.board in SAYS else 3, "Well, I've never seen that on a motel. That's how they'll know which one it is.")], ["Walt", "They'll see that all right. I've put the good bulbs in."]])
+	await g.talk(["He hangs it under the other two, and gets down, and you both stand back, and read it with your heads on one side.", ["Walt", "\"%s.\"" % G.flags.board], ["Walt", {0: "I'd come in.", 1: "Dry's about all you can ask.", 2: "I'd still come in. I'd just stand near the door."}.get(i if G.flags.board in SAYS else 3, "Well, I've never seen that on a motel. That's how they'll know which one it is.")], ["Walt", "They'll see that all right. I've put the good bulbs in."]])
 
 
 func hang_board() -> void:
@@ -543,4 +536,4 @@ const TALK := {
 	"Dotty": {7: ["Would you believe there's two o'clocks? One of them's in the afternoon!"], 8: ["The sheep did the high part. She's a natural."], 9: ["I'm staying up for the moon, dear. I'm staying up on purpose."]},
 	"Imani": {7: ["The jelly's got a new bit. It just wobbles, and waits. It's all in the pause."], 8: ["You can't laugh and sing at the same time. I've checked. I've pulled a rib."], 9: ["There's another one. I said there was another one. I was joking!"]},
 	"Sol": {7: ["There's a quarry I've heard about. You can only find it lying down."], 8: ["(whispering, then not) I don't know why I'm whispering. I've seen her!"], 9: ["She went off so proud. Did you see her corners? She'd had them ironed."]},
-	"Burt": {7: ["Sandwich was fine. It was fine. I had a lie down after."], 8: ["I came in late on the second verse, and nobody minded. I've written to thank them."], 9: ["I got carried in from the car, once. I don't suppose anybody's ever carried that one in."]}}
+	"Burt": {7: ["Sandwich was fine. It was fine. I had to lie down after."], 8: ["I came in late on the second verse, and nobody minded. I've written to thank them."], 9: ["I got carried in from the car, once. I don't suppose anybody's ever carried that one in."]}}

@@ -35,7 +35,7 @@ const THOUGHTS := {2: ["There's writing on the wallpaper. It's in pencil, about 
 	11: ["That's all there is of it. There's a number, and then the pencil goes for a walk."]}
 ## Doors that aren't what they ought to be. By the night, and then by how far down.
 const DOORS := {2: {60: {"odd": 1}, 50: {"odd": 1}, 35: {"odd": 1}}, 7: {65: {"words": "10", "ajar": true}, 50: {"words": "12", "ajar": true}, 35: {"words": "10", "ajar": true}}, 12: {45: {"words": "10", "ajar": true}}}
-const PLAIN := ["It's a 10. There's nothing the matter with it. It looks a bit hurt.", "It's a 12. It's just a 12.", "You try the handle. It's a very ordinary handle. It's proud of that.", "It's a door. You've been a housekeeper for two days. You know a door when you see one.", "10. You give it a wipe while you're here."]
+const PLAIN := ["It's a 10. There's nothing the matter with it. It looks a bit hurt.", "It's a 12. It's just a 12.", "You try the handle. It's a very ordinary handle.", "It's a door. You've been a housekeeper for two days. You know a door when you see one.", "10. You give it a wipe while you're here."]
 
 
 ## Which night it is, going by the step that's on.
