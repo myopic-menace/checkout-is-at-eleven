@@ -1,7 +1,7 @@
 extends Favor
 ## The best sleeper Dr. Lindqvist has ever had. She's never met them. There's a wire.
 
-const CLIPS := [Vector3(88.4, 0, 19.4), Vector3(89.6, 0, 31.0), Vector3(82.6, 0, 51.8), Vector3(61.2, 0, 53.0)] # on the way there
+const CLIPS := [Vector3(91.0, 0, 18.6), Vector3(89.6, 0, 31.0), Vector3(84.8, 0, 49.4), Vector3(61.2, 0, 53.0)] # on the way there
 const OUT := Vector3(87.2, 0, 14.0) # the clinic's end
 const OVEN := Vector3(66.9, 0, 26.2)
 const GUESS := ["A bear.", "A baby.", "Somebody very rich."]
