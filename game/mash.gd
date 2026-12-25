@@ -85,7 +85,7 @@ const MIND := {
 		"voice": "I asked for a glass of water, dear, and I think they heard \"{stuff}\".", "lost": "They said to come in on the second bar. So I came in, and it's {place}. There isn't a bar.", "met": "{who} has joined the band. I only said \"lovely\", and there we were.", "swap": "Is that {thing}? I had one of those. No. I had a budgie."},
 	"quarry": {"mix": ["The Quiet", "Quarry"], "place": "a quarry, and there are PILLOWS in the walls", "stuff": "feathers",
 		"leak": [["d_pillowblock", {"n": 1, "w": 2.0}, 1.0], ["d_squeak", {"loud": 0}, 1.0], ["d_pillowblock", {"n": 3, "w": 1.6}, 0.8], ["bush", {}, 1.0], ["d_pillow", {}, 0.5]],
-		"things": [["d_pillowblock", {"n": 2, "w": 1.0}, 0.7, "A pillow, uncut"], ["d_squeak", {"loud": 0}, 0.6, "A quiet wheel"], ["bush", {}, 0.7, "A bush with eyeholes"]], "run": ["wild cushions", "d_pillowblock", "It bit me. It was like being bitten by a cloud.", 0.35],
+		"things": [["d_pillowblock", {"n": 2, "w": 1.0}, 0.7, "A pillow, uncut"], ["d_squeak", {"loud": 0}, 0.6, "A quiet wheel"], ["bush", {}, 0.7, "A bush with eyeholes"]], "run": ["wild cushions", "d_pillowblock", "It had a nip at me. I came away with a feather, and it came away with a button.", 0.35],
 		"voice": "(whispering) Don't frighten it. That's {stuff}. You don't normally see that this far up.", "lost": "(whispering) I tracked her for a mile. Then I looked up, and it's {place}. Nobody move.", "met": "(whispering) {who} is a natural. Didn't rustle once.", "swap": "(whispering) Is that {thing}? In the WILD?"},
 	"weather": {"mix": ["The Weather", "Market"], "place": "a shop, and it's raining in aisle four", "stuff": "drizzle",
 		"leak": [["d_cloud", {"c": "f0f2fa"}, 0.8], ["d_umbrella", {"c": "d84a5a"}, 1.4], ["d_jar", {"n": 0}, 1.4], ["d_umbrella", {"c": "3a8ab0"}, 1.2], ["d_jar", {"n": 2}, 1.4]],
@@ -300,7 +300,7 @@ func _at(id: String) -> Vector3: return g.place.things[id].at * Vector3(1, 0, 1)
 
 func _hello(_id: String, line: String) -> void:
 	var a := host().guest
-	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", ["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first."][int(G.flags.get("rested", 0)) % 4]]])
+	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", Fresh.of(["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first."])]])
 
 
 func _lost(_id: String, line: String) -> void:
@@ -434,7 +434,7 @@ func _holding(dt: float, id: String) -> bool:
 func _held(_id: String, id: String) -> void:
 	Sound.play("win", -4.0)
 	g.tip(2.5)
-	await g.talk([["Both sides stop at once. There's a bit of an embarrassed silence, and then a lot of blanket.", "Everybody lets go to be polite. It's the first thing they've agreed on.", "It stops. It turns out there's plenty of it. There always was. They'd only been looking at the edge.", "They both give up in the same second, and each of them thinks they've lost."][int(G.flags.get("rested", 0)) % 4], [guest().guest, "I didn't know anybody ELSE was holding it." if guest().guest != "Biscuit" else "I THOUGHT IT WAS A GAME. IT WAS A GOOD GAME."]])
+	await g.talk([Fresh.of(["Both sides stop at once. There's a bit of an embarrassed silence, and then a lot of blanket.", "Everybody lets go to be polite. It's the first thing they've agreed on.", "It stops. It turns out there's plenty of it. There always was. They'd only been looking at the edge.", "They both give up in the same second, and each of them thinks they've lost."]), [guest().guest, "I didn't know anybody ELSE was holding it." if guest().guest != "Biscuit" else "I THOUGHT IT WAS A GAME. IT WAS A GOOD GAME."]])
 	host().gone(id)
 
 

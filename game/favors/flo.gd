@@ -11,7 +11,7 @@ func _init() -> void:
 		{"goal": "Tell Flo who you saw", "at": "@Flo", "later": true, "wait": "Flo will be back tomorrow. Tell her what you saw", "do": _saw}]
 
 
-func opens() -> bool: return G.did("back_mitten")
+func opens() -> bool: return G.did("back_mitten") and G.day > 8 # not before anybody else has seen it
 
 
 func guests(extra: Dictionary) -> void: if n() == 3 and not waiting() and not extra.has("Flo"): extra["Flo"] = [] # she's up there

@@ -14,7 +14,7 @@ func _init() -> void:
 		{"goal": "Go to your room. Act natural", "at": "f_corners", "later": true, "wait": "You didn't see anything. You're to go on not seeing it till tomorrow", "do": _bed}]
 
 
-func opens() -> bool: return G.day > 6 and Favors.ALL.keys().filter(func(k: String) -> bool: return k != key and all.of(k).over()).size() > 3
+func opens() -> bool: return G.day > 6 and Favors.ALL.keys().filter(func(k: String) -> bool: return k != key and not all.of(k).brief and all.of(k).over()).size() > 3
 
 
 func guests(extra: Dictionary) -> void:
@@ -53,7 +53,7 @@ func _lesson(id: String) -> void:
 	park(LOT + Vector3(-0.2, 0, 4.4), 20)
 	g.cam(LOT + Vector3(0.4, 0.2, 1.2), 6.2)
 	await g.ui.fade(0.0, 0.4)
-	await g.talk(["They're all out here in the dark, around one mattress. Nobody's brought a light. They've brought June.", ["June", "Again. And this time nobody lie down on it."], ["Walt", "It's in. I've got it in. It's in. ...It's out."],
+	await g.talk(["They're all out here in the dark, aaround one mattress. Nobody's brought a light. They've brought June.", ["June", "Again. And this time nobody lie down on it."], ["Walt", "It's in. I've got it in. It's in. ...It's out."],
 		["Bev", "How's it DONE? I've watched it a hundred times. There's a sort of a flick, and then it's just FLAT."], ["Gil", "It's the hands. You'd have to buy the hands."], ["Doris", "I can wash them, and I can dry them. I've never been any use to anybody once they're lying down."]])
 	Sound.play("squeak", -6.0)
 	await g.talk(["That was your cart.", "Everybody freezes. It's six people and a mattress, pretending to be a parking lot."])

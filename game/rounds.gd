@@ -563,7 +563,7 @@ func _found(id: String) -> void:
 
 func _returned(_id: String, who_: String) -> void:
 	g.tip(1.5)
-	await g.talk([[who_, ["You FOUND it! It's got a bit of fluff on. That's all right, so have I.", "That's the one! I'd know it anywhere! I didn't know it was there!", "Oh, you're good. You're very good. Do you do memories?"][hash(who_) % 3]]])
+	await g.talk([[who_, Fresh.of(["You FOUND it! It's got a bit of fluff on. That's all right, so have I.", "That's the one! I'd know it anywhere! I didn't know it was there!", "Oh, you're good. You're very good. Do you do memories?", "Is it smaller? Or did I miss it more than there was of it?", "And it wasn't even in the last place I looked. I stopped looking ages ago."])]])
 
 
 func _put_odd(id: String, a: int) -> void:
@@ -586,7 +586,7 @@ func _picked(id: String, step: String) -> void:
 		return
 	Sound.play("win", -4.0)
 	g.tip(1.25)
-	await g.talk(["That's the one. It wasn't from this dream at all. It thanks you, and goes and finds its own."])
+	await g.talk([Fresh.of(["That's the one. It wasn't from this dream at all. It thanks you, and goes and finds its own.", "It goes pink. It says it was only visiting, and how did you know, and was it the shoes.", "\"Drat,\" it says. It had been in there since Tuesday. It was about to be elected.", "It owns up at once. The others say they knew. They were being polite.", "It says it's here with a friend. You both look for the friend. It says it'll wait outside."])])
 	for i in 5: s.dream().gone(step + "_%d" % i)
 	G.done("odd_right")
 
@@ -606,8 +606,8 @@ func _counted(_id: String, n: int) -> void:
 	var i := await g.ask(who_, "How many was it?" if who_ != "Biscuit" else "HOW MANY? I COUNTED ONE, AND THEN A LOT.", l.map(func(q: int) -> String: return "%d." % q))
 	if int(l[i]) == n or g.robot:
 		g.tip(2.0)
-		await g.talk([["Right on the nose. There's a small, woolly cheer.", "That's it. They'd been hoping somebody would notice.", "Exactly. One of them had money on it.", "Yes. They count you back. They get one."][int(G.flags.get("rested", 0)) % 4]])
-	else: await g.talk(["It was %d. One of them says it was behind a thing. They don't mind. They've dropped off." % n])
+		await g.talk([Fresh.of(["Right on the nose. There's a small, woolly cheer.", "Exactly right. They check, by counting you.", "That's all of them. One puts its hand down. It had a question, but it's gone."])])
+	else: await g.talk([Fresh.of(["It was %d. One of them says it was behind a thing. They don't mind. They've dropped off.", "It was %d. Two of them were standing very close together. They've got nothing to say about it."]) % n])
 	for k in n: s.dream().gone("r_sheep%d" % k)
 
 
@@ -653,8 +653,8 @@ func _raced(_id: String) -> void:
 	if _race < 1.0:
 		g.tip(2.5)
 		Sound.play("cheer")
-		await g.talk([["The Squirrel", ["Oh, WELL done. I let you. I didn't. How did you DO that?", "I had a cramp! I've got a LOT of legs, for my size!", "That's my best one! I'd only just got it how I LIKE it!"][int(G.flags.get("rested", 0)) % 3]]])
-	else: await g.talk([["The Squirrel", "There you are! I've had a sandwich. Same time tomorrow?"]])
+		await g.talk([["The Squirrel", Fresh.of(["Oh, WELL done. I let you. I didn't. How did you DO that?", "That was my SECOND fastest. I was saving the other one. I'm still saving it.", "You cut a corner! There isn't a corner. ...There WAS one, and you've cut it!", "I'd like to see your knees. I'd like to know what's in those."])]])
+	else: await g.talk([["The Squirrel", Fresh.of(["There you are! I've had a sandwich. Same time tomorrow?", "Is that you? I'd nearly retired!", "You had me worried, in the middle. No. I had ME worried. I tripped. I got up again."])]])
 	for k: String in ["runner", "flag"]:
 		if is_instance_valid(_things.get(k)): s.dream().grow(_things[k], 0.0, 0.4)
 
