@@ -61,6 +61,9 @@ func step(dt: float) -> void:
 	if still > 0.0:
 		still -= dt
 		if still <= 0.0:
+			if got >= 0.0 and int(o.get("heard", 0)) >= 2: # that's the third place. They know how it comes down
+				end(1.0, 0.5)
+				return
 			down = true
 			Sound.play("hum", -8.0, 0.4)
 		return

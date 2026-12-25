@@ -156,6 +156,8 @@ func build() -> Place:
 		var hat := add("d_hillhat", 74, -10, 30, {}, {"s": 0.8, "free": true})
 		hat.position.y = 11.0
 		hat.rotation.z = -0.12
+		var goat := add("hw_goat", 74.0, -9.4, 60, {}, {"s": 1.7, "free": true})
+		goat.position.y = 14.1
 	s.fixup.build(p)
 	s.manner.build(p)
 	s.nods.build(p)

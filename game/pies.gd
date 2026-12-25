@@ -37,12 +37,12 @@ func step(dt: float) -> void:
 	lean = sin(going * (0.75 + k * 0.45)) * (0.35 + k * 0.65) * Settings.by_more(0.75, 1.0) * clampf((LONG - going) * 0.8, 0.0, 1.0)
 	var push := Controls.stick().x
 	if _drag: push = clampf((get_local_mouse_position().x - area.get_center().x - me * WIDE) / 40.0, -1.0, 1.0)
-	me = clampf(me + push * dt * 1.35, -1.02, 1.02)
+	me = clampf(me + push * dt * 2.0, -1.02, 1.02)
 	walk += absf(push) * dt * 10.0
 	mae = clampf(mae + lean * dt * 0.35, -0.8, 0.8)
 	for q: Array in pies:
 		if q[2] > 0.0: continue
-		q[1] = clampf(q[1] + lean * dt * 0.95, -0.7, 0.7) * (1.0 - dt * 0.9)
+		q[1] = clampf(q[1] + lean * dt * 0.75, -0.7, 0.7) * (1.0 - dt * 0.9)
 		q[0] += q[1] * dt
 	_crowd()
 	for q: Array in pies:
@@ -122,7 +122,10 @@ func _draw() -> void:
 	middle(Vector2(area.get_center().x, area.end.y - 18), "Get in front of the pies: %s" % Controls.key("move"), 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0)))
 	bar(area.position + Vector2(480, 26), 280, clampf(going / LONG, 0.0, 1.0), UI.TEAL)
 	text(area.position + Vector2(780, 42), "%d of 5" % (5 - gone), 20, UI.DIM)
-	if shown > 0.0: middle(Vector2(r.get_center().x, r.end.y - 26), said, 26, UI.AMBER, Kit.bold)
+	if shown > 0.0:
+		var wide := Kit.bold.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 36
+		draw_rect(Rect2(r.get_center().x - wide / 2, r.end.y - 54, wide, 40), Color(0.06, 0.03, 0.12, 0.85))
+		middle(Vector2(r.get_center().x, r.end.y - 26), said, 26, UI.AMBER, Kit.bold)
 
 
 func _pie(at: Vector2, n: int) -> void:
