@@ -65,7 +65,13 @@ func wake() -> void:
 		rng.seed = hash("between%d%s" % [int(b.day), b.salt])
 		for q: Dictionary in b.ties: _night(q, rng)
 	G.flags["between"] = b
+	for q: Dictionary in b.ties: _been(q)
 	mark()
+
+
+## What they've been to each other, for when it's blown over and somebody asks.
+func _been(q: Dictionary) -> void:
+	if kind(q) != "new": q["was"] = kind(q)
 
 
 func _draw(n: int, was: Dictionary) -> Dictionary:
@@ -494,9 +500,15 @@ func bye(r: Dictionary) -> void:
 func sum_up() -> void:
 	if all().is_empty(): return
 	var out := ["That's the week. People are bringing their bags out."]
+	var used := []
 	for q: Dictionary in all():
-		var l: Array = (Tempers.STAYED if _stays(q) else Tempers.END)["sweet" if q.sweet and int(q.warm) > 0 else "pals" if int(q.warm) > 1 else "row" if int(q.warm) < 0 else "new"]
-		out.append(fill(l[int(q.over) % l.size()], q.a, q.b, int(q.over)))
+		var l: Array = (Tempers.STAYED if _stays(q) else Tempers.END)["sweet" if q.sweet and int(q.warm) > 0 else "pals" if int(q.warm) > 1 else "row" if int(q.warm) < 0 else q.get("was", "new")]
+		for i in l.size(): # nobody says goodbye the way the last two did
+			var said := fill(l[(int(q.over) + i) % l.size()], q.a, q.b, int(q.over))
+			if not used.has(l[(int(q.over) + i) % l.size()]) or i == l.size() - 1:
+				used.append(l[(int(q.over) + i) % l.size()])
+				out.append(said)
+				break
 	await g.talk(out)
 	if G.flags.get("bags", {}).has("a"): await _bags_home() # nobody asked Nell all week
 	await _labels()

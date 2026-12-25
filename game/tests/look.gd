@@ -192,6 +192,7 @@ func _open(g: Game, what: String) -> void:
 			m.waves = 3
 			m.hers = 2.0
 			m.other = 1.5
+			m.count = 50.0
 		"tucked": g.play(Tucked.new({}))
 		"lull": g.play(Lull.new({"head": "In, and out", "n": 6, "said": ["That's it."]}))
 		"bed_quick":
