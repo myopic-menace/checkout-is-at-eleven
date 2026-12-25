@@ -130,7 +130,7 @@ const MIND := {
 	"lift": {"mix": ["The Sky", "Elevator"], "place": "a floor I don't have a button for", "stuff": "dinging",
 		"leak": [["d_rider", {"n": 0}, 1.3], ["d_rider", {"n": 3}, 1.3], ["d_bigbutton", {}, 0.5], ["d_rider", {"n": 1}, 1.2], ["d_snowman", {}, 1.0]],
 		"things": [["d_bigbutton", {}, 0.2, "A button for a floor"], ["d_rider", {"n": 2}, 0.6, "Somebody small, waiting"], ["d_snowman", {}, 0.6, "A snowman, for the top"]], "run": ["passengers", "d_rider", "\"Is this going DOWN?\" it says.", 0.7],
-		"voice": "There's {stuff} on the second floor, dear, and it's holding the doors.", "lost": "It went ding, and the doors opened, and I got out, and it's {place}. I'll just wait for the next one.", "met": "I put {who} through to Peg. They've been on for an hour. I've been LISTENING.", "swap": "Ooh, {thing}. I'd have that by the switchboard. I'd have it where I could press it."},
+		"voice": "There's {stuff} on the second floor, sugar, and it's holding the doors.", "lost": "It went ding, and the doors opened, and I got out, and it's {place}. I'll just wait for the next one.", "met": "I put {who} through to Peg. They've been on for an hour. I've been LISTENING.", "swap": "Ooh, {thing}. I'd have that by the switchboard. I'd have it where I could press it."},
 	"museum": {"mix": ["The Ordinary", "Museum"], "place": "a museum. Please do touch", "stuff": "labels",
 		"leak": [["d_label", {}, 1.6], ["d_attendant", {}, 1.2], ["d_barrier", {}, 1.0], ["d_plinth", {}, 0.4], ["d_label", {}, 1.3]],
 		"things": [["d_label", {}, 0.8, "A label"], ["d_bigbutton", {}, 0.18, "A button, origin unknown"], ["d_attendant", {}, 0.7, "A chair in a hat"]], "run": ["exhibits", "d_label", "\"RUNNING,\" it says. \"(DETAIL.)\"", 0.8],
