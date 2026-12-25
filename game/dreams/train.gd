@@ -144,6 +144,7 @@ func _fire(_id: String) -> void:
 	_pace = 13.0
 	g.stage.shake = 0.6
 	_geese()
+	if g.robot == null: await g.wait(2.4)
 	await g.talk(["Feathers come out of the chimney and turn into geese. That's how it's meant to work, probably.", "Somebody up front says thank you. It's a very small voice. \"I couldn't reach the shovel!\""])
 	g.cam_back()
 
@@ -165,7 +166,7 @@ func _geese() -> void:
 		t.tween_property(n, "scale", Vector3.ONE * 1.9, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.parallel().tween_property(n, "position", up, 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		t.tween_interval((16 - i) * 0.13)
-		t.tween_property(n, "position", up + Vector3(-70, 9, 0), 6.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		t.tween_property(n, "position", up + Vector3(-70, 12, -14), 3.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		t.tween_callback(n.queue_free)
 		var flap := n.create_tween().set_loops(24)
 		flap.tween_property(n, "rotation:z", 0.22, 0.18)
