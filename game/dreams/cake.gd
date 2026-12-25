@@ -86,7 +86,7 @@ func build() -> void:
 	_lit = [0.0, 0.0, 0.0, 0.0, 0.0]
 	_said = -1
 	lines = {"@Reggie": [[["Reggie", "I have a speech in every pocket. I don't care for any of them."]]], "@The Groom": [[["The Groom", "Is it me, or is it melting in here?"]]], "@The Bride": [[["The Bride", "Is he coming? Is he still HARD? They go so quickly, in the warm."]]]}
-	fixes = {"@The Groom": {"duster": [["The Groom", "That's icing sugar. That's my SHOULDERS."]], "iron": [["The Groom", "NO HEAT! NO HEAT!"]]}, "@Reggie": {"iron": [["Reggie", "The cravat, if you'd be so kind. And we won't mention it."]]}}
+	fixes = {"@The Groom": {"duster": [["The Groom", "That's powdered sugar. That's my SHOULDERS."]], "iron": [["The Groom", "NO HEAT! NO HEAT!"]]}, "@Reggie": {"iron": [["Reggie", "The cravat, if you'd be so kind. And we won't mention it."]]}}
 
 
 func _candle(i: int) -> Vector3:

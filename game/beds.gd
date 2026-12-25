@@ -13,7 +13,7 @@ const OWN := {
 	"tide": ["lumps", "pair", "High and dry."], "train": ["corners", "chase", "All aboard."], "jelly": ["lumps", "shake", "It's set."],
 	"mountain": ["shake", "lumps", "Fresh snow."], "roller": ["roll", "pair", "Smooth."], "gameshow": ["chase", "roll", "You've WON it."],
 	"weather": ["shake", "sweep", "Bright spells."], "museum": ["sweep", "corners", "Please do touch."], "library": ["corners", "lumps", "The end."],
-	"exam": ["sweep", "corners", "Full marks."], "cake": ["lumps", "sweep", "Iced."], "socks": ["chase", "pair", "A pair."],
+	"exam": ["sweep", "corners", "Full credit."], "cake": ["lumps", "sweep", "Iced."], "socks": ["chase", "pair", "A pair."],
 	"clock": ["pair", "corners", "Right on time."], "beacon": ["shake", "lumps", "All clear."], "balloon": ["corners", "shake", "Hot off the press."],
 	"orbit": ["shake", "roll", "Touchdown."], "choir": ["pair", "corners", "In tune."], "garden": ["sweep", "corners", "Raked."],
 	"golf": ["roll", "lumps", "Under par."], "lift": ["pair", "roll", "Going down."], "pears": ["pair", "chase", "Ripe."],

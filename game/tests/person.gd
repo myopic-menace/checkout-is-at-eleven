@@ -107,6 +107,10 @@ func _land(id: String) -> void:
 		G.flags["fixed"] = {}
 		for f: String in Fixup.JOBS: G.flags.fixed[f] = true
 	if again > 0: G.flags["again"] = again
+	for a in OS.get_cmdline_user_args(): # --left=keep, back or loose: what was done with everything that was on a pillow
+		if a.begins_with("--left="):
+			G.flags["choices"] = {}
+			for key: String in Strays.ALL: G.flags.choices[key] = [a.get_slice("=", 1), 1]
 	if not nights.is_empty():
 		G.done("fifteen")
 		G.flags["nights"] = Nights.ORDER.find(nights[0])

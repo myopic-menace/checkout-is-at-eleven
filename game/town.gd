@@ -156,6 +156,8 @@ func build() -> Place:
 		var hat := add("d_hillhat", 74, -10, 30, {}, {"s": 0.8, "free": true})
 		hat.position.y = 11.0
 		hat.rotation.z = -0.12
+		var goat := add("hw_goat", 74.0, -9.4, 60, {}, {"s": 1.7, "free": true})
+		goat.position.y = 14.1
 	s.fixup.build(p)
 	s.manner.build(p)
 	s.nods.build(p)
@@ -456,6 +458,7 @@ func use(id: String) -> bool:
 		"news":
 			var l := s.rounds.loose.news()
 			if l.is_empty(): l = s.favors.news()
+			if l.is_empty(): l = Hunch.news()
 			if not s.nights.news().is_empty(): l = s.nights.news()
 			await g.talk((l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s)) + s.favors.small_ads())
 			return true
@@ -532,7 +535,8 @@ func chat(who: String) -> void:
 		if Keeps.LOST[id][0] == who and G.has(id):
 			g.take(id)
 			G.done("back_" + id)
-			await g.talk([["You", "I think this is yours."]] + Keeps.LOST[id][1].map(func(t: String) -> Array: return [who, t]))
+			var said: Array = Keeps.LATE[id][1] if Keeps.LATE.has(id) and G.did(Keeps.LATE[id][0]) else Keeps.LOST[id][1]
+			await g.talk([["You", "I think this is yours."]] + said.map(func(t: String) -> Array: return [who, t]))
 			g.tip(2.0 + (id.length() % 4) * 0.75)
 			g.postcard()
 			G.save()
@@ -565,7 +569,7 @@ func chat(who: String) -> void:
 ## What people do when you come by again, and they've already told you.
 const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still here!", "I haven't thought of another one yet.", "Same as before, only later.", "Come back tomorrow. I'll have more.", "You've had my best one.", "Me again. No, that's you."],
 	"Cal": ["...zzz...", "...zzz... you again... zzz..."], "Mae": ["Mm."], "Sol": ["(a very quiet wave)", "(he points at his lips, then at a cushion)"], "Dotty": ["Hello again, dear. Or is it the first time?"], "Mavis": ["Lovely, dear.", "Pardon? Oh, you didn't say anything."],
-	"Dr. Lindqvist": ["I have no new results. I have an old cookie.", "You are still awake. I have written it down."], "June": ["I've nothing to add. It's a strong nothing."], "Reggie": ["One nods.", "(the hat goes up an inch)"], "Pim": ["NO COMMENT!", "I'm on a DEADLINE!"], "Doris": ["Hello again, dear."],
+	"Dr. Lindqvist": ["I have no new results. I have an old cookie.", "You are still awake. I have written it down."], "June": ["I have nothing to add. It's a strong nothing."], "Reggie": ["One nods.", "(the hat goes up an inch)"], "Pim": ["NO COMMENT!", "I'm on a DEADLINE!"], "Doris": ["Hello again, dear."],
 	"Imani": ["HA! ...No, it was still that one."], "Burt": ["I have no complaints. I'm looking into it."], "Otis": ["Evening. Still."], "Lou": ["Yep.", "Trail's where it was."], "Vera": ["Shh. I'm nearly at a comma."], "Leon": ["(he waves. He goes under a bit)"], "Gil": ["Still twelve dollars!"]}
 
 

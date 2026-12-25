@@ -19,7 +19,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "pim", "goal": "Find Pim", "sub": "There's a whistle. It's being blown a LOT.", "at": "@Pim", "do": _pim},
-		{"id": "lights", "goal": "Clean the traffic lights", "sub": "They've all been stuck on \"maybe\" since Tuesday.", "at": ["light0", "light1", "light2"], "tool": "spray", "do": _light, "no": {"vacuum": "It vacuums up the amber. Now it's stuck on nothing.", "iron": "It goes redder. It's embarrassed.", "duster": "It giggles. It says it's DRIVING."}},
+		{"id": "lights", "goal": "Clean the traffic lights", "sub": "They've all been stuck on \"maybe\" since Tuesday.", "at": ["light0", "light1", "light2"], "tool": "spray", "do": _light, "no": {"vacuum": "It vacuums up the yellow. Now it's stuck on nothing.", "iron": "It goes redder. It's embarrassed.", "duster": "It giggles. It says it's DRIVING."}},
 		{"id": "sag", "goal": "Cheer up the ones that have sagged", "sub": "They're on the roof. Take a string up. All they want is some hot air.", "at": ["sag0", "sag1", "sag2"], "tool": "iron", "do": _sag, "no": {"vacuum": "That's the WRONG WAY. It goes \"oof\".", "spray": "It's damp now, as well as sad.", "duster": "It smiles a bit. It's still on the floor."}},
 		{"id": "bike", "goal": "Get on Pim's bike", "sub": "Pim says you can borrow it. Pim says it three times.", "at": "bike", "verb": "Climb on", "do": _bike},
 		{"id": "round", "goal": "Do the paper route", "sub": "Five doors. You've got wheels. Ding ding.", "at": ["door0", "door1", "door2", "door3", "door4"], "verb": "Deliver it", "do": _deliver},

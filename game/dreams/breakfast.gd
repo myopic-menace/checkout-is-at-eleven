@@ -83,7 +83,7 @@ func build() -> void:
 	soap("soap_peach", 70.4, 33.0)
 	for q: Array in [[58, 50], [40, 42], [25, 36], [44, 26]]: add("bulb", q[0], q[1], 0, {"lc": "ffe0b0", "e": 1.4, "r": 13.0}, {"y": 5.0})
 	lines = {"salt": [["The salt is eleven feet tall and has one letter to say.", ["The Salt", "S."]], "It's said it."], "pepper": [["The Pepper", "P."], [["The Pepper", "...I know what I said."]]],
-		"cup": ["There's somebody doing lengths in it. They wave.", "It says WORLD'S BEST DAD. It's empty at the bottom, but there's a lot of cup before that."],
+		"cup": ["There's somebody doing laps in it. They wave.", "It says WORLD'S BEST DAD. It's empty at the bottom, but there's a lot of cup before that."],
 		"butter": ["There's a bed-shaped lump under it."],
 		"@Harlan": [[["Harlan", "Be with you in a second. I'm just going to finish this one."]]], "@The Bell": [[["The Bell", "One ring for service. Two rings for more service."]]],
 		"@The Little Pancake": [[["The Little Pancake", "I don't mind waiting. I've had practice."]], [["The Little Pancake", "Do I look more like it from the side?"]]],

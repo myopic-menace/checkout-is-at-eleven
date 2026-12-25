@@ -49,7 +49,7 @@ func build() -> void:
 	for i in 5: add("d_veghouse", [10, 8, 40, 68, 90][i], [12, 34, 8, 56, 36][i], 20, {"n": i + 1}, {"solid": true, "s": 1.1})
 	add("d_pot", POT.x, POT.z, 0, {}, {"id": "pot", "name": "The pot", "look": "It's the town's pot. Everybody's had their feet in it."}); p.block(POT, Vector3(5.6, 4, 5.6))
 	_spoon = add("d_bigspoon", POT.x, POT.z, 0, {}, {"s": 0.8}); _spoon.position.y = 3.0
-	add("d_board0", 42.0, 21.0, 0, {}, {"id": "board", "name": "The chopping board", "look": "It's got knife marks on, and initials."}); p.things["board"].reach = 4.4
+	add("d_board0", 42.0, 21.0, 0, {}, {"id": "board", "name": "The cutting board", "look": "It's got knife marks on, and initials."}); p.things["board"].reach = 4.4
 	being("The Mayor", 37.6, 14.6, 30, 1.7); p.things["@The Mayor"].reach = 2.6
 	who("Mae", 50.0, 26.4, 40)
 	for i in 3: add("d_sprout", [70.0, 54.0, 36.0][i], [44.0, 40.0, 40.0][i], 40, {"n": 0}, {"id": "bean%d" % i, "name": "A bean", "fix": true, "free": true, "s": 0.6, "look": "\"I'm going to be TALL,\" it says. \"When's that?\""}); p.things["bean%d" % i].reach = 2.4
