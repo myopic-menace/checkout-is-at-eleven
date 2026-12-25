@@ -51,7 +51,7 @@ func morning() -> void:
 	if not waiting() or G.did("night_note%d" % done()): return
 	G.done("night_note%d" % done())
 	Sound.play("paper")
-	await g.talk(["There's a note been pushed under your door.", dreams[ORDER[done()]].note])
+	await g.talk(["Somebody's pushed a note under your door.", dreams[ORDER[done()]].note])
 	G.save()
 
 
