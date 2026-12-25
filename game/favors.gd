@@ -132,11 +132,23 @@ func use(id: String) -> bool:
 	if not on(): return false
 	for f: Favor in going():
 		if f.waiting() or not id in f.left(): continue
+		var eye := _come_in(f, id)
 		await f.now().do.call(id)
+		if eye and g.stage.watch == eye: g.cam_back()
 		return true
 	for f: Favor in _all.values():
 		if await f.pressed(id): return true
 	return false
+
+
+## The picture comes in a bit for how one starts, and for how it ends. A step that's got its own way of looking at things takes over from here.
+func _come_in(f: Favor, id: String) -> Node3D:
+	if f.n() != 0 and f.n() != f.steps.size() - 1 or g.robot or g.stage.watch or not s.town.p.things.has(id): return null
+	var a: Vector3 = g.you.position * Vector3(1, 0, 1)
+	var b: Vector3 = s.town.p.things[id].node.global_position * Vector3(1, 0, 1)
+	if a.distance_to(b) > 4.0: return null
+	g.cam(a.lerp(b, 0.5) + Vector3(0.7, -0.3, 0.7), 7.5 * Settings.near) # the words are along the bottom
+	return g.stage.watch
 
 
 func guests(extra: Dictionary) -> void:

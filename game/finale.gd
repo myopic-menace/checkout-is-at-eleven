@@ -112,7 +112,7 @@ func _pim(_id: String) -> void:
 
 
 func _nell(_id: String) -> void:
-	await g.talk([["Nell", "She's coming on the Thursday bus."], ["You", "Peg?"], ["Nell", "I woke up with the telephone in my hand, dear. The real one. And she was still on. She said, \"You snore.\" I said, \"You hum.\" It's cost me forty dollars."], ["Nell", "She's bringing the hat."]])
+	await g.talk([["Nell", "She's coming on the Thursday bus."], ["You", "Peg?"], ["Nell", "I woke up with the telephone in my hand, sugar. The real one. And she was still on. She said, \"You snore.\" I said, \"You hum.\" It's cost me forty dollars."], ["Nell", "She's bringing the hat."]])
 	g.give("globe_lift")
 	g.tip(11.5)
 	await g.talk([["Nell", "I've been putting it off for thirty-one years, and it took one ring. I think people ought to be told that."]])
@@ -160,7 +160,7 @@ func _forks() -> void:
 func _listen(id: String) -> void:
 	var last := ["pool", "@Mavis", "jukebox"].filter(func(q: String) -> bool: return G.did("listen:" + q)).size() >= 2
 	if id == "jukebox": g.cam(Vector3(64.6, 0, 32.0), 9.0)
-	await g.talk({"pool": ["You hold it out over the water. Slosh. Slosh. Slosh. Turn.", ["Room 11", "...somebody's having a BATH..."], ["You", "That's Leon. He's doing lengths."], ["Room 11", "...lengths of what?..."], "You've never thought about it."],
+	await g.talk({"pool": ["You hold it out over the water. Slosh. Slosh. Slosh. Turn.", ["Room 11", "...somebody's having a BATH..."], ["You", "That's Leon. He's doing laps."], ["Room 11", "...laps of what?..."], "You've never thought about it."],
 		"@Mavis": [["Mavis", "Who is it, dear?"], ["You", "It's Room 11."], "She takes the phone. She pats her hair first.", ["Mavis", "You're very good on the low part."], "There's such a long pause that you check the cord.", ["Room 11", "...nobody ever SAID..."]],
 		"jukebox": ["You hold it up in the middle of the diner. Everybody finds out who it is. Everybody stops talking.", "Nobody can think of a thing to say. Then somebody drops a fork.", ["Room 11", "...what was THAT?..."], ["You", "That was a fork."], ["Room 11", "...do it again..."]]}[id])
 	if id == "jukebox":
@@ -177,13 +177,13 @@ func _listen(id: String) -> void:
 
 
 func _list10(_id: String) -> void:
-	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're cross."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
+	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're mad."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
 		["Otis", "And it isn't only them, is it? It's all of us. What do we say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
 func _how(_id: String) -> void:
 	Sound.play("pick", -10.0)
-	await g.talk([["You", "If somebody'd missed the whole thing, Bev. If they'd slept through, and they thought everyone was cross. What'd you say?"], ["Bev", "I had a fella fall asleep in his eggs, hon. A trucker. Three hours. He came to, and he was so ashamed."], ["You", "What did you tell him?"], ["Bev", "I said, \"It's all right. You were tired.\" And he cried like a faucet."],
+	await g.talk([["You", "If somebody'd missed the whole thing, Bev. If they'd slept through, and they thought everyone was mad. What'd you say?"], ["Bev", "I had a fella fall asleep in his eggs, hon. A trucker. Three hours. He came to, and he was so ashamed."], ["You", "What did you tell him?"], ["Bev", "I said, \"It's all right. You were tired.\" And he cried like a faucet."],
 		["Bev", "But that's eggs. Walt's wife used to say, \"There's no rush.\" And Maureen says, \"We're so glad you stopped here.\" She said it to Mavis. Mavis only came in to use the phone."]])
 
 
@@ -426,6 +426,8 @@ func _tuck(id: String) -> void:
 	Sound.play("rustle", -4.0)
 	await g.talk({"sb0": [["Otis", "I'm in bed. It's NIGHT, and I'm in BED. Who's on the desk?"], ["You", "Nobody."], ["Otis", "...See you in the morning."]], "sb1": [["Bev", "I've left the sign on, hon. And the pot. In case they want anything."], ["Bev", "You did that corner lovely. I'm not getting up to say so."]], "sb2": [["Walt", "Chocks are off. She'll roll with it."], ["Walt", "No rush."]],
 		"sb3": [["Pim", "I'm not ASLEEP. I'm going to stay awake, for the WHOLE THING, and I'm going to write DOWN every..."], "You take the pencil out of Pim's hand. You put it behind Pim's ear."], "sb4": [["Doris", "Both feet warm, dear. And there's a line out, if they've got any damp."], "She pats the edge. You tuck it in. She was going to do it herself. She lets you."]}[id])
+	if range(5).any(func(i: int) -> bool: return id != "sb%d" % i and not G.did("beds:sb%d" % i)): return
+	await g.talk(["That's everybody. You've done the whole street. You've got one blanket left over.", ["Otis", "Who does yours?"], ["You", "...I'm staff."], "It goes quiet. Then somebody whispers something, three beds down, and it goes all the way along the road, and somebody says \"shh\"."])
 
 
 func _hall15(_id: String) -> void:
@@ -469,6 +471,7 @@ func ending() -> void:
 	var w := way()
 	G.flags["ending"] = w
 	G.hour = 23.02 # a minute past
+	g.ui.goal("") # there isn't one
 	var e: Array = ENDS[w]
 	await g.talk(e.slice(1).map(_named))
 	Sound.play("chime")
@@ -498,12 +501,22 @@ func ending() -> void:
 	G.hour = 9.0
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
+	g.ui.goal("")
+	if w == "loose": g.put_you(Vector3(53.6, 0, 5.4), 200) # off what's on the floor
 	Sound.music("motel")
-	await g.talk(["It's morning. It's past nine. Nobody woke you."])
-	g.cam(Strays.MORNING[w][0] + Vector3(0.6, 0.6, 0), 6.0)
+	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You've been tucked in. Three of the corners are very good. The other one's been done with the end of one finger.", "There's a DO NOT DISTURB hung on the end of your bed. Everybody's signed it. One of them starts at the left margin, and doesn't fit."])
+	g.cam(Strays.MORNING[w][0] + (Vector3(1.0, 0, 4.4) if w == "loose" else Vector3(0.6, 0.6, 0)), 7.0 if w == "loose" else 6.0)
 	await g.talk(Strays.MORNING[w][2])
 	g.cam_back()
-	await g.talk(["You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one.", "The goat's on the hat. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
+	g.cam(Vector3(74, 13, -6), 30.0)
+	await g.talk(["You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one.", "The goat's on the hat. It'll be a nice place for a parking lot."])
+	var bus: Node3D = s.town.p.put("bus", 34.0, 47.6, 270, {}, {"free": true})
+	g.cam(Vector3(13, 0, 44), 16.0)
+	bus.create_tween().tween_property(bus, "position:x", 12.6, 2.2 if g.robot == null else 0.01).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await g.talk(["There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years."])
+	bus.queue_free()
+	g.cam_back()
+	await g.talk(["You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
 
 
 # ---------------------------------------------------------------- the paper, and what they all say

@@ -92,6 +92,7 @@ func after(id: String) -> void:
 				p.remove("@The Left Mitten")
 				being("The Left Mitten", 60.6, 82.0, 45, 1.5)
 				being("The Right Mitten", 58.8, 83.6, 60, 1.5)
+				if g.place != p: _fold(0.0)
 	if id.begins_with("mountain_folds:"): gone(id.get_slice(":", 1))
 
 
@@ -290,7 +291,26 @@ func _sled(_id: String) -> void:
 	after("mountain_sled")
 	g.put_you(Vector3(69.0, 0, 83.6), 60)
 	await g.ui.fade(0.0, 0.5, Color.WHITE)
-	await g.talk([["The Left Mitten", "...It WAS you waving."], ["The Right Mitten", "Every day, you silly thing. Eleven o'clock."], "They don't shake hands. They sort of fold up together, the way you'd put them in a drawer.", ["Flo", "I came down on the lift. I sat the whole WAY."]])
+	await g.talk([["The Left Mitten", "...It WAS you waving."], ["The Right Mitten", "Every day, you silly thing. Eleven o'clock."]])
+	_fold(0.9)
+	await g.wait(1.0)
+	await g.talk(["They don't shake hands. They sort of fold up together, the way you'd put them in a drawer.", ["Flo", "I came down on the lift. I sat the whole WAY."]])
+
+
+## Palm to palm.
+func _fold(secs: float) -> void:
+	for q: Array in [["@The Left Mitten", 0.3, 45.0], ["@The Right Mitten", -0.3, 225.0]]:
+		var n := node(q[0])
+		if n == null: continue
+		var to := Vector3(59.7 + q[1], 0, 82.8 + q[1])
+		to.y = p.floor_at(to)
+		if secs <= 0.0 or g.robot:
+			n.position = to
+			n.rotation.y = deg_to_rad(q[2])
+			continue
+		var t := n.create_tween().set_parallel()
+		t.tween_property(n, "position", to, secs).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(n, "rotation:y", deg_to_rad(q[2]), secs).set_trans(Tween.TRANS_SINE)
 
 
 func _bed(_id: String) -> void:

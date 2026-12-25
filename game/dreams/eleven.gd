@@ -60,9 +60,12 @@ func build() -> void:
 	fixes = {"@Mr. Tuttle": {"duster": [["Mr. Tuttle", "Now, THAT'S a brush. Whose is that? That's beautiful."]]}, "@Ada": {"spray": [["Ada", "LEMON. Oh, we never had lemon."]]}}
 
 
+const FACE := Vector3(32.0, 6.0, 20.0)
+
+
 func _face() -> Node3D:
 	var n := Node3D.new()
-	n.position = Vector3(32.0, 6.0, 20.0)
+	n.position = FACE
 	p.add_child(n)
 	return n
 
@@ -190,7 +193,8 @@ func _folk(id: String) -> void:
 
 
 func _wakes(_id: String) -> void:
-	g.cam(Vector3(34, 5, 20), 34.0)
+	node("@Room 11").position = Vector3(33.0, 14.0, 12.0) # up by its nightcap, so that's in the picture too
+	g.cam(Vector3(33, 13, 12), 44.0)
 	await g.talk(["You go right up. The road stops at its chin.", ["You", "Housekeeping."], ["Room 11", "...zzz..."], ["You", "You're awake."], ["Room 11", "...no i'm not..."]])
 	g.you.pose = "ground"
 	await g.talk(["You sit down on the edge of the quilt. You don't say anything for a bit. It's what you'd do for anybody.",
@@ -206,6 +210,7 @@ func _wakes(_id: String) -> void:
 		["Room 11", "...is it eleven?..."], ["You", "It's nearly eleven."], ["Room 11", "...then i've got to get up. they said eleven. i've got to get up, and there's a town on me. there's a SCHOOL. i can feel the little chairs..."], "There's a tear. It's about a pond. A duck comes down on it.", ["Room 11", "...i can't get up without tipping them all off. and i can't NOT..."],
 		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was a lot to ask..."], ["You", "I'm housekeeping. Hold on. There's a FORM."]])
 	g.cam_back()
+	node("@Room 11").position = FACE
 
 
 func _form(_id: String) -> void:
@@ -217,10 +222,12 @@ func _form(_id: String) -> void:
 	G.flags["until"] = till
 	await g.talk([[["Ada", "Five more minutes."], "She licks the pencil. She looks at the hill, and she does a sum on her fingers.", ["Ada", "At that size, that's about nine hundred years."]], [["Ada", "\"Whenever they like.\" There isn't a box for that. I'll draw one."]], [["Ada", "Eleven. Eleven what, dear?"], ["You", "It doesn't say."], ["Ada", "...No. It never did, did it?"]]][till])
 	Sound.play("stamp")
-	g.cam(Vector3(46, 4, 32), 40.0)
+	node("@Room 11").position = Vector3(33.0, 14.0, 12.0)
+	g.cam(Vector3(44, 5, 26), 46.0)
 	await g.talk(["She stamps it. It's a big stamp. It's brass, and it's never been used, and it says GRANTED.", ["Room 11", "...is that... am i ALLOWED?..."], ["Ada", "It's been stamped, love."], ["Room 11", "...oh..."], ["Room 11", "...oh, but what about... they're on their WAY. they've walked all that... there's only the one of me in here, and it's..."],
 		["You", "Scoot over."], ["Room 11", "...what?..."], ["You", "It zips. There's another half. There's another PILLOW. You've been on the one side of it for a hundred and eleven years. Who did you think that was FOR?"], ["Room 11", "..."], ["Room 11", "...i just always sleep on this side..."]])
 	g.cam_back()
+	node("@Room 11").position = FACE
 	Sound.play("chime")
 
 
@@ -273,7 +280,7 @@ func _corner(id: String) -> void:
 		Sound.play("thud")
 		g.stage.shake = 0.9
 		await g.wait(1.1)
-		g.cam(Vector3(34, 5, 20), 44.0)
+		g.cam(Vector3(33, 13, 12), 44.0)
 		_budge()
 	await g.talk([["It doesn't move. And then it does, and you look around, and Mr. Tuttle's got hold of it behind you, with his sleeves rolled up.", ["Mr. Tuttle", "Forty-four years carrying brushes up other people's steps. Which way are we going?"]],
 		[["Room 11", "...sorry. sorry. is that my knee?..."]],
@@ -304,12 +311,14 @@ func _other(_id: String) -> void:
 	g.cam(Vector3(76, 6, 14), 36.0)
 	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath.", "There's a farm on its shoulder. Someone in it's putting the laundry out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned around to say look, and you weren't THERE."],
 		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of FENCES. I owe Kansas a water tower."]] + _signed())
-	g.cam(Vector3(34, 5, 20), 36.0)
+	node("@Room 11").position = Vector3(33.0, 14.0, 12.0)
+	g.cam(Vector3(33, 13, 12), 44.0)
 	await g.talk([["Room 11", "..."], ["Room 11", "...i only sat down for a minute..."], ["The Other One", "I know you did."], ["Room 11", "...i was going to get up. i was going to be all ready. i've been so... i thought you'd be..."], ["The Other One", "Is that my PILLOW?"], ["Room 11", "..."], ["Room 11", "...i plumped it..."]])
 	g.cam(Vector3(76, 6, 14), 36.0)
 	await g.talk(["It puts the suitcase down. Three counties away, a dog looks up."] + ([] if not G.flags.has("waved") else [["The Other One", ["You're the one who waved! I told a cow about you.", "You're the one with the TOWEL! I thought, well, they've got clean towels.", "You're the one who said shh. I've been ever so good. I only broke the one thing."][int(G.flags.waved) - 1]]]) + [["The Other One", "I've walked to both the oceans. I've been up everything there is to go up. And d'you know what I thought? All the way? I thought, I bet it's nice and WARM in there."], ["The Other One", "Is there room?"], "Everybody looks at the bed. Everybody looks at you.", ["You", "It's been made up."]])
 	Sound.play("win")
 	g.cam_back()
+	node("@Room 11").position = FACE
 	after("eleven_other")
 
 
