@@ -173,6 +173,19 @@ func _open(g: Game, what: String) -> void:
 			G.said = [["Maureen", "You're late. You're not late. I say it to everybody.", "ffffff"]]
 			g.play(Remind.new({"days": 14, "story": g.story}))
 		"bed": g.play(Small.Bed.new({}))
+		"awake", "awake2": # keeping your eyes open, and not quite
+			g.play(load("res://favors/pim.gd").Awake.new({}))
+			var m: Mini = g.ui.over.get_child(-1)
+			m._soon = 0.0
+			m.t = 15.0 if what == "awake" else 25.0
+			m.open = 0.72 if what == "awake" else 0.24
+		"far", "far2": # ten cents' worth
+			g.play(load("res://favors/flo.gd").Far.new({"late": what == "far2"}))
+			var m: Mini = g.ui.over.get_child(-1)
+			m._soon = 0.0
+			m.waves = 3
+			m.hers = 2.0
+			m.other = 1.5
 		"tucked": g.play(Tucked.new({}))
 		"lull": g.play(Lull.new({"head": "In, and out", "n": 6, "said": ["That's it."]}))
 		"bed_quick":

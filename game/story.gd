@@ -39,6 +39,7 @@ var between: Between # and what goes on between them
 var manner: Manner # what sort of a place it's got to be
 var cats: Cats # there are five
 var nods: Nods # and there's somebody else's van
+var favors: Favors # and what everybody's got going on
 var running := false
 var starts := 0 # and this only counts those
 var goes := 0 # how many times somebody has stopped and gone back to the title
@@ -64,6 +65,8 @@ func _init() -> void:
 	today.s = self
 	rounds = Rounds.new()
 	rounds.s = self
+	favors = Favors.new()
+	favors.s = self
 	fixup = Fixup.new()
 	fixup.s = self
 	cabins = Cabins.new()
@@ -122,7 +125,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, favors]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 	nights.ready()

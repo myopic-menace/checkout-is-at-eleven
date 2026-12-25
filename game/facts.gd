@@ -175,7 +175,8 @@ const BY := {
 	"d_teeth": ["Zips were going to be called clasp lockers. You can see why they had another think."],
 	"d_hugepillow": ["A pillow weighs more every year. Don't look it up."],
 	"d_traffic": ["Most traffic jams haven't got a front. Somebody braked, an hour ago, and it's still going round."],
-	"d_giantclock": ["It's right twice a day. The rest of the time it's just being sociable."]}
+	"d_giantclock": ["It's right twice a day. The rest of the time it's just being sociable."],
+	"f_place": ["Two of everything. That's not a table. That's an invitation."], "f_teeth": ["I knock before I dust round these."], "f_pillows": ["Eleven pillows is one bed for somebody very long, or eleven beds for somebody very short."], "f_slipper": ["A slipper pointing in means you're home. A slipper pointing out means it's thought of something."]}
 
 ## By where you are: the town, the hallway, or whose dream it is.
 const HERE := {
@@ -246,7 +247,8 @@ const ANY := ["A fort's only a blanket that's been given a job.", "The hard part
 	"My mother always said, \"Do the top first.\" She meant shelves. It works for sandwiches.", "I've got a system. It's a pile.", "Half of cleaning's just putting things where you'd look for them next time.", "Eleven o'clock's when they check out. Five past eleven's when they remember the charger.", "If you can't say anything nice, say something about the curtains.",
 	"Two people can share an umbrella. It takes three to share a towel.", "If two guests aren't speaking, they both call down for the same extra pillow. I bring them one. I leave it in the hall.", "You can't make up with somebody while you're holding a tray. I've started offering to hold trays.", "People say sorry best sideways. That's what benches are for.", "I've seen more friendships start at an ice machine than anywhere. It's the noise. You've got to lean in.",
 	"Nobody's ever fallen out over a cookie that there were two of.", "There's a knock for bad news, and a knock for towels, and they're the same knock. I've started whistling.",
-	"A lot of cats together is called a clowder. It's also called \"my chair\".", "Cats can't taste sweet things. They have your ice cream on principle.", "If you want a cat to sit on something, put something important on it."]
+	"A lot of cats together is called a clowder. It's also called \"my chair\".", "Cats can't taste sweet things. They have your ice cream on principle.", "If you want a cat to sit on something, put something important on it.",
+	"Teeth are the only part of you that can go out without you.", "A mint's a very small way of saying somebody was here.", "People who say they're only resting their eyes are telling the truth. It's the rest of them that's asleep.", "Turn a left mitten inside out, and it's a right one. It works with some arguments, too.", "A stakeout's only sitting down with a reason.", "If you can't see a thing properly, you give it the benefit of the doubt. That's all I know about glasses.", "Nobody ever steals one of something on purpose. That's not a thief. That's a guest list.", "You can lay a table for somebody who isn't there. It's never the wrong day to find out they're coming.", "The bass is the one you don't notice till it stops.", "Slippers know every floor in the house. They don't gossip. They shuffle."]
 
 ## With one of the cats about. Most of these are so.
 const CATS := {
