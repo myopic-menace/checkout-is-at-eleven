@@ -1093,7 +1093,7 @@ func twists() -> void:
 		arm.end(0.2)
 		await frames(60)
 		check(page() is Mini.Menu and score[0] < 0.0, "a poor go can be had again")
-		if not yes: await press(JOY_BUTTON_DPAD_DOWN)
+		if yes: await press(JOY_BUTTON_DPAD_UP) # it starts on the other one, for anybody still pressing
 		await press(JOY_BUTTON_A)
 		await frames(70)
 		if yes:
@@ -1607,7 +1607,7 @@ func motel() -> void:
 	await pick("How strange", JOY_BUTTON_DPAD_RIGHT)
 	check(g.story.rounds.sandbox.pending.start == 1 and g.story.rounds.sandbox.pending.strange == 2, "everything on it can be turned")
 	await snap("motel")
-	for i in 3: await pick("An odd rule", JOY_BUTTON_DPAD_RIGHT)
+	for i in 3: await pick("Odd rule", JOY_BUTTON_DPAD_RIGHT)
 	check(g.story.rounds.sandbox.pending.rules.size() == 1, "and an odd rule put in")
 	g.story.rounds.sandbox.pending.rules = ["tiny"]
 	g.story.rounds.sandbox.pending.unlucky = 0
@@ -1626,7 +1626,7 @@ func motel() -> void:
 	check(page() is Mini.Menu, "the noticeboard opens")
 	await pick("What sort of town it is")
 	await frames(4)
-	await pick("An odd rule", JOY_BUTTON_DPAD_RIGHT)
+	await pick("Odd rule", JOY_BUTTON_DPAD_RIGHT)
 	await pick("That'll do")
 	await frames(6)
 	check(page() == null and not g.story.rounds.sandbox.rule("tiny") and g.you.scale.x > g.you.tall * 0.9, "and changes it there and then")
@@ -2150,7 +2150,7 @@ func clicking() -> void:
 	await frames(90)
 	await click.call(g.stage.to_screen(g.place.things["@Maureen"].at + Vector3(0, 0.7, 0)))
 	for i in 200:
-		if g.busy > 0: break
+		if g.ui.talk.visible: break
 		await frames(1)
 	check(g.ui.talk.visible, "a click on somebody goes over and talks to them")
 	await click.call(g.stage.size / 2.0)

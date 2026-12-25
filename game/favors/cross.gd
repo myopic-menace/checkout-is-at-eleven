@@ -10,6 +10,7 @@ const WEED := Vector3(X + 0.4, 0, 45.4)
 const LINE_UP := Vector3(11.0, 0, 44.7)
 const BUS := Vector3(12.6, 0, 41.6)
 const WHY := ["For the dandelion.", "For the exercise.", "To get to the other side."]
+const BACK := {"The Driver": [X + 3.2, 38.4], "Gil": [X - 0.2, 41.2], "Burt": [X - 1.0, 40.0], "June": [X - 2.5, 40.3]} # and where they are for the end of it
 const SEATS := {"Gil": [X + 3.0, 45.6, 250], "June": [X - 2.6, 45.4, 120, "sit"], "Burt": [X + 2.2, 37.0, 300]}
 
 
@@ -43,7 +44,7 @@ func dress() -> void:
 	add("j_dandelion", WEED, 0)
 	var z: float = AT[n() if n() < 1 or not waiting() else n()]
 	add("j_tortoise", Vector3(X, 0, z), 0, {"n": 1 if waiting() and n() > 0 else 0}, "f_slow", "What's holding up the bus")
-	for i in n(): add("j_chalk", Vector3(X, 0, AT[i + 1] + 0.62), 0, {"t": ["MON", "TUE"][i]})
+	for i in n(): add("j_chalk", Vector3(X, 0, AT[i + 1]), 0, {"t": ["MON", "TUE"][i]})
 	if n() > 0: p_chairs()
 
 
@@ -63,7 +64,7 @@ func _held_up(id: String) -> void:
 	clean()
 	dress_night(1)
 	Sound.play("clunk", -14.0, 1.3)
-	await g.talk(["It gets as far as the line in the middle. It looks at the line. Then the head goes in, and the feet go in, one, two, three, four.", ["You", "It's half past ten in the morning." if G.hour < 12.0 else "It isn't even dark."], ["The Driver", "It's had a big day."],
+	await g.talk(["It gets as far as the line in the middle. It looks at the line. Then the head goes in, and the feet go in, one, two, three, four.", ["You", "That's IT? For the whole DAY?"], ["The Driver", "It's had a big day."],
 		"The Driver turns the engine off, and draws around it in chalk, and writes MON.", ["You", "It isn't Monday."], ["The Driver", "It might be, by the time it moves."]])
 	g.cam_back()
 	got(id)
@@ -74,13 +75,13 @@ func dress_night(k: int) -> void:
 	stand("bus", BUS, 90, {}, "f_bus", "The bus")
 	add("j_dandelion", WEED, 0)
 	add("j_tortoise", Vector3(X, 0, AT[k]), 0, {"n": 1}, "f_slow", "What's holding up the bus")
-	for i in k: add("j_chalk", Vector3(X, 0, AT[i + 1] + 0.62), 0, {"t": ["MON", "TUE"][i]})
+	for i in k: add("j_chalk", Vector3(X, 0, AT[i + 1]), 0, {"t": ["MON", "TUE"][i]})
 
 
 func _seats(id: String) -> void:
 	match id:
 		"@June": await g.talk([["June", "It opened slowly."], ["You", "Are you reviewing the TORTOISE?"], ["June", "I'm reviewing the first act. There's one character. Its motives are unclear. I have never been so tense."],
-			["June", "At ten past nine, it blinked. A man behind me screamed."]])
+			["June", "Halfway through, it blinked. A man behind me screamed."]])
 		"@Burt": await g.talk([["Burt", "Why's it crossing? I asked it. I said, \"State your business.\""], ["You", "What did it say?"], ["Burt", "Nothing. For an hour. Then it LOOKED at me, and it put one foot down. I've had whole letters back from the county with less in them."],
 			["Burt", "It's got right of way. I looked it up. Something that slow, it's practically a building."]])
 		_:
@@ -123,11 +124,20 @@ func _finish(id: String) -> void:
 	it.position = Vector3(X, 0, FROM)
 	it.rotation.y = deg_to_rad(180)
 	it.visible = true
-	g.cam(Vector3(X + 1.0, 0, 39.4), 9.0)
+	for who: String in BACK: # everybody's come over to see
+		var b := g.body(who) as Person
+		if b == null: continue
+		b.position = Vector3(BACK[who][0], 0, BACK[who][1])
+		b.pose = "stand"
+		b.face_to(it.position)
+	g.put_you(Vector3(X + 2.3, 0, 40.0), 220.0)
+	park(Vector3(X + 6.5, 0, 45.6), 90)
+	add("j_odds", Vector3(BACK.Gil[0], 0, BACK.Gil[1]) + Vector3(-0.1, 0, 0.1), 45)
+	g.cam(Vector3(X + 0.9, 0, 40.0), 8.0)
 	await g.ui.fade(0.0, 0.5)
 	var bet := int(st().get("bet", 0))
 	await g.talk(["It gets off. It's about a yard from where it was on Monday.", ["June", "It's a CIRCLE."], ["Burt", "It crossed the road to get the bus that goes back across the road."], ["The Driver", "It bought a weekly."],
-		["Gil", "So it wasn't the dandelion! And it wasn't the exercise! It was to get to the... to the..."], "Gil looks at the board, and has to sit down on it."])
+		["Gil", "So it wasn't the dandelion! And it wasn't the exercise! It was to get to the... to the..."], _sat, "Gil looks at the board, and has to sit down on it."])
 	if bet == 2:
 		await g.talk([["Gil", "A hundred to one. I OWE you a hundred DOLLARS."], ["You", "It ended up on the same side."], ["Gil", "It DID! It never got to the other side at ALL! You're a TERRIBLE gambler! Here's nine dollars, and don't tell anybody how it works!"]])
 		g.tip(9.0)
@@ -141,6 +151,11 @@ func _finish(id: String) -> void:
 	g.cam_back()
 	got(id)
 	await g.ui.fade(0.0, 0.5)
+
+
+func _sat() -> void:
+	var b := g.body("Gil") as Person
+	if b: b.pose = "ground"
 
 
 func _go(it: Node3D, to: Vector3, secs: float) -> void:

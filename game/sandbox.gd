@@ -43,8 +43,9 @@ const RULES := {
 	"doors": ["The numbers have moved", "Room 5's behind Room 9. Knock first."],
 	"hurry": ["Nothing keeps", "Every room there is needs doing now."],
 	"dozy": ["They've all dropped off", "The whole town's asleep on its feet. It's rather good at it."],
-	"quiet": ["Half of them have gone to the coast", "It's you, and whoever missed the coach."],
+	"quiet": ["Half of them are at the coast", "It's you, and whoever missed the coach."],
 	"float": ["There isn't much gravity", "They're expecting some more on Thursday."]}
+const SAID := ["Odd rule", "Another", "One more"] # in front of each on the page, so they're short
 
 ## Things worth doing, in no order. Each is worth a stamp: [what's counted, how many, what it says on the card]
 const AIMS := [["rooms", 3, "Make three beds"], ["back", 1, "Walk a dream back to bed"], ["caught", 10, "Catch ten things in the street"], ["trouble", 1, "Put one thing right that went wrong"], ["rooms", 15, "Make fifteen beds"], ["mixed", 1, "Let two dreams find each other"],
@@ -101,7 +102,7 @@ func page(fresh: bool) -> void:
 	var rows := [[func() -> String: return "Start from: " + STARTS[int(q.start)][0], func(way: int) -> void: q.merge(start(wrapi(int(q.start) + way, 0, STARTS.size())), true), 1, func() -> String: return STARTS[int(q.start)][1]]]
 	for k: String in DIALS: rows.append([func() -> String: return "%s: %s" % [DIALS[k][0], DIALS[k][1][int(q[k])].to_lower()], turn.call(k), 1, func() -> String: return DIALS[k][2][int(q[k])]])
 	for i in 3:
-		rows.append([func() -> String: return "%s: %s" % [["An odd rule", "And another", "And one more"][i], RULES[q.rules[i]][0].to_lower() if i < q.rules.size() else "none"], _turn_rule.bind(q, i), 1, func() -> String: return RULES[q.rules[i]][1] if i < q.rules.size() else "Only in this town."])
+		rows.append([func() -> String: return "%s: %s" % [SAID[i], RULES[q.rules[i]][0].to_lower() if i < q.rules.size() else "none"], _turn_rule.bind(q, i), 1, func() -> String: return RULES[q.rules[i]][1] if i < q.rules.size() else "Only in this town."])
 	if fresh:
 		rows.append(["Open up", func() -> void: g._new(), 0, "The bulletin board in the lobby changes any of it."])
 		rows.append(["Not today", g.close_top])

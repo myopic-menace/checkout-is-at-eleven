@@ -74,8 +74,9 @@ func after(id: String) -> void:
 	match id:
 		"eleven_wake": _open(true)
 		"eleven_folk":
-			if not p.things.has("form"): add("d_form", 60.0, 48.0, 30, {}, {"id": "form", "name": "The form", "solid": true})
-			p.things["form"].reach = 2.4
+			if not p.things.has("form"): add("d_form", 53.4, 50.4, 30, {}, {"id": "form", "name": "The form", "solid": true})
+			p.things["form"].reach = 1.7
+			p.things["form"].at = Vector3(55.8, 0, 51.4) # around the front of it
 		"eleven_form":
 			if p.things.has("form"): gone("form") # it's been stamped
 			for i in 4:
@@ -194,7 +195,7 @@ func _folk(id: String) -> void:
 
 func _wakes(_id: String) -> void:
 	node("@Room 11").position = Vector3(33.0, 14.0, 12.0) # up by its nightcap, so that's in the picture too
-	g.cam(Vector3(33, 13, 12), 44.0)
+	g.cam(Vector3(33, 7.5, 12), 44.0)
 	await g.talk(["You go right up. The road stops at its chin.", ["You", "Housekeeping."], ["Room 11", "...zzz..."], ["You", "You're awake."], ["Room 11", "...no i'm not..."]])
 	g.you.pose = "ground"
 	await g.talk(["You sit down on the edge of the quilt. You don't say anything for a bit. It's what you'd do for anybody.",
@@ -280,7 +281,7 @@ func _corner(id: String) -> void:
 		Sound.play("thud")
 		g.stage.shake = 0.9
 		await g.wait(1.1)
-		g.cam(Vector3(33, 13, 12), 44.0)
+		g.cam(Vector3(33, 7.5, 12), 44.0)
 		_budge()
 	await g.talk([["It doesn't move. And then it does, and you look around, and Mr. Tuttle's got hold of it behind you, with his sleeves rolled up.", ["Mr. Tuttle", "Forty-four years carrying brushes up other people's steps. Which way are we going?"]],
 		[["Room 11", "...sorry. sorry. is that my knee?..."]],
@@ -312,7 +313,7 @@ func _other(_id: String) -> void:
 	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath.", "There's a farm on its shoulder. Someone in it's putting the laundry out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned around to say look, and you weren't THERE."],
 		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of FENCES. I owe Kansas a water tower."]] + _signed())
 	node("@Room 11").position = Vector3(33.0, 14.0, 12.0)
-	g.cam(Vector3(33, 13, 12), 44.0)
+	g.cam(Vector3(33, 7.5, 12), 44.0)
 	await g.talk([["Room 11", "..."], ["Room 11", "...i only sat down for a minute..."], ["The Other One", "I know you did."], ["Room 11", "...i was going to get up. i was going to be all ready. i've been so... i thought you'd be..."], ["The Other One", "Is that my PILLOW?"], ["Room 11", "..."], ["Room 11", "...i plumped it..."]])
 	g.cam(Vector3(76, 6, 14), 36.0)
 	await g.talk(["It puts the suitcase down. Three counties away, a dog looks up."] + ([] if not G.flags.has("waved") else [["The Other One", ["You're the one who waved! I told a cow about you.", "You're the one with the TOWEL! I thought, well, they've got clean towels.", "You're the one who said shh. I've been ever so good. I only broke the one thing."][int(G.flags.waved) - 1]]]) + [["The Other One", "I've walked to both the oceans. I've been up everything there is to go up. And d'you know what I thought? All the way? I thought, I bet it's nice and WARM in there."], ["The Other One", "Is there room?"], "Everybody looks at the bed. Everybody looks at you.", ["You", "It's been made up."]])
@@ -331,7 +332,7 @@ func _signed() -> Array:
 
 
 func _bed(_id: String) -> void:
-	g.cam(Vector3(41, 8, 17), 46.0)
+	g.cam(Vector3(41, 2.5, 17), 46.0)
 	if node("friend"):
 		slide(node("friend"), Vector3(56.0, -1.0, 13.0), 2.6)
 		await g.wait(2.8)

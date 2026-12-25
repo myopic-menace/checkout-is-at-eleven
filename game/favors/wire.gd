@@ -80,7 +80,7 @@ func _there(id: String) -> void:
 	var name_: String = NAMED[int(st().get("named", 0))]
 	g.cam(OVEN + Vector3(0.6, 0, 1.2), 6.5)
 	await g.talk(["It goes along the floor of the diner, and around the end of the counter, and up, and under a dish towel.", "There's somebody under the dish towel. They're about as big as a cushion. They're warm. They're breathing in.", "You lift up one corner.", ["You", "..."], ["You", "Oh, no."],
-		["Bev", "Mind the bread, hon."], ["You", "It's BREAD."], ["Bev", "It will be. It's got to rise first. I put it down at ten, and it goes in at five."], ["You", "At four hundred and fifty."], ["Bev", "It likes it hot."], ["Bev", "There was a plug on the floor, back in the summer. It had a little pad on it. I thought it was a thermometer. It's been a wonderful loaf ever since."],
+		["Bev", "Mind the bread, hon."], ["You", "It's BREAD."], ["Bev", "It will be. It's got to rise first. Ten at night till five in the morning, and then it goes in."], ["You", "At four hundred and fifty."], ["Bev", "It likes it hot."], ["Bev", "There was a plug on the floor, back in the summer. It had a little pad on it. I thought it was a thermometer. It's been a wonderful loaf ever since."],
 		"You put the towel back. You tuck it in a bit. That's %s." % name_])
 	got(id, {})
 	g.cam_back()

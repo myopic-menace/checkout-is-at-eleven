@@ -117,7 +117,8 @@ func _morning(big: String, small: String) -> void:
 	G.done("saw_" + big)
 	g.busy += 1
 	g.ui.black.color = Color.BLACK
-	await g.ui.title(big, small, 0.05 if g.robot else 2.2, Art.pic("view-" + {"Day two": "edge", "Day three": "gift-shop", "Day four": "overlook", "Day five": "diner", "Day six": "main-street"}.get(big, "night")))
+	await g.ui.title(big, small, 0.05 if g.robot else 2.2, Art.pic("view-" + {"Day two": "edge", "Day three": "gift-shop", "Day four": "overlook", "Day five": "diner", "Day six": "main-street",
+		"Day seven": "lobby", "Day eight": "laundry-room", "Day nine": "edge", "Day ten": "gift-shop", "Day eleven": "overlook", "Day twelve": "diner", "Day thirteen": "main-street", "Day fourteen": "edge", "Day fifteen": "overlook"}.get(big, "night")))
 	await g.ui.fade(0.0, 0.5)
 	g.busy -= 1
 
@@ -302,7 +303,7 @@ func _otis(_id: String) -> void:
 
 
 func _sleep(_id: String) -> void:
-	g.you.pose = "lie"
+	await g.to_bed()
 	Sound.play("sleep")
 	await g.wait(1.0)
 	await g.ui.fade(1.0, 1.2)

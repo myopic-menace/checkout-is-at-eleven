@@ -50,7 +50,7 @@ func evening() -> Array:
 		{"id": "lead", "goal": "Collect the Tide", "sub": "It's outside Room 4. It's been sitting very nicely.", "at": "@The Tide", "verb": "Take its leash", "hour": 20.5, "do": _lead},
 		{"id": "walk", "goal": "Walk the Tide", "sub": "In to the lobby, out to the edge, and in again.", "start": _off, "live": _walking, "hour": 20.5, "do": _walked,
 			"bot": func() -> Vector3: return WALK[mini(_way, 2)] if _tide() == null or _flat(_tide().position).distance_to(_flat(g.you.position)) < 9.0 else g.you.position, "arrow": func() -> Vector3: return WALK[mini(_way, 2)] + Vector3(0, 2.2, 0)},
-		{"id": "pool", "goal": "Put the Tide to bed", "sub": "Leon's left the shallow end turned down.", "at": "pool", "verb": "In you go", "do": _pool},
+		{"id": "pool", "goal": "Put the Tide to bed", "sub": "Leon's left the shallow end turned down.", "live": _walking, "at": "pool", "verb": "In you go", "do": _pool},
 		{"id": "night", "goal": "Go to bed", "at": "yourbed", "verb": "Go to sleep", "do": sleep},
 		{"id": "bye", "goal": "See The Sea off", "at": "@The Sea", "cart": true, "do": _bye}]
 
@@ -71,10 +71,11 @@ func dress(step: String) -> void:
 			for i in 3: put("m_puddle", 34.4 + i * 1.5, 26.6 + (i % 2) * 0.7, i * 50, {}, {"s": 0.32}).position.y = 0.02
 			put("suitcase", 36.4, 28.0, 30, {}, {})
 		"go", "lead": put("m_puddle", 14.2, 14.6, 0, {}, {"s": 0.4}).position.y = 0.02
-		"walk":
+		"walk", "pool":
 			var n := put("x_tide", TIDE_AT.x, TIDE_AT.z, 60, {}, {"id": "tide", "name": "The Tide", "look": "It pulls."})
 			n.set_meta("always", true)
-			_way = 0
+			if step == "walk": _way = 0
+			else: n.position = s.town.p.nearest_free(g.you.position + Vector3(1.6, 0, -0.6)) if g.you else TIDE_AT
 			_trail = []
 		"night": s.nights.rabbit()
 		"bye": put("suitcase", 55.6, 21.4, 30, {}, {})
@@ -254,12 +255,13 @@ func _walking(dt: float) -> bool:
 	n.position = Vector3(at_.x, absf(sin(_t * 7.0)) * (0.16 if pace > 0.0 else 0.03), at_.z)
 	s.town.p.things["tide"].at = at_
 	if randf() < dt * 0.04: g.bark(Fresh.of(["It's stopped to smooth out some gravel.", "It's brought you a stick. It's driftwood.", "It's been in a flowerbed. The flowerbed's a rock pool now."]), n)
+	if _way >= WALK.size(): return false # it's only coming with you
 	if me_.distance_to(WALK[_way]) < 3.0 and at_.distance_to(WALK[_way]) < 6.0:
 		_way += 1
 		Sound.play("good", -6.0)
 		if _way == 1: g.bark("In. It goes right up to the lobby step, and has a look, and leaves a shell.", n)
 		if _way == 2: g.bark("Out. It leans over the edge. A mile down, something goes \"ssshh\".", n)
-	return _way >= 3
+	return _way >= WALK.size()
 
 
 func _walked(_id: String) -> void:
@@ -268,7 +270,17 @@ func _walked(_id: String) -> void:
 
 func _pool(_id: String) -> void:
 	var n := _tide()
-	if n: n.visible = false
+	g.cam(Vector3(28.6, 0, 25.2), 13.0)
+	if n: # around, and around, and around
+		s.town.p.things["tide"].at = Vector3(-90, 0, -90)
+		var from := n.position
+		var around := func(k: float) -> void:
+			var a := k * TAU * 3.0
+			var to := Vector3(27.6 + sin(a) * 1.3 * (1.0 - k * 0.7), 0.05 + absf(sin(k * 40.0)) * 0.1, 22.9 + cos(a) * 0.9 * (1.0 - k * 0.7))
+			n.position = from.lerp(to, minf(1.0, k * 6.0))
+			n.rotation.y = a + PI / 2.0
+		var t := n.create_tween()
+		t.tween_method(around, 0.0, 1.0, 3.6 if g.robot == null else 0.1)
 	Sound.play("splash", -4.0, 0.9)
 	await g.talk(["It goes around three times, to flatten it, and it lies down in the shallow end with its nose on the steps.", "The pool goes up a bit. The pool goes down a bit. It always did that, but it's got company now.", ["Leon", "I'll sit with it. Go on. You've been in and out all day."]])
 
