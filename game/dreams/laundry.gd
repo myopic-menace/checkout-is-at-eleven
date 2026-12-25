@@ -193,6 +193,7 @@ func _tide() -> void:
 	for n in foam: t.tween_property(n, "position:y", 0.2, 2.4).set_trans(Tween.TRANS_SINE).set_delay((60.0 - n.position.x) * 0.012)
 	await t.finished
 	await g.talk(["It comes in from the edges. It's suds, it's every sud in the universe, and it's up to your apron.", "Jupiter floats by. So does somebody's cardigan. The Professor's standing on a basket, conducting."])
+	if g.robot == null: await _adrift()
 	Sound.play("whoosh", 0.0, 0.4)
 	t = g.create_tween().set_parallel()
 	t.tween_property(self, "_flood", 0.0, 0.1 if g.robot else 2.0).set_trans(Tween.TRANS_SINE)
@@ -203,6 +204,105 @@ func _tide() -> void:
 	for i in HOPS.size(): node("hop%d" % i).visible = true
 	g.cam(Vector3(48, 1, 32), 28.0)
 	await g.talk(["And out again, with the noise of somebody getting to the end of a milkshake.", ["The Moon", "STILL GOT IT!"], "It's left the whole floor clean. There's only one thing it couldn't shift. It's a row of little pink footprints.", "They're all the same foot. Something pink didn't just run. Something pink HOPPED."])
+
+
+## What else is in the wash: [what, how it's made, how big, what's said when you bump into it].
+const ADRIFT := [["d_pants", {"n": 1}, 1.7, "\"Excuse me,\" say the pants. There's nobody in them. They've got lovely manners."],
+	["d_boot", {}, 0.28, "Bonk. A boot, going the other way. It's got its own wake."],
+	["d_whale", {"c": "4a5ab8", "g": 0.4}, 0.5, "It's a whale. It says it was in with the delicates."],
+	["d_star", {"c": "ffe08a", "s": 1.6}, 1.4, "That's an eighth star. \"Shh,\" it says. \"She only counted seven.\""],
+	["d_paperboat", {}, 1.8, "Somebody's shopping list, folded into a boat. It says STARCH."],
+	["d_teacup", {}, 1.8, "Tink. There's a storm in this one. It's only small."]]
+
+
+## You're in a basket. It's half a minute of bumping into things, and there's nothing to win.
+func _adrift() -> void:
+	var tub := add("d_basket", you().x, you().z, 0, {"n": 3}, {"s": 1.7})
+	var home := you()
+	var all: Array = []
+	for i in ADRIFT.size():
+		var a := i * TAU / ADRIFT.size() + 0.5
+		var q := home + Vector3(cos(a), 0, sin(a)) * (6.0 + (i % 3) * 2.5)
+		var n := add(ADRIFT[i][0], clampf(q.x, 10.0, 56.0), clampf(q.z, 12.0, 42.0), i * 70, ADRIFT[i][1], {"s": ADRIFT[i][2]})
+		all.append([n, Vector3(-sin(a), 0, cos(a)) * 0.8, false])
+	g.you.pose = "sit"
+	g.cam(tub, 17.0)
+	var ride := Tub.new({"tick": _paddle.bind(tub, all)})
+	_v = Vector3.ZERO
+	_left = 30.0
+	_kick = 0.0
+	_met = 0
+	await g.play(ride)
+	g.put_you(tub.position * Vector3(1, 0, 1), rad_to_deg(g.you.rotation.y))
+	for q: Array in all: grow(q[0], 0.0, 1.4)
+	grow(tub, 0.0, 0.4)
+	g.cam(Vector3(32, 2, 27), 46.0)
+
+
+## Half a minute of paddling about, that anybody can stop.
+class Tub extends Mini:
+	func step(dt: float) -> void:
+		if not ended and o.tick.call(dt): end(1.0)
+
+	func auto() -> void: end(1.0)
+
+	func _draw() -> void:
+		var r := Rect2(size.x / 2 - 250, size.y - 110, 500, 62)
+		draw_rect(r, Color("1a1022"))
+		draw_rect(r, UI.LINE, false, 2.0)
+		middle(Vector2(size.x / 2, r.position.y + 26), "You're in a basket", 24, UI.TEAL)
+		middle(Vector2(size.x / 2, r.end.y - 10), "Paddle: %s.  Kick: %s.  Bump into things." % [Controls.key("move"), Controls.key("use")], 20, UI.TEXT)
+
+
+var _v := Vector3.ZERO
+var _left := 0.0
+var _kick := 0.0
+var _met := 0
+
+
+## Whether that's long enough.
+func _paddle(dt: float, tub: Node3D, all: Array) -> bool:
+	_left -= dt
+	_kick -= dt
+	var s := Controls.stick()
+	var way := Vector3(s.x + s.y, 0, s.y - s.x) * 0.707
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): way = ((g.stage.to_ground(g.get_viewport().get_mouse_position(), 0.0) - tub.position) * Vector3(1, 0, 1)).limit_length(1.0)
+	_v += way * dt * 13.0
+	if Input.is_action_just_pressed("g_use") and _kick <= 0.0:
+		_kick = 0.6
+		_v += (way.normalized() if way.length() > 0.1 else Vector3(sin(tub.rotation.y), 0, cos(tub.rotation.y))) * 5.0
+		Sound.play("splash", -8.0, 1.3)
+	_v = (_v * exp(-dt * 0.9)).limit_length(9.0)
+	var to_ := tub.position + _v * dt
+	if to_.x < 9.0 or to_.x > 57.0 or p.hits(Vector3(to_.x, 0, tub.position.z), 0.9): _v.x = -_v.x * 0.8
+	if to_.z < 10.0 or to_.z > 43.0 or p.hits(Vector3(tub.position.x, 0, to_.z), 0.9): _v.z = -_v.z * 0.8
+	tub.position += _v * dt
+	tub.position.y = _flood * 0.7 + sin(_t * 2.2) * 0.12
+	tub.rotation.y += _v.length() * dt * 0.25
+	tub.rotation.z = sin(_t * 1.9) * 0.08
+	g.you.position = tub.position + Vector3(0, 1.55, 0)
+	if _v.length() > 0.5: g.you.turn(atan2(_v.x, _v.z))
+	for q: Array in all:
+		var n: Node3D = q[0]
+		var to := (n.position - tub.position) * Vector3(1, 0, 1)
+		if q[2] == false: q[1] += -to.normalized() * dt * 0.35 # they've nowhere else to be
+		q[1] = q[1] * exp(-dt * 0.35)
+		if n.position.x < 9.0 or n.position.x > 57.0: q[1].x = absf(q[1].x) * (1.0 if n.position.x < 9.0 else -1.0)
+		if n.position.z < 10.0 or n.position.z > 43.0: q[1].z = absf(q[1].z) * (1.0 if n.position.z < 10.0 else -1.0)
+		n.position += q[1] * dt
+		n.position.y = _flood * 0.8 + sin(_t * 1.7 + n.position.x) * 0.15
+		n.rotation.y += q[1].length() * dt * 0.4
+		if to.length() > 2.1 or (_v - q[1]).dot(to) <= 0.0: continue
+		var push := to.normalized() * maxf(2.0, (_v - q[1]).length())
+		q[1] += push
+		_v -= push * 0.6
+		Sound.play("bonk", -6.0, 0.9 + _met * 0.08)
+		if q[2]: continue
+		q[2] = true
+		_met += 1
+		g.bark(ADRIFT[all.find(q)][3], n, 2.6)
+		if _met == all.size(): _left = minf(_left, 5.0) # that's everybody
+	return _left <= 0.0
 
 
 func _sock(_id: String) -> void:

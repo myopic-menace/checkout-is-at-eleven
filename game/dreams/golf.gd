@@ -11,6 +11,8 @@ var _sails: Node3D
 var _hits := 0
 var _planning := false # choosing how to hit it
 var _through := false
+var _wet := 0 # how many the fish has had to give back, on this hole
+var _club := 0 # out of the bag on your cart: an iron, a mop, or the vacuum on blow
 ## Every hole: where the ball starts, where the cup is, and a way through, if there is one: [the way in, how wide, where it comes out, which way].
 const HOLES := [[Vector3(80, 0, 52), Vector3(54, 0, 55), []], [Vector3(46, 0, 50), Vector3(18, 0, 24), [Vector3(27, 0, 44.4), 1.7, Vector3(27, 0, 33.0), Vector3(-2, 0, -5)]], [Vector3(34, 0, 17), Vector3(84, 0, 19), [Vector3(56, 0, 17.2), 2.4, Vector3(77, 0, 23), Vector3(3, 0, 1)]]]
 
@@ -151,6 +153,8 @@ func _put(at_: Vector3) -> void:
 
 func _tee(i: int) -> void:
 	_hits = 0
+	_club = 0
+	_wet = 0
 	_through = false
 	_v = Vector3.ZERO
 	_put(HOLES[i][0])
@@ -174,7 +178,7 @@ func tick(dt: float) -> void:
 ## Where it'd go, if it was hit like that: the dots run along the way, and the last one's where it'd stop. The mill's sails are your own lookout.
 func _plan(way: Vector3, k: float, turn: float) -> void:
 	var at_ := node("ball").position
-	var v := way.rotated(Vector3.UP, -turn) * (4.0 + k * 19.0)
+	var v := way.rotated(Vector3.UP, -turn) * _hard(k)
 	var line: Array = [at_]
 	var far := 0.0
 	var hole: Array = HOLES[_hole()]
@@ -184,6 +188,7 @@ func _plan(way: Vector3, k: float, turn: float) -> void:
 		if p.hits(Vector3(at_.x, 0, to.z), 0.45):
 			if not hole[2].is_empty() and not _through and absf(at_.x - hole[2][0].x) < hole[2][1] and at_.z > hole[2][0].z - 2.6 and v.z < 0.0: break # in it goes
 			v.z *= -0.7
+		v = v.rotated(Vector3.UP, _curl(v) / 45.0)
 		at_ += v / 45.0
 		far += v.length() / 45.0
 		line.append(at_)
@@ -213,12 +218,30 @@ func _lou(_id: String) -> void:
 		["Lou", "You hit it, I'll do the wise silence. It goes the opposite way from you, so stand behind it. Look where it'd end up, first. Take as long as you like. It's only a ball."]])
 
 
+## The bag's only got what's on the cart in it. Asked once a hole.
+func _bag() -> void:
+	var i := _hole()
+	_club = await g.ask("Lou", ["Clubs are in your cart. Well. What HAVE you got in your cart?", "It's a long one, this, with a door in it. What are you using?", "Last hole. What does a person use on a volcano?"][i], ["The iron. It's an iron.", "The mop.", "The vacuum, on blow."])
+	await g.talk([[["Lou", ["Can't argue with that. It's got steam.", "Good and straight. Crisp, even.", "It'll go in hot and come out pressed."][i]]],
+		[["Lou", ["You'll get a curl on it with that. It comes around to the left. You'll also get a very clean ball.", "It'll come around to the left, mind. It'll come around to the left and it'll squeak.", "I've never seen that done. I'm going to stand a bit further off."][i]]],
+		[["Lou", ["That's not in the rules. It's not NOT in the rules. It'll go a long way.", "Mind the mill. You'll have it going backward.", "At a VOLCANO? Go on, then. I want to see who blinks."][i]]]][_club])
+
+
+## How fast it goes off, and how much it comes around. The dots know too.
+func _hard(k: float) -> float: return 4.0 + k * (27.0 if _club == 2 else 19.0)
+
+
+func _curl(v: Vector3) -> float: return 0.42 * clampf(v.length() / 6.0, 0.0, 1.0) if _club == 1 else 0.0
+
+
 ## Whether the mill's door has a sail across it.
 func _shut() -> bool: return absf(fposmod(_sails.rotation.z + PI / 4, PI / 2) - PI / 4) < 0.26
 
 
 func _hit(_id: String) -> void:
 	var i := _hole()
+	if _hits == 0: await _bag()
+	if g.robot: _club = 0 # it asks, but it only knows how to use an iron
 	var hole: Array = HOLES[i]
 	var b := node("ball")
 	var way := ((b.position - you()) * Vector3(1, 0, 1)).normalized()
@@ -235,14 +258,16 @@ func _hit(_id: String) -> void:
 		way = way.rotated(Vector3.UP, -swing.turn)
 		_planning = false
 		if swing.robot: # you'd rather skip it, so somebody who can play has a go
+			_club = 0
 			var aim := _aim(i)
 			way = ((aim - b.position) * Vector3(1, 0, 1)).normalized()
 			power = clampf(((aim - b.position).length() * 1.2 - 3.0) / 19.0, 0.0, 1.0)
 	_hits += 1
 	_from = b.position
 	g.you.pose = "stand"
-	Sound.play("bonk", -4.0, 1.5)
-	await _roll(way * (4.0 + power * 19.0), i)
+	Sound.play("bonk", -4.0, 1.5 - _club * 0.35)
+	if _club == 2: Sound.play("whoosh", -4.0)
+	await _roll(way * _hard(power), i)
 	if (b.position * Vector3(1, 0, 1)).distance_to(hole[1]) < 0.4: await _in(i)
 	elif not _reachable(b.position):
 		g.bark("It's right in the bushes. The bushes hand it back.")
@@ -294,6 +319,7 @@ func _roll(v: Vector3, i: int) -> void:
 					g.bark("Whap, says the windmill.")
 				_v.z *= -0.7
 				Sound.play("bonk", -14.0, 1.2)
+			_v = _v.rotated(Vector3.UP, _curl(_v) * dt * 0.5)
 			b.position += _v * dt * 0.5
 		var left: Vector3 = (hole[1] - b.position) * Vector3(1, 0, 1)
 		if left.length() < 1.25 and _v.length() < 10.0:
@@ -302,9 +328,11 @@ func _roll(v: Vector3, i: int) -> void:
 			break
 		if p.floor_at(b.position) < -0.1:
 			Sound.play("splash")
-			g.bark("Plop. It comes back up. It's got a fish's opinion on it.")
+			_wet += 1
+			g.bark("Plop. It comes back up. It's got a fish's opinion on it." if _wet < 2 else ["Plop. The fish has had enough. It has a go for you.", "Plop. \"FORE,\" says the fish.", "Plop. The fish asks what you've been doing with your elbow. It shows you."][_wet % 3])
 			await g.wait(0.7)
 			_put(_from)
+			if _wet > 1: _put(_clear(_aim(i), hole[1])) # it's a better shot than you are
 			_v = Vector3.ZERO
 			break
 		var drag := 1.0 if p.ground_c(b.position.x, b.position.z) == false else 2.0 # it's slower off the short grass
