@@ -214,9 +214,9 @@ func _elevens(_id: String) -> void:
 
 
 func _gil(_id: String) -> void:
-	await g.talk([["Gil", "I owe you a dollar. You said \"ooh\"."], ["You", "That's the other way around."], ["Gil", "Is it? I've got in a muddle. I woke up, and I'd got this in my hand, and I thought, that's twelve bucks. And then I thought, no, it isn't. It's a globe."]])
+	await g.talk([["Gil", "I owe you a dollar. You said \"ooh\"."], ["You", "That's the other way around."], ["Gil", "Is it? I got in a muddle. I woke up, and I had this in my hand, and I thought, that's twelve bucks. And then I thought, no, it isn't. It's a globe."]])
 	g.give("globe_pears")
-	await g.talk([["Gil", "There. No tip. I mean, there IS a tip. It's: a pear's only good for ten minutes."], ["Gil", "I'm changing the sign. On the pillow, when she's back. It's going to say, \"WORLD'S LARGEST. HAVE A SIT.\""], ["Gil", "Mind the step on your way past. It's started tickling people."], "He gives you an apple, out of his pocket. He doesn't say anything about it. He's trembling slightly."])
+	await g.talk([["Gil", "There. No tip. I mean, there IS a tip. It's: a pear's only good for ten minutes."], ["Gil", "I'm changing the sign. On the pillow, when she's back. It's going to say, \"WORLD'S LARGEST. HAVE A SIT.\""], ["Gil", "Watch the step on your way past. It's started tickling people."], "He gives you an apple, out of his pocket. He doesn't say anything about it. He's trembling slightly."])
 
 
 func _linda(_id: String) -> void:

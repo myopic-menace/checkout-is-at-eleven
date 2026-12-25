@@ -237,7 +237,7 @@ func _found(_id: String) -> void: await g.talk(["They're too bright to look at, 
 
 
 func _up(_id: String) -> void:
-	await g.talk([["The Moon", "Are they coming up as well? All of them?"], ["The Moon", "...All right. All right. Has somebody got the string?"], "There's a good deal of string. Doris has brought hers, and Lou's got a rope. Gil's got the other end, and he isn't letting anybody else have it.", ["Gil", "I've done this before. You've got to LET them."], ["You", "After three?"], ["The Moon", "After you."]])
+	await g.talk([["The Moon", "Are they coming up too? All of them?"], ["The Moon", "...All right. All right. Has somebody got the string?"], "There's a good deal of string. Doris has brought hers, and Lou's got a rope. Gil's got the other end, and he isn't letting anybody else have it.", ["Gil", "I've done this before. You've got to LET them."], ["You", "After three?"], ["The Moon", "After you."]])
 	var n := _little()
 	g.cam(Vector3(86, 6, 34), 34.0)
 	Sound.play("chime")
