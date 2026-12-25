@@ -301,6 +301,7 @@ func _leave_place() -> void:
 	ui.hush()
 	ui.quiet()
 	ui.no_news()
+	ui.view.modulate.a = 0.0
 	ui.goal("")
 	ui.target = null
 	ui.extra = []

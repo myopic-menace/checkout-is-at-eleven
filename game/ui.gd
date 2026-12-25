@@ -711,6 +711,17 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 	view.texture = null
 
 
+## A painting that stays up while something's told over it, on nights when there's nothing else to look at. Nothing takes it down again.
+func behind(pic: Texture2D) -> void:
+	if pic:
+		view.texture = pic
+		view.scale = Vector2.ONE
+	var t := create_tween()
+	t.tween_property(view, "modulate:a", 1.0 if pic else 0.0, 0.5)
+	await t.finished
+	if pic == null: view.texture = null
+
+
 func _process(dt: float) -> void:
 	if over.z_index > 0 and not get_tree().paused:
 		over.z_index = 0
