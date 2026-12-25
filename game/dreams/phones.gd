@@ -198,7 +198,13 @@ func _call(_id: String) -> void:
 	Sound.play("clunk")
 	await g.talk([["Theo", "Danny? It's me. I'm sorry, I meant to, I was going to, there was a..."], ["The Phone", "Teddy! You'll never guess. Guess."], ["Theo", "...What?"], ["The Phone", "I found the walkie-talkie. It was in Mom's attic. It still WORKS. I've been talking into it for an hour, but there's nobody on the other one."], ["Theo", "Is that... is that why you called? Six years ago?"], ["The Phone", "Yeah! Why, what did you think it was?"]])
 	await g.ask("Theo", "(he looks at you, with his hand over the receiver) What do I SAY?", ["\"Over.\"", "\"Come in, Danny.\"", "\"I'm here.\""])
-	await g.talk([["Theo", "Come in, Danny. Reading you. Reading you loud and... I'm here. I'm here. Over."], "All over the forest, two hundred and fourteen phones hang themselves up, one after another, like rain stopping."])
+	await g.talk([["Theo", "Come in, Danny. Reading you. Reading you loud and... I'm here. I'm here. Over."]])
+	if g.robot == null:
+		g.cam(Vector3(BIG.x, 2, BIG.y), 60.0)
+		for k in 22: # further and further off
+			Sound.play("clunk", -6.0 - k * 0.7, randf_range(0.9, 1.35))
+			await g.wait(maxf(0.05, 0.22 - k * 0.012))
+	await g.talk(["All over the forest, two hundred and fourteen phones hang themselves up, one after another, like rain stopping."])
 	Sound.play("win", -6.0)
 	g.cam_back()
 

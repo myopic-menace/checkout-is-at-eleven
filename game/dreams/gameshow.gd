@@ -235,7 +235,19 @@ func _deal(_id: String) -> void:
 	await g.talk([["Burt", ["It's worth... it's not worth anything. You couldn't GIVE it away. It's just mine.", "OW. All right. ALL RIGHT.", "...He used to hum that. He was terrible at it."][i]], ["Burt", "Keep the money."], ["The Host", "I'm sorry, could you say that into my FACE?"], ["Burt", "KEEP THE MONEY!"]])
 	_clap()
 	Sound.play("win")
+	p.glow = 0.8
+	if g.place == p: g.stage.relight()
+	if g.robot == null:
+		g.cam(Vector3(48, 3, 18), 36.0)
+		for k in 60:
+			var n := add("d_star", 34.0 + fmod(k * 17.3, 30.0), 12.0 + fmod(k * 7.7, 18.0), k * 47.0, {"c": ["ffe08a", "8af0ff", "ffa0e0", "a0ffb0"][k % 4]}, {"s": 1.3, "y": 11.0 + fmod(k * 3.1, 8.0)})
+			var t := n.create_tween().set_parallel()
+			t.tween_property(n, "position:y", 0.2, 5.0 + fmod(k * 1.3, 3.0))
+			t.tween_property(n, "rotation:y", n.rotation.y + 14.0, 7.0)
+			t.chain().tween_property(n, "scale", Vector3.ONE * 0.01, 1.0)
+			t.chain().tween_callback(n.queue_free)
 	await g.talk(["Every light in the desert comes on. There's confetti. It's been washed, and it's folded.", ["The Host", "ELEVEN SECONDS! They're all HIS! Good NIGHT, everybody! Drive HOME! CARRY somebody IN!"]])
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:

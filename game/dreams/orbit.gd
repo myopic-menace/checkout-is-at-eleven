@@ -18,7 +18,7 @@ const WRONG := {0: {1: ["The Comet", "Ooh! No! It'd be all down my TAIL!"], 2: [
 ## Two stacks of pancakes, round the back of an egg. It pulls at whatever goes by: that's how you get round a corner.
 class Sling extends Mini:
 	const PULL := 5.2e6
-	var turn := -0.75
+	var turn := -0.2 # straight at the egg: that's the first thing anybody finds out
 	var k := 0.5
 	var landed := 0
 	var goes := 0
@@ -278,7 +278,7 @@ func _bev(_id: String) -> void:
 
 func _order(id: String) -> void:
 	Sound.play("pick", -8.0)
-	await g.talk({"@The Comet": [["The Comet", "Hi! Hello! Can't stop! I get in every seventy-six years! Usual!"], ["You", "What's the usual?"], ["The Comet", "Something to GO!"]], "@The Satellite": [["The Satellite", "Beep."], ["You", "Eggs?"], ["The Satellite", "Beep beep."], ["You", "Over easy?"], ["The Satellite", "(very softly) Beep."], "They stopped listening for it in 1974. It still sends in a report every morning. It's mostly about the eggs."],
+	await g.talk({"@The Comet": [["The Comet", "Hi! Hello! Can't stop! I get in every seventy-six years! Usual!"], ["You", "What's the usual?"], ["The Comet", "Something to GO!"]], "@The Satellite": [["The Satellite", "Beep."], ["You", "Eggs? Over easy?"], ["The Satellite", "(very softly) Beep."], "They stopped listening for it in 1974. It still sends in a report every morning. It's mostly about the eggs."],
 		"@The Small Moon": [["The Small Moon", "Could I have it round? I like it round."], ["You", "What?"], ["The Small Moon", "Anything. I'm not fussy. Just so there isn't a CORNER."]], "@Somebody From Further Out": [["Somebody From Further Out", "I would like to have what SHE is having."], ["You", "Who?"], ["Somebody From Further Out", "The one with the pots. I have been coming for nine hundred years. I have never seen her have anything."]]}[id])
 
 

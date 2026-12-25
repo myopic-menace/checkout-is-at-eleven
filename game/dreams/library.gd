@@ -7,6 +7,8 @@ var _look := 0.0 # where it is between one page and the next
 var _said := ""
 var _beam: SpotLight3D
 var _flock: Array = []
+var _landing := false # they've seen there's room
+var _landed := 0.0
 const DESK := Vector3(22, 0, 21)
 
 
@@ -76,8 +78,17 @@ func tick(dt: float) -> void:
 		var k := _t * 0.16 - i * 0.075
 		var at_ := Vector3(48 + cos(k) * 30.0, 13.0 + sin(k * 2.0 + i * 0.2) * 3.0, 28 + sin(k) * 17.0)
 		_flock[i].rotation = Vector3(0, atan2(at_.x - _flock[i].position.x, at_.z - _flock[i].position.z), sin(_t * 7.0 + i) * 0.3)
-		_flock[i].position = at_
+		_flock[i].position = at_ if _landed <= 0.0 else at_.lerp(_perch(i), smoothstep(0.0, 1.0, clampf(_landed * 1.7 - i * 0.045, 0.0, 1.0)))
+		if _landed > 0.0: # and they fold up, to fit
+			var shut := clampf(_landed * 1.7 - i * 0.045, 0.0, 1.0)
+			_flock[i].rotation = _flock[i].rotation.lerp(Vector3.ZERO, shut)
+			_flock[i].scale = Vector3.ONE * lerpf(1.0, 0.34, shut) * Vector3(1.0 - shut * 0.45, 1.0, 1.0)
+	if _landing or s.past("library_gap"): _landed = minf(1.0, _landed + dt * (0.24 if _landing else 10.0))
 	if s.now.get("id", "") != "library_hush": _beam.light_energy = move_toward(_beam.light_energy, 0.0, dt * 20.0)
+
+
+## Where they come down: along the top of the shelf with the gap in it, and budged up.
+func _perch(i: int) -> Vector3: return Vector3(42.6 + i * 0.72, 7.05, 24.6 if i % 2 else 24.2)
 
 
 func _begin() -> void:
@@ -152,7 +163,8 @@ func _ask(_id: String) -> void:
 func _gap(_id: String) -> void:
 	Sound.play("lock")
 	g.stage.shake = 0.3
-	g.cam(Vector3(44, 5, 18), 46.0)
+	g.cam(Vector3(46, 5, 22), 44.0)
+	_landing = true
 	await g.talk(["It goes in as if it had been poured.", "All along the cliffs, one after another, the books straighten up. It sounds like a very long animal lying down.", "The ones in the sky come in to land. They fold themselves. They shuffle up to make room."])
 	g.cam_back()
 	await g.talk([["Vera", "What does it say? No! Don't! ...What does it say?"], ["You", "Shall I read you the last line?"], ["Vera", "Just the last one."]])

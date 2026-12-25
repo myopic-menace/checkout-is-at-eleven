@@ -129,7 +129,18 @@ func _grand(_id: String) -> void:
 	g.cam(node("@The Largest Pear"), 24.0)
 	await g.talk([["The Largest Pear", "Hello, dear. You're not here to buy me, are you?"], ["You", "I'm housekeeping."], ["The Largest Pear", "Oh, good. Sit down. Everybody who comes up here's got a tape measure."],
 		["The Largest Pear", "He's a nice man. He came up every day. He'd say, \"What do you WANT for it?\" And I'd say, \"I want somebody to eat me.\" And he'd say, \"Ha ha, but SERIOUSLY.\""], ["The Largest Pear", "You know about pears, do you?"], ["You", "They're hard for a week."], ["The Largest Pear", "Hard. Hard. Hard. Then one afternoon, for about ten minutes, there's nothing better in the world. And then it's soup."],
-		["The Largest Pear", "You can't save it. You can't put it by. All you can do is be standing there, with some people you like, and a knife."], ["The Largest Pear", "He was going to put me under GLASS."], "She goes gold. She does it from the bottom up, like a thermometer.", ["The Largest Pear", "Oh! Oh, that's it. That's now. What time is it?"], ["You", "Ten to eleven."], ["The Largest Pear", "Go ON, then! Get some PLATES!"]])
+		["The Largest Pear", "You can't save it. You can't put it by. All you can do is be standing there, with some people you like, and a knife."], ["The Largest Pear", "He was going to put me under GLASS."]])
+	var gold := OmniLight3D.new() # from the bottom up
+	gold.light_color = Color("ffc040")
+	gold.omni_range = 16.0
+	gold.light_energy = 0.0
+	node("@The Largest Pear").add_child(gold)
+	gold.position = Vector3(2.0, 0.4, 3.4)
+	var t := gold.create_tween().set_parallel()
+	t.tween_property(gold, "light_energy", 7.0, 3.0)
+	t.tween_property(gold, "position:y", 5.0, 3.0)
+	Sound.play("whir", -10.0, 1.4)
+	await g.talk(["She goes gold. She does it from the bottom up, like a thermometer.", ["The Largest Pear", "Oh! Oh, that's it. That's now. What time is it?"], ["You", "Ten to eleven."], ["The Largest Pear", "Go ON, then! Get some PLATES!"]])
 	Sound.play("chime")
 	g.cam_back()
 

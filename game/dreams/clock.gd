@@ -172,7 +172,7 @@ func _hub(_id: String) -> void:
 	g.cam(node("@The Clock"), 17.0)
 	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I've not stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a flashlight."],
 		["You", "It's been ten to eleven all night."], ["The Clock", "I'm WAITING. I was told to. He said, \"Don't you go to eleven till she's in.\""], ["You", "Who said?"], ["The Clock", "Small. Cold feet. He had me on his knee, and he wound me up with both hands."], ["The Clock", "And then he went away. And nobody's ever said I could stop."],
-		["You", "Till who's in?"], ["The Clock", "He didn't SAY. I assumed there'd be more information."], "It looks at the edge of the lake. It's been looking at the edge of the lake for some time.",
+		["You", "It must be hard."], ["The Clock", "HARD? Have you ever needed to go to eleven, and you CAN'T? I've had my legs crossed since before the interstate."], ["You", "Till who's in?"], ["The Clock", "He didn't SAY. I assumed there'd be more information."], "It looks at the edge of the lake. It's been looking at the edge of the lake for some time.",
 		["You", "What did she say? The one who's coming?"], ["The Clock", "She said she'd be home at eleven."], ["You", "And you're not letting it be eleven."], ["The Clock", "..."], "It thinks about this. You can hear it. It goes tk, tk, tk.", ["The Clock", "...Oh, that poor WOMAN."],
 		["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She hasn't sat down since 1911, and she's FURIOUS."]])
 	g.cam_back()
@@ -181,7 +181,7 @@ func _hub(_id: String) -> void:
 
 func _land(_id: String) -> void:
 	_ashore()
-	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the ESCAPEMENT?"], ["You", "It's waiting for somebody."], ["Walt", "It's a CLOCK."], ["You", "A boy told it to. He had cold feet."], ["Walt", "..."], ["Walt", "There's no boy. I'd have seen a boy."], "He looks at his boots. He looks at them quite hard.", ["Walt", "Well. There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
+	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the ESCAPEMENT? I've got a part for that. I've been carrying it for years. I've never had the pleasure."], ["You", "It's waiting for somebody."], ["Walt", "It's a CLOCK."], ["You", "A boy told it to. He had cold feet."], ["Walt", "..."], ["Walt", "There's no boy. I'd have seen a boy."], "He looks at his boots. He looks at them quite hard.", ["Walt", "Well. There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
 
 
 func _angle() -> float:
@@ -243,7 +243,7 @@ func _struck(_id: String) -> void:
 	g.cam(MID, 40.0)
 	_sec.visible = false
 	Sound.music("")
-	await g.talk([["The Clock", "Oh. Oh, here it comes. I always get nervous. How do I look?"]])
+	await g.talk([["The Clock", "Oh. Oh, here it comes. I always get nervous. How do I look?"], ["You", "About eleven."], ["The Clock", "Oh, you're KIND."]])
 	for i in 3:
 		Sound.play("ding", 0.0, 0.4)
 		g.stage.shake = 0.3

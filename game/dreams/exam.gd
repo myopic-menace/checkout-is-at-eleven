@@ -223,8 +223,25 @@ func _hand(_id: String) -> void:
 		"She says it louder each time. She looks better every time she says it.", ["The Proctor", "A hundred and eleven years I've been giving this exam. They write me PAGES."], ["The Proctor", "I only ever wanted to know if anybody ELSE was wondering."]])
 	Sound.music("exam")
 	Sound.play("cheer", -4.0)
+	await _check()
 	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full marks. Class dismissed. I'm going to go and take a nap, and see if I can find OUT."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
 	after("exam_hand")
+
+
+## A short stroke down, and a long one up, facing whoever got it right.
+func _check() -> void:
+	if g.robot: return
+	g.cam(Vector3(48, 7, 34), 34.0)
+	await g.wait(0.6)
+	for i in 26:
+		var q := Vector2(-4.0, 9.0).lerp(Vector2(-1.4, 5.0), i / 8.0) if i < 8 else Vector2(-1.4, 5.0).lerp(Vector2(6.0, 15.0), (i - 8) / 17.0)
+		var n := add("d_star", 46.0 + q.x * 0.707, 32.0 - q.x * 0.707, 45, {"c": "8af0a0"}, {"s": 1.1, "y": q.y})
+		n.scale = Vector3.ONE * 0.01
+		grow(n, 1.5, 0.3)
+		if i % 3 == 0: Sound.play("chime", -12.0, 0.8 + i * 0.03)
+		await g.wait(0.035)
+	await g.wait(0.7)
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:

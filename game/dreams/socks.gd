@@ -23,7 +23,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "doris", "goal": "Find Doris", "sub": "Follow the clothesline.", "at": "@Doris", "do": _doris},
-		{"id": "pairs", "goal": "Pair up what's in the basket", "sub": "Eight pairs. They've been in there since spring.", "at": "basket", "verb": "Have a rummage", "do": _pairs},
+		{"id": "pairs", "goal": "Pair up what's in the basket", "sub": "Six pairs. They've been in there since spring.", "at": "basket", "verb": "Have a rummage", "do": _pairs},
 		{"id": "holes", "goal": "See to the holes", "sub": "Somebody's been at the desert. A warm iron and a patch should do it.", "at": ["hole0", "hole1", "hole2"], "tool": "iron", "do": _hole, "no": {"vacuum": "It takes out another row. Stop. STOP.", "spray": "It's a damp hole.", "duster": "It's a very tidy hole."}},
 		{"id": "moth", "goal": "Have a word with The Moth", "sub": "It's wearing a bow tie. It's got crumbs on it.", "at": "@The Moth", "do": _moth},
 		{"id": "wool", "goal": "Roll the wool to the needles", "sub": "Get behind it and push. It's only the size of a bus.", "start": _come, "live": _rolling, "bot": func() -> Vector3: return behind(_ball, HOME, 5.0), "arrow": func() -> Vector3: return (_ball.position if _ball else you()) + Vector3(0, 5.4, 0), "do": _knitted},
@@ -113,7 +113,7 @@ func _doris(_id: String) -> void:
 
 
 func _pairs(_id: String) -> void:
-	var k := await g.play(Small2.Pairs.new({"head": "Eight pairs, in there somewhere", "n": 8 if g.robot == null else 4}))
+	var k := await g.play(Small2.Pairs.new({"head": "Six pairs, in there somewhere", "n": 6 if g.robot == null else 4}))
 	await g.talk([["Doris", "Not one left over! That's never HAPPENED!" if k > 0.6 else "There. That's a basket. You've got a good eye, once it's warmed up."], "She looks at the bottom of the basket. You can see the desert through it. There's a hole in it, and it goes all the way down.", ["Doris", "...Now, that wasn't there when I bought it."]])
 	g.give_tool("iron", "A patch, and a bit of heat. Don't press down, just think about it.")
 
