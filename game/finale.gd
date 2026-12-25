@@ -27,7 +27,7 @@ func steps() -> Array:
 		{"id": "ring", "goal": "Answer the phone", "sub": "They've all been switched off. One of them's ringing.", "at": "oldphone", "verb": "Pick it up", "hour": 15.0, "start": _phone_in, "do": _ring},
 		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in, "do": _listen},
 		{"id": "list10", "goal": "Read number ten", "sub": "Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
-		{"id": "how", "goal": "Ask how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": ["@Bev", "@Walt", "@Mavis"], "verb": "Ask", "do": _how},
+		{"id": "how", "goal": "Ask Bev how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": "@Bev", "do": _how},
 		{"id": "words", "goal": "Work out what to say", "sub": "Otis has got a pencil.", "at": "@Otis", "do": _words},
 		{"id": "sleep13", "goal": "Go to bed", "sub": "You say it over to yourself, on the way.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall13", "place": "hall", "goal": "Sit with Room 11 for a bit", "sub": "It's got something on its mind.", "at": "door11", "verb": "Knock", "do": _hall13},
@@ -135,11 +135,10 @@ func _list10(_id: String) -> void:
 		["Otis", "And it isn't only them, is it? It's all of us. What do WE say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
-func _how(id: String) -> void:
+func _how(_id: String) -> void:
 	Sound.play("pick", -10.0)
-	await g.talk({"@Bev": [["You", "If somebody'd missed the whole thing, Bev. If they'd slept through, and they thought everyone was cross. What'd you say?"], ["Bev", "I had a fella fall asleep in his eggs, hon. A trucker. Three hours. He came to, and he was so ashamed."], ["You", "What did you tell him?"], ["Bev", "I said, \"It's all right. You were tired.\" And he cried like a faucet."]],
-		"@Walt": [["You", "What do you say to somebody who thinks they're late, Walt?"], ["Walt", "Used to come in at all hours, me. Boilers. She'd leave the plate in the oven."], ["Walt", "She never said what time it was. She'd just say, \"Evening. There's no rush.\""], "He looks at his wrist. There's still nothing on it.", ["Walt", "Seems like a small thing. You try it. You try having somebody say it."]],
-		"@Mavis": [["You", "What would you want somebody to say, Mavis? If you thought you'd been a nuisance?"], ["Mavis", "I DO think I've been a nuisance, dear. I'm eighty-one. I think it about most things."], ["Mavis", "And Maureen said to me, the first night. I'd dropped my teeth in the ice machine. She said, \"We're so glad you stopped here.\""], ["Mavis", "I've not left since."]]}[id])
+	await g.talk([["You", "If somebody'd missed the whole thing, Bev. If they'd slept through, and they thought everyone was cross. What'd you say?"], ["Bev", "I had a fella fall asleep in his eggs, hon. A trucker. Three hours. He came to, and he was so ashamed."], ["You", "What did you tell him?"], ["Bev", "I said, \"It's all right. You were tired.\" And he cried like a faucet."],
+		["Bev", "But that's eggs. Walt's wife used to say, \"There's no rush.\" And Maureen says, \"We're so glad you stopped here.\" She said it to Mavis. Mavis only came in to use the phone."]])
 
 
 func _words(_id: String) -> void:
@@ -383,7 +382,7 @@ const TALK := {
 	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["I've had the vacancy sign on for thirty years. I'm wondering if it's big enough."], 15: ["Look at my hands. Look. Nothing in them."]},
 	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting post."], 14: ["Good... what is it? Afternoon! Good AFTERNOON! I've only ever read about those."], 15: ["I've put the kettle on. I didn't know what else you did."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from TULSA. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
-	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them."], 14: ["It walked round my shed. It could've walked on it. It went ROUND."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
+	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked round my shed. It could've walked on it. It went ROUND."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's the bandstand."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},
 	"Bev": {13: ["There's a cup out on the end of the counter, hon. A big one. In case."], 14: ["All the spoons are pointing EAST."], 15: ["I'm not saying goodbye to anybody. I'm saying what I always say. See you in the morning, hon."]},
 	"Kit": {13: ["I've been trying to do a postcard of it. I can't get it all in. I've got an ankle."], 14: ["That hat. It's got a bird's nest in the band. With BIRDS."], 15: ["I'm not keeping anything of today. I'm just going to have it."]},
@@ -392,7 +391,7 @@ const TALK := {
 	"Lou": {13: ["I've done forty miles of fence since breakfast. I've been taking it DOWN."], 14: ["New rule. If it's bigger than you, and it's being careful, you say thank you."], 15: ["Trail's closed. Trail's asleep."]},
 	"Doris": {13: ["What size do you think it takes? In a sock. Roughly. In acres."], 14: ["That hat wants a brush. I'd need a ladder. I'd need a HILL."], 15: ["I've aired everything. If they want a clean pair of sheets, there's Ohio."]},
 	"Pim": {13: ["I've got a HEADLINE. I'm not SAYING. It's the best one there's EVER been."], 14: ["I interviewed it. I shouted, \"HOW WAS THE WALK?\" It said, \"LONG.\" That's a QUOTE."], 15: ["I'm not writing today down. I'm LOOKING at it. I'll write it down TOMORROW."]},
-	"Mavis": {13: ["I knew that second verse, dear. I'd just thought I'd made it up."], 14: ["It winked at me. I'm eighty-one. I've still GOT it."], 15: ["I won't be a bit of trouble. I shall just lie here and be glad."]},
+	"Mavis": {13: ["I knew that second verse, dear. I'd just thought I'd made it up.", "I'd dropped my teeth in the ice machine, dear. And Maureen said, \"We're so glad you stopped here.\" I've not left since."], 14: ["It winked at me. I'm eighty-one. I've still GOT it."], 15: ["I won't be a bit of trouble. I shall just lie here and be glad."]},
 	"Leon": {13: ["Pool's got two tides in it now. They're saying hello."], 14: ["I waved my goggles. It waved a barn. It put it back."], 15: ["I'm going to float. If the whole valley budges up, I want to be the last to know."]},
 	"Flo": {13: ["Somebody who walked to BOTH OCEANS. I've got so many questions. They're all about boots."], 14: ["Its laces were undone. I did one. It took me all day."], 15: ["I always thought the good bit was getting there. It's when you get your boots off."]},
 	"Aldo": {13: ["Brian won't come down. He says he wants to be FIRST to say hello!"], 14: ["She's put the big umbrella up. The BEACH one. She said, \"It'll want some shade, a head like that.\" I love her SO MUCH!"], 15: ["We've got one bed, and one cloud, and one hot water bottle, and I'm not sore ANYWHERE!"]},
