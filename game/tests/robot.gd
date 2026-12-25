@@ -391,7 +391,11 @@ func _favors() -> void:
 					return
 			_use(q.at)
 			return
-	if Favors.ALL.keys().all(func(k: String) -> bool: return f.of(k).over() or not one.call(k)): return done()
+	if Favors.ALL.keys().all(func(k: String) -> bool: return f.of(k).over() or not one.call(k)):
+		if tried.has("after"): return
+		tried["after"] = true
+		_favors_after(Favors.ALL.keys().filter(func(k: String) -> bool: return one.call(k) and not f.of(k).brief))
+		return
 	if tried.get("days", 0) > 60: return fail("nobody's got anything: %s" % [G.flags.get("favors")])
 	if G.hour < 18.5: G.hour = 21.0
 	else:
@@ -399,6 +403,20 @@ func _favors() -> void:
 		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
 		tried["days"] = tried.get("days", 0) + 1
 	f.again()
+
+
+## What there is to say about it on the days that come after, till nobody's got anything new.
+func _favors_after(l: Array) -> void:
+	set_process(false)
+	for day_ in 3:
+		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+		g.story.favors.again()
+		for k: String in l:
+			var had: Array = []
+			for id: String in g.place.things.keys():
+				if (id.begins_with("f_") or id.begins_with("@")) and await g.story.favors.of(k).pressed(id): had.append(id)
+			if not had.is_empty(): print("AFTER ", k, ": ", had)
+	done()
 
 
 func _repairs() -> void:

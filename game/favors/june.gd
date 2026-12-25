@@ -8,6 +8,8 @@ const CARDS := {"post": "\"THE CONCIERGE. Short, in blue, and out in all weather
 const NOT := {"jukebox": "It's tall. It hums. But you give it a dollar, and it goes on and ON about it.", "bell": "It's short. But it's never been out in weather in its life.", "news": "Short, and out in all weathers. But it'd have asked who the letters were to. It'd have printed it.",
 	"bigpillow": "It's an enormous portion of something. It isn't soup.", "busstop": "It's out in all weathers. It's never once taken a letter. It's hardly ever taken a bus.", "truck": "Tall. Hums, in its sleep. She'd have mentioned the wheels.", "register": "It took your name. That's as far as it goes."}
 
+const BOX := Vector3(49.2, 0, 37.0)
+
 var _been := {}
 
 
@@ -42,6 +44,10 @@ func _found(id: String) -> void:
 
 func pressed(id: String) -> bool:
 	if id == "f_plate" and over():
+		if not st().has("wrote"): # it did listen, and one thing led to another
+			G.flags.favors[key]["wrote"] = all.today()
+			await g.talk(["The flag's up. There's one letter in there. You can see the envelope. It's to somebody with June's last name.", "It's been sealed, and opened, and sealed, and opened, and sealed. The mailbox hasn't said a word."])
+			return true
 		await g.talk([["\"BEST CONCIERGE.\" The mailbox has been standing up straighter.", "Somebody's polished it. It's got a nose print on it, about as high as June's nose.", "The flag's up. There isn't any mail. It's just up."][all.today() % 3]])
 		return true
 	if n() == 1 and NOT.has(id) and not _been.has(id):
@@ -49,18 +55,46 @@ func pressed(id: String) -> bool:
 		G.flags.favors[key]["tries"] = int(st().get("tries", 0)) + 1 # after a few, she'd only point
 		await g.talk([NOT[id]])
 		return true
+	if id == "@June" and over() and int(st().get("wrote", all.today())) < all.today() and not st().get("sister", false):
+		G.flags.favors[key]["sister"] = true
+		await g.talk([["June", "My sister's written back. We hadn't spoken since the year of the fondue."], ["You", "What does she say?"], "June puts her glasses on. Then she takes them off again, and holds it out for you to read.",
+			"\"YOUR LETTER. Late, by nineteen years. Sentimental. Two spelling mistakes. FIVE STARS.\"", ["June", "She's never given anything above a two. She's the strict one."]])
+		return true
 	if id != "@June" or not over() or int(st().day) == all.today() or st().get("said", false): return false
 	G.flags.favors[key]["said"] = true
 	await g.talk([["June", "I've been looking for that porter. I've taken my glasses off twice."], ["June", "I'm told that one can feel it going past. If one's lying down, and not marking anything."]] if not G.did("fifteen") else [["June", "That porter. I've worked out who it was. I've had to send away for more stars."]])
 	return true
 
 
+## She goes to mark it properly this time.
 func _told(id: String) -> void:
-	await g.talk([["You", "The concierge was the mailbox. The soup was the pool. And room service was the vending machine."], ["June", "...I told that mailbox about my sister."], ["You", "What did it say?"], ["June", "It didn't. It was extremely good about it."]])
-	var i := await g.ask("June", "I suppose they'll have to be corrected. What would YOU give a mailbox?", ["Five. It listened.", "One. It's a mailbox.", "Ask me with your glasses off."])
-	await g.talk([["June", ["It did. I've had that from nobody in Paris.", "That's what I'd have put. That's just what I'd have put. With my glasses on.", "(She takes them off, and looks at you.) ...You're a smudge. You're a very good one."][i]], ["June", "Sixty years of perfect eyesight, and nothing I looked at ever got more than a three. I take these off for two days, and I've a favorite mailbox."],
-		["June", "They'll stand. All of them. I'm having something made."]])
+	await g.talk([["You", "The concierge was the mailbox. The soup was the pool. And room service was the vending machine."], ["June", "...I told that mailbox about my sister."], ["You", "What did it say?"], ["June", "It didn't. It was extremely good about it."],
+		["June", "No. This won't do. I'll have to see it again. With my glasses ON."]])
+	await g.ui.fade(1.0, 0.4)
+	room_for(BOX + Vector3(1, 0, 1), 7.0, ["June", "Cal"])
+	g.put_you(BOX + Vector3(-1.5, 0, 0.9), 110.0)
+	park(BOX + Vector3(-4.2, 0, 1.6), 90)
+	var b := g.body("June") as Person
+	if b == null: b = s.town.p.person("June", BOX.x + 1.5, BOX.z + 0.6, 290)
+	b.position = BOX + Vector3(1.5, s.town.p.floor_at(BOX), 0.6)
+	b.face_to(BOX)
+	b.pose = "hold"
+	b.wear(Cast.look("June").merged({"glasses": "e8e0d0"}))
+	g.cam(BOX + Vector3(1.0, 0, 1.3), 5.2)
+	await g.ui.fade(0.0, 0.4)
+	await g.talk(["June has her glasses on, and her pen out. You're holding the cards.", ["June", "Paint: chipped. Posture: it leans. No chairs. No leaflets."], "She goes around the back. You can hear her not liking it.",
+		"She writes down a two. She looks at the mailbox. The mailbox is short, and in blue, and it's been out in all weathers.", "She crosses out the two. She writes a three, and crosses out the three.", ["June", "...Hold these, would you?"]])
+	b.wear(Cast.look("June"))
+	b.pose = "stand"
+	Sound.play("rustle", -10.0, 1.3)
+	await g.talk(["It's her glasses.", "She has another look. She's a good while over it."])
+	var i := await g.ask("June", "What would YOU give it?", ["Five. It listened.", "One. It's a mailbox.", "What's the most there is?"])
+	await g.talk([["June", ["It did. I never had that from anybody in Paris.", "Yes. That's what I'd put. With those on.", "Five. I've never had to look it up."][i]], "She holds the pen over the card. She moves it a bit to the left. She moves it back.",
+		["June", "You'd better write it. I can't see where the stars go."]])
+	await g.ui.fade(1.0, 0.4)
 	got(id, {"gave": i})
+	g.cam_back()
+	await g.ui.fade(0.0, 0.4)
 
 
 func dress() -> void: if n() == 3 and not waiting() or over(): add("f_plate", Vector3(49.5, 0, 37.55), 25, {"tucked": 0 if over() else 1}, "f_plate", "A small brass plate")

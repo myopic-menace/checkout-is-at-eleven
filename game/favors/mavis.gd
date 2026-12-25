@@ -11,7 +11,8 @@ func _init() -> void:
 		{"goal": "See who's been shaking Mavis's hand", "at": "@Mavis", "do": _asked},
 		{"at": THREE, "goals": {"@Gil": "Ask Gil what Mavis said yes to", "@Vera": "Ask Vera what Mavis said yes to", "@Walt": "Ask Walt what Mavis said yes to"}, "do": _what},
 		{"goal": "Break it to Mavis", "at": "@Mavis", "do": _broke},
-		{"goal": "Go to all of it at once", "at": "@Mavis", "dark": true, "wait": "Mavis has got plans by the ice machine, after dark. She's got all of them", "do": _night}]
+		{"goal": "Go to all of it at once", "at": "@Mavis", "dark": true, "wait": "Mavis has got plans by the ice machine, after dark. She's got all of them", "do": _night},
+		{"goal": "Mavis is on the telephone. See if she's all right", "at": "@Mavis", "later": true, "wait": "It'll be all over town by morning, about Mavis", "do": _rang}]
 
 
 func opens() -> bool: return G.did("back_hearing")
@@ -41,13 +42,14 @@ func _broke(id: String) -> void:
 
 
 func guests(extra: Dictionary) -> void:
+	if n() == 4 and not waiting() and not extra.has("Mavis"): extra["Mavis"] = [Calls.AT.x + 1.1, Calls.AT.z + 0.5, 285]
 	if n() != 3 or waiting(): return
 	for q: Array in [["Mavis", [43.4, 15.7, 40]], ["Walt", [41.0, 15.3, 60]], ["Vera", [45.6, 16.9, 300]], ["Gil", [45.4, 14.9, 330]]]: if not extra.has(q[0]): extra[q[0]] = q[1]
 
 
 func dress() -> void:
 	if n() == 3 and not waiting(): add("f_pillows", Vector3(43.0, 0, 17.3), 10)
-	if over(): add("f_pillows", Vector3(14.4, 0, 34.6), 80, {}, "f_pillows", "Eleven pillows")
+	if n() > 3: add("f_pillows", Vector3(14.4, 0, 34.6), 80, {}, "f_pillows", "Eleven pillows")
 
 
 func _night(id: String) -> void:
@@ -89,13 +91,38 @@ func _night(id: String) -> void:
 	g.cam_back()
 
 
+## You only hear the one side of it.
+func _rang(id: String) -> void:
+	park(Calls.AT + Vector3(3.6, 0, 2.6), 90)
+	g.cam(Calls.AT + Vector3(1.3, 0, 1.4), 5.4)
+	var m := g.body("Mavis") as Person
+	if m:
+		m.face_to(Calls.AT)
+		m.pose = "hold"
+	await g.talk(["It's her daughter. She's heard. You can tell that from here.", ["Mavis", "Yes, dear. ...Yes. ...In the dark, dear, with a spoon. ...Eleven."], "The telephone asks her something. It goes up at the end. It's the one about whether she's tired.",
+		["Mavis", "Lovely. And how's your mother?"], "The telephone doesn't say anything for quite a while. Then it says something small.", ["Mavis", "...Is she? ...Well. I should leave her to it, then."]])
+	Sound.play("clunk", -12.0, 1.3)
+	if m:
+		m.pose = "stand"
+		m.face_to(g.you.position)
+	await g.talk(["She hangs up. She pats it.", ["You", "You've had your ears in this whole time."], ["Mavis", "Pardon, dear?"]])
+	got(id)
+	g.cam_back()
+
+
 ## The ones who were there have got something to say about it, afterward.
 func pressed(id: String) -> bool:
-	if id == "f_pillows" and over():
+	if id == "f_pillows" and n() > 3:
 		await g.talk([["Eleven pillows, on easy terms. There's one dent, in the shape of somebody who enjoyed it.", "She's put a card on them. \"SCENE OF THE CRIME. PLEASE SIT.\"", "There are ten pillows. ...No. Eleven. One of them had its back to you."][all.today() % 3]])
 		return true
-	const AFTER := {"Vera": "She was so good that I've brought her back in chapter five. She says she's free.", "Gil": "I read somebody else the terms last night. They walked off at \"hereinafter\". It isn't the same."}
+	const AFTER := {"Vera": "She was so good that I've brought her back in chapter five. She says she's free.", "Gil": "I read somebody else the terms last night. They walked off at \"hereinafter\". It isn't the same.",
+		"Walt": "Thirty years I'd been thinking about a band. Now I've got one, there's a gap. I've started thinking about a boat."}
 	var who := id.trim_prefix("@")
+	if who == "Mavis" and over() and int(st().day) != all.today() and not who in st().get("said", []):
+		G.flags.favors[key].get_or_add("said", []).append(who)
+		await g.talk([["Mavis", "Can't stop, dear. I'm booked."],
+			"She shows you her appointment book. It's full. It's gone up the sides.", "\"MONDAY, band. TUESDAY, murdered (Vera). WEDNESDAY, Carol's coming to see. Mind she doesn't get tired.\""])
+		return true
 	if not over() or not AFTER.has(who) or who in st().get("said", []) or int(st().day) == all.today(): return false
 	G.flags.favors[key].get_or_add("said", []).append(who)
 	await g.talk([[who, AFTER[who]]])
