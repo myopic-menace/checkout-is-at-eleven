@@ -92,7 +92,7 @@ func tick(_dt: float) -> void: pass
 func _ten(_id: String) -> void:
 	await g.talk([["Maureen", "It's snoring. Have you heard? It's got HER in there, and it's SNORING."], ["You", "Is that good?"], ["Maureen", "Good? I slept till SIX. I've never slept till six in my life. There's always been one of us that stops up. My mother. Her mother. You'd sit in the office with a lamp, and you'd listen, in case it..."],
 		["You", "In case it what?"], ["Maureen", "D'you know, nobody ever said."], ["Maureen", "Well. It's got a light on. It's got something to hold. It doesn't want WATCHING. So I've told them all, the whole street. You've lived on top of the best beds in the country all your lives, and there's not one of you that's had a night in one. Staff rates."],
-		["Maureen", "Doris went first. She took her own pegs. And Walt's in 10."], ["You", "Isn't Cal in 10?"], ["Maureen", "Cal's in the lobby. He's in a chair. He's not NOTICED, love."]])
+		["Maureen", "Doris went first. She took her own pegs. And Walt's in 10."], ["You", "Isn't Cal in 10?"], ["Maureen", "Cal's outside it. In a chair. He's not NOTICED, love."]])
 
 
 func _doris(_id: String) -> void:

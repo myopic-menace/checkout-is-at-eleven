@@ -317,7 +317,7 @@ func _hall6(_id: String) -> void:
 # ---------------------------------------------------------------- the paper, and what they all say
 
 func news() -> Array:
-	return {4: ["THE YAWNER. Two for a dime. Or one, twice.", "SEA FOUND IN ROOM 4, LOST AGAIN, FOUND AGAIN.", "MAUREEN HAS A THINK. Witnesses describe it as \"quiet\".", "Lost: sea. Found: sea."],
+	return {4: ["THE YAWNER. Two for a dime. Or one, twice.", "SEA FOUND IN ROOM 4, LOST AGAIN, FOUND AGAIN.", "MAUREEN HAS A THINK. Witnesses describe it as \"quiet\"."] + ([] if not G.flags.has("whogone") else ["LAST HOUSEKEEPER: \"%s\" Says NEW housekeeper, who ought to know." % Days.THEORIES[int(G.flags.whogone) - 1]]) + [ "Lost: sea. Found: sea."],
 		5: ["THE YAWNER. Slightly damp.", "WHO DRANK THE POOL?", "Police have a suspect. We haven't got police. Lou has a suspect. Lou won't say.", "Weather: a ring round the valley, like on a bath."],
 		6: ["THE YAWNER. Cardigan number.", "DRAFT STOPS AFTER 111 YEARS.", "PILLOW FOUND GRAZING: \"SHE HAD LOVELY CORNERS,\" SAYS MAN.", "Letters: \"Sir, no complaints.\" B., Room 8. (We've had this framed.)"]}.get(G.day, ["THE YAWNER. Today's number.", ["ROOMS CLEANED, SAYS CART.", "GOOSE UPDATE: STILL A GOOSE.", "GUEST DREAMS SAME DREAM, BUT DIFFERENT, BUT SAME.", "MAN HAS NICE TIME. FULL STORY, PAGES 2 TO 9.", "ALL QUIET. TOO QUIET. NO, JUST QUIET."][int(G.flags.get("rested", 0)) % 5], "Weather: %s." % ["pillowy", "mostly hills", "a small amount of everything", "the usual breathing"][int(G.flags.get("rested", 0)) % 4]])
 

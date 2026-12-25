@@ -293,7 +293,7 @@ func notes() -> Array:
 	far += s.manner.notes()
 	for q: Array in [[Strays.KEEP, "Left on pillows, and kept: %d"], [Strays.BACK, "Left on pillows, and given back: %d"], [Strays.LOOSE, "Left on pillows, and set loose: %d"]]:
 		if s.strays.count(q[0]) > 0: far.append([q[1] % s.strays.count(q[0]), true])
-	if not s.rounds.sandbox.on(): far += After.so_far(s)
+	if not s.rounds.sandbox.on(): far += After.so_far(s) + s.days.hallway.notes()
 	var out := []
 	for q: Array in [["Today", now_], ["People", folk], ["Things to find", find], ["So far", far]]:
 		if not q[1].is_empty(): out += [[q[0], false, "", true]] + q[1]
@@ -533,11 +533,12 @@ func hall() -> Place:
 	for i in range(0, LONG - 8, 5): # the same, over and over, so that nobody can tell where they are
 		var z := 4 + i
 		var ten := (i / 5) % 2 == 0
-		add("d_halldoor", 2.08, z + 1.0, 90, {"n": 10 if ten else 12})
+		s.days.hallway.door(p, z + 1, ten)
 		if ten: add("tube", 4.5, z + 1.0, 0, {"lc": "ffc878", "e": 1.5, "r": 6.5}, {"y": 0.05}) # only the light of it: there's no ceiling to see it hang from
 		else: add("d_sconce", 2.1, z + 3.4, 90)
 	p.spots = {"in": Vector3(4.5, 0, LONG - 12)}
 	loops = 0
+	s.days.hallway.build(p)
 	p.finish()
 	return p
 
@@ -545,25 +546,28 @@ func hall() -> Place:
 const HALLWAY := ["This motel doesn't have a hallway.", "10. 12. 10. 12.", "It's carpet. It's a bit warm. It's going up and down, very slowly, about as much as a chest does.", "10. 12. The cart isn't with you. You hadn't noticed it go.", "Something is humming the jukebox song.", "There's no way of telling how long you've been walking. Long enough to have opinions about the wallpaper."]
 
 
-func hall_long() -> int: return 2 + G.day if G.day < 4 else 2 # it knows you by now
+const ROUNDS := 3 # how many times, on the first night. After that it knows you: see hallway.gd
 
 
 ## Walk far enough and it moves you back, without a word. After enough of that, there's an end to it.
 func tick_hall(dt: float) -> void:
 	_breath += dt
 	if g.place != p or not is_instance_valid(p): return
+	if s.days.hallway.night() > 1:
+		s.days.hallway.tick(dt)
+		return
 	g.stage.want_zoom = 11.0 + sin(_breath * 0.8) * 0.35
-	if g.you.position.z > 34.0 or loops > hall_long(): return
+	if g.you.position.z > 34.0 or loops > ROUNDS: return
 	loops += 1
-	if loops <= hall_long():
+	if loops <= ROUNDS:
 		var by := Vector3(0, 0, 30)
 		g.you.position += by
 		g.stage.focus += by
 		for i in g.route.size(): g.route[i] += by
-		if loops - 1 < HALLWAY.size(): g.bark(HALLWAY[(loops + G.day - 2) % HALLWAY.size()])
+		if loops - 1 < HALLWAY.size(): g.bark(HALLWAY[loops - 1])
 		p.look_round(g.you.position)
-		if loops == hall_long():
-			add("d_halldoor", 4.5, 26.0, 0, {"n": 11, "end": 1, "open": G.day == 3}, {"id": "door11", "name": "Room 11", "look": ".", "free": true})
+		if loops == ROUNDS:
+			add("d_halldoor", 4.5, 26.0, 0, {"n": 11, "end": 1}, {"id": "door11", "name": "Room 11", "look": ".", "free": true})
 			p.things["door11"].reach = 2.0
 			p.block(Vector3(4.5, 0, 25.7), Vector3(5, 3, 0.4))
 			p._mark_paths()

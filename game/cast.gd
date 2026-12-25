@@ -16,6 +16,7 @@ const LOOKS := {
 	"Gil": {"skin": "e08a70", "hair": "a88858", "hair_style": "ring", "beard": "tache", "hat": "visor", "top": "e08a7a", "pat": 16, "legs": "7a9ac0", "shorts": true, "belly": 0.7, "sandals": true, "tall": 0.98, "ink": "9af0a0"},
 	"Dr. Lindqvist": {"skin": "f0c8ac", "hair": "d8d0c0", "hair_style": "long", "coat": "f4f0e8", "top": "5a7ab0", "pat": 8, "legs": "5a7ab0", "shoes": "e88aa0", "tall": 1.04, "ink": "c0e0ff"},
 	"Pim": {"skin": "f0bc98", "hair": "c8602a", "hair_style": "short", "hat": "bikehelmet", "top": "4a6a90", "legs": "8a7a58", "shorts": true, "socks": "f0f0f0", "shoes": "f0c040", "tall": 0.68, "ink": "ffb070"},
+	"The Driver": {"skin": "9a6a4c", "hair": "8a8480", "hair_style": "ring", "beard": "tache", "hat": "cap", "top": "8aa0b8", "legs": "3a3a4a", "tie": "2a3a5a", "shoes": "2a2420", "tall": 1.0, "ink": "d0c890"},
 	# with a dream each
 	"Harlan": {"skin": "7a4e36", "hair": "5a5450", "beard": "full", "hair_style": "short", "top": "b83a2a", "pat": 16, "legs": "3a4a6a", "belly": 0.8, "shoes": "4a3424", "tall": 1.08, "ink": "ff9a80"},
 	"Odette": {"skin": "f0c4a4", "hair": "1c1618", "hair_style": "long", "coat": "c02a2a", "top": "e8d0a8", "legs": "2a2430", "shoes": "1c1420", "tall": 1.0, "ink": "ff8a90"},
