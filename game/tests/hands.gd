@@ -1488,6 +1488,7 @@ func oneday() -> void:
 	G.tips = 7.25
 	G.done("dream_breakfast")
 	G.done("dream_dog")
+	OS.delay_msec(1100) # saves are stamped to the second, and the one before this was somebody else's
 	G.save()
 	var home := G.path
 	var was := JSON.stringify(G.saved())
