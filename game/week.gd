@@ -22,7 +22,7 @@ func steps() -> Array:
 		{"id": "dotty", "goal": "See how Dotty is", "at": "@Dotty", "cart": true, "day": 4, "hour": 11.0, "do": _dotty},
 		{"id": "doris", "goal": "Help Doris", "sub": "There's shouting in the laundry.", "at": "@Doris", "hour": 14.5, "do": _doris},
 		{"id": "mittens", "goal": "Catch nine mittens", "sub": "Washer 2's had a litter.", "start": _mittens, "live": _catching, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _mittened},
-		{"id": "slip", "goal": "See what's come through the mail slot", "sub": "It's in the lobby, with Otis. It brought the mail slot with it.", "at": "@Otis", "hour": 20.5, "do": _slip},
+		{"id": "slip", "goal": "See what's come through the mail slot", "sub": "Otis has got it in the lobby. It brought the mail slot with it.", "at": "@Otis", "hour": 20.5, "do": _slip},
 		{"id": "water", "goal": "Fetch a glass of water", "sub": "A big one. You'd better ask the pool.", "at": "pool", "verb": "Fill it up", "do": _water},
 		{"id": "sleep4", "goal": "Go to bed", "sub": "Careful. It's a full glass.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall4", "place": "hall", "goal": "Take it to Room 11", "sub": "Two hands. Don't run.", "at": "door11", "verb": "Leave it outside", "do": _hall4},
@@ -253,7 +253,7 @@ func _corner(_id: String) -> void:
 
 func _tuckin(_id: String) -> void:
 	g.cam(Vector3(92, -2, 26), 32.0)
-	await g.talk(["It's flapping. You've always thought it was the flag.", "It's about an acre of ground, with pines on it, and one corner's come untucked and is hanging down into the Gap.", "Well. You've done smaller. You've done ones with people from Ohio in them."])
+	await g.talk(["It's flapping. You've always thought it was the flag.", "An acre of ground, with pines on it, has come untucked at one corner and is hanging down into the Gap.", "Well. You've done smaller. You've done ones with people from Ohio in them."])
 	await g.play(Small.Bed.new({"who": "the valley"}))
 	g.stage.shake = 0.8
 	Sound.play("boom", -8.0, 0.6)
@@ -359,7 +359,7 @@ const TALK := {
 	"Doris": {4: ["You bring me any odd socks, dear. I've got a drawer. It sighs."], 5: ["All nine mittens took a bottle. I'm beat."], 6: ["No draft! I can peg out facing EITHER WAY!"]},
 	"Pim": {4: ["Front page is \"WET\". Page two is \"WHY\"."], 5: ["I measured the pool with a goose. It's one goose down."], 6: ["I've been asked to cover EVERYTHING. That's my whole BEAT!"]},
 	"Mavis": {4: ["Still here! I've extended.", "I dreamed I was in the parking lot. I was very good at it."], 5: ["My teeth moved an inch in the glass. I said good morning to them."], 6: ["I've taken my curlers out. I feel like a flag."]},
-	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["It's an inch shallower and it's still up to my neck. That's friendship."]},
+	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["An inch shallower, and it's still up to my neck. That's friendship."]},
 	"Flo": {4: ["I waved from the top. Did you see? It waved back. The trees did."], 5: ["Sat down for ten minutes. ELEVEN, now."], 6: ["I've got a blister. From a BENCH. I've never been so proud."]},
 	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["It's a cloud! It's over my bed! It's called Brian!"]},
 	"June": {4: ["Five stars. Don't tell anyone."], 5: ["The snow under Room 7's door is crisp, seasonal, and in my shoe."], 6: ["Eleven."]},

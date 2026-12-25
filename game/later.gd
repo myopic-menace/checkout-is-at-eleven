@@ -186,12 +186,12 @@ func _ear(id: String) -> void:
 
 func _list5(_id: String) -> void:
 	await g.talk(["\"5. COULD SOMEBODY LEAVE A LIGHT ON.\"", ["Otis", "I went and switched on everything we've got. The ice machine. The toaster. The big sign, so they could read it. It was very polite about it."], "Underneath, smaller: \"THAT'S LOVELY. ONLY IT'S NOT FOR ME.\"", ["You", "It's for the other one. So they can find the place."], ["Otis", "It'd have to be some light. You'd have to see it from Nebraska."],
-		["The Cart", "(squeak.)"], "It's come in from the lot by itself. It's got something under its towels. It's been there all week, glowing. You'd got so used to it you'd stopped looking.", ["You", "The moon?"], ["The Cart", "(squeak, and it nudges you with it)"], ["Otis", "...Is that ours?"]])
+		["The Cart", "(squeak.)"], "It's come in from the lot by itself. Something's glowing, under the towels. It's been there all week, and you'd stopped looking.", ["You", "The moon?"], ["The Cart", "(squeak, and it nudges you with it)"], ["Otis", "...Is that ours?"]])
 
 
 func _light(_id: String) -> void:
 	g.cam(Vector3(90, 2, 30), 30.0)
-	await g.talk(["It's only a small moon. It weighs about as much as a melon. It got left in a pocket, probably.", "You hang it on the end of the last fence post, where the road stops."])
+	await g.talk(["A small moon weighs about as much as a melon. This one got left in a pocket, probably.", "You hang it on the end of the last fence post, where the road stops."])
 	hang_moon()
 	Sound.play("chime")
 	Sound.play("whale", -12.0, 1.2)
@@ -204,7 +204,7 @@ func _light(_id: String) -> void:
 ## The moon the cart had, on the last post.
 func hang_moon() -> void:
 	if s.town.p.things.has("ourmoon"): return
-	s.town.add("d_littlemoon", 92.0, 38.0, 60, {}, {"y": 1.5, "s": 1.5, "id": "ourmoon", "name": "The moon", "look": "It's ours. It's only a small one. It's doing its best, and it's plenty.", "free": true})
+	s.town.add("d_littlemoon", 92.0, 38.0, 60, {}, {"y": 1.5, "s": 1.5, "id": "ourmoon", "name": "The moon", "look": "That's ours. It's only small. It's doing its best, and it's plenty.", "free": true})
 	s.town.p.things["ourmoon"].at = Vector3(90.6, 0, 37.6)
 
 
@@ -352,7 +352,7 @@ func news() -> Array:
 const TALK := {
 	"Maureen": {7: ["Nobody ASKED it. A hundred and eleven years. We should be ashamed of ourselves. Have a cookie."], 8: ["Two cups. Two saucers. I've been growing a FERN in one."], 9: ["I've put a card in the window. NO VACANCIES, BUT WE'LL MANAGE."]},
 	"Otis": {7: ["It did a little star by the goose. I've had bosses who never did me a star."], 8: ["I'm on NO coffees. I just stand here, and I'm AWAKE. Is this what it's like?"], 9: ["I read number six four times. I had to go and stand in the ice."]},
-	"Nell": {7: ["Room 11 called down, and asked for nothing. It just said, \"Goodnight, Nell.\" It knows my NAME."], 8: ["It's that long-distance line again. It's not just wind, now. It's wind and HUMMING."], 9: ["I've had Kansas, I've had Iowa, and I've had a ship."]},
+	"Nell": {7: ["Room 11 called down, and asked for nothing. It just said, \"Goodnight, Nell.\" It knows my NAME."], 8: ["That long-distance line's lit up again. It isn't just wind, now. It's wind and HUMMING."], 9: ["I've had Kansas, I've had Iowa, and I've had a ship."]},
 	"Walt": {7: ["It hummed, and every pipe in the place hummed back. I've been trying to get that B flat out for YEARS. It was on purpose."], 8: ["I'm no singer. I came in on \"hmm\". I'm told it was a good \"hmm\"."], 9: ["I've oiled the gate. I've oiled all the gates. I've oiled a few things that aren't gates."]},
 	"Mae": {7: ["The big pie's done. It's taking up the clinic. It's got a PULSE, but that's the clinic."], 8: ["My mom's song. I sang it to the pie, and it ROSE."], 9: ["Two pies, now. If there's two of them. I'm not having anybody SHARE."]},
 	"Bev": {7: ["You did good with those plates, hon. June left a tip. It said, \"Keep going.\""], 8: ["All those years it just went round. I never thought to wonder who'd stopped."], 9: ["I've left the coffee on, too. It's a long walk, from wherever."]},

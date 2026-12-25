@@ -42,12 +42,12 @@ func steps() -> Array:
 	out += [
 		{"id": "otis2", "goal": "See how Otis is", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
 		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven. It's the last one. Otis hasn't read it. He wanted to wait for you.", "at": "@Otis", "hour": 20.0, "do": _list11},
-		{"id": "wave", "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. There's a hill. It's got a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
+		{"id": "wave", "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
 		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall14", "place": "hall", "goal": "Tell Room 11 they're nearly here", "sub": "Take a breath first. Take two.", "at": "door11", "verb": "Tell it", "do": _hall14},
 		# ------------------------------------------------ day fifteen
 		{"id": "fifteen", "goal": "Find out where Maureen is", "sub": "There's nobody on the desk. There's a note.", "at": "@Otis", "day": 15, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day fifteen", "Checkout is at eleven"), "do": _fifteen},
-		{"id": "last12", "goal": "Clean Room 12", "sub": "It's Maureen. She's put the DO NOT DISTURB on. She's put it on UPSIDE DOWN.", "at": "door12", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("china", "The China Marsh")}]
+		{"id": "last12", "goal": "Clean Room 12", "sub": "Maureen's in it. She's put the DO NOT DISTURB on UPSIDE DOWN.", "at": "door12", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("china", "The China Marsh")}]
 	out += d._dream("china")
 	out += [
 		{"id": "maureen2", "goal": "See how Maureen is", "at": "@Maureen", "cart": true, "day": 15, "hour": 11.0, "do": _maureen},
@@ -131,7 +131,7 @@ func _listen(id: String) -> void:
 
 
 func _list10(_id: String) -> void:
-	await g.talk(["It's right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're cross."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
+	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're cross."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
 		["Otis", "And it isn't only them, is it? It's all of us. What do WE say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
@@ -367,7 +367,7 @@ func ending() -> void:
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
 	Sound.music("motel")
-	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. It's got a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
+	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
 
 
 # ---------------------------------------------------------------- the paper, and what they all say
@@ -385,7 +385,7 @@ const TALK := {
 	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked round my shed. It could've walked on it. It went ROUND."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's the bandstand."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},
 	"Bev": {13: ["There's a cup out on the end of the counter, hon. A big one. In case."], 14: ["All the spoons are pointing EAST."], 15: ["I'm not saying goodbye to anybody. I'm saying what I always say. See you in the morning, hon."]},
-	"Kit": {13: ["I've been trying to do a postcard of it. I can't get it all in. I've got an ankle."], 14: ["That hat. It's got a bird's nest in the band. With BIRDS."], 15: ["I'm not keeping anything of today. I'm just going to have it."]},
+	"Kit": {13: ["I've been trying to do a postcard of it. I can't get it all in. I've got an ankle."], 14: ["There's a bird's nest in that hatband. With BIRDS."], 15: ["I'm not keeping anything of today. I'm just going to have it."]},
 	"Gil": {13: ["WORLD'S LARGEST HAT. I've got the sign done. I'm not going to put it up till I've asked."], 14: ["I asked it. I shouted. It took it OFF to me. I had to sit down."], 15: ["I've given the whole shop away. There's one magnet left. It's shaped like a yawn. You have it."]},
 	"Dr. Lindqvist": {13: ["Both needles are pointing at each other. They are trembling. I have had to look away."], 14: ["I have done the math, for how far it walked. Then I did the math for why. It is a much bigger number."], 15: ["I have put away my machine. If there is anything to know, it will tell me. Or it will not. How LOVELY."]},
 	"Lou": {13: ["I've done forty miles of fence since breakfast. I've been taking it DOWN."], 14: ["New rule. If it's bigger than you, and it's being careful, you say thank you."], 15: ["Trail's closed. Trail's asleep."]},

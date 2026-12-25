@@ -27,7 +27,7 @@ func steps() -> Array:
 	out += [
 		{"id": "walt2", "goal": "See how Walt is", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
 		{"id": "list7", "goal": "Read number seven", "sub": "Otis says it isn't asking for anything. He's read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
-		{"id": "pegs", "goal": "Peg out the big one", "sub": "It's a pillowcase. It was a circus tent. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Peg it", "do": _peg},
+		{"id": "pegs", "goal": "Peg out the big one", "sub": "The pillowcase used to be a circus tent. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Peg it", "do": _peg},
 		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall10", "place": "hall", "goal": "Say thank you to Room 11", "sub": "It did a whole pillowcase. With one finger.", "at": "door11", "verb": "Say thank you", "do": _hall10},
 		# ------------------------------------------------ day eleven
@@ -167,7 +167,7 @@ func _peg(id: String) -> void:
 	t.tween_property(_finger, "position:y", 0.0, 3.0 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)
 	t.parallel().tween_property(wash, "position:y", 1.6, 3.0 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)
 	await g.wait(3.2)
-	await g.talk(["It comes up in the middle of the pool, one finger, about as big as a grain silo. It's got a very clean nail.", "It finds the line. It lifts. It does it the way you'd lift up a cat's chin.", ["Doris", "..."], ["Doris", "Left a bit, dear."], "It goes left a bit.", ["Doris", "THERE. Oh, that's perfect. That'll be dry by morning. Aren't you good?"],
+	await g.talk(["It comes up in the middle of the pool, one finger, about as big as a grain silo, with a very clean nail.", "It finds the line. It lifts. It does it the way you'd lift up a cat's chin.", ["Doris", "..."], ["Doris", "Left a bit, dear."], "It goes left a bit.", ["Doris", "THERE. Oh, that's perfect. That'll be dry by morning. Aren't you good?"],
 		"The finger doesn't know what to do with itself. It goes slightly pink."])
 	g.cam_back()
 
@@ -244,7 +244,7 @@ func _woken(_id: String) -> void:
 	g.cam(Vector3(66, 0, 42), 34.0)
 	Sound.play("boom", -4.0, 0.5)
 	g.stage.shake = 1.0
-	await g.talk(["It starts at the gas pump end, and it goes right the way along, under everybody's shoes. FZZZZZZZZZZ.", "And Main Street wiggles its toes.", "It's only a bit. It's about four feet. The diner goes up and comes down, and the pie case goes \"ting\".", ["Bev", "Nobody SPILLED! Did you see that? Nobody SPILLED!"], "There's a sigh, from everywhere. Somebody's got the last boot off.",
+	await g.talk(["It starts at the gas pump end, and it goes right the way along, under everybody's shoes. FZZZZZZZZZZ.", "And Main Street wiggles its toes.", "Only a bit. About four feet. The diner goes up and comes down, and the pie case goes \"ting\".", ["Bev", "Nobody SPILLED! Did you see that? Nobody SPILLED!"], "There's a sigh, from everywhere. Somebody's got the last boot off.",
 		["Mavis", "Well, I think that's the best dance we've ever had."], ["Leon", "Same time tomorrow?"], "And then the road goes \"pop\"."])
 	g.postcard()
 	_toe_out()
@@ -266,7 +266,7 @@ func _toe_out() -> void:
 
 
 func _toe(_id: String) -> void:
-	await g.talk(["It's about the size of a car. It's got gooseflesh. You can see that it'd rather be back in.", ["Doris", "It's caught cold, dear. Look at it. It's blue round the edges."], ["Lou", "We can't push it. That's four counties of leg."]])
+	await g.talk(["You didn't know a toe could have gooseflesh. You can see that it'd rather be back in.", ["Doris", "It's caught cold, dear. Look at it. It's blue round the edges."], ["Lou", "We can't push it. That's four counties of leg."]])
 	var i := await g.ask("You", "It's looking at you. It's a toe, and it's looking at you.", ["Put a towel on it", "Ask Doris for a sock", "Just hold it for a bit"])
 	G.flags["toe"] = i + 1
 	if i < 2:
@@ -295,8 +295,8 @@ func _suspects(_id: String) -> void:
 
 func _suspect(id: String) -> void:
 	match id:
-		"sus0": await g.talk(["It's a vacuum cleaner. It's as tall as you are, and there's a brass plate on it. CONSTANCE.", ["You", "This is Constance?"], ["Pim", "She ate a wedding veil. Maureen was IN it."], "So that's why nobody discusses her.", ["Pim", "She was here in June, though. And she's got a motive. She's got ATTACHMENTS."], ["You", "Can she write?"], ["Pim", "I gave her a pencil. We haven't got it any more."]])
-		"sus1": await g.talk([["You", "The goose doesn't begin with C."], ["Pim", "We don't KNOW that. It won't give its name. It might be a Carol."], "It's got a pencil in its beak. It's your pencil. You hadn't noticed it go.", "You try one of the shoes against its foot. It's about right, for width.", "The goose says nothing. It's very good at it.", ["Pim", "It's not got an alibi, either. It's just got a LOOK."]])
+		"sus0": await g.talk(["It's a vacuum cleaner. She's as tall as you are, and there's a brass plate on her. CONSTANCE.", ["You", "This is Constance?"], ["Pim", "She ate a wedding veil. Maureen was IN it."], "So that's why nobody discusses her.", ["Pim", "She was here in June, though. And she's got a motive. She's got ATTACHMENTS."], ["You", "Can she write?"], ["Pim", "I gave her a pencil. We haven't got it any more."]])
+		"sus1": await g.talk([["You", "The goose doesn't begin with C."], ["Pim", "We don't KNOW that. It won't give its name. It might be a Carol."], "There's a pencil in its beak. It's your pencil. You hadn't noticed it go.", "You try one of the shoes against its foot. It's about right, for width.", "The goose says nothing. It's very good at it.", ["Pim", "It's not got an alibi, either. It's just got a LOOK."]])
 		_: await g.talk(["Cal's asleep in his chair. He's got gray socks on. He hasn't got any shoes on.", "There's a pair of shoes right next to him. They're size nine. They weren't there yesterday.", ["Pim", "They came by THEMSELVES. I saw them at the crossing. They looked both ways."], ["Cal", "...zzz... five more minutes... zzz..."], ["You", "Pim."], ["Pim", "I know! That's what I thought! But he can't be STAFF. He's a guest. He's on the bill. Maureen's been charging him every night since JUNE."]])
 
 
@@ -310,7 +310,7 @@ func _accuse(_id: String) -> void:
 
 func _hall11(_id: String) -> void:
 	await g.talk([["You", "How's the foot?"], ["Room 11", "...oh, much better. thank you. was that everybody?"], ["You", "Everybody. Mavis did it in her slippers."], ["Room 11", "...i felt that one. that was a nice one..."]] + ([] if not G.flags.has("toe") else [[["Room 11", "...and somebody put a napkin on my toe. and a cardigan. i've still got the cardigan. it's ever so small..."], ["You", "She says to keep it."]], [["Room 11", "...is it for keeps? the sock?..."], ["You", "It's yours. It always was. Doris has got the other one."], ["Room 11", "...i wondered where those went..."]], [["Room 11", "...and somebody was holding it. my toe..."], ["You", "That was me. Well. It was me first."], ["Room 11", "...nobody's ever done THAT..."]]][int(G.flags.toe) - 1]) + [ ["Room 11", "...i've been thinking. if my foot's woken up..."], ["You", "Yes."],
-		["Room 11", "...then the rest of me'll be along."], "It's very quiet. You hadn't wanted to be the one to say it.", ["Room 11", "...it's nearly eleven, isn't it?"], ["You", "It's nearly eleven."]])
+		["Room 11", "...then the rest of me'll be along."], "Neither of you says anything. You hadn't wanted to be the one to say it.", ["Room 11", "...it's nearly eleven, isn't it?"], ["You", "It's nearly eleven."]])
 	Sound.play("sleep", 0.0, 0.6)
 	await g.talk([["Room 11", "...i don't want to roll over on anybody..."], ["You", "We'll think of something. That's what housekeeping's for."], ["Room 11", "...all right..."], ["Room 11", "...they'll be hungry, too, when they get here. they never stop for lunch..."]])
 	await s.days._wake()
@@ -383,7 +383,7 @@ func _served(_id: String) -> void:
 	await g.wait(1.0)
 	Sound.play("munch", 4.0, 0.4)
 	g.stage.shake = 0.6
-	await g.talk(["Nobody says anything. Everybody's looking at the water.", "The mesas lift up. They hold it. They come all the way down, like somebody's shoulders.", "Then the dish comes back up. It's clean. It's been washed. It's got a daisy in it, the size of a cartwheel.", ["Mae", "..."], ["Mae", "It had the plain bit first."], ["Mae", "...I'd better start another one. There's two of them."]])
+	await g.talk(["Nobody says anything. Everybody's looking at the water.", "The mesas lift up. They hold it. They come all the way down, like somebody's shoulders.", "Then the dish comes back up. Somebody's washed it. There's a daisy in it, the size of a cartwheel.", ["Mae", "..."], ["Mae", "It had the plain bit first."], ["Mae", "...I'd better start another one. There's two of them."]])
 	g.cam_back()
 
 
