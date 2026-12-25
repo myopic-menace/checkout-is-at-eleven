@@ -164,6 +164,8 @@ func _bottom(_id: String) -> void:
 	after("bag_ride")
 	await g.talk([["The Zipper", "I DID it! I'm at the BOTTOM! There's nothing DOWN here! It's just WARM!"], "It is, too. It's warm like the inside of a loaf. The draft's gone. Way back up the valley, Cal turns over, and says \"ahh\".", ["The Zipper", "Hang on. That's funny. There's another set of teeth."], ["You", "Where?"], ["The Zipper", "On the OUTSIDE. All down the edge. They don't go to anything. They look as if they're waiting for..."], "It stops.",
 		["The Zipper", "I'm half a ZIPPER."]])
+	var i := await g.ask("You", "(It's taking this quite hard. It's got a lot of teeth to grit.)", ["\"You're all zipper to me.\"", "\"Which half?\"", "\"Half of something big, though.\""])
+	await g.talk([[["The Zipper", "That's KIND. It's not TRUE. But it's KIND."]], [["The Zipper", "I'd always thought, the GOOD half."]], [["The Zipper", "...Look at the SIZE of me. And that's only HALF."]]][i])
 
 
 func _spare(_id: String) -> void:
