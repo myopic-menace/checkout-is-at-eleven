@@ -26,7 +26,7 @@ func _asked(id: String) -> void:
 	await g.talk([["Sol", "(whispering) I had the picture developed. It's the one of you, picking the camera up."], ["You", "Didn't it come out?"], ["Sol", "(whispering) It came out beautifully. You're in focus. You're in the middle. So who was HOLDING it?"],
 		"You look. It's a good picture. It's been taken from about eight inches off the ground.", ["Sol", "(whispering) What's eight inches tall, and knows about light?"]])
 	var i := await g.ask("Sol", "(whispering) Think.", ["A cat.", "A very short tourist.", "A pillow."])
-	await g.talk([["Sol", "(whispering) " + ["Cats won't do portraits. They've no interest in anybody else's good side.", "There's one in Room 10. I asked. He'd have got more sky in, he says.", "Don't. Don't say it unless you mean it."][i]], ["Sol", "(whispering) Take it back. Tonight. Put it down exactly where you found it, and walk away, and don't look around. They can tell."]])
+	await g.talk([["Sol", "(whispering) " + ["Cats won't do portraits. They have no interest in anybody else's good side.", "There's one in Room 10. I asked. He'd have got more sky in, he says.", "Don't. Don't say it unless you mean it."][i]], ["Sol", "(whispering) Take it back. Tonight. Put it down exactly where you found it, and walk away, and don't look around. They can tell."]])
 	got(id, {"guess": i})
 
 
