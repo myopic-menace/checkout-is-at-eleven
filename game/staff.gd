@@ -116,8 +116,8 @@ func tick(_dt: float) -> void:
 # ---------------------------------------------------------------- day ten
 
 func _ten(_id: String) -> void:
-	await g.talk([["Maureen", "It's snoring. Have you heard? It's got her in there, and it's snoring."], ["You", "Is that good?"], ["Maureen", "Good? I slept till six. I've never slept till six in my life. There's always been one of us that stops up. My mother. Her mother. You'd sit in the office with a lamp, and you'd listen, in case it..."],
-		["You", "In case it what?"], ["Maureen", "D'you know, nobody ever said."], ["Maureen", "Well. It's got a light on. It's got something to hold. It doesn't want watching. So I've told them all, the whole street. You've lived on top of the best beds in the country all your lives, and there's not one of you that's had a night in one. Staff rates."],
+	await g.talk([["Maureen", "It's snoring. Have you heard? It's got her in there, and it's snoring."], ["You", "Is that good?"], ["Maureen", "Good? I slept till six. I've never slept till six in my life."], ["Maureen", "There's always been one of us that stops up. My mother. Her mother. You'd sit in the office with a lamp, and you'd listen, in case it..."],
+		["You", "In case it what?"], ["Maureen", "D'you know, nobody ever said."], ["Maureen", "Well. It's got a light on. It's got something to hold. It doesn't want watching."], ["Maureen", "So I've told them all, the whole street. You've lived on top of the best beds in the country all your lives, and there's not one of you that's had a night in one. Staff rates."],
 		["Maureen", "Doris went first. She took her own clothespins. And Walt's in 10."], ["You", "Isn't Cal in 10?"], ["Maureen", "Cal's outside it. In a chair. He's not noticed, love."]])
 
 
@@ -151,7 +151,9 @@ func _line() -> void:
 		t.add("d_bigpeg", [21.6, 29.0, 36.4][i], 28.2, 0, {}, {"id": "peg%d" % i, "name": "A peg", "free": true})
 	if not G.did("doris_line"):
 		G.done("doris_line")
+		g.cam(Vector3(30.4, 0.6, 28.4), 14.0)
 		await g.talk([["Doris", "It's for her, dear. The pillow. She can't lie on it bare, she'll go shiny."], ["Doris", "I've got three pegs. They came off a tent. You do those, and I'll hold my breath."]])
+		g.cam_back()
 
 
 func _peg(id: String) -> void:
@@ -207,7 +209,7 @@ func _printed(on: bool, tape: bool) -> void:
 func _elevens(_id: String) -> void:
 	g.cam(POOL + Vector3(1, 0, 0), 15.0)
 	await g.talk([["Maureen", "There's a fingerprint on my pool."], "She lets go of the tape. It goes back in its box, all nine feet of it.", ["Maureen", "Nine by six. And that's only the MIDDLE."], ["You", "It was helping with the laundry."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it fenced."], "She's got a calendar out. She looks at the day. She turns it around, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
-		["Maureen", "I've not got my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging himself. And the doctor's in 4, and she told me she's only going in to take readings. She had her pajamas on, love. They've got needles on them."]])
+		["Maureen", "I've not got my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging himself."], ["Maureen", "And the doctor's in 4, and she told me she's only going in to take readings. She had her pajamas on, love. They've got needles on them."]])
 	g.cam_back()
 
 
@@ -343,7 +345,7 @@ func _hall11(_id: String) -> void:
 
 func _twelve(_id: String) -> void:
 	await g.talk([["You", "It's waking up."], ["Maureen", "I know, love. My house moved eighteen inches. I've got a new view. It's nicer."], ["You", "It's worried it'll roll over on us."], ["Maureen", "Is it?"], "She sits down. She doesn't do it because she's frightened. She does it the way you do when somebody's given you something.",
-		["Maureen", "All those years, I lay there thinking, what if it hurts us. And it's lying there thinking the same."], ["Maureen", "...I don't know what we do. I don't. But I know that you don't do it on an empty stomach. Mae's in 6. Bev's in 7. The diner's got a sign up. It says \"HELP YOURSELF\". It's chaos. Somebody's made a trifle."]])
+		["Maureen", "All those years, I lay there thinking, what if it hurts us. And it's lying there thinking the same."], ["Maureen", "...I don't know what we do. I don't. But I know that you don't do it on an empty stomach."], ["Maureen", "Mae's in 6. Bev's in 7. The diner's got a sign up. It says \"HELP YOURSELF\". It's chaos. Somebody's made a trifle."]])
 
 
 ## Mae's asleep and Bev's asleep, and there are eleven people in there with a whisk.

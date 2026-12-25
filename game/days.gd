@@ -207,7 +207,7 @@ func _why(id: String) -> void:
 			await g.play(Theory.new({"which": "pillow"}))
 			await g.talk([["You", "What did people dream on before you?"], ["Gil", "Rolled-up coats. Terrible. All their dreams had buttons."]])
 		"@Dr. Lindqvist":
-			await g.talk([["Dr. Lindqvist", "Ah, the staff! I have been measuring for eleven years, and nobody in this town will tell me the same reason twice. Water. Pillows. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
+			await g.talk([["Dr. Lindqvist", "Ah, the staff! I have been measuring for eleven years, and nobody in this town will tell me the same reason twice."], ["Dr. Lindqvist", "Water. Pillows. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
 				["Dr. Lindqvist", "I have only this. When one person here falls asleep, the next one falls asleep faster. And the next, faster than that. It goes down the street like gossip."], ["Dr. Lindqvist", "Sit in my chair. I will drop off. You will not."]])
 			await g.play(Theory.new({"which": "chair"}))
 			await g.talk([["Dr. Lindqvist", "...What time is it?"], ["You", "I don't know. I was asleep."], ["Dr. Lindqvist", "You SEE?"], ["You", "So who goes first?"], ["Dr. Lindqvist", "I have checked. I have checked for eleven years. Nobody goes first."], ["Dr. Lindqvist", "...I have had to sit down."]])
@@ -294,11 +294,16 @@ func _linda(_id: String) -> void:
 
 
 func _measure(id: String) -> void:
-	Sound.play("hum", -4.0, 0.5)
+	await g.talk({"pool": ["You put the glass to the tiles, and your ear to the glass."],
+		"vending": ["The wall between Room 10 and Room 12 is about as wide as a wall.", "You put the glass to it."],
+		"look": ["There's warm air coming up, at the edge. It lifts your hair."]}[id])
+	g.cam({"pool": Vector3(31, 0, 26), "vending": Vector3(46, 1, 15), "look": Vector3(94, 0, 33)}[id], 8.0)
+	await g.play(Hark.new({"which": id, "heard": ["pool", "vending", "look"].filter(func(q: String) -> bool: return G.did("measure:" + q)).size()}))
 	match id:
-		"pool": await g.talk(["You put the glass to the tiles.", "Up. The water climbs a tile. Eleven seconds.", "Down. Eleven seconds.", ["Leon", "It does that. I've stopped timing my lengths."]])
-		"vending": await g.talk(["The wall between Room 10 and Room 12 is about as wide as a wall.", "You put the glass to it.", "It's a very big room.", "In the wall."])
-		"look": await g.talk(["At the edge there's warm air coming up. It lifts your hair, and then, after a while, it doesn't.", "Then it does.", "It smells of clean sheets."])
+		"pool": await g.talk(["Eleven up. Eleven down. The water climbs a tile, and then it climbs back.", ["Leon", "It does that. I've stopped timing my lengths."]])
+		"vending": await g.talk(["It's a very big room.", "In the wall."])
+		"look": await g.talk(["Your hair comes back down.", "It smells of clean sheets."])
+	g.cam_back()
 
 
 func _breath(_id: String) -> void:
