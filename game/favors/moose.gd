@@ -108,7 +108,7 @@ func _night(id: String) -> void:
 	await g.talk(["It goes down, and it sits there. And then there isn't any more of it. That's how it goes.", "Nobody claps."])
 	await g.talk([["Dr. Lindqvist", "They hated it."], ["You", "Doctor."]])
 	if her: her.turn(0.0)
-	await g.talk(["Doris has got her mouth open. Lou's sat bolt upright, on duty, snoring. Pim's pencil is still going, all down the page and onto the grass.", ["Dr. Lindqvist", "...ALL of them?"], ["You", "Every one."], "She gets out her clipboard, to put down the number. She doesn't put down the number."])
+	await g.talk(["Doris has got her mouth open. Lou's sitting bolt upright, on duty, snoring. Pim's pencil is still going, all down the page and onto the grass.", ["Dr. Lindqvist", "...ALL of them?"], ["You", "Every one."], "She gets out her clipboard, to put down the number. She doesn't put down the number."])
 	await g.talk([["Dr. Lindqvist", "He went right to the end. Each night. And I never once told him that it was good."], ["You", "You were asleep."], ["Dr. Lindqvist", "Yes."], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "So he KNEW."]])
 	await g.wait(0.9)
 	Sound.play("mwap", -17.0, 0.707)

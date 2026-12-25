@@ -363,13 +363,16 @@ func _favors() -> void:
 		tried["lost"] = true
 		for k: String in Keeps.LOST: G.done("back_" + k)
 		if favors != "all": for k: String in Favors.ALL: if k != favors: G.flags.get_or_add("favors", {})[k] = {"n": 99}
-		if favors in ["walt", "all"]: for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+		if favors in ["walt", "moose", "all"]:
+			for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+			G.flags.get_or_add("favors", {})["halt"] = {"n": 99} # it's open already
 		G.save()
 		f.again()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--favors=") and ":" in a and not tried.has("partway"):
 			tried["partway"] = true
 			G.flags.favors[favors] = {"n": int(a.get_slice(":", 1)), "day": 0}
+			G.save()
 			f.again()
 	var one := func(id: String) -> bool: return favors == "all" or id == favors
 	var l := f.jobs()

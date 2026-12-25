@@ -158,6 +158,11 @@ const ALL := {
 		"sweet": ["{b} leaves the exact change, and then a dollar, and then goes red. It's the red I look forward to.", "I sat DOWN, hon. At {b}'s table. I don't sit. I've got a stool behind there I've never used."],
 		"yes": ["HA! Oh, I've got one about a bishop as well. It isn't for daytime. I'm going to go and tell {b}.", "You're wasted on beds, hon. All right. {b}'s next coffee's on the house."], "no": ["I've had that from my mother, hon, and she did it with her eyebrows.", "Don't you be straight with me before I've had my coffee."]}}
 
+## For when they've said all they've got to say about it, and somebody asks again.
+const ANYBODY := {
+	"pals": ["Me and {b}? Same as yesterday. That's the good part.", "{b} saved me a seat. There were forty seats.", "{b} told me the ending of my own story, and got it better.", "We had a disagreement about toast. We enjoyed it so much that we're having it again tomorrow."],
+	"row": ["I walked past {b} with my chin up. I walked into the ice machine.", "{b} said \"no hard feelings\". I've counted mine. There's six.", "I'm not talking about {b}. Ask me what I'm not saying.", "{b} started it. I only went on with it."],
+	"sweet": ["I had something to say to {b}. I said, \"Is that your door?\" It was. We were both standing at it.", "{b} laughed at something I said. I'd like to know what. I'd like to say it every day.", "I've been the long way around to breakfast. {b}'s on the long way.", "Don't tell {b}. ...You could tell {b} a BIT."]}
 const EH := ["Mm. Maybe.", "I'll have a think.", "I see. I see. ...Is that what I look like?", "Well. It's good of you to say."]
 const NEW := ["That's {b}, isn't it? We've said \"morning\". Twice, now.", "{b}'s next door but one. Nice slippers. That's all I know.", "I nearly said something to {b}. I had it all ready. It was going to be \"hello\"."]
 const TELLERS := {"Otis": ["I'm on nights. I see things. I see {a}, and I see {b}.", "I've had to buy more string."], "Maureen": ["You'll have noticed {a} and {b}. I don't say anything. I put them at the same end.", "It's none of my business, love, so I'll be quick."],
