@@ -418,6 +418,9 @@ func _open(g: Game, what: String) -> void:
 		"dime_all":
 			g.play(Dime.new({"all": true}))
 			for k in 170: await get_tree().process_frame
+		"dime_far":
+			g.play(Dime.new({"far": true}))
+			for k in 230: await get_tree().process_frame
 		"beam": g.play(Faraway.new({}))
 		"letters": g.play(Letters.new({"words": "COME IN CLIVE"}))
 		"stoke": g.play(Small3.Stoke.new({"head": "Forty winks"}))

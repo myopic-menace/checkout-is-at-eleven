@@ -33,8 +33,14 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.bar(v(0, 0, 0), v(0.02, 0.34, 0), 0.018, Color("5a9a4a"), 0, 0.2).ball(v(0.02, 0.38, 0), v(0.12, 0.08, 0.12), Color("ffd83a"), 0, 0.6, 6, 12)
 			for i in 4: m.at(v(0, 0.02, 0), v(0, i * 90 + 20, 0)).bar(v(0, 0, 0), v(0.24, 0.05, 0), 0.03, Color("5a9a4a"), 0, 0.1, 4, 0.008).at()
 		"j_chalk": # where somebody's got to. t: what's written by it
-			m.box(v(0, 0.012, 0), v(1.5, 0.012, 0.07), Color("ff9ac0"), 0, 0.3)
-			m.say(v(1.15, 0.02, 0.0), v(-90, 45, 0), o.get("t", ""), 0.34, Color("ff9ac0"), "hand")
+			for i in 26: # it was done by hand, all the way around
+				var a := i * TAU / 26.0
+				m.at(v(sin(a) * (0.78 + sin(a * 3.0) * 0.03), 0.012, cos(a) * (0.96 + cos(a * 2.0) * 0.04)), v(0, rad_to_deg(a), 0)).box(v(0, 0, 0), v(0.23, 0.012, 0.06), Color("ff9ac0"), 0, 0.3).at()
+			m.say(v(1.45, 0.02, 0.0), v(-90, 45, 0), o.get("t", ""), 0.34, Color("ff9ac0"), "hand")
+		"j_odds": # what it's paying, down flat
+			m.size = v(0.9, 0.1, 0.7)
+			m.box(v(0, 0.03, 0), v(1.3, 0.06, 0.95), Color("8a6038"), 1).box(v(0, 0.065, 0), v(1.18, 0.02, 0.83), Color("2c4038"))
+			m.say(v(0, 0.08, -0.2), v(-90, 0, 0), "WHY'S IT CROSSING?", 0.13, Color("fff4e0"), "hand").say(v(0, 0.08, 0.12), v(-90, 0, 0), "100 to 1", 0.24, Color("ffd83a"), "hand")
 		"j_chips": # the bag, on the glass, by one corner
 			bag(m, v(0, 0, 0), 24.0)
 			m.bar(v(0.02, 0.2, -0.02), v(0.02, 0.27, -0.02), 0.012, Color("c0c8d0"), 0, 0.2)
