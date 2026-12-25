@@ -685,7 +685,7 @@ func _slid(id: String) -> void:
 	var how := await g.play(Small.Sled.new({"head": "A short cut", "what": "Mittens"}))
 	g.tip(1.0 + snappedf(how * 3.0, 0.25))
 	Sound.play("land")
-	await g.talk(["You come out where you went in, going rather fast." if how < 0.7 else "You come out where you went in, wearing most of the mittens."])
+	await g.talk([Fresh.of(["You come out where you went in, going rather fast.", "You come out where you went in, sitting up very straight, as if it had been your idea.", "You come out where you went in. Your apron comes out after you.", "You come out where you went in. You'd like to go again. You don't say so."]) if how < 0.7 else "You come out where you went in, wearing most of the mittens."])
 	s.dream().gone(id)
 
 

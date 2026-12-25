@@ -35,6 +35,38 @@ const SAID := {
 	"Otis": ["That's one more than I've got in the book. I'd better put the light on.", "They're always thin around now. You should hear four o'clock. You can hear people change their minds.", "Till when? ...Oh. To KEEP?", "Yes. Thank you. Do I sign for it?", "That's mine. I've walked a lot of people to their doors. I'd never been walked."],
 	"Maureen": ["There's somebody else in here, love, and they haven't signed the book.", "My mother papered that wall, love. There's nine layers. I think it was only ever the paper.", "What for, love? Does it break? I'd like it if it did.", "Go on, love. Quick, before I put it somewhere safe.", "That's me, love. I've got a key to every door here, and that's the only one I knock on."],
 	"Cal": ["Zzz. Somebody else's feet. Zzz. They're cold. Zzz.", "Zzz. There was a wall. Zzz. I thought it was the other pillow. Zzz.", "...zzz... for what... zzz... oh, that... zzz...", "Zzz. (There's a thumb up.) Zzz.", "Zzz. That's my... zzz. It's still warm. Zzz.", "Zzz. (There's a wave. It's at the wrong person, but it's a good one.) Zzz."]}
+## What they say when they've walked out into the street in their sleep, with the dream still on.
+const SLEEP := {
+	"Harlan": ["Did I leave the engine running? I can hear something purring. ...It's me.", "Go on around me. I'm wide. I'm only stopping for toast."],
+	"Biscuit": ["ZZZ. I AM CHASING IT. IT IS MY LEG.", "ZZZ. SOMEBODY SAID \"PARK\"."],
+	"Professor Abara": ["There's Orion, dear. No. That's the diner. It's a lovely diner.", "Don't touch that one, it's still spinning."],
+	"Odette": ["I have nothing to do until Thursday. Say it again. Slower.", "Is this seat taken? Is this ROAD taken?"],
+	"Theo": ["No, no, you hang up first. No, YOU.", "You've reached Theo. I'm not here. I'm in the road, I think."],
+	"Iggy": ["Higher! Bring up the moon! No, that's a streetlight. ...Bring it up anyway!", "Thank you! You've been a wonderful parking lot!"],
+	"Leon": ["And TURN! That was a mailbox! And TURN!", "It's the shallow end. I can feel the gravel."],
+	"Dotty": ["Next stop, dear, is wherever I've got to when I wake up.", "Is it Tuesday? Don't tell me. I'll see it when it goes by."],
+	"Imani": ["Knock knock. ...Who's there? ...I don't KNOW! I'm ASLEEP!", "The bench said something! I'm not telling you! It'll set ME off!"],
+	"Flo": ["Base camp! We'll stop here! Has anybody got a mountain?", "It's all downhill from here! It's FLAT! That's even better!"],
+	"Burt": ["I'd like to report a bench. It's comfortable. I wasn't warned.", "Who left this road out? Somebody could be very happy on this."],
+	"June": ["The street. Drafty. A very high ceiling. Four stars, and I can see the others from here.", "I'd ask for a quieter road. I wouldn't GO there. I'd just ask."],
+	"Vera": ["Chapter twelve. She's outside, in her nightgown. Nobody knows why. I don't.", "Don't wake her yet, she's about to find out who did it."],
+	"Mavis": ["Is that the bus, dear, or is it a low note?", "I'm on after the mailbox, dear. He's got a lovely voice."],
+	"Sol": ["(whispering) Two of them. Out in the open. They've got their headlights off.", "(whispering) If you stand very still, the bench comes to you."],
+	"Aldo": ["It's a BEACH! It goes on for miles! Somebody's painted lines on it!", "I've put cream on! I've put it on the MAILBOX! He looked pale!"],
+	"Reggie": ["I should like to thank the curb, without whom one wouldn't be standing up.", "Raise your glasses. Raise your trowels. Raise that small dog."],
+	"Lou": ["No parking. No parking. ...All right. Just you. Just the once.", "Lost? No. I'm the one who finds folks. Where am I?"],
+	"Doris": ["There's a street here that hasn't been ironed, dear. Pass me the corner.", "Who's left all this gravel out? It'll never be dry by six."],
+	"Walt": ["It's not the hinge. It's what the hinge has been through.", "I had a screw left over. I put it in the moon. It's stopped wobbling."],
+	"Gil": ["Free! It's all FREE! Oh, it's a nightmare. Oh, it's a nice one.", "How much for the road? I'll take the road! Wrap it!"],
+	"Dr. Lindqvist": ["I am asleep. I have marked myself present.", "Question one. Is this a street? Show your slippers."],
+	"Mae": ["Needs salt. The road does.", "Not done yet. Give it till morning."],
+	"Bev": ["I've got you, hon. Sit anywhere. That's a hydrant. Sit there.", "Coffee's on. The coffee's on the ROOF."],
+	"Pim": ["SLEEPING REPORTER FOUND IN STREET! By ME! I got there FIRST!", "No comment. NO comment. ...Ask me again, I'll comment."],
+	"Nell": ["Hold the line, dear. Hold both ends. Now fold it.", "Going up, dear. Mind the stars. They're only small, but there's a lot of them."],
+	"Kit": ["That's not for sale. That's the sky. ...How much were you thinking?", "Please do touch. I've touched all of it. It's nice."],
+	"Otis": ["I'm awake. I'm just checking the inside of my eyelids. All present.", "Evening. Evening. ...That's a mailbox. Evening."],
+	"Maureen": ["Leave it, love. It's only a street. It'll make itself.", "I've put a mint on the road. Somebody might lie down."],
+	"Cal": ["Zzz... no, there's room... put the road by the window... zzz...", "Zzz. Lovely mattress. Zzz. Bit firm. Zzz. It's got a curb."]}
 const PLAIN := ["Is somebody ELSE in here?", "The walls are ever so thin.", "For what?", "Is that all? I've got HUNDREDS.", "That's me. That's my door. I'd know that draft anywhere."]
 
 ## And what you say, and what you see.

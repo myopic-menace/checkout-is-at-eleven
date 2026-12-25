@@ -33,6 +33,7 @@ const BY := {
 	"h_number": ["There's as many numbers between six and seven as there are altogether. It gets quite crowded. They've asked for a bus."],
 	"h_shadow": ["Your shadow's longest first thing and last thing. In the middle of the day it's having its lunch."],
 	"h_kettle": ["A watched pot does boil. It just gets shy."],
+	"f_box": ["A suggestion box is a mailbox that's been to a meeting.", "There was a shogun who put out a suggestion box, in 1721. He kept the key himself. I'd have liked him.", "Fold it twice. Once for tidy, and once so nobody sees."],
 	"h_tonight": ["Chalk's millions of very small sea creatures. They'd be so pleased to know there's cocoa."],
 	# the motel, mended
 	"m_boards": ["Boards keep the weather out, and somebody in.", "There's a knot in that one that's been watching me. I've waved."],
@@ -256,7 +257,8 @@ const ANY := ["The dime was the smallest thing the mint could think of, and then
 	"Six feet is as far apart as two people can stand and still be in the same argument.",
 	"Horses can sleep standing up. It saves on sheets.", "A snail can sleep for three years. I had a guest like that. He left a tip.", "Ducks at the end of the row sleep with one eye open. Somebody's always got to have the room by the ice machine.", "A doorstop's got one job, and it's lying down for it.", "The person who invented the revolving door had probably left something inside.", "You can fold a sheet of paper seven times, and then it's an argument.", "Mice sing. It's too high for us to hear. The mops go a bit funny, though.", "The best thing about a second sock is the first one stops asking.", "Nobody's ever stolen a doormat that said something true.", "There's a word for the smell after rain. It's \"petrichor\". I'd have gone with \"ahh\".",
 	"A chair is the only furniture named after what it does to a meeting.", "The word \"housekeeping\" is older than the word \"hotel\". Somebody was already cleaning up.", "Mailboxes are blue so that you can tell them from the sky, which is up.", "Most people fall asleep in about seven minutes. The other six are for remembering things you said in 2009.", "An octopus has three hearts, and still only one bedtime.", "Shoes left in pairs overnight are found in pairs in the morning. Nobody has checked the middle part.",
-	"A frog can sleep with its eyes open. So can anybody at a school concert.", "The first alarm clock could only ring at four in the morning. The man who made it had somewhere to be.", "A swan made out of a towel has the same number of bones as a towel.", "Sheep can remember fifty faces. You'll have been counted back."]
+	"A frog can sleep with its eyes open. So can anybody at a school concert.", "The first alarm clock could only ring at four in the morning. The man who made it had somewhere to be.", "A swan made out of a towel has the same number of bones as a towel.", "Sheep can remember fifty faces. You'll have been counted back.",
+	"Ladders are older than writing. So the first one that was ever borrowed, there's no note.", "There isn't a horse in \"nightmare\". It's an old word for something that sits on your chest. I had a cat like that.", "A wall's only as thick as whoever's on the other side of it, listening."]
 
 ## With one of the cats about. Most of these are so.
 const CATS := {
