@@ -61,7 +61,7 @@ func build() -> void:
 	_with = []
 	_seen = 0
 	_astray = null
-	lines = {"@Kit": [[["Kit", "Do stand back. No, do come closer. I can never decide."]]], "@The Attendant": [[["The Attendant", "No touching. No running. No sitting on ME."]]]}
+	lines = {"@Kit": [[["Kit", "Do stand back. No, do come closer. No, do... just stand how you'd STAND."]]], "@The Attendant": [[["The Attendant", "No touching. No running. No sitting on ME."]]]}
 	fixes = {"@The Attendant": {"spray": [["The Attendant", "My HINGES. Ohhh. Do the left."]], "duster": [["The Attendant", "I am ON DUTY. ...Under the seat. There."]]}, "@Kit": {"iron": [["Kit", "Is there a crease? Is it a good one? Leave it. It's part of the collection."]]}}
 
 
@@ -158,7 +158,7 @@ func _behind(far: float) -> Vector3:
 
 func _kit(_id: String) -> void:
 	g.cam(Vector3(50, 4, 26), 56.0)
-	await g.talk(["Room 1's got a line barrier. There's nobody in it. You go up and down it anyway.", "It's a park, at sundown. There's a spoon as tall as a church. Somebody's lit it from underneath."])
+	await g.talk(["Room 1's got a line barrier. There's nobody in it. You go up and down it anyway.", "It's a park, at sundown. There's a spoon. You have to bend backward to see the end of it. Somebody's lit it from underneath."])
 	g.cam_back()
 	await g.talk([["Kit", "Welcome! Welcome. It's three dollars. It's free. I haven't decided."], ["You", "Is that a spoon?"], ["Kit", "THE spoon. Everybody's got the good silver somewhere, and there's a museum for that. But there's one spoon in the drawer that you always go for. You don't even know that you do it. And nobody's ever put up a PLAQUE."],
 		"Kit's standing very straight. There's a rosette on. It says CURATOR.", ["Kit", "It's the shop, you see. They come in, and they want something to remember it BY. A globe. A card. And I sell them it. And I think, you were HERE. It was a Tuesday. You had egg on your tie. THAT'S what I'd keep."], ["Kit", "I open at eleven. The labels have blown clean, and nobody's dusted, and the attendant won't sit DOWN."]])

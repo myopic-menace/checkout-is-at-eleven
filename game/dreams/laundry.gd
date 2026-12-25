@@ -21,11 +21,11 @@ func steps() -> Array:
 	return [
 		{"id": "abara", "goal": "Find the Professor", "sub": "She's among the machines.", "at": "@Professor Abara", "do": _abara},
 		{"id": "stars", "goal": "Catch seven loose stars", "sub": "They'll run, but they're only little.", "start": _loose, "live": _catch, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _caught},
-		{"id": "peg", "goal": "Hang them out in the right order", "at": "line", "verb": "Hang them out", "do": _peg},
+		{"id": "peg", "goal": "Hang them out in the right order", "sub": "There's a list. Of course there's a list.", "at": "line", "verb": "Hang them out", "do": _peg},
 		{"id": "stains", "goal": "Get the stains out of the night", "sub": "Something pink's been in with the darks.", "at": ["stain0", "stain1", "stain2"], "tool": "spray", "do": _stain, "no": {"vacuum": "It's soaked in. It wants something lemony.", "iron": "You'd set it. Never iron a stain.", "duster": "You're just moving it about."}},
 		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It wants ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
 		{"id": "sock", "goal": "Look behind the last machine", "sub": "Something's humming in there. Small, and woolly.", "at": "@The Sock", "do": _sock},
-		{"id": "pair", "goal": "Bring The Sock to the Professor", "at": "@Professor Abara", "do": _pair},
+		{"id": "pair", "goal": "Bring The Sock to the Professor", "sub": "It had a lot to say, behind there. It's gone shy.", "at": "@Professor Abara", "do": _pair},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's out on the edge, under everything.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -57,10 +57,11 @@ func build() -> void:
 	add("d_bigmoon", 27, 30, 0, {}, {"id": "bigmoon", "name": "The Moon", "y": 13.0, "free": true})
 	node("bigmoon").visible = false
 	for i in HOPS.size(): add("d_stain", HOPS[i].x, HOPS[i].y, 20 + i * 4, {"n": 0}, {"id": "hop%d" % i, "free": true, "s": 0.3}).visible = false
+	add("d_stain", 54.2, 41.6, 20, {"n": 0}, {"id": "print", "name": "A very small stain", "free": true, "s": 0.3, "look": "It's a footprint, and it's pink. It's a left. You have a look around for the right. There isn't one."})
 	bed(26, 47, 0, "3a4a9a", true)
 	soap("soap_cloud", 10.6, 40.6)
 	lines = {"@The Moon": [[["The Moon", "Do I look small to you? Be honest. No. Don't."]]], "@The Sock": [[["The Sock", "I'm not odd. I'm just early."]]], "@Professor Abara": [[["Professor Abara", "Mind the comet. It's drip-dry."]]],
-		"line": [["The clothespins are the size of canoes."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back. You'll both say you made it up."], "drum4": ["It's on its side. It says that's how it likes it."], "drum5": ["Hot wash. Very hot wash."]}
+		"line": [["You could row to an island in one of those clothespins. You'd only go around in circles."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back."], "drum4": ["It rolls along on its side. You'd have to be very sure of yourself."], "drum5": ["Hot wash. Very hot wash."]}
 	fixes = {"@The Sock": {"iron": [["The Sock", "Ooh. OOH. Do my heel."]], "vacuum": [["The Sock", "NO! That's how it happened LAST time!"]]}, "@Professor Abara": {"duster": [["Professor Abara", "I'm retired, dear, not antique."]]}}
 	_stars = []
 	_got = 0

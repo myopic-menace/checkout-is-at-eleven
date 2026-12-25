@@ -26,7 +26,7 @@ func steps() -> Array:
 		{"id": "sing", "goal": "Take them through it", "sub": "The music's on the stand.", "at": "stand", "verb": "Tap the stand", "do": _first},
 		{"id": "peak", "goal": "See who isn't singing", "sub": "Right at the end. The little one.", "at": "@The Smallest Mountain", "do": _peak},
 		{"id": "ears", "goal": "Tell Mavis who it is", "sub": "She said \"lovely\". She may not have caught it.", "at": "@Mavis", "do": _ears},
-		{"id": "solo", "goal": "From the top, everybody", "at": "stand", "verb": "Tap the stand", "do": _second},
+		{"id": "solo", "goal": "From the top, everybody", "sub": "There's somebody who'll want a look, when it's nearly their go. Not a big look.", "at": "stand", "verb": "Tap the stand", "do": _second},
 		{"id": "bed", "goal": "Make the bed", "sub": "Front row. Best seat in the house.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 

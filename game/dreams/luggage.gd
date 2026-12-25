@@ -22,7 +22,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "odette", "goal": "Find the guest in Room 9", "at": "@Odette", "do": _odette},
+		{"id": "odette", "goal": "Find the guest in Room 9", "sub": "Look for somebody checking her watch against her other watch.", "at": "@Odette", "do": _odette},
 		{"id": "form", "goal": "Get the claim form stamped", "sub": "Windows A, B and C. The belts go around.", "at": ["desk0", "desk1", "desk2"], "do": _stamp},
 		{"id": "case", "goal": "Pick out Odette's suitcase", "sub": "Red. A dent in one corner. It hums when it's nervous.", "at": "hers", "hide": true, "arrow": func() -> Variant: return Vector3(HUB.x, 3, HUB.y) if you().distance_to(Vector3(HUB.x, 0, HUB.y)) > 13.0 else null, "verb": "Take this one", "do": _case},
 		{"id": "sit", "goal": "Find Odette somewhere to sit", "sub": "There's a blanket under the tree.", "at": "picnic", "do": _sit},

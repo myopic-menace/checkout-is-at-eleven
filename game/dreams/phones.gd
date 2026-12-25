@@ -22,8 +22,8 @@ func steps() -> Array:
 		{"id": "board", "goal": "Help The Operator", "sub": "It's got eight arms and nine callers.", "at": "@The Operator", "do": _board},
 		{"id": "red", "goal": "Answer the other phone", "sub": "It isn't on the switchboard. Follow the ringing.", "at": "red", "verb": "Pick up", "start": _hush, "do": _red},
 		{"id": "storm", "goal": "Clear the line", "sub": "There's weather on it. It's blowing about.", "at": ["storm0", "storm1", "storm2"], "tool": "vacuum", "do": _storm, "no": {"duster": "It's a thunderstorm. It isn't dusty.", "iron": "You've ironed out the thunder. The lightning's still creased.", "spray": "You've made it rain up."}},
-		{"id": "fetch", "goal": "Tell Theo there's one he should take", "at": "@Theo", "do": _fetch},
-		{"id": "call", "goal": "Go with him to the big phone", "at": "big", "verb": "Pick up", "do": _call},
+		{"id": "fetch", "goal": "Tell Theo there's one he should take", "sub": "He's still under the table. He's got quite settled.", "at": "@Theo", "do": _fetch},
+		{"id": "call", "goal": "Go with him to the big phone", "sub": "He'd like somebody next to him. You don't have to say anything.", "at": "big", "verb": "Pick up", "do": _call},
 		{"id": "bed", "goal": "Make the bed", "sub": "On the receiver, where it's flat.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -51,7 +51,7 @@ func build() -> void:
 	for i in 3: add("d_storm", [30, 24, 34][i], [24, 29, 17][i], i * 60, {"n": i}, {"id": "storm%d" % i, "name": "Bad weather", "fix": true, "free": true, "s": 1.7, "look": "It's a small thunderstorm. It says SORRY I MISSED YOU, in lightning."}); p.things["storm%d" % i].reach = 3.2
 	bed(BIG.x + 9.0, BIG.y + 9.0, 0, "5a5ab8", true)
 	soap("soap_mint", 71.0, 10.4)
-	lines = {"@Theo": [[["Theo", "Is it for me? Don't tell me."]]], "@The Operator": [[["The Operator", "Please hold. PLEASE hold. I've only got eight of these."]]], "big": ["It's as big as the lobby. It isn't ringing. It's holding its breath."],
+	lines = {"@Theo": [[["Theo", "Is it for me? Don't tell me."]]], "@The Operator": [[["The Operator", "Please hold. PLEASE hold. I've only got eight of these."]]], "big": ["It'd need its own room. It isn't ringing. It's holding its breath."],
 		"red": ["A red phone, by itself. It isn't plugged into anything. It isn't ringing yet."]}
 	fixes = {"@Theo": {"duster": [["Theo", "I'm not here."]]}, "@The Operator": {"spray": [["The Operator", "Ooh, thanks. It gets dry with all the talking."]]}}
 	_dark = 0.0
