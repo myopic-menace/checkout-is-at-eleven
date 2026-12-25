@@ -152,6 +152,7 @@ func _start() -> void:
 func pair_up(rooms: Array) -> void:
 	var keys: Array = g.story.dreams.keys().filter(func(k: String) -> bool: return k != "eleven") # nobody is ever dealt that one
 	for q: Dictionary in rooms:
+		if q.has("as"): continue # a visitor has a room to themselves
 		q.key = keys[(mash - 1) % keys.size()]
 		q["with"] = keys[(mash - 1 + 1 + ((mash - 1) / keys.size() * 5 + mash - 1) % (keys.size() - 1)) % keys.size()]
 		q.room = g.story.dreams[q.key].room
