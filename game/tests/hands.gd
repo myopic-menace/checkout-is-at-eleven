@@ -1790,6 +1790,8 @@ func calling() -> void:
 	G.day = 3
 	g.story.town.settle()
 	var had: Dictionary = G.flags.get("favors", {}).duplicate(true)
+	for q: Array in Aside.SINCE:
+		if not Cast.LOOKS.has(q[2]) or not Favors.ALL.has(q[0]): check(false, "nobody can ever say \"%s\"" % q[3])
 	for q: Array in Aside.ALL: # what's said in passing is said by somebody, about something that's going on
 		if not Cast.LOOKS.has(q[3]) or q[1] < 1 or q[2] >= g.story.favors.of(q[0]).steps.size() or q[1] > q[2]: check(false, "nobody can ever say \"%s\"" % q[4])
 	G.flags["favors"] = {"pim": {"n": 1}}

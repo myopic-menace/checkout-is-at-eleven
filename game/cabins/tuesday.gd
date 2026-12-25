@@ -86,7 +86,7 @@ func _table(_id: String) -> void:
 	await g.talk(["You put it down in between Monday and Wednesday. There's just room. There was always just room."])
 	me("Tuesday", 43.8, 36.6, 180, 1.25, {})
 	Sound.play("chime")
-	await g.talk([["Tuesday", ["It's got my name on.", "Oh, they NOTICED. Oh, it's you. You noticed.", "Whose? Mine? I haven't done anything!"][i]], ["Monday", "Budge up, everyone. ...Have you always been this WARM?"], ["Wednesday", "I've been sitting in a draft for four thousand years, and it was YOU?"], ["Friday", "WOOOO! TUESDAY! ...That actually works!"]])
+	await g.talk([["Tuesday", ["It's got my name on.", "Oh, they NOTICED. Oh, it's you. You noticed.", "Whose? Mine? I haven't done anything!"][i]], ["Monday", "Scoot over, everyone. ...Have you always been this WARM?"], ["Wednesday", "I've been sitting in a draft for four thousand years, and it was YOU?"], ["Friday", "WOOOO! TUESDAY! ...That actually works!"]])
 
 
 func _hello1(_id: String) -> void:

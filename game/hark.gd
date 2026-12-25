@@ -128,7 +128,8 @@ func _hill(r: Rect2, far: float, c: Color, wide: float) -> Vector2:
 class Far extends Mini:
 	const EVERY := [3.8, 6.2, 4.4] # how long from one to the next
 	const FIRST := [2.4, 1.4, 2.4]
-	const LATE := 0.5 # how far out you can be
+	const EARLY := 0.5 # how far out you can be
+	const LATE := 0.75 # nobody sees it coming, so there's longer after
 	const APART := 0.62 # from the heel to the toe
 	const SPEED := 74.0 # how fast the paper goes
 	var felt := {} # which of them you've had: 0, and with a pair, 1
@@ -167,9 +168,11 @@ class Far extends Mini:
 		if ended or t < 0.2 or not pressed(e): return
 		get_viewport().set_input_as_handled()
 		if felt.size() >= wants(): return
-		var near := about(t, LATE).filter(func(q: Array) -> bool: return not felt.has(q[1]))
-		near.sort_custom(func(a: Array, b: Array) -> bool: return absf(a[0] - t) < absf(b[0] - t))
-		if near.is_empty() or (o.box == 1 and t < FIRST[1] + 2.0):
+		var near := about(t, LATE).filter(func(q: Array) -> bool: return not felt.has(q[1]) and t > q[0] - EARLY) # with a pair, it's the heel first
+		if o.box == 1 and t > FIRST[1] - EARLY and t < FIRST[1] + LATE:
+			said = "That's one. Now count to the next."
+			return
+		if near.is_empty():
 			said = "That's only the breathing. It's behind that."
 			Sound.play("tick", -10.0, 0.7)
 			return
@@ -185,7 +188,8 @@ class Far extends Mini:
 			var at: float = FIRST[o.box] + i * APART
 			while at < _was: at += EVERY[o.box]
 			if at < t:
-				Sound.play("thump", -5.0, 0.42 + 0.1 * i)
+				Sound.play("thump", -3.0, 0.5 + 0.12 * i)
+				Sound.felt(0.0, 0.35 - 0.1 * i, 0.15)
 				Game.me.stage.shake = maxf(Game.me.stage.shake, 0.09)
 				_hop = 1.0
 		_was = t
