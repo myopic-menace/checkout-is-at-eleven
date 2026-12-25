@@ -299,6 +299,7 @@ func _open(g: Game, what: String) -> void:
 			for k in 60: await get_tree().process_frame
 			di.at = Vector2(812, di.top(812) - 12)
 			di.said = Dime.SIGHTS[2][3]
+			di.seen = {"crease": 0.0, "hem": 0.0, "goat": 0.0}
 		"dime_all":
 			g.play(Dime.new({"all": true}))
 			for k in 170: await get_tree().process_frame
