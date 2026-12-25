@@ -341,7 +341,7 @@ func _toes_in(_id: String) -> void:
 ## C. was here all along, and there's a bill.
 func _ledger(_id: String) -> void:
 	g.give("globe_bag")
-	await g.talk([["Maureen", "How was he?"], "You put a pencil down on the desk. It's about an inch long. It's been chewed.", ["You", "I know what a N is. It was a nice chair."],
+	await g.talk([["Maureen", "How was he?"], "You put a pencil down on the desk. It's about an inch long. It's been chewed.", ["You", "I know what the N was. It was a nice chair."],
 		["Maureen", "You've lost me, love."], ["You", "Cal's not a guest. Cal's C. He's your last housekeeper."] if int(G.flags.get("accused", 0)) != 3 else ["You", "I told Pim it was Cal. I had it down as a guess. That's his pencil."], "She gets down the big ledger. She turns the pages back, quite slowly, and then quite fast.", ["Maureen", "\"June the eleventh. Young man about the job. Gave him a towel.\""], ["Maureen", "\"June the twelfth. Young man asleep in chair. Eleven dollars.\""], ["Maureen", "\"June the thirteenth. Young man asleep in...\""]])
 	Sound.play("thud", -8.0, 0.6)
 	await g.talk([["Maureen", "I've been CHARGING him."], ["You", "He never stopped working, you know. He could hear that it was on its own down there. So he's been asleep with it, ever since, to keep it company."],

@@ -371,7 +371,7 @@ func settle() -> void:
 			p.remove("@" + who)
 			if not extra[who].is_empty():
 				var at := Vector3(extra[who][0], 0, extra[who][1])
-				if g.place == p and g.you.position.distance_to(at) < 1.1: at = p.nearest_free(g.you.position + (Vector3(1.5, 0, 0.6) if at.x >= g.you.position.x else Vector3(-1.5, 0, 0.6))) # not on top of you
+				if g.place == p and g.you and g.you.position.distance_to(at) < 1.1: at = p.nearest_free(g.you.position + (Vector3(1.5, 0, 0.6) if at.x >= g.you.position.x else Vector3(-1.5, 0, 0.6))) # not on top of you
 				add(Cast.THINGS[who][0], at.x, at.z, extra[who][2], {}, {"id": "@" + who, "name": who, "free": true, "s": extra[who][3] if extra[who].size() > 3 else 1.0})
 		elif extra[who].is_empty(): p.drop(who)
 		else: _stand(who, extra[who])
