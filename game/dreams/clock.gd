@@ -152,7 +152,7 @@ func _walt(_id: String) -> void:
 	g.cam(MID, 56.0)
 	await g.talk(["Room 10's got a waiting list. It's always had one. Nobody's ever said what for.", "It's a lake. It's got a gold rim, and numbers around it. It isn't going."])
 	g.cam_back()
-	await g.talk([["Walt", "Ten to eleven. It's been ten to eleven since I got here, and I've been here all night."], ["You", "What's wrong with it?"], ["Walt", "Don't know. I can hear it. It's not a CLUNK. I can do a clunk. It's not a grind."], ["Walt", "It's more of a sigh."],
+	await g.talk([["Walt", "Ten to eleven. It's been ten to eleven since I got here, and I've been here all night."], ["You", "What's wrong with it?"], ["Walt", "Don't know. I can hear it. It's not a clunk. I can do a clunk. It's not a grind."], ["Walt", "It's more of a sigh."],
 		["Walt", "It's shed some minutes, look. There's five of them bobbing about out there. You get those in, I'll look at the drawings."], "He's got the drawings upside down. He's got them upside down on purpose. He doesn't want you to see that he's worried."])
 
 
@@ -181,7 +181,7 @@ func _hub(_id: String) -> void:
 
 func _land(_id: String) -> void:
 	_ashore()
-	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the ESCAPEMENT? I've got a part for that. I've been carrying it for years. I've never had the pleasure."], ["You", "It's waiting for somebody."], ["Walt", "It's a CLOCK."], ["You", "A boy told it to. He had cold feet."], ["Walt", "..."], ["Walt", "There's no boy. I'd have seen a boy."], "He looks at his boots. He looks at them quite hard.", ["Walt", "Well. There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
+	await g.talk([["Walt", "Well? Mainspring? Escapement? Is it the escapement? I've got a part for that. I've been carrying it for years. I've never had the pleasure."], ["You", "It's waiting for somebody."], ["Walt", "It's a clock."], ["You", "A boy told it to. He had cold feet."], ["Walt", "..."], ["Walt", "There's no boy. I'd have seen a boy."], "He looks at his boots. He looks at them quite hard.", ["Walt", "Well. There's not a wrench for that."], ["You", "It wants a push."], ["Walt", "A push. I can do a push. You do the push, I'll do the... I'll stand here."]])
 
 
 func _angle() -> float:
@@ -255,8 +255,8 @@ func _struck(_id: String) -> void:
 
 
 func _watch(_id: String) -> void:
-	await g.talk([["Walt", "That was a screen door."], ["You", "I heard it."], ["Walt", "That was OUR screen door. That's the one that sticks."], ["Walt", "My mom drove the night bus. She said, I'll be home at eleven. And I'd sit on the stairs with the kitchen clock on my knee, and wind it, to help. I used to have a word with it."], ["You", "What did you say?"], ["Walt", "...I said, don't you go to eleven till she's in."],
-		["You", "Was she ever late?"], ["Walt", "Not once. Eleven o'clock, every night, for nine years. Bang goes the door. \"Is that boy still UP?\""], ["Walt", "That's not the bit that's hard. The bit that's hard is, there was a last time I sat on the stairs. And nobody said. I was twelve, I expect I was tired. I just went to bed. I never told the CLOCK."],
+	await g.talk([["Walt", "That was a screen door."], ["You", "I heard it."], ["Walt", "That was our screen door. That's the one that sticks."], ["Walt", "My mom drove the night bus. She said, I'll be home at eleven. And I'd sit on the stairs with the kitchen clock on my knee, and wind it, to help. I used to have a word with it."], ["You", "What did you say?"], ["Walt", "...I said, don't you go to eleven till she's in."],
+		["You", "Was she ever late?"], ["Walt", "Not once. Eleven o'clock, every night, for nine years. Bang goes the door. \"Is that boy still up?\""], ["Walt", "That's not the bit that's hard. The bit that's hard is, there was a last time I sat on the stairs. And nobody said. I was twelve, I expect I was tired. I just went to bed. I never told the clock."],
 		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", "He goes to the edge of the water. He clears his throat.", ["Walt", "She's in. All right? She's in. Thanks for holding on."], "A long way out, something that's been wound up for a very long time goes \"tk\", and lets go."])
 	await _catch_up()
 	await g.talk(["It's been holding on to all of that. You'd never have known, from the outside.", ["Walt", "...Well, I'll be. It was only being POLITE."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
