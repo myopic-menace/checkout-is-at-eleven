@@ -278,7 +278,7 @@ func _bev(_id: String) -> void:
 
 func _order(id: String) -> void:
 	Sound.play("pick", -8.0)
-	await g.talk({"@The Comet": [["The Comet", "Hi! Hello! Can't stop! I get in every seventy-six years! Usual!"], ["You", "What's the usual?"], ["The Comet", "Something to GO!"]], "@The Satellite": [["The Satellite", "Beep."], ["You", "Eggs? Over easy?"], ["The Satellite", "(very softly) Beep."], "They stopped listening for it in 1974. It still sends in a report every morning. It's mostly about the eggs."],
+	await g.talk({"@The Comet": [["The Comet", "Hi! Hello! Can't stop! I get in every seventy-six years! Usual!"], ["You", "What's the usual?"], ["The Comet", "Something to GO!"]], "@The Satellite": [["The Satellite", "Beep."], ["You", "Eggs? Over easy?"], ["The Satellite", "(very softly) Beep."], "They stopped listening for it in 1983. It still sends in a report every morning. It's mostly about the eggs."],
 		"@The Small Moon": [["The Small Moon", "Could I have it round? I like it round."], ["You", "What?"], ["The Small Moon", "Anything. I'm not fussy. Just so there isn't a CORNER."]], "@Somebody From Further Out": [["Somebody From Further Out", "I would like to have what SHE is having."], ["You", "Who?"], ["Somebody From Further Out", "The one with the pots. I have been coming for nine hundred years. I have never seen her have anything."]]}[id])
 
 
