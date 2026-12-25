@@ -85,6 +85,7 @@ func weave(out: Array, r: Dictionary, d: Dream) -> Array:
 			if not put: mine += _job(c.j, d, int(r.seed))
 			put = true
 			continue
+		if put and c.j[0] == "lead": st.start = _still_there.bind(d.guest, c.j, st.get("start", Callable()))
 		mine.append(st)
 	return mine
 
@@ -98,7 +99,7 @@ func _job(j: Array, d: Dream, a: int) -> Array:
 		"find": return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": "r_c", "verb": "Pick it up", "start": _put.bind("r_c", j, a), "do": _got.bind(j[7])}.merged({"hide": true, "arrow": _hear.bind(j[9])} if j.size() > 9 else {}),
 			{"id": "r_cb", "goal": "Take it to %s" % d.guest, "at": me, "do": _say.bind(j[8])}]
 		"who": return [{"id": "r_c", "goal": j[2], "sub": j[3], "at": "@" + String(j[1]), "start": _visit.bind(j[1], a), "do": _say.bind(j[4])}]
-		"lead": return [{"id": "r_c", "goal": j[1], "sub": j[2], "start": _lead.bind(d.guest, j, a), "live": _leading, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 2.6, 0), "do": _say.bind(j[6])}]
+		"lead": return [{"id": "r_c", "goal": j[1], "sub": j[2], "start": _lead.bind(d.guest, j, a), "live": _leading, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 2.6, 0), "do": _there.bind(j[6])}]
 		"three":
 			var ids := ["r_c_0", "r_c_1", "r_c_2"]
 			return [{"id": "r_c", "goal": j[1], "sub": j[2], "at": ids, "verb": j[7], "start": _put_three.bind(ids, j, a), "do": _one.bind(j[8])},
@@ -207,6 +208,23 @@ func _lead(who: String, j: Array, a: int) -> void:
 	for q: Vector3 in l: # a fair walk, and not a hike
 		if absf(q.distance_to(_with.position) - 24.0) < absf(best.distance_to(_with.position) - 24.0): best = q
 	s.dream().add(j[4], best.x, best.z, 45, j[5], {"id": "r_place", "name": j[3], "free": true})
+
+
+func _there(id: String, lines: Array) -> void:
+	var at := _where()
+	s.rounds.now()["walked"] = [at.x, at.z, _with.position.x, _with.position.z]
+	await _say(id, lines)
+
+
+## They stay where they were walked to, even if you've been away since.
+func _still_there(who: String, j: Array, then: Callable) -> void:
+	var w: Array = s.rounds.now().get("walked", [])
+	if w.size() == 4 and not g.place.things.has("r_place") and g.place.things.has("@" + who):
+		s.dream().add(j[4], w[0], w[1], 45, j[5], {"id": "r_place", "name": j[3], "free": true})
+		var n: Node3D = g.place.things["@" + who].node
+		n.position = Vector3(w[2], g.place.floor_at(Vector3(w[2], 0, w[3])), w[3])
+		g.place.things["@" + who].at = n.position
+	if then.is_valid(): await then.call()
 
 
 ## Three things on the way there. For the middle one they stop, and so should you.

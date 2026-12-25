@@ -145,6 +145,22 @@ func fill(t: String, a: String, b: String, i := 0) -> String:
 	return t.format({"a": n, "b": named(b), "ta": thing(a, i), "tb": thing(b, i / 3), "sa": Mash.MIND[a].stuff, "sb": Mash.MIND[b].stuff})
 
 
+## What somebody's got to say about how it's going. Their own ways of putting it first, and then the ones anybody might, before any of it comes round again.
+func _of_them(k: String, w: String, i: int) -> String:
+	var l: Array = Tempers.NEW if w == "new" else Tempers.ALL[k][w]
+	var n := l.size()
+	if w != "new": l = l + Tempers.ANYBODY[w]
+	var said: Dictionary = G.flags.get_or_add("tie_said", {})
+	var key := k + " " + w
+	var had: Array = said.get(key, [])
+	if had.size() >= l.size(): had = [had.back()]
+	var free := range(l.size()).filter(func(j: int) -> bool: return not float(j) in had and not j in had)
+	var own := free.filter(func(j: int) -> bool: return j < n)
+	var j: int = own[i % own.size()] if not own.is_empty() else free[(i + hash(key)) % free.size()]
+	said[key] = had + [j]
+	return l[j].to_upper() if k == "dog" else l[j]
+
+
 func _news(q: Dictionary, what: String, i: int) -> String:
 	var l: Array = Tempers.NEWS[what]
 	return fill(l[i % l.size()], q.a if i % 2 else q.b, q.b if i % 2 else q.a, i / 7)
@@ -219,8 +235,7 @@ func chat(who: String) -> bool:
 	var id := "tie_%s%d" % [k, day]
 	if s._seen_lines.has(id): return false
 	s._seen_lines[id] = 1
-	var l: Array = Tempers.ALL[k][kind(q)] if kind(q) != "new" else Tempers.NEW
-	await g.talk([[who, fill(l[int(q.over) % l.size()], k, o, int(q.over))]])
+	await g.talk([[who, fill(_of_them(k, kind(q), int(q.over)), k, o, int(q.over))]])
 	if int(q.day) == day: return true
 	if (hash(id) + int(q.over)) % 3 == 0 and not G.flags.has("note"):
 		q.day = day
@@ -474,8 +489,7 @@ func _meet(_id: String, k: String, o: String) -> void:
 	var q := tie(k)
 	if q.is_empty(): return
 	var w := kind(q)
-	var l: Array = Tempers.ALL[o][w] if w != "new" else Tempers.NEW
-	await g.talk([[named(o), fill(l[(int(q.over) + 1) % l.size()], o, k, int(q.over))]])
+	await g.talk([[named(o), fill(_of_them(o, w, int(q.over) + 1), o, k, int(q.over))]])
 	if w in ["pals", "new"]:
 		var m: Array = Tempers.MADE[int(G.flags.round.seed) % Tempers.MADE.size()]
 		await g.talk([fill(m[0], k, o), [named(k), fill(m[1], k, o)], [named(o), fill(m[2], o, k)]])

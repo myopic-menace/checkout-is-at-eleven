@@ -77,8 +77,8 @@ func _up(id: String) -> void:
 	await g.talk([["Kit", "It's a nice clear one. I did the glass."], ["Kit", "There. Over the diner. Give your eyes a minute."]])
 	await g.play(Up.new({"t": LABELS[int(st().get("label", 0))]}))
 	await g.talk([["Kit", "Somebody's put a label on us."], ["You", "It's backward."], ["Kit", "It's not FOR us."]])
-	await g.talk(["It's on a bit crooked. Somebody's gone all the way around the edge with a thumb, to be sure it stays.", ["Kit", "I've sold eleven hundred of those. Little towns. They go home in a suitcase, inside a sock, and I've always wondered if anybody ever looks at one again."],
-		["Kit", "Somebody LOOKS at us."], ["You", "Every day, I should think. We've been dusted."], ["Kit", "...I hope we're not over a radiator."]])
+	await g.talk(["It's on a bit crooked. Somebody's gone all the way around the edge with a thumb, to be sure it stays.", ["Kit", "I've sold eleven hundred of those. Little towns. They go home in a suitcase, inside a sock. You never know what sort of a shelf they get."],
+		["You", "We've been dusted."], ["Kit", "...I hope we're not over a radiator."]])
 	Sound.play("chime", -8.0)
 	await g.talk(["You wave. You do it straight up, to be on the safe side. Kit does, too.", "Behind you, on a shelf in a dark shop, two very small people have got their arms in the air."])
 	g.cam_back()
