@@ -236,10 +236,8 @@ func over() -> void:
 	owed["tips"] = float(owed.get("tips", 0.0)) + maxi(0, t - had) * 2.0
 	Record.save()
 	g._leave_place()
-	var l := [["Jobs done", "%d" % (points - extra)], ["Doing them nicely", "%d" % extra], ["Before eleven", "%d" % in_time]]
-	if worth != 1.0: l.append([Settings.LEVELS[Settings.level][0], "x %.1f" % worth])
 	var page := Done.new({"rows": [["Again", func() -> void: begin(date)], ["Another day", func() -> void: g.close_top(); calendar(date)], ["To the title", _home]], "back": _home,
-		"score": score, "was": was, "towels": t, "lines": l, "key": q.key, "name": _name(q)})
+		"score": score, "was": was, "towels": t, "lines": [], "key": q.key, "name": _name(q)})
 	page.robot = g.robot != null
 	g.ui.over.add_child(page)
 	Sound.music("title")
@@ -258,7 +256,7 @@ func _name(q: Dictionary) -> String: return Mash.called(q.key, q["with"]) if q.g
 ## What it says about it on the title.
 func words() -> String:
 	var had: Dictionary = Record.box("days").get(today(), {})
-	return "One short dream against the clock, five to ten minutes. " + ("There's a new one every date." if had.is_empty() else "Today's best is %d." % int(had.best))
+	return "One short dream against the clock." + ("" if had.is_empty() else " Today's best: %d." % int(had.best))
 
 
 func calendar(date := "") -> void:
@@ -383,7 +381,7 @@ class Calendar extends Mini:
 			sum += int(days[k].get("towels", 0))
 			full += 1
 		if full > 0: text(a.position + Vector2(30, 584), "%d %s done, %d %s" % [full, "day" if full == 1 else "days", sum, "towel" if sum == 1 else "towels"], 21, UI.DIM)
-		middle(Vector2(size.x / 2, a.end.y + 34), "%s %s  another month     %s  back" % [Controls.key("prev"), Controls.key("next"), Controls.key("back")], 20, UI.DIM)
+		middle(Vector2(size.x / 2, a.end.y + 34), "%s %s  another month" % [Controls.key("prev"), Controls.key("next")], 20, UI.DIM)
 
 
 ## A folded towel, for doing it well.
@@ -424,9 +422,10 @@ class Done extends Mini.Menu:
 			text(c + Vector2(-190, -40 + i * 36), o.lines[i][0], 24, UI.TEXT)
 			var w: String = o.lines[i][1]
 			text(c + Vector2(190 - Kit.ui.get_string_size(w, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, -40 + i * 36), w, 24, UI.TEXT)
+		var y := 2.0 + maxi(0, o.lines.size() - 1) * 36 + (52 if not o.lines.is_empty() else 40) # and it closes up if there's nothing to say
 		var now := int(lerpf(0.0, float(o.score), clampf((t - 0.4) / 0.9, 0.0, 1.0)))
-		middle(c + Vector2(0, 156), str(now), 62, UI.AMBER, Kit.bold)
-		middle(c + Vector2(0, 192), "Your best yet" if int(o.score) > int(o.was) else "Your best is %d" % int(o.was), 23, UI.TEAL if int(o.score) > int(o.was) else UI.DIM)
+		middle(c + Vector2(0, y), str(now), 62, UI.AMBER, Kit.bold)
+		middle(c + Vector2(0, y + 38), "Your best yet" if int(o.score) > int(o.was) else "Your best is %d" % int(o.was), 23, UI.TEAL if int(o.score) > int(o.was) else UI.DIM)
 		for i in rows.size():
 			var q := row_rect(i)
 			draw_rect(q, Color(1.0, 0.3, 0.42, 0.85) if i == at_ else Color(0.03, 0.09, 0.11, 0.8))

@@ -522,6 +522,7 @@ func _least(l: Array) -> String:
 
 func _arrow() -> void:
 	g.ui.target = null
+	g.ui.next = null
 	g.ui.extra = []
 	if g.busy > 0 or now.is_empty(): return # or nothing has begun yet
 	var f := follow()
@@ -540,8 +541,8 @@ func _arrow() -> void:
 	if rounds.day.rule() == "lost": g.ui.target = null
 	var d := dream()
 	if d and d.p == g.place and g.ui.target != null:
-		var first := d.via(g.ui.target)
-		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
+		var first := d.via(g.ui.target) # the arrow goes straight to it all the same
+		if first != g.ui.target: g.ui.next = first
 	if not f.is_empty(): g.ui.target = g.place.things[f.at].at + Vector3(0, 2.4, 0)
 	if G.place == "town" and not rounds.bell.on:
 		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
