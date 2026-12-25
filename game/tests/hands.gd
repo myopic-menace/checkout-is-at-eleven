@@ -1385,7 +1385,13 @@ func oneday() -> void:
 	await press(JOY_BUTTON_DPAD_RIGHT)
 	await press(JOY_BUTTON_A)
 	await frames(10)
-	check(page() is Game.TitlePage and G.path == home and JSON.stringify(G.saved()) == was, "and the real game's as it was")
+	var now := JSON.stringify(G.saved())
+	check(page() is Game.TitlePage and G.path == home, "and it's back at the front, with the real game")
+	var from := 0
+	while from < mini(now.length(), was.length()) and now[from] == was[from]: from += 1
+	G.save()
+	check(JSON.stringify(G.saved()) == was, "and nothing left over from the dream can be saved on top of it")
+	check(now == was, "and the real game's as it was%s" % ("" if now == was else ": %s, and it was %s" % [now.substr(maxi(from - 60, 0), 120), was.substr(maxi(from - 60, 0), 120)]))
 	await press(JOY_BUTTON_A)
 	await frames(90)
 	await read_on()

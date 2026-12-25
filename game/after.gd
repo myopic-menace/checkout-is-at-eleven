@@ -1,6 +1,6 @@
 class_name After
 extends RefCounted
-## What everybody in Yawning Gap has to say once the story's over, two a day, round and round. There's always room for more.
+## What everybody in Yawning Gap has to say once the story's over, two a day. Then they've each got something going on (after2.gd).
 
 const TALK := {
 	"Maureen": ["I've bought a new cardigan. There's nothing wrong with the old one. I just felt like it.", "Late checkout? We do that now. There's a form.", "I sleep right through. I wake up, and I think, who was that? And it was ME.", "A gentleman asked for the quiet room. I said, love, they're all the quiet room.", "I've put the good cups in the cupboard with the other cups. They're getting on.", "My mother would've liked you. She'd never have said. She'd have given you the good mop.",
@@ -62,6 +62,7 @@ static func so_far(s: Story) -> Array:
 static func lines(who: String) -> Array:
 	var l: Array = TALK.get(who, [])
 	if l.is_empty(): return ["Mm."]
+	if After2.TALE.has(who) and int(G.flags.get("rested", 0)) >= l.size() / 2: return After2.lines(l, After2.TALE[who], int(G.flags.rested))
 	var at := int(G.flags.get("rested", 0)) / (6 if who == "Norb" else 1) * 2 % l.size() # he only comes the once a week or so
 	var first := "" if int(G.flags.get("rested", 0)) > 0 else _settled(who)
 	return [first if first != "" else l[at], l[(at + 1) % l.size()]]

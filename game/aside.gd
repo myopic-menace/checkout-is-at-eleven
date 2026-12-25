@@ -68,4 +68,13 @@ const ALL := [
 	["flo", 1, 3, "Bev", "If it was me she saw, hon, I had a tray."],
 	["flo", 1, 4, "Leon", "I tried waving the foot. Nobody waved back."],
 	["flo", 1, 4, "Burt", "I'd like it noted that it isn't me. I've had my hands full."],
-	["flo", 3, 3, "Lou", "She's going UP? To the TOP? I'll get the other flashlight."]]
+	["flo", 3, 3, "Lou", "She's going UP? To the TOP? I'll get the other flashlight."],
+	["chair", 1, 5, "Walt", "I asked what it wants. It's got an answer. I can tell by the way it isn't saying it."],
+	["chair", 2, 4, "Maureen", "It wiped its feet at 9, love. That's more than most."],
+	["chair", 2, 4, "Kit", "I've had two people in, asking for the postcard of it. I'm DRAWING one."],
+	["chair", 3, 5, "Bev", "I left a coffee out for it. It's had it, hon. Or Otis has."],
+	["chair", 3, 5, "Lou", "Four feet, evenly spaced. Knows where it's going. That's not a stray."],
+	["chair", 3, 5, "Reggie", "I bade it good morning. It had the manners not to get up."],
+	["chair", 4, 5, "Burt", "It did MY room. I've got no complaints. I've told it so. In writing."],
+	["chair", 4, 5, "Otis", "I know everybody's step. That one's got four, and it's in a good mood."],
+	["chair", 4, 5, "June", "Turndown: prompt. Swan: assured. I didn't see who. I don't wish to be told."]]
