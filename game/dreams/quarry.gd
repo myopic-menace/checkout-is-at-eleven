@@ -50,7 +50,7 @@ func build() -> void:
 	for i in 26:
 		var x := 17.0 + fmod(i * 23.7, 72.0)
 		var z := 20.0 + fmod(i * 13.1, 44.0)
-		if Vector2(x, z).distance_to(Vector2(84, 60)) > 7.0 and Vector2(x, z).distance_to(Vector2(48, 25)) > 9.0 and Vector2(x, z).distance_to(Vector2(64, 58)) > 9.0: add("d_pillowblock", x, z, i * 37, {"n": i, "w": 1.8 + (i % 4) * 0.7}, {"solid": true})
+		if i != 2 and Vector2(x, z).distance_to(Vector2(84, 60)) > 7.0 and Vector2(x, z).distance_to(Vector2(48, 25)) > 9.0 and Vector2(x, z).distance_to(Vector2(64, 58)) > 9.0: add("d_pillowblock", x, z, i * 37, {"n": i, "w": 1.8 + (i % 4) * 0.7}, {"solid": true})
 	for i in 9: add("lamppost", [88, 74, 62, 48, 34, 20, 18, 58, 88][i], [48, 44, 48, 40, 30, 46, 62, 28, 22][i], 0, {}, {"solid": true})
 	for i in 3: add("bush", 80.6 + i * 1.6, 53.0 - i * 0.4, i * 90, {}, {"solid": true})
 	add("d_bench", 66.6, 57.0, 200, {}, {"id": "hide", "name": "The hide", "solid": true}); p.things["hide"].reach = 2.2
@@ -66,7 +66,10 @@ func build() -> void:
 func after(id: String) -> void:
 	match id:
 		"quarry_boss": _sol_to(68.0, 55.4)
-		"quarry_hide": node("bed").visible = true
+		"quarry_stack": _pile()
+		"quarry_hide":
+			node("bed").visible = true
+			if _pillows.is_empty(): _pile()
 	if id.begins_with("quarry_oil:"):
 		var i := id.get_slice("wheel", 1)
 		gone("wheel" + i)
@@ -107,10 +110,60 @@ func _boss(_id: String) -> void:
 	after("quarry_boss")
 
 
+const PILE := Vector3(64.6, 0, 46.4)
+var _pillows: Array = []
+
+
+## Seven of the best white, one on top of the other, where she'll find them.
+func _pile() -> void:
+	if not _pillows.is_empty(): return
+	for i in 7:
+		var n := add("d_pillowblock", PILE.x + sin(i * 2.1) * 0.14, PILE.z + cos(i * 1.7) * 0.14, 8.0 + sin(i * 1.3) * 7.0, {"n": 1, "w": 2.6}, {"solid": i == 0})
+		n.scale = Vector3(1.0, 0.42, 1.0)
+		n.position.y = i * 0.62
+		n.set_meta("always", true)
+		_pillows.append(n)
+	paths()
+
+
+## She does it with her nose, and doesn't spill one.
+func _cold_side() -> void:
+	if g.robot or _pillows.is_empty(): return
+	var top: Node3D = _pillows[6]
+	g.cam(PILE + Vector3(-3.0, 2.4, 0.6), 15.0)
+	var bow := _her.create_tween()
+	bow.tween_property(_her, "rotation:z", 0.09, 0.9).set_trans(Tween.TRANS_SINE)
+	bow.tween_property(_her, "rotation:z", 0.0, 1.4).set_trans(Tween.TRANS_SINE)
+	await g.wait(0.7)
+	Sound.play("flutter", -8.0, 0.6)
+	var y := top.position.y
+	var t := top.create_tween()
+	t.tween_method(func(k: float) -> void:
+		top.position.y = y + sin(k * PI) * 2.6 + 0.5 * k
+		top.rotation.z = k * PI, 0.0, 1.0, 1.5).set_trans(Tween.TRANS_SINE)
+	await t.finished
+	Sound.play("sleep", -10.0, 1.3)
+	await g.wait(0.7)
+
+
+## All along the quarry.
+func _lies_down() -> void:
+	if g.robot: return
+	g.cam(Vector3(50, 2, 48), 32.0)
+	var t := _her.create_tween().set_parallel()
+	t.tween_property(_her, "scale:y", _her.scale.y * 0.62, 2.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(_her, "scale:z", _her.scale.z * 1.15, 2.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Sound.play("sleep", -2.0, 0.6)
+	g.stage.shake = 0.4
+	await t.finished
+
+
 func _stack(_id: String) -> void:
 	var k := await g.play(Small.Stack.new({"head": "Seven of the best white", "n": 7}))
 	Sound.play("sleep", -6.0)
-	await g.talk([["The Foreman", "(whispering) Look at that. Straight as an arrow." if k > 0.7 else "(whispering) It leans. It's got character. She likes character."], ["The Foreman", "(whispering) Everybody down. Lamps low. Bush: be a bush."]])
+	await g.talk([["The Foreman", "(whispering) Look at that. Straight as an arrow." if k > 0.7 else "(whispering) It leans. It's got character. She likes character."]])
+	after("quarry_stack")
+	await g.talk([["The Foreman", "(whispering) Everybody down. Lamps low. Bush: be a bush."]])
 
 
 func _hide(_id: String) -> void:
@@ -120,6 +173,7 @@ func _hide(_id: String) -> void:
 	await g.wait(1.2)
 	await g.talk(["You sit. You don't rustle.", "It's so quiet you can hear the lamps.", "And your nose starts to itch."])
 	var i := await g.ask("You", "(Of all the times.)", ["(Pinch it.)", "(Think about towels.)", "(Let it out. Very small.)"])
+	G.flags["said_quarry"] = i
 	if i == 2: Sound.play("pop", -10.0, 1.6)
 	await g.talk([["You pinch it shut. It looks around for another way out, and Sol hiccups."], ["You think about towels. One on another on another. It goes off. So, nearly, do you."], ["Pff.", "\"Bless you,\" says the bush. It's reminded that it's a bush."]][i] + [["Sol", "(not even whispering, just the shape of it) There."]])
 	_her.visible = true
@@ -127,9 +181,13 @@ func _hide(_id: String) -> void:
 	slide(_her, Vector3(48, 0.0, 48), 7.0)
 	Sound.play("rustle", -4.0, 0.4)
 	await g.wait(4.0)
-	await g.talk(["She comes over the edge of the quarry like a hill deciding to. She goes on for a long time.", "She's as long as a street. She's got a button, down near the end, and it's been sewn back on by somebody who loved her.", "She looks at the stack. She puts her nose under the top one, and she turns it over, to the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
+	await g.talk(["She comes over the edge of the quarry like a hill deciding to. She goes on for a long time.", "She's as long as a street. She's got a button, down near the end, and it's been sewn back on by somebody who loved her."])
+	await _cold_side()
+	await g.talk(["She looks at the stack. She puts her nose under the top one, and she turns it over, to the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
 	Sound.play("whale", -6.0, 0.7)
-	await g.talk(["She looks at the hide. She looks right at the bush.", "Then she lies down, all along the quarry, with a sigh like a town going to bed. And there's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for ME?"]])
+	await g.talk(["She looks at the hide. She looks right at the bush."])
+	await _lies_down()
+	await g.talk(["Then she lies down, all along the quarry, with a sigh like a town going to bed. And there's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for ME?"]])
 	Sound.music("quarry")
 	g.cam_back()
 	stand_up()

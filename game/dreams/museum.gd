@@ -77,6 +77,8 @@ func after(id: String) -> void:
 			var i := int(G.flags.get("museum_piece", 0))
 			var n := add(["d_teacup", "d_globe", "d_letter"][i], EMPTY.x, EMPTY.z, 20, {}, {"s": 1.6 if i < 2 else 2.4})
 			n.position.y = 1.4
+			p.things["empty"].name = "The full plinth"
+			p.things["empty"].look = "There's something on it. People keep coming back to look."
 			if g.place != p and node("@The Attendant"): # you've been away, and it hasn't got up
 				_seated = true
 				var a := node("@The Attendant")

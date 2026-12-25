@@ -160,6 +160,7 @@ func _slice(id: String) -> void:
 func _free(_id: String) -> void:
 	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."]])
 	var i := await g.ask("Gil", "How much?", ["\"It's on the house.\"", "\"What have you got?\"", "\"Gil.\""])
+	G.flags["said_pears"] = i
 	await g.talk([[["Gil", "Whose house?"], "You both look up at what's left of the pear."], ["He goes through his pockets. There's a button, a peppermint, and a ticket to his own orchard.", "You take the peppermint. He looks relieved."], [["Gil", "I don't... I don't have any change."]]][i])
 	await g.talk(["He takes it. He holds the plate as if it might go off.",
 		["Gil", "I've never had one."], ["You", "You've never had a slice?"], ["Gil", "I've never had a PEAR. Thirty-six summers. I always said, I'll have the one that doesn't sell."], ["Gil", "They all SOLD! I'm very GOOD at it!"], "He eats a bit of pear.", "Nothing happens to his face for a while. Then all of it does.",
