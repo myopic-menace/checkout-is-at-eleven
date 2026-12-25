@@ -156,7 +156,7 @@ const ALL := {
 		"desk": {"spray": "There are nine generations of gum under there. You salute it."},
 		"welcome": {"vacuum": "The desk stops. It's a desk. It was never anything but a desk."}},
 	"garden": {
-		"@The Mayor": {"duster": "I'll not be tickled for votes! ...How many votes?", "vacuum": "That's topsoil! That's my back garden!"},
+		"@The Mayor": {"duster": "I'll not be tickled for votes! ...How many votes?", "vacuum": "That's topsoil! That's my backyard!"},
 		"@Mae": {"spray": "(she closes her eyes, and turns her face up to it, like the lettuces do)", "iron": "(she shows you her hands. They're all creases. She likes them.)"},
 		"pot": {"duster": "Now there's a feather in it. It's traditional, you say. It's a Tuesday soup."},
 		"door0": {"spray": "\"Rain!\" shouts somebody, inside. \"Get the kids out, it's raining!\""},
