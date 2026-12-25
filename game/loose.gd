@@ -190,7 +190,7 @@ func morning() -> void:
 	some = minf(snappedf(some, 0.25), 14.0)
 	g.tip(some)
 	await g.talk([["Gil", Fresh.of(["There were nine people looking at that dream this morning. I sold them all a jar of it.", "Somebody drove two hours to stand in that. They left something for whoever let it out. That's you.", "I've put up a rope. Not to keep them out. To give them something to lean on.",
-		"I put a guest book out by it. Somebody's written \"OH\". Somebody else has written \"SAME\".", "A lady asked me what it cost. I said it was free. I had to sit down. SHE had to sit down.", "I've run out of jars. I've started on the mugs.", "There's a kid who won't go home till it does it again. I've told him it might not. We're both still here.", "I had a sign all ready. WORLD'S LARGEST. And then I looked at it, and I couldn't think what to put."])]])
+		"I put a guest book out by it. Somebody's written \"OH\". Somebody else has written \"SAME\".", "A lady asked me what it cost. I said it was free. We both looked behind us.", "I've run out of jars. I've started on the mugs.", "There's a kid who won't go home till it does it again. I've told him it might not. We're both still here.", "I had a sign all ready. WORLD'S LARGEST. And then I looked at it, and I couldn't think what to put."])]])
 
 
 # ---------------------------------------------------------------- what it looks like, in town
