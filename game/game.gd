@@ -46,7 +46,9 @@ var game_on: Mini # the small game that's being played
 var _going := Vector3.ZERO # a moment to get up to speed, and another to stop
 var _running := false
 var _led := false # the mouse is held down on open ground, and you follow it
-var _led_at := 0
+var _left_behind := 0.0
+var _leading := false # and it's been held for longer than a click
+var _led_in := 0.0 # till it looks where the mouse is again
 
 
 func _notification(what: int) -> void:
@@ -64,6 +66,7 @@ func _ready() -> void:
 	get_tree().root.add_child.call_deferred(Nudge.new(self))
 	get_window().window_input.connect(Controls.note) # before any page takes it
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE # or it keeps every click to itself, and nobody can walk with the mouse
 	Controls.set_up()
 	Input.joy_connection_changed.connect(func(_id: int, there: bool) -> void:
 		if not there: _let_go_of_it()
@@ -848,6 +851,8 @@ func _process(dt: float) -> void:
 	ride.settle(dt)
 	_push_cart(dt)
 	_reach()
+	_left_behind = _left_behind + dt if busy == 0 and you.speed > 0.5 and stage.watch and is_instance_valid(stage.watch) else 0.0
+	if _left_behind > 1.5: cam_back() # whoever had the picture last forgot to give it back
 	stage.light(story.rounds.sandbox.hour())
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
@@ -972,12 +977,23 @@ func _look_from(k: float) -> void:
 	stage.want_zoom = home_zoom()
 
 
+## Which way they're pushing, with a stick or keys, or with the mouse held down ahead of you.
+func leaning() -> Vector2:
+	var s := Controls.stick()
+	if s.length() > 0.1 or not _led or not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): return s
+	return ((get_viewport().get_mouse_position() - stage.to_screen(you.position + Vector3(0, 0.7, 0))) / 160.0).limit_length(1.0)
+
+
 func _move(dt: float) -> void:
 	var s := Controls.stick() * steer
-	if _led and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): _led = false
-	if _led and Time.get_ticks_msec() > _led_at:
-		_led_at = Time.get_ticks_msec() + 160
-		route = place.path(you.position, stage.to_ground(get_viewport().get_mouse_position(), _y))
+	if _led and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		_led = false
+		if _leading: route = PackedVector3Array() # let go, and you stop. A click walks all the way
+	_led_in -= dt
+	if _led and _led_in < 0.0:
+		_led_in = 0.16
+		_leading = true
+		route = place.way_up_to(you.position, stage.to_ground(get_viewport().get_mouse_position(), _y), 2.5)
 		if not route.is_empty(): route.remove_at(0)
 		_stuck = 0.0
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
@@ -996,6 +1012,7 @@ func _move(dt: float) -> void:
 		_going = _going.move_toward(to, dt * (24.0 if not ride.on else 19.0)) if robot == null else to
 		step = _going * dt
 	elif not route.is_empty():
+		if route_use != "" and near == route_use and (_stuck > 0.5 or route.size() < 3): route = PackedVector3Array([you.position]) # that's close enough
 		var d := (route[0] - you.position) * Vector3(1, 0, 1)
 		if d.length() < 0.14:
 			route.remove_at(0)
@@ -1178,7 +1195,8 @@ func _click(at: Vector2) -> void:
 	var hit := ""
 	for id: String in place.things:
 		var q: Dictionary = place.things[id]
-		if not story.usable(id) or not place.seen(q.at): continue
+		if not story.usable(id) or not (place.seen(q.at) or id == near): continue
+		if story.now.has("live") and not story.wants(id): continue # you're after somebody, and this isn't the time for a chat
 		var d := stage.to_screen(q.at + Vector3(0, 0.7, 0)).distance_to(at)
 		if d < best:
 			best = d
@@ -1191,8 +1209,9 @@ func _click(at: Vector2) -> void:
 		to = place.things[hit].at
 		route_use = hit
 	_led = hit == ""
-	_led_at = Time.get_ticks_msec() + 200
-	route = place.path(you.position, to)
+	_led_in = 0.2
+	_leading = false
+	route = place.way_up_to(you.position, to, place.things[hit].reach if hit != "" else 2.5)
 	if not route.is_empty(): route.remove_at(0)
 	_stuck = 0.0
 

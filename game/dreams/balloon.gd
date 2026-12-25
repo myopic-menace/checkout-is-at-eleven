@@ -204,6 +204,7 @@ func _grey(_id: String) -> void:
 		"There's writing on it. It's ballpoint. It goes all the way down.", "\"PIM. I read them out at lunch. Everybody comes. We've got a chart up, for the goose. I tell them, that's where I'm from. I should have written. I didn't have any news. NED.\""])
 	Sound.play("chime")
 	await g.talk([["Pim", "..."], ["Pim", "They've got a CHART?"], ["Pim", "He's got NO NEWS. He's in the CITY, and he's got NO NEWS!"], "Pim lets go of the rope. You don't think Pim means to. It goes up past the chimneys, and then there's only sky, and the whole street goes \"OH\", and moves."])
+	g.cam_back()
 
 
 func _press(_id: String) -> void:

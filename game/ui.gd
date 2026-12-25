@@ -92,6 +92,7 @@ static func words(t: String, px := 22, c := TEXT, f: Font = null) -> Label:
 static func panel(c := BACK, line := LINE, pad := 12) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", box(c, line, pad))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE # a click goes on through to the ground behind
 	return p
 
 
@@ -216,6 +217,7 @@ func _ready() -> void:
 	card.add_child(card_big)
 	card.modulate.a = 0
 	add_child(card)
+	for c: Control in find_children("*", "Control", true, false): c.mouse_filter = Control.MOUSE_FILTER_IGNORE # the answers mind their own, later on
 	_sizes()
 	Settings.changed.connect(_sizes)
 

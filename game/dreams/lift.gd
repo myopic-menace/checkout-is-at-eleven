@@ -219,6 +219,7 @@ func _top(_id: String) -> void:
 	Sound.play("chime")
 	await g.talk([["Nell", "I'm on my BREAK."], "You go and look at the view. It's a very good view. It takes about an hour."])
 	after("lift_top")
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:
