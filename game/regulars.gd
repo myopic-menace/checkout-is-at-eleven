@@ -8,6 +8,7 @@ extends RefCounted
 var g: Game
 var s: Story
 var _with: Node3D # whoever's following
+var _way := {} # what they say on the way, and where they stop to say it
 var _near := {} # what's being listened for
 var _trail: Array[Vector3] = []
 
@@ -199,12 +200,24 @@ func _next() -> Vector3:
 func _lead(who: String, j: Array, a: int) -> void:
 	_trail = []
 	_with = g.place.things["@" + who].node
+	_way = {"say": j[7] if j.size() > 7 else [], "n": 0, "far": 0.0, "stop": 0.0}
 	if g.place.things.has("r_place"): return
 	var l: Array = s.rounds._spots(6, a + 53, 9.0)
 	var best: Vector3 = l[0]
 	for q: Vector3 in l: # a fair walk, and not a hike
 		if absf(q.distance_to(_with.position) - 24.0) < absf(best.distance_to(_with.position) - 24.0): best = q
 	s.dream().add(j[4], best.x, best.z, 45, j[5], {"id": "r_place", "name": j[3], "free": true})
+
+
+## Three things on the way there. For the middle one they stop, and so should you.
+func _remark(dt: float, left: float) -> void:
+	if _way.is_empty() or _way.say.is_empty(): return
+	if _way.far == 0.0: _way.far = left
+	_way.stop = maxf(0.0, _way.stop - dt)
+	if _way.n < 3 and left < _way.far * [0.88, 0.58, 0.32][_way.n]:
+		g.bark(_way.say[_way.n], _with)
+		if _way.n == 1: _way.stop = 2.6
+		_way.n += 1
 
 
 func _leading(dt: float) -> bool:
@@ -214,7 +227,10 @@ func _leading(dt: float) -> bool:
 	if _trail.is_empty() and at.distance_to(from) < 3.0 or not _trail.is_empty() and _trail[-1].distance_to(at) > 0.3: _trail.append(at)
 	var p := _with as Person
 	var going := false
-	if not _trail.is_empty() and from.distance_to(at) > 1.7:
+	_remark(dt, from.distance_to(_where()))
+	if _way.get("stop", 0.0) > 0.0:
+		if p: p.turn(atan2(at.x - from.x, at.z - from.z))
+	elif not _trail.is_empty() and from.distance_to(at) > 1.7:
 		var d := _trail[0] - from
 		if d.length() < 0.35: _trail.pop_front()
 		else:
