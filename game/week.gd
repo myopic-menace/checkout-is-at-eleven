@@ -25,7 +25,7 @@ func steps() -> Array:
 		{"id": "ninth", "goal": "Find the ninth mitten", "sub": "It wasn't running away. It was going somewhere.", "start": _patting, "at": "ninth", "verb": "Go and get it", "do": _ninth},
 		{"id": "slip", "goal": "See what's come through the mail slot", "sub": "Otis has got it in the lobby. It brought the mail slot with it.", "at": "@Otis", "hour": 20.5, "start": big_card, "do": _slip},
 		{"id": "glass", "goal": "Find a big enough glass", "sub": "Bev, Gil and Walt. Somebody's got to have one.", "at": ["@Bev", "@Gil", "@Walt"], "hour": 20.5, "do": _glass},
-		{"id": "water", "goal": "Fetch a glass of water", "sub": "A big one. You'd better ask the pool.", "at": "pool", "verb": "Fill it up", "start": _trolley, "do": _water},
+		{"id": "water", "goal": "Fetch a glass of water", "sub": "For Room 11. It's number one on its list. You'd better ask the pool.", "at": "pool", "verb": "Fill it up", "start": _trolley, "do": _water},
 		{"id": "sleep4", "goal": "Go to bed", "sub": "Careful. It's a full glass.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall4", "place": "hall", "goal": "Take it to Room 11", "sub": "Two hands. Don't run.", "at": "door11", "verb": "Leave it outside", "do": _hall4},
 		# ------------------------------------------------ day five
@@ -41,7 +41,7 @@ func steps() -> Array:
 		{"id": "sol", "goal": "Find out what Sol's shouting about", "sub": "He's whispering, but he's doing it very loudly.", "at": "@Sol", "hour": 14.5, "do": _sol},
 		{"id": "herd", "goal": "Herd the World's Largest Pillow home", "sub": "It'll go the other way from you. Get around behind it.", "start": _loose, "live": _herd, "bot": _behind, "arrow": func() -> Vector3: return (_pill.position * Vector3(1, 0, 1) if is_instance_valid(_pill) else Vector3.ZERO) + Vector3(0, 3.4, 0), "do": _herded},
 		{"id": "corner", "goal": "Look at the next thing on the list", "sub": "It's Room 11's list. Otis has it on the desk. It's also on the floor, and up the wall.", "at": "@Otis", "hour": 20.0, "do": _corner},
-		{"id": "tuckin", "goal": "Tuck in the valley", "sub": "There's a corner loose, at the edge.", "at": "look", "verb": "Tuck it in", "start": _untucked, "do": _tuckin},
+		{"id": "tuckin", "goal": "Tuck in the valley", "sub": "You all live on the blanket. There's a corner loose, at the edge.", "at": "look", "verb": "Tuck it in", "start": _untucked, "do": _tuckin},
 		{"id": "sleep5", "goal": "Go to bed", "sub": "You tucked the place in yourself. You know it's comfortable.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall5", "place": "hall", "goal": "Listen at Room 11", "sub": "It might be up. It's had a drink.", "at": "door11", "verb": "Listen", "do": _hall5},
 		# ------------------------------------------------ day six
@@ -404,7 +404,25 @@ func _story(_id: String) -> void:
 	var i := await g.ask("Pim", "I need a headline. You've got to start with the headline. How DID it all turn out?", ["PEOPLE MOSTLY KIND, STUDY FINDS.", "STILL HERE. STILL ARGUING ABOUT PIE.", "SO MUCH HAPPENED. YOU'D HAVE LOVED IT.", "NOBODY KNOWS. ISN'T IT EXCITING?"])
 	G.flags["headline"] = i
 	Sound.play("stamp")
-	await g.talk([["Pim", "Oh, that's GOOD. That's a front page. Give me an hour. Give me all the paper in the building."], "It's a hundred and eleven years, on both sides, in crayon where the ink ran out. There's a weather map. There's a cartoon about a goose."])
+	await g.talk([["Pim", "Oh, that's GOOD. That's a front page. Give me an hour. Give me all the paper in the building."]])
+	await g.ui.fade(1.0, 0.6)
+	G.hour = maxf(G.hour, 20.5)
+	var here: Vector3 = s.town.p.folk["Pim"].position if s.town.p.folk.has("Pim") else g.you.position
+	var sheets: Array = []
+	for q: Array in [["hw_news", 0.6, -2.6, 20, 1.5], ["hw_bits", -2.6, -0.6, 0, 1.0], ["hw_bits", 2.4, 0.4, 130, 1.0], ["hw_bits", 0.2, 2.2, 250, 1.0]]:
+		var n := Kit.prop(q[0], {})
+		s.town.p.add_child(n)
+		n.position = Vector3(here.x + q[1], 0.02, here.z + q[2])
+		n.rotation_degrees.y = q[3]
+		n.scale = Vector3.ONE * q[4]
+		sheets.append(n)
+	Sound.play("paper")
+	await g.ui.fade(0.0, 0.6)
+	await g.talk(["It's a hundred and eleven years, on both sides, in crayon where the ink ran out. There's a weather map. There's a cartoon about a goose.", ["Pim", "I did the moon landing twice. The second time I got a better quote."]])
+	await g.ui.fade(1.0, 0.3)
+	for n: Node3D in sheets: n.queue_free()
+	Sound.play("paper")
+	await g.ui.fade(0.0, 0.3)
 
 
 func _hall6(_id: String) -> void:

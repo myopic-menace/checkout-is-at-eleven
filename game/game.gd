@@ -302,6 +302,7 @@ func _leave_place() -> void:
 	ui.unseen = false
 	ui.quiet()
 	ui.no_news()
+	ui.view.modulate.a = 0.0
 	ui.goal("")
 	ui.target = null
 	ui.extra = []
@@ -852,7 +853,7 @@ func _process(dt: float) -> void:
 	ride.settle(dt)
 	_push_cart(dt)
 	_reach()
-	_left_behind = _left_behind + dt if busy == 0 and you.speed > 0.5 and stage.watch and is_instance_valid(stage.watch) else 0.0
+	_left_behind = _left_behind + dt if busy == 0 and you.speed > 0.5 and stage.watch and is_instance_valid(stage.watch) and stage.watch != you else 0.0
 	if _left_behind > 1.5: cam_back() # whoever had the picture last forgot to give it back
 	stage.light(story.rounds.sandbox.hour())
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null

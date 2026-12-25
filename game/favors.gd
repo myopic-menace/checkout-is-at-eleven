@@ -98,6 +98,12 @@ func aside(who: String) -> bool:
 		G.flags.get_or_add("asides", {})[str(i)] = true
 		g.bark(q[4], g.body(who))
 		return true
+	for i in Aside.SINCE.size(): # what's come of the ones that are over
+		var q: Array = Aside.SINCE[i]
+		if q[2] != who or said.has("s%d" % i) or not of(q[0]).over() or _since(int(of(q[0]).st().get("day", 0))) < int(q[1]): continue
+		G.flags.get_or_add("asides", {})["s%d" % i] = true
+		g.bark(q[3], g.body(who))
+		return true
 	return _hobby(who)
 
 

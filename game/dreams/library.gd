@@ -92,7 +92,7 @@ func tick(dt: float) -> void:
 	if s.now.get("id", "") != "library_hush": _beam.light_energy = move_toward(_beam.light_energy, 0.0, dt * 20.0)
 
 
-## Where they come down: along the top of the shelf with the gap in it, and budged up.
+## Where they come down: along the top of the shelf with the gap in it, and scooted over.
 func _perch(i: int) -> Vector3: return Vector3(42.6 + i * 0.72, 7.05, 24.6 if i % 2 else 24.2)
 
 
