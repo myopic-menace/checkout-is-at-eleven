@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "till", "goal": "Ask at the register", "sub": "Take a number. It's eleven.", "at": "@The Cashier", "do": _till},
 		{"id": "jars", "goal": "Get the things on the list", "sub": "One of each. Every aisle's got its own weather.", "at": ["jar0", "jar1", "jar2", "jar3"], "verb": "Take it", "do": _jar},
 		{"id": "pay", "goal": "Take them to the register", "at": "@The Cashier", "do": _pay},
-		{"id": "storm", "goal": "Catch the thunder", "sub": "It's not dangerous. It's only little. It's VERY cross.", "start": _spill, "live": func(dt: float) -> bool: return _loose != null and _loose.tick(dt), "bot": func() -> Vector3: return _loose.nearest() if _loose else you(), "arrow": func() -> Vector3: return (_loose.nearest() if _loose else you()) + Vector3(0, 1.8, 0), "do": _caught},
+		{"id": "storm", "goal": "Catch the thunder", "sub": "It's not dangerous. It's only little. It's VERY mad.", "start": _spill, "live": func(dt: float) -> bool: return _loose != null and _loose.tick(dt), "bot": func() -> Vector3: return _loose.nearest() if _loose else you(), "arrow": func() -> Vector3: return (_loose.nearest() if _loose else you()) + Vector3(0, 1.8, 0), "do": _caught},
 		{"id": "under", "goal": "Look under the umbrellas", "sub": "They've come out of the shelves with the noise. One of them's dripping.", "at": ["brolly0", "brolly1", "brolly2"], "verb": "Look under it", "do": _under},
 		{"id": "brian", "goal": "See what's under the shelf", "sub": "Something's sniffing.", "at": "@The Little Cloud", "do": _brian},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's in Homewares. It's under Drizzle.", "at": "bed", "verb": "Make it", "do": _bed}]

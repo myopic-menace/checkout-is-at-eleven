@@ -80,7 +80,7 @@ func _mavis(_id: String) -> void:
 	g.cam(Vector3(46, 7, 18), 54.0)
 	await g.talk(["Room 1 is where the singing's coming from. You'd thought it was the pipes.", "It's mountains. It's a row of them, as big as mountains are, with their eyes shut and their mouths open, holding a note."])
 	g.cam_back()
-	await g.talk([["Mavis", "Hello, dear! They asked if I'd do it, and I hadn't got my ears in, so I said \"lovely\"."], ["You", "Do what?"], ["Mavis", "Well, I thought it was a raffle. I've got a ticket. Pink. Forty-one."], "The mountains are looking at her. As much as you can with your eyes shut.", ["Mavis", "They've been holding that one note since I got here. I think they're waiting to be told the next one."],
+	await g.talk([["Mavis", "Hello, dear! They asked if I'd do it, and I didn't have my ears in, so I said \"lovely\"."], ["You", "Do what?"], ["Mavis", "Well, I thought it was a raffle. I've got a ticket. Pink. Forty-one."], "The mountains are looking at her. As much as you can with your eyes shut.", ["Mavis", "They've been holding that one note since I got here. I think they're waiting to be told the next one."],
 		["Mavis", "Only they can't hear me! I said, \"One, two, three,\" very nicely. It's snow. They've got it packed in both sides."], ["You", "So they can't hear you, and you can't hear them."], ["Mavis", "Lovely."]])
 
 
@@ -96,7 +96,7 @@ func _first(_id: String) -> void:
 	await g.play(Small.Choir.new({"head": "Take it from the top", "who": ["The alto", "The tenor", "The bass", "The other bass"], "rounds": [3, 4]}))
 	_sing = 1.0
 	Sound.play("cheer", -6.0)
-	await g.talk(["Something rolls down the valley. It might be thunder. It might be a man clearing his throat with intent.", ["Mavis", "Oh, that's got the hairs up. That's got everybody's hairs up. It's got the MOSS up."], ["Mavis", "One of them's only doing the mouth, though. You needn't HEAR that. I can spot it from here."]])
+	await g.talk(["Something rolls down the valley. It might be thunder. It might be a man clearing his throat with intent.", ["Mavis", "Oh, that's got the hairs up. That's got everybody's hairs up. It's got the MOSS up."], ["Mavis", "One of them's only doing the mouth, though. You don't have to HEAR that. I can spot it from here."]])
 
 
 func _peak(_id: String) -> void:

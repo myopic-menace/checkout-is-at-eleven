@@ -187,7 +187,7 @@ func _storm(id: String) -> void:
 
 func _fetch(_id: String) -> void:
 	await g.talk([["You", "There's one you should take."], ["Theo", "Is it the dentist?"], ["You", "It's the big one."], ["Theo", "..."], ["Theo", "That's my brother. That's Danny. It rang once, all night, the night I got the promotion, and I thought, I'll call him back when I've slept."], ["Theo", "He'll be furious."], ["You", "Then you'll know, and you can come out from under the table."],
-		["Theo", "...Would you stand near me? You needn't say anything."]])
+		["Theo", "...Would you stand near me? You don't have to say anything."]])
 	after("phones_fetch")
 
 

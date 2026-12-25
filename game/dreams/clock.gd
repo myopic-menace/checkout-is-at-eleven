@@ -174,7 +174,7 @@ func _hub(_id: String) -> void:
 		["You", "It's been ten to eleven all night."], ["The Clock", "I'm WAITING. I was told to. He said, \"Don't you go to eleven till she's in.\""], ["You", "Who said?"], ["The Clock", "Small. Cold feet. He had me on his knee, and he wound me up with both hands."], ["The Clock", "And then he went away. And nobody's ever said I could stop."],
 		["You", "Till who's in?"], ["The Clock", "He didn't SAY. I assumed there'd be more information."], "It looks at the edge of the lake. It's been looking at the edge of the lake for some time.",
 		["You", "What did she say? The one who's coming?"], ["The Clock", "She said she'd be home at eleven."], ["You", "And you're not letting it be eleven."], ["The Clock", "..."], "It thinks about this. You can hear it. It goes tk, tk, tk.", ["The Clock", "...Oh, that poor WOMAN."],
-		["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She's not sat down since 1911, and she's FURIOUS."]])
+		["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She hasn't sat down since 1911, and she's FURIOUS."]])
 	g.cam_back()
 	_sec.visible = true
 

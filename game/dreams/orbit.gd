@@ -272,7 +272,7 @@ func _bev(_id: String) -> void:
 	g.cam(Vector3(68, 0, 14), 44.0)
 	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going round an egg."])
 	g.cam_back()
-	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and I'm not being funny, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on SHIFT."],
+	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and that's not a joke, hon, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on SHIFT."],
 		"She's got a pot in each hand. She hasn't got her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])
 
 
@@ -315,12 +315,12 @@ func _serve(id: String) -> void:
 
 
 func _table(_id: String) -> void:
-	await g.talk([["Bev", "That's the lot, then. Bar table two."], ["You", "Which one's table two?"], ["Bev", "Round the back of the egg. It's ALWAYS round the back of the egg. I've been running after that table since I opened, hon. I've never once caught it up."], ["Bev", "They want two stacks. I've had them keeping warm since the ice went out."],
+	await g.talk([["Bev", "That's the lot, then. Bar table two."], ["You", "Which one's table two?"], ["Bev", "Around the back of the egg. It's ALWAYS around the back of the egg. I've been running after that table since I opened, hon. I've never once caught it up."], ["Bev", "They want two stacks. I've had them keeping warm since the ice went out."],
 		"She looks at the egg. She looks at the pancakes. She looks at your arm.", ["Bev", "It's all downhill if you get it going fast enough."]])
 	await g.play(Sling.new({}))
 	Sound.play("ding", -4.0)
 	g.cam(_egg, 40.0)
-	await g.talk(["Ding, goes a very small bell, on the far side of breakfast.", ["Bev", "Hold on, hon. I've got a spoon for this."], "She holds it out over the edge, at arm's length. You can see round the back of the egg in it, upside down. It's a table for two.", "Somebody's asleep at it. They've got one enormous cheek on the menu. The other stool hasn't got anybody on it. It's got a coat on it, to save it.",
+	await g.talk(["Ding, goes a very small bell, on the far side of breakfast.", ["Bev", "Hold on, hon. I've got a spoon for this."], "She holds it out over the edge, at arm's length. You can see around the back of the egg in it, upside down. It's a table for two.", "Somebody's asleep at it. They've got one enormous cheek on the menu. The other stool hasn't got anybody on it. It's got a coat on it, to save it.",
 		["Bev", "...Oh, HON."], ["You", "They ordered for two."], ["Bev", "They said, we'll start when the other one gets here. They said, any minute."], "One stack's got a hat put over it, to keep it warm. The other one's gone."])
 	g.cam_back()
 	await g.talk(["Something comes sailing back round. It's the tip. It's a dime and a penny, and they're both from 1911.", ["Bev", "Well, somebody go and tell them it's on the HOUSE."]])

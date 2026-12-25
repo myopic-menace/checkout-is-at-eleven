@@ -128,7 +128,7 @@ func _moth(_id: String) -> void:
 	Sound.play("flutter")
 	await g.talk([["The Moth", "Good evening. I'd like to complain about the menu. It keeps being IRONED."], ["You", "You've been eating the desert."], ["The Moth", "Only the edges! One leaves the middle. One isn't an ANIMAL."],
 		["The Moth", "Do you know how long it's been since anybody asked a moth to dinner? They see you at the wardrobe. They SCREAM. I'd brought WINE."], ["You", "What if you had something of your own? That wasn't anybody's?"], ["The Moth", "...Like what?"], "You both look at the ball of wool. It's hard not to. It's got its own weather.",
-		["The Moth", "If that were to go past the needles, they'd do us a tablecloth. And curtains. And I daresay a bed."], ["The Moth", "I'll take the end off it. It'll be a START."]])
+		["The Moth", "If that were to go past the needles, they'd do us a tablecloth. And curtains. And a bed, if you ask nicely."], ["The Moth", "I'll take the end off it. It'll be a START."]])
 
 
 func _come() -> void:
