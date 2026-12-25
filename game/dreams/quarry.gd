@@ -45,7 +45,7 @@ func build() -> void:
 	add("desk", 45.0, 21.6, 0, {}, {"id": "levers", "name": "The levers", "solid": true}); p.things["levers"].reach = 2.4
 	who("Sol", 78.0, 56.0, 30)
 	being("The Foreman", 50.6, 27.4, 40, 1.2)
-	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {}, {"id": "wheel%d" % i, "name": "A squeaky wheel", "fix": true, "solid": true, "look": "Eek. Eek. Eek. It's not even connected to anything."}); p.things["wheel%d" % i].reach = 2.6
+	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {}, {"id": "wheel%d" % i, "name": "A squeaky wheel", "fix": true, "solid": true, "look": ["Eek. Eek. Eek. It's not even connected to anything.", "Eek. It's doing it as quietly as it can. That's what's so awful.", "Eek... eek... It's holding the next one in. ...EEK."][i]}); p.things["wheel%d" % i].reach = 2.6
 	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {"loud": 0}, {"id": "hushed%d" % i, "name": "A wheel", "free": true, "look": "Nothing. Not a peep. It's glowing with it."}).visible = false
 	for i in 26:
 		var x := 17.0 + fmod(i * 23.7, 72.0)

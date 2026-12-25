@@ -77,7 +77,7 @@ func build() -> void:
 	who("Otis", 73.0, 42.0, 30)
 	add("desk", 70.6, 43.6, 30, {}, {"id": "desk", "name": "The night desk", "solid": true, "look": "There's a bell, a book, and a coffee. It's the same coffee."})
 	for i in 3:
-		add("d_pane", [64.0, 57.0, 50.0][i], [49.0, 51.0, 47.6][i], [0, 0, 20][i], {"n": 0}, {"id": "pane%d" % i, "name": "A spare pane", "fix": true, "look": "You rub a bit with your sleeve. There's an eye. It's yours."}); p.things["pane%d" % i].reach = 1.8
+		add("d_pane", [64.0, 57.0, 50.0][i], [49.0, 51.0, 47.6][i], [0, 0, 20][i], {"n": 0}, {"id": "pane%d" % i, "name": "A spare pane", "fix": true, "look": ["You rub a bit with your sleeve. There's an eye. It's yours.", "You rub a bit. There's Otis, upside down, very small, writing something in a book.", "You rub a bit. It's somebody else's eye. It's only a gull. You both apologize."][i]}); p.things["pane%d" % i].reach = 1.8
 	add("d_crank", 66.8, 39.4, 0, {}, {"id": "crank", "name": "The crank", "s": 1.6}); p.things["crank"].reach = 2.0
 	add("d_switch", 67.0, 41.8, 30, {}, {"id": "switch", "name": "The switch", "look": "It says NIGHT. There's a bit of tape over the other side. There's writing on the tape. It says DON'T."}); p.things["switch"].reach = 1.8
 	add("busstop", 80.0, 38.0, 90, {}, {"solid": true})

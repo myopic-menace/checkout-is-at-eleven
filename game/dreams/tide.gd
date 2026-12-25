@@ -46,7 +46,7 @@ func build() -> void:
 	who("Leon", 92, 32, 60)
 	for i in 3:
 		add("d_paperboat", [80, 52, 34][i], [38, 36, 17][i], [20, 70, 40][i], {}, {"id": "boat%d" % i, "name": "A paper boat", "s": 1.9, "solid": true}); p.things["boat%d" % i].reach = 3.4
-		add("d_fold", [76, 52, 28][i], 26, 0, {"w": 4.0}, {"id": "wave%d" % i, "name": "The tablecloth", "y": 0.95, "s": 0.62, "fix": true, "free": true, "look": "It's still got a wave in it. You can hear it."}); p.things["wave%d" % i].reach = 3.4
+		add("d_fold", [76, 52, 28][i], 26, 0, {"w": 4.0}, {"id": "wave%d" % i, "name": "The tablecloth", "y": 0.95, "s": 0.62, "fix": true, "free": true, "look": ["It's still got a wave in it. You can hear it.", "This one's got a spoon in it. It's surfing.", "This one's only a ripple. It'd like to be left. It can't be left."][i]}); p.things["wave%d" % i].reach = 3.4
 	add("d_plughole", 26, 46, 0); add("d_plug", 5.4, 18.4, 30, {}, {"id": "plug", "name": "A plug", "s": 1.2, "free": true}); p.things["plug"].reach = 3.6
 	for i in 16: add("d_weedrock", [6, 18, 40, 47, 58, 82, 90, 102, 104, 70, 96, 62, 44, 30, 4, 78][i], [34, 36, 42, 15, 41, 52, 9, 38, 24, 16, 55, 54, 49, 9, 52, 13][i], i * 50, {"n": i}, {"s": 1.0 + (i % 3) * 0.35, "solid": true})
 	for i in 5: add("d_lampwave", [98, 88, 64, 40, 100][i], [36, 44, 34, 34, 18][i], 0, {"c": "ffce80"}, {"s": 1.5, "solid": true})

@@ -55,7 +55,7 @@ func build() -> void:
 	add("crate", 73.0, 49.0, 20, {}, {"id": "basket", "name": "The basket", "solid": true, "s": 1.4})
 	for i in 3:
 		add("d_hole", HOLES[i].x, HOLES[i].y, i * 40, {}, {"id": "hole%d" % i, "name": "A hole in the desert", "fix": true, "free": true, "s": 1.3, "look": "You look down it. There's another desert under this one. It's got a hole in it."}); p.things["hole%d" % i].reach = 2.6
-		add("rug", HOLES[i].x, HOLES[i].y, 20, {"c": ["c84a4a", "3a8a8a", "e0a040"][i]}, {"id": "duck%d" % i, "name": "A patch", "free": true, "look": "A nice square patch. It's got a duck on it. All the good ones have."}).visible = false
+		add("rug", HOLES[i].x, HOLES[i].y, 20, {"c": ["c84a4a", "3a8a8a", "e0a040"][i]}, {"id": "duck%d" % i, "name": "A patch", "free": true, "look": ["A nice square patch. It's got a duck on it. All the good ones have.", "This duck's facing the other way. He's had words with the first one.", "This one's a duck, too. She's got the same expression as Doris."][i]}).visible = false
 	being("The Moth", 45.0, 30.0, 40, 1.3); node("@The Moth").visible = false
 	for i in 5: # somebody's hung a line right across
 		add("lamppost", 88.0 - i * 9.0, [55.0, 63.0, 52.0, 57.0, 42.0][i], 0, {}, {"solid": true})

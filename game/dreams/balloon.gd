@@ -65,7 +65,7 @@ func build() -> void:
 		n.position.y = q[3]
 	for i in 5:
 		var d: Vector2 = DOORS[i]
-		add("mailbox", d.x, d.y, 180 if d.y > 40 else 0, {}, {"id": "door%d" % i, "name": ["Number 1", "Number 14", "Number 9", "Number 40", "Number 11"][i], "look": "There's nothing in it yet. It's got its flap up."})
+		add("mailbox", d.x, d.y, 180 if d.y > 40 else 0, {}, {"id": "door%d" % i, "name": ["Number 1", "Number 14", "Number 9", "Number 40", "Number 11"][i], "look": ["There's nothing in it yet. It's got its flap up.", "Its flap's up. It thinks you might be the mail.", "There's a note in it. PLEASE KNOCK. The door's four inches high.", "It's got a coat of paint on for you. It's still tacky.", "It's empty. It's a good, warm, waiting sort of empty."][i]})
 		p.things["door%d" % i].reach = 4.6 # you've got an arm
 	add("d_bike", 78.0, 50.6, 60, {}, {"id": "bike", "name": "Pim's bike", "free": true})
 	node("bike").set_meta("always", true)

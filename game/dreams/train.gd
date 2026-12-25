@@ -55,7 +55,7 @@ func build() -> void:
 	for i in 4: add("d_basket", 86.0 + i * 3.8, 18.2, i * 30, {"n": i + 1}, {"solid": true})
 	var spot := [[30.2, 20.8, 1, 30], [38.6, 21.6, 2, 60], [51.0, 20.6, 3, 45], [70.0, 21.0, 0, 20], [78.8, 20.4, 2, 70]]
 	for i in 5: add("d_sheep", spot[i][0], spot[i][1], spot[i][3], {"n": i + 1, "hat": spot[i][2]}, {"id": "sheep%d" % (i + 1), "name": "Sheep %d" % (i + 1), "free": true, "s": 1.2, "look": "Sheep %d nods. It's been counted." % (i + 1)})
-	for i in 3: add("d_glimlamp", [33.6, 60.8, 90.8][i], [22.0, 18.0, 21.8][i], 0, {}, {"id": "lamp%d" % i, "name": "A dusty lamp", "fix": true, "free": true, "s": 1.3, "look": "It's got a hundred years of dream on it."})
+	for i in 3: add("d_glimlamp", [33.6, 60.8, 90.8][i], [22.0, 18.0, 21.8][i], 0, {}, {"id": "lamp%d" % i, "name": "A dusty lamp", "fix": true, "free": true, "s": 1.3, "look": ["It's got a hundred years of dream on it.", "Somebody's written CLEAN ME in the dust, and somebody else has written SHH.", "It's so dusty that the moth's given up, and gone to bed on it."][i]})
 	for i in 3: add("d_glimlamp", [33.6, 60.8, 90.8][i], [22.0, 18.0, 21.8][i], 0, {"lit": 1}, {"id": "lit%d" % i, "name": "A lamp", "free": true, "s": 1.3}).visible = false
 	add("stove", 102.7, 17.9, 0, {}, {"id": "firebox", "name": "The firebox", "s": 1.3, "solid": true}); p.things["firebox"].reach = 2.4
 	being("The Eleventh Sheep", 103.0, 21.2, 45, 1.0)
