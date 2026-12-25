@@ -65,6 +65,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/godot
+      - name: Get everything ready to load
+        run: godot --headless --path game --import > /dev/null 2>&1
       - name: Nothing's standing in anything else
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/apart.tscn -- --window 2>&1 | tee apart.log

@@ -32,7 +32,7 @@ var room_at := PackedInt32Array()
 var edges := {} # Vector3i(x, z, dir): dir 0 lies along x on the north side of the tile, 1 along z on its west side
 var houses := {}
 var blocks := {} # tile -> [Rect2]
-var _whose := {} # and which of those tiles something's in, by its instance id
+var _holds := {} # and which of those tiles something's in, by its instance id
 var things := {} # id -> Dictionary(node, at, name, reach, look)
 var folk := {} # name -> Person
 var spots := {} # name -> Vector3
@@ -314,7 +314,7 @@ func block(at: Vector3, s: Vector3, turn := 0.0, owner_: Node = null) -> void:
 			if not blocks.has(t):
 				blocks[t] = []
 			blocks[t].append([r, owner_])
-			if owner_: _whose.get_or_add(owner_.get_instance_id(), []).append(t)
+			if owner_: _holds.get_or_add(owner_.get_instance_id(), []).append(t)
 	_moved = grid.region.size.x > 0 # it's been put down since the ways round were worked out
 
 
@@ -329,13 +329,13 @@ func remove(id: String) -> void:
 	n.queue_free()
 
 
-func blocks_way(n: Node) -> bool: return _whose.has(n.get_instance_id())
+func blocks_way(n: Node) -> bool: return _holds.has(n.get_instance_id())
 
 
 func unblock(n: Node) -> void:
 	if not blocks_way(n): return # most things don't, and then there's nothing to work out again
-	for t: Vector2i in _whose[n.get_instance_id()]: blocks[t] = blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
-	_whose.erase(n.get_instance_id())
+	for t: Vector2i in _holds[n.get_instance_id()]: blocks[t] = blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
+	_holds.erase(n.get_instance_id())
 	_moved = grid.region.size.x > 0 # the ways round are worked out again when somebody next wants one, and not once for every bit that's taken away
 
 
