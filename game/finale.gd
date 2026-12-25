@@ -30,7 +30,7 @@ func steps() -> Array:
 		{"id": "nell2", "goal": "See who Nell's got on the line", "sub": "She's laughing. It's long distance.", "at": "@Nell", "cart": true, "day": 13, "hour": 11.0, "do": _nell},
 		{"id": "ring", "goal": "Answer the phone", "sub": "They've all been switched off. One of them's ringing.", "at": "oldphone", "verb": "Pick it up", "hour": 15.0, "start": _phone_in.bind(false), "do": _ring},
 		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
-		{"id": "list10", "goal": "Read number ten", "sub": "Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
+		{"id": "list10", "goal": "Read number ten", "sub": "Room 11's list. Nine done. Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
 		{"id": "how", "goal": "Ask Bev how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": "@Bev", "do": _how},
 		{"id": "words", "goal": "Work out what to say", "sub": "Otis has got a pencil.", "at": "@Otis", "do": _words},
 		{"id": "sleep13", "goal": "Go to bed", "sub": "You say it over to yourself, on the way.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
@@ -45,7 +45,7 @@ func steps() -> Array:
 	out += d._dream("beacon")
 	out += [
 		{"id": "otis2", "goal": "Find Otis in the daytime", "sub": "He's in his socks, and he's looking up.", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
-		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven. It's the last one. Otis hasn't read it. He wanted to wait for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
+		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven, the last on Room 11's list. Otis hasn't read it. He waited for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
 		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
 		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "hour": 20.0, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall14", "place": "hall", "goal": "Tell Room 11 they're nearly here", "sub": "Take a breath first. Take two.", "at": "door11", "verb": "Tell it", "do": _hall14},
@@ -220,7 +220,7 @@ func _wave(_id: String) -> void:
 	_mimes([["walk", -11.0, 5.0, 7.5, 0.0]], Vector3(17, 0, 0))
 	await _mime("It walks two fingers along the top of the mesas. They go a very long way. One of them gets a blister.", [
 		["You walked here", ""], ["You're a spider", "It looks at its hand. It can see how you got there. It does it again, with a limp."], ["You play the piano", "It's flattered. It shakes its head. That's tomorrow's weather, that is."]],
-		"It taps its nose. A mesa falls over. It stands it back up, and looks to see if you noticed.")
+		"It taps its nose. A mesa falls over. It stands it back up, and the goat with it, and looks to see if you noticed.")
 	_mimes([["all", -3.0, 3.9, 6.6, -74.0], ["all", -2.6, 2.5, 6.2, -74.0]])
 	await _mime("Then it points. It points at the mesas, and the pines, and the little lights. It puts its hands together, under its cheek.", [
 		["You want a pillow", "It shakes its head. It looks as if it might come back to that."], ["It's asleep", ""], ["You're saying grace", "It's very polite about it. It says a quick one, in case. Then it shakes its head."]],
@@ -429,7 +429,7 @@ func ending() -> void:
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
 	Sound.music("motel")
-	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
+	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one. The goat's on the hat. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
 
 
 # ---------------------------------------------------------------- the paper, and what they all say

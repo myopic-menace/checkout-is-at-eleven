@@ -231,6 +231,20 @@ func _open(g: Game, what: String) -> void:
 			if th: th.level = 0.62
 		"pies": g.play(Pies.new({}))
 		"tugs": g.play(Tugs.new({}))
+		"dime", "dime_hem", "dime_crease":
+			var dm := Dime.new({})
+			g.play(dm)
+			if what != "dime": dm.at = Vector2(1112, 560) if what == "dime_hem" else Vector2(610, 380)
+			for k in 90: await get_tree().process_frame
+		"dime_goat":
+			var di := Dime.new({})
+			g.play(di)
+			for k in 60: await get_tree().process_frame
+			di.at = Vector2(812, di.top(812) - 12)
+			di.said = Dime.SIGHTS[2][3]
+		"dime_all":
+			g.play(Dime.new({"all": true}))
+			for k in 170: await get_tree().process_frame
 		"beam": g.play(Faraway.new({}))
 		"letters": g.play(Letters.new({"words": "COME IN CLIVE"}))
 		"stoke": g.play(Small3.Stoke.new({"head": "Forty winks"}))

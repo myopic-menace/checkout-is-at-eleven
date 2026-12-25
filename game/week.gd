@@ -40,7 +40,7 @@ func steps() -> Array:
 		{"id": "flo", "goal": "Check on Flo", "sub": "She's sitting down. Somebody ought to look into it.", "at": "@Flo", "cart": true, "day": 5, "hour": 11.0, "do": _flo},
 		{"id": "sol", "goal": "Find out what Sol's shouting about", "sub": "He's whispering, but he's doing it very loudly.", "at": "@Sol", "hour": 14.5, "do": _sol},
 		{"id": "herd", "goal": "Herd the World's Largest Pillow home", "sub": "It'll go the other way from you. Get around behind it.", "start": _loose, "live": _herd, "bot": _behind, "arrow": func() -> Vector3: return (_pill.position * Vector3(1, 0, 1) if is_instance_valid(_pill) else Vector3.ZERO) + Vector3(0, 3.4, 0), "do": _herded},
-		{"id": "corner", "goal": "Look at the next thing on the list", "sub": "Otis has it on the desk. It's also on the floor, and up the wall.", "at": "@Otis", "hour": 20.0, "do": _corner},
+		{"id": "corner", "goal": "Look at the next thing on the list", "sub": "It's Room 11's list. Otis has it on the desk. It's also on the floor, and up the wall.", "at": "@Otis", "hour": 20.0, "do": _corner},
 		{"id": "tuckin", "goal": "Tuck in the valley", "sub": "There's a corner loose, at the edge.", "at": "look", "verb": "Tuck it in", "do": _tuckin},
 		{"id": "sleep5", "goal": "Go to bed", "sub": "You tucked the place in yourself. You know it's comfortable.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall5", "place": "hall", "goal": "Listen at Room 11", "sub": "It might be up. It's had a drink.", "at": "door11", "verb": "Listen", "do": _hall5},
