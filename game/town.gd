@@ -10,6 +10,7 @@ var _seen := {}
 var _part := ""
 var loops := 0 # how far down the hallway
 var _breath := 0.0
+var swell := -1.0 # how far up it's gone, while somebody's got a glass to the ground (hark.gd)
 var _fog: Array = [] # it comes up at night
 var _rails: Array = []
 
@@ -407,8 +408,10 @@ func tick(dt: float) -> void:
 	_breath += dt
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
-		n.position.y = sin(_breath * TAU / 22.0) * 0.05
-		for f: Node3D in _fog: f.position.y = -11.0 + sin(_breath * TAU / 22.0) * 1.6
+		var up := sin(_breath * TAU / 22.0)
+		if swell >= 0.0: up = swell * 2.0 - 1.0
+		n.position.y = up * 0.05 if swell < 0.0 else up * 0.16
+		for f: Node3D in _fog: f.position.y = -11.0 + up * (1.6 if swell < 0.0 else 5.0)
 
 
 # ---------------------------------------------------------------- using things

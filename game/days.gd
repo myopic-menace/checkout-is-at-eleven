@@ -294,11 +294,16 @@ func _linda(_id: String) -> void:
 
 
 func _measure(id: String) -> void:
-	Sound.play("hum", -4.0, 0.5)
+	await g.talk({"pool": ["You put the glass to the tiles, and your ear to the glass."],
+		"vending": ["The wall between Room 10 and Room 12 is about as wide as a wall.", "You put the glass to it."],
+		"look": ["There's warm air coming up, at the edge. It lifts your hair."]}[id])
+	g.cam({"pool": Vector3(31, 0, 26), "vending": Vector3(46, 1, 15), "look": Vector3(94, 0, 33)}[id], 8.0)
+	await g.play(Hark.new({"which": id, "heard": ["pool", "vending", "look"].filter(func(q: String) -> bool: return G.did("measure:" + q)).size()}))
 	match id:
-		"pool": await g.talk(["You put the glass to the tiles.", "Up. The water climbs a tile. Eleven seconds.", "Down. Eleven seconds.", ["Leon", "It does that. I've stopped timing my lengths."]])
-		"vending": await g.talk(["The wall between Room 10 and Room 12 is about as wide as a wall.", "You put the glass to it.", "It's a very big room.", "In the wall."])
-		"look": await g.talk(["At the edge there's warm air coming up. It lifts your hair, and then, after a while, it doesn't.", "Then it does.", "It smells of clean sheets."])
+		"pool": await g.talk(["Eleven up. Eleven down. The water climbs a tile, and then it climbs back.", ["Leon", "It does that. I've stopped timing my lengths."]])
+		"vending": await g.talk(["It's a very big room.", "In the wall."])
+		"look": await g.talk(["Your hair comes back down.", "It smells of clean sheets."])
+	g.cam_back()
 
 
 func _breath(_id: String) -> void:
