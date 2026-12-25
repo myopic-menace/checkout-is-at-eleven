@@ -77,7 +77,9 @@ func guests(here: Dictionary) -> void:
 	if st in ["fifteen", "last12"]: here.Maureen = []
 	if st in ["fifteen", "last12", "maureen2", "toesin", "last10"]: here.Cal = []
 	match st:
-		"ring", "listen": here.Mavis = [44.6, 24.0, 60]
+		"ring", "listen":
+			here.Mavis = [44.6, 24.0, 60]
+			if st == "listen": for w: String in LUNCH: here[w] = LUNCH[w]
 		"pim2": here.Pim = [15.4, 24.0, 60]
 		"nell2": here.Nell = [15.4, 20.0, 60]
 		"kit2": here.Kit = [15.4, 29.0, 60]
@@ -128,11 +130,43 @@ func _ring(_id: String) -> void:
 		["Room 11", "...what's that? behind you? that noise..."], "You listen. You can't hear anything.", ["You", "That's just outside. That's just people."], ["Room 11", "...what are they DOING?..."], "You look at the cord. It's in a heap, as high as a chair. Nell never throws anything away."])
 
 
+## Who's in for lunch, the day the telephone comes around.
+const LUNCH := {"Burt": [62.8, 32.6, 0, "sit"], "Flo": [62.8, 34.2, 180, "sit"], "Imani": [66.2, 34.2, 180, "sit"], "June": [66.2, 32.6, 0, "sit"], "Dotty": [59.4, 32.6, 0, "sit"], "Gil": [61.5, 29.7, 180, "sit"], "Kit": [66.0, 29.7, 180, "sit"], "Walt": [64.4, 31.2, 90]}
+
+
+## One each, and then whatever else is on the table.
+func _forks() -> void:
+	var in_: Array = LUNCH.keys().filter(func(w: String) -> bool: return s.town.p.folk.has(w))
+	var gap := 0.42
+	for i in in_.size() * 2:
+		var f: Person = s.town.p.folk[in_[i % in_.size()]]
+		var it := Kit.prop("hw_fork", {})
+		s.town.p.add_child(it)
+		var from := f.position + Vector3(0.45, 1.3, 0.35)
+		it.position = from
+		it.scale = Vector3.ONE * 2.4
+		if i % 3 == 0: g.bark(["Clink.", "Clink.", "Clang.", "Clink.", "Whoops.", "Clink."][i / 3 % 6], f)
+		var tw := it.create_tween()
+		tw.tween_property(it, "position", from - Vector3(0, 1.26, 0), 0.24).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		tw.parallel().tween_property(it, "rotation:z", 1.5, 0.24)
+		tw.tween_callback(func() -> void: Sound.play("pin" if i % 5 != 4 else "clunk", -4.0, 0.9 + fmod(i * 0.37, 0.5)))
+		tw.tween_interval(2.6)
+		tw.tween_callback(it.queue_free)
+		await g.wait(gap)
+		gap = maxf(0.12, gap * 0.88)
+	await g.wait(0.6)
+
+
 func _listen(id: String) -> void:
 	var last := ["pool", "@Mavis", "jukebox"].filter(func(q: String) -> bool: return G.did("listen:" + q)).size() >= 2
+	if id == "jukebox": g.cam(Vector3(64.6, 0, 32.0), 9.0)
 	await g.talk({"pool": ["You hold it out over the water. Slosh. Slosh. Slosh. Turn.", ["Room 11", "...somebody's having a BATH..."], ["You", "That's Leon. He's doing lengths."], ["Room 11", "...lengths of what?..."], "You've never thought about it."],
 		"@Mavis": [["Mavis", "Who is it, dear?"], ["You", "It's Room 11."], "She takes the phone. She pats her hair first.", ["Mavis", "You're very good on the low part."], "There's such a long pause that you check the cord.", ["Room 11", "...nobody ever SAID..."]],
-		"jukebox": ["You hold it up in the middle of the diner. Everybody finds out who it is. Everybody stops talking.", "Nobody can think of a thing to say. Then somebody drops a fork.", ["Room 11", "...what was THAT?..."], ["You", "That was a fork."], ["Room 11", "...do it again..."], "They all do it. The whole diner. It goes on for some time."]}[id])
+		"jukebox": ["You hold it up in the middle of the diner. Everybody finds out who it is. Everybody stops talking.", "Nobody can think of a thing to say. Then somebody drops a fork.", ["Room 11", "...what was THAT?..."], ["You", "That was a fork."], ["Room 11", "...do it again..."]]}[id])
+	if id == "jukebox":
+		await _forks()
+		await g.talk(["They all do it. The whole diner. It goes on for some time.", ["Room 11", "...that's my FAVORITE..."]])
+		g.cam_back()
 	if not last: return
 	await g.talk([["Room 11", "...is it like that all the time?..."], ["You", "Pretty much."], ["Room 11", "...i thought it'd all have stopped. till i was up. i thought they'd all be out in the road with their coats on..."], ["You", "No. They've just been having days."], ["Room 11", "..."], ["Room 11", "...i've been ever so worried about nothing, haven't i. i'll have to think what to SAY..."], "Click. It puts the phone down very gently. Every window in town goes \"ting\"."])
 	if is_instance_valid(_cord):
