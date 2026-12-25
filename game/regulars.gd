@@ -149,6 +149,8 @@ func _ask(_id: String, who: String, j: Array) -> void:
 	var i := await g.ask(who, j[2], j[3])
 	await g.talk(j[4][i])
 	if j.size() > 5: await g.talk(j[5])
+	for book: Dictionary in [Stories.ALL, Visitors.ALL]: # it'll be on their card
+		for k: String in book: if book[k].who == who and Stories.PS.has(k): G.flags.get_or_add("told_them", {})[k] = i
 
 
 func _play(_id: String, j: Array) -> void:
@@ -274,7 +276,7 @@ func board() -> Array:
 	for k: String in Stories.ALL:
 		var q: Dictionary = Stories.ALL[k]
 		var n := stays(k)
-		out.append({"name": q.who, "letter": String(q.who).left(1), "met": n > 0, "got": n, "all": q.ch.size(), "about": q.about if n > 0 else "There's a pin here, and nothing on it yet.", "note": q.ch[n - 1 - int(n == q.ch.size() and G.flags.has("sandbox"))].n if n > 0 else ""}) # the last one's about somebody who isn't in a sandbox
+		out.append({"name": q.who, "letter": String(q.who).left(1), "met": n > 0, "got": n, "all": q.ch.size(), "about": q.about if n > 0 else "There's a pin here, and nothing on it yet.", "note": Stories.card(k, q, n - 1 - int(n == q.ch.size() and G.flags.has("sandbox"))) if n > 0 else ""}) # the last one's about somebody who isn't in a sandbox
 	for d: Cabin in s.cabins.dreams.values():
 		var n: int = mini(s.cabins.visits(d.key), 3)
 		out.append({"name": d.guest, "letter": d.guest.trim_prefix("The ").trim_prefix("Mrs. ").left(1), "met": n > 0, "got": n, "all": 3, "about": "Stays in the cabins. %s." % ["", "Been once", "Been twice", "Practically lives here"][n] if n > 0 else "There's a pin here, and it's humming.", "note": ""})

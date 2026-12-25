@@ -1,0 +1,91 @@
+class_name Favor
+extends RefCounted
+## One small story about somebody in town. What's happened so far is kept in G.flags.favors: how many steps are done ("n"), which of
+## a step's people have been seen ("got"), the day it last got anywhere ("day"), and whatever was chosen on the way.
+## A step is {goal, at: one or several, do, and: goals (a goal for each), dark (only after dark), later (not on the same day), wait (what the notes say till then), hide (how many
+## wrong guesses before there are arrows)}.
+
+var g: Game
+var s: Story
+var all: Favors
+var key := ""
+var done_ := "" # what the notes say of it for ever after
+var steps: Array = []
+var _put: Array = []
+
+
+func opens() -> bool: return false
+func st() -> Dictionary: return G.flags.get("favors", {}).get(key, {})
+func n() -> int: return int(st().get("n", 0))
+func over() -> bool: return n() >= steps.size()
+func now() -> Dictionary: return steps[mini(n(), steps.size() - 1)]
+func goal(id: String) -> String: return now().get("goals", {}).get(id, now().get("goal", ""))
+
+
+## Whoever's still to be seen in this step.
+func left() -> Array:
+	var l: Array = now().at if now().at is Array else [now().at]
+	return l.filter(func(id: String) -> bool: return not id in st().get("got", []))
+
+
+func waiting() -> bool:
+	return now().get("dark", false) and not all.dark() or now().get("later", false) and int(st().get("day", 0)) == all.today()
+
+
+## It's yours to work out where. After that many wrong guesses the arrows come out.
+func hidden() -> bool: return int(st().get("tries", 0)) < int(now().get("hide", 0))
+
+
+## Written down once, when all that's going to be said has been. True if that was the last of them.
+func got(id: String, more := {}) -> bool:
+	var q := st().duplicate(true)
+	q.merge(more, true)
+	var l: Array = q.get("got", [])
+	l.append(id)
+	q["got"] = l
+	var last: bool = left().all(func(k: String) -> bool: return k in l)
+	if last:
+		q["n"] = n() + 1
+		q["got"] = []
+		q["day"] = all.today()
+	G.flags.get_or_add("favors", {})[key] = q
+	G.save()
+	if last: all.again()
+	return last
+
+
+func add(kind: String, at: Vector3, turn: float, o := {}, id := "", name_ := "", size := 1.0) -> Node3D:
+	var q := {"free": true, "s": size, "y": at.y}
+	if id != "": q.merge({"id": id, "name": name_})
+	var node := s.town.add(kind, at.x, at.z, turn, o, q)
+	node.set_meta("always", true)
+	if id != "":
+		s.town.p.things[id].use = true
+		if at.y > 0.3: s.town.p.things[id].merge({"at": at * Vector3(1, 0, 1), "reach": 2.0}, true) # from the floor
+	_put.append([id, node])
+	return node
+
+
+func clean() -> void:
+	var p := s.town.p
+	for q: Array in _put:
+		if not is_instance_valid(q[1]) or p == null or not is_instance_valid(p) or not p.is_ancestor_of(q[1]): continue
+		if q[0] != "" and p.things.has(q[0]): p.remove(q[0])
+		else: q[1].queue_free()
+	_put = []
+
+
+## Nobody in the way of it. They're all back where they were when it's over.
+func room_for(at: Vector3, r: float, but := []) -> void:
+	var p := s.town.p
+	for w: String in p.folk.keys(): if not w in but and p.folk[w].position.distance_to(at) < r: p.drop(w)
+	s.cats.shoo(at, r)
+
+
+func guests(_extra: Dictionary) -> void: pass
+func dress() -> void: pass
+func early() -> bool: return false # something of its own that's there before it's begun
+func news() -> Array: return []
+func notes() -> Array: return []
+## Anything else of its own that's been tried, or anybody with something left to say about it.
+func pressed(_id: String) -> bool: return false

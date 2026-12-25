@@ -236,6 +236,7 @@ func jobs() -> Array:
 	if not s.strays.letters().is_empty(): out.append({"id": "post", "at": "post", "goal": "Read your letter from %s" % s.dreams[s.strays.letters()[0]].own})
 	out += s.calls.jobs()
 	if not s.strays.undecided().is_empty(): out.append({"id": "box", "at": "leftbox", "goal": "Look in Otis's box of things left on pillows"})
+	out += s.favors.jobs()
 	for id: String in s.rounds.trouble.errand(): out.append({"id": "trouble", "at": id, "goal": s.rounds.trouble.notes()[0][0]})
 	for id: String in s.rounds.unlike.errand(): out.append({"id": "unlike", "at": id, "goal": s.rounds.unlike.notes()[0][0]})
 	for id: String in s.nights.errand(): out.append({"id": "night", "at": id, "goal": s.nights.notes()[0][0]})
@@ -270,7 +271,7 @@ func notes() -> Array:
 		var near := whereabouts(q.at)
 		if q.id in ["trouble", "night", "unlike"]: continue
 		(now_ if q.id in ["post", "box", "first", "call"] else folk).append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
-	sort.call(s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
+	sort.call(s.favors.notes() + s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
@@ -295,7 +296,7 @@ func notes() -> Array:
 	if G.flags.has("pairs"): find.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	# and what's behind you
 	if s.rounds.made_up() > 0: far.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
-	far += s.manner.notes()
+	far += s.manner.notes() + s.favors.past()
 	for q: Array in [[Strays.KEEP, "Left on pillows, and kept: %d"], [Strays.BACK, "Left on pillows, and given back: %d"], [Strays.LOOSE, "Left on pillows, and set loose: %d"]]:
 		if s.strays.count(q[0]) > 0: far.append([q[1] % s.strays.count(q[0]), true])
 	if not s.rounds.sandbox.on(): far += After.so_far(s) + s.days.hallway.notes()
@@ -344,8 +345,10 @@ func settle() -> void:
 	s.rounds.loose.guests(extra)
 	s.nights.guests(extra)
 	s.rounds.doorstep.guests(extra)
+	s.favors.guests(extra)
 	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
+	s.favors.dress()
 	var l := s.rounds.sandbox.spots(SPOTS)
 	for who: String in p.folk.keys():
 		if not (l.has(who) and l[who].has(part())) and not extra.has(who): p.drop(who)
@@ -400,7 +403,7 @@ func tick(dt: float) -> void:
 
 func use(id: String) -> bool:
 	if G.place == "hall": return false
-	if await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id): return true
+	if not id.begins_with("@") and await s.favors.use(id) or await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id): return true
 	if id.begins_with("lost_"):
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
@@ -423,6 +426,7 @@ func use(id: String) -> bool:
 			return true
 		"news":
 			var l := s.rounds.loose.news()
+			if l.is_empty(): l = s.favors.news()
 			if not s.nights.news().is_empty(): l = s.nights.news()
 			await g.talk(l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s))
 			return true
@@ -489,7 +493,7 @@ func fed(dreaming: bool) -> void:
 
 func chat(who: String) -> void:
 	if await s.calls.chat(who): return
-	if await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
+	if await s.favors.chat(who) or await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
 	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await s.week.shop()
