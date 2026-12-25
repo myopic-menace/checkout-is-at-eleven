@@ -192,7 +192,7 @@ func _fetch(_id: String) -> void:
 
 
 func _call(_id: String) -> void:
-	g.cam(node("big"), 26.0)
+	g.cam((node("big").position + you()) * 0.5 + Vector3(1.6, 0, 1.6), 27.0)
 	Sound.play("ring", 0.0, 0.7)
 	await g.talk(["Between you, you get the receiver off. It takes both arms and a foot."])
 	Sound.play("clunk")

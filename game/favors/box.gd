@@ -32,7 +32,8 @@ func _init() -> void:
 		{"goal": "There's a meeting in the lobby. Nobody's told you", "at": "@Maureen", "later": true, "wait": "Everybody's stopped talking whenever you come in. Whatever it is, it's tomorrow", "do": _meeting}]
 
 
-func opens() -> bool: return G.day >= 16 and int(G.flags.get("troubles_done", 0)) >= 3
+## And not on top of the chair: it's one thing in the night at a time.
+func opens() -> bool: return G.day >= 16 and int(G.flags.get("troubles_done", 0)) >= 3 and all.of("chair").over() and all.today() - int(all.of("chair").st().get("day", 0)) > 1
 func early() -> bool: return opens()
 func dress() -> void: add("f_box", AT, 6, {}, "f_box", "A box with a slot in it")
 

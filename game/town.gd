@@ -404,8 +404,21 @@ func _stand(who: String, q: Array) -> void:
 	f.pose = pose
 
 
+## On the way to your second room. It's the first anybody sees of it, and nobody does.
+func _inch() -> void:
+	if G.day != 1 or s.now.get("id", "") != "room7" or g.busy > 0 or G.did("pool_inch") or not p.things.has("pool") or s.rounds.sandbox.on(): return
+	var n: Node3D = p.things["pool"].node
+	if g.you.position.distance_to(n.position * Vector3(1, 0, 1)) > 8.0: return # not till it's well in the picture
+	G.done("pool_inch")
+	g.bark("The pool goes up an inch. It goes down an inch. Nobody looks.", n, 1.6)
+	var t := n.create_tween()
+	for q: Array in [[1.0, 2.2], [0.0, 2.6], [0.5, 1.4]]: t.tween_property(self, "swell", q[0], q[1]).from(0.5 if q[0] == 1.0 else 1.0 if q[0] == 0.0 else 0.0).set_trans(Tween.TRANS_SINE)
+	t.tween_property(self, "swell", -1.0, 0.0)
+
+
 func tick(dt: float) -> void:
 	_breath += dt
+	if p and g.place == p and g.you: _inch()
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
 		var up := sin(_breath * TAU / 22.0)

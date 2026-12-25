@@ -79,6 +79,7 @@ func after(id: String) -> void:
 			node("@The Moth").visible = true
 			_pegged(1)
 		"socks_wool":
+			_table(1.0)
 			if is_instance_valid(_ball):
 				_ball.visible = false
 			node("bed").visible = true
@@ -199,10 +200,48 @@ func _rolling(dt: float) -> bool:
 func _knitted(_id: String) -> void:
 	g.cam(Vector3(24, 3, 18), 30.0)
 	Sound.play("snip", -4.0, 0.7)
-	await g.talk(["The needles stop. They haven't stopped since anybody can remember. They have a feel of the wool.", "Clickclickclickclickclickclickclick.", "A tablecloth. Curtains. A hat, for you. A very small hat, for somebody else. And then a bed comes off the end, with the corners already in.",
+	await g.talk(["The needles stop. They haven't stopped since anybody can remember. They have a feel of the wool.", "Clickclickclickclickclickclickclick."])
+	await _laid()
+	await g.talk(["A tablecloth. Curtains. A hat, for you. A very small hat, for somebody else. And then a bed comes off the end, with the corners already in.",
 		["The Moth", "Oh, I say. OH, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay TWO."], ["Doris", "Well, scoot over, then. Did somebody say there was wine?"]])
 	after("socks_wool")
 	g.cam_back()
+
+
+## Supper for two, by the needles.
+const SUPPER := [["table", 26.4, 19.0, 0, {"c": "f4ead8", "w": 2.0, "d": 1.4}, 1.5], ["chair", 24.4, 19.0, 90, {"c": "d86a7a"}, 1.4], ["chair", 28.4, 19.0, 270, {"c": "6aa0b8"}, 1.4], ["d_teacup", 26.0, 19.0, 0, {}, 0.6], ["d_teacup", 27.0, 19.0, 180, {}, 0.6]]
+var _things: Array = []
+func _table(to: float) -> void:
+	if not _things.is_empty(): return
+	for q: Array in SUPPER:
+		var n := add(q[0], q[1], q[2], q[3], q[4], {"s": q[5]})
+		if q[0] == "d_teacup": n.position.y = 1.2
+		n.scale = Vector3.ONE * maxf(0.01, q[5] * to)
+		_things.append(n)
+
+
+## Off the end of the needles they come, one after another, and the bed can't wait.
+func _laid() -> void:
+	if g.robot: return
+	_table(0.0)
+	for i in _things.size():
+		grow(_things[i], SUPPER[i][5], 0.35)
+		Sound.play("snip", -8.0, 1.0 + i * 0.1)
+		Sound.play("pop", -8.0, 0.8 + i * 0.12)
+		await g.wait(0.38)
+	var b := add("bed", 30.0, 16.0, 0, {"c": "c84a4a"})
+	b.set_meta("always", true)
+	b.scale = Vector3.ONE * 0.01
+	grow(b, 1.35, 0.5)
+	await g.wait(0.9)
+	for k in 7:
+		var from := b.position
+		var t := b.create_tween()
+		t.tween_method(func(q: float) -> void: b.position = from + Vector3(2.4 * q, sin(q * PI) * 0.8, 1.5 * q), 0.0, 1.0, 0.26)
+		if k == 0: Sound.play("boing", -6.0, 1.2)
+		await t.finished
+		Sound.play("clunk", -10.0, 1.0 + (k % 2) * 0.2)
+	b.queue_free()
 
 
 func _loners() -> void:
@@ -244,8 +283,8 @@ func _leading(_dt: float) -> bool:
 func _paired(_id: String) -> void:
 	g.cam(DRAWER, 16.0)
 	await g.talk(["It says ODD on the front. They stop, and they look at it."])
-	var i := await g.ask("You", "(Five of them, all looking at the label. The glove's lip's going.)", ["\"Five's an odd number.\"", "\"What's it say on the back?\"", "\"So am I.\""])
-	await g.talk([["They count. They count again. \"It IS,\" says the stripy one. \"We're all in on it.\""], ["You turn the label over. It says ODD on that side as well.", "\"They really MEANT it,\" says the one with the hole."], ["They look you up and down. They take in the apron.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's FIVE of us.\""])
+	var i := await g.ask("You", "(Five of them, all looking at the label. The glove's lip's going.)", ["\"Shall I cross it out?\"", "\"What's it say on the back?\"", "\"So am I.\""])
+	await g.talk([["\"What would you PUT?\" says the stripy one. You think about it. You put the pen away."], ["You turn the label over. It says ODD on that side as well.", "\"They really MEANT it,\" says the one with the hole."], ["They look you up and down. They take in the apron.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's FIVE of us.\""])
 	Sound.play("cheer", -4.0)
 	await g.talk(["\"We MATCH!\" says the glove. \"We're all ODD!\"", "It's very noisy in the drawer after that. Somebody's got a trombone."])
 	for n: Node3D in _line: n.visible = false

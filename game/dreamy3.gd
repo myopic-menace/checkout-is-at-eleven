@@ -156,6 +156,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				1: m.cyl(h + v(0, 0.3, 0), 0.32, 0.32, 0.04, Color("2a3a5a")).cyl(h + v(0, 0.33, 0), 0.24, 0.27, 0.18, Color("2a3a5a")).box(h + v(0, 0.4, 0.26), v(0.16, 0.1, 0.03), GOLD, 0, 0.4)
 				2: m.cyl(h + v(0, 0.3, 0), 0.4, 0.4, 0.03, Color("e0c080")).cyl(h + v(0, 0.33, 0), 0.22, 0.2, 0.16, Color("e0c080")).cyl(h + v(0, 0.33, 0), 0.225, 0.225, 0.05, Color("c83a4a"))
 				3: m.cyl(h + v(0, 0.28, 0), 0.22, 0.02, 0.5, Color("7a5ac8"), 15).ball(h + v(0, 0.8, 0), v(0.08, 0.08, 0.08), WHITE)
+		"d_driverhat": # by itself, for when it's in the air
+			m.size = v(0.6, 0.3, 0.6)
+			m.cyl(v(0, 0, 0), 0.32, 0.32, 0.04, Color("2a3a5a")).cyl(v(0, 0.03, 0), 0.24, 0.27, 0.18, Color("2a3a5a")).box(v(0, 0.1, 0.26), v(0.16, 0.1, 0.03), GOLD, 0, 0.4)
 		"d_glimlamp": # out, till somebody dusts it
 			m.size = v(0.6, 2, 0.6)
 			m.cyl(v(0, 0, 0), 0.34, 0.26, 0.12, GOLD).cyl(v(0, 0, 0), 0.05, 0.05, 1.5, GOLD).cyl(v(0, 1.45, 0), 0.46, 0.26, 0.5, Color("ffce80") if o.get("lit", 0) else Color("4a4450"), 15, 1.5 if o.get("lit", 0) else 0.0, 14)
