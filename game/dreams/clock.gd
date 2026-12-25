@@ -257,7 +257,41 @@ func _struck(_id: String) -> void:
 func _watch(_id: String) -> void:
 	await g.talk([["Walt", "That was a screen door."], ["You", "I heard it."], ["Walt", "That was OUR screen door. That's the one that sticks."], ["Walt", "My mom drove the night bus. She said, I'll be home at eleven. And I'd sit on the stairs with the kitchen clock on my knee, and wind it, to help. I used to have a word with it."], ["You", "What did you say?"], ["Walt", "...I said, don't you go to eleven till she's in."],
 		["You", "Was she ever late?"], ["Walt", "Not once. Eleven o'clock, every night, for nine years. Bang goes the door. \"Is that boy still UP?\""], ["Walt", "That's not the bit that's hard. The bit that's hard is, there was a last time I sat on the stairs. And nobody said. I was twelve, I expect I was tired. I just went to bed. I never told the CLOCK."],
-		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", "He goes to the edge of the water. He clears his throat.", ["Walt", "She's in. All right? She's in. Thanks for holding on."], "A long way out, something that's been wound up for a very long time goes \"tk\", and lets go.", "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
+		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", "He goes to the edge of the water. He clears his throat.", ["Walt", "She's in. All right? She's in. Thanks for holding on."], "A long way out, something that's been wound up for a very long time goes \"tk\", and lets go."])
+	await _catch_up()
+	await g.talk(["It's been holding on to all of that. You'd never have known, from the outside.", ["Walt", "...Well, I'll be. It was only being POLITE."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
+
+
+## Every night it's been waiting, one after another, as fast as they'll go.
+func _catch_up() -> void:
+	if g.robot: return
+	g.cam(MID, 60.0)
+	await g.wait(0.9)
+	Sound.play("whir", -2.0, 0.8)
+	var sun: DirectionalLight3D = g.stage.sun
+	var was := sun.light_energy if sun else 1.0
+	var tone := sun.light_color if sun else Color.WHITE
+	var last := [0]
+	var t := _min.create_tween()
+	t.tween_method(func(k: float) -> void:
+		_hand = 360.0 + k * 4320.0 * 2.0
+		_red = fposmod(-k * 9000.0, 360.0)
+		if int(k * 48.0) != last[0]:
+			last[0] = int(k * 48.0)
+			Sound.play("tick", -6.0, 0.8 + k * 0.8)
+		if sun: # day, night, day, night
+			var day := 0.5 - 0.5 * cos(k * TAU * 9.0)
+			sun.light_energy = lerpf(was * 0.35, was * 2.1, day)
+			sun.light_color = tone.lerp(Color("ffb070") if fmod(k * 9.0, 1.0) < 0.5 else Color("a8c8ff"), 0.6), 0.0, 1.0, 4.4).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
+	await t.finished
+	_hand = 0.0
+	if sun:
+		sun.light_energy = was
+		sun.light_color = tone
+	Sound.play("ding", 0.0, 0.5)
+	g.stage.shake = 0.4
+	await g.wait(1.0)
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:
