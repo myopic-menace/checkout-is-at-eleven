@@ -4,35 +4,35 @@ extends RefCounted
 
 ## Who gets in, what there is to say about it, and anything they've got with them. Whoever isn't a person says how big they'd better be.
 const ALL := {
-	"breakfast": [["Harlan", ["Sunny", 0.45]], "Harlan's asleep with his mouth open. Sunny turns over next to him, very carefully. Over easy."],
+	"breakfast": [["Harlan", ["Sunny", 0.45]], "Harlan snores. Sunny turns over next to him, very carefully. Over easy."],
 	"dog": [[["Biscuit", 0.5]], "Biscuit's on the bed. He isn't allowed on the bed. The Boots have seen, and they've looked the other way."],
-	"laundry": [["Professor Abara"], "Professor Abara's got one foot out of the covers, in a pink sock. She's on her second hour. She's only blinked for the comet."],
-	"luggage": [["Odette"], "Odette's asleep with her shoes off. The Case hums a bit, whenever she breathes out. It isn't nerves."],
+	"laundry": [["Professor Abara"], "There's one foot out of the covers, in a pink sock. The Professor's on her second hour. She's only blinked for the comet."],
+	"luggage": [["Odette"], "Odette's taken her shoes off, and she hasn't packed them. The Case hums a bit, whenever she breathes out. It isn't nerves."],
 	"phones": [["Theo"], "Theo's in bed with the receiver. \"No, YOU hang up. Over.\" \"No, YOU hang up. Over.\"", ["d_deskphone", {"c": "d84a5a"}, 0.6, Vector3(0.5, 0.75, -0.6)]],
-	"opera": [["Iggy"], "Iggy's asleep, center stage. Two hundred lamps give him a standing ovation. They do it lying down, with their eyes shut."],
-	"tide": [["Leon"], "Leon's asleep on his back. It's the one stroke he'd never tried."],
+	"opera": [["Iggy"], "Two hundred lamps give Iggy a standing ovation. They do it lying down, with their eyes shut."],
+	"tide": [["Leon"], "Leon's on his back. It's the one stroke he'd never tried."],
 	"train": [[["The Eleventh Sheep", 0.6]], "The Eleventh Sheep gets in. It counts people. It gets as far as Dotty."],
-	"jelly": [["Imani"], "Imani lies very still. The bed doesn't. It'll be Thursday before it's finished saying good night."],
-	"mountain": [["Flo", ["The Left Mitten", 0.35], ["The Right Mitten", 0.35]], "Flo's asleep with her boots off. The mittens have got in with her, one on each side. That's where mittens go."],
+	"jelly": [["Imani"], "Imani turns over. About a minute later, so does the bed."],
+	"mountain": [["Flo", ["The Left Mitten", 0.35], ["The Right Mitten", 0.35]], "Flo's boots are off. The mittens have got in with her, one on each side. That's where mittens go."],
 	"roller": [["June"], "June gives the bed a six. Then she remembers what it's out of, and leaves it."],
 	"gameshow": [["Burt"], "Burt isn't asleep. He's pretending. Somebody's bound to come along and carry him in."],
 	"weather": [["Aldo", ["The Little Cloud", 0.22]], "Aldo's asleep under an umbrella. Brian's under it as well. He's trying his best to keep it all to one side.", ["d_umbrella", {"c": "f0b040"}, 1.5, Vector3(0.7, -0.75, -0.9)]],
 	"museum": [["Kit"], "There's a new label by the bed. \"KIT. ASLEEP. THE ORIGINAL.\" The Attendant's put the good rope up, and is sitting very quietly.", ["d_label", {}, 1.0, Vector3(1.5, 0, 0.7)]],
-	"library": [["Vera"], "Vera's asleep with the book on her face. The Librarian comes by to see to the lamp, reads the last line, and leaves it on.", ["d_book", {"c": "7a3038"}, 0.34, Vector3(0, 0.76, -1.0)]],
-	"exam": [["Dr. Lindqvist"], "Dr. Lindqvist's asleep. Nobody's written down when. She's smiling. She'll want to know that. You'll have to tell her."],
-	"cake": [["Reggie"], "Reggie's asleep with his shoes on. The buns go home on tiptoe. They haven't got toes. They're doing it on principle."],
-	"socks": [["Doris"], "Doris has gone to bed in one of her own, and one of Frank's. Both feet are warm."],
-	"clock": [["Walt"], "Walt's asleep. It's one minute past eleven. A long way off, somebody turns out the light on a porch."],
-	"beacon": [["Otis"], "Otis is only resting his eyes. He's told the lighthouse twice. The second time was mostly snoring."],
+	"library": [["Vera"], "Vera's got the book on her face. The Librarian comes by to see to the lamp, reads the last line, and leaves it on.", ["d_book", {"c": "7a3038"}, 0.34, Vector3(0, 0.76, -1.0)]],
+	"exam": [["Dr. Lindqvist"], "Dr. Lindqvist's asleep. Nobody's written down when. She's smiling. You'll have to tell her."],
+	"cake": [["Reggie"], "The buns go home on tiptoe, so as not to wake Reggie. They haven't got toes."],
+	"socks": [["Doris"], "Doris has gone to bed in odd socks. One of them's hers."],
+	"clock": [["Walt"], "It's one minute past eleven. A long way off, somebody turns out the light on a porch."],
+	"beacon": [["Otis"], ""],
 	"balloon": [["Pim"], "Pim's asleep, and the pencil's still going. \"MORE ON THIS,\" it says, \"TOMORROW.\""],
-	"orbit": [["Bev"], "Bev's asleep in booth eleven. The comet's got the pots. It's going around however it likes."],
+	"orbit": [["Bev"], "Booth eleven's taken. The comet's got the pots. It's going around however it likes."],
 	"choir": [["Mavis"], "Mavis has put her ears back in their box. \"Lovely,\" she says, to nobody. She means that one, too."],
-	"garden": [["Mae"], "Mae's asleep. The carrots have turned themselves down low. The turnip's left her some soup, with a plate on top."],
-	"golf": [["Lou"], "Lou's asleep. You put a coin down, to mark where he is. It's only manners."],
-	"lift": [["Nell"], "Nell's asleep. She breathes up, and she breathes down. \"Mind the doors,\" she says, about halfway."],
-	"pears": [["Gil"], "Gil's asleep with his mouth open. One of the pears has a look in. \"He's gone soft,\" it says."],
-	"china": [["Maureen"], "Maureen's asleep in the crumbs, with one arm out. If it knocks the lamp over, it knocks the lamp over."],
-	"quarry": [["Sol"], "Sol's asleep. The big one turns over, as slowly as weather, so that he's got the cold side."],
+	"garden": [["Mae"], ""],
+	"golf": [["Lou"], "You put a coin down, to mark where Lou is. It's only manners."],
+	"lift": [["Nell"], "Nell breathes up, and she breathes down. \"Mind the doors,\" she says, about halfway."],
+	"pears": [["Gil"], "One of the pears comes over for a look at Gil. \"He's gone soft,\" it says."],
+	"china": [["Maureen"], ""],
+	"quarry": [["Sol"], ""],
 	"bag": [["Cal"], "Cal gets in. He was asleep already. He's only moved it somewhere with corners."]}
 
 
@@ -42,7 +42,7 @@ static func see(d: Dream) -> void:
 	var g := d.g
 	var row: Array = ALL[d.key]
 	if g.robot:
-		await g.talk([row[1]])
+		if row[1] != "": await g.talk([row[1]])
 		return
 	g.busy += 1
 	await g.ui.fade(1.0, 0.35, Color("fff4dc"))
@@ -51,7 +51,8 @@ static func see(d: Dream) -> void:
 	g.cam(bed.position + Vector3(0, -0.5, 0), 8.0)
 	Sound.play("sleep", -6.0)
 	await g.ui.fade(0.0, 0.5)
-	await g.talk([row[1]])
+	if row[1] != "": await g.talk([row[1]])
+	else: await g.wait(1.6) # some of them have said it already
 	g.cam(bed.position, 8.0)
 	var t := bed.create_tween()
 	var mid := Vector3(d.p.w * 0.5, bed.position.y, d.p.d * 0.5)
