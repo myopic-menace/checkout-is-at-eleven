@@ -48,14 +48,16 @@ func deal() -> void:
 	rng.seed = hash("trouble%d%s%d" % [n, G.called, int(r.sandbox.set_().get("seed", 0))])
 	var odds: float = [0.0, 0.15, 0.5, 0.8, 1.0][r.sandbox.dial("unlucky")]
 	if not r.sandbox.on() and n < 3 or n == 0 and r.sandbox.dial("unlucky") < 3: odds = 0.0
-	if rng.randf() >= odds: return
+	var asked: String = G.flags.get("box_pick", "") # somebody's put it in the box
+	G.flags.erase("box_pick")
+	if rng.randf() >= odds and asked == "": return
 	var had: Array = G.flags.get("troubles", [])
 	var l := ALL.keys().filter(func(k: String) -> bool: return not k in had)
-	var k: String = l[rng.randi() % l.size()]
+	var k: String = l[rng.randi() % l.size()] if not ALL.has(asked) else asked
 	had.append(k)
 	while had.size() > 9: had.pop_front() # not the same one again for a good while
 	G.flags["troubles"] = had
-	G.flags["trouble"] = {"k": k, "seed": rng.randi() % 1000000, "day": n, "done": false}
+	G.flags["trouble"] = {"k": k, "seed": rng.randi() % 1000000, "day": n, "done": false, "mine": asked != ""}
 
 
 func who() -> String:
@@ -66,6 +68,9 @@ func who() -> String:
 
 func morning() -> void:
 	if not waiting(): return
+	if now().get("mine", false):
+		await g.talk([["Maureen", "You'll NEVER guess, love. %s" % ALL[now().k][1]], ["You", "No!"], ["Maureen", "I couldn't believe it. I said so. I said it twice, in case. %s is the one to see." % who()]] if who() != "Maureen" else [["Maureen", "You'll NEVER guess, love. %s I couldn't believe it. I said so. I said it twice, in case." % ALL[now().k][1]]])
+		return
 	await g.talk([["Maureen", ["%s", "You'll want to know. %s", "I don't want to worry you. %s", "It's started. %s"][int(now().seed) % 4] % ALL[now().k][1]], ["Maureen", "%s is the one to see. If you've a minute. It'll have blown over by tomorrow." % who() if who() != "Maureen" else "I'm the one to see. If you've a minute."]])
 
 
@@ -162,6 +167,8 @@ func _done(_id: String) -> void:
 	g.stage.relight()
 	if said != "": await g.talk([[w, said]])
 	if w == ALL[now().k][0] and has_method("_after_" + String(now().k)): await call("_after_" + String(now().k), w)
+	var more: Array = [[w, ["That was one of yours, wasn't it? I could tell. It was so TIDY.", "Who'd think of a thing like that? ...I put \"ooh\" on the back.", "I acted surprised. Did you see? I did it with my eyebrows."][int(now().seed) % 3]]] if now().get("mine", false) else s.favors.of("box").hint(int(G.flags.troubles_done), w)
+	if not more.is_empty(): await g.talk(more)
 	g.tip(4.0 + int(now().seed) % 7 * 0.5)
 	if int(G.flags.troubles_done) % 5 == 0: g.postcard()
 	r.sandbox.count("trouble")
