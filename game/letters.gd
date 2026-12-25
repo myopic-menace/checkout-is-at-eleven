@@ -3,7 +3,7 @@ extends Mini
 ## A box of what's left over from other signs, and a board. Say what you like, as long as there's the letters for it.
 ## What it says when it's done is in `words`.
 
-const BOX := "AACCDDEEIILMNNOORSTVYW" # two rows of eleven
+const BOX := "AACCDDEEEIILMNNORSTVYW" # two rows of eleven
 const LONG := 16
 var words := ""
 var used: Array[int] = [] # which letters, in what order: -1's a gap

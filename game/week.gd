@@ -112,7 +112,7 @@ func _four(_id: String) -> void:
 
 
 func _leon(_id: String) -> void:
-	await g.talk([["Leon", "I've only done the one length today. I got to the end and there was a fellow there, so I asked him how he was."], ["You", "And how was he?"], ["Leon", "He's got a BAD KNEE! He's called Ron! I've been swimming past Ron since MARCH!"], ["Leon", "This was in the sink. I think it's mine, but it's got you in it. You're very small. You're on a table, running."]])
+	await g.talk([["Leon", "I've only done the one length today. I got to the end and there was a fellow there, so I asked him how he was."], ["You", "And how was he?"], ["Leon", "He's got a bad knee! He's called Ron! I've been swimming past Ron since March!"], ["Leon", "This was in the sink. I think it's mine, but it's got you in it. You're very small. You're on a table, running."]])
 	g.give("globe_tide")
 	g.tip(9.5)
 	g.postcard()
@@ -128,8 +128,8 @@ func _dotty(_id: String) -> void:
 
 
 func _doris(_id: String) -> void:
-	await g.talk([["Doris", "It's Washer 2. It's been rumbling since Monday, and I said to Walt, that's not a bearing, that's a TUMMY."], ["Walt", "It's a bearing."], "Washer 2 goes clunk. The door swings open.", "It's mittens. It's nine very new mittens, blinking.", ["Doris", "Ohhh."], ["Walt", "...That's not a bearing."]] if g.place.folk.has("Walt") else
-		[["Doris", "It's Washer 2. It's been rumbling since Monday, and I said, that's not a bearing, that's a TUMMY."], "Washer 2 goes clunk. The door swings open.", "It's mittens. It's nine very new mittens, blinking.", ["Doris", "Ohhh."]])
+	await g.talk([["Doris", "It's Washer 2. It's been rumbling since Monday, and I said to Walt, that's not a bearing, that's a tummy."], ["Walt", "It's a bearing."], "Washer 2 goes clunk. The door swings open.", "It's mittens. It's nine very new mittens, blinking.", ["Doris", "Ohhh."], ["Walt", "...That's not a bearing."]] if g.place.folk.has("Walt") else
+		[["Doris", "It's Washer 2. It's been rumbling since Monday, and I said, that's not a bearing, that's a tummy."], "Washer 2 goes clunk. The door swings open.", "It's mittens. It's nine very new mittens, blinking.", ["Doris", "Ohhh."]])
 	await g.talk([["Doris", "Shut the door! Shut the d..."], "They've gone. They've gone between your feet."])
 
 
@@ -155,7 +155,7 @@ func _mittened(_id: String) -> void:
 
 func _slip(_id: String) -> void:
 	await g.talk([["Otis", "So I was here, having my coffee, and the mail slot went. And I don't mean it rattled. I mean it went."], "There's a card on the lobby floor. It's got its corners up the walls. It's written in very careful pencil, each letter as long as your arm.",
-		"\"DEAR HOUSEKEEPING.\"", "\"SORRY TO BE A NUISANCE. I CAN'T QUITE GET OFF. THERE ARE ELEVEN THINGS. THEY'RE ONLY SMALL.\"", "\"1. A GLASS OF WATER.\"", "The rest is folded under. It's holding the fold down with something. You think it's shy.", ["Otis", "Eleven things."], ["You", "It's room service, Otis. We're a motel."], ["Otis", "We do NOT do room service."], ["You", "We do now."],
+		"\"DEAR HOUSEKEEPING.\"", "\"SORRY TO BE A NUISANCE. I CAN'T QUITE GET OFF. THERE ARE ELEVEN THINGS. THEY'RE ONLY SMALL.\"", "\"1. A GLASS OF WATER.\"", "The rest is folded under. It's holding the fold down with something. You think it's shy.", ["Otis", "Eleven things."], ["You", "It's room service, Otis. We're a motel."], ["Otis", "We do not do room service."], ["You", "We do now."],
 		["Otis", "...How big a glass?"]])
 	G.done("list")
 
@@ -175,7 +175,7 @@ func _hall4(_id: String) -> void:
 # ---------------------------------------------------------------- day five
 
 func _five(_id: String) -> void:
-	await g.talk([["Maureen", "The pool's an inch down, and there's a ring round the VALLEY. Pim's measured it. What did you DO?"], ["You", "I took it a glass of water."], ["Maureen", "You took it..."], ["Maureen", "Four generations. Lullabies in the jukebox, milk down the drains. Nobody opens a window without asking me."], ["Maureen", "And nobody ever took it a glass of WATER?"],
+	await g.talk([["Maureen", "The pool's an inch down, and there's a ring round the valley. Pim's measured it. What did you do?"], ["You", "I took it a glass of water."], ["Maureen", "You took it..."], ["Maureen", "Four generations. Lullabies in the jukebox, milk down the drains. Nobody opens a window without asking me."], ["Maureen", "And nobody ever took it a glass of WATER?"],
 		["You", "Did anybody ask?"], ["Maureen", "..."], ["Maureen", "Room 5. Imani. She's been laughing since two, and the wall's going in and out. Then Flo's in 7, and she's let the weather in."]])
 
 
@@ -188,7 +188,7 @@ func _imani(_id: String) -> void:
 
 
 func _flo(_id: String) -> void:
-	await g.talk([["Flo", "I'm sitting down! Look at me! I've been sitting here TEN MINUTES!"], ["You", "What's it like?"], ["Flo", "AWFUL! I LOVE it! There's a BIRD!"]])
+	await g.talk([["Flo", "I'm sitting down! Look at me! I've been sitting here ten minutes!"], ["You", "What's it like?"], ["Flo", "AWFUL! I LOVE it! There's a BIRD!"]])
 	g.give("globe_mountain")
 	g.tip(6.75)
 	g.postcard()
@@ -248,7 +248,7 @@ func _herded(_id: String) -> void:
 
 
 func _corner(_id: String) -> void:
-	await g.talk([["Otis", "It's checked it off. Look. Number one. It's drawn a little GLASS."], "\"2. COULD SOMEBODY DO THE CORNER BY MY FOOT. THERE'S A DRAFT.\"", ["You", "The corner of what?"], "Otis turns the lamp round and points it out of the window. Past the diner, past the shop. The edge.", ["Otis", "I was a night clerk in Phoenix. It was just drunks."]])
+	await g.talk([["Otis", "It's checked it off. Look. Number one. It's drawn a little glass."], "\"2. COULD SOMEBODY DO THE CORNER BY MY FOOT. THERE'S A DRAFT.\"", ["You", "The corner of what?"], "Otis turns the lamp round and points it out of the window. Past the diner, past the shop. The edge.", ["Otis", "I was a night clerk in Phoenix. It was just drunks."]])
 
 
 func _tuckin(_id: String) -> void:
@@ -270,7 +270,7 @@ func _hall5(_id: String) -> void:
 # ---------------------------------------------------------------- day six
 
 func _six(_id: String) -> void:
-	await g.talk([["You", "It isn't just waking up, Maureen. Somebody's coming to collect it. At eleven."], ["Maureen", "Who's coming?"], ["You", "It fell asleep."], ["Maureen", "Something that size has got a FRIEND?"], "She sits down. She takes her glasses off, and cleans them, and puts them back on the wrong way up.",
+	await g.talk([["You", "It isn't just waking up, Maureen. Somebody's coming to collect it. At eleven."], ["Maureen", "Who's coming?"], ["You", "It fell asleep."], ["Maureen", "Something that size has got a friend?"], "She sits down. She takes her glasses off, and cleans them, and puts them back on the wrong way up.",
 		["Maureen", "My great-grandmother's book. Ada, she was. First one on the desk. There's a line in it nobody could ever make out. \"One guest. The other to follow.\""], ["Maureen", "I thought it was LUGGAGE."], ["Maureen", "...Burt's in 8. He's applauding. Then June's in 9, and she's asked me for the word for \"fun\"."]])
 
 
@@ -292,7 +292,7 @@ func _june(_id: String) -> void:
 
 
 func _nell(_id: String) -> void:
-	await g.talk([["Nell", "Every line in the valley's lit! They're all half asleep, and they're all saying the same thing! Can you do a switchboard?"], ["You", "I've done one in a forest."], ["Nell", "Then sit DOWN, love."]])
+	await g.talk([["Nell", "Every line in the valley's lit! They're all half asleep, and they're all saying the same thing! Can you do a switchboard?"], ["You", "I've done one in a forest."], ["Nell", "Then sit down, love."]])
 	await g.play(Small.Board.new({"to": ["The diner", "Washer 2", "The Yawner, news desk", "The gift shop", "Dr. Lindqvist"], "calls": [
 		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else ON it!\""], ["I'm ever so sorry, I've dreamed I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
 		["My mitten's come home, and it's brought a friend.", 1, "(happy sloshing)"], ["My snow globe's snowing upwards.", 3, "\"That's a feature,\" says Kit. \"That's two dollars more.\""], ["In. Out. In. Out. I'm not a person, I'm a floor.", 4, "\"FINALLY,\" says Dr. Lindqvist. \"A primary source.\""]],

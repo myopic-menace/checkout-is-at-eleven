@@ -58,6 +58,13 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 9: m.box(v(cos(i * 0.7) * 1.75, 0.08, sin(i * 0.7) * 1.75), v(0.6, 0.14, 0.45), Color("4a4458").lightened((i % 3) * 0.06), 9)
 			if o.get("on", "") == "sock": m.cyl(v(0, 0.1, 0), 1.5, 1.47, 1.1, Color("a86a3a"), 15, 0, 20).ball(v(0, 1.2, 0), v(1.48, 1.24, 1.48), Color("a86a3a"), 15, 0, 10, 20).cyl(v(0, 0.05, 0), 1.6, 1.58, 0.3, Color("e8c84a"), 15, 0, 20)
 			elif o.get("on", "") == "towel": m.soft(v(0.1, 2.3, 0), v(1.5, 0.1, 1.0), 0.04, WHITE, 15).box(v(0.1, 2.36, 0.36), v(1.5, 0.015, 0.06), Color("4a90a0"))
+		"hw_phone": # on a small table, with rather a lot of cord
+			m.size = v(0.8, 1.0, 0.7)
+			m.box(v(0, 0.72, 0), v(0.7, 0.05, 0.55), Color("7a4a2a"), 1)
+			for x: float in [-0.3, 0.3]:
+				for z: float in [-0.22, 0.22]: m.bar(v(x, 0, z), v(x, 0.72, z), 0.022, Color("7a4a2a"))
+			m.soft(v(0, 0.83, 0), v(0.36, 0.17, 0.3), 0.05, Color("c8303a"), 0).soft(v(0, 0.97, -0.02), v(0.46, 0.08, 0.1), 0.035, Color("c8303a"), 0).cyl(v(0, 0.86, 0.13), 0.09, 0.09, 0.03, WHITE, 0, 0.1, 14)
+			for i in 40: m.bar(v(cos(i * 0.55) * (0.5 + (i % 7) * 0.03), 0.05 + i * 0.008, 0.55 + sin(i * 0.55) * 0.34), v(cos(i * 0.55 + 0.55) * (0.5 + (i % 7) * 0.03), 0.058 + i * 0.008, 0.55 + sin(i * 0.55 + 0.55) * 0.34), 0.02, Color("e8dcc4"))
 		"hw_board": # under the big sign, with whatever you've told it to say. It goes where that goes
 			var words: String = o.get("words", "COME IN")
 			m.box(v(-0.2, 1.62, 0.04), v(3.3, 0.6, 0.26), INKY).say(v(-0.2, 1.62, 0.2), v(0, 0, 0), words, minf(0.44, 5.4 / maxf(1.0, words.length())), Color("ffd0e0"), "bold")
