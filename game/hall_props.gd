@@ -205,6 +205,11 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					for x: float in [-1.0, 1.0]: m.ball(v(x * 0.12, 0.34, 0.05), v(0.1, 0.13, 0.1), Color("c87a58"), 12, 0.1).box(v(x * 0.1, 0.24, 0.245), v(0.09, 0.016, 0.02), INKY)
 					for i in 7: m.cyl(v(-0.24 + i * 0.08, 0.32 + absf(sin(i * 1.7)) * 0.06, -0.1), 0.045, 0.0, 0.14, Color("2f5a40"))
 					m.box(v(0, 0.12, 0.3), v(0.8, 0.12, 0.1), Color("4a90a0"), 15)
+		"hw_signed": # the card off a doorknob. They've all put their names on it
+			m.size = v(0, 0, 0)
+			m.at(v(0, 0.62, 0.03), v(-4, 0, 3)).box(v(0, 0, 0), v(0.52, 0.86, 0.025), Color("f4c84a"), 0, 0.25).say(v(0, 0.24, 0.02), v(0, 0, 0), "DO NOT", 0.13, INKY).say(v(0, 0.1, 0.02), v(0, 0, 0), "DISTURB", 0.13, INKY)
+			for i in 9: m.bar(v(-0.2 + (i % 3) * 0.14, -0.05 - (i / 3) * 0.09, 0.02), v(-0.1 + (i % 3) * 0.14, -0.03 - (i / 3) * 0.09 - (i % 2) * 0.03, 0.02), 0.008, [Color("7a2a4a"), Color("2a4a7a"), Color("2f5a40")][i % 3])
+			m.bar(v(-0.25, -0.34, 0.02), v(0.26, -0.31, 0.02), 0.018, Color("4a3a4a")).bar(v(-0.05, 0.42, 0), v(0, 0.56, -0.02), 0.012, INKY).bar(v(0.05, 0.42, 0), v(0, 0.56, -0.02), 0.012, INKY).at()
 		"hw_goat": # it goes up. It isn't climbing
 			var wool := Color("f4ead8")
 			m.soft(v(0, 0.8, 0), v(0.62, 0.6, 1.15), 0.2, wool, 15)

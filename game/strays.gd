@@ -205,6 +205,7 @@ const MORNING := {
 
 
 func _left(way: String) -> void:
+	s.town.add("hw_signed", 51.5, 7.02, 0, {}, {"id": "signed", "name": "DO NOT DISTURB", "look": "They've all signed it. There's Maureen, and Otis, and all of them. There's a paw, and a wing, and a squeak. There's one that starts at the left margin, and doesn't fit.", "free": true})
 	var q: Array = MORNING[way]
 	s.town.add("hw_left", q[0].x, q[0].z, 90 if way == "back" else 0, {"way": way}, {"id": "left", "name": q[1], "look": q[3], "free": true})
 
