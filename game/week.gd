@@ -216,7 +216,7 @@ func _glass(id: String) -> void:
 
 func _trolley() -> void:
 	if s.town.p.things.has("trolley"): return
-	s.town.add("hw_tank", 34.6, 24.8, 90, {}, {"id": "trolley", "name": "Three sorts of glass", "look": "A fish tank, a teapot lid and two good buckets, on Bev's cake cart. Gerald's doing laps.", "free": true}).set_meta("always", true)
+	s.town.add("hw_tank", 34.6, 24.8, 90, {}, {"id": "trolley", "name": "Three sorts of glass", "look": "Gerald's doing laps. He's checking the edges.", "free": true}).set_meta("always", true)
 
 
 func _water(_id: String) -> void:

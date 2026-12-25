@@ -337,7 +337,16 @@ func _helping(_id: String) -> void:
 	sit_down()
 	await g.talk(["They sit down. You've never seen anybody look so relieved. You find an apron. It says BEV, and it goes around you twice."])
 	var fed := int(await g.play(Works.Rush.new({})))
-	await g.talk(["It goes quiet, bit by bit, the way it does when everybody's got their mouth full.", ["Leon", ("You did %d. With your HANDS." % fed) if fed > 1 else "Well, nobody starved. There's always the trifle."], "You've got egg up one sleeve. You look at the hatch, and at the stool behind it, the one that nobody's ever seen anyone sit on.", ["You", "They do this EVERY day?"], ["Leon", "Three times."]])
+	await g.talk(["It goes quiet, bit by bit, the way it does when everybody's got their mouth full.", ["Leon", ("You did %d. With your HANDS." % fed) if fed > 1 else "Well, nobody starved. There's always the trifle."], "You've got egg up one sleeve. You look at the end stool, the one that nobody's ever seen anyone sit on.", ["You", "They do this EVERY day?"], ["Leon", "Three times."]])
+	var from := g.you.position
+	g.you.position = Vector3(60.0, 0, 29.6)
+	g.you.turn(PI, true)
+	g.you.pose = "sit"
+	await g.wait(0.8 if g.robot == null else 0.0)
+	await g.talk(["You sit on it. It's only for a second.", "There's a dent in it. So somebody does sit here. They do it when there's nobody looking.", "There's an order pinned up under the edge of the counter, where you'd only see it from the stool. It's in Bev's writing.",
+		"\"TOAST, ONE. FOR ME. WHEN IT'S QUIET.\"", "It's got a date on it. It's from March."])
+	g.you.pose = "stand"
+	g.you.position = from
 
 
 func sit_down() -> void:
@@ -356,7 +365,7 @@ func _bev(_id: String) -> void:
 	await g.talk([["Bev", "I had BREAKFAST, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was saying."], ["Bev", "This was in my apron. It's still warm. I'm giving it to you, and then I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
 	g.give("globe_orbit")
 	g.tip(9.99)
-	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"]])
+	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."]])
 
 
 func _list9(_id: String) -> void:
