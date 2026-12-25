@@ -164,6 +164,36 @@ func _light(id: String) -> void:
 	Sound.play("ding", -6.0, 1.2)
 	g.bark({"light0": "It blinks. It thinks. \"GO,\" it says. \"No, really. GO.\"", "light1": "\"Oh! It's THURSDAY!\" It goes green all over.", "light2": "Three kinds of green. It's been saving them up."}[id])
 	await g.wait(0.6)
+	if so_many("balloon_lights") >= 2: await _all_go()
+
+
+## All three say GO, so they all do, for about four feet. It never was the lights.
+func _all_go() -> void:
+	var was := you()
+	g.cam(Vector3(40, 3, 38), 46.0)
+	await g.talk(["\"GO,\" say the lights. All three of them, all at once."])
+	Sound.play("honk", -4.0, 1.3)
+	if g.robot == null:
+		var t := create_lurch()
+		await t.finished
+	await g.talk(["Everybody goes. Everybody goes about four feet.", ["Pim", "(from the far end) PHEEEEP! ...It's not the LIGHTS, then!"], ["You", "What's that gray one?"], ["Pim", "(from the far end) That's just THERE! It's ALWAYS been there! You go AROUND it!"]])
+	g.cam_back()
+
+
+func create_lurch() -> Tween:
+	var t := g.create_tween()
+	var on := func(k: float) -> void:
+		for q: Array in _up:
+			var n: Node3D = q[0]
+			var way := signf(24.0 - q[1].x)
+			n.position.x = q[1].x + way * 5.0 * k
+			n.scale = Vector3(1.0 - 0.16 * maxf(0.0, k - 0.8) * 5.0, 1.0, 1.0)
+	t.tween_method(on, 0.0, 1.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_callback(func() -> void:
+		Sound.play("boing", 0.0, 0.6)
+		g.stage.shake = 0.7)
+	t.tween_method(on, 1.0, 0.0, 1.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	return t
 
 
 func _sag(id: String) -> void:
