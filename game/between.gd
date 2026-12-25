@@ -9,6 +9,7 @@ var g: Game
 var s: Story
 var _marks: Array = [] # what's floating over them, in town
 var _t := 0.0
+var occasions := Occasions.new(self) # once it's gone as far as it goes
 
 const PAIRS := 4
 ## Where two people might stand about: [x, z, which way] for each of them, and how far they get from each other when they're not speaking
@@ -235,7 +236,11 @@ func chat(who: String) -> bool:
 	var id := "tie_%s%d" % [k, day]
 	if s._seen_lines.has(id): return false
 	s._seen_lines[id] = 1
-	await g.talk([[who, fill(_of_them(k, kind(q), int(q.over)), k, o, int(q.over))]])
+	var after := occasions.since(q, k) if day % 2 == 0 else []
+	await g.talk(after if not after.is_empty() else [[who, fill(_of_them(k, kind(q), int(q.over)), k, o, int(q.over))]])
+	if await occasions.on(q, k):
+		q.day = day
+		return true
 	if int(q.day) == day: return true
 	if (hash(id) + int(q.over)) % 3 == 0 and not G.flags.has("note"):
 		q.day = day
@@ -361,6 +366,7 @@ func mark() -> void:
 	_marks = []
 	var p: Place = s.town.p
 	if p == null or not is_instance_valid(p) or not on() or not p.is_inside_tree() or G.place != "town": return
+	occasions.dress()
 	for q: Dictionary in all():
 		var a: Person = p.folk.get(named(q.a))
 		var at := Vector3.ZERO
@@ -388,13 +394,17 @@ func tick(dt: float) -> void:
 
 
 func errands() -> Array:
-	return ["@" + named(G.flags.note.to)] if G.flags.has("note") and on() else []
+	if not on(): return []
+	var out := ["@" + named(G.flags.note.to)] if G.flags.has("note") else []
+	for q: Dictionary in all(): if occasions.due(q) != "": out.append("@" + named(q.a))
+	return out
 
 
 func notes() -> Array:
 	if not on(): return []
 	var out := []
 	if G.flags.has("note"): out.append(["A note from %s, to give to %s" % [named(G.flags.note.from), named(G.flags.note.to)], false])
+	for q: Dictionary in all(): out.append_array(occasions.notes(q))
 	for q: Dictionary in all(): out.append(["%s and %s: %s" % [named(q.a), named(q.b), words(q).left(1).to_lower() + words(q).substr(1)], int(q.warm) >= 3])
 	return out
 

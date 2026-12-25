@@ -50,6 +50,7 @@ parts=(
   "motel5 --quick --sandbox=5 --rounds=4 --seed=6 --rules=bounce,hurry,dozy"
   "motel6 --quick --sandbox=2 --rounds=4 --seed=7 --rules=quiet,float,any"
   "trouble1 --quick --sandbox=1 --rounds=14 --seed=8 --troubles" # everything that goes wrong, a day each
+  "favors --favors --from=rest --rounds=3" # the small stories people in town have of their own
   "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
   "days2 --days=6 --seed=13"
 )

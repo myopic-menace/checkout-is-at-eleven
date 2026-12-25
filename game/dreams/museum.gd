@@ -61,7 +61,7 @@ func build() -> void:
 	_with = []
 	_seen = 0
 	_astray = null
-	lines = {"@Kit": [[["Kit", "Do stand back. No, do come closer. I can never decide."]]], "@The Attendant": [[["The Attendant", "No touching. No running. No sitting on ME."]]]}
+	lines = {"@Kit": [[["Kit", "Do stand back. No, do come closer. No, do... just stand how you'd STAND."]]], "@The Attendant": [[["The Attendant", "No touching. No running. No sitting on ME."]]]}
 	fixes = {"@The Attendant": {"spray": [["The Attendant", "My HINGES. Ohhh. Do the left."]], "duster": [["The Attendant", "I am ON DUTY. ...Under the seat. There."]]}, "@Kit": {"iron": [["Kit", "Is there a crease? Is it a good one? Leave it. It's part of the collection."]]}}
 
 
@@ -158,14 +158,14 @@ func _behind(far: float) -> Vector3:
 
 func _kit(_id: String) -> void:
 	g.cam(Vector3(50, 4, 26), 56.0)
-	await g.talk(["Room 1's got a line barrier. There's nobody in it. You go up and down it anyway.", "It's a park, at sundown. There's a spoon as tall as a church. Somebody's lit it from underneath."])
+	await g.talk(["Room 1's got a line barrier. There's nobody in it. You go up and down it anyway.", "Something's shining over the lawn. You bend back, and back. It's a spoon. Somebody's lit it from underneath."])
 	g.cam_back()
 	await g.talk([["Kit", "Welcome! Welcome. It's three dollars. It's free. I haven't decided."], ["You", "Is that a spoon?"], ["Kit", "THE spoon. Everybody's got the good silver somewhere, and there's a museum for that. But there's one spoon in the drawer that you always go for. You don't even know that you do it. And nobody's ever put up a PLAQUE."],
 		"Kit's standing very straight. There's a rosette on. It says CURATOR.", ["Kit", "It's the shop, you see. They come in, and they want something to remember it BY. A globe. A card. And I sell them it. And I think, you were HERE. It was a Tuesday. You had egg on your tie. THAT'S what I'd keep."], ["Kit", "I open at eleven. The labels have blown clean, and nobody's dusted, and the attendant won't sit DOWN."]])
 
 
 func _chair(_id: String) -> void:
-	await g.talk([["The Attendant", "Halt. Bag."], ["You", "It's a cart."], ["The Attendant", "It's a big bag."], ["The Attendant", "Twenty-three years I've stood here. A folding chair, in a museum. Do you know what they SAY to me? They say, \"Ooh, is this seat taken?\" I'm not a SEAT. I'm SECURITY."],
+	await g.talk([["The Attendant", "Halt. Bag."], ["You", "It's a cart."], ["The Attendant", "It's a big bag."], ["The Attendant", "All day, I stand here. A folding chair, in a museum. Do you know what they SAY to me? They say, \"Ooh, is this seat taken?\" I'm not a SEAT. I'm SECURITY."],
 		["You", "Don't you ever sit down?"], ["The Attendant", "...How would I do that?"], "You both think about it.", ["The Attendant", "You'll want the feathers, for the big ones. Don't look up while you're doing it. You feel very small. It's lovely, but it slows you down."]])
 	g.give_tool("duster", "For high things, and for things with a great deal of dignity.")
 
@@ -174,6 +174,46 @@ func _dust(id: String) -> void:
 	Sound.play("flutter", -4.0)
 	g.bark({"spoon": "You do as far as you can reach. The rest does itself, out of pride.", "shoe": "It wriggles. There's a toe in there somewhere, or the memory of one.", "cup": "There's no dust on it. It's never been put down long enough.", "button": "All four holes. You can hear somebody's coat."}[id])
 	await g.wait(0.7)
+	if id == "button" and g.robot == null: await _rolls(node(id))
+
+
+## It's round, it's been polished, and nobody's holding it.
+func _rolls(n: Node3D) -> void:
+	var home := n.position
+	var there := home + Vector3(1.0, -1.35, 5.4)
+	var far := there + Vector3(17.0, 0, 0)
+	var eye := Node3D.new() # it goes around, and the picture oughtn't to
+	p.add_child(eye)
+	eye.position = home
+	g.cam(eye, 24.0)
+	g.stage.shake = 0.3
+	Sound.play("creak")
+	var hop := func(k: float, a: Vector3, b: Vector3) -> void:
+		eye.position = a.lerp(b, k)
+		n.position = eye.position + Vector3(0, sin(k * PI) * 1.6, 0)
+	var roll := func(k: float) -> void:
+		eye.position = there.lerp(far, k)
+		n.rotation.z = -(eye.position.x - there.x) / 2.6
+		n.position = eye.position + Vector3(0, 2.7, 0) - Vector3(0, 2.7, 0).rotated(Vector3.BACK, n.rotation.z) # about its middle
+	var t := n.create_tween()
+	t.tween_method(hop.bind(home, there), 0.0, 1.0, 0.7)
+	t.tween_callback(func() -> void:
+		Sound.play("thud")
+		Sound.play("roll")
+		g.bark("Oh. It's OFF."))
+	t.tween_method(roll, 0.0, 1.0, 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_callback(func() -> void: g.bark("\"NO RUNNING!\" says The Attendant. \"THAT INCLUDES ROLLING!\"", eye, 6.5))
+	t.tween_interval(1.7)
+	t.tween_callback(Sound.play.bind("roll", -6.0, 0.8))
+	t.tween_method(roll, 1.0, 0.0, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	t.tween_method(hop.bind(there, home), 0.0, 1.0, 0.7)
+	t.tween_callback(Sound.play.bind("thud", -4.0))
+	await t.finished
+	n.rotation.z = 0.0
+	n.position = home
+	g.bark("It gets back up, and faces the front. It's trying to look as if it's been there since the thirties.")
+	g.cam_back()
+	eye.queue_free()
 
 
 ## What to say about a thing. There's one that's true, and two that are only correct.
@@ -301,7 +341,7 @@ func _toured(_id: String) -> void:
 	await g.ui.fade(0.0, 0.25)
 	Sound.play("flutter")
 	await g.talk([["You", "Kit? You're roped off."], "There's a rope around Kit. It's the good one. There's a card, too. It's in crayon.", ["Kit", "I'm not... I'm only standing at the back. I'm a member of the PUBLIC."], ["Pim", "Shh. You're number FIVE."],
-		"\"THE ONE WHO ASKS IF YOU HAD A NICE TIME,\" says the card. \"AND WAITS FOR YOU TO SAY.\"", ["Mavis", "We thought that somebody ought to put one up, dear. You've been here for years, and there was never a plaque."], ["Leon", "It says you're not for sale."], ["Kit", "..."], ["Kit", "They've spelled everything right."], "Flo leaves something by Kit's hand. It's a cup of tea. She doesn't say anything about it."])
+		"\"THE ONE WHO ASKS IF YOU HAD A NICE TIME,\" says the card. \"AND WAITS FOR YOU TO SAY.\"", ["Mavis", "We thought somebody ought to put one up, dear."], ["Kit", "..."], ["Kit", "They've spelled everything right."], "Flo leaves something by Kit's hand. It's a cup of tea. She doesn't say anything about it."])
 	g.cam_back()
 
 
@@ -311,7 +351,7 @@ func _plinth(_id: String) -> void:
 	var i := await g.ask("You", "What goes on the plinth?", ["Bev's cup. The chipped one.", "A globe with nobody's name on it", "The first thing it asked for"])
 	G.flags["museum_piece"] = i
 	Sound.play("chime")
-	await g.talk([["You haven't got it with you. You've only got to think of it, though, and there it is. There's a bit of lipstick on the rim, and it's still warm."], ["You shake it, and set it down. It isn't a mesa in there. It's just the street, about four in the afternoon, with everybody on it."], ["It's a bit of ceiling. It says, \"1. A GLASS OF WATER, IF YOU'RE UP.\" It says it as if it's sorry to be a bother."]][i])
+	await g.talk([["You don't have it with you. You've only got to think of it, though, and there it is. There's a bit of lipstick on the rim, and it's still warm."], ["You shake it, and set it down. It isn't a mesa in there. It's just the street, about four in the afternoon, with everybody on it."], ["It's a bit of ceiling. It says, \"1. A GLASS OF WATER, IF YOU'RE UP.\" It says it as if it's sorry to be a bother."]][i])
 	after("museum_plinth")
 	await g.talk([["Kit", "Oh."], ["Kit", "That isn't worth ANYTHING."], ["Kit", "Get the rope. Get the GOOD rope."], ["The Attendant", "If I might. If nobody minds. I'd like to look at that one sitting DOWN."], "Nobody knows how it does it. It just sort of leans, and sighs, and is a chair. It's got the best view in the house."])
 

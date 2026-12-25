@@ -53,7 +53,7 @@ func _lesson(id: String) -> void:
 	park(LOT + Vector3(-0.2, 0, 4.4), 20)
 	g.cam(LOT + Vector3(0.4, 0.2, 1.2), 6.2)
 	await g.ui.fade(0.0, 0.4)
-	await g.talk(["They're all out here in the dark, aaround one mattress. Nobody's brought a light. They've brought June.", ["June", "Again. And this time nobody lie down on it."], ["Walt", "It's in. I've got it in. It's in. ...It's out."],
+	await g.talk(["They're all out here in the dark, around one mattress. Nobody's brought a light. They've brought June.", ["June", "Again. And this time nobody lie down on it."], ["Walt", "It's in. I've got it in. It's in. ...It's out."],
 		["Bev", "How's it DONE? I've watched it a hundred times. There's a sort of a flick, and then it's just FLAT."], ["Gil", "It's the hands. You'd have to buy the hands."], ["Doris", "I can wash them, and I can dry them. I've never been any use to anybody once they're lying down."]])
 	Sound.play("squeak", -6.0)
 	await g.talk(["That was your cart.", "Everybody freezes. It's six people and a mattress, pretending to be a parking lot."])
@@ -72,7 +72,7 @@ func _lesson(id: String) -> void:
 func _bed(id: String) -> void:
 	g.cam(BED + Vector3(0.2, 0, 0.4), 3.6)
 	await g.talk(["Somebody's made your bed.", "You make everybody's. Yours, you get out of in the morning, and it waits."])
-	await g.talk(["One corner's got a crease in it that you could slice cheese on. That's Doris. One's got a fork in it.", "One's been done with two screws and a piece of wood. It's not coming out again. It's not coming out ever.", "One's got a price on, crossed out, and FREE, crossed out, and then just a sort of a heart. One's a drawing of a corner. It's got a goose on.",
+	await g.talk(["One corner's got a crease in it that you could slice cheese on. That's Doris. One's got a fork in it.", "One's been done with two screws and a piece of wood. It's not coming out again. It's not coming out ever.", "One's got a price on, crossed out, and FREE, crossed out, and then just a sort of a heart. One's a drawing of a corner. There's a goose on it.",
 		"There's a card on the pillow. \"SEVEN. Showed willing. J.\"", "You count them. A bed's got four corners. This one's got eleven."])
 	g.cam(BED + Vector3(0.1, -0.2, 1.1), 2.6)
 	Sound.play("clue", -6.0)

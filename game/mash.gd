@@ -62,7 +62,7 @@ const MIND := {
 	"jelly": {"mix": ["Jelly", "Canyon"], "place": "a canyon, and it WOBBLES", "stuff": "jelly",
 		"leak": [["d_jelly", {"c": "ff5a8a", "y": 1.7}, 1.2], ["d_fruit", {"n": 0}, 1.2], ["d_boing", {}, 0.8], ["d_fruit", {"n": 2}, 1.1], ["d_bigspoon", {}, 0.5]],
 		"things": [["d_fruit", {"n": 0}, 0.7, "A cherry or two"], ["d_jelly", {"c": "ffb04a", "y": 1.6}, 0.8, "A jelly"], ["d_fruit", {"n": 1}, 0.7, "Some grapes"]], "run": ["grapes", "d_fruit", "It's laughing. It can't run and laugh.", 0.6],
-		"voice": "There's {stuff} in the jelly! It's SET in it! I can't... I can't BREATHE!", "lost": "I bounced. I just BOUNCED. And I came down in {place}! Don't make me laugh, I'll go up again!", "met": "I told {who} the joke. Give it a minute. Give it... THERE it goes!", "swap": "Is that {thing}? It's got a funny FACE! It hasn't got a face! That's what's FUNNY!"},
+		"voice": "There's {stuff} in the jelly! It's SET in it! I can't... I can't BREATHE!", "lost": "I bounced. I just BOUNCED. And I came down in {place}! Don't make me laugh, I'll go up again!", "met": "I told {who} the joke. Give it a minute. Give it... THERE it goes!", "swap": "Is that {thing}? It's got a funny FACE! It doesn't have a face! That's what's FUNNY!"},
 	"mountain": {"mix": ["Bedsheet", "Mountain"], "place": "a mountain, and it wants ironing", "stuff": "pillowcases",
 		"leak": [["d_mitten", {"c": "d8404a", "face": 0}, 1.4], ["d_flagpole", {}, 0.8], ["d_tray", {}, 1.4], ["d_pillow", {}, 0.5], ["d_mitten", {"c": "3a7ab0", "face": 0}, 1.1]],
 		"things": [["d_mitten", {"c": "d8404a", "face": 0}, 0.8, "A mitten"], ["d_tray", {}, 0.8, "A tea tray"], ["d_flagpole", {}, 0.4, "A small flag"]], "run": ["mittens", "d_mitten", "Another left.", 0.6],
@@ -90,7 +90,7 @@ const MIND := {
 	"weather": {"mix": ["The Weather", "Market"], "place": "a shop, and it's raining in aisle four", "stuff": "drizzle",
 		"leak": [["d_cloud", {"c": "f0f2fa"}, 0.8], ["d_umbrella", {"c": "d84a5a"}, 1.4], ["d_jar", {"n": 0}, 1.4], ["d_umbrella", {"c": "3a8ab0"}, 1.2], ["d_jar", {"n": 2}, 1.4]],
 		"things": [["d_jar", {"n": 1}, 1.0, "A jar of soft rain"], ["d_umbrella", {"c": "f0b040"}, 0.9, "An umbrella"], ["d_jar", {"n": 3}, 1.0, "A jar of thunder"]], "run": ["stray breezes", "d_umbrella", "It turned inside out. It's embarrassed.", 0.8],
-		"voice": "I only asked if they'd got anything COOLER, and they sold me {stuff}!", "lost": "I was looking for the changing rooms. It's {place}. They haven't got it in my size.", "met": "{who} and I have gone halves on a breeze.", "swap": "How much is {thing}? Does it come in a shade? Does it GIVE any shade?"},
+		"voice": "I only asked if they'd got anything COOLER, and they sold me {stuff}!", "lost": "I was looking for the changing rooms. It's {place}. They don't have it in my size.", "met": "{who} and I have gone halves on a breeze.", "swap": "How much is {thing}? Does it come in a shade? Does it GIVE any shade?"},
 	"cake": {"mix": ["Cake", "City"], "place": "a wedding, and it's three stories up", "stuff": "icing",
 		"leak": [["d_choux", {}, 1.4], ["d_bigcandle", {"n": 1}, 0.45], ["d_cakeslice", {}, 1.0], ["d_choux", {}, 1.1], ["d_bigcandle", {"n": 3}, 0.35]],
 		"things": [["d_cakeslice", {}, 0.6, "A slice of the north side"], ["d_choux", {}, 0.7, "A wedding guest"], ["d_bigcandle", {"n": 2}, 0.2, "A candle that comes back"]], "run": ["wedding guests", "d_choux", "It was only going for the buffet.", 0.7],
@@ -300,7 +300,7 @@ func _at(id: String) -> Vector3: return g.place.things[id].at * Vector3(1, 0, 1)
 
 func _hello(_id: String, line: String) -> void:
 	var a := host().guest
-	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", "I'll have a look around."]])
+	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", Fresh.of(["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first."])]])
 
 
 func _lost(_id: String, line: String) -> void:
@@ -434,7 +434,7 @@ func _holding(dt: float, id: String) -> bool:
 func _held(_id: String, id: String) -> void:
 	Sound.play("win", -4.0)
 	g.tip(2.5)
-	await g.talk(["Both sides stop at once. There's a bit of an embarrassed silence, and then a lot of blanket.", [guest().guest, "I didn't know anybody ELSE was holding it." if guest().guest != "Biscuit" else "I THOUGHT IT WAS A GAME. IT WAS A GOOD GAME."]])
+	await g.talk([Fresh.of(["Both sides stop at once. There's a bit of an embarrassed silence, and then a lot of blanket.", "Everybody lets go to be polite. It's the first thing they've agreed on.", "It stops. It turns out there's plenty of it. There always was. They'd only been looking at the edge.", "They both give up in the same second, and each of them thinks they've lost."]), [guest().guest, "I didn't know anybody ELSE was holding it." if guest().guest != "Biscuit" else "I THOUGHT IT WAS A GAME. IT WAS A GOOD GAME."]])
 	host().gone(id)
 
 

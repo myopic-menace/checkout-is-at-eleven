@@ -5,7 +5,7 @@ extends RefCounted
 ## The words and the steps are in favors/, one file each.
 
 ## In the order they're offered.
-const ALL := {"halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
+const ALL := {"halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "soup": "res://favors/soup.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
 
 var g: Game:
 	set(to):
@@ -70,15 +70,35 @@ func jobs() -> Array:
 ## What can't be done just now, and why not.
 func notes() -> Array:
 	var out := []
-	for f: Favor in going(): out += [[f.now().wait if f.not_yet() else LATER, false]] if f.waiting() else f.notes()
+	for f: Favor in going(): out += [[f.now().wait if f.not_yet() else LATER, false]] if f.waiting() else f.notes() + _away(f)
 	while out.count([LATER, false]) > 1: out.erase([LATER, false])
 	return out
+
+
+## Somebody who's wanted, and is asleep in a room or off on the bus. It mustn't look as if it's all been forgotten.
+func _away(f: Favor) -> Array:
+	if f.n() == 0 or f.hidden(): return []
+	return f.left().filter(func(id: String) -> bool: return id.begins_with("@") and not s.town.p.things.has(id)).map(func(id: String) -> Array: return ["%s (%s's not around just now)" % [f.goal(id), id.trim_prefix("@")], false])
 
 
 func past() -> Array: return _all.values().filter(func(f: Favor) -> bool: return f.over()).map(func(f: Favor) -> Array: return [f.done_, true])
 
 
 func chat(who: String) -> bool: return await use("@" + who)
+
+
+## Something in passing, about whatever's going on, from anybody who's already said today's piece. It doesn't stop you.
+func aside(who: String) -> bool:
+	if not on() or not s.town.heard(who): return false
+	var said: Dictionary = G.flags.get("asides", {})
+	for i in Aside.ALL.size():
+		var q: Array = Aside.ALL[i]
+		var f := of(q[0])
+		if q[3] != who or f.n() < int(q[1]) or f.n() > int(q[2]) or f.over() or said.has(str(i)): continue
+		G.flags.get_or_add("asides", {})[str(i)] = true
+		g.bark(q[4], g.body(who))
+		return true
+	return false
 
 
 func use(id: String) -> bool:

@@ -742,7 +742,7 @@ func _walking(dt: float) -> bool:
 	elif not _walk.stop.is_empty() and _walk.gone > float(_walk.stop[0]) and me.distance_to(_walk.to) > 6.0:
 		_walk.stop.pop_front()
 		_walk.look = true
-		g.bark(["(asleep) Is that a bench? I'll just...", "(asleep) I've left the oven on. I haven't got an oven.", "(asleep) Five more minutes.", "(asleep) I know you. You're a lighthouse."][int(_walk.gone + _t) % 4] if _walk.who[0] != "Biscuit" else "(ASLEEP) SMELL.", first, 2.05)
+		g.bark(["(asleep) Is that a bench? I'll just...", "(asleep) I've left the oven on. I don't have an oven.", "(asleep) Five more minutes.", "(asleep) I know you. You're a lighthouse."][int(_walk.gone + _t) % 4] if _walk.who[0] != "Biscuit" else "(ASLEEP) SMELL.", first, 2.05)
 	elif me.distance_to(_walk.to) < 2.2: return true
 	else:
 		var near := you.distance_to(me)

@@ -62,7 +62,7 @@ func build() -> void:
 	_big = add("d_rings", C.x - 0.5, C.y - 4.0, 0, {}, {"solid": true})
 	for i in 5:
 		var q := _candle(i)
-		add("d_bigcandle", q.x, q.z, 0, {"n": i}, {"id": "candle%d" % i, "name": "A candle", "solid": true, "look": "It's as tall as a house. It's vanilla."})
+		add("d_bigcandle", q.x, q.z, 0, {"n": i}, {"id": "candle%d" % i, "name": "A candle", "solid": true, "look": "It'd do a family of four for the whole of a power cut. It's vanilla."})
 		add("d_flame", q.x, q.z, 0, {}, {"id": "flame%d" % i, "name": "The flame"}); node("flame%d" % i).position.y = q.y + 4.7
 	var here: Array[Vector2] = []
 	for i in 30: # everybody's come, and nobody's on the stairs or up against a candle
@@ -85,7 +85,7 @@ func build() -> void:
 	sock(16.0, 88.4)
 	_lit = [0.0, 0.0, 0.0, 0.0, 0.0]
 	_said = -1
-	lines = {"@Reggie": [[["Reggie", "I have a speech in every pocket. I don't care for any of them."]]], "@The Groom": [[["The Groom", "Is it me, or is it melting in here?"]]], "@The Bride": [[["The Bride", "Is he coming? Is he still HARD?"], "She's sugar. It's a reasonable question."]]}
+	lines = {"@Reggie": [[["Reggie", "I have a speech in every pocket. I don't care for any of them."]]], "@The Groom": [[["The Groom", "Is it me, or is it melting in here?"]]], "@The Bride": [[["The Bride", "Is he coming? Is he still HARD? They go so quickly, in the warm."]]]}
 	fixes = {"@The Groom": {"duster": [["The Groom", "That's icing sugar. That's my SHOULDERS."]], "iron": [["The Groom", "NO HEAT! NO HEAT!"]]}, "@Reggie": {"iron": [["Reggie", "The cravat, if you'd be so kind. And we won't mention it."]]}}
 
 
@@ -158,15 +158,15 @@ func _candles(dt: float) -> bool:
 
 func _reggie(_id: String) -> void:
 	g.cam(Vector3(48, 8, 50), 72.0)
-	await g.talk(["Room 9 smells of almonds.", "It's a cake. It's four stories, and each story's got streets on it, and lamps, and people going home. They're buns. They've all got hats on."])
+	await g.talk(["Room 9 smells of almonds.", "There's a streetlamp by the bed. It's marzipan. There's a street, and another street on top of it, four stories of them, and people going home in hats. They're buns."])
 	g.cam_back()
-	await g.talk([["Reggie", "There you are. Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I've a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
+	await g.talk([["Reggie", "Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I've a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
 		["You", "And then?"], ["Reggie", "And then one gets one's coat."], ["Reggie", "But there's a difficulty. Someone's put candles on it. It isn't a birthday. They're melting the first floor, and there's a family living there."]])
 
 
 func _out(_id: String) -> void:
 	Sound.play("cheer", -4.0)
-	await g.talk(["Pfff. All five. There's a second when nobody dares move, in case they've noticed.", "They've noticed. They stay out. They're impressed.", ["Reggie", "(from below) Did you make a WISH?"], ["You", "I wished they'd stay out."], ["Reggie", "(from below) How practical."], "There's icing around the bottom of the last one. HAPPY, it says. The rest of it's melted. It's a funny thing to put at a wedding."])
+	await g.talk(["Pfff. All five. There's a second when nobody dares move, in case they've noticed.", "They've noticed. They stay out. They're impressed.", ["Reggie", "(from below) Did you make a WISH?"], ["You", "I wished they'd stay out."], ["Reggie", "(from below) How practical."], "There's icing around the bottom of the last one. HAPPY, it says. The rest of it's melted."])
 
 
 func _groom(_id: String) -> void:
@@ -208,7 +208,7 @@ func _speech(_id: String) -> void:
 		for k in 6: _big.create_tween().tween_callback(Sound.play.bind("ding", -4.0 - k, [0.7, 0.9, 0.8][k % 3])).set_delay(0.2 + k * 0.55)
 	await g.talk(["The bells go. The big rings on the top turn around, and ring. That's what they were for."])
 	await _birthday()
-	await g.talk(["A bun in a very good hat holds out its hand. It hasn't got a hand. It holds out its cream.", ["Reggie", "Madam. I warn you. I lead."]])
+	await g.talk(["A bun in a very good hat holds out its hand. It doesn't have a hand. It holds out its cream.", ["Reggie", "Madam. I warn you. I lead."]])
 	g.cam_back()
 	node("bed").visible = true
 

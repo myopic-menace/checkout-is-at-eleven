@@ -24,7 +24,7 @@ func steps() -> Array:
 		{"id": "steam", "goal": "Clear the steam", "sub": "It's hiding the pancakes. That's one for the vacuum.", "at": ["steam0", "steam1", "steam2"], "tool": "vacuum", "do": _steam, "no": {"iron": "It's made MORE steam."}},
 		{"id": "little", "goal": "See who was in the steam", "sub": "There's somebody very small and very patient by the bottom pancake.", "at": "@The Little Pancake", "do": _little},
 		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them. They're sticky, but they're springy: {use} as you land, and you fly up.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
-		{"id": "harlan", "goal": "Have a word with Harlan", "at": "@Harlan", "do": _harlan},
+		{"id": "harlan", "goal": "Have a word with Harlan", "sub": "He looks like a man who's only come for the chair.", "at": "@Harlan", "do": _harlan},
 		{"id": "ring", "goal": "Tell the kitchen to stop", "sub": "There's only one bell it listens to.", "at": "@The Bell", "do": _ring},
 		{"id": "late", "goal": "Clear some room on the table", "sub": "Bat the late ones away as they come around.", "at": ["late0", "late1", "late2", "late3", "late4"], "verb": "Bat it away", "do": _late},
 		{"id": "serve", "goal": "Serve number one", "sub": "It's been waiting long enough.", "at": "@Harlan", "verb": "Serve him", "do": _serve},
@@ -333,7 +333,7 @@ func _serve(_id: String) -> void:
 	node("bed").visible = true
 	gone("butter")
 	await g.wait(0.6)
-	await g.talk(["The butter's melted. There was a bed under it the whole time."])
+	await g.talk(["The butter's melted. It wasn't only butter. There's a bed."])
 
 
 ## Sixty pancakes, leaving, the way geese do.

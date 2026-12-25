@@ -30,7 +30,7 @@ const RULES := ["", "Never sit down.", "It's longer the first time. Keep walking
 	"If there's footsteps behind you, don't worry. They've only ever been friendly.", "You'll go home with the tune in your head. That's all right. It was in there already.", "It says sorry a lot. Say \"What for?\" It never knows.",
 	"Five minutes is longer than you'd think, down here.", "If you've got to yawn, do it facing the other way. It's catch", ""]
 ## What you make of them.
-const THOUGHTS := {2: ["There's writing on the wallpaper. It's in pencil, about as high up as somebody pushing a cart."], 4: ["There's a ring on the carpet, under it. It's about the size of a bucket."], 6: ["You hadn't got footsteps behind you. You have now that you've read it."],
+const THOUGHTS := {2: ["There's writing on the wallpaper. It's in pencil, about as high up as somebody pushing a cart."], 4: ["There's a ring on the carpet, under it. It's about the size of a bucket."], 6: ["You didn't have footsteps behind you. You have now that you've read it."],
 	8: ["Somebody's drawn a little face next to it. It's got its eyebrows up."], 9: ["It's not as neat as the others. It leans."], 10: ["It stops there. There's just a long wobbly line after that, going down."],
 	11: ["That's all there is of it. There's a number, and then the pencil goes for a walk."]}
 ## Doors that aren't what they ought to be. By the night, and then by how far down.
@@ -195,6 +195,15 @@ func _pair(id: String, x: float, z: float, called: String, turn := 180.0) -> voi
 func _sit() -> void:
 	_pair("oldshoes", MID + 1.5, END + 1.1, "The shoes", 0.0)
 	p.things["oldshoes"].look = "Size nine. They've made themselves at home."
+
+
+## Down on the carpet, with your back against the door.
+func settle(news := false) -> void:
+	g.you.position = Vector3(MID, 0, END + 0.75)
+	g.you.turn(0.0, true)
+	g.you.pose = "ground"
+	Sound.play("rustle", -8.0)
+	if news: g.place.put("hw_news", MID, END + 1.55, 0, {}, {"free": true})
 
 
 # ---------------------------------------------------------------- walking down it

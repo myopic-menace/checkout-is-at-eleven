@@ -45,7 +45,7 @@ func build() -> void:
 	var who_ := [["m_sofa", {"c": "d8584e"}], ["m_sofa", {"c": "50a090"}], ["piano", {}], ["fridge", {}], ["cow", {}], ["d_sheep", {"n": 2, "hat": 2}], ["m_sofa", {"c": "e0a83a"}], ["bed", {"c": "8a6ac0"}]]
 	for i in 8: # it isn't cars that wait here
 		var near := i % 2 == 0 or ch > 0
-		add(who_[i][0], [26.0, 30.0, 34.0, 60.0, 64.0, 69.0, 22.0, 75.0][i], 45.6 if near else 17.4, 180 if near else 0, who_[i][1], {"id": "wait%d" % i, "name": "Somebody waiting", "solid": true, "look": ["\"I've been here since it opened.\"", "It's a sofa. It's looking both ways. It hasn't got a neck, so it's doing it with its whole self.", "It hums a bit. In B flat. It's trying to be patient.", "The little light's on inside. It's reading."][i % 4]})
+		add(who_[i][0], [26.0, 30.0, 34.0, 60.0, 64.0, 69.0, 22.0, 75.0][i], 45.6 if near else 17.4, 180 if near else 0, who_[i][1], {"id": "wait%d" % i, "name": "Somebody waiting", "solid": true, "look": ["\"I've been here since it opened.\"", "It's a sofa. It's looking both ways. It doesn't have a neck, so it's doing it with its whole self.", "It hums a bit. In B flat. It's trying to be patient.", "The little light's on inside. It's reading."][i % 4]})
 	for i in 6: add("lamppost", 8.0 + i * 15.0 + (12.0 if i == 3 else -4.0 if i == 2 else 0.0), 44.6 if i % 2 else 17.8, 0, {}, {"solid": true})
 	for i in 5: add("stop", [6.0, 14.0, 80.0, 88.0, 86.0][i], [46.0, 16.0, 46.0, 15.0, 52.0][i], 0, {}, {"solid": true})
 	for i in 9: if i != 4: add("tree", 6.0 + i * 10.0, 6.0 + (i % 3) * 2.0, i * 40, {}, {"solid": true})
@@ -147,7 +147,7 @@ func _everybody() -> void:
 
 
 func _tell(_id: String) -> void:
-	await g.talk([["The Traffic Light", "They WENT! All of them! Did you see the piano? It did a little RUN!"], ["You", "They trusted you."], ["The Traffic Light", "I had it on green for four minutes. I've never held anything that long. My arm's gone numb. I haven't got... it's THIS one, look."], ["The Traffic Light", "What's it like?"], ["You", "What's what like?"], ["The Traffic Light", "Over there."]])
+	await g.talk([["The Traffic Light", "They WENT! All of them! Did you see the piano? It did a little RUN!"], ["You", "They trusted you."], ["The Traffic Light", "I had it on green for four minutes. I've never held anything that long. My arm's gone numb. I can't... it's THIS one, look."], ["The Traffic Light", "What's it like?"], ["You", "What's what like?"], ["The Traffic Light", "Over there."]])
 
 
 func _hello1(_id: String) -> void:
@@ -214,7 +214,7 @@ func _there(_id: String) -> void:
 	put_right("other")
 	g.cam(Vector3(46, 1, 16), 16.0)
 	await g.talk([["The Traffic Light", "I'm across. I'm ACROSS! It's... it's got a curb. It's got a CURB, look, it's the same but it's the OTHER one!"], "There's a pond. There are seven ducks on it, in a line. There's a bench, and there's a sofa sitting on it.", ["The Traffic Light", "..."], ["The Traffic Light", "You can see where I stand, from here."], ["You", "Yes."],
-		["The Traffic Light", "I look ever so small. I look like somebody you'd wave to."], ["The Traffic Light", "Is that what everybody saw? The whole time? Somebody waving them over?"]])
+		["The Traffic Light", "I look so SMALL. I look like somebody you'd wave to."], ["The Traffic Light", "Is that what everybody saw? The whole time? Somebody waving them over?"]])
 	Sound.play("beep", -6.0, 1.4)
 	await g.talk(["Behind you, on the other side, with nobody doing it, it goes green all by itself."])
 	g.cam_back()
