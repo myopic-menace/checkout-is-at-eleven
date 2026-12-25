@@ -102,7 +102,9 @@ func via(to: Vector3) -> Vector3:
 
 func after(id: String) -> void:
 	match id:
-		"orbit_sit": node("bed").visible = true
+		"orbit_sit":
+			node("bed").visible = true
+			_seated()
 	if id.begins_with("orbit_coffee:"): gone(id.get_slice(":", 1))
 	if id.begins_with("orbit_serve:"):
 		var q := at(id.get_slice(":", 1))
@@ -164,13 +166,17 @@ func _serve(id: String) -> void:
 		"@The Small Moon": ["It's a doughnut.", ["The Small Moon", "Oh, it's ROUND! It's round, and it's round in the MIDDLE!"], "It puts it on its head. It's got a ring, now. It can't stop looking at itself in a spoon."], "@Somebody From Further Out": [["Somebody From Further Out", "And what is she having?"], ["You", "I don't know. I'll go and ask."], ["Somebody From Further Out", "I will wait. I have put my name down."]]}[id])
 
 
+func _seated() -> void:
+	p.folk["Bev"].position = Vector3(60, 0, 23.6); p.things["@Bev"].at = p.folk["Bev"].position
+	p.folk["Bev"].turn(PI, true)
+
+
 func _sit(_id: String) -> void:
 	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what TABLE?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going round.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole COUNTY has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've not ever HAD one. I have the corner off a toast, standing up."]])
 	var i := await g.ask("You", "There's a stool. What do you put in front of her?", ["Pancakes. All of them.", "One egg, looked after.", "Toast. With all four corners."])
 	Sound.play("chime")
 	await g.talk([["It's a stack, and it's got a cherry on. She looks at it as if it's going to ask her for something."], ["It's only one egg. You did it slowly. It looks up at her."], ["Nobody's had the corners off it. She counts them. She counts them again."]][i])
-	p.folk["Bev"].position = Vector3(60, 0, 23.6); p.things["@Bev"].at = p.folk["Bev"].position
-	p.folk["Bev"].turn(PI, true)
+	_seated()
 	await g.talk(["She sits down. She does it a bit at a time, like getting into the sea.", "Nobody says anything. The comet's got its fork down. All the way along the counter, all the way out, everybody who's ever had a breakfast is watching her have one.", ["Bev", "..."], ["Bev", "Oh. Oh, that's... is it always like THIS?"], ["Somebody From Further Out", "Yes."],
 		["Somebody From Further Out", "I will have what she's having."]])
 	Sound.play("cheer", -6.0)

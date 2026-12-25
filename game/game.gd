@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.11.3"
+const VERSION := "0.11.4"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -200,6 +200,7 @@ func begin(old_one: bool) -> void:
 ## Saved, wherever you're standing.
 func _keep() -> bool:
 	if you and place and G.place == "town" and not story.now.has("live"): G.at = [you.position.x, 0, you.position.z]
+	if you and place and not story.now.has("live") and not story.now.is_empty(): story.note_down()
 	return G.save()
 
 

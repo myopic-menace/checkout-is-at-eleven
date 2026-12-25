@@ -12,6 +12,14 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"u_tile": # a paving slab that can hold a tune
 			m.soft(v(0, 0.03, 0), v(2.2, 0.1, 2.2), 0.05, c.darkened(0.35), 0, 0.1).soft(v(0, 0.06, 0), v(1.9, 0.1, 1.9), 0.05, c, 0, 0.45)
 			m.ball(v(-0.18, 0.11, 0.3), v(0.3, 0.02, 0.22), INKY).box(v(0.07, 0.115, -0.15), v(0.09, 0.02, 0.95), INKY).box(v(0.27, 0.115, -0.55), v(0.45, 0.02, 0.16), INKY)
+		"u_fort": # a quilt hung over a doorway, from the top down, with somebody in there and the light on
+			m.box(v(0, -1.13, -0.03), v(1.34, 2.3, 0.02), Color("ffe49a"), 0, 1.3)
+			for y in 6: for x in 4:
+				m.soft(v(-0.435 + x * 0.29, -0.2 - y * 0.36, 0.02 + ((x + y) % 2) * 0.02), v(0.3, 0.37, 0.07), 0.03, [Color("c8485a"), Color("e8d4b0"), Color("4a8a94"), Color("d89a4a"), Color("7a6ab0")][(x * 2 + y * 3 + n) % 5], 15, 0.2)
+			m.bar(v(-0.72, -0.01, 0.04), v(0.72, -0.01, 0.04), 0.035, Color("8a5a38"), 1)
+			m.light(v(0, -1.0, 0.6), Color("ffe0a0"), 1.2, 3.5)
+		"u_beam":
+			m.ball(v(0, 0, 0), v(0.21, 0.21, 0.012), Color("fff2c0"), 0, 1.5, 6, 18)
 		"u_marker":
 			for i in 4: m.at(v(0, 1.0 + i * 0.16, 0)).cyl(v(0, 0, 0), 0.05 + i * 0.09, 0.14 + i * 0.09, 0.16, Color("ffe08a"), 0, 1.4, 14)
 			m.at().light(v(0, 1.2, 0), Color("ffe08a"), 1.4, 4.0)

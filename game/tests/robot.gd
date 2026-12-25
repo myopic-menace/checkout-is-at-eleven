@@ -22,6 +22,8 @@ var bound := Vector3.ZERO # where it is, whatever it is
 var quick := false
 var seen := {} # who's been in whom, and for how long: [times running, when last]
 var read := false # writes down everything that's said
+var before := [] # the step, and who was there, as it was before the rest
+var wrote := [] # what you had when it was last saved with something still going on
 var reload := false # goes out and comes back in again at every step, as anybody might
 var watch := false # keeps an eye out for anybody standing in anybody else
 var rounds := 0 # how many days to go on for, once the story's done
@@ -80,7 +82,12 @@ func _ready() -> void:
 	_start.call_deferred()
 
 
+## Anything given to you after it's been written down, and before you're let go, is lost if you stop just then.
+func _wrote(_ok: bool) -> void: wrote = [G.step_id, G.tips, G.keeps.size(), G.day * 1000 + int(G.flags.get("rested", 0)), str(get_stack().slice(2, 6).map(func(q: Dictionary) -> String: return "%s:%d" % [q.source.get_file(), q.line]))] if g.busy > 0 else []
+
+
 func _start() -> void:
+	G.kept.connect(_wrote)
 	if "--carry-on" in OS.get_cmdline_user_args(): # from wherever the last robot stopped
 		g.begin(true)
 		return
@@ -235,6 +242,28 @@ func choose(options: Array) -> int:
 	return (lines if sandbox < 0 else randi()) % options.size()
 
 
+## Who and what's in a dream, and where, for telling whether it's the same after a rest.
+func _all_here() -> Dictionary:
+	var out := {}
+	if not G.place.begins_with("dream_"): return out
+	for id: String in g.place.things:
+		var n: Node3D = g.place.things[id].node
+		if is_instance_valid(n) and not id.begins_with("kitty_"): out[id] = [n.position, n.visible or id.begins_with("@"), n is Person]
+	return out
+
+
+## Anybody who's gone, or come back, or isn't where they were. Things that move about by themselves are let off a bit.
+func _same(was: Dictionary, now: Dictionary) -> void:
+	for id: String in was:
+		if not now.has(id):
+			if was[id][1]: print("CHANGED ", G.step_id, ": ", id, " has gone")
+		elif was[id][1] != now[id][1]: print("CHANGED ", G.step_id, ": ", id, " is ", "there" if now[id][1] else "hidden", ", and wasn't")
+		elif not now[id][1]: pass
+		elif ((was[id][0] - now[id][0]) * Vector3(1, 0, 1)).length() > 1.5: print("CHANGED ", G.step_id, ": ", id, " was at ", was[id][0].snappedf(0.1), " and is at ", now[id][0].snappedf(0.1))
+		elif absf(was[id][0].y - now[id][0].y) > 1.5: print("CHANGED ", G.step_id, ": ", id, " was ", snappedf(was[id][0].y, 0.1), " up and is ", snappedf(now[id][0].y, 0.1))
+	for id: String in now: if not was.has(id) and now[id][1]: print("CHANGED ", G.step_id, ": ", id, " is back")
+
+
 func _process(dt: float) -> void:
 	if last != G.step_id and g.story.running:
 		last = G.step_id
@@ -244,9 +273,20 @@ func _process(dt: float) -> void:
 		if film != "" and g.busy == 0: snap("step")
 	if reload and g.playing and g.busy == 0 and g.story.running and g.ui.over.get_child_count() == 0 and not tried.has("back " + G.step_id):
 		tried["back " + G.step_id] = true
+		before = [G.step_id, _all_here()]
 		g._leave_place()
 		g.begin(true)
 		return
+	if not before.is_empty() and g.playing and g.busy == 0 and g.story.running:
+		if before.size() < 3: before.append(0)
+		before[2] += 1
+		if before[2] < 20 and before[0] == G.step_id: return # whatever the step puts out is out by then
+		if before[0] == G.step_id: _same(before[1], _all_here())
+		before = []
+	if not wrote.is_empty() and (G.tips > wrote[1] + 0.01 or G.keeps.size() > wrote[2]):
+		print("LATE ", wrote[0], " to ", G.step_id, ": $%.2f and %d things came after it was saved, and before you were let go" % [G.tips - wrote[1], G.keeps.size() - wrote[2]], " ", wrote[4])
+		wrote = []
+	if g.busy == 0: wrote = []
 	stuck += dt
 	if watch and Engine.get_process_frames() % 20 == 0 and g.place and g.playing: _look_about()
 	if stuck > 240.0: fail("nothing's happened for four minutes, stuck in something %s, pushed %s, busy %d, pages %s, talking %s" % [g.place.hits(g.you.position, 0.24), g.push, g.busy, g.ui.over.get_children().map(func(c: Node) -> String: return str(c.get("head"))), g.ui.talk_text.text.left(50) if g.ui.talk.visible else "no"])

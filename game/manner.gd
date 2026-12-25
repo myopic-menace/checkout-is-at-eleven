@@ -150,8 +150,8 @@ func _catalogue() -> void:
 		await g.wait(0.22)
 	await s.fixup.rebuild(Vector3(54.5, 0, 19.6))
 	Sound.play("win")
-	G.save()
 	if called() != before: await _told()
+	G.save()
 
 
 ## Pays for it, if it's not been had before, and puts it out. Picking what's out already puts it away.

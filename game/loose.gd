@@ -497,7 +497,7 @@ func begin(i: int) -> void:
 	G.flags.erase("stood")
 	for f: String in G.flags.keys(): if f.begins_with("o_"): G.flags.erase(f)
 	add_steps()
-	s.n = s.index["o_0"]
+	s.n = s.index["o_1" if int(all()[i].got) >= 6 and all()[i]["with"] == "" else "o_0"]
 
 
 ## The steps, made from what's written down about it, so they're the same after a rest.
@@ -510,7 +510,8 @@ func add_steps() -> void:
 	var out := []
 	var kinds := ["seams", "stuck", "big"]
 	var mixed: bool = q["with"] != ""
-	if int(q.got) < 6 or mixed: out += _job("run", q, rng.randi())
+	out += _job("run", q, rng.randi()) # it's there when they've all been caught too, so that the rest are always called the same
+	if int(q.got) >= 6 and not mixed and G.step_id == "o_0": G.step_id = "o_1" # and it's gone past
 	if mixed: out += _job("whose", q, rng.randi())
 	out += _job(kinds[rng.randi() % kinds.size()], q, rng.randi())
 	out.append({"goal": "Walk %s back to Room %d" % ["them both" if mixed else Cast.called(s.dreams[q.key].own), _home(q)], "sub": "They're asleep. Don't get too far ahead.", "start": _wake, "live": _walking, "bot": _lead, "arrow": func() -> Vector3: return _lead() + Vector3(0, 2.4, 0), "do": _in_bed})

@@ -98,6 +98,8 @@ func finish(d: Cabin) -> void:
 	G.flags["stayed"] = gone
 	G.flags["stay"] = {}
 	clear_steps()
+	G.step_id = q.back
+	s.rounds.doorstep.resume()
 	s.n = s.index.get(q.back, s.index["rest"])
 	s.now = s.steps[s.n]
 	G.step_id = s.now.id

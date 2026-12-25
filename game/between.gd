@@ -193,11 +193,11 @@ func chat(who: String) -> bool:
 	wake()
 	var k := key_of(who)
 	var q := tie(k) if k != "" else {}
+	if k != "" and G.flags.get("note", {}).get("to", "") == k: # whoever it's from might have been last week's, and it's still a note
+		await _deliver(_theirs(q, k), k)
+		return true
 	if q.is_empty(): return await _gossip(who)
 	var o := other(q, k)
-	if G.flags.get("note", {}).get("to", "") == k:
-		await _deliver(q, k)
-		return true
 	var day: int = s.rounds.season.rested()
 	var id := "tie_%s%d" % [k, day]
 	if s._seen_lines.has(id): return false
@@ -229,6 +229,17 @@ func _hand(q: Dictionary, k: String) -> void:
 	Sound.play("paper")
 	g.ui.toast("A note for %s" % named(o), "From %s. It's folded very small." % named(k), UI.AMBER)
 	G.save()
+
+
+## How it is between them and whoever the note's from, whatever week it was written.
+func _theirs(q: Dictionary, k: String) -> Dictionary:
+	var from: String = G.flags.note.from
+	if not q.is_empty() and other(q, k) == from: return q
+	for old: Dictionary in G.flags.between.past:
+		if [old.a, old.b] in [[k, from], [from, k]]: 
+			old.merge({"over": int(G.flags.note.n), "said": "", "day": -1}) # so that it's remembered how this went
+			return old
+	return {"a": from, "b": k, "warm": 0, "sweet": false, "over": int(G.flags.note.n), "said": "", "day": -1}
 
 
 func note_words() -> String:
@@ -305,6 +316,11 @@ func guests(here: Dictionary) -> void:
 			var turn := rad_to_deg(atan2(face.x, face.y))
 			if int(q.warm) >= 0: turn = lerpf(turn, 0.0, 0.35) if absf(turn) < 170 else turn
 			here[who] = [p.x, p.y, turn]
+
+
+	if G.flags.has("note"): # whoever's to have it is about, whether or not they're one of this week's
+		var to := named(G.flags.note.to)
+		if not here.has(to) and to != "Cal" and not Town.SPOTS.has(to): here[to] = [58.6, 23.4, 30]
 
 
 ## What hangs over two people, for anybody who's looking.

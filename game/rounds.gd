@@ -214,6 +214,7 @@ func lie_down() -> void:
 	await g.ui.fade(1.0, 1.0)
 	if season.dow() == 6: await season.sum_up()
 	await loose.night()
+	G.flags.erase("upon")
 	G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
 	if season.dow() == 0: sandbox.count("weeks")
 	G.flags["rooms"] = []
@@ -225,8 +226,7 @@ func lie_down() -> void:
 	s.now = s.steps[s.n] # the night bell had its own
 	await g.go("town", "bed", 20.0)
 	morning()
-	s.show_goal()
-	G.save()
+	s.show_goal() # and it's not saved till everything's been said, or whoever stopped halfway would miss the rest of the morning
 	await season.say()
 	await sandbox.morning()
 	await loose.morning()
@@ -303,6 +303,7 @@ func leave_off() -> void:
 	doorstep.clean()
 	G.flags.erase("fixing")
 	G.flags.erase("putting")
+	G.flags.erase("upon")
 	loose.stop()
 	loose.drop_steps()
 	s.n = s.index["rest"]

@@ -235,7 +235,9 @@ func _near(l: Array) -> Vector3:
 func _put_other(at: Vector3) -> void:
 	var d := host()
 	var who := guest().guest
-	if d.p.things.has("@" + who): return
+	if d.p.things.has("@" + who): # they were here before the rest
+		other = d.p.things["@" + who].node
+		return
 	if Cast.THINGS.has(who):
 		other = d.being(who, at.x, at.z, 45, 1.5)
 		d.p.things["@" + who].reach = 2.4

@@ -56,6 +56,8 @@ var _with := false # they've seen you
 var _nodes: Array = []
 var _was := Vector3.INF
 var _cord: MeshInstance3D
+var _just: Array = [] # tied on this minute, and not written down yet
+var _off: Array = [] # lampposts that would have stood in front of it all
 
 
 # ---------------------------------------------------------------- which room, and what
@@ -119,7 +121,13 @@ func _by_door(at: Vector3) -> bool:
 
 
 ## Where you'd stand: off to the side with nothing going on, or back a bit, wherever there's room.
-func _yours(far: float) -> Vector3:
+func _yours(far: float, line := false) -> Vector3:
+	var them := _at() + _out() * 0.5
+	for side: float in [1.0] if line else [1.0, -1.0]: # beside them, not between them and whoever's watching, and not in the way of a parade
+		for q: Vector2 in [Vector2(-far, 1.3), Vector2(-far, 2.2), Vector2(-far - 0.6, 1.8)]:
+			var at := s.town.p.nearest_free(_at() + _along() * q.x * _side() * side + _out() * q.y)
+			var d := at - them
+			if d.x + d.z < 1.5 and absf(d.x - d.z) > 1.5 and _by_door(at): return at
 	for q: Vector2 in [Vector2(-far, 1.3), Vector2(-far, 2.2), Vector2(-far * 0.7, 2.6), Vector2(-1.0, 3.0), Vector2(0, 3.0), Vector2(0.8, 2.4)]:
 		var at := s.town.p.nearest_free(_at() + _along() * q.x * _side() + _out() * q.y)
 		if _by_door(at): return at
@@ -127,15 +135,27 @@ func _yours(far: float) -> Vector3:
 
 
 ## Room made on the step, and you standing back a bit: anybody who's in the way has gone for a wander.
-func _stage(near := 9.5) -> void:
+func _stage(near := 9.5, line := false) -> void:
 	await g.ui.fade(1.0, 0.25 if g.robot == null else 0.01)
 	staged = true
 	var p := s.town.p
 	for w: String in p.folk.keys(): if w == who() or p.folk[w].position.distance_to(_at()) < (9.0 if near > 0.0 else 5.0): p.drop(w)
-	g.put_you(_yours(1.9 if near > 0.0 else 3.4))
+	for n: Node in p._still.get_children():
+		if not n is Node3D or n.get_meta("kind", "") != "lamppost" or not n.visible: continue
+		var d: Vector3 = n.position - _at()
+		if d.x + d.z > 0.0 and d.x + d.z < 16.0 and absf(d.x - d.z) < 14.0:
+			n.visible = false
+			_off.append(n)
+	s.cats.shoo(_at() + _out() * 1.5, 7.0)
+	g.put_you(_yours(1.9 if near > 0.0 else 3.4, line))
 	g.you.face_to(_at())
 	if near > 0.0: g.cam(_at() + _out() * 1.2 + Vector3(0, 0.9, 0), near)
 	await g.ui.fade(0.0, 0.25 if g.robot == null else 0.01)
+
+
+func _lamps() -> void:
+	for n: Variant in _off: if is_instance_valid(n): n.visible = true
+	_off = []
 
 
 ## Out on the step, facing you.
@@ -179,7 +199,7 @@ func knock(q: Dictionary) -> bool:
 		s.n = s.index["o_0"]
 		await s.begin_step()
 		return true
-	await _stage()
+	await _stage(9.5, k == "parade")
 	match k:
 		"story": await _story(q)
 		"parade": await _parade()
@@ -193,6 +213,7 @@ func knock(q: Dictionary) -> bool:
 
 func _over(q: Dictionary, paid: bool) -> void:
 	q["upped"] = true
+	G.flags.erase("upon")
 	if not paid: return
 	G.flags["ups_done"] = int(G.flags.get("ups_done", 0)) + 1
 	g.tip(PAY + int(q.seed) % 5 * 0.5)
@@ -200,12 +221,32 @@ func _over(q: Dictionary, paid: bool) -> void:
 
 
 func _begin() -> void:
-	s.rounds.loose.drop_steps()
 	for f: String in G.flags.keys(): if f.begins_with("o_"): G.flags.erase(f)
+	G.flags["upon"] = _room
+	_steps()
+
+
+## Carried on with, after a rest or a stay in a cabin: it's all put back but what's been seen to. Whether there was one.
+func resume() -> bool:
+	var room := int(G.flags.get("upon", 0))
+	if room == 0: return false
+	_room = room
+	var q := _q()
+	if q.is_empty() or q.get("done", false) or q.get("upped", false) or not q.get("up", "") in AWAY or not (G.step_id.begins_with("o_") or s.now.get("id", "").begins_with("o_")):
+		G.flags.erase("upon")
+		return false
+	_k = q.up
+	_steps()
+	return true
+
+
+func _steps() -> void:
+	s.rounds.loose.drop_steps()
 	_t = 0.0
 	_trail = []
 	_with = false
 	_was = Vector3.INF
+	_just = []
 	var w := who()
 	var out := []
 	match _k:
@@ -238,7 +279,7 @@ func guests(extra: Dictionary) -> void:
 
 
 ## Where the one with the cord comes down.
-func _up() -> Vector3: return _at() + _along() * 1.5 * _side() + _out() * 2.2
+func _up() -> Vector3: return _at() + _along() * (4.0 if _room == 7 else 1.5) * _side() + _out() * 2.2 # there's a vine by Room 7
 
 
 func _node() -> Person: return s.town.p.folk.get(who()) if s.town.p and is_instance_valid(s.town.p) and _k != "" else null
@@ -253,7 +294,9 @@ func _far() -> Vector3:
 
 ## Told all the time.
 func tick(dt: float) -> void:
-	if _k == "": return
+	if _k == "":
+		if not _off.is_empty() and (g.busy == 0 or G.place != "town"): _lamps()
+		return
 	if not s.now.get("id", "").begins_with("o_") or G.place != "town":
 		if g.busy == 0 or G.place != "town": clean()
 		return
@@ -277,6 +320,7 @@ func clean() -> void:
 	for n: Variant in _nodes: if is_instance_valid(n): n.queue_free()
 	_nodes = []
 	_cord = null
+	_lamps()
 	_k = ""
 
 
@@ -339,7 +383,7 @@ func _parade() -> void:
 	for i in 5: row.append(l.pop_at(rng.randi() % l.size()))
 	await g.talk(["It opens, and out they come. You'd better keep track. Somebody's bound to ask."])
 	var from := _at() + _out() * 1.0
-	g.cam(from + _along() * 2.4 * _side(), 11.0)
+	g.cam(from + _along() * 3.2 * _side(), 8.0)
 	await g.wait(0.6)
 	var p := s.town.p
 	for q: Array in row:
@@ -351,8 +395,9 @@ func _parade() -> void:
 		n.scale = Vector3.ONE * 0.05
 		_nodes.append(n)
 		Sound.play("pop", -6.0, rng.randf_range(0.8, 1.3))
+		var big := _fit(n)
 		var t := n.create_tween()
-		t.tween_property(n, "scale", Vector3.ONE * _fit(n), 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(n, "scale", Vector3.ONE * big, 0.25).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.parallel().tween_property(n, "position", from + _along() * 7.0 * _side(), 2.8)
 		for hop in 5: # and they hop
 			t.parallel().tween_property(n, "rotation:z", 0.14 * (1 if hop % 2 == 0 else -1), 0.5).set_delay(hop * 0.55)
@@ -380,10 +425,14 @@ func _which(what: String, right: String, row: Array, not_: String, rng: RandomNu
 	return 1 if l[i] == right else 0
 
 
-## So they're all about as big as each other.
+## So they're all about as big as each other, going by what there is of them to see.
 func _fit(n: Node3D) -> float:
-	var size: Vector3 = n.get_meta("size", Vector3.ONE) if n.has_meta("size") else Vector3.ONE
-	return clampf(0.95 / maxf(0.4, maxf(size.x, maxf(size.y, size.z))), 0.4, 1.6)
+	var all := AABB()
+	for m: Node in [n] + n.find_children("*", "MeshInstance3D", true, false):
+		if not m is MeshInstance3D: continue
+		var box: AABB = n.global_transform.affine_inverse() * (m as MeshInstance3D).global_transform * (m as MeshInstance3D).get_aabb()
+		all = box if all.size == Vector3.ZERO else all.merge(box)
+	return clampf(1.25 / maxf(0.05, all.get_longest_axis_size()), 0.2, 8.0)
 
 
 func _helper(q: Dictionary) -> void:
@@ -396,14 +445,28 @@ func _helper(q: Dictionary) -> void:
 
 func _fort() -> void:
 	var rng := _rng()
-	await g.talk([[who(), "Halt! This is a fort. It's got rules."], [who(), "There are two questions, and then there's the password."]])
-	var l := WORDS.duplicate()
-	for turn in 2:
-		var q: Array = l.pop_at(rng.randi() % l.size())
-		await _riddle(q[0], q[1], q[2], q[3], rng)
+	var p := s.town.p
+	var quilt := Kit.prop("u_fort", {"n": rng.randi() % 6})
+	quilt.position = p.things["door%d" % _room].node.position + _along() * 0.5 + _out() * 0.12 + Vector3(0, 2.3, 0) # it's hung from the top
+	quilt.rotation.y = 0.0 if _room > 4 else PI / 2.0
+	quilt.set_meta("always", true)
+	p.add_child(quilt)
+	var beam := Kit.prop("u_beam", {}) # whoever's in there is having a look round
+	quilt.add_child(beam)
+	var t := beam.create_tween().set_loops()
+	for at: Vector2 in [Vector2(-0.3, -0.7), Vector2(0.26, -1.1), Vector2(0.1, -0.55), Vector2(-0.24, -1.5)]: t.tween_property(beam, "position", Vector3(at.x, at.y, 0.12), 1.1).set_trans(Tween.TRANS_SINE)
+	await g.talk([[who(), "Halt! This is a fort. It's got rules."], [who(), "There's a question, and then there's the password."]])
+	var q: Array = WORDS[rng.randi() % WORDS.size()]
+	await _riddle(q[0], q[1], q[2], q[3], rng)
 	await _riddle("What's the password?", ["Please?", "Swordfish.", "Housekeeping."], "...Nobody's ever got that. They all try \"swordfish\".", "That's what somebody who didn't KNOW would say.", rng)
+	t.kill()
+	beam.visible = false
+	Sound.play("paper", -6.0, 0.7)
+	quilt.create_tween().tween_property(quilt, "scale:y", 0.08, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	await g.wait(0.4 if g.robot == null else 0.01)
 	_stand()
 	await g.talk(["The quilt goes up. There's a flashlight, half a cracker, and a sign that says KEEP OUT, facing in.", _says("You can come in. Mind the moat. It's the bath mat.")])
+	if is_instance_valid(quilt): quilt.queue_free()
 
 
 func _riddle(what: String, answers: Array, yes: String, no: String, rng: RandomNumberGenerator) -> void:
@@ -585,20 +648,23 @@ func _caught(_id: String) -> void:
 
 # ---------------------------------------------------------------- up by the gutter
 
-func _tied_on() -> int: return 3 - range(3).filter(func(i: int) -> bool: return s.town.p.things.has("o_heavy%d" % i)).size()
+func _tied_on() -> int: return range(3).filter(func(i: int) -> bool: return G.did("o_0:o_heavy%d" % i) or i in _just).size()
 
 
 func _aloft() -> void:
 	var n := _node()
 	if n == null: return
-	n.position.y = 3.9
+	n.position.y = 1.3 * (3 - _tied_on())
 	n.pose = "float"
 	n.set_meta("always", true)
-	s.town.p.things["@" + who()].at = n.position * Vector3(1, 0, 1)
+	n.set_meta("below", n.position * Vector3(1, 0, 1)) # they're talked to from underneath
 	var rng := _rng()
 	var l := HEAVY.duplicate()
 	var taken := [_at(), n.position * Vector3(1, 0, 1)]
 	for i in 3:
+		if G.did("o_0:o_heavy%d" % i): # it's on there already
+			l.pop_at(rng.randi() % l.size())
+			continue
 		var at := Vector3.ZERO
 		for turn in 200:
 			at = _at() + _out() * rng.randf_range(2.0, 14.0) + _along() * rng.randf_range(-15.0, 15.0)
@@ -619,6 +685,7 @@ func _tied(id: String) -> void:
 	Sound.play("lock", -4.0)
 	await g.talk([said])
 	s.town.p.remove(id)
+	_just.append(int(id.right(1)))
 	var left := 3 - _tied_on()
 	if left > 0:
 		Sound.play("creak", -10.0, 1.3)
@@ -646,6 +713,9 @@ func _string(n: Person) -> void:
 		_cord.material_override = c
 		s.town.p.add_child(_cord)
 		_nodes.append(_cord)
-	var top := n.position.y + 0.9
-	_cord.position = Vector3(n.position.x, top * 0.5 + 0.1, n.position.z)
-	_cord.scale = Vector3(1, maxf(0.1, top - 0.2), 1)
+	var top := Vector3(n.position.x, n.position.y + 0.9, n.position.z)
+	var end := Vector3(n.position.x, 0.12, n.position.z)
+	var d := g.you.position - end
+	if d.length() < 6.0: end += Vector3(0.707, 0, -0.707) * clampf(1.0 - absf(d.x - d.z) * 0.707, 0.0, 1.0) * (1.1 if d.x < d.z else -1.1) # it swings out of your way, so it isn't drawn down the front of you
+	var way := top - end
+	_cord.transform = Transform3D(Basis(Quaternion(Vector3.UP, way.normalized())).scaled_local(Vector3(1, maxf(0.1, way.length()), 1)), (top + end) * 0.5)

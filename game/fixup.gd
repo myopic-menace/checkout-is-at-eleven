@@ -220,13 +220,13 @@ func mend(id: String) -> void:
 	Sound.play("whir", -8.0)
 	await rebuild(JOBS[id][5])
 	Sound.play("win")
-	G.save()
 	if many() == 1 and id == "sign": # a good look at what it bought
 		g.show_off(Vector3(34.0, 2.0, 34.4), 9.0)
 		await g.wait(2.2)
 	await g.talk(SAID[id])
 	g.cam_back()
 	if stars() > was and stars() == floorf(stars()): await _june(int(stars()))
+	G.save()
 
 
 const SAID := {
