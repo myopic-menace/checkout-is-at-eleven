@@ -430,7 +430,7 @@ class Cocoa extends Mini:
 class Arrivals extends Mini:
 	func way_words() -> String: return "that'll do"
 
-	const FIRST := ["The Dowager", "Sir", "His Late Majesty's", "The Right Reverend", "Lady", "The Honourable", "Major", "The Twice Honourable", "Madame", "The Acting"]
+	const FIRST := ["The Dowager", "Sir", "His Late Majesty's", "The Right Reverend", "Lady", "The Honorable", "Major", "The Twice Honorable", "Madame", "The Acting"]
 	const NAME := ["Hortensia", "Crispin", "Araminta", "Peregrine", "Otto", "Philippa", "Barnaby", "Clementine", "Montague", "Dave"]
 	const MORE := ["Fitz-Teacup", "Ponsonby", "de Trop", "von Umlaut", "Biscuit-Barrel", "Featherstone", "O'Clock", "Marchbanks", "Butterworth", "Le Pillow"]
 	const OF := ["of the Marsh", "of Nearly Hove", "of Upper Something", "of the Good Chairs", "of a Bridge", "of Lower Bath", "of the Second Floor", "of No Fixed Abode", "of Both Banks", "of Tuesday"]

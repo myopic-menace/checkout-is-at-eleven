@@ -63,7 +63,7 @@ func steps() -> Array:
 		{"id": "bev2", "goal": "See what Bev's having", "sub": "That's her line. She's never had it said to her.", "at": "@Bev", "cart": true, "day": 12, "hour": 11.0, "do": _bev},
 		{"id": "list9", "goal": "Read number nine", "sub": "Room 11's list. Eight done. This one's very small. Otis has got the ladder out.", "at": "@Otis", "hour": 20.0, "do": _list9},
 		{"id": "askpie", "goal": "Ask Mae about the big pie", "sub": "It's been in the clinic since day six. It's got a pulse.", "at": "@Mae", "do": _askpie},
-		{"id": "pie", "goal": "Push the pie to the pool", "sub": "Get behind it. It's on wheels. Mind the corners: it hasn't got any.", "start": _wheel, "live": _pushing, "bot": func() -> Vector3: return s.behind(_pie, PIE_HOME, 2.8), "arrow": func() -> Vector3: return (_pie.position if is_instance_valid(_pie) else g.you.position) + Vector3(0, 3.0, 0), "do": _served},
+		{"id": "pie", "goal": "Push the pie to the pool", "sub": "Get behind it. It's on wheels. Mind the corners: it doesn't have any.", "start": _wheel, "live": _pushing, "bot": func() -> Vector3: return s.behind(_pie, PIE_HOME, 2.8), "arrow": func() -> Vector3: return (_pie.position if is_instance_valid(_pie) else g.you.position) + Vector3(0, 3.0, 0), "do": _served},
 		{"id": "sleep12", "goal": "Go to bed", "sub": "You had a slice. Everybody had a slice.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall12", "place": "hall", "goal": "See if Room 11's had enough", "sub": "It was a big pie. It's a big guest.", "at": "door11", "verb": "Knock", "do": _hall12}]
 	return out
@@ -227,7 +227,7 @@ func _linda(_id: String) -> void:
 
 
 func _list8(_id: String) -> void:
-	await g.talk(["\"8. MY FOOT'S GONE TO SLEEP.\"", ["Otis", "The rest of it's asleep. How's it noticed the foot?"], "\"SORRY. IT'S THE LEFT.\"", ["You", "Where's its left foot?"], ["Otis", "I looked it up. I did it off Lou's map, with a ruler. It's Main Street."], "The coffee in his cup is fizzing. It hasn't got anything in it that fizzes.",
+	await g.talk(["\"8. MY FOOT'S GONE TO SLEEP.\"", ["Otis", "The rest of it's asleep. How's it noticed the foot?"], "\"SORRY. IT'S THE LEFT.\"", ["You", "Where's its left foot?"], ["Otis", "I looked it up. I did it off Lou's map, with a ruler. It's Main Street."], "The coffee in his cup is fizzing. It doesn't have anything in it that fizzes.",
 		["Dr. Lindqvist", "(on the telephone) You must STAMP. Everybody. It is very simple. It is like a leg, on a train. But gently! And together! If it kicks, we are in OHIO."]])
 
 
@@ -320,9 +320,9 @@ func _suspects(_id: String) -> void:
 
 func _suspect(id: String) -> void:
 	match id:
-		"sus0": await g.talk(["It's a vacuum cleaner. She's as tall as you are, and there's a brass plate on her. CONSTANCE.", ["You", "This is Constance?"], ["Pim", "She ate a wedding veil. Maureen was IN it."], "So that's why nobody discusses her.", ["Pim", "She was here in June, though. And she's got a motive. She's got ATTACHMENTS."], ["You", "Can she write?"], ["Pim", "I gave her a pencil. We haven't got it any more."]])
+		"sus0": await g.talk(["It's a vacuum cleaner. She's as tall as you are, and there's a brass plate on her. CONSTANCE.", ["You", "This is Constance?"], ["Pim", "She ate a wedding veil. Maureen was IN it."], "So that's why nobody discusses her.", ["Pim", "She was here in June, though. And she's got a motive. She's got ATTACHMENTS."], ["You", "Can she write?"], ["Pim", "I gave her a pencil. We don't have it anymore."]])
 		"sus1": await g.talk([["You", "The goose doesn't begin with C."], ["Pim", "We don't KNOW that. It won't give its name. It might be a Carol."], "There's a pencil in its beak. It's your pencil. You hadn't noticed it go.", "You try one of the shoes against its foot. It's about right, for width.", "The goose says nothing. It's very good at it.", ["Pim", "It's not got an alibi, either. It's just got a LOOK."]])
-		_: await g.talk(["Cal's asleep in his chair. He's got gray socks on. He hasn't got any shoes on.", "There's a pair of shoes right next to him. They're size nine. They weren't there yesterday.", ["Pim", "They came by THEMSELVES. I saw them at the crossing. They looked both ways."], ["Cal", "...zzz... five more minutes... zzz..."], ["You", "Pim."], ["Pim", "I know! That's what I thought! But he can't be STAFF. He's a guest. He's on the bill. Maureen's been charging him every night since JUNE."]])
+		_: await g.talk(["Cal's asleep in his chair. He's got gray socks on. He doesn't have any shoes on.", "There's a pair of shoes right next to him. They're size nine. They weren't there yesterday.", ["Pim", "They came by THEMSELVES. I saw them at the crossing. They looked both ways."], ["Cal", "...zzz... five more minutes... zzz..."], ["You", "Pim."], ["Pim", "I know! That's what I thought! But he can't be STAFF. He's a guest. He's on the bill. Maureen's been charging him every night since JUNE."]])
 
 
 func _accuse(_id: String) -> void:

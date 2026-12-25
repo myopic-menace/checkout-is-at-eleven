@@ -40,7 +40,7 @@ class Pairs extends Mini:
 				end(clampf(float(cards.size()) / maxf(tries * 2.0, 1.0), 0.0, 1.0), 1.2 if not robot else 0.0)
 		else:
 			Sound.play("rustle", -10.0, 0.8)
-			said = Fresh.of(["Not a pair. They shake hands. They haven't got hands.", "No. But they've swapped addresses.", "Different feet entirely.", "They say it's not you."])
+			said = Fresh.of(["Not a pair. They shake hands. They don't have hands.", "No. But they've swapped addresses.", "Different feet entirely.", "They say it's not you."])
 		up = []
 
 	func _turn(i: int) -> void:

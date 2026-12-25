@@ -153,7 +153,7 @@ func make_way(at_: Vector3, dt: float) -> void:
 
 func _pim(_id: String) -> void:
 	g.cam(Vector3(48, 4, 34), 52.0)
-	await g.talk(["Room 2's got a stop sign on it. It's drawn in crayon.", "It's a city, and it's rush hour, and it's all balloons. They're nose to nose, right up the boulevard. Nobody's getting anywhere."])
+	await g.talk(["Room 2's got a stop sign on it. It's drawn in crayon.", "Something squeaks past your ear. It's a balloon, and it's late for work. There are thousands of them, nose to nose, right up the boulevard. Nobody's getting anywhere."])
 	g.cam_back()
 	await g.talk([["Pim", "PHEEEEP! You! With the cart! KEEP LEFT!"], ["You", "Pim, what is all this?"], ["Pim", "It's the NEWS. It comes in by balloon. It's meant to go UP, and then everybody can see it. Only it's STUCK."],
 		"The nearest one says \"LOST: ONE SHOE\". The one behind it says \"FOUND: ONE SHOE\". They can't see each other.", ["Pim", "The lights are broken, and there's three on the roof that have gone FLAT, and I've got a route to do, and I've only got two LEGS."], ["You", "I've got two."], ["Pim", "..."], ["Pim", "That's FOUR."]])
@@ -164,6 +164,36 @@ func _light(id: String) -> void:
 	Sound.play("ding", -6.0, 1.2)
 	g.bark({"light0": "It blinks. It thinks. \"GO,\" it says. \"No, really. GO.\"", "light1": "\"Oh! It's THURSDAY!\" It goes green all over.", "light2": "Three kinds of green. It's been saving them up."}[id])
 	await g.wait(0.6)
+	if so_many("balloon_lights") >= 2: await _all_go()
+
+
+## All three say GO, so they all do, for about four feet. It never was the lights.
+func _all_go() -> void:
+	var was := you()
+	g.cam(Vector3(40, 3, 38), 46.0)
+	await g.talk(["\"GO,\" say the lights. All three of them, all at once."])
+	Sound.play("honk", -4.0, 1.3)
+	if g.robot == null:
+		var t := create_lurch()
+		await t.finished
+	await g.talk(["Everybody goes. Everybody goes about four feet.", ["Pim", "(from the far end) PHEEEEP! ...It's not the LIGHTS, then!"], ["You", "What's that gray one?"], ["Pim", "(from the far end) That's just THERE! It's ALWAYS been there! You go AROUND it!"]])
+	g.cam_back()
+
+
+func create_lurch() -> Tween:
+	var t := g.create_tween()
+	var on := func(k: float) -> void:
+		for q: Array in _up:
+			var n: Node3D = q[0]
+			var way := signf(24.0 - q[1].x)
+			n.position.x = q[1].x + way * 5.0 * k
+			n.scale = Vector3(1.0 - 0.16 * maxf(0.0, k - 0.8) * 5.0, 1.0, 1.0)
+	t.tween_method(on, 0.0, 1.0, 0.9).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.tween_callback(func() -> void:
+		Sound.play("boing", 0.0, 0.6)
+		g.stage.shake = 0.7)
+	t.tween_method(on, 1.0, 0.0, 1.3).set_trans(Tween.TRANS_ELASTIC).set_ease(Tween.EASE_OUT)
+	return t
 
 
 func _sag(id: String) -> void:
@@ -199,8 +229,8 @@ func _park() -> void:
 
 func _grey(_id: String) -> void:
 	g.cam(node("grey"), 26.0)
-	await g.talk(["It's as big as a house. It's the color of a Sunday with nobody in. NOTHING HAPPENS HERE.", ["You", "Pim? Whose is this one?"], ["Pim", "..."], ["Pim", "It's Ned's."], ["You", "Who's Ned?"], ["Pim", "My BROTHER. He went to the city. He's got a job with a LANYARD. And he got on the bus, and I said, why are you going? And he said, because nothing happens here."],
-		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every DAY, so he'd SEE. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. It's been tied there the whole time. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's TWO LANES WIDE."], "You go around the other side.",
+	await g.talk(["It takes up the whole of the road. It's the color of a Sunday with nobody in. NOTHING HAPPENS HERE.", ["You", "Pim? Whose is this one?"], ["Pim", "..."], ["Pim", "It's Ned's."], ["You", "Who's Ned?"], ["Pim", "My BROTHER. He went to the city. He's got a job with a LANYARD. And he got on the bus, and I said, why are you going? And he said, because nothing happens here."],
+		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every DAY, so he'd SEE. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's TWO LANES WIDE."], "You go around the other side.",
 		"There's writing on it. It's ballpoint. It goes all the way down.", "\"PIM. I read them out at lunch. Everybody comes. We've got a chart up, for the goose. I tell them, that's where I'm from. I should have written. I didn't have any news. NED.\""])
 	Sound.play("chime")
 	await g.talk([["Pim", "..."], ["Pim", "They've got a CHART?"], ["Pim", "He's got NO NEWS. He's in the CITY, and he's got NO NEWS!"], "Pim lets go of the rope. You don't think Pim means to. It goes up past the chimneys, and then there's only sky, and the whole street goes \"OH\", and moves."])

@@ -28,7 +28,7 @@ func thing() -> String: return BAIT[bait()][0]
 
 func _hired(id: String) -> void:
 	await g.talk([["Pim", "Psst. Are you any good at mysteries? I've got one. It's small, but it's all mine."], ["Pim", "Somebody in this town is taking ONE of everything."], ["You", "One of everything?"],
-		["Pim", "Bev's still got her salt. She hasn't got her pepper. Walt's got one work glove. Who'd steal one glove?"], ["You", "A pirate?"], "Pim writes down PIRATE, and underlines it.", ["Pim", "See, this is why I need an assistant. My last one was a stapler. It jammed."]])
+		["Pim", "Bev's still got her salt. She doesn't have her pepper. Walt's got one work glove. Who'd steal one glove?"], ["You", "A pirate?"], "Pim writes down PIRATE, and underlines it.", ["Pim", "See, this is why I need an assistant. My last one was a stapler. It jammed."]])
 	var i := await g.ask("Pim", "What are you good at?", ["Noticing things.", "Carrying things.", "Standing very still."])
 	await g.talk([["Pim", ["What color are my shoes? ...You LOOKED. That's cheating. You're hired.", "Carry this. It's a pencil with no lead in it. It's for pointing.", "That's called a stakeout. That's the hardest part. Grown-ups train for years."][i]],
 		["Pim", "Go and see Bev, Walt and Dr. Lindqvist. Find out what went, and what got left behind. I'd ask them myself, but I'm told I ask like a flashlight."]])

@@ -162,6 +162,19 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if up: m.at(v(0.0, 0.86, 0.06), v(0, 0, -9)).box(v(0, 0, 0), v(0.2, 0.28, 0.012), Color("fff0d0"), 0, 0.3).say(v(0, 0.05, 0.01), v(0, 0, 0), "HANDED IN BY", 0.022, INKY).say(v(0, -0.04, 0.01), v(0, 0, 0), "~vVv~", 0.06, Color("3a3060"), "hand")
 			if n == 1: glove(m.at(v(0.16, far + 0.05, 0.1), v(-70, 0, 0)), v(0, 0, 0), 1.0)
 			m.at()
+		"f_two": # a table for two, with a pillowcase on it
+			m.size = v(0, 0, 0)
+			m.cyl(v(0, 0, 0), 0.2, 0.16, 0.05, Color("3a3040"), 0, 0.05, 12).cyl(v(0, 0.05, 0), 0.04, 0.04, 0.62, Color("3a3040"), 0, 0.05, 8)
+			m.cyl(v(0, 0.5, 0), 0.43, 0.38, 0.2, Color("f4ecf0"), 0, 0.12, 14).cyl(v(0, 0.7, 0), 0.38, 0.38, 0.02, Color("fff8fa"), 0, 0.15, 18)
+			bait(m, v(0, 0.72, 0), 2)
+			for x: float in [-0.22, 0.22]: m.cyl(v(x, 0.72, 0.08), 0.045, 0.06, 0.09, Color("7ac0d0"), 0, 0.1, 10)
+			m.cyl(v(-0.22, 0.72, 0.08), 0.1, 0.11, 0.012, Color("7ac0d0"), 0, 0.1, 12) # one saucer
+		"f_bowl": # soup, and whatever it's got to say. t: that
+			m.size = v(0.5, 0.2, 0.5)
+			m.cyl(v(0, 0.0, 0), 0.13, 0.3, 0.15, Color("f4ead8"), 0, 0.2, 18).cyl(v(0, 0.13, 0), 0.31, 0.31, 0.025, Color("3a7a90"), 0, 0.2, 18).cyl(v(0, 0.14, 0), 0.27, 0.27, 0.02, Color("d8762e"), 0, 0.45, 18)
+			var words: PackedStringArray = String(o.get("t", "")).split(" ")
+			for i in words.size(): m.say(v(0, 0.166, 0) + v(0.09, 0, 0.09) * (i - (words.size() - 1) / 2.0), v(-90, 45, 0), words[i], 0.13 if words.size() < 3 else 0.09, Color("fff6d0"))
+			m.box(v(-0.42, 0.012, 0.06), v(0.2, 0.02, 0.24), Color("fff6ec"))
 		"f_moose": # she put up a sign
 			m.size = v(1.0, 1.2, 0.3)
 			m.bar(v(0, 0, 0), v(0, 1.2, 0), 0.035, Color("8a5a3a"), 1).box(v(0, 0.95, 0.04), v(1.05, 0.5, 0.05), Color("fff0d0"), 1, 0.25).say(v(0, 1.04, 0.075), v(0, 0, 0), "THERE IS", 0.13, INKY).say(v(0, 0.86, 0.075), v(0, 0, 0), "NO MOOSE", 0.17, Color("c83a3a"))

@@ -44,7 +44,7 @@ func build() -> void:
 	p.block(Vector3(28, 0, 12), Vector3(30, 9, 20))
 	# the town, the way it was that night, and every night after
 	for i in 7: add("d_tenement", [92, 80, 68, 90, 8, 12, 56][i], [38, 34, 14, 14, 58, 16, 12][i], [0, 0, 0, 0, 30, 0, 0][i], {"h": [5.0, 6.4, 5.4, 7.0, 5.0, 6.0, 4.6][i], "w": 7.0, "c": ["c8a888", "a8b8b0", "d0b0a0", "b8a0b8", "c0b890", "a8a8c0", "d8c0a0"][i], "n": i}, {"solid": true})
-	add("desk", 56.0, 46.4, 20, {}, {"id": "desk", "name": "The front desk", "solid": true, "look": "There's a bell on it. It's the same bell. It hasn't got the dent yet."})
+	add("desk", 56.0, 46.4, 20, {}, {"id": "desk", "name": "The front desk", "solid": true, "look": "There's a bell on it. It's the same bell. It doesn't have the dent yet."})
 	add("d_register", 55.0, 46.4, 20, {}, {"y": 0.8})
 	add("d_giantclock", 74.0, 24.0, 0, {}, {"id": "clock", "name": "The clock", "solid": true, "look": "A minute to eleven. It's holding its breath."})
 	who("Ada", 56.6, 44.6, 20)

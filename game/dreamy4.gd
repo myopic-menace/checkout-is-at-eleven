@@ -299,6 +299,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.bar(foot, foot + v(0.55, (0.1 if low > 0.9 else (0.42 if low > 0.2 else -0.05)), 0), 0.19, brown, 15)
 				m.ball(b if low > 0.9 else a, v(0.25, 0.1, 0.25), Color("5a3a26"), 15)
 				for q: float in ([-0.14, 0.14] if how == 2 else [0.0]): m.box(a + v(q, 0.2, 0.1), v(0.07, 0.3, 0.1), Color("f0d8a0"))
+		"d_covers": # pulled up over whoever's in the bed
+			m.size = v(1.3, 0.5, 1.4)
+			m.soft(v(0, 0.6, 0.42), v(1.36, 0.36, 1.3), 0.16, Color(str(o.get("c", "d85a6a"))), 15)
+			m.soft(v(0, 0.66, -0.2), v(1.38, 0.3, 0.22), 0.1, Color("fff8ec"), 15)
 		"d_firstcup": # on a plinth, and it's got ears
 			m.size = v(2.4, 5.4, 2.4)
 			m.box(v(0, 0.5, 0), v(2.4, 1.0, 2.4), Color("3a2a4a"), 17).box(v(0, 1.06, 0), v(2.6, 0.12, 2.6), GOLD, 0, 0.2)

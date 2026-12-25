@@ -197,7 +197,7 @@ func _eight(_id: String) -> void:
 
 
 func _sol(_id: String) -> void:
-	await g.talk([["Sol", "I SAW her."], ["You", "Have you got a photograph?"], ["Sol", "No!"], ["Sol", "No, I haven't got a single one! Isn't that WONDERFUL?"], ["Sol", "I got this, though. I put my hat down, and when I picked it up, there it was. Listen to it. No, you can't. That's how you know."]])
+	await g.talk([["Sol", "I SAW her."], ["You", "Have you got a photograph?"], ["Sol", "No!"], ["Sol", "No, I don't have a single one! Isn't that WONDERFUL?"], ["Sol", "I got this, though. I put my hat down, and when I picked it up, there it was. Listen to it. No, you can't. That's how you know."]])
 	g.give("globe_quarry")
 	g.tip(12.0)
 	await g.talk([["Sol", "I've been thinking about what he said, the fellow in the hard hat. \"She does that for one.\""], ["Sol", "There was a dip in the ground next to mine. An old one. You could have put this whole town in it."]])
@@ -338,7 +338,7 @@ func _list6(_id: String) -> void:
 
 
 func _ask_her(_id: String) -> void:
-	await g.talk([["Gil", "Oh no. No no no. She's mine. I've got a PLAQUE. I've got a plaque that says LIVE."], ["You", "It hasn't got anything to hold, Gil."], ["Gil", "..."], ["Gil", "Not anything?"], ["You", "Not since 1911."], "Gil looks at the pillow. The pillow looks at Gil. He gives her a pat, on her good corner.",
+	await g.talk([["Gil", "Oh no. No no no. She's mine. I've got a PLAQUE. I've got a plaque that says LIVE."], ["You", "It doesn't have anything to hold, Gil."], ["Gil", "..."], ["Gil", "Not anything?"], ["You", "Not since 1911."], "Gil looks at the pillow. The pillow looks at Gil. He gives her a pat, on her good corner.",
 		["Gil", "She likes thistles. She likes the cold side. If it squashes her, I want it in WRITING."], ["Gil", "...Go on, girl. Go on. It's not forever. It's just for the night."], "She gets down off the plinth. She does it backwards, like somebody getting out of a pool."])
 	G.done("gil_lent_her")
 

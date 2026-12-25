@@ -9,6 +9,8 @@ var _round := 0.0
 var _up: Array = [] # beans that have been watered
 const POT := Vector3(30, 0, 24)
 const HOUSES := [[76, 28, 0, "The Pumpkins"], [58, 14, 1, "The Cabbages"], [46, 52, 2, "The Beetroots"], [22, 50, 3, "The Onions"], [84, 12, 4, "The Cauliflowers"]]
+var _file: Array = [] # whoever's come out to walk behind you
+var _way: Array = [] # and where you've been
 
 
 func _init() -> void:
@@ -42,12 +44,12 @@ func build() -> void:
 	for i in 6: p.raise(38 + i * 3, 30, 2, 6, 0.0, Color("5a3a28"), 12) # an allotment, in the allotment
 	for i in HOUSES.size():
 		var q: Array = HOUSES[i]
-		add("d_veghouse", q[0], q[1], [20, 10, 30, 30, 10][i], {"n": q[2]}, {"id": "door%d" % i, "name": q[3], "solid": true, "s": 1.5, "look": "They've got their feet up."})
+		add("d_veghouse", q[0], q[1], [20, 10, 30, 30, 10][i], {"n": q[2]}, {"id": "door%d" % i, "name": q[3], "solid": true, "s": 1.5, "look": ["There's a doormat. It says WIPE YOUR ROOTS.", "The curtains twitch. That'll be a runner bean.", "Somebody in there's practicing the piano. It's all the one note. It's a bean.", "There's a very small light on in the hall, in case.", "There's a milk bottle out. There's a note in it. NOT TODAY, WE'RE SOUP."][i]})
 		p.block(Vector3(q[0], 0, q[1]), Vector3(6, 4, 6) if q[2] != 0 else Vector3(8, 4, 8)); p.things["door%d" % i].reach = 5.4
 	for i in 5: add("d_veghouse", [10, 8, 40, 68, 90][i], [12, 34, 8, 56, 36][i], 20, {"n": i + 1}, {"solid": true, "s": 1.1})
 	add("d_pot", POT.x, POT.z, 0, {}, {"id": "pot", "name": "The pot", "look": "It's the town's pot. Everybody's had their feet in it."}); p.block(POT, Vector3(5.6, 4, 5.6))
 	_spoon = add("d_bigspoon", POT.x, POT.z, 0, {}, {"s": 0.8}); _spoon.position.y = 3.0
-	add("d_board0", 42.0, 21.0, 0, {}, {"id": "board", "name": "The chopping board", "look": "It's as big as a stage. It's got knife marks on, and initials."}); p.things["board"].reach = 4.4
+	add("d_board0", 42.0, 21.0, 0, {}, {"id": "board", "name": "The chopping board", "look": "It's got knife marks on, and initials."}); p.things["board"].reach = 4.4
 	being("The Mayor", 37.6, 14.6, 30, 1.7); p.things["@The Mayor"].reach = 2.6
 	who("Mae", 50.0, 26.4, 40)
 	for i in 3: add("d_sprout", [70.0, 54.0, 36.0][i], [44.0, 40.0, 40.0][i], 40, {"n": 0}, {"id": "bean%d" % i, "name": "A bean", "fix": true, "free": true, "s": 0.6, "look": "\"I'm going to be TALL,\" it says. \"When's that?\""}); p.things["bean%d" % i].reach = 2.4
@@ -70,6 +72,14 @@ func after(id: String) -> void:
 	match id:
 		"garden_doors": _crowd()
 		"garden_say": node("bed").visible = true
+	if id == "garden_doors":
+		for n: Node3D in _file: n.queue_free()
+		_file = []
+	if id.begins_with("garden_doors:") and not s.past("garden_doors"):
+		var from := at(id.get_slice(":", 1)) + Vector3(3.0, 0, 3.0)
+		var who_ := add("d_sprout", from.x, from.z, 45, {"n": [2, 0, 4, 3, 1][int(id.right(1))]}, {"free": true})
+		who_.set_meta("always", true)
+		_file.append(who_)
 	if id.begins_with("garden_beans:"):
 		var i := int(id.get_slice("bean", 2))
 		var q := at("bean%d" % i)
@@ -87,7 +97,8 @@ func _crowd() -> void:
 		var r := 11.0 + (i % 3) * 1.6
 		var q := POT + Vector3(cos(a) * r, 0, sin(a) * r)
 		if q.distance_to(Vector3(42, 0, 21)) < 5.0: continue
-		add("d_sprout", q.x, q.z, rad_to_deg(atan2(POT.x - q.x, POT.z - q.z)), {"n": i}, {"id": "crowd%d" % i if i else "crowd0", "name": "Somebody in the crowd", "free": true, "look": ["\"I've come straight from the bath,\" it says. \"I'm a salad.\"", "\"Is it soup? I LOVE soup. I've BEEN soup.\"", "\"Shh! She's going to SAY something!\""][i % 3]})
+		add("d_sprout", q.x, q.z, rad_to_deg(atan2(POT.x - q.x, POT.z - q.z)), {"n": i}, {"id": "crowd%d" % i if i else "crowd0", "name": "Somebody in the crowd", "free": true, "look": ["\"I've come straight from the bath,\" it says. \"I'm a salad.\"", "\"Is it soup? I LOVE soup. I've BEEN soup.\"", "\"Shh! She's going to SAY something!\"", "\"I got here at DAWN,\" it says. \"I get everywhere at dawn. I'm a mushroom.\"", "\"Down in front!\" It's a leek. It's been asked to sit down twice.", "\"I was nearly a pickle,\" it says. It doesn't want to talk about it.",
+			"It's brought a cushion, and a flask, and a small sprout who needs the bathroom.", "\"She did my cousin with NUTMEG,\" it says. It has to stop for a second."][i % 8]})
 
 
 func tick(dt: float) -> void:
@@ -96,7 +107,23 @@ func tick(dt: float) -> void:
 		var n := node("crowd%d" % i)
 		if n: n.position.y = absf(sin(_t * 2.4 + i * 1.3)) * 0.1
 	if node("@The Mayor"): node("@The Mayor").rotation.z = sin(_t * 1.1) * 0.03
+	if not _file.is_empty(): _march(dt)
 	if G.step_id != "garden_stir": _spoon.rotation.y = _t * 0.2
+
+
+## One behind another, a step apart, all the way to the pot.
+func _march(dt: float) -> void:
+	if _way.is_empty() or _way[0].distance_to(you()) > 0.3: _way.push_front(you())
+	if _way.size() > 70: _way.resize(70)
+	for i in _file.size():
+		var n: Node3D = _file[i]
+		var to: Vector3 = _way[mini(8 + i * 5, _way.size() - 1)]
+		var d := (to - n.position) * Vector3(1, 0, 1)
+		if d.length() > 0.15:
+			n.position += d.normalized() * minf(d.length(), dt * maxf(3.0, d.length() * 2.6))
+			n.rotation.y = lerp_angle(n.rotation.y, atan2(d.x, d.z), 1.0 - exp(-dt * 8.0))
+			n.position.y = p.floor_at(n.position) + absf(sin(_t * 9.0 + i * 1.4)) * 0.3
+		else: n.position.y = p.floor_at(n.position)
 
 
 func _mae(_id: String) -> void:
@@ -124,7 +151,9 @@ func _bean(id: String) -> void:
 func _door(id: String) -> void:
 	Sound.play("thud", -6.0, 1.4)
 	await g.talk({"door0": ["The door's opened by a pumpkin in a bathrobe.", "\"Is it Halloween?\" it says. It's shaking. \"Is it HALLOWEEN?\"", ["You", "It's soup."], "\"Oh, thank GOODNESS.\""], "door1": ["The cabbage takes off one coat. Then another coat. Then another.", "\"I'll be with you in a minute,\" it says. \"I'm in here somewhere.\""], "door2": ["\"I'm not embarrassed,\" says the beet. \"This is just my FACE.\""],
-		"door3": ["You knock. The onion opens the door. You burst into tears.", "\"Everybody does that,\" it says. \"I used to take it personally.\" It gives you a hanky. It's got a drawer full of hankies."], "door4": ["\"MAE?\" says the cauliflower. \"Mae that did the CHEESE?\"", "It's got its hat on already. It's all hat."]}[id])
+		"door3": ["You knock. The onion opens the door. You burst into tears.", "\"Everybody does that,\" it says. \"I used to take it personally.\" It gives you a hanky. It's got a drawer full of hankies."], "door4": ["\"MAE?\" says the cauliflower. \"Mae that did the CHEESE?\"", "It's got its hat on already. It's brought a spare, in case you're both cold."]}[id])
+	if so_many("garden_doors") >= 4: g.bark("There are five of them behind you. Somebody's started a song about gravy.")
+	elif so_many("garden_doors") == 1: g.bark("They've got into line. You didn't ask them to. It just seems to be how they walk.")
 
 
 func _chop(_id: String) -> void:
@@ -181,7 +210,7 @@ func _say(_id: String) -> void:
 	_warm()
 	await g.talk(["The pot's changed color. The smell gets to the back row. Somebody at the back sits down, quite suddenly.", ["The Mayor", "(with his mouth full) I want to call my MOTHER."], ["You", "Mae. THAT'S what you put in."], ["Mae", "What is?"], ["Mae", "I only put in whatever they're short of."],
 		["Mae", "...Is that a recipe? I've never said it before. I thought they knew."], ["Mae", "And if they look like nobody's asked them anything all day, I do a bit more pepper. So they'll have to ask for the water, and then Bev'll come and talk to them."],
-		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, ma'am?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
+		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) That's the best speech I ever HEARD."], ["Mae", "I haven't done it yet."], ["You", "Mae. That was it. That was a few words."], ["Mae", "...Was it?"]])
 	Sound.play("cheer", -4.0)
 	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water.", "The turnip brings it. The turnip pulls up a chair, and asks how her day was.", ["Mae", "...Oh, you CLEVER little so-and-sos."], "She has two bowls.", ["Mae", "...I ought to call my mom."]])
 	after("garden_say")

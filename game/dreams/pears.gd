@@ -21,7 +21,7 @@ func steps() -> Array:
 		{"id": "tags", "goal": "Get the price tags off", "sub": "They tickle. Something with feathers.", "at": ["tag0", "tag1", "tag2", "tag3", "tag4"], "tool": "duster", "do": _tag, "no": {"vacuum": "It takes the number off. Now it's priceless, and that's dearer.", "spray": "Now it's a WET $9.", "iron": "Nice and flat. Still nine dollars."}},
 		{"id": "wind", "goal": "Catch what's coming down", "sub": "Without the tags on, they've all let go at once.", "at": "basket", "verb": "Pick it up", "do": _wind},
 		{"id": "boing", "goal": "Get up to the big one", "sub": "She's at the end of the long branch. Pears are bouncier than they look.", "at": "bouncer", "verb": "Bounce", "do": _up},
-		{"id": "grand", "goal": "Talk to The World's Largest Pear", "at": "@The Largest Pear", "do": _grand},
+		{"id": "grand", "goal": "Talk to The World's Largest Pear", "sub": "She's been up here the longest. She'll have a view.", "at": "@The Largest Pear", "do": _grand},
 		{"id": "share", "goal": "Take them each a slice", "sub": "Quick, now. She's only perfect for ten minutes.", "at": GUESTS, "verb": "Have some", "start": _guests, "do": _slice},
 		{"id": "free", "goal": "Take Gil his", "sub": "He's standing behind his stall. There's one tag left.", "at": "@Gil", "do": _free},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's under the tree. There's no charge.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -47,12 +47,12 @@ func build() -> void:
 	being("The Largest Pear", 17.5, 9.0, 40, 1.0); p.things["@The Largest Pear"].reach = 5.0; p.block(Vector3(17.5, 0, 8.6), Vector3(4.4, 9, 4))
 	node("@The Largest Pear").position.y = 5.6
 	add("d_pear", 58.0, 16.6, 0, {"lit": 1}, {"id": "bouncer", "name": "A springy one", "s": 1.4, "free": true}); p.things["bouncer"].reach = 2.6
-	add("d_pear", 50.0, 8.4, 0, {"lit": 1}, {"id": "down", "name": "The way down", "s": 0.8, "free": true, "look": "It says THIS WAY DOWN. It's a pear. It means it."}); node("down").position.y = 5.6; p.things["down"].at = Vector3(50, 5.6, 9.6)
+	add("d_pear", 50.0, 8.4, 0, {"lit": 1}, {"id": "down", "name": "The way down", "s": 0.8, "free": true, "look": "It says THIS WAY DOWN. It's a pear. It's never been wrong about that."}); node("down").position.y = 5.6; p.things["down"].at = Vector3(50, 5.6, 9.6)
 	who("Gil", 76.0, 48.0, 40)
 	add("desk", 75.0, 50.0, 40, {}, {"id": "stall", "name": "Gil's stall", "solid": true, "look": "EVERYTHING MUST GO. (It's crossed out \"GO\". It's put \"COST SOMETHING\".)"})
 	add("crate", 72.6, 47.0, 10, {}, {"id": "basket", "name": "The big basket", "solid": true, "s": 1.3})
 	for i in 5: add("d_pricetag", TAGS[i].x, TAGS[i].y, 40, {"words": ["$9", "$14", "50c", "$3", "$99"][i]}, {"id": "tag%d" % i, "name": ["On the breeze", "On a robin", "On the shade", "On some moss", "On the sunset"][i], "fix": true, "free": true, "s": 1.5, "look": ["$9. THE BREEZE. (Per gust.)", "$14. ROBIN. (Batteries included.) The robin looks embarrassed.", "50c. SHADE. (Discount after dark.)", "$3. MOSS. (Hand reared.)", "$99. THE SUNSET. (Ask about our layaway.)"][i]}); p.things["tag%d" % i].reach = 2.6
-	add("d_scales", 56.0, 35.6, 0, {}, {"id": "scales", "name": "The weighing machine", "solid": true, "look": "You get on. \"ELEVEN,\" it says. It doesn't say eleven what."})
+	add("d_scales", 56.0, 35.6, 0, {}, {"id": "scales", "name": "The weighing machine", "solid": true, "look": "You get on. \"ELEVEN,\" it says. You ask it to be kinder. \"TEN,\" it says, \"AND A HAT.\""})
 	for i in 7: add("lamppost", [88, 72, 58, 44, 30, 18, 90][i], [50, 58, 48, 42, 42, 38, 30][i], 0, {}, {"solid": true})
 	bed(69.0, 41.0, 0, "a8b840", true)
 	sock(90.0, 12.0)
@@ -102,7 +102,7 @@ func _bounce() -> void:
 
 func _gil(_id: String) -> void:
 	g.cam(Vector3(40, 4, 30), 50.0)
-	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go around the side.", "It's an orchard, at sunset, and the pears are as big as cars. There's a smell like the first day of vacation."])
+	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go around the side.", "There's a pear. You could live in it. Somebody's already put a price on it. There's an orchard of them, going off into the sunset, and a smell like the first day of vacation."])
 	g.cam_back()
 	await g.talk([["Gil", "ROLL UP! Roll up! Finest orchard in three states! Fifty cents to look, a dollar to say \"ooh\"!"], ["You", "Ooh."], ["Gil", "That's a dollar."], ["You", "What do they taste like?"], ["Gil", "Taste like? They taste... it's on the SIGN."], "It isn't on the sign. It says PEARS.", ["You", "Gil, there's nobody here."], ["Gil", "They'll COME. I've got it all marked up, look. The breeze. The moss. I've done the SUNSET. That took a ladder."],
 		"There's a robin, on a branch. It's got a tag on. It gives you a look.", ["Gil", "Only she won't sell. The big one. World's Largest. I've offered her fifty percent, and she LAUGHED."], ["You", "Maybe it's the tags."], ["Gil", "What's wrong with the TAGS?"], "He turns around to look. There's one on his back, too. You can't read it from here."])
@@ -117,7 +117,7 @@ func _tag(id: String) -> void:
 func _wind(_id: String) -> void:
 	await g.talk(["The orchard breathes out. Every pear in it has been holding on, in case it got charged for.", "There's a creak. Then there's a lot of creaks.", ["Gil", "Oh no. Oh no, they're LETTING GO. CATCH THEM! Don't let them BRUISE!"]])
 	var k := await g.play(Small2.Basket.new({"head": "Mind your head", "n": 11}))
-	await g.talk([["Gil", "Not a mark on them! You've got hands like a feather bed!" if k > 0.6 else "Bit bruised. That's all right. Bruised is the sweet bit."], ["You", "Is that a sweet one?"], ["Gil", "I expect so! They're very POPULAR!"], ["Gil", "Where are you going? What's up there? Don't make her an OFFER! You'll go too HIGH!"]])
+	await g.talk([["Gil", "Not a mark on them! I've had them come off the TREE worse!" if k > 0.6 else "Bit bruised. That's all right. Bruised is the sweet bit."], ["You", "Is that a sweet one?"], ["Gil", "I expect so! They're very POPULAR!"], ["Gil", "Where are you going? What's up there? Don't make her an OFFER! You'll go too HIGH!"]])
 	after("pears_wind")
 
 
@@ -158,9 +158,9 @@ func _slice(id: String) -> void:
 
 
 func _free(_id: String) -> void:
-	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."], ["Gil", "How much?"], ["You", "Gil."], ["Gil", "I don't... I haven't got any change."], "He takes it. He holds the plate as if it might go off.",
+	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."], ["Gil", "How much?"], ["You", "Gil."], ["Gil", "I don't... I don't have any change."], "He takes it. He holds the plate as if it might go off.",
 		["Gil", "I've never had one."], ["You", "You've never had a slice?"], ["Gil", "I've never had a PEAR. Thirty-six summers. I always said, I'll have the one that doesn't sell."], ["Gil", "They all SOLD! I'm very GOOD at it!"], "He eats a bit of pear.", "Nothing happens to his face for a while. Then all of it does.",
-		["Gil", "...I've been telling people that's worth a DOLLAR."], ["You", "What's it worth?"], ["Gil", "I don't KNOW! I'd have to stop EATING it!"], "There's one tag left. It's been on his back the whole time. You don't know if he knows. You turn it over.", "It says \"FREE\"."])
+		["Gil", "...I've been telling people that's worth a DOLLAR."], ["You", "What's it worth?"], ["Gil", "I don't KNOW! I'd have to stop EATING it!"], "There's one tag left. It's the one on his back. You don't know if he knows. You turn it over.", "It says \"FREE\"."])
 	Sound.play("win", -8.0)
 	await g.talk([["Gil", "Is there any more of that? I'm just ASKING."]])
 

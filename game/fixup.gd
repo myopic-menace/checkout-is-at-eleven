@@ -19,7 +19,7 @@ const JOBS := {
 	"cabin2": ["Cabin B", 24, "cabin1", "Same again. The roof's got a tree through it. The tree's been paying.", "We came to an arrangement with the tree.", Vector3(63, 0, 54.6)],
 	"counter": ["The breakfast counter", 26, "diner", "Six more stools and Bev needs hands. Not mine. I've seen what I do to toast.", "It gets busy first thing. Bev says come and hand out plates, once a day, for tips.", Vector3(64.6, 0, 31.2)],
 	"slide": ["A diving board", 32, "pool", "It's not a deep pool. It says that itself. But it's feeling brave.", "Three judges. I told June nobody'd asked. She'd already made the cards.", Vector3(27, 0, 29.4)],
-	"cabin3": ["Cabin C", 34, "cabin2", "There's a hum in this one. It's a nice hum. I'd sooner not disturb it, but the roof's off.", "It's still humming. It's got a harmony now.", Vector3(70, 0, 54.6)],
+	"cabin3": ["Cabin C", 34, "cabin2", "There's a hum in this one. It's a nice hum. I'd sooner not disturb it, but the roof's off.", "It's still humming. There's a harmony in it now.", Vector3(70, 0, 54.6)],
 	"cabin4": ["Cabin D", 45, "cabin3", "The last one. The door's painted on. It's painted on very WELL.", "I put a real door in. It opens on the same room as the painted one.", Vector3(77, 0, 54.6)]}
 
 const COLOURS := [["Teal, as it was", "2a7a72"], ["Tomato red", "c8402f"], ["Egg yolk", "e0a020"], ["Bubble gum", "e06a98"], ["Midnight", "35407a"], ["Plum", "7a3a7a"]]
@@ -242,7 +242,7 @@ func given(id: String) -> void:
 const SAID := {
 	"sign": [["Walt", "There. SOME VACANCY. First time in a hundred and eleven years we've said so."], ["Walt", "Seems only polite. You never know who's looking for a place."]],
 	"garden": [["Walt", "I put the seeds in and I turned around to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
-	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we haven't got."]],
+	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we don't have."]],
 	"cabin1": [["Walt", "Boards are off. There was a kettle on in there. Still warm."], ["Walt", "I had a letter this morning. \"Dear Sir. Is it true you have cabins. I am rather tall. Yours, a Lighthouse.\""], ["You", "A lighthouse?"], ["Walt", "It's enclosed a deposit. In herring."], "There's somebody in Cabin A. You can go in whenever you like, and there's a dream in there to do."],
 	"cabin2": [["Walt", "The tree's moved to the back. It asked for a room with a view, and I said, \"You ARE the view.\""], ["Walt", "Fellow's checked in already. Bronze. He's very well turned out, but he will keep pointing at me."]],
 	"cabin3": [["Walt", "Third one's done. I had to stop at the end of the path. The guest was on red."], ["You", "The guest was what?"], ["Walt", "You'll see. Don't cross on amber. It gets upset."]],
@@ -304,7 +304,7 @@ func _june(n: int) -> void:
 func use(id: String) -> bool:
 	match id:
 		"works":
-			if G.day < 4: await g.talk(["A list, on a bit of door. EVERYTHING THAT'S WRONG WITH IT, by Walt. It's got a second page. It's got a second door."])
+			if G.day < 4: await g.talk(["A list, on a bit of door. EVERYTHING THAT'S WRONG WITH IT, by Walt. There's a second page. There's a second DOOR."])
 			elif not quiet(): await g.talk(["Not now. You've got your hands full."])
 			elif not G.did("walts_list"): await walt()
 			else: await list()

@@ -125,7 +125,7 @@ func _say(_id: String) -> void:
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["The Umbrella", "There's a lake up there. I've been watching it. It's got a boat on."], ["The Umbrella", "They can't stop up there forever. They must be so tired. I've made up my mind. I've made it up four times."], ["The Umbrella", "Ask them if they'd like to come down. Not all of them. Some small ones."]])
+	await g.talk([["The Umbrella", "There's a lake up there. I've been watching it. There's a boat on it."], ["The Umbrella", "They can't stop up there forever. They must be so tired. I've made up my mind. I've made it up four times."], ["The Umbrella", "Ask them if they'd like to come down. Not all of them. Some small ones."]])
 
 
 func _loose() -> void:
@@ -148,7 +148,7 @@ func _open(_id: String) -> void:
 	g.put_you(Vector3(44.6, 0, 30.8), 45.0)
 	g.cam(Vector3(44, 1, 30), 13.0)
 	await g.wait(0.8)
-	await g.talk(["FWUMP.", "It's enormous. It's got a pattern on the inside. Forty-one years, and nobody's ever seen it. It's stars.", ["The Umbrella", "Am I doing it? Is this IT?"], ["You", "This is it."], "And the first drop lands."])
+	await g.talk(["FWUMP.", "It's enormous. There's a pattern on the inside. Forty-one years, and nobody's ever seen it. It's stars.", ["The Umbrella", "Am I doing it? Is this IT?"], ["You", "This is it."], "And the first drop lands."])
 	Sound.play("tick", 0.0, 1.8)
 	await g.talk([["The Umbrella", "..."], ["The Umbrella", "It TICKLES!"]])
 	Sound.play("splash", -8.0, 1.6)

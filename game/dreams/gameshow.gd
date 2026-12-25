@@ -21,7 +21,7 @@ func steps() -> Array:
 		{"id": "wheel", "goal": "Round two", "sub": "Spin The Wheel. It's got feelings.", "at": "wheel", "verb": "Spin it", "do": _wheel},
 		{"id": "doors", "goal": "Round three", "sub": "Four doors, in any order. Not the gold one. Nobody ever picks the gold one.", "at": ["door_red", "door_teal", "door_green", "door_blue"], "verb": "Open it", "do": _door},
 		{"id": "gold", "goal": "Open the gold door", "sub": "Burt won't. He says there's a catch.", "at": "door_gold", "verb": "Open it", "do": _gold},
-		{"id": "deal", "goal": "Hear what The Host has to offer", "at": "@The Host", "do": _deal},
+		{"id": "deal", "goal": "Hear what The Host has to offer", "sub": "There's always an offer. It always comes at the worst moment.", "at": "@The Host", "do": _deal},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's come up through the floor, with lights on.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -148,7 +148,7 @@ func _burt(_id: String) -> void:
 	g.cam(Vector3(48, 3, 16), 34.0)
 	await g.talk(["Room 8 had one complaint in it. Now it's got a studio audience.", "There are five doors, as tall as trees, cut into the side of a mesa. The front six rows are cactuses. They've got programs."])
 	g.cam_back()
-	await g.talk([["Burt", "There you are. You're my plus one. I put down \"wife\", and they said I didn't have one, so I put down \"housekeeping\"."], ["You", "What are we playing for?"], ["Burt", "My ELEVEN SECONDS."], ["Burt", "First night here. Best dream I ever had, it was RIGHT there, and it stopped after eleven seconds. I timed it. I wrote to the management."],
+	await g.talk([["Burt", "You're my plus one. I put down \"wife\", and they said I didn't have one, so I put down \"housekeeping\"."], ["You", "What are we playing for?"], ["Burt", "My ELEVEN SECONDS."], ["Burt", "First night here. Best dream I ever had, it was RIGHT there, and it stopped after eleven seconds. I timed it. I wrote to the management."],
 		["Burt", "They gave me my money back. It didn't help. So now I'm going to win it."], ["Burt", "And don't let me take the money. I always take the money."]])
 
 
@@ -167,7 +167,7 @@ func _quiz(_id: String) -> void:
 		"cheers": ["CORRECT! They've done this BEFORE!", "YES! Listen to those PRICKLES!", "RIGHT! I'd have said NINE!", "CORRECT! Who IS this person?", "YES! I'm FURIOUS! I'm DELIGHTED!"], "jump": "TEN! ...That's MY question. I've buzzed at my own QUESTION."}))
 	_clap()
 	await g.talk([["Burt", "You're good at this. I've never got past the first one. I always ask to see the rules."]] if how > 0.5 else [["The Host", "I WON! I've never WON! Is that ALLOWED?"], ["Burt", "No."]])
-	var i := await g.ask("The Host", "Question one! What's the capital of Tuesday?", ["Wednesday Eve.", "It hasn't got one. It rents.", "Burt?"])
+	var i := await g.ask("The Host", "Question one! What's the capital of Tuesday?", ["Wednesday Eve.", "It doesn't have one. It rents.", "Burt?"])
 	_clap()
 	await g.talk([["The Host", ["CORRECT! Population: tired!", "CORRECT! And the landlord's a MONDAY!", "It's BURT! The capital of Tuesday IS Burt! Nobody's EVER got that!"][i]]])
 	i = await g.ask("The Host", "Question two! How many towels is TOO MANY towels?", ["There's no such thing.", "Nine.", "Is this about my cart?"])

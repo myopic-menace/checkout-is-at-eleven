@@ -96,11 +96,17 @@ func guests(here: Dictionary) -> void:
 
 func tick(_dt: float) -> void:
 	if g.place and g.place.things.has("bigpillow") and G.place == "town":
-		var out := G.step_id == "herd" or G.step_id == "sol"
+		var lent := on_loan()
+		var out := G.step_id == "herd" or G.step_id == "sol" or lent
 		var n: Node3D = g.place.things["bigpillow"].node
 		if n.visible == out:
 			n.visible = not out
-			g.place.things["bigpillow"].look = "The plinth says WORLD'S LARGEST PILLOW. There's no pillow on it. There are some feathers, and a feeling." if out else BIG
+			g.place.things["bigpillow"].look = "WORLD'S LARGEST PILLOW, it says. ON LOAN. There's a dent in the stone. It's still warm." if lent else "The plinth says WORLD'S LARGEST PILLOW. There's no pillow on it. There are some feathers, and a feeling." if out else BIG
+
+
+## She's down the hall from the ninth night on. If somebody's little job needs her, she's popped home for it.
+func on_loan() -> bool:
+	return (G.day > 9 or s.past("lead")) and G.day < 16 and not s.rounds.sandbox.on() and not s.favors.going().any(func(f: Favor) -> bool: return "bigpillow" in f.left() and not f.waiting())
 
 
 const BIG := "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."
@@ -409,7 +415,7 @@ func _dawn(_id: String) -> void:
 
 func news() -> Array:
 	return {4: ["THE YAWNER. Two for a dime. Or one, twice.", "SEA FOUND IN ROOM 4, LOST AGAIN, FOUND AGAIN.", "MAUREEN HAS A THINK. Witnesses describe it as \"quiet\"."] + ([] if not G.flags.has("whogone") else ["LAST HOUSEKEEPER: \"%s\" Says NEW housekeeper, who ought to know." % Days.THEORIES[int(G.flags.whogone) - 1]]) + [ "Lost: sea. Found: sea."],
-		5: ["THE YAWNER. Slightly damp.", "WHO DRANK THE POOL?", "Police have a suspect. We haven't got police. Lou has a suspect. Lou won't say.", "Weather: a ring around the valley, like on a bath."],
+		5: ["THE YAWNER. Slightly damp.", "WHO DRANK THE POOL?", "Police have a suspect. We don't have police. Lou has a suspect. Lou won't say.", "Weather: a ring around the valley, like on a bath."],
 		6: ["THE YAWNER. Cardigan number.", "DRAFT STOPS AFTER 111 YEARS.", "PILLOW FOUND GRAZING: \"SHE HAD LOVELY CORNERS,\" SAYS MAN.", "Letters: \"Sir, no complaints.\" B., Room 8. (We've had this framed.)"]}.get(G.day, ["THE YAWNER. Today's number.", ["ROOMS CLEANED, SAYS CART.", "GOOSE UPDATE: STILL A GOOSE.", "GUEST DREAMS SAME DREAM, BUT DIFFERENT, BUT SAME.", "MAN HAS NICE TIME. FULL STORY, PAGES 2 TO 9.", "ALL QUIET. TOO QUIET. NO, JUST QUIET."][int(G.flags.get("rested", 0)) % 5], "Weather: %s." % ["pillowy", "mostly hills", "a small amount of everything", "the usual breathing"][int(G.flags.get("rested", 0)) % 4]])
 
 
@@ -417,8 +423,8 @@ const TALK := {
 	"Maureen": {4: ["Have a cookie. I'm having a think. I've not had one since my wedding.", "It said please. Nobody's said please since the ice machine went in."], 5: ["A glass of water. I could kick myself. I'd need somebody to hold my cardigan."], 6: ["I got the good cups out. There's one that's always been too big. I thought it was a planter."]},
 	"Otis": {4: ["I slept! I slept ALL DAY! Somebody else dreamed for me!"], 5: ["It's got lovely handwriting. You just have to stand on the roof."], 6: ["I read it the shipping news last night, through the vent. It said \"ooh\"."]},
 	"Nell": {4: ["Someone called for Room 11. A long way off. The line was all wind.", "I said they were asleep. It said, \"Still?\""], 5: ["It's a new booking. No name. Under \"arriving\", it says \"presently\".", "It wants a double. I said, we've only the one big bed, and somebody's in it."], 6: ["My hair's gone flat on one side. That's not me. That's a change in the AIR."]},
-	"Walt": {4: ["That's not a bearing. I've been in washers thirty years. I know a bearing."], 5: ["There's a tide mark around the parking lot. I've got a brush, but I haven't got a BRUSH brush."], 6: ["Every door shuts now. First time. They go \"click\". I stood there an hour, clicking."]},
-	"Mae": {4: ["I had a pan boil over and it was only lukewarm. The sea's got into everything."], 5: ["Somebody that size, and we've been sending it soup. I'm doing a pie. I'll need the swimming pool."], 6: ["The big pie's in. I've got it in the kiln. We haven't got a kiln. I've got it in the clinic."]},
+	"Walt": {4: ["That's not a bearing. I've been in washers thirty years. I know a bearing."], 5: ["There's a tide mark around the parking lot. I've got a brush, but I don't have a BRUSH brush."], 6: ["Every door shuts now. First time. They go \"click\". I stood there an hour, clicking."]},
+	"Mae": {4: ["I had a pan boil over and it was only lukewarm. The sea's got into everything."], 5: ["Somebody that size, and we've been sending it soup. I'm doing a pie. I'll need the swimming pool."], 6: ["The big pie's in. I've got it in the kiln. We don't have a kiln. I've got it in the clinic."]},
 	"Bev": {4: ["On the house, hon. The house insisted.", [["Bev", "That plate? That's eggs over easy. I'm keeping it for somebody, hon. They said \"back in five minutes\"."], ["You", "When was that?"], ["Bev", "June."], ["Bev", "I turn it around every morning. So it doesn't think I've forgotten."]]], 5: ["Its favorite song's button eleven. It's all button eleven. I've had that tune in my head since I was born."], 6: ["It's gone lovely and still. I put a cup down and it STAYED."]},
 	"Kit": {4: ["I've started a card that says THINKING OF YOU, IN MY SLEEP. Too much?", "If you've got tips burning a hole, I do things for carts now. You'd be amazed what people do for a cart."], 5: ["You got a globe out of a DREAM? I get mine from a man in Reno."], 6: ["I've sold out of pillows to a pillow."]},
 	"Gil": {4: ["Fifteen dollars. They're rested."], 5: ["If anybody asks, it's always been able to walk. It's EXTRA."], 6: ["WORLD'S LARGEST LIVE PILLOW. Do not feed. Do feed. She likes thistles."]},
@@ -445,7 +451,7 @@ const TALK := {
 ## What Kit does for carts: [what it's called, how much, what they say]
 const EXTRAS := {
 	"red": ["Paint it fire engine red", 6.0, "It thinks it's faster."], "gold": ["Paint it gold", 18.0, "Nobody's to lean on it."], "green": ["Paint it like the town sign", 6.0, "It hums a bit now."], "pink": ["Paint it dream pink", 6.0, "It blushed. Then it dried."],
-	"duck": ["A duck", 11.0, "The duck faces forwards. The duck has always faced forwards."], "bell": ["A brass bell", 8.0, "Ding. It'll do it at every bump. You've done this to yourself."], "flag": ["A small brave flag", 5.0, "It hasn't got a country on it. It's got a pillow."],
+	"duck": ["A duck", 11.0, "The duck faces forwards. The duck has always faced forwards."], "bell": ["A brass bell", 8.0, "Ding. It'll do it at every bump. You've done this to yourself."], "flag": ["A small brave flag", 5.0, "It doesn't have a country on it. It's got a pillow."],
 	"lamp": ["A reading lamp", 9.0, "For the dark ones."], "ball": ["A mirror ball", 22.0, "Of course it can. It's been waiting to be asked."], "wings": ["Wings", 30.0, "They don't work. Don't tell it."]}
 
 
