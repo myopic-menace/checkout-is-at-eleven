@@ -293,7 +293,7 @@ func _leading(_dt: float) -> bool:
 func _paired(_id: String) -> void:
 	g.cam(DRAWER, 16.0)
 	await g.talk(["It says ODD on the front. They stop, and they look at it."])
-	var i := await g.ask("You", "(Five of them, all looking at the label. The glove's lip's going.)", ["\"Shall I cross it out?\"", "\"What's it say on the back?\"", "\"So am I.\""])
+	var i := await g.ask("You", "(Five of them, all looking at the label. The glove's lip's going.)", ["\"Should I cross it out?\"", "\"What's it say on the back?\"", "\"So am I.\""])
 	G.flags["said_socks"] = i
 	await g.talk([["\"What would you PUT?\" says the stripy one. You think about it. You put the pen away."], ["You turn the label over. It says ODD on that side as well.", "\"They really MEANT it,\" says the one with the hole."], ["They look you up and down. They take in the apron.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's FIVE of us.\""])
 	Sound.play("cheer", -4.0)

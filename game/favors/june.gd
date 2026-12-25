@@ -2,7 +2,7 @@ extends Favor
 ## What June thought of it all, without her glasses on.
 
 const CARDS := {"post": "\"THE CONCIERGE. Short, in blue, and out in all weathers. Took my letters, and never asked who they were to. FIVE STARS.\"",
-	"pool": "\"THE SOUP. Served cold, outdoors. An enormous portion. There was a man in mine, doing lengths. FOUR STARS.\"",
+	"pool": "\"THE SOUP. Served cold, outdoors. An enormous portion. There was a man in mine, doing laps. FOUR STARS.\"",
 	"vending": "\"ROOM SERVICE. Tall. Hums. I gave it a dollar. It dropped something, and said no more about it. FIVE STARS.\""}
 ## Near misses, once each
 const NOT := {"jukebox": "It's tall. It hums. But you give it a dollar, and it goes on and ON about it.", "bell": "It's short. But it's never been out in weather in its life.", "news": "Short, and out in all weathers. But it'd have asked who the letters were to. It'd have printed it.",

@@ -27,7 +27,7 @@ func visit() -> Array:
 		{"id": "tell", "goal": "Go back and tell The Traffic Light", "at": "@The Traffic Light", "do": _tell}], [
 		{"id": "hello1", "goal": "See what The Traffic Light wants", "at": "@The Traffic Light", "do": _hello1},
 		{"id": "ducks", "goal": "Take seven ducks across", "sub": "They'll follow you. They stop when you stop. Go on green.", "start": _line_up, "live": _ducking, "bot": _safe.bind(Vector3(46, 0, 12)), "arrow": func() -> Vector3: return Vector3(46, 2.0, 12), "do": _ducked}], [
-		{"id": "hello2", "goal": "See what The Traffic Light wants", "sub": "It's on amber. It's been on amber all night.", "at": "@The Traffic Light", "do": _hello2},
+		{"id": "hello2", "goal": "See what The Traffic Light wants", "sub": "It's on yellow. It's been on yellow all night.", "at": "@The Traffic Light", "do": _hello2},
 		{"id": "other", "goal": "Go across with it", "sub": "It's holding your sleeve.", "live": _with_it, "bot": func() -> Vector3: return Vector3(46, 0, 16), "arrow": func() -> Vector3: return Vector3(46, 2.0, 16), "start": _bring, "do": _there}], []][ch]
 
 
@@ -54,7 +54,7 @@ func build() -> void:
 	_hold = false
 	_was = Vector3.ZERO
 	bed(34.0, 52.0, 0, "e8c83a")
-	lines = {"@The Traffic Light": [[["The Traffic Light", "Red. Sorry. Amber. Sorry. Green. Go on. ...Sorry."]]]}
+	lines = {"@The Traffic Light": [[["The Traffic Light", "Red. Sorry. Yellow. Sorry. Green. Go on. ...Sorry."]]]}
 	fixes = {"@The Traffic Light": {"duster": [["The Traffic Light", "Hee! That's my AMBER!"]]}}
 
 
@@ -190,8 +190,8 @@ func _ducked(_id: String) -> void:
 
 func _hello2(_id: String) -> void:
 	await g.talk([["The Traffic Light", "I've never been."], ["You", "Never been where?"], ["The Traffic Light", "Across."], ["The Traffic Light", "I've sent everybody. I've sent a grand piano. I'd like to see the pond. But somebody's got to do the lights."], ["You", "I could do the lights."], ["The Traffic Light", "It isn't just the colors. It's the TONE."], ["You", "Show me."]])
-	var how := await g.play(Small3.Tone.new({"head": "Being a traffic light", "yes": "Oh, that's GOOD.", "no": "That was a sort of mauve.", "rounds": [["Red. Firm, but not cross", "e8483a"], ["Amber. As if you've just thought of something", "f0b030"], ["Green. Like opening a window", "4ac878"]]}))
-	await g.talk([["The Traffic Light", "You're a natural! You've got a lovely amber!" if how > 0.6 else "It's a bit... no, it's fine. It's got FEELING."], ["The Traffic Light", "Right, then. I'm going to go. I'm going. Is it safe?"], ["You", "It's green."], ["The Traffic Light", "How do you know?"], ["You", "You are."]])
+	var how := await g.play(Small3.Tone.new({"head": "Being a traffic light", "yes": "Oh, that's GOOD.", "no": "That was a sort of mauve.", "rounds": [["Red. Firm, but not mad", "e8483a"], ["Yellow. As if you've just thought of something", "f0b030"], ["Green. Like opening a window", "4ac878"]]}))
+	await g.talk([["The Traffic Light", "You're a natural! You've got a lovely yellow!" if how > 0.6 else "It's a bit... no, it's fine. It's got FEELING."], ["The Traffic Light", "Right, then. I'm going to go. I'm going. Is it safe?"], ["You", "It's green."], ["The Traffic Light", "How do you know?"], ["You", "You are."]])
 	_bring()
 
 
@@ -221,7 +221,7 @@ func _there(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["The Traffic Light", "I went to sleep on amber! You're not supposed to! Nothing HAPPENED!"]], [["The Traffic Light", "They've sent me a duck. A small one. It's in the shower. It's very well behaved. It waits."]], [["The Traffic Light", "I've been over Main Street four times this morning. Nobody told me to. I looked both ways, and I WENT."]], [["The Traffic Light", "Green. Green, green, green. Sorry. It's just a nice day."]]][ch]
+	return [[["The Traffic Light", "I went to sleep on yellow! You're not supposed to! Nothing HAPPENED!"]], [["The Traffic Light", "They've sent me a duck. A small one. It's in the shower. It's very well behaved. It waits."]], [["The Traffic Light", "I've been over Main Street four times this morning. Nobody told me to. I looked both ways, and I WENT."]], [["The Traffic Light", "Green. Green, green, green. Sorry. It's just a nice day."]]][ch]
 
 
 func dressed(v: int) -> Dictionary: return {"n": 2 if v >= 3 else 0}
@@ -230,7 +230,7 @@ func dressed(v: int) -> Dictionary: return {"n": 2 if v >= 3 else 0}
 func chats(v: int) -> Array:
 	var l := ["Stop! ...Go on. Sorry. Stop! ...No, go on.", "There's not much traffic. There was a tumbleweed at nine. I let it go first."]
 	if v > 1: l.append("Reggie crossed on my green. He raised his hat to me. I went all three.")
-	if v > 2: l.append("There was somebody standing at the crossing up on the north road. Ever so tall. No cars, nothing for miles. He'd been waiting there since Sunday for the man to go green. There isn't a man! It's a CATTLE GUARD! I went up and did it for him.")
+	if v > 2: l.append("There was somebody standing at the crossing up on the north road. Very tall. No cars, nothing for miles. He'd been waiting there since Sunday for the man to go green. There isn't a man! It's a CATTLE GUARD! I went up and did it for him.")
 	return l
 
 

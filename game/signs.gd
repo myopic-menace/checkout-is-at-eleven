@@ -24,7 +24,7 @@ const ALL := {
 	"look": [[4, "Ten cents. They're knees. You'll never see them as anything else. You put in another dime, to see if you can."], [10, "Ten cents. The mesas, close to. Something's scratched one of them, high up, where there isn't a ledge."], [15, "Ten cents. You keep your dime. You can see the hat from here."], [16, "Ten cents. The mesas, close to. It's still a dime well spent."]],
 	"gapsign": [[4, "THE GAP. MIND IT. Under that: 1 MILE WIDE. ? DEEP. And in pencil: \"in for eleven. out for eleven.\""], [10, "THE GAP. MIND IT. Somebody's written underneath, \"IT DOESN'T MIND YOU.\""]],
 	"pool": [[5, "It goes up a tile. You wait. It goes down a tile. You've started breathing in time."], [8, "The water's a bit higher, and it's humming. Now it's a bit lower, and it's humming."], [13, "It still smells of barley."]],
-	"busstop": [[9, "There's a new line on the timetable, in very large writing. ON FOOT. There's no time given."], [14, "The timetable says ON FOOT: DUE."], [16, "Every bus says YAWNING GAP on the front. Coming and going."]],
+	"busstop": [[9, "There's a new line on the timetable, in very large writing. ON FOOT. There's no time given."], [14, "The schedule says ON FOOT: DUE."], [16, "Every bus says YAWNING GAP on the front. Coming and going."]],
 	"cards": [[7, "WISH YOU WERE HERE. SHH. THERE'S SOMEBODY ASLEEP."], [13, "There's one with nothing on the front but an ankle. It says SEE OTHER CARDS."]]}
 
 

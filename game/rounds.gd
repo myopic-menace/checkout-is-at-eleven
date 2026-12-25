@@ -17,6 +17,7 @@ var sandbox: Sandbox
 var trouble: Trouble
 var unlike: Unlike # something different every day
 var more: More
+var hunch: Hunch # what you make of it all, once it's over
 var doorstep: Doorstep # not everybody's in bed
 var _things := {} # what this round has put in the dream: id -> node
 var _odd := 0
@@ -32,7 +33,7 @@ const GUESTS := {
 	"luggage": [["Final call, it says. It's been the final call since I got here. I've stopped running.", "I've come back for the view. Isn't that awful? I've got nowhere to BE.", "They're boarding by mood. I'm in the last group. It's lovely back here.", "My bag's come around nine times. We wave."], ["I'm not going anywhere. I've told the desk.", "I missed it on purpose, and had a cake.", "Nothing to declare. I said it with my whole chest."]],
 	"phones": [["They're calling to say hello, now. It's unbearable. I've had to sit down.", "My brother's in this one. He's a phone. He says it suits him.", "There's one ringing very gently. I think it's shy. I know it is. It's my kind of phone.", "They've formed a line. The LINE's formed a line."], ["I've left it off the hook. On purpose. Just for an hour.", "I said \"hello\" first. ME. I'd like that written down somewhere.", "It went to voicemail, and the voicemail was birdsong."]],
 	"opera": [["It's a MATINEE. Nobody told me it was a matinee.", "We're doing it backwards tonight. I die first. It's marvelous, I've got the evening off.", "The tenor's got hiccups. We're calling it MODERN.", "I've been given a horse. Nobody's told the horse the plot."], ["Four curtain calls. One was the curtain.", "The horse got flowers. I got a carrot. I've never been prouder.", "They threw roses. They threw the vase as well. That's LOVE."]],
-	"tide": [["It's in! It's stopping in! It's just a bit... full of things.", "Lane 4's brought his mother.", "The deep end's gone for a walk. It said it wouldn't be long.", "I'm racing a crab. It's cheating. It's going SIDEWAYS."], ["I floated. I just FLOATED. Did you know you can do that?", "Crab won. We shook hands. I've got a bandage on it.", "I did a length on my back. There's a whole CEILING up there."]],
+	"tide": [["It's in! It's stopping in! It's just a bit... full of things.", "Lane 4's brought his mother.", "The deep end's gone for a walk. It said it wouldn't be long.", "I'm racing a crab. It's cheating. It's going SIDEWAYS."], ["I floated. I just FLOATED. Did you know you can do that?", "Crab won. We shook hands. I've got a bandage on it.", "I did a lap on my back. There's a whole CEILING up there."]],
 	"train": [["We've gone around twice, dear. I didn't want to miss it.", "Somebody's given the sheep whistles.", "They've given me the whistle, dear. I've been told once. I've been told twice.", "There's a buffet car. It's all buffet. I can't find the car."], ["I saw every stop. There was one with a cow!", "I blew it at every bridge. The bridges blew back.", "I nodded off, in my sleep. It's twice as restful."]],
 	"jelly": [["It's heard a new one. DON'T let it tell you.", "It's lime tonight! I don't know why that's FUNNY!", "It's got a skin on it, and it's TICKLISH!", "Somebody's told the strawberry one a SECRET! Look at it! It's going to BURST!"], ["I've pulled something. I think it was a face.", "I'm all right. I'm all RIGHT. Don't say \"spoon\".", "It waved goodbye! It can't NOT!"]],
 	"mountain": [["I'm only going halfway. I've packed a chair.", "There's a line for the bench! I started that!", "There's a shortcut. I haven't taken it. I've had a look at it, and I've sat down.", "I've met somebody coming down. They said it's nice up there. That'll do me. I'll take their word."], ["I sat down four times. FOUR.", "I got to the top by accident. I was looking for a bench.", "I had my sandwiches at the start. It changed everything."]],
@@ -50,7 +51,7 @@ const GUESTS := {
 	"garden": [["They're having a fair. I'm judging. They're all so NERVOUS.", "The Mayor's up for re-election. He's against chutney.", "There's been a scandal. It was the radish. I'm saying nothing.", "They've made a scarecrow. It's got my hat on. It's got my FACE on."], ["Said a few words. Said a few more. Couldn't stop.", "Sat with the beans. They're good listeners. They lean in.", "Picked nothing. They'd all dressed up."]],
 	"orbit": [["There's a new regular, hon. It's a black hole. It's had SIXTEEN waffles.", "Somebody's left the gravity on.", "The ketchup got loose, hon. It's very pretty. Don't stand under it.", "I've got a table for two asking for the window. It's ALL window."], ["I had the special. I sat DOWN for it.", "I flipped an egg on Monday. It should be down any minute.", "Somebody left me a tip, and it's still going around."]],
 	"balloon": [["There's a balloon that just says \"UM\". It's holding up the whole BRIDGE.", "It's a slow news day. They're all going really SLOWLY.", "There's a TYPO at two hundred feet! It says \"SUNNY SPELLINGS\"!", "The crossword's got away! Somebody's stuck on six ACROSS THE RIVER!"], ["Late edition! I was in it! I was the PICTURE!", "I popped the horoscope. It said I would!", "I flew over my own HOUSE! I waved, and I wasn't in!"]],
-	"lift": [["It's stuck between floors, dear. It says it's thinking.", "Peg's here. She's pressed ALL of them.", "We're stopping at a floor that's all coats, dear. They've asked us in.", "The doors opened, and it was us, going the other way."], ["Top floor, haberdashery, sisters. Ever such a nice ride.", "Somebody held the door for me. They'd been holding it since March.", "I pressed the one with nothing on it. It was a garden."]],
+	"lift": [["It's stuck between floors, dear. It says it's thinking.", "Peg's here. She's pressed ALL of them.", "We're stopping at a floor that's all coats, dear. They've asked us in.", "The doors opened, and it was us, going the other way."], ["Top floor, haberdashery, sisters. Such a nice ride.", "Somebody held the door for me. They'd been holding it since March.", "I pressed the one with nothing on it. It was a garden."]],
 	"museum": [["We've got a new exhibit. It's a Wednesday.", "The attendant's sat down, and now it won't get UP.", "There's a school party in. They're all looking at the fire exit. It's having the time of its life.", "Somebody's asked if the bench is an exhibit. I said, \"It is NOW.\""], ["Nobody bought a thing. I had to put out more benches.", "I lost the catalog, so I just looked at things.", "They all touched the thing you can't touch. It's come up lovely."]],
 	"beacon": [["There's another bus. It's from last WEEK. It's early.", "The moths have formed a line. I gave them a check-in time.", "There's a letter for me. It's from me. It's been held up in the fog.", "A ship's asked for directions. It isn't lost. It only wanted to chat."], ["All in. Light's off. I watched it come up. Again.", "Last one's in. It was a birthday card. It's only nine years late.", "I put the kettle on, and the light went around, and that was my evening."]],
 	"china": [["The heron's got tap shoes, love. I GAVE it to them.", "Somebody's been putting it back in the cabinet. I think it's me.", "There's a gravy boat gone out without a captain. I'm not to worry. I'm not worrying. Look at me.", "Somebody's sneezed. It was four rooms away. We all heard it LAND."], ["Three cups, a gravy boat, and I never even looked around.", "One got chipped, love. It says it feels more itself.", "I used the good cups. It was only a Thursday."]],
@@ -94,12 +95,14 @@ func _init() -> void:
 	trouble.r = self
 	more = More.new()
 	more.r = self
+	hunch = Hunch.new()
 	unlike = Unlike.new()
 	doorstep = Doorstep.new()
 
 
 func hand(game: Game) -> void:
 	g = game
+	hunch.g = game
 	unlike.g = game
 	unlike.s = s
 	doorstep.g = game
@@ -259,6 +262,7 @@ func clear_steps() -> void:
 
 func add_steps() -> void:
 	clear_steps()
+	hunch.clear()
 	var r: Dictionary = G.flags.round
 	var d: Dream = s.dreams[r.key]
 	var rng := RandomNumberGenerator.new()
@@ -333,6 +337,7 @@ func _say(_id: String, name_: String, line: String) -> void: await g.talk([[name
 func _job(k: String, i: Variant, rng: RandomNumberGenerator) -> Array:
 	var id := "r_%s%s" % [i, k]
 	var a := rng.randi()
+	if not day.on(): hunch.heard(k, a, s.dreams[now().key].guest)
 	if k in More.KINDS: return more.job(k, id, a)
 	match k:
 		"chase":
@@ -690,6 +695,7 @@ func _slid(id: String) -> void:
 
 
 func _bed(_id: String, name_: String, line: String) -> void:
+	if not mash.on(): await hunch.ask()
 	await s.dream().tuck(finish.bind(name_, line))
 
 

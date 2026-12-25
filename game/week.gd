@@ -121,7 +121,7 @@ func _four(_id: String) -> void:
 
 
 func _leon(_id: String) -> void:
-	await g.talk([["Leon", "I've only done the one length today. I got to the end and there was a fellow there, so I asked him how he was."], ["You", "And how was he?"], ["Leon", "He's got a bad knee! He's called Ron! I've been swimming past Ron since March!"], ["Leon", "This was in the sink. I think it's mine, but it's got you in it. You're very small. You're on a table, running."]])
+	await g.talk([["Leon", "I've only done the one lap today. I got to the end and there was a fellow there, so I asked him how he was."], ["You", "And how was he?"], ["Leon", "He's got a bad knee! He's called Ron! I've been swimming past Ron since March!"], ["Leon", "This was in the sink. I think it's mine, but it's got you in it. You're very small. You're on a table, running."]])
 	g.give("globe_tide")
 	g.tip(9.5)
 	g.postcard()
@@ -396,7 +396,7 @@ func _june(_id: String) -> void:
 func _nell(_id: String) -> void:
 	await g.talk([["Nell", "Every line in the valley's lit! They're all half asleep, and they're all saying the same thing! Can you do a switchboard?"], ["You", "I've done one in a forest."], ["Nell", "Then sit down, love."]])
 	await g.play(Small.Board.new({"to": ["The diner", "Washer 2", "The Yawner, news desk", "The gift shop", "Dr. Lindqvist"], "calls": [
-		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else ON it!\""], ["I'm ever so sorry, I've dreamed I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
+		["Hello, I'd like to report that everything's lovely. It's making me nervous.", 2, "\"HOLD THE FRONT PAGE!\" says Pim. \"There isn't anything else ON it!\""], ["I'm awfully sorry, I dreamed I was a pie, and I'd like to know how I turned out.", 0, "\"Golden, hon,\" says Bev. \"You were golden.\""],
 		["My mitten's come home, and it's brought a friend.", 1, "(happy sloshing)"], ["My snow globe's snowing upwards.", 3, "\"That's a feature,\" says Kit. \"That's two dollars more.\""], ["In. Out. In. Out. I'm not a person, I'm a floor.", 4, "\"FINALLY,\" says Dr. Lindqvist. \"A primary source.\""]],
 		"wrong": ["\"We don't do that before six, hon.\"", "(angry sloshing)", "\"Is it news? Is it a goose?\"", "\"Have you tried shaking it?\"", "\"That is very interesting, but it is not science.\""]}))
 	await g.talk([["Nell", "That's everything. No. There's one more."], "The last light's the one that isn't labelled. Nell looks at you. You pick it up.", ["Room 11", "...hello. it's only me. i don't want to be a bother..."], ["Room 11", "...number three. could somebody tell me how it all turned out. i dropped off in the middle..."], ["You", "The middle of what?"], ["Room 11", "...everything..."]])
@@ -480,7 +480,7 @@ const TALK := {
 	"Doris": {4: ["You bring me any odd socks, dear. I've got a drawer. It sighs."], 5: ["Eight of them took a bottle. I hear that the ninth's settled in. Is it nice, where it is?"], 6: ["No draft! I can hang out facing EITHER WAY!"]},
 	"Pim": {4: ["Front page is \"WET\". Page two is \"WHY\"."], 5: ["I measured the pool with a goose. It's one goose down."], 6: ["I've been asked to cover EVERYTHING. That's my whole BEAT!"]},
 	"Mavis": {4: ["Still here! I've extended.", "I dreamed I was in the parking lot. I was very good at it."], 5: ["My teeth moved an inch in the glass. I said good morning to them."], 6: ["I've taken my curlers out. I feel like a flag."]},
-	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["An inch shallower, and it's still up to my neck. That's friendship."]},
+	"Leon": {4: ["Forty-ONE laps. Then a chat. Then no laps."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["An inch shallower, and it's still up to my neck. That's friendship."]},
 	"Flo": {4: ["I waved from the top. Did you see? It waved back. The trees did."], 5: ["Sat down for ten minutes. ELEVEN, now."], 6: ["I've got a blister. From a BENCH. I've never been so proud."]},
 	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["There was a CLOUD! Over the ice machine! It wasn't for me! It was going somewhere!"]},
 	"June": {4: ["Five stars. Don't tell anyone."], 5: ["The snow under Room 7's door is crisp, seasonal, and in my shoe."], 6: ["Eleven."]},
@@ -514,7 +514,7 @@ func shop() -> void:
 		var words := some.map(func(k: String) -> String: return "%s, $%.0f" % [EXTRAS[k][0], EXTRAS[k][1]])
 		if l.size() > 3: words.append("What else have you got?")
 		words.append("Nothing today.")
-		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What does it fancy?" % G.tips, words)
+		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What would it like?" % G.tips, words)
 		if i < some.size():
 			var k: String = some[i]
 			if G.tips < EXTRAS[k][1]:

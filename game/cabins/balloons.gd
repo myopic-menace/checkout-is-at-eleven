@@ -251,7 +251,7 @@ func _hello(_id: String) -> void:
 func _dad(_id: String) -> void:
 	g.cam(node("@Dad"), 9.0)
 	await g.talk([["Dad", "HI, SWEETHEART!"], ["Wren", "That's not me, Dad. I'm over here."], ["Dad", "I know that! I say it to everybody. That way I've never missed you once."], ["Dad", "You must be Housekeeping. I'm Dad."], ["You", "You're a balloon."], ["Dad", "Hi, a Balloon. I'm Dad."]])
-	var i := await g.ask("Dad", "Did you get that one, or shall I go around again?", ["\"I got it.\"", "\"Does it bother you? Being a balloon?\"", "\"Has he always been like this?\""])
+	var i := await g.ask("Dad", "Did you get that one, or should I go around again?", ["\"I got it.\"", "\"Does it bother you? Being a balloon?\"", "\"Has he always been like this?\""])
 	await g.talk([[["Dad", "You GOT it! Eleven years I've been waiting for somebody to get it! Wren! Housekeeping GOT it!"], ["Dad", "Bother me? I've lost weight. I've got a better view. My knees haven't hurt since I stopped having them."], ["Wren", "Yes. He didn't used to be round. Otherwise, yes."]][i]])
 	await g.talk([["You", "What's the suitcase for?"], ["Dad", "It's so I don't float off in the middle of a sentence. I like to finish a sentence."], ["Dad", "Go and say hi to the gang! Tell them I sent you! They'll know! I send everybody!"]])
 	g.cam_back()
