@@ -127,6 +127,7 @@ func build() -> Place:
 	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
+	p.put("lawnchair", CHAIR.x, CHAIR.z, 0, {}, {"id": "calschair", "name": "The chair"}) # and Cal's in it
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
 	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
@@ -313,6 +314,7 @@ func notes() -> Array:
 # ---------------------------------------------------------------- everybody, and where they are
 
 ## [x, z, which way, how]. By the time of day: morning, afternoon, evening.
+const CHAIR := Vector3(37.4, 0, 14.8) # outside Room 10
 const SPOTS := {
 	"Maureen": {"am": [56.8, 11.4, 0], "pm": [48.8, 21.0, 60], "eve": [56.8, 11.4, 0]}, "Otis": {"eve": [58.2, 11.4, 0], "pm": [59.8, 21.4, 30, "bored"]},
 	"Nell": {"am": [60.4, 14.6, 270], "pm": [58.2, 11.4, 0]}, "Walt": {"am": [39.4, 15.2, 200], "pm": [70.8, 15.2, 200], "eve": [70.8, 15.2, 200]},
@@ -384,6 +386,8 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 		elif extra[who].is_empty(): _gone(who, walked)
 		else: _stand(who, extra[who])
 	for who: String in extra: _room_for(who)
+	_up()
+	p.things["calschair"].look = "" if p.folk.has("Cal") else "It's still warm. There's a dip in it, the shape of somebody."
 	s.between.mark()
 	s.nods.settle()
 	s.cats.settle()
@@ -407,6 +411,31 @@ func _room_for(who: String) -> void:
 	f.position = from
 
 
+## Who's up on something, by the step: [who, what, how high].
+const UP := {"four": ["Otis", "chair", 0.47], "song": ["Walt", "d_ladder", 1.2], "board": ["Walt", "d_ladder", 1.2], "list9": ["Otis", "d_ladder", 0.9]}
+
+func _up() -> void:
+	p.remove("upon")
+	var q: Array = UP.get(G.step_id, [])
+	if q.is_empty() or s.rounds.sandbox.on() or not p.folk.has(q[0]): return
+	var f: Person = p.folk[q[0]]
+	if f.has_meta("going"): return
+	var turn := rad_to_deg(f.rotation.y)
+	var ladder: bool = q[1] == "d_ladder"
+	add(q[1], f.position.x, f.position.z, turn + (180.0 if ladder else 0.0), {}, {"id": "upon", "name": "The ladder" if ladder else "The chair", "free": true, "s": 0.5 if ladder else 1.0, "look": "It's got somebody on it."})
+	f.position.y = p.floor_at(f.position) + q[2]
+
+
+func get_down(who: String) -> void:
+	if p == null or not p.folk.has(who): return
+	var f: Person = p.folk[who]
+	f.position = p.nearest_free(f.position * Vector3(1, 0, 1) + f.facing() * 0.8)
+	f.position.y = p.floor_at(f.position)
+
+
+func stand(who: String, q: Array) -> void: _stand(who, q)
+
+
 func _stand(who: String, q: Array) -> void:
 	var f: Person = p.folk.get(who)
 	var pose: String = q[3] if q.size() > 3 else "stand"
@@ -415,6 +444,7 @@ func _stand(who: String, q: Array) -> void:
 	f.position = p.nearest_free(Vector3(q[0], 0, q[1])) if pose == "stand" else Vector3(q[0], 0, q[1])
 	f.turn(deg_to_rad(q[2]), true)
 	f.pose = pose
+	f.chair = pose == "asleep" and Vector3(q[0], 0, q[1]).distance_to(CHAIR) < 0.5
 
 
 ## The first odd thing anybody could see, if anybody looked. It's on the way from one room to the next.

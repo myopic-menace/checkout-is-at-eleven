@@ -51,18 +51,18 @@ func steps() -> Array:
 func day() -> Array:
 	return [
 		{"id": "work", "goal": "Find something to do", "sub": "Ask Bev, Walt and Doris. There's bound to be something.", "at": ["@Bev", "@Walt", "@Doris"], "hour": 9.5, "do": _work},
-		{"id": "cart", "goal": "Get your cart back", "sub": "It isn't where you left it. Otis is on the desk, and it's daytime.", "at": "@Otis", "hour": 11.0, "do": _cart},
-		{"id": "hang", "goal": "Hang the sign on your door", "sub": "It's light work. It's the only job going.", "at": "hanger", "verb": "Hang it up", "do": _hang},
-		{"id": "go", "goal": "Lie down", "sub": "It's ten past twelve. In the DAY.", "at": "yourbed", "verb": "Lie down, I suppose", "hour": 12.2, "do": _lie}]
+		{"id": "cart", "cart": false, "goal": "Get your cart back", "sub": "It isn't where you left it. Otis is on the desk, and it's daytime.", "at": "@Otis", "hour": 11.0, "do": _cart},
+		{"id": "hang", "cart": false, "goal": "Hang the sign on your door", "sub": "It's light work. It's the only job going.", "at": "hanger", "verb": "Hang it up", "do": _hang},
+		{"id": "go", "cart": false, "goal": "Lie down", "sub": "It's ten past twelve. In the DAY.", "at": "yourbed", "verb": "Lie down, I suppose", "hour": 12.2, "do": _lie}]
 
 
 func evening() -> Array:
 	return [
-		{"id": "up", "goal": "See who's whispering", "sub": "It's past five. There's somebody outside your door. There are several somebodies.", "at": "@Pim", "hour": 17.4, "do": _caught},
-		{"id": "rota", "goal": "Read what's on the wall", "sub": "It's behind the desk. It's always had a coat hung on it.", "at": "rota", "verb": "Read it", "do": _rota},
-		{"id": "form", "goal": "Talk to Maureen", "sub": "She's got something behind her back.", "at": "@Maureen", "do": _form},
-		{"id": "supper", "goal": "Sit down", "sub": "They've put the tables out, in the road. There's a chair with your name on it.", "at": "seat", "verb": "Sit down", "hour": 19.4, "do": _supper},
-		{"id": "night", "goal": "Go to bed", "sub": "You didn't wash up. They wouldn't let you see the sink.", "at": "yourbed", "verb": "Have a look", "hour": 21.5, "do": _fold},
+		{"id": "up", "cart": false, "goal": "See who's whispering", "sub": "It's past five. There's somebody outside your door. There are several somebodies.", "at": "@Pim", "hour": 17.4, "do": _caught},
+		{"id": "rota", "cart": false, "goal": "Read what's on the wall", "sub": "It's behind the desk. It's always had a coat hung on it.", "at": "rota", "verb": "Read it", "do": _rota},
+		{"id": "form", "cart": false, "goal": "Talk to Maureen", "sub": "She's got something behind her back.", "at": "@Maureen", "do": _form},
+		{"id": "supper", "cart": false, "goal": "Sit down", "sub": "They've put the tables out, in the road. There's a chair with your name on it.", "at": "seat", "verb": "Sit down", "hour": 19.4, "do": _supper},
+		{"id": "night", "cart": false, "goal": "Go to bed", "sub": "You didn't wash up. They wouldn't let you see the sink.", "at": "yourbed", "verb": "Have a look", "hour": 21.5, "do": _fold},
 		{"id": "hall", "place": "hall", "goal": "Say goodnight to Room 11", "sub": "Down the hall. Keep going.", "at": "door11", "verb": "Knock", "do": _hall},
 		{"id": "bye", "goal": "Go and see Maureen", "sub": "It's twenty past eleven. In the MORNING.", "at": "@Maureen", "hour": 11.35, "do": _bye}]
 
@@ -71,9 +71,9 @@ func guests(step: String) -> Dictionary:
 	match step:
 		"work": return {"Walt": [44.6, 21.0, 60]}
 		"cart", "hang", "go": return {"Otis": [57.2, 14.2, 330]}
-		"up", "rota", "form": return {"Pim": [53.4, 7.6, 250] if step == "up" else [55.4, 15.4, 330], "Maureen": [54.6, 12.6, 250], "Otis": [55.6, 13.6, 250], "Walt": [57.4, 14.4, 250], "Doris": [59.4, 13.8, 260], "Bev": [59.6, 15.8, 260], "Nell": [57.8, 16.4, 250]}
-		"supper": return {"Maureen": [59.4, 39.2, 0], "Otis": [55.0, 39.0, 0], "Walt": [53.4, 39.2, 0], "Doris": [57.0, 39.0, 0], "Pim": [61.2, 39.2, 0], "Bev": [63.4, 39.0, 0], "Mae": [65.2, 39.2, 0], "Nell": [67.0, 39.0, 0], "Kit": [68.8, 39.2, 0], "Gil": [53.6, 43.4, 180], "Lou": [55.4, 43.6, 180],
-			"Dr. Lindqvist": [57.2, 43.4, 180], "June": [59.0, 43.6, 180], "Mavis": [63.4, 43.6, 180], "Leon": [65.2, 43.4, 180], "Aldo": [67.0, 43.6, 180], "Dotty": [68.8, 43.4, 180], "Reggie": [51.4, 41.4, 90], "The Tide": [71.8, 42.6, 270, 0.9]}
+		"up", "rota", "form": return {"Pim": [53.4, 7.6, 250] if step == "up" else [55.4, 15.4, 330], "Maureen": [54.6, 12.6, 250], "Otis": [53.0, 14.6, 200], "Walt": [57.4, 14.4, 250], "Doris": [59.4, 13.8, 260], "Bev": [59.6, 15.8, 260], "Nell": [57.8, 16.4, 250]}
+		"supper": return {"Maureen": [59.4, 39.2, 0, "sit"], "Otis": [55.0, 39.0, 0, "sit"], "Walt": [53.4, 39.2, 0, "sit"], "Doris": [57.0, 39.0, 0, "sit"], "Pim": [61.2, 39.2, 0, "sit"], "Bev": [63.4, 39.0, 0, "sit"], "Mae": [65.2, 39.2, 0, "sit"], "Nell": [67.0, 39.0, 0, "sit"], "Kit": [68.8, 39.2, 0, "sit"], "Gil": [53.6, 43.4, 180, "sit"], "Lou": [55.4, 43.6, 180, "sit"],
+			"Dr. Lindqvist": [57.2, 43.4, 180, "sit"], "June": [59.0, 43.6, 180, "sit"], "Mavis": [63.4, 43.6, 180, "sit"], "Leon": [65.2, 43.4, 180, "sit"], "Aldo": [67.0, 43.6, 180, "sit"], "Dotty": [68.8, 43.4, 180, "sit"], "Reggie": [51.4, 41.4, 90, "sit"], "The Tide": [71.8, 42.6, 270, 0.9]}
 		"bye": return {"Maureen": [54.4, 20.4, 0]}
 	return {}
 
@@ -92,6 +92,7 @@ func dress(step: String) -> void:
 		"supper":
 			for i in 2: put("d_feast", 57.0 + i * 8.2, 41.3, 0, {}, {"id": "feast%d" % i, "name": "The table", "free": false, "look": "There are four kinds of potato."})
 			put("chair", 61.2, 43.4, 180, {"c": "4a90a0"}, {"id": "seat", "name": "A chair", "look": "It's got your name on it, in chalk."})
+			for q: Array in guests(step).values(): if q.size() > 3 and q[3] is String: put("chair", q[0], q[1], q[2], {"c": "4a90a0"}, {"solid": false})
 			for i in 4: put("bulb", 54.6 + i * 4.4, 41.3, 0, {"lc": "ffc070", "e": 2.2, "r": 8.0}, {"y": 2.4})
 		"bye": s.nights.rabbit()
 
@@ -127,8 +128,8 @@ func _hang(_id: String) -> void:
 
 
 func _lie(_id: String) -> void:
+	await g.to_bed()
 	await g.talk(["You lie on top of the covers, with your shoes over the edge, so as not to make a mark.", "You've got a view of the ceiling. You've done it with a broom every Friday, and you've never once seen it. There's a stain on it like a duck."])
-	g.you.pose = "lie"
 	await g.wait(0.8)
 	Sound.play("squeak", -14.0)
 	await g.talk(["It's all still going on out there. There's a cart. There's a door. There's a plate, going round and round on its edge.", "You sit up.", ["Bev", "(from across the street) I'VE GOT IT!"], "You lie down.", "You'll just shut your eyes. You won't sleep. You'll only be a minute."])
@@ -319,16 +320,30 @@ func _stood(_id: String) -> void:
 func _in(_id: String) -> void:
 	await g.talk(["You sit on the edge of it. You take your shoes off, and you put them side by side.", ["You", "What if somebody needs something?"], ["Odette", "Then I'll be here. I've got nowhere to be. You showed me how."]])
 	g.you.visible = false
-	g.cart.visible = false
+	g.cart.position = Vector3(28.4, 0, 40.0) # out from in front of it
+	g._trail = []
 	g.cam(node("bed"), 9.0)
 	await g.play(Tucked.new({}))
 	Sound.play("whale", -14.0, 1.2)
-	await g.talk(["At the far end of the town, very slowly, two hills come up.", "They're your feet.", "There's a sort of a sigh, from all the little chimneys. It's got warm. All down the streets, one after another, they're putting out the lamps that they'd left on for you.", ["The List", "...that's everything..."], "It's folded itself up on the end of the bed. It's folded itself into a rabbit."])
+	var feet := add("x_feet", 32.0, 3.6, 0, {}, {"free": true})
+	feet.position.y = -6.0
+	g.cam(Vector3(33.5, 0, 9.5), 24.0)
+	feet.create_tween().tween_property(feet, "position:y", 0.0, 4.0 if g.robot == null else 0.05).set_trans(Tween.TRANS_SINE)
+	var out := func(k: float) -> void:
+		g.stage.dim = func(x: float) -> float: return clampf((x - k) * 0.3, 0.12, 1.0)
+		g.stage.relight()
+	await g.talk(["At the far end of the town, very slowly, two hills come up.", "They're your feet."])
+	g.create_tween().tween_method(out, -4.0, 66.0, 6.0 if g.robot == null else 0.05)
+	await g.talk(["There's a sort of a sigh, from all the little chimneys. It's got warm. All down the streets, one after another, they're putting out the lamps that they'd left on for you."])
+	g.cam(node("bed"), 9.0)
+	if node("@The List"): node("@The List").visible = false
+	add("x_rabbit", 32.0, 38.6, 30, {}, {"free": true, "s": 1.2}).position.y = 0.75
+	await g.talk([["The List", "...that's everything..."], "It's folded itself up on the end of the bed. It's folded itself into a rabbit."])
 	G.done("dream_" + key)
 	Sound.play("win", -6.0)
 	await g.ui.fade(1.0, 1.4, Color("fff4dc"))
 	g.you.visible = true
-	g.cart.visible = true
+	g.stage.dim = Callable()
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
 
@@ -336,8 +351,13 @@ func _in(_id: String) -> void:
 # ---------------------------------------------------------------- the evening
 
 func _caught(_id: String) -> void:
+	await g.to_bed()
+	g.cam(Vector3(52.6, 0, 8.4), 10.0)
 	await g.talk(["You don't move. You've got a cover on you, and you know that you got in on top of it.", ["Pim", "(whispering) I can't do the EARS. They keep going to be a duck."], ["Walt", "(whispering) Fold it over. No, over the other... that's its foot."], ["Bev", "(whispering) Is it SUPPOSED to have a foot?"], ["You", "..."], ["You", "Hello."],
 		"There's a towel in the air. It comes down.", ["Pim", "It's not me!"], ["Pim", "It's only me THURSDAYS!"], "The door opens the rest of the way. They're all behind it. It isn't a very wide door, and they'd all been leaning.", ["You", "It was YOU."], ["Doris", "Which one of us, dear?"], "You look at them. They look at their feet. There are a lot of slippers.", ["Maureen", "Oh, take the coat off it, Otis. Let them see."]])
+	g.jump = 0.0
+	g.put_you(Vector3(52.8, 0, 6.6), 20)
+	g.cam_back()
 
 
 func _rota(_id: String) -> void:
@@ -362,13 +382,17 @@ func _form(_id: String) -> void:
 
 
 func _supper(_id: String) -> void:
-	g.cam(Vector3(61, 1, 41.4), 15.0)
+	g.you.position = Vector3(61.2, 0, 43.4)
+	g.you.turn(PI, true)
+	g.you.pose = "sit"
+	g.cam(Vector3(62.4, 0, 42.8), 16.0)
 	await g.talk(["It's got your name on it, in chalk. You sit down.", "You get up, to give Mae a hand with the pie. Nineteen people say \"SIT\".", "You sit down.", ["Mae", "I've done you a bit of everything. It's the only way that I know how to say it."], "Somebody passes the potatoes. They come to you FIRST. You hold on to them for a while. You're not sure what happens next.", ["Doris", "You put some on your plate, dear."]])
 	await g.talk([["Nell", "There's mail. The blue one's damp. \"Dear all, I'm at Portugal. I did one very slow one, just for me. Nobody noticed. It was WONDERFUL.\""], "It's a clear night. The moon's come up a bit early. It isn't looking. It's got its eyes shut. You can tell it's only being polite.", "And one snowflake comes down out of nowhere at all, and lands on the butter, and stays there.", ["Pim", "It's not even COLD."], ["Aldo", "Say hello, then!"]])
 	await g.talk([["Maureen", "I don't do speeches."], "She gets up. She holds on to the back of the chair.", ["Maureen", "There's a board of hooks behind that desk. My great-grandmother put it up. There's a key on it for everybody who's ever only been staying the night."], ["Maureen", "I put up another one this morning. It's just a nail. I've written a zero over it."], ["Maureen", "It's not for a guest, that one. And it isn't for the staff."],
 		"She sits down. Then she gets up again.", ["Maureen", "It's so you know you live here. That's all. Eat your potatoes."]])
 	Sound.play("cheer", -10.0)
 	await g.talk(["Somebody starts on button eleven. Everybody knows how it finishes, now. The hills do the low part, both of them, and they only move one fence.", "You don't do the plates."])
+	g.you.pose = "stand"
 	g.cam_back()
 
 
@@ -381,7 +405,7 @@ func _fold(_id: String) -> void:
 	await g.talk([["She's asleep in the chair in the office, with her shoes on. She was only going to be a minute.", "You get the good blanket out of the cupboard that's supposed to be empty. You make the bed around her."], ["There's a flashlight on under the covers, and somebody's writing. By the time you've put the rabbit down, it's stopped, and the pencil's rolling across the floor.", "You take the helmet off. You put it where a hand would find it."],
 		["He's flat on his back, with his mouth open, in the middle of the night, like anybody. He's got his hands in his pajama pockets.", "You put it on his chest. It goes up. It goes down."]][i])
 	await g.talk(["You write it on the roster. There's a space.", "Then you go to bed. You don't think about anything. You only notice that afterward."])
-	g.you.pose = "lie"
+	await g.to_bed()
 	Sound.play("sleep")
 	await g.wait(0.8)
 	await g.ui.fade(1.0, 1.2)

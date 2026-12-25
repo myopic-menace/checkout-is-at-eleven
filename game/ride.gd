@@ -37,6 +37,10 @@ func tick(dt: float, running: bool) -> void:
 		off()
 		_ran = 0.0
 		return
+	if not g.story.now.get("cart", true) and G.place == "town": # it's got its brake on
+		if on: off()
+		fetched = false
+		return
 	if not on:
 		_ran = _ran + dt if running and g.you.speed > Game.RUN * g.boost * 0.8 else 0.0
 		if _ran > AFTER: _hop_on()

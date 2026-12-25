@@ -758,6 +758,7 @@ func show_off(what: Variant, zoom := 0.0) -> void:
 
 func cam_back() -> void:
 	stage.watch = null
+	stage.haze = 1.0
 	if place.from_ != Vector3.INF:
 		place.from_ = Vector3.INF
 		place.look_round(you.position)
@@ -1156,9 +1157,89 @@ func use(id: String) -> void:
 	_face(id)
 	if id.begins_with("@") and place.folk.has(id.substr(1)):
 		var p: Person = place.folk[id.substr(1)]
+		await _out_of_the_way(p)
 		if p.pose not in ["sit", "lie", "asleep", "type"]: p.face_to(you.position)
+	elif id.begins_with("@") and is_instance_valid(place.things[id].node): await _out_of_the_way(place.things[id].node)
+	elif id == "bed" and place.things[id].node: _cart_off(place.things[id].node.position)
 	await story.use(id)
 	busy -= 1
+
+
+## You're both there to be seen, when somebody's got something to say. If you'd be stood right in front of them, or the cart would, you go round to one side first.
+func _out_of_the_way(p: Node3D) -> void:
+	if robot or riding or aloft or absf(p.position.y - you.position.y) > 0.6: return
+	var near_ := stage.cam.global_basis.z * Vector3(1, 0, 1) # toward whoever's playing
+	near_ = near_.normalized()
+	var right := stage.cam.global_basis.x
+	var from := you.position - p.position
+	if absf(from.dot(near_)) > 0.1 and absf(from.dot(right)) < 0.7: # behind them's no better
+		var way := signf(from.dot(right)) if absf(from.dot(right)) > 0.05 else 1.0
+		for side: float in [way, -way]:
+			var to := p.position + right * side * 1.05 + near_ * 0.25
+			if place.hits(to, 0.25) or not place.clear(you.position, to) or absf(place.floor_at(to) - place.floor_at(you.position)) > 0.3: continue
+			if place.folk.values().any(func(f: Person) -> bool: return f != p and f.position.distance_to(to) < 0.6): continue
+			await _sidle(to)
+			break
+	you.face_to(p.position)
+	cart_aside(p)
+
+
+## The cart, out from in front of whoever's talking.
+func cart_aside(p: Node3D) -> void:
+	if robot or not cart.visible or riding or ride.on: return
+	var near_ := (stage.cam.global_basis.z * Vector3(1, 0, 1)).normalized()
+	var right := stage.cam.global_basis.x
+	var from := (_trail[0] if not _trail.is_empty() and _trail[0].distance_to(p.position) < cart.position.distance_to(p.position) else cart.position) - p.position # it may still be rolling up
+	if from.length() > 3.0 or from.dot(near_) < -0.2 or absf(from.dot(right)) > 1.3: return
+	var mine := signf((you.position - p.position).dot(right))
+	var spot := you.position + right * (mine if mine != 0.0 else 1.0) * 1.5
+	if place.hits(spot, 0.4): spot = you.position + near_ * 1.9
+	if place.hits(spot, 0.4) or absf(spot.x - p.position.x) + absf(spot.z - p.position.z) < 1.2: return
+	_park(spot)
+
+
+## It was behind you, and that's where the bed is.
+func _cart_off(bed: Vector3) -> void:
+	if robot or not cart.visible or riding or ride.on or (cart.position - bed).length() > 2.0: return
+	var away := (you.position - bed) * Vector3(1, 0, 1)
+	away = away.normalized() if away.length() > 0.1 else Vector3(-0.7, 0, 0.7)
+	for turn: float in [0.0, 0.8, -0.8, 1.4, -1.4]:
+		var spot := you.position + away.rotated(Vector3.UP, turn) * 1.4
+		if spot.distance_to(bed) < 2.2 or place.hits(spot, 0.4) or absf(place.floor_at(spot) - place.floor_at(you.position)) > 0.3: continue
+		_park(spot)
+		return
+
+
+func _park(spot: Vector3) -> void:
+	_trail = [spot, you.position]
+	cart.create_tween().set_trans(Tween.TRANS_SINE).tween_property(cart, "position", Vector3(spot.x, cart.position.y, spot.z), 0.35)
+
+
+## Up onto your own bed, if it's there, and flat on your back.
+func to_bed() -> void:
+	if place and place == story.town.p and place.things.has("yourbed"):
+		cart_aside(place.things["yourbed"].node)
+		_cart_off(place.things["yourbed"].node.position)
+		await leap(Vector3(51.5, 0, 5.75), 0.6, 0.35)
+		if place.things.has("rabbit"): place.things["rabbit"].node.visible = false # it goes on the floor, for the night
+		jump = 0.46
+		you.turn(0.0, true)
+	you.pose = "lie"
+
+
+## A step or two sideways, and no more.
+func _sidle(to: Vector3) -> void:
+	var t := 0.0
+	while t < 0.8:
+		var d := (to - you.position) * Vector3(1, 0, 1)
+		var dt := get_process_delta_time()
+		if d.length() < 0.06: break
+		you.speed = 3.4
+		you.position += d.limit_length(3.4 * dt)
+		you.turn(atan2(d.x, d.z))
+		t += dt
+		await get_tree().process_frame
+	you.speed = 0.0
 
 
 # ---------------------------------------------------------------- buttons

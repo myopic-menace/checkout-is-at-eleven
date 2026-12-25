@@ -76,20 +76,49 @@ func guests(here: Dictionary) -> void:
 	if st in ["nine", "room5c", "lou", "room9c"]: here.Reggie = []
 	match st:
 		"vera": here.Vera = [21.4, 15.8, 30]
-		"mavis": here.Mavis = [15.4, 28.6, 60]
+		"mavis": here.Mavis = [15.6, 26.4, 60]
+		"song":
+			here.Kit = [80.5, 37.0, 20]
+			here.Walt = [77.4, 37.6, 60]
+			here.Mavis = [82.4, 38.2, 340]
 		"lunch", "plates":
 			for q: Array in [["June", 66.2, 34.2, 180], ["Sol", 66.2, 32.6, 0], ["Burt", 62.8, 32.6, 0], ["Imani", 62.8, 34.2, 180]]: here[q[0]] = [q[1], q[2], q[3], "sit"]
 		"sol2": here.Sol = [17.6, 19.6, 60]
 		"aldo": here.Aldo = [45.0, 15.8, 30]
+		"ears": # nobody's in front of the boxes
+			here.Sol = [55.6, 41.2, 300]
+			here.Flo = [50.6, 41.0, 40]
 		"lou": here.Lou = [27.0, 16.0, 30]
 		"board": here.Walt = [36.2, 36.6, 330]
 		"reggie": here.Reggie = [35.0, 16.0, 30]
 
 
-func tick(_dt: float) -> void:
+func tick(dt: float) -> void:
+	_brian(dt)
 	if g.place and g.place.things.has("bigpillow") and G.step_id in ["lead", "sleep9"]:
 		var n: Node3D = g.place.things["bigpillow"].node
 		if n.visible: n.visible = false
+
+
+var _cloud: Node3D
+
+## About an armchair wide. It came out of Room 12 with Aldo, and it's gone wherever he has ever since.
+func _brian(dt: float) -> void:
+	var t := s.town
+	var p := t.p
+	var him: Person = p.folk.get("Aldo") if p and is_instance_valid(p) and g.place == p else null
+	if him == null or not s.past("room12b") or s.rounds.sandbox.on():
+		if is_instance_valid(_cloud): _cloud.visible = false
+		return
+	var over := him.position + Vector3(0, 1.42 + sin(Time.get_ticks_msec() / 900.0) * 0.05, 0)
+	if not is_instance_valid(_cloud) or _cloud.get_meta("town", null) != p:
+		_cloud = t.add("d_cloud", over.x, over.z, 45, {"c": "f0f2fa"}, {"free": true, "s": 0.52})
+		_cloud.set_meta("always", true)
+		_cloud.set_meta("town", p)
+		for l: OmniLight3D in _cloud.find_children("*", "OmniLight3D", true, false): l.visible = false # it's shade
+		_cloud.position = over
+	_cloud.visible = him.is_visible_in_tree()
+	_cloud.position = _cloud.position.lerp(over, minf(1.0, dt * 2.6)) if _cloud.position.distance_to(over) < 6.0 else over
 
 
 # ---------------------------------------------------------------- day seven
@@ -173,13 +202,33 @@ func _list4(_id: String) -> void:
 	await g.talk([["Otis", "It's checked off three. It's put a little star by the goose."], "\"4. THERE WAS A SONG. SOMEBODY USED TO SING IT. I CAN ONLY GET THE FIRST BIT.\"", "Under that it's drawn some music. It's drawn it on the wallpaper. The notes are the size of dinner plates.", ["Otis", "Hm hm hmmm, hm... I know that. Why do I know that? I'm from Phoenix."], ["You", "It's button eleven."], ["Otis", "It's all button eleven."]])
 
 
+## Out on their steps, for the end of the song.
+const OUT := {"Bev": [64.6, 37.0, 20], "Mae": [63.2, 37.2, 30], "Pim": [59.4, 37.4, 40], "Imani": [67.0, 37.4, 10], "Burt": [61.0, 39.4, 60], "Sol": [57.4, 39.6, 60], "June": [71.4, 37.6, 0], "Leon": [73.4, 39.2, 330],
+	"Vera": [76.0, 38.4, 330], "Reggie": [78.4, 39.6, 330], "Doris": [68.6, 39.6, 10], "Dr. Lindqvist": [84.6, 38.0, 300], "Lou": [86.4, 39.6, 300], "Dotty": [65.0, 40.2, 20], "Aldo": [75.0, 40.8, 330]}
+
+
+func _humming(l: Array) -> void:
+	for i in l.size():
+		if s.town.p.folk.has(l[i]): g.create_tween().tween_callback(func() -> void: if is_instance_valid(s.town.p.folk.get(l[i])): g.ui.bark(s.town.p.folk[l[i]], "Hm hm hmmm, hm...", Cast.ink(l[i]), 2.1)).set_delay(0.3 + i * 0.9)
+
+
 func _song(_id: String) -> void:
-	await g.talk([["Bev", "That old thing? My mother sang it. Her mother sang it. It's what you hum when you're wiping down."], ["Bev", "I never knew it had words. I never knew it had an end. It just goes around."], "She puts down the cloth. She hums it. Mae comes in on the second line, through the hatch.", "Then there's Kit in the shop doorway, and Walt, on a ladder, and Mavis, with her ears in.", ["Mavis", "You do the stick, dear. You're ever so good."]])
+	var bev: Array = [["Bev", "That old thing? My mother sang it. Her mother sang it. It's what you hum when you're wiping down."], ["Bev", "I never knew it had words. I never knew it had an end. It just goes around."], "She puts down the cloth. She hums it. Mae comes in on the second line, through the hatch."]
+	await g.talk(bev)
+	if g.robot == null:
+		g.show_off(Vector3(80.0, 0, 38.8), 12.0)
+		_humming(["Kit", "Walt", "Mavis"])
+	await g.talk(["Then there's Kit in the shop doorway, and Walt, on a ladder, and Mavis, with her ears in.", ["Mavis", "You do the stick, dear. You're ever so good."]])
 	Sound.music("")
 	await g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [3, 4, 5, 6], "grow": true}))
 	Sound.play("whale", -6.0, 0.6)
 	g.stage.shake = 0.4
+	if g.robot == null:
+		for who: String in OUT: s.town.stand(who, OUT[who])
+		g.show_off(Vector3(70.0, 0, 41.4), 20.0)
+		_humming(["Pim", "Burt", "Bev", "Leon", "Vera", "Kit"])
 	await g.talk(["All down the street, people have come out on their steps. The goose is doing it. The ICE MACHINE'S doing it.", "And at the end, where it always just goes around again, something under the road doesn't.", "It does the last line, a bit flat, and it stops on the way up, with one foot in the air.", "Nobody goes around again. The whole street's leaning forward.", ["Bev", "...Well, it can't leave it THERE."]])
+	g.cam_back()
 
 
 func _hall7(_id: String) -> void:
@@ -319,6 +368,7 @@ func _board(_id: String) -> void:
 	await g.play(it)
 	G.flags["board"] = it.words.strip_edges() if it.words.strip_edges() != "" else "COME IN"
 	hang_board()
+	s.town.get_down("Walt")
 	Sound.play("chime")
 	await g.talk(["He hangs it under the other two, and gets down, and you both stand back, and read it with your heads on one side.", ["Walt", "\"%s.\"" % G.flags.board], ["Walt", {0: "I'd come in.", 1: "You can't say fairer than dry.", 2: "I'd still come in. I'd just stand near the door."}.get(i if G.flags.board in SAYS else 3, "Well, I've never seen THAT on a motel. That's how they'll know which one it is.")], ["Walt", "They'll see that all right. I've put the good bulbs in."]])
 
@@ -407,10 +457,29 @@ func _on_your_bed(yes: bool) -> void:
 	elif not yes and t.p.things.has("bedpill"): t.p.remove("bedpill")
 
 
+const HALL_DOOR := Vector3(4.5, 0, 26.2)
+
+## She's as wide as the hallway, so you're the one who gets out of the way.
+func _comes_along() -> Node3D:
+	if g.robot: return null
+	var her := g.place.put("d_hugepillow", 4.5, 40.0, 0, {"tilt": 0.0, "roll": 0.0}, {"s": 0.36, "free": true})
+	her.set_meta("always", true)
+	her.create_tween().tween_property(her, "position:z", 31.6, 2.6).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	return her
+
+
 func _hall9(_id: String) -> void:
-	await g.talk(["You don't have to lead her. She knows the way. She goes ahead of you down the carpet, brushing both walls.", "You knock.", ["Room 11", "...hello..."], ["You", "We've brought you something. It's only a loan."]])
+	var her := _comes_along()
+	await g.talk(["You don't have to lead her. She knows the way. She comes down the carpet to the door by herself, brushing both walls.", "You knock.", ["Room 11", "...hello..."], ["You", "We've brought you something. It's only a loan."]])
 	Sound.play("creak", -6.0, 0.6)
-	await g.talk(["The door opens. It opens further than it's ever done.", "It's dark, and it's warm, and it smells of rain and wool. There's an arm. It goes back a long way. You can't see the shoulder. There's some weather in between.", "She doesn't wait to be asked. She goes in, and she gets under it, and turns around three times.", "The arm comes down. It comes down so slowly that you could have made a cup of tea.",
+	await g.talk(["The door opens. It opens further than it's ever done.", "It's dark, and it's warm, and it smells of rain and wool. There's an arm. It goes back a long way. You can't see the shoulder. There's some weather in between."])
+	if her:
+		var t := her.create_tween().set_trans(Tween.TRANS_SINE)
+		t.tween_property(her, "scale", Vector3(0.16, 0.42, 0.42), 0.5)
+		t.tween_property(her, "position", Vector3(HALL_DOOR.x, 0, HALL_DOOR.z - 0.4), 1.2)
+		t.parallel().tween_property(her, "scale", Vector3(0.05, 0.3, 0.05), 1.2)
+		t.tween_callback(her.queue_free)
+	await g.talk(["She doesn't wait to be asked. She goes in, and she gets under it, and turns around three times.", "The arm comes down. It comes down so slowly that you could have made a cup of tea.",
 		["Room 11", "..."], ["Room 11", "...oh, she's WARM..."], "It's quiet for such a long time that you think it's dropped off.", ["Room 11", "...i did have one of these. they gave it to me. they said, you have it, i've got my coat..."], ["Room 11", "...is it still on? the light..."], ["You", "It's still on."], ["Room 11", "...then i'll just shut my eyes a minute..."]])
 	Sound.play("sleep", 0.0, 0.6)
 	await g.talk(["In.", "Out.", "You pull the door to, the way you do, so there's a bit of light left down the side.", "And under your feet, not in the hall, not in the motel, out past the fence that isn't there anymore, as softly as anything that size has ever done anything:"])

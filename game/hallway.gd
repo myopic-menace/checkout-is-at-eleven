@@ -435,6 +435,7 @@ func _push(_id: String) -> void:
 	if is_instance_valid(_load):
 		var to := 57.0 - 9.0 * k
 		if g.robot == null:
+			g.cam(_load)
 			var t := _load.create_tween()
 			t.tween_property(_load, "scale", Vector3(0.3, 0.44, 0.36), 0.25)
 			t.tween_property(_load, "position:z", to, 1.1).set_trans(Tween.TRANS_BACK)
@@ -442,14 +443,20 @@ func _push(_id: String) -> void:
 			await t.finished
 		else: _load.position.z = to
 		p.things["pillow"].at = Vector3(MID, 0, to + 1.4)
+		if g.robot == null: g.show_off(_load)
 	G.flags["h9"] = k + 1
 	await g.talk([["She's stuck. She's got a wall on each side of her, and she's trying to look as if she'd meant to stop here.", "You put your shoulder in, and you push. It's like moving a cloud up a sleeve."],
 		["That's another four doors. There's a feather coming out of the keyhole of every one of them.", ["You", "Breathe in."], "She breathes in. All the wallpaper goes with her."],
 		["She's got the idea now. She does a sort of shimmy.", "The shoes have come up to watch. They're not helping. They're giving it a lot of thought."]][mini(k, 2)])
-	if k + 1 < 3: return
-	p.remove("pillow")
+	if k + 1 < 3:
+		g.cam_back()
+		return
 	Sound.play("pop", -2.0, 0.6)
+	g.cam_back()
+	if g.robot == null and is_instance_valid(_load): _load.create_tween().tween_property(_load, "position:z", END + 3.0, 5.0).set_trans(Tween.TRANS_SINE)
 	await g.talk(["And she's through, all at once, like a cork. She goes off down the carpet by herself, with her tag up."])
+	g.cam_back()
+	p.remove("pillow")
 	await s.advance()
 
 

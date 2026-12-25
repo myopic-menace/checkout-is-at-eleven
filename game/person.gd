@@ -9,6 +9,7 @@ var speed := 0.0 # metres a second, for the legs
 var sneaking := false
 var talking := 0.0
 var who := ""
+var chair := false # asleep in one, and not on the ground
 var tall := 1.0
 
 var _t := randf() * 10.0
@@ -587,6 +588,11 @@ func _process(dt: float) -> void:
 			head = Vector3(0.5 + breathe * 0.05, 0, 0.25)
 			l0 = Vector3(-1.4, 0, -0.2); l1 = Vector3(-1.4, 0, 0.2); s0 = Vector3.ZERO; s1 = Vector3.ZERO
 			a0 = Vector3(0, 0, -0.15); a1 = Vector3(0, 0, 0.15); tor.x = 0.1
+			if chair:
+				hip.y = 0.47
+				l0 = Vector3(-1.5, 0, -0.1); l1 = Vector3(-1.5, 0, 0.1); s0.x = 1.35; s1.x = 1.35
+				a0 = Vector3(-0.55, 0.3, 0.05); a1 = Vector3(-0.55, -0.3, -0.05); f0.x = -0.9; f1.x = -0.9
+				tor.x = -0.12
 		"arms":
 			a0 = Vector3(-0.75, 0.6, 0.5); a1 = Vector3(-0.75, -0.6, -0.5); f0.x = -1.7; f1.x = -1.7
 		"hips":

@@ -922,7 +922,7 @@ func tick(dt: float, at: Vector3) -> void:
 			leaf.get_child(0).position.x = e * 0.92
 		else:
 			leaf.get_child(0).rotation.y = e * 1.65
-	var r := room_of(at)
+	var r := room_of(at if from_ == Vector3.INF else from_) # a roof comes back on when you're being shown it from outside
 	var hs: String = rooms[r].house if r >= 0 else ""
 	if r != inside:
 		inside = r

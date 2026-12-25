@@ -195,6 +195,7 @@ func _speech(_id: String) -> void:
 	node("bed").visible = false
 	for i in 5: node("flame%d" % i).visible = false
 	g.cam(Vector3(45, 13, 45), 17.0)
+	if p.folk.has("Reggie"): g.cart_aside(p.folk.Reggie)
 	await g.talk(["Everybody's here. The Groom has turned around. So has The Bride. They've been looking at each other for some time.", ["The Bride", "You've got a little spoon-mark on your ear."], ["The Groom", "You've got a DIMPLE. I've been standing next to a DIMPLE."], ["Reggie", "Ahem. If I may. I have a speech."], "He looks in one pocket. He looks in the other. He looks at the two of them.", ["Reggie", "..."], ["Reggie", "I seem to have only the one about a goat."]])
 	var i := await g.ask("Reggie", "(whispering) You there. In the apron. What does one actually SAY?", ["\"Say what you'd want somebody to say.\"", "\"Sit down, Reggie. Stay for the dancing.\"", "\"The goat one. Everybody likes a goat.\""])
 	if i == 2: await g.talk([["Reggie", "Very well. There was once a goat, and it stood next to another goat for eleven years, and it never once turned its head."], ["Reggie", "And it was a DAMN fool."], "That's the whole of it. There isn't a dry bun in the house.", "Near the back, a goat turns its head. Mavis brought it. It's never been to a wedding."])

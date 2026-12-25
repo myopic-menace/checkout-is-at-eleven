@@ -1966,7 +1966,7 @@ func clicking() -> void:
 	await frames(90)
 	await click.call(g.stage.to_screen(g.place.things["@Maureen"].at + Vector3(0, 0.7, 0)))
 	for i in 200:
-		if g.busy > 0: break
+		if g.ui.talk.visible: break
 		await frames(1)
 	check(g.ui.talk.visible, "a click on somebody goes over and talks to them")
 	await click.call(g.stage.size / 2.0)
