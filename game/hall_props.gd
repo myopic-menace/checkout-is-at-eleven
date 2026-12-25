@@ -116,6 +116,22 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 13: m.at(v(0, 3.05, 0.1), v(62, 0, 0)).at(v(sin(i * TAU / 13) * 0.75, 3.1 + cos(i * TAU / 13) * 0.62, 0.12 - cos(i * TAU / 13) * 0.36), v(-30, 0, -i * 360.0 / 13)).ball(v(0, 0, 0), v(0.2, 0.46, 0.07), WHITE, 0, 0.35, 6, 9).at()
 			m.ball(v(0, 3.1, 0.2), v(0.36, 0.34, 0.24), Color("ffc840"), 0, 0.5, 8, 12)
 			m.light(v(0, 3.4, 2.0), Color("fff0c0"), 1.6, 8.0)
+		"hw_print": # one finger, on the top of a swimming pool
+			m.size = v(0, 0, 0)
+			for i in 6:
+				var a := 0.28 + i * 0.3
+				for j in 22:
+					if (j * 7 + i * 5) % 11 == 0: continue # they're never all joined up
+					var b := j / 22.0 * TAU
+					var c2 := (j + 1) / 22.0 * TAU
+					m.bar(v(cos(b) * a * 1.5 + i * 0.05, 0, sin(b) * a), v(cos(c2) * a * 1.5 + i * 0.05, 0, sin(c2) * a), 0.055, Color("e8f8ff"), 0, 0.5)
+		"hw_tape": # all of nine feet
+			m.size = v(0, 0, 0)
+			m.box(v(-3.0, 0, 0), v(6.0, 0.02, 0.16), Color("f0d040"), 0, 0.25).soft(v(0.1, 0.05, 0), v(0.3, 0.26, 0.2), 0.05, Color("c84a3a"))
+			for i in 19: m.box(v(-0.3 - i * 0.3, 0.015, 0.04 if i % 3 else 0.0), v(0.03, 0.01, 0.08 if i % 3 else 0.16), INKY)
+		"hw_cup": # and a saucer. It isn't rattling
+			m.size = v(0, 0, 0)
+			m.cyl(v(0, 0, 0), 0.07, 0.1, 0.13, WHITE, 0, 0.1, 10).bar(v(0.1, 0.1, 0), v(0.16, 0.06, 0), 0.018, WHITE).cyl(v(0, 0.1, 0), 0.085, 0.085, 0.02, Color("6a4028"), 0, 0, 10)
 		"hw_hem": # the edge of a blanket, long enough for everybody who's got hold of it
 			m.size = v(0, 0, 0)
 			var hem := ["6a4a7a", "4a5a8a", "a84a5a", "4a7a6a", "b08a4a", "5a4a78"]
