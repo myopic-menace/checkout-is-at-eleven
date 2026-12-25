@@ -154,7 +154,7 @@ func _slice(id: String) -> void:
 	Sound.play("munch")
 	await g.talk({"@Bev": [["Bev", "I was only passing. What do I owe you?"], ["You", "Nothing."], ["Bev", "..."], "She has a bite. She holds on to the tree.", ["Bev", "Hon. I've been putting SUGAR on these."]],
 		"@Pim": [["Pim", "Is it a story?"], ["You", "It's a pear."], ["Pim", "(it's a while before Pim can talk) ...It's a FRONT PAGE."]], "@Lou": [["Lou", "Not meant to eat on the trail."], ["You", "It's ten minutes. Then it's soup."], ["Lou", "...I'm off the trail."], "She sits down where she is. She's got juice on her badge."],
-		"@Mavis": [["Mavis", "Is it a soft one, dear? I've not got my teeth in."], ["Mavis", "OH. Oh, it doesn't NEED teeth. It's like eating a TUNE."]]}[id])
+		"@Mavis": [["Mavis", "Is it a soft one, dear? I've not got my teeth in."], ["Mavis", "OH. Oh, it doesn't NEED teeth. It's like eating a TUNE."], "She's brought the goat. The goat's had the plate."]}[id])
 
 
 func _free(_id: String) -> void:

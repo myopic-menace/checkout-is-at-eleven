@@ -103,6 +103,7 @@ func _peak(_id: String) -> void:
 	await g.talk([["The Smallest Mountain", "I was! I was singing!"], ["You", "Were you?"], ["The Smallest Mountain", "...I was doing the mouth."], ["The Smallest Mountain", "I'm not really a mountain. I'm a hill with a good coat. I keep down, and I do the mouth, and nobody's said anything. They'll HEAR."]])
 	var i := await g.ask("You", "(It's got snow on its boots. It's trying to look taller.)", ["\"I've only been doing this a week.\"", "\"They can't hear you. That's why they stopped.\"", "\"Mavis thought it was a raffle.\""])
 	await g.talk([["The Smallest Mountain", ["A week? And they let you wave the STICK?", "They stopped... for ME?", "...Did she win?"][i]], ["The Smallest Mountain", "There's a note in the middle nobody does. I hear it every time. I thought everybody could hear it, and they were being polite."], ["You", "I think that one's yours."], ["The Smallest Mountain", "..."], ["The Smallest Mountain", "Will you look at me when it's nearly my go? Not a big look."]])
+	G.flags["choir_told"] = i
 
 
 ## She does it as well. She's done it for years.
@@ -172,6 +173,7 @@ func _second(_id: String) -> void:
 	g.cam(Vector3(AT[0][0], 4, AT[0][1] + 4.0), 34.0)
 	await g.wait(1.2)
 	await g.talk(["The bass opens one eye. It clears its throat. A road closes, somewhere.", "\"Pink ticket,\" it says. \"Number forty-one.\"", ["Mavis", "That's ME!"], "It WAS a raffle. First prize is the goat."])
+	if int(G.flags.get("choir_told", -1)) == 2: await g.talk([["The Smallest Mountain", "(from a very long way up) She WON! You said! Did she WIN? She WON!"]])
 	g.cam_back()
 
 

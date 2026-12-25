@@ -230,7 +230,9 @@ func _little(_id: String) -> void:
 		"It's burnt at one end and raw in the middle, and it's got a thumbprint in it. It's quite a small thumb."])
 	var i := await g.ask("The Little Pancake", "Can you tell what I'm meant to be?", ["Ohio?", "A mitten?", "A very good pancake."])
 	await g.talk([[["The Little Pancake", "Everybody says Ohio. I looked Ohio up. I don't think I'm Ohio."]], [["The Little Pancake", "Ooh. I hadn't had mitten."]], [["The Little Pancake", "...Oh. Thank you. I'm meant to be something, though. Somebody tried really hard."]]][i])
+	var guess := i
 	await g.talk([["The Little Pancake", "I can't do hills. I can do bounces, if somebody else goes first."]])
+	G.flags["duck_guess"] = guess
 
 
 func _top(_id: String) -> void:
@@ -311,7 +313,7 @@ func _serve(_id: String) -> void:
 		t.tween_property(n, "position:y", 6.82, 0.15 if g.robot == null else 0.01)
 		n.rotation.y = 0.5 # it's shown to him from its best side
 	await g.wait(0.7)
-	await g.talk([["The Little Pancake", "Number one. Sorry about the wait."], "Harlan doesn't pick up his fork. He doesn't do anything at all, for a bit.", ["Harlan", "That's a duck."], ["The Little Pancake", "...I'm a DUCK?"],
+	await g.talk([["The Little Pancake", "Number one. Sorry about the wait."], "Harlan doesn't pick up his fork. He doesn't do anything at all, for a bit.", ["Harlan", "That's a duck."], ["The Little Pancake", "...I'm a DUCK?"], ["The Little Pancake", ["I looked OHIO up!", "I'd gotten used to mitten.", "Somebody told me I was a very good pancake. I'm not even a PANCAKE!"][clampi(int(G.flags.get("duck_guess", 0)), 0, 2)]],
 		["Harlan", "That's the bill. We'd run out of blueberries, so one of the eyes is a raisin."], ["Harlan", "There was a chair pushed up to the stove. There was flour on the DOG. And I'd got my keys in my hand."],
 		["Harlan", "I said, \"That's great. Stick it in a napkin, I'll have it on the way.\""], "He looks down at the chair he's sitting in.", ["Harlan", "It was on the dash till Amarillo. I told everybody it was delicious."]])
 	var i := await g.ask("The Little Pancake", "Well, go ON, then. Quick. While I'm still a duck.", ["Pull up a chair.", "Hold his keys for him."])
