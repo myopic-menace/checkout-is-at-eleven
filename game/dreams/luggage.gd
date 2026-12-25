@@ -123,12 +123,12 @@ func _odette(_id: String) -> void:
 	g.cam(Vector3(66, 2, 32), 44.0)
 	await g.talk(["Room 9 has a line. The line has a gift shop."])
 	g.cam_back()
-	await g.talk([["Odette", "Are you staff? Finally. They've lost my case."], ["You", "What's in it?"], ["Odette", "Everything. Sixty-one countries. I've a flight to Lisbon, and then one to somewhere after Lisbon, and I can't go without it. I never go without it."], ["You", "What was the best one?"], ["Odette", "The best what?"], ["You", "Country."],
+	await g.talk([["Odette", "Are you staff? Finally. They've lost my case."], ["You", "What's in it?"], ["Odette", "Everything. Sixty-one countries. I've got a flight to Lisbon, and then one to somewhere after Lisbon, and I can't go without it. I never go without it."], ["You", "What was the best one?"], ["Odette", "The best what?"], ["You", "Country."],
 		["Odette", "...I'd have to look at the photographs. I was mostly taking the photographs."], ["Odette", "It's red. It's got a dent in the corner. It hums when it's nervous. They've given me this form, and it's got three empty boxes on it."]])
 
 
 func _stamp(id: String) -> void:
-	await g.talk({"desk0": [["The Clerk", "Window A. Is this about a lost item, or a lost idea?"], ["You", "A suitcase."], ["The Clerk", "Suitcases are Window A. This is Window A. I'll need to see the suitcase."], ["You", "It's lost."], ["The Clerk", "Then how do I know it's a suitcase?"], ["You", "...It hums."], ["The Clerk", "Oh, THAT one. Bless it."]],
+	await g.talk({"desk0": [["The Clerk", "Window A. Is this about a lost item, or a lost idea?"], ["You", "A suitcase."], ["The Clerk", "Suitcases are Window A. This is Window A. I'll need to see the suitcase."], ["You", "It's lost."], ["The Clerk", "Then how do I know it's a suitcase?"], ["You", "...It hums."], ["The Clerk", "Oh, THAT one. Bless its heart."]],
 		"desk1": [["The Clerk", "Window B. Good morning. We haven't met."], ["You", "You were just at another window. You've got a mustache on."], ["The Clerk", "I have ALWAYS had this mustache."], "It's a pine needle. It's coming off on one side.", ["The Clerk", "Reason for travel?"], ["You", "I'm the housekeeper."], ["The Clerk", "\"Fleeing\". Lovely."]],
 		"desk2": [["The Clerk", "Window C. Final checks. Has anyone given you anything to carry?"], ["You", "A small moon. It was on the cart when I got it."], ["The Clerk", "Did you pack your dreams yourself?"], ["You", "They're not mine. I do the beds."], ["The Clerk", "They all say that. Between us: when did she last unpack it?"], ["You", "I don't think she ever has."], ["The Clerk", "No. That's what it's humming about."]]}[id])
 	Sound.play("stamp")
@@ -136,7 +136,7 @@ func _stamp(id: String) -> void:
 
 
 func _case(_id: String) -> void:
-	await g.talk(["It stops humming. It's been waiting for somebody to put a hand on it.", ["The Case", "Is she cross?"], ["You", "She's in a hurry."], ["The Case", "She's always in a hurry. I've got something of hers. I've been trying to give it back since 1998. Would you... could you open me?"], "Click. Click.", "It's a good deal bigger inside. There's a smell of cut grass."])
+	await g.talk(["It stops humming. It's been waiting for somebody to put a hand on it.", ["The Case", "Is she mad?"], ["You", "She's in a hurry."], ["The Case", "She's always in a hurry. I've got something of hers. I've been trying to give it back since 1998. Would you... could you open me?"], "Click. Click.", "It's a good deal bigger inside. There's a smell of cut grass."])
 	Sound.play("whoosh")
 	await g.ui.fade(1.0, 0.6, Color("fffbe0"))
 	after("luggage_case")

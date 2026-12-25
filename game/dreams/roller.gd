@@ -113,6 +113,12 @@ func tick(dt: float) -> void:
 	_was = you()
 	g.push = _v
 	if _v.length() > 1.5: g.you.turn(atan2(_v.x, _v.z))
+	if _v.length() > 4.5 and s.past("roller_glitter") and fmod(_t, 0.12) < dt: # there's always some left
+		var n := add("d_star", you().x + randf_range(-0.4, 0.4), you().z + randf_range(-0.4, 0.4), randf() * 90.0, {"c": ["ffe08a", "8af0ff", "ffa0e0"].pick_random()}, {"s": randf_range(0.25, 0.5), "y": randf_range(0.2, 1.4)})
+		var t := n.create_tween().set_parallel()
+		t.tween_property(n, "scale", Vector3.ONE * 0.01, 0.8)
+		t.tween_property(n, "rotation:y", n.rotation.y + 5.0, 0.8)
+		t.chain().tween_callback(n.queue_free)
 	if _v.length() > 2.0 and fmod(_t, 0.5) < dt: Sound.play("roll", -22.0, 0.8 + _v.length() * 0.05)
 
 

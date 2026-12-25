@@ -204,6 +204,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.ball(v(0.52, 0.7, 0), v(0.17, 0.09, 0.07), k.darkened(0.12), 15).ball(v(-0.5, 0.56, 0.01), v(0.12, 0.1, 0.09), Color("4a2c18"), 15)
 			m.ball(v(-0.04, 0.4, 0.05), v(0.3, 0.2, 0.06), Color("f4d8a0"), 0, 0.1).ball(v(-0.22, 0.34, 0.1), v(0.06, 0.085, 0.02), Color("d8a860"))
 			eyes(m, v(0.16, 0.7, 0.1), 0.1, 0.055)
+			m.ball(v(0.26, 0.7, 0.13), v(0.07, 0.062, 0.05), Color("5a3018"), 13, 0.3).ball(v(0.275, 0.72, 0.175), v(0.012, 0.012, 0.01), WHITE, 0, 1.0) # they'd run out of blueberries
 			m.bar(v(0.1, 0.55, 0.11), v(0.22, 0.55, 0.11), 0.018, INKY).at()
 			for x: float in [-0.12, 0.14]: m.bar(v(x, 0.24, 0), v(x, 0.05, 0), 0.035, k.darkened(0.3)).ball(v(x, 0.04, 0.05), v(0.08, 0.04, 0.12), Color("d88a2a"))
 		"d_knife": # it does for a bridge

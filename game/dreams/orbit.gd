@@ -10,6 +10,139 @@ const PODS := [[80.0, 54.0, 9.0], [58.0, 50.0, 7.0], [38.0, 56.0, 7.0], [22.0, 4
 const WHO := ["The Comet", "The Satellite", "The Small Moon", "Somebody From Further Out"]
 
 
+## What they say to somebody else's breakfast.
+const WRONG := {0: {1: ["The Comet", "Ooh! No! It'd be all down my TAIL!"], 2: ["The Comet", "I can't carry that! I haven't got HANDS! I've got a TAIL!"]}, 1: {0: ["The Satellite", "Beep. (It's a no. It's a very brave no.)"], 2: ["The Satellite", "...Beep? (It's never been offered a doughnut. It's going to think about it for years.)"]},
+	2: {0: ["The Small Moon", "But it's in a BOX. A box is ALL corners!"], 1: ["The Small Moon", "It WAS round. What have you done to it?"]}, 3: {0: ["Somebody From Further Out", "It is a very nice box. It is not what she is having."], 1: ["Somebody From Further Out", "I have had eggs. I was there for the first one."], 2: ["Somebody From Further Out", "I have come nine hundred years for this. It is not a doughnut."]}}
+
+
+## Two stacks of pancakes, round the back of an egg. It pulls at whatever goes by: that's how you get round a corner.
+class Sling extends Mini:
+	const PULL := 5.2e6
+	var turn := -0.2 # straight at the egg: that's the first thing anybody finds out
+	var k := 0.5
+	var landed := 0
+	var goes := 0
+	var fly: Variant = null # where it is, when it's in the air
+	var _v := Vector2.ZERO
+	var _air := 0.0
+	var _far := 0.0 # where the table's got to
+	var _says := ""
+	var _when := 0.0
+	var _splats: Array = []
+
+	func _mid() -> Vector2: return area.position + Vector2(450, 262)
+	func _pan() -> Vector2: return area.position + Vector2(92, 330)
+	func _seat() -> Vector2: return _mid() + Vector2(cos(_far), sin(_far) * 0.72) * 262.0
+	func _aim() -> Vector2: return Vector2.from_angle(turn) * (170.0 + k * 230.0)
+
+	func _pull(at: Vector2) -> Vector2:
+		var d := _mid() - at
+		return d.normalized() * PULL / maxf(d.length_squared(), 3600.0)
+
+	func _input(e: InputEvent) -> void:
+		if ended or fly != null: return
+		if e is InputEventMouseMotion:
+			k = clampf(k + e.relative.x * 0.002, 0.0, 1.0)
+			turn = clampf(turn + e.relative.y * 0.004, -1.5, 1.2)
+			return
+		if t < 0.2 or not pressed(e): return
+		get_viewport().set_input_as_handled()
+		fly = _pan()
+		_v = _aim()
+		_air = 0.0
+		goes += 1
+		Sound.play("whoosh", -6.0, 1.3)
+
+	func step(dt: float) -> void:
+		if ended: return
+		if landed > 0: _far = sin(t * 0.5) * 0.5 * Settings.by(0.6, 1.0)
+		if fly == null:
+			var s := Controls.stick()
+			k = clampf(k + s.x * dt * 0.5, 0.0, 1.0)
+			turn = clampf(turn + s.y * dt * 0.9, -1.5, 1.2)
+			return
+		_air += dt
+		for i in 4:
+			_v += _pull(fly) * dt / 4.0
+			fly += _v * dt / 4.0
+			if fly.distance_to(_seat()) < Settings.by(46.0, 36.0):
+				landed += 1
+				Sound.play("chime", -4.0, 1.0 + landed * 0.1)
+				_say(["One for them.", "And one for whoever it is they're waiting for."][mini(landed - 1, 1)])
+				fly = null
+				if landed >= 2: end(clampf(1.2 - goes * 0.1, 0.4, 1.0), 1.6)
+				return
+			if fly.distance_to(_mid()) < 88.0:
+				_splats.append((fly - _mid()) as Vector2)
+				_miss(["Eggs and pancakes. It's a classic.", "Splat. It slides down the yolk side.", "That's a side order, now."])
+				return
+			if _air > 9.0 or not area.grow(-6).has_point(fly):
+				_miss(["Off it goes. Somebody's going to be very pleased, in about a thousand years.", "That one's a comet, now.", "\"ORDER UP,\" says Bev. She means it literally."])
+				return
+
+	func _miss(l: Array) -> void:
+		Sound.play("pop", -4.0, 0.8)
+		_say(l[goes % l.size()])
+		fly = null
+
+	func _say(s: String) -> void:
+		_says = s
+		_when = t
+
+	func _cake(at: Vector2, r: float, spin: float) -> void:
+		draw_set_transform(at, spin, Vector2(1.0, 0.45))
+		draw_circle(Vector2(0, r * 0.45), r, Color("a8642c"))
+		draw_circle(Vector2.ZERO, r, Color("eab060"))
+		draw_circle(Vector2(0, -2), r * 0.3, Color("fff0a8"))
+		draw_set_transform(Vector2.ZERO)
+
+	func _draw() -> void:
+		if area.size.x < 1.0: return # it hasn't been laid out yet
+		frame("Table two", "How hard, and which way: %s.  Throw it: %s" % [Controls.key("move"), Controls.key("use")])
+		for i in 60: draw_circle(area.position + Vector2(fmod(i * 137.3, 868.0) + 6.0, fmod(i * 71.9, 440.0) + 62.0), 1.0 + i % 2, Color(1, 1, 1, 0.12 + 0.1 * (i % 3)))
+		var c := _mid()
+		for i in 3: draw_arc(c, 130.0 + i * 44.0, 0, TAU, 60, Color(1, 1, 1, 0.05), 2.0, true)
+		draw_circle(c, 88.0, Color("e8dcc8"))
+		draw_circle(c + Vector2(-6, -6), 80.0, Color("fff8ec"))
+		draw_circle(c + Vector2(10, 6), 38.0, Color("f0942c"))
+		draw_circle(c + Vector2(6, 2), 33.0, Color("ffb93c"))
+		draw_circle(c + Vector2(-6, -10), 8.0, Color("ffe6a0"))
+		for q: Vector2 in _splats: _cake(c + q * 0.94, 17.0, q.angle() + PI / 2)
+		# the table, and who's at it
+		var s := _seat()
+		draw_circle(s + Vector2(-30, -8), 25.0, Color("5a5088"))
+		draw_circle(s + Vector2(-16, -14), 17.0, Color("7a70b0"))
+		draw_arc(s + Vector2(-14, -12), 5.0, 0.2, PI - 0.2, 8, Color("1a1022"), 2.0, true)
+		draw_rect(Rect2(s + Vector2(24, 2), Vector2(16, 20)), Color("c84a4a"))
+		draw_circle(s + Vector2(32, -1), 9.0, Color("8a5a3a")) # a coat, on a stool
+		draw_rect(Rect2(s + Vector2(-32, 2), Vector2(56, 7)), Color("e8e0d0"))
+		draw_rect(Rect2(s + Vector2(-7, 9), Vector2(6, 20)), Color("9a98a8"))
+		for i in landed: _cake(s + Vector2(-8 + i * 20, -3), 11.0, 0.0)
+		if fmod(t, 2.4) < 1.6: text(s + Vector2(-6, -34), "z", 20, Color("b8b0ff"))
+		draw_arc(s, 44.0 + sin(t * 3.0) * 3.0, 0, TAU, 40, Color(UI.TEAL, 0.5), 2.0, true)
+		# you, and the pan
+		var a := _pan()
+		draw_line(a + Vector2(-44, 20), a + Vector2(-6, 6), Color("3a3440"), 9.0, true)
+		draw_set_transform(a + Vector2(0, 6), 0.0, Vector2(1.0, 0.4))
+		draw_circle(Vector2.ZERO, 32.0, Color("3a3440"))
+		draw_set_transform(Vector2.ZERO)
+		if fly == null and landed < 2:
+			_cake(a, 21.0, 0.0)
+			var at := a
+			var v := _aim()
+			var far := Settings.by(150.0, 78.0) + maxf(0.0, goes - landed - 2) * 26.0 # after a few goes, you've got your eye in
+			for i in int(far):
+				for j in 2:
+					v += _pull(at) / 120.0
+					at += v / 120.0
+				if at.distance_to(c) < 88.0 or not area.grow(-6).has_point(at): break
+				if i % 5 == 4: draw_circle(at, 4.0 - i / far * 2.0, Color(1, 1, 1, 0.85 - 0.5 * i / far))
+				if at.distance_to(s) < 36.0: break
+			draw_line(a + Vector2.from_angle(turn) * 40.0, a + Vector2.from_angle(turn) * (52.0 + k * 40.0), UI.PINK, 5.0, true)
+		elif fly != null: _cake(fly, 19.0, _air * 7.0)
+		if t - _when < 3.0 and _says != "": middle(Vector2(area.get_center().x, area.position.y + 84), _says, 22, UI.TEXT)
+
+
 func _init() -> void:
 	key = "orbit"
 	room = 7
@@ -24,6 +157,7 @@ func steps() -> Array:
 		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's EVER ordered that.", "duster": "It goes round it.", "iron": "It hisses. It's toast-flavored."}},
 		{"id": "plates", "goal": "Pick up the plates", "sub": "There are nine of them. You've got an arm.", "at": "pass", "verb": "All of them", "do": _plates},
 		{"id": "serve", "goal": "Give them their breakfasts", "sub": "You took the orders. You'll know.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
+		{"id": "table", "goal": "See about table two", "sub": "Bev says it's been waiting since the ice age.", "at": "@Bev", "do": _table},
 		{"id": "sit", "goal": "Get Bev to sit down", "sub": "There's an empty stool. There's always been an empty stool.", "at": "@Bev", "do": _sit},
 		{"id": "bed", "goal": "Make the bed", "sub": "Booth eleven. It folds out.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -138,13 +272,13 @@ func _bev(_id: String) -> void:
 	g.cam(Vector3(68, 0, 14), 44.0)
 	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going round an egg."])
 	g.cam_back()
-	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and I'm not being funny, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on SHIFT."],
+	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and that's not a joke, hon, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on SHIFT."],
 		"She's got a pot in each hand. She hasn't got her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])
 
 
 func _order(id: String) -> void:
 	Sound.play("pick", -8.0)
-	await g.talk({"@The Comet": [["The Comet", "Hi! Hello! Can't stop! I get in every seventy-six years! Usual!"], ["You", "What's the usual?"], ["The Comet", "Something to GO!"]], "@The Satellite": [["The Satellite", "Beep."], ["You", "Eggs?"], ["The Satellite", "Beep beep."], ["You", "Over easy?"], ["The Satellite", "(very softly) Beep."], "They stopped listening for it in 1974. It still sends in a report every morning. It's mostly about the eggs."],
+	await g.talk({"@The Comet": [["The Comet", "Hi! Hello! Can't stop! I get in every seventy-six years! Usual!"], ["You", "What's the usual?"], ["The Comet", "Something to GO!"]], "@The Satellite": [["The Satellite", "Beep."], ["You", "Eggs? Over easy?"], ["The Satellite", "(very softly) Beep."], "They stopped listening for it in 1974. It still sends in a report every morning. It's mostly about the eggs."],
 		"@The Small Moon": [["The Small Moon", "Could I have it round? I like it round."], ["You", "What?"], ["The Small Moon", "Anything. I'm not fussy. Just so there isn't a CORNER."]], "@Somebody From Further Out": [["Somebody From Further Out", "I would like to have what SHE is having."], ["You", "Who?"], ["Somebody From Further Out", "The one with the pots. I have been coming for nine hundred years. I have never seen her have anything."]]}[id])
 
 
@@ -161,9 +295,35 @@ func _plates(_id: String) -> void:
 
 
 func _serve(id: String) -> void:
+	var fed := ["Pancakes. In a box, with a lid.", "Eggs, over easy.", "A doughnut."]
+	var right: int = {"@The Comet": 0, "@The Satellite": 1, "@The Small Moon": 2}.get(id, 3)
+	var left := [0, 1, 2]
+	if g.robot == null:
+		for tries in 3: # you took the orders
+			var some: Array = left.map(func(q: int) -> String: return fed[q])
+			if right == 3: some.append("Um.")
+			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that MINE?", 1: "Beep?", 2: "Ooh. Is it round?", 3: "I have my fork."}[right], some)
+			var got: int = left[i] if i < left.size() else 3
+			if got == right: break
+			left.erase(got)
+			await g.talk([WRONG[right][got]])
+			if left.size() == 1 and right != 3: break
+			if left.is_empty(): break
 	Sound.play("munch")
 	await g.talk({"@The Comet": ["Pancakes, in a box, with a lid.", ["The Comet", "To GO! You REMEMBERED! See you in seventy-six years! Save my SEAT!"], "It doesn't go, though. It has a look at the box. It opens one end. It sits down."], "@The Satellite": ["Eggs, over easy.", ["The Satellite", "Beep."], "It's put it in its report. You see it go off, up over the counter, a little blue light. \"ALL WELL,\" it'll say. \"EGGS.\""],
-		"@The Small Moon": ["It's a doughnut.", ["The Small Moon", "Oh, it's ROUND! It's round, and it's round in the MIDDLE!"], "It puts it on its head. It's got a ring, now. It can't stop looking at itself in a spoon."], "@Somebody From Further Out": [["Somebody From Further Out", "And what is she having?"], ["You", "I don't know. I'll go and ask."], ["Somebody From Further Out", "I will wait. I have put my name down."]]}[id])
+		"@The Small Moon": ["It's a doughnut.", ["The Small Moon", "Oh, it's ROUND! It's round, and it's round in the MIDDLE!"], "It puts it on its head. It's got a ring, now. It can't stop looking at itself in a spoon."], "@Somebody From Further Out": [["Somebody From Further Out", "And what is SHE having?"], ["You", "I don't know. I'll go and ask."], ["Somebody From Further Out", "I will wait. I have put my name down."]]}[id])
+
+
+func _table(_id: String) -> void:
+	await g.talk([["Bev", "That's the lot, then. Bar table two."], ["You", "Which one's table two?"], ["Bev", "Around the back of the egg. It's ALWAYS around the back of the egg. I've been running after that table since I opened, hon. I've never once caught it up."], ["Bev", "They want two stacks. I've had them keeping warm since the ice went out."],
+		"She looks at the egg. She looks at the pancakes. She looks at your arm.", ["Bev", "It's all downhill if you get it going fast enough."]])
+	await g.play(Sling.new({}))
+	Sound.play("ding", -4.0)
+	g.cam(_egg, 40.0)
+	await g.talk(["Ding, goes a very small bell, on the far side of breakfast.", ["Bev", "Hold on, hon. I've got a spoon for this."], "She holds it out over the edge, at arm's length. You can see around the back of the egg in it, upside down. It's a table for two.", "Somebody's asleep at it. They've got one enormous cheek on the menu. The other stool hasn't got anybody on it. It's got a coat on it, to save it.",
+		["Bev", "...Oh, HON."], ["You", "They ordered for two."], ["Bev", "They said, we'll start when the other one gets here. They said, any minute."], "One stack's got a hat put over it, to keep it warm. The other one's gone."])
+	g.cam_back()
+	await g.talk(["Something comes sailing back round. It's the tip. It's a dime and a penny, and they're both from 1911.", ["Bev", "Well, somebody go and tell them it's on the HOUSE."]])
 
 
 func _seated() -> void:

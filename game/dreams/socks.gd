@@ -23,7 +23,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "doris", "goal": "Find Doris", "sub": "Follow the clothesline.", "at": "@Doris", "do": _doris},
-		{"id": "pairs", "goal": "Pair up what's in the basket", "sub": "Eight pairs. They've been in there since spring.", "at": "basket", "verb": "Have a rummage", "do": _pairs},
+		{"id": "pairs", "goal": "Pair up what's in the basket", "sub": "Six pairs. They've been in there since spring.", "at": "basket", "verb": "Have a rummage", "do": _pairs},
 		{"id": "holes", "goal": "See to the holes", "sub": "Somebody's been at the desert. A warm iron and a patch should do it.", "at": ["hole0", "hole1", "hole2"], "tool": "iron", "do": _hole, "no": {"vacuum": "It takes out another row. Stop. STOP.", "spray": "It's a damp hole.", "duster": "It's a very tidy hole."}},
 		{"id": "moth", "goal": "Have a word with The Moth", "sub": "It's wearing a bow tie. It's got crumbs on it.", "at": "@The Moth", "do": _moth},
 		{"id": "wool", "goal": "Roll the wool to the needles", "sub": "Get behind it and push. It's only the size of a bus.", "start": _come, "live": _rolling, "bot": func() -> Vector3: return behind(_ball, HOME, 5.0), "arrow": func() -> Vector3: return (_ball.position if _ball else you()) + Vector3(0, 5.4, 0), "do": _knitted},
@@ -113,7 +113,7 @@ func _doris(_id: String) -> void:
 
 
 func _pairs(_id: String) -> void:
-	var k := await g.play(Small2.Pairs.new({"head": "Eight pairs, in there somewhere", "n": 8 if g.robot == null else 4}))
+	var k := await g.play(Small2.Pairs.new({"head": "Six pairs, in there somewhere", "n": 6 if g.robot == null else 4}))
 	await g.talk([["Doris", "Not one left over! That's never HAPPENED!" if k > 0.6 else "There. That's a basket. You've got a good eye, once it's warmed up."], "She looks at the bottom of the basket. You can see the desert through it. There's a hole in it, and it goes all the way down.", ["Doris", "...Now, that wasn't there when I bought it."]])
 	g.give_tool("iron", "A patch, and a bit of heat. Don't press down, just think about it.")
 
@@ -128,7 +128,7 @@ func _moth(_id: String) -> void:
 	Sound.play("flutter")
 	await g.talk([["The Moth", "Good evening. I'd like to complain about the menu. It keeps being IRONED."], ["You", "You've been eating the desert."], ["The Moth", "Only the edges! One leaves the middle. One isn't an ANIMAL."],
 		["The Moth", "Do you know how long it's been since anybody asked a moth to dinner? They see you at the wardrobe. They SCREAM. I'd brought WINE."], ["You", "What if you had something of your own? That wasn't anybody's?"], ["The Moth", "...Like what?"], "You both look at the ball of wool. It's hard not to. It's got its own weather.",
-		["The Moth", "If that were to go past the needles, they'd do us a tablecloth. And curtains. And I daresay a bed."], ["The Moth", "I'll take the end off it. It'll be a START."]])
+		["The Moth", "If that were to go past the needles, they'd do us a tablecloth. And curtains. And a bed, if you ask nicely."], ["The Moth", "I'll take the end off it. It'll be a START."]])
 
 
 func _come() -> void:

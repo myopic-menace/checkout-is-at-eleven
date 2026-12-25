@@ -148,7 +148,7 @@ func _burt(_id: String) -> void:
 	g.cam(Vector3(48, 3, 16), 34.0)
 	await g.talk(["Room 8 had one complaint in it. Now it's got a studio audience.", "There are five doors, as tall as trees, cut into the side of a mesa. The front six rows are cactuses. They've got programs."])
 	g.cam_back()
-	await g.talk([["Burt", "There you are. You're my plus one. I put down \"wife\", and they said I hadn't got one, so I put down \"housekeeping\"."], ["You", "What are we playing for?"], ["Burt", "My ELEVEN SECONDS."], ["Burt", "First night here. Best dream I ever had, it was RIGHT there, and it stopped after eleven seconds. I timed it. I wrote to the management."],
+	await g.talk([["Burt", "There you are. You're my plus one. I put down \"wife\", and they said I didn't have one, so I put down \"housekeeping\"."], ["You", "What are we playing for?"], ["Burt", "My ELEVEN SECONDS."], ["Burt", "First night here. Best dream I ever had, it was RIGHT there, and it stopped after eleven seconds. I timed it. I wrote to the management."],
 		["Burt", "They gave me my money back. It didn't help. So now I'm going to win it."], ["Burt", "And don't let me take the money. I always take the money."]])
 
 
@@ -235,7 +235,19 @@ func _deal(_id: String) -> void:
 	await g.talk([["Burt", ["It's worth... it's not worth anything. You couldn't GIVE it away. It's just mine.", "OW. All right. ALL RIGHT.", "...He used to hum that. He was terrible at it."][i]], ["Burt", "Keep the money."], ["The Host", "I'm sorry, could you say that into my FACE?"], ["Burt", "KEEP THE MONEY!"]])
 	_clap()
 	Sound.play("win")
+	p.glow = 0.8
+	if g.place == p: g.stage.relight()
+	if g.robot == null:
+		g.cam(Vector3(48, 3, 18), 36.0)
+		for k in 60:
+			var n := add("d_star", 34.0 + fmod(k * 17.3, 30.0), 12.0 + fmod(k * 7.7, 18.0), k * 47.0, {"c": ["ffe08a", "8af0ff", "ffa0e0", "a0ffb0"][k % 4]}, {"s": 1.3, "y": 11.0 + fmod(k * 3.1, 8.0)})
+			var t := n.create_tween().set_parallel()
+			t.tween_property(n, "position:y", 0.2, 5.0 + fmod(k * 1.3, 3.0))
+			t.tween_property(n, "rotation:y", n.rotation.y + 14.0, 7.0)
+			t.chain().tween_property(n, "scale", Vector3.ONE * 0.01, 1.0)
+			t.chain().tween_callback(n.queue_free)
 	await g.talk(["Every light in the desert comes on. There's confetti. It's been washed, and it's folded.", ["The Host", "ELEVEN SECONDS! They're all HIS! Good NIGHT, everybody! Drive HOME! CARRY somebody IN!"]])
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:

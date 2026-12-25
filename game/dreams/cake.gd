@@ -5,6 +5,7 @@ extends Dream
 var _t := 0.0
 var _lit: Array = [0.0, 0.0, 0.0, 0.0, 0.0] # how long till each candle's alight again. Nothing means that it's alight now
 var _said := -1
+var _big: Node3D # the pair on the top
 var _rings: Chase
 const C := Vector2(43, 43)
 const R := [37.0, 28.0, 19.0, 9.5] # how wide each storey is
@@ -58,7 +59,7 @@ func build() -> void:
 	who("Reggie", 72.4, 82.0, 30)
 	being("The Groom", 60.4, 57.0, 50, 1.2); add("d_basket", 62.0, 58.6, 0, {"n": 2}, {})
 	being("The Bride", 45.0, 45.6, 45, 1.2)
-	add("d_rings", C.x - 0.5, C.y - 4.0, 0, {}, {"solid": true})
+	_big = add("d_rings", C.x - 0.5, C.y - 4.0, 0, {}, {"solid": true})
 	for i in 5:
 		var q := _candle(i)
 		add("d_bigcandle", q.x, q.z, 0, {"n": i}, {"id": "candle%d" % i, "name": "A candle", "solid": true, "look": "It's as tall as a house. It's vanilla."})
@@ -194,11 +195,15 @@ func _speech(_id: String) -> void:
 	g.cam(Vector3(45, 13, 45), 17.0)
 	await g.talk(["Everybody's here. The Groom has turned round. So has The Bride. They've been looking at each other for some time.", ["The Bride", "You've got a little spoon-mark on your ear."], ["The Groom", "You've got a DIMPLE. I've been standing next to a DIMPLE."], ["Reggie", "Ahem. If I may. I have a speech."], "He looks in one pocket. He looks in the other. He looks at the two of them.", ["Reggie", "..."], ["Reggie", "I seem to have only the one about a goat."]])
 	var i := await g.ask("Reggie", "(whispering) You there. In the apron. What does one actually SAY?", ["\"Say what you'd want somebody to say.\"", "\"Sit down, Reggie. Stay for the dancing.\"", "\"The goat one. Everybody likes a goat.\""])
-	if i == 2: await g.talk([["Reggie", "Very well. There was once a goat, and it stood next to another goat for eleven years, and it never once turned its head."], ["Reggie", "And it was a DAMN fool."], "That's the whole of it. There isn't a dry bun in the house."])
+	if i == 2: await g.talk([["Reggie", "Very well. There was once a goat, and it stood next to another goat for eleven years, and it never once turned its head."], ["Reggie", "And it was a DAMN fool."], "That's the whole of it. There isn't a dry bun in the house.", "Near the back, a goat turns its head. Mavis brought it. It's never been to a wedding."])
 	else: await g.talk([["Reggie", "I've stood next to a great many people at the very best moment of their lives." if i == 0 else "Stay? One doesn't... nobody's ever... there's never a chair with one's name on."], ["Reggie", "And then I've gone and got my coat." if i == 0 else "There's a chair. It's a macaroon. It's got REGGIE on it, in icing."], ["Reggie", "I believe I'd have liked to be asked to dance." if i == 0 else "I seem to have something in my eye. It's a sprinkle. It's certainly a sprinkle."]])
 	Sound.play("win")
 	Sound.play("cheer", -4.0)
 	g.stage.shake = 0.5
+	if _big and g.robot == null:
+		var t := _big.create_tween()
+		t.tween_property(_big, "rotation:y", _big.rotation.y + TAU * 2.0, 5.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		for k in 6: _big.create_tween().tween_callback(Sound.play.bind("ding", -4.0 - k, [0.7, 0.9, 0.8][k % 3])).set_delay(0.2 + k * 0.55)
 	await g.talk(["The bells go. The big rings on the top turn round, and ring. That's what they were for.", "A bun in a very good hat holds out its hand. It hasn't got a hand. It holds out its cream.", ["Reggie", "Madam. I warn you. I lead."]])
 	g.cam_back()
 	node("bed").visible = true
