@@ -153,7 +153,7 @@ func bye() -> Array:
 
 func chats(v: int) -> Array:
 	var l := ["It's a nice ordinary day. I should know.", "Pim interviewed me for the paper. The headline's \"TUESDAY CONTINUES\"."]
-	if v > 1: l.append("Somebody called the desk to say they'd got the job. On a Tuesday! I had to go and stand behind the icebox.")
+	if v > 1: l.append("Somebody called the desk to say they got the job. On a Tuesday! I had to go and stand behind the icebox.")
 	if v > 2: l.append("There's a big fellow on his way here. He asked Thursday what day he'd be in. Thursday said, \"What day would you like?\" He said, \"A quiet one.\" So I've put myself down.")
 	return l
 

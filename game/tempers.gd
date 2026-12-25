@@ -54,7 +54,7 @@ const ALL := {
 		"yes": ["Two sugars. Well. I suppose one can't be at odds with two sugars.", "How sensible you are, dear. I'll take the cup around to them."], "no": ["Is that a joke, dear? I'm sure it's very good. I'm sure it's in the delivery.", "I don't follow. Was the bishop in the bath?"]},
 	"luggage": {"love": "quiet", "hate": "plain",
 		"pals": ["{b} asked how long I was staying. I said, \"Ages!\" I've never SAID that before!", "We swapped labels, me and {b}. I'm going to {b}'s house by mistake. I can't wait."],
-		"row": ["{b} said I'd got one foot out of the door. It was only the front one!", "I waved, and {b} looked at the bus. I KNOW what that means. I invented it."],
+		"row": ["{b} said I had one foot out of the door. It was only the front one!", "I waved, and {b} looked at the bus. I KNOW what that means. I invented it."],
 		"sweet": ["I unpacked a CARDIGAN. {b} said it was cold out, and I had one, and it was in a DRAWER.", "I missed three buses. {b} was telling me something. I don't know what. There were three buses' worth."],
 		"yes": ["You didn't ask me when I'm leaving. ...I'll go and find {b}. I'll WALK there.", "It's nice, isn't it? Stopping. I'll go and stop next to {b}."], "no": ["Yes. Yes, you're right. Is that my taxi?", "I'll think about it on the way. I don't know the way to what."]},
 	"phones": {"love": "plain", "hate": "quiet", "heart": false,
