@@ -24,7 +24,7 @@ func _init() -> void:
 	so_far = "The Night Off, two: gave the moon an evening in, and hung our own."
 	paper = ["THE YAWNER. Read it by the guest in the lobby.", "MOON SEEN IN SLIPPERS.", "TONIGHT'S MOON: to be announced.", "Weather: dark, then we'll see."]
 	since = {"Dr. Lindqvist": "I have looked at it with instruments for thirty years. I had never once said good evening.", "Lou": "Ours did the whole night by itself. It wobbled a bit at about three. I wobble at three.", "Gil": "WORLD'S SMALLEST MOON. It asked if I could put \"for now\".",
-		"Otis": "It came by the desk to ask what you do with an evening. I said, well, I've only had a few myself.", "Mavis": "It sat with me, dear. We looked at the sun coming up. It had never SEEN one. It cried all over my shawl.", "Nell": "I had a call from the tides. They wanted to know who was in charge. I said, it's in hand, dears.",
+		"Otis": "It came by the desk to ask what you do with an evening. I said, well, I've only had a few myself.", "Mavis": "It sat with me, dear. We looked at the sun coming up. It had never SEEN one. It cried all over my shawl.", "Nell": "I had a call from the tides. They wanted to know who was in charge. I said, it's in hand, sugar.",
 		"Kit": "I've got a new postcard. It's of the sky, with a gap in it. BACK SOON.", "Pim": "I'm the only paper in the WORLD that got an interview. It said, \"I'm not that bright. It's mostly the sun.\"", "Dotty": "I'd never seen it so CLOSE, dear. It's got a lovely complexion, considering."}
 
 
@@ -77,7 +77,7 @@ func says(step: String, who: String) -> Variant:
 	if who == "A Star": return "Fizz."
 	if step in ["meet", "ask", "ours", "go"]: return {"Maureen": "It asked for a room at the back. I said, love, there's no back to you.", "Mavis": "I thought it was morning, dear. I've had breakfast twice.", "Bev": "It had two eggs, over easy. It said it felt funny about it.", "Reggie": "Somebody quite spherical has complimented my suit. One hardly knows where to put oneself.",
 		"Gil": "I sold it a ticket to look at the pillow. It said, \"Oh, I've SEEN that. I didn't like to say.\"", "Walt": "The gutters are all full of moths.", "Pim": "It let me hold its HAT."}.get(who)
-	if step in ["dark", "stars"]: return {"Gil": "I can't see my sign. I don't know what I'm the owner of.", "Lou": "Forty years of night patrol. I never knew how much of it was somebody else's doing.", "Flo": "I'm walking by feel. I've met a cow.", "Bev": "I've put the neon on, hon, and the oven door open. It's not the same.", "Mavis": "Is that you, dear? Is that me?"}.get(who)
+	if step in ["dark", "stars"]: return {"Gil": "I can't see my sign. I don't know what I'm the owner of.", "Lou": "Twenty years of night patrol. I never knew how much of it was somebody else's doing.", "Flo": "I'm walking by feel. I've met a cow.", "Bev": "I've put the neon on, hon, and the oven door open. It's not the same.", "Mavis": "Is that you, dear? Is that me?"}.get(who)
 	return null
 
 

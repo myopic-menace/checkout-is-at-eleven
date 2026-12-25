@@ -72,7 +72,7 @@ func build() -> Place:
 	p.window(51, 18, 0, 2); p.window(57, 18, 0, 4); p.window(62, 12, 1, 3)
 	p.door(52, 10, 0, {"c": "2a7a72"})
 	p.door(58, 10, 0, {"c": "4a3a30", "lock": "shut", "id": "office", "name": "Office", "look": "MANAGER. There's a second word underneath, painted over. It's the same word."})
-	for q: Array in [[56.2, 12.4, 0], [58.2, 12.4, 0]]: p.put("counter", q[0], q[1], 0, {}, {"solid": true})
+	for q: Array in [[56.2, 12.4, 0], [57.2, 12.4, 0], [58.2, 12.4, 0]]: p.put("counter", q[0], q[1], 0, {}, {"solid": true})
 	add("d_keys", 54.6, 10.08, 0, {}, {"id": "keys", "name": "The key board", "look": "Twelve hooks. Eleven keys. 10, then 12. Nobody's drawn attention to it, which is a way of drawing attention to it.", "free": true})
 	add("d_bellsmall", 55.6, 12.5, 0, {}, {"id": "bell", "name": "The bell", "y": 0.95, "free": true})
 	add("d_register", 57.6, 12.5, -10, {}, {"id": "register", "name": "The register", "y": 0.95, "free": true})
@@ -128,7 +128,8 @@ func build() -> Place:
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
-	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 41.1, 13.6, 0) # and nothing on the wall between 10 and 12
+	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 41.1, 13.6, 0, {}, {"id": "icebox", "name": "The ice machine", "free": true, "look": "ICE. It hums when nobody's about. It thinks that nobody's about."})
+	p.put("lawnchair", CHAIR.x, CHAIR.z, 0, {}, {"id": "calschair", "name": "A folding chair", "solid": true, "look": "It's a nice chair. It's got somebody's shape in it."}) # Cal's, since June. And nothing on the wall between 10 and 12
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
 	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. There's a goat up there. He looks as if he knows something."})
@@ -370,6 +371,7 @@ func notes() -> Array:
 
 # ---------------------------------------------------------------- everybody, and where they are
 
+const CHAIR := Vector3(36.9, 0, 14.8)
 ## [x, z, which way, how]. By the time of day: morning, afternoon, evening.
 const SPOTS := {
 	"Maureen": {"am": [56.8, 11.4, 0], "pm": [48.8, 21.0, 60], "eve": [56.8, 11.4, 0]}, "Otis": {"eve": [58.2, 11.4, 0], "pm": [59.8, 21.4, 30, "bored"]},
@@ -379,7 +381,7 @@ const SPOTS := {
 	"Dr. Lindqvist": {"am": [83.0, 12.4, 0], "pm": [83.4, 19.4, 40], "eve": [83.0, 12.4, 0]}, "Lou": {"am": [88.8, 45.8, 20], "pm": [88.8, 45.8, 20], "eve": [90.4, 30.0, 90]},
 	"Doris": {"am": [70.6, 14.0, 0], "pm": [68.2, 10.8, 0], "eve": [70.6, 14.0, 0]}, "Pim": {"am": [48.4, 20.4, 20], "pm": [66.8, 38.6, 0], "eve": [51.0, 39.6, 30]},
 	"Mavis": {"am": [14.2, 28.2, 90], "pm": [58.6, 32.4, 0, "sit"], "eve": [14.2, 28.2, 90]}, "Leon": {"am": [22.6, 22.2, 60], "pm": [22.6, 22.2, 60], "eve": [34.8, 23.0, 270]}, "Flo": {"am": [50.6, 41.0, 40], "pm": [89.6, 28.6, 90], "eve": [46.8, 34.0, 40]},
-	"Aldo": {"am": [27.8, 29.6, 0], "pm": [27.8, 29.6, 0], "eve": [38.0, 16.0, 0]}, "June": {"am": [72.8, 38.6, 20], "pm": [76.2, 38.2, 0], "eve": [40.0, 15.0, 20]}, "Cal": {"am": [37.4, 14.8, 0, "asleep"], "pm": [37.4, 14.8, 0, "asleep"], "eve": [37.4, 14.8, 0, "asleep"]},
+	"Aldo": {"am": [27.8, 29.6, 0], "pm": [27.8, 29.6, 0], "eve": [38.0, 16.0, 0]}, "June": {"am": [72.8, 38.6, 20], "pm": [76.2, 38.2, 0], "eve": [40.0, 15.0, 20]}, "Cal": {"am": [36.9, 14.8, 0, "asleep"], "pm": [36.9, 14.8, 0, "asleep"], "eve": [36.9, 14.8, 0, "asleep"]},
 	"Reggie": {"am": [33.8, 17.0, 20], "pm": [70.2, 30.8, 180], "eve": [52.0, 16.0, 60]}, "Vera": {"am": [51.45, 14.2, 90, "sit"], "pm": [49.4, 33.4, 0], "eve": [16.0, 16.6, 40]}, "Dotty": {"am": [21.0, 14.8, 0], "pm": [31.4, 29.6, 0], "eve": [21.0, 14.8, 0]},
 	"Imani": {"am": [66.6, 31.0, 180], "pm": [79.0, 34.0, 200], "eve": [66.6, 31.0, 180]}, "Sol": {"am": [39.0, 46.0, 0], "pm": [48.0, 50.0, 20], "eve": [84.6, 40.6, 0]}, "Burt": {"am": [28.6, 14.8, 0], "pm": [50.4, 21.6, 20], "eve": [28.6, 14.8, 0]}}
 
@@ -397,9 +399,29 @@ func truck(there: bool) -> void:
 	if there and p.grid.region.size.x > 0: p._mark_paths()
 
 
+## Gerald's, in the diner. It's out on loan from when you've asked for a big glass till Room 11's finished with it.
+func tank(there: bool) -> void:
+	if there == p.things.has("gerald"): return
+	if there: p.put("fishtank", 67.3, 25.6, 0, {}, {"id": "gerald", "name": "Gerald", "look": "He's a goldfish. He goes to the end, and he looks at you, and he goes back to tell somebody."})
+	else: p.remove("gerald")
+	if there and p.grid.region.size.x > 0: p._mark_paths()
+
+
+## The desk in the lobby, the counter in the diner and Kit's: who's behind it, and how far off the other side is.
+const COUNTERS := [[Rect2(55.4, 10.4, 5.0, 1.8), Vector3(0, 0, 1.9)], [Rect2(59.0, 26.0, 10.4, 2.0), Vector3(0, 0, 3.3)], [Rect2(84.2, 29.2, 1.4, 2.6), Vector3(-2.05, 0, 0)]]
+
+
+## You talk to somebody over a counter from your own side of it. Zero, if they aren't behind one.
+static func across(at: Vector3) -> Vector3:
+	for q: Array in COUNTERS:
+		if (q[0] as Rect2).has_point(Vector2(at.x, at.z)): return q[1]
+	return Vector3.ZERO
+
+
 ## Puts everybody where they'd be by now.
 func settle(walked := false) -> void: # `walked`: whoever you can see walks to wherever it is
 	if p == null or not is_instance_valid(p): return
+	tank(not s.past("glass") or s.past("hall4"))
 	truck(G.day == 1 or G.day >= Days.DONE and G.flags.get("rooms", []).any(func(q: Dictionary) -> bool: return q.key == "breakfast"))
 	s.cabins.settle()
 	s.nights.dress()
@@ -474,6 +496,7 @@ func _stand(who: String, q: Array) -> void:
 	f.position = p.nearest_free(Vector3(q[0], 0, q[1])) if pose == "stand" else Vector3(q[0], 0, q[1])
 	f.turn(deg_to_rad(q[2]), true)
 	f.pose = pose
+	f.seat = 0.3 if pose == "asleep" and f.position.distance_to(CHAIR) < 0.3 else 0.0
 
 
 ## The first odd thing anybody could see, if anybody looked. It's on the way from one room to the next.
