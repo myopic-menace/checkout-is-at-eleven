@@ -166,5 +166,8 @@ func sum_up() -> void:
 	await g.ui.fade(1.0, 0.3)
 	page.queue_free()
 	g.busy -= 1
+	if not full and s.between.all().is_empty(): return
+	await g.ui.behind(Art.pic("view-overlook")) # with the bus in, down there
 	if full: await g.talk([t[8]])
 	await s.between.sum_up()
+	await g.ui.behind(null)

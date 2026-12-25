@@ -48,7 +48,7 @@ func _lights(dt: float) -> void:
 ## The picture goes with whoever's walking.
 var _lost := 0.0
 func _follows(dt: float) -> void:
-	if not g.playing or g.busy > 0 or g.you == null or g.you.speed < 0.5 or g.stage.watch == null or not is_instance_valid(g.stage.watch):
+	if not g.playing or g.busy > 0 or g.you == null or g.you.speed < 0.5 or g.stage.watch == null or not is_instance_valid(g.stage.watch) or g.stage.watch == g.you:
 		_lost = 0.0
 		return
 	_lost += dt
