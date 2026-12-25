@@ -42,7 +42,7 @@ func _note(id: String) -> void:
 
 
 func _pim(id: String) -> void:
-	await g.talk([["Pim", "COLD, COLD, WARMER. That's not WEATHER. That's hide-and-seek! That's what you shout when they're looking in the wrong place!"], ["You", "Who's looking?"], ["Pim", "Nobody. I'd know. I'm press."], ["You", "Then who's hiding?"], ["Pim", "..."], ["Pim", "Somebody who's REALLY good at it."]])
+	await g.talk([["Pim", "COLD, COLD, WARMER. That's not WEATHER. That's hide-and-seek! That's what you shout when they're looking in the wrong place!"], ["You", "Who's looking?"], ["Pim", "Nobody. I'd know. I'm press."], ["You", "Then who's hiding?"], ["Pim", "...Somebody who's REALLY good at it."]])
 	got(id)
 
 
@@ -63,7 +63,7 @@ func _found(id: String) -> void:
 	await g.talk(["He's on the ground next to Gil's stand. He's been there every day. He's got a price tag on.", "\"$11. PRICED TO GO.\" It's faded nearly white. He's looking straight ahead, and his cheeks are puffed out, and he's shaking.", ["You", "Gil."]])
 	var who := g.body("Gil")
 	if who: who.turn(atan2(HIM.x - who.position.x, HIM.z - who.position.z))
-	await g.talk([["Gil", "Him? He came with the stand. I've dusted him every morning for..."], ["Gil", "..."], ["Gil", "I put a PRICE on you."]])
+	await g.talk([["Gil", "Him? He came with the stand. I've dusted him every morning for..."], ["Gil", "...I put a PRICE on you."]])
 	var i := await g.ask("Gil", "What do I say?", ["\"Found you.\"", "\"Sorry I'm late.\"", "\"Ready or not.\""])
 	Sound.play("chime")
 	await g.talk([["Gil", ["Found you.", "Sorry I'm late. We had to be in Tulsa.", "Ninety-nine. A hundred. Ready or not."][i]], "Nothing happens for a bit.", "\"AWWW,\" says the gnome. And then, very fast, as if it's been on the end of his tongue since he was young: \"That was a GOOD one. Your turn.\"",

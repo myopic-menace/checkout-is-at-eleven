@@ -5,6 +5,7 @@ extends RefCounted
 var g: Game
 var left: Array = [] # [node, how puffed it is]
 var all := 0
+var got := 0
 var words := ""
 var quick := 4.2
 var barks: Array = []
@@ -57,7 +58,7 @@ func tick(dt: float) -> bool:
 		var d := (n.position - g.you.position) * Vector3(1, 0, 1)
 		if d.length() < 1.2:
 			left.erase(q)
-			var got := all - left.size()
+			got += 1
 			Sound.play("chime", -4.0, 0.8 + got * 0.08)
 			g.ui.goal(words, "%d of %d." % [got, all])
 			if not barks.is_empty(): g.bark(barks[(got - 1) % barks.size()])

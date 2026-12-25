@@ -51,12 +51,20 @@ func build() -> void:
 	add("d_ball", 25, 24, 30, {"r": 1.6}, {"id": "ball_good", "name": "The good ball"})
 	add("d_ball", 70.4, 23, 80, {"r": 1.4}, {"id": "ball_couch", "name": "The one that went under the couch"})
 	for b: String in ["ball_first", "ball_good", "ball_couch"]: p.things[b].reach = 3.6
+	var trees := [[4, 40], [46, 60], [84, 40], [38, 5], [4, 5]]
+	var big := [[17.0, 12.0, 4.0], [76.0, 22.0, 8.0], [82.0, 10.0, 2.6], [40.0, 30.0, 2.2], [69.0, 6.4, 1.8], [14.0, 56.0, 1.8], [30.0, 40.0, 1.6], [30.0, 60.0, 3.6], [60.0, 40.0, 1.8], [25.0, 24.0, 1.8], [18.6, 27.6, 2.6], [RUN[0].x, RUN[0].y, 1.6]] + trees.map(func(q: Array) -> Array: return [q[0], q[1], 1.2])
+	var bones: Array = [] # nothing's lying in anything else
+	for i in 14:
+		var at_ := Vector2(6.0 + fmod(i * 19.1, 76.0), 5.0 + fmod(i * 11.3, 56.0))
+		var s_ := 1.0 + (i % 3)
+		if big.any(func(q: Array) -> bool: return at_.distance_to(Vector2(q[0], q[1])) < q[2] + s_ * 0.6): continue
+		add("d_bone", at_.x, at_.y, i * 50, {}, {"s": s_})
+		bones.append([at_.x, at_.y, s_ * 0.6])
 	for i in 90:
 		var x := 3.0 + fmod(i * 17.9, 82.0)
 		var z := 3.0 + fmod(i * 9.7, 60.0)
-		if Vector2(x, z).distance_to(Vector2(72, 53)) > 5.0 and Vector2(x, z).distance_to(Vector2(11, 20)) > 7.0: add("d_ball", x, z, i * 40, {"r": 0.24 + (i % 5) * 0.09})
-	for i in 14: add("d_bone", 6.0 + fmod(i * 19.1, 76.0), 5.0 + fmod(i * 11.3, 56.0), i * 50, {}, {"s": 1.0 + (i % 3)})
-	for q: Array in [[4, 40], [46, 60], [84, 40], [38, 5], [4, 5]]: add("tree", q[0], q[1], q[0] * 7, {"n": int(q[0]) % 3}, {"s": 2.6, "solid": true})
+		if Vector2(x, z).distance_to(Vector2(72, 53)) > 5.0 and Vector2(x, z).distance_to(Vector2(11, 20)) > 7.0 and (big + bones).all(func(q: Array) -> bool: return Vector2(x - q[0], z - q[1]).length() > q[2] + 0.5): add("d_ball", x, z, i * 40, {"r": 0.24 + (i % 5) * 0.09})
+	for q: Array in trees: add("tree", q[0], q[1], q[0] * 7, {"n": int(q[0]) % 3}, {"s": 2.6, "solid": true})
 	for i in 7: # what he'd like to be told
 		var w: String = "GOODBOY"[i]
 		var n := add("d_letter", 24 + i * 5.4 + (3.0 if i > 3 else 0.0), 7.5, 0, {"t": w, "n": i}, {"id": "letter%d" % i, "name": w})
@@ -112,8 +120,7 @@ func _hello(_id: String) -> void:
 	g.cam(node("@Biscuit"), 30.0)
 	await g.talk(["In Room 7 there was a bed and a small brown dog. In here there's a garden, and he's rather more dog."])
 	g.cam_back()
-	await g.talk([["Biscuit", "HELLO. I AM BISCUIT. ARE YOU THE BALL?"], ["You", "I'm the housekeeping."], ["Biscuit", "IS THAT A KIND OF BALL?"], ["You", "What's the matter, Biscuit?"], ["Biscuit", "NOTHING! IT IS ALL GREAT! THERE IS GRASS!"], ["Biscuit", "..."],
-		["Biscuit", "I have a question for The Boots. But I should bring them something. You can't just ASK."], ["Biscuit", "I will bring the three best balls and also The Squirrel. GET ON. GET ON. GET ON."], "There isn't a housekeeping rule about this. There's going to be."])
+	await g.talk([["Biscuit", "HELLO. I AM BISCUIT. ARE YOU THE BALL?"], ["You", "I'm the housekeeping."], ["Biscuit", "IS THAT A KIND OF BALL?"], ["You", "What's the matter, Biscuit?"], ["Biscuit", "NOTHING! IT IS ALL GREAT! THERE IS GRASS!"], ["Biscuit", "...I have a question for The Boots. But I should bring them something. You can't just ASK."], ["Biscuit", "I will bring the three best balls and also The Squirrel. GET ON. GET ON. GET ON."], "There isn't a housekeeping rule about this. There's going to be."])
 	g.give_tool("duster", "It's ticklish. Ask anybody.")
 	Sound.play("cheer")
 

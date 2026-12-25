@@ -58,13 +58,13 @@ func _what(id: String) -> void:
 
 
 func _who(id: String) -> void:
-	await g.talk([["You", "It writes on squares. It's got bows on its shoes. And it thinks we should all get more sleep."], ["Otis", "..."], ["Otis", "No. She's a doctor of SLEEP. That'd be like a fireman, with a... That'd be like if a lifeguard..."],
+	await g.talk([["You", "It writes on squares. It's got bows on its shoes. And it thinks we should all get more sleep."], ["Otis", "...No. She's a doctor of SLEEP. That'd be like a fireman, with a... That'd be like if a lifeguard..."],
 		"He looks at the trombone. He doesn't get to the end of that, either.", ["Otis", "It's the loudest thing in the building. And I've got an ICE machine."], ["Otis", "Go easy on her. She'll say that it's for science."]])
 	got(id)
 
 
 func _doctor(id: String) -> void:
-	await g.talk([["Dr. Lindqvist", "There is no moose."], ["You", "I didn't say anything."], ["Dr. Lindqvist", "Good. Because there is not one."], ["You", "Lou found your pamphlet."], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "The moose may have PICKED IT UP."]])
+	await g.talk([["Dr. Lindqvist", "There is no moose."], ["You", "I didn't say anything."], ["Dr. Lindqvist", "Good. Because there is not one."], ["You", "Lou found your pamphlet."], ["Dr. Lindqvist", "...The moose may have PICKED IT UP."]])
 	await g.talk(["She looks up the street, and down it. She's got a very small smear of brass polish on her chin.", ["Dr. Lindqvist", "I am a doctor of sleep. I say to people, no coffee, no lamps, no noise. And under my own bed, I had THAT."],
 		["Dr. Lindqvist", "So I handed it in. Somebody would claim it, and I would be cured. Each Wednesday, I go to see if it has been claimed."], ["You", "And has it?"], ["Dr. Lindqvist", "No. So I take it for a walk."]])
 	await g.talk([["You", "Why does it stop, just before the end?"], "She puts one arm out, as far as it'll go. Then she points at a bit of air, about a hand further on.", ["Dr. Lindqvist", "Because the end is THERE. On a trombone, the low ones are a long way off."],

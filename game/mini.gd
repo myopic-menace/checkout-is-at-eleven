@@ -9,6 +9,8 @@ var ended := false
 var area := Rect2()
 var robot := false
 var page_only := false # something to read, rather than something to win: it opens at once, and there is no skipping it
+var fuss: Fuss # the bits that fly about. Nothing, for a page or for the robot
+var framed := false # whether it's in a frame, with a line along the bottom
 var _soon := 0.0 # till it starts
 var _fits := 1.0
 
@@ -31,6 +33,7 @@ func end(score := 1.0, wait := 0.0) -> void:
 	if ended:
 		return
 	ended = true
+	if fuss and not robot and party()[0] != "" and score >= 0.6: fuss.done(score, party()[0], party()[1], framed and party().size() < 3)
 	if wait > 0.0:
 		await get_tree().create_timer(wait, false).timeout
 	over.emit(score)
@@ -71,6 +74,24 @@ func auto() -> void:
 	end(1.0)
 
 
+## What flies about at the end if it's gone well, and what color: ["feather", Color.WHITE]. See Fuss.pop() for what there is. With anything
+## after that, nothing's said about it, for one that's got its own last word. None at all if it isn't that sort of a game.
+func party() -> Array: return [""]
+
+
+## Worse than this, and they're asked if they'd like another go. Only for one whose score says how well it went.
+func poor() -> float: return 0.0
+
+
+## Bits flying out of somewhere, and a word or two going up from it.
+func puff(at: Vector2, c: Color, n := 10, what := "dot", fast := 260.0) -> void:
+	if fuss and not robot: fuss.pop(at * _fits + size / 2 * (1.0 - _fits), c, n, what, fast)
+
+
+func cry(at: Vector2, words: String, c := UI.TEAL) -> void:
+	if fuss and not robot: fuss.up(at * _fits + size / 2 * (1.0 - _fits), words, c)
+
+
 ## The best it could still end up as, the way it's gone so far. The machine in the diner stops a go that's lost.
 func best_yet() -> float: return 1.0
 
@@ -85,6 +106,7 @@ func step(_dt: float) -> void:
 
 
 func frame(title: String, hint: String) -> void:
+	framed = true
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.62))
 	draw_rect(area.grow(4), Color(0, 0, 0, 0.5))
 	draw_rect(area, Color("1a1022"))
@@ -162,6 +184,9 @@ class Timing extends Mini:
 	var again := false # he's had his second go this round
 	var more := false # ...and this is it coming
 
+	func party() -> Array: return ["star", Color("ffe08a")]
+	func poor() -> float: return 0.4
+
 	## The green. It's wider the second time round.
 	func wide() -> float:
 		return minf(0.6, float(o.rounds[n][1]) * Settings.by(1.7, 1.3) * (1.3 if again else 1.0))
@@ -207,6 +232,7 @@ class Timing extends Mini:
 		said = o.get("yes", "PERFECT.") if good else o.get("no", "OW.")
 		pause = 1.1
 		Sound.play("win" if good else "bonk")
+		if good: puff(area.get_center() + Vector2(-340 + at() * 680, 0), UI.TEAL, 12, "star")
 
 	func _draw() -> void:
 		frame(o.title, "%s when the needle is in the green." % Controls.key("use"))

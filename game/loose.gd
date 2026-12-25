@@ -436,7 +436,7 @@ func _caught(i: int) -> void:
 	Sound.play("chime", -4.0, 0.8 + int(q.got) * 0.08)
 	g.bark(w[2])
 	r.loose_go(n)
-	if int(q.got) == 6: g.ui.toast("That's all the %s" % w[0], "One less thing to do when it goes back to bed.", UI.TEAL)
+	if int(q.got) == 6: g.ui.toast("That's all the %s" % w[0], "That'll help when it goes back to bed.", UI.TEAL)
 
 
 ## In at one side, and out at the other.

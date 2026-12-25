@@ -10,16 +10,19 @@ var _new: Array = [] # [the view, frames since]
 
 ## Head and shoulders, or `whole` for all of them. Nothing at all, for somebody who doesn't look like anything.
 static func pic(who: String, wow := false, whole := false) -> Texture2D:
-	if Game.me == null or not (Cast.LOOKS.has(who) or Cast.THINGS.has(who)): return null
+	if Game.me == null or not (_body(who) or Cast.THINGS.has(who)): return null
 	var f: Figures = Game.me.ui.figures
 	var calm := f._view(who, false, whole)
-	if not wow or not Cast.LOOKS.has(who): return calm.get_texture()
+	if not wow or not _body(who): return calm.get_texture()
 	var v := f._view(who, true, whole)
 	return (calm if f._new.any(func(q: Array) -> bool: return q[0] == v) else v).get_texture()
 
 
+static func _body(who: String) -> bool: return who == "You" or Cast.LOOKS.has(who)
+
+
 func _view(who: String, wow: bool, whole: bool) -> SubViewport:
-	var key := "%s %s %s %s" % [who, wow, whole, Cast.look(who) if Cast.LOOKS.has(who) else ""] # somebody can have something else on by now
+	var key := "%s %s %s %s" % [who, wow, whole, Cast.look(who) if _body(who) else ""] # somebody can have something else on by now
 	if not _kept.has(key):
 		_kept[key] = _make(who, wow, whole)
 		_new.append([_kept[key], 0])
@@ -53,7 +56,7 @@ func _make(who: String, wow: bool, whole: bool) -> SubViewport:
 	v.add_child(c)
 	var up := Vector3(0, 1000, 0) # clear of the ground, or it's lit as if it were standing in it
 	var n: Node3D
-	if Cast.LOOKS.has(who):
+	if _body(who):
 		var p := Person.make(who, Cast.look(who))
 		n = p
 		p.set_process(false)

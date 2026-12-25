@@ -428,7 +428,7 @@ func _thru(_id: String) -> void:
 	await _clap()
 	await g.talk(["And again.", "She gets to nine."])
 	await _clap()
-	await g.talk([["Lou", "..."], ["Lou", "Go and stand over there a second, would you? No. Stay here. I'll go. I want to look at that bunker."]])
+	await g.talk([["Lou", "...Go and stand over there a second, would you? No. Stay here. I'll go. I want to look at that bunker."]])
 	g.cam_back()
 
 
