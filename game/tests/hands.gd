@@ -1782,7 +1782,7 @@ func calling() -> void:
 	G.day = 3
 	g.story.town.settle()
 	var had: Dictionary = G.flags.get("favors", {}).duplicate(true)
-	G.flags["favors"] = {"mavis": {"n": 3}, "june": {"n": 2}}
+	G.flags["favors"] = {"mavis": {"n": 4}, "june": {"n": 2}}
 	G.hour = 21.0
 	var both: Array = g.story.favors.jobs().map(func(q: Dictionary) -> String: return q.at)
 	G.flags["fav_ends"] = [g.story.favors.today(), 2]
