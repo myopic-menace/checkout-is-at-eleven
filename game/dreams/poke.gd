@@ -55,7 +55,7 @@ const ALL := {
 		"welcome": {"duster": "\"I do BEG your pardon,\" says the lamp. \"...Both sides, please.\""}},
 	"tide": {
 		"@Leon": {"iron": "These trunks have been to every beach in Ohio. That's four. Leave the creases, they're souvenirs.", "vacuum": "You'd have to do the whole beach. ...Would you?"},
-		"@The Whale": {"duster": "*It holds its breath. It goes on holding it. Then the tablecloth gets very wet.", "spray": "Oh, you've brought me some WATER. How kind."},
+		"@The Whale": {"duster": "*It holds its breath. It goes on holding it. Then the tablecloth gets very wet.", "spray": "Oh. Water. You. Shouldn't have."},
 		"boat0": {"iron": "It's a letter again. \"Dear Leon,\" it says. You fold it back before you've read it."},
 		"bigchair": {"duster": "You've only done one leg, and you're ready for lunch."}},
 	"train": {
@@ -206,7 +206,7 @@ const ALL := {
 		"crank": {"spray": "It was squeaking a little tune. Now it's only humming it."}},
 	"china": {
 		"@Maureen": {"iron": "If you've got time for THAT, there's a stack by the... no. No. Go on. Do the collar.", "vacuum": "WHO taught you to do CORNERS like that? ...I did. They're good."},
-		"@The Heron": {"spray": "Is it glaze? Do I look GLAZED?", "iron": "No, thank you. I've been fired once."},
+		"@The Heron": {"spray": "...is it glaze? do I look glazed?...", "iron": "...no, thank you. I've been fired once..."},
 		"pot": {"duster": "The lid goes tinka-tinka-tinka. Eleven cups look around."},
 		"tea0": {"iron": "Now it's a saucer. It isn't, really. It just wanted to see your face."},
 		"sign": {"duster": "Under the dust there's another sign. It says LOVELY TO SEE IT, THOUGH."}},
