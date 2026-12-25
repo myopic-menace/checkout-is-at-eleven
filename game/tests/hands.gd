@@ -354,6 +354,9 @@ func pushing() -> void:
 ## Something found, whose it is, and which of it all the arrow goes after.
 func finds() -> void:
 	await jump("room5")
+	G.day = 6 # they aren't all lost on the first day
+	g.story.town._lost()
+	G.day = 1
 	await beside("lost_camera")
 	await press(JOY_BUTTON_A)
 	await read_on()

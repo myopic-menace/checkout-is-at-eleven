@@ -1,11 +1,12 @@
 class_name Favors
 extends RefCounted
 ## What the people in town have got going on: small stories in a few steps each, beside the main one and after it. None of them has to
-## be done. A new one's only offered when nobody else is halfway through offering you theirs, and they all wait for as long as it takes.
+## be done. There's a new one most days, and they all wait for as long as it takes.
 ## The words and the steps are in favors/, one file each.
 
-## In the order they're offered in: never two that go the same way one after the other, if it can be helped.
-const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "sol": "res://favors/sol.gd", "soup": "res://favors/soup.gd", "corners": "res://favors/corners.gd", "globe": "res://favors/globe.gd", "dotty": "res://favors/dotty.gd", "reggie": "res://favors/reggie.gd", "moose": "res://favors/moose.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd", "box": "res://favors/box.gd"}
+## In the order they're offered in: never two that go the same way one after the other, if it can be helped. Half of them send you off to
+## ask three people something, so there's one that doesn't in between.
+const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "gnome": "res://favors/gnome.gd", "june": "res://favors/june.gd", "pim": "res://favors/pim.gd", "globe": "res://favors/globe.gd", "mavis": "res://favors/mavis.gd", "reggie": "res://favors/reggie.gd", "soup": "res://favors/soup.gd", "dotty": "res://favors/dotty.gd", "corners": "res://favors/corners.gd", "sol": "res://favors/sol.gd", "moose": "res://favors/moose.gd", "flo": "res://favors/flo.gd", "walt": "res://favors/walt.gd", "box": "res://favors/box.gd"}
 
 var g: Game:
 	set(to):
@@ -26,6 +27,7 @@ func _init() -> void:
 
 
 func of(k: String) -> Favor: return _all[k]
+func offered(k: String) -> bool: return G.flags.get("fav_off", {}).has(k)
 
 
 ## Whether there's time for any of it: nothing's running, nobody's asleep in it, and it's the town as it is in the story.
@@ -36,16 +38,28 @@ func on() -> bool:
 const LATER := "Somebody in town has got something to show you. It'll keep till tomorrow. You look like a person who's had a day"
 
 
-## The ones there's something to do in, and one more that hasn't begun.
+## The ones there's something to do in, and whatever's been offered.
 func going() -> Array:
 	if not on(): return []
 	var out: Array = _all.values().filter(func(f: Favor) -> bool: return f.n() > 0 and not f.over())
 	for f: Favor in _all.values():
-		if f.n() == 0 and f.opens() and f.left().any(func(id: String) -> bool: return s.town.p.things.has(id)): # and whoever it is has to be in town
-			if f.brief or out.all(func(q: Favor) -> bool: return q.waiting() and not q.full()): out.append(f) # one thing at a time
-			if f.brief: continue
-			break
+		if f.n() == 0 and f.opens() and (f.early() or f.left().any(func(id: String) -> bool: return s.town.p.things.has(id))) and (f.brief or _its_turn(f, out)): out.append(f) # and whoever it is has to be in town
 	return out
+
+
+const MANY := 4 # and that's plenty to have on your mind
+
+## One new one a day, after the first room, and none on the day Walt's list turns up. If you're in the middle of a couple it waits. It
+## doesn't wait for ever, though: anything that's been left alone since the day before yesterday doesn't hold up the rest.
+func _its_turn(f: Favor, out: Array) -> bool:
+	var had: Dictionary = G.flags.get("fav_off", {}) # what's been offered, and when
+	if had.has(f.key): return true
+	if G.day == 4 or G.hour < 9.5 and not (G.step_id == "rest" and G.flags.get("rooms", []).any(func(q: Dictionary) -> bool: return q.done)): return false
+	if had.values().any(func(q: Variant) -> bool: return int(q) == today()): return false
+	var open_ := out.filter(func(q: Favor) -> bool: return not q.brief and (not q.waiting() or q.full()))
+	if open_.size() >= MANY or open_.filter(func(q: Favor) -> bool: return _since(int(q.st().get("day", had.get(q.key, 0)))) < 2).size() > 1: return false
+	G.flags.get_or_add("fav_off", {})[f.key] = today()
+	return true
 
 
 ## Dark enough for somebody up to something. Once the day's rooms are done it can be, any time you like.
@@ -175,6 +189,7 @@ func guests(extra: Dictionary) -> void:
 func dress() -> void:
 	for f: Favor in _all.values(): f.clean()
 	if not on(): return
+	going() # whatever's new today might have something to put out
 	for f: Favor in _all.values(): if f.n() > 0 or f.early(): f.dress()
 
 

@@ -5,6 +5,8 @@ extends RefCounted
 ##   place   where it happens
 ##   goal, sub   what the box in the corner says
 ##   at      what has to be used: one thing, or a list of them in any order
+##   chain   one of them at a time, in the order they're listed, and each sends you on to the next
+##   goals   asked with whichever's next, and says [goal, sub] for it
 ##   tool    which of the cart's tools it has to be used with
 ##   do      what happens then (told which thing it was)
 ##   stay    true when it's never over by itself, and "one" when only one of a list is right
@@ -350,6 +352,10 @@ func show_goal() -> void:
 	var sub: String = now.get("sub", "")
 	if now.id == "rest": sub = ("All done. Have a wander, or go to bed. The night bell's by it." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
 	elif now.get("one", false): pass
+	elif now.has("goals"):
+		var q: Array = now.goals.call(following())
+		g.ui.goal(q[0], q[1])
+		return
 	elif l.size() > 1:
 		sub += ("  " if sub != "" else "") + "%d\u00a0of\u00a0%d" % [l.filter(func(id: String) -> bool: return G.did(now.id + ":" + id)).size(), l.size()]
 	g.ui.goal(now.get("goal", ""), sub)
@@ -364,7 +370,13 @@ func advance() -> void:
 
 
 func wants(id: String) -> bool:
-	return running and id in targets(now) and not G.did(now.id + ":" + id)
+	return running and id in targets(now) and not G.did(now.id + ":" + id) and (not now.get("chain", false) or id == following())
+
+
+## Which of them's next.
+func following() -> String:
+	for id: String in targets(now): if not G.did(now.id + ":" + id): return id
+	return ""
 
 
 func usable(id: String) -> bool:

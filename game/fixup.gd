@@ -30,7 +30,12 @@ const TOP := 47
 
 func did(id: String) -> bool: return G.flags.get("fixed", {}).get(id, false)
 func open(id: String) -> bool: return JOBS[id][2] == "" or did(JOBS[id][2])
-func can(id: String) -> bool: return not did(id) and open(id) and G.tips >= JOBS[id][1]
+func can(id: String) -> bool: return not did(id) and open(id) and G.tips >= JOBS[id][1] and ready()
+## One a day, or a few if he's owed you some from days you didn't ask. The first tips would do half the list in a morning otherwise, and then there'd be nothing to look forward to.
+func ready() -> bool: return s.rounds.sandbox.on() or done_today() == 0 or done_today() < 3 and many() < int(today()) - 2
+func done_today() -> int:
+	var q: Array = G.flags.get("mends", ["", 0])
+	return int(q[1]) if str(q[0]) == today() else 0
 func many() -> int: return JOBS.keys().filter(did).size()
 ## One for being there, and up to five.
 func stars() -> float: return snappedf(1.0 + 4.0 * many() / JOBS.size(), 0.5) if many() < JOBS.size() else 5.0
@@ -201,6 +206,7 @@ func mend(id: String) -> void:
 				break
 			from = 3 - from
 	G.tips -= JOBS[id][1]
+	G.flags["mends"] = [today(), done_today() + 1]
 	if c != "":
 		var how := await g.play(Works.Paint.new({"c": c, "head": JOBS[id][0] if id == "doors" else "%s, in %s" % [JOBS[id][0], coat.to_lower()]}))
 		if how >= 1.0:

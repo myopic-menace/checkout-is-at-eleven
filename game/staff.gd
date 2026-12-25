@@ -29,7 +29,7 @@ func steps() -> Array:
 	out += [
 		{"id": "walt2", "goal": "Tell Walt what time it is", "sub": "He's only asking to be polite.", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
 		{"id": "list7", "goal": "Read number seven", "sub": "Room 11's list. Six done. Otis says this one isn't asking for anything. He's read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
-		{"id": "pegs", "goal": "Hang up the big one", "sub": "Room 11 wants to help with the laundry. This is a pillowcase about its size. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Hang it", "do": _peg},
+		{"id": "pegs", "goal": "Hang up the big one", "sub": "Room 11 wants to help with the laundry. This is a pillowcase about its size. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "goals": _next_peg, "verb": "Hang it", "do": _peg},
 		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall10", "place": "hall", "goal": "Say thank you to Room 11", "sub": "It did a whole pillowcase. With one finger.", "at": "door11", "verb": "Say thank you", "do": _hall10},
 		# ------------------------------------------------ day eleven
@@ -51,7 +51,7 @@ func steps() -> Array:
 		{"id": "sleep11", "goal": "Go to bed", "sub": "Your own feet are lovely and warm.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall11", "place": "hall", "goal": "Ask Room 11 about its foot", "sub": "It went very quiet, after.", "at": "door11", "verb": "Ask", "do": _hall11},
 		# ------------------------------------------------ day twelve
-		{"id": "twelve", "goal": "It's waking up. Tell Maureen", "sub": "It only told you about the foot.", "at": "@Maureen", "day": 12, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day twelve", "Something to eat, if it's no trouble"), "do": _twelve},
+		{"id": "twelve", "goal": "It's waking up. Tell Maureen", "sub": "It only told you about the foot. She's here already. She's at the end of your bed.", "at": "@Maureen", "day": 12, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day twelve", "Something to eat, if it's no trouble"), "do": _twelve},
 		{"id": "helping", "goal": "Go and look at the diner", "sub": "The sign says HELP YOURSELF. They're helping themselves.", "at": "@Leon", "hour": 8.0, "do": _helping},
 		{"id": "room6b", "goal": "Clean Room 6", "sub": "Mae's in there. It smells of rain, and onions.", "at": "door6", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("garden", "The Vegetable Garden")}]
 	out += d._dream("garden")
@@ -72,6 +72,7 @@ func steps() -> Array:
 func guests(here: Dictionary) -> void:
 	var st: String = G.step_id
 	if st in ["ten", "room5d"]: here.Doris = []
+	if st == "twelve": here.Maureen = [51.2, 7.9, 60] # she couldn't wait for you to get to the desk
 	if st == "elevens": here.Maureen = [34.7, 23.6, 270]
 	_printed(G.day == 11 and G.step_id != "toe", st == "elevens")
 	if st in ["ten", "room5d", "doris2", "room10"]: here.Walt = []
@@ -149,6 +150,7 @@ func _line() -> void:
 	for i in 3:
 		if t.p.things.has("peg%d" % i) or G.did("pegs:peg%d" % i): continue
 		t.add("d_bigpeg", [21.6, 29.0, 36.4][i], 28.2, 0, {}, {"id": "peg%d" % i, "name": "A peg", "free": true})
+	_goosed()
 	if not G.did("doris_line"):
 		G.done("doris_line")
 		g.cam(Vector3(30.4, 0.6, 28.4), 14.0)
@@ -156,7 +158,37 @@ func _line() -> void:
 		g.cam_back()
 
 
+const GOOSE := Vector3(41.4, 0, 33.4)
+
+
+func _pegs_left() -> Array: return ["peg0", "peg1", "peg2"].filter(func(q: String) -> bool: return not G.did("pegs:" + q))
+
+
+func _next_peg(id: String) -> Array:
+	if _pegs_left().size() > 1: return ["Hang up the big one", "Room 11 wants to help with the laundry. This is a pillowcase about its size. It goes over the pool.  %d\u00a0of\u00a03" % (3 - _pegs_left().size())]
+	return ["Get the last peg off the goose", "It isn't running away. It's just standing there with it."] if id != "" else ["", ""]
+
+
+## The third one's gone for a walk.
+func _goosed() -> void:
+	var l := _pegs_left()
+	if l.size() != 1 or s.town.p.things.has("peggoose"): return
+	s.town.p.remove(l[0])
+	s.town.add("hw_goose", GOOSE.x, GOOSE.z, 230, {}, {"id": "peggoose", "name": "The goose", "free": true}).set_meta("always", true)
+	s.town.add("d_bigpeg", GOOSE.x - 0.5, GOOSE.z - 0.3, 60, {}, {"id": l[0], "name": "A peg", "free": true})
+	s.town.p.things[l[0]].verb = "Ask for it back"
+
+
+func _off_the_goose(id: String) -> void:
+	await g.talk(["The goose has got one end of the peg. You take hold of the other. You look at each other.", ["You", "Please."], "Nobody's ever tried that. It has to think about it. It lets go."])
+	await g.ui.fade(1.0, 0.3)
+	s.town.p.remove("peggoose")
+	g.put_you(Vector3([21.6, 29.0, 36.4][int(id.right(1))], 0, 29.2), 180.0)
+	await g.ui.fade(0.0, 0.3)
+
+
 func _peg(id: String) -> void:
+	if s.town.p.things.has("peggoose"): await _off_the_goose(id)
 	Sound.play("clunk", -4.0, 0.8)
 	s.town.p.remove(id)
 	var done_ := ["peg0", "peg1", "peg2"].filter(func(q: String) -> bool: return G.did("pegs:" + q)).size() + 1
@@ -164,6 +196,10 @@ func _peg(id: String) -> void:
 	if done_ < 3:
 		g.bark(["One end's up. The other end's in the pool.", "Two. It's got the middle wet."][done_ - 1])
 		await g.wait(0.6)
+		if done_ == 2:
+			await g.talk([["Doris", "And there's one by my foot. There WAS one by my foot."], "The goose goes by, on its way to the parking lot. It's got a clothespin the size of a canoe. It doesn't look at anybody."])
+			G.done("pegs:" + id)
+			_goosed()
 		return
 	g.cam(POOL + Vector3(0, 2, 0), 24.0)
 	await g.talk(["Three. You step back. It's up.", "It isn't, though. It's sagging. It's sagging slowly, right in the middle, down toward the deep end.", ["Doris", "It wants a prop. It wants a great long... oh, it'll be all over CHLORINE."], "The pool goes very still."])
@@ -358,7 +394,7 @@ func _hall11(_id: String) -> void:
 # ---------------------------------------------------------------- day twelve
 
 func _twelve(_id: String) -> void:
-	await g.talk([["You", "It's waking up."], ["Maureen", "I know, love. My house moved eighteen inches. I've got a new view. It's nicer."], ["You", "It's worried it'll roll over on us."], ["Maureen", "Is it?"], "She sits down. She doesn't do it because she's frightened. She does it the way you do when somebody's given you something.",
+	await g.talk([["You", "It's waking up."], ["Maureen", "I know, love. My house moved eighteen inches. I've got a new view. It's nicer."], ["You", "It's worried it'll roll over on us."], ["Maureen", "Is it?"], "She sits down, on the end of your bed. She doesn't do it because she's frightened. She does it the way you do when somebody's given you something.",
 		["Maureen", "All those years, I lay there thinking, what if it hurts us. And it's lying there thinking the same."], ["Maureen", "...I don't know what we do. I don't. But I know that you don't do it on an empty stomach."], ["Maureen", "Mae's in 6. Bev's in 7. The diner's got a sign up. It says \"HELP YOURSELF\". It's chaos. Somebody's made a trifle."]])
 
 

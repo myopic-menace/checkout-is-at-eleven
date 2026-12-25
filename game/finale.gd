@@ -29,7 +29,7 @@ func steps() -> Array:
 	out += [
 		{"id": "nell2", "goal": "See who Nell's got on the line", "sub": "She's laughing. It's long distance.", "at": "@Nell", "cart": true, "day": 13, "hour": 11.0, "do": _nell},
 		{"id": "ring", "goal": "Answer the phone", "sub": "They've all been switched off. One of them's ringing.", "at": "oldphone", "verb": "Pick it up", "hour": 15.0, "start": _phone_in.bind(false), "do": _ring},
-		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
+		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "chain": true, "goals": _next_ear, "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
 		{"id": "list10", "goal": "Read number ten", "sub": "Room 11's list. Nine done. Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
 		{"id": "how", "goal": "Ask Bev how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": "@Bev", "do": _how},
 		{"id": "words", "goal": "Work out what to say", "sub": "It'll be the first thing Room 11 hears, when it wakes up. Otis has got a pencil.", "at": "@Otis", "do": _words},
@@ -157,6 +157,10 @@ func _forks() -> void:
 	await g.wait(0.6)
 
 
+func _next_ear(id: String) -> Array:
+	return {"@Mavis": ["Let Room 11 hear who's humming", "It's Mavis. She doesn't know that she does it."], "jukebox": ["Take the phone to lunch", "It can hear the forks from here. The cord'll reach."]}.get(id, ["Take the phone for a walk", "The cord's four hundred feet long. Start with the pool. It can hear splashing."])
+
+
 func _listen(id: String) -> void:
 	var last := ["pool", "@Mavis", "jukebox"].filter(func(q: String) -> bool: return G.did("listen:" + q)).size() >= 2
 	if id == "jukebox": g.cam(Vector3(64.6, 0, 32.0), 9.0)
@@ -167,6 +171,8 @@ func _listen(id: String) -> void:
 		await _forks()
 		await g.talk(["They all do it. The whole diner. It goes on for some time.", ["Room 11", "...that's my FAVORITE..."]])
 		g.cam_back()
+	if id == "pool" and not G.did("listen:@Mavis"): await g.talk([["Room 11", "...and who's THAT? there's somebody humming..."], "You listen. There is, too. She's just along the walk."])
+	if id == "@Mavis" and not G.did("listen:jukebox"): await g.talk([["Room 11", "...is it raining?..."], ["You", "No. Why?"], ["Room 11", "...something's going clink. a long way off. there's ever so much of it..."], ["You", "Oh. That's LUNCH."]])
 	if not last: return
 	await g.talk([["Room 11", "...is it like that all the time?..."], ["You", "Pretty much."], ["Room 11", "...i thought it'd all have stopped. till i was up. i thought they'd all be out in the road with their coats on..."], ["You", "No. They've just been having days."], ["Room 11", "..."], ["Room 11", "...i've been ever so worried about nothing, haven't i. i'll have to think what to SAY..."], "Click. It puts the phone down very gently. Every window in town goes \"ting\"."])
 	if is_instance_valid(_cord):

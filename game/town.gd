@@ -191,9 +191,12 @@ func _room(n: int, x: int, z: int, dir: int) -> void:
 const WHERE := {"denture": [33.6, 28.6], "slipper": [47.4, 25.6], "hearing": [90.2, 24.0], "glasses": [73.4, 23.0], "mitten": [73.0, 15.8], "camera": [34.0, 51.0]}
 
 
+const SINCE := {"slipper": 1, "glasses": 2, "denture": 3, "hearing": 4, "mitten": 5, "camera": 6} # they aren't all lost on the one day
+
+
 func _lost() -> void:
 	for id: String in WHERE:
-		if G.has(id) or G.did("back_" + id): continue
+		if G.has(id) or G.did("back_" + id) or G.day < SINCE[id] or p.things.has("lost_" + id): continue
 		add("d_lost", WHERE[id][0], WHERE[id][1], 30, {"n": WHERE.keys().find(id)}, {"id": "lost_" + id, "name": Keeps.called(id), "look": ".", "free": true})
 
 
@@ -354,6 +357,7 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 		var q := Doors.at(s, n)
 		p.things["door%d" % n].look = q[0]
 		if is_instance_valid(_under.get(n)): _under[n].visible = q[1] or s.rounds.sandbox.on()
+	_lost()
 	for id: String in Signs.ALL: if p.things.has(id) and Signs.at(id) != "": p.things[id].look = Signs.at(id)
 	s.strays.settle()
 	for r: Node3D in _rails: r.visible = not s.past("lou") or s.rounds.sandbox.on() # Lou took it down

@@ -160,7 +160,8 @@ func choose(key: String) -> void:
 		g.cam(n, 9.0)
 	Sound.play("chime", -8.0)
 	await g.talk(q.found)
-	await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].own, "Set it loose"], n)
+	if ITSELF.has(key): await _goes(key, ITSELF[key][0], n, ITSELF[key][1])
+	else: await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].own, "Set it loose"], n)
 	g.cam_back()
 
 
@@ -168,17 +169,29 @@ func _ask(key: String, options: Array, n: Node3D = null) -> bool:
 	var q: Dictionary = ALL[key]
 	var i := await g.ask("You", q.name + ". What do you do with it?", options)
 	if i > 2: return false
+	await _goes(key, i, n, [ALL[key][[KEEP, BACK, LOOSE][i]]])
+	return true
+
+
+## Three of them don't wait to be asked, one each way.
+const ITSELF := {
+	"roller": [2, ["You reach for them. They've already gone. One goes, and then the other one, and they wait for each other at the foot of the bed.", "You get the door. That's all there is to do."]],
+	"quarry": [0, ["You go to put it down. It's got hold of your sleeve. It's asleep.", "Well. That's that, then. It sleeps on your head. You're meant to do that the other way up. It doesn't know."]],
+	"orbit": [1, ["You hold out your hand, to ask it what it'd like. It isn't there. It's found Bev.", "It goes around her twice, and in at her apron pocket. She pats the pocket. She doesn't know why."]]}
+
+
+## Which way it went, and what was said about it.
+func _goes(key: String, i: int, n: Node3D, says: Array) -> void:
 	var way: String = [KEEP, BACK, LOOSE][i]
 	choices()[key] = [way, today()]
 	Sound.play(["pop", "paper", "whoosh"][i], -6.0)
 	if n: n.visible = false
-	await g.talk([q[way]])
+	await g.talk(says)
 	if way == LOOSE: _put(key)
 	if way == KEEP: _show_shelf()
 	if not G.did("chose_" + way): # what it comes to, the first time each way
 		G.done("chose_" + way)
 		g.ui.toast(["You kept something", "You gave something back", "You set something loose"][i], ["It'll be on top of the shelf in your room, Room 0.", "People write, when they've got home. The mailbox is on the street.", "It lives in town now. You'll run into it, and people will talk about it."][i], UI.TEAL)
-	return true
 
 
 # ---------------------------------------------------------------- what comes of it
