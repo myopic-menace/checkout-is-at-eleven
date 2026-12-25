@@ -189,7 +189,8 @@ func morning() -> void:
 			g.cam_back()
 	some = minf(snappedf(some, 0.25), 14.0)
 	g.tip(some)
-	await g.talk([["Gil", ["There were nine people looking at that dream this morning. I sold them all a jar of it.", "Somebody drove two hours to stand in that. They left something for whoever let it out. That's you.", "I've put up a rope. Not to keep them out. To give them something to lean on."][int(G.flags.get("rested", 0)) % 3]]])
+	await g.talk([["Gil", Fresh.of(["There were nine people looking at that dream this morning. I sold them all a jar of it.", "Somebody drove two hours to stand in that. They left something for whoever let it out. That's you.", "I've put up a rope. Not to keep them out. To give them something to lean on.",
+		"I put a guest book out by it. Somebody's written \"OH\". Somebody else has written \"SAME\".", "A lady asked me what it cost. I said it was free. I had to sit down. SHE had to sit down.", "I've run out of jars. I've started on the mugs.", "There's a kid who won't go home till it does it again. I've told him it might not. We're both still here.", "I had a sign all ready. WORLD'S LARGEST. And then I looked at it, and I couldn't think what to put."])]])
 
 
 # ---------------------------------------------------------------- what it looks like, in town
@@ -479,7 +480,7 @@ func chat(who: String) -> bool:
 	if s.now.id != "rest":
 		await g.talk([[who, "Zzz." if who != "Biscuit" else "ZZZ. BALL. ZZZ."]])
 		return true
-	var line: String = Mash.say(Mash.MIND[q.key].voice, {"stuff": "a town"}, who) if who == s.dreams[q.key].own else Mash.say(Mash.MIND[q["with"]].lost, {"place": "the street"}, who)
+	var line: String = Mash.say(Mash.MIND[q.key].voice, {"stuff": "parking lot"}, who) if who == s.dreams[q.key].own else Mash.say(Mash.MIND[q["with"]].lost, {"place": "the street"}, who)
 	await g.talk([[who, "(asleep) " + line]])
 	var i := await g.ask("You", "%s is having a lovely time out here." % _up(_the(called(q))), ["Come on. Let's get you both back to bed." if q["with"] != "" else "Come on. Back to bed.", "Let it be for now. It's doing no harm."], 1)
 	if i == 1: return true
@@ -804,7 +805,7 @@ func _in_bed(_id: String) -> void:
 	dress()
 	Sound.play("lock", -6.0)
 	await g.ui.fade(0.0, 0.5)
-	await g.talk(["The street gives a sort of shrug, and it's a street again." if all().is_empty() else "That's one of them. The street gets a bit of itself back."])
+	await g.talk([Fresh.of(["The street gives a sort of shrug, and it's a street again.", "The street looks down at itself, and remembers. It's a street.", "It all goes back to being a street. One of the lampposts takes a bit longer.", "There's a small pop, and it's only Main. You'd gotten used to it the other way.", "The street has a stretch, and puts its curbs back on.", "It's a street again. It's still a bit warm, where the dream was."]) if all().is_empty() else "That's one of them. The street gets a bit of itself back."])
 	g.tip(pay)
 	if keys.size() > 1:
 		var met: Dictionary = G.flags.get("pairs", {})

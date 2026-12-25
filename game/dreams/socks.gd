@@ -200,7 +200,7 @@ func _knitted(_id: String) -> void:
 	g.cam(Vector3(24, 3, 18), 30.0)
 	Sound.play("snip", -4.0, 0.7)
 	await g.talk(["The needles stop. They haven't stopped since anybody can remember. They have a feel of the wool.", "Clickclickclickclickclickclickclick.", "A tablecloth. Curtains. A hat, for you. A very small hat, for somebody else. And then a bed comes off the end, with the corners already in.",
-		["The Moth", "Oh, I say. OH, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay TWO."], ["Doris", "Well, budge up, then. Did somebody say there was wine?"]])
+		["The Moth", "Oh, I say. OH, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay TWO."], ["Doris", "Well, scoot over, then. Did somebody say there was wine?"]])
 	after("socks_wool")
 	g.cam_back()
 

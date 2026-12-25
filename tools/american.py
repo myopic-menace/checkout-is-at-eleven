@@ -17,7 +17,7 @@ WORDS = {  # whole words, however they're capitalized
     "tannoy": "loudspeaker", "motorway": "freeway", "trolley": "cart", "trolleys": "carts", "pavement": "sidewalk", "hoover": "vacuum", "hoovers": "vacuums", "hoovered": "vacuumed", "hoovering": "vacuuming",
     "biscuits": "cookies", "a biscuit": "a cookie", "skirting board": "baseboard", "the washing up": "the dishes", "the washing-up": "the dishes", "poorly": "sick", "marrow": "zucchini", "till": None,
     "ask at the till": "ask at the register", "to the till": "to the register", "by the till": "by the register", "on the till": "on the register", "a till roll": "a roll of receipts", "on holiday": "on vacation", "the holidays": "vacation", "its holidays": "vacation", "better holiday": "better vacation",
-    "loft": "attic", "phone box": "phone booth", "phone boxes": "phone booths", "at the weekend": "on the weekend", "a rubber that": "an eraser that", "the rubber": "the eraser", "sofa-bed": "sofa bed",
+    "loft": "attic", "levelled": "leveled", "levelling": "leveling", "budge up": "scoot over", "budged up": "scooted over", "budges up": "scoots over", "phone box": "phone booth", "phone boxes": "phone booths", "at the weekend": "on the weekend", "a rubber that": "an eraser that", "the rubber": "the eraser", "sofa-bed": "sofa bed",
     "trousers": "pants", "shan't": "won't", "biro": "ballpoint", "cheque": "check", "daft": "silly", "pram": "stroller", "hob": "stove", "waistcoat": "vest", "waistcoats": "vests", "cross with": "mad at",
     "gran": "grandma", "gran's": "grandma's", "lost property": "lost and found", "flannel": "washcloth", "wellingtons": "rain boots", "handbag": "purse", "ice lolly": "popsicle", "an ice lolly": "a popsicle", "a fete": "a fair", "full stop": "period", "corridor": "hallway",
     "moulting": "molting", "catalogue": "catalog", "peckish": "hungry", "swore blind": "swore", "the post": "the mail", "i've posted": "i've mailed", "round the corner": "around the corner", "the washing": "the laundry", "rung to book": "called to book", "somebody rung": "somebody called",
@@ -37,7 +37,7 @@ WORDS = {k: v for k, v in WORDS.items() if v}
 AROUND = re.compile(r"(?<![\w-])(?<!round and )(?<!same )(?<!have it )(?<!like it )(?:round(?= (?:the|a|an|it|me|him|her|them|us|you|my|your|his|their|its|here|there|this|that|these|those|each|every|both|somebody|everybody|anybody|town|midnight|eleven|to|with|again|by)\b)"
 	r"|(?<=turn )round|(?<=turns )round|(?<=turned )round|(?<=go )round|(?<=goes )round|(?<=going )round|(?<=went )round|(?<=gone )round|(?<=been )round|(?<=look )round|(?<=looks )round|(?<=looked )round|(?<=come )round|(?<=comes )round|(?<=coming )round|(?<=came )round|(?<=all )round|(?<=\bway )round|(?<=them )round|(?<=[a-z] it )round|(?<=somebody )round)(?! of | and round)\b", re.I)
 LINES = {  # where only that one's wrong
-    "There's a note been pushed": "Somebody's pushed a note", "There's a car been parked": "There's been a car parked", "That's the lot. ": "That's everything. ", "I've done the lot.": "I've done them all.", "the spoon, the lot.": "the spoon, all of it.", "of us that stops up.": "of us that stays up.", "he's only just gone off.": "he's only just dropped off.",
+    "There's a note been pushed": "Somebody's pushed a note", "There's a car been parked": "There's been a car parked", "meant to budge UP": "meant to scoot OVER", "zzz... budge... ": "zzz... scoot... ", "That's the lot. ": "That's everything. ", "I've done the lot.": "I've done them all.", "the spoon, the lot.": "the spoon, all of it.", "of us that stops up.": "of us that stays up.", "he's only just gone off.": "he's only just dropped off.",
     "I've gone off symbolism": "I'm done with symbolism", "you think it's gone off.": "you think it's dropped off.", "that aren't from round here": "that aren't from around here", "written a nought over": "written a zero over", "We've always no room.": "We always have no room.", "We don't want paying": "We don't want to be paid",
     "and doesn't want painting": "and doesn't want to be painted", "I haven't ever had one": "I've never had one", "I've not ever had one": "I've never had one", "wants a going over with": "needs a going over with",
     "We haven't got it any more": "We don't have it anymore",
@@ -63,6 +63,7 @@ WANT = re.compile(r"\b(want)(s|ed)?\b(?= (?!anything|something|nothing|everythin
 IVE = re.compile(r"\b(I|you|we|they)('ve) not got\b(?! to\b)", re.I)
 NOT = re.compile(r"\b(I|you|we|they)'ve (not|never not)\b(?! (?:only|just|so much))", re.I)
 GOT = re.compile(r"\b(I|you|we|they)'ve (only )?(?=(?:a|an|the|no|one|two|three|some|any|enough|plenty|my|your|half)\b(?! good mind to))", re.I)  # "if you've a minute"
+HAVEYOU = re.compile(r"\bhave (you|we|they) (?=(?:a|an|any)\b)", re.I)
 DO = {"haven't": "don't have", "hasn't": "doesn't have", "hadn't": "didn't have"}
 
 
@@ -80,6 +81,7 @@ def right(q):
     t = IVE.sub(lambda m: m.group(1) + " don't have", t)
     t = NOT.sub(lambda m: m.group(1) + " haven't", t)
     t = GOT.sub(lambda m: m.group(1) + " " + (m.group(2) or "") + "have ", t)
+    t = HAVEYOU.sub(lambda m: like(m.group(0), "do ") + m.group(1) + " have ", t)
     return AROUND.sub(lambda m: like(m.group(0), "around"), t)
 
 

@@ -435,7 +435,7 @@ const TALK := {
 	"Mavis": {4: ["Still here! I've extended.", "I dreamed I was in the parking lot. I was very good at it."], 5: ["My teeth moved an inch in the glass. I said good morning to them."], 6: ["I've taken my curlers out. I feel like a flag."]},
 	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["An inch shallower, and it's still up to my neck. That's friendship."]},
 	"Flo": {4: ["I waved from the top. Did you see? It waved back. The trees did."], 5: ["Sat down for ten minutes. ELEVEN, now."], 6: ["I've got a blister. From a BENCH. I've never been so proud."]},
-	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["It's a cloud! It's over my bed! It's called Brian!"]},
+	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["There was a CLOUD! Over the ice machine! It wasn't for me! It was going somewhere!"]},
 	"June": {4: ["Five stars. Don't tell anyone."], 5: ["The snow under Room 7's door is crisp, seasonal, and in my shoe."], 6: ["Eleven."]},
 	"Cal": {4: ["...zzz..."], 5: ["...tell them... zzz... half past..."], 6: ["...there's two of 'em... zzz... one's walking..."]},
 	"Reggie": {4: ["Mustard. I told you to brace yourself."], 5: ["A gentleman never remarks upon a tide mark."], 6: ["I have bought the pillow a cravat. She wears it better than I do. We won't speak of it."]},
@@ -443,7 +443,7 @@ const TALK := {
 	"Dotty": {4: ["I've been awake for SIX HOURS, dear. Is it always this long?"], 5: ["I waved to a train. It was a truck. He tooted!"], 6: ["I slept straight through, and I woke up just before the good bit. That's never happened."]},
 	"Imani": {4: ["I'm staying another week. The jelly owes me an explanation."], 5: ["\"He lies DOWN\"... HA! No. Stop. I'm fine. HA!"], 6: ["I told it to the diner. The JUKEBOX laughed."]},
 	"Sol": {4: ["They're back! One's brought a cushion home."], 5: ["(whispering) I have a photograph. It's blurred. I was crying."], 6: ["She let me plump her. ONCE."]},
-	"Burt": {4: ["They gave me my money back. I don't know what to do now. I don't know who I am."], 5: ["I keep nearly dreaming it. It gets to the door. I can hear the rain."], 6: ["No complaints. It's a funny feeling. It's like not having a hat on."]}}
+	"Burt": {4: ["They've written back. They'd like me to describe the seven seconds AFTER."], 5: ["I keep nearly dreaming it. It gets to the door. I can hear the rain."], 6: ["No complaints. It's a funny feeling. It's like not having a hat on."]}}
 
 
 # ---------------------------------------------------------------- what tips are for
