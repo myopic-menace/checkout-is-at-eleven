@@ -19,7 +19,10 @@ class Bed extends Mini:
 	var miss := 0.0
 	var wait_ := 0.0
 	var _auto := 0.0
+	var _off := -1.0 # till one of the corners comes off again. There's always one
+	var _pinged := false
 
+	func party() -> Array: return ["feather", Color("fffaf0")]
 	func begin() -> void:
 		for i in 7: todo.append(randi() % 4 if i else 3)
 		for i in range(1, 7):
@@ -33,14 +36,27 @@ class Bed extends Mini:
 		pull = maxf(0.0, pull - dt * 3.0)
 		miss = maxf(0.0, miss - dt * 2.0)
 		wait_ += dt
+		if _off > 0.0 and not ended:
+			_off -= dt
+			if _off <= 0.0:
+				n -= 1
+				miss = 0.6
+				Sound.play("boing", -6.0, 1.3)
+				var at: Vector2 = size / 2 + Vector2(0, 20) + WAYS[todo[n]][1] * Vector2(250, 150)
+				puff(at, Color("fffaf0"), 8, "feather")
+				cry(at, Fresh.of(["PING. It's come off again.", "PING. It didn't like it there.", "PING. There's always one."]), UI.PINK)
 		neat = lerpf(neat, float(n) / todo.size(), minf(1.0, dt * 9.0))
 
 	func _go(way: int) -> void:
-		if ended or n >= todo.size(): return
+		if ended or n >= todo.size() or _off > 0.0: return
 		if todo[n] == way:
 			n += 1
 			pull = 1.0
+			puff(size / 2 + Vector2(0, 20) + WAYS[way][1] * Vector2(250, 180), Color("fffaf0"), 5, "feather", 170.0)
 			Sound.play("rustle", -4.0, 0.9 + n * 0.05)
+			if n == 5 and pings() and not _pinged and not robot:
+				_pinged = true
+				_off = 0.35
 			if n == todo.size():
 				Sound.play("chime", -4.0)
 				end(1.0, 0.9 if not robot else 0.0)
@@ -58,6 +74,7 @@ class Bed extends Mini:
 			var d: Vector2 = e.position - area.get_center()
 			_go((1 if d.x > 0 else 3) if absf(d.x) > absf(d.y) else (2 if d.y > 0 else 0))
 
+	func pings() -> bool: return true
 	func head() -> String: return "Make the bed"
 	func hint() -> String: return "Pull the way the arrow points: %s" % Controls.key("move")
 	func over_it(_c: Vector2) -> void: pass # on the pillow, under the blanket
@@ -87,7 +104,11 @@ class Stars extends Mini:
 	var n := 0
 	var bad := 0.0
 	var shown := 0.0
+	var gust := 0.0 # how much longer it's blowing. While it is, the tags are all the wrong way round
+	var next_gust := 1.6
+	var blow := 0.0 # and how hard, for the look of it
 
+	func party() -> Array: return ["star", Color("ffe08a"), true]
 	func begin() -> void: at = o.stars.size() / 2
 
 	func where(i: int) -> Vector2: return area.position + Vector2(90, 90) + Vector2(o.stars[i]) * Vector2(700, 340)
@@ -113,14 +134,27 @@ class Stars extends Mini:
 		if ended: return
 		if at == n:
 			n += 1
+			puff(sway(at), Color("ffe08a"), 9, "star", 200.0)
 			Sound.play("chime", -10.0, 0.8 + n * 0.08)
 			if n == o.stars.size(): end(1.0, 2.6 if not robot else 0.0)
 		elif at > n:
 			bad = 1.0
+			cry(sway(at) + Vector2(0, -34), Fresh.of(["\"I'm %d.\"" % (at + 1), "\"Not yet. I'm %d.\"" % (at + 1), "\"Ooh. Cold hands.\"", "\"Do I look like %d to you?\"" % (n + 1)]), UI.PINK)
 			Sound.play("bonk", -12.0)
+
+	## Where it's hanging just now, with the wind in it.
+	func sway(i: int) -> Vector2: return where(i) + Vector2(sin(t * 1.3 + i * 1.9) * 3.0 + blow * (16.0 + sin(t * 15.0 + i) * 4.0), blow * sin(t * 11.0 + i * 2.0) * 6.0)
 
 	func step(dt: float) -> void:
 		bad = maxf(0.0, bad - dt * 2.0)
+		gust = maxf(0.0, gust - dt)
+		blow = move_toward(blow, 1.0 if gust > 0.0 and not ended else 0.0, dt * 3.5)
+		if n >= 2 and gust <= 0.0 and not ended and not robot:
+			next_gust -= dt
+			if next_gust <= 0.0:
+				gust = Settings.by(1.5, 2.3)
+				next_gust = Settings.by(7.0, 4.2)
+				Sound.play("whoosh", -10.0, 0.7)
 		if ended: shown = minf(1.0, shown + dt)
 
 	func _input(e: InputEvent) -> void:
@@ -139,27 +173,47 @@ class Stars extends Mini:
 			_peg()
 
 	func _draw() -> void:
-		frame("", "" if ended else "%s to a star, %s to pin it. Follow the numbers on the laundry tags." % [Controls.key("move"), Controls.key("use")])
-		text(area.position + Vector2(26, 50), o.head, 44, UI.PINK, Kit.neon)
-		for i in 60: draw_circle(area.position + Vector2(fmod(i * 173.0, 860) + 10, fmod(i * 97.0, 440) + 62), 1.6, Color(1, 1, 1, 0.12 + 0.12 * sin(t * 2.0 + i)))
-		for i in range(1, n): draw_line(where(i - 1), where(i), Color("ffe08a", 0.9), 4)
-		if n > 0 and not ended: draw_line(where(n - 1), where(at), Color(1, 1, 1, 0.2), 2)
+		frame("", "" if ended else "Hold on. The wind's got the tags." if gust > 0.0 else "%s to a star, %s to pin it. Follow the numbers on the laundry tags." % [Controls.key("move"), Controls.key("use")])
+		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
+		Small3.sky(self, r, Color("141a48"), Color("5a4a86"))
+		text(area.position + Vector2(24, 48), o.head, 40, UI.PINK, Kit.neon)
+		for i in 60: draw_circle(r.position + Vector2(fmod(i * 173.0, 850) + 12, fmod(i * 97.0, 400) + 8), 1.6, Color(1, 1, 1, 0.2 + 0.2 * sin(t * 2.0 + i)))
+		for i in 5: # what's already out, a long way down
+			var at_ := r.position + Vector2(64 + i * 180, 392)
+			draw_line(at_ + Vector2(-90 if i else -62, 0), at_ + Vector2(90, 0), Color("cfc4e4", 0.5), 2)
+			var flap := Vector2(blow * 26.0 + sin(t * 2.0 + i) * 3.0, blow * sin(t * 13.0 + i) * 5.0)
+			draw_colored_polygon(PackedVector2Array([at_ + Vector2(-34, 0), at_ + Vector2(34, 0), at_ + Vector2(32, 40) + flap, at_ + Vector2(-34, 40) + flap]), [Color("8a94cc"), Color("a888bc"), Color("7aa0b8")][i % 3].darkened(0.25))
+			for k: float in [-28.0, 28.0]: draw_rect(Rect2(at_ + Vector2(k - 2, -5), Vector2(4, 11)), Color("e0c8a0"))
+		if blow > 0.0: for i in 14: # you can see it coming
+			var x := fposmod(i * 211.0 + t * 1100.0, 1000.0) - 60.0
+			var y := 24.0 + fmod(i * 89.0, 390.0)
+			var a := clampf(x, 0.0, 874.0)
+			var b := clampf(x + 70.0, 0.0, 874.0)
+			if b > a: draw_line(r.position + Vector2(a, y), r.position + Vector2(b, y + 3), Color(1, 1, 1, 0.22 * blow), 2)
+		for i in range(1, n): draw_line(sway(i - 1), sway(i), Color("ffe08a", 0.9), 4)
+		if n > 0 and not ended: draw_line(sway(n - 1), sway(at), Color(1, 1, 1, 0.2), 2)
 		for i in o.stars.size():
-			var c := where(i)
+			var c := sway(i)
 			var lit: bool = i < n
-			var r := 17.0 + sin(t * 3.0 + i) * 2.0
+			var big := 17.0 + sin(t * 3.0 + i) * 2.0
 			var pts := PackedVector2Array()
-			for k in 10: pts.append(c + Vector2.from_angle(k * TAU / 10 - PI / 2) * (r * 1.25 if k % 2 == 0 else r * 0.6))
-			if lit: draw_circle(c, r * 1.7, Color(1.0, 0.88, 0.54, 0.15))
-			draw_colored_polygon(pts, Color("ffe08a") if lit else Color("7a88c0"))
+			for k in 10: pts.append(c + Vector2.from_angle(k * TAU / 10 - PI / 2) * (big * 1.25 if k % 2 == 0 else big * 0.6))
+			if lit: draw_circle(c, big * 1.7, Color(1.0, 0.88, 0.54, 0.15))
+			draw_colored_polygon(pts, Color("ffe08a") if lit else Color("9aa8e0"))
+			for x: float in [-4.5, 4.5]: # they've all got their eyes on you
+				if lit: draw_arc(c + Vector2(x, 0), 2.6, PI, TAU, 6, Color("6a4a20"), 2.0)
+				else: draw_circle(c + Vector2(x, -1), 2.0, Color("20204a"))
 			if not lit:
-				var tag := Rect2(c + Vector2(14, 12), Vector2(34, 26))
-				draw_rect(tag, Color("f4ead6"))
-				middle(tag.get_center() + Vector2(0, 7), str(i + 1), 20, Color("2a1c30"), Kit.bold)
+				var w := absf(cos(blow * PI)) if gust <= 0.0 or blow < 1.0 else 1.0
+				var back := blow > 0.5
+				draw_set_transform(c + Vector2(31, 25), blow * (0.35 + sin(t * 17.0 + i) * 0.2), Vector2(maxf(0.08, w), 1.0))
+				draw_rect(Rect2(-17, -13, 34, 26), Color("f4ead6") if not back else Color("cdbfa4"))
+				if not back: draw_string(Kit.bold, Vector2(-17, 7), str(i + 1), HORIZONTAL_ALIGNMENT_CENTER, 34, 20, Color("2a1c30"))
+				draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 			if i == at and not ended: draw_arc(c, 31, 0, TAU, 32, UI.PINK if bad > 0.0 else UI.TEAL, 4)
 		if ended:
 			for q: Array in o.get("art", []): draw_polyline(PackedVector2Array(q.map(func(v: Vector2) -> Vector2: return area.position + Vector2(90, 90) + v * Vector2(700, 340))), Color(1, 0.8, 0.9, shown * 0.8), 5)
-			middle(area.position + Vector2(440, 496), o.name, 40, Color(1, 0.94, 0.8, shown), Kit.neon)
+			middle(area.position + Vector2(440, 531), o.name, 36, Color(1, 0.94, 0.8, shown), Kit.neon)
 
 
 ## Callers on the left, people on the right. Listen, then plug the right two together.
@@ -171,6 +225,7 @@ class Board extends Mini:
 	var hold := 0.0
 	var joined: Array = []
 
+	func party() -> Array: return ["paper", Color("ffe08a")]
 	func auto() -> void:
 		if hold <= 0.0:
 			at = o.calls[n][1]
@@ -192,7 +247,9 @@ class Board extends Mini:
 		good = at == int(o.calls[n][1])
 		said = o.calls[n][2] if good else o.wrong[at]
 		hold = 1.6 + said.length() * 0.035
-		if good: joined.append(at)
+		if good:
+			joined.append(at)
+			puff(slot(at).position + Vector2(24, 24), Color("ffe08a"), 10, "star", 200.0)
 		Sound.play("lock" if good else "bonk", -5.0)
 
 	func slot(i: int) -> Rect2: return Rect2(area.position + Vector2(500, 84 + i * 58), Vector2(350, 48))
@@ -218,27 +275,51 @@ class Board extends Mini:
 	func _draw() -> void:
 		frame("", "%s to choose who it's for, %s to put them through." % [Controls.key("move"), Controls.key("use")])
 		text(area.position + Vector2(26, 52), "Putting you through", 44, UI.PINK, Kit.neon)
-		var box := Rect2(area.position + Vector2(28, 84), Vector2(400, 280))
-		draw_rect(box, Color("2a1a34"))
-		draw_rect(box, UI.LINE, false, 2)
-		text(box.position + Vector2(18, 34), "Caller %d of %d" % [n + 1, o.calls.size()], 21, UI.AMBER, Kit.bold)
-		para(Kit.ui, box.position + Vector2(18, 72), "\"%s\"" % o.calls[n][0], HORIZONTAL_ALIGNMENT_LEFT, 364, 25, -1, UI.TEXT)
+		var r0 := Rect2(area.position + Vector2(2, 66), Vector2(876, 432))
+		draw_rect(r0, Color("3c2430"))
+		for i in 12: draw_line(r0.position + Vector2(0, 36 * i), r0.position + Vector2(876, 36 * i), Color(0, 0, 0, 0.16), 2)
+		var box := Rect2(area.position + Vector2(28, 84), Vector2(400, 210))
+		draw_rect(box, Color("fff4dc"))
+		draw_colored_polygon(PackedVector2Array([box.end + Vector2(-290, -1), box.end + Vector2(-240, -1), box.end + Vector2(-284, 26)]), Color("fff4dc"))
+		text(box.position + Vector2(18, 34), "Caller %d of %d" % [n + 1, o.calls.size()], 21, Color("a8483a"), Kit.bold)
+		para(Kit.ui, box.position + Vector2(18, 72), "\"%s\"" % o.calls[n][0], HORIZONTAL_ALIGNMENT_LEFT, 364, 25, -1, Color("3a2030"))
+		# whoever it is, on the end of the line. It bobs about while it's talking
+		var talk := 1.0 if hold <= 0.0 else 0.0
+		var c := area.position + Vector2(118, 352)
+		var bob := Vector2(sin(t * 23.0), cos(t * 19.0)) * 2.0 * talk
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-58, 38), c + Vector2(58, 38), c + Vector2(36, -6), c + Vector2(-36, -6)]), Color("c8404a"))
+		draw_circle(c + Vector2(0, 16), 19, Color("f4e4cc"))
+		for i in 8: draw_circle(c + Vector2(0, 16) + Vector2.from_angle(i * TAU / 8.0) * 12.0, 2.8, Color("5a3a3a"))
+		draw_arc(c + bob + Vector2(0, 6), 50, PI * 1.12, PI * 1.88, 18, Color("e0545c"), 15, true)
+		for q: float in [-1.0, 1.0]: draw_circle(c + bob + Vector2(q * 47, -10), 14, Color("e0545c"))
+		if hold <= 0.0: for i in 3: draw_arc(c + Vector2(66, -20), 14.0 + i * 10.0 + fmod(t * 14.0, 10.0), -0.7, 0.5, 8, Color("ffe08a", 0.7 - i * 0.2), 3, true)
+		# the board, and a light over every hole
+		draw_rect(Rect2(area.position + Vector2(488, 74), Vector2(374, 306)), Color("8a6234"))
+		draw_rect(Rect2(area.position + Vector2(488, 74), Vector2(374, 306)), Color("d8a850"), false, 4)
 		for i in o.to.size():
 			var r := slot(i)
 			var on: bool = i == at
-			draw_rect(r, Color(1.0, 0.5, 0.66, 0.25) if on else Color("2a1a34"))
-			draw_rect(r, UI.PINK if on else UI.LINE, false, 2)
-			draw_circle(r.position + Vector2(24, 24), 10, Color.BLACK)
-			draw_circle(r.position + Vector2(24, 24), 6, Color("ffe08a") if i in joined else Color("50405c"))
-			text(r.position + Vector2(48, 32), o.to[i], 23, UI.TEXT if on else UI.DIM)
-		var from := box.end + Vector2(0, -60)
-		var to := slot(at).position + Vector2(24, 24)
+			draw_rect(r, Color("5a2c44") if on else Color("2a1a26"))
+			draw_rect(r, UI.PINK if on else Color("a87a3a"), false, 3 if on else 2)
+			draw_circle(r.position + Vector2(24, 24), 13, Color("d8a850"))
+			draw_circle(r.position + Vector2(24, 24), 8, Color.BLACK)
+			var lamp := r.position + Vector2(322, 24)
+			if i in joined: draw_circle(lamp, 17, Color(1.0, 0.88, 0.54, 0.25))
+			draw_circle(lamp, 9, Color("ffe08a") if i in joined else Color("4a3440"))
+			text(r.position + Vector2(48, 32), o.to[i], 23, UI.TEXT if on else Color("c8b0b8"))
+		for k in joined.size(): # the ones that are through already, and they've stayed put
+			if k < joined.size() - 1 or hold <= 0.0: _cord(area.position + Vector2(300 + k * 26, 396), slot(joined[k]).position + Vector2(24, 24), [Color("4a8a9a"), Color("d8a03a"), Color("7a6ab0"), Color("5a9a5a"), Color("c86a8a")][k % 5], 5.0)
+		_cord(c + Vector2(58, 26), slot(at).position + Vector2(24, 24) + (Vector2(-26, 0) if hold <= 0.0 else Vector2.ZERO), Color("e8404e"), 8.0)
+		if said != "":
+			draw_rect(Rect2(area.position + Vector2(24, 408), Vector2(832, 82)), Color(0.08, 0.04, 0.1, 0.9))
+			para(Kit.ui, area.position + Vector2(40, 440), said, HORIZONTAL_ALIGNMENT_CENTER, 800, 25, -1, UI.TEAL if good else UI.PINK)
+
+	func _cord(from: Vector2, to: Vector2, c: Color, w: float) -> void:
 		var l := PackedVector2Array()
-		for i in 17:
-			var k := i / 16.0
-			l.append(from.lerp(to, k) + Vector2(0, sin(k * PI) * 46.0))
-		draw_polyline(l, Color("d83a4a"), 8)
-		if said != "": para(Kit.ui, area.position + Vector2(40, 412), said, HORIZONTAL_ALIGNMENT_CENTER, 800, 25, -1, UI.TEAL if good else UI.PINK)
+		for i in 17: l.append(from.lerp(to, i / 16.0) + Vector2(0, sin(i / 16.0 * PI) * 46.0))
+		draw_polyline(l, c.darkened(0.45), w + 3.0, true)
+		draw_polyline(l, c, w, true)
+		draw_circle(to, w * 0.9, Color("e8d8b0"))
 
 
 ## He won't stand still. Keep the light on him.
@@ -247,14 +328,21 @@ class Spot extends Mini:
 	var him := Vector2(440, 330)
 	var won := 0.0
 	var said := ""
+	var whale := 0.0 # how far across it's got, once it's on
+	var _a := 0.0 # how far through his walk he is
 	var _k := -1
 
+	func party() -> Array: return ["star", Color("ffe8a0")]
 	func auto() -> void: light = him
 
 	func step(dt: float) -> void:
 		if ended: return
-		var a := t * 0.8
-		him = Vector2(440 + sin(a * 1.1) * 300 + sin(a * 2.7) * 70, 330 + sin(a * 1.9) * 70)
+		var still := smoothstep(0.84, 0.92, won) # and by the end he's standing there
+		_a += dt * 0.8
+		him = him.lerp(Vector2(440 + sin(_a * 1.1) * 300 + sin(_a * 2.7) * 70, 325 + sin(_a * 1.9) * 40).lerp(Vector2(440, 325), still), minf(1.0, dt * 6.0))
+		if won > 0.4 and whale < 1.0 and not robot:
+			if whale == 0.0: Sound.play("whale", -10.0)
+			whale = minf(1.0, whale + dt / 5.5)
 		light = (light + Controls.stick() * dt * 620.0).clamp(Vector2(60, 120), Vector2(820, 440))
 		var on := light.distance_to(him) < Settings.by(120.0, 92.0)
 		won = clampf(won + (dt if on else -dt * 0.35) * (0.075 if not robot else 3.0), 0.0, 1.0)
@@ -262,6 +350,8 @@ class Spot extends Mini:
 		if k > _k:
 			_k = k
 			said = o.lines[k]
+			if k > 0: puff(area.position + him + Vector2(0, -60), Color("ffe8a0"), 7, "star", 170.0)
+			if fuss and k > 0: fuss.joy = 0.8
 			Sound.play("paper", -10.0)
 		if won >= 1.0:
 			Sound.play("cheer")
@@ -269,6 +359,30 @@ class Spot extends Mini:
 
 	func _gui_input(e: InputEvent) -> void:
 		if e is InputEventMouseMotion: light = (e.position - area.position).clamp(Vector2(60, 120), Vector2(820, 440))
+
+	## Painted, on wheels, going right to left. Cut off at the wings.
+	func _whale(at: Vector2) -> void:
+		var side := func(x: float) -> float: return clampf(x, area.position.x, area.end.x)
+		var body := PackedVector2Array()
+		var belly := PackedVector2Array()
+		for k in 21:
+			var x := k / 20.0
+			var top := pow(sin(pow(x, 0.62) * PI), 0.75) * 92.0
+			body.append(Vector2(side.call(at.x - 124.0 + x * 248.0), at.y + 26.0 - top))
+			belly.append(Vector2(side.call(at.x - 124.0 + x * 248.0), at.y + 26.0 + sin(x * PI) * 34.0))
+		if body[20].x - body[0].x < 4.0: return
+		for k in 20: if body[k + 1].x - body[k].x > 0.5: # in slices, so it can be half on
+			draw_colored_polygon(PackedVector2Array([body[k], body[k + 1], Vector2(belly[k + 1].x, belly[k + 1].y + 1), Vector2(belly[k].x, belly[k].y + 1)]), Color("4a7a9a"))
+			draw_line(Vector2(body[k].x, at.y + 26), Vector2(body[k].x, belly[k].y), Color("d8e8ec", 0.5), 3)
+		draw_polyline(body, Color("8ab8cc"), 4, true)
+		var inside := func(x: float, w: float) -> bool: return x - w > area.position.x and x + w < area.end.x
+		if inside.call(at.x - 78.0, 8.0):
+			draw_circle(at + Vector2(-78, 2), 8, Color.WHITE)
+			draw_circle(at + Vector2(-80, 3), 4, UI.BACK)
+		if inside.call(at.x + 132.0, 32.0): draw_colored_polygon(PackedVector2Array([at + Vector2(110, 18), at + Vector2(160, -34), at + Vector2(140, 10), at + Vector2(164, 40)]), Color("4a7a9a"))
+		for x: float in [-60.0, 50.0]: if inside.call(at.x + x, 11.0):
+			draw_circle(at + Vector2(x, 62), 11, Color("2a1a14"))
+			draw_circle(at + Vector2(x, 62), 4, Color("a87a4a"))
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.01, 0.05, 0.86))
@@ -294,12 +408,15 @@ class Spot extends Mini:
 		for r: Array in [[116.0, 0.08], [106.0, 0.1], [94.0, 0.2]]: draw_circle(q + light, r[0], Color(1.0, 0.93, 0.7, r[1]))
 		var pic := Figures.pic("Iggy", fmod(t, 3.0) > 2.0, true)
 		var lit := light.distance_to(him) < 100
-		var r := Rect2(q + him - Vector2(84, 84) + Vector2(0, -absf(sin(t * 9.0)) * 9.0), Vector2(168, 168))
+		var r := Rect2(q + him - Vector2(84, 84) + Vector2(0, -absf(sin(t * 9.0)) * 9.0 * (1.0 - smoothstep(0.84, 0.92, won))), Vector2(168, 168))
 		if pic: draw_texture_rect(pic, r, false, Color.WHITE if lit else Color(0.3, 0.25, 0.4))
 		else: draw_circle(r.get_center(), 50, UI.PINK)
+		if whale > 0.0 and whale < 1.0: _whale(q + Vector2(lerpf(1010.0, -130.0, whale), 352 + sin(whale * 40.0) * 7.0))
+		Fuss.crowd(self, Rect2(q + Vector2(2, 398), Vector2(876, 80)), "lamps", 15, won)
+		draw_rect(Rect2(q + Vector2(0, 476), Vector2(880, 64)), Color("1a1022"))
 		text(q + Vector2(26, 74), "Keep the light on Iggy", 44, UI.PINK, Kit.neon)
-		bar(q + Vector2(240, 516), 400, won, UI.AMBER)
-		middle(q + Vector2(440, 486), said, 25, UI.TEXT)
+		bar(q + Vector2(560, 44), 290, won, UI.AMBER)
+		middle(q + Vector2(440, 516), said if whale <= 0.0 or whale >= 0.75 else "The whale's remembered how to come on.", 25, UI.TEXT)
 		middle(q + Vector2(440, 572), "Move the light: %s" % Controls.key("move"), 21, UI.TEXT)
 
 
@@ -315,6 +432,8 @@ class Sled extends Mini:
 	var _bits: Array = [] # snow in the air: [where, which way, how much of it's left]
 	const LONG := 100.0
 
+	func party() -> Array: return ["dot", Color("ffffff")]
+	func poor() -> float: return 0.3
 	func begin() -> void:
 		var last := 0.0
 		for i in 38:
@@ -342,6 +461,7 @@ class Sled extends Mini:
 				q[3] = true
 				if q[2] == 0:
 					got += 1
+					puff(Vector2(area.get_center().x + x * 330.0, _down(gone)), Color("ff8a7a"), 8, "star")
 					Sound.play("chime", -6.0, 0.8 + got * 0.06)
 				elif hurt <= 0.0:
 					hurt = 0.8
@@ -502,22 +622,40 @@ class Wheel extends Mini:
 		if was != at: Sound.play("tick", -12.0, 0.8 + pace * 0.08)
 		if pace <= 0.0:
 			Sound.play("win")
+			for q: float in [-1.0, 1.0]: puff(area.get_center() + Vector2(q * 230, -120), Color("ffe08a"), 14, "paper", 330.0)
 			end(float(at), 1.8 if not robot else 0.0)
 
 	func _draw() -> void:
 		frame(o.get("head", "The Wheel"), "%s stops it. Eventually." % Controls.key("use"))
-		var c := area.get_center() + Vector2(0, -14)
+		var c := area.get_center() + Vector2(0, -4)
 		var n: int = o.prizes.size()
+		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
+		Small3.sky(self, r, Color("5a1c5a"), Color("b03a6a"))
+		for i in 12:
+			var a := i * TAU / 12.0 + t * 0.1
+			draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a) * 215.0, c + Vector2.from_angle(a + 0.24) * 215.0]), Color(1, 1, 1, 0.06))
+		for i in 2: # who's running it, and who's paying for it
+			var who: String = ["The Host", "Burt"][i]
+			var pic := Figures.pic(who, braked, true)
+			var at_ := r.position + Vector2(116 + i * 644, 330 - (absf(sin(t * 8.0 + i)) * 12.0 if braked and not ended else 0.0))
+			if pic: draw_texture_rect(pic, Rect2(at_ - Vector2(100, 100), Vector2(200, 200)), false)
+		draw_circle(c, 208, Color("3a1430"))
 		for i in n:
 			var a := turn - PI / 2 + i * TAU / n
 			var pts := PackedVector2Array([c])
 			for k in 7: pts.append(c + Vector2.from_angle(a + k * TAU / n / 6.0) * 190.0)
 			draw_colored_polygon(pts, Color.from_hsv(float(i) / n, 0.55, 0.85 if i == at else 0.5))
 			draw_line(c, c + Vector2.from_angle(a) * 190.0, UI.AMBER, 3)
-			draw_circle(c + Vector2.from_angle(a) * 196.0, 7, Color("fff0a0"))
+			draw_circle(c + Vector2.from_angle(a) * 198.0, 7, Color("fff0a0") if (i + int(t * 6.0)) % 2 or ended and int(t * 8.0) % 2 else Color("b0762a"))
 		draw_circle(c, 34, UI.AMBER)
-		draw_colored_polygon(PackedVector2Array([c + Vector2(-16, -218), c + Vector2(16, -218), c + Vector2(0, -184)]), UI.TEXT)
-		middle(Vector2(c.x, area.end.y - 46), o.prizes[at], 32, UI.AMBER, Kit.bold)
+		draw_circle(c, 24, Color("ffe0a0"))
+		var flick := fposmod(-turn, TAU / n) / (TAU / n) # it catches on every pin
+		var tip := c + Vector2(-14.0 * (1.0 - flick) * minf(1.0, pace), -180)
+		draw_colored_polygon(PackedVector2Array([c + Vector2(-17, -222), c + Vector2(17, -222), tip]), UI.TEXT)
+		var w := Kit.bold.get_string_size(o.prizes[at], HORIZONTAL_ALIGNMENT_LEFT, -1, 32).x + 44
+		draw_rect(Rect2(c.x - w / 2, area.end.y - 92, w, 46), Color(0.08, 0.04, 0.12, 0.92))
+		draw_rect(Rect2(c.x - w / 2, area.end.y - 92, w, 46), UI.AMBER, false, 2)
+		middle(Vector2(c.x, area.end.y - 58), o.prizes[at], 32, UI.AMBER, Kit.bold)
 
 
 ## A tune, one bit longer each time. Whoever's singing lights up: do it back. `who` is who's up, right, down and left, and `rounds` how long each go is.
@@ -535,6 +673,7 @@ class Choir extends Mini:
 	var known := 0 # how much of it's the same as last time, where it grows
 	var from_ := 0
 
+	func party() -> Array: return ["paper", Color("ffd0e0")]
 	func best_yet() -> float: return 1.0 / (1.0 + slips)
 
 	func begin() -> void: _deal()
@@ -637,6 +776,8 @@ class Stack extends Mini:
 	const W := 190.0
 	const H := 46.0
 
+	func party() -> Array: return ["feather", Color("fffaf0")]
+	func poor() -> float: return 0.35
 	func auto() -> void: _drop()
 	func best_yet() -> float: return 1.0 if lost < 4 else 0.0 # only so many pillows in the machine
 
@@ -669,7 +810,11 @@ class Stack extends Mini:
 		if pile.is_empty() or absf(off) < W * Settings.by(0.62, 0.5): # the first can go anywhere
 			pile.append(x)
 			Sound.play("land", -6.0, 0.8 + pile.size() * 0.05)
-			if absf(off) < 14.0: Sound.play("chime", -10.0)
+			var at := Vector2(area.get_center().x + x, area.end.y - 96.0 - (pile.size() - 1) * H)
+			puff(at, Color("fffaf0"), 7, "feather", 200.0)
+			if absf(off) < 14.0 and pile.size() > 1:
+				Sound.play("chime", -10.0)
+				cry(at + Vector2(0, -34), Fresh.of(["Dead on.", "Snug.", "Like a glove. Like a pillow.", "Perfect."]))
 			if pile.size() >= int(o.get("n", 7)):
 				var lean := 0.0
 				for i in range(1, pile.size()): lean += absf(pile[i] - pile[i - 1])

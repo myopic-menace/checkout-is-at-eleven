@@ -400,6 +400,10 @@ func _open(g: Game, what: String) -> void:
 		"basket": g.play(Small2.Basket.new({"head": "Mind your head", "n": 11}))
 		"chop": g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
 		"balance": g.play(Small2.Balance.new({"head": "Nine plates, no gravity", "n": 9}))
+		"balance_town": g.play(Small2.Balance.new({"head": "Eleven plates", "n": 11, "where": "town"}))
+		"stars": g.play(Small.Stars.new({"head": "Pegging out", "name": "The Great Sock", "stars": [Vector2(0.34, 0.04), Vector2(0.36, 0.42), Vector2(0.3, 0.72), Vector2(0.5, 0.94), Vector2(0.78, 0.86), Vector2(0.6, 0.6), Vector2(0.56, 0.06)]}))
+		"calls": g.play(Small.Board.new({"to": ["The vet", "Lost and found", "The weather report", "Theo, aged nine", "The bishop's mother"], "calls": [["Hello, I've lost a glove, a hat and most of March, and I've somebody here who'd like a word about it.", 1, "Good."]], "wrong": ["a", "b", "c", "d", "e"]}))
+		"another": Fuss.again(g)
 		"sled":
 			var sl := Small.Sled.new({})
 			g.play(sl)

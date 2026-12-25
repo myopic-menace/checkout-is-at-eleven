@@ -97,6 +97,7 @@ class Paint extends Mini:
 	var _auto := 0.0
 	var _hiss := 0.0
 
+	func party() -> Array: return ["dot", Color(o.get("c", "2a7a72"))]
 	func begin() -> void: wet.resize(W * H)
 
 	func auto() -> void:
@@ -190,6 +191,7 @@ class Dive extends Mini:
 	var words := ""
 	const WHO := ["Leon", "June", "Doris"]
 
+	func party() -> Array: return ["suds", Color("c8f4ff")]
 	func auto() -> void: _press()
 
 	func _input(e: InputEvent) -> void:
@@ -363,6 +365,7 @@ class Rush extends Mini:
 			seats[on] = null
 			fed += 1
 			_say(YES[fed % YES.size()])
+			puff(seat(on) + Vector2(0, 40), Color("ffe08a"), 9, "star")
 			Sound.play("chime", -8.0, 0.9 + (fed % 5) * 0.07)
 			_next(0)
 

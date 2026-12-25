@@ -70,6 +70,8 @@ class Carry extends Mini:
 	const EDGES := 6
 	const LONG := 3000.0
 
+	func party() -> Array: return ["suds", Color("e8d0a8")]
+	func poor() -> float: return 0.45
 	func auto() -> void: gone = 1.0
 	func best_yet() -> float: return 1.0 / (1.0 + drops * 0.5)
 
@@ -203,9 +205,10 @@ class Stoke extends Mini:
 	var smothered := 0
 	var n := 0 # how many have gone in
 	var toss := 0.0
-	var puff: Array = []
+	var smoke: Array = []
 	var blaze := 0.4
 
+	func party() -> Array: return ["feather", Color("ffd0a0"), true]
 	func feed(i: int) -> Array:
 		var l: Array = o.get("feed", [["Ten winks", 0.2], ["A comforter", 0.42], ["Ten winks", 0.2], ["A good pillow", 0.3]])
 		return l[i % l.size()]
@@ -239,12 +242,12 @@ class Stoke extends Mini:
 	func step(dt: float) -> void:
 		if robot: dt *= 8.0
 		toss = maxf(0.0, toss - dt * 3.0)
-		for q: Array in puff:
+		for q: Array in smoke:
 			q[0] += q[1] * dt
 			q[2] -= dt * 0.8
-		puff = puff.filter(func(q: Array) -> bool: return q[2] > 0.0)
-		if puff.size() < 40 and randf() < dt * (30.0 if choke > 0.0 else 9.0 * blaze):
-			puff.append([Vector2(randf_range(-90, 90), randf_range(-30, 20)), Vector2(randf_range(-20, 20), randf_range(-150, -80)), 1.0, choke > 0.0])
+		smoke = smoke.filter(func(q: Array) -> bool: return q[2] > 0.0)
+		if smoke.size() < 40 and randf() < dt * (30.0 if choke > 0.0 else 9.0 * blaze):
+			smoke.append([Vector2(randf_range(-90, 90), randf_range(-30, 20)), Vector2(randf_range(-20, 20), randf_range(-150, -80)), 1.0, choke > 0.0])
 		if ended: return
 		if choke > 0.0:
 			choke -= dt
@@ -268,7 +271,7 @@ class Stoke extends Mini:
 
 	## What's next to go in: down in a heap, or a quilt, or a pillow.
 	func _next(at: Vector2, what: String, k: float) -> void:
-		if "duvet" in what:
+		if "comforter" in what.to_lower(): # it's a fat one, folded
 			for i in 3: draw_rect(Rect2(at + Vector2(-58, 6 - i * 17) * k, Vector2(116, 18) * k), Color("c8505a").lightened(i * 0.12))
 			for i in 3: draw_line(at + Vector2(-54, 14 - i * 17) * k, at + Vector2(54, 14 - i * 17) * k, Color("f4d8c0"), 2)
 		elif "pillow" in what:
@@ -310,7 +313,7 @@ class Stoke extends Mini:
 			var y := floor_ - 178.0 * minf(1.12, fuel + feed(n)[1])
 			var w := sqrt(maxf(0.0, 146.0 * 146.0 - pow(y - c.y, 2.0)))
 			draw_line(Vector2(c.x - w, y), Vector2(c.x + w, y), UI.TEAL if room() else UI.PINK, 5)
-		for q: Array in puff: draw_circle(c + q[0], (13.0 if q[3] else 4.0) * (1.3 - q[2] * 0.5), Color(Color("8a8088") if q[3] else Color("ffc060"), q[2] * 0.6))
+		for q: Array in smoke: draw_circle(c + q[0], (13.0 if q[3] else 4.0) * (1.3 - q[2] * 0.5), Color(Color("8a8088") if q[3] else Color("ffc060"), q[2] * 0.6))
 		draw_arc(c, 150, 0, TAU, 48, Color("3a2a2a"), 8, true)
 		# you, with the shovel
 		var foot := r.position + Vector2(92, 404)
@@ -353,6 +356,8 @@ class Ease extends Mini:
 	var _late := false
 	const LOW := 0.3 # less than this and nothing's happening
 
+	func party() -> Array: return ["star", Color("ffe08a"), true]
+	func poor() -> float: return 0.4
 	func most() -> float: return minf(0.96, float(o.rounds[n][1]) * Settings.by(1.12, 1.0))
 
 	func auto() -> void: held = strain < most() - 0.12
@@ -530,6 +535,8 @@ class Tone extends Mini:
 	var hits := 0
 	var push := false
 
+	func party() -> Array: return ["star", Color("ffe08a")]
+	func poor() -> float: return 0.4
 	func begin() -> void:
 		for i in o.rounds.size(): want.append([randf_range(0.55, 0.88), randf_range(0.3, 0.5), randf_range(0.6, 0.92)][i % 3])
 
@@ -641,6 +648,8 @@ class Hush extends Mini:
 	var hits := 0
 	var laugh := 0.0
 
+	func party() -> Array: return ["paper", Color("ffb0c8")]
+	func poor() -> float: return 0.4
 	func begin() -> void:
 		for i in N:
 			lean.append(0.0)
@@ -783,6 +792,7 @@ class Horn extends Mini:
 	var puffs: Array = [] # [where, how big, how much of it's left, whose]
 	var bye := 0.0
 
+	func party() -> Array: return ["suds", Color("ffffff")]
 	func begin() -> void: _deal()
 	func best_yet() -> float: return 1.0 / (1.0 + slips * 0.5)
 

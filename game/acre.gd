@@ -11,6 +11,9 @@ func begin() -> void:
 	_from = (o.flap as Node3D).rotation_degrees.z
 
 
+func pings() -> bool: return false
+
+
 func step(dt: float) -> void:
 	super(dt)
 	(o.flap as Node3D).rotation_degrees.z = lerpf(_from, 0.0, neat) + sin(t * 7.0) * 3.0 * (1.0 - neat) + pull * 2.5

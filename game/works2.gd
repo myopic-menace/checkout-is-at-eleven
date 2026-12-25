@@ -332,6 +332,7 @@ class Cocoa extends Mini:
 		said = ["Ahh.", "Oh, that's gone right down to my feet.", "You've done this before.", "I'm going to sit on the end of the bed with that.", "It's got a FACE. It's lovely."][cups % 5]
 		part = 2
 		wait = 0.8
+		puff(area.position + Vector2(350, 120), Color("fff4f0"), 9, "suds")
 		Sound.play("chime", -8.0, 0.9 + (cups % 5) * 0.07)
 
 	func step(dt: float) -> void:
@@ -447,6 +448,8 @@ class Arrivals extends Mini:
 	var said := ""
 	var pick: Array = []
 	var good := 0
+	var open := 0.0 # the doors
+	var odd := 0 # what they look like, from outside
 
 	func begin() -> void: _next()
 
@@ -454,6 +457,7 @@ class Arrivals extends Mini:
 		name_ = []
 		for i in clampi(3 + many / 2, 3, 6): name_.append(PARTS[i][randi() % 10])
 		part = -1
+		odd = randi() % 900
 		look = (1.6 + name_.size() * 0.8) / Settings.by(0.7, 1.0)
 		said = ""
 
@@ -470,6 +474,7 @@ class Arrivals extends Mini:
 		if many >= 2: end(many)
 
 	func step(dt: float) -> void:
+		open = move_toward(open, 1.0 if wait > 0.0 and part == name_.size() else 0.0, dt * 3.5)
 		if ended: return
 		if wait > 0.0:
 			wait -= dt
@@ -499,6 +504,8 @@ class Arrivals extends Mini:
 			many += 1
 			said = ["They come in. The whole room stands up.", "They come in, crying a bit. Nobody's ever got all of it.", "They come in. They do it again, because it was so nice.", "They come in, backwards, so as to face you."][many % 4]
 			wait = 1.5
+			puff(area.position + Vector2(742, 330), Color("ffe08a"), 16, "paper", 300.0)
+			if fuss: fuss.joy = 1.5
 			Sound.play("cheer", -10.0)
 		else: _ask()
 
@@ -515,22 +522,66 @@ class Arrivals extends Mini:
 			_say(i)
 		get_viewport().set_input_as_handled()
 
-	func card(i: int) -> Rect2: return Rect2(area.position + Vector2(300, 332) + Small.WAYS[i][1] * Vector2(190, 62) - (Vector2(0, 0)), Vector2(280, 50))
+	func card(i: int) -> Rect2: return Rect2(area.position + Vector2(196, 330) + Small.WAYS[i][1] * Vector2(152, 58), Vector2(264, 48))
+
+	## Whoever's waiting outside, as a shape in the light. There's a hat, or there's a lot of hair, and one of them's brought a dog.
+	func _shape(at: Vector2) -> void:
+		var c := Color("3a2036")
+		var tall := 74.0 + odd % 5 * 9.0
+		var wide := 24.0 + odd / 5 % 3 * 11.0
+		var head := at - Vector2(0, tall + 17)
+		draw_colored_polygon(PackedVector2Array([at + Vector2(-wide * 1.1, 0), at + Vector2(-wide * 0.7, -tall), at + Vector2(wide * 0.7, -tall), at + Vector2(wide * 1.1, 0)]), c)
+		draw_circle(head, 16, c)
+		match odd % 4:
+			0:
+				draw_rect(Rect2(head + Vector2(-24, -14), Vector2(48, 5)), c)
+				draw_rect(Rect2(head + Vector2(-13, -44), Vector2(26, 32)), c)
+			1: for i in 4: draw_circle(head + Vector2(sin(i * 2.0) * 5.0, -13 - i * 11), 15 - i * 2, c)
+			2:
+				for q: float in [-1.0, 1.0]: draw_colored_polygon(PackedVector2Array([head + Vector2(q * 2, -9), head + Vector2(q * 30, -26), head + Vector2(q * 28, -5)]), c)
+			3: for i in 5: draw_line(head, head + Vector2((i - 2) * 9.0, -38 + absf(i - 2) * 6.0), c, 6, true)
+		if "and dog" in name_ or odd % 7 == 0:
+			var d := at + Vector2(-wide - 20, 0)
+			draw_circle(d + Vector2(0, -15), 12, c)
+			draw_circle(d + Vector2(-9, -30), 9, c)
+			for x: float in [-6.0, 7.0]: draw_rect(Rect2(d + Vector2(x - 2, -10), Vector2(5, 10)), c)
+			draw_line(d + Vector2(10, -20), d + Vector2(20, -30 + sin(t * 14.0) * 5.0), c, 4)
+
+	func _room() -> void:
+		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
+		Small3.sky(self, r, Color("3a2050"), Color("7a3a56"))
+		for i in 8: draw_rect(Rect2(r.position + Vector2(i * 112 + 6, 0), Vector2(5, 380)), Color("d8a850", 0.22))
+		draw_rect(Rect2(r.position + Vector2(0, 372), Vector2(876, 64)), Color("4a2434"))
+		# the doors, and a light behind them
+		var d := Rect2(area.position + Vector2(652, 268), Vector2(180, 172))
+		draw_rect(d.grow(10), Color("d8a850"))
+		draw_rect(d, Color("ffe8b0"))
+		_shape(Vector2(d.get_center().x, d.end.y))
+		for q: float in [0.0, 1.0]: # frosted, so there's only the shape to go by
+			var w := 90.0 * (1.0 - open * 0.8)
+			var x := d.position.x if q == 0.0 else d.end.x - w
+			draw_rect(Rect2(x, d.position.y, w, d.size.y), Color("a86a5a", 0.5))
+			draw_rect(Rect2(x, d.position.y, w, d.size.y), Color("6a3430"), false, 5)
+			draw_circle(Vector2(x + (w - 13 if q == 0.0 else 13.0), d.get_center().y + 8), 5, Color("ffe08a"))
+		Fuss.crowd(self, Rect2(area.position + Vector2(20, 440), Vector2(840, 58)), "guests", 17)
 
 	func _draw() -> void:
 		frame(o.get("head", "The arrivals"), "Read it, then say it, a bit at a time: %s" % Controls.key("move") if part >= 0 or wait > 0.0 else "%s when you've got it" % Controls.key("use"))
 		var q := area.position
 		text(q + Vector2(500, 46), "Announced: %d" % many, 26, UI.TEAL, Kit.bold)
 		for i in 3: draw_circle(q + Vector2(760 + i * 34, 38), 11, Color("ff6a5a") if i < slips else Color(1, 1, 1, 0.14))
+		_room()
 		var c := Rect2(q + Vector2(90, 78), Vector2(700, 172))
 		draw_rect(c, Color("fff8e8"))
 		draw_rect(c.grow(-9), Color("c8a040"), false, 2)
 		var show := part < 0 or wait > 0.0
 		var lines := ["", "", ""]
 		for i in name_.size(): lines[i / 2] += ((" " if i % 2 else "") + (name_[i] if show or i < part else "." .repeat(maxi(6, String(name_[i]).length()))))
-		for i in 3: middle(Vector2(c.get_center().x, c.position.y + (64 if name_.size() > 4 else 80) + i * 44), lines[i] + ("," if lines[i] != "" and i < (name_.size() - 1) / 2 else ""), 32, Color("4a2a3a"), Kit.title)
-		if wait > 0.0: middle(Vector2(area.get_center().x, q.y + 370), said, 28, UI.TEAL if part == name_.size() else Color("ff8a7a"), Kit.bold)
-		elif part < 0: bar(q + Vector2(290, 340), 300, look / ((1.6 + name_.size() * 0.8) / Settings.by(0.7, 1.0)), UI.AMBER)
+		for i in 3: middle(Vector2(c.get_center().x, c.position.y + (64 if name_.size() > 4 else 80) + i * 44), lines[i] + ("," if i == 1 and name_.size() > 4 else ""), 32, Color("4a2a3a"), Kit.title)
+		if wait > 0.0:
+			draw_rect(Rect2(q + Vector2(36, 306), Vector2(584, 58 if Kit.bold.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x < 556 else 92)), Color(0.08, 0.04, 0.12, 0.85))
+			para(Kit.bold, q + Vector2(50, 342), said, HORIZONTAL_ALIGNMENT_CENTER, 556, 26, 2, UI.TEAL if part == name_.size() else Color("ff9a8a"))
+		elif part < 0: bar(q + Vector2(180, 340), 300, look / ((1.6 + name_.size() * 0.8) / Settings.by(0.7, 1.0)), UI.AMBER)
 		else:
 			for i in 4:
 				var r := card(i)
@@ -606,6 +657,7 @@ class Moved extends Mini:
 			found += 1
 			said = SAID[found % SAID.size()]
 			wait = 1.2
+			puff(cell(i), Color(INKS[things[i][1]]), 10, "star")
 			Sound.play("chime", -6.0, 0.9 + (found % 5) * 0.07)
 		else:
 			slips += 1
@@ -648,10 +700,18 @@ class Moved extends Mini:
 			draw_rect(Rect2(q + Vector2(20, 76), Vector2(840, 410)), Color("06040a"))
 			for i in 5: for x: float in [-9.0, 9.0]: draw_circle(q + Vector2(140 + i * 150 + x, 200 + (i * 97) % 180), 5, Color("ffe8a0"))
 			return
+		var r := Rect2(q + Vector2(2, 62), Vector2(876, 436)) # somebody's back parlor
+		Small3.sky(self, r, Color("2c4450"), Color("3c5a5c"))
+		for i in 15: for k in 7: draw_circle(r.position + Vector2(28 + i * 56 + (k % 2) * 28, 26 + k * 60), 4.5, Color("8ac0b0", 0.16))
+		draw_rect(Rect2(r.position + Vector2(0, 424), Vector2(876, 12)), Color("6a4a34"))
+		for x: float in [0.0, 834.0]: # curtains, and there might be somebody behind one
+			for k in 3: draw_rect(Rect2(r.position + Vector2(x + k * 14, 0), Vector2(14, 424)), Color("7a3a4a").darkened(0.12 * (k % 2)))
+		if part == 2: for x: float in [-6.0, 6.0]: if fmod(t, 4.0) > 0.2: draw_circle(r.position + Vector2(855 + x, 60), 3.5, Color("ffe8a0")) # there is
 		if part == 0: bar(q + Vector2(290, 92), 300, wait / ((2.2 + things.size() * 0.28) / Settings.by(0.7, 1.0)), UI.AMBER)
 		for i in things.size():
 			var c := cell(i)
-			draw_rect(Rect2(c + Vector2(-66, 44), Vector2(132, 8)), Color("6a4a34"))
+			draw_rect(Rect2(c + Vector2(-66, 52), Vector2(132, 9)), Color(0, 0, 0, 0.22))
+			draw_rect(Rect2(c + Vector2(-66, 44), Vector2(132, 9)), Color("a87a50"))
 			var th: Array = was[i] if part == 3 and i == odd and wait < 0.6 and at == odd else things[i]
 			draw_set_transform(c, PI if th[2] else 0.0, Vector2.ONE)
 			_thing(th[0], Color(INKS[th[1]]))
