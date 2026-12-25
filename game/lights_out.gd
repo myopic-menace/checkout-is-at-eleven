@@ -24,6 +24,7 @@ func play() -> void:
 	_hour = G.hour
 	G.hour = 23.0
 	g.stage.relight()
+	g.ui.goal_box.modulate.a = 0.0
 	var l: Array = await call(ALL[G.day])
 	await g.wait(0.5)
 	await g.ui.fade(0.0, 0.7)
@@ -33,6 +34,7 @@ func play() -> void:
 	await g.ui.fade(1.0, 0.7)
 	for n in _made: if is_instance_valid(n): n.queue_free()
 	_made.clear()
+	g.ui.goal_box.modulate.a = 1.0
 	g.cam_back()
 	G.hour = _hour
 	s.town._part = "" # and everybody's put back where they were
@@ -96,20 +98,20 @@ func _bus() -> Array:
 
 
 func _cord() -> Array:
-	_alone(Vector3(17, 0, 25), 11.0)
-	_who("Theo", 14.4, 25.6, 90, "ground")
-	_put("hw_phone", 13.6, 26.8, 90)
-	_look(15.6, 25.6, 8.0)
+	_alone(Vector3(17, 0, 21), 11.0)
+	_who("Theo", 14.4, 20.2, 90, "ground")
+	_put("hw_phone", 13.7, 21.6, 90)
+	_look(15.4, 21.0, 8.0)
 	return ["Room 3's door is open about as wide as a cord.", "\"No,\" somebody's saying. \"No. YOU hang up.\"", "There's a long pause.", "\"You're still THERE,\" says Theo.", "It's the dentist."]
 
 
 func _line() -> Array:
 	_alone(Vector3(69, 0, 20), 10.0, ["Doris"])
-	_put("d_line", 69.0, 20.4, 0, {}, {"s": 0.6})
+	_put("d_line", 69.0, 20.4, 0, {"bare": 1}, {"s": 0.5})
 	var l: Array[Node3D] = []
 	for i in 8:
 		var m := _put("d_mitten", 66.9 + i * 0.6, 20.5, 0, {"face": 1, "c": ["c8303a", "3a7ab0", "e0a030"][i % 3]}, {"s": 0.42})
-		m.position.y = 1.0
+		m.position.y = 1.15 + pow((i - 3.5) / 5.4, 2.0) * 0.3
 		l.append(m)
 	_who("Doris", 70.9, 21.8, 235)
 	_look(69.0, 20.8, 8.0)
@@ -133,7 +135,7 @@ func _marks() -> Array:
 	_who("June", 43.6, 17.2, 200)
 	_who("Burt", 45.0, 17.4, 200, "arms")
 	_look(43.6, 16.8, 8.0)
-	return ["June's giving the moon a mark. She's got as far as \"punctual\".", "\"It was bigger yesterday,\" says Burt.", "She writes that down.", "He leans over, to see what he got."]
+	return ["June's giving the moon a mark. She's got as far as \"punctual\".", "\"It was bigger yesterday,\" says Burt.", "She writes that down.", "He leans over, to see how he did."]
 
 
 func _ice() -> Array:
@@ -149,17 +151,17 @@ func _far() -> Array:
 	_who("Lou", 89.6, 39.8, 60)
 	_look(90.2, 38.6, 9.0)
 	return ["There's one light on, at the edge of town. It's only small.", g.wait.bind(0.6), "A very long way out, where there isn't anything, something stops walking.", g.wait.bind(1.2), "Then it starts again. It's going a bit quicker.",
-		"Lou takes off her hat. She doesn't know why. It just seemed like somebody ought to."]
+		"Lou tips her hat to it. She doesn't know why. It just seemed like somebody ought to."]
 
 
 func _lean() -> Array:
 	_alone(Vector3(91, 0, 30), 10.0, ["Lou"])
-	_who("Lou", 91.4, 30.0, 90).rotation.x = 0.0
-	_look(90.6, 30.2, 8.0)
+	_who("Lou", 91.9, 30.0, 90)
+	_look(92.2, 30.6, 7.0)
 	return ["Lou took the railing down this afternoon. She's stopped by to see how it's getting on.", func() -> void:
-		var f := _who("Lou", 91.6, 30.0, 90, "arms")
+		var f := _who("Lou", 91.9, 30.0, 90, "arms")
 		var t := f.create_tween()
-		t.tween_property(f, "rotation:z", -0.16, 0.9).set_trans(Tween.TRANS_SINE)
+		t.tween_property(f, "rotation:x", 0.3, 0.9).set_trans(Tween.TRANS_SINE)
 		await t.finished
 		Sound.play("creak", -8.0, 0.8), "She's leaning on where it was.", "It holds."]
 
@@ -168,7 +170,7 @@ func _cross() -> Array:
 	_alone(Vector3(47, 0, 33), 13.0)
 	var l: Array[Node3D] = []
 	for i in 2: l.append(_put("hw_shoe", 48.0 + i * 0.36, 36.0, 200, {"n": i}, {"s": 1.35}))
-	_look(47.0, 34.0, 8.5)
+	_look(47.0, 35.2, 8.5)
 	var turn := func(a: float) -> Callable: return func() -> void:
 		Sound.play("squeak", -12.0, 1.3)
 		var t := g.create_tween().set_parallel()
@@ -186,6 +188,7 @@ func _cross() -> Array:
 
 func _toe() -> Array:
 	_alone(Vector3(64, 0, 40), 13.0)
+	s.staff._toe_out()
 	_look(64.0, 40.4, 11.0)
 	var toe: Node3D = p.things["toe"].node if p.things.has("toe") and p.things["toe"].get("node") is Node3D else null
 	return ["Everybody's gone in. There's only the toe.", "It has a look around. It's never been out.", func() -> void:
@@ -208,23 +211,24 @@ func _loose() -> Array:
 
 
 func _fern() -> Array:
-	_alone(Vector3(56, 0, 14), 9.0, ["Otis"])
-	_who("Otis", 59.6, 16.4, 60)
-	_look(59.2, 15.6, 7.0)
-	return ["\"Morning,\" says Otis.", "\"No. MORNING.\"", "\"There's no rush,\" he says. He gives it a minute, so that there isn't.", "The fern doesn't say anything. But it's a good listener, and you can tell that it feels better."]
+	_alone(Vector3(56, 0, 20), 9.0, ["Otis"])
+	_who("Otis", 57.6, 21.2, 90)
+	_put("plant", 59.0, 21.2)
+	_look(58.2, 21.0, 7.0)
+	return ["Otis has brought the fern out, for some air.", "\"Morning,\" says Otis.", "\"No. MORNING.\"", "\"There's no rush,\" he says. He gives it a minute, so that there isn't.", "The fern doesn't say anything. But it's a good listener, and you can tell that it feels better."]
 
 
 func _cocoa() -> Array:
-	_alone(Vector3(90, 0, 40), 12.0)
-	var l := [["Burt", 89.8, 34.4], ["Dotty", 88.4, 34.0], ["Aldo", 87.0, 33.7], ["Mavis", 85.6, 33.6]]
-	for i in l.size(): _who(l[i][0], l[i][1], l[i][2], 90, "hold")
-	for i in 3: _put("hw_pillow", 91.2, 31.4 + i * 0.9, 20.0 + i * 50, {"n": i})
-	var cup := _put("d_teacup", 91.3, 34.5, 30, {}, {"s": 0.6})
-	_look(89.6, 34.4, 9.5)
+	_alone(Vector3(90, 0, 29), 12.0)
+	var l := [["Burt", 90.2, 28.2], ["Dotty", 88.8, 27.0], ["Aldo", 88.6, 29.8], ["Mavis", 87.4, 28.4]]
+	for q: Array in l: _who(q[0], q[1], q[2], 90, "hold" if q[0] == "Burt" else "stand")
+	for i in 3: _put("laundry", 91.3, 29.8 + i * 1.1, 20.0 + i * 50, {}, {"s": 1.5})
+	var cup := _put("d_teacup", 91.4, 28.3, 30, {}, {"s": 0.6})
+	_look(90.2, 28.8, 8.5)
 	return ["They've brought it some blankets. It's all the blankets there are. It might do for one of its thumbs.", "Burt's brought it a cocoa.", "\"It's only small,\" he says, to all that dark. \"I don't know how you take it.\"", func() -> void:
-		var hand := _put("hw_hand", 96.0, 35.0, 90, {}, {"s": 0.3})
+		var hand := _put("hw_hand", 96.0, 28.6, 90, {}, {"s": 0.3})
 		hand.position.y = 9.0
-		await _glide(hand, Vector3(92.4, 1.6, 34.7), 1.6)
+		await _glide(hand, Vector3(92.5, 1.6, 28.4), 1.6)
 		cup.hide()
 		Sound.play("ding", -10.0, 1.2)
-		await _glide(hand, Vector3(97.0, 10.0, 35.0), 1.8), "It holds the cup by the handle, between two of its fingernails.", "In the morning it's back on the edge. It's been washed."]
+		await _glide(hand, Vector3(97.0, 10.0, 28.6), 1.8), "It holds the cup by the handle, between two of its fingernails.", "In the morning it's back on the edge. It's been washed."]
