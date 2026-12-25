@@ -50,6 +50,7 @@ var _pressed := 0.0 # the button, a step too soon: it still counts for this long
 var _led := false # the mouse is held down on open ground, and you follow it
 var _left_behind := 0.0
 var _leading := false # and it's been held for longer than a click
+var _nobody_ready := true # there's somebody who's still to be made
 var _led_in := 0.0 # till it looks where the mouse is again
 
 
@@ -111,12 +112,15 @@ func _exit_tree() -> void:
 		if is_instance_valid(p) and not p.is_inside_tree(): p.free()
 	towns = {}
 	Art.let_go()
+	Person.let_go()
+	Kitty.let_go()
 
 
 # ---------------------------------------------------------------- the title, and pages
 
 func title() -> void:
 	playing = false
+	story.rounds.hand(self) # some of what's on this page is in there, and nobody's played yet
 	Record.back()
 	Slots.open()
 	var kept := 0
@@ -128,9 +132,9 @@ func title() -> void:
 	var rows := []
 	if kept > 0:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
-	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "The whole story again, with every dream changed."])
+	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.again.begin(), 0, "The whole story again, with every dream changed."])
 	rows.append(["New housekeeper", func() -> void: story.rounds.sandbox.pending = {}; _new(), 0, "The whole story, from the first morning."])
-	rows.append(["Just the motel", func() -> void: story.rounds.hand(self); story.rounds.sandbox.page(true), 0, "No story. Make beds in a town set up your way."])
+	rows.append(["Just the motel", func() -> void: story.rounds.sandbox.page(true), 0, "No story. Make beds in a town set up your way."])
 	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d" % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
 	rows.append(["Settings", settings])
@@ -973,6 +977,7 @@ func use_tool(id: String) -> void:
 # ---------------------------------------------------------------- every frame
 
 func _process(dt: float) -> void:
+	if _nobody_ready and robot == null: _nobody_ready = Person.get_ready(3.0 if not playing or ui.black.color.a > 0.99 else 1.0) # so nobody has to be made in front of you
 	if place == null or you == null: return
 	dt = minf(dt, 0.1)
 	if playing: G.seconds += dt

@@ -94,6 +94,18 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game -s res://tests/saves.gd 2>&1 | tee saves.log
           grep -q "SAVES PASSED" saves.log
+      - name: Every row of the title works before anybody's played
+        run: |
+          HOME=$(mktemp -d) timeout 150 godot --headless --fixed-fps 60 --path game res://tests/fresh.tscn 2>&1 | tee fresh.log
+          grep -q "FRESH PASSED" fresh.log && ! grep -q "SCRIPT ERROR" fresh.log
+      - name: Somebody does everything wrong, and nothing's lost or stuck
+        run: |
+          tools/gremlin.sh 31 75 & a=$!; tools/gremlin.sh 32 75 --from=five & b=$!; tools/gremlin.sh 33 75 --from=rest & c=$!; tools/gremlin.sh 34 75 --from=ten & d=$!
+          wait $a && wait $b && wait $c && wait $d
+      - name: Nothing makes it stutter
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/smooth.tscn -- --limit=150 2>&1 | tee smooth.log
+          grep -q "SMOOTH PASSED" smooth.log && ! grep -q "SCRIPT ERROR" smooth.log
       - name: Try the installer
         run: |
           export HOME=$(mktemp -d)

@@ -32,6 +32,7 @@ var room_at := PackedInt32Array()
 var edges := {} # Vector3i(x, z, dir): dir 0 lies along x on the north side of the tile, 1 along z on its west side
 var houses := {}
 var blocks := {} # tile -> [Rect2]
+var _whose := {} # and which of those tiles something's in, by its instance id
 var things := {} # id -> Dictionary(node, at, name, reach, look)
 var folk := {} # name -> Person
 var spots := {} # name -> Vector3
@@ -313,6 +314,7 @@ func block(at: Vector3, s: Vector3, turn := 0.0, owner_: Node = null) -> void:
 			if not blocks.has(t):
 				blocks[t] = []
 			blocks[t].append([r, owner_])
+			if owner_: _whose.get_or_add(owner_.get_instance_id(), []).append(t)
 	_moved = grid.region.size.x > 0 # it's been put down since the ways round were worked out
 
 
@@ -327,9 +329,13 @@ func remove(id: String) -> void:
 	n.queue_free()
 
 
+func blocks_way(n: Node) -> bool: return _whose.has(n.get_instance_id())
+
+
 func unblock(n: Node) -> void:
-	for t: Vector2i in blocks:
-		blocks[t] = blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
+	if not blocks_way(n): return # most things don't, and then there's nothing to work out again
+	for t: Vector2i in _whose[n.get_instance_id()]: blocks[t] = blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
+	_whose.erase(n.get_instance_id())
 	_moved = grid.region.size.x > 0 # the ways round are worked out again when somebody next wants one, and not once for every bit that's taken away
 
 
@@ -765,26 +771,37 @@ func round_off(p: Vector3, step: Vector3, r := 0.24) -> Vector3:
 var _moved := false
 
 
-func _mark_paths() -> void:
+## Where nobody can walk because the floor's gone, or it's too much of a step. It's only looked for again when the floor's moved.
+var _steep: Array[Vector2i] = []
+var _hi_was := PackedFloat32Array()
+
+func _find_steep() -> void:
+	_hi_was = hi.duplicate()
+	_steep.clear()
+	var ww := w * 2
+	var dd := d * 2
+	for j in dd:
+		for i in ww:
+			var h := hi[j * ww + i]
+			if h <= NONE or (i > 0 and absf(h - hi[j * ww + i - 1]) > STEP) or (i < ww - 1 and absf(h - hi[j * ww + i + 1]) > STEP) or (j > 0 and absf(h - hi[(j - 1) * ww + i]) > STEP) or (j < dd - 1 and absf(h - hi[(j + 1) * ww + i]) > STEP):
+				_steep.append(Vector2i(i, j))
+
+
+func _mark_paths() -> void: # there's a lot of this, and it's done with somebody watching, so nothing's gone over twice
 	_moved = false
 	_broad = {}
 	grid.fill_solid_region(grid.region, false)
-	var seen := {}
 	for t: Vector2i in blocks:
 		for b: Array in blocks[t]:
-			var r: Rect2 = (b[0] as Rect2).grow(0.245)
-			if seen.has(r):
-				continue
-			seen[r] = true
-			for j in range(maxi(0, ceili(r.position.y * 2 - 0.5)), mini(d * 2, floori(r.end.y * 2 - 0.5) + 1)):
-				for i in range(maxi(0, ceili(r.position.x * 2 - 0.5)), mini(w * 2, floori(r.end.x * 2 - 0.5) + 1)):
-					grid.set_point_solid(Vector2i(i, j))
+			var r: Rect2 = b[0]
+			if floori(r.position.x) != t.x or floori(r.position.y) != t.y: continue # it's in every tile it touches, and this isn't the first
+			r = r.grow(0.245)
+			var from := Vector2i(maxi(0, ceili(r.position.x * 2 - 0.5)), maxi(0, ceili(r.position.y * 2 - 0.5)))
+			var to := Vector2i(mini(w * 2, floori(r.end.x * 2 - 0.5) + 1), mini(d * 2, floori(r.end.y * 2 - 0.5) + 1))
+			if to.x > from.x and to.y > from.y: grid.fill_solid_region(Rect2i(from, to - from))
 	if not hi.is_empty():
-		for j in d * 2:
-			for i in w * 2:
-				var h := hi[j * w * 2 + i]
-				if h <= NONE or (i > 0 and absf(h - hi[j * w * 2 + i - 1]) > STEP) or (i < w * 2 - 1 and absf(h - hi[j * w * 2 + i + 1]) > STEP) or (j > 0 and absf(h - hi[(j - 1) * w * 2 + i]) > STEP) or (j < d * 2 - 1 and absf(h - hi[(j + 1) * w * 2 + i]) > STEP):
-					grid.set_point_solid(Vector2i(i, j))
+		if _hi_was != hi: _find_steep()
+		for c in _steep: grid.set_point_solid(c)
 	for dd in doors:
 		if dd.lock != "":
 			var k: Vector3i = dd.edge

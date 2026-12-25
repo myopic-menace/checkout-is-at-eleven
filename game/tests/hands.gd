@@ -1607,7 +1607,7 @@ func motel() -> void:
 	await pick("How strange", JOY_BUTTON_DPAD_RIGHT)
 	check(g.story.rounds.sandbox.pending.start == 1 and g.story.rounds.sandbox.pending.strange == 2, "everything on it can be turned")
 	await snap("motel")
-	for i in 3: await pick("An odd rule", JOY_BUTTON_DPAD_RIGHT)
+	for i in 3: await pick("Odd rule", JOY_BUTTON_DPAD_RIGHT)
 	check(g.story.rounds.sandbox.pending.rules.size() == 1, "and an odd rule put in")
 	g.story.rounds.sandbox.pending.rules = ["tiny"]
 	g.story.rounds.sandbox.pending.unlucky = 0
@@ -1626,7 +1626,7 @@ func motel() -> void:
 	check(page() is Mini.Menu, "the noticeboard opens")
 	await pick("What sort of town it is")
 	await frames(4)
-	await pick("An odd rule", JOY_BUTTON_DPAD_RIGHT)
+	await pick("Odd rule", JOY_BUTTON_DPAD_RIGHT)
 	await pick("That'll do")
 	await frames(6)
 	check(page() == null and not g.story.rounds.sandbox.rule("tiny") and g.you.scale.x > g.you.tall * 0.9, "and changes it there and then")
