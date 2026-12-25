@@ -167,7 +167,7 @@ func _crept(_id: String) -> void:
 	node("@The Proctor").rotation.y = deg_to_rad(45)
 	Sound.play("paper")
 	await g.talk(["You've got it. It's one sheet, folded over. You don't look.", "You look."])
-	await g.talk(["\"QUESTION FOUR,\" it says. \"WHY DO WE SLEEP?\"", "Under that there's a hundred and eleven years of erasing."])
+	await g.talk(["\"QUESTION FOUR,\" it says. \"WHY DO WE SLEEP?\"", "Under that, somebody's erased the answer so many times that you can see through the paper."])
 	if g.robot == null:
 		g.cam(Vector3(33, 0, 37.5), 10.0)
 		var t := g.create_tween()

@@ -22,7 +22,7 @@ const ALL := {
 		"basket": {"vacuum": "You could knit another Biscuit out of that. You put it back. He's saving it."}},
 	"laundry": {
 		"@The Moon": {"duster": "Not the craters. Not the CRATERS. All right, one more.", "spray": "That's the first weather I've ever had."},
-		"@Professor Abara": {"iron": "Just the elbows, dear. They've been on a telescope for forty years."},
+		"@Professor Abara": {"iron": "Just the elbows, dear. They've been on a telescope since before you were born."},
 		"@The Sock": {"spray": "I'm not DIRTY. I'm TRAVELED."},
 		"drum0": {"vacuum": "You've vacuumed Mars. There's a rover up there with nothing to do now."},
 		"drum1": {"iron": "You do a stripe. There are a lot more stripes. You see why nobody's started."},
@@ -195,7 +195,7 @@ const ALL := {
 	"beacon": {
 		"@Otis": {"vacuum": "I like that. It's company. Leave it running a minute.", "spray": "Lemon. That'll be morning, then. Is it morning? It's all right. Don't look."},
 		"house": {"duster": "You do as high as you can reach. That's the doorstep.", "spray": "It blinks. There are six ships out there that'd like to know what that meant."},
-		"desk": {"duster": "There's a ring from a cup, and next to it, another one, from thirty years of the same cup, trying to get it in the same place."},
+		"desk": {"duster": "There's a ring from a cup. There are about a thousand of them. They're all from the same cup, and it's getting better at it."},
 		"crank": {"spray": "It was squeaking a little tune. Now it's only humming it."}},
 	"china": {
 		"@Maureen": {"iron": "If you've got time for THAT, there's a stack by the... no. No. Go on. Do the collar.", "vacuum": "WHO taught you to do CORNERS like that? ...I did. They're good."},

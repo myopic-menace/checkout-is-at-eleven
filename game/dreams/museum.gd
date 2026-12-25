@@ -165,7 +165,7 @@ func _kit(_id: String) -> void:
 
 
 func _chair(_id: String) -> void:
-	await g.talk([["The Attendant", "Halt. Bag."], ["You", "It's a cart."], ["The Attendant", "It's a big bag."], ["The Attendant", "Twenty-three years I've stood here. A folding chair, in a museum. Do you know what they SAY to me? They say, \"Ooh, is this seat taken?\" I'm not a SEAT. I'm SECURITY."],
+	await g.talk([["The Attendant", "Halt. Bag."], ["You", "It's a cart."], ["The Attendant", "It's a big bag."], ["The Attendant", "All day, I stand here. A folding chair, in a museum. Do you know what they SAY to me? They say, \"Ooh, is this seat taken?\" I'm not a SEAT. I'm SECURITY."],
 		["You", "Don't you ever sit down?"], ["The Attendant", "...How would I do that?"], "You both think about it.", ["The Attendant", "You'll want the feathers, for the big ones. Don't look up while you're doing it. You feel very small. It's lovely, but it slows you down."]])
 	g.give_tool("duster", "For high things, and for things with a great deal of dignity.")
 
@@ -341,7 +341,7 @@ func _toured(_id: String) -> void:
 	await g.ui.fade(0.0, 0.25)
 	Sound.play("flutter")
 	await g.talk([["You", "Kit? You're roped off."], "There's a rope around Kit. It's the good one. There's a card, too. It's in crayon.", ["Kit", "I'm not... I'm only standing at the back. I'm a member of the PUBLIC."], ["Pim", "Shh. You're number FIVE."],
-		"\"THE ONE WHO ASKS IF YOU HAD A NICE TIME,\" says the card. \"AND WAITS FOR YOU TO SAY.\"", ["Mavis", "We thought that somebody ought to put one up, dear. You've been here for years, and there was never a plaque."], ["Leon", "It says you're not for sale."], ["Kit", "..."], ["Kit", "They've spelled everything right."], "Flo leaves something by Kit's hand. It's a cup of tea. She doesn't say anything about it."])
+		"\"THE ONE WHO ASKS IF YOU HAD A NICE TIME,\" says the card. \"AND WAITS FOR YOU TO SAY.\"", ["Mavis", "We thought somebody ought to put one up, dear."], ["Kit", "..."], ["Kit", "They've spelled everything right."], "Flo leaves something by Kit's hand. It's a cup of tea. She doesn't say anything about it."])
 	g.cam_back()
 
 

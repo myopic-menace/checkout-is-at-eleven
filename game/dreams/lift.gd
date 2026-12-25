@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "riders", "goal": "Get everybody into the elevator", "sub": "They'll tell you where they're off to. More or less.", "at": RIDERS.map(func(q: String) -> String: return "@" + q), "verb": "Going up?", "do": _rider},
 		{"id": "drive", "goal": "Get everybody to the right floor", "sub": "It's got a brass handle. It goes up, and it goes down.", "at": "lift0", "verb": "Take the handle", "do": _drive},
 		{"id": "calls", "goal": "Mind the switchboard", "sub": "All the floors are ringing. Nell's only got the two ears.", "at": "board", "verb": "Put them through", "do": _calls},
-		{"id": "button", "goal": "Dust the top button", "sub": "It's at the back of the elevator. Nobody's pressed it in thirty years.", "at": "button", "tool": "duster", "do": _button, "no": {"vacuum": "It takes the number off. You put it back.", "spray": "It gets shinier. It's still stuck. There's a lot of old quiet in it.", "iron": "It's a button. It says \"OW\"."}},
+		{"id": "button", "goal": "Dust the top button", "sub": "It's at the back of the elevator. It's got a doily on it, of dust.", "at": "button", "tool": "duster", "do": _button, "no": {"vacuum": "It takes the number off. You put it back.", "spray": "It gets shinier. It's still stuck. There's a lot of old quiet in it.", "iron": "It's a button. It says \"OW\"."}},
 		{"id": "top", "goal": "Go to the top", "sub": "Take the elevator. Nell's coming. She's got her coat on, so she must be.", "at": "phone", "verb": "Pick it up", "do": _top},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's got the best view in the building.", "at": "bed", "verb": "Make it", "do": _bed}]
 

@@ -124,7 +124,7 @@ func _hide(_id: String) -> void:
 	slide(_her, Vector3(48, 0.0, 48), 7.0)
 	Sound.play("rustle", -4.0, 0.4)
 	await g.wait(4.0)
-	await g.talk(["She comes over the edge of the quarry like a hill deciding to. She goes on for a long time.", "She's as long as a street. She's got a button, down near the end, and it's been sewn back on by somebody who loved her.", "She looks at the stack. She puts her nose under the top one, and she turns it over, to the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things for forty years. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
+	await g.talk(["She comes over the edge of the quarry like a hill deciding to. She goes on for a long time.", "She's as long as a street. She's got a button, down near the end, and it's been sewn back on by somebody who loved her.", "She looks at the stack. She puts her nose under the top one, and she turns it over, to the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
 	Sound.play("whale", -6.0, 0.7)
 	await g.talk(["She looks at the hide. She looks right at the bush.", "Then she lies down, all along the quarry, with a sigh like a town going to bed. And there's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for ME?"]])
 	Sound.music("quarry")

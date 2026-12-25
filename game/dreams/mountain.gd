@@ -268,7 +268,7 @@ func _sit(_id: String) -> void:
 	Sound.music("")
 	await g.play(Foot.new({}))
 	await g.wait(1.2)
-	await g.talk(["It's very quiet. You can see all of it. The shelves, the pines, the little red mittens coming up in a line.", ["Flo", "Has that been there the whole TIME?"]])
+	await g.talk(["It's very quiet. You can see all of it. The shelves, the pines, the little red mittens coming up in a line.", ["Flo", "Who put THAT there?"]])
 	Sound.play("sleep", -6.0, 0.8)
 	slide(_more, Vector3(_more.position.x, -9.0, _more.position.z), 3.2)
 	await g.wait(1.6)

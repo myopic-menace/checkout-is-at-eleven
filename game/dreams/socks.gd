@@ -257,7 +257,7 @@ func _frank(_id: String) -> void:
 		["Doris", "Six years, it'll be, in the spring. I still put a load in, on a Thursday. There's only me. I put one of his rights in. It's silly. It's just so there's something to... so I'm not doing it for one."], "She turns it over. There's a bit of new wool on the heel. It's hers. It's her stitch. She doesn't remember doing it.",
 		["Doris", "They're all here, aren't they? All eleven."]])
 	g.cam(Vector3(76.4, 1.4, 44.4), 13.0)
-	await g.talk(["They're on the line. They've been on the line the whole time. Eleven brown lefts. And somebody's had another try. They're by the cuff, two pins each, dead straight, the way she does it.", ["Doris", "He never could pin."], ["You", "He's been practicing."]])
+	await g.talk(["They're on the line. You've walked past them all night. Eleven brown lefts. And somebody's had another try. They're by the cuff, two pins each, dead straight, the way she does it.", ["Doris", "He never could pin."], ["You", "He's been practicing."]])
 	Sound.play("chime")
 	g.cam_back()
 	await g.talk([["Doris", "..."], ["Doris", "Well. They're dry. I'd better get them in."]])
