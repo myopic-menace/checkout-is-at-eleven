@@ -108,7 +108,7 @@ func _dotty(_id: String) -> void:
 	await g.talk(["Room 6's window usually has a parking lot in it. Now it's got hills going by, and somebody's quilted them."])
 	g.cam_back()
 	await g.talk([["Dotty", "Is that the conductor? I can't see you, dear, I've got my mask on. I've always got my mask on."], ["You", "Where are you going?"], ["Dotty", "HOME, I think. I've had the ticket fifty years. But I'm such a good sleeper, you see. I get in, I put my feet up, and I wake at the end of the line."],
-		["Dotty", "Every time. Schools. Jobs. A very nice man in Delaware. \"Dotty, you slept right through it!\""], ["Dotty", "So I thought, this time I'll sit UP. And then the sheep got on."], ["You", "Sheep?"], ["Dotty", "They want counting. They will NOT settle until they're counted. And if I count them, dear, I'll go straight OFF."], ["You", "I'll do the tickets."]])
+		["Dotty", "Every time. Schools. Jobs. A very nice man in Delaware. \"Dotty, you slept right through it!\""], ["Dotty", "So I thought, this time I'll sit UP. And then the sheep got on."], ["You", "Sheep?"], ["Dotty", "They need counting. They will NOT settle until they're counted. And if I count them, dear, I'll go straight OFF."], ["You", "I'll do the tickets."]])
 
 
 func _ticket(id: String) -> void:
@@ -147,14 +147,115 @@ func _fire(_id: String) -> void:
 
 func _driver(_id: String) -> void:
 	await g.talk([["The Eleventh Sheep", "Are you a passenger? Passengers aren't allowed up here. I don't know. Nobody's ever come."], "It's got a hat on that says DRIVER. The hat's upside down. The ticket around its neck says ELEVEN.", ["You", "You're Eleven."],
-		["The Eleventh Sheep", "You've HEARD of me?"], ["The Eleventh Sheep", "I wait, you know. Every night. I get up on the fence and I do my stretches. One, two, three, and by six or seven they're always snoring."], ["The Eleventh Sheep", "I've never jumped. Not once. So I came and drove the train. It's the last job before you get to the end."],
-		["You", "Do you know which stop is Dotty's?"], ["The Eleventh Sheep", "Oh yes. It's the one just after me."], ["You", "...Come on. Bring your hat."]])
+		["The Eleventh Sheep", "You've HEARD of me?"], ["The Eleventh Sheep", "I wait, you know. Every night. I get up on the fence and I do my stretches. One, two, three, and by six or seven they're always snoring."], ["The Eleventh Sheep", "I've never jumped. Not once. So I came and drove the train. It's the last job before you get to the end."]])
+	var i := await g.ask("You", "(It's straightening its ticket. It's a very small ticket.)", ["\"What's your jump like?\"", "\"You could go first.\"", "\"Everybody wonders about you.\""])
+	if i == 0: g.stage.shake = 0.6
+	await g.talk([["It does you a little one, on the spot. The whole train does it too."], [["The Eleventh Sheep", "FIRST? I'm ELEVEN. They'd have to do me a new TICKET."]], [["The Eleventh Sheep", "What do they wonder?"], ["You", "If you're real."], ["The Eleventh Sheep", "...So do I, some nights."]]][i])
+	await g.talk([["You", "Do you know which stop is Dotty's?"], ["The Eleventh Sheep", "Oh yes. It's the one just after me."], ["You", "...Come on. Bring your hat."]])
+
+
+## It's catching. Count each of them as it goes over, and you'll keep your eyes open. Nearly.
+class Nod extends Mini:
+	const SAID := ["\"One.\"", "\"Two. In the hat, very smart.\"", "\"Three. Oh, well JUMPED.\"", "\"Four...\"", "\"...five...\"", "\"...mmm...\"", "\"...sixsev...\""]
+	var n := 0
+	var k := -0.15 # how far over it is
+	var lid := 0.12 # and how far down they are
+	var _show := 0.12
+	var gone := 0.0 # you've dropped off
+	var got := 0
+	var _hit := 0.0
+	var _was := "" # what she said about the last one
+
+	func _input(e: InputEvent) -> void:
+		if ended or gone > 0.0 or t < 0.3 or not pressed(e): return
+		get_viewport().set_input_as_handled()
+		if _hit <= 0.0 and absf(k - 0.5) < Settings.by(0.19, 0.12):
+			_hit = 0.5
+			got += 1
+			lid = maxf(0.0, lid - 0.3)
+			Sound.play("baa", -6.0, 0.9 + n * 0.05)
+		elif _hit <= 0.0: # that was only you, nodding
+			lid = minf(0.9, lid + 0.08)
+			Sound.play("pop", -14.0, 0.6)
+
+	func auto() -> void: end(1.0)
+
+	func step(dt: float) -> void:
+		_show = lerpf(_show, lid if gone <= 0.0 else 1.0, minf(1.0, dt * 6.0))
+		_hit -= dt
+		if ended: return
+		if gone > 0.0:
+			gone -= dt
+			if gone <= 0.0:
+				lid = 0.35
+				Sound.play("bonk", -10.0, 1.4)
+			return
+		lid = minf(1.0, lid + dt * Settings.by(0.1, 0.13))
+		k += dt / 1.55
+		if lid >= 1.0:
+			gone = 2.0
+			Sound.play("sleep", -4.0)
+		if k > 0.55: _was = SAID[n]
+		if k < 1.15: return
+		n += 1
+		k = -0.15
+		if n == SAID.size():
+			n -= 1
+			end(got / float(SAID.size()), 0.4)
+
+	func _draw() -> void:
+		var mid := Vector2(size.x / 2, size.y * 0.5)
+		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.03, 0.1, 0.55))
+		draw_set_transform(Vector2(mid.x, mid.y), 0.0, Vector2(1.7, 1.7)) # all of it from the middle, and big
+		var x := (k - 0.5) * 560.0
+		var y := 40.0 - maxf(0.0, sin(clampf((k - 0.15) / 0.7, 0.0, 1.0) * PI)) * (165.0 if n == 2 else 120.0) # the third can really jump
+		var on := absf(k - 0.5) < Settings.by(0.19, 0.12)
+		draw_rect(Rect2(-74, 4, 148, 50), Color("c24a4a")) # it's a fence. Don't tell it that it's a sofa
+		draw_rect(Rect2(-74, 46, 148, 30), Color("a83a3a"))
+		draw_rect(Rect2(-1, 46, 2, 30), Color("7a2028"))
+		for i: int in [-1, 1]:
+			draw_rect(Rect2(i * 86 - 15, 26, 30, 54), Color("8a2a30"))
+			draw_circle(Vector2(i * 86, 26), 15.0, Color("b04040"))
+			draw_rect(Rect2(i * 80 - 4, 80, 8, 9), Color("5a3420"))
+		var lean := (k - 0.5) * 0.9
+		draw_set_transform(mid + Vector2(x, y) * 1.7, lean, Vector2(1.7, 1.7))
+		for i in 4: draw_rect(Rect2(-34 + i * 20, 22, 8, 26), Color("2a2430"))
+		for i in 9: draw_circle(Vector2(cos(i * 0.7) * 34, sin(i * 0.7) * 17), 22.0, Color("f4eee0"))
+		draw_circle(Vector2(50, -10), 17.0, Color("2a2430"))
+		draw_circle(Vector2(56, -14), 4.0, Color.WHITE)
+		draw_circle(Vector2(57, -14), 2.0, Color("2a2430"))
+		if n == 1: # very smart
+			draw_rect(Rect2(32, -30, 36, 5), Color("d8a040"))
+			draw_rect(Rect2(39, -52, 22, 23), Color("d8a040"))
+			draw_rect(Rect2(39, -36, 22, 5), Color("a83a3a"))
+		draw_set_transform(Vector2.ZERO)
+		var over := mid + Vector2(x, y - 50.0) * 1.7
+		if on and _hit <= 0.0 and gone <= 0.0: middle(over, Controls.key("use"), 30, UI.AMBER)
+		if _hit > 0.0: middle(over, str(n + 1), 60, UI.PINK, Kit.neon)
+		var down := _show * size.y * 0.52
+		var far := size.x * 0.5
+		for up: float in [-1.0, 1.0]: # a pair of lids, with you behind them
+			var edge := PackedVector2Array()
+			for i in 25:
+				var q := i / 24.0
+				edge.append(Vector2(q * size.x, mid.y + up * (size.y * 0.5 - down * lerpf(1.0 - 0.6 * sin(q * PI), 1.0, _show * _show))))
+			var l := edge.duplicate()
+			l.append(Vector2(size.x, mid.y + up * (size.y * 0.5 + 4.0)))
+			l.append(Vector2(0, mid.y + up * (size.y * 0.5 + 4.0)))
+			if down > 2.0: draw_colored_polygon(l, Color("140c1c"))
+			if down > 2.0: draw_polyline(edge, Color("3a2438"), 5.0)
+		var words := "...and there's nothing to count, and it's lovely..." if gone > 0.7 else "Somebody puts a hoof on your knee." if gone > 0.0 else _was
+		middle(Vector2(far, size.y - 112), words, 30, UI.TEXT)
+		middle(Vector2(far, size.y - 66), "Don't nod off. Count them as they go over: %s" % Controls.key("use"), 21, UI.TEAL)
 
 
 func _count(_id: String) -> void:
 	Sound.play("baa", -2.0, 1.4)
 	await g.talk([["Dotty", "Who's this? This one's got a hat on. I can feel a hat."], ["You", "Dotty, take your mask off, and count."], ["Dotty", "I'll go straight off, dear."], ["You", "Go on. I'll sit here."], "She pushes the mask up. She's got very blue eyes. The sheep line up along the hallway, and nobody pushes.",
-		["Dotty", "One. Two. In the hat, very smart. Three. Oh, well JUMPED."], ["Dotty", "Four... five... mmm... sixsev..."], ["The Eleventh Sheep", "(very quietly) It's fine. It's fine, I'm used to it."], ["Dotty", "...No. NO. Eight! NINE! TEN!"], ["Dotty", "And who are YOU, you beautiful creature?"], ["The Eleventh Sheep", "ELEVEN!!!"]])
+		"You sit where you can see. It's only sheep. It's only sheep, going over a sofa, one after another, and it's so warm in here."])
+	if g.robot == null: await g.play(Nod.new({}))
+	else: await g.talk([["Dotty", "One. Two. In the hat, very smart. Three. Oh, well JUMPED."], ["Dotty", "Four... five... mmm... sixsev..."]])
+	await g.talk([["The Eleventh Sheep", "(very quietly) It's fine. It's fine, I'm used to it."], ["Dotty", "...No. NO. Eight! NINE! TEN!"], ["Dotty", "And who are YOU, you beautiful creature?"], ["The Eleventh Sheep", "ELEVEN!!!"]])
 	Sound.play("win")
 	_pace = 5.0
 	await g.wait(0.5)

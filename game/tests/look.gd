@@ -288,6 +288,11 @@ func _open(g: Game, what: String) -> void:
 			if th: th.level = 0.62
 		"pies": g.play(Pies.new({}))
 		"tugs": g.play(Tugs.new({}))
+		"hark", "hark_two":
+			var hk := Hark.new({"which": "pool" if what == "hark" else "vending", "heard": 0 if what == "hark" else 2})
+			g.play(hk)
+			for k in 60: await get_tree().process_frame
+			hk.count = 7.4
 		"dime", "dime_hem", "dime_crease":
 			var dm := Dime.new({})
 			g.play(dm)

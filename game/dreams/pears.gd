@@ -154,11 +154,14 @@ func _slice(id: String) -> void:
 	Sound.play("munch")
 	await g.talk({"@Bev": [["Bev", "I was only passing. What do I owe you?"], ["You", "Nothing."], ["Bev", "..."], "She has a bite. She holds on to the tree.", ["Bev", "Hon. I've been putting SUGAR on these."]],
 		"@Pim": [["Pim", "Is it a story?"], ["You", "It's a pear."], ["Pim", "(it's a while before Pim can talk) ...It's a FRONT PAGE."]], "@Lou": [["Lou", "Not meant to eat on the trail."], ["You", "It's ten minutes. Then it's soup."], ["Lou", "...I'm off the trail."], "She sits down where she is. She's got juice on her badge."],
-		"@Mavis": [["Mavis", "Is it a soft one, dear? I've not got my teeth in."], ["Mavis", "OH. Oh, it doesn't NEED teeth. It's like eating a TUNE."], "She's brought the goat. The goat's had the plate."]}[id])
+		"@Mavis": [["Mavis", "Is it a soft one, dear? I don't have my teeth in."], ["Mavis", "OH. Oh, it doesn't NEED teeth. It's like eating a TUNE."], "She's brought the goat. The goat's had the plate."]}[id])
 
 
 func _free(_id: String) -> void:
-	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."], ["Gil", "How much?"], ["You", "Gil."], ["Gil", "I don't... I don't have any change."], "He takes it. He holds the plate as if it might go off.",
+	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."]])
+	var i := await g.ask("Gil", "How much?", ["\"It's on the house.\"", "\"What have you got?\"", "\"Gil.\""])
+	await g.talk([[["Gil", "Whose house?"], "You both look up at what's left of the pear."], ["He goes through his pockets. There's a button, a peppermint, and a ticket to his own orchard.", "You take the peppermint. He looks relieved."], [["Gil", "I don't... I don't have any change."]]][i])
+	await g.talk(["He takes it. He holds the plate as if it might go off.",
 		["Gil", "I've never had one."], ["You", "You've never had a slice?"], ["Gil", "I've never had a PEAR. Thirty-six summers. I always said, I'll have the one that doesn't sell."], ["Gil", "They all SOLD! I'm very GOOD at it!"], "He eats a bit of pear.", "Nothing happens to his face for a while. Then all of it does.",
 		["Gil", "...I've been telling people that's worth a DOLLAR."], ["You", "What's it worth?"], ["Gil", "I don't KNOW! I'd have to stop EATING it!"], "There's one tag left. It's the one on his back. You don't know if he knows. You turn it over.", "It says \"FREE\"."])
 	Sound.play("win", -8.0)

@@ -120,7 +120,7 @@ func _doris(_id: String) -> void:
 	await g.talk(["The door of Room 5 is warm. It smells of the inside of a drawer.", "You step in, and the ground's knitted. So are the hills. So's the horizon. Somebody cast on a desert, and never stopped."])
 	g.cam_back()
 	await g.talk([["Doris", "Oh, it's you, dear. Look at it."], ["You", "Is this where they go?"], ["Doris", "Forty-four years I've been putting them in, in twos, and getting them out in ones. I thought it was the filter."], ["Doris", "They come HERE. They're having a lovely time. There's one over there with a DRINK."],
-		["Doris", "And that's not my pinning."], "There's a line behind her, with eleven brown socks on it. They've been hung up by the toe.", ["Doris", "Who pins a sock by the toe?"], ["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket wants pairing. You can't leave a basket."]])
+		["Doris", "And that's not my pinning."], "There's a line behind her, with eleven brown socks on it. They've been hung up by the toe.", ["Doris", "Who pins a sock by the toe?"], ["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket needs pairing. You can't leave a basket."]])
 
 
 func _pairs(_id: String) -> void:
@@ -199,7 +199,7 @@ func _rolling(dt: float) -> bool:
 func _knitted(_id: String) -> void:
 	g.cam(Vector3(24, 3, 18), 30.0)
 	Sound.play("snip", -4.0, 0.7)
-	await g.talk(["The needles stop. They've not stopped since anybody can remember. They have a feel of the wool.", "Clickclickclickclickclickclickclick.", "A tablecloth. Curtains. A hat, for you. A very small hat, for somebody else. And then a bed comes off the end, with the corners already in.",
+	await g.talk(["The needles stop. They haven't stopped since anybody can remember. They have a feel of the wool.", "Clickclickclickclickclickclickclick.", "A tablecloth. Curtains. A hat, for you. A very small hat, for somebody else. And then a bed comes off the end, with the corners already in.",
 		["The Moth", "Oh, I say. OH, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay TWO."], ["Doris", "Well, budge up, then. Did somebody say there was wine?"]])
 	after("socks_wool")
 	g.cam_back()
@@ -243,7 +243,9 @@ func _leading(_dt: float) -> bool:
 
 func _paired(_id: String) -> void:
 	g.cam(DRAWER, 16.0)
-	await g.talk(["It says ODD on the front. They stop, and they look at it.", ["You", "It's not... it just means there's one of you."], "There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's FIVE of us.\""])
+	await g.talk(["It says ODD on the front. They stop, and they look at it."])
+	var i := await g.ask("You", "(Five of them, all looking at the label. The glove's lip's going.)", ["\"Five's an odd number.\"", "\"What's it say on the back?\"", "\"So am I.\""])
+	await g.talk([["They count. They count again. \"It IS,\" says the stripy one. \"We're all in on it.\""], ["You turn the label over. It says ODD on that side as well.", "\"They really MEANT it,\" says the one with the hole."], ["They look you up and down. They take in the apron.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's FIVE of us.\""])
 	Sound.play("cheer", -4.0)
 	await g.talk(["\"We MATCH!\" says the glove. \"We're all ODD!\"", "It's very noisy in the drawer after that. Somebody's got a trombone."])
 	for n: Node3D in _line: n.visible = false
