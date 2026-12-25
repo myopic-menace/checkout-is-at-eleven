@@ -25,6 +25,8 @@ func snap(what: String) -> void:
 
 
 func press(b: JoyButton) -> void:
+	if b in [JOY_BUTTON_A, JOY_BUTTON_B] and g and g.ui and g.ui._asking and page() == null: # a question wants a moment before it's answered
+		while g.ui._asking and g.ui._asked < 0.4: await frames(1)
 	for held: bool in [true, false]:
 		var e := InputEventJoypadButton.new()
 		e.button_index = b

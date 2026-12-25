@@ -589,6 +589,7 @@ func _tick_today(dt: float) -> void:
 ## News, bottom left. A few at a time: the rest wait for theirs.
 func toast(text: String, small := "", c := TEAL) -> void:
 	_later.append([text, small, c])
+	Said.note("News", text + (("" if text[-1] in ".!?" else ".") + " " + small if small != "" else ""), c)
 	if over.get_child_count() == 0: _next_news()
 
 
@@ -599,8 +600,20 @@ func no_news() -> void:
 
 
 func _next_news() -> void:
-	while not _later.is_empty() and toasts.get_child_count() < (2 if talk.visible else 3):
+	if toasts.get_child_count() == 0: _most = 3
+	while not _later.is_empty() and toasts.get_child_count() < mini(_most, 2 if talk.visible else 3):
 		_show_news.callv(_later.pop_front())
+
+
+var _most := 3 # how many there's been room for
+## When it's all being held up by something, there may not be room for the lot under what's to be done. The newest goes back to wait.
+func _cram(top: float) -> void:
+	if toasts.get_child_count() < 2 or not goal_box.visible or top > goal_box.get_rect().end.y + 8.0: return
+	var c: Control = toasts.get_child(-1)
+	_later.push_front(c.get_meta("news"))
+	toasts.remove_child(c)
+	c.queue_free()
+	_most = toasts.get_child_count()
 
 
 func _show_news(text: String, small: String, c: Color) -> void:
@@ -615,9 +628,9 @@ func _show_news(text: String, small: String, c: Color) -> void:
 		s.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		s.custom_minimum_size.x = 380
 		v.add_child(s)
+	p.set_meta("news", [text, small, c])
 	toasts.add_child(p)
 	p.modulate.a = 0
-	Said.note("News", text + (("" if text[-1] in ".!?" else ".") + " " + small if small != "" else ""), c)
 	var t := p.create_tween()
 	t.tween_property(p, "modulate:a", 1.0, 0.2)
 	t.tween_interval((2.6 + small.length() * 0.045) * linger())
@@ -756,6 +769,7 @@ func _process(dt: float) -> void:
 		var b := prompt.get_rect().grow(6.0)
 		over_it = b.intersects(Rect2(toasts.position.x, size.y + toasts.offset_bottom - news.y, news.x, news.y))
 		if b.intersects(Rect2(toasts.position.x, size.y + low - news.y, news.x, news.y)): low = b.position.y - size.y
+	_cram(size.y + low - news.y)
 	_settle = _settle + dt if low > toasts.offset_bottom else 0.0 # up at once, but not down again in the gap between one line and the next
 	if _settle == 0.0 or _settle > 0.4 or over_it: toasts.offset_bottom = move_toward(toasts.offset_bottom, low, dt * 2600.0)
 	toasts.offset_top = toasts.offset_bottom - 360.0
