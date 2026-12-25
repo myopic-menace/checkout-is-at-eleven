@@ -205,6 +205,14 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					for x: float in [-1.0, 1.0]: m.ball(v(x * 0.12, 0.34, 0.05), v(0.1, 0.13, 0.1), Color("c87a58"), 12, 0.1).box(v(x * 0.1, 0.24, 0.245), v(0.09, 0.016, 0.02), INKY)
 					for i in 7: m.cyl(v(-0.24 + i * 0.08, 0.32 + absf(sin(i * 1.7)) * 0.06, -0.1), 0.045, 0.0, 0.14, Color("2f5a40"))
 					m.box(v(0, 0.12, 0.3), v(0.8, 0.12, 0.1), Color("4a90a0"), 15)
+		"hw_goat": # it goes up. It isn't climbing
+			var wool := Color("f4ead8")
+			m.soft(v(0, 0.8, 0), v(0.62, 0.6, 1.15), 0.2, wool, 15)
+			for x: float in [-1.0, 1.0]:
+				for z: float in [-0.38, 0.38]: m.bar(v(x * 0.2, 0.6, z), v(x * 0.2, 0.0, z), 0.06, Color("b8a890"))
+				m.bar(v(x * 0.1, 1.55, 0.72), v(x * 0.24, 1.95, 0.45), 0.045, Color("8a7a68")).ball(v(x * 0.17, 1.42, 0.92), v(0.035, 0.05, 0.05), INKY)
+			m.bar(v(0, 1.0, 0.5), v(0, 1.35, 0.72), 0.15, wool).soft(v(0, 1.36, 0.88), v(0.32, 0.34, 0.5), 0.1, wool, 15)
+			m.bar(v(0, 1.2, 1.02), v(0, 0.95, 1.0), 0.05, wool).bar(v(0, 1.0, -0.55), v(0, 1.25, -0.72), 0.07, wool)
 		"hw_bits": # the pages that went wrong
 			m.size = v(0, 0, 0)
 			for i in 6: m.at(v(sin(i * 2.4) * (0.4 + i * 0.16), 0.02 + i * 0.004, cos(i * 2.4) * (0.4 + i * 0.14)), v(0, i * 67, 0)).box(v(0, 0, 0), v(0.6, 0.015, 0.45), Color("ece2cc").darkened((i % 3) * 0.05), 13, 0.05).box(v(0, 0.01, -0.14), v(0.46, 0.01, 0.06), INKY).at()

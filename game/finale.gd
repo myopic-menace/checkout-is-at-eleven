@@ -503,7 +503,15 @@ func ending() -> void:
 	g.cam(Strays.MORNING[w][0] + Vector3(0.6, 0.6, 0), 6.0)
 	await g.talk(Strays.MORNING[w][2])
 	g.cam_back()
-	await g.talk(["You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one.", "The goat's on the hat. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
+	g.cam(Vector3(74, 13, -6), 30.0)
+	await g.talk(["You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one.", "The goat's on the hat. It'll be a nice place for a parking lot."])
+	var bus: Node3D = s.town.p.put("bus", 34.0, 47.6, 270, {}, {"free": true})
+	g.cam(Vector3(13, 0, 44), 16.0)
+	bus.create_tween().tween_property(bus, "position:x", 12.6, 2.2 if g.robot == null else 0.01).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	await g.talk(["There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years."])
+	bus.queue_free()
+	g.cam_back()
+	await g.talk(["You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
 
 
 # ---------------------------------------------------------------- the paper, and what they all say

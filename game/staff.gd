@@ -306,15 +306,15 @@ func _toe(_id: String) -> void:
 		s.town.p.remove("toe")
 		s.town.add("hw_toe", 64.0, 41.6, 20, {"on": "towel"}, {"id": "toe", "name": "The big toe", "solid": true})
 		Sound.play("rustle", -2.0, 0.7)
-		await g.talk(["You put a towel on it. It's a bath towel. It looks like a napkin on a whale."])
-	if i == 2: await g.talk(["You put your arms around it. They don't go around. It's like holding a cold loaf."])
-	else: s.town.p.remove("toe")
+		await g.talk(["You put a towel on it. It's a bath towel. It looks like a napkin on a whale.", "You put another one on. Then Mavis takes off her cardigan."])
+	if i == 2: await g.talk(["You put your arms around it. They don't go around. It's like holding a cold loaf.", "After a while it isn't so cold. After a while there's somebody next to you. It's Bev. Then it's Lou."])
 	if i != 1: await _gather_round()
+	if i != 2: s.town.p.remove("toe")
 	_toe_out()
 	if i < 2: Sound.play("rustle", -2.0, 0.7)
-	await g.talk([["You put another one on. Then Mavis takes off her cardigan. Then there's a line, and everybody's got something.", ["Mavis", "It doesn't want to be covered, dear. It wants to know that somebody's minded."]],
+	await g.talk([["Then there's a line, and everybody's got something.", ["Mavis", "It doesn't want to be covered, dear. It wants to know that somebody's minded."]],
 		[["Doris", "I've got one. It came up out of the wash in 1988, and I've never known who to ask."], "It's brown, with a yellow top. It takes four of you, with a corner each, and Lou on a ladder shouting \"HEEL\". There isn't a heel.", "It fits. There's a hole in it, and the nail looks out.", ["Doris", "...I've got the other one, too. I'll keep it by."]],
-		["After a while it isn't so cold. After a while there's somebody next to you. It's Bev. Then it's Lou. Then it's the whole street, in a ring, not saying anything, holding a toe.", ["Bev", "I've been on worse dates."]]][i])
+		["Then it's the whole street, in a ring, not saying anything, holding a toe.", ["Bev", "I've been on worse dates."]]][i])
 	Sound.play("whale", -8.0, 1.0)
 	await g.talk(["It wriggles. The road gives a sort of a hiccup. It'll go back in by itself, when it thinks that nobody's looking.", "So everybody looks at the sky for a bit, and hums."])
 
