@@ -8,7 +8,7 @@ void vertex() {
 
 void fragment() {
 #ifdef BUILDING
-	if (!IN_SHADOW_PASS && in_the_way((INV_VIEW_MATRIX * vec4(0.0, 0.0, -1.0, 0.0)).xyz, int(UV2.x + 0.5)) > hash(floor(FRAGCOORD.xy))) discard;
+	if (!IN_SHADOW_PASS && max(thin, in_the_way((INV_VIEW_MATRIX * vec4(0.0, 0.0, -1.0, 0.0)).xyz, int(UV2.x + 0.5))) > hash(floor(FRAGCOORD.xy))) discard;
 #endif
 	vec3 c = pattern(int(UV2.x + 0.5), COLOR.rgb, UV);
 	vec2 at = (world_at.xz + world_n.xz * 0.35 - vision_rect.xy) / vision_rect.zw;

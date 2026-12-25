@@ -304,10 +304,19 @@ func _light(_id: String) -> void:
 	hang_moon()
 	Sound.play("chime")
 	Sound.play("whale", -12.0, 1.2)
-	await g.talk(["It doesn't do anything, for a second. Then it sort of clears its throat.", "It goes right out across the Gap, and over the far mesas, and the ones past that. If you hold it by the chin, you can point it.", ["Lou", "Go on, then. Let's see who's up."]])
+	await g.talk(["It doesn't do anything, for a second. Then it sort of clears its throat.", "It goes right out across the Gap, and over the far mesas, and the ones past that. If you hold it by the chin, you can point it."])
+	_by_the_moon()
+	await g.talk([["Lou", "Go on, then. Let's see who's up."]])
 	await g.play(Faraway.new({}))
 	await g.talk(["It was a hand. It was a long way past where the map stops, and it was up for as long as it takes to be sure that you saw it.", ["Lou", "Did that just wave?"], ["You", "I think it did."], ["Lou", "...At US?"], "You look behind you, both of you, in case there's somebody else."])
 	g.cam_back()
+
+
+## The two of you, close to.
+func _by_the_moon() -> void:
+	var lou := g.body("Lou")
+	var mid := g.you.position if lou == null or lou.global_position.distance_to(g.you.position) > 8.0 else (g.you.position + lou.global_position) / 2.0
+	g.cam(mid + Vector3(0, 0.3, 0), 9.0 * Settings.near)
 
 
 ## The moon the cart had, on the last post.
@@ -395,6 +404,7 @@ func _list6(_id: String) -> void:
 
 
 func _ask_her(_id: String) -> void:
+	if g.robot == null and g.place.behind(g.you.position, 1.2) != "": await g.walk(g.you, g.place.nearest_free(Vector3(40.0, 0, 50.2)), 4.6) # round to where you can be seen
 	await g.talk([["Gil", "Oh no. No no no. She's mine. I've got a plaque. I've got a plaque that says LIVE."], ["You", "It doesn't have anything to hold, Gil."], ["Gil", "...Not anything?"], ["You", "Not since 1911."], "Gil looks at the pillow. The pillow looks at Gil. He gives her a pat, on her good corner.",
 		["Gil", "She likes thistles. She likes the cold side. If it squashes her, I want it in writing."], ["Gil", "...Go on, girl. Go on. It's not forever. It's just for the night."], "She gets down off the plinth. She does it backwards, like somebody getting out of a pool."])
 	G.done("gil_lent_her")

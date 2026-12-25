@@ -195,6 +195,7 @@ const WARM := Vector3(42.5, 0, 13.7) # the bit of wall between 10 and 12
 
 
 func _ninth(_id: String) -> void:
+	g.cam(Vector3(WARM.x, 0.2, WARM.z + 0.6), 8.0 * Settings.near)
 	await g.talk(["It isn't hiding. It's standing at the bit of wall between 10 and 12, and it's patting it. Pat. Pat. Pat.", "It's the way you'd pat somebody who couldn't get off.", ["You", "Come on. There's a pillowcase."], "It shakes its head. It's all head. It shakes all of it.", "You put your hand on the wall, next to it. It's warm. And then, low down, there's one place that isn't."])
 	Sound.play("thud", -10.0, 0.5)
 	g.stage.shake = 0.15
@@ -206,6 +207,7 @@ func _ninth(_id: String) -> void:
 		t.tween_callback(n.queue_free)
 	await g.wait(1.0 if g.robot == null else 0.0)
 	await g.talk(["When you look around, there isn't a mitten.", "There isn't a hole, either. There's a bit of red wool, sticking out of the paint. It goes in, like spaghetti."])
+	g.cam_back()
 	g.tip(4.0)
 	await g.talk(["You take the other eight back to the laundry.", ["Doris", "They'll all go to good homes. I've had a call from a snowman. ...Where's the little one?"], ["You", "It went in the wall."], ["Doris", "...Well. Whoever that's for, dear, they must have cold hands."],
 		["Doris", "There's always the one over, isn't there? I do worry about odd ones."], ["Doris", "If you find any odd socks in those dreams, you bring them to me. I've got the other halves. I've got a drawer. I've got a drawer that sighs."]])

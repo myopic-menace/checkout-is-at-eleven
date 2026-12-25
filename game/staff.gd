@@ -99,7 +99,7 @@ func guests(here: Dictionary) -> void:
 			here.Flo = [63.6, 31.6, 160]
 		"mae2": here.Mae = [20.4, 16.0, 30]
 		"bev2": here.Bev = [25.4, 16.0, 30]
-		"pegs": here.Doris = [31.4, 29.8, 200]
+		"pegs": here.Doris = [34.2, 27.6, 160] # out from behind the sign
 		"stamp":
 			var who := ["Bev", "Leon", "Flo", "Gil", "Mavis", "Lou", "Pim", "Doris"]
 			for i in who.size(): here[who[i]] = [STAMPS[i].x + 1.8, STAMPS[i].y - 1.5, 30]
@@ -153,7 +153,10 @@ func _line() -> void:
 	_goosed()
 	if not G.did("doris_line"):
 		G.done("doris_line")
-		g.cam(Vector3(30.4, 0.6, 28.4), 14.0)
+		g.cam(Vector3(33.4, 0.6, 26.8), 11.0)
+		t.p.from_ = Vector3(34.4, 0, 28.6) # or there's nobody there, seen from the office
+		t.p.look_round(t.p.from_)
+		await g.wait(1.2) # it's a way off, and there's nobody in the picture till it gets there
 		await g.talk([["Doris", "It's for her, dear. The pillow. She can't lie on it bare, she'll go shiny."], ["Doris", "I've got three clothespins. They were holding up a tent. You do those, and I'll hold my breath."]])
 		g.cam_back()
 

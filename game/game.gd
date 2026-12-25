@@ -533,6 +533,7 @@ func wait(s: float) -> void:
 
 func say(who: String, text: String, alias := "") -> void:
 	ui.say(who, text, alias)
+	_speaking = body(who) if who != "You" else null
 	if _wordy.get(who, 0) > 1:
 		heed = body(who)
 		heeding = who
@@ -675,9 +676,7 @@ func _come_in(dt: float, eye: Node3D) -> float:
 				all.append(b.global_position + Vector3(0, _size(b) - 1.6, 0))
 				box = box.expand(all[-1])
 		if all.size() > 1:
-			if _came <= 0.0:
-				_side_step = _beside(body(_between[0]) as Person) if eye == null else Vector3.INF
-				_cart_side = _cart_away(all) if eye == null else Vector3.INF
+			if _came <= 0.0: _side_step = _beside(body(_between[0]) as Person) if eye == null else Vector3.INF
 			_middle = box.get_center()
 			_shown = who_
 			_came = 0.5
@@ -687,9 +686,7 @@ func _come_in(dt: float, eye: Node3D) -> float:
 				far = maxf(far, absf((q - _middle).dot(stage.cam.global_basis.x)))
 				deep = maxf(deep, absf((q - _middle).dot(stage.cam.global_basis.y)))
 			_how_close = clampf(maxf(CLOSE_DREAM if place.bright else CLOSE, maxf(far * 1.5 + 3.0, deep * 2.6 + 5.4)) * Settings.near / stage.want_zoom, 0.4, 0.98)
-	if _came <= 0.0:
-		_side_step = Vector3.INF
-		_cart_side = Vector3.INF
+	if _came <= 0.0: _side_step = Vector3.INF
 	elif _side_step != Vector3.INF: _step_over(dt)
 	return _how_close if _came > 0.0 else 1.0
 
@@ -725,28 +722,58 @@ func _beside(p: Person) -> Vector3:
 	return Vector3.INF
 
 
-## And the cart, if it'd be in front of anybody: round to the far side of you.
-func _cart_away(all: Array[Vector3]) -> Vector3:
-	if not cart.visible or robot: return Vector3.INF
+## The cart keeps out of the way too: of anybody who's talking, whether or not it's to you, and of whatever you've come for, once you've stopped.
+func _mind_the_cart(dt: float) -> void:
+	var talking := ui.talk.visible
+	var them: Array[Vector3] = []
+	if talking and not place.bright and robot == null and place.sky:
+		them.append(you.global_position)
+		for who in _between:
+			if body(who) and body(who).global_position.distance_to(you.position) < 9.0: them.append(body(who).global_position)
+		if is_instance_valid(_speaking) and _speaking.global_position.distance_to(you.position) < 14.0: them.append(_speaking.global_position)
+	place.see_through(them, story.targets(story.now).map(func(id: String) -> Variant: return place.things[id].node if place.things.has(id) else null) + ([place.things["bigwash"].node] if G.step_id == "pegs" and place.things.has("bigwash") else []), dt)
+	if not cart.visible or robot or ride.on or place.bright or not talking and (you.speed > 0.3 or busy > 0):
+		_cart_side = Vector3.INF
+		return
+	var seen: Array[Vector3] = []
+	if talking:
+		for who in _between:
+			if body(who): seen.append(body(who).global_position)
+		if is_instance_valid(_speaking): seen.append(_speaking.global_position)
+	if talking and _used != Vector3.INF: seen.append(_used)
+	for id: String in story.targets(story.now): if place.things.has(id): seen.append(place.things[id].at)
+	seen = seen.filter(func(q: Vector3) -> bool: return q.distance_to(you.position) < 7.5)
+	if seen.is_empty(): return
+	seen.append(you.position if _side_step == Vector3.INF else _side_step)
+	if _covers(cart.position if _cart_side == Vector3.INF else _cart_side, seen): _cart_side = _cart_away(seen)
+
+
+## Whether the cart, stood there, would be in front of any of those.
+func _covers(c: Vector3, seen: Array[Vector3]) -> bool:
+	var toward := Vector3(1, 0, 1).normalized()
+	return seen.any(func(q: Vector3) -> bool: return absf((c - q).dot(stage.cam.global_basis.x)) < 0.95 and (c - q).dot(toward) > -1.5 and (c - q).dot(toward) < 2.6)
+
+
+## Round to the far side of you, or wherever else there's room. You're the last of them.
+func _cart_away(seen: Array[Vector3]) -> Vector3:
 	var across := stage.cam.global_basis.x
 	var toward := Vector3(1, 0, 1).normalized()
-	var at := you.position if _side_step == Vector3.INF else _side_step
-	var seen := all.slice(1)
-	seen.append(at)
-	var covers := func(c: Vector3) -> bool: return seen.any(func(q: Vector3) -> bool: return absf((c - q).dot(across)) < 0.95 and (c - q).dot(toward) > 0.0 and (c - q).dot(toward) < 2.6)
-	if not covers.call(cart.position): return Vector3.INF
-	var first := signf((at - all[1]).dot(across))
-	for s: float in [first, -first] if first != 0.0 else [1.0, -1.0]:
-		for back: float in [0.0, -0.8, 0.6]:
-			var to := at + across * s * 1.35 + toward * back
-			if covers.call(to) or place.hits(to, 0.4) or absf(place.floor_at(to) - _y) > 0.1 or not place.clear(at, to): continue
-			if place.folk.values().any(func(q: Person) -> bool: return q.position.distance_to(to) < 0.9): continue
-			to.y = place.floor_at(to)
-			return to
+	var at: Vector3 = seen[-1]
+	var first := 1.0 if (at - seen[0]).dot(across) >= 0.0 else -1.0
+	for far: float in [1.35, 2.0, 2.8]:
+		for back: float in [0.0, -0.8, 0.6, -1.6]:
+			for s: float in [first, -first]:
+				var to := at + across * s * far + toward * back
+				if _covers(to, seen) or place.hits(to, 0.4) or absf(place.floor_at(to) - _y) > 0.1 or not place.clear(at, to): continue
+				if place.folk.values().any(func(q: Person) -> bool: return q.position.distance_to(to) < 0.9): continue
+				to.y = place.floor_at(to)
+				return to
 	return Vector3.INF
 
 
 var _cart_side := Vector3.INF
+var _speaking: Node3D
+var _used := Vector3.INF # where the thing is that you've just used, till it's done
 
 func _step_over(dt: float) -> void:
 	var d := (_side_step - you.position) * Vector3(1, 0, 1)
@@ -769,7 +796,10 @@ func _lean(dt: float) -> void:
 	if not ui.talk.visible or not is_instance_valid(heed) or not heed.is_visible_in_tree() or game_on: heed = null
 	if heed:
 		var at := _face_of(heed)
-		if at.distance_to(stage.focus) < EARSHOT and (_came <= 0.0 or not heed in _shown): to = stage.over_to(stage.focus, [you.global_position + Vector3(0, 0.9, 0), at])
+		if at.distance_to(stage.focus) < EARSHOT and (_came <= 0.0 or not heed in _shown):
+			var in_it: Array[Vector3] = [at]
+			if not is_instance_valid(stage.watch) or you.global_position.distance_to(stage.focus) < 12.0: in_it.push_front(you.global_position + Vector3(0, 0.9, 0)) # not if you're watching from a long way off
+			to = stage.over_to(stage.focus, in_it)
 	if _came > 0.0: to -= stage.cam.global_basis.y * stage.want_zoom * stage.want_close * 0.09 # up a bit, clear of the words
 	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
@@ -1015,6 +1045,7 @@ func _process(dt: float) -> void:
 	_ahead = _ahead.lerp(_going * 0.32 if eye == null and riding == null and robot == null else Vector3.ZERO, 1.0 - exp(-dt * 1.7)) # a bit more of where you're off to
 	if eye == null: to += _ahead
 	var close := _come_in(dt, eye)
+	_mind_the_cart(dt)
 	if close < 1.0 and eye == null: to = _middle + Vector3(0, 0.8, 0)
 	stage.want_close = close if close < 1.0 else 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.09 if ride.on else 1.0
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
@@ -1239,7 +1270,7 @@ func _go_round() -> void:
 func _push_cart(dt: float) -> void:
 	cart.visible = (story.with_cart() or ride.fetched) and riding == null
 	if not cart.visible or ride.on: return
-	if _came > 0.0 and _cart_side != Vector3.INF:
+	if _cart_side != Vector3.INF:
 		cart.position = cart.position.lerp(_cart_side, 1.0 - exp(-dt * 5.0))
 		_trail.assign([cart.position, you.position]) # and it's there it comes along from, after
 		return
@@ -1346,6 +1377,7 @@ func use(id: String) -> void:
 		use_tool(id)
 		return
 	busy += 1
+	_used = place.things[id].at
 	_face(id)
 	if id.begins_with("@") and place.folk.has(id.substr(1)):
 		var p: Person = place.folk[id.substr(1)]
@@ -1354,6 +1386,7 @@ func use(id: String) -> void:
 	elif id.begins_with("@") and is_instance_valid(place.things[id].node): await _out_of_the_way(place.things[id].node)
 	elif id == "bed" and place.things[id].node: _cart_off(place.things[id].node.position)
 	await story.use(id)
+	_used = Vector3.INF
 	busy -= 1
 
 
@@ -1378,7 +1411,7 @@ func _out_of_the_way(p: Node3D) -> void:
 
 ## The cart, out from in front of whoever's talking.
 func cart_aside(p: Node3D) -> void:
-	if robot or not cart.visible or riding or ride.on: return
+	if robot or not cart.visible or riding or ride.on or not place.bright: return # _mind_the_cart does it in town
 	var near_ := (stage.cam.global_basis.z * Vector3(1, 0, 1)).normalized()
 	var right := stage.cam.global_basis.x
 	var from := (_trail[0] if not _trail.is_empty() and _trail[0].distance_to(p.position) < cart.position.distance_to(p.position) else cart.position) - p.position # it may still be rolling up
