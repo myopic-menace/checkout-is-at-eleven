@@ -5,7 +5,7 @@ extends RefCounted
 ## The words and the steps are in favors/, one file each.
 
 ## In the order they're offered.
-const ALL := {"pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "mavis": "res://favors/mavis.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "dotty": "res://favors/dotty.gd", "flo": "res://favors/flo.gd"}
+const ALL := {"pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "dotty": "res://favors/dotty.gd", "flo": "res://favors/flo.gd", "walt": "res://favors/walt.gd"}
 
 var g: Game:
 	set(to):
@@ -92,7 +92,7 @@ func guests(extra: Dictionary) -> void:
 func dress() -> void:
 	for f: Favor in _all.values(): f.clean()
 	if not on(): return
-	for f: Favor in _all.values(): if f.n() > 0: f.dress()
+	for f: Favor in _all.values(): if f.n() > 0 or f.early(): f.dress()
 
 
 func news() -> Array:

@@ -109,6 +109,24 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(0.3, 0.3, 0.1)
 			m.box(v(0, 0.42, 0), v(0.46, 0.3, 0.03), Color("d8a840"), 0, 0.15).say(v(0, 0.49, 0.02), v(0, 0, 0), "BEST CONCIERGE", 0.052, Color("4a3010")).say(v(0, 0.36, 0.02), v(0, 0, 0), "* * * * *", 0.13, Color("4a3010"))
 			if o.get("tucked", 0): m.at(v(0.2, 0.6, -0.02), v(0, 0, -12)).box(v(0, 0, 0), v(0.24, 0.3, 0.01), Color("fff6dc"), 0, 0.3).at()
+		"f_list": # a door, the other way round, and there's a washer on a nail
+			m.size = v(1.2, 2.0, 0.3)
+			m.at(v(0, 0, 0), v(-6, 0, 0)).box(v(0, 1.0, 0), v(1.15, 1.95, 0.06), Color("c8a878"), 1).box(v(0, 1.48, 0.035), v(0.95, 0.72, 0.02), Color("e8dcc0"), 0, 0.12)
+			var words: String = o.get("t", "")
+			for i in 2:
+				var l := words.split(" ")
+				m.say(v(0, 1.66 - i * 0.14, 0.05), v(0, 0, 0), " ".join(l.slice(0, (l.size() + 1) / 2) if i == 0 else l.slice((l.size() + 1) / 2)), 0.12, Color("3a3060"), "hand")
+			m.say(v(-0.1, 1.28, 0.05), v(0, 0, 0), "1. The drip", 0.11, Color("3a3060"), "hand")
+			m.bar(v(0.38, 0.95, 0.02), v(0.38, 0.95, 0.12), 0.012, STEEL)
+			for i in 10: m.bar(v(0.38 + cos(i * TAU / 10) * 0.055, 0.9 + sin(i * TAU / 10) * 0.055, 0.1), v(0.38 + cos((i + 1) * TAU / 10) * 0.055, 0.9 + sin((i + 1) * TAU / 10) * 0.055, 0.1), 0.02, Color("8a3a34"), 0, 0.2, 5)
+			m.at()
+		"f_note": # a scrap on a bit of green thread. n: which one it is, and they get crosser
+			m.size = v(0.5, 0.4, 0.1)
+			for x: float in [-0.13, 0.13]: m.bar(v(x, 0.12, -0.02), v(0, 0.27, -0.1), 0.012, Color("3a8a5a"), 0, 0.3)
+			m.at(v(0, 0, 0.02), v(-8, 0, -6 + int(n) * 4)).box(v(0, 0, 0), v(0.46, 0.27, 0.015), Color("fff4d8"), 15, 0.25)
+			m.say(v(0, 0, 0.02), v(0, 0, 0), o.get("t", ""), 0.1 if n < 2 else 0.085, Color("2a5a3a"), "hand")
+			if n == 1: m.box(v(0, -0.07, 0.012), v(0.3, 0.012, 0.01), Color("2a5a3a"))
+			m.at()
 		"f_mint": # somebody's idea of how big a person is
 			m.size = v(0.7, 0.3, 0.7)
 			m.at(v(0, 0.01, 0), v(0, 9, 0)).box(v(0, 0, 0), v(0.98, 0.02, 0.9), WHITE, 15, 0.1).at().at(v(0.42, 0.03, 0.36), v(0, 40, 6)).box(v(0, 0, 0), v(0.26, 0.03, 0.2), Color("ece8dc"), 15, 0.1).at()

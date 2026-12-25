@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--nights] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs [--fires]] [--house] [--visitors] [--nights] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
 ## Just the motel: --sandbox=which way of starting [--rules=a,b] [--trouble=kind] --rounds=days
 ## The rooms after the story, with the jobs picked for them: --jobs=hide,order,steady
 
@@ -353,7 +353,9 @@ func _favors() -> void:
 		tried["lost"] = true
 		for k: String in Keeps.LOST: G.done("back_" + k)
 		if favors != "all": for k: String in Favors.ALL: if k != favors: G.flags.get_or_add("favors", {})[k] = {"n": 99}
+		if favors == "walt": for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
 		G.save()
+		f.again()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--favors=") and ":" in a and not tried.has("partway"):
 			tried["partway"] = true
@@ -389,6 +391,16 @@ func _favors() -> void:
 func _repairs() -> void:
 	set_process(false)
 	var f := g.story.fixup
+	if "--fires" in OS.get_cmdline_user_args(): # only what's told round it
+		for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+		await f.rebuild(Fixup.JOBS.fire[5])
+		G.hour = 21.0
+		for i in 16: # every story there is, and what comes of yours
+			G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+			await f._fire()
+			if film != "": await snap("fire")
+		if not G.flags.get("yarn", {}).get("n", 0) == 7: return fail("the story round the fire never came back")
+		return done()
 	await f.walt()
 	for k: String in Fixup.JOBS:
 		G.tips = Fixup.JOBS[k][1]

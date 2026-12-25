@@ -84,6 +84,7 @@ func room_for(at: Vector3, r: float, but := []) -> void:
 
 func guests(_extra: Dictionary) -> void: pass
 func dress() -> void: pass
+func early() -> bool: return false # something of its own that's there before it's begun
 func news() -> Array: return []
 func notes() -> Array: return []
 ## Anything else of its own that's been tried, or anybody with something left to say about it.
