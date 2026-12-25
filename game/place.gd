@@ -278,6 +278,47 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 	return n
 
 
+const THIN := ["lamppost", "pine", "tree", "d_line", "d_bigwash"] # what's thinned out when it's in front of somebody who's talking
+
+var _thinned := {} # each of them that is, or was a moment ago -> how much
+var _thin_in := 0.0
+
+
+## Lets you see through posts, trees and washing to these spots, and puts them back when there aren't any. `but` is what's to be looked at itself.
+func see_through(spots: Array[Vector3], but: Array, dt: float) -> void:
+	_thin_in -= dt
+	if _thin_in <= 0.0 and not spots.is_empty():
+		_thin_in = 0.2
+		for n: Node in _still.get_children():
+			if n.get_meta("kind", "") in THIN and not n in but and not _thinned.has(n) and _hides(n, spots): _thinned[n] = 0.0
+	for n: Variant in _thinned.keys():
+		if not is_instance_valid(n):
+			_thinned.erase(n)
+			continue
+		var want := 0.8 if not spots.is_empty() and _hides(n, spots) else 0.0
+		if _thinned[n] == want and want > 0.0: continue
+		_thinned[n] = move_toward(_thinned[n], want, dt * 4.0)
+		var gone: bool = want == 0.0 and _thinned[n] == 0.0
+		var all: Array = n.find_children("*", "GeometryInstance3D", true, false)
+		all.append(n)
+		for m: Variant in all:
+			if not m is GeometryInstance3D or not m.material_override in [Kit.solid, Kit.building]: continue
+			m.material_override = Kit.solid if gone else Kit.building
+			m.set_instance_shader_parameter("thin", _thinned[n])
+		if gone: _thinned.erase(n)
+
+
+func _hides(n: Node3D, spots: Array[Vector3]) -> bool:
+	var s: Vector3 = n.get_meta("size", Vector3.ONE) * n.scale
+	var box := AABB(Vector3(-s.x / 2.0, 0, -s.z / 2.0), s).grow(0.25)
+	var back := (n.global_transform.orthonormalized()).affine_inverse()
+	for p in spots:
+		for high: float in [0.3, 1.0, 1.7]: # feet, middle and face
+			var from := p + Vector3(0, high, 0) + EYE * 0.4
+			if box.intersects_segment(back * from, back * (from + EYE * 14.0)) != null: return true
+	return false
+
+
 var stood := [] # what's standing where, and how much room it takes: tests/apart.gd looks for things in one another
 
 const EYE := Vector3(0.6, 0.53, 0.6) # the way to the camera

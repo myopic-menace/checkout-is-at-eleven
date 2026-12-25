@@ -154,6 +154,7 @@ float sight(vec2 at) {
 #ifdef BUILDING
 global uniform float see_round; // 1 when you're out of doors
 instance uniform vec4 stands = vec4(0.0); // the building: x, z, and the far corner
+instance uniform float thin = 0.0; // how much of all of it's left out: a lamp post in front of whoever's talking
 instance uniform float parted = 0.0; // 1 when you're round the back of it, and in between on the way
 
 // How much this bit of a building is in the way, 0 to 1. Looking on past it the ground comes up sooner or later. If that's still under

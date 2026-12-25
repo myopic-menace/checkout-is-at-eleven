@@ -709,8 +709,15 @@ func _beside(p: Person) -> Vector3:
 
 
 ## The cart keeps out of the way too: of anybody who's talking, whether or not it's to you, and of whatever you've come for, once you've stopped.
-func _mind_the_cart() -> void:
+func _mind_the_cart(dt: float) -> void:
 	var talking := ui.talk.visible
+	var them: Array[Vector3] = []
+	if talking and not place.bright and robot == null and place.sky:
+		them.append(you.global_position)
+		for who in _between:
+			if body(who) and body(who).global_position.distance_to(you.position) < 9.0: them.append(body(who).global_position)
+		if is_instance_valid(_speaking) and _speaking.global_position.distance_to(you.position) < 14.0: them.append(_speaking.global_position)
+	place.see_through(them, story.targets(story.now).map(func(id: String) -> Variant: return place.things[id].node if place.things.has(id) else null) + ([place.things["bigwash"].node] if G.step_id == "pegs" and place.things.has("bigwash") else []), dt)
 	if not cart.visible or robot or ride.on or place.bright or not talking and (you.speed > 0.3 or busy > 0):
 		_cart_side = Vector3.INF
 		return
@@ -730,7 +737,7 @@ func _mind_the_cart() -> void:
 ## Whether the cart, stood there, would be in front of any of those.
 func _covers(c: Vector3, seen: Array[Vector3]) -> bool:
 	var toward := Vector3(1, 0, 1).normalized()
-	return seen.any(func(q: Vector3) -> bool: return absf((c - q).dot(stage.cam.global_basis.x)) < 0.95 and (c - q).dot(toward) > -0.4 and (c - q).dot(toward) < 2.6)
+	return seen.any(func(q: Vector3) -> bool: return absf((c - q).dot(stage.cam.global_basis.x)) < 0.95 and (c - q).dot(toward) > -1.5 and (c - q).dot(toward) < 2.6)
 
 
 ## Round to the far side of you, or wherever else there's room. You're the last of them.
@@ -1021,7 +1028,7 @@ func _process(dt: float) -> void:
 	_ahead = _ahead.lerp(_going * 0.32 if eye == null and riding == null and robot == null else Vector3.ZERO, 1.0 - exp(-dt * 1.7)) # a bit more of where you're off to
 	if eye == null: to += _ahead
 	var close := _come_in(dt, eye)
-	_mind_the_cart()
+	_mind_the_cart(dt)
 	if close < 1.0 and eye == null: to = _middle + Vector3(0, 0.8, 0)
 	stage.want_close = close if close < 1.0 else 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.09 if ride.on else 1.0
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
