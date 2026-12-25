@@ -231,11 +231,14 @@ func _after_pairs(w: String) -> void:
 
 
 func _after_race(w: String) -> void:
-	await g.talk([[w, "I time it, you know. Every day. I'm a second slower than I was in March."], ["You", "Doesn't that bother you?"], [w, "Bother me? That's a whole extra second of running!"]])
+	await g.talk([[w, "I time it, you know. Every day. I'm a second slower than I was in March."], ["You", "Who's got the watch?"], [w, "Ron! He's on the phone! He's got flags at his end. We both say GO."], "He's had the receiver in his hand the whole way round. It isn't plugged in to anything. He holds it to his ear.",
+		[w, "He says he won. He always says he won."], [w, "He's got a bad hip, has Ron. You can hear it. I've never said."]])
 
 
 func _after_jars(w: String) -> void:
-	await g.talk([[w, "Hold on. This one's empty."], ["You", "They're all empty, Gil."], [w, "No. They've got air in. THIS one's EMPTY."], "He holds it up to the light. You hold it up to the light. You can't say how you know, but he's right.", [w, "I'm not selling that one. What would I SAY?"]])
+	await g.talk([[w, "Hold on. This one's empty."], ["You", "They're all empty, Gil."], [w, "No. They've got AIR in. This one's EMPTY. The lid's come off."], "He turns it round to read the label, and then he turns it round again, so that you can't. You've seen it. It says, \"THE DAY THE HOUSEKEEPER CAME. NOT FOR SALE.\""])
+	var i := await g.ask(w, "It'll be all over the lot by now.", ["Breathe in.", "Wave the jar about, quick.", "What did it smell of?"])
+	await g.talk([["You both breathe in, as far as it goes.", "He waves it about. He gets a good lot of Tuesday, and a fly.", "\"Lemon,\" he says. \"And somebody about to turn round and get back on the bus.\""][i], [w, "...Yeah. That's it. That's the one."], "He puts the lid back on, tight, and doesn't say what he thinks he's got."])
 
 
 func _after_chop(w: String) -> void:

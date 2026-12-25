@@ -91,13 +91,13 @@ func _stakeout(id: String) -> void:
 	clean()
 	add("f_place", WALL, 0, {"n": bait()})
 	add("f_bait", Vector3(43.6, 0, 16.3), 20, {"n": bait(), "left": 1})
-	var cart := add("d_cart", Vector3(37.9, 0, 16.7), 150)
 	if p.folk.has("Pim"):
 		var pim: Person = p.folk.Pim
 		pim.pose = "stand"
 		pim.position = Vector3(38.7, 0, 15.3)
 		pim.face_to(WALL)
 	g.put_you(Vector3(40.2, 0, 15.0), 180.0)
+	park(Vector3(37.9, 0, 16.7), 150)
 	g.you.pose = "sleepwalk"
 	g.cam(WALL + Vector3(0.9, 0.2, 1.9), 5.4)
 	await g.ui.fade(0.0, 1.0)
@@ -121,7 +121,6 @@ func _stakeout(id: String) -> void:
 	await g.ui.fade(1.0, 0.6)
 	g.cam_back()
 	g.you.pose = "stand"
-	if is_instance_valid(cart): cart.visible = false
 	got(id, {"print": i})
 	await g.ui.fade(0.0, 0.6)
 	g.ui.toast("Case closed. Nearly", "Tomorrow, own up to Bev, Walt and Dr. Lindqvist. It'll be in your notes.", UI.PINK)

@@ -75,6 +75,13 @@ func clean() -> void:
 	_put = []
 
 
+## The cart waits over there till you've gone a few steps, and doesn't stand in front of anybody.
+func park(at: Vector3, turn := 0.0) -> void:
+	g._trail.assign([g.you.position])
+	g.cart.position = Vector3(at.x, s.town.p.floor_at(at), at.z)
+	g.cart.rotation.y = deg_to_rad(turn)
+
+
 ## Nobody in the way of it. They're all back where they were when it's over.
 func room_for(at: Vector3, r: float, but := []) -> void:
 	var p := s.town.p
