@@ -19,7 +19,7 @@ func begin() -> void:
 	elif far.is_empty(): lines.append("You'd only just started. You've got a cart, and it squeaks.")
 	for i in range(G.said.size() - 1, -1, -1): # the last thing anybody else said
 		var q: Array = G.said[i]
-		if q[0] in ["", "You", G.called] or str(q[1]).length() > 150: continue
+		if q[0] in ["", "You", "News", G.called] or str(q[1]).length() > 150: continue
 		lines.append("The last thing you heard was %s: \"%s\"" % [q[0], q[1]])
 		break
 
