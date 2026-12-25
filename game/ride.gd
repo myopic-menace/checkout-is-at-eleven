@@ -103,7 +103,7 @@ func _heard() -> void:
 		var p := g.place.things[id].node as Person
 		if p == null or not is_instance_valid(p) or not p.is_visible_in_tree() or p.pose in ["asleep", "lie"] or p.position.distance_to(g.you.position) > 3.4: continue
 		_whee = 14.0
-		if randf() < 0.6: g.bark(WHEE.pick_random(), p)
+		if randf() < 0.6: g.bark(Fresh.of(WHEE), p)
 		return
 
 

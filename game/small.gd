@@ -197,6 +197,8 @@ class Board extends Mini:
 
 	func slot(i: int) -> Rect2: return Rect2(area.position + Vector2(500, 84 + i * 58), Vector2(350, 48))
 
+	func carries(way: String) -> bool: return way in ["up", "down"]
+
 	func _input(e: InputEvent) -> void:
 		if ended: return
 		if hold > 0.0:
@@ -204,8 +206,8 @@ class Board extends Mini:
 			if good or not (e.is_action_pressed("g_down") or e.is_action_pressed("g_up")): return
 			hold = 0.0 # that's them told: on to somebody else
 			said = ""
-		if e.is_action_pressed("g_down"): at = (at + 1) % o.to.size(); Sound.play("tick", -14.0)
-		elif e.is_action_pressed("g_up"): at = (at + o.to.size() - 1) % o.to.size(); Sound.play("tick", -14.0)
+		if e.is_action_pressed("g_down"): at = Nudge.along(at, 1, o.to.size()); Sound.play("tick", -14.0)
+		elif e.is_action_pressed("g_up"): at = Nudge.along(at, -1, o.to.size()); Sound.play("tick", -14.0)
 		elif e is InputEventMouseMotion:
 			for i in o.to.size():
 				if slot(i).has_point(e.position): at = i

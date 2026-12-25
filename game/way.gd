@@ -7,6 +7,8 @@ const FAR := 24.0 # metres of it that matter just now
 static var _in: Place
 static var _at := {} # what it leads to: [when it was looked at, where to head for now, which way it's turned on the screen]
 
+static var _busy := -1 # the last frame it looked in
+
 
 ## Which way to point on the screen, for something at `at`. `straight` is where it'd point if there was nothing in between.
 static func toward(st: Stage, at: Vector3, straight: Vector2) -> Vector2:
@@ -18,10 +20,12 @@ static func toward(st: Stage, at: Vector3, straight: Vector2) -> Vector2:
 	var now := G.seconds
 	var k := Vector2i(roundi(at.x), roundi(at.z))
 	var q: Array = _at.get(k, [])
-	if q.is_empty() or absf(now - float(q[0])) > LOOK:
+	if (q.is_empty() or absf(now - float(q[0])) > LOOK) and _busy != Engine.get_process_frames(): # one of them a frame: there can be nine of them about
+		_busy = Engine.get_process_frames()
 		if _at.size() > 40: _at.clear() # somebody who walks about leaves one behind at every step
 		q = [now, corner(g.place, g.you.position, at), q[2] if not q.is_empty() and absf(now - float(q[0])) < 1.0 else null]
 		_at[k] = q
+	if q.is_empty(): return straight.normalized()
 	var d := straight.normalized()
 	if q[1] != null:
 		var me := g.you.position

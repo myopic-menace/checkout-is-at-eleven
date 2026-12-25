@@ -152,8 +152,8 @@ class Page extends Mini:
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
-		if e.is_action_pressed("g_down"): at = (at + 2) % ids.size()
-		elif e.is_action_pressed("g_up"): at = posmod(at - 2, ids.size())
+		if e.is_action_pressed("g_down"): at = (at + 2) % ids.size() if at + 2 < ids.size() or not Nudge.again else at
+		elif e.is_action_pressed("g_up"): at = posmod(at - 2, ids.size()) if at >= 2 or not Nudge.again else at
 		elif e.is_action_pressed("g_right") or e.is_action_pressed("g_left"): at ^= 1
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(-1.0)
 		elif e is InputEventMouseMotion:
