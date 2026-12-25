@@ -150,7 +150,7 @@ func _start() -> void:
 
 ## Every dream in turn, with every other in turn leaking into it.
 func pair_up(rooms: Array) -> void:
-	var keys: Array = g.story.dreams.keys()
+	var keys: Array = g.story.dreams.keys().filter(func(k: String) -> bool: return k != "eleven") # nobody is ever dealt that one
 	for q: Dictionary in rooms:
 		q.key = keys[(mash - 1) % keys.size()]
 		q["with"] = keys[(mash - 1 + 1 + ((mash - 1) / keys.size() * 5 + mash - 1) % (keys.size() - 1)) % keys.size()]

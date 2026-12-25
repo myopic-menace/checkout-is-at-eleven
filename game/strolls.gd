@@ -107,10 +107,10 @@ func tick(dt: float) -> void:
 		off.erase(q)
 
 
-## They stop for you: while there's something going on right here, and when you're on your way over to them.
+## They stop for you: while there's something going on right here, when you're on your way over to them, and when you'd be in each other.
 func _wanted(who: String, f: Person) -> bool:
 	var near := f.position.distance_to(g.you.position)
-	return near < 6.0 and (g.busy > 0 or g.route_use == "@" + who)
+	return near < 6.0 and (g.busy > 0 or g.route_use == "@" + who) or near < 0.8 and g.you.speed > 0.1
 
 
 ## One step along, and whether that was the last.
