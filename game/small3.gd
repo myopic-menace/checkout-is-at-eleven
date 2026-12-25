@@ -83,7 +83,7 @@ class Carry extends Mini:
 		wet = wet.filter(func(q: Array) -> bool: return q[2] > 0.0)
 		ouch = maxf(0.0, ouch - dt)
 		if ended or ouch > 0.0: return
-		var hard := Settings.by(0.7, 1.0)
+		var hard := Settings.by_more(0.7, 1.0)
 		var was := v
 		v = move_toward(v, maxf(push, clampf(Controls.stick().x, 0.0, 1.0)), dt * 2.2)
 		pace += (-20.0 * slop - 1.3 * pace) * dt - (v - was) * 3.4 * hard

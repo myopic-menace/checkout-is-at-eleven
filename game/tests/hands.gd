@@ -99,6 +99,7 @@ func _ready() -> void:
 	process_mode = PROCESS_MODE_ALWAYS
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
+		if a.begins_with("--up="): Doorstep.only = a.get_slice("=", 1)
 	G.path = "user://hands.json"
 	_forget()
 	Record.path = "user://hands-record.json"
@@ -110,9 +111,11 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days]:
-		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
+	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
+	var some := only.split(",")
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, harder, doorsteps]:
+		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
 	get_tree().quit(bad)
@@ -1641,6 +1644,9 @@ func days() -> void:
 	g.bag(2)
 	await frames(10)
 	await snap("notes-late")
+	await press(JOY_BUTTON_B)
+	await frames(30)
+	check(g.busy == 0 and page() == null, "and it shuts again")
 
 
 ## The machine in the diner: what you've met is on it, it gets harder, three misses is the end of it, and it can be left at any time.
@@ -1714,6 +1720,160 @@ func cabinet() -> void:
 
 
 ## Every kind of day there is: it's put out, it can be done, it pays the once, and it's gone in the morning.
+## Not everybody's in bed when the door opens: every one of them, at a door that faces each way.
+func doorsteps() -> void:
+	await jump("rest")
+	G.day = Days.DONE
+	for id: String in ["nine", "twelve", "fifteen"]: G.flags[id] = true
+	var ds := g.story.rounds.doorstep
+	var turn := 0
+	for k: String in Doorstep.ALL:
+		if Doorstep.only != "" and not k in Doorstep.only.split(","): continue
+		for key: String in ["quarry", "museum"] if turn % 2 == 0 else ["bag", "golf"]:
+			turn += 1
+			if G.place != "town": await g.go("town", "lot")
+			ds.clean()
+			G.flags.erase("round")
+			g.story.rounds.clear_steps()
+			var room: int = [3, 7, 1, 10][turn % 4]
+			var q := {"key": key, "room": room, "seed": 1200 + turn * 77, "twist": "gold", "done": false, "up": k}
+			G.flags["rooms"] = [q]
+			g.story.n = g.story.index["rest"]
+			g.story.town._part = ""
+			await g.story.begin_step()
+			await read_on()
+			var door := "door%d" % room
+			await beside(door)
+			var tips := G.tips
+			var named := "%s, room %d" % [k, room]
+			var use := func(id: String) -> void: await g.use(id)
+			check(g.busy == 0 and page() == null and G.step_id == "rest", "%s: ready (%d %s %s)" % [named, g.busy, page(), G.step_id])
+			use.call(door)
+			for i in 900:
+				await frames(4)
+				if i % 9 == 0 and not k in Doorstep.AWAY: await snap("%s%d-%02d" % [k, room, i / 9])
+				if G.place != "town" or g.busy == 0 and G.step_id == "o_0": break
+				if g.ui.talk.visible and i % 6 == 5: await press(JOY_BUTTON_A)
+			if not k in Doorstep.AWAY:
+				check(G.place != "town" and q.get("upped", false) and G.tips > tips, "%s: seen to on the step, and in you go" % named)
+				await read_on()
+				continue
+			check(G.step_id == "o_0" and G.place == "town", "%s: off you go" % named)
+			await frames(60)
+			await snap("%s%d-out" % [k, room])
+			var who: String = g.story.dreams[key].own
+			if turn % 2 == 0: # some other time
+				await g.story.rounds.leave_off()
+				await frames(5)
+				check(G.step_id == "rest" and not q.get("upped", false) and ds._k == "" and not g.place.things.keys().any(func(id: String) -> bool: return id.begins_with("o_")), "%s: it can be left, and nothing's left behind" % named)
+				await beside(door)
+				use.call(door)
+				for i in 900:
+					await frames(4)
+					if g.busy == 0 and G.step_id == "o_0": break
+					if g.ui.talk.visible and i % 6 == 5: await press(JOY_BUTTON_A)
+			for i in 9000:
+				if q.get("upped", false) and G.step_id == "rest": break
+				await frames(1)
+				if g.busy > 0:
+					if g.ui.talk.visible and i % 20 == 0: await press(JOY_BUTTON_A)
+					continue
+				var st: Dictionary = g.story.now
+				if st.has("bot"):
+					var to: Vector3 = st.bot.call()
+					var d := (to - g.you.position) * Vector3(1, 0, 1)
+					g.you.position += d.limit_length(0.09)
+					if d.length() > 0.02: g.you.turn(atan2(d.x, d.z))
+					if i % 250 == 249: await snap("%s%d-half%d" % [k, room, i / 250])
+				else:
+					var l: Array = g.story.targets(st).filter(func(id: String) -> bool: return g.story.wants(id) and g.place.things.has(id))
+					if l.is_empty(): continue
+					if k != "twins": check(g.place.behind(g.place.things[l[0]].at) == "" and not g.place.hits(g.place.nearest_free(g.place.things[l[0]].at), 0.1), "%s: %s can be seen, and got to (%s %s)" % [named, l[0], g.place.things[l[0]].at, g.place.behind(g.place.things[l[0]].at)])
+					await beside(l[0])
+					await snap("%s%d-%s" % [k, room, l[0].trim_prefix("@")])
+					use.call(l[0])
+			check(q.get("upped", false) and G.step_id == "rest" and G.tips > tips and ds._k == "", "%s: all done, and the room's still to do" % named)
+			check(g.story.targets(g.story.now) == [door] and not g.place.things.keys().any(func(id: String) -> bool: return id.begins_with("o_")), "%s: and nothing's left behind" % named)
+			if g.place.folk.has(who): check(g.place.folk[who].scale.x > 0.9 and g.place.folk[who].position.y < 1.0, "%s: %s is the right size, and on the ground" % [named, who])
+	if G.place != "town": await g.go("town", "lot")
+	for room: int in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]: # there's room for it at every door, and nobody's put the other side of a wall
+		G.flags["rooms"] = [{"key": "museum", "room": room, "seed": 7, "twist": "gold", "done": false}]
+		ds._room = room
+		for far: float in [1.9, 3.4]: check(ds._by_door(ds._yours(far)) and ds._yours(far) != ds._at(), "room %d: you've somewhere to stand (%s)" % [room, ds._yours(far)])
+		check(ds._row().all(ds._by_door), "room %d: so have three of them (%s)" % [room, ds._row()])
+		check(ds._by_door(g.place.nearest_free(ds._up())), "room %d: and somebody coming down (%s)" % [room, ds._up()])
+		var off := ds._far()
+		check(g.place.trek(off, ds._at()) < 45.0 and g.place.trek(off, ds._at()) > 12.0, "room %d: it's a fair walk home (%d)" % [room, int(g.place.trek(off, ds._at()))])
+	ds._room = 0
+	G.flags["rooms"] = []
+	Doorstep.only = ""
+	var ups := []
+	for i in 27: # and dealt out fairly
+		var out := [{"key": "museum", "room": 7, "seed": 1, "twist": "gold", "done": false}]
+		var rng := RandomNumberGenerator.new()
+		rng.seed = i
+		while not out[0].has("up"): ds.deal(out, rng, "")
+		ups.append(out[0].up)
+	check(range(3).all(func(n: int) -> bool: return Doorstep.ALL.keys().all(func(k: String) -> bool: return k in ups.slice(n * 9, n * 9 + 9))), "none comes round again till they all have")
+
+
+## The late small games, played by somebody who sees things a quarter of a second after they've happened and presses a bit
+## unevenly: nobody's stuck, however hard they like it, and it does get harder.
+func harder() -> void:
+	var was: int = Settings.level
+	var mean := {}
+	for level in 4:
+		Settings.level = level
+		for kind: String in ["cups", "tray", "chop"]:
+			var sum := 0.0
+			for turn in 3:
+				seed(turn * 7 + 3)
+				var m: Mini = Small3.Carry.new({}) if kind == "cups" else Small.Sled.new({"what": "Mittens"}) if kind == "tray" else Small2.Chop.new({})
+				var got := [-1.0]
+				var run := func() -> void: got[0] = await g.play(m)
+				run.call()
+				await frames(60)
+				var sees := []
+				var due := {}
+				for i in 60 * 120:
+					if m.ended or got[0] >= 0.0: break
+					match kind:
+						"cups":
+							var c := m as Small3.Carry
+							sees.append(Vector2(0.45 if c.to_edge() * Small3.Carry.LONG < 260.0 or c.gone < 0.02 else 0.9, 0))
+						"tray":
+							var c := m as Small.Sled
+							var to := 0.0
+							var best := INF
+							for q: Array in c.things: if not q[3] and q[2] == 0 and q[0] > c.gone and q[0] - c.gone < best:
+								best = q[0] - c.gone
+								to = q[1]
+							sees.append(Vector2(clampf((to - c.x) * 4.0, -1.0, 1.0), 0))
+						"chop":
+							var c := m as Small2.Chop
+							for q: Array in c.notes:
+								if not due.has(q[0]): due[q[0]] = q[0] + randfn(0.0, 0.045)
+								if q[2] == 0 and due[q[0]] > 0.0 and c.clock >= due[q[0]]:
+									due[q[0]] = -1.0
+									c._chop()
+					if sees.size() > 15: sees.pop_front()
+					if not sees.is_empty(): stick(sees[0])
+					await frames(1)
+				stick(Vector2.ZERO)
+				for i in 300:
+					if got[0] >= 0.0: break
+					await frames(1)
+				if got[0] < 0.0: check(false, "%s can be finished at level %d" % [kind, level])
+				sum += got[0]
+				await frames(20)
+			mean["%s%d" % [kind, level]] = sum / 3.0
+			print("HARDER %s level %d: %.2f" % [kind, level, sum / 3.0])
+	Settings.level = was
+	for kind: String in ["cups", "tray", "chop"]:
+		check(mean[kind + "3"] >= 0.45, "%s can be done on Extra spicy (%.2f)" % [kind, mean[kind + "3"]])
+		check(mean[kind + "3"] <= mean[kind + "1"] + 0.05, "and it's no easier than on Regular (%.2f)" % mean[kind + "1"])
+
+
 func unlike() -> void:
 	await jump("rest")
 	G.day = Days.DONE

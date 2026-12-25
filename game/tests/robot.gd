@@ -62,6 +62,7 @@ func _ready() -> void:
 		if a.begins_with("--sandbox="): sandbox = int(a.get_slice("=", 1))
 		if a.begins_with("--rules="): rules = a.get_slice("=", 1)
 		if a.begins_with("--jobs="): More.only = Array(a.get_slice("=", 1).split(","))
+		if a.begins_with("--up="): Doorstep.only = a.get_slice("=", 1)
 		if a.begins_with("--trouble="): trouble = a.get_slice("=", 1)
 		if a == "--again": again = true
 		if a == "--quick": extras = false
