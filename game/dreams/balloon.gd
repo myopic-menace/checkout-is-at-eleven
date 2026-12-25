@@ -18,9 +18,9 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "pim", "goal": "Find Pim", "sub": "There's a whistle. It's being blown a LOT.", "at": "@Pim", "do": _pim},
+		{"id": "pim", "goal": "Find Pim", "sub": "There's a whistle. It's being blown a lot.", "at": "@Pim", "do": _pim},
 		{"id": "lights", "goal": "Clean the traffic lights", "sub": "They've all been stuck on \"maybe\" since Tuesday.", "at": ["light0", "light1", "light2"], "tool": "spray", "do": _light, "no": {"vacuum": "It vacuums up the yellow. Now it's stuck on nothing.", "iron": "It goes redder. It's embarrassed.", "duster": "It giggles. It says it's DRIVING."}},
-		{"id": "sag", "goal": "Cheer up the ones that have sagged", "sub": "They're on the roof. All they want is some hot air.", "at": ["sag0", "sag1", "sag2"], "tool": "iron", "do": _sag, "no": {"vacuum": "That's the WRONG WAY. It goes \"oof\".", "spray": "It's damp now, as well as sad.", "duster": "It smiles a bit. It's still on the floor."}},
+		{"id": "sag", "goal": "Cheer up the ones that have sagged", "sub": "They're on the roof. All they want is some hot air.", "at": ["sag0", "sag1", "sag2"], "tool": "iron", "do": _sag, "no": {"vacuum": "That's the wrong way. It goes \"oof\".", "spray": "It's damp now, as well as sad.", "duster": "It smiles a bit. It's still on the floor."}},
 		{"id": "bike", "goal": "Get on Pim's bike", "sub": "Pim says you can borrow it. Pim says it three times.", "at": "bike", "verb": "Climb on", "do": _bike},
 		{"id": "round", "goal": "Do the paper route", "sub": "Five doors. You've got wheels. Ding ding.", "at": ["door0", "door1", "door2", "door3", "door4"], "verb": "Deliver it", "do": _deliver},
 		{"id": "big", "goal": "See about the big gray one", "sub": "It's what's holding everybody up. It's always been there.", "at": "grey", "verb": "Read it", "do": _grey},
@@ -76,8 +76,8 @@ func build() -> void:
 	add("bench", 60.0, 50.6, 180, {}, {"solid": true})
 	bed(24.0, 55.0, 0, "d8ccb0", true)
 	sock(58.0, 57.6)
-	lines = {"@Pim": [[["Pim", "PHEEEEP! Not YOU. You're fine."]]], "@The Press": [[["The Press", "Mm mm mmm. (It's got a page in its mouth.)"]]]}
-	fixes = {"@Pim": {"duster": [["Pim", "I'm on DUTY!"]], "vacuum": [["Pim", "That's my HELMET!"]]}, "@The Press": {"spray": [["The Press", "Oh, that's my INKY bit. Lovely."]]}}
+	lines = {"@Pim": [[["Pim", "PHEEEEP! Not you. You're fine."]]], "@The Press": [[["The Press", "Mm mm mmm. (It's got a page in its mouth.)"]]]}
+	fixes = {"@Pim": {"duster": [["Pim", "I'm on duty!"]], "vacuum": [["Pim", "That's my helmet!"]]}, "@The Press": {"spray": [["The Press", "Oh, that's my inky bit. Lovely."]]}}
 
 
 func nooks() -> Array: return [[80, 52, 6], [52, 52, 7], [40, 40, 8], [68, 38, 6]]
@@ -157,14 +157,14 @@ func _pim(_id: String) -> void:
 	g.cam(Vector3(48, 4, 34), 52.0)
 	await g.talk(["Room 2's got a stop sign on it. It's drawn in crayon.", "Something squeaks past your ear. It's a balloon, and it's late for work. There are thousands of them, nose to nose, right up the boulevard. Nobody's getting anywhere."])
 	g.cam_back()
-	await g.talk([["Pim", "PHEEEEP! You! With the cart! KEEP LEFT!"], ["You", "Pim, what is all this?"], ["Pim", "It's the NEWS. It comes in by balloon. It's meant to go UP, and then everybody can see it. Only it's STUCK."],
-		"The nearest one says \"LOST: ONE SHOE\". The one behind it says \"FOUND: ONE SHOE\". They can't see each other.", ["Pim", "The lights are broken, and there's three on the roof that have gone FLAT, and I've got a route to do, and I've only got two LEGS."], ["You", "I've got two."], ["Pim", "...That's FOUR."]])
+	await g.talk([["Pim", "PHEEEEP! You! With the cart! KEEP LEFT!"], ["You", "Pim, what is all this?"], ["Pim", "It's the news. It comes in by balloon. It's meant to go up, and then everybody can see it. Only it's stuck."],
+		"The nearest one says \"LOST: ONE SHOE\". The one behind it says \"FOUND: ONE SHOE\". They can't see each other.", ["Pim", "The lights are broken, and there's three on the roof that have gone flat, and I've got a route to do, and I've only got two legs."], ["You", "I've got two."], ["Pim", "...That's four."]])
 	g.give_tool("spray", "For lenses, brass, and anything that's stuck on \"maybe\".")
 
 
 func _light(id: String) -> void:
 	Sound.play("ding", -6.0, 1.2)
-	g.bark({"light0": "It blinks. It thinks. \"GO,\" it says. \"No, really. GO.\"", "light1": "\"Oh! It's THURSDAY!\" It goes green all over.", "light2": "Three kinds of green. It's been saving them up."}[id])
+	g.bark({"light0": "It blinks. It thinks. \"GO,\" it says. \"No, really. Go.\"", "light1": "\"Oh! It's Thursday!\" It goes green all over.", "light2": "Three kinds of green. It's been saving them up."}[id])
 	await g.wait(0.6)
 	if so_many("balloon_lights") >= 2: await _all_go()
 
@@ -178,7 +178,7 @@ func _all_go() -> void:
 	if g.robot == null:
 		var t := create_lurch()
 		await t.finished
-	await g.talk(["Everybody goes. Everybody goes about four feet.", ["Pim", "(from the far end) PHEEEEP! ...It's not the LIGHTS, then!"], ["You", "What's that gray one?"], ["Pim", "(from the far end) That's just THERE! It's ALWAYS been there! You go AROUND it!"]])
+	await g.talk(["Everybody goes. Everybody goes about four feet.", ["Pim", "(from the far end) PHEEEEP! ...It's not the lights, then!"], ["You", "What's that gray one?"], ["Pim", "(from the far end) That's just there! It's always been there! You go around it!"]])
 	g.cam_back()
 
 
@@ -214,12 +214,12 @@ func _on() -> void:
 func _bike(_id: String) -> void:
 	_on()
 	Sound.play("ding")
-	await g.talk([["Pim", "The bell's THERE. The brake's a bit... there isn't one. You put your FOOT down. Don't scratch her."]])
+	await g.talk([["Pim", "The bell's there. The brake's a bit... there isn't one. You put your foot down. Don't scratch her."]])
 
 
 func _deliver(id: String) -> void:
 	await _throw(id)
-	await g.talk({"door0": ["The door opens a crack. \"Is it about the goose?\" says somebody. \"I've been WAITING.\""], "door1": ["It's snatched in before you've let go. There's a scream. \"MARGE! They've done the HOROSCOPES!\""], "door2": ["\"I only get it for the crossword,\" says the mail slot. \"I only get the crossword for the company.\""],
+	await g.talk({"door0": ["The door opens a crack. \"Is it about the goose?\" says somebody. \"I've been waiting.\""], "door1": ["It's snatched in before you've let go. There's a scream. \"MARGE! They've done the horoscopes!\""], "door2": ["\"I only get it for the crossword,\" says the mail slot. \"I only get the crossword for the company.\""],
 		"door3": ["Number forty reads it on the step. All of it. She gets to the end, and looks up, and then she goes next door, and knocks."], "door4": ["There isn't a door. There's only the box. You put one in anyway. A long way down, something large says \"...ooh...\"."]}[id])
 	if ["door0", "door1", "door2", "door3", "door4"].filter(func(q: String) -> bool: return G.did("balloon_round:" + q)).size() >= 4: _park()
 
@@ -277,11 +277,11 @@ func _leave_bike(to: Vector3) -> void:
 
 func _grey(_id: String) -> void:
 	g.cam(node("grey"), 26.0)
-	await g.talk(["It takes up the whole of the road. It's the color of a Sunday with nobody in. NOTHING HAPPENS HERE.", ["You", "Pim? Whose is this one?"], ["Pim", "...It's Ned's."], ["You", "Who's Ned?"], g.cam_back, ["Pim", "My BROTHER. He went to the city. He's got a job with a LANYARD. And he got on the bus, and I said, why are you going? And he said, because nothing happens here."],
-		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every DAY, so he'd SEE. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's TWO LANES WIDE."], "You go around the other side.", func() -> void: g.cam(node("grey"), 26.0),
-		"There's writing on it. It's ballpoint. It goes all the way down.", "\"PIM. I read them out at lunch. Everybody comes. We've got a chart up, for the goose. I tell them, that's where I'm from. I should have written. I didn't have any news. NED.\""])
+	await g.talk(["It takes up the whole of the road. It's the color of a Sunday with nobody in. NOTHING HAPPENS HERE.", ["You", "Pim? Whose is this one?"], ["Pim", "...It's Ned's."], ["You", "Who's Ned?"], g.cam_back, ["Pim", "My brother. He went to the city. He's got a job with a lanyard. And he got on the bus, and I said, why are you going? And he said, because nothing happens here."],
+		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every day, so he'd see. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's two lanes wide."], "You go around the other side.", func() -> void: g.cam(node("grey"), 26.0),
+		"There's writing on it. It's ballpoint. It goes all the way down.", "\"Pim. I read them out at lunch. Everybody comes. We've got a chart up, for the goose. I tell them, that's where I'm from. I should have written. I didn't have any news. Ned.\""])
 	Sound.play("chime")
-	await g.talk([["Pim", "...They've got a CHART?"], ["Pim", "He's got NO NEWS. He's in the CITY, and he's got NO NEWS!"], "Pim lets go of the rope. You don't think Pim means to."])
+	await g.talk([["Pim", "...They've got a chart?"], ["Pim", "He's got no news. He's in the city, and he's got no news!"], "Pim lets go of the rope. You don't think Pim means to."])
 	await _lets_go()
 	await g.talk(["There's only sky, where it was. The whole street goes \"OH\", and moves."])
 	g.cam_back()
@@ -309,14 +309,14 @@ func _lets_go() -> void:
 
 
 func _press(_id: String) -> void:
-	await g.talk([["The Press", "Mmmf. Phoo. At LAST. I've been holding this front page since NINE. My jaw's gone."], ["The Press", "What's it to be? It's got to be big. It's got to be TRUE. It's got to fit."], ["Pim", "I don't... I can't pick. It's too BIG. It's the biggest thing there's ever BEEN, it's waking UP. What if I put the wrong thing?"], ["Pim", "You do it. You were THERE."]])
+	await g.talk([["The Press", "Mmmf. Phoo. At last. I've been holding this front page since nine. My jaw's gone."], ["The Press", "What's it to be? It's got to be big. It's got to be true. It's got to fit."], ["Pim", "I don't... I can't pick. It's too big. It's the biggest thing there's ever been, it's waking up. What if I put the wrong thing?"], ["Pim", "You do it. You were there."]])
 	var l := ["NOTHING HAPPENS HERE (ALL AT ONCE)", "EVERYBODY HOME", "IT WAS UNDER US THE WHOLE TIME"]
 	var i := await g.ask("You", "What goes on the front page?", l)
 	G.flags["headline2"] = l[i]
 	Sound.play("thud")
 	Sound.play("paper")
-	await g.talk([["The Press", ["Ha! Ha ha! Oh, that's going to look LOVELY next to a crossword.", "Two words. That's how you know. Hold on, I've got something in my roller.", "Seven words. I'll have to use the small teeth. It's worth it."][i]], "KA-CHUNK. KA-CHUNK. KA-CHUNK.", ["Pim", "...can I hold the first one?"], "Pim holds it by the edges. The ink's wet. It says so. \"INK: WET.\"",
-		["Pim", "I'm not going to print it yet. I'm going to wait till it's HAPPENED."], ["Pim", "That's called ETHICS."]])
+	await g.talk([["The Press", ["Ha! Ha ha! Oh, that's going to look lovely next to a crossword.", "Two words. That's how you know. Hold on, I've got something in my roller.", "Seven words. I'll have to use the small teeth. It's worth it."][i]], "KA-CHUNK. KA-CHUNK. KA-CHUNK.", ["Pim", "...can I hold the first one?"], "Pim holds it by the edges. The ink's wet. It says so. \"INK: WET.\"",
+		["Pim", "I'm not going to print it yet. I'm going to wait till it's happened."], ["Pim", "That's called ethics."]])
 	after("balloon_press")
 
 

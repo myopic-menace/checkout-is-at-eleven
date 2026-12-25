@@ -84,7 +84,7 @@ func build() -> void:
 	rowing = false
 	_slips = 0
 	_hand = 300.0
-	lines = {"@Walt": [[["Walt", "Hold this. No, the other way up. No, that's a fish."]]], "@The Clock": [[["The Clock", "I'm fine. I'm just having a sit down."]], [["The Clock", "Don't look at me like that. YOU sit down."]]]}
+	lines = {"@Walt": [[["Walt", "Hold this. No, the other way up. No, that's a fish."]]], "@The Clock": [[["The Clock", "I'm fine. I'm just having a sit down."]], [["The Clock", "Don't look at me like that. You sit down."]]]}
 	fixes = {}
 
 
@@ -162,7 +162,7 @@ func _slip() -> void:
 	var to := _on([80.0, 236.0][_slips - 1], 15.0)
 	p.things["min4"].at = Vector3(to.x, -0.35, to.z)
 	Sound.play("splash", -6.0, 1.6)
-	g.bark(["\"Oh, is it LATE? I'm just getting my COAT.\" It's gone under.", "\"I haven't said goodbye to EVERYBODY yet!\" Under it goes."][_slips - 1])
+	g.bark(["\"Oh, is it late? I'm just getting my coat.\" It's gone under.", "\"I haven't said goodbye to EVERYBODY yet!\" Under it goes."][_slips - 1])
 	if g.robot: n.position = Vector3(to.x, n.position.y, to.z)
 	else:
 		var t := n.create_tween()
@@ -187,19 +187,19 @@ func _board(_id: String) -> void:
 
 func _haul(id: String) -> void:
 	Sound.play("splash", -4.0, 1.3)
-	await g.talk({"min0": ["It's the minute you had to yourself on Tuesday. It's still warm."], "min1": ["It's the one before the bus came."], "min2": ["This one's wet through. It's somebody's \"I'll be with you in a minute\". It's been waiting YEARS."], "min3": ["\"Just a minute,\" it says. It's quite offended. \"JUST a minute?\"", "It's got writing on the back, in pencil. \"BACK IN ONE OF THESE. C.\""], "min4": ["Got it. It's the last one of a very good party. It's gone off with somebody else's coat.", "It gets in the boat. It asks the other minutes if anybody's going on somewhere."]}[id])
+	await g.talk({"min0": ["It's the minute you had to yourself on Tuesday. It's still warm."], "min1": ["It's the one before the bus came."], "min2": ["This one's wet through. It's somebody's \"I'll be with you in a minute\". It's been waiting years."], "min3": ["\"Just a minute,\" it says. It's quite offended. \"Just a minute?\"", "It's got writing on the back, in pencil. \"BACK IN ONE OF THESE. C.\""], "min4": ["Got it. It's the last one of a very good party. It's gone off with somebody else's coat.", "It gets in the boat. It asks the other minutes if anybody's going on somewhere."]}[id])
 
 
 func _hub(_id: String) -> void:
 	Sound.play("fizz")
 	g.cam(node("@The Clock"), 17.0)
-	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I haven't stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a flashlight."],
-		["Walt", "(a long way off) HIT IT WITH SOMETHING!"], ["The Clock", "Who's that?"], ["You", "That's Walt. He's got the drawings."], ["The Clock", "I can see the drawings. They're for a TOASTER."],
-		["You", "It's been ten to eleven all night."], ["The Clock", "I'm WAITING. I was told to. He said, \"Don't you go to eleven till she's in.\""], ["You", "Who said?"], ["The Clock", "Small. Cold feet. He had me on his knee, and he wound me up with both hands."], ["The Clock", "And then he went away. And nobody's ever said I could stop."]])
+	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I haven't stopped. I'm having a sit down."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be broken? You sit down, don't you? Nobody comes and looks at you with a flashlight."],
+		["Walt", "(a long way off) HIT IT WITH SOMETHING!"], ["The Clock", "Who's that?"], ["You", "That's Walt. He's got the drawings."], ["The Clock", "I can see the drawings. They're for a toaster."],
+		["You", "It's been ten to eleven all night."], ["The Clock", "I'm waiting. I was told to. He said, \"Don't you go to eleven till she's in.\""], ["You", "Who said?"], ["The Clock", "Small. Cold feet. He had me on his knee, and he wound me up with both hands."], ["The Clock", "And then he went away. And nobody's ever said I could stop."]])
 	var i := await g.ask("You", "(It's holding on to the ten with both hands.)", ["\"It must be hard.\"", "\"Couldn't you go around it?\"", "\"Can I get you a glass of water?\""])
-	await g.talk([["The Clock", ["HARD? Have you ever needed to go to eleven, and you CAN'T?", "I tried that. It was half past nine for a WEEK. People missed their TRAINS.", "WATER? Have you seen where I'm SITTING?"][i]], ["The Clock", "I've had my legs crossed since before the interstate."], ["You", "Till who's in?"], ["The Clock", "He didn't SAY. I assumed there'd be more information."], "It looks at the edge of the lake. It's been looking at the edge of the lake for some time.",
-		["You", "What did she say? The one who's coming?"], ["The Clock", "She said she'd be home at eleven."], ["You", "And you're not letting it be eleven."], ["The Clock", "..."], "It thinks about this. You can hear it. It goes tk, tk, tk.", ["The Clock", "...Oh, that poor WOMAN."],
-		["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She hasn't sat down since 1911, and she's FURIOUS."]])
+	await g.talk([["The Clock", ["Hard? Have you ever needed to go to eleven, and you can't?", "I tried that. It was half past nine for a week. People missed their trains.", "Water? Have you seen where I'm sitting?"][i]], ["The Clock", "I've had my legs crossed since before the interstate."], ["You", "Till who's in?"], ["The Clock", "He didn't say. I assumed there'd be more information."], "It looks at the edge of the lake. It's been looking at the edge of the lake for some time.",
+		["You", "What did she say? The one who's coming?"], ["The Clock", "She said she'd be home at eleven."], ["You", "And you're not letting it be eleven."], ["The Clock", "..."], "It thinks about this. You can hear it. It goes tk, tk, tk.", ["The Clock", "...Oh, that poor woman."],
+		["The Clock", "You'll have to give me a push. I've gone stiff. And mind the red one. She hasn't sat down since 1911, and she's furious."]])
 	g.cam_back()
 	_sec.visible = true
 
@@ -242,7 +242,7 @@ func _pushing(dt: float) -> bool:
 			_hurt = 0.7
 			Sound.play("bonk")
 			g.stage.shake = 0.4
-			g.bark(pick("tock", ["\"TOCK!\" says the red one.", "She sweeps you back a bit. She's very thorough.", "You've been ticked off.", "\"I don't have all DAY!\" She has. That's all she's got.", "You're a second behind. She's taken it personally.", "That's going to be a bruise at about quarter past."]))
+			g.bark(pick("tock", ["\"TOCK!\" says the red one.", "She sweeps you back a bit. She's very thorough.", "You've been ticked off.", "\"I don't have all day!\" She has. That's all she's got.", "You're a second behind. She's taken it personally.", "That's going to be a bruise at about quarter past."]))
 	if _hurt > 0.0: g.push = (_on(a - 6.0) - _on(a)).normalized() * 7.0
 	elif rim and wrapf(a - _hand, -180, 180) > -5.0 and wrapf(a - _hand, -180, 180) < 9.0: # behind it, or just about under it: it goes where you go
 		var to := minf(_hand + dt * 30.0 * (1.0 if g.robot == null else 4.0), _hand + maxf(0.0, wrapf(a + 5.0 - _hand, -180, 180)))
@@ -268,14 +268,14 @@ func _struck(_id: String) -> void:
 	g.cam(MID, 40.0)
 	_sec.visible = false
 	Sound.music("")
-	await g.talk([["The Clock", "Oh. Oh, here it comes. I always get nervous. How do I look?"], ["You", "About eleven."], ["The Clock", "Oh, you're KIND."]])
+	await g.talk([["The Clock", "Oh. Oh, here it comes. I always get nervous. How do I look?"], ["You", "About eleven."], ["The Clock", "Oh, you're kind."]])
 	for i in 3:
 		Sound.play("ding", 0.0, 0.4)
 		g.stage.shake = 0.3
 		await g.wait(0.9)
 	await g.talk(["It goes on till eleven. The whole lake hums, the way a bridge does."])
 	await _in_she_comes()
-	await g.talk(["That was a door. It's a long way off. It's a screen door, and there's a step on the porch, and somebody's put down a bag.", ["The Clock", "...Is that somebody coming IN?"], ["You", "Eleven o'clock. There's always one."]])
+	await g.talk(["That was a door. It's a long way off. It's a screen door, and there's a step on the porch, and somebody's put down a bag.", ["The Clock", "...Is that somebody coming in?"], ["You", "Eleven o'clock. There's always one."]])
 	Sound.music("clock")
 	after("clock_push")
 	g.cam_back()
@@ -330,7 +330,7 @@ func _watch(_id: String) -> void:
 		["You", "Was she ever late?"], ["Walt", "Not once. Eleven o'clock, every night, for nine years. Bang goes the door. \"Is that boy still up?\""], ["Walt", "That's not the bit that's hard. The bit that's hard is, there was a last time I sat on the stairs. And nobody said. I was twelve, I expect I was tired. I just went to bed. I never told the clock."],
 		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", "He goes to the edge of the water. He clears his throat.", ["Walt", "She's in. All right? She's in. Thanks for holding on."], "A long way out, something that's been wound up for a very long time goes \"tk\", and lets go."])
 	await _catch_up()
-	await g.talk(["It's been holding on to all of that. You'd never have known, from the outside.", "The red one gets to the twelve, and sits down. She takes her shoes off. She says \"FINALLY.\"", ["Walt", "...Well, I'll be. It was only being POLITE."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
+	await g.talk(["It's been holding on to all of that. You'd never have known, from the outside.", "The red one gets to the twelve, and sits down. She takes her shoes off. She says \"FINALLY.\"", ["Walt", "...Well, I'll be. It was only being polite."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
 
 
 ## Every night it's been waiting, one after another, as fast as they'll go.

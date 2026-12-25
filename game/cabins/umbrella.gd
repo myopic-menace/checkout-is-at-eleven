@@ -51,7 +51,7 @@ func build() -> void:
 	bed(62.0, 24.0, 0, "c03a5a")
 	_wet = 0.0
 	lines = {"@The Umbrella": [[["The Umbrella", "Is it still doing it? Don't tell me. Tell me."]]], "@A Drop": [[["A Drop", "I'm not crying. I'm just this shape."]]]}
-	fixes = {"@The Umbrella": {"iron": [["The Umbrella", "Oh, that's nice. Do the pleat."]], "spray": [["The Umbrella", "AAAAH! ...Was that it? Was that the whole of it?"]]}}
+	fixes = {"@The Umbrella": {"iron": [["The Umbrella", "Oh, that's nice. Do the pleat."]], "spray": [["The Umbrella", "Aaaah! ...Was that it? Was that the whole of it?"]]}}
 
 
 func put_right(id: String) -> void:
@@ -78,7 +78,7 @@ func tick(dt: float) -> void:
 		if k < 0.5 and d.length() < 2.4 and _wet <= 0.0:
 			_wet = 1.4
 			Sound.play("splash", 0.0, 0.9)
-			g.bark(["Right up the pants leg.", "It's gone up my sleeve. It went PAST my sleeve.", "I'm wet from the knees up. That's never happened.", "It says sorry. It says it wasn't looking down."][randi() % 4])
+			g.bark(["Right up the pants leg.", "It's gone up my sleeve. It went past my sleeve.", "I'm wet from the knees up. That's never happened.", "It says sorry. It says it wasn't looking down."][randi() % 4])
 			g.leap(you() + (d.normalized() if d.length() > 0.1 else Vector3(1, 0, 0)) * 3.4, 2.4, 0.6)
 			return
 
@@ -87,7 +87,7 @@ func _hello(_id: String) -> void:
 	g.cam(Vector3(42, 4, 26), 32.0)
 	await g.talk(["It's raining. It's raining out of the puddles, and it's going up."])
 	g.cam_back()
-	await g.talk([["The Umbrella", "Shut the door! You're letting it OUT!"], ["You", "You're an umbrella."], ["The Umbrella", "I'm a NEW umbrella."], ["You", "How new?"], ["The Umbrella", "Forty-one years. I've still got my label."], ["The Umbrella", "I've been in a stand. By a door. It was lovely. And whenever it rained, they'd look at me, and they'd look at the sky, and they'd say \"ooh, no, that's a good one\"."],
+	await g.talk([["The Umbrella", "Shut the door! You're letting it out!"], ["You", "You're an umbrella."], ["The Umbrella", "I'm a new umbrella."], ["You", "How new?"], ["The Umbrella", "Forty-one years. I've still got my label."], ["The Umbrella", "I've been in a stand. By a door. It was lovely. And whenever it rained, they'd look at me, and they'd look at the sky, and they'd say \"ooh, no, that's a good one\"."],
 		["The Umbrella", "And now I'm out in it. It could go off at any minute. Is there a towel?"]])
 
 
@@ -99,29 +99,29 @@ func _towel(id: String) -> void:
 
 
 func _wrap(_id: String) -> void:
-	await g.talk(["You tuck them in all around. It looks like a very worried dessert.", ["The Umbrella", "That's better. That's MUCH better. I could stay like this forever."], ["The Umbrella", "..."], ["The Umbrella", "What's it like?"], ["You", "What?"], ["The Umbrella", "Wet. Everybody goes on about it."]])
+	await g.talk(["You tuck them in all around. It looks like a very worried dessert.", ["The Umbrella", "That's better. That's much better. I could stay like this forever."], ["The Umbrella", "..."], ["The Umbrella", "What's it like?"], ["You", "What?"], ["The Umbrella", "Wet. Everybody goes on about it."]])
 	var i := await g.ask("The Umbrella", "Is it awful?", ["\"It's just cold, and then it's funny.\"", "\"It's what you're for.\"", "\"I got it up my sleeve. I'm all right.\""])
-	await g.talk([["The Umbrella", ["FUNNY? Nobody said it was funny.", "I know. I KNOW it is. That's what's so frightening.", "It was UP your SLEEVE? And you came BACK?"][i]], ["The Umbrella", "I'm not saying I will. I'm saying, one corner. One day. In a drizzle."]])
+	await g.talk([["The Umbrella", ["Funny? Nobody said it was funny.", "I know. I know it is. That's what's so frightening.", "It was up your sleeve? And you came back?"][i]], ["The Umbrella", "I'm not saying I will. I'm saying, one corner. One day. In a drizzle."]])
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["The Umbrella", "I put a corner out! On Thursday! It got SPAT on! I screamed the place down!"], ["You", "That's wonderful."], ["The Umbrella", "Only now there's people. They saw the corner. They say they've lost an umbrella, and it's me."], ["The Umbrella", "Forty-one years and nobody's lost me ONCE, and now there's three of them. Would you find out? I can't go. They're all standing in it."]])
+	await g.talk([["The Umbrella", "I put a corner out! On Thursday! It got spat on! I screamed the place down!"], ["You", "That's wonderful."], ["The Umbrella", "Only now there's people. They saw the corner. They say they've lost an umbrella, and it's me."], ["The Umbrella", "Forty-one years and nobody's lost me once, and now there's three of them. Would you find out? I can't go. They're all standing in it."]])
 
 
 func _owner(id: String) -> void:
 	match id:
-		"@The Sofa": await g.talk([["The Sofa", "It's mine. I had it down the back. I've got eleven down there, and a man called Keith."], ["You", "Would you use it?"], ["The Sofa", "USE it? No, no. I'd HAVE it."]])
+		"@The Sofa": await g.talk([["The Sofa", "It's mine. I had it down the back. I've got six down there, and a man called Keith."], ["You", "Would you use it?"], ["The Sofa", "Use it? No, no. I'd have it."]])
 		"@The Clerk": await g.talk([["The Clerk", "Umbrella, one, red, unopened. I have a form."], ["You", "What happens to it if it's yours?"], ["The Clerk", "It goes on a shelf. Between a glove and another glove. It'd be perfectly safe. Nothing's ever happened to anything on that shelf."]])
-		_: await g.talk([["A Drop", "I don't own it. I've never owned anything. I'm a drop."], ["You", "Then why have you come?"], ["A Drop", "I was going to land on it. It was my turn. I was on my way DOWN, and I saw it, all rolled up, and it was shaking."], ["A Drop", "So I turned around. And everybody else turned around behind me."],
+		_: await g.talk([["A Drop", "I don't own it. I've never owned anything. I'm a drop."], ["You", "Then why have you come?"], ["A Drop", "I was going to land on it. It was my turn. I was on my way down, and I saw it, all rolled up, and it was shaking."], ["A Drop", "So I turned around. And everybody else turned around behind me."],
 			["You", "That's why it's raining up?"], ["A Drop", "It seemed rude not to."]])
 
 
 func _say(_id: String) -> void:
 	await g.talk([["The Umbrella", "Well? Whose am I?"]])
 	var i := await g.ask("The Umbrella", "Who should I go with?", ["\"The Sofa would have you.\"", "\"The Clerk would keep you safe.\"", "\"There's a drop out there who turned back.\""])
-	await g.talk([["The Umbrella", ["HAVE me. Like a cold.", "I've been safe. I've got forty-one years of it. It's in the label.", "...For ME?"][i]]])
+	await g.talk([["The Umbrella", ["Have me. Like a cold.", "I've been safe. I've got forty-one years of it. It's in the label.", "...For me?"][i]]])
 	if i < 2: await g.talk([["You", "There was one more. It was only a drop. It was going to land on you, and it saw you were scared, so it went back up."]])
-	await g.talk([["The Umbrella", "They're all going the wrong way because of ME?"], ["The Umbrella", "Where are they all going to GO?"], "You both look up. It's getting quite crowded."])
+	await g.talk([["The Umbrella", "They're all going the wrong way because of me?"], ["The Umbrella", "Where are they all going to go?"], "You both look up. It's getting quite crowded."])
 
 
 func _hello2(_id: String) -> void:
@@ -132,7 +132,7 @@ func _loose() -> void:
 	if _falls and not _falls.left.is_empty() and is_instance_valid(_falls.left[0][0]): return
 	_falls = Chase.on(g, "Catch six drops", [Vector3(38, 0, 36), Vector3(22, 0, 28), Vector3(54, 0, 22), Vector3(66, 0, 40), Vector3(34, 0, 12), Vector3(46, 0, 48)],
 		func(i: int, at_: Vector3) -> Node3D: return add("m_drop", at_.x, at_.z, i * 50, {"c": ["8ae0ff", "a0c0ff", "90f0e0"][i % 3], "face": 1}, {"s": 1.2}),
-		["Down you come. Gently.", "It says is she sure.", "It's holding your thumb.", "It wants to know if there's tea after.", "This one's never landed before either.", "Six. They've all gone very quiet."], 3.8)
+		["Down you come. Gently.", "It says is she sure.", "It's holding your thumb.", "It wants to know if there are cookies after.", "This one's never landed before either.", "Six. They've all gone very quiet."], 3.8)
 	_falls.fly = 0.8
 
 
@@ -148,26 +148,26 @@ func _open(_id: String) -> void:
 	g.put_you(Vector3(44.6, 0, 30.8), 45.0)
 	g.cam(Vector3(44, 1, 30), 13.0)
 	await g.wait(0.8)
-	await g.talk(["FWUMP.", "It's enormous. There's a pattern on the inside. Forty-one years, and nobody's ever seen it. It's stars.", ["The Umbrella", "Am I doing it? Is this IT?"], ["You", "This is it."], "And the first drop lands."])
+	await g.talk(["FWUMP.", "It's enormous. There's a pattern on the inside. Forty-one years, and nobody's ever seen it. It's stars.", ["The Umbrella", "Am I doing it? Is this it?"], ["You", "This is it."], "And the first drop lands."])
 	Sound.play("tick", 0.0, 1.8)
 	await g.talk([["The Umbrella", "..."], ["The Umbrella", "It TICKLES!"]])
 	Sound.play("splash", -8.0, 1.6)
-	await g.talk(["And then they all come, the whole lake of them, the right way up and singing. It sounds like the best kind of afternoon. It sounds like being indoors.", ["A Drop", "She CAUGHT me!"], ["The Umbrella", "I CAUGHT them! I caught ALL of them! You're DRY! Look at you, you're BONE DRY!"], ["The Umbrella", "...Oh. That's what it's for."]])
+	await g.talk(["And then they all come, the whole lake of them, the right way up and singing. It sounds like the best kind of afternoon. It sounds like being indoors.", ["A Drop", "She caught me!"], ["The Umbrella", "I caught them! I caught all of them! You're dry! Look at you, you're bone dry!"], ["The Umbrella", "...Oh. That's what it's for."]])
 	g.cam_back()
 
 
 func bye() -> Array:
-	return [[["The Umbrella", "I went past a faucet this morning. On my own. I said \"good morning\" to it."]], [["The Umbrella", "I've cut my label off. Well, Walt did. I had my eyes shut."]], [["The Umbrella", "Is there any chance of rain? There isn't? Not even a bit? I'll wait."], ["The Umbrella", "I'll stand out here with it OPEN. It might see me."]], [["The Umbrella", "Soaked! Absolutely soaked! What a lovely room!"]]][ch]
+	return [[["The Umbrella", "I went past a faucet this morning. On my own. I said \"good morning\" to it."]], [["The Umbrella", "I've cut my label off. Well, Walt did. I had my eyes shut."]], [["The Umbrella", "Is there any chance of rain? There isn't? Not even a bit? I'll wait."], ["The Umbrella", "I'll stand out here with it open. It might see me."]], [["The Umbrella", "Soaked! Absolutely soaked! What a lovely room!"]]][ch]
 
 
 func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}
 
 
 func chats(v: int) -> Array:
-	var l := ["There's a sprinkler by the lobby. I can hear it. It's going around. It's coming around AGAIN.", "I like it here. It never rains. Do you think it's going to rain? That one looks like it means something."]
+	var l := ["There's a sprinkler by the lobby. I can hear it. It's going around. It's coming around again.", "I like it here. It never rains. Do you think it's going to rain? That one looks like it means something."]
 	if v > 1: l.append("Aldo came by with his cloud. We didn't speak. We both knew.")
-	if v > 2: l = ["Stand under me! It's shady! I do SHADE! I never even knew I did shade!", "Dotty had her lunch under me. She said it was like eating in a cathedral.", "It rained a bit on the north road. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He hadn't moved all night, so as not to wake them. I thought, oh, he's one of US."]
+	if v > 2: l = ["Stand under me! It's shady! I do shade! I never even knew I did shade!", "Dotty had her lunch under me. She said it was like eating in a cathedral.", "It rained a bit on the north road. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He hadn't moved all night, so as not to wake them. I thought, oh, he's one of us."]
 	return l
 
 
-func again_lines() -> Array: return ["It's raining SIDEWAYS! I don't know which way to FACE! It's MARVELOUS!", "There's a school of small umbrellas come. I've been asked to give a talk. It's called \"Open\".", "The drops are doing a formation. I'm the net."]
+func again_lines() -> Array: return ["It's raining sideways! I don't know which way to face! It's marvelous!", "There's a school of small umbrellas come. I've been asked to give a talk. It's called \"Open\".", "The drops are doing a formation. I'm the net."]

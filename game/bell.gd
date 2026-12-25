@@ -10,14 +10,14 @@ class Night extends RefCounted:
 
 const LONG := 135.0
 ## [what it's called, what they say, its colour]
-const THINGS := [["towels", "They're all wet, and so's the wall.", "ff7fa8"], ["ice", "It's for the dream. It's boiling in there.", "8ae0ff"], ["cocoa", "The big mug. The BIG mug.", "e09a50"], ["a pillow", "This one's got somebody else's dream in it.", "f4ead6"]]
+const THINGS := [["towels", "They're all wet, and so's the wall.", "ff7fa8"], ["ice", "It's for the dream. It's boiling in there.", "8ae0ff"], ["cocoa", "The big mug. The big mug.", "e09a50"], ["a pillow", "This one's got somebody else's dream in it.", "f4ead6"]]
 const SPOTS := [[24.5, 19.0], [44.4, 16.4], [35.0, 18.0], [16.4, 21.5]]
 const LOOSE := [["a small whale", "d_whale", {}, 0.3], ["an alarm clock", "d_ringing", {}, 0.8], ["a sheep", "d_sheep", {"n": 0, "hat": 1}, 1.0], ["a wild cushion", "d_pillowblock", {"n": 1, "w": 1.4}, 0.6], ["somebody's left mitten", "d_mitten", {"c": "ff7ab0", "face": 1}, 1.0]]
 const DOORS := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]
 const THANKS := ["Oh, you're a dream.", "Bless you. Goodnight.", "Is it morning? No? Good.", "That's the one. Mmf.", "You're very quick. Do you sleep?", "I'd have come myself, but I'm in the sea.",
-	"Shh. It's only just gone back to sleep.", "Put it on the end of the bed. There IS an end. Keep walking.", "I'd tip you, but I've only got dream money. It's all got my face on.", "Oh, lovely. Is it still today?", "You've saved a sheep's life. I'll explain in the morning.", "I'll take it from here. Wherever here is.", "Thank you. And thank whoever's behind you.",
+	"Shh. It's only just gone back to sleep.", "Put it on the end of the bed. There is an end. Keep walking.", "I'd tip you, but I've only got dream money. It's all got my face on.", "Oh, lovely. Is it still today?", "You've saved a sheep's life. I'll explain in the morning.", "I'll take it from here. Wherever here is.", "Thank you. And thank whoever's behind you.",
 	"Perfect. It was a very specific emergency.", "I've rung the bell twice. Once was me, once was the bell.", "Goodnight. Or good morning. Good something.", "I'd get up, but there's a lot of me asleep.", "Ah. That's what I was missing. That, and my shoes.", "You were here before I rang. I've written it down.", "Tell the front desk they're doing a lovely job. That's you, isn't it?",
-	"I was going to manage without. I managed for eleven minutes.", "Somebody in here asked for it. It might've been me.", "Leave it on the cloud, would you?", "That's twice you've saved the evening. I missed the first one.", "Marvelous. Mind the third step. It's mine.", "Mmf. Mmf mmf. (That was a thank you.)", "I'll sleep like a log. Like a whole forest.",
+	"I was going to manage without. I managed for nearly nine minutes.", "Somebody in here asked for it. It might've been me.", "Leave it on the cloud, would you?", "That's twice you've saved the evening. I missed the first one.", "Marvelous. Mind the third step. It's mine.", "Mmf. Mmf mmf. (That was a thank you.)", "I'll sleep like a log. Like a whole forest.",
 	"Is it raining, or is that in here?", "You've got a kind knock.", "I'll never forget this. I will. But it was very nice of you.", "It's just how I dreamed it. Exactly how.", "There's a spare one for you, if you ever stop."]
 ## And some are always in the same room: said there, now and then.
 const OWN := {1: "Come in, dear. No, don't. Lovely. Hum a bit on your way out.", 2: "Careful, it's a long way down. It's a long way up, too.", 3: "Sorry, I was on the other line.", 4: "Just leave it at the shallow end.", 5: "You wouldn't have any syrup? No. No, it's late.", 6: "Forty-one. Forty-two. Thank you. Forty... oh.", 7: "I'd put that on a card, if I still did cards.",
@@ -143,7 +143,7 @@ func _end() -> void:
 	g.ui.over.add_child(page)
 	g.ui.fade(0.0, 0.4)
 	if g.robot:
-		print("BELL night ", night, ": ", score, " points, ", answered, " of ", of, ", ", run, " in a row")
+		print("Bell night ", night, ": ", score, " points, ", answered, " of ", of, ", ", run, " in a row")
 		await g.get_tree().process_frame
 	else: await page.over
 	page.queue_free()

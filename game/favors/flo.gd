@@ -18,26 +18,26 @@ func guests(extra: Dictionary) -> void: if n() == 3 and not waiting() and not ex
 
 
 func _asked(id: String) -> void:
-	await g.talk([["Flo", "Somebody WAVES at me! Every night! I get up as far as the bend, and I give the town a wave, and somebody waves back!"], ["You", "That's nice."], ["Flo", "It takes them a count of FIFTY! I've timed it! I wave, and I wait, and I think, well, that's that. And then up it goes!"],
-		["Flo", "Who takes fifty to WAVE?"], "She shows you her wave. There's a mitten on one hand. The other one's in her armpit.", ["Flo", "And I've only got half a wave to give them. It looks like I'm after a taxi. Ask around! Ask who it is! And see if Walt's got a right!"]])
+	await g.talk([["Flo", "Somebody waves at me! Every night! I get up as far as the bend, and I give the town a wave, and somebody waves back!"], ["You", "That's nice."], ["Flo", "It takes them a count of fifty! I've timed it! I wave, and I wait, and I think, well, that's that. And then up it goes!"],
+		["Flo", "Who takes fifty to wave?"], "She shows you her wave. There's a mitten on one hand. The other one's in her armpit.", ["Flo", "And I've only got half a wave to give them. It looks like I'm after a taxi. Ask around! Ask who it is! And see if Walt's got a right!"]])
 	got(id)
 
 
 func _who(id: String) -> void:
 	match id:
 		"@Leon": await g.talk([["Leon", "At night? I'm in the pool at night. If she's seen something of mine waving, it was a foot."], ["You", "Would it have taken a count of fifty?"], ["Leon", "No. I'm very quick, for a foot."], ["Leon", "It's a funny time to swim, though, when she's up there. The whole pool goes dark for a second. I put it down to owls."], ["Leon", "Lou's up all night. Try Lou."]])
-		"@Lou": await g.talk([["Lou", "I wave."], ["You", "It's YOU?"], ["Lou", "That's not hello. That's GET DOWN. It's dark, and it's a mesa. Every night this week I've been doing it."], ["Lou", "Last night she blew me a kiss."], ["You", "Do you leave it a count of fifty?"], ["Lou", "I leave it a count of nothing. I'm using both arms and a flashlight."], ["Lou", "There's a cloud goes over the road about then. Always the same cloud. It's got five ends."], ["Lou", "Looks like a glove. Or a right mitten, with ideas. Walt'd know. He's got a box."]])
+		"@Lou": await g.talk([["Lou", "I wave."], ["You", "It's YOU?"], ["Lou", "That's not hello. That's get down. It's dark, and it's a mesa. Every night this week I've been doing it."], ["Lou", "Last night she blew me a kiss."], ["You", "Do you leave it a count of fifty?"], ["Lou", "I leave it a count of nothing. I'm using both arms and a flashlight."], ["Lou", "There's a cloud goes over the road about then. Always the same cloud. It's got five ends."], ["Lou", "Looks like a glove. Or a right mitten, with ideas. Walt'd know. He's got a box."]])
 		"@Walt":
 			await g.talk([["Walt", "I'm up to twenty-six mittens out of that washer. All lefts. I wrote to the people who made it. They wrote back, \"What washer?\""]])
 			var i := await g.ask("Walt", "Go on, then. How do you get a right out of a box of lefts?", ["Turn it inside out.", "Put it on backward.", "Ask the washer nicely."])
 			await g.talk([["Walt tries it. His thumb goes out like a small sail.", "Walt tries it. His thumb ends up in the wrong county. He pulls it off by the cuff, and it comes off inside out, and he looks at it.", "You ask. The washer goes around twice, and thinks, and hands you one. It's inside out."][i],
-				"He puts it on his other hand. It fits. He has to sit down on the washer.", ["Walt", "Twenty-six. I've had TWENTY-SIX rights."],
+				"He puts it on his other hand. It fits. He has to sit down on the washer.", ["Walt", "Twenty-six. I've had twenty-six rights."],
 				["You", "Who'd take a count of fifty to wave?"], ["Walt", "Somebody with a very heavy arm."]])
 	got(id)
 
 
 func _two(id: String) -> void:
-	await g.talk([["You", "It isn't Leon. And Lou's been telling you to get down."], ["Flo", "But Lou's got such a FRIENDLY get down!"], "You give her the other mitten. She puts it on. She does both hands, slowly, to see.", ["Flo", "TWO! That's a hello, and THAT'S a hello!"],
+	await g.talk([["You", "It isn't Leon. And Lou's been telling you to get down."], ["Flo", "But Lou's got such a friendly get down!"], "You give her the other mitten. She puts it on. She does both hands, slowly, to see.", ["Flo", "TWO! That's a hello, and that's a hello!"],
 		["Flo", "Right. It's somebody who isn't in a hurry, and isn't Lou. I'm going to the very top tonight, and I'll wave till they come out. You watch, and see where it comes from!"]])
 	got(id)
 
@@ -51,12 +51,12 @@ func _wave(id: String) -> void:
 
 
 func _saw(id: String) -> void:
-	await g.talk([["Flo", "Well? WELL? Where did it come from? The diner? Is it BEV?"], ["You", "It was behind you."], ["Flo", "There isn't a behind me. Behind me's just sky, for about four states."], ["You", "They waved."],
-		["Flo", "But I only ever saw the SHADOW go up! On the road! I thought that was how you all DID it!"], "She thinks about it. You can see it go all the way around.", ["Flo", "...Did they have gloves on?"], ["You", "No."], ["Flo", "It's FREEZING up there!"],
+	await g.talk([["Flo", "Well? Well? Where did it come from? The diner? Is it Bev?"], ["You", "It was behind you."], ["Flo", "There isn't a behind me. Behind me's just sky, for about four states."], ["You", "They waved."],
+		["Flo", "But I only ever saw the shadow go up! On the road! I thought that was how you all did it!"], "She thinks about it. You can see it go all the way around.", ["Flo", "...Did they have gloves on?"], ["You", "No."], ["Flo", "It's freezing up there!"],
 		"She's off up the road before you can say anything. She's back by lunch, with one mitten.", ["Flo", "I've left the other one on the pole at the top. I know it's only the one. But you've got to start somewhere."]])
 	g.tip(8.0)
 	g.postcard()
-	if G.did("fifteen"): await g.talk([["Flo", "And I faced the right WAY this time! I gave it both arms! I got TWO back!"]])
+	if G.did("fifteen"): await g.talk([["Flo", "And I faced the right way this time! I gave it both arms! I got two back!"]])
 	else: await g.talk([["Flo", "And I counted, while I was up there. I faced the right way, this time."], ["You", "Fifty?"], ["Flo", "Forty-six."]])
 	got(id)
 
@@ -64,7 +64,7 @@ func _saw(id: String) -> void:
 func pressed(id: String) -> bool:
 	if id != "@Flo" or not over() or int(st().day) == all.today() or st().get("said", false): return false
 	G.flags.favors[key]["said"] = true
-	await g.talk([["Flo", "Lou came up the mesa last night! All the way! To tell me to get down in PERSON!"], ["You", "And did you?"], ["Flo", "We had to wait! We were at forty-one!"]])
+	await g.talk([["Flo", "Lou came up the mesa last night! All the way! To tell me to get down in person!"], ["You", "And did you?"], ["Flo", "We had to wait! We were at forty-one!"]])
 	return true
 
 

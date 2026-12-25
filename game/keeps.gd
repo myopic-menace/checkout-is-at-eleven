@@ -56,7 +56,7 @@ const ALL := {
 	"sock_choir": ["Sock, second tenor", "keep-sock-choir", "Hold it by the cuff, and it holds an E."],
 	"sock_quarry": ["Sock, best white", "keep-sock-quarry", "It isn't really a sock. It's a very young pillow."],
 	"sock_weather": ["Sock, changeable", "keep-sock-weather", "Damp at one end. A sunny spell in the toe."],
-	"sock_cake": ["Sock, for best", "keep-sock-cake", "It's been to eleven weddings. It cried at every one."],
+	"sock_cake": ["Sock, for best", "keep-sock-cake", "It's been to nine weddings. It cried at every one."],
 	"sock_golf": ["Sock, one of a pair of slacks", "keep-sock-golf", "It's got a hole in it. Eighteen, if you count them."],
 	"sock_socks": ["Sock, a right", "keep-sock-socks", "It says \"Frank\" in it, in marker pen. It's gone back to being one of a pair."],
 	"sock_clock": ["Sock, wind-up", "keep-sock-clock", "It ticks when it's on. It's never once been late."],
@@ -64,7 +64,7 @@ const ALL := {
 	"sock_exam": ["Sock, revised", "keep-sock-exam", "It's got the answers written around the ankle. They're all \"SOCK\"."],
 	"sock_garden": ["Sock, home grown", "keep-sock-garden", "It came up in a row with the beet."],
 	"sock_orbit": ["Sock, weightless", "keep-sock-orbit", "You have to put a shoe on it, or it goes up to the ceiling."],
-	"sock_balloon": ["Sock, full of hot air", "keep-sock-balloon", "FOUND: ONE SOCK, it says. It's very pleased about it."],
+	"sock_balloon": ["Sock, full of hot air", "keep-sock-balloon", "FOUND: ONE SOCK, it says. It's laminated."],
 	"sock_lift": ["Sock, going up", "keep-sock-lift", "It started at the ankle. It's at the knee. It's still going."],
 	"sock_museum": ["Sock, exhibit 12", "keep-sock-museum", "It's got a plaque. \"THE COMFY ONE.\""],
 	"sock_beacon": ["Sock, for nights", "keep-sock-beacon", "It's got a hole in the toe. There's a light on in there."],
@@ -100,7 +100,7 @@ const CARDS := ["card_breakfast", "card_wildlife", "card_laundry", "card_towels"
 ## What's lost: who it belongs to, and what they say to get it back
 ## The same things given back later on, when what they'd have said isn't so any more: {thing: [after this step, what they say then]}
 const LATE := {
-	"hearing": ["mavis", ["That's my OLD one, dear. It only ever got the fridge.", "You have it a minute. It's good for if you don't want to agree to something."]],
+	"hearing": ["mavis", ["That's my old one, dear. It only ever got the fridge.", "You have it a minute. It's good for if you don't want to agree to something."]],
 	"camera": ["sol2", ["My camera! Do you know, I'd forgotten I'd lost it.", "There's one picture on it. It's of you. That's the only one I'm keeping."]]}
 const LOST := {
 	"denture": ["Reggie", ["Ah. My traveling pair. I never wear them, they're for emphasis.", "Observe. (He winds them up. They finish his sentence.)"]],

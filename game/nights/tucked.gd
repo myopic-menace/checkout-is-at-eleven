@@ -9,7 +9,7 @@ var _gone := 0.0 # till what's been said has been said long enough
 
 ## What there is to get up for, and who's got it.
 const CALLS := ["The phone's ringing. (Nell's got it.)", "Somebody's dropped a towel. (Doris has got it.)", "Room 6 wants a pillow. (Pim's got it.)", "There's a drip. (Walt's got it.)", "The toast's on fire. (Bev's got it. It's how he likes it.)", "Did you lock the... (Otis has got it.)", "There's nothing. (Everybody's got it.)"]
-const NO := ["Hands in, love.", "We've GOT it.", "That one's Walt's corner.", "Lie down, dear.", "Not a finger."]
+const NO := ["Hands in, love.", "We've got it.", "That one's Walt's corner.", "Lie down, dear.", "Not a finger."]
 
 
 func begin() -> void:

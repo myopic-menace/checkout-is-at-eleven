@@ -18,7 +18,7 @@ var _roll := 0.0
 var _whee := 0.0
 var _got := 0.0 # it doesn't jump round to the front, it swings
 
-const WHEE := ["Mind the ducks!", "No running! ...Is that running?", "Whose brakes are those? ...Has it got brakes?", "I used to do that. I used to have knees.", "She's off again. He's off again. They're off again.", "That's not what it's for! ...It's not NOT what it's for.",
+const WHEE := ["Mind the ducks!", "No running! ...Is that running?", "Whose brakes are those? ...Has it got brakes?", "I used to do that. I used to have knees.", "She's off again. He's off again. They're off again.", "That's not what it's for! ...It's not not what it's for.",
 	"Ding ding!", "I felt a breeze. It had towels on it.", "You'll have somebody's eye out! Not mine. I've moved it.", "Left a bit! ...Your other left.", "Do it again! I wasn't looking.", "Somebody should put a bell on that.", "That's going to end in a hedge.", "If you're going past the shop, get milk."]
 
 

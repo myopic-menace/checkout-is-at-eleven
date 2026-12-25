@@ -17,7 +17,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "cal", "goal": "Find Cal", "sub": "He's asleep. He's asleep IN his dream. You'd better knock.", "at": "@Cal", "do": _cal},
+		{"id": "cal", "goal": "Find Cal", "sub": "He's asleep. He's asleep in his dream. You'd better knock.", "at": "@Cal", "do": _cal},
 		{"id": "finds", "goal": "Empty the bag out a bit", "sub": "There's always something down in the folds. Four somethings, he says.", "at": ["find0", "find1", "find2", "find3"], "verb": "Feel about", "do": _find},
 		{"id": "stars", "goal": "Pin up the lining", "sub": "There's a hole in it. That's where the draft's coming from.", "at": "rip", "verb": "Pin it up", "do": _stars},
 		{"id": "zip", "goal": "Get on the zipper", "sub": "It's stuck. It's always stuck. It wants somebody to sit on it.", "at": "@The Zipper", "do": _zip},
@@ -70,8 +70,8 @@ func build() -> void:
 	for i in 7: add("lamppost", [88, 70, 58, 44, 30, 24, 10][i], [47, 40, 52, 40, 46, 24, 30][i], 0, {}, {"solid": true})
 	bed(68.0, 57.0, 0, "2a5a62", true)
 	sock(90.0, 32.0)
-	lines = {"@Cal": [[["Cal", "Zzz. (He gives you a thumbs up. He doesn't wake up to do it.)"]]], "@The Zipper": [[["The Zipper", "I'm NOT stuck. I'm THINKING."]]]}
-	fixes = {"@Cal": {"vacuum": [["Cal", "Zzz. Bit to the left. Zzz."]], "iron": [["Cal", "Zzz. Lovely. Zzz."]], "duster": ["You do under his nose. Nothing. You do it again. He eats a bit of it."], "spray": [["Cal", "Zzz. (He puts an umbrella up. You don't know where he got it.)"]]}, "@The Zipper": {"spray": [["The Zipper", "Oh, you ANGEL. It's my teeth. I've got sixty thousand, and they all ache."]]}}
+	lines = {"@Cal": [[["Cal", "Zzz. (He gives you a thumbs up. He doesn't wake up to do it.)"]]], "@The Zipper": [[["The Zipper", "I'm not stuck. I'm thinking."]]]}
+	fixes = {"@Cal": {"vacuum": [["Cal", "Zzz. Bit to the left. Zzz."]], "iron": [["Cal", "Zzz. Lovely. Zzz."]], "duster": ["You do under his nose. Nothing. You do it again. He eats a bit of it."], "spray": [["Cal", "Zzz. (He puts an umbrella up. You don't know where he got it.)"]]}, "@The Zipper": {"spray": [["The Zipper", "Oh, you angel. It's my teeth. I've got sixty thousand, and they all ache."]]}}
 
 
 func nooks() -> Array: return [[80, 50, 6], [62, 46, 6], [38, 44, 6], [20, 28, 5]]
@@ -129,13 +129,13 @@ func _riding(_dt: float) -> bool:
 		grow(q[2], 1.0, 0.3)
 		_done += 1
 		Sound.play("stamp" if _done % 2 else "pin", -6.0, 0.8 + _done * 0.03)
-		if _done % 5 == 2: g.bark(["\"WHEEEE,\" says The Zipper. \"I mean, STEADY.\"", "\"Mind the fluff! There's always FLUFF!\"", "Zzzzzip. It's getting warmer behind you.", "\"I've never been past HERE! Nobody's ever done up the BOTTOM!\"", "ZZZZZIP."][_done / 5 % 5], node("@The Zipper"))
+		if _done % 5 == 2: g.bark(["\"WHEEEE,\" says The Zipper. \"I mean, steady.\"", "\"Mind the fluff! There's always fluff!\"", "Zzzzzip. It's getting warmer behind you.", "\"I've never been past here! Nobody's ever done up the bottom!\"", "ZZZZZIP."][_done / 5 % 5], node("@The Zipper"))
 	return _done >= _track.size()
 
 
 func _cal(_id: String) -> void:
 	g.cam(Vector3(48, 2, 28), 52.0)
-	await g.talk(["Room 10's open. Cal's not in the bed. There's a sleeping bag ON the bed. It's moving.", "You get in. You keep getting in. There's hills in here. There's a sky, where the lining's gone."])
+	await g.talk(["Room 10's open. Cal's not in the bed. There's a sleeping bag on the bed. It's moving.", "You get in. You keep getting in. There's hills in here. There's a sky, where the lining's gone."])
 	g.cam_back()
 	await g.talk([["Cal", "Zzzzz."], ["You", "Cal?"], ["Cal", "Mm. Hi. I'm asleep."], ["You", "You're talking."], ["Cal", "I do that. Did you want something?"], ["You", "I'm meant to clean your room."], ["Cal", "'S not really a room, is it? It's more of a..."], "He waves an arm at it. There's a small moon over there. It's got somebody's socks on it.",
 		["Cal", "People think I'm lazy. It's just, I can hear it. When I'm down here. Him, or her. Them. The one downstairs. I thought, they've been asleep on their own all that time. So I come and do it with them. For company."], ["You", "That's why you're always asleep?"], ["Cal", "Somebody ought to. I only sat down for five minutes. I was doing the towels."], ["Cal", "Has somebody got my cart?"], ["You", "...Me."], ["Cal", "Does it still bite?"], ["You", "Only when it's going downhill."], ["Cal", "Aw. Zzz."],
@@ -144,7 +144,7 @@ func _cal(_id: String) -> void:
 
 func _find(id: String) -> void:
 	Sound.play("rustle")
-	await g.talk({"find0": ["It's a flashlight. It's still on. It's all on its own, and it's reading a comic. It's got as far as the last page, and it doesn't want it to end."], "find1": ["It's a cheese sandwich. It's in a bag. It's got a label on. \"CAL. EMERGENCY.\"", ["Cal", "(a long way off) Is it an EMERGENCY?"], "There's a stub of pencil in with it, worn right down, and a page off a motel notepad.", "\"11. All right. Sit down. Five minutes. C.\""], "find2": ["It's a marshmallow. It's asleep. You tuck it in your top pocket.", "It snores. It's about the size of a snore that you'd get from a marshmallow."],
+	await g.talk({"find0": ["It's a flashlight. It's still on. It's all on its own, and it's reading a comic. It's got as far as the last page, and it doesn't want it to end."], "find1": ["It's a cheese sandwich. It's in a bag. It's got a label on. \"CAL. EMERGENCY.\"", ["Cal", "(a long way off) Is it an emergency?"], "There's a stub of pencil in with it, worn right down, and a page off a motel notepad.", "\"11. All right. Sit down. Five minutes. C.\""], "find2": ["It's a marshmallow. It's asleep. You tuck it in your top pocket.", "It snores. It's about the size of a snore that you'd get from a marshmallow."],
 		"find3": ["It's a bear. He's had one ear sucked flat. He looks at you as if you've come about something else, and he's too polite to say.", ["Cal", "BARNABY?"], "It's the only time you've ever heard him wake up. It's for about a second."]}[id])
 
 
@@ -156,30 +156,30 @@ func _stars(_id: String) -> void:
 
 
 func _zip(_id: String) -> void:
-	await g.talk([["The Zipper", "I'm not STUCK."], ["You", "You haven't moved."], ["The Zipper", "It's a big JOB. It's four hundred miles! And every time I get going, somebody says \"ow\", and I've got a bit of their PAJAMAS."], ["The Zipper", "...It's dark down there. I've never been to the bottom. What if there's a... what if there's a FOOT?"], ["You", "I'll come with you."], ["The Zipper", "Will you? Will you sit on me? Hold on to the tag. If I shut my eyes, you're DRIVING."]])
+	await g.talk([["The Zipper", "I'm not stuck."], ["You", "You haven't moved."], ["The Zipper", "It's a big job. It's four hundred miles! And every time I get going, somebody says \"ow\", and I've got a bit of their pajamas."], ["The Zipper", "...It's dark down there. I've never been to the bottom. What if there's a... what if there's a foot?"], ["You", "I'll come with you."], ["The Zipper", "Will you? Will you sit on me? Hold on to the tag. If I shut my eyes, you're driving."]])
 	Sound.play("creak")
 
 
 func _bottom(_id: String) -> void:
 	after("bag_ride")
-	await g.talk([["The Zipper", "I DID it! I'm at the BOTTOM! There's nothing DOWN here! It's just WARM!"], "It is, too. It's warm like the inside of a loaf. The draft's gone. Way back up the valley, Cal turns over, and says \"ahh\".", ["The Zipper", "Hang on. That's funny. There's another set of teeth."], ["You", "Where?"], ["The Zipper", "On the OUTSIDE. All down the edge. They don't go to anything. They look as if they're waiting for..."], "It stops.",
-		["The Zipper", "I'm half a ZIPPER."]])
+	await g.talk([["The Zipper", "I did it! I'm at the bottom! There's nothing down here! It's just warm!"], "It is, too. It's warm like the inside of a loaf. The draft's gone. Way back up the valley, Cal turns over, and says \"ahh\".", ["The Zipper", "Hang on. That's funny. There's another set of teeth."], ["You", "Where?"], ["The Zipper", "On the outside. All down the edge. They don't go to anything. They look as if they're waiting for..."], "It stops.",
+		["The Zipper", "I'm half a zipper."]])
 	var i := await g.ask("You", "(It's taking this quite hard. It's got a lot of teeth to grit.)", ["\"Since when?\"", "\"Which half?\"", "\"Half of something big, though.\""])
 	G.flags["said_bag"] = i
-	await g.talk([[["The Zipper", "Since JUST NOW! I was fine till I got to the BOTTOM!"]], [["The Zipper", "I'd always thought, the GOOD half."]], [["The Zipper", "...Look at the SIZE of me. And that's only HALF."]]][i])
+	await g.talk([[["The Zipper", "Since just now! I was fine till I got to the bottom!"]], [["The Zipper", "I'd always thought, the good half."]], [["The Zipper", "...Look at the size of me. And that's only half."]]][i])
 
 
 func _spare(_id: String) -> void:
 	g.cam(node("spare"), 14.0)
 	await g.talk(["It's another pillow. It's never been slept on. It's been plumped, though. It's been plumped every night, for a hundred and eleven years.", "There's a ribbon around it, and there's a label. The writing's as big as you are.", "\"FOR WHEN THEY GET HERE.\""])
 	Sound.play("chime")
-	await g.talk(["You think about it. You've got your hand on the zipper, the half that doesn't go to anything.", "It's not a sleeping bag. It's ONE of a sleeping bag.", ["You", "...They zip TOGETHER."]])
+	await g.talk(["You think about it. You've got your hand on the zipper, the half that doesn't go to anything.", "It's not a sleeping bag. It's one of a sleeping bag.", ["You", "...They zip together."]])
 	g.cam_back()
 
 
 func _tell(_id: String) -> void:
-	await g.talk([["You", "Cal. CAL. It's a double."], ["Cal", "Mm?"], ["You", "The bag. There's another half. They zip together. It's not meant to wake up and GO. It's meant to scoot OVER."], ["Cal", "...Oh, yeah."], ["You", "Did you KNOW?"], ["Cal", "I thought everyone knew. That's why it's on the one side."], "You think about it. It is. It's right over on the one side. It's been right over on the one side of the valley since 1911. It's left room.",
-		["Cal", "Zzz."], ["Cal", "Somebody'll have to tell it that it's ALLOWED, though. It'll only worry."], ["Cal", "Zzz. You'd be good."]])
+	await g.talk([["You", "Cal. Cal. It's a double."], ["Cal", "Mm?"], ["You", "The bag. There's another half. They zip together. It's not meant to wake up and go. It's meant to scoot over."], ["Cal", "...Oh, yeah."], ["You", "Did you know?"], ["Cal", "I thought everyone knew. That's why it's on the one side."], "You think about it. It is. It's right over on the one side. It's been right over on the one side of the valley since 1911. It's left room.",
+		["Cal", "Zzz."], ["Cal", "Somebody'll have to tell it that it's allowed, though. It'll only worry."], ["Cal", "Zzz. You'd be good."]])
 	after("bag_tell")
 
 

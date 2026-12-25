@@ -17,7 +17,7 @@ var _dark := false # the light's out
 var _told := false
 const BUSES := [205.0, 278.0, 338.0] # which way out they are, from the lamp
 ## Who else is out there, if the light goes that way: [which way, what, how it's made, how big, how high, which way it's facing, what's said]. None of them's in the book.
-const OUT := [[242.0, "d_whaletail", {}, 0.8, 1.0, 30.0, "There's a whale asleep in the cloud, head down. \"Do you MIND?\" says the tail."],
+const OUT := [[242.0, "d_whaletail", {}, 0.8, 1.0, 30.0, "There's a whale asleep in the cloud, head down. \"Do you mind?\" says the tail."],
 	[308.0, "d_moon", {}, 2.0, -5.0, 20.0, "It's the Moon, in the middle of getting changed. You both say sorry."],
 	[176.0, "d_rowboat", {}, 2.0, 1.0, 60.0, "There's a boat out there, with nobody in it. \"Any luck?\" you shout. There's a wait. \"THURSDAY,\" shouts the boat. \"I threw it in again.\""],
 	[18.0, "d_quilthill", {}, 1.0, 0.0, 0.0, "The cloud's got a hill in it. The light goes over it, and the hill turns over, and pulls some more cloud up."]]
@@ -98,7 +98,7 @@ func build() -> void:
 	_moth.set_meta("always", true)
 	_moth.position.y = 1.4
 	_moth.visible = false
-	lines = {"@Otis": [[["Otis", "Evening. Is it? Yes. Evening."]]], "@The Punchline": [[["The Punchline", "Wait for it."]]], "@Tuesday's Sleep": [[["Tuesday's Sleep", "Mmf. I'm early for NEXT Tuesday."]]], "@The Right Thing To Say": [[["The Right Thing To Say", "Oh, you look WELL. See? I'm good at this."]]]}
+	lines = {"@Otis": [[["Otis", "Evening. Is it? Yes. Evening."]]], "@The Punchline": [[["The Punchline", "Wait for it."]]], "@Tuesday's Sleep": [[["Tuesday's Sleep", "Mmf. I'm early for next Tuesday."]]], "@The Right Thing To Say": [[["The Right Thing To Say", "Oh, you look well. See? I'm good at this."]]]}
 	fixes = {"@Otis": {"duster": [["Otis", "Ha! You'll wake the... there's nobody asleep. Carry on."]], "iron": [["Otis", "Nobody's ever seen this shirt from the front, you know. The desk's in the way."]]}}
 
 
@@ -200,7 +200,7 @@ func _guiding(dt: float) -> bool:
 	if g.busy > 0: return false
 	if not _told and _t > 1.0:
 		_told = true
-		g.bark("The moth can't believe its luck. The light's following YOU.")
+		g.bark("The moth can't believe its luck. The light's following you.")
 	var d := (you() - LAMP) * Vector3(1, 0, 1)
 	_look_out(d, dt)
 	var b := (_out(_on, 44.0) - LAMP) * Vector3(1, 0, 1)
@@ -237,7 +237,7 @@ func _look_out(d: Vector3, dt: float) -> void:
 	g.busy -= 1
 	if _found.size() < OUT.size(): return
 	await g.wait(1.5)
-	if is_instance_valid(n) and p.folk.has("Otis"): g.bark("\"That's four who aren't in the book,\" Otis shouts. \"I'll put them down as COMPANY.\"", p.folk["Otis"])
+	if is_instance_valid(n) and p.folk.has("Otis"): g.bark("\"That's four who aren't in the book,\" Otis shouts. \"I'll put them down as company.\"", p.folk["Otis"])
 
 
 func _otis(_id: String) -> void:
@@ -257,7 +257,7 @@ func _pane(id: String) -> void:
 
 func _crank(_id: String) -> void:
 	Sound.play("creak")
-	await g.talk(["Otis puts the clean glass in. It takes him four trips, and he runs all of them, in case of the bell.", "You lean on the crank. It goes \"nnnnnnn\", and then it goes \"oh, all RIGHT\"."])
+	await g.talk(["Otis puts the clean glass in. It takes him four trips, and he runs all of them, in case of the bell.", "You lean on the crank. It goes \"nnnnnnn\", and then it goes \"oh, all right\"."])
 	after("beacon_lamp")
 	Sound.play("whir")
 	await g.talk([["Otis", "She's a bit soft, that lamp. She looks at whoever's walking about. I've never been able to train it out of her."], ["Otis", "So you walk about. And I'll... I'll be here."]])
@@ -294,17 +294,17 @@ func _down() -> void:
 
 func _late(id: String) -> void:
 	Sound.play("ding", -4.0)
-	await g.talk({"@The Punchline": [["The Punchline", "Is this the... am I too late? There was a man, and he walked into a bar."], ["Otis", "When was that?"], ["The Punchline", "1987. I got stuck behind a tractor."], ["The Punchline", "He's been standing there. They've all been STANDING there."], ["You", "Go on, then."], ["The Punchline", "\"OUCH.\""], "It goes very quiet. And then you hear it. It's a long way down, under all the cloud. It's about forty people, and they've waited such a long time.", ["Otis", "Room 4. Hot water's on the left."]],
+	await g.talk({"@The Punchline": [["The Punchline", "Is this the... am I too late? There was a man, and he walked into a bar."], ["Otis", "When was that?"], ["The Punchline", "1987. I got stuck behind a tractor."], ["The Punchline", "He's been standing there. They've all been standing there."], ["You", "Go on, then."], ["The Punchline", "\"OUCH.\""], "It goes very quiet. And then you hear it. It's a long way down, under all the cloud. It's about forty people, and they've waited such a long time.", ["Otis", "Room 4. Hot water's on the left."]],
 		"@Tuesday's Sleep": [["Tuesday's Sleep", "Name of Sleep. I'm for Tuesday. I got the wrong bus."], ["Otis", "Which Tuesday?"], ["Tuesday's Sleep", "All of them. The four in the morning bit. When you lie there, and you think about a thing you said to a dentist."], ["Otis", "I had one of those last night."], ["Tuesday's Sleep", "I know, hon. I could see your light."]],
 		"@The Right Thing To Say": [["The Right Thing To Say", "Oh, thank goodness. I ran. I always run. I get there, and they're on the stairs, with their coat on, and the door's just shut."], ["The Right Thing To Say", "I'm for Otis."], ["Otis", "...It's all right. It's, um. It was a long time ago."], ["The Right Thing To Say", "I know it was. I've come all the way."]]}[id])
 
 
 func _switch(_id: String) -> void:
-	await g.talk([["Otis", "My dad did nights. Same desk. He'd come off as I was going out to school. We'd be in the door together, about as long as it takes to get through a door."], ["Otis", "He'd say, \"It's all yours.\" And I never knew what you said back. I'd say, \"Right.\" Eleven years. \"Right.\""], ["Otis", "And then he retired, and I got the desk. And there's nobody coming in the door."],
+	await g.talk([["Otis", "My dad did nights. Same desk. He'd come off as I was going out to school. We'd be in the door together, about as long as it takes to get through a door."], ["Otis", "He'd say, \"It's all yours.\" And I never knew what you said back. I'd say, \"Right.\" Twelve years. \"Right.\""], ["Otis", "And then he retired, and I got the desk. And there's nobody coming in the door."],
 		["The Right Thing To Say", "(it's very quiet, for something so round) You say, \"See you in the morning.\""], ["Otis", "..."], ["Otis", "That's it? That's all it was?"], ["The Right Thing To Say", "It's a good one. It's got everything in it."], "He looks at the switch. There's tape on it. It's his dad's writing.",
-		["Otis", "I've never turned it off. You think, there might be one more. There's ALWAYS one more. And if there isn't, then what am I... what's the night clerk FOR?"], ["You", "What happens if you turn it off?"], ["Otis", "I don't know. I'm always in bed by then."]])
+		["Otis", "I've never turned it off. You think, there might be one more. There's always one more. And if there isn't, then what am I... what's the night clerk for?"], ["You", "What happens if you turn it off?"], ["Otis", "I don't know. I'm always in bed by then."]])
 	var i := await g.ask("You", "It's a big switch. It'll want two of you.", ["\"Together. On three.\"", "\"They're all in, Otis.\"", "\"See you in the morning.\""])
-	await g.talk([[["Otis", "One. Two. ...Is it on three, or after thr"]], [["Otis", "They are, aren't they?"], ["Otis", "They're all IN."]], [["Otis", "..."], ["Otis", "See you in the morning."]]][i])
+	await g.talk([[["Otis", "One. Two. ...Is it on three, or after thr"]], [["Otis", "They are, aren't they?"], ["Otis", "They're all in."]], [["Otis", "..."], ["Otis", "See you in the morning."]]][i])
 	Sound.play("clunk", 2.0, 0.7)
 	after("beacon_switch")
 	_dark = true
@@ -315,7 +315,7 @@ func _switch(_id: String) -> void:
 		g.stage.relight()
 		g.cam(p.folk["Otis"], 9.0)
 		await g.wait(1.4)
-	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "Something soft goes past your ear. It's the moth. It goes around once, looking for the light. Then it sits down on Otis.", ["Otis", "...I'm not even ON."], "It doesn't seem to agree."])
+	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "Something soft goes past your ear. It's the moth. It goes around once, looking for the light. Then it sits down on Otis.", ["Otis", "...I'm not even on."], "It doesn't seem to agree."])
 	p.glow = 0.4
 	p.light["se"] = 0.8
 	g.stage.relight()

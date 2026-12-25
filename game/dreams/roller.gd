@@ -64,7 +64,7 @@ func build() -> void:
 	for q: Array in [[84, 40], [6, 60], [80, 16], [10, 8], [30, 72]]: add("tree", q[0], q[1], q[0] * 9, {"n": int(q[0]) % 3}, {"s": 1.7, "solid": true})
 	bed(44, 41, 45, "5a5a3a", true)
 	sock(7.4, 71.0)
-	lines = {"@June": [[["June", "Somebody has waxed this. By HAND. ...It's not a compliment. It's a finding."]]], "@The Judges": [["Three lamps with clipboards. They're looking at your shoes."], ["There's a card under the desk with dust on it. It's got a 6 on. You don't think that it's ever been held up."]], "ball": ["It's very slowly looking at everybody. It's done you twice."]}
+	lines = {"@June": [[["June", "Somebody has waxed this. By hand. ...It's not a compliment. It's a finding."]]], "@The Judges": [["Three lamps with clipboards. They're looking at your shoes."], ["There's a card under the desk with dust on it. It's got a 6 on. You don't think that it's ever been held up."]], "ball": ["It's very slowly looking at everybody. It's done you twice."]}
 	fixes = {"@June": {"duster": [["June", "Four out of ten. No follow-through."]], "spray": [["June", "Lemon. How brave."]]}}
 	_next = 0
 	_along = 0.0
@@ -137,13 +137,13 @@ func _june(_id: String) -> void:
 	g.cam(Vector3(44, 5, 34), 42.0)
 	await g.talk(["Room 9 has a carpet, a lamp and a pants press. June gave it two stars.", "Tonight it's got a roller rink in it as big as a lake, and somebody's left their skates out. You could rent out the insides."])
 	g.cam_back()
-	await g.talk([["June", "You're late. Six out of ten. The entrance had promise."], ["You", "Are you going to skate?"], ["June", "I'm REVIEWING it."], ["June", "The lighting is pleasant. The music has a tune. There is a rail, which I have leaned on, and it's a perfectly good rail."],
-		["You", "But have you been on it?"], ["June", "I don't go ON things. If you go on things you can't see them properly."], ["June", "The floor, I'll tell you now, is a disgrace. It's covered in glitter. One star."], ["You", "If I clear it up?"], ["June", "Then I'd be forced to look at it again."]])
+	await g.talk([["June", "You're late. Six out of ten. The entrance had promise."], ["You", "Are you going to skate?"], ["June", "I'm reviewing it."], ["June", "The lighting is pleasant. The music has a tune. There is a rail, which I have leaned on, and it's a perfectly good rail."],
+		["You", "But have you been on it?"], ["June", "I don't go on things. If you go on things you can't see them properly."], ["June", "The floor, I'll tell you now, is a disgrace. It's covered in glitter. One star."], ["You", "If I clear it up?"], ["June", "Then I'd be forced to look at it again."]])
 
 
 func _glitter(id: String) -> void:
 	Sound.play("vacuum", -6.0)
-	g.bark(["Up it goes. The vacuum's got a disco in it now.", "Some of that was sequins. One was a tooth.", "Done. It's very slippery underneath. Oh. It's VERY slippery."][clampi(so_many("roller_glitter"), 0, 2)])
+	g.bark(["Up it goes. The vacuum's got a disco in it now.", "Some of that was sequins. One was a tooth.", "Done. It's very slippery underneath. Oh. It's very slippery."][clampi(so_many("roller_glitter"), 0, 2)])
 	await g.wait(0.6)
 
 
@@ -159,13 +159,13 @@ func _hoops(_dt: float) -> bool:
 		_next += 1
 		Sound.play("chime", -4.0, 0.8 + _next * 0.08)
 		g.ui.goal("Skate through eight hoops", "%d of 8." % _next)
-		if _next in [2, 4, 6]: g.bark({2: "I've got wheels on. When did I get wheels on?", 4: "Wheee. I mean, housekeeping.", 6: "There's a lamp clapping. There's a lamp CLAPPING."}[_next])
+		if _next in [2, 4, 6]: g.bark({2: "I've got wheels on. When did I get wheels on?", 4: "Wheee. I mean, housekeeping.", 6: "There's a lamp clapping. There's a lamp clapping."}[_next])
 	return _next >= 8
 
 
 func _hooped(_id: String) -> void:
 	Sound.play("cheer")
-	await g.talk([["June", "(from the rail) SEVEN!"], ["June", "And a half."], "She's written it down. She's looking at it as if somebody else had.", "One of the lamps has put a card up, too. 4.5. That seems a bit mean. It's clapping so hard that its shade's come loose, though."])
+	await g.talk([["June", "(from the rail) seven!"], ["June", "And a half."], "She's written it down. She's looking at it as if somebody else had.", "One of the lamps has put a card up, too. 4.5. That seems a bit mean. It's clapping so hard that its shade's come loose, though."])
 
 
 func _ask(_id: String) -> void:
@@ -182,14 +182,14 @@ func _pair(dt: float) -> bool:
 	var near_ := you().distance_to(at("@June")) < Settings.by(6.5, 5.0)
 	if near_: _near += dt * (1.0 if g.robot == null else 8.0)
 	var was := int(_near / 4.0)
-	g.ui.goal("Stay with June", ["She's holding on to nothing, with both hands.", "She's let go of the notebook.", "She's humming.", "She's gone BACKWARDS.", "She's stopped looking at the judges."][mini(int(_near / 3.2), 4)] if near_ else ["Catch up! She's off!", "She's looking around for you.", "She's doing a slow bit. It's so you can catch up.", "She's left a gap. It's you-shaped."][int(_near / 3.2) % 4])
+	g.ui.goal("Stay with June", ["She's holding on to nothing, with both hands.", "She's let go of the notebook.", "She's humming.", "She's gone backwards.", "She's stopped looking at the judges."][mini(int(_near / 3.2), 4)] if near_ else ["Catch up! She's off!", "She's looking around for you.", "She's doing a slow bit. It's so you can catch up.", "She's left a gap. It's you-shaped."][int(_near / 3.2) % 4])
 	if int(_near / 4.0) != was: Sound.play("chime", -8.0)
 	return _near >= 16.0
 
 
 func _paired(_id: String) -> void:
 	Sound.play("cheer")
-	await g.talk(["She does a thing at the end. It's half a spin, and half a sneeze, and she lands it.", ["June", "HA!"], ["June", "...Did you SEE that? Did anybody SEE that?"], "Three lamps have put down their pencils."])
+	await g.talk(["She does a thing at the end. It's half a spin, and half a sneeze, and she lands it.", ["June", "Ha!"], ["June", "...Did you see that? Did anybody see that?"], "Three lamps have put down their pencils."])
 
 
 ## What all three of them are holding up.
@@ -210,9 +210,9 @@ func _cup() -> void:
 
 func _marks(_id: String) -> void:
 	await _card("5.5", 0.5)
-	await g.talk(["Five point five. Five point five. Five point five.", ["June", "..."], ["You", "June. How was it?"], ["June", "The left foot was slow. The arms were frankly agricultural."], ["You", "No. How WAS it?"], ["June", "..."], ["June", "It was the best four minutes I've had since I was nine years old."]])
+	await g.talk(["Five point five. Five point five. Five point five.", ["June", "..."], ["You", "June. How was it?"], ["June", "The left foot was slow. The arms were frankly agricultural."], ["You", "No. How was it?"], ["June", "..."], ["June", "It was the best four minutes I've had since I was nine years old."]])
 	Sound.play("paper")
-	await g.talk(["There's a small cough. One of the lamps is holding its card closer to the light. There's small print along the bottom. It's the rules.", ["You", "June. When you were nine. What did you think it was out of?"], ["June", "Ten. Everything's out of ten."], ["You", "It's out of SIX."], ["June", "...It's out of WHAT?"]])
+	await g.talk(["There's a small cough. One of the lamps is holding its card closer to the light. There's small print along the bottom. It's the rules.", ["You", "June. When you were nine. What did you think it was out of?"], ["June", "Ten. Everything's out of ten."], ["You", "It's out of six."], ["June", "...It's out of what?"]])
 	Sound.play("whoosh", -4.0, 0.7)
 	_cup()
 	var c := node("cup")
@@ -222,16 +222,16 @@ func _marks(_id: String) -> void:
 	await g.wait(1.7)
 	g.stage.shake = 0.4
 	Sound.play("boom", -4.0, 1.4)
-	await g.talk(["The lamps have got something out from under the desk. It took all three of them. It's gray with dust, and it's got a name on it.", ["June", "That's MY name."], g.cam_back, ["June", "I didn't wait for the end. I saw the cards, and I went home on the BUS. I had my skates on. I told everybody it was HILLS."],
-		["June", "Fifty years. I've given the whole WORLD five and a half, and I thought I was being HARD on it."]])
+	await g.talk(["The lamps have got something out from under the desk. It took all three of them. It's gray with dust, and it's got a name on it.", ["June", "That's my name."], g.cam_back, ["June", "I didn't wait for the end. I saw the cards, and I went home on the bus. I had my skates on. I told everybody it was hills."],
+		["June", "Fifty years. I've given the whole world five and a half, and I thought I was being hard on it."]])
 	g.cam_back()
 	var i := await g.ask("June", "I seem to have a card here. I seem to have written on it. What does it say?", ["Eleven.", "\"Whee.\"", "Just the star. Just one big star."])
 	Sound.play("win")
-	await g.talk([["June", ["ELEVEN! Out of SIX! It isn't even ALLOWED!", "\"Whee.\" With a period. I'll stand by that.", "One star. It's THIS big. I've drawn around the PLATE."][i]], "The lamps look at each other. There's one card they've never had out. They blow the dust off it."])
+	await g.talk([["June", ["ELEVEN! Out of six! It isn't even allowed!", "\"Whee.\" With a period. I'll stand by that.", "One star. It's this big. I've drawn around the plate."][i]], "The lamps look at each other. There's one card they've never had out. They blow the dust off it."])
 	await _card("6.0", 0.3)
 	Sound.play("cheer", -2.0)
 	_glitz()
-	await g.talk([["June", "...Well, that's just silly. The left foot was SLOW."], "She doesn't tell them to take it down.", ["June", "Would you see to the bed? I've got it booked till closing."]])
+	await g.talk([["June", "...Well, that's just silly. The left foot was slow."], "She doesn't tell them to take it down.", ["June", "Would you see to the bed? I've got it booked till closing."]])
 
 
 ## It was all still up there, in the ball.

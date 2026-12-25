@@ -23,7 +23,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "flo", "goal": "Find Flo", "sub": "Bottom of the mountain. She's doing her laces.", "at": "@Flo", "do": _flo},
-		{"id": "folds", "goal": "Iron a way up", "sub": "It's a very big sheet, and nobody's pressed it.", "at": ["fold0", "fold1", "fold2"], "tool": "iron", "do": _press, "no": {"vacuum": "You've got a corner of a mountain up the hose. Let go. LET GO.", "spray": "Damp. That's half the job. It's the half before ironing.", "duster": "It's a cliff. It's a clean cliff."}},
+		{"id": "folds", "goal": "Iron a way up", "sub": "It's a very big sheet, and nobody's pressed it.", "at": ["fold0", "fold1", "fold2"], "tool": "iron", "do": _press, "no": {"vacuum": "You've got a corner of a mountain up the hose. Let go. Let go.", "spray": "Damp. That's half the job. It's the half before ironing.", "duster": "It's a cliff. It's a clean cliff."}},
 		{"id": "mitten", "goal": "Ask about the lift", "sub": "The operator's on the third shelf up. They're knitted.", "at": "@The Left Mitten", "do": _mitten},
 		{"id": "top", "goal": "Go and stand at the top", "sub": "Flo's got there first. She doesn't look pleased.", "at": "@Flo", "do": _top},
 		{"id": "right", "goal": "Find out who's waving", "sub": "Somebody's holding the lift door, by the lodge.", "at": "@The Right Mitten", "do": _right},
@@ -75,7 +75,7 @@ func build() -> void:
 	bed(64.0, 85.0, 90, "c8303a", true)
 	sock(7.0, 29.6)
 	lines = {"@Flo": [[["Flo", "Boots. Socks. Other socks. Up."]]], "@The Left Mitten": [[["The Left Mitten", "Thumb inside the vehicle at all times."]]], "@The Right Mitten": [[["The Right Mitten", "Mind the door. I can't let go of it."]]], "fold0": ["It's got a hem. It's about a mile long."]}
-	fixes = {"@Flo": {"iron": [["Flo", "Careful! These are WICKING!"]]}, "@The Left Mitten": {"vacuum": [["The Left Mitten", "I'm not fluff! I'm KNITWEAR!"]], "spray": [["The Left Mitten", "Now I'm going to smell like a wet dog. Thanks."]]}}
+	fixes = {"@Flo": {"iron": [["Flo", "Careful! These are wicking!"]]}, "@The Left Mitten": {"vacuum": [["The Left Mitten", "I'm not fluff! I'm knitwear!"]], "spray": [["The Left Mitten", "Now I'm going to smell like a wet dog. Thanks."]]}}
 
 
 func after(id: String) -> void:
@@ -138,7 +138,7 @@ func _flo(_id: String) -> void:
 	g.cam(Vector3(26, 10, 28), 56.0)
 	await g.talk(["Room 7's bed has been slept in. It's been slept in by a mountain.", "It goes up in shelves, all of it cotton, and there's a hem along the top with the sunset caught in it."])
 	g.cam_back()
-	await g.talk([["Flo", "An IRON! Is that an IRON? I've got crampons, I've got rope, I've got a whistle. I don't have an iron."], ["You", "How far up is the top?"], ["Flo", "That's what's funny! I've been up it four times tonight. I get there, I've got my hand on it, and there's another bit. There wasn't before. I'd have NOTICED."],
+	await g.talk([["Flo", "An iron! Is that an iron? I've got crampons, I've got rope, I've got a whistle. I don't have an iron."], ["You", "How far up is the top?"], ["Flo", "That's what's funny! I've been up it four times tonight. I get there, I've got my hand on it, and there's another bit. There wasn't before. I'd have noticed."],
 		["Flo", "So I come down and start again. Properly. You've got to earn it."], ["You", "What do you do when you get there?"], ["Flo", "...How do you mean?"], "She's off. You can hear the whistle."])
 
 
@@ -147,12 +147,12 @@ func _press(id: String) -> void:
 	g.stage.shake = 0.3
 	g.bark({"fold0": "Hot iron, long hem. There's a staircase under it.", "fold1": "It went flat with a sigh. An actual sigh.", "fold2": "Hospital corners at four thousand feet."}[id])
 	await g.wait(0.7)
-	if so_many("mountain_folds") == 2 and not s.rounds.on(key): await g.talk(["You've ironed some bacon, an ocean, a tablecloth and a canyon. It's the first actual SHEET you've done all week."])
+	if so_many("mountain_folds") == 2 and not s.rounds.on(key): await g.talk(["You've ironed some bacon, an ocean, a tablecloth and a canyon. It's the first actual sheet you've done all week."])
 
 
 func _mitten(_id: String) -> void:
-	await g.talk([["The Left Mitten", "Lift's open. Lift's always open. Nobody ever takes it. They've all got to EARN it."], ["You", "Are you all right?"], ["The Left Mitten", "I'm a mitten. There's two of us. She went up to do the summit end, the day we opened, and I do this end."], ["The Left Mitten", "We wave. Well. I wave. I've never been sure that isn't just the wind, up there."],
-		["You", "Why don't you go up?"], ["The Left Mitten", "Who'd work the LEVER?"], ["You", "I'll take one to the top, please."], ["The Left Mitten", "A passenger? A PASSENGER! Stand on the line! Thumb inside!"], ["The Left Mitten", "And when you're up there, could you look and see if there's anybody? ...Only don't tell me, if there isn't."]])
+	await g.talk([["The Left Mitten", "Lift's open. Lift's always open. Nobody ever takes it. They've all got to earn it."], ["You", "Are you all right?"], ["The Left Mitten", "I'm a mitten. There's two of us. She went up to do the summit end, the day we opened, and I do this end."], ["The Left Mitten", "We wave. Well. I wave. I've never been sure that isn't just the wind, up there."],
+		["You", "Why don't you go up?"], ["The Left Mitten", "Who'd work the lever?"], ["You", "I'll take one to the top, please."], ["The Left Mitten", "A passenger? A passenger! Stand on the line! Thumb inside!"], ["The Left Mitten", "And when you're up there, could you look and see if there's anybody? ...Only don't tell me, if there isn't."]])
 	Sound.play("clunk")
 	after("mountain_mitten")
 	g.stage.want_zoom = 34.0
@@ -167,21 +167,21 @@ func _top(_id: String) -> void:
 	g.cam(Vector3(10, 14, 6), 32.0)
 	slide(_more, Vector3(_more.position.x, MORE, _more.position.z), 1.6)
 	await g.wait(1.8)
-	await g.talk(["There's a noise like somebody shaking out a sheet. Behind the lodge, there's suddenly a bit more.", ["Flo", "It's done it AGAIN! I was AT it! It must be able to see me coming!"]])
+	await g.talk(["There's a noise like somebody shaking out a sheet. Behind the lodge, there's suddenly a bit more.", ["Flo", "It's done it again! I was at it! It must be able to see me coming!"]])
 	g.cam_back()
-	await g.talk([["You", "Flo. How long did you stop here for?"], ["Flo", "I touched it."], ["You", "And did you look?"], ["Flo", "At what?"], "The mountain's gone very still. It's the way somebody goes still when they've cooked, and you've put your coat on.", ["You", "I think it thinks you didn't like it."], ["Flo", "...What, so it does me a bit EXTRA?"]])
+	await g.talk([["You", "Flo. How long did you stop here for?"], ["Flo", "I touched it."], ["You", "And did you look?"], ["Flo", "At what?"], "The mountain's gone very still. It's the way somebody goes still when they've cooked, and you've put your coat on.", ["You", "I think it thinks you didn't like it."], ["Flo", "...What, so it does me a bit extra?"]])
 
 
 func _right(_id: String) -> void:
-	await g.talk([["The Right Mitten", "Can't stop. Door. If I let go, the whole lift goes to sleep."], ["You", "There's somebody at the bottom who waves at you."], ["The Right Mitten", "...There IS?"],
-		["The Right Mitten", "Eleven o'clock, every day, I do a wave. I've never been sure about the other end. I thought it might be a flag."], ["You", "Why don't you go and look?"], ["The Right Mitten", "Who'd hold the DOOR?"]])
+	await g.talk([["The Right Mitten", "Can't stop. Door. If I let go, the whole lift goes to sleep."], ["You", "There's somebody at the bottom who waves at you."], ["The Right Mitten", "...There is?"],
+		["The Right Mitten", "Eleven o'clock, every day, I do a wave. I've never been sure about the other end. I thought it might be a flag."], ["You", "Why don't you go and look?"], ["The Right Mitten", "Who'd hold the door?"]])
 	var i := await g.ask("You", "(Flo's doing up her boots again. She's got one foot on the next bit.)", ["\"Flo. Can you hold a door?\"", "\"Flo's very strong.\"", "\"You'd have to sit still for ages. Nobody could.\""])
-	await g.talk([[["Flo", "I can hold a door! I've held a TENT! For how long?"]], [["Flo", "I AM very strong! What are we lifting?"]], [["Flo", "WHO couldn't? I could sit still! I could sit still for the COUNTY!"]]][i] + [["You", "Till they've said hello properly. You do it with your foot. From the bench."], ["Flo", "From the... That's sitting. That's sitting DOWN."], ["The Right Mitten", "It's a seated position, yes."]])
+	await g.talk([[["Flo", "I can hold a door! I've held a tent! For how long?"]], [["Flo", "I AM very strong! What are we lifting?"]], [["Flo", "Who couldn't? I could sit still! I could sit still for the county!"]]][i] + [["You", "Till they've said hello properly. You do it with your foot. From the bench."], ["Flo", "From the... That's sitting. That's sitting down."], ["The Right Mitten", "It's a seated position, yes."]])
 
 
 ## She's said it herself. If she says "right then", stand on her foot.
 class Foot extends Mini:
-	const SAID := [["Ooh. That's a nice cloud.", 0], ["Right then!", 1], ["Is that a BIRD?", 0], ["Well!", 1], ["Right you are, bird.", 0], ["I'll just...", 1], ["It goes on a bit, doesn't it? The view.", 0], ["Right... hand side. Look. A goat.", 0], ["Shall we?", 1], ["You can see all the way down.", 0], ["Ri...", 1], ["...", 0], ["...Oh.", 0]]
+	const SAID := [["Ooh. That's a nice cloud.", 0], ["Right then!", 1], ["Is that a bird?", 0], ["Well!", 1], ["Right you are, bird.", 0], ["I'll just...", 1], ["It goes on a bit, doesn't it? The view.", 0], ["Right... hand side. Look. A goat.", 0], ["Shall we?", 1], ["You can see all the way down.", 0], ["Ri...", 1], ["...", 0], ["...Oh.", 0]]
 	var n := 0
 	var clock := 0.0
 	var good := 0
@@ -209,11 +209,11 @@ class Foot extends Mini:
 		if SAID[n][1] == 1 and clock > 0.12:
 			good += 1
 			ups += 1
-			_tell(["Down she goes.", "\"Ow. Thank you.\"", "She sat. She actually sat.", "\"Yes. All right. YES.\"", "\"I only LEANED!\""][ups % 5], "land")
+			_tell(["Down she goes.", "\"Ow. Thank you.\"", "She sat. She actually sat.", "\"Yes. All right. Yes.\"", "\"I only leaned!\""][ups % 5], "land")
 			_next()
 		else:
 			hop = 0.7
-			_tell("\"OW! I was only LOOKING!\"", "squeak")
+			_tell("\"OW! I was only looking!\"", "squeak")
 
 	func _tell(words: String, noise: String) -> void:
 		said = words
@@ -284,11 +284,11 @@ func _sit(_id: String) -> void:
 	Sound.music("")
 	await g.play(Foot.new({}))
 	await g.wait(1.2)
-	await g.talk(["It's very quiet. You can see all of it. The shelves, the pines, the little red mittens coming up in a line.", ["Flo", "Who put THAT there?"]])
+	await g.talk(["It's very quiet. You can see all of it. The shelves, the pines, the little red mittens coming up in a line.", ["Flo", "Who put that there?"]])
 	Sound.play("sleep", -6.0, 0.8)
 	slide(_more, Vector3(_more.position.x, -9.0, _more.position.z), 3.2)
 	await g.wait(1.6)
-	await g.talk(["The hem comes down soft all around, and stays down. There isn't any more of it.", ["Flo", "It's stopped. What did I DO?"], ["You", "Nothing. I think that was it."]])
+	await g.talk(["The hem comes down soft all around, and stays down. There isn't any more of it.", ["Flo", "It's stopped. What did I do?"], ["You", "Nothing. I think that was it."]])
 	Sound.music("mountain")
 	g.stage.shake = 0.3
 	await g.talk(["Then, a long way underneath, the whole mountain moves. Just a bit. The way a knee does.", ["Flo", "Did you feel that?"], ["You", "Somebody getting comfy."]])
@@ -298,7 +298,7 @@ func _sit(_id: String) -> void:
 
 
 func _sled(_id: String) -> void:
-	await g.talk([["The Right Mitten", "Going DOWN? I've only ever done UP. What if it's a flag?"], "She's got a suitcase. It's a glove box."])
+	await g.talk([["The Right Mitten", "Going down? I've only ever done up. What if it's a flag?"], "She's got a suitcase. It's a glove box."])
 	if p.things.has("@The Right Mitten"): p.remove("@The Right Mitten")
 	await g.play(Small.Sled.new({"head": "All the way down", "what": "Mittens"}))
 	Sound.play("land")
@@ -306,10 +306,10 @@ func _sled(_id: String) -> void:
 	after("mountain_sled")
 	g.put_you(Vector3(69.0, 0, 83.6), 60)
 	await g.ui.fade(0.0, 0.5, Color.WHITE)
-	await g.talk([["The Left Mitten", "...It WAS you waving."], ["The Right Mitten", "Every day, you silly thing. Eleven o'clock."]])
+	await g.talk([["The Left Mitten", "...It was you waving."], ["The Right Mitten", "Every day, you silly thing. Eleven o'clock."]])
 	_fold(0.9)
 	await g.wait(1.0)
-	await g.talk(["They don't shake hands. They sort of fold up together, the way you'd put them in a drawer.", ["Flo", "I came down on the lift. I sat the whole WAY."]])
+	await g.talk(["They don't shake hands. They sort of fold up together, the way you'd put them in a drawer.", ["Flo", "I came down on the lift. I sat the whole way."]])
 
 
 ## They look the same as ever, only pleased.

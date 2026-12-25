@@ -63,8 +63,8 @@ func build() -> void:
 	for i in 14: add("d_cloudbank", fmod(i * 27.7, 96.0), fmod(i * 17.3, 72.0), i * 40, {}, {"s": 0.8 + (i % 3) * 0.2}).position.y = -13.0 - (i % 3) * 2.0
 	bed(78.6, 27.6, 0, "1f6a66", true)
 	sock(17.0, 32.8)
-	lines = {"@Nell": [[["Nell", "One moment, caller. ...That's the elevator, sugar, not you."]]], "@The Penguin": [[["The Penguin", "It's perfect. Are these shorts all right?"]]], "@The Cactus": [[["The Cactus", "Dry as a bone. Oh, that's NICE."]]], "@The Deckchair": [[["The Deckchair", "Sit down! Go on! Sit!"]]], "@The Owl": [[["The Owl", "I'm in a meeting. It's with a mouse."]]]}
-	fixes = {"@Nell": {"duster": [["Nell", "Ha! Oh! You've disconnected BOLIVIA!"]]}, "@The Cactus": {"spray": [["The Cactus", "Not a DROP more. I'll be up all night."]]}, "@The Deckchair": {"iron": [["The Deckchair", "Ooh, get the crease. Left a bit."]]}}
+	lines = {"@Nell": [[["Nell", "One moment, caller. ...That's the elevator, sugar, not you."]]], "@The Penguin": [[["The Penguin", "It's perfect. Are these shorts all right?"]]], "@The Cactus": [[["The Cactus", "Dry as a bone. Oh, that's nice."]]], "@The Deckchair": [[["The Deckchair", "Sit down! Go on! Sit!"]]], "@The Owl": [[["The Owl", "I'm in a meeting. It's with a mouse."]]]}
+	fixes = {"@Nell": {"duster": [["Nell", "Ha! Oh! You've disconnected Bolivia!"]]}, "@The Cactus": {"spray": [["The Cactus", "Not a drop more. I'll be up all night."]]}, "@The Deckchair": {"iron": [["The Deckchair", "Ooh, get the crease. Left a bit."]]}}
 
 
 func _stand(i: int, on: int) -> void:
@@ -144,26 +144,26 @@ func _nell(_id: String) -> void:
 	g.cam(Vector3(50, 0, 40), 54.0)
 	await g.talk(["Room 3 goes \"ding\". There's a gate across it. It's brass.", "It's a building with no building in it. It's only the floors. There's one with a beach on. There's one that's snowing."])
 	g.cam_back()
-	await g.talk([["Nell", "Yawning Gap, hold the line. Yawning Gap, hold the line. Yawning G... oh, it's YOU, sugar. Which floor?"], ["You", "What have you got?"], ["Nell", "All of them. I've been putting people through to all of these for thirty years. I'd never SEEN them. Isn't the snow WHITE?"], ["You", "Have you been up?"], ["Nell", "Me? I'm on the BOARD."],
-		["Nell", "You couldn't take these four? They've been standing there since the gate opened. They won't say where. They just keep giving me HINTS."]])
+	await g.talk([["Nell", "Yawning Gap, hold the line. Yawning Gap, hold the line. Yawning G... oh, it's you, sugar. Which floor?"], ["You", "What have you got?"], ["Nell", "All of them. I've been putting people through to all of these for thirty years. I'd never seen them. Isn't the snow white?"], ["You", "Have you been up?"], ["Nell", "Me? I'm on the board."],
+		["Nell", "You couldn't take these four? They've been standing there since the gate opened. They won't say where. They just keep giving me hints."]])
 
 
 func _rider(id: String) -> void:
 	var i := RIDERS.find(id.substr(1))
-	await g.talk([["The Penguin", "Excuse me. I've come as I am. I was told there'd be ice."], ["The Penguin", "I don't mean in a drink."]] if i == 0 else [["The Cactus", "It's this weather. I can feel it in my roots. I want it hot, and I want it DULL."], ["The Cactus", "It's all right. I've got a coat."]] if i == 1
-		else [["The Deckchair", "Can you hear it? In my canvas? It goes in, and it goes out."], ["The Deckchair", "I've never been. I've only been in a SHED."]] if i == 2 else [["The Owl", "I'm looking for somewhere tall, where one can be asked questions."], ["The Owl", "And no palm trees. One slides off."]])
+	await g.talk([["The Penguin", "Excuse me. I've come as I am. I was told there'd be ice."], ["The Penguin", "I don't mean in a drink."]] if i == 0 else [["The Cactus", "It's this weather. I can feel it in my roots. I want it hot, and I want it dull."], ["The Cactus", "It's all right. I've got a coat."]] if i == 1
+		else [["The Deckchair", "Can you hear it? In my canvas? It goes in, and it goes out."], ["The Deckchair", "I've never been. I've only been in a shed."]] if i == 2 else [["The Owl", "I'm looking for somewhere tall, where one can be asked questions."], ["The Owl", "And no palm trees. One slides off."]])
 	Sound.play("creak", -10.0, 1.3)
 	after("lift_riders:" + id)
 
 
 ## What each of them says about the floors that aren't theirs.
-const NO := {1: ["It's all EDGES. There's a man asleep. I'm not dressed.", "It's WET. It's wet all the way ALONG.", "", "That's a palm tree. We SPOKE about this."],
-	2: ["Is it always this... is it on FIRE?", "", "There's the sand. Where's the REST of it?", "There's nobody here to ask me anything. There's a lizard. It KNOWS."],
+const NO := {1: ["It's all edges. There's a man asleep. I'm not dressed.", "It's wet. It's wet all the way along.", "", "That's a palm tree. We spoke about this."],
+	2: ["Is it always this... is it on fire?", "", "There's the sand. Where's the rest of it?", "There's nobody here to ask me anything. There's a lizard. It knows."],
 	3: ["", "I can't feel my arm. I've only got two.", "It's lovely. I've gone stiff. I can't fold.", "Very white. One would show up."],
-	4: ["Is that a BEAR? Is it a bush? I'm not going to wait and see.", "They're all so TALL. They're all looking at my scarf.", "Somebody'll put me on a FIRE.", ""]}
-const YES := [[["The Penguin", "Oh. Oh, LOOK at it. It's all been put away so NEATLY."], "It lies down on its front, and goes."], [["The Cactus", "Now, THAT'S nothing. That's nothing as far as you can SEE."], "It takes its hat off. It's got a flower under it."],
-	[["The Deckchair", "It's in and OUT! It's in and out all the TIME!"], "It opens right out. You hadn't known it had been holding itself in."], [["The Owl", "Ah. Yes. \"Who,\" you'll ask. And I'll say, \"Precisely.\""], "Somebody in the trees asks it something. It shuts its eyes, it's so pleased."]]
-const HINTS := ["\"I was told there'd be ice.\"", "\"I want it hot, and I want it DULL.\"", "\"It goes in, and it goes out.\"", "\"Somewhere tall. No palm trees.\""]
+	4: ["Is that a bear? Is it a bush? I'm not going to wait and see.", "They're all so tall. They're all looking at my scarf.", "Somebody'll put me on a fire.", ""]}
+const YES := [[["The Penguin", "Oh. Oh, look at it. It's all been put away so neatly."], "It lies down on its front, and goes."], [["The Cactus", "Now, that's nothing. That's nothing as far as you can see."], "It takes its hat off. It's got a flower under it."],
+	[["The Deckchair", "It's in and out! It's in and out all the time!"], "It opens right out. You hadn't known it had been holding itself in."], [["The Owl", "Ah. Yes. \"Who,\" you'll ask. And I'll say, \"Precisely.\""], "Somebody in the trees asks it something. It shuts its eyes, it's so pleased."]]
+const HINTS := ["\"I was told there'd be ice.\"", "\"I want it hot, and I want it dull.\"", "\"It goes in, and it goes out.\"", "\"Somewhere tall. No palm trees.\""]
 
 
 ## Out in the shaft: with the four of them, with the calls, or all the way to the top.
@@ -189,35 +189,35 @@ func _drive(_id: String) -> void:
 	g.cam_back()
 
 
-const CALLS := [["I can HEAR it, but I can't see it. It's coming out of a shell.", 1, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a package for a Mr. Tumbleweed. He keeps leaving.", 2, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 3, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
-	["It's about the tree. It fell over, and nobody heard. I'm calling to say.", 4, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 0, "\"Send him down.\" It creaks. You can hear it from here."]]
+const CALLS := [["I can hear it, but I can't see it. It's coming out of a shell.", 1, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a package for a Mr. Tumbleweed. He keeps leaving.", 2, "\"You've just missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my face.", 3, "\"We'll send one up.\" \"Could it be a good one?\""],
+	["It's about the tree. It fell over, and nobody heard. I'm calling to say.", 4, "\"What did it sound like?\" \"Oh, thank you for asking.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 0, "\"Send him down.\" It creaks. You can hear it from here."]]
 const WRONG := ["\"There's nobody on the couch, sugar.\" Not that one.", "\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night."]
 
 
 func _calls(_id: String) -> void:
-	await g.talk([["Nell", "They're all calling down, now. Hold the handle. Listen to what they WANT, not what they say. That's all it is, sugar. That's all it's ever been."]])
+	await g.talk([["Nell", "They're all calling down, now. Hold the handle. Listen to what they want, not what they say. That's all it is, sugar. That's all it's ever been."]])
 	await g.play(shaft(g, "calls"))
 	g.cam_back()
-	await g.talk([["Nell", "You've got the ear for it. You let them finish."], "There's one little lamp still on. It's at the very top of the board, on its own.", ["You", "Who's that?"], ["Nell", "That's nobody, sugar. That's an old line."], ["You", "It's lit up."], ["Nell", "It's ALWAYS lit up. You get so you can't see it."]])
+	await g.talk([["Nell", "You've got the ear for it. You let them finish."], "There's one little lamp still on. It's at the very top of the board, on its own.", ["You", "Who's that?"], ["Nell", "That's nobody, sugar. That's an old line."], ["You", "It's lit up."], ["Nell", "It's always lit up. You get so you can't see it."]])
 
 
 func _button(_id: String) -> void:
 	Sound.play("flutter")
 	await g.wait(0.5)
 	Sound.play("ding", 0.0, 0.7)
-	await g.talk(["You take off the doily. You get the feathers right around the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you haven't... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "...It's my sister's number."], ["Nell", "I've had a gentleman under a table over one of these, sugar. He had two hundred and fourteen. I've only got the ONE."]])
+	await g.talk(["You take off the doily. You get the feathers right around the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you haven't... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "...It's my sister's number."], ["Nell", "I've had a gentleman under a table over one of these, sugar. He had two hundred and fourteen. I've only got the one."]])
 	after("lift_button")
 
 
 func _top(_id: String) -> void:
 	g.cam(Vector3(74, 1, 26), 20.0)
-	await g.talk(["You can see everything from up here. There's the snow, and the sea, and four small people waving. There's one telephone.", ["Nell", "Peg. She's in Tulsa. She was in Tulsa. We had words about a hat."], ["You", "What words?"], g.cam_back, ["Nell", "I said it was a nice hat. It was how I SAID it."], ["Nell", "That's thirty-one years. And every night, last thing, I think, I'll put a call through. And I've got the plug in my hand. And I put through somebody else's."],
+	await g.talk(["You can see everything from up here. There's the snow, and the sea, and four small people waving. There's one telephone.", ["Nell", "Peg. She's in Tulsa. She was in Tulsa. We had words about a hat."], ["You", "What words?"], g.cam_back, ["Nell", "I said it was a nice hat. It was how I said it."], ["Nell", "That's thirty-one years. And every night, last thing, I think, I'll put a call through. And I've got the plug in my hand. And I put through somebody else's."],
 		["Nell", "I've done four hundred thousand calls. I've done a man in a submarine. I've never once..."], ["You", "What would you say to her, if she was somebody else's sister?"], "She thinks about it. She puts her headset straight.", ["Nell", "I'd say, \"Hold the line, caller. I'm connecting you now.\""]])
 	Sound.play("ring", -4.0)
 	await g.wait(1.0)
-	await g.talk(["It rings once.", "It doesn't even ring once. It rings about a half.", "\"...Nell?\" says somebody. \"Is it about the hat?\"", ["Nell", "It was a LOVELY hat, Peg."], "\"It was a horrible hat. I only wore it because you'd gone QUIET.\"", ["Nell", "..."], "\"I've been sitting by this phone since nineteen... are you CRYING? Are you on the CLOCK?\""])
+	await g.talk(["It rings once.", "It doesn't even ring once. It rings about a half.", "\"...Nell?\" says somebody. \"Is it about the hat?\"", ["Nell", "It was a lovely hat, Peg."], "\"It was a horrible hat. I only wore it because you'd gone quiet.\"", ["Nell", "..."], "\"I've been sitting by this phone since nineteen... are you crying? Are you on the clock?\""])
 	Sound.play("chime")
-	await g.talk([["Nell", "I'm on my BREAK."], "You go and look at the view. It's a very good view. It takes about an hour."])
+	await g.talk([["Nell", "I'm on my break."], "You go and look at the view. It's a very good view. It takes about an hour."])
 	after("lift_top")
 	g.cam_back()
 

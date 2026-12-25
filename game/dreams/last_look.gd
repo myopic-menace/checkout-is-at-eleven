@@ -8,7 +8,7 @@ const ALL := {
 	"dog": [[["Biscuit", 0.5]], "Biscuit's on the bed. He isn't allowed on the bed. The Boots have seen, and they've looked the other way."],
 	"laundry": [["Professor Abara"], "There's one foot out of the covers, in a pink sock. The Professor's on her second hour. She's only blinked for the comet."],
 	"luggage": [["Odette"], "Odette's taken her shoes off, and she hasn't packed them. The Case hums a bit, whenever she breathes out. It isn't nerves."],
-	"phones": [["Theo"], "Theo's in bed with the receiver. \"No, YOU hang up. Over.\" \"No, YOU hang up. Over.\"", ["d_deskphone", {"c": "d84a5a"}, 0.6, Vector3(0.5, 0.75, -0.6)]],
+	"phones": [["Theo"], "Theo's in bed with the receiver. \"No, you hang up. Over.\" \"No, you hang up. Over.\"", ["d_deskphone", {"c": "d84a5a"}, 0.6, Vector3(0.5, 0.75, -0.6)]],
 	"opera": [["Iggy"], "Two hundred lamps give Iggy a standing ovation. They do it lying down, with their eyes shut."],
 	"tide": [["Leon"], "Leon's on his back. It's the one stroke he'd never tried."],
 	"train": [[["The Eleventh Sheep", 0.6]], "The Eleventh Sheep gets in. It counts people. It gets as far as Dotty."],
@@ -46,7 +46,7 @@ const SAID := {
 	"quarry": ["And then you sneeze. It's been waiting since the hide. \"Bless you,\" says a bush. It isn't Sol.", "Your sneeze never did come back. It'll be asleep somewhere, between two towels.", "\"Pff,\" goes Sol, fast asleep. \"Bless you,\" you whisper. Fair's fair."],
 	"pears": ["There's a ticket on the bedpost. ON THE HOUSE, it says. Underneath, in pencil, it says WHOSE?", "You've still got his peppermint. You put it on the pillow. That's what they're for.", "There's a ticket on the bed. There isn't a price on it. It says GIL."],
 	"socks": ["There's a new label on the drawer. It says ODD. Somebody's crossed it out, and thought about it, and put it back.", "Over in the drawer, somebody's turned the label over again, to be sure. There's a cheer.", "They've left the drawer open a bit. There's a space at the end of the row, about your size."],
-	"bag": ["\"Since ALWAYS, then,\" says The Zipper, to nobody. \"I must have been BUSY.\"", "\"I've been thinking,\" says The Zipper. \"They could BOTH be the good half.\"", "\"Half of something big,\" says The Zipper. It says it again, lower, to see how it sounds."]}
+	"bag": ["\"Since always, then,\" says The Zipper, to nobody. \"I must have been busy.\"", "\"I've been thinking,\" says The Zipper. \"They could both be the good half.\"", "\"Half of something big,\" says The Zipper. It says it again, lower, to see how it sounds."]}
 
 
 static func _said(k: String) -> Array:

@@ -20,15 +20,15 @@ func _init() -> void:
 	called = "Low Season"
 	number = "The Night Off: One"
 	picture = "title-drift"
-	note = "\"Somebody's checked in. You'd best bring towels. ALL the towels. M.\""
+	note = "\"Somebody's checked in. You'd best bring towels. All the towels. M.\""
 	cast = ["The Sea", "The Tide"]
 	asks = [["Maureen", "It's got about, you know. Late checkout. There's a motel where you can stop for a bit, and nobody minds."], ["Maureen", "I thought we'd get salesmen."], ["You", "Who've we got?"],
 		"She turns the register around. The name's in blue, and it's still wet, and it's running down the page. Then it runs back up.", ["Maureen", "It's out by the pool. It's being very good about it. But the carpet's floating."]]
 	so_far = "The Night Off, one: gave the sea a night in, and walked its tide."
 	paper = ["THE YAWNER. This page is slightly damp.", "SEA CHECKS IN. \"One night, one suitcase, no view required.\"", "COASTS OF THE WORLD: \"It just went. It left a note.\"", "Weather: salt."]
-	since = {"Leon": "It did a width with me. The whole of it. I've swum in it all my life, and I never knew that it couldn't DIVE.", "Doris": "I've had salt out of forty towels. I kept a bit. It's in a jar. It goes up and down.",
+	since = {"Leon": "It did a width with me. The whole of it. I've swum in it all my life, and I never knew that it couldn't dive.", "Doris": "I've had salt out of forty towels. I kept a bit. It's in a jar. It goes up and down.",
 		"Walt": "There's a line on the wall, about so high. I was going to paint over it. I've put the date.", "Bev": "It left a tip under the saucer, hon. It's a pearl. I've put it in the drawer with the spoons, so it's not lonely.",
-		"Kit": "All my postcards of the seaside have got it lying down now. They're selling better.", "Pim": "I asked it how deep it is. It said, \"I don't like to go on about it.\" That's a QUOTE.",
+		"Kit": "All my postcards of the seaside have got it lying down now. They're selling better.", "Pim": "I asked it how deep it is. It said, \"I don't like to go on about it.\" That's a quote.",
 		"Mavis": "I put a shell to my ear, dear, and it was snoring.", "Gil": "WORLD'S LARGEST GUEST. I had to take the sign down. There's somebody already got that one.", "Otis": "I said good night to the sea, and it said good night to me. I've been thinking about it all week."}
 
 
@@ -84,22 +84,22 @@ func dress(step: String) -> void:
 func says(step: String, who: String) -> Variant:
 	if who == "The Sea": return "I keep thinking I've left something on. It's Portugal."
 	if who == "The Tide": return ["It looks at the edge of town. It looks at you. It looks at the edge of town."]
-	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "It said good morning to me. I'm WADING.", "Maureen": "It asked if there was a charge for the extra bed. I said, love, WHICH extra bed?", "Flo": "I've walked to it. Eleven times. It's never once walked to ME.", "Burt": "I complained that the pool was cold. It got in, and put it right. I have nothing left.", "June": "Fluent. Slightly repetitive.",
-		"Mavis": "Somebody's got the faucet on, dear.", "Bev": "It had the chowder, hon. I didn't know where to look.", "Pim": "The SEA is HERE. It's got a SUITCASE. I've run out of CAPITALS."}.get(who)
+	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "It said good morning to me. I'm wading.", "Maureen": "It asked if there was a charge for the extra bed. I said, love, WHICH extra bed?", "Flo": "I've walked to it. Six times. It's never once walked to me.", "Burt": "I complained that the pool was cold. It got in, and put it right. I have nothing left.", "June": "Fluent. Slightly repetitive.",
+		"Mavis": "Somebody's got the faucet on, dear.", "Bev": "It had the chowder, hon. I didn't know where to look.", "Pim": "The sea is here. It's got a suitcase. I've run out of capitals."}.get(who)
 	if step in ["lead", "walk", "pool"]: return {"Flo": "Heel! Oh, it's no good. It's never heard of heels.", "Lou": "Leash law stops at the high-water mark. Go on through.", "Kit": "It went past the window, and all the shells on the shelf stood up.", "Doris": "I've put newspaper down. As far as the bus stop.", "Bev": "It came in, had a look around, and went out again. I've got customers like that.", "Otis": "In, out. In, out. It's like working the desk."}.get(who)
 	return null
 
 
 func _meet(_id: String) -> void:
 	await g.talk(["It's standing by the pool, trying to take up less room than it does. The pool's gone very quiet, like somebody whose boss has come in.", ["The Sea", "Hello. I've got a reservation. I've got it in writing. It's in a bottle, and I can't find the bottle."], ["You", "That's all right. Have you come far?"],
-		["The Sea", "In, mostly. And then out."], ["The Sea", "I've never stopped anywhere. I get up to the front step, and I have a look, and it all looks so NICE. And then I'm wanted back."], ["You", "What happens if you don't go back?"], ["The Sea", "I don't know. It's never come up."]])
+		["The Sea", "In, mostly. And then out."], ["The Sea", "I've never stopped anywhere. I get up to the front step, and I have a look, and it all looks so nice. And then I'm wanted back."], ["You", "What happens if you don't go back?"], ["The Sea", "I don't know. It's never come up."]])
 	var i := await g.ask("The Sea", "Do you think they'd manage? The beaches? If it was only the one night?", ["\"They'll be glad of the rest.\"", "\"We'll find somebody to do it for you.\"", "\"What does it involve, exactly?\""])
-	await g.talk([["The Sea", ["Oh. I hadn't thought of that. I've been at them since they were ROCKS.", "Would you? You'd need boots.", "Well. You go in. And then you go out. It's not hard. It's just that there's such a lot of it."][i]], ["The Sea", "Somebody would have to walk it. The tide. It gets fidgety if it isn't walked."]])
+	await g.talk([["The Sea", ["Oh. I hadn't thought of that. I've been at them since they were rocks.", "Would you? You'd need boots.", "Well. You go in. And then you go out. It's not hard. It's just that there's such a lot of it."][i]], ["The Sea", "Somebody would have to walk it. The tide. It gets fidgety if it isn't walked."]])
 
 
 func _ask(id: String) -> void:
 	var last := last_of("ask")
-	await g.talk({"@Leon": [["Leon", "Do the TIDE? In and out? That's laps! I've been in TRAINING for that!"], ["Leon", "I'll take the shallow end. I'll leave the light on in it."]],
+	await g.talk({"@Leon": [["Leon", "Do the tide? In and out? That's laps! I've been in training for that!"], ["Leon", "I'll take the shallow end. I'll leave the light on in it."]],
 		"@Walt": [["Walt", "Is there a manual?"], ["You", "I think it's just the moon."], ["Walt", "No manual. Right. I'll bring a mop, and I'll keep an open mind."]],
 		"@Doris": [["Doris", "It'll come in wet, I suppose."], ["You", "I should think so."], ["Doris", "They all say that they'll wipe their feet. I'll get the big towels down. The ones that we did for the whale."]]}[id])
 	if last: await g.talk(["That's one for the deep end, one for the floors and one for afterward. There ought to be somebody to hold the leash.", "They're all looking at you."])
@@ -148,8 +148,8 @@ func build() -> void:
 	_water = add("d_sea", 32, 24, 180, {"w": 34.0, "d": 34.0}, {})
 	_water.position.y = 0.1
 	add("bulb", 34, 30, 0, {"lc": "ffd8a0", "e": 2.2, "r": 16.0}, {"y": 5.0, "free": true})
-	lines = {"@The Sea": [[["The Sea", "Is it always this FLAT, being indoors?"]]], "@The Tide": ["It's having a lovely time with the rug."], "bed": ["It's a bed. It's got a high-water mark."]}
-	fixes = {"@The Sea": {"iron": [["The Sea", "That's how you get a millpond. No, thank you. I went out with one."]], "vacuum": ["You get about eleven gallons. The cart's stopped squeaking. It's sloshing."], "spray": [["The Sea", "That's very kind. I've got some."]]},
+	lines = {"@The Sea": [[["The Sea", "Is it always this flat, being indoors?"]]], "@The Tide": ["It's having a lovely time with the rug."], "bed": ["It's a bed. It's got a high-water mark."]}
+	fixes = {"@The Sea": {"iron": [["The Sea", "That's how you get a millpond. No, thank you. I went out with one."]], "vacuum": ["You get about nine gallons. The cart's stopped squeaking. It's sloshing."], "spray": [["The Sea", "That's very kind. I've got some."]]},
 		"whale": {"duster": ["She likes that. She's lost her place now. She'll have to start being chased again from the beginning."], "spray": ["She turns around, so you can do her back."]}}
 
 
@@ -178,7 +178,7 @@ func _hello(_id: String) -> void:
 	g.cam(Vector3(30, 3, 16), 30.0)
 	await g.talk(["It's Room 4, only it's the size that a room is if you're the sea. The carpet's a long way off, and there's a tide on it."])
 	g.cam_back()
-	await g.talk([["The Sea", "I'm doing it. I'm lying down. Is this it?"], ["You", "You're going in and out."], ["The Sea", "Am I? ...I am. I'm sorry. It's habit."], ["The Sea", "It's no good. I lie on my side, and something digs in. I turn over, and something SINGS."], ["You", "What've you got in your pockets?"], ["The Sea", "Oh, just what people have dropped."]])
+	await g.talk([["The Sea", "I'm doing it. I'm lying down. Is this it?"], ["You", "You're going in and out."], ["The Sea", "Am I? ...I am. I'm sorry. It's habit."], ["The Sea", "It's no good. I lie on my side, and something digs in. I turn over, and something sings."], ["You", "What've you got in your pockets?"], ["The Sea", "Oh, just what people have dropped."]])
 
 
 func _haul(id: String) -> void:
@@ -205,7 +205,7 @@ func _drape(id: String) -> void:
 	Sound.play("rustle", -2.0, 0.6)
 	put_right("drapes:" + id)
 	if not last:
-		await g.talk(["You walk it across, with your whole weight. It's like pulling a hill by its hem.", ["The Full Moon", "Oh! Don't mind me. I was only..."], ["The Sea", "Is that you? Are you PULLING again?"], ["The Full Moon", "I'm not doing it on purpose. I just come up, and you come WITH me."]])
+		await g.talk(["You walk it across, with your whole weight. It's like pulling a hill by its hem.", ["The Full Moon", "Oh! Don't mind me. I was only..."], ["The Sea", "Is that you? Are you pulling again?"], ["The Full Moon", "I'm not doing it on purpose. I just come up, and you come with me."]])
 		return
 	g.cam(Vector3(26, 5, 4), 20.0)
 	await g.talk([["You", "It's having a night off. Could you not look at it, just for tonight?"], ["The Full Moon", "Not look? At all?"], ["The Full Moon", "...What's it like? A night off?"], ["You", "I'll let you know."], "The curtains meet in the middle. There's a line of silver down the join. Then it moves away, very tactfully, and it's just curtains."])
@@ -214,7 +214,7 @@ func _drape(id: String) -> void:
 
 
 func _hush(_id: String) -> void:
-	await g.talk([["The Sea", "It's gone slack. There's nobody pulling. Oh, I don't LIKE it. What do I do with my edges?"], ["You", "Breathe in. And then out. And a bit slower every time."], ["The Sea", "That's the job, though."], ["You", "It's the same as the job. You just don't go anywhere."]])
+	await g.talk([["The Sea", "It's gone slack. There's nobody pulling. Oh, I don't like it. What do I do with my edges?"], ["You", "Breathe in. And then out. And a bit slower every time."], ["The Sea", "That's the job, though."], ["You", "It's the same as the job. You just don't go anywhere."]])
 	await g.play(Lull.new({"head": "In, and out", "n": 7, "said": ["There. That's one.", "And out. You're doing well.", "Somebody's stopped rocking a boat.", "A harbor's gone quiet.", "There isn't a ripple on the rug.", "It's got one eye open.", "Flat calm."]}))
 	put_right("hush")
 	await g.talk([["The Sea", "..."], ["The Sea", "Is it still there? The beach?"], ["You", "It's still there."], ["The Sea", "It didn't follow me?"], ["You", "It's waiting for you. It's had a sit down."], ["The Sea", "I always thought that if I stopped, I'd be a lake."]])
@@ -265,7 +265,7 @@ func _walking(dt: float) -> bool:
 
 
 func _walked(_id: String) -> void:
-	await g.talk(["In as far as the lobby. Out as far as there's any out. And in.", "They're all on their doorsteps. Doris has got a towel over each arm. Somebody's put a deckchair out, and it's floating, and it looks delighted.", ["Leon", "That's TWICE A DAY it does that? Every day?"], ["You", "Every day."], ["Leon", "And I got a CERTIFICATE for forty laps."]])
+	await g.talk(["In as far as the lobby. Out as far as there's any out. And in.", "They're all on their doorsteps. Doris has got a towel over each arm. Somebody's put a deckchair out, and it's floating, and it looks delighted.", ["Leon", "That's twice a day it does that? Every day?"], ["You", "Every day."], ["Leon", "And I got a certificate for forty laps."]])
 
 
 func _pool(_id: String) -> void:
@@ -289,9 +289,9 @@ func found() -> Array: return ["Somebody's made your bed. It wasn't you. You hav
 
 
 func _bye(_id: String) -> void:
-	await g.talk([["The Sea", "I did NOTHING. I did it all night. I lay there, and it all went by without me."], ["You", "How was it?"], ["The Sea", "I dreamed that I was a puddle, and somebody jumped in me. On purpose. With both feet."], ["You", "Your tide's been out. It's had a run."], "It comes around the end of the building with its leash in its mouth. There's a good deal of licking.",
+	await g.talk([["The Sea", "I did nothing. I did it all night. I lay there, and it all went by without me."], ["You", "How was it?"], ["The Sea", "I dreamed that I was a puddle, and somebody jumped in me. On purpose. With both feet."], ["You", "Your tide's been out. It's had a run."], "It comes around the end of the building with its leash in its mouth. There's a good deal of licking.",
 		["The Sea", "Did they manage? The beaches?"], ["You", "They had a lie-in."], ["The Sea", "I'm glad. I'll be gentle. I'll just do up to their ankles, to start with."]])
 	g.give("globe_sea")
 	g.tip(11.11)
-	await g.talk([["The Sea", "There's somebody that you ought to have in here. Up all night, every night, and everybody LOOKING. I'd write it down for them, but it'd only run."], ["The Sea", "I'll tell them. I see them most evenings."], "It picks up its case. It gets as far as the road, and it comes back a bit, and it goes a bit further than that. It takes it about an hour to leave."])
+	await g.talk([["The Sea", "There's somebody that you ought to have in here. Up all night, every night, and everybody looking. I'd write it down for them, but it'd only run."], ["The Sea", "I'll tell them. I see them most evenings."], "It picks up its case. It gets as far as the road, and it comes back a bit, and it goes a bit further than that. It takes it about an hour to leave."])
 	await s.nights.finish()

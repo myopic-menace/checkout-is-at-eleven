@@ -46,7 +46,7 @@ func build() -> void:
 	# the furniture. It's a garden, but he's never been clear about where indoors stops
 	add("couch", 76, 22, 270, {"c": "a86a8a"}, {"s": 6.0, "solid": true})
 	add("lamp", 82, 10, 0, {}, {"s": 5.0, "solid": true})
-	add("d_hydrant", 40, 30, 40, {}, {"id": "hydrant", "name": "THE hydrant", "s": 2.2}); p.things["hydrant"].reach = 4.4
+	add("d_hydrant", 40, 30, 40, {}, {"id": "hydrant", "name": "The hydrant", "s": 2.2}); p.things["hydrant"].reach = 4.4
 	add("d_hydrant", 69, 6.4, 40, {}, {"s": 1.4, "solid": true}); add("d_hydrant", 14, 56, 40, {}, {"s": 1.6, "solid": true})
 	add("mailbox", 30, 40, 40, {}, {"id": "mail", "name": "The mailbox", "s": 3.4}); p.things["mail"].reach = 3.6
 	add("doghouse", 30, 60, 200, {}, {"s": 3.0, "solid": true})
@@ -149,7 +149,7 @@ func _chase(dt: float) -> bool:
 				_hop += 1
 				_run_to = Vector3(RUN[_hop].x, 0, RUN[_hop].y)
 				Sound.play("chitter")
-				g.bark(["", "Too slow!", "Left! No! Other left!", "Oh, you brought a FRIEND!", "I'm... I'm just... catching my breath..."][_hop], node("@The Squirrel"), 6.2)
+				g.bark(["", "Too slow!", "Left! No! Other left!", "Oh, you brought a friend!", "I'm... I'm just... catching my breath..."][_hop], node("@The Squirrel"), 6.2)
 		if _run_to != Vector3.ZERO:
 			var go := (_run_to - q) * Vector3(1, 0, 1)
 			var n := q + go.limit_length(dt * 14.0)
@@ -185,7 +185,7 @@ func _caught(_id: String) -> void:
 	node("@The Squirrel").rotation.y = here + clampf(angle_difference(here, turn + PI), -0.9, 0.9)
 	g.you.turn(here + clampf(angle_difference(here, turn), -0.9, 0.9))
 	await g.talk([["The Squirrel", "..."], ["Biscuit", "..."], ["The Squirrel", "You caught me."], ["Biscuit", "I CAUGHT YOU."], ["The Squirrel", "Nobody's ever caught me. I don't... what happens now?"], ["Biscuit", "I DON'T KNOW. I NEVER GOT THIS FAR."], ["The Squirrel", "...Do you want to just sit here a bit?"], ["Biscuit", "YES PLEASE."],
-		"They sit there a bit. It's a lovely evening.", ["The Squirrel", "What was it all for, then? The balls, and me?"], ["Biscuit", "I need to ask The Boots something."], ["The Squirrel", "Oh, pal. After all these years. Just ASK them."]])
+		"They sit there a bit. It's a lovely evening.", ["The Squirrel", "What was it all for, then? The balls, and me?"], ["Biscuit", "I need to ask The Boots something."], ["The Squirrel", "Oh, pal. After all these years. Just ask them."]])
 
 
 func _boots(_id: String) -> void:
@@ -209,7 +209,7 @@ func _tickle(_id: String) -> void:
 		var n := node("letter%d" % i)
 		slide(n, Vector3(n.position.x, 0, n.position.z), 0.5 + i * 0.22)
 	await g.wait(2.6)
-	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) KNEW IT!"]])
+	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) Knew it!"]])
 	await _laps()
 	g.cam_back()
 
@@ -261,7 +261,7 @@ func _laps() -> void:
 	await t.finished
 	Sound.play("sleep", -6.0, 1.1)
 	await g.wait(1.0)
-	await g.talk([["The Squirrel", "(out of breath) Eleven. And I was only WATCHING."]])
+	await g.talk([["The Squirrel", "(out of breath) Eleven. And I was only watching."]])
 
 
 func _to(n: Node3D, to: Vector3, secs: float) -> void:

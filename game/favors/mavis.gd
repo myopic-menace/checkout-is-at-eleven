@@ -19,15 +19,15 @@ func opens() -> bool: return G.did("back_hearing")
 
 
 func _asked(id: String) -> void:
-	await g.talk([["Mavis", "Now that I can hear, dear, people keep coming up and shaking my hand. A man's given me a RECEIPT."], ["Mavis", "I just nod, you see. For two days I've been nodding. It's very restful. You'd be surprised how well it goes."],
+	await g.talk([["Mavis", "Now that I can hear, dear, people keep coming up and shaking my hand. A man's given me a receipt."], ["Mavis", "I just nod, you see. For two days I've been nodding. It's very restful. You'd be surprised how well it goes."],
 		["Mavis", "Would you find out what I've said yes to? There's Gil, and Vera, and Walt. Walt cried."]])
 	got(id)
 
 
 func _what(id: String) -> void:
 	match id:
-		"@Gil": await g.talk([["Gil", "She bought a pillow. She bought ELEVEN. On the easy terms!"], ["You", "Did she know they were easy terms?"], ["Gil", "I read them out. All of them. I got to \"in perpetuity\", and she said, \"Lovely, and how's your mother?\""], ["Gil", "Nobody's ever let me get to the end before."]])
-		"@Vera": await g.talk([["Vera", "She's my VICTIM. I've been here for weeks, and I can't murder anybody. They're all so nice about it."], ["Vera", "Reggie wanted to know what one wears. Burt wanted it in writing. I said to Mavis, \"Would you mind if I did away with you in chapter three?\""],
+		"@Gil": await g.talk([["Gil", "She bought a pillow. She bought eleven. On the easy terms!"], ["You", "Did she know they were easy terms?"], ["Gil", "I read them out. All of them. I got to \"in perpetuity\", and she said, \"Lovely, and how's your mother?\""], ["Gil", "Nobody's ever let me get to the end before."]])
+		"@Vera": await g.talk([["Vera", "She's my victim. I've been here for weeks, and I can't murder anybody. They're all so nice about it."], ["Vera", "Reggie wanted to know what one wears. Burt wanted it in writing. I said to Mavis, \"Would you mind if I did away with you in chapter three?\""],
 			["Vera", "And she said, \"Not at all, dear, so long as I'm back for tea.\" I had to go and sit in the bath."]])
 		_: await g.talk([["Walt", "She's in my band."], ["You", "You've got a band?"], ["Walt", "No. I only said I'd been thinking about it. I've been thinking about it for thirty years. And she said, \"What time?\""], ["Walt", "So now there's a time."]])
 	if got(id): g.bark("Pillows, a murder and a band. She'd better sit down.")
@@ -36,7 +36,7 @@ func _what(id: String) -> void:
 func _broke(id: String) -> void:
 	await g.talk([["You", "You've bought eleven pillows. You're in a band. And you're being murdered in chapter three."], ["Mavis", "Oh, my. Which is first?"]])
 	var i := await g.ask("Mavis", "I can hear now, so I suppose I'd better be sensible. What should I get out of?", ["The pillows.", "The murder.", "Do you want to get out of it?"])
-	await g.talk([["Mavis", ["The PILLOWS? But what would I land on?", "At eighty-one, dear, it's nice to be thought worth the trouble.", "...Do you know, that's the first question I've heard all week that I liked."][i]], ["Mavis", "They don't ask me to things, these days. They ask my daughter whether I'd like to. And she says I'd be tired."],
+	await g.talk([["Mavis", ["The pillows? But what would I land on?", "At eighty-one, dear, it's nice to be thought worth the trouble.", "...Do you know, that's the first question I've heard all week that I liked."][i]], ["Mavis", "They don't ask me to things, these days. They ask my daughter whether I'd like to. And she says I'd be tired."],
 		["Mavis", "It turns out I'd like to."], ["Mavis", "Tonight, then. All of it. By the ice machine. Tell them I'll bring the pillows."]])
 	got(id)
 
@@ -78,12 +78,12 @@ func _night(id: String) -> void:
 		m.pose = "lie"
 		g.cam(Vector3(43.3, 0.2, 18.0), 4.6)
 	await g.ui.fade(0.0, 0.5)
-	await g.talk(["Mavis is lying on eleven pillows. She's still got hold of the spoon.", ["Vera", "You fell like a DUCHESS."], ["Mavis", "Did I do it right? I haven't been murdered before. I'd go again."]])
+	await g.talk(["Mavis is lying on eleven pillows. She's still got hold of the spoon.", ["Vera", "You fell like a duchess."], ["Mavis", "Did I do it right? I haven't been murdered before. I'd go again."]])
 	if m:
 		m.pose = "stand"
 		m.position = s.town.p.nearest_free(Vector3(43.4, 0, 15.8))
 		m.face_to(g.you.position)
-	await g.talk([["Walt", "That was good. That was a BAND. Who was that on the bass?"], "Everybody looks at everybody.", ["Gil", "We don't have a bass."], "You all look at the ice machine. The ice machine has stopped.",
+	await g.talk([["Walt", "That was good. That was a band. Who was that on the bass?"], "Everybody looks at everybody.", ["Gil", "We don't have a bass."], "You all look at the ice machine. The ice machine has stopped.",
 		"It goes on for a while, by itself, very low. It's got the tune.", ["Mavis", "Oh, that. I took my ears out for that bit, dear. You don't need them. It comes up through your slippers."]])
 	g.tip(8.0)
 	g.postcard()

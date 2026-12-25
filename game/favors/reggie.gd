@@ -9,15 +9,15 @@ const TABLE := Vector3(24.4, 0, 30.6)
 const SAYS := [
 	["Thith ith a delightful thoup.", "What did he thay, dear?", ["\"It's a delightful soup.\"", "\"There's a light on the stoop.\"", "\"He's had to regroup.\""], [
 		[["Mavis", "Ith the leekth."], "She has some more, and looks at him over the spoon. He sits up. He was already sitting up."],
-		["Mavis turns around and looks for it.", ["Mavis", "Tho there ith! Ithn't he OBTHERVANT?"], "Reggie turns around as well. He's glad of the light."],
+		["Mavis turns around and looks for it.", ["Mavis", "Tho there ith! Ithn't he obthervant?"], "Reggie turns around as well. He's glad of the light."],
 		[["Mavis", "At hith age? Good for him."], "She pats his hand. Reggie looks at the soup with a new respect."]]],
 	["One findth your thinging thublime.", "Did you catch that, dear?", ["\"He finds your singing sublime.\"", "\"He's found your ceiling needs lime.\"", "\"He says you're sinking, and is it time?\""], [
 		["Mavis goes pink, all the way up to the hearing aid.", ["Mavis", "I didn't get that. You'd better thay it again."], "You say it again. You've got a feeling that she got it."],
-		[["Mavis", "It doeth! I've been telling Walt thinth MARCH!"], ["Reggie", "...One wath thinking more of the high noteth."], ["Mavis", "It'th got thothe, too. When it rainth."]],
+		[["Mavis", "It doeth! I've been telling Walt thinth March!"], ["Reggie", "...One wath thinking more of the high noteth."], ["Mavis", "It'th got thothe, too. When it rainth."]],
 		[["Mavis", "Not before dethert."], "Reggie nods slowly. He's never heard it put better."]]],
 	["I alwayth thet out two thpoonth.", "Wath that about the thpoonth?", ["\"He always sets out two spoons.\"", "\"He's always sat on two spoons.\"", "\"He's always up by noon.\""], [
 		[["Mavis", "Who for?"], ["Reggie", "It wath for the thymmetry."], "She looks at the paper band. She folds it up small, and puts it in her purse."],
-		[["Mavis", "Tho THAT'TH how he thitth up tho thtraight."], "She moves her own spoon, in case it's catching. Reggie moves his the same way. It's the closest they've been all evening."],
+		[["Mavis", "Tho that'th how he thitth up tho thtraight."], "She moves her own spoon, in case it's catching. Reggie moves his the same way. It's the closest they've been all evening."],
 		[["Mavis", "Tho am I! Motht dayth!"], "They beam at each other. It's as good a thing to have in common as any."]]]]
 
 
@@ -48,7 +48,7 @@ func guests(extra: Dictionary) -> void:
 
 
 func _asked(id: String) -> void:
-	await g.talk(["Reggie's polishing a soup spoon. There's another one beside it that's been done already.", ["You", "Two spoons?"], ["Reggie", "It's for the symmetry."], ["Reggie", "But never mind spoons. They've gone again. My traveling pair."], ["Reggie", "One winds them up in the evening, as one would a clock. And by the morning they've let themselves out."], ["You", "Do they know the way?"], ["Reggie", "They leave a trail. One keeps finding things BITTEN."],
+	await g.talk(["Reggie's polishing a soup spoon. There's another one beside it that's been done already.", ["You", "Two spoons?"], ["Reggie", "It's for the symmetry."], ["Reggie", "But never mind spoons. They've gone again. My traveling pair."], ["Reggie", "One winds them up in the evening, as one would a clock. And by the morning they've let themselves out."], ["You", "Do they know the way?"], ["Reggie", "They leave a trail. One keeps finding things bitten."],
 		["Reggie", "I can only suppose they're hungry. I live on soup, you know. It can't be much of a life, for teeth."]])
 	got(id)
 
@@ -75,8 +75,8 @@ func _step(id: String) -> void:
 func _told(id: String) -> void:
 	await g.talk([["Reggie", "Well? Was it food?"]])
 	var i := await g.ask("Reggie", "One can take it. Was it a pie?", ["It was company.", "They've met somebody.", "They took a flower."])
-	await g.talk([["Reggie", ["Company. ...Yes, I see. One forgets that that's a thing you can go out and get.", "At THEIR age? They're from 1962!", "A FLOWER. The nerve of them. ...What sort of flower?"][i]], ["You", "They're Mavis's. On the step of Room 1."], "Reggie does up a button that was done up already.",
-		["Reggie", "Thirty years I've dressed for dinner. I've never been late for it. I've never had anybody there to be late FOR."], "He's still got the two spoons. He looks at the second one as if it had said something.", ["Reggie", "Would you ask her whether she'd care for some soup? Tell her it needn't mean anything. Tell her it's leek."]])
+	await g.talk([["Reggie", ["Company. ...Yes, I see. One forgets that that's a thing you can go out and get.", "At their age? They're from 1962!", "A flower. The nerve of them. ...What sort of flower?"][i]], ["You", "They're Mavis's. On the step of Room 1."], "Reggie does up a button that was done up already.",
+		["Reggie", "Thirty years I've dressed for dinner. I've never been late for it. I've never had anybody there to be late for."], "He's still got the two spoons. He looks at the second one as if it had said something.", ["Reggie", "Would you ask her whether she'd care for some soup? Tell her it needn't mean anything. Tell her it's leek."]])
 	got(id, {"told": i})
 
 

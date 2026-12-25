@@ -43,7 +43,7 @@ const RULES := {
 	"doors": ["The numbers have moved", "Room 5's behind Room 9. Knock first."],
 	"hurry": ["Nothing keeps", "Every room there is needs doing now."],
 	"dozy": ["They've all dropped off", "The whole town's asleep on its feet. It's rather good at it."],
-	"quiet": ["Half of them are at the coast", "It's you, and whoever missed the coach."],
+	"quiet": ["Half of them are at the coast", "It's you, and whoever missed the bus."],
 	"float": ["There isn't much gravity", "They're expecting some more on Thursday."]}
 const SAID := ["Odd rule", "Another", "One more"] # in front of each on the page, so they're short
 
@@ -230,7 +230,7 @@ func dress() -> void:
 		var taken := []
 		for i in 16:
 			var at: Vector3 = r.loose._spot(rng, i % Loose.AREAS.size(), taken, 3.0)
-			var n := s.town.add("d_sheep", at.x, at.z, i * 67, {"n": 0, "hat": i % 4}, {"id": "sand_sheep%d" % i, "name": "A sheep", "free": true, "look": ["Baa.", "It's reading the menu. It's got as far as \"grass\".", "It's on its lunch.", "It'd like to speak to whoever's in charge of the gate.", "It was here first. It's got a photograph.", "It's counting you.", "Its name's Kevin. It's got it on a badge.", "It says it's with the coach party."][i % 8]})
+			var n := s.town.add("d_sheep", at.x, at.z, i * 67, {"n": 0, "hat": i % 4}, {"id": "sand_sheep%d" % i, "name": "A sheep", "free": true, "look": ["Baa.", "It's reading the menu. It's got as far as \"grass\".", "It's on its lunch.", "It'd like to speak to whoever's in charge of the gate.", "It was here first. It's got a photograph.", "It's counting you.", "Its name's Kevin. It's got it on a badge.", "It says it's with the tour."][i % 8]})
 			n.set_meta("always", true)
 			_nodes.append(n)
 			r.loose.shy(p, n)
@@ -303,7 +303,7 @@ func notes() -> Array:
 
 # ---------------------------------------------------------------- the owner
 
-const WHIMS := [["rooms", 2, "I want two beds made! I'm not tired! I just like looking at them!"], ["caught", 5, "Catch me five of anything that's loose! I'll know if it's four!"], ["back", 1, "There's a dream out! Put it back! It looked at my nuts!"], ["trouble", 1, "Something'll go wrong today! It always does! Put it right!"], ["rooms", 3, "THREE beds! In a row! I've got a bet on!"], ["talked", 6, "Go and say hello to six people! Tell them I'm tall!"]]
+const WHIMS := [["rooms", 2, "I want two beds made! I'm not tired! I just like looking at them!"], ["caught", 5, "Catch me five of anything that's loose! I'll know if it's four!"], ["back", 1, "There's a dream out! Put it back! It looked at my nuts!"], ["trouble", 1, "Something'll go wrong today! It always does! Put it right!"], ["rooms", 3, "Three beds! In a row! I've got a bet on!"], ["talked", 6, "Go and say hello to six people! Tell them I'm tall!"]]
 
 
 func whim() -> Dictionary:
@@ -341,7 +341,7 @@ func chat(who: String) -> bool:
 		count("talked")
 	if who == "The Squirrel" and rule("boss"):
 		var w := whim()
-		await g.talk([[who, "You DID it! I had eleven nuts on it! I've got twenty-two nuts!" if w.done else w.words]])
+		await g.talk([[who, "You did it! I had eleven nuts on it! I've got twenty-two nuts!" if w.done else w.words]])
 		return true
 	return false
 

@@ -45,7 +45,7 @@ const PETS := {
 }
 const DREAMT := ["You can't dream up a cat. They just turn up.", "It isn't their dream. They've sat in the middle of it anyway.", "Nobody's dreaming this one. The cat's just here.", "There's one in somebody's dream, now and then. They don't say how they get in.", "They'll be back at the motel before you are."]
 const YELLS := ["MAAAAOW", "MRAAAAAAOW", "MAOW. MAOW. MAOW.", "MEEEEEEOWWW", "MA-A-A-AOW"]
-const HUFF := ["(ahem)", "(ahem!)", "(He was here the whole time.)", "(He's not looking. He's not looking VERY HARD.)"]
+const HUFF := ["(ahem)", "(ahem!)", "(He was here the whole time.)", "(He's not looking. He's not looking very hard.)"]
 const NO := {"vacuum": "Cats and vacuums have an agreement. It's that we don't.", "iron": "Nobody irons a cat. They come with the creases in the right place.", "spray": "Absolutely not. I'd never hear the end of it.", "duster": "They think that's a bird. I've just started something."}
 
 

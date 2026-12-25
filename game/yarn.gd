@@ -59,7 +59,7 @@ func done(more := {}) -> void:
 # ---------------------------------------------------------------- how it goes
 
 func _asked() -> Array:
-	return [["Pim", "Your turn!"], ["You", "I don't have one."], ["Pim", "EVERYBODY'S got one. What did you do today?"], ["You", "I made some beds."], ["Pim", "..."], ["Pim", "We'll come back to you."], func() -> void: done()]
+	return [["Pim", "Your turn!"], ["You", "I don't have one."], ["Pim", "Everybody's got one. What did you do today?"], ["You", "I made some beds."], ["Pim", "..."], ["Pim", "We'll come back to you."], func() -> void: done()]
 
 
 func _asked_again() -> Array:
@@ -75,27 +75,27 @@ func _tell() -> void:
 	var who := await g.ask("Pim", "Who was there?", WHO.map(func(q: String) -> String: return q + "."))
 	var end := await g.ask("Pim", "And what happened?", END.map(func(q: String) -> String: return q + "."))
 	await g.talk([["You", "%s. %s. And the last bit is, %s." % [AT[at], WHO[who], _small(END[end])]], "The fire pops. That's the whole story. You've run out of it.",
-		[["Lou", "...What KIND of hat?"], ["Lou", "...What KIND of soup?"], ["Lou", "...WHO was?"]][end], "They talk about it for an hour. You only said three things.", ["Mavis", "There. Bless you."]])
+		[["Lou", "...What kind of hat?"], ["Lou", "...What kind of soup?"], ["Lou", "...who was?"]][end], "They talk about it for an hour. You only said three things.", ["Mavis", "There. Bless you."]])
 	done({"at": at, "who": who, "end": end})
 
 
 func _bigger() -> Array:
-	return [["Mavis", "I heard a good one, dear. %s." % ["It was on a bus, and the bus was on fire", "It was on a liner. There was a ballroom", "It was up a mountain, and somebody'd put an elevator in it"][st().at]], ["Mavis", "And in come eleven %s." % ["geese", "very tall men", "judges"][st().who]], ["You", "That's mine. There was only one."], ["Mavis", "There was only one when YOU had it."], func() -> void: done()]
+	return [["Mavis", "I heard a good one, dear. %s." % ["It was on a bus, and the bus was on fire", "It was on a liner. There was a ballroom", "It was up a mountain, and somebody'd put an elevator in it"][st().at]], ["Mavis", "And in come eleven %s." % ["geese", "very tall men", "judges"][st().who]], ["You", "That's mine. There was only one."], ["Mavis", "There was only one when you had it."], func() -> void: done()]
 
 
 func _played() -> Array:
-	return ["Reggie stands up. He's got notes.", ["Reggie", "I have been asked to do the %s. Nobody asked. But I felt it." % ["goose", "very tall man", "judge"][st().who]], ["Pim", "And I'm YOU! I've got a MOP!"], ["You", "I didn't have a mop."], ["Pim", "The mop's the best PART."],
+	return ["Reggie stands up. He's got notes.", ["Reggie", "I have been asked to do the %s. Nobody asked. But I felt it." % ["goose", "very tall man", "judge"][st().who]], ["Pim", "And I'm you! I've got a mop!"], ["You", "I didn't have a mop."], ["Pim", "The mop's the best part."],
 		"%s He gets a round of applause. The mop gets a bigger one." % ["Reggie honks, once. There's a whole marriage in it.", "Reggie doesn't stand on anything. He just looks down at everybody, sadly, until he's tall.", "Reggie bangs a log and sentences the fire to life."][st().who], func() -> void: done()]
 
 
 func _mended() -> Array:
 	return [["Vera", "That one of yours. I've fixed the ending."], ["You", "What was wrong with it?"], ["Vera", "Nothing. I couldn't sleep. In mine, it goes, \"%s.\"" % ["And the hat never got its man back", "And nobody would say who'd made the soup", "And it was everybody else all along"][st().end]],
-		["You", "..."], ["You", "That's better."], ["Vera", "I know. I'm FURIOUS. It's still yours."], func() -> void: done()]
+		["You", "..."], ["You", "That's better."], ["Vera", "I know. I'm furious. It's still yours."], func() -> void: done()]
 
 
 func _cousin() -> Array:
-	return ["Burt's got one. Burt's never had one. Everybody scoots over.", ["Burt", "This is a TRUE story. This happened to my cousin."], ["Burt", "%s. %s. And the last bit is, %s." % [AT[st().at], WHO[st().who], _small(END[st().end]).replace("I never got my", "he never got his").replace("it was me", "it was him")]],
-		"It's word for word. He even stops where you stopped, because you'd run out of it.", ["You", "Burt, that's m-"], ["Burt", "He was THERE. My cousin. He doesn't like to talk about it."],
+	return ["Burt's got one. Burt's never had one. Everybody scoots over.", ["Burt", "This is a true story. This happened to my cousin."], ["Burt", "%s. %s. And the last bit is, %s." % [AT[st().at], WHO[st().who], _small(END[st().end]).replace("I never got my", "he never got his").replace("it was me", "it was him")]],
+		"It's word for word. He even stops where you stopped, because you'd run out of it.", ["You", "Burt, that's m-"], ["Burt", "He was there. My cousin. He doesn't like to talk about it."],
 		["Maureen", "Let it go, love. That's what you want. It's been all around town, and it's come home, and it doesn't know you."], "So you ask him what happened next. You really want to know.", ["Burt", "...Nobody's ever asked me that."],
 		func() -> void:
 			g.tip(5.0)

@@ -45,7 +45,7 @@ func _nine(id: String) -> void:
 		["Dr. Lindqvist", "Every evening at ten, Subject Nine lies down. No tossing. No talking. One breath in. It takes seven hours."], ["You", "ONE?"], ["Dr. Lindqvist", "One. They swell to twice their size. I have never seen a person so relaxed."],
 		["Dr. Lindqvist", "And at five in the morning the temperature goes up to four hundred and fifty degrees, and I lose the signal."], ["You", "..."], ["Dr. Lindqvist", "And then the next night they are back! What a constitution!"]])
 	var i := await g.ask("Dr. Lindqvist", "You know everyone. Who sleeps like this?", GUESS)
-	await g.talk([["Dr. Lindqvist", ["I thought so also. I put out honey. A different bear came.", "A baby, at four hundred and fifty degrees? I would have heard it.", "Yes. Somebody with nothing on their mind. A duke."][i]], ["You", "Can't you just look?"], ["Dr. Lindqvist", "Never. Once they have seen the doctor looking, they are only lying down. I have ruined eleven people that way."], ["You", "But you must have wired them up."], ["Dr. Lindqvist", "I threw the wire out of the window in the spring, and I asked for volunteers. In the summer, somebody plugged themselves in."],
+	await g.talk([["Dr. Lindqvist", ["I thought so also. I put out honey. A different bear came.", "A baby, at four hundred and fifty degrees? I would have heard it.", "Yes. Somebody with nothing on their mind. A duke."][i]], ["You", "Can't you just look?"], ["Dr. Lindqvist", "Never. Once they have seen the doctor looking, they are only lying down. I have ruined six people that way."], ["You", "But you must have wired them up."], ["Dr. Lindqvist", "I threw the wire out of the window in the spring, and I asked for volunteers. In the summer, somebody plugged themselves in."],
 		["Dr. Lindqvist", "I have been calling them %s. Please follow the wire. Do not wake them." % NAMED[i]]])
 	got(id, {"named": i})
 
@@ -66,7 +66,7 @@ func _knot(id: String) -> void:
 	clean()
 	dress()
 	Sound.play("ding", -10.0)
-	await g.talk(["That's the one. It gives a sort of a sigh when you pick it out.", "You plug the telephone back in, too. It rings once, straight away. It's for the clothesline."])
+	await g.talk(["That's the one. It gives a sort of a sigh when you pick it out.", "You plug the telephone back in, too. It rings once, right away. It's for the clothesline."])
 	got(id)
 
 
@@ -90,7 +90,7 @@ func _tell(id: String) -> void:
 	var name_: String = NAMED[int(st().get("named", 0))]
 	await g.talk([["Dr. Lindqvist", "You have found %s! What are they like? No, let me guess. They are kind." % name_], ["You", "They're... soft."], ["Dr. Lindqvist", "I knew it. A soft person. And they rise early?"]])
 	var i := await g.ask("You", "How do you say this?", ["\"They're bread.\"", "\"They rise at ten, actually.\"", "\"Do you like toast?\""])
-	await g.talk([["Dr. Lindqvist", ["...", "At TEN? But that is when they lie... They lie down, and they...", "I like it very much. I have it every morning, at the..."][i]], "She looks at the chart. She looks at the part at five in the morning, where it goes up to four hundred and fifty.", ["Dr. Lindqvist", "Oh."],
+	await g.talk([["Dr. Lindqvist", ["...", "At ten? But that is when they lie... They lie down, and they...", "I like it very much. I have it every morning, at the..."][i]], "She looks at the chart. She looks at the part at five in the morning, where it goes up to four hundred and fifty.", ["Dr. Lindqvist", "Oh."],
 		["Dr. Lindqvist", "Every morning, Bev asks me, one slice or two."], ["Dr. Lindqvist", "I say two."], "She sits down on the patient's bed, and then she gets up again, and straightens it.", ["Dr. Lindqvist", "I would like to be alone with my notes."]])
 	got(id)
 
@@ -164,7 +164,7 @@ class Tangle extends Mini:
 		right = ends[i] == ours
 		at = i
 		wait = 1.5 if right else 1.1
-		if right: said = ["That's hers. It goes on a bit farther.", "That's hers. Who DID this?", "That's hers! You can let go of the goat."][n]
+		if right: said = ["That's hers. It goes on a bit farther.", "That's hers. Who did this?", "That's hers! You can let go of the goat."][n]
 		else:
 			misses += 1
 			said = "That's %s." % WHAT[ends[i] % WHAT.size()][0]

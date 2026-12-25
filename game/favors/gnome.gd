@@ -36,20 +36,20 @@ func _note(id: String) -> void:
 	Sound.play("paper", -6.0)
 	await g.talk({0: ["It's tied to the lamppost with green thread. The writing's so small you have to lean in. It says, \"COLD.\"", ["You", "It's seventy-five degrees."], "That's all there is. You turn it over. It says, \"COLD.\" on the back, in case you read the back."],
 		1: ["Green thread again. \"COLD.\" It's been underlined this time.", "It's a small pencil. Somebody's pressed so hard that it's come through on the lamppost."],
-		2: ["\"WARMER.\"", ["You", "Than WHAT?"], "Something giggles. When you turn around there's only a street, being as ordinary as it can."],
+		2: ["\"WARMER.\"", ["You", "Than what?"], "Something giggles. When you turn around there's only a street, being as ordinary as it can."],
 		4: ["\"HONESTLY!\"", "The thread's been tied in a bow, the way you'd do it if you'd had a great deal of time.", "It's right by Gil's. You can see him from here, dusting an empty jar."]}[n()])
 	got(id)
 
 
 func _pim(id: String) -> void:
-	await g.talk([["Pim", "COLD, COLD, WARMER. That's not WEATHER. That's hide-and-seek! That's what you shout when they're looking in the wrong place!"], ["You", "Who's looking?"], ["Pim", "Nobody. I'd know. I'm press."], ["You", "Then who's hiding?"], ["Pim", "...Somebody who's REALLY good at it."]])
+	await g.talk([["Pim", "COLD, COLD, WARMER. That's not weather. That's hide-and-seek! That's what you shout when they're looking in the wrong place!"], ["You", "Who's looking?"], ["Pim", "Nobody. I'd know. I'm press."], ["You", "Then who's hiding?"], ["Pim", "...Somebody who's really good at it."]])
 	got(id)
 
 
 func _gil(id: String) -> void:
 	await g.talk([["Gil", "What's this? COLD. COLD. WARM..."], "He reads the last one, and sits down on a box of air.", ["Gil", "I was seven. We stopped here every August, on my dad's brush route. There was this fella about so high. Green hat. Said he was the best hider in the state."],
-		["Gil", "So I put my face on that lamppost, and I counted. I got all the way to a hundred. I'd never BEEN to a hundred."], ["You", "And?"], ["Gil", "And my dad honked. We had to be in Tulsa."], ["You", "Gil. When was this?"], ["Gil", "...Thirty-six years ago."],
-		["Gil", "You look. I can't. What do you SAY to a person?"]])
+		["Gil", "So I put my face on that lamppost, and I counted. I got all the way to a hundred. I'd never been to a hundred."], ["You", "And?"], ["Gil", "And my dad honked. We had to be in Tulsa."], ["You", "Gil. When was this?"], ["Gil", "...Thirty-six years ago."],
+		["Gil", "You look. I can't. What do you say to a person?"]])
 	got(id)
 
 
@@ -63,11 +63,11 @@ func _found(id: String) -> void:
 	await g.talk(["He's on the ground next to Gil's stand. He's been there every day. He's got a price tag on.", "\"$11. PRICED TO GO.\" It's faded nearly white. He's looking straight ahead, and his cheeks are puffed out, and he's shaking.", ["You", "Gil."]])
 	var who := g.body("Gil")
 	if who: who.turn(atan2(HIM.x - who.position.x, HIM.z - who.position.z))
-	await g.talk([["Gil", "Him? He came with the stand. I've dusted him every morning for..."], ["Gil", "...I put a PRICE on you."]])
+	await g.talk([["Gil", "Him? He came with the stand. I've dusted him every morning for..."], ["Gil", "...I put a price on you."]])
 	var i := await g.ask("Gil", "What do I say?", ["\"Found you.\"", "\"Sorry I'm late.\"", "\"Ready or not.\""])
 	Sound.play("chime")
-	await g.talk([["Gil", ["Found you.", "Sorry I'm late. We had to be in Tulsa.", "Ninety-nine. A hundred. Ready or not."][i]], "Nothing happens for a bit.", "\"AWWW,\" says the gnome. And then, very fast, as if it's been on the end of his tongue since he was young: \"That was a GOOD one. Your turn.\"",
-		["Gil", "My... NOW? I've got a BUSINESS."], "The gnome turns around, and puts his face against the stand. \"One,\" he says.", "You've never seen a man that size move that fast."])
+	await g.talk([["Gil", ["Found you.", "Sorry I'm late. We had to be in Tulsa.", "Ninety-nine. A hundred. Ready or not."][i]], "Nothing happens for a bit.", "\"AWWW,\" says the gnome. And then, very fast, as if it's been on the end of his tongue since he was young: \"That was a good one. Your turn.\"",
+		["Gil", "My... now? I've got a business."], "The gnome turns around, and puts his face against the stand. \"One,\" he says.", "You've never seen a man that size move that fast."])
 	g.tip(11.0)
 	g.postcard()
 	got(id, {"said": i})
@@ -76,5 +76,5 @@ func _found(id: String) -> void:
 func pressed(id: String) -> bool:
 	if id != "f_green": return false
 	if over(): await g.talk([["\"...two thousand and six,\" says the gnome, into the wood. He isn't peeking. He'd be hurt if you thought so.", "He's still counting. Gil's hidden twice today already. He had to come out for a customer, and it was ruled that it didn't count.", "The price tag's gone. There's a new one. It says, \"NOT FOR SALE. PLAYING.\""][all.today() % 3]])
-	else: await g.talk([["A gnome in a green hat. $11. PRICED TO GO. He hasn't gone.", "He's got a very good poker face, for a gnome. It's nearly TOO good.", "There's a loose bit of green thread on his sleeve."][all.today() % 3]])
+	else: await g.talk([["A gnome in a green hat. $11. PRICED TO GO. He hasn't gone.", "He's got a very good poker face, for a gnome. It's nearly too good.", "There's a loose bit of green thread on his sleeve."][all.today() % 3]])
 	return true
