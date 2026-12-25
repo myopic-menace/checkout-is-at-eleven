@@ -123,7 +123,7 @@ func _stakeout(id: String) -> void:
 	g.you.pose = "stand"
 	got(id, {"print": i})
 	await g.ui.fade(0.0, 0.6)
-	g.ui.toast("Case closed. Nearly", "Tomorrow, own up to Bev, Walt and Dr. Lindqvist. It'll be in your notes.", UI.PINK)
+	g.ui.toast("Case closed. Nearly", "Tomorrow, own up to Bev, Walt and Dr. Lindqvist.", UI.PINK)
 
 
 func _own_up(id: String) -> void:
@@ -255,7 +255,7 @@ class Awake extends Mini:
 		var c := size.x / 2
 		draw_rect(Rect2(c - 390, 34, 780, 82), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(c, 70), "Stay awake", 32, UI.PINK, Kit.neon)
-		middle(Vector2(c, 102), "%s when they're nearly shut. Any sooner, and it only makes them sore." % Controls.key("use") if sore <= 0.0 else "Don't rub them. That's what they WANT.", 21, UI.TEXT)
+		middle(Vector2(c, 102), "%s when they're nearly shut. No sooner." % Controls.key("use") if sore <= 0.0 else "Don't rub them. That's what they WANT.", 21, UI.TEXT)
 		draw_rect(Rect2(c - 390, size.y - 118, 780, 84), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(c, size.y - 82), clock(), 32, UI.AMBER, Kit.bold)
 		middle(Vector2(c, size.y - 50), THOUGHTS[mini(int(t / LONG * THOUGHTS.size()), THOUGHTS.size() - 1)], 23, UI.TEXT)

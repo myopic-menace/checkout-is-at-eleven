@@ -76,7 +76,7 @@ func _ready() -> void:
 	G.kept.connect(func(ok: bool) -> void:
 		if not playing or robot: return
 		if ok: ui.saved = 1.6
-		else: ui.toast("That didn't save", "There may be no room left on the disk. It'll try again at the next thing you do.", UI.PINK))
+		else: ui.toast("That didn't save", "The disk may be full. It'll try again.", UI.PINK))
 	stage = Stage.new()
 	add_child(stage)
 	ui = UI.new()

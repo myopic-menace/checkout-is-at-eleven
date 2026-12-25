@@ -159,7 +159,7 @@ func _loosen() -> void:
 	for q: Array in BITS:
 		var n := add("d_jokebit", q[1], q[2], 45, {"words": q[0]}, {"free": true})
 		_bits.append([n, q[3]])
-	g.ui.goal("Catch the joke", "It's come loose. Bounce! Press {use} just as you land, and you'll go higher.".replace("{use}", Controls.key("use")))
+	g.ui.goal("Catch the joke", "It's come loose. {use} as you land, and you'll bounce higher.".replace("{use}", Controls.key("use")))
 
 
 func _next_bit() -> Vector3: return (_bits[0][0].position if not _bits.is_empty() and is_instance_valid(_bits[0][0]) else Vector3(52, 0, 24)) * Vector3(1, 0, 1)

@@ -337,15 +337,15 @@ func notes() -> Array:
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
-	else: now_.append(["The diner's menu does something to your dreams, they say", false, "at:menu"])
+	else: now_.append(["Eat at the diner. They say it changes your dreams", false, "at:menu"])
 	# people
 	if s.regulars.expecting() != "": folk.append([s.regulars.expecting(), false])
 	sort.call(s.between.notes() + s.calls.notes(), folk)
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
-		folk.append(["Walt's got a list of what needs mending", s.fixup.many() == Fixup.JOBS.size(), "at:works"])
-		folk.append(["Kit does things for carts, if you've got tips to spend", false, "at:@Kit"])
+		folk.append(["Walt's list of what needs mending", s.fixup.many() == Fixup.JOBS.size(), "at:works"])
+		folk.append(["Kit does up carts, for tips", false, "at:@Kit"])
 	# things to find
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Kinds of soap, in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 else ""], soaps == 6])
@@ -355,7 +355,7 @@ func notes() -> Array:
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Postcards: %d of 12" % cards, cards == 12])
 	find += s.rounds.season.notes() + s.rounds.again.notes() + s.cats.notes()
-	if G.flags.has("pairs"): find.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
+	if G.flags.has("pairs"): find.append(["Dreams that have met: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	# and what's behind you
 	if s.rounds.made_up() > 0: far.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
 	far += s.manner.notes() + s.favors.past()

@@ -19,7 +19,7 @@ func steps() -> Array:
 	return [
 		{"id": "cal", "goal": "Find Cal", "sub": "He's asleep. He's asleep IN his dream. You'd better knock.", "at": "@Cal", "do": _cal},
 		{"id": "finds", "goal": "Empty the bag out a bit", "sub": "There's always something down in the folds. Four somethings, he says.", "at": ["find0", "find1", "find2", "find3"], "verb": "Feel about", "do": _find},
-		{"id": "stars", "goal": "Pin up the lining", "sub": "There's a hole in it. That's where the draft's coming from. That, and the Milky Way.", "at": "rip", "verb": "Pin it up", "do": _stars},
+		{"id": "stars", "goal": "Pin up the lining", "sub": "There's a hole in it. That's where the draft's coming from.", "at": "rip", "verb": "Pin it up", "do": _stars},
 		{"id": "zip", "goal": "Get on the zipper", "sub": "It's stuck. It's always stuck. It wants somebody to sit on it.", "at": "@The Zipper", "do": _zip},
 		{"id": "ride", "goal": "Do up the zipper", "sub": "All the way to the bottom. Follow the teeth.", "live": _riding, "bot": _ahead, "arrow": func() -> Vector3: return _ahead() + Vector3(0, 2.0, 0), "do": _bottom},
 		{"id": "spare", "goal": "Look at what's in the toe", "sub": "It's warm. It's got a ribbon around it.", "at": "spare", "verb": "Have a look", "do": _spare},

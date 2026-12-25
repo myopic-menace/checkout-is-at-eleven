@@ -179,7 +179,7 @@ func tick(dt: float) -> void:
 	if waiting() == 0: return
 	if not G.did("rang_%d" % G.day):
 		G.done("rang_%d" % G.day)
-		g.ui.toast("The telephone in the lot's ringing", "It's across from the lobby. Pick it up or don't.", UI.PINK)
+		g.ui.toast("The telephone in the lot's ringing", "It's across from the lobby.", UI.PINK)
 	var far := g.you.position.distance_to(AT)
 	if far < 22.0: Sound.play("ring", -6.0 - far * 0.8)
 	var n: Node3D = g.place.things["payphone"].node if g.place.things.has("payphone") else null

@@ -368,7 +368,7 @@ class Cocoa extends Mini:
 	func tray(i: int) -> Vector2: return area.position + Vector2(706, 290) + Small.WAYS[i][1] * Vector2(108, 100)
 
 	func _draw() -> void:
-		frame(o.get("head", "Cocoa"), "Hold %s to pour. Let go at the line. Then something on the top: %s" % [Controls.key("use"), Controls.key("move")])
+		frame(o.get("head", "Cocoa"), "Hold %s to pour, up to the line. Then a topping: %s" % [Controls.key("use"), Controls.key("move")])
 		var q := area.position
 		bar(q + Vector2(600, 28), 250, clock / 50.0, UI.AMBER)
 		text(q + Vector2(470, 44), "%d cup%s" % [cups, "" if cups == 1 else "s"], 26, UI.TEAL, Kit.bold)
@@ -516,7 +516,7 @@ class Arrivals extends Mini:
 	func card(i: int) -> Rect2: return Rect2(area.position + Vector2(300, 332) + Small.WAYS[i][1] * Vector2(190, 62) - (Vector2(0, 0)), Vector2(280, 50))
 
 	func _draw() -> void:
-		frame(o.get("head", "The arrivals"), "Read it, then say it, a bit at a time: %s" % Controls.key("move") if part >= 0 or wait > 0.0 else "%s when you've got it" % Controls.key("use"))
+		frame(o.get("head", "The arrivals"), "Now say it, a bit at a time: %s" % Controls.key("move") if part >= 0 or wait > 0.0 else "%s when you've got it" % Controls.key("use"))
 		var q := area.position
 		text(q + Vector2(500, 46), "Announced: %d" % many, 26, UI.TEAL, Kit.bold)
 		for i in 3: draw_circle(q + Vector2(760 + i * 34, 38), 11, Color("ff6a5a") if i < slips else Color(1, 1, 1, 0.14))

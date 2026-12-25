@@ -312,4 +312,4 @@ func _draw() -> void:
 		if named: text(b.position + Vector2(24, 34), Cast.called(said[0][0]), 23, UI.AMBER, Kit.bold)
 		para(Kit.ui, b.position + Vector2(24, 36 + (30 if named else 0)), words, HORIZONTAL_ALIGNMENT_LEFT, ww - 48, 25, -1, UI.TEXT)
 	draw_rect(Rect2(size.x / 2 - 260, size.y / 2 + minf(size.y / _fits, 800.0) / 2 - 48, 520, 36), Color(0.06, 0.03, 0.09, 0.8))
-	middle(Vector2(size.x / 2, size.y / 2 + minf(size.y / _fits, 800.0) / 2 - 24), "Up and down: %s. Let go in time to stop level." % Controls.key("move"), 21, UI.TEXT)
+	middle(Vector2(size.x / 2, size.y / 2 + minf(size.y / _fits, 800.0) / 2 - 24), "%s. Let go in time to stop level." % Controls.key("move"), 21, UI.TEXT)

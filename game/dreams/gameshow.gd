@@ -19,7 +19,7 @@ func steps() -> Array:
 		{"id": "burt", "goal": "Find Burt", "sub": "He's up on the stage. He's got a badge on.", "at": "@Burt", "do": _burt},
 		{"id": "quiz", "goal": "Round one", "sub": "You're his plus one. The Host has questions.", "at": "@The Host", "do": _quiz},
 		{"id": "wheel", "goal": "Round two", "sub": "Spin The Wheel. It's got feelings.", "at": "wheel", "verb": "Spin it", "do": _wheel},
-		{"id": "doors", "goal": "Round three", "sub": "Four doors, in any order. Not the gold one. Nobody ever picks the gold one.", "at": ["door_red", "door_teal", "door_green", "door_blue"], "verb": "Open it", "do": _door},
+		{"id": "doors", "goal": "Round three", "sub": "Four doors, in any order. Not the gold one.", "at": ["door_red", "door_teal", "door_green", "door_blue"], "verb": "Open it", "do": _door},
 		{"id": "gold", "goal": "Open the gold door", "sub": "Burt won't. He says there's a catch.", "at": "door_gold", "verb": "Open it", "do": _gold},
 		{"id": "deal", "goal": "Hear what The Host has to offer", "sub": "There's always an offer. It always comes at the worst moment.", "at": "@The Host", "do": _deal},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's come up through the floor, with lights on.", "at": "bed", "verb": "Make it", "do": _bed}]

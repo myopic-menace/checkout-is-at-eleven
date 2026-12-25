@@ -32,7 +32,7 @@ func steps() -> Array:
 		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
 		{"id": "list10", "goal": "Read number ten", "sub": "Room 11's list. Nine done. Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
 		{"id": "how", "goal": "Ask Bev how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": "@Bev", "do": _how},
-		{"id": "words", "goal": "Work out what to say", "sub": "It'll be the first thing Room 11 hears, when it wakes up. Otis has got a pencil.", "at": "@Otis", "do": _words},
+		{"id": "words", "goal": "Work out what to say", "sub": "The first thing Room 11 hears, when it wakes up. Otis has got a pencil.", "at": "@Otis", "do": _words},
 		{"id": "sleep13", "goal": "Go to bed", "sub": "You say it over to yourself, on the way.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall13", "place": "hall", "goal": "Sit with Room 11 for a bit", "sub": "It's got something on its mind.", "at": "door11", "verb": "Knock", "do": _hall13},
 		# ------------------------------------------------ day fourteen
@@ -41,11 +41,11 @@ func steps() -> Array:
 	out += d._dream("museum")
 	out += [
 		{"id": "kit2", "goal": "See what Kit's done to the prices", "sub": "There's a lot of string around, and some very small labels.", "at": "@Kit", "cart": true, "day": 14, "hour": 11.0, "do": _kit},
-		{"id": "last9", "goal": "Clean Room 9", "sub": "Otis went in at six this morning. He's never been in one of these before with his shoes off.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("beacon", "The Cloud Lighthouse")}]
+		{"id": "last9", "goal": "Clean Room 9", "sub": "Otis went in at six this morning, with his shoes off.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("beacon", "The Cloud Lighthouse")}]
 	out += d._dream("beacon")
 	out += [
 		{"id": "otis2", "goal": "Find Otis in the daytime", "sub": "He's in his socks, and he's looking up.", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
-		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven, the last on Room 11's list. Otis hasn't read it. He waited for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
+		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven, the last one. Otis waited for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
 		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
 		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "hour": 20.0, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall14", "place": "hall", "goal": "Tell Room 11 they're nearly here", "sub": "Take a breath first. Take two.", "at": "door11", "verb": "Tell it", "do": _hall14},
@@ -60,10 +60,10 @@ func steps() -> Array:
 	out += d._dream("bag")
 	out += [
 		{"id": "ledger", "goal": "Tell Maureen who it was", "sub": "The last housekeeper's been asleep outside Room 10 the whole time. Take the pencil.", "at": "@Maureen", "day": 15, "hour": 12.0, "do": _ledger},
-		{"id": "plan", "goal": "Tell everybody the plan", "sub": "The bed zips. There's another half. Nobody's got to get up. It's only got to scoot over.", "at": "@Maureen", "day": 15, "hour": 20.0, "start": _pillows, "do": _plan},
+		{"id": "plan", "goal": "Tell everybody the plan", "sub": "The bed zips. Nobody's got to get up. It's only got to scoot over.", "at": "@Maureen", "day": 15, "hour": 20.0, "start": _pillows, "do": _plan},
 		{"id": "beds", "goal": "Tuck the town in", "sub": "They're sleeping out. If it's got to scoot over, it'll want everybody lying down.", "start": _beds, "at": ["sb0", "sb1", "sb2", "sb3", "sb4"], "verb": "Tuck in", "do": _tuck},
 		{"id": "sleep15", "goal": "Go to bed", "sub": "It's ten to eleven.", "hour": 22.84, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
-		{"id": "hall15", "place": "hall", "goal": "Go in", "sub": "It's open. It's been open since the third night. You've still never gone in without knocking.", "at": "door11", "verb": "Go in", "do": _hall15}]
+		{"id": "hall15", "place": "hall", "goal": "Go in", "sub": "It's open. You've still never gone in without knocking.", "at": "door11", "verb": "Go in", "do": _hall15}]
 	out += d._dream("eleven")
 	return out
 

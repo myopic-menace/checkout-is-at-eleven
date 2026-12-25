@@ -225,7 +225,7 @@ class Foot extends Mini:
 		_next()
 
 	func _draw() -> void:
-		frame("Sitting down", "%s to stand on her foot, but only if she's getting up." % Controls.key("use"))
+		frame("Sitting down", "%s to stand on her foot, if she's getting up." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		var late := (n + 1.0) / SAID.size()
 		Small3.sky(self, r, Color("3a4a8a").lerp(Color("5a3a7a"), late), Color("f0a070").lerp(Color("ffd0a0"), late))
