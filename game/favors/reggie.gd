@@ -5,6 +5,21 @@ const BITES := {"f_bite0": [Vector3(56.8, 0, 21.0), "A flower, bitten off at the
 const STEP := Vector3(13.2, 0, 31.4)
 const TABLE := Vector3(24.4, 0, 30.6)
 
+## He's got no teeth in, and she's got the hearing aid. So it all goes by way of you: [what he says, what she says, what you tell her it was, what comes of that]
+const SAYS := [
+	["Thith ith a delightful thoup.", "What did he thay, dear?", ["\"It's a delightful soup.\"", "\"There's a light on the stoop.\"", "\"He's had to regroup.\""], [
+		[["Mavis", "Ith the leekth."], "She has some more, and looks at him over the spoon. He sits up. He was already sitting up."],
+		["Mavis turns around and looks for it.", ["Mavis", "Tho there ith! Ithn't he OBTHERVANT?"], "Reggie turns around as well. He's glad of the light."],
+		[["Mavis", "At hith age? Good for him."], "She pats his hand. Reggie looks at the soup with a new respect."]]],
+	["One findth your thinging thublime.", "Did you catch that, dear?", ["\"He finds your singing sublime.\"", "\"He's found your ceiling needs lime.\"", "\"He says you're sinking, and is it time?\""], [
+		["Mavis goes pink, all the way up to the hearing aid.", ["Mavis", "I didn't get that. You'd better thay it again."], "You say it again. You've got a feeling that she got it."],
+		[["Mavis", "It doeth! I've been telling Walt thinth MARCH!"], ["Reggie", "...One wath thinking more of the high noteth."], ["Mavis", "It'th got thothe, too. When it rainth."]],
+		[["Mavis", "Not before dethert."], "Reggie nods slowly. He's never heard it put better."]]],
+	["I alwayth thet out two thpoonth.", "Wath that about the thpoonth?", ["\"He always sets out two spoons.\"", "\"He's always sat on two spoons.\"", "\"He's always up by noon.\""], [
+		[["Mavis", "Who for?"], ["Reggie", "It wath for the thymmetry."], "She looks at the paper band. She folds it up small, and puts it in her purse."],
+		[["Mavis", "Tho THAT'TH how he thitth up tho thtraight."], "She moves her own spoon, in case it's catching. Reggie moves his the same way. It's the closest they've been all evening."],
+		[["Mavis", "Tho am I! Motht dayth!"], "They beam at each other. It's as good a thing to have in common as any."]]]]
+
 
 func _init() -> void:
 	done_ = "Found out where Reggie's teeth go"
@@ -94,9 +109,13 @@ func _supper(id: String) -> void:
 	await g.play(Small3.Carry.new({"head": "Two soups", "n": 2, "to": "the table", "oops": "Leek on the shoe. It suits you."}))
 	add("d_cup", Vector3(TABLE.x - 0.25, 0.78, TABLE.z), 0, {}, "", "", 0.075)
 	add("d_cup", Vector3(TABLE.x + 0.25, 0.78, TABLE.z), 0, {}, "", "", 0.075)
-	await g.talk(["Mavis picks up the other spoon. It's got a paper band around it, from the shop. She has to tear it.", ["Mavis", "Ith thith one new?"], ["Reggie", "Yeth. For thirty yearth."], "He watches it go into the soup. He forgets to start his own."])
-	await g.talk([["Reggie", "Thith ith a delightful thoup."], ["Mavis", "Pardon?"], ["Reggie", "I thaid, ith DELIGHTFUL."], ["Mavis", "Yeth. Leekth."], "Neither of them's got a tooth in. Neither of them's going to be the one to mention it.",
-		"Reggie talks for an hour about lemons. She hears about half of it. She says afterward that it was the right half.", "At the next table two sets of teeth are sitting side by side. They're not saying anything. They've let the other two do the talking."])
+	await g.talk(["Neither of them's got a tooth in. Neither of them's going to be the one to mention it.", "Mavis picks up the other spoon. It's got a paper band around it, from the shop. She has to tear it.", ["Mavis", "Ith thith one new?"], ["Reggie", "Yeth. For thirty yearth."], "He watches it go into the soup. He forgets to start his own."])
+	for q: Array in SAYS:
+		await g.talk([["Reggie", q[0]], ["Mavis", q[1]]])
+		var i := await g.ask("You", "(They're both looking at you.)", q[2])
+		await g.talk(q[3][i])
+	await g.talk(["Reggie talks for an hour about lemons. You do what you can. She says afterward that she got about half, and it was the right half.", "Then he puts his spoon down very straight, and says something to the pepper. It's so quiet that the pepper has to lean in.", ["You", "He said..."], ["Mavis", "I heard him, dear."]])
+	await g.talk([["Mavis", "Thunday would be lovely."], "At the next table two sets of teeth are sitting side by side. They're not saying anything. They've let the other two do the talking."])
 	await g.ui.fade(1.0, 0.8)
 	g.cam_back()
 	g.tip(6.0)
@@ -111,7 +130,7 @@ func pressed(id: String) -> bool:
 	if id == "f_teeth":
 		await g.talk([["There's the one glass now. It's a bit of a squeeze. Nobody's complaining.", "Clack. ...Clack clack.", "Somebody's put a very small umbrella in it.", "There's a comb beside it. You still don't know. You've decided not to ask."][all.today() % 4]])
 		return true
-	const AFTER := {"Reggie": "We've come to an arrangement. Mondays. The teeth chaperone. I've moved the spoons nearer together. It's for the symmetry.", "Mavis": "He's a lovely talker, dear. I turn it down a bit, and it's like the sea."}
+	const AFTER := {"Reggie": "We've come to an arrangement. Sundays. The teeth chaperone. I've moved the spoons nearer together. It's for the symmetry.", "Mavis": "He's a lovely talker, dear. I turn it down a bit, and it's like the sea."}
 	var who := id.trim_prefix("@")
 	if not AFTER.has(who) or who in st().get("said", []) or int(st().day) == all.today(): return false
 	G.flags.favors[key].get_or_add("said", []).append(who)
