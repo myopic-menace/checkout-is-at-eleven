@@ -156,7 +156,7 @@ func sum_up() -> void:
 	var full: bool = int(w.got) >= WANT
 	var page := OneDay.Done.new({"head": t[0], "name": "That's week %d" % (int(w.n) + 1), "key": ["overlook", "main-street", "lobby", "diner", "edge"][int(w.n) % 5], "score": score, "was": was,
 		"towels": 1 + int(int(w.rooms) >= 20) + int(full),
-		"lines": [["Rooms done", str(int(w.rooms))], [t[1].capitalize() + " found", str(int(w.got))], ["Bells answered", str(int(w.bells))], ["Tips", "$%.2f" % made]]})
+		"lines": [[t[1].capitalize() + " found", str(int(w.got))], ["Tips", "$%.2f" % made]]})
 	page.o["rows"] = [["Another week", func() -> void: page.end()]]
 	g.busy += 1
 	g.ui.over.add_child(page)

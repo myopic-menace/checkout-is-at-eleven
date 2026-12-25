@@ -336,7 +336,7 @@ class Menu extends Mini:
 
 ## Who made it, and what with.
 class Credits extends Mini:
-	const LINES := [["Made by", "Myopic Menace, with Claude"], ["Paintings", "ChatGPT, who has never seen a motel either"], ["Lettering", "Yellowtail, Barlow, Bowlby One, Kalam and VT323"], ["Engine", "Godot, which is free, and so are its licences: they're in LICENSES.txt"],
+	const LINES := [["Made by", "Myopic Menace, with Claude"], ["Paintings", "ChatGPT, who has never seen a motel either"], ["Lettering", "Yellowtail, Barlow, Bowlby One, Kalam and VT323"], ["Engine", "Godot, which is free, and so are its licenses: they're in LICENSES.txt"],
 		["Thanks to", "Everybody who's ever left the towels in one heap"], ["Also thanks to", "You. That's a very well made bed."]]
 	var line := ""
 
@@ -357,7 +357,7 @@ class Credits extends Mini:
 		o.back.call()
 
 	func _draw() -> void:
-		frame("Who made it", "%s: close" % Controls.key("back"))
+		frame("Who made it", "")
 		draw_rect(area.grow(-2), Color("1a1022"), false, 4)
 		for i in LINES.size():
 			var y := area.position.y + 112 + i * 52

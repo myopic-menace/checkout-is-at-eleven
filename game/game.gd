@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.12.8"
+const VERSION := "0.12.9"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -71,7 +71,7 @@ func _ready() -> void:
 	Input.joy_connection_changed.connect(func(_id: int, there: bool) -> void:
 		if not there: _let_go_of_it()
 		if there or not Controls.pad or not Input.get_connected_joypads().is_empty() or not playing or robot: return
-		pause("Your controller's nodded off. It'll all wait till it's back, or a keyboard does just as well.") # flat batteries, or somebody's sat on the wire
+		pause("Your controller's nodded off. A keyboard does just as well.") # flat batteries, or somebody's sat on the wire
 		if not get_tree().paused: ui.toast("Your controller's nodded off", "A keyboard does just as well.", UI.AMBER)) # there's a page up that waits anyway
 	G.kept.connect(func(ok: bool) -> void:
 		if not playing or robot: return
@@ -126,14 +126,14 @@ func title() -> void:
 	var rows := []
 	if kept > 0:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
-	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "New game plus: the whole story again, with every dream changed and new notes to find. As long as the first time."])
-	rows.append(["New housekeeper", func() -> void: story.rounds.sandbox.pending = {}; _new(), 0, "The whole story, from the first morning. It's the long one: fifteen days, two dreams a day." + (" Your others are kept." if kept > 0 else "")])
-	rows.append(["Just the motel", func() -> void: story.rounds.hand(self); story.rounds.sandbox.page(true), 0, "No story and no ending. Make beds in a town set up how you like, a day at a time, and stop after any of them."])
-	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d. Swap, name, copy or delete them." % [kept, Slots.MANY]])
+	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "The whole story again, with every dream changed."])
+	rows.append(["New housekeeper", func() -> void: story.rounds.sandbox.pending = {}; _new(), 0, "The whole story, from the first morning."])
+	rows.append(["Just the motel", func() -> void: story.rounds.hand(self); story.rounds.sandbox.page(true), 0, "No story. Make beds in a town set up your way."])
+	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d" % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
-	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
-	rows.append(["Who made it", func() -> void: _over(Mini.Credits.new({"back": close_top})), 0, "And what with."])
-	rows.append(["Leave", func() -> void: leave(), 0, "Everything's saved. The key's under the mat."])
+	rows.append(["Settings", settings])
+	rows.append(["Who made it", func() -> void: _over(Mini.Credits.new({"back": close_top}))])
+	rows.append(["Leave", func() -> void: leave()])
 	ui.over.add_child(TitlePage.new({"rows": rows, "left": true, "shade": 0.0}))
 
 
@@ -142,8 +142,8 @@ static func _how_far(d: Dictionary) -> String:
 	var mins := int(float(d.get("seconds", 0.0)) / 60.0)
 	var here := int(d.get("day", 1)) + int(d.get("flags", {}).get("rested", 0))
 	if d.get("flags", {}).has("sandbox"): here = int(d.flags.get("rested", 0)) + 1
-	var long := "%d minutes" % mins if mins < 60 else "%d hour%s %d minutes" % [mins / 60, "" if mins < 120 else "s", mins % 60]
-	return "%s, day %d%s. %s on the clock." % [d.get("called", "You"), here, " of just the motel" if d.get("flags", {}).has("sandbox") else "", long if mins > 0 else "Not a minute"]
+	var long := "%d min" % mins if mins < 60 else "%d h %d min" % [mins / 60, mins % 60]
+	return "%s, day %d%s, %s" % [d.get("called", "You"), here, " of just the motel" if d.get("flags", {}).has("sandbox") else "", long if mins > 0 else "just started"]
 
 
 func _new() -> void:
@@ -155,7 +155,7 @@ func _new() -> void:
 	var never := func() -> void:
 		story.rounds.sandbox.pending = {}
 		close_top()
-	_over(Mini.Menu.new({"head": "It's full up", "sub": "There are eight saved games. Delete one, and there'll be room.", "rows": [["Saved games", func() -> void: close_top(); _over(Slots.new({"game": self}))], ["Never mind", never]], "back": never}))
+	_over(Mini.Menu.new({"head": "It's full up", "sub": "All eight places are taken. Delete one to make room.", "rows": [["Saved games", func() -> void: close_top(); _over(Slots.new({"game": self}))], ["Never mind", never]], "back": never}))
 
 
 func _from_title(old_one: bool) -> void:
@@ -227,7 +227,7 @@ func close_top() -> void:
 			return
 
 
-func pause(why := "It'll wait for you.") -> void:
+func pause(why := "") -> void:
 	if not playing or get_tree().paused: return
 	var midway := busy > 0 # somebody's talking, or there's a game on: you can stop, but it isn't a place to save from
 	if midway and ui.over.get_child_count() > 0 and (ui.over.get_child(-1) as Mini).page_only: return
@@ -241,12 +241,12 @@ func pause(why := "It'll wait for you.") -> void:
 		rows.append(["Skip this bit" if not m.o.has("cabinet") else "That'll do", func() -> void:
 			if is_instance_valid(m): m.robot = true
 			out.call()
-			if is_instance_valid(m) and m.o.has("cabinet"): m.end(0.0), 0, "Nobody will mind. It gets done, and you get on." if not m.o.has("cabinet") else "It remembers how far you got."]) # it knows how to finish by itself
-	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag(), 0, "Things from dreams, postcards, and who wants what."])
+			if is_instance_valid(m) and m.o.has("cabinet"): m.end(0.0), 0, "It gets done, and you get on." if not m.o.has("cabinet") else "It remembers how far you got."]) # it knows how to finish by itself
+	if not midway: rows.append(["What you've got", func() -> void: out.call(); bag()])
 	if story.rounds.bell.on and not midway: rows.append(["That's enough bells", func() -> void: out.call(); story.rounds.bell.left = 0.0, 0, "The night's added up, and you go to bed."])
 	if G.step_id.begins_with("o_") and not midway: rows.append(["Leave this job", func() -> void: out.call(); story.rounds.leave_off(), 0, "It'll keep, or it won't."])
-	rows.append(["What was said", func() -> void: _over(Said.new({"back": close_top})), 0, "In case somebody was talking while you were."])
-	rows.append(["Settings", settings, 0, "Sound, picture, bigger words, and what the buttons do."])
+	rows.append(["What was said", func() -> void: _over(Said.new({"back": close_top}))])
+	rows.append(["Settings", settings])
 	if not midway:
 		rows.append(["To the title", func() -> void:
 			out.call()
@@ -271,7 +271,7 @@ func _kept_or(then: Callable) -> void:
 	get_tree().paused = true
 	ui.stand_back()
 	var out := func() -> void: get_tree().paused = false; close_top()
-	_over(Mini.Menu.new({"head": "It wouldn't save", "sub": "There might be no room left on the disk. The last time it did save is still there.", "back": out,
+	_over(Mini.Menu.new({"head": "It wouldn't save", "sub": "The disk may be full. Your last save is still there.", "back": out,
 		"rows": [["Try again", func() -> void: out.call(); _kept_or(then)], ["Carry on playing", out], ["Go anyway", func() -> void: out.call(); then.call(), 0, "You'd start from the last time it saved."]]}))
 
 
@@ -316,22 +316,15 @@ func settings() -> void:
 		Settings.set(k, not Settings.get(k))
 		Settings.save()
 	var on := func(k: bool) -> String: return "on" if k else "off"
-	var rows := [
-		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Every button, on a controller and a keyboard. You can move any of them."],
-		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
-		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
-		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
-		[func() -> String: return "Bigger words: " + ("off" if not Settings.big else "on" if not Settings.huge else "as big as they go"), func(way: int) -> void:
-			var to := posmod((0 if not Settings.big else 1 if not Settings.huge else 2) + way, 3)
-			Settings.big = to > 0
-			Settings.huge = to == 2
-			Settings.save(), 1, func() -> String: return "What people say, what's wanted and what's worth knowing, bigger again." if Settings.huge else "And bigger everything they're written on."],
-		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
+	var page := func(head: String, l: Array) -> Callable: return func() -> void: _over(Mini.Menu.new({"head": head, "rows": l + [["Done", close_top]], "back": close_top, "shade": 0.8}))
+	var work := [
 		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "With one press, you run until you stop."],
 		[func() -> String: return "The cart: " + ("hop on after a run" if Settings.hop else "stay off it"), flip.call("hop"), 1, "Keep running and you're on it. It's quicker, and there's a breeze."],
 		[func() -> String: return "Repeat beds: " + ("one good shake" if Settings.quick_bed else "the whole way"), flip.call("quick_bed"), 1, "When you've made that one before. The first time's always the whole way."],
 		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
-		[func() -> String: return "Picture: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
+	]
+	var picture := [
+		[func() -> String: return "Dots: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
 		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line around everything."],
 		[func() -> String: return "Smoothness: " + ("%d a second" % Settings.speed if Settings.speed else "all it can"), func(way: int) -> void:
 			var l := [0, 60, 40, 30]
@@ -339,11 +332,26 @@ func settings() -> void:
 			Settings.save(), 1, "Pictures a second. Fewer is kinder to a battery."],
 		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), 1],
 		[func() -> String: return "Wobbles: " + on.call(Settings.wobble), flip.call("wobble"), 1, "When something enormous lands, the picture jumps. Or not."],
+	]
+	var rows := [
+		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Every button, on a controller and a keyboard. You can move any of them."],
+		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
+		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
+		[func() -> String: return "Bigger words: " + ("off" if not Settings.big else "on" if not Settings.huge else "as big as they go"), func(way: int) -> void:
+			var to := posmod((0 if not Settings.big else 1 if not Settings.huge else 2) + way, 3)
+			Settings.big = to > 0
+			Settings.huge = to == 2
+			Settings.save(), 1, func() -> String: return "What people say, what's wanted and what's worth knowing, bigger again." if Settings.huge else "And bigger everything they're written on."],
+		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
+		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
+		[func() -> String: return "Arrow: " + on.call(Settings.arrow), flip.call("arrow"), 1, "Off, and in town you go by the map."],
+		["Picture", page.call("Picture", picture)],
+		["Walking and working", page.call("Walking and working", work)],
 		["Put them back how they were", func() -> void:
 			var put := func() -> void: close_top(); Settings.back_to_usual()
-			_over(Mini.Menu.new({"head": "All of them?", "sub": "Everything on the settings page goes back to how it came.", "rows": [["Put them back", put], ["Leave them", close_top]], "back": close_top, "at": 1, "shade": 0.8})), 0, "Everything on this page. Your buttons stay where you put them."],
-		["Done", close_top]]
-	_over(Mini.Menu.new({"head": "Settings", "sub": "Challenge, words, talking, running and buttons go with your saved game." if playing else "", "rows": rows, "back": close_top, "shade": 0.8}))
+			_over(Mini.Menu.new({"head": "All of them?", "sub": "Every setting goes back to how it came.", "rows": [["Put them back", put], ["Leave them", close_top]], "back": close_top, "at": 1, "shade": 0.8})), 0, "Your buttons stay where you put them."],
+	]
+	page.call("Settings", rows).call()
 
 
 func bag(tab := 0) -> void:
@@ -901,7 +909,7 @@ func _nobody_left(dt: float) -> void:
 
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
-const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "Follow the yellow arrow to where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
+const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "The yellow arrow points to where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
 	["tool", 14.0, "{tool} uses the tool you're holding, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} switch tools"], ["map", 14.0, "{map} for the map. Pick a place in town, and you're there"],
 	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["follow", 10.0, "{bag}, then Notes, to pick what the yellow arrow follows"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
@@ -931,10 +939,11 @@ func _teach(dt: float) -> String:
 
 func _would_help(tip_: String) -> bool:
 	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
+	if tip_ in ["pink", "follow"] and not UI.arrowed(): return false
 	match tip_:
 		"walk", "run": return G.day == 1 or story.rounds.sandbox.on() and story.rounds.season.rested() == 0
 		"ride": return G.did("told_run") and cart.visible and ride.may() and you.speed > 2.0
-		"arrow": return ui.target != null
+		"arrow": return ui.target != null and UI.arrowed()
 		"run_on": return _ran > 45.0 and not Settings.run_on
 		"bag": return not G.keeps.is_empty()
 		"tool": return tool_id() != "" and place.bright and near != "" and story.now.has("tool")
@@ -952,7 +961,7 @@ func _show_tool(dt: float) -> void:
 	ui.tool_box.visible = on
 	if on:
 		var l := tools()
-		ui.tool_label.text = ("%s  %s  %s" % [Controls.key("prev"), TOOLS[G.tool][1], Controls.key("next")]) if l.size() > 1 else TOOLS[G.tool][1]
+		ui.tool_label.text = ("%s  %s  %s" % [Controls.key("prev"), TOOLS[G.tool][1], Controls.key("next")]) if l.size() > 1 and not G.did("told_swap") else TOOLS[G.tool][1]
 		ui.tool_label.modulate = UI.AMBER if _said_tool > 0.0 else Color.WHITE
 
 
@@ -1177,7 +1186,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		return
 	if e.is_action_pressed("g_back") and way_out(): # nobody gets shut in with a small game
 		get_viewport().set_input_as_handled()
-		pause("It'll wait for you, or it can be skipped.")
+		pause()
 		return
 	if not playing or ui.over.get_child_count() > 0: return
 	if ui.handle(e): return
