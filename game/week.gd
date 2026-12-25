@@ -511,7 +511,7 @@ func shop() -> void:
 		var words := some.map(func(k: String) -> String: return "%s, $%.0f" % [EXTRAS[k][0], EXTRAS[k][1]])
 		if l.size() > 3: words.append("What else have you got?")
 		words.append("Nothing today.")
-		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What does it fancy?" % G.tips, words)
+		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What would it like?" % G.tips, words)
 		if i < some.size():
 			var k: String = some[i]
 			if G.tips < EXTRAS[k][1]:

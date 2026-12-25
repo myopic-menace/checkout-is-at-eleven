@@ -110,7 +110,7 @@ func _pim(_id: String) -> void:
 
 
 func _nell(_id: String) -> void:
-	await g.talk([["Nell", "She's coming on the Thursday bus."], ["You", "Peg?"], ["Nell", "I woke up with the telephone in my hand, dear. The real one. And she was still on. She said, \"You snore.\" I said, \"You hum.\" It's cost me forty dollars."], ["Nell", "She's bringing the hat."]])
+	await g.talk([["Nell", "She's coming on the Thursday bus."], ["You", "Peg?"], ["Nell", "I woke up with the telephone in my hand, sugar. The real one. And she was still on. She said, \"You snore.\" I said, \"You hum.\" It's cost me forty dollars."], ["Nell", "She's bringing the hat."]])
 	g.give("globe_lift")
 	g.tip(11.5)
 	await g.talk([["Nell", "I've been putting it off for thirty-one years, and it took one ring. I think people ought to be told that."]])

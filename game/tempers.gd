@@ -21,7 +21,7 @@ const ALL := {
 		"pals": ["{b} calls down, dear, and we don't say anything. We just hold the line a bit.", "I put a call through for {b}, and stayed on, and nobody minded. Nobody's ever not minded."],
 		"row": ["{b} said \"put me through to somebody else\". I AM somebody else.", "I've put {b} on hold. In my head. There's music."],
 		"sweet": ["I know everybody's extension, dear. {b}'s is the only one I dial with my eyes shut.", "{b} said \"good morning, Nell\". I said \"which floor?\" I don't know WHY."],
-		"yes": ["Well, that's plain enough. Going down, dear. {b}'s door.", "Nobody ever just SAYS it. Thank you. I'll ring. No, I'll walk. No, I'll ring, and THEN walk."], "no": ["I've had nine cups, dear. If I have another I'll be able to hear colors.", "That's kind. It's got a skin on it. So have I."]},
+		"yes": ["Well, that's plain enough. Going down, sugar. {b}'s door.", "Nobody ever just SAYS it. Thank you. I'll call. No, I'll walk. No, I'll call, and THEN walk."], "no": ["I've had nine cups, dear. If I have another I'll be able to hear colors.", "That's kind. It's got a skin on it. So have I."]},
 	"museum": {"love": "quiet", "hate": "joke",
 		"pals": ["{b} came in and looked at a mug for an hour. That's my kind of person.", "I fixed {b}'s zipper. {b} fixed my shelf. Nobody was charged."],
 		"row": ["{b} said it was cheaper up the road. There isn't a \"up the road\". It's a cliff.", "{b} put a mug back facing the wrong way. I've turned it around. I've turned it around LOUDLY."],

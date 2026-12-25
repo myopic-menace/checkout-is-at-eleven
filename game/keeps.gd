@@ -26,7 +26,7 @@ const ALL := {
 	"globe_choir": ["Snow globe: The Mountain Choir", "keep-globe-choir", "It hums. It's always slightly ahead of you."],
 	"globe_quarry": ["Snow globe: The Quiet Quarry", "keep-globe-quarry", "There isn't any noise in it. You keep checking."],
 	"globe_weather": ["Snow globe: The Weather Market", "keep-globe-weather", "It's got its own forecast. It's usually right about the kitchen."],
-	"globe_cake": ["Snow globe: Cake City", "keep-globe-cake", "The snow's icing sugar. There's a light on, on the third floor."],
+	"globe_cake": ["Snow globe: Cake City", "keep-globe-cake", "The snow's powdered sugar. There's a light on, on the third floor."],
 	"globe_golf": ["Snow globe: Mountain Golf", "keep-globe-golf", "Tip it up, and the volcano goes \"bloop\"."],
 	"globe_socks": ["Snow globe: The Sock Desert", "keep-globe-socks", "There's a moth in it. It's having dinner. There are two chairs."],
 	"globe_clock": ["Snow globe: Lake Clock", "keep-globe-clock", "It's always got the right time. It doesn't say what for."],

@@ -311,7 +311,7 @@ const SAYS := ["COME IN CLIVE", "COME IN ITS DRY", "CANDY COME IN"]
 
 ## What it says out front, from now on. It gets read, in the end.
 func _board(_id: String) -> void:
-	await g.talk([["Walt", "Lou shouted. I've got the ladder. I've got the letters. They're only what was left over from other signs, so it won't stretch to much."], ["Walt", "I've had a go. See what you think."]])
+	await g.talk([["Walt", "Lou shouted. I've got the ladder. I've got the letters. They're only what was left over from other signs, so it won't stretch to much."], ["Walt", "I've had a try. See what you think."]])
 	var i := await g.ask("Walt", "Which'll it be?", SAYS + ["Give me the box"])
 	if i < 3:
 		await g.talk([[["You", "Who's Clive?"], ["Walt", "Well, they've got to be called something. I thought, it's friendly. And if they're not Clive, they'll say."]], [["Walt", "I wanted SORRY ABOUT THE STAIRS. There aren't the S's."], ["You", "There aren't any stairs."], ["Walt", "No. That's what I'd have been sorry about."]], [["You", "It sounds like a trap, Walt."], ["Walt", "It's hospitality."], ["Walt", "...I can hear it, now you've said it. But it's true, though. Maureen's got a bowl."]]][i])

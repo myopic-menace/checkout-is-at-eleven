@@ -245,7 +245,7 @@ func _hand(_id: String) -> void:
 	Sound.music("exam")
 	Sound.play("cheer", -4.0)
 	await _check()
-	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full marks. Class dismissed. I'm going to go and take a nap, and see if I can find OUT."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
+	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full credit. Class dismissed. I'm going to go and take a nap, and see if I can find OUT."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
 	after("exam_hand")
 
 

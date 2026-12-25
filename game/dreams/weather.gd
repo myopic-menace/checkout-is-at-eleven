@@ -42,7 +42,7 @@ func build() -> void:
 			if i == 3 and side == 1: continue # that's where the doors are
 			add("d_aisle", x, ROWS[i], 0, {"w": 38.0, "n": kind}, {"solid": true})
 			p.block(Vector3(x, 0, ROWS[i]), Vector3(38, 3, 1.6))
-	add("d_till", 62.0, 47.4, 0, {}, {"id": "tillbox", "name": "The till", "solid": true, "look": "Everything costs eleven cents. It adds up to eleven cents."})
+	add("d_till", 62.0, 47.4, 0, {}, {"id": "tillbox", "name": "The register", "solid": true, "look": "Everything costs eleven cents. It adds up to eleven cents."})
 	being("The Cashier", 62.6, 45.4, 10, 1.15); p.things["@The Cashier"].reach = 4.0
 	who("Aldo", 74.0, 53.0, 20)
 	for i in 4: add("d_jar", JARS[i].x, JARS[i].y, 0, {"n": i}, {"id": "jar%d" % i, "name": ["A sunny spell", "A soft rain", "A snow day", "A bit of thunder"][i], "free": true, "s": 1.5})

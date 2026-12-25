@@ -63,7 +63,7 @@ func build() -> void:
 	for i in 14: add("d_cloudbank", fmod(i * 27.7, 96.0), fmod(i * 17.3, 72.0), i * 40, {}, {"s": 0.8 + (i % 3) * 0.2}).position.y = -13.0 - (i % 3) * 2.0
 	bed(78.6, 27.6, 0, "1f6a66", true)
 	sock(17.0, 32.8)
-	lines = {"@Nell": [[["Nell", "One moment, caller. ...That's the elevator, dear, not you."]]], "@The Penguin": [[["The Penguin", "It's perfect. Are these shorts all right?"]]], "@The Cactus": [[["The Cactus", "Dry as a bone. Oh, that's NICE."]]], "@The Deckchair": [[["The Deckchair", "Sit down! Go on! Sit!"]]], "@The Owl": [[["The Owl", "I'm in a meeting. It's with a mouse."]]]}
+	lines = {"@Nell": [[["Nell", "One moment, caller. ...That's the elevator, sugar, not you."]]], "@The Penguin": [[["The Penguin", "It's perfect. Are these shorts all right?"]]], "@The Cactus": [[["The Cactus", "Dry as a bone. Oh, that's NICE."]]], "@The Deckchair": [[["The Deckchair", "Sit down! Go on! Sit!"]]], "@The Owl": [[["The Owl", "I'm in a meeting. It's with a mouse."]]]}
 	fixes = {"@Nell": {"duster": [["Nell", "Ha! Oh! You've disconnected BOLIVIA!"]]}, "@The Cactus": {"spray": [["The Cactus", "Not a DROP more. I'll be up all night."]]}, "@The Deckchair": {"iron": [["The Deckchair", "Ooh, get the crease. Left a bit."]]}}
 
 
@@ -144,7 +144,7 @@ func _nell(_id: String) -> void:
 	g.cam(Vector3(50, 0, 40), 54.0)
 	await g.talk(["Room 3 goes \"ding\". There's a gate across it. It's brass.", "It's a building with no building in it. It's only the floors. There's one with a beach on. There's one that's snowing."])
 	g.cam_back()
-	await g.talk([["Nell", "Yawning Gap, hold the line. Yawning Gap, hold the line. Yawning G... oh, it's YOU, dear. Which floor?"], ["You", "What have you got?"], ["Nell", "All of them. I've been putting people through to all of these for thirty years. I'd never SEEN them. Isn't the snow WHITE?"], ["You", "Have you been up?"], ["Nell", "Me? I'm on the BOARD."],
+	await g.talk([["Nell", "Yawning Gap, hold the line. Yawning Gap, hold the line. Yawning G... oh, it's YOU, sugar. Which floor?"], ["You", "What have you got?"], ["Nell", "All of them. I've been putting people through to all of these for thirty years. I'd never SEEN them. Isn't the snow WHITE?"], ["You", "Have you been up?"], ["Nell", "Me? I'm on the BOARD."],
 		["Nell", "You couldn't take these four? They've been standing there since the gate opened. They won't say where. They just keep giving me HINTS."]])
 
 
@@ -195,10 +195,10 @@ const WRONG := ["\"There's nobody on the couch, dear.\" Not that one.", "\"It's 
 
 
 func _calls(_id: String) -> void:
-	await g.talk([["Nell", "They're all calling down, now. Hold the handle. Listen to what they WANT, not what they say. That's all it is, dear. That's all it's ever been."]])
+	await g.talk([["Nell", "They're all calling down, now. Hold the handle. Listen to what they WANT, not what they say. That's all it is, sugar. That's all it's ever been."]])
 	await g.play(shaft(g, "calls"))
 	g.cam_back()
-	await g.talk([["Nell", "You've got the ear for it. You let them finish."], "There's one little lamp still on. It's at the very top of the board, on its own.", ["You", "Who's that?"], ["Nell", "That's nobody, dear. That's an old line."], ["You", "It's lit up."], ["Nell", "It's ALWAYS lit up. You get so you can't see it."]])
+	await g.talk([["Nell", "You've got the ear for it. You let them finish."], "There's one little lamp still on. It's at the very top of the board, on its own.", ["You", "Who's that?"], ["Nell", "That's nobody, sugar. That's an old line."], ["You", "It's lit up."], ["Nell", "It's ALWAYS lit up. You get so you can't see it."]])
 
 
 func _button(_id: String) -> void:

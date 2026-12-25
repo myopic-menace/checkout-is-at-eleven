@@ -164,7 +164,7 @@ func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}
 
 
 func chats(v: int) -> Array:
-	var l := ["Come on in, the water's lovely! I can't. I'd BE it.", "Leon's lent me a rubber ring. I've got one. Now I've got two. I'm practically a boat."]
+	var l := ["Come on in, the water's lovely! I can't. I'd BE it.", "Leon's lent me a pool ring. I've got one. Now I've got two. I'm practically a boat."]
 	if v > 1: l.append("Clive says that if you put us both in a bucket, you'd get a very good path.")
 	if v > 2: l.append("I had my hand shaken this morning. By somebody big. I was looking at the ice machine, and this great soft hand came down around the end of the building, and it shook mine, very gently, with one finger. I looked around and there was only a hill.")
 	return l
