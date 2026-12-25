@@ -125,6 +125,13 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if o.has("wings"):
 				for z: float in [-1.0, 1.0]:
 					for i in 4: m.at(v(0.1 + i * 0.14, 0.95 + i * 0.05, z * (0.5 + i * 0.13)), v(z * (24.0 + i * 9.0), 0, -18)).ball(v(0, 0, 0), v(0.34 - i * 0.05, 0.05, 0.3), WHITE, 15, 0.35).at()
+		"d_pants": # and nobody in them
+			var k := Color("e8b83a")
+			m.size = v(0.8, 1.2, 0.5)
+			m.soft(v(0, 0.98, 0), v(0.72, 0.36, 0.42), 0.12, k, 4).box(v(0, 1.17, 0), v(0.74, 0.08, 0.44), Color("7a2a5a"), 4).box(v(0, 1.17, 0.23), v(0.16, 0.12, 0.03), Color("f0d060"))
+			for x: float in [-1.0, 1.0]:
+				m.bar(v(x * 0.19, 0.88, 0), v(x * 0.26, 0.42, 0.12 * x), 0.17, k, 4).ball(v(x * 0.26, 0.4, 0.12 * x), v(0.24, 0.2, 0.24), k.lightened(0.1), 4).cyl(v(x * 0.26, 0.2, 0.12 * x), 0.15, 0.17, 0.08, Color("7a2a5a"), 4)
+				for i in 3: m.ball(v(x * (0.3 + i * 0.03), 0.86 - i * 0.14, 0.17 + i * 0.03 * x), v(0.05, 0.05, 0.03), Color("f05a9a"), 0, 0.3)
 		"d_wave": # a row of painted waves on a rail
 			var w: float = o.get("w", 9.0)
 			var k := int(w / 0.75)
