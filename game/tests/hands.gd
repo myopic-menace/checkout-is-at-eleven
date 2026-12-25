@@ -115,8 +115,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, calling, borrowed, harder, doorsteps, valley]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "clicking", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, clicking, calling, borrowed, harder, doorsteps, valley]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1859,6 +1859,42 @@ func calling() -> void:
 	for k: int in Calls.DAYS: check(Calls.SAID.has(k) and Calls.SAID[k][2].size() == Calls.SAID[k][3].size() and (not Calls.SINCE.has(k) or Calls.SINCE[k].size() == 5 and Calls.DAYS.has(Calls.SINCE[k][0])), "day %d's call has an answer to everything" % k)
 
 
+## With a mouse: a click on the ground walks you there, a click on somebody talks to them, and one on the notes goes through to the ground.
+func clicking() -> void:
+	await jump("maureen")
+	await frames(30)
+	while g.busy > 0: await read_on()
+	var click := func(at: Vector2) -> void:
+		for on: bool in [true, false]:
+			var e := InputEventMouseButton.new()
+			e.button_index = MOUSE_BUTTON_LEFT
+			e.pressed = on
+			e.position = get_viewport().get_final_transform() * at
+			e.global_position = e.position
+			Input.parse_input_event(e)
+			await frames(3)
+	var from := g.you.position
+	await click.call(g.ui.goal_box.get_global_rect().get_center())
+	check(not g.route.is_empty(), "a click on the notes goes through to the ground")
+	await frames(20)
+	check(g.you.position.distance_to(from) > 0.3, "a click walks you there")
+	g.route = PackedVector3Array()
+	g.put_you(g.place.nearest_free(g.place.things["@Maureen"].at + Vector3(0, 0, 3.5)), 0)
+	await frames(90)
+	await click.call(g.stage.to_screen(g.place.things["@Maureen"].at + Vector3(0, 0.7, 0)))
+	for i in 200:
+		if g.busy > 0: break
+		await frames(1)
+	check(g.ui.talk.visible, "a click on somebody goes over and talks to them")
+	await click.call(g.stage.size / 2.0)
+	var said: String = g.ui.talk_text.text
+	await frames(40)
+	await click.call(g.stage.size / 2.0)
+	await frames(6)
+	check(g.ui.talk_text.text != said or not g.ui.talk.visible, "and a click hears the next bit")
+	await read_on()
+
+
 func resting() -> void:
 	await jump("rest")
 	G.day = Days.DONE
@@ -2355,6 +2391,37 @@ func valley() -> void:
 		check(hk.got > 9.7, "you say when it turns")
 		await frames(330)
 		check(page() == null and g.busy == 0 and g.story.town.swell < 0.0, "and it's a hill, and the pool's a pool again")
+	await jump("tuckin")
+	await frames(60)
+	await read_on()
+	await beside("look")
+	await press(JOY_BUTTON_A)
+	for i in 300:
+		if page() is Acre: break
+		await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+	var ac := page() as Acre
+	await frames(60)
+	for i in 7: await press([JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT][ac.todo[i]])
+	check(ac.n == 7, "seven pulls, and it's up")
+	await frames(300)
+	await read_on()
+	check(page() == null and G.did("tuckin") or G.step_id != "tuckin", "and in it goes")
+	await jump("ears")
+	await frames(60)
+	await read_on()
+	for n in 3:
+		g.play(Hark.Far.new({"box": n, "at": g.place.things["ear%d" % n].node}))
+		await frames(60)
+		var fa := page() as Hark.Far
+		await press(JOY_BUTTON_A)
+		check(fa.felt.is_empty() and fa.said != "", "that's only the breathing")
+		for i in fa.wants():
+			var due: float = Hark.Far.FIRST[n] + i * Hark.Far.APART + (Hark.Far.EVERY[n] if n == 1 else 0.0)
+			while fa.t < due: await frames(1)
+			await press(JOY_BUTTON_A)
+		check(fa.felt.size() == fa.wants(), "and that's it, behind it")
+		await frames(150)
+		check(page() == null and g.busy == 0, "and you get up")
 	await jump("ask")
 	await frames(60)
 	await read_on()

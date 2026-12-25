@@ -37,6 +37,10 @@ var away := 0.0
 var poked := {}
 var off := Vector2.ZERO
 var keys := false
+var mouse := false
+var clicked := 0 # when it last did
+var let_go := -1
+var spot := Vector2.ZERO
 var down := {} # which keys are
 
 
@@ -58,6 +62,9 @@ func _ready() -> void:
 		if a == "--each": each = true
 		if a == "--loud": loud = true
 		if a == "--keys": keys = true
+		if a == "--mouse":
+			mouse = true
+			keys = true
 	Game.tame = true
 	G.path = "user://person.json"
 	Record.path = "user://person-record.json"
@@ -122,7 +129,50 @@ func _key(what: String, on: bool) -> void:
 	Input.parse_input_event(e)
 
 
+func click(at: Vector2, b := MOUSE_BUTTON_LEFT, long := 3) -> void:
+	if let_go > 0: return
+	_aim(at)
+	_button(b, true)
+	let_go = n + long
+	clicked = n
+
+
+func at_edge(at: Vector2) -> Vector2:
+	var seen := get_viewport().get_visible_rect().grow(-70.0)
+	return at.clamp(seen.position, seen.end)
+
+
+func _aim(at: Vector2) -> void:
+	spot = get_viewport().get_final_transform() * at
+	var m := InputEventMouseMotion.new()
+	m.position = spot
+	m.global_position = spot
+	Input.parse_input_event(m)
+
+
+func _button(b: MouseButton, on: bool) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = b
+	e.pressed = on
+	e.position = spot
+	e.global_position = spot
+	Input.parse_input_event(e)
+
+
+## Where it'd point to use something.
+func _on_it() -> Vector2:
+	var top: Node = g.ui.over.get_child(-1) if g.ui.over.get_child_count() > 0 else null
+	if top is Mini.Menu and not top.rows.is_empty(): return top.get_global_transform() * top.row_rect(randi() % top.rows.size()).get_center()
+	if top == null and g.ui.choices.get_child_count() > 0:
+		var l := g.ui.choices.get_children().filter(func(c: Node) -> bool: return c is Control and c.visible)
+		var lit := g.ui._options.find_custom(func(o: Variant) -> bool: return "lit up" in str(o))
+		if not l.is_empty(): return (l[lit if lit >= 0 and lit < l.size() else randi() % l.size()] as Control).get_global_rect().get_center()
+	if top == null and not g.ui.talk.visible and g.busy <= 0 and g.near != "" and g.place and g.place.things.has(g.near): return g.stage.to_screen(g.place.things[g.near].at + Vector3(0, 0.7, 0))
+	return get_viewport().get_visible_rect().get_center()
+
+
 func stick(v: Vector2) -> void:
+	if mouse: return
 	if keys:
 		for q: Array in [["left", -v.x], ["right", v.x], ["up", -v.y], ["down", v.y]]: _key(q[0], q[1] > v.length() * 0.39 and v != Vector2.ZERO)
 		return
@@ -143,6 +193,8 @@ func trigger(on: bool) -> void:
 
 func press(b: JoyButton) -> void:
 	if held.has(b): return
+	if mouse and b in [JOY_BUTTON_A, JOY_BUTTON_B, JOY_BUTTON_X]: return click(_on_it(), MOUSE_BUTTON_LEFT if b == JOY_BUTTON_A else MOUSE_BUTTON_RIGHT)
+	if mouse and b == JOY_BUTTON_DPAD_DOWN: return
 	held[b] = n + 3
 	_event(b, true)
 
@@ -159,6 +211,9 @@ func _event(b: JoyButton, on: bool) -> void:
 
 func _process(dt: float) -> void:
 	n += 1
+	if n == let_go:
+		for b in [MOUSE_BUTTON_LEFT, MOUSE_BUTTON_RIGHT]: if Input.is_mouse_button_pressed(b): _button(b, false)
+		let_go = -1
 	for b: JoyButton in held.keys():
 		if n >= held[b]:
 			_event(b, false)
@@ -196,7 +251,9 @@ func _act(dt: float) -> void:
 		elif top is Mini.Menu or top is Mini and top.page_only and not top is Maker and still < 20.0:
 			if n % 24 == 0: press(JOY_BUTTON_A if still < 12.0 or randf() < 0.5 else JOY_BUTTON_B)
 		elif top is Small.Swing: # this one's got to be hit as hard as it needs to be
-			if top.t > 1.0 and not top.ended: top.end(_swing())
+			if top.t > 1.0 and not top.ended: 
+				if mouse: top.turn = _turn()
+				top.end(_swing())
 		elif top is Mini and top.t > 1.5: top.robot = true
 		return
 	if g.ui.talk.visible or g.ui.choices.get_child_count() > 0:
@@ -213,13 +270,14 @@ func _act(dt: float) -> void:
 	var st: Dictionary = g.story.now
 	var want := _wanted(st)
 	if _hush(st): # somebody's looking
+		if mouse and let_go > n: let_go = n + 1
 		stick(Vector2.ZERO)
 		trigger(false)
 		return
 	if want == "ball" and G.place == "dream_golf": # you stand behind it
 		var ball: Vector3 = g.place.things.ball.at
-		var stand: Vector3 = ball + ((ball - g.story.dream()._aim(g.story.dream()._hole())) * Vector3(1, 0, 1)).normalized() * 1.3
-		if g.you.position.distance_to(stand) > 0.35 and still < 100.0: return _walk(stand, dt)
+		var stand: Vector3 = ball + ((ball - g.story.dream()._aim(g.story.dream()._hole())) * Vector3(1, 0, 1)).normalized() * (2.8 if mouse else 1.3) # a click nearer than that picks up the ball
+		if g.you.position.distance_to(stand) > (0.9 if mouse else 0.35) and still < 100.0: return _walk(stand, dt)
 	if gait == "nosy" and g.near != "" and g.near != want and g.near != "yourbed" and not poked.has(G.step_id + g.near): # and what's this?
 		stick(Vector2.ZERO)
 		if n % 20 == 0:
@@ -268,6 +326,13 @@ func _hush(st: Dictionary) -> bool:
 func _swing() -> float:
 	var d := g.story.dream()
 	return clampf(((d._aim(d._hole()) - d.node("ball").position).length() * 1.2 - 3.0) / 19.0, 0.0, 1.0)
+
+
+## With the mouse it isn't stood quite behind the ball, so it turns to face the way it's going.
+func _turn() -> float:
+	var d := g.story.dream()
+	var ball: Vector3 = d.node("ball").position
+	return clampf(-((ball - g.you.position) * Vector3(1, 0, 1)).signed_angle_to((d._aim(d._hole()) - ball) * Vector3(1, 0, 1), Vector3.UP), -0.6, 0.6)
 
 
 func id_of_rest(st: Dictionary) -> bool: return st.id == "rest"
@@ -342,8 +407,37 @@ func _walk(to: Vector3, dt: float) -> void:
 		dodge -= 1
 		d = d.normalized().rotated(Vector3.UP, 1.3 * side)
 	trigger(gait == "run" or gait == "mixed" and (n / 200) % 2 == 0)
+	if mouse: return _point(to)
 	var v := Vector2(d.x - d.z, d.x + d.z).normalized() if d.length() > 0.12 else Vector2.ZERO
 	stick(v * g.steer) # when it's all back to front, you soon learn
+
+
+## Nothing else there that'd be used instead.
+func _only_ground(at: Vector2, want: String) -> bool:
+	for id: String in g.place.things:
+		if id != want and g.story.usable(id) and g.stage.to_screen(g.place.things[id].at + Vector3(0, 0.7, 0)).distance_to(at) < 62.0: return false
+	return true
+
+
+## Clicks where it wants to go, or as near as it can see.
+func _point(to: Vector3) -> void:
+	var after: bool = g.story.now.has("bot")
+	if not after and n - clicked < (25 if g.route.is_empty() else 70): return
+	var seen := get_viewport().get_visible_rect().grow(-70.0)
+	var want := _wanted(g.story.now)
+	var up := Vector3(0, g.you.position.y, 0)
+	var at := g.stage.to_screen(to + up)
+	if want != "" and g.place.things.has(want) and g.place.things[want].at.distance_to(to) < 1.5: at = g.stage.to_screen(g.place.things[want].at + Vector3(0, 0.7, 0))
+	if not seen.has_point(at):
+		var me := g.you.position
+		for q: Vector3 in [me + ((to - me) * Vector3(1, 0, 1)).limit_length(4.0)] + Array(path):
+			var c := g.stage.to_screen(q * Vector3(1, 0, 1) + up)
+			if seen.has_point(c) and (_only_ground(c, want) or not seen.has_point(at)): at = c
+	if after: # somebody: it's held down, and they're followed
+		if let_go > 0 and n % 5 == 0: _aim(at_edge(at))
+		elif let_go < 0: click(at_edge(at), MOUSE_BUTTON_LEFT, 90)
+		return
+	click(at_edge(at), MOUSE_BUTTON_LEFT, 3 if randf() < 0.7 else 40) # now and then it's held down
 
 
 # ---------------------------------------------------------------- what it makes of it

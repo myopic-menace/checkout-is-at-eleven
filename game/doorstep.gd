@@ -590,6 +590,7 @@ func _follow(dt: float) -> bool:
 		Sound.play("squeak", -8.0, 1.6)
 		g.bark("Finally! I've been waving since YESTERDAY!", n, 0.9)
 	if _trail.is_empty() or _trail[-1].distance_to(me) > 0.3: _trail.append(me)
+	_trail.assign(Regulars.short_cut(_trail, from))
 	var going := false
 	if from.distance_to(me) > 1.1:
 		while _trail.size() > 1 and _trail[0].distance_to(from) < 0.3: _trail.pop_front()
