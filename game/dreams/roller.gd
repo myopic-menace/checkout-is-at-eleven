@@ -44,7 +44,8 @@ func build() -> void:
 	for i in 36:
 		var a := i * TAU / 36
 		var gate := absf(wrapf(a - 0.785, -PI, PI)) < 0.22
-		if i % 3 == 0 and not gate: add("lamppost", MID.x + cos(a) * (R + 2.6), MID.y + sin(a) * (R + 2.6), 0, {}, {"solid": true})
+		var lamp := MID + Vector2.from_angle(a) * (R + 2.6)
+		if i % 3 == 0 and not gate and lamp.distance_to(Vector2(52, 10.6)) > 7.0: add("lamppost", lamp.x, lamp.y, 0, {}, {"solid": true})
 	for i in 88: # all the way round, but for the way in, and where the skate's come through it
 		var a := i * TAU / 88
 		var at_ := MID + Vector2.from_angle(a) * (R + 0.9)

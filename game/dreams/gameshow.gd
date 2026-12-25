@@ -46,7 +46,8 @@ func build() -> void:
 	for i in 40: # the house. It's full. It's cactuses
 		var side := -1.0 if i % 2 else 1.0
 		var row := i / 2 % 4
-		add("d_cactus", 48.0 + side * (21.5 + row * 3.2 + fmod(i * 0.7, 1.0)), 17.0 + (i / 8) * 4.6 + fmod(i * 1.9, 1.4), i * 40, {"n": i}, {"s": 0.8 + fmod(i * 0.37, 0.5), "solid": true})
+		var seat := Vector2(48.0 + side * (21.5 + row * 3.2 + fmod(i * 0.7, 1.0)), 17.0 + (i / 8) * 4.6 + fmod(i * 1.9, 1.4))
+		if seat.distance_to(Vector2(48.0 + side * 26.0, 14)) > 3.6: add("d_cactus", seat.x, seat.y, i * 40, {"n": i}, {"s": 0.8 + fmod(i * 0.37, 0.5), "solid": true})
 	who("Burt", 40.6, 24.6, 30)
 	add("d_podium", 40.4, 26.4, 0, {"t": "BURT"}, {"solid": true}); add("d_podium", 44.0, 26.4, 0, {"t": "FRIEND"}, {"solid": true})
 	being("The Host", 51.6, 23.6, 20, 1.25)

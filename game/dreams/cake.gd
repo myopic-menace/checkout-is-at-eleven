@@ -80,7 +80,7 @@ func build() -> void:
 		var q := C + Vector2.from_angle(a) * 41.4
 		if q.x < 91 and q.y < 91 and q.distance_to(Vector2(53, 82)) > 6.0: add("lamppost", q.x, q.y, 0, {}, {"solid": true})
 	for i in 9: add("pine", [88, 86, 66, 58, 89, 12, 6, 88, 80][i], [70, 60, 89, 88, 90, 86, 80, 12, 6][i], i * 40, {"n": i % 3}, {"solid": true, "s": 1.3})
-	for i in 7: add("d_cakeslice", [78, 84, 70, 30, 22, 82, 87][i], [76, 78, 87, 88, 84, 30, 40][i], i * 50, {}, {"solid": true, "s": 1.2})
+	for i in 7: add("d_cakeslice", [78, 84, 70, 30, 22, 82, 87][i], [76, 78, 87, 88, 84, 24.4, 40][i], i * 50, {}, {"solid": true, "s": 1.2})
 	bed(50.0, 39.4, 0, "ffb0c0", true)
 	sock(16.0, 88.4)
 	_lit = [0.0, 0.0, 0.0, 0.0, 0.0]

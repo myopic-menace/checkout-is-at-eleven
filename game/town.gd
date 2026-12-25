@@ -85,7 +85,7 @@ func build() -> Place:
 	add("bed", 51.5, 5.6, 0, {"c": "4a90a0"}, {"id": "yourbed", "name": "Your bed"})
 	p.put("dresser", 54.8, 4.6, 0, {}, {"id": "mirror", "name": "The mirror", "look": "."}); p.things["mirror"].use = true
 	add("rug", 53.0, 7.6, 0); add("bulb", 53, 7.4, 0, {"lc": "ffc890", "e": 1.6, "r": 6.0}, {"y": 2.3})
-	add("shelf", 55.4, 8.6, 270, {}, {"id": "shelf", "name": "Your shelf"})
+	add("shelf", 53.35, 4.3, 0, {}, {"id": "shelf", "name": "Your shelf"})
 	# the laundry
 	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
@@ -122,7 +122,7 @@ func build() -> Place:
 	p.put("counter", 83.6, 30.4, 90, {}, {"solid": true}); p.put("d_cards", 78.0, 32.0, 20, {}, {"id": "cards", "name": "The postcard rack", "look": "WISH YOU WERE HERE. WISH YOU WERE THERE. I'M NOT SURE WHERE YOU ARE."})
 	add("d_globes", 80.4, 30.0, 0, {}, {"id": "globes", "name": "Snow globes", "look": "Each one's got the motel in it. In one of them there's somebody looking at a snow globe."})
 	add("bulb", 80, 31, 0, {"lc": "ffdca0", "e": 1.8, "r": 8.0}, {"y": 2.3})
-	add("sign", 82.6, 37.0, 0, {"t": "GIFTS"})
+	add("sign", 85.2, 37.0, 0, {"t": "GIFTS"}) # clear of the door
 	# outside
 	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})

@@ -77,7 +77,7 @@ func build() -> void:
 	add("swing", 24, 8, 30, {}, {"solid": true}); add("birdbath", 9, 20, 0, {}, {"solid": true}); add("d_cat", 20.2, 15.4, 30, {}, {"id": "cat", "name": "A cat"})
 	add("d_sun", 6, 5, 45, {}, {"y": 9.0}); add("bulb", 16, 14, 0, {"lc": "ffe8a0", "e": 3.0, "r": 20.0}, {"y": 7.0})
 	bed(24, 19, 0, "ffe08a", true)
-	soap("soap_shell", 95.6, 25.4)
+	soap("soap_shell", 93.0, 24.0)
 	lines = {"@Odette": [[["Odette", "I've got a connection in ten minutes. I've always got a connection in ten minutes."]]], "@The Case": [[["The Case", "Not me. I'm carry-on."]], [["The Case", "I've been waiting for my person since the summer. I expect there's a line."]]],
 		"board": ["LISBON: BOARDING. LISBON: BOARDED. LISBON: BORED. YAWNING GAP: ON TIME."], "cat": ["It's asleep. It's been asleep since 1989."], "picnic": ["Lemonade, two plates, one crossword, four across missing."]}
 	_still = 0.0

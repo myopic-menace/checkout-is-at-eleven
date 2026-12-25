@@ -63,7 +63,7 @@ func build() -> void:
 	add("d_desk", 77.95, 37.95, 315, {}, {"id": "hide", "name": "A desk", "free": true, "s": 1.25, "look": "It's a perfectly ordinary desk. It's breathing."})
 	add("d_rubber", 58.0, 8.6, 20, {}, {"id": "rubber", "name": "The eraser", "s": 1.6, "solid": true, "look": "It says OOPS. It's been worn right down on one side."})
 	for i in 5: add("d_paperstack", [28, 14, 88, 12, 66][i], [22, 40, 24, 58, 62][i], i * 40, {}, {"solid": true, "s": 1.3})
-	for i in 5: add("d_qmark", [10, 90, 14, 30, 6][i], [16, 46, 64, 62, 40][i], 0, {}, {"solid": true, "s": 1.2})
+	for i in 5: add("d_qmark", [10, 91, 14, 30, 6][i], [16, 49.6, 64, 62, 40][i], 0, {}, {"solid": true, "s": 1.2})
 	for i in 7: add("lamppost", [90, 74, 64, 30, 18, 36, 8][i], [55, 56, 4, 40, 50, 6, 28][i], 0, {}, {"solid": true})
 	bed(16.0, 42.0, 0, "e0a030", true)
 	soap("soap_mint", 90.4, 9.0)
