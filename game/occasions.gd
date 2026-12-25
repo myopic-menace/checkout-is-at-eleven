@@ -228,7 +228,7 @@ func dress() -> void:
 
 func notes(q: Dictionary) -> Array:
 	var what := due(q)
-	return [] if what == "" else [[b.fill({"row": "{a} and {b} need somebody to stand in the middle", "pals": "{a} and {b} need a third person, for something", "sweet": "{a} and {b} would like a table for two"}[what], q.a, q.b), false]]
+	return [] if what == "" else [[b.fill({"row": "{a} and {b} need somebody to stand in the middle", "pals": "{a} and {b} need a third person, for something", "sweet": "{a} and {b} would like a table for two"}[what], q.a, q.b), false, "at:@" + b.named(q.a)]]
 
 
 ## The handshake. Eleven parts. They tell you which way, the first time each one comes up, and after that it's just the name of it.
