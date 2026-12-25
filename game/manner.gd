@@ -281,7 +281,7 @@ func tonight() -> void:
 	if n > 0: g.tip(n * 0.75)
 	await g.talk({"cozy": [["Nell", "Nobody got any. They all went to bed with a cookie, and hope."] if n == 0 else ["Nell", ["%d cups. You could hear the whole wing go \"ahh\".", "%d. There's a man in Room 8 with a mustache he hasn't got.", "%d of them. I found one asleep on the ice machine, with the mug still upright."][n % 3] % n]],
 		"fancy": [["Reggie", "They've had to come in without names. One of them's crying behind the plant."] if n == 0 else ["Reggie", ["%d, and every syllable. One of them's asked if you do weddings.", "%d. One of them had never heard it said right. She's gone to telephone her mother.", "%d arrivals. One stood on a chair for the last of them."][n % 3] % n]],
-		"odd": [["Walt", "It moved behind you, love. I wasn't going to say."] if n == 0 else ["Walt", ["%d! I got one, and it was my own hat.", "%d. You can hear them all sulking.", "%d. That lamp's never been spotted before. It's gone pink."][n % 3] % n]]}[k])
+		"odd": [["Walt", "It moved behind you. I wasn't going to say."] if n == 0 else ["Walt", ["%d! I got one, and it was my own hat.", "%d. You can hear them all sulking.", "%d. That lamp's never been spotted before. It's gone pink."][n % 3] % n]]}[k])
 	if n > was and was > 0: g.ui.toast("Your best yet", "%s: %d" % [names[k], n], UI.AMBER)
 	for q: Dictionary in s.between.all(): # it does them good, getting out
 		if int(q.warm) < 0 and int(q.warm) > -4 and n >= 5:

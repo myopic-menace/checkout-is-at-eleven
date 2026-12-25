@@ -142,6 +142,29 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(-0.6, 0.06, 0.4), v(0.12, 0.012, 0.08), Color("ffd84a"), 0, 0.3)
 			m.box(v(0, 0.05, 0.86), v(1.24, 0.035, 0.34), WHITE, 15, 0.2)
 			m.at(v(0, 0.075, 0.74), v(0, 0, 0)).box(v(0, 0, 0), v(1.24, 0.02, 0.05), Color("cfd8ea"), 15, 0.1).at()
+		"f_globe": # the only one that isn't for sale, on a stand of its own. t: what it says on the glass
+			m.size = v(0.6, 1.4, 0.6)
+			m.cyl(v(0, 0.42, 0), 0.2, 0.26, 0.84, Color("7a4a34"), 1).cyl(v(0, 0.9, 0), 0.2, 0.24, 0.12, Color("8a2a3a"))
+			m.ball(v(0, 1.16, 0), Vector3.ONE * 0.26, Color("a8c8f0"), 0, 0.35)
+			m.box(v(0.05, 1.02, 0.2), v(0.16, 0.08, 0.02), Color("d84a5a"), 0, 0.3)
+			if o.get("t", "") != "": m.at(v(-0.04, 1.2, 0.27), v(-6, 0, 4)).box(v(0, 0, 0), v(0.4, 0.13, 0.01), Color("fff6dc"), 0, 0.4).say(v(0, 0, 0.012), v(0, 0, 0), o.t, 0.036, Color("3a2a3a")).at()
+			m.light(v(0, 1.5, 0.3), Color("c0e0ff"), 0.5, 2.0)
+		"f_bone": # a trombone. n: 0 stood on its bell with a tag on, 1 the same with a glove on the far end, 2 being played, out to the right
+			var brass := Color("e8b040")
+			var up := n < 2
+			m.size = v(0.6, 1.5, 0.5) if up else v(2.2, 0.6, 0.5)
+			m.at(v(0, 0, 0) if up else v(-0.1, 0, 0), v(0, 0, 0) if up else v(0, 0, -90))
+			m.cyl(v(-0.1, 0, 0), 0.24, 0.07, 0.24, brass, 0, 0.3, 16).cyl(v(-0.1, 0.24, 0), 0.07, 0.028, 0.3, brass, 0, 0.3, 12).bar(v(-0.1, 0.5, 0), v(-0.1, 1.2, 0), 0.026, brass, 0, 0.3)
+			m.bar(v(-0.1, 1.2, 0), v(-0.02, 1.3, 0), 0.026, brass, 0, 0.3).bar(v(-0.02, 1.3, 0), v(0.06, 1.2, 0), 0.026, brass, 0, 0.3).bar(v(0.06, 1.2, 0), v(0.06, 0.42, 0), 0.026, brass, 0, 0.3)
+			var far := 0.1 if up else -0.9
+			for x: float in [0.06, 0.24]: m.bar(v(x, 0.9, 0), v(x, far, 0), 0.022, Color("f4d890"), 0, 0.35)
+			m.bar(v(0.06, far, 0), v(0.24, far, 0), 0.026, brass, 0, 0.3).bar(v(0.06, 0.82, 0), v(0.24, 0.82, 0), 0.016, brass, 0, 0.3).bar(v(0.24, 0.9, 0), v(0.24, 1.0, 0), 0.02, brass, 0, 0.3).cyl(v(0.24, 1.0, 0), 0.025, 0.045, 0.06, STEEL, 0, 0.3, 10)
+			if up: m.at(v(0.0, 0.86, 0.06), v(0, 0, -9)).box(v(0, 0, 0), v(0.2, 0.28, 0.012), Color("fff0d0"), 0, 0.3).say(v(0, 0.05, 0.01), v(0, 0, 0), "HANDED IN BY", 0.022, INKY).say(v(0, -0.04, 0.01), v(0, 0, 0), "~vVv~", 0.06, Color("3a3060"), "hand")
+			if n == 1: glove(m.at(v(0.16, far + 0.05, 0.1), v(-70, 0, 0)), v(0, 0, 0), 1.0)
+			m.at()
+		"f_moose": # she put up a sign
+			m.size = v(1.0, 1.2, 0.3)
+			m.bar(v(0, 0, 0), v(0, 1.2, 0), 0.035, Color("8a5a3a"), 1).box(v(0, 0.95, 0.04), v(1.05, 0.5, 0.05), Color("fff0d0"), 1, 0.25).say(v(0, 1.04, 0.075), v(0, 0, 0), "THERE IS", 0.13, INKY).say(v(0, 0.86, 0.075), v(0, 0, 0), "NO MOOSE", 0.17, Color("c83a3a"))
 		"f_mint": # somebody's idea of how big a person is
 			m.size = v(0.7, 0.3, 0.7)
 			m.at(v(0, 0.01, 0), v(0, 9, 0)).box(v(0, 0, 0), v(0.98, 0.02, 0.9), WHITE, 15, 0.1).at().at(v(0.42, 0.03, 0.36), v(0, 40, 6)).box(v(0, 0, 0), v(0.26, 0.03, 0.2), Color("ece8dc"), 15, 0.1).at()

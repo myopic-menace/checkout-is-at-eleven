@@ -19,7 +19,7 @@ func _init() -> void:
 		{"goal": "Find whoever that was. He's Boiling", "at": "f_green", "hide": 3, "do": _found}]
 
 
-func opens() -> bool: return G.day > 2 and (Favors.ALL.keys().any(func(k: String) -> bool: return k != "gnome" and all.of(k).over()) or G.day > 5)
+func opens() -> bool: return G.day > 2 and (Favors.ALL.keys().any(func(k: String) -> bool: return k != "gnome" and not all.of(k).brief and all.of(k).over()) or G.day > 5)
 
 
 func early() -> bool: return true

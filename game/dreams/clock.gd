@@ -248,7 +248,7 @@ func _struck(_id: String) -> void:
 		Sound.play("ding", 0.0, 0.4)
 		g.stage.shake = 0.3
 		await g.wait(0.9)
-	await g.talk(["It goes on till eleven. The whole lake rings, like a finger around a glass.", "And a door opens. It's a long way off. It's a screen door, and there's a step on the porch, and somebody puts down a bag.", ["The Clock", "...Is that somebody coming IN?"], ["You", "Eleven o'clock. There's always one."]])
+	await g.talk(["It goes on till eleven. The whole lake hums, the way a bridge does.", "And a door opens. It's a long way off. It's a screen door, and there's a step on the porch, and somebody puts down a bag.", ["The Clock", "...Is that somebody coming IN?"], ["You", "Eleven o'clock. There's always one."]])
 	Sound.music("clock")
 	after("clock_push")
 	g.cam_back()

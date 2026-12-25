@@ -104,8 +104,8 @@ func _gil(_id: String) -> void:
 	g.cam(Vector3(40, 4, 30), 50.0)
 	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go around the side.", "It's an orchard, at sunset, and the pears are as big as cars. There's a smell like the first day of vacation."])
 	g.cam_back()
-	await g.talk([["Gil", "ROLL UP! Roll up! Finest orchard in three states! Fifty cents to look, a dollar to say \"ooh\"!"], ["You", "Ooh."], ["Gil", "That's a dollar."], ["You", "Gil, there's nobody here."], ["Gil", "They'll COME. I've got it all marked up, look. The breeze. The moss. I've done the SUNSET. That took a ladder."],
-		"There's a robin, on a branch. It's got a tag on. It gives you a look.", ["Gil", "Only she won't sell. The big one. World's Largest. I've offered her fifty percent, and she LAUGHED."], ["You", "Maybe it's the tags."], ["Gil", "What's wrong with the TAGS?"]])
+	await g.talk([["Gil", "ROLL UP! Roll up! Finest orchard in three states! Fifty cents to look, a dollar to say \"ooh\"!"], ["You", "Ooh."], ["Gil", "That's a dollar."], ["You", "What do they taste like?"], ["Gil", "Taste like? They taste... it's on the SIGN."], "It isn't on the sign. It says PEARS.", ["You", "Gil, there's nobody here."], ["Gil", "They'll COME. I've got it all marked up, look. The breeze. The moss. I've done the SUNSET. That took a ladder."],
+		"There's a robin, on a branch. It's got a tag on. It gives you a look.", ["Gil", "Only she won't sell. The big one. World's Largest. I've offered her fifty percent, and she LAUGHED."], ["You", "Maybe it's the tags."], ["Gil", "What's wrong with the TAGS?"], "He turns around to look. There's one on his back, too. You can't read it from here."])
 
 
 func _tag(id: String) -> void:
@@ -117,7 +117,7 @@ func _tag(id: String) -> void:
 func _wind(_id: String) -> void:
 	await g.talk(["The orchard breathes out. Every pear in it has been holding on, in case it got charged for.", "There's a creak. Then there's a lot of creaks.", ["Gil", "Oh no. Oh no, they're LETTING GO. CATCH THEM! Don't let them BRUISE!"]])
 	var k := await g.play(Small2.Basket.new({"head": "Mind your head", "n": 11}))
-	await g.talk([["Gil", "Not a mark on them! You've got hands like a feather bed!" if k > 0.6 else "Bit bruised. That's all right. Bruised is the sweet bit."], ["Gil", "Where are you going? What's up there? Don't make her an OFFER! You'll go too HIGH!"]])
+	await g.talk([["Gil", "Not a mark on them! You've got hands like a feather bed!" if k > 0.6 else "Bit bruised. That's all right. Bruised is the sweet bit."], ["You", "Is that a sweet one?"], ["Gil", "I expect so! They're very POPULAR!"], ["Gil", "Where are you going? What's up there? Don't make her an OFFER! You'll go too HIGH!"]])
 	after("pears_wind")
 
 

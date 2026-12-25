@@ -25,6 +25,8 @@ func snap(what: String) -> void:
 
 
 func press(b: JoyButton) -> void:
+	if b in [JOY_BUTTON_A, JOY_BUTTON_B] and g and g.ui and g.ui._asking and page() == null: # a question wants a moment before it's answered
+		while g.ui._asking and g.ui._asked < 0.4: await frames(1)
 	for held: bool in [true, false]:
 		var e := InputEventJoypadButton.new()
 		e.button_index = b
@@ -1781,7 +1783,19 @@ func calling() -> void:
 	await jump("yawns")
 	G.day = 3
 	g.story.town.settle()
-	check(g.story.calls.waiting() == 3 and "payphone" in g.story.town.errands(), "on day three the telephone rings, and it's in the notes")
+	var had: Dictionary = G.flags.get("favors", {}).duplicate(true)
+	G.flags["favors"] = {"mavis": {"n": 3}}
+	G.hour = 21.0
+	var both: Array = g.story.favors.jobs().map(func(q: Dictionary) -> String: return q.at)
+	G.flags["fav_ends"] = [g.story.favors.today(), 2]
+	check("@Mavis" in both and g.story.favors.jobs().is_empty() and g.story.favors.notes().count([Favors.LATER, false]) == 1, "two side stories may end in a day, and the others keep till tomorrow (%s %s)" % [both, g.story.favors.jobs()])
+	G.day = 4
+	check(g.story.favors.ended() == 0, "and tomorrow there's room again")
+	G.day = 3
+	G.hour = 15.0
+	G.flags.erase("fav_ends")
+	G.flags["favors"] = had
+	check(g.story.calls.waiting() == 3 and "payphone" in g.story.town.errands(), "on day three the telephone rings, and it's in the notes (%s at %s in %s, %s %s %s)" % [G.day, G.hour, G.place, g.story.now.get("id"), g.story.rounds.on(), g.story.rounds.day.on()])
 	await beside("payphone")
 	await snap("payphone")
 	await press(JOY_BUTTON_A)
@@ -1799,6 +1813,11 @@ func calling() -> void:
 	await press(JOY_BUTTON_A)
 	await read_on()
 	check(g.busy == 0 and is_equal_approx(G.tips, 0.1), "after that it's only a telephone")
+	for q: Array in [["biscuit", 1, 11.0, 5, "SINCE", "breakfast"], ["after", 4, 7.5, 5, "SINCE", "breakfast"], ["sleep4", 4, 21.0, 5, "BEFORE", "jelly"], ["imani", 5, 9.5, 5, "SINCE", "jelly"], ["imani", 5, 9.5, 7, "BEFORE", "mountain"], ["after", 4, 7.5, 8, "BEFORE", "gameshow"]]:
+		g.story.n = g.story.index[q[0]]
+		G.day = q[1]
+		G.hour = q[2]
+		check(Doors.at(g.story, q[3]) == [Doors[q[4]][q[5]], q[4] == "BEFORE"], "Room %d on day %d: %s" % [q[3], q[1], Doors.at(g.story, q[3])[0]])
 	G.day = 4
 	G.hour = 20.0
 	g.story.calls.chat("Imani")

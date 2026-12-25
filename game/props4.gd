@@ -203,7 +203,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(-0.2, 0.45, -0.15), v(1.8, 0.07, 0.35), WOOD, 1)
 			m.box(v(1.55, 1.2, 0.3), v(0.05, 2.4, 0.05), STEEL)
 			m.box(v(1.55, 2.3, 0.33), v(0.5, 0.5, 0.03), Color("2f5a8a"))
-			m.say(v(1.55, 2.3, 0.35), v(0, 0, 0), "BUS", 0.2, WHITE)
+			m.say(v(1.55, 2.3, 0.35), v(0, 0, 0), "BUS", 0.2, WHITE).say(v(1.55, 2.3, 0.26), v(0, 180, 0), "BUS", 0.2, WHITE)
 		"bus":
 			m.size = v(2.4, 2.9, 8.0)
 			var w := col if has else Color("c8b48a")

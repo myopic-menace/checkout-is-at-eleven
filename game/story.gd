@@ -117,6 +117,7 @@ func _forward() -> void:
 
 ## What time it is when you come out of the dream you're in.
 func out_at() -> float:
+	if cabins.on(): return float(G.flags.stay.hour) # a stay in a cabin doesn't take any of your day
 	if G.step_id.left(2) in ["r_", "o_"] and not rounds.day.on():
 		var l: Array = G.flags.get("rooms", [])
 		var done := 1 + l.filter(func(q: Dictionary) -> bool: return q.done).size()
