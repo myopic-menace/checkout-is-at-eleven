@@ -59,15 +59,16 @@ func begin() -> void:
 	else:
 		pick.name = randi() % NAMES.size()
 		called = NAMES[pick.name]
+		at = rows.size() - 1 # somebody's been made already. Anybody who'd rather just begin can
 	_view = SubViewport.new()
 	_view.size = Vector2i(260, 330)
 	_view.own_world_3d = true
 	add_child(_view)
 	var c := Camera3D.new()
 	c.projection = Camera3D.PROJECTION_ORTHOGONAL
-	c.size = 2.5
+	c.size = 2.95 # room for the tallest of them, in the tallest hat
 	_view.add_child(c)
-	c.look_at_from_position(Vector3(0, 1002.1, 5), Vector3(0, 1001.0, 0))
+	c.look_at_from_position(Vector3(0, 1002.3, 5), Vector3(0, 1001.2, 0))
 	var e := Environment.new()
 	e.background_mode = Environment.BG_COLOR
 	e.background_color = Color("17303a")

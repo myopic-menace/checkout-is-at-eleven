@@ -68,6 +68,9 @@ func _look(g: Game, d: Dream, st: Dictionary, every: bool) -> int:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var bad := 0
+	for id: String in p.things.keys().filter(func(q: String) -> bool: return not q.begins_with("letter") and not q.begins_with("guest") and not q.begins_with("door_")): # the bacon you cross the coffee on was at the bottom of it for months
+		var it: Node3D = p.things[id].node
+		if is_instance_valid(it) and it.is_visible_in_tree() and it.global_position.y < -8.5: bad += _tell(d.key, st.id, id, "being %.1f down" % it.global_position.y)
 	var l := g.story.targets(st)
 	if every: l = p.things.keys()
 	for id: String in l:

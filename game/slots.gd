@@ -271,6 +271,9 @@ class Naming extends Mini:
 
 	func done() -> void:
 		if words() == "":
+			if o.has("then"): # nothing spelled: they keep the name they had
+				out()
+				return
 			_no = 1.6
 			Sound.play("bonk", -10.0)
 			return

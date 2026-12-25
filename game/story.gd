@@ -351,6 +351,7 @@ func show_goal() -> void:
 	if now.id == "rest": sub = ("All done. Wander, go to bed, or ring the night bell." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
 	elif now.get("one", false): pass
 	elif l.size() > 1:
+		sub = _still(l, sub)
 		sub += ("  " if sub != "" else "") + "%d\u00a0of\u00a0%d" % [l.filter(func(id: String) -> bool: return G.did(now.id + ":" + id)).size(), l.size()]
 	_near = _by()
 	g.ui.goal(now.get("goal", ""), sub + ("  " if sub != "" and _near != "" else "") + _near)
@@ -362,6 +363,15 @@ func _by() -> String:
 	if Settings.get("arrow") != false or G.place != "town" or town.p == null or now.get("hide", false): return ""
 	var l := targets(now).filter(wants)
 	return town.address_of(l[0]) + "." if l.size() == 1 and town.p.things.has(l[0]) else ""
+
+
+## Who's left, once you've been to one of them. The rest of what it said was about all of them.
+func _still(l: Array, sub: String) -> String:
+	var left := l.filter(func(id: String) -> bool: return not G.did(now.id + ":" + id))
+	if left.is_empty() or left.size() == l.size() or not l.all(func(id: String) -> bool: return id.begins_with("@")): return sub
+	var who := PackedStringArray(left.map(func(id: String) -> String: return id.trim_prefix("@")))
+	if who.size() == 1: return "Just %s left." % who[0]
+	return "Still to ask: %s and %s." % [", ".join(who.slice(0, -1)), who[-1]] if now.get("goal", "").to_lower().contains("ask") or sub.begins_with("Ask") else "Still to see: %s and %s." % [", ".join(who.slice(0, -1)), who[-1]]
 
 
 func advance() -> void:
@@ -577,7 +587,7 @@ func _pink(but: String) -> void:
 
 func with_cart() -> bool:
 	if rounds.doorstep.staged and G.place == "town": return false
-	return G.did("tool_vacuum") and G.place != "hall" and (G.place != "town" or now.get("cart", false))
+	return G.did("tool_vacuum") and not G.place in ["hall", "eleven"] and (G.place != "town" or now.get("cart", false))
 
 
 func clock() -> String:

@@ -162,7 +162,7 @@ func _stain(id: String) -> void:
 func _from_the_board() -> void:
 	if g.robot: return
 	await g.wait(5.0)
-	if g.place == p and g.busy == 0 and G.step_id == "laundry_stains": g.bark("\"You've missed a BIT,\" somebody calls, from the ironing board. It's The Moon. \"I can see EVERYTHING from up here. I used to do it for a living.\"")
+	if g.place == p and g.busy == 0 and G.step_id == "laundry_stains": g.bark("\"You've missed a BIT!\" calls The Moon.")
 
 
 func _moon(_id: String) -> void:
