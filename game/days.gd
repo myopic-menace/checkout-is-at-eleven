@@ -47,7 +47,7 @@ func steps() -> Array:
 		{"id": "sleep2", "goal": "Go to bed", "sub": "Otis says to sleep tight. He says it like you might not.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
 		{"id": "hall2", "place": "hall", "goal": "Follow the humming", "sub": "It's stopped at a door. It hasn't stopped humming.", "at": "door11", "verb": "Knock", "do": _hall2},
 		# ------------------------------------------------ day three
-		{"id": "three", "goal": "Show Maureen the slip", "sub": "It's only got one word on it.", "at": "@Maureen", "day": 3, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day three", "Do not disturb"), "do": _three},
+		{"id": "three", "goal": "Show Maureen the slip", "sub": "It says sorry. It doesn't say what for.", "at": "@Maureen", "day": 3, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day three", "Do not disturb"), "do": _three},
 		{"id": "room3", "goal": "Clean Room 3", "sub": "It's for you.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("phones", "Missed Calls")}]
 	out += _dream("phones")
 	out += [

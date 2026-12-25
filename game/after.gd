@@ -63,4 +63,14 @@ static func lines(who: String) -> Array:
 	var l: Array = TALK.get(who, [])
 	if l.is_empty(): return ["Mm."]
 	var at := int(G.flags.get("rested", 0)) / (6 if who == "Norb" else 1) * 2 % l.size() # he only comes the once a week or so
-	return [l[at], l[(at + 1) % l.size()]]
+	var first := "" if int(G.flags.get("rested", 0)) > 0 else _settled(who)
+	return [first if first != "" else l[at], l[(at + 1) % l.size()]]
+
+
+## The morning after it's all over: what became of something you said.
+static func _settled(who: String) -> String:
+	if who == "Pim" and G.flags.has("whogone"):
+		return ["I've printed a CORRECTION. \"Room 11 did not eat anybody.\" I took it around to them. I slid it under.", "I've printed a CORRECTION. The last housekeeper didn't get a better job. He got a better CHAIR.", "\"Still around here somewhere.\" You SAID that. On day THREE. I've printed it again, and it's HUGE."][clampi(int(G.flags.whogone) - 1, 0, 2)]
+	if who == "Maureen" and G.flags.has("until"):
+		return ["I've put it in the register. \"Room 11. Until: five more minutes.\" I've left the next nine hundred years blank.", "I've put it in the register. \"Room 11. Until: whenever they like.\" I had to rule a new column.", "I've put it in the register. \"Room 11. Until: eleven.\" I haven't put eleven what. We don't, here."][clampi(int(G.flags["until"]), 0, 2)]
+	return ""

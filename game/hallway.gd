@@ -489,6 +489,7 @@ func _steady(_id: String) -> void:
 
 func _begged(_id: String) -> void:
 	var i := await g.ask("You", "There's a door open, about an inch, down by the floor. \"Excuse us,\" says somebody. \"We can smell PIE.\"", ["Give them a bit of the crust.", "\"It's spoken for.\"", "\"How many of you are there?\""])
+	G.flags["crust"] = i + 1
 	await g.talk([["It's taken in through the crack, very politely, by a great many small hands.", "\"It's BARLEY,\" says somebody. There's a noise like a church emptying."], ["\"Oh,\" they say. \"Who for?\"", ["You", "Next door."], "\"Oh, THEM,\" they say. \"Oh, no, they should have it. They never ask for anything.\"", "Something's pushed out to you, under the door. It's a very small fork."],
 		["There's some counting. It goes on for a while. There's an argument about somebody called Clive.", "\"Ten,\" they say. \"Or twelve. It depends which door.\"", "You leave them the crust. It ought to do ten. It'd do twelve if Clive's good."]][i])
 
