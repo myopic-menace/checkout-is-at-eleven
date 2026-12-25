@@ -263,7 +263,7 @@ func _party(id: String) -> void:
 		"@The Poodle": await g.talk([["The Poodle", "I'm a purebred. I'm eleven twists. Do you know who did me? A man at a mall. He did me in nine seconds, and he looked me in the eye the whole time."], ["You", "It's lovely work."], ["The Poodle", "I know. Dad throws a stick for me. I can't bring it back. I'd be a different animal."]])
 		_: await g.talk([["Get Well Soon", "How are you? No, really. How ARE you?"], ["You", "I'm fine, thanks."], ["Get Well Soon", "It's working."], ["Get Well Soon", "I was got for somebody, and they got well, and nobody took me down. I've been up ever since. I'm the longest thing that's ever gone right for them."]])
 	if ["@Number Nine", "@The Poodle", "@Get Well Soon"].filter(func(k: String) -> bool: return not G.did("v_balloons_party:" + k)).size() <= 1:
-		Sound.play("scrape", -4.0, 1.4)
+		Sound.play("pin", -4.0, 1.4)
 		await g.talk(["Something goes \"tink\", over by the gate.", "The whole party goes up eleven feet, all at once, and stays there."])
 
 
@@ -305,7 +305,7 @@ func _heat(_id: String) -> void:
 
 func _static(_id: String) -> void:
 	await g.talk([["Dad", "Mind the cat."], "You mind the cat. You start at the top, and do it in circles. He crackles. Every hair on your arm's trying to join in.", ["Dad", "Ha! Ha ha! It's building up! It's building UP, kiddo! Stand well b-"]])
-	Sound.play("spark", 0.0, 0.8)
+	Sound.play("static", 0.0, 0.8)
 	await g.ui.fade(1.0, 0.08, Color("fffbe0"))
 	put_right("static")
 	await g.ui.fade(0.0, 0.5)
