@@ -1,0 +1,35 @@
+SPOILERS
+
+# Save and interruption review
+Pinned main commit: `1b1f31b4f398f60c383b804fd983f60c618dfcbf`
+
+Source review only. No running game or modified game source. Working report; review ongoing.
+
+## 1. A cabin visit interrupts a floating-guest job and leaves the weights missing
+**STUCK (this attempt; leaving and restarting the job is a workaround) · READ · High.** Verify with an unlocked cabin and the floater doorstep surprise.
+- Files: game/fixup.gd:124–125; game/cabins.gd:41–55,61–78,91–110; game/doorstep.gd:223–227,244,255–280,591–614; game/rounds.gd:300–310; game/story.gd:195–209,261–267.
+- Reproduce: In Just the Motel (or post-story), repair a cabin. Accept the doorstep job where a guest floats at the gutter and you must find three heavy objects. Before tying all three, enter an available cabin, finish its stay, return to the town job.
+- The job should resume with its guest and remaining objects, or explicitly cancel. Instead the original o_0 step is restored but its start cannot put the weights back. Doorstep.tick calls clean() when G.place != "town" (257–258); clean removes the o_heav objects and sets _k = "" (273–280). Cabins records back: G.step_id (47), only clears v_/r_ steps (62), and restores s.n from q.back (101), then calls begin_step (110). _node requires _k != "" (244); _aloft immediately returns if that lookup is null (591–593). The three required IDs are fixed in the step at 224. No weights remain to interact with.
+- Checked safeguards: Fixup.quiet excludes live/auto steps and bell but this is an ordinary interactive step, so an unlocked available cabin is allowed; Story.usable accepts its use flag. The game reconstructs the current step but does not reconstruct Doorstep._k. Leaving the job via pause or bed returns to rest and can allow a fresh knock (Rounds.leave_off). It does not repair the interrupted attempt.
+
+## 2. Resuming after catching an escaped dream changes the saved job's step order
+**LOST · READ · High.** Compare the active list before and after relaunch in the single-dream variant.
+- Files: game/loose.gd:491–517,541–559,780–817; game/story.gd:132–158,195–209,377–389; game/game.gd:224–255; game/state.gd:6,43–49.
+- Reproduce: In a free-roaming day, leave a susceptible room until its dream gets out. Before it combines with another dream, accept the job to put it back while fewer than six creatures have been caught. Catch the remaining creatures, then wait for the next objective (not the walking-home finale). Pause and Stop for today, reopen the game.
+- Expected: Resume the specific next objective with the completed catch recorded. Actual from code: the saved o_1 may now mean Walk back to Room ... or a differently seeded task; the middle cleanup is skipped. The generated original job contains catch, one cleanup, then walk home. Catch's do sets q["got"] = 6 (548). Story._finish_live advances (385–389) and begin_step saves the new step ID (195–204). On restore Story.start rebuilds the steps through Loose.add_steps (143). That function conditionally appends the catch only if q.got < 6 or mixed (513), consumes another RNG value only in that branch, then selects the cleanup and appends the walk (515–517). Rounds.put_out assigns IDs by index, not task identity (rounds.gd:289–296). Thus the saved o_1 no longer identifies the originally saved cleanup. If saving on o_2 instead, lookup falls back to rest (story.gd:145) with putting still set.
+- Checked safeguards: this is specifically a single escaped dream, not mixed (which keeps the catch step). Ordinary room resume is irrelevant. The persisted flags are sufficient to reconstruct progress only if the step list is stable, which this one is not. A new attempt can be started, but the original progress/sequence does not survive.
+
+## 3. A delivery note can become undeliverable when the week changes
+**LOST · READ · High for the stated condition.** Test a week transition where the recipient is not paired in the next week's redraw, and another transition where they acquire a different partner.
+- Files: game/between.gd:18–34,57–92,191–231,240–268,342–350; game/rounds.gd:122–128,210–239; game/state.gd:6,43–49.
+- Reproduce: In Just the Motel or after the story, accept a note from a paired guest (Between._hand). Keep it overnight into the next week, instead of delivering it. When the next week's pairs are different, find the recipient who has no new tie, and talk to them. The random pairings mean a given save may need a different week; use a recipient absent from the new pairs.
+- Expected: An outstanding delivery stays deliverable to the named person, or is explicitly cancelled. The old note remains in Notes and can still point to the recipient but conversation never accepts it. wake redraws the ties every seven days (61), with new random selection (78–91); the old note is separately stored (228) and not removed by the redraw. chat calculates the new tie and returns to gossip when it is empty (195–196), before checking whether the note is addressed to this recipient (198–200). errands and notes continue advertising the old note (342–349); the next note offer requires not G.flags.has("note") (208). If the recipient instead has a different tie, _deliver is passed that new tie and nudges it, not the original sender-recipient tie (240–268).
+- Checked safeguards: sleep calls morning/wake, which intentionally redraws existing ties, but does not retire or deliver the note; the only G.flags.erase("note") in the inspected path is inside _deliver. Save/load preserves the outstanding note. Another week could randomly make delivery possible, but the player has no reliable way to close the job when the recipient is unpaired.
+
+## 4. Quitting midway through a doorstep job drops its saved progress
+**ODD · READ · High.** Verify by unloading the process after the first trail note or first tied weight.
+- Files: game/doorstep.gd:48–58,166–181,194–205,219–225,562–578,617–625; game/story.gd:132–158,195–204,339–358; game/game.gd:224–255; game/rounds.gd:172–191; game/state.gd:6,43–49.
+- Reproduce: Accept a trail or floater doorstep job in ordinary rounds, read the first trail note or tie one weight, and quit from the pause menu once movement is available again. Reopen. Expected: The active goal and the guest/objects should return from the saved checkpoint. Instead startup maps the saved o_ ID to rest, and the door offers the entire job again. _k and _room are plain Doorstep fields (51–52); knock sets _k and _begin generates o_ steps (177–180) without any persisted active-doorstep record. G.save preserves step_id and flags, not those fields. Story.start only rebuilds o_ jobs for trouble/loose (142–143); its fallback for unknown o_ is rest (145). The room's upped flag is set only at completion or decline (194–196); reknocking offers a fresh job and _begin erases all o_ progress (204).
+- Checked safeguards: the room is not permanently blocked. The next knock can restart or skip, so this is a checkpoint loss and missing active job/guest, not a permanent story lock. This finding is independent of cabin interruption while keeping the task in memory.
+
+
