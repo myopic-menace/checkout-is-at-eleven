@@ -73,6 +73,15 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 60 --path game res://tests/seen.tscn 2>&1 | tee seen.log
           grep -q "SEEN: everything" seen.log && ! grep -q "SCRIPT ERROR" seen.log
+      - name: Nothing outside is hidden behind a building
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/behind.tscn -- --window 2>&1 | tee behind.log
+          grep -q "BEHIND .* 0 hidden" behind.log && ! grep -q "SCRIPT ERROR" behind.log
+      - name: You don't catch on corners, on foot or on the cart, and the button and the camera find who you mean
+        run: |
+          for m in feet ride pick press talk; do HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 60 --path game res://tests/snag.tscn -- --window --$m > snag-$m.log 2>&1 & done; wait
+          tail -n 4 snag-*.log
+          [ "$(cat snag-*.log | grep -c "SNAG PASSED")" = 5 ] && ! grep -q "SCRIPT ERROR" snag-*.log
       - name: Saved games from old versions open where they were
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --fixed-fps 60 --path game res://tests/old.tscn 2>&1 | tee old.log

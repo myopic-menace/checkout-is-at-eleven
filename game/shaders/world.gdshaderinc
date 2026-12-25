@@ -150,3 +150,24 @@ float sight(vec2 at) {
 	float b = texture(vision_b, at + o).r + texture(vision_b, at - o).r + texture(vision_b, at + vec2(o.x, -o.y)).r + texture(vision_b, at + vec2(-o.x, o.y)).r;
 	return mix(a, b, vision_mix) * 0.25;
 }
+
+#ifdef BUILDING
+global uniform float see_round; // 1 when you're out of doors
+instance uniform vec4 stands = vec4(0.0); // the building: x, z, and the far corner
+instance uniform float parted = 0.0; // 1 when you're round the back of it, and in between on the way
+
+// How much this bit of a building is in the way, 0 to 1. Looking on past it the ground comes up sooner or later. If that's still under
+// the building then it's the inside that's behind it, and nobody sees that. If it's out the far side, it goes.
+float in_the_way(vec3 look, int kind) {
+	if (see_round * parted < 0.01 || look.y > -0.2 || world_at.y < 0.02) return 0.0;
+	vec2 way = look.xz / -look.y; // along the ground, for each metre down
+	vec2 from = world_at.xz;
+	// where it comes out from under the building, on whichever side is first
+	vec2 far = vec2(way.x < 0.0 ? stands.x : stands.z, way.y < 0.0 ? stands.y : stands.w);
+	vec2 till = (far - from) / vec2(abs(way.x) < 0.001 ? 0.001 : way.x, abs(way.y) < 0.001 ? 0.001 : way.y);
+	float side = min(till.x, till.y); // metres down
+	if (side + 0.15 >= world_at.y) return 0.0; // and a little over, or its corners look bitten
+	if (side * length(way) < -0.3 && world_at.y < 1.0 && kind != 3) return 0.0; // something that's round the back itself, and not the eaves
+	return see_round * parted;
+}
+#endif
