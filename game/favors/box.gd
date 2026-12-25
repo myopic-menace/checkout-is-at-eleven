@@ -11,7 +11,7 @@ const OWN := {
 	"lights": ["You unplugged your own LIGHTS.", "Walt", "I coiled them up first. I'm not an animal."],
 	"washing": ["Somebody let the laundry out.", "Doris", "I only left the window open, dear. And whispered."],
 	"gnomes": ["The GNOMES were in on it.", "Gil", "They came up with it! I was against it! I was outvoted!"],
-	"cases": ["Who does arithmetic on a SUITCASE?", "Nell", "I had help, dear. He's five. He was the brains."],
+	"cases": ["Who does arithmetic on a SUITCASE?", "Nell", "I had help, sugar. He's five. He was the brains."],
 	"plates": ["There were eleven plates, and ten people.", "Bev", "I can count, hon. I counted you."],
 	"quiz": ["June gave me an EXAM.", "Maureen", "June's not in on it, love. We just told her you liked questions."],
 	"stray": ["There was something in the road, as big as a truck. I had to PUSH it.", "Lou", "It's a volunteer."],
