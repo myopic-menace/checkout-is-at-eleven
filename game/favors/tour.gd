@@ -131,7 +131,7 @@ func _sold(id: String) -> void:
 	await g.talk([["Gil", "There you ARE! How are your feet? Can you walk backward? Doesn't matter! You're the TOUR!"], ["You", "What tour?"], ["Gil", "The TOUR! Two dollars a head! I sold three tickets off the last bus, and then they asked me when it STARTS!"],
 		["You", "Where does it go?"], ["Gil", "That's the beauty of it! Nobody's ASKED!"], "Gil gives you a flag. It says TOUR. On the back it says MATTRESSES, and that's been crossed out."])
 	var i := await g.ask("Gil", "Three stops! Keep it moving! What'll you tell them?", ["The truth.", "I'll think of something.", "What is there to see?"])
-	await g.talk([["Gil", ["No, no, no! They PAID!", "That's what I said! In nineteen seventy-one!", "There's a rock! There's some boxes! There's a bench! That's three more things than there were this MORNING!"][i]], ["Gil", "Rock's down past the cabins! Boxes are by the edge! The bench is the one outside the diner! They're at the bus stop! Hold the flag UP!"]])
+	await g.talk([["Gil", ["No, no, no! They PAID!", "That's what I said! In nineteen seventy-one!", "There's a rock! There's some boxes! There's a bench! That's three more things than there were YESTERDAY!"][i]], ["Gil", "Rock's down past the cabins! Boxes are by the edge! The bench is the one outside the diner! They're at the bus stop! Hold the flag UP!"]])
 	got(id)
 
 
@@ -174,11 +174,12 @@ func _hal(id: String) -> void:
 
 func _view(id: String) -> void:
 	await _gather(Vector3(89.6, 0, 30.4))
-	g.cam(Vector3(91.0, 0, 30.8), 9.0)
-	await g.talk(["You've run out of rock, and boxes, and bench. There's only the sky, and the two hills, a long way off.", ["Wendell", "And those?"], "You've told three lies since lunch. You're tired. You tell the truth."])
+	g.cam(Vector3(94.0, 0, 28.6), 14.0)
+	await g.talk(["You've run out of rock, and boxes, and bench. There's only the sky, and the two hills, a long way off.", ["Wendell", "And those?"], "You've told three lies in a row. You're tired. You tell the truth."])
 	var i := await g.ask("You", "The truth is:", ["They move. Not a lot.", "They used to be farther apart.", "I think they're listening."])
 	await g.talk([["Bernice", "..."], "They laugh. They laugh so much that Hal has to be held up.", ["Bernice", ["\"They MOVE!\" Oh, that's good. That's very dry.", "\"FARTHER APART!\" Oh, that's good. Like an old couple!", "\"LISTENING!\" Oh, that's good. HELLO, boys!"][i]], ["Wendell", "You had me with the %s. You nearly had me with the bench. But I know a HILL when I see one." % ["rock falling on a Tuesday", "founder", "one in Ohio"][int(st().get("f_rock", 0))]],
-		["You", "Ha."], "You laugh too. It seems like the thing to do. Behind them, very slowly, one of the hills gets more comfortable."])
+		["You", "Ha."], "You laugh too. It seems like the thing to do. Then you look past them."])
+	await g.play(Dime.new({"far": true}))
 	Sound.play("honk", -14.0)
 	await g.talk([["Bernice", "That's our bus! Best two dollars I ever spent. We're telling EVERYBODY."], ["Hal", "Goodbye, rock!"]])
 	await g.ui.fade(1.0, 0.4)

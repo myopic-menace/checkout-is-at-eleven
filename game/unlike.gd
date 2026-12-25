@@ -127,7 +127,7 @@ func clean() -> void:
 	if p and is_instance_valid(p):
 		for q: Array in _put:
 			if not is_instance_valid(q[1]) or not p.is_ancestor_of(q[1]): continue
-			if p.blocks.values().any(func(l: Array) -> bool: return l.any(func(b: Array) -> bool: return b[1] == q[1])): p.unblock(q[1])
+			p.unblock(q[1])
 			if q[0] != "" and p.things.has(q[0]): p.remove(q[0])
 			else: q[1].queue_free()
 		if s.nights._dressed != "" and not s.nights.on(): s.nights._snow(p, false)

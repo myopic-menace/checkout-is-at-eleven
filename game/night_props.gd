@@ -43,6 +43,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			eyes(m, v(0, 0.52, 0.72), 0.12, 0.07)
 			for i in 4: m.ball(v(cos(i * 2.1) * 0.3, 0.06, sin(i * 2.1) * 0.4), v(0.18, 0.09, 0.18), FOAM, 15, 0.3, 5, 8)
 			m.cyl(v(0, 0.3, 0.38), 0.3, 0.3, 0.07, Color("d8483a"), 0, 0.1, 14).ball(v(0, 0.28, 0.72), v(0.06, 0.07, 0.03), GOLD, 0, 0.3)
+		"x_feet": # yours, under a very big blanket
+			m.size = v(10.0, 4.0, 5.0)
+			for i in 2: m.ball(v(i * 5.0 - 2.5, 0.2, 0), v(2.1, 3.4 - i * 0.3, 1.9), Color("c86a3a").lightened(i * 0.1), 19, 0.06, 9, 14)
 		"x_haul": # out of its pockets
 			m.size = v(0.8, 0.7, 0.8)
 			match n:

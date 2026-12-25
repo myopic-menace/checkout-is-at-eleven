@@ -54,6 +54,19 @@ jobs:
             HOME=$(mktemp -d) timeout 150 godot --headless --fixed-fps 30 --path game res://tests/monkey.tscn -- --seed=$s --goes=30 --long=700 2>&1 | tee monkey.log
             grep -q "MONKEY PASSED" monkey.log && ! grep -q "SCRIPT ERROR" monkey.log || exit 1
           done
+      - name: Try the installer
+        run: |
+          export HOME=$(mktemp -d)
+          bash release/install-checkout-is-at-eleven.sh --native --no-steam "$PWD"/build/CheckoutIsAtEleven-*-Linux.zip
+          test -x "$HOME/Games/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64"
+  world: # what there is to see, and old saves. On its own machine, or it'd take too long
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
+      - name: Get everything ready to load
+        run: godot --headless --path game --import > /dev/null 2>&1
       - name: Nothing's standing in anything else
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/apart.tscn -- --window 2>&1 | tee apart.log
@@ -73,6 +86,15 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 60 --path game res://tests/seen.tscn 2>&1 | tee seen.log
           grep -q "SEEN: everything" seen.log && ! grep -q "SCRIPT ERROR" seen.log
+      - name: Nothing outside is hidden behind a building
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/behind.tscn -- --window 2>&1 | tee behind.log
+          grep -q "BEHIND .* 0 hidden" behind.log && ! grep -q "SCRIPT ERROR" behind.log
+      - name: You don't catch on corners, on foot or on the cart, and the button and the camera find who you mean
+        run: |
+          for m in feet ride pick press talk; do HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 60 --path game res://tests/snag.tscn -- --window --$m > snag-$m.log 2>&1 & done; wait
+          tail -n 4 snag-*.log
+          [ "$(cat snag-*.log | grep -c "SNAG PASSED")" = 5 ] && ! grep -q "SCRIPT ERROR" snag-*.log
       - name: Saved games from old versions open where they were
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --fixed-fps 60 --path game res://tests/old.tscn 2>&1 | tee old.log
@@ -85,8 +107,15 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game -s res://tests/saves.gd 2>&1 | tee saves.log
           grep -q "SAVES PASSED" saves.log
-      - name: Try the installer
+      - name: Every row of the title works before anybody's played
         run: |
-          export HOME=$(mktemp -d)
-          bash release/install-checkout-is-at-eleven.sh --native --no-steam "$PWD"/build/CheckoutIsAtEleven-*-Linux.zip
-          test -x "$HOME/Games/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64"
+          HOME=$(mktemp -d) timeout 150 godot --headless --fixed-fps 60 --path game res://tests/fresh.tscn 2>&1 | tee fresh.log
+          grep -q "FRESH PASSED" fresh.log && ! grep -q "SCRIPT ERROR" fresh.log
+      - name: Somebody does everything wrong, and nothing's lost or stuck
+        run: |
+          tools/gremlin.sh 31 75 & a=$!; tools/gremlin.sh 32 75 --from=five & b=$!; tools/gremlin.sh 33 75 --from=rest & c=$!; tools/gremlin.sh 34 75 --from=ten & d=$!
+          wait $a && wait $b && wait $c && wait $d
+      - name: Nothing makes it stutter
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/smooth.tscn -- --limit=150 2>&1 | tee smooth.log
+          grep -q "SMOOTH PASSED" smooth.log && ! grep -q "SCRIPT ERROR" smooth.log

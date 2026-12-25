@@ -37,13 +37,17 @@ func tick(dt: float, running: bool) -> void:
 		off()
 		_ran = 0.0
 		return
+	if not g.story.now.get("cart", true) and G.place == "town": # it's got its brake on
+		if on: off()
+		fetched = false
+		return
 	if not on:
 		_ran = _ran + dt if running and g.you.speed > Game.RUN * g.boost * 0.8 else 0.0
 		if _ran > AFTER: _hop_on()
 		return
 	var top := FAST * g.boost
 	_slow = _slow + dt if running and g.you.speed < top * 0.4 else 0.0
-	if _slow > 0.16: _bump()
+	if _slow > 0.16 or _got >= 1.0 and running and _dead_end(): _bump()
 	elif not running and g.you.speed < 3.0: off()
 	if on: _along(dt, top)
 
@@ -75,11 +79,56 @@ func off() -> void:
 func _bump() -> void:
 	off()
 	g._going = Vector3.ZERO
-	g.cart.position = g.you.position - g.you.facing() * 1.0
+	if g.place.hits(g.cart.position, 0.2) or g.place.floor_at(g.cart.position) < -8.0: # or it stays there, up against it
+		g.cart.position = g.you.position - g.you.facing() * 1.0
 	g.cart.position.y = g.place.floor_at(g.cart.position) if g.place.floor_at(g.cart.position) > -8.0 else g.you.position.y
 	g.dust(0.7)
 	Sound.play("clunk", -9.0, 1.1)
 	g.story.neighbors.saw("bump")
+
+
+var _side := 0.0 # which side you're going by something on
+
+
+## Which way it goes, for where you're pushing. If there's a post or a parked car coming up it leans a bit, to whichever side is quicker,
+## and keeps to that side till you're past. A wall's a wall.
+func steer(to: Vector3) -> Vector3:
+	if to.length() < 4.0: return to
+	var at := g.you.position
+	var see := 0.7 + g.you.speed * 0.3
+	var way := to.normalized()
+	if _open(at, at + way * see):
+		_side = 0.0
+		return to
+	var over := way.cross(Vector3.UP)
+	for by: float in [0.2, 0.4, 0.65, 0.95]: # over by that much, and then straight on
+		for s: float in [_side] if _side != 0.0 else [1.0, -1.0]:
+			for long: float in [2.2, 1.1]:
+				var q := at + over * s * by + way * by * long
+				if _open(at, q) and _open(q, q + way * maxf(0.8, see - by * long)):
+					_side = s
+					return (q - at).normalized() * to.length()
+	_side = 0.0
+	return to
+
+
+func _open(at: Vector3, to: Vector3) -> bool:
+	var n := ceili(at.distance_to(to) / 0.3)
+	var was := at
+	for i in n:
+		var q := at.lerp(to, (i + 1.0) / n)
+		if g.place.hits(q, 0.3) or g.place.steep(was, q): return false
+		was = q
+	return true
+
+
+## Whether the front of it has met something that you couldn't slide along.
+func _dead_end() -> bool:
+	var way := g._going.normalized()
+	if way == Vector3.ZERO or not g.place.hits(g.you.position + way * 1.25, 0.1): return false
+	var q := g.you.position
+	for i in 12: q = g.place.round_off(q, way * 0.15)
+	return q.distance_to(g.you.position) < 1.25
 
 
 func _along(dt: float, top: float) -> void:

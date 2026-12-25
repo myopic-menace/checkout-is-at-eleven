@@ -2,6 +2,7 @@ class_name Stage
 extends Control
 ## The world on screen: a small picture drawn at an angle from above, shown large with hard edges.
 
+var haze := 1.0 # how much of what's past the edge of the map goes off into the dark
 var view: SubViewport
 var cam: Camera3D
 var env: Environment
@@ -164,9 +165,9 @@ func light(hour: float) -> void:
 	else:
 		sun.rotation_degrees = Vector3(-46, 12, 0)
 		sun.light_color = Color("a89ae0")
-		sun.light_energy = 0.5
+		sun.light_energy = 0.5 * float(place.light.get("moon", 1.0)) # some nights nobody's doing it
 		env.ambient_light_color = Color("6a6498")
-		env.ambient_light_energy = 0.6
+		env.ambient_light_energy = lerpf(0.36, 0.6, minf(1.0, float(place.light.get("moon", 1.0))))
 	fill.light_color = env.ambient_light_color
 	fill.light_energy = 0.10 + up * 0.1
 	env.background_color = Color("1a1626").lerp(Color("4a3a40"), up)
@@ -195,7 +196,7 @@ func _process(dt: float) -> void:
 	cam.size = zoom
 	_shelter(dt)
 	var bg := env.background_color.srgb_to_linear() * env.background_energy_multiplier
-	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, 1.0 if place and (place.sky or place.beyond) else 0.0))
+	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, haze if place and (place.sky or place.beyond) else 0.0))
 	var target := focus + lean
 	shake = maxf(0.0, shake - dt * 1.4)
 	if shake > 0.0 and Settings.wobble:

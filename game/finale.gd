@@ -79,8 +79,10 @@ func guests(here: Dictionary) -> void:
 	match st:
 		"ring", "listen":
 			here.Mavis = [44.6, 24.0, 60]
+			here.Maureen = [56.8, 11.4, 0] # out of the way of the phone
+			here.Burt = [28.6, 14.8, 0]
 			if st == "listen": for w: String in LUNCH: here[w] = LUNCH[w]
-		"pim2": here.Pim = [15.4, 24.0, 60]
+		"pim2": here.Pim = [17.4, 22.0, 60]
 		"nell2": here.Nell = [15.4, 20.0, 60]
 		"otis2": here.Otis = [35.4, 16.0, 30]
 		"fifteen": here.Otis = [53.4, 11.4, 30]
@@ -91,6 +93,7 @@ func guests(here: Dictionary) -> void:
 			for w: String in ALL: here[w] = ALL[w]
 		"beds", "sleep15":
 			for q: Array in BEDS: here[q[0]] = []
+			if st == "sleep15": for w: String in Town.SPOTS: here[w] = [] # everybody's lying down, with a blanket. Maureen said
 
 
 func tick(_dt: float) -> void: pass
@@ -491,7 +494,7 @@ func ending() -> void:
 	var bed: Eleven = s.dreams["eleven"]
 	if bed.p.folk.has("Ada"): g.cam(bed.p.folk["Ada"].position + Vector3(0, 1, 0), 13.0)
 	await g.talk([["Ada", "Well, that's the last one in. I think I might go up, myself."], "She gives you the ring of keys. She has a look at the clock. It says a minute PAST.", ["Ada", "Ooh. I've never seen it do THAT."]])
-	g.cam(Vector3(33, 13, 12), 40.0)
+	g.cam(Vector3(37, 7.0, 14), 42.0)
 	await g.talk(["And then there's only the hill, and the hill next to it, and the one blanket.",
 		["The Other One", "Scoot over a bit more."], ["Room 11", "...i'm ON the edge..."], ["The Other One", "Night, then."], ["Room 11", "...night..."]])
 	var them: Eleven = s.dreams["eleven"]
@@ -530,10 +533,14 @@ func ending() -> void:
 	g.cam(Strays.MORNING[w][0] + (Vector3(1.0, 0, 4.4) if w == "loose" else Vector3(0.6, 0.6, 0)), 7.0 if w == "loose" else 6.0)
 	await g.talk(Strays.MORNING[w][2])
 	g.cam_back()
-	g.cam(Vector3(74, 13, -6), 30.0)
+	g.show_off(Vector3(74, 10, -6), 32.0)
+	s.town.p.from_ = Vector3(74.0, 0, 1.0) # as far off as the town goes
+	s.town.p.look_round(s.town.p.from_)
+	g.stage.haze = 0.2
 	await g.talk(["You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one.", "The goat's on the hat. It'll be a nice place for a parking lot."])
 	var bus: Node3D = s.town.p.put("bus", 34.0, 47.6, 270, {}, {"free": true})
-	g.cam(Vector3(13, 0, 44), 16.0)
+	g.cam_back()
+	g.show_off(Vector3(13, 0, 44), 16.0)
 	bus.create_tween().tween_property(bus, "position:x", 12.6, 2.2 if g.robot == null else 0.01).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	await g.talk(["There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years."])
 	bus.queue_free()

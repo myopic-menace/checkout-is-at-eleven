@@ -469,6 +469,7 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 		elif extra[who].is_empty(): _gone(who, walked)
 		else: _stand(who, extra[who])
 	for who: String in extra: _room_for(who)
+	_up()
 	s.between.mark()
 	s.nods.settle()
 	s.cats.settle()
@@ -490,6 +491,31 @@ func _room_for(who: String) -> void:
 		if free.call(f.position): return
 		f.position = p.nearest_free(from + Vector3.RIGHT.rotated(Vector3.UP, i * 0.785) * (1.0 + i / 8 * 0.6))
 	f.position = from
+
+
+## Who's up on something, by the step: [who, what, how high].
+const UP := {"four": ["Otis", "chair", 0.47], "song": ["Walt", "d_ladder", 1.2], "board": ["Walt", "d_ladder", 1.2], "list9": ["Otis", "d_ladder", 0.9]}
+
+func _up() -> void:
+	p.remove("upon")
+	var q: Array = UP.get(G.step_id, [])
+	if q.is_empty() or s.rounds.sandbox.on() or not p.folk.has(q[0]): return
+	var f: Person = p.folk[q[0]]
+	if f.has_meta("going"): return
+	var turn := rad_to_deg(f.rotation.y)
+	var ladder: bool = q[1] == "d_ladder"
+	add(q[1], f.position.x, f.position.z, turn + (180.0 if ladder else 0.0), {}, {"id": "upon", "name": "The ladder" if ladder else "The chair", "free": true, "s": 0.5 if ladder else 1.0, "look": "It's got somebody on it."})
+	f.position.y = p.floor_at(f.position) + q[2]
+
+
+func get_down(who: String) -> void:
+	if p == null or not p.folk.has(who): return
+	var f: Person = p.folk[who]
+	f.position = p.nearest_free(f.position * Vector3(1, 0, 1) + f.facing() * 0.8)
+	f.position.y = p.floor_at(f.position)
+
+
+func stand(who: String, q: Array) -> void: _stand(who, q)
 
 
 func _stand(who: String, q: Array) -> void:

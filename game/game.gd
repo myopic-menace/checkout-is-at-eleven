@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.12.11"
+const VERSION := "0.12.12"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -45,9 +45,12 @@ var _said_tool := 0.0
 var game_on: Mini # the small game that's being played
 var _going := Vector3.ZERO # a moment to get up to speed, and another to stop
 var _running := false
+var _let_up := 0.0 # how long the stick's been let go
+var _pressed := 0.0 # the button, a step too soon: it still counts for this long
 var _led := false # the mouse is held down on open ground, and you follow it
 var _left_behind := 0.0
 var _leading := false # and it's been held for longer than a click
+var _nobody_ready := true # there's somebody who's still to be made
 var _led_in := 0.0 # till it looks where the mouse is again
 
 
@@ -109,12 +112,15 @@ func _exit_tree() -> void:
 		if is_instance_valid(p) and not p.is_inside_tree(): p.free()
 	towns = {}
 	Art.let_go()
+	Person.let_go()
+	Kitty.let_go()
 
 
 # ---------------------------------------------------------------- the title, and pages
 
 func title() -> void:
 	playing = false
+	story.rounds.hand(self) # some of what's on this page is in there, and nobody's played yet
 	Record.back()
 	Slots.open()
 	var kept := 0
@@ -126,9 +132,9 @@ func title() -> void:
 	var rows := []
 	if kept > 0:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
-	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.hand(self); story.rounds.again.begin(), 0, "The whole story again, with every dream changed."])
+	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.again.begin(), 0, "The whole story again, with every dream changed."])
 	rows.append(["New housekeeper", func() -> void: story.rounds.sandbox.pending = {}; _new(), 0, "The whole story, from the first morning."])
-	rows.append(["Just the motel", func() -> void: story.rounds.hand(self); story.rounds.sandbox.page(true), 0, "No story. Make beds in a town set up your way."])
+	rows.append(["Just the motel", func() -> void: story.rounds.sandbox.page(true), 0, "No story. Make beds in a town set up your way."])
 	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d" % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
 	rows.append(["Settings", settings])
@@ -505,6 +511,9 @@ func put_you(at: Vector3, turn := 45.0) -> void:
 	_y = at.y
 	_going = Vector3.ZERO
 	_trail = []
+	_came = 0.0 # and whoever that was with, it's over
+	_side_step = Vector3.INF
+	_cart_side = Vector3.INF
 	cart.position = place.slide(at, you.facing() * -1.1)
 	cart.position.y = at.y
 	stage.focus = at + Vector3(0, 0.8, 0)
@@ -548,11 +557,14 @@ func talk(lines: Array) -> void:
 	await _floor()
 	_wordy = {}
 	for l: Variant in lines: if l is Array and l[0] != "You": _wordy[l[0]] = _wordy.get(l[0], 0) + 1
+	_between.assign(_wordy.keys() if lines.size() > 1 else [])
 	for l: Variant in lines:
 		if l is Callable:
 			_talking = false # it might have something to say itself
+			var were := _between.duplicate()
 			await l.call()
 			await _floor()
+			_between.assign(were)
 		elif l is String: await say("You", l, "*")
 		else: await say(l[0], l[1], l[2] if l.size() > 2 else "")
 	_wordy = {}
@@ -633,13 +645,118 @@ func _face_of(n: Node3D) -> Vector3:
 	return n.global_position + Vector3(0, top * 0.7, 0)
 
 
+const CLOSE := 7.6 # how much there is to see, up and down, when two people are talking. It's 14 the rest of the time
+var _between: Array[String] = [] # who's in it, besides you
+var _middle := Vector3.ZERO
+var _shown: Array[Node3D] = [] # who the picture's been set up round
+var _came := 0.0 # it stays for a moment, or it'd bob in and out between one thing and the next
+var _how_close := 1.0
+
+
+## In town, the camera comes in when somebody's got more than a word to say to you, and takes in all of them that are near.
+## A scene that's picked its own view keeps it. Dreams do it their own way.
+func _come_in(dt: float, eye: Node3D) -> float:
+	_came = maxf(0.0, _came - dt)
+	var own := eye != null and (eye is not Person or absf(stage.want_zoom - home_zoom()) > 0.1)
+	if place.bright or own or game_on != null or riding != null: _came = 0.0
+	elif ui.talk.visible and not _between.is_empty():
+		var c: Vector3 = you.global_position if eye == null else eye.global_position
+		var box := AABB(c, Vector3.ZERO)
+		var all: Array[Vector3] = [c]
+		var who_: Array[Node3D] = [you]
+		for who in _between:
+			var b := body(who)
+			if b == null or b.global_position.distance_to(c) > 7.5: continue
+			box = box.expand(b.global_position)
+			all.append(b.global_position)
+			who_.append(b)
+		if all.size() > 1:
+			if _came <= 0.0:
+				_side_step = _beside(body(_between[0]) as Person) if eye == null else Vector3.INF
+				_cart_side = _cart_away(all) if eye == null else Vector3.INF
+			_middle = box.get_center()
+			_shown = who_
+			_came = 0.5
+			var far := 0.0 # across the picture, which is wider than it's high
+			var deep := 0.0
+			for q in all:
+				far = maxf(far, absf((q - _middle).dot(stage.cam.global_basis.x)))
+				deep = maxf(deep, absf((q - _middle).dot(stage.cam.global_basis.y)))
+			_how_close = clampf(maxf(CLOSE, maxf(far * 1.5 + 3.0, deep * 2.6 + 5.4)) * Settings.near / stage.want_zoom, 0.4, 0.98)
+	if _came <= 0.0:
+		_side_step = Vector3.INF
+		_cart_side = Vector3.INF
+	elif _side_step != Vector3.INF: _step_over(dt)
+	return _how_close if _came > 0.0 else 1.0
+
+
+var _side_step := Vector3.INF
+
+## You're stood between them and the camera, so all there'd be to see is the back of your head. Somewhere next to them, if there's room.
+func _beside(p: Person) -> Vector3:
+	if p == null or robot or story.now.has("live") or you.pose != "stand" or jump > 0.0 or not place.folk.values().has(p): return Vector3.INF
+	var across := stage.cam.global_basis.x
+	var toward := (Vector3(1, 0, 1)).normalized()
+	var d := (you.position - p.position) * Vector3(1, 0, 1)
+	if absf(d.dot(across)) > 0.6 or d.dot(toward) < 0.0 or d.length() > 2.4: return Vector3.INF
+	var first := 1.0 if d.dot(across) >= 0.0 else -1.0
+	for s: float in [first, -first]:
+		for near_: float in [0.35, 0.8, 0.0]:
+			var to := p.position + across * s * 1.0 + toward * near_
+			if place.hits(to, 0.26) or not place.clear(you.position, to) or absf(place.floor_at(to) - _y) > 0.1: continue
+			var ok := true
+			for i in 6: ok = ok and not place.hits(you.position.lerp(to, i / 6.0), 0.2) or i == 0
+			for q: Person in place.folk.values(): ok = ok and (q == p or q.position.distance_to(to) > 0.7)
+			if ok: return to
+	return Vector3.INF
+
+
+## And the cart, if it'd be in front of anybody: round to the far side of you.
+func _cart_away(all: Array[Vector3]) -> Vector3:
+	if not cart.visible or robot: return Vector3.INF
+	var across := stage.cam.global_basis.x
+	var toward := Vector3(1, 0, 1).normalized()
+	var at := you.position if _side_step == Vector3.INF else _side_step
+	var seen := all.slice(1)
+	seen.append(at)
+	var covers := func(c: Vector3) -> bool: return seen.any(func(q: Vector3) -> bool: return absf((c - q).dot(across)) < 0.95 and (c - q).dot(toward) > 0.0 and (c - q).dot(toward) < 2.6)
+	if not covers.call(cart.position): return Vector3.INF
+	var first := signf((at - all[1]).dot(across))
+	for s: float in [first, -first] if first != 0.0 else [1.0, -1.0]:
+		for back: float in [0.0, -0.8, 0.6]:
+			var to := at + across * s * 1.35 + toward * back
+			if covers.call(to) or place.hits(to, 0.4) or absf(place.floor_at(to) - _y) > 0.1 or not place.clear(at, to): continue
+			if place.folk.values().any(func(q: Person) -> bool: return q.position.distance_to(to) < 0.9): continue
+			to.y = place.floor_at(to)
+			return to
+	return Vector3.INF
+
+
+var _cart_side := Vector3.INF
+
+func _step_over(dt: float) -> void:
+	var d := (_side_step - you.position) * Vector3(1, 0, 1)
+	var p := body(_between[0]) as Person if not _between.is_empty() else null
+	if you.pose != "stand" or riding != null or d.length() < 0.05:
+		_side_step = Vector3.INF
+		you.speed = 0.0
+		if p:
+			you.face_to(p.position)
+			if p.pose == "stand": p.face_to(you.position)
+		return
+	you.speed = 2.0
+	you.position += d.limit_length(2.0 * dt)
+	you.turn(atan2(d.x, d.z))
+
+
 ## The camera moves over a bit when somebody's talking from the edge of the picture, or from behind the words.
 func _lean(dt: float) -> void:
 	var to := Vector3.ZERO
 	if not ui.talk.visible or not is_instance_valid(heed) or not heed.is_visible_in_tree() or game_on: heed = null
 	if heed:
 		var at := _face_of(heed)
-		if at.distance_to(stage.focus) < EARSHOT: to = stage.over_to(stage.focus, [you.global_position + Vector3(0, 0.9, 0), at])
+		if at.distance_to(stage.focus) < EARSHOT and (_came <= 0.0 or not heed in _shown): to = stage.over_to(stage.focus, [you.global_position + Vector3(0, 0.9, 0), at])
+	if _came > 0.0: to -= stage.cam.global_basis.y * stage.want_zoom * stage.want_close * 0.09 # up a bit, clear of the words
 	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
 
@@ -647,6 +764,7 @@ func _lean(dt: float) -> void:
 func ask(who: String, text: String, options: Array, out := -1) -> int:
 	busy += 1
 	await _floor()
+	if _came > 0.0 or text.length() > 60: _between.assign([who])
 	ui.say(who, text)
 	if not robot:
 		while not ui.line_done(): await get_tree().process_frame
@@ -777,6 +895,7 @@ func show_off(what: Variant, zoom := 0.0) -> void:
 
 func cam_back() -> void:
 	stage.watch = null
+	stage.haze = 1.0
 	if place.from_ != Vector3.INF:
 		place.from_ = Vector3.INF
 		place.look_round(you.position)
@@ -858,6 +977,7 @@ func use_tool(id: String) -> void:
 # ---------------------------------------------------------------- every frame
 
 func _process(dt: float) -> void:
+	if _nobody_ready and robot == null: _nobody_ready = Person.get_ready(3.0 if not playing or ui.black.color.a > 0.99 else 1.0) # so nobody has to be made in front of you
 	if place == null or you == null: return
 	dt = minf(dt, 0.1)
 	if playing: G.seconds += dt
@@ -872,7 +992,7 @@ func _process(dt: float) -> void:
 	place.tick(dt, you.position)
 	ride.settle(dt)
 	_push_cart(dt)
-	_reach()
+	_reach(dt)
 	_left_behind = _left_behind + dt if busy == 0 and you.speed > 0.5 and stage.watch and is_instance_valid(stage.watch) and stage.watch != you else 0.0
 	if _left_behind > 0.4: cam_back() # whoever had the picture last forgot to give it back
 	stage.light(story.rounds.sandbox.hour())
@@ -880,7 +1000,9 @@ func _process(dt: float) -> void:
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
 	_ahead = _ahead.lerp(_going * 0.32 if eye == null and riding == null and robot == null else Vector3.ZERO, 1.0 - exp(-dt * 1.7)) # a bit more of where you're off to
 	if eye == null: to += _ahead
-	stage.want_close = 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.09 if ride.on else 1.0
+	var close := _come_in(dt, eye)
+	if close < 1.0 and eye == null: to = _middle + Vector3(0, 0.8, 0)
+	stage.want_close = close if close < 1.0 else 0.9 if ui.talk.visible and eye == null and game_on == null and place.bright else 1.09 if ride.on else 1.0
 	stage.focus = stage.focus.lerp(to, 1.0 - exp(-dt * (9.0 if eye == null else 3.0)))
 	_lean(dt)
 	if busy == 0 and ui.over.get_child_count() == 0:
@@ -1033,7 +1155,8 @@ func _move(dt: float) -> void:
 		if not route.is_empty(): route.remove_at(0)
 		_stuck = 0.0
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
-	if s.length() < 0.1 and route.is_empty(): _running = false
+	_let_up = 0.0 if s.length() >= 0.1 or not route.is_empty() else _let_up + dt
+	if _let_up > 0.12: _running = false # and not when the stick's only going past the middle, on its way round
 	var run := _running if Settings.run_on else Input.is_action_pressed("g_run")
 	var pace := (RUN if run else WALK) * boost
 	if riding: pace = 10.5
@@ -1045,6 +1168,7 @@ func _move(dt: float) -> void:
 		route = PackedVector3Array()
 		route_use = ""
 		var to := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized() * pace * minf(1.0, s.length())
+		if ride.on: to = ride.steer(to)
 		_going = _going.move_toward(to, dt * (24.0 if not ride.on else 19.0)) if robot == null else to
 		step = _going * dt
 	elif not route.is_empty():
@@ -1069,8 +1193,10 @@ func _move(dt: float) -> void:
 			return
 	var before := you.position
 	if step.length() > 0.0001:
-		you.position = place.slide(you.position, step)
-		you.turn(atan2(step.x, step.z))
+		you.position = place.round_off(you.position, step) if robot == null else place.slide(you.position, step)
+		var went := (you.position - before) * Vector3(1, 0, 1)
+		if ride.on and went.length() > step.length() * 0.35: you.turn(atan2(went.x, went.z)) # along the wall, and not nose first into it
+		else: you.turn(atan2(step.x, step.z))
 		if you.pose in ["sit", "lie", "ground"] and riding == null: you.pose = "stand"
 	you.speed = ((you.position - before) * Vector3(1, 0, 1)).length() / maxf(dt, 0.0001) if step.length() > 0.0001 else 0.0
 	if push.length() > 0.01: you.position = place.slide(you.position, push * dt)
@@ -1099,6 +1225,10 @@ func _go_round() -> void:
 func _push_cart(dt: float) -> void:
 	cart.visible = (story.with_cart() or ride.fetched) and riding == null
 	if not cart.visible or ride.on: return
+	if _came > 0.0 and _cart_side != Vector3.INF:
+		cart.position = cart.position.lerp(_cart_side, 1.0 - exp(-dt * 5.0))
+		_trail.assign([cart.position, you.position]) # and it's there it comes along from, after
+		return
 	if _trail.is_empty() or _trail[-1].distance_to(you.position) > 0.25: _trail.append(you.position)
 	var long := 0.0
 	for i in range(_trail.size() - 1, 0, -1):
@@ -1136,8 +1266,11 @@ func _in_reach(id: String) -> float:
 	return d.length() - far * 0.4 - (0.55 if you.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.4 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
 
 
-func _reach() -> void:
+func _reach(dt := 0.0) -> void:
+	var was := near
 	near = ""
+	_pressed = maxf(0.0, _pressed - dt)
+	if busy > 0 or aloft or ui.over.get_child_count() > 0: _pressed = 0.0
 	if busy == 0 and not aloft:
 		var best := 90.0
 		var jobs: Array = story.town.errands() if G.place == "town" else []
@@ -1145,9 +1278,14 @@ func _reach() -> void:
 			var d := _in_reach(id)
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
 			elif d < 90.0 and id in jobs: d -= 2.0 # and then the pink ones
+			if id == was: d -= 0.12 # and it doesn't flicker between two of them
 			if d < best and story.usable(id):
 				best = d
 				near = id
+		if _pressed > 0.0 and near != "":
+			_pressed = 0.0
+			use(near)
+			return
 	var n: Node3D = place.things[near].node if near != "" else null
 	if n != _glow_on:
 		if _glow_on and is_instance_valid(_glow_on): _tint(_glow_on, 0.0)
@@ -1197,9 +1335,88 @@ func use(id: String) -> void:
 	_face(id)
 	if id.begins_with("@") and place.folk.has(id.substr(1)):
 		var p: Person = place.folk[id.substr(1)]
+		await _out_of_the_way(p)
 		if p.pose not in ["sit", "lie", "asleep", "type"]: p.face_to(you.position)
+	elif id.begins_with("@") and is_instance_valid(place.things[id].node): await _out_of_the_way(place.things[id].node)
+	elif id == "bed" and place.things[id].node: _cart_off(place.things[id].node.position)
 	await story.use(id)
 	busy -= 1
+
+
+## You're both there to be seen, when somebody's got something to say. If you'd be stood right in front of them, or the cart would, you go round to one side first.
+func _out_of_the_way(p: Node3D) -> void:
+	if robot or riding or aloft or absf(p.position.y - you.position.y) > 0.6: return
+	var near_ := stage.cam.global_basis.z * Vector3(1, 0, 1) # toward whoever's playing
+	near_ = near_.normalized()
+	var right := stage.cam.global_basis.x
+	var from := you.position - p.position
+	if absf(from.dot(near_)) > 0.1 and absf(from.dot(right)) < 0.7: # behind them's no better
+		var way := signf(from.dot(right)) if absf(from.dot(right)) > 0.05 else 1.0
+		for side: float in [way, -way]:
+			var to := p.position + right * side * 1.05 + near_ * 0.25
+			if place.hits(to, 0.25) or not place.clear(you.position, to) or absf(place.floor_at(to) - place.floor_at(you.position)) > 0.3: continue
+			if place.folk.values().any(func(f: Person) -> bool: return f != p and f.position.distance_to(to) < 0.6): continue
+			await _sidle(to)
+			break
+	you.face_to(p.position)
+	cart_aside(p)
+
+
+## The cart, out from in front of whoever's talking.
+func cart_aside(p: Node3D) -> void:
+	if robot or not cart.visible or riding or ride.on: return
+	var near_ := (stage.cam.global_basis.z * Vector3(1, 0, 1)).normalized()
+	var right := stage.cam.global_basis.x
+	var from := (_trail[0] if not _trail.is_empty() and _trail[0].distance_to(p.position) < cart.position.distance_to(p.position) else cart.position) - p.position # it may still be rolling up
+	if from.length() > 3.0 or from.dot(near_) < -0.2 or absf(from.dot(right)) > 1.3: return
+	var mine := signf((you.position - p.position).dot(right))
+	var spot := you.position + right * (mine if mine != 0.0 else 1.0) * 1.5
+	if place.hits(spot, 0.4): spot = you.position + near_ * 1.9
+	if place.hits(spot, 0.4) or absf(spot.x - p.position.x) + absf(spot.z - p.position.z) < 1.2: return
+	_park(spot)
+
+
+## It was behind you, and that's where the bed is.
+func _cart_off(bed: Vector3) -> void:
+	if robot or not cart.visible or riding or ride.on or (cart.position - bed).length() > 2.0: return
+	var away := (you.position - bed) * Vector3(1, 0, 1)
+	away = away.normalized() if away.length() > 0.1 else Vector3(-0.7, 0, 0.7)
+	for turn: float in [0.0, 0.8, -0.8, 1.4, -1.4]:
+		var spot := you.position + away.rotated(Vector3.UP, turn) * 1.4
+		if spot.distance_to(bed) < 2.2 or place.hits(spot, 0.4) or absf(place.floor_at(spot) - place.floor_at(you.position)) > 0.3: continue
+		_park(spot)
+		return
+
+
+func _park(spot: Vector3) -> void:
+	_trail = [spot, you.position]
+	cart.create_tween().set_trans(Tween.TRANS_SINE).tween_property(cart, "position", Vector3(spot.x, cart.position.y, spot.z), 0.35)
+
+
+## Up onto your own bed, if it's there, and flat on your back.
+func to_bed() -> void:
+	if place and place == story.town.p and place.things.has("yourbed"):
+		await leap(Vector3(51.5, 0, 5.75), 0.6, 0.35)
+		if cart.visible and not robot: _park(Vector3(51.3, 0, 8.8)) # by the wall, or it's in front of the bed
+		if place.things.has("rabbit"): place.things["rabbit"].node.visible = false # it goes on the floor, for the night
+		jump = 0.46
+		you.turn(0.0, true)
+	you.pose = "lie"
+
+
+## A step or two sideways, and no more.
+func _sidle(to: Vector3) -> void:
+	var t := 0.0
+	while t < 0.8:
+		var d := (to - you.position) * Vector3(1, 0, 1)
+		var dt := get_process_delta_time()
+		if d.length() < 0.06: break
+		you.speed = 3.4
+		you.position += d.limit_length(3.4 * dt)
+		you.turn(atan2(d.x, d.z))
+		t += dt
+		await get_tree().process_frame
+	you.speed = 0.0
 
 
 # ---------------------------------------------------------------- buttons
@@ -1218,6 +1435,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if busy > 0: return
 	if e.is_action_pressed("g_use"):
 		if near != "": use(near)
+		elif you.speed > 0.5: _pressed = 0.22
 	elif e.is_action_pressed("g_tool"):
 		if near != "" and place.bright and tool_id() != "" and story.takes(near): use_tool(near)
 		else: muse()

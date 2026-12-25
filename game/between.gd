@@ -207,6 +207,7 @@ func _learn(k: String, way: String, v: int) -> void:
 ## Everybody's got a way they like to be talked to, and one they don't. What's worked before is on Otis's board.
 func word(q: Dictionary, k: String) -> void:
 	var o := other(q, k)
+	var home := await _over(named(k), named(o))
 	var i := await g.ask("You", "%s and %s. How do you put it?" % [named(k), named(o)], SAY)
 	var way: String = WAYS[i]
 	await g.talk([Fresh.of([DID[way]] + ALSO[way])])
@@ -218,6 +219,45 @@ func word(q: Dictionary, k: String) -> void:
 		var l: Array = Tempers.ALL[who].yes if v > 0 else Tempers.ALL[who].no if v < 0 else Tempers.EH
 		if v != 0 or who == k: await g.talk([[named(who), fill(l[(int(q.over) + i) % l.size()], who, o if who == k else k, int(q.over))]])
 	nudge(q, [-1, -1, 1, 1, 2][sum + 2], "Housekeeping had a word. %s" % ["It didn't help. Everybody was very polite about it.", "One of them's stopped listening.", "It might have done something. It's hard to tell with people.", "It went in. You could see it go in.", "Whatever it was, it was the right thing."][sum + 2])
+	_back(home)
+
+
+## Whoever's in it, over to where the talking is. It's their dream, they can turn up where they like. Says where they were.
+func _over(who: String, by: String) -> Array:
+	if g.robot or not g.place.things.has("@" + who) or not g.place.things.has("@" + by): return []
+	var n: Node3D = g.place.things["@" + who].node
+	var there: Node3D = g.place.things["@" + by].node
+	if n.position.distance_to(there.position) < 5.0: return []
+	var right := g.stage.cam.global_basis.x
+	for q: Array in [[right, -1.3], [right, 1.3], [right, -2.2], [right, 2.2]]:
+		var to: Vector3 = there.position + q[0] * q[1]
+		if to.distance_to(g.you.position) < 1.0 or g.place.hits(to, 0.4) or absf(g.place.floor_at(to) - g.place.floor_at(there.position)) > 0.3: continue
+		var out := [n, n.position, n.rotation, n.get("pose")]
+		n.position = Vector3(to.x, g.place.floor_at(to), to.z)
+		if n is Person:
+			n.pose = "stand"
+			n.face_to(there.position)
+		g.cart_aside(n)
+		await _pop(n)
+		return out
+	return []
+
+
+## And home again.
+func _back(home: Array) -> void:
+	if home.is_empty() or not is_instance_valid(home[0]): return
+	home[0].position = home[1]
+	home[0].rotation = home[2]
+	if home[0] is Person: home[0].pose = home[3]
+
+
+func _pop(n: Node3D) -> void:
+	var full := n.scale
+	n.scale = full * 0.05
+	Sound.play("boing", -10.0, 1.3)
+	var t := n.create_tween()
+	t.tween_property(n, "scale", full, 0.35).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	await t.finished
 
 
 ## Whether they had anything to say about it. Told when you talk to somebody in town.
@@ -504,7 +544,9 @@ func _meet(_id: String, k: String, o: String) -> void:
 	await g.talk([[named(o), fill(_of_them(o, w, int(q.over) + 1), o, k, int(q.over))]])
 	if w in ["pals", "new"]:
 		var m: Array = Tempers.MADE[int(G.flags.round.seed) % Tempers.MADE.size()]
+		var home := await _over(named(k), named(o))
 		await g.talk([fill(m[0], k, o), [named(k), fill(m[1], k, o)], [named(o), fill(m[2], o, k)]])
+		_back(home)
 		nudge(q, 1, fill(m[3], k, o))
 	else: await word(q, k)
 

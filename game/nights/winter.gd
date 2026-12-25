@@ -55,14 +55,14 @@ func guests(step: String) -> Dictionary:
 	match step:
 		"meet", "ask", "tell": return {"Winter": [9.6, 43.6, 30, 1.0]}
 		"plan", "sacks": return {"Walt": [44.0, 15.4, 0]}
-		"shake": return {"Walt": [44.0, 16.6, 0], "Gil": [38.0, 16.6, 0], "Doris": [31.0, 16.6, 0], "Leon": [35.0, 17.8, 0], "Pim": [37.0, 19.8, 0]}
+		"shake": return {"Otis": [28.4, 16.6, 0], "Kit": [32.7, 16.6, 0], "Lou": [36.2, 16.6, 0], "June": [39.5, 16.6, 0], "Nell": [42.5, 16.6, 0], "Mae": [46.0, 16.6, 0], "Walt": [44.0, 16.6, 0], "Gil": [38.0, 16.6, 0], "Doris": [31.0, 16.6, 0], "Leon": [35.0, 17.8, 0], "Pim": [37.0, 19.8, 0]}
 		"wake": return {"Walt": [47.0, 16.6, 30], "Gil": [38.0, 16.6, 30], "Doris": [31.0, 16.6, 30], "Leon": [35.0, 18.4, 30], "Pim": [37.2, 20.4, 200], "Aldo": [33.0, 20.0, 30], "Otis": [49.0, 20.6, 0], "Mavis": [44.0, 19.4, 0]}
 		"night": return {"Winter": [44.8, 18.8, 30, 1.0], "Pim": [44.4, 20.8, 60], "Aldo": [33.0, 20.0, 30], "Leon": [35.0, 18.4, 30], "Otis": [49.0, 20.6, 0]}
 		"bye": return {"Winter": [54.0, 21.4, 30, 1.0]}
 	return {}
 
 
-const UP := {"Doris": [31.0, true], "Leon": [34.4, false], "Gil": [38.0, true], "Pim": [41.0, false], "Walt": [44.0, true]} # and whether they stay there
+const UP := {"Doris": [31.0, true], "Leon": [34.4, false], "Gil": [38.0, true], "Pim": [41.0, false], "Walt": [44.0, true], "Otis": [28.4, false], "Kit": [32.7, false], "Lou": [36.2, false], "June": [39.5, false], "Nell": [42.5, false], "Mae": [46.0, false]} # and whether they stay there
 const ROOF := 3.0
 
 
@@ -77,14 +77,18 @@ func dress(step: String) -> void:
 			if not G.did("x_winter_sacks:sack%d" % i): put("laundry", SACKS[i].x, SACKS[i].y, i * 50, {}, {"id": "sack%d" % i, "name": "A sack of pillows", "s": 1.4, "look": "Goose. Duck. One that says it's a swan."})
 	_flakes = []
 	if step in ["wake", "night"]:
-		for i in 60:
-			var n := put("x_ball", 0, 0, 0, {}, {"s": 0.1 + (i % 3) * 0.04})
-			n.set_meta("always", true)
-			_flakes.append([n, fmod(i * 7.31, 26.0) - 13.0, fmod(i * 4.77, 22.0) - 11.0, fmod(i * 1.9, 9.0), 0.8 + (i % 5) * 0.16])
+		_flurry()
 		for q: Array in [[36, 21, 1.1], [44, 27, 0.8], [22, 32, 1.3], [52, 30, 0.9], [62, 40, 1.2], [80, 21, 0.8]]: put("x_drift", q[0], q[1], q[2] * 90, {}, {"s": q[2] * 0.6})
 	if step == "night": s.nights.rabbit()
 	if step in ["night", "bye"]:
 		put("m_snowman", 46.6, 17.8, 30, {"n": 0}, {"id": "snowman", "name": "A snowman", "free": false, "look": "It's wearing somebody's scarf. He's got no idea how lucky he is."})
+
+
+func _flurry() -> void:
+	for i in 60:
+		var n := put("x_ball", 0, 0, 0, {}, {"s": 0.1 + (i % 3) * 0.04})
+		n.set_meta("always", true)
+		_flakes.append([n, fmod(i * 7.31, 26.0) - 13.0, fmod(i * 4.77, 22.0) - 11.0, fmod(i * 1.9, 9.0), 0.8 + (i % 5) * 0.16])
 
 
 ## It comes down round wherever you are. It's always coming down somewhere, but that's where you'd be looking.
@@ -300,11 +304,17 @@ func _sack(id: String) -> void:
 
 func _shake(_id: String) -> void:
 	await g.talk([["Walt", "All set. Is it too much? Doris says that it's too much."], ["Doris", "I said it's not ENOUGH."], ["Walt", "On your word."]])
+	g.cam(Vector3(39.5, 0, 15.5), 19.0)
 	Sound.play("whoosh", -2.0, 0.6)
-	await g.ui.fade(1.0, 0.5, Color("f4f8ff"))
+	for who: String in UP: if s.town.p.folk.has(who): s.town.p.folk[who].pose = "cheer"
+	_flurry()
+	await g.talk(["Eleven people turn eleven sacks upside down, and shake.", "It comes down past the windows. It comes down past the sign, and goes pink, and then blue. It takes its time. It's never been let out before."])
+	await g.ui.fade(1.0, 0.8, Color("f4f8ff"))
+	s.nights._snow(s.town.p, true) # and when you can see again, it's settled
+	for who: String in UP: if s.town.p.folk.has(who): s.town.p.folk[who].pose = "stand"
+	g.cam_back()
 	await g.wait(0.4)
 	await g.ui.fade(0.0, 1.2, Color("f4f8ff"))
-	await g.talk(["Eleven people turn eleven sacks upside down, and shake.", "It comes down past the windows. It comes down past the sign, and goes pink, and then blue. It takes its time. It's never been let out before."])
 
 
 func _wake(_id: String) -> void:

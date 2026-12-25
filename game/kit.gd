@@ -2,6 +2,7 @@ extends Node
 ## Makes every solid thing in the game out of simple shapes, once each, and hands out copies.
 
 var solid: ShaderMaterial
+var building: ShaderMaterial # the same, for one you're near: see Place._see_round()
 var ghost: ShaderMaterial
 var meshes := {}
 var sizes := {}
@@ -29,11 +30,14 @@ func _enter_tree() -> void:
 	rs.global_shader_parameter_add("open_sky", rs.GLOBAL_VAR_TYPE_FLOAT, 1.0)
 	rs.global_shader_parameter_add("indoors", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("home_rect", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
+	rs.global_shader_parameter_add("see_round", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("snow", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("snow_mask", rs.GLOBAL_VAR_TYPE_SAMPLER2D, seen_a)
 	rs.global_shader_parameter_add("far_off", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
 	solid = ShaderMaterial.new()
 	solid.shader = load("res://shaders/world.gdshader")
+	building = ShaderMaterial.new()
+	building.shader = load("res://shaders/building.gdshader")
 	ghost = ShaderMaterial.new()
 	ghost.shader = load("res://shaders/ghost.gdshader")
 	ghost.render_priority = 105 # after the outlines

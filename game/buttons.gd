@@ -161,7 +161,7 @@ func _draw() -> void:
 	draw_rect(r, UI.PINK if row == LIST.size() else Color(1, 1, 1, 0.12), false, 1.0)
 	middle(r.get_center() + Vector2(0, 8), "Put them all back how they were", 21, UI.TEXT if row == LIST.size() else UI.DIM.lightened(0.15))
 	var hint := "%s: change it" % Controls.key("use")
-	if asking: hint = "Press the new %s for \"%s\"%s.  Esc or a moment's wait: leave it" % [["key", "button"][hand], LIST[row][1], " (%s)" % WALK[way] if row == 0 else ""]
+	if asking: hint = "The new %s for \"%s\"%s?  Esc, or wait: keep it" % [["key", "button"][hand], LIST[row][1], " (%s)" % WALK[way] if row == 0 else ""]
 	elif said != "": hint = said
 	middle(Vector2(r.get_center().x, box.end.y - 17), hint, 21, UI.AMBER if asking or said != "" else UI.TEXT)
 	_controller(box.position + Vector2(884, 250))
