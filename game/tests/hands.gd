@@ -1911,6 +1911,13 @@ func strolling() -> void:
 	g.busy -= 1
 	await frames(240)
 	check(f.position.distance_to(to) < 0.1 and t.strolls.on.is_empty(), "and then they get there")
+	was = t.strolls.before()
+	f.position = was.Maureen[1] + Vector3(-4, 0, -3)
+	f.pose = "asleep"
+	t.strolls.after(was)
+	check(t.strolls.on.is_empty() and f.pose == "asleep", "nobody walks there asleep")
+	f.position = was.Maureen[1]
+	f.pose = "stand"
 	t.strolls.leave("Maureen")
 	check(is_instance_valid(f) and not g.place.folk.has("Maureen"), "and whoever's done for the day walks off")
 	await frames(900)

@@ -75,7 +75,7 @@ func guests(here: Dictionary) -> void:
 	if st in ["fourteen", "last1"]: here.Kit = []
 	if st in ["fourteen", "last1", "kit2", "last9"]: here.Otis = []
 	if st in ["fifteen", "last12"]: here.Maureen = []
-	if st in ["fifteen", "last12", "maureen2", "toesin", "last10"]: here.Cal = []
+	if st in ["fifteen", "last12", "maureen2", "toesin", "last10", "ledger"]: here.Cal = [] # still in a bed. The chair's empty, and somebody's about to say so
 	match st:
 		"ring", "listen":
 			here.Mavis = [44.6, 24.0, 60]
