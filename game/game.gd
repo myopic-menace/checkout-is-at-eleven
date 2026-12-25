@@ -320,38 +320,38 @@ func settings() -> void:
 	var on := func(k: bool) -> String: return "on" if k else "off"
 	var page := func(head: String, l: Array) -> Callable: return func() -> void: _over(Mini.Menu.new({"head": head, "rows": l + [["Done", close_top]], "back": close_top, "shade": 0.8}))
 	var work := [
-		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "With one press, you run until you stop."],
-		[func() -> String: return "The cart: " + ("hop on after a run" if Settings.hop else "stay off it"), flip.call("hop"), 1, "Keep running and you're on it. It's quicker, and there's a breeze."],
-		[func() -> String: return "Repeat beds: " + ("one good shake" if Settings.quick_bed else "the whole way"), flip.call("quick_bed"), 1, "When you've made that one before. The first time's always the whole way."],
-		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
+		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "One press, and you run until you stop."],
+		[func() -> String: return "The cart: " + ("hop on after a run" if Settings.hop else "stay off it"), flip.call("hop"), 1, "It's quicker, and there's a breeze."],
+		[func() -> String: return "Repeat beds: " + ("one good shake" if Settings.quick_bed else "the whole way"), flip.call("quick_bed"), 1, "For beds you've made before."],
+		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1],
 	]
 	var picture := [
-		[func() -> String: return "Dots: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
-		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line around everything."],
+		[func() -> String: return "Dots: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "What everything's drawn in."],
+		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1],
 		[func() -> String: return "Smoothness: " + ("%d a second" % Settings.speed if Settings.speed else "all it can"), func(way: int) -> void:
 			var l := [0, 60, 40, 30]
 			Settings.speed = l[posmod(l.find(Settings.speed) + way, 4)]
-			Settings.save(), 1, "Pictures a second. Fewer is kinder to a battery."],
+			Settings.save(), 1, "Fewer is kinder to a battery."],
 		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), 1],
-		[func() -> String: return "Wobbles: " + on.call(Settings.wobble), flip.call("wobble"), 1, "When something enormous lands, the picture jumps. Or not."],
+		[func() -> String: return "Wobbles: " + on.call(Settings.wobble), flip.call("wobble"), 1, "The picture jumps when something enormous lands."],
 	]
 	var rows := [
-		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Every button, on a controller and a keyboard. You can move any of them."],
+		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Change any button."],
 		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
 		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
 		[func() -> String: return "Bigger words: " + ("off" if not Settings.big else "on" if not Settings.huge else "as big as they go"), func(way: int) -> void:
 			var to := posmod((0 if not Settings.big else 1 if not Settings.huge else 2) + way, 3)
 			Settings.big = to > 0
 			Settings.huge = to == 2
-			Settings.save(), 1, func() -> String: return "What people say, what's wanted and what's worth knowing, bigger again." if Settings.huge else "And bigger everything they're written on."],
-		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
+			Settings.save(), 1, "What people say, and what's wanted."],
+		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
-		[func() -> String: return "Arrow: " + on.call(Settings.arrow), flip.call("arrow"), 1, "Off, and in town you go by the map."],
+		[func() -> String: return "Arrow: " + on.call(Settings.arrow), flip.call("arrow"), 1, "With it off, you go by the map."],
 		["Picture", page.call("Picture", picture)],
 		["Walking and working", page.call("Walking and working", work)],
 		["Put them back how they were", func() -> void:
 			var put := func() -> void: close_top(); Settings.back_to_usual()
-			_over(Mini.Menu.new({"head": "All of them?", "sub": "Every setting goes back to how it came.", "rows": [["Put them back", put], ["Leave them", close_top]], "back": close_top, "at": 1, "shade": 0.8})), 0, "Your buttons stay where you put them."],
+			_over(Mini.Menu.new({"head": "All of them?", "sub": "Your buttons stay where you put them.", "rows": [["Put them back", put], ["Leave them", close_top]], "back": close_top, "at": 1, "shade": 0.8}))],
 	]
 	page.call("Settings", rows).call()
 
