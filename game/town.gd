@@ -120,7 +120,7 @@ func build() -> Place:
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
-	p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
+	truck(true)
 	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
@@ -321,9 +321,18 @@ func part() -> String:
 	return "am" if h < 12.0 else "pm" if h < 18.5 else "eve"
 
 
+## It's only there when Harlan is: the first day, and whenever he's back for the pancakes. It comes and goes while you're asleep.
+func truck(there: bool) -> void:
+	if there == p.things.has("truck"): return
+	if there: p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
+	else: p.remove("truck")
+	if there and p.grid.region.size.x > 0: p._mark_paths()
+
+
 ## Puts everybody where they'd be by now.
 func settle() -> void:
 	if p == null or not is_instance_valid(p): return
+	truck(G.day == 1 or G.day >= Days.DONE and G.flags.get("rooms", []).any(func(q: Dictionary) -> bool: return q.key == "breakfast"))
 	s.cabins.settle()
 	s.nights.dress()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
