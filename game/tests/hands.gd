@@ -115,8 +115,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "mapped", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, mapped, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1671,6 +1671,48 @@ func days() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(30)
 	check(g.busy == 0 and page() == null, "and it shuts again")
+
+
+## With no arrow to follow, the map and the notes say where everything is.
+func mapped() -> void:
+	var s := g.story
+	await jump("room5")
+	var lost := []
+	for i in s.steps.size():
+		var st: Dictionary = s.steps[i]
+		if st.get("place", "town") != "town" or st.get("auto", false) or st.get("hide", false) or st.has("live") or st.id.left(2) in ["r_", "o_", "x_", "v_"]: continue
+		s.n = i
+		s.now = st
+		G.step_id = st.id
+		G.day = st.get("day", G.day)
+		G.hour = st.get("hour", G.hour)
+		s.town.settle()
+		var l: Array = s.town.marks().filter(func(q: Dictionary) -> bool: return q.on)
+		if l.is_empty() and not st.has("start"): lost.append(st.id) # what a step puts out itself isn't there yet
+		for q: Dictionary in l: if q.goal == "" or not s.town.address(q.at).left(3) in ["In ", "By ", "Out"] or not " " in s.town.way_to(q.at): lost.append(st.id)
+	check(lost.is_empty(), "wherever you're wanted, the map's got it, and says where it is %s" % [lost])
+	await jump("room5")
+	G.keeps.append("camera")
+	await press(JOY_BUTTON_BACK)
+	var b := page() as Bag
+	check(b.marks[0].on and b.marks[0].name == "Room 5" and b.on < 0, "the map opens on where you're wanted")
+	for r: Vector2 in [Vector2(13, 14), Vector2(88, 45), Vector2(3, 50)]: check(b.ground(b.spot(r)).distance_to(r) < 0.01, "and it's the same there and back")
+	for i in 20: if b.on < 0 or not "camera" in b.marks[b.on].goal: await press(JOY_BUTTON_DPAD_RIGHT)
+	await snap("map-other")
+	await press(JOY_BUTTON_A)
+	check(page() == b and b.marks[b.on].on and G.flags.get("follow", "") == "camera", "something else can be looked at there, and followed")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	check(b.on < 0 and b.at == 0, "down goes back to the list")
+	await press(JOY_BUTTON_LEFT_SHOULDER)
+	for i in 12: if not "camera" in b.notes[b.at][0]: await press(JOY_BUTTON_DPAD_DOWN)
+	check(b._near[b.notes[b.at][2]] != "", "the notes say where it is")
+	await press(JOY_BUTTON_BACK)
+	check(b.tab == 3 and "camera" in b.marks[b.on].goal, "and show it on the map")
+	await press(JOY_BUTTON_B)
+	G.flags.erase("follow")
+	G.keeps.erase("camera")
+	await frames(40)
+	check(page() == null and g.busy == 0, "and it shuts")
 
 
 ## The machine in the diner: what you've met is on it, it gets harder, three misses is the end of it, and it can be left at any time.
