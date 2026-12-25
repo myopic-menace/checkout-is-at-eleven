@@ -129,7 +129,7 @@ func _caught() -> void:
 	g.busy += 1
 	Sound.play("whoosh", 0.0, 0.7)
 	g.stage.shake = 0.6
-	g.bark(["SHHHHHH.", "Some of us are READING.", "The lamp tuts. It tuts for quite a long time.", "You've been returned. You weren't even overdue."].pick_random())
+	g.bark(Fresh.of(["SHHHHHH.", "Some of us are READING.", "The lamp tuts. It tuts for quite a long time.", "You've been returned. You weren't even overdue."]))
 	var back := (you() * Vector3(1, 0, 1) - DESK).normalized() * 9.0
 	await g.leap(p.nearest_free(you() * Vector3(1, 0, 1) + back), 2.0, 0.7)
 	g.busy -= 1
