@@ -349,7 +349,7 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	if k == _part and p.folk.size() > 0: return
 	_part = k
 	var was := strolls.before() if walked else {}
-	if not walked: strolls.on = {}
+	if not walked: strolls.stop()
 	for n: int in Doors.IN:
 		var q := Doors.at(s, n)
 		p.things["door%d" % n].look = q[0]
