@@ -218,7 +218,7 @@ class Slide extends Mini:
 				draw_circle(eye, 6.5 * u, Color("fff8ec"))
 				draw_circle(eye + Vector2(0, -2) * u, 3.4 * u, Color("241828"))
 				if gone > 0.0 or shut > i - 1.0: draw_line(eye + Vector2(-7, -5 + gone * 5) * u, eye + Vector2(7, -5 + gone * 5) * u, Color("c89878"), 4 * u, true)
-		if gone >= 1.0 and i % 2 == 0: text(h + Vector2(26, -30 - fmod(t * 14.0 + i * 9.0, 26.0)) * u, "z", int(26 * u), Color(1, 1, 1, 0.6), Kit.title)
+		if gone >= 1.0: draw_string(Kit.title, h + Vector2(26, -30 - fmod(t * 14.0 + i * 9.0, 26.0)) * u, "z", HORIZONTAL_ALIGNMENT_LEFT, -1, int(26 * u), Color(1, 1, 1, 0.6))
 
 	func _draw() -> void:
 		var u := size.y / 800.0

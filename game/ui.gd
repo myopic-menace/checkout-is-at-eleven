@@ -448,9 +448,11 @@ func _mark() -> void:
 		i += 1
 
 
-## Still pressing through what they said. That's not an answer.
+## Still pressing through what they said. That's not an answer, however many times it's done.
 func _too_soon() -> bool:
-	return _asked < 0.35
+	if _asked >= 0.35: return false
+	_asked = 0.0 # and still at it, so it starts waiting again
+	return true
 
 
 func _pick(i: int) -> void:
