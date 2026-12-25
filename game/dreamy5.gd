@@ -285,6 +285,11 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 9: m.ball(v(sin(i * 2.4) * i * 0.27, 3.72, cos(i * 2.4) * i * 0.27), v(0.4, 0.22, 0.4), hue(0.05 + (i % 4) * 0.09, 0.6, 0.9), 15, 0.2)
 			for i in 7: m.ball(v(sin(i * 0.9) * 2.4, 0.16, cos(i * 0.9) * 2.4), v(0.7, 0.4, 0.7), Color("ff8a3a"), 0, 1.4)
 			m.light(v(0, 1.4, 4.2), Color("ff9a50"), 3.4, 13.0)
+		"d_soupbowl": # Mae's
+			m.size = v(2.2, 0.9, 2.2)
+			m.cyl(v(0, 0, 0), 0.5, 0.42, 0.16, Color("e8dcc4"), 0, 0.08, 18).cyl(v(0, 0.14, 0), 0.5, 1.08, 0.62, Color("f4ead6"), 0, 0.1, 22).cyl(v(0, 0.62, 0), 1.1, 1.1, 0.16, Color("c8483a"), 0, 0.1, 22).cyl(v(0, 0.76, 0), 0.96, 0.96, 0.06, Color("e89a48"), 19, 0.35, 22)
+			for i in 7: m.ball(v(sin(i * 2.4) * i * 0.12, 0.83, cos(i * 2.4) * i * 0.12), v(0.16, 0.08, 0.16), hue(0.05 + (i % 4) * 0.09, 0.6, 0.9), 15, 0.2)
+			m.bar(v(0.5, 0.8, 0.2), v(1.5, 1.5, 0.5), 0.07, Color("d8dce4"))
 		"d_bigtom":
 			m.size = v(2.2, 2, 2.2)
 			m.ball(v(0, 0.95, 0), v(1.15, 0.98, 1.15), Color("d8382a"), 0, 0.08, 10, 16)
