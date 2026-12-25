@@ -1806,6 +1806,13 @@ func calling() -> void:
 	G.day = 3
 	g.story.town.settle()
 	var had: Dictionary = G.flags.get("favors", {}).duplicate(true)
+	var kept: Dictionary = G.flags.duplicate(true)
+	for k: String in Favors.ALL: # every step's got words for the mark that comes up once it's begun
+		var f: Favor = g.story.favors.of(k)
+		for i in f.steps.size():
+			G.flags["favors"] = {k: {"n": i, "day": 0}}
+			for id: String in f.left(): check(f.goal(id) != "", "%s knows what to do at step %d, with %s" % [k, i, id])
+	G.flags = kept
 	for q: Array in Aside.SINCE:
 		if not Cast.LOOKS.has(q[2]) or not Favors.ALL.has(q[0]): check(false, "nobody can ever say \"%s\"" % q[3])
 	for q: Array in Aside.ALL: # what's said in passing is said by somebody, about something that's going on

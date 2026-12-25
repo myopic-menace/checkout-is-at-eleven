@@ -43,7 +43,11 @@ func heard(k: String, a: int, guest: String) -> void:
 static func _up(t: String) -> String: return t.left(1).to_upper() + t.substr(1)
 
 
-func due() -> bool: return _all.size() == 3 and int(G.flags.get("hunch", {}).get("day", -1)) != int(G.flags.get("rested", 0)) and _all[0][0] != _all[1][0] and _all[1][0] != _all[2][0] and _all[0][0] != _all[2][0]
+func due() -> bool:
+	var f: Dictionary = G.flags.get("hunch", {})
+	var n := int(f.get("n", 0))
+	if int(G.flags.get("rested", 0)) - int(f.get("day", -9)) < (1 if n < 6 else 2 + n % 2): return false # it stays a treat
+	return _all.size() == 3 and _all[0][0] != _all[1][0] and _all[1][0] != _all[2][0] and _all[0][0] != _all[2][0]
 
 
 func ask() -> void:
@@ -53,11 +57,11 @@ func ask() -> void:
 	var it := {"a": _all[i][0], "A": String(_all[i][0]).to_upper(), "c": _all[(i + 2) % 3][0], "it": says[i]}
 	await g.talk([String(Fresh.of(OWNS_UP)).format(it), String(Fresh.of(LEFT)).format(it)])
 	var f: Dictionary = G.flags.get_or_add("hunch", {})
-	f.merge({"day": int(G.flags.get("rested", 0)), "a": it.a, "c": it.c, "it": it.it}, true)
+	f.merge({"n": int(f.get("n", 0)) + 1, "day": int(G.flags.get("rested", 0)), "a": it.a, "c": it.c, "it": it.it}, true)
 	if not _all[i][2]: return
 	var blamed: Dictionary = f.get_or_add("blamed", {})
 	blamed[it.a] = int(blamed.get(it.a, 0)) + 1
-	if int(blamed[it.a]) == 3: await g.talk(["That's three times it's been %s." % it.a, "There's a note on the cart. It wasn't there a minute ago. \"ALL RIGHT. IT WAS ME. IT'S USUALLY ME. NOBODY EVER WORKS IT OUT.\"", "There's a button stuck to it, for your trouble. It's a good button."])
+	if int(blamed[it.a]) == 2: await g.talk(["That's twice now that it's been %s." % it.a, "There's a note on the cart. It wasn't there a minute ago. \"ALL RIGHT. IT WAS ME. IT'S USUALLY ME. NOBODY EVER WORKS IT OUT.\"", "There's a button stuck to it, for your trouble. It's a good button."])
 
 
 ## What there is about it in the paper, on the day after.

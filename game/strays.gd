@@ -117,7 +117,7 @@ const ALL := {
 		"loose": "You undo the string. It goes up, and stops, about as high as a person would like.", "at": [50.6, 33.2], "look": ["Somebody's written \"HELLO\" on it. It's a different person's writing from yesterday's hello.", "Today it says \"LOST: ONE BALLOON. FOUND IT.\""], "says": ["Gil", "It said \"NICE HAT\" on that balloon this morning. I don't have a hat. I went and bought one off myself."]},
 	"lift": {"name": "A button that says YOURS", "draw": ["d_bigbutton", {}, 0.24, 0.0], "found": ["There's a button on the pillow. It isn't off a shirt. It's off an elevator.", "There isn't a number on it. It says \"YOURS\"."],
 		"keep": "You stick it on the wall, by your bed. You press it. \"Going nowhere,\" says somebody nice. The doors don't open. Good.", "shelf": "You press the button. \"Your floor,\" it says. You look down. So it is.",
-		"back": "You put it on Nell's switchboard, in the hole there's always been.", "post": "\"I pressed it, dear, and Peg PICKED UP. She'd been pressing hers. We didn't say a word for a minute. We just went up. Nell.\"",
+		"back": "You put it on Nell's switchboard, in the hole there's always been.", "post": "\"I pressed it, sugar, and Peg PICKED UP. She'd been pressing hers. We didn't say a word for a minute. We just went up. Nell.\"",
 		"loose": "You leave it on a wall outside. Whoever presses it gets where they were going.", "at": [80.0, 20.4], "look": ["You press it. You're here. You were going here. It's very good.", "A man presses it. \"Oh,\" he says. \"HOME.\" He goes home."], "says": ["Walt", "There's a button on that wall, and it isn't wired to a thing. I've checked. I've pressed it nine times."]},
 	"museum": {"name": "A label with nothing to go on", "draw": ["d_label", {}, 0.5, 0.0], "found": ["There's a label standing on the pillow. There isn't anything by it, except you.", "\"ON LOAN,\" it says. \"DO TOUCH.\""],
 		"keep": "You stand it at the end of your bed. You wake up on show. You've never slept so tidily.", "shelf": "The label's behind the soap today. \"SOAP,\" it says. \"HALF WAY THROUGH. LOVELY.\"",
@@ -194,8 +194,8 @@ func dress() -> void:
 
 ## What's in your room when it's all over, by how it ended: where it is, what it's called, what you find the first morning, and what there is to say about it after that.
 const MORNING := {
-	"keep": [Vector3(51.2, 0, 8.3), "A pinecone, with a label", ["They're all back on your shelf, in the right order. Somebody's dusted.", "There's one more than there was. It didn't fit, so it's on the floor. It's a pinecone, off the edge of the quilt.", "There's a label tied on. \"only a lend.\""],
-		"A pinecone. \"only a lend.\" It doesn't say when it wants it back. You've got a feeling there's no rush."],
+	"keep": [Vector3(51.2, 0, 8.3), "A pinecone, with a label", ["They're all back on your shelf, in the right order. Somebody's dusted.", "There's one more than there was. It didn't fit, so it's on the floor. It's a pinecone, off the edge of the quilt.", "There's a label tied on. \"only a loan.\""],
+		"A pinecone. \"only a loan.\" It doesn't say when it wants it back. You've got a feeling there's no rush."],
 	"back": [Vector3(50.5, 0, 8.2), "A very big envelope", ["There's a letter. It's leaning on the wall. It wouldn't go under the door.", "\"dear housekeeping. i have never written one of these before. i am asleep. how do you\"", "That's as far as it goes. The writing goes up, and it goes down. You put it where you can see it."],
 		"\"dear housekeeping. i have never written one of these before. i am asleep. how do you\" There's a new word. It's \"stop\"."],
 	"loose": [Vector3(52.4, 0, 6.6), "A lot of footprints", ["Your door's open. You didn't leave it open.", "There's footprints, all across the rug and out. They're every size there is, and they're in twos. They're doing the conga.", "There's a space, near the end of the line. You put your foot next to it. It's about your size."],
@@ -218,6 +218,9 @@ const TOP := [[55.42, 8.98], [55.42, 8.6], [55.42, 8.22]]
 func _show_shelf() -> void:
 	var p := s.town.p
 	if p == null or not is_instance_valid(p): return
+	if not p.is_inside_tree(): # you're in somebody's dream, and it can't be measured till you're home
+		if not p.tree_entered.is_connected(_show_shelf): p.tree_entered.connect(_show_shelf, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+		return
 	for n: Variant in _kept: if is_instance_valid(n): n.free()
 	_kept = []
 	var l := shelf()
@@ -226,12 +229,21 @@ func _show_shelf() -> void:
 		var q: Dictionary = ALL[l[i]]
 		var n := s.town.add(q.draw[0], TOP[i][0], TOP[i][1], 60, q.draw[1], {"y": 1.92, "free": true})
 		var big := Vector3.ONE * 0.1
-		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []): big = big.max((n.global_transform.affine_inverse() * m.global_transform * m.get_aabb()).size) # some of them don't say how big they are
+		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []): big = big.max((_from(n, m) * m.get_aabb()).size) # some of them don't say how big they are
 		n.scale = Vector3.ONE * minf(q.draw[2], 0.42 / maxf(0.1, maxf(big.x, maxf(big.y, big.z))))
 		for l_: OmniLight3D in n.find_children("*", "OmniLight3D", true, false): # it's only a small room
 			l_.set_meta("energy", float(l_.get_meta("energy", l_.light_energy)) * 0.15)
 			l_.light_energy *= 0.15
 		_kept.append(n)
+
+
+## Where one thing is inside another. The town's put away while you're in a dream, so there's no asking where anything is in the world.
+func _from(top: Node3D, n: Node3D) -> Transform3D:
+	var out := Transform3D.IDENTITY
+	while n != null and n != top:
+		out = n.transform * out
+		n = n.get_parent() as Node3D
+	return out
 
 
 ## Once, on the way out of the room: there it goes. After that you know.

@@ -187,7 +187,7 @@ func _drop() -> void:
 
 
 func _ringed(_id: String) -> void:
-	await g.talk(["They're warm. They've had a run.", ["Reggie", "(from below) Have I lost the rings?"], ["You", "I've found them!"], ["Reggie", "(from below) LAUGHTER!"], "The buns laugh. It's lovely. It's a very soft noise."])
+	await g.talk(["They're warm. They've had a run. So have you. That's most of housekeeping, it turns out.", ["Reggie", "(from below) Have I lost the rings?"], ["You", "I've found them!"], ["Reggie", "(from below) LAUGHTER!"], "The buns laugh. It's lovely. It's a very soft noise."])
 
 
 func _speech(_id: String) -> void:

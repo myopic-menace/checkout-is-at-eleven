@@ -223,6 +223,7 @@ func _second(_id: String) -> void:
 	g.put_you(Vector3(42, 0, 19), 270)
 	g.cam(ig, 13.0)
 	Sound.play("splash", -6.0, 1.3)
+	if not s.rounds.on(key): await g.talk(["That's a squirrel, seven stars and a pair of pants. You've only worked here three days."])
 	await g.talk(["He gets dressed behind the sea. There's a good deal of splashing."])
 	gone("wave0")
 	await g.talk([["Iggy", "I've never been this far. What's out here?"], ["You", "Nobody knows. That's why they've still got their coats on."], ["Iggy", "The Duke only comes with the one half. I don't have a second half. There's only me."],

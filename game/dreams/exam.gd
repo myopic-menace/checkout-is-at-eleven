@@ -82,9 +82,9 @@ func after(id: String) -> void:
 		"exam_creep": _desk_to(Vector3(29.6, 0, 34.4), -0.55) # and she's come out from under it
 		"exam_pencil":
 			while _dots < 80: _ink(_dots / 80.0)
-			_ink(1.2)
+			if _dots < 81: _ink(1.2)
 			_spot.visible = false
-			node("pencil").position = Vector3(47, 0.1, 56)
+			node("pencil").position = Vector3(44.9, 0.1, 53.9) # beside it, so you can see it
 		"exam_hand": node("bed").visible = true
 
 
@@ -242,16 +242,23 @@ func _dot() -> void:
 	t.tween_property(n, "position", to + Vector3(0, 6.0, 0), 0.8).set_trans(Tween.TRANS_SINE)
 	t.tween_interval(0.7)
 	t.tween_property(n, "position", to, 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	t.parallel().tween_callback(func() -> void: g.cam(to, 14.0))
 	await t.finished
+	_ink(1.2)
+	Sound.play("thud", 0.0, 0.6)
+	g.stage.shake = 0.5
+	await g.wait(0.5)
+	t = n.create_tween()
+	t.tween_property(n, "position", to + Vector3(-0.9, 2.2, -0.9), 0.6).set_trans(Tween.TRANS_SINE)
+	t.tween_property(n, "position", Vector3(44.9, 0.1, 53.9), 0.5).set_trans(Tween.TRANS_SINE)
+	await t.finished
+	await g.wait(0.7)
 	g.busy -= 1
 
 
 func _written(_id: String) -> void:
 	await _dot()
-	Sound.play("thud", 0.0, 0.6)
-	g.stage.shake = 0.5
 	after("exam_pencil")
-	await g.wait(0.9)
 	g.cam(Vector3(48, 0, 34), 58.0)
 	await g.wait(2.2)
 	await g.talk(["It put that down very carefully, like somebody putting down a cup.", ["Dr. Lindqvist", "What does it say? I am too close to it. What does it SAY?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "It does not know EITHER."]])
