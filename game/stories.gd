@@ -234,7 +234,7 @@ const PS := {
 	"small": [2, ["P.S. The gentleman from Hull has the one with the window. He's in there now, having it.", "P.S. I kept the blue one. Somebody's snoring on the other side of the wall. It's bliss.", "P.S. We got the tram. The mouse drives."]],
 	"nobody": [2, ["P.S. I've got two socks. They don't match. I'm told that's how you know.", "P.S. I'm tired most evenings now. It's wonderful.", "P.S. I had a slice of the other cake. You'd have liked that one too."]],
 	"door": [2, ["P.S. THERE IS SAND ON THE VACUUM.", "P.S. THE SWING SQUEAKS. I PUT THAT IN. SHE'D HAVE MISSED IT.", "P.S. IF YOU'RE SHORT OF A TOWEL, THAT WAS US."]],
-	"shadow": [1, ["(It's got something round its ankles. It's a sort of shawl.)", "(It's got a very long neck, today. It's only a bit of fun.)", "(Somebody's drawn round it in chalk. They've done it with a good deal of care.)"]]}
+	"shadow": [1, ["(It's got something around its ankles. It's a sort of shawl.)", "(It's got a very long neck, today. It's only a bit of fun.)", "(Somebody's drawn around it in chalk. They've done it with a good deal of care.)"]]}
 
 
 ## The card from a stay, with whatever you'd said at the end of it.

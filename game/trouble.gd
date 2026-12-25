@@ -184,7 +184,7 @@ func _after_lights(w: String) -> void:
 
 
 func _after_washing(w: String) -> void:
-	await g.talk([["You", "They were all going the same way. West."], [w, "Well, of course, dear. It's sheets. They see a bit of wind, and they think they're SAILS."], "She hangs them all up again, except one. She takes that one round the end of the building, where there's nothing in front of it but the sky.", [w, "That one led. I know its sort. It only wants to have a look."], "It fills up, all the way to the corners. It doesn't go anywhere. It leans."])
+	await g.talk([["You", "They were all going the same way. West."], [w, "Well, of course, dear. It's sheets. They see a bit of wind, and they think they're SAILS."], "She hangs them all up again, except one. She takes that one around the end of the building, where there's nothing in front of it but the sky.", [w, "That one led. I know its sort. It only wants to have a look."], "It fills up, all the way to the corners. It doesn't go anywhere. It leans."])
 
 
 func _after_gnomes(w: String) -> void:
@@ -202,7 +202,7 @@ func _after_cases(w: String) -> void:
 
 
 func _after_plates(w: String) -> void:
-	await g.talk([["You", "There were eleven plates. There's ten people at the pool."], [w, "Is there?"], ["You", "I counted them. I had to walk round them."], [w, "Then I guess there's one over."], "She pulls out a stool with her foot. There's a fork by it already. There was a fork by it when you came in.", [w, "I've seen you eat, hon. Standing up, out of a napkin, looking at a door. Sit."]])
+	await g.talk([["You", "There were eleven plates. There's ten people at the pool."], [w, "Is there?"], ["You", "I counted them. I had to walk around them."], [w, "Then I guess there's one over."], "She pulls out a stool with her foot. There's a fork by it already. There was a fork by it when you came in.", [w, "I've seen you eat, hon. Standing up, out of a napkin, looking at a door. Sit."]])
 
 
 func _after_quiz(w: String) -> void:
@@ -231,14 +231,14 @@ func _after_pairs(w: String) -> void:
 
 
 func _after_race(w: String) -> void:
-	await g.talk([[w, "I time it, you know. Every day. I'm a second slower than I was in March."], ["You", "Who's got the watch?"], [w, "Ron! He's on the phone! He's got flags at his end. We both say GO."], "He's had the receiver in his hand the whole way round. It isn't plugged in to anything. He holds it to his ear.",
+	await g.talk([[w, "I time it, you know. Every day. I'm a second slower than I was in March."], ["You", "Who's got the watch?"], [w, "Ron! He's on the phone! He's got flags at his end. We both say GO."], "He's had the receiver in his hand the whole way around. It isn't plugged in to anything. He holds it to his ear.",
 		[w, "He says he won. He always says he won."], [w, "He's got a bad hip, has Ron. You can hear it. I've never said."]])
 
 
 func _after_jars(w: String) -> void:
-	await g.talk([[w, "Hold on. This one's empty."], ["You", "They're all empty, Gil."], [w, "No. They've got AIR in. This one's EMPTY. The lid's come off."], "He turns it round to read the label, and then he turns it round again, so that you can't. You've seen it. It says, \"THE DAY THE HOUSEKEEPER CAME. NOT FOR SALE.\""])
+	await g.talk([[w, "Hold on. This one's empty."], ["You", "They're all empty, Gil."], [w, "No. They've got AIR in. This one's EMPTY. The lid's come off."], "He turns it around to read the label, and then he turns it around again, so that you can't. You've seen it. It says, \"THE DAY THE HOUSEKEEPER CAME. NOT FOR SALE.\""])
 	var i := await g.ask(w, "It'll be all over the lot by now.", ["Breathe in.", "Wave the jar about, quick.", "What did it smell of?"])
-	await g.talk([["You both breathe in, as far as it goes.", "He waves it about. He gets a good lot of Tuesday, and a fly.", "\"Lemon,\" he says. \"And somebody about to turn round and get back on the bus.\""][i], [w, "...Yeah. That's it. That's the one."], "He puts the lid back on, tight, and doesn't say what he thinks he's got."])
+	await g.talk([["You both breathe in, as far as it goes.", "He waves it about. He gets a good lot of Tuesday, and a fly.", "\"Lemon,\" he says. \"And somebody about to turn around and get back on the bus.\""][i], [w, "...Yeah. That's it. That's the one."], "He puts the lid back on, tight, and doesn't say what he thinks he's got."])
 
 
 func _after_chop(w: String) -> void:

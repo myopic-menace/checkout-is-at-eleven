@@ -15,7 +15,7 @@ func _init() -> void:
 		{"goal": "Ask Pim who'd write that", "at": "@Pim", "do": _pim},
 		{"goal": "Read the one with the exclamation mark", "at": "f_note", "do": _note, "later": true, "wait": "Pim says somebody's hiding. Nobody says anybody's looking"},
 		{"goal": "Show Gil the notes. Show him slowly", "at": "@Gil", "do": _gil},
-		{"at": ["busstop", "bigpillow", "truck"], "goals": {"busstop": "Look behind the bus stop", "bigpillow": "Look under the pillow", "truck": "Look round the back of the truck"}, "do": _look},
+		{"at": ["busstop", "bigpillow", "vending"], "goals": {"busstop": "Look behind the bus stop", "bigpillow": "Look under the pillow", "vending": "Look behind the vending machine"}, "do": _look},
 		{"goal": "Find whoever that was. He's Boiling", "at": "f_green", "hide": 3, "do": _found}]
 
 
@@ -36,7 +36,7 @@ func _note(id: String) -> void:
 	Sound.play("paper", -6.0)
 	await g.talk({0: ["It's tied to the lamppost with green thread. The writing's so small you have to lean in. It says, \"COLD.\"", ["You", "It's seventy-five degrees."], "That's all there is. You turn it over. It says, \"COLD.\" on the back, in case you read the back."],
 		1: ["Green thread again. \"COLD.\" It's been underlined this time.", "It's a small pencil. Somebody's pressed so hard that it's come through on the lamppost."],
-		2: ["\"WARMER.\"", ["You", "Than WHAT?"], "Something giggles. When you turn round there's only a street, being as ordinary as it can."],
+		2: ["\"WARMER.\"", ["You", "Than WHAT?"], "Something giggles. When you turn around there's only a street, being as ordinary as it can."],
 		4: ["\"HONESTLY!\"", "The thread's been tied in a bow, the way you'd do it if you'd had a great deal of time.", "It's right by Gil's. You can see him from here, dusting an empty jar."]}[n()])
 	got(id)
 
@@ -54,7 +54,7 @@ func _gil(id: String) -> void:
 
 
 func _look(id: String) -> void:
-	await g.talk({"busstop": ["There's nobody behind it. A long way off, a very small voice says, \"FREEZING.\"", "It sounds delighted."], "truck": ["Nobody. \"Brrr,\" says the very small voice. It's had thirty-six years to think of that."],
+	await g.talk({"busstop": ["There's nobody behind it. A long way off, a very small voice says, \"FREEZING.\"", "It sounds delighted."], "vending": ["Nobody. It's warm back here. \"Brrr,\" says the very small voice. It's had thirty-six years to think of that."],
 		"bigpillow": ["You lift a corner. The pillow lets you.", "\"WARM,\" says somebody. \"WARM WARM WARM.\" And then a noise like somebody putting both hands over their own mouth."]}[id])
 	if got(id): g.bark("(It came from the direction of Gil's.)")
 
@@ -67,7 +67,7 @@ func _found(id: String) -> void:
 	var i := await g.ask("Gil", "What do I say?", ["\"Found you.\"", "\"Sorry I'm late.\"", "\"Ready or not.\""])
 	Sound.play("chime")
 	await g.talk([["Gil", ["Found you.", "Sorry I'm late. We had to be in Tulsa.", "Ninety-nine. A hundred. Ready or not."][i]], "Nothing happens for a bit.", "\"AWWW,\" says the gnome. And then, very fast, as if it's been on the end of his tongue since he was young: \"That was a GOOD one. Your turn.\"",
-		["Gil", "My... NOW? I've got a BUSINESS."], "The gnome turns round, and puts his face against the stand. \"One,\" he says.", "You've never seen a man that size move that fast."])
+		["Gil", "My... NOW? I've got a BUSINESS."], "The gnome turns around, and puts his face against the stand. \"One,\" he says.", "You've never seen a man that size move that fast."])
 	g.tip(11.0)
 	g.postcard()
 	got(id, {"said": i})

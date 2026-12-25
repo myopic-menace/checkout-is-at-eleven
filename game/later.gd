@@ -133,7 +133,7 @@ func _song(_id: String) -> void:
 	await g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [3, 4, 5, 6], "grow": true}))
 	Sound.play("whale", -6.0, 0.6)
 	g.stage.shake = 0.4
-	await g.talk(["All down the street, people have come out on their steps. The goose is doing it. The ICE MACHINE'S doing it.", "And at the end, where it always just goes around again, something under the road doesn't. It does the last line, a bit flat, and it stops on the way up, with one foot in the air.", "Nobody goes round again. The whole street's leaning forward.", ["Bev", "...Well, it can't leave it THERE."]])
+	await g.talk(["All down the street, people have come out on their steps. The goose is doing it. The ICE MACHINE'S doing it.", "And at the end, where it always just goes around again, something under the road doesn't. It does the last line, a bit flat, and it stops on the way up, with one foot in the air.", "Nobody goes around again. The whole street's leaning forward.", ["Bev", "...Well, it can't leave it THERE."]])
 
 
 func _hall7(_id: String) -> void:

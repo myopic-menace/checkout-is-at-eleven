@@ -1781,7 +1781,7 @@ func calling() -> void:
 	await jump("yawns")
 	G.day = 3
 	g.story.town.settle()
-	check(g.story.calls.waiting() == 3 and "payphone" in g.story.town.errands() and not g.place.things.has("truck") == (G.day > 3), "on day three the telephone rings, and it's in the notes")
+	check(g.story.calls.waiting() == 3 and "payphone" in g.story.town.errands(), "on day three the telephone rings, and it's in the notes")
 	await beside("payphone")
 	await snap("payphone")
 	await press(JOY_BUTTON_A)

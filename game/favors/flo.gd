@@ -25,7 +25,7 @@ func _asked(id: String) -> void:
 func _walt(id: String) -> void:
 	await g.talk([["Walt", "I'm up to twenty-six. All lefts. I wrote to the people who made the washer. They wrote back, \"What washer?\""], ["Walt", "I'd give a week's tips to see a right."]])
 	var i := await g.ask("Walt", "Go on, then. How do you get a right out of a box of lefts?", ["Turn it inside out.", "Put it on backward.", "Ask the washer nicely."])
-	await g.talk([["Walt tries it. His thumb goes out like a small sail.", "Walt tries it. His thumb ends up in the wrong county. He pulls it off by the cuff, and it comes off inside out, and he looks at it.", "You ask. The washer goes round twice, and thinks, and hands you one. It's inside out."][i],
+	await g.talk([["Walt tries it. His thumb goes out like a small sail.", "Walt tries it. His thumb ends up in the wrong county. He pulls it off by the cuff, and it comes off inside out, and he looks at it.", "You ask. The washer goes around twice, and thinks, and hands you one. It's inside out."][i],
 		"He puts it on his other hand. It fits. He has to sit down on the washer.", ["Walt", "Twenty-six. I've had TWENTY-SIX rights."], ["Walt", "Don't tell anybody. Tell Flo. Don't tell anybody else."]])
 	got(id, {"how": i})
 

@@ -162,7 +162,7 @@ func _hall13(_id: String) -> void:
 
 func _fourteen(_id: String) -> void:
 	await g.talk([["You", "Maureen. It doesn't WANT to get up."], ["Maureen", "What?"], ["You", "It's comfy. It only thinks it ought to. It thinks it promised."], ["Maureen", "All that time. My mother, with the lamp. \"Don't let it wake.\" And it's lying there going, \"I mustn't sleep in\"."], "She starts to laugh. It isn't a big one. It's rusty. She has to hold on to the bell.",
-		["Maureen", "Well, it can't stop there like that. There's somebody coming for it. You can see them from the parking lot, love. You can see the hat."], ["Maureen", "...Kit's in 1. There's a rope. And you'll never guess who's in 9."], "You look round. There's nobody at the night desk. There's a coffee. It's still going round.", ["Maureen", "He took his shoes off."]])
+		["Maureen", "Well, it can't stop there like that. There's somebody coming for it. You can see them from the parking lot, love. You can see the hat."], ["Maureen", "...Kit's in 1. There's a rope. And you'll never guess who's in 9."], "You look around. There's nobody at the night desk. There's a coffee. It's still going around.", ["Maureen", "He took his shoes off."]])
 
 
 func _kit(_id: String) -> void:
@@ -195,7 +195,7 @@ func _hat() -> void:
 func _wave(_id: String) -> void:
 	_hat()
 	g.cam(Vector3(98, 2, 24), 34.0)
-	await g.talk(["There's the edge of town, and there's the Gap, and there's the sunset going on behind you.", "And there's a hill, with a hat on. It's come round the end of the mesas, sideways, so as not to knock anything. It's got a suitcase.", "It sees you. You're about as big as a crumb, and it sees you."])
+	await g.talk(["There's the edge of town, and there's the Gap, and there's the sunset going on behind you.", "And there's a hill, with a hat on. It's come around the end of the mesas, sideways, so as not to knock anything. It's got a suitcase.", "It sees you. You're about as big as a crumb, and it sees you."])
 	Sound.play("thud", 2.0, 0.35)
 	g.stage.shake = 0.6
 	await g.wait(1.0)
@@ -210,7 +210,7 @@ func _wave(_id: String) -> void:
 		["You want a pillow", "It shakes its head. It looks as if it might come back to that."], ["It's asleep", ""], ["You're saying grace", "It's very polite about it. It says a quick one, in case. Then it shakes its head."]],
 		"You see its shoulders come down. You hadn't known that they were up. There's a landslide, but it's only a small one.")
 	await _mime("There's one more. It points to itself, this time. It puts its hands together, under its cheek. It keeps them there.", [
-		["You want to wake it up", "It shakes its head so hard that its hat goes round."], ["You're asleep as well", "It opens one eye. It very nearly is."], ["You're tired", ""]],
+		["You want to wake it up", "It shakes its head so hard that its hat goes around."], ["You're asleep as well", "It opens one eye. It very nearly is."], ["You're tired", ""]],
 		"It goes to tap its nose. It misses.")
 	await g.talk([["You", "I've got a cookie, if that's any good."], "You hold it up. A thumb and a finger come down out of the clouds. They take it as if it were asleep.", "It looks at the cookie for a long time. It breaks it down the middle. It eats the one half, and it puts the other in its hatband."])
 	G.flags["cookie"] = true
@@ -382,7 +382,7 @@ const TALK := {
 	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["I've had the vacancy sign on for thirty years. I'm wondering if it's big enough."], 15: ["Look at my hands. Look. Nothing in them."]},
 	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Afternoon! Good afternoon! I've only ever read about those."], 15: ["I've put the kettle on. I didn't know what else you did."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from TULSA. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
-	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked around my shed. It could've walked on it. It went round."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
+	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked around my shed. It could've walked on it. It went around."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's the bandstand."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},
 	"Bev": {13: ["There's a cup out on the end of the counter, hon. A big one. In case."], 14: ["All the spoons are pointing EAST."], 15: ["I'm not saying goodbye to anybody. I'm saying what I always say. See you in the morning, hon."]},
 	"Kit": {13: ["I've been trying to do a postcard of it. I can't get it all in. I've got an ankle."], 14: ["There's a bird's nest in that hatband. With BIRDS."], 15: ["I'm not keeping anything of today. I'm just going to have it."]},

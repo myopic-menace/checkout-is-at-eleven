@@ -302,7 +302,7 @@ func _serve(id: String) -> void:
 		for tries in 3: # you took the orders
 			var some: Array = left.map(func(q: int) -> String: return fed[q])
 			if right == 3: some.append("Um.")
-			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that MINE?", 1: "Beep?", 2: "Ooh. Is it round?", 3: "I have my fork."}[right], some)
+			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that MINE?", 1: "Beep?", 2: "Ooh. Is it around?", 3: "I have my fork."}[right], some)
 			var got: int = left[i] if i < left.size() else 3
 			if got == right: break
 			left.erase(got)

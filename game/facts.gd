@@ -176,7 +176,7 @@ const BY := {
 	"d_hugepillow": ["A pillow weighs more every year. Don't look it up."],
 	"d_traffic": ["Most traffic jams haven't got a front. Somebody braked, an hour ago, and it's still going around."],
 	"d_giantclock": ["It's right twice a day. The rest of the time it's just being sociable."],
-	"f_place": ["Two of everything. That's not a table. That's an invitation."], "f_note": ["If a note's that small, whoever wrote it was close by."], "f_list": ["There's nothing wrong with a drip. It's only a clock that's got one word."], "f_corners": ["It's got eleven corners. I wouldn't change one."], "f_teeth": ["I knock before I dust round these."], "f_pillows": ["Eleven pillows is one bed for somebody very long, or eleven beds for somebody very short."], "f_slipper": ["A slipper pointing in means you're home. A slipper pointing out means it's thought of something."]}
+	"f_place": ["Two of everything. That's not a table. That's an invitation."], "f_note": ["If a note's that small, whoever wrote it was close by."], "f_list": ["There's nothing wrong with a drip. It's only a clock that's got one word."], "f_corners": ["It's got eleven corners. I wouldn't change one."], "f_teeth": ["I knock before I dust around these."], "f_pillows": ["Eleven pillows is one bed for somebody very long, or eleven beds for somebody very short."], "f_slipper": ["A slipper pointing in means you're home. A slipper pointing out means it's thought of something."]}
 
 ## By where you are: the town, the hallway, or whose dream it is.
 const HERE := {

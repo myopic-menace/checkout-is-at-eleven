@@ -109,7 +109,7 @@ func _stakeout(id: String) -> void:
 	await g.talk(["There's a towel laid out by the wall, with a fresh one folded on top. One pepper. One glove. One needle. One %s." % thing(), "And a card. It says FOR: 1. It's in your handwriting."])
 	g.cam(WALL + Vector3(0.9, 0.2, 1.9), 5.0)
 	g.you.face_to(g.body("Pim").position if g.body("Pim") else WALL)
-	await g.talk([["You", "It's me."], ["Pim", "It's YOU! You went all round town with your eyes shut! You knocked on the ice machine! You said, \"Housekeeping!\""], "You count it on your fingers. It's twelve.",
+	await g.talk([["You", "It's me."], ["Pim", "It's YOU! You went all around town with your eyes shut! You knocked on the ice machine! You said, \"Housekeeping!\""], "You count it on your fingers. It's twelve.",
 		["Pim", "And then you made up a room, right here. There isn't a room right here."], "Behind you there's a 10, and there's a 12. The bit of wall in between is warm. Your feet seem to have known that for days."])
 	if G.did("fifteen"): await g.talk([["Pim", "And there's two of them now! Your feet are BEHIND."]])
 	var i := await g.ask("Pim", "This is the biggest story I've ever had. ...Do I have to print it?", ["Print it. It's true.", "Could it be a small one?", "What do you want to do?"])

@@ -10,7 +10,7 @@ var at := Vector2(-0.95, 0.5)
 var seen := {}
 var on := "" # what it's on now
 var dwell := 0.0
-var said := "It's a big dark. Have a look round it."
+var said := "It's a big dark. Have a look around it."
 var over_there := 0.0 # how long since somebody waved
 var _where := Vector2.ZERO
 

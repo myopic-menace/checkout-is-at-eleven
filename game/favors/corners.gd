@@ -37,7 +37,7 @@ func _doris(id: String) -> void:
 
 func _cover(id: String) -> void:
 	await g.talk({"@Bev": ["Every fork on the counter's been tucked into its own napkin. They've got corners. One of them's being held shut with a toothpick.", ["Bev", "That's how they do it in Paris, hon."], ["You", "Have you been to Paris?"], ["Bev", "...There's one in Texas."]],
-		"@Walt": ["The ice machine's got a tarp on. It's been tucked in, all round, very tightly, and it's come out again, all round.", ["Walt", "It was cold."], ["You", "It's an ICE machine."], ["Walt", "Then it'd know."]],
+		"@Walt": ["The ice machine's got a tarp on. It's been tucked in, all around, very tightly, and it's come out again, all around.", ["Walt", "It was cold."], ["You", "It's an ICE machine."], ["Walt", "Then it'd know."]],
 		"@Gil": ["There's a sign up. AT LUNCH. There's a leg sticking out from under the stand, and next to it there's most of a pillowcase.", ["Gil", "I'm not here. I'm at LUNCH."], ["You", "What are you having?"], ["Gil", "...A pillowcase."]]}[id])
 	if got(id): g.bark("(Pim's just gone by and said \"No comment\". Nobody'd asked.)")
 
@@ -64,7 +64,7 @@ func _lesson(id: String) -> void:
 	await g.talk([["\"What a MOON,\" you say. There isn't one.", "\"Good evening,\" you say. \"Evening,\" says the parking lot, in Walt's voice, and somebody steps on his foot.", "There's always a towel that needs folding. It's the best excuse in the business."][i],
 		"You get a clean towel off the cart. You lay it on the lid, with your back to them. You do a corner. You do it as if nobody in the world was looking, very, very slowly."])
 	await g.play(Show.new({}))
-	await g.talk([["You", "(To the towel.) Long side first. Then you just let it think it was its own idea."], "You don't look round. You can hear a pencil.", "All the way back to the lobby, you don't look round. It's the hardest thing you've done all day."])
+	await g.talk([["You", "(To the towel.) Long side first. Then you just let it think it was its own idea."], "You don't look around. You can hear a pencil.", "All the way back to the lobby, you don't look around. It's the hardest thing you've done all day."])
 	g.cam_back()
 	got(id, {"said": i})
 
@@ -172,7 +172,7 @@ class Show extends Mini:
 		_corner(Vector2(size.x * 0.52, size.y * 0.77), 190 * u, float(n), Color("fffdf6"))
 		draw_rect(Rect2(size.x / 2 - 400, 26, 800, 88), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(size.x / 2, 62), "One corner, very slowly", 32, UI.PINK, Kit.neon)
-		middle(Vector2(size.x / 2, 97), said if said != "" and (hold > 0.0 or n >= SAY.size()) else ("%s for the next bit." % Controls.key("use") if ready_() else "Let them catch up. Don't look round."), 23, UI.AMBER if ready_() else UI.TEXT)
+		middle(Vector2(size.x / 2, 97), said if said != "" and (hold > 0.0 or n >= SAY.size()) else ("%s for the next bit." % Controls.key("use") if ready_() else "Let them catch up. Don't look around."), 23, UI.AMBER if ready_() else UI.TEXT)
 		if n < SAY.size():
 			draw_rect(Rect2(size.x / 2 - 400, size.y - 78, 800, 50), Color(0.06, 0.03, 0.1, 0.86))
 			middle(Vector2(size.x / 2, size.y - 45), SAY[n], 25, UI.TEXT)
