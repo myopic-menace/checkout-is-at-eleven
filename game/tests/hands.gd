@@ -1799,6 +1799,11 @@ func calling() -> void:
 	await press(JOY_BUTTON_A)
 	await read_on()
 	check(g.busy == 0 and is_equal_approx(G.tips, 0.1), "after that it's only a telephone")
+	for q: Array in [["biscuit", 1, 11.0, 5, "SINCE", "breakfast"], ["after", 4, 7.5, 5, "SINCE", "breakfast"], ["sleep4", 4, 21.0, 5, "BEFORE", "jelly"], ["imani", 5, 9.5, 5, "SINCE", "jelly"], ["imani", 5, 9.5, 7, "BEFORE", "mountain"], ["after", 4, 7.5, 8, "BEFORE", "gameshow"]]:
+		g.story.n = g.story.index[q[0]]
+		G.day = q[1]
+		G.hour = q[2]
+		check(Doors.at(g.story, q[3]) == [Doors[q[4]][q[5]], q[4] == "BEFORE"], "Room %d on day %d: %s" % [q[3], q[1], Doors.at(g.story, q[3])[0]])
 	G.day = 4
 	G.hour = 20.0
 	g.story.calls.chat("Imani")
