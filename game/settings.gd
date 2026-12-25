@@ -64,7 +64,8 @@ func back_to_usual() -> void:
 
 func _ready() -> void:
 	var f := ConfigFile.new()
-	if f.load(PATH) == OK:
+	for end: String in ["", ".new", ".bak"]: if _whole(PATH + end) and f.load(PATH + end) == OK: break # a flat battery can't lose them
+	if f.has_section("game"):
 		for k: String in KEPT:
 			set(k, f.get_value("game", k, get(k)))
 		if not f.has_section_key("game", "level") and f.get_value("game", "easy", false): level = 0 # it used to be on or off
@@ -91,8 +92,14 @@ func save() -> void:
 	var f := ConfigFile.new()
 	for k: String in KEPT:
 		f.set_value("game", k, get(k))
-	f.save(PATH)
+	Disk.put_words(PATH, f.encode_to_text(), _whole)
 	apply()
+
+
+static func _whole(path: String) -> bool:
+	if not FileAccess.file_exists(path): return false
+	var f := ConfigFile.new()
+	return f.load(path) == OK and f.has_section_key("game", KEPT[-1])
 
 
 func apply() -> void:

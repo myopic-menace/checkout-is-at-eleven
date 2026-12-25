@@ -198,10 +198,10 @@ class Catalogue extends Mini:
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
-		if e.is_action_pressed("g_down"): row = (row + 1) % 6
-		elif e.is_action_pressed("g_up"): row = (row + 5) % 6
-		elif e.is_action_pressed("g_right"): col = (col + 1) % 3
-		elif e.is_action_pressed("g_left"): col = (col + 2) % 3
+		if e.is_action_pressed("g_down"): row = Nudge.along(row, 1, 6)
+		elif e.is_action_pressed("g_up"): row = Nudge.along(row, -1, 6)
+		elif e.is_action_pressed("g_right"): col = Nudge.along(col, 1, 3)
+		elif e.is_action_pressed("g_left"): col = Nudge.along(col, -1, 3)
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(-1.0)
 		elif e is InputEventMouseMotion:
 			for i in 18:
@@ -618,6 +618,8 @@ class Moved extends Mini:
 		var row := i / COLS
 		var here := mini(COLS, things.size() - row * COLS)
 		return area.position + Vector2(440 + (i % COLS - (here - 1) / 2.0) * 158, 284 + (row - (rows - 1) / 2.0) * 130)
+
+	func carries(_way: String) -> bool: return true
 
 	func _input(e: InputEvent) -> void:
 		if ended: return

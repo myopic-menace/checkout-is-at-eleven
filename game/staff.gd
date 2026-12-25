@@ -284,7 +284,7 @@ func _pushing(dt: float) -> bool:
 	if moved.length() > 0.005:
 		_pie.rotation.y = lerp_angle(_pie.rotation.y, atan2(moved.x, moved.z), dt * 3.0)
 		if randf() < dt * 1.5: Sound.play("squeak", -18.0, 0.6)
-		if randf() < dt * 0.09: g.bark(["It smells so good that a door's opened by itself.", "\"Is that the PIE?\" \"That's the PIE.\"", "There's a small line behind you. It's got forks.", "The goose is walking in front of it. It's cleared the road."].pick_random(), _pie, 3.0)
+		if randf() < dt * 0.09: g.bark(Fresh.of(["It smells so good that a door's opened by itself.", "\"Is that the PIE?\" \"That's the PIE.\"", "There's a small line behind you. It's got forks.", "The goose is walking in front of it. It's cleared the road."]), _pie, 3.0)
 	return done
 
 

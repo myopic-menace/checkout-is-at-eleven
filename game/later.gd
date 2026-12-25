@@ -263,7 +263,7 @@ func _lead(dt: float) -> bool:
 		if at.distance_to(to) < 0.3: _trail.pop_front()
 		_pill.rotation.y = lerp_angle(_pill.rotation.y, atan2(to.x - at.x, to.z - at.z) + PI / 2, dt * 3.0)
 		if randf() < dt * 0.6: Sound.play("rustle", -14.0, 0.7)
-		if randf() < dt * 0.05: g.bark(["She's stopped to smell a thistle.", "She does a little hop.", "You can hear her tag flapping."].pick_random(), _pill)
+		if randf() < dt * 0.05: g.bark(Fresh.of(["She's stopped to smell a thistle.", "She does a little hop.", "You can hear her tag flapping."]), _pill)
 	_pill.position = Vector3(at.x, absf(sin(Time.get_ticks_msec() * 0.008)) * (0.3 if pace > 0.0 else 0.0), at.z)
 	return at.distance_to(LOBBY) < 5.0
 
