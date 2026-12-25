@@ -115,8 +115,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "clicking", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, clicking, calling, borrowed, harder, doorsteps, valley]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1885,6 +1885,38 @@ func calling() -> void:
 
 
 ## With a mouse: a click on the ground walks you there, a click on somebody talks to them, and one on the notes goes through to the ground.
+## Whoever you can see walks to where they've got to be next, and stops for you on the way.
+func strolling() -> void:
+	await jump("maureen")
+	var t := g.story.town
+	var f: Person = g.place.folk.Maureen
+	g.put_you(g.place.nearest_free(f.position + Vector3(1.6, 0, 1.6)), 200)
+	await frames(60)
+	var was := t.strolls.before()
+	var to := g.place.nearest_free(f.position + Vector3(4, 0, 3))
+	f.position = to
+	t.strolls.after(was)
+	var most := 0.0
+	var last: Vector3 = was.Maureen[1]
+	for i in 30:
+		await frames(1)
+		most = maxf(most, f.position.distance_to(last))
+		last = f.position
+	check(most < 0.5 and f.position.distance_to(to) > 0.5, "somebody you can see walks, and isn't just somewhere else (%.2f at a time)" % most)
+	g.busy += 1
+	await frames(3)
+	last = f.position
+	await frames(20)
+	check(f.position.distance_to(last) < 0.05, "they stop while there's something going on")
+	g.busy -= 1
+	await frames(240)
+	check(f.position.distance_to(to) < 0.1 and t.strolls.on.is_empty(), "and then they get there")
+	t.strolls.leave("Maureen")
+	check(is_instance_valid(f) and not g.place.folk.has("Maureen"), "and whoever's done for the day walks off")
+	await frames(900)
+	check(not is_instance_valid(f), "till they're out of sight")
+
+
 func clicking() -> void:
 	await jump("maureen")
 	await frames(30)

@@ -310,7 +310,7 @@ func begin_step() -> void:
 		G.at = [g.you.position.x, 0, g.you.position.z]
 		note_down()
 		G.save()
-		if G.place == "town": town.settle()
+		if G.place == "town": town.settle(not now.has("start") and not now.get("auto", false)) # if there's something about to begin, they're in it already
 	show_goal()
 	if now.has("start"):
 		await now.start.call()
