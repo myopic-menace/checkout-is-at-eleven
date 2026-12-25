@@ -509,7 +509,7 @@ func use(id: String) -> bool:
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
 		g.give(k)
-		await g.talk(["%s. That's somebody's. (The pink arrow points to whose. It's in your notes, too.)" % Keeps.called(k)])
+		await g.talk(["%s. That's somebody's. (Whose is in your notes, and on the map.)" % Keeps.called(k)])
 		return true
 	if id.begins_with("@"):
 		await chat(id.substr(1))

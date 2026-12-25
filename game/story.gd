@@ -552,9 +552,26 @@ func _arrow() -> void:
 		var first := d.via(g.ui.target)
 		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
 	if not f.is_empty(): g.ui.target = g.place.things[f.at].at + Vector3(0, 2.4, 0)
-	if G.place == "town" and not rounds.bell.on:
-		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
-			if g.place.things.has(id) and id != f.get("at", ""): g.ui.extra.append(g.place.things[id].at + Vector3(0, 2.4, 0))
+	if G.place == "town" and not rounds.bell.on: _pink(f.get("at", ""))
+
+
+var _pinned := "" # who the pink arrow's on
+
+
+## One pink arrow, to the nearest thing there is to do on the side. The rest are on the map. Never right beside the yellow one.
+func _pink(but: String) -> void:
+	var best := INF
+	var was := _pinned
+	_pinned = ""
+	for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
+		if not g.place.things.has(id) or id == but: continue
+		var at: Vector3 = g.place.things[id].at
+		if g.ui.target != null and Vector2(at.x - g.ui.target.x, at.z - g.ui.target.z).length() < 3.0: continue
+		var d := at.distance_to(g.you.position) - (2.0 if id == was else 0.0) # so it doesn't go back and forth between two
+		if d < best:
+			best = d
+			_pinned = id
+	if _pinned != "": g.ui.extra = [g.place.things[_pinned].at + Vector3(0, 2.4, 0)]
 
 
 func with_cart() -> bool:
