@@ -137,7 +137,7 @@ func _end() -> void:
 	Record.save()
 	var of := answered + missed
 	var page := OneDay.Done.new({"head": "Six o'clock", "name": "That's the night over", "key": "lobby", "score": score, "was": was, "towels": 0 if answered == 0 else 3 if missed <= of / 12 else 2 if missed <= of / 4 else 1,
-		"lines": [["Bells answered", "%d of %d" % [answered, of]], ["Most in a row", str(run)], ["Tips" if not big else "Tips, doubled", "$%.2f" % tips]]})
+		"lines": [["Bells answered", "%d of %d" % [answered, of]], ["Tips" if not big else "Tips, doubled", "$%.2f" % tips]]})
 	page.o["rows"] = [["To bed", func() -> void: page.end()]]
 	await g.ui.fade(1.0, 0.4)
 	g.ui.over.add_child(page)
