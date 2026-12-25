@@ -28,7 +28,7 @@ const SAID := {
 	5: [[["Theo", "Good afternoon. It's Theo. I have nothing to report."], ["You", "That's all right."], ["Theo", "I've made a list. It's everybody I never called back. I'm doing it alphabetically. I'm up to D. A man called Desmond CRIED."],
 			["Theo", "So I stopped for a rest. I thought, who'd just pick up? And you did. Only I've never had a call that wasn't ABOUT something."]],
 		"What do people say?", ["\"What did you have for lunch?\"", "\"What's out of your window?\"", "\"You could just stay on.\""],
-		[[["Theo", "Soup."], ["You", "What kind?"], ["Theo", "..."], ["Theo", "Nobody's ever asked me a follow-up."]],
+		[[["Theo", "Soup."], ["You", "What kind?"], ["Theo", "...Nobody's ever asked me a follow-up."]],
 			[["Theo", "A wall. It's next door's."], ["Theo", "It's YELLOW. When did they do that? It's rather nice. I've lived here twelve years."]],
 			["You stay on. He stays on. You hear him stir a cup of tea. He hears the ice machine.", ["Theo", "I believe that's the best call I've ever had."]]],
 		[["Theo", "Well! I'll let you get on. That's a thing people say, isn't it? I've always wanted somebody to say it TO."]]],
@@ -37,11 +37,11 @@ const SAID := {
 		"That isn't me, is it?", ["\"It isn't you.\"", "\"What's the chair like?\"", "\"Do you want it to be?\""],
 		[[["Odette", "No. It isn't me."], "Somebody goes past her, running, with a bag that's coming open.", ["Odette", "It's HIM! Run, dear! Left at the pretzels! ...He's done it. The whole row clapped."]],
 			[["Odette", "It's orange. It's bolted to the floor. It isn't going anywhere either."], ["Odette", "...I think we understand each other."]],
-			[["Odette", "..."], ["Odette", "I've had my hand on my bag this whole time. I hadn't noticed."], "There's a small thump. It's the sound of a bag being put down.", ["Odette", "There."]]],
+			[["Odette", "...I've had my hand on my bag this whole time. I hadn't noticed."], "There's a small thump. It's the sound of a bag being put down.", ["Odette", "There."]]],
 		[["Odette", "I'm going to have a bun. Then I'm going to go home, and find out where that is."]]],
 	8: [[["Professor Abara", "Ah, it's you, dear. Good. You remember my eleven stars? The ones that were missing, low down?"], ["You", "Behind the mesas."], ["Professor Abara", "They're BACK."], ["You", "That's good."], ["Professor Abara", "Yes! Only now there's a different eleven gone. Next door to the first ones."]],
 		"Stars don't take turns. What would you say it was?", ["\"Something's walking past.\"", "\"Somebody's cleaning them.\"", "\"Are your glasses all right?\""],
-		[[["Professor Abara", "..."], ["Professor Abara", "Yes. That's what I'd say, too. I'd hoped you would say something sillier."]],
+		[[["Professor Abara", "...Yes. That's what I'd say, too. I'd hoped you would say something sillier."]],
 			[["Professor Abara", "HA! I pinned them up myself, I ought to know. No. But I've written it down, and I've put a star by it."]],
 			["There's some rubbing. There's quite a lot of rubbing.", ["Professor Abara", "I've been looking at the heavens through a thumbprint."], ["Professor Abara", "No, they're still gone. But they're ever so much SHARPER where they aren't."]]],
 		[["Professor Abara", "It's very slow, whatever it is, and it's coming your way. I ought to be frightened. I've been trying to be, all morning."], ["Professor Abara", "I only keep thinking that somebody should put the kettle on."]]],
@@ -49,7 +49,7 @@ const SAID := {
 		"He'd like a song. What do I give him?", ["\"Something short.\"", "\"The whole opera.\"", "\"Let him do the chorus.\""],
 		[["He does something short. It's eleven notes. The truck's horn does the last one.", ["Iggy", "...In TUNE. Did you hear? He's been carrying that about under the hood."]],
 			["He does the whole opera. You put the receiver down, and you wipe the telephone, and the pole. When you pick it up again, somebody's dying.", ["Harlan", "(from a long way off) Is he all right?"], ["Iggy", "I'm MARVELOUS!"]],
-			[["Iggy", "Harlan. When I point at you, go \"ho\"."], ["Harlan", "(from a long way off) ...Ho?"], ["Iggy", "..."], ["Iggy", "We're going to need a bigger truck."]]],
+			[["Iggy", "Harlan. When I point at you, go \"ho\"."], ["Harlan", "(from a long way off) ...Ho?"], ["Iggy", "...We're going to need a bigger truck."]]],
 		["The money runs out. The last thing you hear is two people going \"ho\"."]],
 	11: [[["Theo", "It's Theo. I've got nothing to report again."], ["You", "Go on, then."], ["Theo", "I'm in the M's. Only I've had to stop. The phone keeps RINGING. It's all of them. They're calling back."], "HEARD", ["Theo", "There's one left that I can't place. There's no name. I've only written down \"eleven\"."]],
 		"Do you know anything about that one?", ["\"It's been picked up.\"", "\"I think that one's ours.\"", "\"How did it sound?\""],
@@ -68,7 +68,7 @@ const SAID := {
 			["Harlan", "And then it was dark. And there was this one little light, way out, low down."]],
 		"Was that you?", ["\"That's us.\"", "\"That's the moon off my cart.\"", "\"It's been left on for somebody.\""],
 		[[["Harlan", "I KNEW it. I told them all. I said, I've STAYED there."]],
-			[["Harlan", "..."], ["Harlan", "Your cart had a moon."], ["You", "Only a small one."], ["Harlan", "I'm going to tell the fellas that it's a gas station."]],
+			[["Harlan", "...Your cart had a moon."], ["You", "Only a small one."], ["Harlan", "I'm going to tell the fellas that it's a gas station."]],
 			["He doesn't say anything. Somebody near him blows their nose. It goes on for a while, and there's a mustache in it."]],
 		[["Harlan", "It saw it, too. It stood up straight. Then it looked down at the lot of us, and it touched its hat. You know. Like you do, when somebody's let you go first."], "A long way off, down the line, there's a truck's horn. Then there's another one, and another one. They're all doing it very quietly."]]}
 
@@ -102,7 +102,7 @@ const EVE := {
 		"Mavis": [[["Mavis", "Lovely, dear."], ["You", "I didn't say anything."], ["Mavis", "Well, that's lovely too. I'm in Room 1. I've told her I don't need to go anywhere. I'm eighty-one, I've been."]], [["Mavis", "You nod, dear, and you smile, and you say \"lovely\". It's right nearly every time."]]]},
 	7: {"Sol": [[["Sol", "Don't move. No, you can. It wasn't you."], ["Sol", "I'm in 3 tonight. I've put a towel over the phone. If something comes and it hears a PHONE, that's another eleven years."]], [["Sol", "I've got four thousand photographs of where something just was."]]],
 		"Aldo": [["He trips over an umbrella. He says excuse me to it.", ["Aldo", "Room 12. I asked for one with some shade. She said, \"Which wall?\" I said, ALL of them."]], [["Aldo", "My wife packed me that umbrella. I said, it's the DESERT, love. I haven't opened it. I just keep falling over it."]]]},
-	8: {"Lou": [[["Lou", "I'm not taking a room. I've got a tent."], ["You", "There's a light on in 5."], ["Lou", "I might look at it. From outside. I'm only saying, if somebody shouts \"fore\", you duck."]], [["Lou", "Nineteen years I've told people to keep to the path. You know what I've never done?"], ["You", "What?"], ["Lou", "Never mind. Keep to the path."]]],
+	8: {"Lou": [[["Lou", "I'm not taking a room. I've got a tent."], ["You", "There's a light on in 5."], ["Lou", "I might look at it. From outside. I'm only saying, if somebody shouts \"fore\", you duck."]], [["Lou", "Twenty years I've told people to keep to the path. You know what I've never done?"], ["You", "What?"], ["Lou", "Never mind. Keep to the path."]]],
 		"Reggie": [[["Reggie", "One's in 9. One has asked for quiet. One always gets it."], ["Reggie", "Do you know, I've stood up at eleven weddings, and I've never once sat down at one."]], [["Reggie", "It's perfectly all right. Somebody has to hold the rings."]]]},
 	9: {"Doris": [[["Doris", "I'm only going in 5 to see to the sheets, dear. If I happen to lie down on them, that's so I can check."], ["Doris", "I'll take my own clothespins."]], [["Doris", "There's a drawer at home I don't open. It's only socks."]]],
 		"Walt": [[["Walt", "The clock's stopped in 10. I'll fix it from the inside."], ["You", "The inside of the clock?"], ["Walt", "The room. ...I meant the room."]], [["Walt", "It isn't broken. It's just been waiting. You get to know the difference."]]]},
@@ -113,7 +113,7 @@ const EVE := {
 	12: {"Pim": [[["Pim", "I'm doing an UNDERCOVER. In Room 2. I'm going under the COVERS. Get it? You can't tell anyone."], ["Pim", "I've told Bev. And Nell. And it's in the paper."]], [["Pim", "What if you go to sleep, and there's NEWS?"]]],
 		"Nell": [[["Nell", "Maureen's put me in 3, sugar. I said, who'll do the lines? She said they're all asleep, Nell. I said, that's when they CALL."]], [["Nell", "I can put anybody through to anybody. I've just never had anybody ask who's calling."]]]},
 	13: {"Kit": [[["Kit", "I'm trying Room 1. I've brought a few things, to make it feel like mine."], "There are eleven boxes.", ["Kit", "Just the essentials."]], [["Kit", "If I'd sold it all, I wouldn't have anything to remember. If I don't sell it, I can't pay for the shelves."]]],
-		"Otis": [[["Otis", "She's given me the key to 9. For the MORNING. I said, what do I do in it? She said, \"You'll think of something.\""], ["Otis", "I've been awake since March. I'm not sure I've still got the knack."]], [["Otis", "What's it like? When it gets light, and you're allowed to be in it?"]]]},
+		"Otis": [[["Otis", "She's given me the key to 9. For the MORNING. I said, what do I do in it? She said, \"You'll think of something.\""], ["Otis", "I've had the one sleep since March. I'm not sure I've still got the knack."]], [["Otis", "What's it like? When it gets light, and you're allowed to be in it?"]]]},
 	14: {"Maureen": [[["Maureen", "I might just put my feet up in 12, tonight, once they're all settled."], ["You", "You've never slept here."], ["Maureen", "I've never slept ANYWHERE, love. Somebody's got to be up."]], [["Maureen", "My mother's cup's still in the cabinet. I dust it. I've never had so much as a sip out of it."]]]}}
 
 
@@ -179,7 +179,7 @@ func tick(dt: float) -> void:
 	if waiting() == 0: return
 	if not G.did("rang_%d" % G.day):
 		G.done("rang_%d" % G.day)
-		g.ui.toast("The telephone in the lot's ringing", "It's across from the lobby. Pick it up or don't.", UI.PINK)
+		g.ui.toast("The telephone in the lot's ringing", "It's across from the lobby.", UI.PINK)
 	var far := g.you.position.distance_to(AT)
 	if far < 22.0: Sound.play("ring", -6.0 - far * 0.8)
 	var n: Node3D = g.place.things["payphone"].node if g.place.things.has("payphone") else null

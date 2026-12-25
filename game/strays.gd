@@ -105,7 +105,7 @@ const ALL := {
 		"loose": "You let it go. It goes down the street, and it stops in front of everybody.", "at": [88.0, 27.0], "look": ["\"AND HOW ARE YOU?\" it says. You'd only been going to walk past.", "Two people are standing by it. They're on the second hour. They'd never met."], "says": ["Nell", "A bit of paper asked how I was, and I TOLD it. I told it about my SISTER. I feel ten pounds lighter."]},
 	"garden": {"name": "A pea", "draw": ["d_sprout", {"n": 0}, 0.4, 0.0], "found": ["You lie down, to see if you've got the sheets right. There's something under the mattress.", "It's a pea. \"I didn't like to say,\" it says."],
 		"keep": "It sleeps in a matchbox. You wake up perfectly straight.", "shelf": "The pea's on the shelf, in its matchbox. It can tell if you've moved the shelf.",
-		"back": "You put it back in Mae's boot. There was room by the carrot.", "post": "\"It sits on the hatch. It tells me who's not all right. It's better at it than me. We've changed the soup twice. Mae.\"",
+		"back": "You put it back in Mae's boot. There was room by the carrot.", "post": "\"It sits by the stove. It tells me who's not all right. It's better at it than me. We've changed the soup twice. Mae.\"",
 		"loose": "You put it down on the step. It rolls off to see the world. It's going to tell the world if it's lumpy.", "at": [62.6, 36.6], "look": ["It's lying in the road. \"There's something UNDER here,\" it says. \"It's BIG.\"", "It's got a little sign up. \"LUMPY. BUT NICE.\""], "says": ["Lou", "There's a pea out there says that the whole valley's got something under it. I told it, take a number."]},
 	"orbit": {"name": "A crumb of toast, in orbit", "draw": ["d_toastrock", {"n": 1}, 0.16, 0.9], "found": ["There's a crumb. You go to brush it off, and it goes around your hand.", "It goes around it again. It's found something to go around. It's delighted."],
 		"keep": "It goes around your head all day. People keep saying you look well.", "shelf": "The crumb's going around the lamp. It has very small seasons. This one's spring.",
@@ -191,7 +191,7 @@ func _goes(key: String, i: int, n: Node3D, says: Array) -> void:
 	if way == KEEP: _show_shelf()
 	if not G.did("chose_" + way): # what it comes to, the first time each way
 		G.done("chose_" + way)
-		g.ui.toast(["You kept something", "You gave something back", "You set something loose"][i], ["It'll be on top of the shelf in your room, Room 0.", "People write, when they've got home. The mailbox is on the street.", "It lives in town now. You'll run into it, and people will talk about it."][i], UI.TEAL)
+		g.ui.toast(["You kept something", "You gave something back", "You set something loose"][i], ["It's on the shelf in your room.", "They'll write, when they've got home.", "It lives in town now."][i], UI.TEAL)
 
 
 # ---------------------------------------------------------------- what comes of it
@@ -280,7 +280,7 @@ func word() -> void:
 	var l := letters()
 	if l.is_empty() or G.place != "town" or int(G.flags.get("post_day", -1)) == today(): return
 	G.flags["post_day"] = today()
-	g.ui.toast("You've got mail", "It's from %s. The mailbox is on the street." % s.dreams[l[0]].own, UI.PINK)
+	g.ui.toast("You've got mail", "From %s. The mailbox is on the street." % s.dreams[l[0]].own, UI.PINK)
 
 
 func _put(key: String) -> void:

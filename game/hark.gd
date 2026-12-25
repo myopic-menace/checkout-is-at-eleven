@@ -1,7 +1,7 @@
 class_name Hark
 extends Mini
 ## A glass on the ground, and an ear on the glass. It goes up, and you say when it turns. Then it goes down, and you've got a hill, on paper.
-## o: which (pool, vending or look), heard (how many places you've done already: the more there are, the less it says out loud)
+## o: which (pool, icebox or look), heard (how many places you've done already: the more there are, the less it says out loud)
 
 const LONG := 11.0 # what it counts to
 const PACE := 0.56 # and how long each of them takes. Nobody's got eleven whole seconds
@@ -19,7 +19,7 @@ var _lifts: Node3D
 
 func begin() -> void:
 	_town = Game.me.story.town
-	if o.which == "vending" and Game.me.place.things.has("vending"): _lifts = Game.me.place.things["vending"].node
+	if o.which == "icebox" and Game.me.place.things.has("icebox"): _lifts = Game.me.place.things["icebox"].node
 
 
 func _exit_tree() -> void:
@@ -108,7 +108,7 @@ func _draw() -> void:
 	draw_string_outline(Kit.neon, Vector2(mid + 236, 198), big, HORIZONTAL_ALIGNMENT_CENTER, 110, 76, 14, Color(0.06, 0.03, 0.12, 0.9))
 	draw_string(Kit.neon, Vector2(mid + 236, 198), big, HORIZONTAL_ALIGNMENT_CENTER, 110, 76, UI.AMBER if not down else UI.DIM)
 	var words := said
-	if words == "": words = {"pool": "Up goes the water.", "vending": "Up goes the wall.", "look": "Up comes the air."}[o.which]
+	if words == "": words = {"pool": "Up goes the water.", "icebox": "Up goes the wall.", "look": "Up comes the air."}[o.which]
 	draw_rect(Rect2(mid - 222, size.y - 136, 444, 84), Color(0.06, 0.03, 0.12, 0.8))
 	middle(Vector2(mid, size.y - 102), words, 23, UI.TEXT)
 	middle(Vector2(mid, size.y - 68), "%s when it turns around" % Controls.key("use"), 22, UI.DIM)

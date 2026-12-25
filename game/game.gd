@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.12.9"
+const VERSION := "0.12.11"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -76,7 +76,7 @@ func _ready() -> void:
 	G.kept.connect(func(ok: bool) -> void:
 		if not playing or robot: return
 		if ok: ui.saved = 1.6
-		else: ui.toast("That didn't save", "There may be no room left on the disk. It'll try again at the next thing you do.", UI.PINK))
+		else: ui.toast("That didn't save", "The disk may be full. It'll try again.", UI.PINK))
 	stage = Stage.new()
 	add_child(stage)
 	ui = UI.new()
@@ -168,6 +168,8 @@ func begin(old_one: bool) -> void:
 	busy += 1
 	ui.black.color = Color.BLACK
 	_told = {}
+	_seen = {}
+	_tip = ""
 	_walked = 0.0
 	_ran = 0.0
 	var last := int(G.saved().get("when", 0)) if old_one else 0
@@ -318,38 +320,38 @@ func settings() -> void:
 	var on := func(k: bool) -> String: return "on" if k else "off"
 	var page := func(head: String, l: Array) -> Callable: return func() -> void: _over(Mini.Menu.new({"head": head, "rows": l + [["Done", close_top]], "back": close_top, "shade": 0.8}))
 	var work := [
-		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "With one press, you run until you stop."],
-		[func() -> String: return "The cart: " + ("hop on after a run" if Settings.hop else "stay off it"), flip.call("hop"), 1, "Keep running and you're on it. It's quicker, and there's a breeze."],
-		[func() -> String: return "Repeat beds: " + ("one good shake" if Settings.quick_bed else "the whole way"), flip.call("quick_bed"), 1, "When you've made that one before. The first time's always the whole way."],
-		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
+		[func() -> String: return "Run: " + ("one press" if Settings.run_on else "hold the button"), flip.call("run_on"), 1, "One press, and you run until you stop."],
+		[func() -> String: return "The cart: " + ("hop on after a run" if Settings.hop else "stay off it"), flip.call("hop"), 1, "It's quicker, and there's a breeze."],
+		[func() -> String: return "Repeat beds: " + ("one good shake" if Settings.quick_bed else "the whole way"), flip.call("quick_bed"), 1, "For beds you've made before."],
+		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1],
 	]
 	var picture := [
-		[func() -> String: return "Dots: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
-		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line around everything."],
+		[func() -> String: return "Dots: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "What everything's drawn in."],
+		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1],
 		[func() -> String: return "Smoothness: " + ("%d a second" % Settings.speed if Settings.speed else "all it can"), func(way: int) -> void:
 			var l := [0, 60, 40, 30]
 			Settings.speed = l[posmod(l.find(Settings.speed) + way, 4)]
-			Settings.save(), 1, "Pictures a second. Fewer is kinder to a battery."],
+			Settings.save(), 1, "Fewer is kinder to a battery."],
 		[func() -> String: return "Full screen: " + on.call(Settings.full), flip.call("full"), 1],
-		[func() -> String: return "Wobbles: " + on.call(Settings.wobble), flip.call("wobble"), 1, "When something enormous lands, the picture jumps. Or not."],
+		[func() -> String: return "Wobbles: " + on.call(Settings.wobble), flip.call("wobble"), 1, "The picture jumps when something enormous lands."],
 	]
 	var rows := [
-		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Every button, on a controller and a keyboard. You can move any of them."],
+		["Controls", func() -> void: _over(ButtonsPage.new({"back": close_top})), 0, "Change any button."],
 		[func() -> String: return "Music: " + pct.call(Settings.music), turn.call("music", 0.1), 1],
 		[func() -> String: return "Sounds: " + pct.call(Settings.sound), turn.call("sound", 0.1), 1],
 		[func() -> String: return "Bigger words: " + ("off" if not Settings.big else "on" if not Settings.huge else "as big as they go"), func(way: int) -> void:
 			var to := posmod((0 if not Settings.big else 1 if not Settings.huge else 2) + way, 3)
 			Settings.big = to > 0
 			Settings.huge = to == 2
-			Settings.save(), 1, func() -> String: return "What people say, what's wanted and what's worth knowing, bigger again." if Settings.huge else "And bigger everything they're written on."],
-		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1, "How fast the words come up."],
+			Settings.save(), 1, "What people say, and what's wanted."],
+		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
-		[func() -> String: return "Arrow: " + on.call(Settings.arrow), flip.call("arrow"), 1, "Off, and in town you go by the map."],
+		[func() -> String: return "Arrow: " + on.call(Settings.arrow), flip.call("arrow"), 1, "With it off, you go by the map."],
 		["Picture", page.call("Picture", picture)],
 		["Walking and working", page.call("Walking and working", work)],
 		["Put them back how they were", func() -> void:
 			var put := func() -> void: close_top(); Settings.back_to_usual()
-			_over(Mini.Menu.new({"head": "All of them?", "sub": "Every setting goes back to how it came.", "rows": [["Put them back", put], ["Leave them", close_top]], "back": close_top, "at": 1, "shade": 0.8})), 0, "Your buttons stay where you put them."],
+			_over(Mini.Menu.new({"head": "All of them?", "sub": "Your buttons stay where you put them.", "rows": [["Put them back", put], ["Leave them", close_top]], "back": close_top, "at": 1, "shade": 0.8}))],
 	]
 	page.call("Settings", rows).call()
 
@@ -451,7 +453,7 @@ func _make_you() -> void:
 const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal"}
 const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepmetal": -4.0} # these carry
 ## What there is to hear in a dream, behind the music. The others are too busy.
-const DREAM_AIR := {"dream_dog": "airday", "dream_mountain": "airday", "dream_golf": "airday", "dream_choir": "airday", "dream_quarry": "aircave", "dream_library": "airroom", "dream_phones": "airroom", "dream_opera": "airroom", "dream_laundry": "airnight"}
+const DREAM_AIR := {"dream_dog": "airday", "dream_mountain": "airday", "dream_golf": "airday", "dream_choir": "airday", "dream_garden": "airday", "dream_pears": "airday", "dream_exam": "airday", "dream_clock": "airday", "dream_general": "airday", "dream_tuesday": "airday", "dream_snowman": "airday", "dream_quarry": "aircave", "dream_bag": "aircave", "dream_library": "airroom", "dream_phones": "airroom", "dream_opera": "airroom", "dream_museum": "airroom", "dream_lift": "airroom", "dream_china": "airroom", "dream_you": "airroom", "dream_laundry": "airnight", "dream_traffic": "airnight", "dream_tide": "airsea", "dream_sea": "airsea", "dream_beacon": "airsea", "dream_light": "airsea", "dream_fog": "airsea", "dream_balloon": "airwind", "dream_balloons": "airwind", "dream_weather": "airwind", "dream_socks": "airwind", "dream_echo": "airwind", "dream_jelly": "airwind", "dream_moon": "airwind", "dream_winter": "airwind", "dream_train": "airtrain", "dream_umbrella": "airrain"}
 
 
 func _footstep() -> void:
@@ -672,10 +674,19 @@ func play(m: Mini) -> float:
 	while get_tree().paused: await get_tree().process_frame # or it'd open on top of your break, and neither could be shut
 	m.robot = robot != null
 	game_on = m
-	if not m.page_only and robot == null: m.hold_on(0.7)
+	if not m.page_only and robot == null:
+		m.hold_on(0.7)
+		if not m.own_way():
+			m.fuss = Fuss.new()
+			m.add_child(m.fuss)
 	ui.over.add_child(m)
 	var s: float = await m.over
 	game_on = null
+	var retry := s < m.poor() and m.fuss != null and not m.robot and not (m.o.has("cabinet") or m.o.has("once"))
+	if retry and await Fuss.again(self):
+		m.visible = false
+		m.o["once"] = true
+		s = maxf(s, await play((m.get_script() as GDScript).new(m.o)))
 	m.queue_free()
 	busy -= 1
 	return s
@@ -877,6 +888,8 @@ func _process(dt: float) -> void:
 		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))
 	if playing: Sound.air(_air(), 1.0 if not ui.talk.visible else 0.5)
 	else: Sound.air("")
+	Sound.late = G.hour >= 18.5 or G.hour < 6.0
+	if playing and G.place == "town": Earshot.listen(self)
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("player_at", you.global_position)
 	_show_tool(dt)
@@ -915,25 +928,36 @@ const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to ru
 var _walked := 0.0
 var _ran := 0.0
 var _told := {} # how long each has been up
+var _seen := {} # and how many times
+var _tip := "" # what's up now
 
 
 func knows(tip_: String) -> void: G.flags["told_" + tip_] = true
 
 
 func _teach(dt: float) -> String:
-	if busy > 0 or not playing or robot or ui.talk.visible or ui.over.get_child_count() > 0: return ""
+	if busy > 0 or not playing or robot or ui.talk.visible or ui.over.get_child_count() > 0:
+		_tip = ""
+		return ""
 	_walked += you.speed * dt
 	if you.speed > 4.6: _ran += dt
 	if _walked > 5.0: knows("walk")
 	if _ran > 0.8: knows("run")
 	for q: Array in TIPS:
 		if G.did("told_" + q[0]) or not _would_help(q[0]): continue
+		if q[0] != _tip: # it's come up again. Twice is plenty, whether or not it got its whole time
+			_seen[q[0]] = _seen.get(q[0], 0) + 1
+			if _seen[q[0]] > 2 and _told.get(q[0], 0.0) > 3.0:
+				knows(q[0])
+				continue
+			_tip = q[0]
 		_told[q[0]] = _told.get(q[0], 0.0) + dt
 		if _told[q[0]] > q[1]: knows(q[0])
 		var words: String = q[2]
 		if q[0] == "walk" and not Controls.pad: words += ", or click where you'd like to go"
 		if q[0] == "run" and Settings.run_on: words = "{run} to run"
 		return Controls.words(words)
+	_tip = ""
 	return ""
 
 
@@ -1089,19 +1113,27 @@ func _push_cart(dt: float) -> void:
 	var d := (to - cart.position) * Vector3(1, 0, 1)
 	cart.position = cart.position.lerp(to, minf(1.0, dt * 9.0))
 	if d.length() > 0.05: cart.rotation.y = lerp_angle(cart.rotation.y, atan2(d.x, d.z) + PI / 2, minf(1.0, dt * 8.0))
-	if you.speed > 0.5 and randf() < dt * 0.5: Sound.play("squeak", -22.0, randf_range(0.8, 1.2))
+	if you.speed > 0.5: Sound.layer("cart", "wheels", -25.0, clampf(0.45 + you.speed * 0.07, 0.5, 1.1))
+	if you.speed > 0.5 and randf() < dt * 0.2: Sound.play("squeak", -22.0, randf_range(0.8, 1.2))
+
+
+## How far off you can use it from. If there's a counter in between, it's as far as your side of it.
+func _arm(id: String) -> float:
+	var over := Town.across(place.things[id].at) if G.place == "town" and id.begins_with("@") else Vector3.ZERO
+	return over.length() + 0.15 if over != Vector3.ZERO else float(place.things[id].reach)
 
 
 func _in_reach(id: String) -> float:
 	if riding and riding.get_meta("id", "") == id: return 99.0
 	var q: Dictionary = place.things[id]
 	var d: Vector3 = (q.at - you.position) * Vector3(1, 0, 1)
-	if d.length() > q.reach + 0.4 + (1.2 if riding else 0.0): return 99.0
+	var far := _arm(id)
+	if d.length() > far + 0.4 + (1.2 if riding else 0.0): return 99.0
 	if absf(q.at.y - _y) > 2.2 and not q.has("tall"): return 99.0
 	if q.has("door") and q.door.lock == "" and not story.wants(id): return 99.0
 	var there: Vector3 = q.at + (you.position - q.at).limit_length(0.1)
 	if not q.has("door") and not place.bright and not place.clear(you.position, there): return 99.0
-	return d.length() - q.reach * 0.4 - (0.55 if you.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.4 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
+	return d.length() - far * 0.4 - (0.55 if you.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.4 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
 
 
 func _reach() -> void:
@@ -1218,7 +1250,7 @@ func _click(at: Vector2) -> void:
 		if _in_reach(hit) < 90.0:
 			use(hit)
 			return
-		to = place.things[hit].at
+		to = place.things[hit].at + (Town.across(place.things[hit].at) if G.place == "town" and hit.begins_with("@") else Vector3.ZERO)
 		route_use = hit
 	_led = hit == ""
 	_led_in = 0.2

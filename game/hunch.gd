@@ -4,7 +4,7 @@ extends RefCounted
 ## Any two of them will do: this happened, so that did. Whoever you say began it gets in the paper, and the third one's never explained.
 ## It's once a day at the most. G.flags.hunch is the last one, and how often each of the callers has been blamed.
 
-const MESS := {"a stain": ["the stain", "made itself at home"], "glitter": ["the glitter", "went off"], "steam": ["the steam", "came in under the door"], "a crease": ["the crease", "got comfortable"], "a lamp nobody's dusted": ["a dusty lamp", "sneezed"], "suds": ["the suds", "came upstairs"]}
+const MESS := {"a stain": ["the stain", "made itself at home"], "glitter": ["the glitter", "went off"], "steam": ["the steam", "came in under the door"], "a crease": ["the crease", "got comfortable"], "a lamp nobody's dusted": ["a dusty lamp", "sneezed"], "suds": ["the suds", "came out for a look around"]}
 const ODD := ["a sheep nobody knew", "a strange mitten", "a sock from somewhere else", "some fruit that wasn't on the list"]
 const HEAD := ["(One thing at a time is just a room. Three is a CASE. Who started it?)", "(You've got the pillow in your hands. You do your best thinking on a pillow. Who started it?)", "(It didn't all go wrong by itself. Something went first. What was it?)",
 	"(There's a story in here somewhere. There's three bits of one. How did it go?)", "(Nobody's asked you what happened. You'd like to be ready.)"]

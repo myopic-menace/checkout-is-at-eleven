@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "riders", "goal": "Get everybody into the elevator", "sub": "They'll tell you where they're off to. More or less.", "at": RIDERS.map(func(q: String) -> String: return "@" + q), "verb": "Going up?", "do": _rider},
 		{"id": "drive", "goal": "Get everybody to the right floor", "sub": "It's got a brass handle. It goes up, and it goes down.", "at": "lift0", "verb": "Take the handle", "do": _drive},
 		{"id": "calls", "goal": "Mind the switchboard", "sub": "All the floors are ringing. Nell's only got the two ears.", "at": "board", "verb": "Put them through", "do": _calls},
-		{"id": "button", "goal": "Dust the top button", "sub": "It's at the back of the elevator. It's got a doily on it, of dust.", "at": "button", "tool": "duster", "do": _button, "no": {"vacuum": "It takes the number off. You put it back.", "spray": "It gets shinier. It's still stuck. There's a lot of old quiet in it.", "iron": "It's a button. It says \"OW\"."}},
+		{"id": "button", "goal": "Dust the top button", "sub": "It's at the back of the elevator, under the dust.", "at": "button", "tool": "duster", "do": _button, "no": {"vacuum": "It takes the number off. You put it back.", "spray": "It gets shinier. It's still stuck. There's a lot of old quiet in it.", "iron": "It's a button. It says \"OW\"."}},
 		{"id": "top", "goal": "Go to the top", "sub": "Take the elevator. Nell's coming. She's got her coat on, so she must be.", "at": "phone", "verb": "Pick it up", "do": _top},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's got the best view in the building.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -191,7 +191,7 @@ func _drive(_id: String) -> void:
 
 const CALLS := [["I can HEAR it, but I can't see it. It's coming out of a shell.", 1, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a package for a Mr. Tumbleweed. He keeps leaving.", 2, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 3, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
 	["It's about the tree. It fell over, and nobody heard. I'm calling to say.", 4, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 0, "\"Send him down.\" It creaks. You can hear it from here."]]
-const WRONG := ["\"There's nobody on the couch, dear.\" Not that one.", "\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night."]
+const WRONG := ["\"There's nobody on the couch, sugar.\" Not that one.", "\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night."]
 
 
 func _calls(_id: String) -> void:
@@ -205,7 +205,7 @@ func _button(_id: String) -> void:
 	Sound.play("flutter")
 	await g.wait(0.5)
 	Sound.play("ding", 0.0, 0.7)
-	await g.talk(["You take off the doily. You get the feathers right around the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you haven't... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "..."], ["Nell", "It's my sister's number."], ["Nell", "I've had a gentleman under a table over one of these, sugar. He had two hundred and fourteen. I've only got the ONE."]])
+	await g.talk(["You take off the doily. You get the feathers right around the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you haven't... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "...It's my sister's number."], ["Nell", "I've had a gentleman under a table over one of these, sugar. He had two hundred and fourteen. I've only got the ONE."]])
 	after("lift_button")
 
 

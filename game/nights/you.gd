@@ -61,7 +61,7 @@ func evening() -> Array:
 		{"id": "up", "goal": "See who's whispering", "sub": "It's past five. There's somebody outside your door. There are several somebodies.", "at": "@Pim", "hour": 17.4, "do": _caught},
 		{"id": "rota", "goal": "Read what's on the wall", "sub": "It's behind the desk. It's always had a coat hung on it.", "at": "rota", "verb": "Read it", "do": _rota},
 		{"id": "form", "goal": "Talk to Maureen", "sub": "She's got something behind her back.", "at": "@Maureen", "do": _form},
-		{"id": "supper", "goal": "Sit down", "sub": "They've put the tables out, in the road. There's a chair with your name on it.", "at": "seat", "verb": "Sit down", "hour": 19.4, "do": _supper},
+		{"id": "supper", "goal": "Sit down", "sub": "They've put tables out in the road. One chair's got your name on it.", "at": "seat", "verb": "Sit down", "hour": 19.4, "do": _supper},
 		{"id": "night", "goal": "Go to bed", "sub": "You didn't wash up. They wouldn't let you see the sink.", "at": "yourbed", "verb": "Have a look", "hour": 21.5, "do": _fold},
 		{"id": "hall", "place": "hall", "goal": "Say goodnight to Room 11", "sub": "Down the hall. Keep going.", "at": "door11", "verb": "Knock", "do": _hall},
 		{"id": "bye", "goal": "Go and see Maureen", "sub": "It's twenty past eleven. In the MORNING.", "at": "@Maureen", "hour": 11.35, "do": _bye}]
@@ -107,7 +107,7 @@ func says(step: String, who: String) -> Variant:
 
 func _work(id: String) -> void:
 	var last := last_of("work")
-	await g.talk({"@Bev": [["You", "I could do the plates."], ["Bev", "What plates, hon?"], "There's a stack of them as high as the hatch. She takes a step to the left, so that she's in front of it. It's still there on both sides.", ["Bev", "What PLATES?"]],
+	await g.talk({"@Bev": [["You", "I could do the plates."], ["Bev", "What plates, hon?"], "There's a stack of them as high as the coffee machine. She takes a step to the left, so that she's in front of it. It's still there on both sides.", ["Bev", "What PLATES?"]],
 		"@Walt": [["You", "Have you got anything that squeaks?"], ["Walt", "The gate."], ["You", "I'll do the gate."], ["Walt", "I've done the gate! I did it at five this morning! I did it so that you couldn't ASK me!"], "He looks as if he might cry. He's holding a very small can of oil."],
 		"@Doris": ["You pick up a towel. She takes it off you.", "You pick up another one. She takes that. It goes on like this for some time.", ["Doris", "I can do this all day, dear. I had four boys."]]}[id])
 	if last: await g.talk(["That's everybody. There isn't a crumb. There isn't a crooked picture. The whole town's holding its breath, with a duster behind its back.", ["You", "...I'll just get the cart."], "The cart isn't there."])
@@ -115,7 +115,7 @@ func _work(id: String) -> void:
 
 func _cart(_id: String) -> void:
 	await g.talk([["You", "You're on at six, Otis."], ["Otis", "I swapped. With me."], ["You", "Where's my cart?"], ["Otis", "It came in here by itself. It's parked. It's put its own brake on. I never touched it."], ["The Cart", "(...squeak.)"], ["You", "I've got to do SOMETHING."], ["Otis", "Why?"],
-		"It isn't a trick. He's really asking. He's a man who sat up for nineteen years.", ["You", "In case somebody needs anything."], ["Otis", "I used to think that. I used to think that if I shut my eyes, it'd all stop. The ice. The sign. All of it."], ["Otis", "And then I did, and I came down in the morning, and it had all just been... going ON. It was the nicest thing that anybody's ever done for me."]])
+		"It isn't a trick. He's really asking. He's a man who sat up for nineteen years.", ["You", "In case somebody needs anything."], ["Otis", "I used to think that. I used to think that if I shut my eyes, it'd all stop. The ice. The sign. All of it."], ["Otis", "And then I did, and I came out in the morning, and it had all just been... going ON. It was the nicest thing that anybody's ever done for me."]])
 	await g.talk([["Otis", "Look, there is one job. It's not much. It's a sign needs hanging up."]])
 	Sound.play("item")
 	await g.talk(["It's red, and it's got a hole in the top for the hook. You must have straightened four hundred of them. You've never been on this side of one."])
@@ -349,7 +349,7 @@ func _rota(_id: String) -> void:
 
 
 func _form(_id: String) -> void:
-	await g.talk([["Maureen", "It was under the door, when I came down. The hallway we don't have. I'd know my great-grandmother's hand anywhere."], "It's in triplicate. It smells of pencils. It says LATE CHECKOUT.", ["You", "I'm not checking OUT."], ["Maureen", "I should hope not. It's got nothing to do with OUT, love. It never did."],
+	await g.talk([["Maureen", "It was under the door, when I got up. The hallway we don't have. I'd know my great-grandmother's hand anywhere."], "It's in triplicate. It smells of pencils. It says LATE CHECKOUT.", ["You", "I'm not checking OUT."], ["Maureen", "I should hope not. It's got nothing to do with OUT, love. It never did."],
 		func() -> void: await g.talk([["Maureen", "\"Name of guest.\" %s. I can do that one by myself." % (G.called if G.called != "" else "Housekeeping")]])])
 	var why := await g.ask("Maureen", "\"Reason for late checkout.\"", ["I'm tired", "Somebody made the bed", "Nobody minds"])
 	await g.talk([[["Maureen", "..."], ["Maureen", "Do you know that you've never said that? All this time. You've said \"nearly done\". You've said \"I'll just\"."], ["Maureen", "\"Tired.\" There. It's only five letters. It's all right."]], [["Maureen", "Eleven of them, it says on the roster, the one night. We had to take TURNS at the pillow."], ["Maureen", "\"Bed made.\" That's quite in order."]], [["Maureen", "No. They don't, do they?"], ["Maureen", "I told a very large person that, not so long ago. I got it off you."]]][why])

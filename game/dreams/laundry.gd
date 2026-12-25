@@ -162,7 +162,7 @@ func _stain(id: String) -> void:
 func _from_the_board() -> void:
 	if g.robot: return
 	await g.wait(5.0)
-	if g.place == p and g.busy == 0 and G.step_id == "laundry_stains": g.bark("\"You've missed a BIT,\" somebody calls, from the ironing board. It's The Moon. \"I can see EVERYTHING from up here. I used to do it for a living.\"")
+	if g.place == p and g.busy == 0 and G.step_id == "laundry_stains": g.bark("\"You've missed a BIT!\" calls The Moon.")
 
 
 func _moon(_id: String) -> void:
@@ -282,9 +282,14 @@ func _paddle(dt: float, tub: Node3D, all: Array) -> bool:
 		Sound.play("splash", -8.0, 1.3)
 	_v = (_v * exp(-dt * 0.9)).limit_length(9.0)
 	var to_ := tub.position + _v * dt
-	if to_.x < 9.0 or to_.x > 57.0 or p.hits(Vector3(to_.x, 0, tub.position.z), 0.9): _v.x = -_v.x * 0.8
-	if to_.z < 10.0 or to_.z > 43.0 or p.hits(Vector3(tub.position.x, 0, to_.z), 0.9): _v.z = -_v.z * 0.8
+	if to_.x < 9.0 or to_.x > 57.0 or p.hits(Vector3(to_.x, 0, tub.position.z), 0.9):
+		if absf(_v.x) > 1.0: Sound.play("thud", -14.0, 1.4)
+		_v.x = -_v.x * 0.8
+	if to_.z < 10.0 or to_.z > 43.0 or p.hits(Vector3(tub.position.x, 0, to_.z), 0.9):
+		if absf(_v.z) > 1.0: Sound.play("thud", -14.0, 1.4)
+		_v.z = -_v.z * 0.8
 	tub.position += _v * dt
+	Sound.layer("tub", "lapping", -5.0 + minf(4.0, _v.length() * 0.6), 0.9 + _v.length() * 0.04)
 	tub.position.y = _flood * 0.7 + sin(_t * 2.2) * 0.12
 	tub.rotation.y += _v.length() * dt * 0.25
 	tub.rotation.z = sin(_t * 1.9) * 0.08

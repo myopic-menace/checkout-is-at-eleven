@@ -155,7 +155,7 @@ func _tell(id: String) -> void:
 	await g.ui.fade(1.0, 0.7)
 	bev.rotation.x = 0.0
 	g.cam_back()
-	g.tip(6.0)
+	g.tip(9.0)
 	g.postcard()
 	got(id, {"reply": i})
 	await g.ui.fade(0.0, 0.7)

@@ -470,7 +470,12 @@ func _make_ground() -> void:
 							var y0 := lerpf(y, yx, (b + 1) / 7.0)
 							m.quad(Vector3(i + 1, y0, j + 1), Vector3(i + 1, y0, j), Vector3(i + 1, y1, j), Vector3(i + 1, y1, j + 1), [side, side.lightened(0.16), side.darkened(0.14), side.lightened(0.06)][b % 4].darkened(b * 0.06), cliff_p, 0.0, Vector2(j, y0))
 					elif yx < y: m.quad(Vector3(i + 1, yx, j + 1), Vector3(i + 1, yx, j), Vector3(i + 1, y, j), Vector3(i + 1, y, j + 1), side, cliff_p, 0.0, Vector2(j, yx))
-					if yz < y: m.quad(Vector3(i, yz, j + 1), Vector3(i + 1, yz, j + 1), Vector3(i + 1, y, j + 1), Vector3(i, y, j + 1), side.lightened(0.08), cliff_p, 0.0, Vector2(i, yz))
+					if y - yz > 8.0: # and round the corner
+						for b in 7:
+							var y1 := lerpf(y, yz, b / 7.0)
+							var y0 := lerpf(y, yz, (b + 1) / 7.0)
+							m.quad(Vector3(i, y0, j + 1), Vector3(i + 1, y0, j + 1), Vector3(i + 1, y1, j + 1), Vector3(i, y1, j + 1), [side, side.lightened(0.16), side.darkened(0.14), side.lightened(0.06)][b % 4].darkened(b * 0.06), cliff_p, 0.0, Vector2(i, y0))
+					elif yz < y: m.quad(Vector3(i, yz, j + 1), Vector3(i + 1, yz, j + 1), Vector3(i + 1, y, j + 1), Vector3(i, y, j + 1), side.lightened(0.08), cliff_p, 0.0, Vector2(i, yz))
 					if p == 6 and room_at[j * w + i] < 0 and rng.randf() < 0.3:
 						_tufts.append(Transform3D(Basis(Vector3.UP, rng.randf() * TAU).scaled(Vector3.ONE * rng.randf_range(0.6, 1.15)), Vector3(i + rng.randf(), 0, j + rng.randf())))
 			var mi := Kit.show(m.done())

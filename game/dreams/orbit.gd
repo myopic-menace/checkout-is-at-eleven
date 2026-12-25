@@ -156,7 +156,7 @@ func steps() -> Array:
 		{"id": "orders", "goal": "Take the orders", "sub": "The regulars. They've come a long way.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "What'll it be?", "do": _order},
 		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's EVER ordered that.", "duster": "It goes around it.", "iron": "It hisses. It's toast-flavored."}},
 		{"id": "plates", "goal": "Pick up the plates", "sub": "There are nine of them. You've got an arm.", "at": "pass", "verb": "All of them", "do": _plates},
-		{"id": "serve", "goal": "Give them their breakfasts", "sub": "It's on your pad: one to GO, one BEEP, one with NO CORNERS, and one you couldn't spell.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
+		{"id": "serve", "goal": "Give them their breakfasts", "sub": "One to GO, one BEEP, one with NO CORNERS, and one you couldn't spell.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
 		{"id": "table", "goal": "See about table two", "sub": "Bev says it's been waiting since the ice age.", "at": "@Bev", "do": _table},
 		{"id": "sit", "goal": "Get Bev to sit down", "sub": "There's an empty stool. There's always been an empty stool.", "at": "@Bev", "do": _sit},
 		{"id": "bed", "goal": "Make the bed", "sub": "Booth eleven. It folds out.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -318,7 +318,7 @@ func _serve(id: String) -> void:
 		for tries in 3: # you took the orders
 			var some: Array = left.map(func(q: int) -> String: return fed[q])
 			if right == 3: some.append("Um.")
-			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that MINE?", 1: "Beep?", 2: "Ooh. Is it around?", 3: "I have my fork."}[right], some)
+			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that MINE?", 1: "Beep?", 2: "Ooh. Is mine the round one?", 3: "I have my fork."}[right], some)
 			var got: int = left[i] if i < left.size() else 3
 			if got == right: break
 			left.erase(got)
@@ -353,7 +353,7 @@ func _sit(_id: String) -> void:
 	Sound.play("chime")
 	await g.talk([["It's a stack, and it's got a cherry on. She looks at it as if it's going to ask her for something."], ["It's only one egg. You did it slowly. It looks up at her."], ["Nobody's had the corners off it. She counts them. She counts them again."]][i])
 	_seated()
-	await g.talk(["She sits down. She does it a bit at a time, like getting into the sea.", "Nobody says anything. The comet's got its fork down. All the way along the counter, all the way out, everybody who's ever had a breakfast is watching her have one.", ["Bev", "..."], ["Bev", "Oh. Oh, that's... is it always like THIS?"], ["Somebody From Further Out", "Yes."],
+	await g.talk(["She sits down. She does it a bit at a time, like getting into the sea.", "Nobody says anything. The comet's got its fork down. All the way along the counter, all the way out, everybody who's ever had a breakfast is watching her have one.", ["Bev", "...Oh. Oh, that's... is it always like THIS?"], ["Somebody From Further Out", "Yes."],
 		["Somebody From Further Out", "I will have what she's having."]])
 	Sound.play("cheer", -6.0)
 	await g.talk([["Bev", "Who's on the pots?"], ["You", "I am."], ["Bev", "You're good, hon. You're real good. You want to go around to the left, though."], ["Bev", "...No. No, you know what? Go around however you like."]])

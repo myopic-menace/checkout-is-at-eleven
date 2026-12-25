@@ -315,7 +315,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"m_page": # a day as tall as a church
 			var cs := [Color("f0b83a"), Color("5a6a8a"), Color("d86a4a"), Color("6aa06a"), Color("8a6ab8"), Color("e05a8a"), Color("3ab0c0")]
 			m.size = v(7, 9, 1.2)
-			m.soft(v(0, 5.0, 0), v(7.4, 10.0, 0.8), 0.2, Color("f4ecdc"), 0, 0.08).soft(v(0, 9.1, 0.06), v(7.6, 2.0, 1.0), 0.2, cs[n % 7], 0, 0.15).say(v(0, 9.05, 0.6), v(0, 0, 0), ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"][n % 7], 1.15, WHITE, "title")
+			m.soft(v(0, 5.0, 0), v(7.4, 10.0, 0.8), 0.2, Color("f4ecdc"), 0, 0.08).soft(v(0, 9.1, 0.06), v(7.6, 2.0, 1.0), 0.2, cs[n % 7], 0, 0.15).say(v(0, 9.05, 0.6), v(0, 0, 0), ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"][n % 7], 0.98 if n % 7 == 3 else 1.15, WHITE, "title")
 			for x: float in [-2.4, 2.4]: ring(m, v(x, 10.4, 0), 0.6, 0.12, Color("c8ccd8"), 0.2, 14)
 			for j in 4:
 				for i in 5: m.box(v(-2.5 + i * 1.25, 6.9 - j * 1.45, 0.42), v(1.0, 1.15, 0.05), cs[n % 7].lightened(0.55) if (i * 3 + j * 5 + n) % 4 else cs[n % 7].lightened(0.2), 0, 0.12)

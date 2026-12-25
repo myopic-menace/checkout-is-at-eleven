@@ -118,7 +118,7 @@ const MIND := {
 	"garden": {"mix": ["The Vegetable", "Garden"], "place": "somebody's garden, and somebody LIVES in it", "stuff": "soup",
 		"leak": [["d_sprout", {"n": 2}, 1.4], ["d_bigtom", {}, 0.9], ["d_sprout", {"n": 1}, 1.2], ["d_beanpole", {"h": 4.0}, 1.0], ["d_veghouse", {"n": 2}, 0.5]],
 		"things": [["d_sprout", {"n": 3}, 0.8, "An onion, in good spirits"], ["d_bigtom", {}, 0.4, "A tomato"], ["d_sprout", {"n": 4}, 0.7, "A shy beet"]], "run": ["vegetables", "d_sprout", "\"I've got a MEETING,\" it says.", 0.7],
-		"voice": "Found {stuff} in the soup. Left it in. It's better.", "lost": "Went out for a carrot. It's {place}. Didn't get the carrot.", "met": "{who} had two bowls. Said why. We talked. I TALKED.", "swap": "Is that {thing}? ...I'd put that on the hatch. So I could look at it."},
+		"voice": "Found {stuff} in the soup. Left it in. It's better.", "lost": "Went out for a carrot. It's {place}. Didn't get the carrot.", "met": "{who} had two bowls. Said why. We talked. I TALKED.", "swap": "Is that {thing}? ...I'd put that by the stove. So I could look at it."},
 	"orbit": {"mix": ["Breakfast,", "in Orbit"], "place": "a diner, hon, only there's no DOWN", "stuff": "coffee",
 		"leak": [["d_toastrock", {"n": 1}, 0.6], ["d_stool0", {}, 1.3], ["d_regular", {"n": 2}, 1.0], ["d_plate0", {"n": 1}, 1.8], ["d_star", {"s": 1.6}, 1.0]],
 		"things": [["d_plate0", {"n": 0}, 1.2, "Somebody's eggs"], ["d_stool0", {}, 0.9, "A stool with a spin on it"], ["d_toastrock", {"n": 3}, 0.24, "Toast, in orbit"]], "run": ["breakfasts", "d_plate0", "Order UP! No, it's gone up. Order DOWN!", 0.9],
@@ -289,7 +289,7 @@ func _job(k: String, id: String, a: int) -> Array:
 			var goal := "Catch %d %s" % [n, q[0]]
 			return [{"id": id, "goal": goal, "sub": "They're not from this dream. They're making the most of it.", "start": _loose.bind(goal, q, n, a), "live": func(dt: float) -> bool: return r.chase != null and r.chase.tick(dt), "bot": func() -> Vector3: return r.chase.nearest(), "arrow": func() -> Vector3: return r.chase.nearest() + Vector3(0, 1.8, 0)}]
 		"hold":
-			return [{"id": id, "goal": "Hold the middle", "sub": "They're both pulling. Stand in the ring, and don't let either of them have it.", "start": _ring.bind(id, a), "live": _holding.bind(id), "bot": func() -> Vector3: return _at(id), "arrow": func() -> Vector3: return _at(id) + Vector3(0, 2.6, 0), "do": _held.bind(id)}]
+			return [{"id": id, "goal": "Hold the middle", "sub": "They're both pulling. Stay in the ring.", "start": _ring.bind(id, a), "live": _holding.bind(id), "bot": func() -> Vector3: return _at(id), "arrow": func() -> Vector3: return _at(id) + Vector3(0, 2.6, 0), "do": _held.bind(id)}]
 	return [{"id": id, "goal": "Walk %s home" % Cast.called(them), "sub": "Their door's come through as well. Don't get too far ahead." if them != "Biscuit" else "His door's come through as well. Don't get too far ahead.", "start": _walk.bind(id, a), "live": _walking.bind(id), "bot": _lead.bind(id), "arrow": func() -> Vector3: return _lead(id) + Vector3(0, 2.4, 0), "do": _walked}]
 
 

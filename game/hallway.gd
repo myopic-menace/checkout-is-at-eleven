@@ -123,9 +123,9 @@ func build(to: Place) -> void:
 	_heard = 0
 	_shove = 0.0
 	if _n < 2: return # that one never stops, till it does
+	stops(p)
 	if _n != 5: _last(MID, END, 0.0)
 	else: _wall_door("nd3", 0, END)
-	p.block(Vector3(MID, 0, END - 0.3), Vector3(5, 3, 0.4))
 	if _n <= 11: # and what was written there, by whoever was here before
 		var z := 57.5 if _n == 6 else 67.5
 		_put("hw_writing", 2.1, z, 90, {"n": _n})
@@ -170,6 +170,12 @@ func build(to: Place) -> void:
 		14: _wall("window", "A window", "hw_window", 47.5)
 
 
+## The end of it, with wallpaper on.
+func stops(to: Place) -> void:
+	to.put("hw_end", MID, END, 0, {}, {"free": true})
+	to.block(Vector3(MID, 0, END - 0.3), Vector3(5, 3, 0.4))
+
+
 ## The one you've come for.
 func _last(x: float, z: float, turn: float) -> void:
 	_put("d_halldoor", x, z, turn, {"n": 11, "end": 1, "open": _n == 3}, {"id": "door11", "name": "Room 11", "look": "."})
@@ -186,7 +192,7 @@ func _wall_door(id: String, z: int, end := 0.0) -> void:
 
 func _pair(id: String, x: float, z: float, called: String, turn := 180.0) -> void:
 	_shoes = []
-	for i in 2: _shoes.append(_put("hw_shoe", x - 0.18 + i * 0.36, z, turn, {"n": i}, {"s": 1.35}))
+	for i in 2: _shoes.append(_put("hw_shoe", x - 0.13 + i * 0.26, z, turn, {"n": i}, {"s": 0.85}))
 	p.add_thing(id, _shoes[0], called, "Size nine. They're scuffed on the inside of the left one, from kicking a brake off.", 1.5)
 	p.things[id].at = Vector3(x, 0, z)
 
@@ -533,13 +539,13 @@ func in_town() -> void:
 	if G.flags.has("board") and not t.things.has("board") and s.past("board") and not s.rounds.sandbox.on(): s.later.hang_board()
 	if G.day >= Days.DONE: return
 	var there := s.past("hall10") and not s.past("bag_bed")
-	var at := Vector3(39.5, 0, 14.9) if s.past("maureen2") else Vector3(38.3, 0, 15.5)
+	var at := Vector3(39.5, 0, 14.9) if s.past("maureen2") else Vector3(37.8, 0, 15.5)
 	if there and t.things.has("nines") and t.things["nines"].node.position.distance_to(at) > 0.3: t.remove("nines") # they've moved
 	if there == t.things.has("nines"): return
 	if not there:
 		t.remove("nines")
 		return
-	var n := t.put("hw_shoe", at.x, at.z, 20 if at.x < 39.0 else 180, {"n": 0}, {"id": "nines", "name": "A pair of shoes", "free": true, "s": 1.35, "look": "Size nine. They weren't here yesterday. They're side by side by the chair, very neat, looking up at it." if at.x < 39.0 else "Size nine. Their toes are pointing at the door."})
+	var n := t.put("hw_shoe", at.x, at.z, 20 if at.x < 39.0 else 180, {"n": 0}, {"id": "nines", "name": "A pair of shoes", "free": true, "s": 0.85, "look": "Size nine. They weren't here yesterday. They're side by side by the chair, very neat, looking up at it." if at.x < 39.0 else "Size nine. Their toes are pointing at the door."})
 	var b := Kit.prop("hw_shoe", {"n": 1})
 	b.position = Vector3(0.28, 0, 0)
 	n.add_child(b)

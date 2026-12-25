@@ -6,7 +6,7 @@ extends RefCounted
 
 ## In the order they're offered in: never two that go the same way one after the other, if it can be helped. Half of them send you off to
 ## ask three people something, so there's one that doesn't in between.
-const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "gnome": "res://favors/gnome.gd", "june": "res://favors/june.gd", "pim": "res://favors/pim.gd", "globe": "res://favors/globe.gd", "mavis": "res://favors/mavis.gd", "reggie": "res://favors/reggie.gd", "soup": "res://favors/soup.gd", "dotty": "res://favors/dotty.gd", "corners": "res://favors/corners.gd", "sol": "res://favors/sol.gd", "moose": "res://favors/moose.gd", "flo": "res://favors/flo.gd", "walt": "res://favors/walt.gd", "box": "res://favors/box.gd"}
+const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "gnome": "res://favors/gnome.gd", "cross": "res://favors/cross.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "tour": "res://favors/tour.gd", "chips": "res://favors/chips.gd", "wire": "res://favors/wire.gd", "globe": "res://favors/globe.gd", "boss": "res://favors/boss.gd", "reggie": "res://favors/reggie.gd", "mavis": "res://favors/mavis.gd", "soup": "res://favors/soup.gd", "dotty": "res://favors/dotty.gd", "holes": "res://favors/holes.gd", "corners": "res://favors/corners.gd", "sol": "res://favors/sol.gd", "moose": "res://favors/moose.gd", "flo": "res://favors/flo.gd", "walt": "res://favors/walt.gd", "box": "res://favors/box.gd"}
 
 var g: Game:
 	set(to):
@@ -27,6 +27,8 @@ func _init() -> void:
 
 
 func of(k: String) -> Favor: return _all[k]
+## Whether there's anything of it to see. Nothing's put out for one that nobody's told you about, apart from the gnome. He lives here.
+func _about(f: Favor) -> bool: return f.n() > 0 or f.early() and (offered(f.key) or f.key == "gnome")
 func offered(k: String) -> bool: return G.flags.get("fav_off", {}).has(k)
 
 
@@ -183,14 +185,20 @@ func _come_in(f: Favor, id: String) -> Node3D:
 
 func guests(extra: Dictionary) -> void:
 	if not on(): return
-	for f: Favor in _all.values(): if f.n() > 0: f.guests(extra)
+	going()
+	for f: Favor in _all.values(): if _about(f): f.guests(extra)
+
+
+func tick(dt: float) -> void:
+	if not on(): return
+	for f: Favor in _all.values(): if f.n() > 0: f.tick(dt)
 
 
 func dress() -> void:
 	for f: Favor in _all.values(): f.clean()
 	if not on(): return
 	going() # whatever's new today might have something to put out
-	for f: Favor in _all.values(): if f.n() > 0 or f.early(): f.dress()
+	for f: Favor in _all.values(): if _about(f): f.dress()
 
 
 func news() -> Array:

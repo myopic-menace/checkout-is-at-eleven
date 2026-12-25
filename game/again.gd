@@ -22,7 +22,7 @@ const NOTES := [
 	"I've started leaving these. It's nice to think of somebody reading them. Hello. You've got something on your sleeve.",
 	"The iron works on nearly anything. I tried it on a Tuesday once. Flat as you like.",
 	"I asked Room 7 what he dreams about. He said BALL. I've never met anybody so sure of anything.",
-	"I had the choice to go home at the end of the season. I'd packed. Then somebody called down for towels.",
+	"I had the choice to go home at the end of the season. I'd packed. Then somebody called the desk for towels.",
 	"It isn't that nobody leaves. It's that nobody's finished their breakfast.",
 	"Tip: if you get lost, stand still and listen for the squeak. The cart always knows the way. It only pretends to follow.",
 	"I dreamed I was in one of my own rooms last night. It was very tidy. I left myself a tip.",
@@ -52,7 +52,7 @@ const FEELING := {
 	"Pim": "I wrote today's paper last week. You're in it. I thought I was making you up!",
 	"Mavis": "I know your voice, dear. You were in the second row.",
 	"Leon": "Didn't we have a race? You won. I don't remember when. My legs do.",
-	"Flo": "I've already given you a review. Five stars. I must have been tired.",
+	"Flo": "I've already put you on my map. There's a little cart on it. I must have been tired.",
 	"Aldo": "You again! Not again. The first time! It's this HEAT.",
 	"June": "Don't tell me. I've met you, and I was wearing something else.",
 	"Cal": "Zzz. Morning. Zzz. You're early this time. Zzz.",
@@ -242,7 +242,7 @@ func feeling(who: String) -> bool:
 func notes() -> Array:
 	if not on(): return []
 	var n := mini(int(G.flags.get("notes", 0)), NOTES.size())
-	return [["Notes from whoever had the cart before: %d of %d, one in every dream" % [n, NOTES.size()], n == NOTES.size()]]
+	return [["Notes from whoever had the cart before: %d of %d" % [n, NOTES.size()], n == NOTES.size()]]
 
 
 func wall(p: Place) -> void:

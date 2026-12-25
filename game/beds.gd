@@ -91,6 +91,7 @@ static func paint(m: Mini, c: Vector2, mess: float, lift: Callable) -> void:
 class Quick extends Mini:
 	var gone := -1.0 # how far down it's got
 
+	func party() -> Array: return ["feather", Color("fffaf0")]
 	func auto() -> void: _let_go()
 
 	func _let_go() -> void:
@@ -145,6 +146,7 @@ class Tuck extends Mini:
 	var _was := Vector2(0, 40)
 	const FOOT := 0.88 # near enough to the end
 
+	func party() -> Array: return ["feather", Color("fffaf0")]
 	func begin() -> void:
 		match str(o.way):
 			"sweep":

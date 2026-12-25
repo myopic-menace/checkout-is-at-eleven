@@ -206,6 +206,13 @@ class Tune:
         self.L = np.zeros(self.n)
         self.R = np.zeros(self.n)
         self.beats = beats
+        self.bpm = bpm
+        self.did = []  # everything that was asked for, so that longer() can ask for it again
+        self.busy = False
+
+    def keep(self, what, *a, **k):
+        """Notes down what's asked for, unless it's only part of something that has been."""
+        if not self.busy: self.did.append((what, a, k))
 
     def add(self, x, at, vol, side=0.0):
         """Puts sound in at a beat. What runs over the end comes round to the start, so it loops cleanly."""
@@ -218,6 +225,7 @@ class Tune:
 
     def line(self, inst, text, vol, at=0.0, side=0.0, up=0, long=0.92, swing=0.0):
         """'C4:1 E4:.5 -:.5 C4+E4:2' : notes, chords and rests with their length in beats."""
+        self.keep('line', inst, text, vol, at, side, up, long, swing)
         k = at
         cache = {}
         for w in text.split():
@@ -233,12 +241,13 @@ class Tune:
             k += b
         return k
 
-    def beat_(self, inst, pattern, step, vol, side=0.0, bars=1, skip=()):
-        """'x--x' : one hit per x, repeated to fill the tune."""
+    def beat_(self, inst, pattern, step, vol, side=0.0, bars=1, skip=(), at=0, to=None):
+        """'x--x' : one hit per x, repeated to fill the tune, or from one beat to another."""
+        self.keep('beat_', inst, pattern, step, vol, side)
         x = inst()
-        k = 0
+        k = at
         i = 0
-        while k < self.beats - 1e-6:
+        while k < (to or self.beats) - 1e-6:
             c = pattern[i % len(pattern)]
             if c != '-' and int(k) not in skip:
                 self.add(x * rng.uniform(0.75, 1), k, vol * (1.3 if c == 'X' else 1), side)
@@ -293,9 +302,16 @@ def box(f, s):
 
 def back(t, chords, n, low_, up, vl=0.3, vu=0.12, shape='oom'):
     """The part nobody listens to, and everybody would miss. n beats to a chord."""
+    t.keep('back', chords, n, low_, up, vl, vu, shape)
+    was, t.busy = t.busy, True
+    _back(t, chords, n, low_, up, vl, vu, shape, 0)
+    t.busy = was
+
+
+def _back(t, chords, n, low_, up, vl, vu, shape, first):
     for i, c in enumerate(chords.split()):
         k = CH[c].split()
-        b, m, at = k[0], '+'.join(k[1:]), i * n
+        b, m, at = k[0], '+'.join(k[1:]), first + i * n
         fifth = NAMES[b[:-1]] + 12 * (int(b[-1]) + 1) + 7
         if shape == 'oom':
             for q in range(0, n, 2):
@@ -310,6 +326,9 @@ def back(t, chords, n, low_, up, vl=0.3, vu=0.12, shape='oom'):
         elif shape == 'roll':
             t.line(low_, f'{b}:{n}', vl, at)
             for j in range(n * 2): t.line(up, f'{k[1 + [0, 1, 2, 1][j % 4]]}:.5', vu, at + j * .5, 0.35 - 0.1 * (j % 4))
+        elif shape == 'disco':
+            t.line(low_, ''.join(f'{b}:.5 {b[:-1]}{int(b[-1]) + 1}:.5 ' for _ in range(4)), vl, at)
+            t.line(up, f'-:.5 {m}:.4 -:.6 {m}:.3 -:.7 {m}:.4 -:.6 {m}:.3', vu, at, 0.3)
         elif shape == 'bossa':
             t.line(low_, f'{b}:1.5 {fifth_name(fifth)}:.5 {fifth_name(fifth)}:1.5 {b}:.5', vl, at)
             t.line(up, f'{m}:.7 -:.8 {m}:.5 -:.5 {m}:.7', vu, at, 0.3)
@@ -317,6 +336,35 @@ def back(t, chords, n, low_, up, vl=0.3, vu=0.12, shape='oom'):
 
 def fifth_name(m):
     return 'C C# D D# E F F# G G# A A# B'.split()[m % 12] + str(m // 12 - 1)
+
+
+def length(text):
+    return sum(float(w.split(':')[1]) for w in text.split())
+
+
+def longer(t, chords, tune, lead, swap):
+    """All of it, then a middle that goes somewhere else with less behind it, then all of it again with the parts handed round.
+    chords and tune are the middle; lead plays it; swap says who has whose part the last time."""
+    n = next(a[1] for w, a, k in t.did if w == 'back')
+    mid = len(chords.split()) * n
+    assert abs(length(tune) - mid) < 1e-6, f'the middle has {mid} beats and the tune {length(tune)}'
+    out = Tune(t.beats * 2 + mid, t.bpm)
+    out.busy = True
+    for go, at in ((0, 0), (1, t.beats), (2, t.beats + mid)):
+        for what, a, k in t.did:
+            if what == 'back':
+                _back(out, chords if go == 1 else a[0], *a[1:], at)
+            elif what == 'beat_':
+                inst, pattern, step, vol, side = a
+                if go == 1 and inst in (kick, snare): continue
+                out.beat_(inst, pattern, step, vol, side, at=at, to=at + (mid if go == 1 else t.beats))
+            elif go != 1:
+                inst, text, vol, from_, *rest = a
+                new = swap.get(inst, inst) if go == 2 else inst
+                out.line(new, text, vol * USUAL.get(new, 1) / USUAL.get(inst, 1) if new is not inst else vol, at + from_, *rest)
+    swing = max([a[7] for w, a, k in t.did if w == 'line'] + [0.0])
+    out.line(lead, tune, USUAL[lead], t.beats, 0.0, 0, 0.92, swing)
+    return out
 
 
 def title():
@@ -340,6 +388,7 @@ def motel():
     t.line(mar, '-:14 G5:.5 E5:.5 C5:1 -:14 B5:.5 G5:.5 D5:1 -:14 C6:.5 A5:.5 F5:1 -:12 A5:.5 G5:.5 F5:.5 D5:.5 B4:1 G4:1', 0.24, 0, 0.4, swing=0.1)
     t.beat_(brush, '-x-x', 1, 0.26, 0.2)
     t.beat_(hat, 'x-xx', .5, 0.03, 0.5)
+    t = longer(t, 'F Fm C A7 D7 D7 G G7', 'A5:1.5 G5:.5 F5:1 C5:1 G#5:2 F5:2 G5:1.5 E5:.5 C5:2 C#5:1 E5:1 A5:2 F#5:1 A5:1 D5:1 F#5:1 C5:1 D5:1 F#5:2 G5:1 D5:1 B4:2 D5:1 F5:1 B4:1 -:1', reed, {slide: squeeze})
     t.save('motel', 0.2)
 
 
@@ -353,6 +402,48 @@ def evening():
     t.save('evening', 0.16)
 
 
+def motel_b():
+    # Main Street, about ten past ten
+    t = Tune(64, 96)
+    back(t, 'F F Bb F Dm G7 C7 C7 F A7 Dm Bb F C7 F C7', 4, bass, pluck, 0.34, 0.11)
+    t.line(mar, 'C5:1 F5:1 A5:1.5 F5:.5 G5:1 A5:1 C6:2 D6:1 A#5:1 F5:2 A5:1.5 G5:.5 F5:2 F5:1 A5:1 D6:1 A5:1 B5:1 G5:1 D5:2 E5:1 G5:1 A#5:1 G5:1 C6:3 -:1', 0.22, 0, -0.15, swing=0.12)
+    t.line(reed, 'A5:2 F5:1 C5:1 C#5:1 E5:1 A5:2 F5:1 A5:1 D6:2 A#5:1 D6:1 F5:2 A5:1.5 G5:.5 F5:1 A5:1 G5:1 E5:1 A#5:1 G5:1 F5:3 -:1 G5:1 E5:1 C5:1 -:1', 0.12, 32, 0.1, swing=0.12)
+    t.beat_(brush, '-x-x', 1, 0.2, 0.2)
+    t.beat_(block, 'x-----x-', .5, 0.04, -0.4)
+    t = longer(t, 'Bb Bb F F G7 G7 C7 C7', 'D5:1 F5:1 A#5:2 A#5:1 A5:.5 G5:.5 F5:2 A5:1 C6:1 A5:1 F5:1 C5:3 -:1 B4:1 D5:1 G5:1.5 F5:.5 D5:1 B4:1 G5:2 E5:1 G5:1 C5:2 A#4:1 C5:1 E5:1 -:1', slide, {mar: squeeze, reed: mar})
+    t.save('motel_b', 0.2)
+
+
+def motel_c():
+    # nobody's checked in since breakfast, and it's all right
+    t = Tune(96, 112)
+    back(t, 'G Em C D7 G Em Am D7 C Cm G E7 Am D7 G D7', 6, bass, pluck, 0.28, 0.09, 'waltz')
+    t.line(squeeze, 'B4:2 D5:1 G5:3 E5:2 G5:1 B5:3 C6:2 G5:1 E5:3 F#5:2 A5:1 D5:3 G5:2 D5:1 B4:3 E5:1 G5:1 B5:1 G5:3 A5:2 E5:1 C5:3 D5:6', 0.1, 0, -0.2)
+    t.line(slide, 'E5:3 G5:2 C6:1 D#5:3 G5:3 B5:2 A5:1 G5:3 G#5:2 B5:1 E5:3 A5:2 C6:1 E5:3 F#5:1 A5:1 C6:1 A5:3 B5:2 A5:1 G5:3 F#5:3 D5:3', 0.15, 48, 0.1)
+    t.beat_(brush, '-xx', 1, 0.1, 0.25)
+    t = longer(t, 'Em Bm C G Em A7 D7 D7', 'E5:1 G5:1 B5:1 E6:3 D6:2 B5:1 F#5:3 G5:1 E5:1 C5:1 E5:3 D5:3 B4:3 G5:2 B5:1 E5:3 C#5:1 E5:1 G5:1 A5:3 C6:2 A5:1 F#5:3 D5:3 -:3', mar, {squeeze: reed, slide: squeeze})
+    t.save('motel_c', 0.2)
+
+
+def evening_b():
+    # the sign's on, and there's somebody still up
+    t = Tune(64, 70)
+    back(t, 'Cmaj Em Fmaj Cmaj Am7 Dm7 G7 G7 Cmaj Em Fmaj Fm Cmaj G7 Cmaj G7', 4, bass, ep, 0.24, 0.1, 'roll')
+    t.line(box, 'E5:3 G5:1 B5:2 G5:2 A5:2 C6:1 A5:1 G5:4 E5:2 C5:2 F5:3 A5:1 D5:2 F5:2 B4:4 G5:3 E5:1 B5:2 E5:2 A5:3 C6:1 G#5:2 F5:2 G5:2 E5:2 D5:2 F5:2 E5:4 -:4', 0.16, 0, 0.1)
+    t.line(pad, 'G4+B4:8 A4+C5:4 G4+B4:4 E4+G4:4 F4+A4:4 F4+B4:8', 0.045, 32, -0.2)
+    t.save('evening_b', 0.16)
+
+
+def evening_c():
+    # all the doors are shut, and there's a light under each
+    t = Tune(96, 84)
+    back(t, 'Dm7 G7 Cmaj Am7 Dm7 G7 Cmaj Cmaj Fmaj Em Dm7 Am7 Bdim E7 Am7 G7', 6, bass, ep, 0.24, 0.09, 'waltz')
+    t.line(slide, 'F5:2 A5:1 D5:3 B4:2 D5:1 G5:3 E5:3 G5:3 C6:2 A5:1 E5:3 A5:2 F5:1 D5:3 F5:2 D5:1 B4:3 C5:6 -:6', 0.12, 0, -0.15)
+    t.line(squeeze, 'C6:2 A5:1 F5:3 G5:2 E5:1 B4:3 D5:2 F5:1 A5:3 E5:3 C5:3 B4:1 D5:1 F5:1 B5:3 G#5:2 E5:1 D5:3 C5:3 A4:3 B4:3 D5:3', 0.08, 48, 0.15)
+    t.line(box, '-:9 E6:1 G6:1 B6:1 ' * 8, 0.05, 0, 0.5)
+    t.save('evening_c', 0.17)
+
+
 def breakfast():
     # it's ready. it's been ready. it keeps being ready
     t = Tune(64, 152)
@@ -363,6 +454,7 @@ def breakfast():
     t.beat_(kick, 'x-x-', 1, 0.3)
     t.beat_(snare, '-x-x', 1, 0.13, 0.1)
     t.beat_(block, 'x-xx-x-xx-x-xxxx', .5, 0.07, 0.5)
+    t = longer(t, 'Dm Dm A7 A7 Bb F G7 C7', 'D5:1 F5:1 A5:1 F5:1 D5:.5 E5:.5 F5:1 D5:2 C#5:1 E5:1 G5:1 E5:1 A5:2 G5:1 E5:1 F5:1 D5:1 A#4:1 D5:1 F5:1.5 C5:.5 A4:2 B4:1 D5:1 G5:1 B5:1 C6:1 A#5:1 G5:1 E5:1', squeeze, {reed: brass, brass: reed})
     t.save('breakfast', 0.2)
 
 
@@ -376,6 +468,7 @@ def luggage():
     t.beat_(hat, 'x-xxx-xx', .5, 0.05, 0.4)
     t.beat_(block, 'x--x--x---x-x---', .5, 0.12, -0.4)
     t.beat_(kick, 'x--xx--x', .5, 0.2)
+    t = longer(t, 'Fmaj G7 Em A7 Dm7 G7 Cmaj A7', 'A5:1 C6:.5 A5:.5 F5:2 B5:1 D6:.5 B5:.5 G5:2 G5:1 E5:.5 G5:.5 B5:2 A5:1 G5:.5 E5:.5 C#5:2 F5:1.5 E5:.5 D5:1 F5:1 G5:1.5 F5:.5 D5:1 B4:1 E5:1.5 G5:.5 B5:2 A5:1 G5:1 E5:1 C#5:1', organ, {mar: ep, reed: slide})
     t.save('luggage', 0.2)
 
 
@@ -406,6 +499,7 @@ def dog():
     t.line(squeeze, 'B4:.5 D5:.5 G5:1 A5:1 B5:1 G5:1.5 D5:.5 B4:2 C5:1 E5:1 G5:1 C6:1 B5:3 G5:1 E5:1 G5:1 C6:1 G5:1 D5:1 G5:1 B5:1 G5:1 F#5:1 A5:1 D5:1 F#5:1 G5:4', 0.09, 32, -0.25)
     t.beat_(brush, '-x-x', 1, 0.3, 0.2)
     t.beat_(kick, 'x-x-', 1, 0.24)
+    t = longer(t, 'Em Em Bm Bm C G A7 D7', 'E5:.5 G5:.5 B5:1 G5:1 E5:1 B5:1.5 A5:.5 G5:2 F#5:1 D5:1 B4:1 D5:1 F#5:3 -:1 E5:1 G5:1 C6:1 G5:1 B5:1 G5:1 D5:2 C#5:.5 E5:.5 A5:1 G5:1 E5:1 F#5:1 A5:1 C6:1 A5:1', reed, {squeeze: slide})
     t.save('dog', 0.2)
 
 
@@ -418,6 +512,7 @@ def phones():
     t.line(reed, 'E5:3 C5:1 A4:4 C5:2 A4:2 F4:4 A4:3 D5:1 F5:4 E5:3 G5:1 G#5:4 A5:3 E5:1 C5:4 A4:2 C5:2 F5:4 D5:2 F5:2 E5:2 G#4:2 A4:8', 0.11, 0, -0.2)
     t.line(bell, 'B5:.12 E6:.12 B5:.12 E6:.12 B5:.12 E6:.4', 0.05, 47, -0.5)
     t.beat_(hat, 'x---x-x-', .5, 0.035, 0.4)
+    t = longer(t, 'Dm7 Dm7 Am7 Am7 Bdim E7 Am7 E7', 'F5:3 D5:1 A5:2 F5:2 E5:3 C5:1 A4:4 B4:2 D5:1 F5:1 E5:2 G#5:2 A5:3 C5:1 B4:3 -:1', ep, {reed: slide})
     t.save('phones', 0.17)
 
 
@@ -430,6 +525,7 @@ def opera():
     t.line(reed, '-:2 G5:.5 F5:.5 D#5:.5 D5:.5 -:4 -:2 G5:.5 G#5:.5 G5:.5 F5:.5 -:4 ' * 4, 0.07, 0, 0.35)
     t.beat_(snare, 'x-xxx-x-', .5, 0.06, 0.2)
     t.beat_(kick, 'x-x-', 1, 0.26)
+    t = longer(t, 'Ab Ab Eb Eb Fm Cm D7 G7', 'G#5:1.5 G5:.5 F5:1 D#5:1 C5:2 D#5:2 G5:1.5 F5:.5 D#5:1 A#4:1 D#5:4 F5:1 G#5:1 C6:1 G#5:1 G5:1 D#5:1 C5:2 F#5:1 A5:1 C6:1 D6:1 B5:1 G5:1 F5:1 D5:1', reed, {brass: squeeze})
     t.save('opera', 0.2)
 
 
@@ -462,6 +558,7 @@ def train():
     t.line(pluck, 'G4:.5 B4:.5 D5:.5 B4:.5 G4:.5 B4:.5 D5:.5 B4:.5 ' * 4 + 'C5:.5 E5:.5 G5:.5 E5:.5 C5:.5 E5:.5 G5:.5 E5:.5 ' * 2 + 'G4:.5 B4:.5 D5:.5 B4:.5 G4:.5 B4:.5 D5:.5 B4:.5 ' * 2, 0.1, 0, 0.4)
     t.beat_(brush, 'x-xxx-xx', .5, 0.13, 0.2)
     t.beat_(kick, 'x-x-', 1, 0.2)
+    t = longer(t, 'C C G G A7 A7 D7 D7', 'E5:1 G5:1 E5:1 C5:1 G5:1.5 E5:.5 C5:2 D5:1 B4:1 D5:1 G5:1 B5:2 G5:2 C#5:1 E5:1 G5:1 E5:1 A5:1.5 G5:.5 E5:2 F#5:1 A5:1 C6:1 A5:1 F#5:1 E5:1 D5:2', squeeze, {slide: reed})
     t.save('train', 0.18)
 
 
@@ -482,6 +579,7 @@ def jelly():
     t.beat_(block, 'x--x--x---x-x---', .5, 0.1, -0.4)
     t.beat_(brush, '-x-x', 1, 0.16, 0.2)
     t.beat_(kick, 'x--xx--x', .5, 0.2)
+    t = longer(t, 'Fmaj Fmaj Em Am7 Dm7 Dm7 G7 G7', 'A5:1 C6:.5 A5:.5 F5:1.5 E5:.5 C5:3 -:1 B5:1 G5:.5 B5:.5 E5:2 C6:1 A5:.5 C6:.5 E5:2 F5:1 D5:.5 F5:.5 A5:2 D6:1 C6:1 A5:1 F5:1 G5:1 B5:.5 D6:.5 F6:2 D6:1 B5:1 G5:1 -:1', ep, {mar: ep})
     t.save('jelly', 0.2)
 
 
@@ -506,19 +604,14 @@ def gameshow():
     t.beat_(snare, '-x-x', 1, 0.13, 0.1)
     t.beat_(kick, 'x-xx', 1, 0.28)
     t.beat_(hat, 'x', .5, 0.05, 0.4)
+    t = longer(t, 'Am Am Em Em F C D7 G7', 'A5:1 C6:.5 A5:.5 E5:2 C5:.5 E5:.5 A5:1 C6:2 B5:1 G5:.5 B5:.5 E5:2 G5:.5 B5:.5 E6:1 B5:2 A5:1 F5:1 C6:1 A5:1 G5:1 E5:1 C5:2 F#5:.5 A5:.5 C6:1 A5:1 F#5:1 G5:1 B5:1 D6:1 F5:1', mar, {brass: reed})
     t.save('gameshow', 0.17)
 
 
 def roller():
     # all skate
     t = Tune(64, 118)
-    ch = 'Am7 Am7 Dm7 Dm7 G7 G7 Cmaj Cmaj Fmaj Fmaj Bdim Bdim E7 E7 Am7 E7'
-    for i, c in enumerate(ch.split()):
-        b = CH[c].split()[0]
-        up = b[:-1] + str(int(b[-1]) + 1)
-        t.line(bass, ''.join(f'{b}:.5 {up}:.5 ' for _ in range(4)), 0.32, i * 4)
-        m = '+'.join(CH[c].split()[1:])
-        t.line(ep, f'-:.5 {m}:.4 -:.6 {m}:.3 -:.7 {m}:.4 -:.6 {m}:.3', 0.11, i * 4, 0.3)
+    back(t, 'Am7 Am7 Dm7 Dm7 G7 G7 Cmaj Cmaj Fmaj Fmaj Bdim Bdim E7 E7 Am7 E7', 4, bass, ep, 0.32, 0.11, 'disco')
     t.line(pad, 'E5:4 C5:4 F5:4 D5:4 D5:4 F5:4 E5:4 G5:4 A5:4 F5:4 F5:4 D5:4 E5:4 G#5:4 A5:4 G#5:4', 0.09, 0, 0)
     t.line(brass, '-:2 E5:.5 G5:.5 A5:1 -:4 -:2 F5:.5 A5:.5 C6:1 -:4 -:2 G5:.5 B5:.5 D6:1 -:4 -:2 E5:.5 G5:.5 B5:1 -:4 ', 0.08, 0, -0.2)
     t.line(brass, 'C6:1.5 A5:.5 F5:2 -:4 B5:1.5 G#5:.5 F5:2 -:4 E5:.5 G#5:.5 B5:.5 D6:.5 E6:2 -:4 C6:.5 A5:.5 E5:1 -:2 B5:.5 G#5:.5 E5:1 -:2', 0.08, 32, -0.2)
@@ -526,6 +619,7 @@ def roller():
     t.beat_(snare, '-x-x', 1, 0.13, 0.1)
     t.beat_(hat, '-x', .5, 0.09, 0.4)
     t.beat_(hat, 'x', .25, 0.02, -0.3)
+    t = longer(t, 'Fmaj Fmaj G7 G7 Em Em Am7 E7', 'A5:1.5 G5:.5 F5:1 C5:1 -:2 A5:1 C6:1 B5:1.5 A5:.5 G5:1 D5:1 -:2 B5:1 D6:1 G5:1.5 E5:.5 B4:2 -:2 E5:1 G5:1 A5:2 C6:1 A5:1 G#5:1 B5:1 D6:1 B5:1', organ, {brass: reed})
     t.save('roller', 0.16)
 
 
@@ -574,6 +668,7 @@ def quarry():
     t.beat_(brush, 'x-xx-x-x', .5, 0.09, 0.3)
     t.beat_(block, '------x-------x-', .5, 0.05, -0.4)
     t.beat_(low_drum, 'x-------', .5, 0.16)
+    t = longer(t, 'Bb Am7 Gm C7 Fmaj D7 Gm C7', 'D5:1 F5:.5 A5:.5 -:1 F5:1 E5:1 G5:.5 E5:.5 -:2 D5:1 A#4:.5 D5:.5 G5:1 -:1 E5:1 G5:.5 E5:.5 A#4:1 -:1 A4:1 C5:.5 E5:.5 A5:2 F#5:1 C5:1 A4:1 -:1 A#4:1 D5:1 G5:1 F5:1 E5:1 C5:1 G4:1 -:1', box, {mar: ep})
     t.save('quarry', 0.2)
 
 
@@ -587,6 +682,7 @@ def weather():
     t.beat_(brush, 'x-x-x-xx', .5, 0.12, 0.2)
     t.beat_(block, 'x--x--x---x-x---', .5, 0.07, -0.4)
     t.beat_(kick, 'x--xx--x', .5, 0.16)
+    t = longer(t, 'Fmaj Fm Em A7 Dm7 Fm Cmaj G7', 'A5:1.5 G5:.5 E5:1 C5:1 G#5:1.5 G5:.5 F5:2 G5:1 B5:1 E5:2 C#5:1 E5:1 G5:1 A5:1 F5:1.5 E5:.5 D5:1 A4:1 C5:1 F5:1 G#5:2 G5:1 E5:1 B4:1 C5:1 D5:1 F5:1 B5:2', mar, {organ: ep, slide: reed})
     t.save('weather', 0.18)
 
 
@@ -599,6 +695,7 @@ def cake():
     t.line(bell, 'C6:1 -:2 G6:1 -:2 ' * 16, 0.05, 0, 0.5)
     t.beat_(kick, 'x--', 1, 0.2)
     t.beat_(snare, '-xx', 1, 0.06, 0.2)
+    t = longer(t, 'Am Am Dm Dm G7 G7 C G7', 'A5:3 C6:2 A5:1 E5:3 C5:3 D5:3 F5:2 A5:1 F5:3 D5:3 B4:2 D5:1 G5:3 F5:2 D5:1 B4:3 E5:1 G5:1 C6:1 G5:3 F5:1 D5:1 B4:1 G4:3', squeeze, {reed: slide})
     t.save('cake', 0.2)
 
 
@@ -610,6 +707,7 @@ def golf():
     t.line(mar, 'B5:1 A5:.5 G5:.5 D5:2 F5:1 G5:.5 B5:.5 D6:2 C6:1 B5:.5 A5:.5 G5:1 E5:1 D#5:1 G5:1 C6:2 B5:1 D6:1 G5:2 E5:1 G5:1 B5:2 A5:1 F#5:.5 A5:.5 C6:1 A5:1 G5:3 -:1', 0.2, 32, 0.1, swing=0.1)
     t.beat_(block, 'x-xx--x-', .5, 0.08, -0.4)
     t.beat_(brush, '-x-x', 1, 0.11, 0.3)
+    t = longer(t, 'C Cm G E7 A7 D7 G D7', 'E5:1 G5:1 C6:1.5 G5:.5 D#5:1 G5:1 C6:2 B5:1 G5:.5 B5:.5 D6:2 B5:1 G#5:1 E5:2 C#5:1 E5:.5 G5:.5 A5:2 F#5:1 A5:1 C6:1 A5:1 B5:1.5 A5:.5 G5:2 F#5:1 A5:1 D5:1 -:1', slide, {reed: mar, mar: reed})
     t.save('golf', 0.18)
 
 
@@ -622,6 +720,7 @@ def socks():
     t.beat_(low_drum, 'x--x--x-', .5, 0.2)
     t.beat_(brush, '--x-x-xx', .5, 0.08, 0.3)
     t.beat_(block, '-x---x--', .5, 0.05, -0.4)
+    t = longer(t, 'F F C C Dm Am Bdim E7', 'A5:1.5 G5:.25 A5:.25 F5:2 C5:1 F5:1 A5:2 G5:1.5 F5:.25 G5:.25 E5:2 C5:1 E5:1 G5:2 F5:1 E5:.5 D5:.5 A4:2 C5:1 B4:.5 A4:.5 E5:2 D5:1 F5:1 B5:1 G#5:1 E5:1 G#4:1 B4:1 -:1', slide, {reed: squeeze, squeeze: reed})
     t.save('socks', 0.2)
 
 
@@ -633,6 +732,7 @@ def clock():
     t.line(squeeze, 'D5:2 F5:1 C5:3 D5:1 A#4:1 G4:1 A4:3 A#4:1 D5:1 F5:1 A5:2 F5:1 G5:1 E5:1 C5:1 F5:3', 0.1, 48, -0.2)
     t.beat_(block, 'xx', .5, 0.045, -0.45)
     t.beat_(hat, '-x', .5, 0.02, 0.45)
+    t = longer(t, 'Dm Am Bb F Gm Dm C7 C7 Dm Am Bb F Gm C7 F C7', 'A5:2 F5:1 E5:3 D5:1 F5:1 A#5:1 A5:3 G5:2 D5:1 F5:3 E5:1 G5:1 A#5:1 G5:3 D6:2 A5:1 C6:3 A#5:2 F5:1 A5:3 A#5:1 G5:1 D5:1 E5:2 G5:1 F5:3 -:3', reed, {box: mar, squeeze: slide})
     t.save('clock', 0.2)
 
 
@@ -644,6 +744,7 @@ def pears():
     t.line(reed, 'E5:1.5 G5:.5 C6:2 D#5:1.5 G5:.5 C6:2 B5:1 G5:1 D5:2 G#5:1 B5:1 E5:2 C#5:1 E5:1 A5:1 G5:1 F#5:1 A5:1 D5:2 B5:1 A5:.5 F#5:.5 G5:2 A5:1 F#5:1 D5:1 -:1', 0.12, 32, 0.1, swing=0.1)
     t.beat_(brush, '-x-x', 1, 0.11, 0.3)
     t.beat_(kick, 'x---x-x-', .5, 0.17)
+    t = longer(t, 'C C G G E7 A7 D7 D7', 'E5:1 G5:.5 E5:.5 C5:1 E5:1 G5:1 C6:1 G5:2 D5:1 G5:.5 B5:.5 D6:1 B5:1 G5:1 D5:1 B4:2 E5:1 G#5:1 B5:1 G#5:1 A5:1 G5:1 E5:1 C#5:1 D5:1 F#5:1 A5:1 C6:1 B5:.5 A5:.5 F#5:1 D5:2', brass, {squeeze: reed, reed: squeeze})
     t.save('pears', 0.19)
 
 
@@ -655,6 +756,7 @@ def exam():
     t.line(mar, 'D6:.5 C#6:.5 D6:.5 A5:.5 F5:1 D5:1 F5:.5 E5:.5 F5:.5 A5:.5 D6:2 E6:.5 D6:.5 C#6:.5 A#5:.5 A5:1 G5:1 F5:1 A5:1 D5:2 A#5:.5 A5:.5 G5:.5 D5:.5 A#4:1 D5:1 C#5:.5 E5:.5 G5:.5 A#5:.5 A5:1 G5:1 F5:1 E5:1 D5:2 A4:1 C#5:1 E5:1 -:1', 0.19, 32, 0.15)
     t.beat_(block, 'x-', .5, 0.09, -0.35)
     t.beat_(block, '--------------xx', .5, 0.05, 0.35)
+    t = longer(t, 'Bb Bb F F Gm Dm E7 A7', 'A#5:.5 -:.5 F5:.5 -:.5 D5:.5 F5:.5 A#5:1 D6:.5 C6:.5 A#5:1 F5:2 A5:.5 -:.5 F5:.5 -:.5 C5:.5 F5:.5 A5:1 C6:.5 A5:.5 F5:1 C5:2 G5:.5 A5:.5 A#5:1 G5:1 D5:1 F5:.5 E5:.5 D5:1 A5:2 G#5:.5 B5:.5 E5:1 D5:1 B4:1 C#5:.5 E5:.5 G5:1 A5:1 -:1', box, {reed: mar, mar: reed})
     t.save('exam', 0.18)
 
 
@@ -667,6 +769,7 @@ def garden():
     t.beat_(kick, 'x-x-', 1, 0.2)
     t.beat_(snare, '-x-x-x-xx', .5, 0.05, 0.2)
     t.beat_(brush, '-x-x', 1, 0.09, 0.3)
+    t = longer(t, 'F F C C F C D7 G7', 'A5:1 C6:1 A5:.5 G5:.5 F5:1 C5:1 F5:1 A5:2 G5:1 E5:.5 G5:.5 C6:1 G5:1 E5:1 D5:.5 E5:.5 C5:2 F5:1 A5:1 C6:1 A5:1 G5:1 E5:1 G5:2 F#5:1 A5:.5 F#5:.5 D5:1 C5:1 B4:1 D5:1 G5:1 F5:1', mar, {brass: reed, reed: brass})
     t.save('garden', 0.19)
 
 
@@ -678,6 +781,7 @@ def orbit():
     t.line(bell, 'G5:1 E5:1 C5:2 E5:1 C5:1 A4:2 A5:1 F5:1 D5:2 B4:1 D5:1 G5:2 A5:1 C6:1 E6:2 G#5:1 C6:1 F6:2 E6:2 B5:2 G5:4', 0.09, 32, 0.25)
     t.line(bass, 'C2:3 G2:1 A2:3 E2:1 D2:3 A2:1 G2:3 D2:1 C2:3 G2:1 A2:3 E2:1 F2:3 C3:1 F2:3 C3:1 ' * 2, 0.24)
     t.beat_(brush, 'x-xx', 1, 0.05, 0.3)
+    t = longer(t, 'Fmaj Em Dm7 Cmaj Fmaj Em Dm7 G7', 'C6:2 A5:2 B5:2 G5:2 A5:2 F5:2 E5:4 A5:1 C6:1 F6:2 E6:2 B5:2 D6:2 A5:2 B5:3 -:1', box, {slide: ep})
     t.save('orbit', 0.2)
 
 
@@ -690,6 +794,7 @@ def balloon():
     t.beat_(brush, '-x-x', 1, 0.11, 0.3)
     t.beat_(kick, 'x-x-', 1, 0.17)
     t.beat_(block, '------x-x-------', .5, 0.07, -0.4)
+    t = longer(t, 'Dm Dm Am Am Bb F G7 C7', 'D5:.5 F5:.5 A5:1 F5:1 D5:1 A5:1 G5:.5 F5:.5 D5:2 C5:.5 E5:.5 A5:1 E5:1 C5:1 E5:1.5 C5:.5 A4:2 A#4:1 D5:1 F5:1 A#5:1 A5:1 F5:1 C5:2 B4:.5 D5:.5 G5:1 F5:1 D5:1 E5:1 G5:1 A#5:1 G5:1', mar, {brass: squeeze, reed: brass})
     t.save('balloon', 0.19)
 
 
@@ -703,6 +808,7 @@ def party():
     t.beat_(kick, 'x--', 1, 0.15)
     t.beat_(brush, '-xx', 1, 0.09, 0.3)
     t.beat_(block, '----x-----xx', .5, 0.05, -0.35)
+    t = longer(t, 'Em Bm C G Am Em D7 D7 Em Bm C G Am D7 G D7', 'E5:1 G5:1 B5:1 F#5:3 E5:1 G5:1 C6:1 B5:3 C6:2 A5:1 B5:3 A5:1 F#5:1 D5:1 C6:3 B5:1 G5:1 E5:1 D5:3 G5:1 E5:1 C5:1 D5:3 A5:1 C6:1 E6:1 D6:2 C6:1 B5:3 A5:3', squeeze, {mar: box, reed: brass})
     t.save('party', 0.19)
 
 
@@ -713,6 +819,7 @@ def lift():
     t.line(mar, 'C5:.5 E5:.5 G5:1 E5:1 G5:1 D5:.5 F5:.5 A5:1 F5:1 A5:1 E5:.5 G5:.5 B5:1 G5:1 B5:1 F5:.5 A5:.5 C6:2 A5:1 B5:1 G5:1 D5:1 G5:1 C6:1 A5:1 E5:2 D6:1 B5:1 F5:1 B5:1 C6:3 -:1', 0.17, 0, 0.1)
     t.line(slide, 'A5:2 F5:1 A5:1 G5:3 E5:1 F5:2 A5:2 G5:1 F5:1 D5:2 E5:2 G5:1 C6:1 A5:2 F5:2 G5:1 F5:1 D5:1 B4:1 C5:4', 0.11, 32, -0.2)
     t.beat_(brush, 'x-xx', 1, 0.07, 0.3)
+    t = longer(t, 'Am7 Em Fmaj Cmaj Dm7 Em Fmaj G7', 'C5:1 E5:1 A5:2 B5:1 G5:1 E5:2 A5:1 C6:1 A5:1 F5:1 G5:3 E5:1 F5:1 A5:1 D5:2 G5:1 B5:1 E5:2 A5:1 C6:1 F6:2 D6:1 B5:1 G5:2', box, {mar: ep, slide: reed})
     t.save('lift', 0.19)
 
 
@@ -724,6 +831,7 @@ def museum():
     t.line(reed, 'B5:1.5 A5:.5 F#5:1 D5:1 G5:1 B5:1 D6:2 A5:1.5 F#5:.5 D5:1 F#5:1 E5:1 C#5:1 A4:2 B4:1 D5:1 G5:1 B5:1 A5:1 F#5:1 D5:2 E5:1 G5:1 F#5:1 E5:1 D5:3 -:1', 0.12, 32, 0.15)
     t.beat_(block, 'x---x-x-', .5, 0.06, -0.35)
     t.beat_(brush, '-x-x', 1, 0.06, 0.3)
+    t = longer(t, 'G G D D Em Bm A7 A7', 'B5:2 G5:1 D5:1 B4:1 D5:1 G5:2 A5:2 F#5:1 D5:1 A4:1 D5:1 F#5:2 G5:1.5 F#5:.5 E5:2 F#5:1 D5:1 B4:2 C#5:1 E5:1 A5:1 G5:1 E5:3 -:1', box, {brass: reed, reed: squeeze})
     t.save('museum', 0.19)
 
 
@@ -744,6 +852,7 @@ def china():
     t.line(box, 'E6:.5 -:.5 B5:.5 -:.5 G5:1 -:1 F#5:.5 G5:.5 B5:1 E5:2 A5:.5 -:.5 C6:.5 -:.5 E6:1 C6:1 B5:.5 A5:.5 F#5:1 D#5:2 E5:.5 G5:.5 B5:.5 E6:.5 D6:1 B5:1 C6:1 G5:1 E5:2 A5:.5 C6:.5 F#5:1 A5:1 C6:1 B5:2 -:2', 0.16, 0, 0.1)
     t.line(reed, 'D5:1 G5:1 B5:1.5 A5:.5 F#5:1 A5:1 D6:2 B5:1 G5:.5 F#5:.5 E5:1 G5:1 C6:1.5 B5:.5 G5:2 A5:1 C6:1 E6:1 C6:1 B5:1 A5:.5 F#5:.5 D#5:1 F#5:1 E5:2 G5:1 B4:1 D#5:2 -:2', 0.12, 32, -0.15)
     t.beat_(block, 'x-------x--x----', .5, 0.05, -0.35)
+    t = longer(t, 'C C G G Am Em F B7', 'E5:.5 G5:.5 C6:1 G5:1 E5:1 C6:.5 B5:.5 G5:1 E5:2 D5:.5 G5:.5 B5:1 D6:1 B5:1 G5:.5 F#5:.5 D5:1 B4:2 C5:.5 E5:.5 A5:1 C6:1 A5:1 B5:.5 A5:.5 G5:1 E5:2 F5:.5 A5:.5 C6:1 A5:1 F5:1 F#5:1 D#5:1 B4:1 -:1', bell, {box: mar, reed: squeeze})
     t.save('china', 0.19)
 
 
@@ -798,6 +907,7 @@ def winter():
     t.line(bell, 'E5:1.5 A5:.5 C6:2 B5:1 G5:1 E5:2 A5:1 C6:1 F5:2 G5:3 -:1 E5:1.5 A5:.5 C6:1 E6:1 D6:1 B5:1 G5:2 A5:1 C6:1 D6:2 B5:3 -:1', 0.09, 0, 0.2)
     t.line(reed, 'G5:2 E5:1 G5:1 B5:2 D5:2 C5:1 E5:1 A5:2 G5:1 F5:1 C5:2 E5:1.5 D5:.5 E5:1 G5:1 F5:1 D5:1 B4:2 A4:1 C5:1 F5:1 A5:1 G5:3 -:1', 0.085, 32, -0.1)
     t.beat_(brush, 'x---x---', 1, 0.05, 0.3)
+    t = longer(t, 'Dm7 Am7 Fmaj Cmaj Dm7 Am7 Bdim E7', 'A5:2 F5:1 D5:1 E5:2 C5:2 A5:1 C6:1 F5:2 G5:3 -:1 D5:1 F5:1 A5:2 C6:2 A5:1 E5:1 F5:1 D5:1 B5:2 G#5:3 -:1', ep, {bell: box, reed: slide})
     t.save('winter', 0.18)
 
 
@@ -810,6 +920,10 @@ def you():
     t.line(box, 'A5:2 C6:1 G5:3 F5:2 A5:1 E5:3 D5:1 F5:1 A#5:1 C6:1 A#5:1 G5:1 F5:3 -:3', 0.13, 72, 0.25)
     t.line(pad, 'A3+C4+F4:6 F3+A3+D4:6 D4+F4+A#4:6 C4+F4+A4:6', 0.04, 72, -0.2)
     t.save('you', 0.18)
+
+
+# how loud each of them is when it has the tune
+USUAL = {slide: 0.15, mar: 0.22, reed: 0.12, brass: 0.1, box: 0.18, bell: 0.09, organ: 0.085, ep: 0.16, squeeze: 0.1, pluck: 0.2, wob: 0.2, pizz: 0.22}
 
 
 # ------------------------------------------------------------ and noises
@@ -866,10 +980,138 @@ def bone():
     put('sounds', 'mwap', 0.42 * low(blow(t, 233.0 * (1 - 0.05 * np.exp(-t * 14)), 0.1), 2600) * np.minimum(1, t / 0.05) * np.minimum(1, (0.8 - t) / 0.3))
 
 
-ALL = [title, motel, evening, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, party, lift, museum, beacon, china, bag, eleven, sea, moon, winter, you, noises, cats, bone]
+def loudness(x, whole):
+    """The weighting that broadcasters use, done on the spectrum. whole: all of it, not only the loudest third of a second."""
+    f = np.fft.rfftfreq(len(x), 1 / R)
+    z = np.exp(-2j * np.pi * f / 48000)
+    h = (1.53512485958697 - 2.69169618940638 * z + 1.19839281085285 * z ** 2) / (1 - 1.69065929318241 * z + .73248077421585 * z ** 2)
+    h *= (1 - 2 * z + z ** 2) / (1 - 1.99004745483398 * z + .99007225036621 * z ** 2)
+    k = np.fft.irfft(np.fft.rfft(x) * h, len(x)) ** 2
+    if not whole:
+        n = min(len(k), int(.35 * R))
+        c = np.cumsum(np.r_[0, k])
+        k = (c[n:] - c[:-n]).max() / n
+    return -.691 + 10 * np.log10(np.mean(k) + 1e-12)
+
+
+def nearby():
+    """What goes on and on beside one thing or another. game/earshot.gd says where. They go round and round."""
+    def ring(x, over=.4):
+        k = int(over * R)
+        up = np.linspace(0, 1, k) ** .5
+        y = x[:-k].copy()
+        y[:k] = y[:k] * up + x[-k:] * up[::-1]
+        return y
+    def drop(x, at, y, vol):  # what runs over the end comes round again
+        i = np.arange(len(y)) + int(at * R)
+        np.add.at(x, i % len(x), y * vol)
+    s = {}
+    t = tt(6.4)
+    s['wash'] = ring(low(noise(len(t)), 260) * (.65 + .35 * np.sin(2 * np.pi * 1.25 * t)) + .1 * np.sin(2 * np.pi * 50 * t) + low(high(noise(len(t)), 500), 1500) * .5 * np.maximum(0, np.sin(2 * np.pi * .625 * t)) ** 3)
+    n = np.zeros(int(4 * R))  # a wheel that's freewheeling, and a tire
+    x = tt(.012)
+    for i in range(64):
+        drop(n, i / 16 + rng.uniform(0, .003), np.sin(2 * np.pi * 2600 * x) * np.exp(-x * 500), rng.uniform(.12, .2))
+    s['wheels'] = n + ring(low(noise(int(4.4 * R)), 480)) * .35
+    t = tt(4)
+    s['mains'] = sum(a * np.sin(2 * np.pi * 60 * k * t) for k, a in ((1, .3), (2, 1), (4, .35), (6, .16), (10, .05))) * (1 + .06 * np.sin(2 * np.pi * .5 * t))
+    n = np.zeros(int(8 * R))  # somebody else's high score
+    for at, notes in ((0, 'C5 E5 G5 C6'), (1.5, 'A4 A4 C5'), (3, 'G5 E5 C5 G4'), (4.75, 'D5 F5 A5'), (6.25, 'C5 G4 C5')):
+        for k, m in enumerate(notes.split()):
+            drop(n, at + k * .125, low(chip(hz(m), .1), 2600), .2)
+    s['bleeps'] = n
+    t = tt(5)  # the pool, going up an inch and down an inch
+    n = ring(low(noise(int(5.4 * R)), 500)) * (.35 + .3 * np.sin(2 * np.pi * t / 2.5) + .2 * np.sin(2 * np.pi * t * .6))
+    for i in range(16):
+        x = tt(rng.uniform(.06, .16))
+        f = rng.uniform(260, 620)
+        drop(n, rng.uniform(0, 5), np.sin(2 * np.pi * (f + f * 2 * x) * x) * np.hanning(len(x)), rng.uniform(.02, .06))
+    s['lapping'] = n
+    n = np.zeros(int(6 * R))  # eight needles on a roll of paper
+    for i in range(48):
+        x = tt(rng.uniform(.06, .16))
+        drop(n, i / 8 + rng.uniform(0, .05), high(low(noise(len(x)), 3600), 1400) * np.hanning(len(x)), rng.uniform(.3, .9))
+    s['needles'] = n
+    t = tt(10)  # something a very long way down: in, and out
+    s['gap'] = ring(low(noise(int(10.4 * R)), 300) + low(high(noise(int(10.4 * R)), 300), 900) * .35) * (.12 + .88 * np.sin(np.pi * t / 5) ** 2)
+    # the one record there is. It stops where it always stops, thinks about it, and goes back to the start. Later there's another line
+    line = 'E5:2 G5:1 D5:3 C5:2 E5:1 B4:3 A4:1 C5:1 F5:1 E5:3 D5:1 F5:1 A5:1 '
+    for k, tune, beats in (('juke', line + 'G5:3', 24), ('juke_b', line + 'G5:3 E5:2 G5:1 D6:3 C6:2 E5:1 G5:3', 36)):
+        x = Tune(beats + 9, 72)
+        x.line(box, tune, .2)
+        for i, b in enumerate('C4 B3 A3 G3 F3 E3 D3 G3 C4 B3 A3 G3'.split()[:beats // 3]): x.line(box, f'{b}:1 -:1 -:1', .09, i * 3)
+        n = x.L + x.R
+        s[k] = low(high(n, 240), 3200) + low(noise(len(n)), 2000) * .003  # it's an old speaker
+    for k, x in s.items():
+        for _ in range(5):
+            x = np.tanh(x * 10 ** ((-20 - loudness(x, True)) / 20) / .9) * .9
+        put('sounds', k, x)
+    t = tt(.9)  # a balloon, and a carpet
+    x = high(noise(len(t)), 900) * (rng.random(len(t)) > .985) * 6
+    x = (low(x, 6000) + high(noise(len(t)), 1500) * .35) * np.minimum(1, t / .02) * (1 - t / .9) ** 1.5
+    put('sounds', 'crackle', np.tanh(x / np.abs(x).max() * 3) * .6)
+
+
+def outside():
+    """What there is to hear in a dream, behind the music. As loud as the other backgrounds, and they go round and round."""
+    L = 24
+    k = int(1.5 * R)
+    def ring(x):
+        up = np.linspace(0, 1, k) ** .5
+        y = x[:-k].copy()
+        y[:k] = y[:k] * up + x[-k:] * up[::-1]
+        return y
+    def n(lo, hi):
+        x = low(noise(L * R + k), hi)
+        x = ring(high(x, lo) if lo else x)
+        return x / x.std()
+    t = tt(L)
+    def slow(*every): return sum(np.sin(2 * np.pi * i * t / L + 2 * i) for i in every) / len(every)
+    s = {}
+    wave = np.maximum(0, np.sin(np.pi * t / 8)) ** 2 + .7 * np.maximum(0, np.sin(np.pi * (t / 6 + .35))) ** 4
+    s['airsea'] = n(0, 260) * (.35 + .3 * wave) + n(700, 3200) * .3 * wave ** 1.5
+    s['airwind'] = n(0, 220) * (.6 + .3 * slow(2, 3)) + n(280, 520) * .4 * np.maximum(0, .5 + .7 * slow(1, 3, 5)) + n(700, 950) * .09 * np.maximum(0, slow(2, 5))
+    x = n(0, 180) + n(300, 900) * .12
+    c = tt(.09)
+    for i in range(20):  # da-dum, da-dum
+        for d, v in ((0, 1.6), (.17, 1.2), (.52, .5), (.69, .4)):
+            at = int((i * 1.2 + d) * R)
+            np.add.at(x, np.arange(at, at + len(c)) % len(x), (np.sin(2 * np.pi * 95 * c) * 2 + low(noise(len(c)), 1400)) * np.exp(-c * 45) * v)
+    s['airtrain'] = x
+    x = n(900, 5200) * .5 + n(0, 400) * .25
+    for i in range(700):
+        c = tt(rng.uniform(.01, .03))
+        drop = np.sin(2 * np.pi * rng.uniform(900, 2600) * c) * np.hanning(len(c)) * rng.uniform(.3, 1.6)
+        np.add.at(x, (np.arange(len(c)) + rng.integers(0, len(x))) % len(x), drop)
+    s['airrain'] = x
+    for name, x in s.items(): put('sounds', name, np.tanh(x / np.sqrt((x ** 2).mean()) * .06))
+
+
+def edges():
+    """Two that ended with a click, because they stopped in the middle."""
+    for name in ('honk', 'beep'):
+        x, _ = soundfile.read(os.path.join(ROOT, 'sounds', name + '.ogg'))
+        k = int(.03 * R)
+        x[-k:] *= np.linspace(1, 0, k) ** 2
+        x[:int(.003 * R)] *= np.linspace(0, 1, int(.003 * R))
+        put('sounds', name, x)
+
+
+def levels():
+    """How loud everything is, the loudest first."""
+    for folder in ('sounds', 'music'):
+        said = []
+        for f in os.listdir(os.path.join(ROOT, folder)):
+            if f.endswith('.ogg'):
+                x, _ = soundfile.read(os.path.join(ROOT, folder, f), always_2d=True)
+                said.append((loudness(x.mean(1), folder == 'music'), f[:-4]))
+        for v, f in sorted(said, reverse=True): print(folder, f, round(v, 1))
+
+
+ALL = [title, motel, motel_b, motel_c, evening, evening_b, evening_c, breakfast, luggage, laundry, dog, phones, opera, hallway, tide, train, jelly, mountain, gameshow, roller, library, choir, quarry, weather, cake, golf, socks, clock, pears, exam, garden, orbit, balloon, party, lift, museum, beacon, china, bag, eleven, sea, moon, winter, you, noises, cats, bone, nearby, outside]
 if __name__ == '__main__':
     want = sys.argv[1:]
-    for f in ALL:
-        if not want or f.__name__ in want:
+    for f in ALL + [edges, levels]:
+        if not want and f in ALL or f.__name__ in want:
             rng = np.random.default_rng(zlib.crc32(f.__name__.encode()))
             f()

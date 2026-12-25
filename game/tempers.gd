@@ -18,7 +18,7 @@ const ALL := {
 		"sweet": ["{b}'s my best friend. I've printed it. It's official now."],
 		"yes": ["HA! Can I use that? I'm using that. I'm going to go and tell {b}.", "That's going in the funnies. All right. All RIGHT. I'll go and see {b}."], "no": ["You're not saying anything. Is that off the record? What's off the record? TELL ME.", "This is a very quiet interview."]},
 	"lift": {"love": "plain", "hate": "tea",
-		"pals": ["{b} calls down, sugar, and we don't say anything. We just hold the line a bit.", "I put a call through for {b}, and stayed on, and nobody minded. Nobody's ever not minded."],
+		"pals": ["{b} calls the desk, sugar, and we don't say anything. We just hold the line a bit.", "I put a call through for {b}, and stayed on, and nobody minded. Nobody's ever not minded."],
 		"row": ["{b} said \"put me through to somebody else\". I AM somebody else.", "I've put {b} on hold. In my head. There's music."],
 		"sweet": ["I know everybody's extension, sugar. {b}'s is the only one I dial with my eyes shut.", "{b} said \"good morning, Nell\". I said \"which floor?\" I don't know WHY."],
 		"yes": ["Well, that's plain enough. Going down, sugar. {b}'s door.", "Nobody ever just SAYS it. Thank you. I'll call. No, I'll walk. No, I'll call, and THEN walk."], "no": ["I've had nine cups, sugar. If I have another I'll be able to hear colors.", "That's kind. It's got a skin on it. So have I."]},
@@ -65,7 +65,7 @@ const ALL := {
 	"opera": {"love": "joke", "hate": "quiet",
 		"pals": ["{b} came to my rehearsal! {b} was asleep, but {b} CAME!", "I have taught {b} to bow. We bow to each other over breakfast. The toast goes cold. It's worth it."],
 		"row": ["{b} said \"it's a bit loud\". It's OPERA! It's a bit loud ALL OVER!", "I am not speaking to {b}. I'm SINGING at {b}. It's different. It's worse."],
-		"sweet": ["I sang under {b}'s window. It was the wrong window. A very nice man came down. I sang it AGAIN.", "I've got a flower in my teeth. I've had it in since ten. {b}'s late up."],
+		"sweet": ["I sang under {b}'s window. It was the wrong window. A very nice man came out. I sang it AGAIN.", "I've got a flower in my teeth. I've had it in since ten. {b}'s late up."],
 		"yes": ["HA! Oh, you villain. Oh, that's gone right in. Where are they? I shall go down on one KNEE!", "Again! Tell it again! No, I'll tell {b}! I'll do it in a VOICE!"], "no": ["You've gone QUIET. Was it my entrance?", "Is that a pause? Whose line is it?"]},
 	"tide": {"love": "quiet", "hate": "joke",
 		"pals": ["{b} held my towel. The whole forty laps. You don't know what that MEANS to a swimmer.", "Taught {b} to float. {b} went very quiet, and then {b} said, \"Is this allowed?\""],
@@ -104,7 +104,7 @@ const ALL := {
 		"yes": ["See, THAT'S dialogue. Nobody ever just SAYS it. I'll go and say it.", "Cut the middle, get to the point. Yes. I'd have told me the same."], "no": ["You can't just leave a blank page there. What am I supposed to put on it?", "Is that symbolism? I'm done with symbolism."]},
 	"choir": {"love": "tea", "hate": "quiet",
 		"pals": ["{b} sang the low bit, dear, and I did the high bit, and the ice machine came in on the chorus.", "I've done {b} a pair of mittens. {b}'s only small in the thumb."],
-		"row": ["I said \"lovely morning\", and {b} said \"is it\". Well, it WAS, dear.", "{b} said I was flat. I'm eighty-four. I'm allowed to be flat."],
+		"row": ["I said \"lovely morning\", and {b} said \"is it\". Well, it WAS, dear.", "{b} said I was flat. I'm eighty-one. I'm allowed to be flat."],
 		"sweet": ["{b} turned up my hearing aid for me. Very gently. I heard a bird.", "I've had my hair done. Don't tell {b} it was on purpose."],
 		"yes": ["Ooh, you've used the pot. You can taste a pot. I'll take one to {b}, dear.", "There. That's better. I couldn't tell you what was wrong, now. It's gone down with the cookie."], "no": ["Pardon? ...Pardon? ...Oh, you didn't SAY anything.", "Speak up, dear. You're just standing there with your face."]},
 	"quarry": {"love": "quiet", "hate": "joke",
@@ -144,7 +144,7 @@ const ALL := {
 		"yes": ["HA! How much for that one? I could sell that one! Hold on, I'll try it on {b}!", "That's worth four dollars. I'd pay it. I'd pay it and give {b} the change."], "no": ["You're not saying anything. Is this haggling? Are we HAGGLING?", "...Eleven. ...Ten. ...All right, NINE."]},
 	"exam": {"love": "plain", "hate": "joke",
 		"pals": ["{b} let me attach a wire. Just the one. It is the nicest thing anybody has done for me in a laboratory.", "I have run the figures. {b} and I are friends. There is a margin of error, and we are having lunch in it."],
-		"row": ["{b} touched the needles. I have thirty years of a line, and now it has a DOG in it.", "I am not upset with {b}. I have measured it. I am a seven."],
+		"row": ["{b} touched the needles. I have eleven years of a line, and now it has a DOG in it.", "I am not upset with {b}. I have measured it. I am a seven."],
 		"sweet": ["My pulse goes up when {b} is in the room. I have repeated the experiment. I have repeated it nine times today.", "{b} asked if I dream. I ask everybody that. Nobody has ever asked ME."],
 		"yes": ["Good. Clear. That is a finding. I will act on it at once.", "Yes. I was in error. I will write to {b}. I will not include a graph."], "no": ["I am told that is humor. I have written it down, to look at later.", "Why was the bishop in the bath? There is no control bishop."]},
 	"garden": {"love": "tea", "hate": "quiet",
@@ -166,7 +166,7 @@ const ANYBODY := {
 const EH := ["Mm. Maybe.", "I'll have a think.", "I see. I see. ...Is that what I look like?", "Well. It's good of you to say."]
 const NEW := ["That's {b}, isn't it? We've said \"morning\". Twice, now.", "{b}'s next door but one. Nice slippers. That's all I know.", "I nearly said something to {b}. I had it all ready. It was going to be \"hello\"."]
 const TELLERS := {"Otis": ["I'm on nights. I see things. I see {a}, and I see {b}.", "I've had to buy more string."], "Maureen": ["You'll have noticed {a} and {b}. I don't say anything. I put them at the same end.", "It's none of my business, love, so I'll be quick."],
-	"Nell": ["{a} called down at two in the morning, to ask if {b} had called down.", "I put {a} through to {b} last night. I didn't listen. I had my ear on it, but I wasn't listening."], "Pim": ["I've got a SOURCE on {a} and {b}. It's a window.", "Can I quote you about {a} and {b}? I already have."],
+	"Nell": ["{a} called the desk at two in the morning, to ask if {b} had called.", "I put {a} through to {b} last night. I didn't listen. I had my ear on it, but I wasn't listening."], "Pim": ["I've got a SOURCE on {a} and {b}. It's a window.", "Can I quote you about {a} and {b}? I already have."],
 	"Kit": ["{b} bought a card. It was blank. {b} stood there and looked at the blank bit.", "I had {a} in, and then I had {b} in. They both looked at the same mug."]}
 
 ## What went on in the night.
@@ -196,7 +196,7 @@ const MADE := [
 	["It all goes in a pot. It goes on to boil. It sings.", "It's soup, or it's a choir.", "You have to eat it to find out. {b}'s going first.", "{a} and {b} have made a soup you can hum."],
 	["They wire it up to a bell. They both hold their breath. It goes DING, and a small door opens, and there's a cookie.", "It's taken us all NIGHT.", "There was a cookie in the tin, as well. But this one's EARNED.", "{a} and {b} have invented a way of getting a cookie. It takes nine hours."],
 	["They hang it from the ceiling. It turns around. It's terrible, and you can't stop looking at it.", "It's called \"Us\".", "It's called \"Untitled\". ...No, all right. It's called \"Us\".", "{a} and {b} have done some art. June's been asked to be gentle."],
-	["It's a hat. It's for two people. You both have to want to go the same way.", "I'm the left.", "I'm the left as WELL.", "{a} and {b} came down to breakfast in one hat."],
+	["It's a hat. It's for two people. You both have to want to go the same way.", "I'm the left.", "I'm the left as WELL.", "{a} and {b} came to breakfast in one hat."],
 	["They slip it all under the door, a bit at a time. There's a thank you from the other side.", "Who IS it, in there?", "I thought YOU knew!", "{a} and {b} have a pen pal. It's a cupboard."]]
 
 ## Who's still here on Monday, so that nobody waves Bev off on a bus.

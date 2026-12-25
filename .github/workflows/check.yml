@@ -38,12 +38,16 @@ jobs:
         run: tools/package.sh
       - name: Menus, controller, small games, saving and loading
         run: |
-          timeout 330 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
+          timeout 540 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn 2>&1 | tee hands.log
           grep -q "HANDS PASSED" hands.log && ! grep -q "SCRIPT ERROR" hands.log
       - name: Guests with a surprise at the door, and the late small games on every setting
         run: |
-          HOME=$(mktemp -d) timeout 330 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn -- --only=harder,doorsteps 2>&1 | tee more.log
+          HOME=$(mktemp -d) timeout 540 godot --headless --fixed-fps 60 --path game res://tests/hands.tscn -- --only=harder,doorsteps,errands 2>&1 | tee more.log
           grep -q "HANDS PASSED" more.log && ! grep -q "SCRIPT ERROR" more.log
+      - name: No sound's stuck, cut off or missing
+        run: |
+          HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/ears.tscn 2>&1 | tee ears.log # as long as it takes to hear them, so no --fixed-fps
+          grep -q "EARS PASSED" ears.log && ! grep -q "SCRIPT ERROR" ears.log
       - name: Something with no manners presses everything
         run: |
           for s in 21 22; do

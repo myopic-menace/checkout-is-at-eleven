@@ -24,7 +24,7 @@ func _init() -> void:
 	so_far = "The Night Off, three: gave winter a first snow of its own."
 	paper = ["THE YAWNER. Wrap up.", "WINTER ARRIVES, STANDS OUTSIDE.", "\"NO, NO, I'M FINE HERE,\" it says.", "Weather: see above."]
 	since = {"Dotty": "I've put my name down for next year, dear. For the FIRST day. I'm going to be up for it.", "June": "I have skated on the pool. The edge was clean, the ice was honest, and somebody had left a chair out. Eleven.", "Aldo": "I got snowed on! I didn't burn! I didn't burn even a LITTLE!", "Bev": "I've had a postcard from it, hon. It melted. I got the gist.",
-		"Walt": "I've got a shovel. I've had it for thirty years. I was so happy that I cried on it, and it froze.", "Mae": "I kept a stew back. You don't get to do a stew like that in May.", "Kit": "The snow globes were all beside themselves. They've got somebody to look up to.", "Pim": "I made a snow REPORTER. It's got my hat. It's still got my hat.",
+		"Walt": "I've got a shovel. I've had it for thirty years. I was so happy that I cried on it, and it froze.", "Mae": "I kept a stew back. You don't get to do a stew like that in summer.", "Kit": "The snow globes were all beside themselves. They've got somebody to look up to.", "Pim": "I made a snow REPORTER. It's got my hat. It's still got my hat.",
 		"Doris": "There's a sheet missing. I looked out, and it was lying on the hill, and I thought, no. It suits you.", "Sol": "(whispering) They go white, in the winter. The pillows. I'd never been able to tell."}
 
 
@@ -165,7 +165,7 @@ func build() -> void:
 	for i in 22:
 		var q := Vector2(4.0 + fmod(i * 23.9, 64.0), 5.0 + fmod(i * 15.7, 44.0))
 		if q.distance_to(Vector2(38, 40)) > 12.0 and q.distance_to(Vector2(22, 32)) > 9.0 and q.y < 46.0 and not _by_things(q): add("pine", q.x, q.y, i * 40, {"n": i % 3}, {"solid": true, "s": 1.1})
-	for i in 7: add("x_drift", [4.0, 28.0, 46.0, 66.0, 30.0, 68.0, 20.0][i], [30.0, 50.0, 48.0, 44.0, 13.0, 8.0, 46.0][i], i * 50, {}, {})
+	for i in 7: add("x_drift", [4.0, 28.0, 46.0, 71.0, 21.0, 77.0, 20.0][i], [30.0, 50.0, 48.0, 42.0, 14.0, 10.0, 46.0][i], i * 50, {}, {})
 	add("radio", 45.0, 38.0, 200, {}, {"id": "radio", "name": "A radio", "s": 2.2, "look": "It's warming up. So's the man in it."})
 	add("x_drift", 33.0, 18.4, 0, {}, {"id": "sled", "name": "A sled", "s": 0.6, "look": "There's a sled in it. It's been waiting since last year."})
 	p.things["sled"].reach = 2.2
@@ -259,7 +259,7 @@ func _mitt(id: String) -> void:
 
 
 func _radio(_id: String) -> void:
-	Sound.play("static", -14.0)
+	Sound.play("crackle", -14.0)
 	await g.talk(["It crackles. Somebody rustles a very long piece of paper.", "\"...and it's six o'clock, and well, folks. Have you looked out of your window?\"", "\"I've got the list here. Number Four Elementary: closed. Pine Street: closed. Saint Agnes: closed. The dentist: CLOSED.\""])
 	Sound.play("cheer", -14.0, 1.4)
 	await g.talk(["A long way off, in one of the houses, there's a noise. It's a very high noise. It goes on for some time.", ["Winter", "What's that? Is somebody hurt?"], ["You", "No."], "There's another. There's one over there. They're going off all down the valley, like kettles.", ["Winter", "...I'd better go. That'll be the shovels."], ["You", "Stay there. Don't move. I'm going to have a look."]])
@@ -331,6 +331,6 @@ func _bye(_id: String) -> void:
 	await g.talk([["Winter", "I got SNOW in my EAR."], ["You", "How was it?"], ["Winter", "It was COLD!"], "They're laughing. It sounds like a pond.", ["Winter", "I'd better go. I've got a town in Vermont that thinks it's gotten away with it."], ["Winter", "I'm going to do it in the night, the same. And then I'm going to sit on a wall. I'm going to stay for the windows."]])
 	g.give("globe_winter")
 	g.tip(12.25)
-	await g.talk(["They've left the scarf. It's around the neck of the snowman, outside Room 12. It's June in every direction, and he doesn't have so much as a drip.", ["Winter", "Do you know, you're the first one who's never said it to me. \"Thank goodness that's over.\""], ["You", "I was asleep."], ["Winter", "No, you weren't. You were up. You're always up. I've seen your light."],
+	await g.talk(["They've left the scarf. It's around the neck of the snowman, outside Room 12. It's summer in every direction, and he doesn't have so much as a drip.", ["Winter", "Do you know, you're the first one who's never said it to me. \"Thank goodness that's over.\""], ["You", "I was asleep."], ["Winter", "No, you weren't. You were up. You're always up. I've seen your light."],
 		["Winter", "I've done every house there is. I know who's in, and who's asleep. When do YOU stop?"], "It isn't a hard question. You just can't think of the answer."])
 	await s.nights.finish()
