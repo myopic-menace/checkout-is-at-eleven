@@ -5,7 +5,6 @@ var s: Story
 var g: Game
 var p: Place
 var _made: Array[Node3D] = []
-var _hour := 0.0
 
 
 func _init(story: Story) -> void:
@@ -17,11 +16,10 @@ func _init(story: Story) -> void:
 const ALL := {1: "_row", 2: "_bus", 3: "_cord", 4: "_line", 5: "_tuck", 6: "_marks", 7: "_ice", 8: "_far", 9: "_lean", 10: "_cross", 11: "_toe", 12: "_loose", 13: "_fern", 14: "_cocoa"}
 
 
-## With the picture dark already, and it's left dark after.
+## With the picture dark already, and it's left dark after. It stays late: the clock never goes back.
 func play() -> void:
 	if not ALL.has(G.day) or G.place != "town" or s.rounds.sandbox.on(): return
 	p = g.place
-	_hour = G.hour
 	G.hour = 23.0
 	g.stage.relight()
 	g.ui.goal_box.modulate.a = 0.0
@@ -36,7 +34,6 @@ func play() -> void:
 	_made.clear()
 	g.ui.goal_box.modulate.a = 1.0
 	g.cam_back()
-	G.hour = _hour
 	s.town._part = "" # and everybody's put back where they were
 
 
