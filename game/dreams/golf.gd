@@ -407,6 +407,7 @@ func _thru(_id: String) -> void:
 	if i == 0:
 		g.walk(g.you, BIG + Vector3(1.6, 0, -3.4), 4.0)
 		await g.wait(0.8)
+		g.you.face_to(BIG)
 		g.you.pose = "push"
 	await g.talk([["You lean. It thinks about it. Then it goes."], [["You", "THAT'S GOOD!"], "It goes off over the valley, good, good, good. There's a wait.", "Then there's a big sigh of relief. It's warm, and it's got some leaves in it. It rolls the ball in."], ["You both stand back, with your hands folded, being polite.", "It gets breezy. It's only from the one side. Lou holds her hat on. Somebody's BLOWING."]][i])
 	var b := node("big")
