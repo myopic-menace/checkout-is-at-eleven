@@ -49,7 +49,7 @@ func build() -> void:
 	p.things["@The Moon"].fix = true
 	add("d_washer", 60.4, 21, 0, {"c": "8a8ab0", "n": 1, "w": "c8c8e0"}, {"s": 1.6, "solid": true})
 	being("The Sock", 64.6, 22.6, 45, 1.3)
-	for i in 3: add("d_stain", [18, 40, 52][i], [20, 17, 28][i], i * 70, {"n": i}, {"id": "stain%d" % i, "name": "A stain", "fix": true, "free": true, "s": 1.8, "look": "It's a nebula. It's also a stain. It's a matter of who's looking."}); p.things["stain%d" % i].reach = 3.4
+	for i in 3: add("d_stain", [18, 40, 52][i], [20, 17, 28][i], i * 70, {"n": i}, {"id": "stain%d" % i, "name": "A stain", "fix": true, "free": true, "s": 1.8, "look": ["It's a nebula. It's also a stain. It's a matter of who's looking.", "It's about nine light years across. It's gravy.", "It's got a little ring around it, where somebody dabbed at it, and gave up, in about the Ice Age."][i]}); p.things["stain%d" % i].reach = 3.4
 	for i in 7: add("d_basket", [22, 46, 26, 54, 36, 14, 42][i], [32, 22, 14, 14, 40, 38, 44][i], 0, {"n": i}, {"s": 1.5, "solid": true})
 	for i in 9: add("d_suds", [16, 32, 40, 14, 49, 31, 56, 22, 36][i], [13, 12, 12, 26, 11, 32, 34, 27, 46][i], i * 50, {}, {"s": 1.4})
 	for i in 60: add("d_star", fmod(i * 17.7, 74.0) - 6.0, fmod(i * 11.3, 60.0) - 8.0, i * 40, {"c": ["ffe08a", "8af0ff", "ffa0e0"][i % 3], "s": 0.8}, {"y": 5.0 + (i % 6) * 1.5 if i % 3 else -3.0})
@@ -155,6 +155,14 @@ func _stain(id: String) -> void:
 	gone(id)
 	await g.wait(0.4)
 	g.bark(["It fades to a nice clean dark. It's a funny shape, for a stain. It had a HEEL.", "Out it comes. The night's lemon scented now. That one had toes.", "Gone. That's three stains, and they were all of them a left foot."][clampi(so_many("laundry_stains"), 0, 2)])
+	if so_many("laundry_stains") == 0: _from_the_board()
+
+
+## It's got nothing to do up there but watch.
+func _from_the_board() -> void:
+	if g.robot: return
+	await g.wait(5.0)
+	if g.place == p and g.busy == 0 and G.step_id == "laundry_stains": g.bark("\"You've missed a BIT,\" somebody calls, from the ironing board. It's The Moon. \"I can see EVERYTHING from up here. I used to do it for a living.\"")
 
 
 func _moon(_id: String) -> void:

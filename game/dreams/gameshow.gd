@@ -221,12 +221,94 @@ func _gold(_id: String) -> void:
 	Sound.play("creak", -4.0, 0.7)
 	g.cam(Vector3(48, 3, 13), 16.0)
 	slide(node("door_gold"), Vector3(48, -12.6, 10.0), 2.0)
+	g.walk(g.you, Vector3(51.4, 0, 17.6), 3.0)
 	await g.wait(1.4)
 	node("behind2").visible = true
-	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he off?\" and somebody else says, \"He's right off.\"",
-		"And a very small Burt, who isn't asleep at all, gets picked up, and carried in out of the rain.", ["Burt", "I was pretending."], ["Burt", "I was seven. I could've walked. I was PRETENDING, so he'd carry me."], ["You", "How long was it?"], ["Burt", "From the car to the front door? It's about eleven seconds."]])
+	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he off?\" and somebody else says, \"He's right off.\""])
+	await _home()
+	await g.talk(["And a very small Burt, who isn't asleep at all, gets picked up, and carried in out of the rain.", ["Burt", "I was pretending."], ["Burt", "I was seven. I could've walked. I was PRETENDING, so he'd carry me."], ["You", "How long was it?"], ["Burt", "From the car to the front door? It's about eleven seconds."]])
 	Sound.music("gameshow")
 	g.cam_back()
+
+
+## From the car to the front door, in the rain. It takes as long as he says it did.
+func _home() -> void:
+	if g.robot: return
+	g.ui.quiet()
+	var se: float = p.light.get("se", 0.85)
+	p.glow = 0.16
+	p.light["se"] = 0.12
+	g.stage.relight()
+	var all: Array[Node3D] = []
+	var car := add("car", 48.0, 11.5, 0, {"c": "b0845a"}, {"s": 1.15, "free": true})
+	var lit := OmniLight3D.new() # the one in the roof, that comes on with the door
+	lit.position = Vector3(-1.9, 1.5, -0.2)
+	lit.light_color = Color("ffd890")
+	lit.light_energy = 0.0
+	lit.omni_range = 5.0
+	car.add_child(lit)
+	var step := add("d_ajar", 40.2, 18.6, 45, {"c": "ffc070"}, {"s": 1.35, "free": true})
+	all.append_array([car, step])
+	var wet := StandardMaterial3D.new()
+	wet.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	wet.albedo_color = Color("8ab0d8")
+	var drop := BoxMesh.new()
+	drop.size = Vector3(0.035, 0.6, 0.035)
+	drop.material = wet
+	for i in 110:
+		var n := MeshInstance3D.new()
+		n.mesh = drop
+		n.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		p.add_child(n)
+		var at_ := Vector3(35.0 + fmod(i * 7.31, 17.0), 0, 12.0 + fmod(i * 4.77, 13.0))
+		n.position = at_ + Vector3(0, 9.0, 0)
+		var r := n.create_tween().set_loops()
+		r.tween_property(n, "position:y", 0.9, 0.55 + (i % 5) * 0.04).from(9.0 + fmod(i * 1.7, 5.0))
+		all.append(n)
+	g.cam(Vector3(44.2, 0.4, 17.6), 13.0)
+	slide(car, Vector3(48.0, car.position.y, 16.6), 1.3)
+	await g.wait(1.4)
+	Sound.play("clunk", -6.0, 0.7)
+	lit.light_energy = 5.0
+	var dad := Person.make("Somebody", {"skin": "ecbca0", "hair": "6a5a48", "hair_style": "short", "top": "8a6a4a", "legs": "4a5068", "shoes": "2a2020"})
+	var kid := Person.make("Somebody", {"skin": "ecbca0", "hair": "8a7a68", "hair_style": "spike", "top": "8ac0e8", "legs": "8ac0e8", "shoes": "f0f0f0", "tall": 0.62})
+	p.add_child(dad)
+	dad.set_meta("always", true)
+	dad.position = Vector3(46.2, p.floor_at(Vector3(46.2, 0, 16.4)), 16.4)
+	dad.turn(PI * 1.5, true)
+	dad.add_child(kid)
+	kid.scale = Vector3.ONE * 0.62
+	kid.position = Vector3(0.08, 0.98, 0.3)
+	kid.rotation = Vector3(0.25, PI, 0.12)
+	kid.pose = "asleep"
+	var on := OmniLight3D.new()
+	on.position = Vector3(0, 2.6, 1.0)
+	on.light_color = Color("ffd8a8")
+	on.light_energy = 1.6
+	on.omni_range = 4.0
+	dad.add_child(on)
+	all.append(dad)
+	g.cam(Vector3(43.4, 0.6, 17.4), 6.0)
+	await g.wait(0.8)
+	var go := dad.create_tween()
+	var from := dad.position
+	var to := Vector3(40.9, 0, 19.3)
+	dad.face_to(to)
+	dad.pose = "hold"
+	go.tween_method(func(k: float) -> void:
+		var q := from.lerp(to, k)
+		dad.position = Vector3(q.x, p.floor_at(q), q.z)
+		dad.speed = 0.75, 0.0, 1.0, 11.0)
+	await go.finished
+	dad.speed = 0.0
+	dad.visible = false
+	Sound.play("clunk", -8.0, 0.9)
+	grow(step, 0.0, 0.5)
+	await g.wait(0.9)
+	for n in all: n.queue_free()
+	p.glow = 0.42
+	p.light["se"] = se
+	g.stage.relight()
 
 
 func _deal(_id: String) -> void:

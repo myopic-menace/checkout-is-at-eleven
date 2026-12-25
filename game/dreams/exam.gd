@@ -15,7 +15,7 @@ const FRONT := Vector3(24, 0, 30)
 ## What the pencil's writing: one very large question mark.
 const MARK := [Vector2(34, 26), Vector2(36, 19), Vector2(43, 14), Vector2(52, 14), Vector2(59, 19), Vector2(60, 27), Vector2(55, 33), Vector2(49, 37), Vector2(47, 44), Vector2(47, 49)]
 const ASK := [["Question one. How much does a yawn weigh?", ["Eleven", "It depends who's carrying it", "I had it a minute ago"], ["\"Eleven what?\" It writes that down. It gives you a check mark for having a number in it.", "It nods. It writes, \"Shows feeling.\"", "It looks under its own desk, in case."]],
-	["Question two. Where do people go when they're asleep?", ["Out", "In", "Room 11"], ["\"Did they take a coat?\" You get a check mark, for the coat.", "\"IN,\" it says. \"Hm. I'd not thought of IN.\"", "It stops ticking for a whole second. \"...Next question,\" it says."]],
+	["Question two. Where do people go when they're asleep?", ["Out", "In", "Room 11"], ["\"Did they take a coat?\" You get a check mark, for the coat.", "\"IN,\" it says. \"Hm. I hadn't thought of IN.\"", "It stops ticking for a whole second. \"...Next question,\" it says."]],
 	["Question three. If a dream leaves Yawning Gap at eleven, traveling west, what is it wearing?", ["Slippers", "Somebody else's hat", "It isn't traveling, it's stopped for a look"], ["Correct. Obviously.", "Correct. It wants the hat back.", "It takes off its glasses, and wipes them. It says that's the best answer it's had since the war. It doesn't say which."]]]
 
 
@@ -226,14 +226,35 @@ func _write(dt: float) -> bool:
 	return _line >= 1.0
 
 
+## The last of it: up, along a bit, a good look, and down once.
+func _dot() -> void:
+	if g.robot: return
+	var n := node("pencil")
+	var to := Vector3(47, 0.1, 56)
+	g.busy += 1
+	_spot.visible = false
+	g.cam(Vector3(47, 3.0, 54), 30.0)
+	await g.wait(0.6)
+	Sound.play("whoosh", -8.0, 0.6)
+	var t := n.create_tween()
+	t.tween_property(n, "position", Vector3(47, 6.0, 51), 0.9).set_trans(Tween.TRANS_SINE)
+	t.parallel().tween_property(n, "rotation", Vector3(0, 0.6, 0), 0.9)
+	t.tween_property(n, "position", to + Vector3(0, 6.0, 0), 0.8).set_trans(Tween.TRANS_SINE)
+	t.tween_interval(0.7)
+	t.tween_property(n, "position", to, 1.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await t.finished
+	g.busy -= 1
+
+
 func _written(_id: String) -> void:
-	await g.talk(["It lifts up. It goes along a bit. It comes down once, very carefully, like somebody putting down a cup."])
+	await _dot()
 	Sound.play("thud", 0.0, 0.6)
 	g.stage.shake = 0.5
 	after("exam_pencil")
+	await g.wait(0.9)
 	g.cam(Vector3(48, 0, 34), 58.0)
 	await g.wait(2.2)
-	await g.talk([["Dr. Lindqvist", "What does it say? I am too close to it. What does it SAY?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "It does not know EITHER."]])
+	await g.talk(["It put that down very carefully, like somebody putting down a cup.", ["Dr. Lindqvist", "What does it say? I am too close to it. What does it SAY?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "It does not know EITHER."]])
 	g.cam_back()
 
 
@@ -245,7 +266,7 @@ func _hand(_id: String) -> void:
 	Sound.music("exam")
 	Sound.play("cheer", -4.0)
 	await _check()
-	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full marks. Class dismissed. I'm going to go and take a nap, and see if I can find OUT."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
+	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full credit. Class dismissed. I'm going to go and take a nap, and see if I can find OUT."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
 	after("exam_hand")
 
 

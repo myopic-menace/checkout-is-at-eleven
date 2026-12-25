@@ -45,7 +45,7 @@ func build() -> void:
 		n.position.y = 1.35
 		p.things[q[0]].at = Vector3(q[1], 0, q[2] + q[5] / 2 + 0.4)
 		p.things[q[0]].reach = 2.6
-		add("d_label", q[1] + q[5] * 0.5 + 0.9, q[2] + q[5] / 2 + 1.8, 20, {}, {"id": "lab_" + q[0], "name": "A label", "look": "It's blank. You can see where it said \"PRICELESS\"."})
+		add("d_label", q[1] + q[5] * 0.5 + 0.9, q[2] + q[5] / 2 + 1.8, 20, {}, {"id": "lab_" + q[0], "name": "A label", "look": {"shoe": "It's blank. Somebody's breathed on it, to see if that'd help.", "button": "It's blank. It's got a pin at each corner. Whatever it said, they meant it."}.get(q[0], "It's blank. You can see where it said \"PRICELESS\".")})
 		p.things["lab_" + str(q[0])].reach = 1.6
 		for k in 2: add("d_barrier", q[1] + [-1.0, 1.0][k] * (q[5] / 2 + 2.4), q[2] + 1.0, 90, {}, {"solid": true})
 	add("d_plinth", EMPTY.x, EMPTY.z, 0, {"w": 4.4, "words": "..."}, {"id": "empty", "name": "The empty plinth", "solid": true, "look": "There's nothing on it. It's been swept."}); p.things["empty"].reach = 3.6

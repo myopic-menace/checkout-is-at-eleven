@@ -45,7 +45,7 @@ func build() -> void:
 	add("desk", 45.0, 21.6, 0, {}, {"id": "levers", "name": "The levers", "solid": true}); p.things["levers"].reach = 2.4
 	who("Sol", 78.0, 56.0, 30)
 	being("The Foreman", 50.6, 27.4, 40, 1.2)
-	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {}, {"id": "wheel%d" % i, "name": "A squeaky wheel", "fix": true, "solid": true, "look": "Eek. Eek. Eek. It's not even connected to anything."}); p.things["wheel%d" % i].reach = 2.6
+	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {}, {"id": "wheel%d" % i, "name": "A squeaky wheel", "fix": true, "solid": true, "look": ["Eek. Eek. Eek. It's not even connected to anything.", "Eek. It's doing it as quietly as it can. That's what's so awful.", "Eek... eek... It's holding the next one in. ...EEK."][i]}); p.things["wheel%d" % i].reach = 2.6
 	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {"loud": 0}, {"id": "hushed%d" % i, "name": "A wheel", "free": true, "look": "Nothing. Not a peep. It's glowing with it."}).visible = false
 	for i in 26:
 		var x := 17.0 + fmod(i * 23.7, 72.0)
@@ -183,11 +183,11 @@ func _hide(_id: String) -> void:
 	await g.wait(4.0)
 	await g.talk(["She comes over the edge of the quarry like a hill deciding to. She goes on for a long time.", "She's as long as a street. She's got a button, down near the end, and it's been sewn back on by somebody who loved her."])
 	await _cold_side()
-	await g.talk(["She looks at the stack. She puts her nose under the top one, and she turns it over, to the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
+	await g.talk(["To the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
 	Sound.play("whale", -6.0, 0.7)
 	await g.talk(["She looks at the hide. She looks right at the bush."])
 	await _lies_down()
-	await g.talk(["Then she lies down, all along the quarry, with a sigh like a town going to bed. And there's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for ME?"]])
+	await g.talk(["There's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for ME?"]])
 	Sound.music("quarry")
 	g.cam_back()
 	stand_up()

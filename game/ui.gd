@@ -825,7 +825,7 @@ func clear_of(c: Control, before := []) -> void:
 
 
 func _draw_arrow() -> void:
-	if talk.visible or over.get_child_count() > 0:
+	if talk.visible or over.get_child_count() > 0 or size.x < 200.0 or size.y < 200.0:
 		return
 	for at: Vector3 in extra: _point(at, PINK)
 	if target != null and goal_box.visible: _point(target, AMBER)

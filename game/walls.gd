@@ -67,7 +67,7 @@ const SLEEP := {
 	"Otis": ["I'm awake. I'm just checking the inside of my eyelids. All present.", "Evening. Evening. ...That's a mailbox. Evening."],
 	"Maureen": ["Leave it, love. It's only a street. It'll make itself.", "I've put a mint on the road. Somebody might lie down."],
 	"Cal": ["Zzz... no, there's room... put the road by the window... zzz...", "Zzz. Lovely mattress. Zzz. Bit firm. Zzz. It's got a curb."]}
-const PLAIN := ["Is somebody ELSE in here?", "The walls are ever so thin.", "For what?", "Is that all? I've got HUNDREDS.", "That's me. That's my door. I'd know that draft anywhere."]
+const PLAIN := ["Is somebody ELSE in here?", "The walls are awfully thin.", "For what?", "Is that all? I've got HUNDREDS.", "That's me. That's my door. I'd know that draft anywhere."]
 
 ## And what you say, and what you see.
 const LOOK := ["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first."]

@@ -26,7 +26,7 @@ const ALL := {
 	"globe_choir": ["Snow globe: The Mountain Choir", "keep-globe-choir", "It hums. It's always slightly ahead of you."],
 	"globe_quarry": ["Snow globe: The Quiet Quarry", "keep-globe-quarry", "There isn't any noise in it. You keep checking."],
 	"globe_weather": ["Snow globe: The Weather Market", "keep-globe-weather", "It's got its own forecast. It's usually right about the kitchen."],
-	"globe_cake": ["Snow globe: Cake City", "keep-globe-cake", "The snow's icing sugar. There's a light on, on the third floor."],
+	"globe_cake": ["Snow globe: Cake City", "keep-globe-cake", "The snow's powdered sugar. There's a light on, on the third floor."],
 	"globe_golf": ["Snow globe: Mountain Golf", "keep-globe-golf", "Tip it up, and the volcano goes \"bloop\"."],
 	"globe_socks": ["Snow globe: The Sock Desert", "keep-globe-socks", "There's a moth in it. It's having dinner. There are two chairs."],
 	"globe_clock": ["Snow globe: Lake Clock", "keep-globe-clock", "It's always got the right time. It doesn't say what for."],
@@ -98,6 +98,10 @@ const SOAPS := ["soap_peach", "soap_shell", "soap_duck", "soap_cloud", "soap_min
 const SOCKS := ["sock_tide", "sock_train", "sock_mountain", "sock_jelly", "sock_roller", "sock_gameshow", "sock_library", "sock_choir", "sock_quarry", "sock_weather", "sock_cake", "sock_golf", "sock_socks", "sock_clock", "sock_pears", "sock_exam", "sock_garden", "sock_orbit", "sock_balloon", "sock_lift", "sock_museum", "sock_beacon", "sock_china", "sock_bag"]
 const CARDS := ["card_breakfast", "card_wildlife", "card_laundry", "card_towels", "card_silence", "card_vacancy", "card_sleep", "card_pool", "card_view", "card_parking", "card_return", "card_checkout"]
 ## What's lost: who it belongs to, and what they say to get it back
+## The same things given back later on, when what they'd have said isn't so any more: {thing: [after this step, what they say then]}
+const LATE := {
+	"hearing": ["mavis", ["That's my OLD one, dear. It only ever got the fridge.", "You have it a minute. It's good for if you don't want to agree to something."]],
+	"camera": ["sol2", ["My camera! Do you know, I'd forgotten I'd lost it.", "There's one picture on it. It's of you. That's the only one I'm keeping."]]}
 const LOST := {
 	"denture": ["Reggie", ["Ah. My traveling pair. I never wear them, they're for emphasis.", "Observe. (He winds them up. They finish his sentence.)"]],
 	"slipper": ["Dotty", ["LEFTY! Oh, she does this. Every new town. She just wants to see it.", "Righty never goes anywhere. Righty's very bitter."]],

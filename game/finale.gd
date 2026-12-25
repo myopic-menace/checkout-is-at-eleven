@@ -112,7 +112,7 @@ func _pim(_id: String) -> void:
 
 
 func _nell(_id: String) -> void:
-	await g.talk([["Nell", "She's coming on the Thursday bus."], ["You", "Peg?"], ["Nell", "I woke up with the telephone in my hand, dear. The real one. And she was still on. She said, \"You snore.\" I said, \"You hum.\" It's cost me forty dollars."], ["Nell", "She's bringing the hat."]])
+	await g.talk([["Nell", "She's coming on the Thursday bus."], ["You", "Peg?"], ["Nell", "I woke up with the telephone in my hand, sugar. The real one. And she was still on. She said, \"You snore.\" I said, \"You hum.\" It's cost me forty dollars."], ["Nell", "She's bringing the hat."]])
 	g.give("globe_lift")
 	g.tip(11.5)
 	await g.talk([["Nell", "I've been putting it off for thirty-one years, and it took one ring. I think people ought to be told that."]])
@@ -160,7 +160,7 @@ func _forks() -> void:
 func _listen(id: String) -> void:
 	var last := ["pool", "@Mavis", "jukebox"].filter(func(q: String) -> bool: return G.did("listen:" + q)).size() >= 2
 	if id == "jukebox": g.cam(Vector3(64.6, 0, 32.0), 9.0)
-	await g.talk({"pool": ["You hold it out over the water. Slosh. Slosh. Slosh. Turn.", ["Room 11", "...somebody's having a BATH..."], ["You", "That's Leon. He's doing lengths."], ["Room 11", "...lengths of what?..."], "You've never thought about it."],
+	await g.talk({"pool": ["You hold it out over the water. Slosh. Slosh. Slosh. Turn.", ["Room 11", "...somebody's having a BATH..."], ["You", "That's Leon. He's doing laps."], ["Room 11", "...laps of what?..."], "You've never thought about it."],
 		"@Mavis": [["Mavis", "Who is it, dear?"], ["You", "It's Room 11."], "She takes the phone. She pats her hair first.", ["Mavis", "You're very good on the low part."], "There's such a long pause that you check the cord.", ["Room 11", "...nobody ever SAID..."]],
 		"jukebox": ["You hold it up in the middle of the diner. Everybody finds out who it is. Everybody stops talking.", "Nobody can think of a thing to say. Then somebody drops a fork.", ["Room 11", "...what was THAT?..."], ["You", "That was a fork."], ["Room 11", "...do it again..."]]}[id])
 	if id == "jukebox":
@@ -177,13 +177,13 @@ func _listen(id: String) -> void:
 
 
 func _list10(_id: String) -> void:
-	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're cross."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
+	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're mad."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
 		["Otis", "And it isn't only them, is it? It's all of us. What do we say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
 func _how(_id: String) -> void:
 	Sound.play("pick", -10.0)
-	await g.talk([["You", "If somebody'd missed the whole thing, Bev. If they'd slept through, and they thought everyone was cross. What'd you say?"], ["Bev", "I had a fella fall asleep in his eggs, hon. A trucker. Three hours. He came to, and he was so ashamed."], ["You", "What did you tell him?"], ["Bev", "I said, \"It's all right. You were tired.\" And he cried like a faucet."],
+	await g.talk([["You", "If somebody'd missed the whole thing, Bev. If they'd slept through, and they thought everyone was mad. What'd you say?"], ["Bev", "I had a fella fall asleep in his eggs, hon. A trucker. Three hours. He came to, and he was so ashamed."], ["You", "What did you tell him?"], ["Bev", "I said, \"It's all right. You were tired.\" And he cried like a faucet."],
 		["Bev", "But that's eggs. Walt's wife used to say, \"There's no rush.\" And Maureen says, \"We're so glad you stopped here.\" She said it to Mavis. Mavis only came in to use the phone."]])
 
 

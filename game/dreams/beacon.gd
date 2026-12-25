@@ -77,7 +77,7 @@ func build() -> void:
 	who("Otis", 73.0, 42.0, 30)
 	add("desk", 70.6, 43.6, 30, {}, {"id": "desk", "name": "The night desk", "solid": true, "look": "There's a bell, a book, and a coffee. It's the same coffee."})
 	for i in 3:
-		add("d_pane", [64.0, 57.0, 50.0][i], [49.0, 51.0, 47.6][i], [0, 0, 20][i], {"n": 0}, {"id": "pane%d" % i, "name": "A spare pane", "fix": true, "look": "You rub a bit with your sleeve. There's an eye. It's yours."}); p.things["pane%d" % i].reach = 1.8
+		add("d_pane", [64.0, 57.0, 50.0][i], [49.0, 51.0, 47.6][i], [0, 0, 20][i], {"n": 0}, {"id": "pane%d" % i, "name": "A spare pane", "fix": true, "look": ["You rub a bit with your sleeve. There's an eye. It's yours.", "You rub a bit. There's Otis, upside down, very small, writing something in a book.", "You rub a bit. It's somebody else's eye. It's only a gull. You both apologize."][i]}); p.things["pane%d" % i].reach = 1.8
 	add("d_crank", 66.8, 39.4, 0, {}, {"id": "crank", "name": "The crank", "s": 1.6}); p.things["crank"].reach = 2.0
 	add("d_switch", 67.0, 41.8, 30, {}, {"id": "switch", "name": "The switch", "look": "It says NIGHT. There's a bit of tape over the other side. There's writing on the tape. It says DON'T."}); p.things["switch"].reach = 1.8
 	add("busstop", 80.0, 38.0, 90, {}, {"solid": true})
@@ -266,11 +266,11 @@ func _crank(_id: String) -> void:
 func _in(_id: String) -> void:
 	after("beacon_buses")
 	await _down()
-	await g.talk(["They come up out of the cloud with their windows lit. The doors go \"tsss\". Three people get down, one off each. They're all holding a hat.", ["Otis", "It's them."], ["Otis", "It's really... I've kept their keys."]])
+	await g.talk(["They come up out of the cloud with their windows lit. The doors go \"tsss\". Three people get down. They're all holding a hat.", ["Otis", "It's them."], ["Otis", "It's really... I've kept their keys."]])
 	g.cam_back()
 
 
-## One off each, and they hold on to their hats.
+## Down they come, and they hold on to their hats.
 func _down() -> void:
 	if g.robot: return
 	var spots: Array = LATE.map(func(q: String) -> Vector3: return node("@" + q).position)
@@ -278,15 +278,15 @@ func _down() -> void:
 		var n := node("@" + LATE[i])
 		n.visible = false
 		n.set_meta("always", true)
-	g.cam((spots[1] as Vector3) + Vector3(2.0, 1.0, 0), 22.0)
+	g.cam((spots[1] as Vector3) + Vector3(1.0, 0.4, 0), 15.0)
 	await g.wait(0.9)
 	for i in 3:
 		var n := node("@" + LATE[i])
-		var from: Vector3 = spots[i].lerp(at("bus%d" % (2 - i)), 0.62)
+		var from: Vector3 = spots[i].lerp(at("bus2"), 0.9)
 		Sound.play("fizz", -8.0, 0.6)
 		n.visible = true
 		var t := n.create_tween()
-		t.tween_method(func(k: float) -> void: n.position = from.lerp(spots[i], k) + Vector3.UP * absf(sin(k * PI * 3.0)) * (1.0 - k * 0.5) * 1.1, 0.0, 1.0, 1.3)
+		t.tween_method(func(k: float) -> void: n.position = from.lerp(spots[i], k) + Vector3.UP * absf(sin(k * PI * 3.0)) * (1.0 - k * 0.5) * 1.3, 0.0, 1.0, 1.5)
 		for j in 3: n.create_tween().tween_callback(Sound.play.bind("boing", -16.0, 1.1 + i * 0.15)).set_delay(j * 0.43)
 		await g.wait(0.75)
 	await g.wait(0.8)

@@ -215,7 +215,8 @@ func _lou(_id: String) -> void:
 	await g.talk(["Room 5 has had its carpet mown.", "It's a golf course. It's the whole valley, and there's a windmill, and a castle, and a volcano that's got a flag in it."])
 	g.cam_back()
 	await g.talk([["Lou", "Morning. You're my caddy, I'm told."], ["You", "You're not a guest."], ["Lou", "I was up on the ridge all night. Maureen said take five, and I took it literally. I took Room 5."], ["Lou", "I only came in to follow the tracks. They go right through here. And then I thought, well. Nice morning. One round."],
-		["Lou", "You hit it, I'll do the wise silence. It goes the opposite way from you, so stand behind it. Look where it'd end up, first. Take as long as you like. It's only a ball."]])
+		["Lou", "You hit it, I'll do the wise silence. It goes the opposite way from you, so stand behind it. Look where it'd end up, first. Take as long as you like. It's only a ball."],
+		["Lou", "And mind that bunker. It's a funny shape for one. There's never been any sand in it. I rake it anyway."]])
 
 
 ## The bag's only got what's on the cart in it. Asked once a hole.

@@ -509,7 +509,7 @@ func _begged(_id: String) -> void:
 const OWN := ["It's all right to sit down.", "Knock. Then wait. Then knock nicer.", "The cart likes to be talked to.", "Ask it how it slept."]
 
 func _wrote(_id: String) -> void:
-	await g.talk(["You've walked down here twelve times. Somebody else did it before you, and wrote things on the wall, so you'd not be on your own with it.", "There's a clean bit of wallpaper. There's a pencil in your apron. There's nobody looking."])
+	await g.talk(["You've walked down here twelve times. Somebody else did it before you, and wrote things on the wall, so you wouldn't be on your own with it.", "There's a clean bit of wallpaper. There's a pencil in your apron. There's nobody looking."])
 	var i := await g.ask("You", "What do you put, for whoever's next?", OWN)
 	G.flags["rule"] = i + 1
 	Sound.play("paper", -8.0)
