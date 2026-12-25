@@ -15,11 +15,11 @@ func steps() -> Array:
 		{"id": "room2b", "goal": "Clean Room 2", "sub": "Vera's in it. Something keeps turning over.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("library", "The Library Cliffs")}]
 	out += d._dream("library")
 	out += [
-		{"id": "vera", "goal": "Ask Vera how it ends", "sub": "She's got the book under her arm, and it's shut.", "sub": "She's carrying her whole book. It's gotten very thin.", "at": "@Vera", "cart": true, "day": 7, "hour": 11.0, "do": _vera},
+		{"id": "vera", "goal": "Ask Vera how it ends", "sub": "She's got the book under her arm, and it's shut.", "at": "@Vera", "cart": true, "day": 7, "hour": 11.0, "do": _vera},
 		{"id": "room1", "goal": "Clean Room 1", "sub": "Mavis says she doesn't need one. She's never said why.", "at": "door1", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("choir", "The Mountain Choir")}]
 	out += d._dream("choir")
 	out += [
-		{"id": "mavis", "goal": "Talk to Mavis. Quietly", "sub": "She's got her ears in. You could hear a pin drop. So could she.", "sub": "She's got her hand up. She's listening to something.", "at": "@Mavis", "cart": true, "day": 7, "hour": 11.0, "do": _mavis},
+		{"id": "mavis", "goal": "Talk to Mavis. Quietly", "sub": "She's got her ears in. You could hear a pin drop. So could she.", "at": "@Mavis", "cart": true, "day": 7, "hour": 11.0, "do": _mavis},
 		{"id": "lunch", "goal": "Help Bev", "sub": "Everybody's ordered at once, and nobody's said what.", "at": "@Bev", "hour": 13.0, "do": _lunch},
 		{"id": "plates", "goal": "Take the lunches around", "sub": "Bev's written down what they look like. The lunches, not the people.", "at": ["@June", "@Burt", "@Sol", "@Imani"], "verb": "Lunch", "do": _plate},
 		{"id": "four", "goal": "Read number four", "sub": "There's a new bit of list. Otis is standing on a chair to see it.", "at": "@Otis", "hour": 20.0, "do": _list4},
@@ -31,11 +31,11 @@ func steps() -> Array:
 		{"id": "room3b", "goal": "Clean Room 3", "sub": "There's a towel over the phone. There's a note. It's whispering.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("quarry", "The Quiet Quarry")}]
 	out += d._dream("quarry")
 	out += [
-		{"id": "sol2", "goal": "Ask Sol if he got the picture", "sub": "He's grinning, and he's got his lens cap on.", "sub": "He's out in the open. He isn't even whispering.", "at": "@Sol", "cart": true, "day": 8, "hour": 11.0, "do": _sol},
+		{"id": "sol2", "goal": "Ask Sol if he got the picture", "sub": "He's grinning, and he's got his lens cap on.", "at": "@Sol", "cart": true, "day": 8, "hour": 11.0, "do": _sol},
 		{"id": "room12b", "goal": "Clean Room 12", "sub": "It goes \"shhhk\" when you get near it.", "at": "door12", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("weather", "The Weather Market")}]
 	out += d._dream("weather")
 	out += [
-		{"id": "aldo", "goal": "See what's following Aldo", "sub": "It's keeping very close, and trying to look natural.", "sub": "There's a small shadow with him. It's a sunny day.", "at": "@Aldo", "cart": true, "day": 8, "hour": 11.0, "do": _aldo},
+		{"id": "aldo", "goal": "See what's following Aldo", "sub": "It's keeping very close, and trying to look natural.", "at": "@Aldo", "cart": true, "day": 8, "hour": 11.0, "do": _aldo},
 		{"id": "needle", "goal": "Help Dr. Lindqvist", "sub": "She's got a machine for listening to Nebraska.", "at": "@Dr. Lindqvist", "hour": 14.0, "do": _needle},
 		{"id": "ears", "goal": "Listen at the three boxes", "sub": "Put your ear on. Count.", "start": _boxes, "at": ["ear0", "ear1", "ear2"], "verb": "Listen", "do": _ear},
 		{"id": "list5", "goal": "Read number five", "sub": "Otis has got it by the window.", "at": "@Otis", "hour": 20.5, "do": _list5},
@@ -52,7 +52,7 @@ func steps() -> Array:
 		{"id": "room9c", "goal": "Clean Room 9", "sub": "Reggie's asked for quiet. There are bells in there.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("cake", "Cake City")}]
 	out += d._dream("cake")
 	out += [
-		{"id": "reggie", "goal": "Ask Reggie how it went", "sub": "He's humming. He isn't a man who hums.", "sub": "There's frosting on his lapel. He'd rather you asked.", "at": "@Reggie", "cart": true, "day": 9, "hour": 11.0, "do": _reggie},
+		{"id": "reggie", "goal": "Ask Reggie how it went", "sub": "He's humming. He isn't a man who hums.", "at": "@Reggie", "cart": true, "day": 9, "hour": 11.0, "do": _reggie},
 		{"id": "list6", "goal": "Read number six", "sub": "Otis says it's the hardest one yet.", "at": "@Otis", "hour": 20.0, "do": _list6},
 		{"id": "askher", "goal": "Ask the World's Largest Pillow", "sub": "Nicely.", "at": "bigpillow", "verb": "Ask her", "do": _ask_her},
 		{"id": "lead", "goal": "Lead her to the lobby", "sub": "She'll follow you. Don't get too far ahead: she's got short corners.", "start": _come, "live": _lead, "bot": func() -> Vector3: return LOBBY if not _pill or _pill.position.distance_to(g.you.position) < 9.0 else g.you.position, "arrow": func() -> Vector3: return LOBBY + Vector3(0, 2.4, 0), "do": _there},

@@ -23,11 +23,11 @@ func steps() -> Array:
 		{"id": "last2", "goal": "Clean Room 2", "sub": "There's a bike outside, chained to itself. That's Pim.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("balloon", "Balloon Traffic")}]
 	out += d._dream("balloon")
 	out += [
-		{"id": "pim2", "goal": "See what Pim's writing", "sub": "It isn't the paper. It's got \"Dear\" at the top.", "sub": "Pim's asked for a stamp, and a clean piece of paper.", "at": "@Pim", "cart": true, "day": 13, "hour": 11.0, "do": _pim},
+		{"id": "pim2", "goal": "See what Pim's writing", "sub": "It isn't the paper. It's got \"Dear\" at the top.", "at": "@Pim", "cart": true, "day": 13, "hour": 11.0, "do": _pim},
 		{"id": "last3", "goal": "Clean Room 3", "sub": "Nell's in there. All the phones in town have stopped, to let her sleep.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("lift", "The Sky Elevator")}]
 	out += d._dream("lift")
 	out += [
-		{"id": "nell2", "goal": "See who Nell's got on the line", "sub": "She's laughing. It's long distance.", "sub": "She's off the telephone. She's never off the telephone.", "at": "@Nell", "cart": true, "day": 13, "hour": 11.0, "do": _nell},
+		{"id": "nell2", "goal": "See who Nell's got on the line", "sub": "She's laughing. It's long distance.", "at": "@Nell", "cart": true, "day": 13, "hour": 11.0, "do": _nell},
 		{"id": "ring", "goal": "Answer the phone", "sub": "They've all been switched off. One of them's ringing.", "at": "oldphone", "verb": "Pick it up", "hour": 15.0, "start": _phone_in.bind(false), "do": _ring},
 		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
 		{"id": "list10", "goal": "Read number ten", "sub": "Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
@@ -40,11 +40,11 @@ func steps() -> Array:
 		{"id": "last1", "goal": "Clean Room 1", "sub": "There's a rope across the door. It's velvet. It's Kit.", "at": "door1", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("museum", "The Ordinary Museum")}]
 	out += d._dream("museum")
 	out += [
-		{"id": "kit2", "goal": "See what Kit's done to the prices", "sub": "There's a lot of string around, and some very small labels.", "sub": "There's a pen, and a heap of labels. Something's happened to the prices.", "at": "@Kit", "cart": true, "day": 14, "hour": 11.0, "do": _kit},
+		{"id": "kit2", "goal": "See what Kit's done to the prices", "sub": "There's a lot of string around, and some very small labels.", "at": "@Kit", "cart": true, "day": 14, "hour": 11.0, "do": _kit},
 		{"id": "last9", "goal": "Clean Room 9", "sub": "Otis went in at six this morning. He's never been in one of these before with his shoes off.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("beacon", "The Cloud Lighthouse")}]
 	out += d._dream("beacon")
 	out += [
-		{"id": "otis2", "goal": "Find Otis in the daytime", "sub": "He's in his socks, and he's looking up.", "sub": "He's outside. It's daytime.", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
+		{"id": "otis2", "goal": "Find Otis in the daytime", "sub": "He's in his socks, and he's looking up.", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
 		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven. It's the last one. Otis hasn't read it. He wanted to wait for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
 		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
 		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "hour": 20.0, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
@@ -54,7 +54,7 @@ func steps() -> Array:
 		{"id": "last12", "goal": "Clean Room 12", "sub": "Maureen's in it. She's put the DO NOT DISTURB on UPSIDE DOWN.", "at": "door12", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("china", "The China Marsh")}]
 	out += d._dream("china")
 	out += [
-		{"id": "maureen2", "goal": "Ask Maureen what the crash was", "sub": "Something broke. Then somebody laughed.", "sub": "There's been a crash. There's singing.", "at": "@Maureen", "cart": true, "day": 15, "hour": 11.0, "do": _maureen},
+		{"id": "maureen2", "goal": "Ask Maureen what the crash was", "sub": "Something broke. Then somebody laughed.", "at": "@Maureen", "cart": true, "day": 15, "hour": 11.0, "do": _maureen},
 		{"id": "toesin", "goal": "Look at the shoes outside Room 10", "sub": "You've met these.", "start": func() -> void: s.days.hallway.in_town(), "at": "nines", "verb": "Pick them up", "cart": true, "do": _toes_in},
 		{"id": "last10", "goal": "Clean Room 10", "sub": "Somebody's finally noticed Cal. They've moved him to a bed. He didn't notice.", "at": "door10", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("bag", "The Sleeping Bag")}]
 	out += d._dream("bag")
