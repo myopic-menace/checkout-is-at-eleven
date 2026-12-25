@@ -11,32 +11,32 @@ var _out: Array = [] # the tables
 ## What {a} wants said, the three ways you might put it, and what {b} has to say to each. The first way is what was said.
 const TELL := [
 	["Tell {b} I'm not speaking to them.", ["{a} isn't speaking to you.", "{a} says hello.", "{a} says there's something on your back."],
-		["Tell {a} I'm not speaking BACK.", "...Do they? Say hello. Say it's only a small one.", "Where? WHERE? ...Tell them thank you."]],
-	["If {b} wanted {ta}, {b} only had to ASK. And now it's too late.", ["It's too late.", "You only had to ask.", "It's yours. There's a bow on it."],
-		["I never WANTED {ta}. ...I'd have looked after it.", "I could have ASKED? Well, now I feel silly.", "To KEEP? ...I'll have to get them something. Don't tell them that."]],
+		["Tell {a} I'm not speaking back.", "...Do they? Say hello. Say it's only a small one.", "Where? Where? ...Tell them thank you."]],
+	["If {b} wanted {ta}, {b} only had to ask. And now it's too late.", ["It's too late.", "You only had to ask.", "It's yours. There's a bow on it."],
+		["I never wanted {ta}. ...I'd have looked after it.", "I could have asked? Well, now I feel silly.", "To keep? ...I'll have to get them something. Don't tell them that."]],
 	["Tell {b} I can hear the humming. Through the wall.", ["They can hear the humming.", "They've learned the tune.", "They'd like to know if you do requests."],
-		["Good. It's FOR the wall.", "All of it? There's a bit in the middle I make up. They know THAT?", "...Ask them what key."]],
+		["Good. It's for the wall.", "All of it? There's a bit in the middle I make up. They know that?", "...Ask them what key."]],
 	["This is my side of the street. That's {b}'s. Tell {b}.", ["That's your side. This is theirs.", "They've left you the side with the sun on it.", "They don't know where to stand."],
-		["Good. Mine's got a drain.", "...It IS nice over here. Say there's room. For one foot.", "Me neither! I've been pretending to look at a wall."]],
-	["Tell {b} I've had a LOVELY time without them.", ["They've had a lovely time.", "They saved you a cookie.", "They've had a terrible time."],
-		["Say so have I. Say I've had TWO.", "What sort? No. Don't tell me. ...What SORT?", "Have they? Oh, GOOD. I mean, oh. You know what I mean."]],
+		["Good. Mine's got a drain.", "...It is nice over here. Say there's room. For one foot.", "Me neither! I've been pretending to look at a wall."]],
+	["Tell {b} I've had a lovely time without them.", ["They've had a lovely time.", "They saved you a cookie.", "They've had a terrible time."],
+		["Say so have I. Say I've had TWO.", "What sort? No. Don't tell me. ...What sort?", "Have they? Oh, good. I mean, oh. You know what I mean."]],
 	["Say \"hmph\". Say it just like that.", ["\"Hmph.\"", "\"Hmm!\"", "That was a sneeze."],
-		["Say \"HMPH\" back. With a bigger H.", "Hmm? What's that mean, hmm? ...Was it a nice one?", "Bless them. Don't TELL them I blessed them."]],
+		["Say \"HMPH\" back. With a bigger H.", "Hmm? What's that mean, hmm? ...Was it a nice one?", "Bless them. Don't tell them I blessed them."]],
 	["Tell {b} it was never about the waffle.", ["It was never about the waffle.", "It was about the waffle.", "There's another waffle."],
-		["Then what WAS it about? ...It was about the waffle.", "I KNEW it! I'd have gone halves! Nobody said HALVES!", "...Where?"]],
+		["Then what was it about? ...It was about the waffle.", "I knew it! I'd have gone halves! Nobody said HALVES!", "...Where?"]],
 	["Ask {b} if they're sorry yet.", ["Are you sorry yet?", "They're sorry.", "Are you cold?"],
-		["Are THEY? I will if they will. On three.", "They're WHAT? Say it again. Say it slower.", "...A bit. Are they? I've got a spare blanket. Tell them it's not a PRESENT."]],
+		["Are they? I will if they will. On three.", "They're what? Say it again. Say it slower.", "...A bit. Are they? I've got a spare blanket. Tell them it's not a present."]],
 	["Tell {b} I'd only like my mug back.", ["They'd like their mug back.", "They'd like you to have the mug.", "They miss the mug. And whoever's got it."],
-		["It's in the wash. It's been in the wash since Tuesday. It's very CLEAN.", "But it's their GOOD one. It says BEST on it.", "...It says BEST on it. I've been drinking out of the other side."]]]
+		["It's in the wash. It's been in the wash since Tuesday. It's very clean.", "But it's their good one. It says BEST on it.", "...It says BEST on it. I've been drinking out of the other side."]]]
 
 ## How it ends, if you did it well: they could hear the whole time.
 const HEARD := [
-	[["{a}", "They never said that. I can HEAR them. They're six feet away."], ["You", "..."], ["{b}", "Don't stop NOW. I'd like to know what I say next."]],
-	[["{b}", "I've been listening. {a} never said ANY of that."], ["You", "..."], ["{a}", "No. It was awfully well put, though. I wish I had."]],
+	[["{a}", "They never said that. I can hear them. They're six feet away."], ["You", "..."], ["{b}", "Don't stop now. I'd like to know what I say next."]],
+	[["{b}", "I've been listening. {a} never said any of that."], ["You", "..."], ["{a}", "No. It was awfully well put, though. I wish I had."]],
 	[["{a}", "Is that what I sound like?"], ["You", "..."], ["{b}", "It's what you sound like when somebody else does it."]]]
 
 const FIRST := [[["{a}", "It's the handshake. It's got eleven parts."], ["{b}", "One of them's a sit down."], ["{a}", "Do it right, all the way through, and you're in."], ["You", "In what?"], ["{b}", "We'll have to have a meeting about that."]],
-	["Eleven. You're in. Nobody breathes for a moment, and then everybody does.", ["{a}", "That's THREE members."], ["{b}", "Now you have to put one on the end. Everybody who gets in puts one on."], ["You", "What did you two put?"], ["{a}", "Teapot."], ["{b}", "The sit down. {a} never stops, all day. That's two seconds. It's my favorite part."]]]
+	["Eleven. You're in. Nobody breathes for a moment, and then everybody does.", ["{a}", "That's three members."], ["{b}", "Now you have to put one on the end. Everybody who gets in puts one on."], ["You", "What did you two put?"], ["{a}", "Teapot."], ["{b}", "The sit down. {a} never stops, all day. That's two seconds. It's my favorite part."]]]
 ## The twelfth part's yours. After that it gets about: [what it is, how they take it, how it looks when somebody else does it]
 const TWELVE := [["A small bow.", "They try it. They get their heads knocked together, and do it again on purpose.", "a small bow"], ["Both elbows.", "They try it. It's like shaking hands with a deckchair. They're delighted.", "both elbows"],
 	["Nothing at all. With eyebrows.", "They try it. Nobody moves. The eyebrows go up. A dog across the road gets up and leaves.", "nothing at all, with eyebrows"]]
@@ -44,20 +44,20 @@ const TWELVE := [["A small bow.", "They try it. They get their heads knocked tog
 const FOR := [
 	[["{a}", "I'd only put my hand up to wave. {b} did something to it."], ["{b}", "It looked like it wanted a second part."]],
 	[["{b}", "We do it if one of us has had a bad night. You can't do eleven parts and stay in one."], ["{a}", "I've tried. I got as far as the Drain."]],
-	[["{b}", "{a} forgets part nine. Every time."], ["{a}", "{b} waits. That's MY favorite part."]]]
+	[["{b}", "{a} forgets part nine. Every time."], ["{a}", "{b} waits. That's my favorite part."]]]
 ## And there it is again. {twelve} is yours.
 const CAME_BACK := [
-	["Then they go straight on, without looking at each other, and do {twelve}.", ["You", "That's MINE."], ["{b}", "That's part twelve. It's traditional."], ["{a}", "It's from the old country, I think."]],
+	["Then they go straight on, without looking at each other, and do {twelve}.", ["You", "That's mine."], ["{b}", "That's part twelve. It's traditional."], ["{a}", "It's from the old country, I think."]],
 	["And then part twelve. It's {twelve}. They do it better than you do.", ["{a}", "Whoever thought of that one knew what they were about."], ["You", "..."], ["{b}", "They say it was somebody with a cart."]],
 	["And then, from the far end of the walk, somebody you've never met does {twelve}, and goes in.", ["{b}", "We don't know who that was."], ["{a}", "We never do, now. Isn't it good?"]]]
 ## The second time anybody shows you the handshake, you know it. So does everybody.
 const AGAIN := [
-	[[["{a}", "It's the handshake. It's got eleven parts. You start with..."], "You do the Teapot.", ["{a}", "...Who taught you THAT?"], ["{b}", "We INVENTED that."], ["{a}", "Do the rest. Slowly. I want to see if it's ours."]],
-		["Eleven. It's theirs. It's everybody's.", ["{a}", "So that's FIVE members."], ["{b}", "We're going to need minutes."]]],
-	[[["{a}", "We've got a handshake. You won't have..."], "You sit down.", ["{b}", "That's part SIX. Nobody gets part six on their own."], ["{a}", "All right. From the top. No looking at each other."]],
-		["Eleven. A window goes up across the lot, and somebody applauds.", ["{a}", "%s members, now."], ["{b}", "It was going to be a SECRET club."], ["{a}", "It is. We've all kept it."]]],
-	[["Nobody says anything. {a} holds up a hand, in the shape of a goose.", ["You", "The other one."], ["{b}", "They KNOW."]],
-		["Eleven. You could do it asleep. Somebody here probably has.", ["{b}", "%s of us. There's nobody left to have a handshake AT."], ["{a}", "There's the bus driver."]]]]
+	[[["{a}", "It's the handshake. It's got eleven parts. You start with..."], "You do the Teapot.", ["{a}", "...Who taught you that?"], ["{b}", "We invented that."], ["{a}", "Do the rest. Slowly. I want to see if it's ours."]],
+		["Eleven. It's theirs. It's everybody's.", ["{a}", "So that's five members."], ["{b}", "We're going to need minutes."]]],
+	[[["{a}", "We've got a handshake. You won't have..."], "You sit down.", ["{b}", "That's part six. Nobody gets part six on their own."], ["{a}", "All right. From the top. No looking at each other."]],
+		["Eleven. A window goes up across the lot, and somebody applauds.", ["{a}", "%s members, now."], ["{b}", "It was going to be a secret club."], ["{a}", "It is. We've all kept it."]]],
+	[["Nobody says anything. {a} holds up a hand, in the shape of a goose.", ["You", "The other one."], ["{b}", "They know."]],
+		["Eleven. You could do it asleep. Somebody here probably has.", ["{b}", "%s of us. There's nobody left to have a handshake at."], ["{a}", "There's the bus driver."]]]]
 const MANY := ["Three", "Five", "Seven", "Nine", "Eleven", "Thirteen", "Fifteen", "A lot of"]
 
 ## How the evening ends, at the table.
@@ -191,7 +191,7 @@ func _table(q: Dictionary, k: String) -> void:
 	dress()
 	Sound.play("item")
 	var times := _times("sweet")
-	await b.g.talk(_say(["It's the same table. You keep it behind the ice machine, now. You know which leg to fold the napkin under." if times > 0 else "You find a table. You find a cloth, or a pillowcase. You've got a towel over one arm. You've ALWAYS got a towel over one arm."], k, o))
+	await b.g.talk(_say(["It's the same table. You keep it behind the ice machine, now. You know which leg to fold the napkin under." if times > 0 else "You find a table. You find a cloth, or a pillowcase. You've got a towel over one arm. You've always got a towel over one arm."], k, o))
 	var head := ["What's on the tray?", "It's gone quiet. It's a nice quiet, but it's quiet.", "They both ask for the bill, at the same time."]
 	var three := [DISH, LIGHT, BILL]
 	if times % 2 == 1:

@@ -18,7 +18,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "maureen", "goal": "Find Maureen", "sub": "Tiptoe. There's a sign.", "at": "@Maureen", "do": _maureen},
-		{"id": "cracks", "goal": "Mend the cracked plates", "sub": "There's gold in the spray bottle. Step on the flowers to get across.", "at": ["crack1", "crack2", "crack3", "crack5"], "tool": "spray", "do": _crack, "no": {"iron": "It goes \"tink\". You put the iron down very, very slowly.", "vacuum": "It rattles. All of it rattles. For miles.", "duster": "It tickles. The LAST thing you want is a plate that's laughing."}},
+		{"id": "cracks", "goal": "Mend the cracked plates", "sub": "There's gold in the spray bottle. Step on the flowers to get across.", "at": ["crack1", "crack2", "crack3", "crack5"], "tool": "spray", "do": _crack, "no": {"iron": "It goes \"tink\". You put the iron down very, very slowly.", "vacuum": "It rattles. All of it rattles. For miles.", "duster": "It tickles. The last thing you want is a plate that's laughing."}},
 		{"id": "pour", "goal": "Carry the tea to the heron", "sub": "Eleven cups. It isn't allowed to touch the saucers.", "at": "pot", "verb": "Pour it out", "do": _pour},
 		{"id": "heron", "goal": "Give the heron its tea", "sub": "It's been standing there since before the motel.", "at": "@The Heron", "do": _heron},
 		{"id": "cup", "goal": "Go back to Maureen", "sub": "She's still got hold of that cup.", "at": "@Maureen", "do": _cup},
@@ -61,8 +61,8 @@ func build() -> void:
 	bed(58.0, 33.0, 0, "c88a28", true)
 	sock(15.4, 47.0)
 	_broken = 0
-	lines = {"@Maureen": [[["Maureen", "Shh. Mind. MIND. Oh, I can't look."]]], "@The Heron": [[["The Heron", "...(it's trying not to breathe on anything)..."]]]}
-	fixes = {"@Maureen": {"duster": [["Maureen", "Not NOW. I'm HOLDING something."]]}, "@The Heron": {"duster": [["The Heron", "Oh! Oh, don't, if I laugh I'll... it's my LEGS, they're only CHINA."]]}}
+	lines = {"@Maureen": [[["Maureen", "Shh. Mind. Mind. Oh, I can't look."]]], "@The Heron": [[["The Heron", "...(it's trying not to breathe on anything)..."]]]}
+	fixes = {"@Maureen": {"duster": [["Maureen", "Not now. I'm holding something."]]}, "@The Heron": {"duster": [["The Heron", "Oh! Oh, don't, if I laugh I'll... it's my legs, they're only china."]]}}
 
 
 var _wader: Node3D
@@ -99,16 +99,16 @@ func tick(dt: float) -> void:
 
 func _maureen(_id: String) -> void:
 	g.cam(Vector3(58, 6, 34), 54.0)
-	await g.talk(["Room 12's right next to where 11 would be. There's a mat out, and it's been vacuumed in a stripe. It isn't one of your stripes.", "There's a plate on the water. There's another one past it. They go off into the evening, like lily pads. The bird's a VASE. It could look in at an upstairs window. It's looking at its feet."])
+	await g.talk(["Room 12's right next to where 11 would be. There's a mat out, and it's been vacuumed in a stripe. It isn't one of your stripes.", "There's a plate on the water. There's another one past it. They go off into the evening, like lily pads. The bird's a vase. It could look in at an upstairs window. It's looking at its feet."])
 	g.cam_back()
-	await g.talk([["Maureen", "Don't MOVE."], "You don't move.", ["Maureen", "It's the best set. It's my great-grandmother's. It's never been used."], ["You", "Never?"], ["Maureen", "It might get BROKEN."], "She's got a cup in her hands. She's got both hands around it. You don't think she's put it down for some time.",
-		["Maureen", "She gave it to my grandma, and she held it, and she gave it to my mother. Four of us. You don't put it down. You don't run. You keep your VOICE down. That's how it's been kept so NICE."], ["Maureen", "Only I turned around, and there's a crack in it. And then there was another one. And I hadn't even BREATHED."]])
+	await g.talk([["Maureen", "Don't move."], "You don't move.", ["Maureen", "It's the best set. It's my great-grandmother's. It's never been used."], ["You", "Never?"], ["Maureen", "It might get broken."], "She's got a cup in her hands. She's got both hands around it. You don't think she's put it down for some time.",
+		["Maureen", "She gave it to my grandma, and she held it, and she gave it to my mother. Four of us. You don't put it down. You don't run. You keep your voice down. That's how it's been kept so nice."], ["Maureen", "Only I turned around, and there's a crack in it. And then there was another one. And I hadn't even breathed."]])
 	g.give_tool("spray", "It's got something else in it today. It's heavy. It's the color of toast.")
 
 
 func _crack(id: String) -> void:
 	Sound.play("chime", -6.0, 1.0 + int(id.right(1)) * 0.06)
-	g.bark({"crack1": "The gold runs along it like it knows the way. It's nicer than it was. You don't say so.", "crack2": "Ting. It's got a river on it now.", "crack3": "It looks like lightning. It looks as if it MEANT to.", "crack5": "The heron bends down to see. It bends down for about a minute. \"Oh,\" it says. \"Is that ALLOWED?\""}[id])
+	g.bark({"crack1": "The gold runs along it like it knows the way. It's nicer than it was. You don't say so.", "crack2": "Ting. It's got a river on it now.", "crack3": "It looks like lightning. It looks as if it meant to.", "crack5": "The heron bends down to see. It bends down for about a minute. \"Oh,\" it says. \"Is that allowed?\""}[id])
 	await g.wait(0.7)
 
 
@@ -120,15 +120,15 @@ func _pour(_id: String) -> void:
 
 func _heron(_id: String) -> void:
 	g.cam(Vector3(69, 9, 24), 30.0)
-	await g.talk([["The Heron", "(it's hardly a voice at all. It's what you hear when you run a wet finger around a glass) ...is it all right to talk?"], ["You", "Of course it is."], ["The Heron", "...only, everybody always whispers. so I thought I'd better not..."], ["You", "Do you want your tea?"], ["The Heron", "...may I? I've been looking at it. I've only ever been SHOWN tea."],
-		"It drinks it. You watch it go down. It takes a while. It goes pink, all the way.", ["The Heron", "...oh. it's WARM. you didn't say it was warm..."], ["The Heron", "...my foot's been asleep for a hundred years. I didn't like to put it down. she looked so WORRIED..."], ["The Heron", "...would she mind, do you think? if I were to splash?"], ["You", "I'll ask."]])
+	await g.talk([["The Heron", "(it's hardly a voice at all. It's what you hear when you run a wet finger around a glass) ...is it all right to talk?"], ["You", "Of course it is."], ["The Heron", "...only, everybody always whispers. so I thought I'd better not..."], ["You", "Do you want your tea?"], ["The Heron", "...may I? I've been looking at it. I've only ever been shown tea."],
+		"It drinks it. You watch it go down. It takes a while. It goes pink, all the way.", ["The Heron", "...oh. it's warm. you didn't say it was warm..."], ["The Heron", "...my foot's been asleep for a hundred years. I didn't like to put it down. she looked so worried..."], ["The Heron", "...would she mind, do you think? if I were to splash?"], ["You", "I'll ask."]])
 	Sound.play("chime")
 	g.cam_back()
 
 
 func _cup(_id: String) -> void:
-	await g.talk([["You", "It wants to splash."], ["Maureen", "It can't. It'll chip."], ["You", "What's it for, Maureen?"], ["Maureen", "What's what for?"], ["You", "All this. If you had to say."], ["Maureen", "It's for BEST."], ["You", "When's best?"], "She opens her mouth. There's nothing in it. She looks at the cup.",
-		["Maureen", "...I don't know. I kept thinking somebody'd say."], ["Maureen", "My mother had it in her hands at my WEDDING. She never got a dance. My grandma had it in the bath. I've never thrown a ball. I've never once run for a BUS. I've had this... and it's a CUP, it's only a..."], "Her hands are shaking. They've been shaking for years. She's just let you see.",
+	await g.talk([["You", "It wants to splash."], ["Maureen", "It can't. It'll chip."], ["You", "What's it for, Maureen?"], ["Maureen", "What's what for?"], ["You", "All this. If you had to say."], ["Maureen", "It's for best."], ["You", "When's best?"], "She opens her mouth. There's nothing in it. She looks at the cup.",
+		["Maureen", "...I don't know. I kept thinking somebody'd say."], ["Maureen", "My mother had it in her hands at my wedding. She never got a dance. My grandma had it in the bath. I've never thrown a ball. I've never once run for a bus. I've had this... and it's a cup, it's only a..."], "Her hands are shaking. They've been shaking for years. She's just let you see.",
 		["Maureen", "If I let go of it, it'll break."], ["You", "Yes."], ["Maureen", "And then what?"]])
 	var i := await g.ask("You", "She wants to know. And then what?", ["\"Then I'll get the brush.\"", "\"Then you'll have your hands back.\"", "\"Let's see.\""])
 	await g.talk([[["Maureen", "...You would, too."]], [["Maureen", "..."], "She turns one of them over, while it's still around the cup. She looks at the back of it as if she knew it once."], [["Maureen", "Ha."], "It's a very small one. It's got out by itself."]][i])
@@ -139,7 +139,7 @@ func _cup(_id: String) -> void:
 	g.stage.shake = 0.3
 	add("d_shards", 79.0, 56.4, 20, {}, {"s": 1.4})
 	await _rings()
-	await g.talk(["It rings. It isn't a crash. It's a NOTE. It goes out over the water, and every plate it gets to joins in, right out to the mesas.", "Nothing else happens. The sky stays up.", ["Maureen", "..."], ["Maureen", "It's got such a lovely SOUND."], ["Maureen", "A hundred and eleven years. And nobody ever HEARD it."], ["Maureen", "...Are there any more?"]])
+	await g.talk(["It rings. It isn't a crash. It's a note. It goes out over the water, and every plate it gets to joins in, right out to the mesas.", "Nothing else happens. The sky stays up.", ["Maureen", "..."], ["Maureen", "It's got such a lovely sound."], ["Maureen", "A hundred and eleven years. And nobody ever heard it."], ["Maureen", "...Are there any more?"]])
 	Sound.music("china")
 
 
@@ -167,7 +167,7 @@ func _smashing(_dt: float) -> bool:
 		_broken += 1
 		Sound.play("chime", 0.0, 0.8 + _broken * 0.09)
 		g.stage.shake = 0.15
-		if _broken % 2: g.bark(["\"Ooh!\" says Maureen. \"Do the one with the ROSES!\"", "TING. The heron's stamping. It's only little stamps.", "\"That was the one for BISHOPS!\" She's holding on to the sign, she's laughing so much.", "TING. The heron splashes. It gets everybody.", "\"HARDER!\" It's Maureen. You didn't know she could be that loud. Nor did she.", "The last one. It's got a chip in it already. Somebody's used it. Somebody's used it a LOT."][_broken / 2])
+		if _broken % 2: g.bark(["\"Ooh!\" says Maureen. \"Do the one with the roses!\"", "TING. The heron's stamping. It's only little stamps.", "\"That was the one for bishops!\" She's holding on to the sign, she's laughing so much.", "TING. The heron splashes. It gets everybody.", "\"Harder!\" It's Maureen. You didn't know she could be that loud. Nor did she.", "The last one. It's got a chip in it already. Somebody's used it. Somebody's used it a lot."][_broken / 2])
 		else: g.bark("TING.")
 	return range(11).all(func(i: int) -> bool: return not p.things.has("tea%d" % i))
 
@@ -247,7 +247,7 @@ func _smashed(_id: String) -> void:
 	await _paddle()
 	await g.talk(["It's singing. It doesn't chip."])
 	g.cam_back()
-	await g.talk([["Maureen", "LOOK at it. Look at it GO."], ["Maureen", "I kept it so still. I thought that's what looking after something WAS."],
+	await g.talk([["Maureen", "Look at it. Look at it go."], ["Maureen", "I kept it so still. I thought that's what looking after something was."],
 		["Maureen", "Is there any of that tea?"], "There isn't a cup left. You have it out of the lid. She goes first, and it goes down her cardigan, and she doesn't even look."])
 	after("china_smash")
 

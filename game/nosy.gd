@@ -32,7 +32,7 @@ func known() -> Array:
 	if right > 0: l.append("Somebody said you'd put something right. It was me. I've said it to everybody.")
 	if done.is_empty() and not rooms.is_empty(): l += ["Not started yet? I only ask because I've been watching.", "%s's room first today, is it? I'd do %s's room first." % [s.dreams[rooms[0].key].own, s.dreams[rooms[-1].key].own]]
 	elif done.size() < rooms.size(): l += ["That's %s's room done. %d to go. Don't let me hold you up." % [s.dreams[done[-1].key].own, rooms.size() - done.size()], "You were a while in Room %d. I'm not saying anything. I'm saying it was a while." % int(done[0].room)]
-	elif not rooms.is_empty(): l += ["All done for today, then. What'll you do NOW? Where? Who with?", "Finished, are you? I'd have finished, if I'd started."]
+	elif not rooms.is_empty(): l += ["All done for today, then. What'll you do now? Where? Who with?", "Finished, are you? I'd have finished, if I'd started."]
 	if G.tips >= 20.0: l.append("There's $%d in that jar of yours. It's a clear jar. I'm not made of stone." % int(G.tips))
 	elif G.tips < 5.0: l.append("I see you've been to the shop. I can see it in your jar.")
 	if r.loose._in != "": l.append("You're standing in somebody's dream. I'm only telling you what everybody's thinking.")
@@ -82,4 +82,4 @@ func news() -> Array:
 	if n < 3 or n == 3 and r.season.rested() % 2: return []
 	var beds := int(G.flags.get("tally", {}).get("rooms", 0))
 	var i := hash("nosy%d" % r.season.rested()) % 5
-	return [["HOUSEKEEPER SEEN.", "\"They were just THERE,\" says everybody."], ["HOUSEKEEPER HAS BREAKFAST.", "Turn to page two for what. Turn to page three for how."], ["%d BEDS, AND COUNTING." % beds, "We're counting. The housekeeper's only making them."], ["HOUSEKEEPER WALKS PAST WINDOW.", "Window \"thrilled\"."], ["WHERE'S THE HOUSEKEEPER?", "Behind you. Reading this. Look up and wave."]][i]
+	return [["HOUSEKEEPER SEEN.", "\"They were just there,\" says everybody."], ["HOUSEKEEPER HAS BREAKFAST.", "Turn to page two for what. Turn to page three for how."], ["%d BEDS, AND COUNTING." % beds, "We're counting. The housekeeper's only making them."], ["HOUSEKEEPER WALKS PAST WINDOW.", "Window \"thrilled\"."], ["WHERE'S THE HOUSEKEEPER?", "Behind you. Reading this. Look up and wave."]][i]

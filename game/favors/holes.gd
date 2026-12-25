@@ -34,11 +34,11 @@ func _dig(id: String) -> void:
 	var i := int(id.right(1))
 	await g.talk([["There's a spade, standing up in the grass, all by itself. There's a label tied to the handle.", "\"TRY IT.\"", ["You", "..."], "You look around. There's nobody. There's nobody in the way that there's nobody when there's somebody."],
 		["There's an X, in chalk, on the grass. Under it, in very small letters: \"NOT HERE EXACTLY. ABOUT.\""],
-		["Another X. \"LAST ONE. WATCH OUT FOR THE ROOTS. YOU'RE DOING VERY WELL.\"", ["You", "Who's SAYING that?"]]][i])
+		["Another X. \"LAST ONE. WATCH OUT FOR THE ROOTS. YOU'RE DOING VERY WELL.\"", ["You", "Who's saying that?"]]][i])
 	await g.play(Dig.new({"n": i}))
 	Sound.play("clunk", -8.0)
 	await g.talk([["It's a coffee can. It comes out as if it was glad to. It leaves a very round, very neat hole.", "There's a map in it, drawn on the back of a parking ticket. There's an X on the lawn by the clinic. \"BRING THE SPADE.\""],
-		["A coffee can, the same size. There's another parking ticket in it, with another map. This one goes behind the boarded-up cabins.", "\"NICE EDGES,\" it says. \"THE FIRST ONE WAS A BIT SHALLOW.\"", ["You", "It's been CHECKED?"]],
+		["A coffee can, the same size. There's another parking ticket in it, with another map. This one goes behind the boarded-up cabins.", "\"NICE EDGES,\" it says. \"THE FIRST ONE WAS A BIT SHALLOW.\"", ["You", "It's been checked?"]],
 		["The can's empty, except for a pencil. It's a very short pencil. You've only ever seen them that short in one kind of place, and you can't think what kind.", "There's a parking ticket under it. It's not a map. It's a parking ticket. It's for you.", "\"THREE HOLES, ON PROTECTED GRASS. SEE THE RANGER. (SORRY.)\""]][i])
 	got(id)
 
@@ -47,8 +47,8 @@ func _ticket(id: String) -> void:
 	await g.talk([["Lou", "Three holes. In a protected lawn. I'm going to have to write that up."], "She gets her pad out. It's the same pad. She's got a very short pencil behind one ear.", ["Lou", "Did you act alone?"]])
 	var i := await g.ask("You", "What do you say to that?", ["\"There were maps.\"", "\"That's your handwriting.\"", "\"How deep's a golf hole?\""])
 	await g.talk([["Lou", ["Maps. Huh. Were they good maps? Clear? Was the little tree all right?", "Lots of people have got handwriting.", "Four inches. ...I've heard. Four and a quarter across. I've heard."][i]], ["You", "Lou."], ["Lou", "..."],
-		["Lou", "I keep having that dream. With the course. And I look at all that grass, and nobody's DOING anything with it."], ["You", "So why didn't you dig them?"], ["Lou", "I'm the RANGER. It's a park. I'd have to arrest me. I've thought it through. I'd come quietly, but I'd never trust me again."],
-		["Lou", "But if a member of the PUBLIC went and dug three holes. By themselves. Then somebody's got to make them safe. You'd want something in them. So folks could see. Something tall."], ["You", "Like a flag."], ["Lou", "I hadn't thought of a flag. That's a good idea. That's YOUR idea. I'll put that in the report."]])
+		["Lou", "I keep having that dream. With the course. And I look at all that grass, and nobody's doing anything with it."], ["You", "So why didn't you dig them?"], ["Lou", "I'm the ranger. It's a park. I'd have to arrest me. I've thought it through. I'd come quietly, but I'd never trust me again."],
+		["Lou", "But if a member of the public went and dug three holes. By themselves. Then somebody's got to make them safe. You'd want something in them. So folks could see. Something tall."], ["You", "Like a flag."], ["Lou", "I hadn't thought of a flag. That's a good idea. That's your idea. I'll put that in the report."]])
 	got(id)
 
 
@@ -100,7 +100,7 @@ func news() -> Array:
 class Dig extends Mini:
 	const W := 9
 	const H := 4
-	const SAYS := [["That's it. That's a CAN."], ["Boiling. The spade's humming.", "You can smell coffee."], ["Warm. A worm nods.", "Warm. It's a good sort of dirt."], ["Cool. There's a button. It isn't yours.", "Cool. You've found some more dirt.", "Cool. A bottle top. It says TRY AGAIN."], ["Cold. A worm looks at you.", "Cold. You've found a very old sandwich. You put it back.", "Cold. There's a root, and it was here first."]]
+	const SAYS := [["That's it. That's a can."], ["Boiling. The spade's humming.", "You can smell coffee."], ["Warm. A worm nods.", "Warm. It's a good sort of dirt."], ["Cool. There's a button. It isn't yours.", "Cool. You've found some more dirt.", "Cool. A bottle top. It says TRY AGAIN."], ["Cold. A worm looks at you.", "Cold. You've found a very old sandwich. You put it back.", "Cold. There's a root, and it was here first."]]
 	var at := Vector2i(4, 2)
 	var can := Vector2i.ZERO
 	var dug := {}

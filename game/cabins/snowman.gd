@@ -55,7 +55,7 @@ func build() -> void:
 	if ch >= 3: me("The Sandman", 38.0, 25.0, 300, 1.35, {})
 	bed(50.0, 34.0, 0, "8ac0ff")
 	lines = {"@The Snowman": [[["The Snowman", "I'm not sweating. I'm glistening."]]], "@The Sandman": [[["The Sandman", "Don't breathe out."]]]}
-	fixes = {"@The Snowman": {"iron": [["The Snowman", "NO THANK YOU. No. Thank you. No."]], "spray": [["The Snowman", "Ooh, do that again. It's gone hard."]]}, "@The Sandman": {"vacuum": [["The Sandman", "..."], ["The Sandman", "Please put me back."], "You put him back. He's a bit shorter. He says it's fine."]}}
+	fixes = {"@The Snowman": {"iron": [["The Snowman", "No thank you. No. Thank you. No."]], "spray": [["The Snowman", "Ooh, do that again. It's gone hard."]]}, "@The Sandman": {"vacuum": [["The Sandman", "..."], ["The Sandman", "Please put me back."], "You put him back. He's a bit shorter. He says it's fine."]}}
 
 
 func put_right(id: String) -> void:
@@ -77,8 +77,8 @@ func tick(dt: float) -> void:
 
 
 func _hello(_id: String) -> void:
-	await g.talk(["It's a beach. It's a hot one. There's a snowman on it.", ["The Snowman", "HELLO! Isn't it GLORIOUS? I've been saving up! Eleven years, in a garden in Duluth, looking at a FENCE!"], ["You", "Are you sure you should be..."], ["The Snowman", "I've got a hat."], ["You", "It's just that it's very warm."], ["The Snowman", "I KNOW!"],
-		"There's a small puddle around the bottom of him. He's put his towel over it.", ["The Snowman", "They all said, you'll never last. I said, I don't want to LAST. I want to have BEEN."], ["The Snowman", "...I wouldn't say no to a bit of shade, mind."]])
+	await g.talk(["It's a beach. It's a hot one. There's a snowman on it.", ["The Snowman", "HELLO! Isn't it glorious? I've been saving up! Eleven years, in a garden in Duluth, looking at a fence!"], ["You", "Are you sure you should be..."], ["The Snowman", "I've got a hat."], ["You", "It's just that it's very warm."], ["The Snowman", "I KNOW!"],
+		"There's a small puddle around the bottom of him. He's put his towel over it.", ["The Snowman", "They all said, you'll never last. I said, I don't want to last. I want to have been."], ["The Snowman", "...I wouldn't say no to a bit of shade, mind."]])
 
 
 func _shade(id: String) -> void:
@@ -98,14 +98,14 @@ func _lolly(id: String) -> void:
 func _sit(_id: String) -> void:
 	g.you.pose = "ground" # there's only snow to sit on
 	Sound.play("munch")
-	await g.talk([["The Snowman", "Three! One each, and one to look at!"], "You sit. He holds his up against his face. A bit of him goes firm again.", ["The Snowman", "D'you know what the best bit is? Everybody's in a good mood. In the winter they run past me with their heads down. Here they LIE DOWN."], ["You", "Don't you mind? Melting?"]])
+	await g.talk([["The Snowman", "Three! One each, and one to look at!"], "You sit. He holds his up against his face. A bit of him goes firm again.", ["The Snowman", "D'you know what the best bit is? Everybody's in a good mood. In the winter they run past me with their heads down. Here they lie down."], ["You", "Don't you mind? Melting?"]])
 	var i := await g.ask("The Snowman", "Where d'you think it goes?", ["\"In the sea.\"", "\"Up. And then down again.\"", "\"I don't know.\""])
 	g.you.pose = "stand"
-	await g.talk([["The Snowman", ["I'll be the SEA? The whole of it? Nobody TOLD me!", "And then I'm snow! It's a RETURN ticket!", "No. Nor me. Isn't that exciting? I know everything about that fence."][i]], ["The Snowman", "Anyway. Not today. Today I've got a popsicle."]])
+	await g.talk([["The Snowman", ["I'll be the sea? The whole of it? Nobody told me!", "And then I'm snow! It's a return ticket!", "No. Nor me. Isn't that exciting? I know everything about that fence."][i]], ["The Snowman", "Anyway. Not today. Today I've got a popsicle."]])
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["The Snowman", "I've got a PEN FRIEND! He's on this very beach! We've been writing for years!"], ["You", "Why haven't you met?"], ["The Snowman", "Well. He says he's very warm. And I thought, ooh. And I wrote and said I'm rather cold. And he's not written back since."], ["The Snowman", "I thought, I'll build him something. A castle. So he'd know it was me."], ["The Snowman", "Only I've got sticks for arms. It's like doing up a button with a rake."]])
+	await g.talk([["The Snowman", "I've got a pen friend! He's on this very beach! We've been writing for years!"], ["You", "Why haven't you met?"], ["The Snowman", "Well. He says he's very warm. And I thought, ooh. And I wrote and said I'm rather cold. And he's not written back since."], ["The Snowman", "I thought, I'll build him something. A castle. So he'd know it was me."], ["The Snowman", "Only I've got sticks for arms. It's like doing up a button with a rake."]])
 
 
 func _pail(id: String) -> void:
@@ -119,21 +119,21 @@ func _pail(id: String) -> void:
 
 
 func _meet(_id: String) -> void:
-	await g.talk(["He's exactly the same shape. He's got the same hat, nearly. He's made of sand.", ["The Sandman", "Don't tell him you saw me."], ["You", "He's just along there. He's built you a castle."], ["The Sandman", "He WOULD. He's so kind. His writing's lovely. The ink runs."], ["The Sandman", "I said I was WARM. I'm sand. I'm forty degrees. If I shook his hand, he'd never get it back."],
-		["You", "He thinks you didn't like that he was cold."], ["The Sandman", "Didn't LIKE it? I lie here at noon, and I think about it!"]])
+	await g.talk(["He's exactly the same shape. He's got the same hat, nearly. He's made of sand.", ["The Sandman", "Don't tell him you saw me."], ["You", "He's just along there. He's built you a castle."], ["The Sandman", "He would. He's so kind. His writing's lovely. The ink runs."], ["The Sandman", "I said I was warm. I'm sand. I'm forty degrees. If I shook his hand, he'd never get it back."],
+		["You", "He thinks you didn't like that he was cold."], ["The Sandman", "Didn't like it? I lie here at noon, and I think about it!"]])
 
 
 func _together(_id: String) -> void:
 	put_right("tell")
-	await g.talk([["The Snowman", "Is that..."], ["The Sandman", "Hello, Norman."], ["The Snowman", "Hello, Clive."], "They stand there. There's a good yard in between them. It's a very carefully measured yard.", ["The Snowman", "You're taller than your handwriting."], ["The Sandman", "I like the castle. Is that a DOOR?"], ["The Snowman", "It opens."], ["The Sandman", "..."],
+	await g.talk([["The Snowman", "Is that..."], ["The Sandman", "Hello, Norman."], ["The Snowman", "Hello, Clive."], "They stand there. There's a good yard in between them. It's a very carefully measured yard.", ["The Snowman", "You're taller than your handwriting."], ["The Sandman", "I like the castle. Is that a door?"], ["The Snowman", "It opens."], ["The Sandman", "..."],
 		["The Sandman", "I'm not so bad after the sun goes in. I go right down. By about nine I'm practically tepid."], ["The Snowman", "I'm at my best around nine."]])
 	Sound.play("chime")
 	await g.talk(["Neither of them says anything for a bit. The gap's down to about a foot.", "Where it's just damp, and not too warm, and not too cold, it's exactly right for castles."])
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["The Snowman", "Last day of the season. You can smell it. It smells of chips going cold."], ["The Snowman", "I've had a grand time. I only have the one regret. I never got to hold anything. Not to HOLD. It's the twigs. You offer somebody a twig, and they think you're giving them a twig."],
-		["You", "What did you want to hold?"], ["The Snowman", "Oh, I'm not fussy. A cup. A hand."], "Something red goes by, very low, and extremely fast. It's laughing.", ["The Snowman", "Not again. They come every year. MITTENS. They're all over the promenade."]])
+	await g.talk([["The Snowman", "Last day of the season. You can smell it. It smells of chips going cold."], ["The Snowman", "I've had a grand time. I only have the one regret. I never got to hold anything. Not to hold. It's the twigs. You offer somebody a twig, and they think you're giving them a twig."],
+		["You", "What did you want to hold?"], ["The Snowman", "Oh, I'm not fussy. A cup. A hand."], "Something red goes by, very low, and extremely fast. It's laughing.", ["The Snowman", "Not again. They come every year. Mittens. They're all over the promenade."]])
 
 
 func _loose() -> void:
@@ -144,30 +144,30 @@ func _loose() -> void:
 
 
 func _rounded(_id: String) -> void:
-	await g.talk([["The Left Mitten", "We didn't mean any harm. We only come to look at the hands."], ["The Left Mitten", "They've all got them OUT, here. In the sun. And nobody needs us."], ["You", "I know somebody."]])
+	await g.talk([["The Left Mitten", "We didn't mean any harm. We only come to look at the hands."], ["The Left Mitten", "They've all got them out, here. In the sun. And nobody needs us."], ["You", "I know somebody."]])
 
 
 func _fit(_id: String) -> void:
-	await g.talk([["The Snowman", "What've you got there? What are they... oh, no. I couldn't. They want HANDS. I've only got twigs."], ["The Left Mitten", "Are they cold?"], ["The Snowman", "...They're FREEZING."], ["The Left Mitten", "Oh, we could WEEP."]])
+	await g.talk([["The Snowman", "What've you got there? What are they... oh, no. I couldn't. They want hands. I've only got twigs."], ["The Left Mitten", "Are they cold?"], ["The Snowman", "...They're freezing."], ["The Left Mitten", "Oh, we could weep."]])
 	Sound.play("pop", 0.0, 1.2)
 	put_right("fit")
 	g.cam(node("@The Snowman"), 9.0)
-	await g.talk(["One goes on the left. One goes on the right. The rest go up his front, like buttons, and hang on.", "He holds them up. He looks at the front, and he looks at the back.", ["The Snowman", "I've got THUMBS."], "He puts one out. He isn't giving you a twig. You take it.", "It's cold, and it's warm, both, and it holds on.", ["The Snowman", "..."], ["The Snowman", "That's better than the fence."]])
+	await g.talk(["One goes on the left. One goes on the right. The rest go up his front, like buttons, and hang on.", "He holds them up. He looks at the front, and he looks at the back.", ["The Snowman", "I've got thumbs."], "He puts one out. He isn't giving you a twig. You take it.", "It's cold, and it's warm, both, and it holds on.", ["The Snowman", "..."], ["The Snowman", "That's better than the fence."]])
 	g.cam_back()
 
 
 func bye() -> Array:
-	return [[["The Snowman", "I slept in the bath! With the faucets on! Cold! It was like being TUCKED IN!"]], [["The Snowman", "Clive's taken the room next door. We've got the window open in between. There's a lovely draft."]], [["The Snowman", "I've shaken hands with everybody. I did Otis twice. I did the ice machine. We're cousins."]], [["The Snowman", "I'm about four inches down on yesterday! I've never felt better!"]]][ch]
+	return [[["The Snowman", "I slept in the bath! With the faucets on! Cold! It was like being tucked in!"]], [["The Snowman", "Clive's taken the room next door. We've got the window open in between. There's a lovely draft."]], [["The Snowman", "I've shaken hands with everybody. I did Otis twice. I did the ice machine. We're cousins."]], [["The Snowman", "I'm about four inches down on yesterday! I've never felt better!"]]][ch]
 
 
 func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}
 
 
 func chats(v: int) -> Array:
-	var l := ["Come on in, the water's lovely! I can't. I'd BE it.", "Leon's lent me a pool ring. I've got one. Now I've got two. I'm practically a boat."]
+	var l := ["Come on in, the water's lovely! I can't. I'd be it.", "Leon's lent me a pool ring. I've got one. Now I've got two. I'm practically a boat."]
 	if v > 1: l.append("Clive says that if you put us both in a bucket, you'd get a very good path.")
 	if v > 2: l.append("I had my hand shaken this morning. By somebody big. I was looking at the ice machine, and this great soft hand came down around the end of the building, and it shook mine, very gently, with one finger. I looked around and there was only a hill.")
 	return l
 
 
-func again_lines() -> Array: return ["It's SNOWING! On the BEACH! Clive's never seen it! He's gone solid with joy!", "The mittens have started a choir. It's all clapping.", "Low tide! There's more beach than there's ever been! I've only got two feet! I don't have any!"]
+func again_lines() -> Array: return ["It's snowing! On the beach! Clive's never seen it! He's gone solid with joy!", "The mittens have started a choir. It's all clapping.", "Low tide! There's more beach than there's ever been! I've only got two feet! I don't have any!"]

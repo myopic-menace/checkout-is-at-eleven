@@ -24,7 +24,7 @@ func steps() -> Array:
 	return [
 		{"id": "doris", "goal": "Find Doris", "sub": "Follow the clothesline.", "at": "@Doris", "do": _doris},
 		{"id": "pairs", "goal": "Pair up what's in the basket", "sub": "Six pairs. They've been in there since spring.", "at": "basket", "verb": "Have a rummage", "do": _pairs},
-		{"id": "holes", "goal": "See to the holes", "sub": "Somebody's been at the desert. A warm iron and a patch should do it.", "at": ["hole0", "hole1", "hole2"], "tool": "iron", "do": _hole, "no": {"vacuum": "It takes out another row. Stop. STOP.", "spray": "It's a damp hole.", "duster": "It's a very tidy hole."}},
+		{"id": "holes", "goal": "See to the holes", "sub": "Somebody's been at the desert. A warm iron and a patch should do it.", "at": ["hole0", "hole1", "hole2"], "tool": "iron", "do": _hole, "no": {"vacuum": "It takes out another row. Stop. Stop.", "spray": "It's a damp hole.", "duster": "It's a very tidy hole."}},
 		{"id": "moth", "goal": "Have a word with The Moth", "sub": "It's wearing a bow tie. It's got crumbs on it.", "at": "@The Moth", "do": _moth},
 		{"id": "wool", "goal": "Roll the wool to the needles", "sub": "Get behind it and push. It's only wool.", "start": _come, "live": _rolling, "bot": func() -> Vector3: return behind(_ball, HOME, 5.0), "arrow": func() -> Vector3: return (_ball.position if _ball else you()) + Vector3(0, 5.4, 0), "do": _knitted},
 		{"id": "odd", "goal": "Walk the odd ones to the drawer", "sub": "Five of them. They'll follow anybody who'll look at them.", "start": _loners, "live": _leading, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 2.4, 0), "do": _paired},
@@ -65,9 +65,9 @@ func build() -> void:
 	sock(9.0, 60.0)
 	_line = []
 	_trail = []
-	lines = {"@Doris": [[["Doris", "Mind the dunes, dear. They're lambswool. You can't put them on a hot wash."]]], "@The Moth": [[["The Moth", "I was INVITED. It said so on the label. \"100% wool\"."]], [["The Moth", "The desert's a bit rich. I'd recommend the scarf."]]],
+	lines = {"@Doris": [[["Doris", "Mind the dunes, dear. They're lambswool. You can't put them on a hot wash."]]], "@The Moth": [[["The Moth", "I was invited. It said so on the label. \"100% wool\"."]], [["The Moth", "The desert's a bit rich. I'd recommend the scarf."]]],
 		"basket": ["They've all got their backs to you."]}
-	fixes = {"@The Moth": {"vacuum": [["The Moth", "Madam! Sir! I have a RESERVATION!"]], "duster": [["The Moth", "Oh, how do you do. Are you here alone?"], "It thinks the duster's another moth. It's straightened its tie."]}}
+	fixes = {"@The Moth": {"vacuum": [["The Moth", "Madam! Sir! I have a reservation!"]], "duster": [["The Moth", "Oh, how do you do. Are you here alone?"], "It thinks the duster's another moth. It's straightened its tie."]}}
 
 
 func nooks() -> Array: return [[76, 50, 8], [50, 40, 9], [30, 40, 8], [62, 24, 6]]
@@ -120,13 +120,13 @@ func _doris(_id: String) -> void:
 	g.cam(Vector3(48, 3, 38), 50.0)
 	await g.talk(["The door of Room 5 is warm. It smells of the inside of a drawer.", "You step in, and the ground's knitted. So are the hills. So's the horizon. Somebody cast on a desert, and never stopped."])
 	g.cam_back()
-	await g.talk([["Doris", "Oh, it's you, dear. Look at it."], ["You", "Is this where they go?"], ["Doris", "Forty-four years I've been putting them in, in twos, and getting them out in ones. I thought it was the filter."], ["Doris", "They come HERE. They're having a lovely time. There's one over there with a DRINK."],
+	await g.talk([["Doris", "Oh, it's you, dear. Look at it."], ["You", "Is this where they go?"], ["Doris", "Forty-four years I've been putting them in, in twos, and getting them out in ones. I thought it was the filter."], ["Doris", "They come here. They're having a lovely time. There's one over there with a drink."],
 		["Doris", "And that's not my pinning."], "There's a line behind her, with eleven brown socks on it. They've been hung up by the toe.", ["Doris", "Who pins a sock by the toe?"], ["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket needs pairing. You can't leave a basket."]])
 
 
 func _pairs(_id: String) -> void:
 	var k := await g.play(Small2.Pairs.new({"head": "Six pairs, in there somewhere", "n": 6 if g.robot == null else 4}))
-	await g.talk([["Doris", "Not one left over! That's never HAPPENED!" if k > 0.6 else "There. That's a basket. You've got a good eye, once it's warmed up."], "She looks at the bottom of the basket. You can see the desert through it. There's a hole in it, and it goes all the way down.", ["Doris", "...Now, that wasn't there when I bought it."]])
+	await g.talk([["Doris", "Not one left over! That's never happened!" if k > 0.6 else "There. That's a basket. You've got a good eye, once it's warmed up."], "She looks at the bottom of the basket. You can see the desert through it. There's a hole in it, and it goes all the way down.", ["Doris", "...Now, that wasn't there when I bought it."]])
 	g.give_tool("iron", "A patch, and a bit of heat. Don't press down, just think about it.")
 
 
@@ -151,7 +151,7 @@ func _ducks(id: String) -> void:
 	await g.wait(1.7)
 	g.bark("The other two patches have come to say hello. \"Quack,\" says the new one.")
 	await g.wait(2.2)
-	g.bark("\"And who's minding your HOLES?\" shouts Doris, from a long way off.")
+	g.bark("\"And who's minding your holes?\" shouts Doris, from a long way off.")
 	await g.wait(1.4)
 	for i: int in all: _waddle(node("duck%d" % i), Vector3(HOLES[i].x, node("duck%d" % i).position.y, HOLES[i].y), 0.9)
 	Sound.play("flutter", 0.0, 1.6)
@@ -170,9 +170,9 @@ func _waddle(n: Node3D, to: Vector3, secs: float) -> void:
 
 func _moth(_id: String) -> void:
 	Sound.play("flutter")
-	await g.talk([["The Moth", "Good evening. I'd like to complain about the menu. It keeps being IRONED."], ["You", "You've been eating the desert."], ["The Moth", "Only the edges! One leaves the middle. One isn't an ANIMAL."],
-		["The Moth", "Do you know how long it's been since anybody asked a moth to dinner? They see you at the wardrobe. They SCREAM. I'd brought WINE."], ["You", "What if you had something of your own? That wasn't anybody's?"], ["The Moth", "...Like what?"], "You both look at the ball of wool. It's hard not to. It's got its own weather.",
-		["The Moth", "If that were to go past the needles, they'd do us a tablecloth. And curtains. And a bed, if you ask nicely."], ["The Moth", "I'll take the end off it. It'll be a START."]])
+	await g.talk([["The Moth", "Good evening. I'd like to complain about the menu. It keeps being ironed."], ["You", "You've been eating the desert."], ["The Moth", "Only the edges! One leaves the middle. One isn't an animal."],
+		["The Moth", "Do you know how long it's been since anybody asked a moth to dinner? They see you at the wardrobe. They scream. I'd brought wine."], ["You", "What if you had something of your own? That wasn't anybody's?"], ["The Moth", "...Like what?"], "You both look at the ball of wool. It's hard not to. It's got its own weather.",
+		["The Moth", "If that were to go past the needles, they'd do us a tablecloth. And curtains. And a bed, if you ask nicely."], ["The Moth", "I'll take the end off it. It'll be a start."]])
 
 
 func _come() -> void:
@@ -208,7 +208,7 @@ func _knitted(_id: String) -> void:
 	if not g.robot: moth.position = Vector3(23.6, p.floor_at(Vector3(23.6, 0, 21.4)), 21.4)
 	g.cam(Vector3(25.6, -0.4, 19.6), 11.5)
 	await g.talk(["A tablecloth. Curtains. A hat, for you. A very small hat, for somebody else. And then a bed comes off the end, with the corners already in.",
-		["The Moth", "Oh, I say. OH, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay TWO."], ["Doris", "Well, scoot over, then. Did somebody say there was wine?"]])
+		["The Moth", "Oh, I say. Oh, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay two."], ["Doris", "Well, scoot over, then. Did somebody say there was wine?"]])
 	after("socks_wool")
 	g.cam_back()
 
@@ -285,7 +285,7 @@ func _leading(_dt: float) -> bool:
 			_line.append(node(id))
 			p.things.erase(id)
 			Sound.play("pop", -4.0, 0.9 + _line.size() * 0.1)
-			g.bark(["\"Oh! Me? Are you sure?\"", "\"I'll just walk near you. We don't have to talk.\"", "\"Is there a lot of us? There's a LOT of us.\"", "\"I had a stripy one. He went on a line, one day.\"", "\"I've never been in a line! It's great! Who are we behind?\""][_line.size() - 1], _line[-1], 2.2)
+			g.bark(["\"Oh! Me? Are you sure?\"", "\"I'll just walk near you. We don't have to talk.\"", "\"Is there a lot of us? There's a lot of us.\"", "\"I had a stripy one. He went on a line, one day.\"", "\"I've never been in a line! It's great! Who are we behind?\""][_line.size() - 1], _line[-1], 2.2)
 			g.ui.goal("Walk the odd ones to the drawer", "%d of 5." % _line.size())
 	return _line.size() == 5 and me.distance_to(DRAWER) < 4.0
 
@@ -295,9 +295,9 @@ func _paired(_id: String) -> void:
 	await g.talk(["It says ODD on the front. They stop, and they look at it."])
 	var i := await g.ask("You", "(Five of them, all looking at the label. The glove's lip's going.)", ["\"Should I cross it out?\"", "\"What's it say on the back?\"", "\"So am I.\""])
 	G.flags["said_socks"] = i
-	await g.talk([["\"What would you PUT?\" says the stripy one. You think about it. You put the pen away."], ["You turn the label over. It says ODD on that side as well.", "\"They really MEANT it,\" says the one with the hole."], ["They look you up and down. They take in the apron.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's FIVE of us.\""])
+	await g.talk([["\"What would you put?\" says the stripy one. You think about it. You put the pen away."], ["You turn the label over. It says ODD on that side as well.", "\"They really meant it,\" says the one with the hole."], ["They look you up and down. They take in the apron.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's five of us.\""])
 	Sound.play("cheer", -4.0)
-	await g.talk(["\"We MATCH!\" says the glove. \"We're all ODD!\"", "It's very noisy in the drawer after that. Somebody's got a trombone."])
+	await g.talk(["\"We match!\" says the glove. \"We're all odd!\"", "It's very noisy in the drawer after that. Somebody's got a trombone."])
 	for n: Node3D in _line: n.visible = false
 	_line = []
 	after("socks_odd")
@@ -305,7 +305,7 @@ func _paired(_id: String) -> void:
 
 
 func _frank(_id: String) -> void:
-	await g.talk([["Doris", "You're good at that. You don't rush them."], "She's got one in her hand. It's a man's. It's brown. It's been darned so often that it's mostly darn.", ["Doris", "That's Frank's. It's a left. He only ever lost the LEFT."], ["Doris", "Eleven rights, I've got at home. In the drawer. I said to him, where are they all going? He said, \"They've gone on ahead, Dor. To warm the place up.\""],
+	await g.talk([["Doris", "You're good at that. You don't rush them."], "She's got one in her hand. It's a man's. It's brown. It's been darned so often that it's mostly darn.", ["Doris", "That's Frank's. It's a left. He only ever lost the left."], ["Doris", "Eleven rights, I've got at home. In the drawer. I said to him, where are they all going? He said, \"They've gone on ahead, Dor. To warm the place up.\""],
 		["Doris", "Six years, it'll be, in the spring. I still put a load in, on a Thursday. There's only me. I put one of his rights in. It's silly. It's just so there's something to... so I'm not doing it for one."], "She turns it over. There's a bit of new wool on the heel. It's hers. It's her stitch. She doesn't remember doing it.",
 		["Doris", "They're all here, aren't they? All eleven."]])
 	g.cam(Vector3(76.4, 1.4, 44.4), 13.0)

@@ -4,7 +4,7 @@ extends Mini
 ## {"far": true} is what anybody can see from the fence without a dime, on a good day.
 
 ## Where it is along the valley, how far down from the top, what it is, and what there is to be said about it.
-const SIGHTS := [[610.0, 30.0, "crease", "There's a crease along the top. Rock doesn't crease."], [1110.0, 190.0, "hem", "The pines go in a line. Then they turn a corner. That's a HEM."],
+const SIGHTS := [[610.0, 30.0, "crease", "There's a crease along the top. Rock doesn't crease."], [1110.0, 190.0, "hem", "The pines go in a line. Then they turn a corner. That's a hem."],
 	[812.0, -12.0, "goat", "A goat. It goes up. It goes down. It isn't climbing."]]
 const ROCK := ["c8704a", "d8905a", "a84a3e", "e0a068", "b05a48", "8a3f42", "7a3a48", "6a3448"]
 const PATCH := ["c84a4a", "e8a84a", "4a7a8a", "e8d8b0", "8a4a7a", "5a8a5a", "d8784a", "6a6ab0", "f0b0a0"]

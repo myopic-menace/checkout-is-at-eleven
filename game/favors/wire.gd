@@ -90,7 +90,7 @@ func _tell(id: String) -> void:
 	var name_: String = NAMED[int(st().get("named", 0))]
 	await g.talk([["Dr. Lindqvist", "You have found %s! What are they like? No, let me guess. They are kind." % name_], ["You", "They're... soft."], ["Dr. Lindqvist", "I knew it. A soft person. And they rise early?"]])
 	var i := await g.ask("You", "How do you say this?", ["\"They're bread.\"", "\"They rise at ten, actually.\"", "\"Do you like toast?\""])
-	await g.talk([["Dr. Lindqvist", ["...", "At TEN? But that is when they lie... They lie down, and they...", "I like it very much. I have it every morning, at the..."][i]], "She looks at the chart. She looks at the part at five in the morning, where it goes up to four hundred and fifty.", ["Dr. Lindqvist", "Oh."],
+	await g.talk([["Dr. Lindqvist", ["...", "At ten? But that is when they lie... They lie down, and they...", "I like it very much. I have it every morning, at the..."][i]], "She looks at the chart. She looks at the part at five in the morning, where it goes up to four hundred and fifty.", ["Dr. Lindqvist", "Oh."],
 		["Dr. Lindqvist", "Every morning, Bev asks me, one slice or two."], ["Dr. Lindqvist", "I say two."], "She sits down on the patient's bed, and then she gets up again, and straightens it.", ["Dr. Lindqvist", "I would like to be alone with my notes."]])
 	got(id)
 
@@ -118,7 +118,7 @@ func pressed(id: String) -> bool:
 
 func news() -> Array:
 	if not over() or all._since(int(st().get("day", 0))) != 1: return []
-	return ["THE YAWNER. Baked fresh.", "LOCAL SLEEPER IS LOAF. \"They'll be missed,\" says Dr. Lindqvist. They'll be back at ten.", "THANKS to everybody who sent flour. We think you meant flowers."]
+	return ["THE YAWNER. Baked fresh.", "LOCAL SLEEPER IS LOAF. \"They'll be missed,\" says Dr. Lindqvist. They'll be back at ten.", "Thanks to everybody who sent flour. We think you meant flowers."]
 
 
 ## A lot of wires, and one of them's ours. You follow it with your eyes, and then you say where it comes out.
@@ -164,7 +164,7 @@ class Tangle extends Mini:
 		right = ends[i] == ours
 		at = i
 		wait = 1.5 if right else 1.1
-		if right: said = ["That's hers. It goes on a bit farther.", "That's hers. Who DID this?", "That's hers! You can let go of the goat."][n]
+		if right: said = ["That's hers. It goes on a bit farther.", "That's hers. Who did this?", "That's hers! You can let go of the goat."][n]
 		else:
 			misses += 1
 			said = "That's %s." % WHAT[ends[i] % WHAT.size()][0]

@@ -28,9 +28,9 @@ const SINCE := {
 	"choir": "There's humming. It's only one person now. She can hear it, too.", "jelly": "You knock. It doesn't wobble. It thinks about it.", "mountain": "There's a puddle on the mat. It's got a very small flag in it.",
 	"roller": "There's glitter in the lock. There'll always be glitter in the lock.", "library": "It's nine pages of quiet. You'd know. You've dusted the rest of it.", "quarry": "There's one feather, sticking out from under the door. It's been left there on purpose.",
 	"weather": "The mat's dry. Both ends.", "golf": "There's a small white ball on the mat. You'd swear it was waiting its turn.", "cake": "There's frosting on the door handle. Nobody's come forward.",
-	"socks": "There are two clothespins on the mat, side by side.", "clock": "Tick. It's a bit late. It doesn't seem to mind.", "pears": "The turnstile's gone. There's a bowl of pears on the mat, and a card. HAVE ONE.",
-	"exam": "The SILENCE sign's been turned over. On the back it says YOU MAY TALK.", "garden": "There's a leek looking out of the keyhole. It nods.", "orbit": "You can hear a cup, staying exactly where it was put.",
-	"balloon": "There's a newspaper on the mat. It's all sky.", "lift": "No ding. It's gotten where it was going.", "museum": "The rope's gone. There's a folding chair by the door, with a label on it. PLEASE SIT.",
+	"socks": "There are two clothespins on the mat, side by side.", "clock": "Tick. It's a bit late. It doesn't seem to mind.", "pears": "The turnstile's gone. There's a bowl of pears on the mat, and a card. Have one.",
+	"exam": "The silence sign's been turned over. On the back it says YOU MAY TALK.", "garden": "There's a leek looking out of the keyhole. It nods.", "orbit": "You can hear a cup, staying exactly where it was put.",
+	"balloon": "There's a newspaper on the mat. It's all sky.", "lift": "No ding. It's gotten where it was going.", "museum": "The rope's gone. There's a folding chair by the door, with a label on it. Please sit.",
 	"beacon": "It's light around the edges. It's the daytime kind.", "china": "Somebody's been singing in there, and doing the dishes. You can tell. There's one piece missing.", "bag": "Nobody's snoring. You hadn't noticed how long you'd been walking in time to it."}
 
 const CAL := "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it."

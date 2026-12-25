@@ -9,7 +9,7 @@ const ALL := {
 	"basket": ["Mind your head", "Pears are free. Anything with a price on isn't.", ["pears_bed"]],
 	"stack": ["Best white", "Pillows, straight up. They want to be a tower. Let them.", ["quarry_bed"]],
 	"chop": ["Soup, in time", "The vegetables come to you. Don't keep them waiting.", ["garden_bed"]],
-	"balance": ["Too many plates", "Lean the other way. No, the OTHER other way.", ["orbit_bed"]],
+	"balance": ["Too many plates", "Lean the other way. No, the other other way.", ["orbit_bed"]],
 	"sled": ["Tea tray", "It doesn't steer. It takes suggestions.", ["mountain_bed"]],
 	"buzz": ["Finger on the button", "Know the answer. Know it before he does.", ["gameshow_bed"]],
 	"carry": ["Eleven cups", "Walk like nobody's asked you to.", ["china_bed"]],
@@ -20,8 +20,8 @@ const ALL := {
 const LIVES := 3
 const MORE := ["It's a bit harder. It's a bit pleased.", "It's stopped going easy on you. That was easy.", "It's sat up a little.", "It makes a noise like a small parade.", "It says it knew somebody who got this far. Once.", "A light's come on that Bev's never seen."]
 const AGAIN := ["It's the same round again. It didn't see anything.", "The same one again. It's on your side, really.", "Again. It's told nobody."]
-const HIGH := ["NEW BEST. It's asked for your initials. You put them in. They're in there for good.", "NEW BEST. The machine's playing a tune. Bev's humming it. She doesn't know she is.", "NEW BEST. Somebody in the end booth claps, and goes back to their pie."]
-const LOW := ["GAME OVER, it says. Then, smaller: \"IT WAS LOVELY, THOUGH.\"", "GAME OVER. It gives you your quarter back. It's warm.", "GAME OVER. PLAYER ONE MAY LIE DOWN."]
+const HIGH := ["New best. It's asked for your initials. You put them in. They're in there for good.", "New best. The machine's playing a tune. Bev's humming it. She doesn't know she is.", "New best. Somebody in the end booth claps, and goes back to their pie."]
+const LOW := ["GAME OVER, it says. Then, smaller: \"IT WAS LOVELY, THOUGH.\"", "Game over. It gives you your quarter back. It's warm.", "GAME OVER. PLAYER ONE MAY LIE DOWN."]
 
 
 static func met(s: Story, k: String) -> bool:
@@ -68,7 +68,7 @@ static func deal(k: String, n: int) -> Mini:
 			o["rounds"] = [["The shoulder", 0.86], ["The elbow", 0.76], ["That one finger", 0.68]].slice(0, 2 + mini(n / 2, 1))
 			return Small3.Ease.new(o)
 	o.merge({"rival": "The Machine", "crowd": "guests", "asked": Gameshow.ASKED, "quips": ["BEEP. That was me.", "I am a box, and I knew that.", "I have been here since 1981. I've had time.", "BEEP BEEP.", "I do not have a thumb. Think about that."],
-		"cheers": ["CORRECT. I'm flashing.", "YES. A little light's come on.", "RIGHT. I'd clap.", "CORRECT. Tell nobody.", "YES. I felt that in my coin slot."], "jump": "ELEVEN. ...I was adding something up."})
+		"cheers": ["Correct. I'm flashing.", "Yes. A little light's come on.", "Right. I'd clap.", "Correct. Tell nobody.", "Yes. I felt that in my coin slot."], "jump": "Eleven. ...I was adding something up."})
 	return Buzz.new(o)
 
 

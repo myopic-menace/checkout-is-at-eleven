@@ -23,7 +23,7 @@ func dress() -> void:
 
 
 func _asked(id: String) -> void:
-	await g.talk([["Dotty", "Lefty's gone out again, dear. She does it in every town. I wake up, and there's a wet slipper on the mat, looking innocent."], ["Dotty", "And now RIGHTY'S stopped speaking to me. I think she knows something."],
+	await g.talk([["Dotty", "Lefty's gone out again, dear. She does it in every town. I wake up, and there's a wet slipper on the mat, looking innocent."], ["Dotty", "And now righty's stopped speaking to me. I think she knows something."],
 		"She puts a pink slipper in your hands. It's stiff with not saying anything.", ["You", "Where does Lefty go?"], ["Dotty", "I couldn't tell you. I've slept through twenty-nine towns. You take Righty around, and see if she looks guilty."]])
 	got(id)
 
@@ -31,7 +31,7 @@ func _asked(id: String) -> void:
 func _seen(id: String) -> void:
 	await g.talk({"look": ["The binoculars are tipped down as far as they'll go. They're set for somebody about six inches tall. There's a bit of pink fluff on the button.", "You hold Righty up to them. She looks at the mesas for a whole ten cents. She'd no idea."],
 		"busstop": ["The bus stops, and the driver leans out. \"That's not her,\" he says. \"That's the other one.\"", ["You", "You know her?"], "\"Every night. Up to the corner and back. She always buys two tickets.\" He looks at Righty. \"I did wonder who the other one was for.\""],
-		"globes": [["Kit", "The slipper? She was in last night. She stood by the postcards till I got the hint."], ["You", "She bought a POSTCARD?"], ["Kit", "She buys one everywhere, by the look of her. She paid in lint. I've framed it."]]}[id])
+		"globes": [["Kit", "The slipper? She was in last night. She stood by the postcards till I got the hint."], ["You", "She bought a postcard?"], ["Kit", "She buys one everywhere, by the look of her. She paid in lint. I've framed it."]]}[id])
 	if got(id): g.bark("(Righty's gone very quiet. She was quiet before. This is on purpose.)")
 
 
@@ -50,9 +50,9 @@ func _found(id: String) -> void:
 
 
 func _home(id: String) -> void:
-	await g.talk([["Dotty", "Both of them! And look at the state of you two. You've been HAVING FUN."], ["Dotty", "Two tickets? In every town? And me fast asleep on top of the only person she wanted to go with."]])
+	await g.talk([["Dotty", "Both of them! And look at the state of you two. You've been having fun."], ["Dotty", "Two tickets? In every town? And me fast asleep on top of the only person she wanted to go with."]])
 	var i := await g.ask("Dotty", "What's it like, out there? This one?", ["Quiet. Then it isn't. Then it is.", "Everybody's up to something kind.", "You'd like it. You should stay up."])
-	await g.talk([["Dotty", ["Oh, that's my favorite sort. That's like a good soup.", "Are they? And there was I, dreaming about duchesses. They never do a thing for anybody.", "Past NINE? The very idea. ...How far past?"][i]], ["Dotty", "I'll kick them BOTH off, from now on. And I'll leave the door open a bit."],
+	await g.talk([["Dotty", ["Oh, that's my favorite sort. That's like a good soup.", "Are they? And there was I, dreaming about duchesses. They never do a thing for anybody.", "Past nine? The very idea. ...How far past?"][i]], ["Dotty", "I'll kick them both off, from now on. And I'll leave the door open a bit."],
 		"She falls asleep in the middle of \"bit\". On the mat, two slippers turn around, very slowly, till they're facing out."])
 	g.tip(9.0)
 	g.postcard()

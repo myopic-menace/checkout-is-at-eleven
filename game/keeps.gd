@@ -90,7 +90,7 @@ const ALL := {
 	"card_parking": ["Free Parking Above", "card-parking", ""], "card_wildlife": ["Do Not Feed the Pillows", "card-wildlife", ""], "card_laundry": ["Socks Go Solo", "card-laundry", ""],
 	"card_silence": ["Quiet Hours Roar", "card-silence", ""], "card_return": ["Wish You Were Awake", "card-return", ""], "card_checkout": ["Even Ghosts Check Out", "card-checkout", ""],
 	# from people in town
-	"presscard": ["Press card", "keep-train-ticket", "PRESS (HOUSEKEEPING). It's on a safety pin. It's the only safety pin."],
+	"presscard": ["Press card", "keep-train-ticket", "Press (housekeeping). It's on a safety pin. It's the only safety pin."],
 	"bigmint": ["Mint, very large", "keep-mint-soap", "It's the size of a hubcap. You've licked it twice. It's not got any smaller."],
 	"townphoto": ["Photograph, from high up", "keep-camera", "The whole town, at night. Your light's on. There's a thumb over the corner."]}
 
@@ -100,7 +100,7 @@ const CARDS := ["card_breakfast", "card_wildlife", "card_laundry", "card_towels"
 ## What's lost: who it belongs to, and what they say to get it back
 ## The same things given back later on, when what they'd have said isn't so any more: {thing: [after this step, what they say then]}
 const LATE := {
-	"hearing": ["mavis", ["That's my OLD one, dear. It only ever got the fridge.", "You have it a minute. It's good for if you don't want to agree to something."]],
+	"hearing": ["mavis", ["That's my old one, dear. It only ever got the fridge.", "You have it a minute. It's good for if you don't want to agree to something."]],
 	"camera": ["sol2", ["My camera! Do you know, I'd forgotten I'd lost it.", "There's one picture on it. It's of you. That's the only one I'm keeping."]]}
 const LOST := {
 	"denture": ["Reggie", ["Ah. My traveling pair. I never wear them, they're for emphasis.", "Observe. (He winds them up. They finish his sentence.)"]],

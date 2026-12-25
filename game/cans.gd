@@ -19,8 +19,8 @@ const ALL := {
 
 ## What's said when it goes up.
 const UP := {
-	"bus": ["It takes two of you to lift it down. It's got a tap, and a light, and a shelf for cups.", ["Gil", "Hot chocolate, at a bus stop. For NOTHING. I've had to sit down on a pear."], ["You", "Nobody ever gets off here."], ["Gil", "Nobody ever had a reason to. You watch."]],
-	"press": ["It's got a wheel on the side as big as a hat.", ["Kit", "You put a penny in, and you turn it, and it comes out as something ELSE."], ["You", "What does it come out as?"], ["Kit", "I don't know! It won't tell me! One a day, it says, or it gets silly."]],
+	"bus": ["It takes two of you to lift it down. It's got a tap, and a light, and a shelf for cups.", ["Gil", "Hot chocolate, at a bus stop. For nothing. I've had to sit down on a pear."], ["You", "Nobody ever gets off here."], ["Gil", "Nobody ever had a reason to. You watch."]],
+	"press": ["It's got a wheel on the side as big as a hat.", ["Kit", "You put a penny in, and you turn it, and it comes out as something else."], ["You", "What does it come out as?"], ["Kit", "I don't know! It won't tell me! One a day, it says, or it gets silly."]],
 	"chair": ["It's green, and it's had somebody's grandfather in it for forty years. You can tell.", ["Dr. Lindqvist", "It is not equipment. I have written it down as equipment."], ["Dr. Lindqvist", "You will sit. The machine will draw. I will not say anything, and then I will say something."]],
 	"birds": ["It's a small table on a tall leg, with a roof on. There's crumbs on it already. Nobody's put any crumbs on it.", ["Lou", "Put it up at nine. Had a line by ten past."], ["You", "What kind of birds?"], ["Lou", "Told them it was for birds. Didn't ask to see anything."]],
 	"scope": ["It takes a minute to stop looking at your own eyelashes.", ["Lou", "Goes a good ways. Point it at Nebraska, you get Nebraska."], ["Flo", "Does it do people? There's somebody I like to wave to."], ["Lou", "Does anybody who's looking up."]],
@@ -35,7 +35,7 @@ const RIDERS := [
 	["hw_goose", {}, 1.5, 60, "A goose", ["It drinks yours. It drinks its own. It looks at you, as if you've been keeping something back.", "It's got a return ticket. It wants you to know that it's got a return ticket."]],
 	["m_snowman", {}, 0.9, 40, "A snowman", ["You hold out the cup, and you both look at it, and you both think it through.", "\"I'll just hold it near me,\" he says. \"I'd like to know what everybody's been talking about.\""]],
 	["d_tallphone", {}, 0.9, 30, "A telephone", ["It rings. You pick it up. \"Hello,\" it says. \"I'm outside.\"", "\"I can see that,\" you say.", "\"I know,\" it says. \"I just like to call ahead.\""]],
-	["mannequin", {}, 0.95, 40, "Somebody from a store window", ["She's never been out of the window. She keeps stopping, and holding quite still, and waiting for people to look at the coat.", "\"It IS a nice coat,\" you say. She goes pink. She didn't know she could."]],
+	["mannequin", {}, 0.95, 40, "Somebody from a store window", ["She's never been out of the window. She keeps stopping, and holding quite still, and waiting for people to look at the coat.", "\"It is a nice coat,\" you say. She goes pink. She didn't know she could."]],
 	["cow", {}, 0.75, 50, "A cow", ["She was told there'd be a moon to jump over. There's been some mix-up with the brochure.", "You tell her about the lot. She says she'll have a look at it. She says she isn't promising anything."]],
 	["m_duck", {}, 1.7, 60, "A duck", ["\"Ohio?\" says the duck.", "\"No,\" you say. \"Yawning Gap.\"", "The duck sits back down. It's got a book with it. It's fine."]],
 	["d_attendant", {}, 0.9, 30, "A chair, from a museum", ["It's looked after the same room for years. Nobody's ever asked what it'd like to look at.", "You turn it around, to face the mesas. When you go by later, it's telling them not to touch."]],
@@ -63,7 +63,7 @@ const FAR := ["A lighthouse, a long way from any water. Somebody up there's look
 	"A drive-in movie, forty miles off. You can't hear it. You make up all the words, and it's better.", "Somebody's laundry. It's got a dance going. It'll be sorry when the wind drops.", "The back of a sign. You'll never know what it says. It says WELCOME, though. You can tell by its shoulders."]
 
 const LIT := ["The moths have come. They're all sitting facing it with their wings folded, like it's a movie.", "A trucker's pulled over to look. He says he can see it from the state line. He says he's been driving toward it since Tuesday.", "There's somebody asleep under it who's got a perfectly good bed. You step around them.", "The moon's come up. The two of them look at each other. Neither of them's going to say anything.",
-	"Somebody's left a note on it. THANK YOU. I'M THIRTY-FOUR.", "It hums. It's the same tune everybody hums. It knows the whole of it.", "Sol's plumped the big pillow. It didn't need it. He says that it looked like a nice evening for it.", "You put your hand on it. It's as warm as a loaf.", "There's a line of very small shoes beside it. You don't ask.", "Nobody in town leaves a light on now. They don't have to. You did it for them.", "You sit down for a minute. It's a good minute. It goes on for an hour."]
+	"Somebody's left a note on it. Thank you. I'm thirty-four.", "It hums. It's the same tune everybody hums. It knows the whole of it.", "Sol's plumped the big pillow. It didn't need it. He says that it looked like a nice evening for it.", "You put your hand on it. It's as warm as a loaf.", "There's a line of very small shoes beside it. You don't ask.", "Nobody in town leaves a light on now. They don't have to. You did it for them.", "You sit down for a minute. It's a good minute. It goes on for an hour."]
 
 
 func st() -> Dictionary: return G.flags.get_or_add("cans", {"in": {}, "n": {}, "day": {}})
@@ -210,7 +210,7 @@ func _today(k: String) -> void:
 			Sound.play("clunk", -4.0)
 			if i < PENNIES.size():
 				g.ui.toast("Penny %d of %d" % [i + 1, PENNIES.size()], PENNIES[i][0] + ".", UI.AMBER)
-				await g.talk(["%s. %s" % PENNIES[i]] + ([["Kit", "That's all eleven! I've never had anybody get all eleven!"], ["Kit", "I've had it a week. But STILL."]] if i == PENNIES.size() - 1 else []))
+				await g.talk(["%s. %s" % PENNIES[i]] + ([["Kit", "That's all eleven! I've never had anybody get all eleven!"], ["Kit", "I've had it a week. But still."]] if i == PENNIES.size() - 1 else []))
 			else: await g.talk([MORE[i % MORE.size()]])
 		"chair":
 			var q: Array = NAPS[i % NAPS.size()]
@@ -252,7 +252,7 @@ func _switch() -> void:
 	g.cart.position = Vector3(26.6, s.town.p.floor_at(Vector3(26.6, 0, 46.6)), 46.6)
 	g.cam(Vector3(34.2, 0, 51.0), 13.5)
 	await g.ui.fade(0.0, 0.8)
-	await g.talk(["Somebody must have said something. They've all come out in their slippers.", ["Walt", "It's either going to come on, or we'll all find out what a fuse sounds like."], ["Pim", "Count DOWN! You have to count DOWN!"], ["Otis", "From eleven?"], "Everybody looks at him. Of course from eleven."])
+	await g.talk(["Somebody must have said something. They've all come out in their slippers.", ["Walt", "It's either going to come on, or we'll all find out what a fuse sounds like."], ["Pim", "Count down! You have to count down!"], ["Otis", "From eleven?"], "Everybody looks at him. Of course from eleven."])
 	await g.ui.fade(1.0, 0.25)
 	Sound.play("clunk", -2.0)
 	st()["lit"] = true

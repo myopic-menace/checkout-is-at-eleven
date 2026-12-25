@@ -1,11 +1,11 @@
 extends Favor
 ## What June thought of it all, without her glasses on.
 
-const CARDS := {"post": "\"THE CONCIERGE. Short, in blue, and out in all weathers. Took my letters, and never asked who they were to. FIVE STARS.\"",
-	"pool": "\"THE SOUP. Served cold, outdoors. An enormous portion. There was a man in mine, doing laps. FOUR STARS.\"",
-	"vending": "\"ROOM SERVICE. Tall. Hums. I gave it a dollar. It dropped something, and said no more about it. FIVE STARS.\""}
+const CARDS := {"post": "\"The concierge. Short, in blue, and out in all weathers. Took my letters, and never asked who they were to. Five stars.\"",
+	"pool": "\"The soup. Served cold, outdoors. An enormous portion. There was a man in mine, doing laps. Four stars.\"",
+	"vending": "\"Room service. Tall. Hums. I gave it a dollar. It dropped something, and said no more about it. Five stars.\""}
 ## Near misses, once each
-const NOT := {"jukebox": "It's tall. It hums. But you give it a dollar, and it goes on and ON about it.", "bell": "It's short. But it's never been out in weather in its life.", "news": "Short, and out in all weathers. But it'd have asked who the letters were to. It'd have printed it.",
+const NOT := {"jukebox": "It's tall. It hums. But you give it a dollar, and it goes on and on about it.", "bell": "It's short. But it's never been out in weather in its life.", "news": "Short, and out in all weathers. But it'd have asked who the letters were to. It'd have printed it.",
 	"bigpillow": "It's an enormous portion of something. It isn't soup.", "busstop": "It's out in all weathers. It's never once taken a letter. It's hardly ever taken a bus.", "truck": "Tall. Hums, in its sleep. She'd have mentioned the wheels.", "register": "It took your name. That's as far as it goes."}
 
 const BOX := Vector3(49.2, 0, 37.0)
@@ -27,7 +27,7 @@ func notes() -> Array: return left().map(func(k: String) -> Array: return ["What
 
 
 func _asked(id: String) -> void:
-	await g.talk([["June", "I have made an error. I don't make many, so I've written it down."], ["June", "For two days I reviewed this town without my glasses on. I've now read the reviews. They're KIND."], ["You", "What did you review?"],
+	await g.talk([["June", "I have made an error. I don't make many, so I've written it down."], ["June", "For two days I reviewed this town without my glasses on. I've now read the reviews. They're kind."], ["You", "What did you review?"],
 		["June", "That's the difficulty. I have no idea. Everything was a sort of warm smudge."], "She gives you three cards. She holds them by the edges.", CARDS.post, CARDS.pool, CARDS.vending, ["June", "Find out what they are. Discreetly. I have a name for being hard to please, and it took me years."]])
 	got(id)
 	g.ui.toast("Three reviews of something", "They're in your notes. Try whatever she meant.", UI.PINK)
@@ -58,7 +58,7 @@ func pressed(id: String) -> bool:
 	if id == "@June" and over() and int(st().get("wrote", all.today())) < all.today() and not st().get("sister", false):
 		G.flags.favors[key]["sister"] = true
 		await g.talk([["June", "My sister's written back. We hadn't spoken since the year of the fondue."], ["You", "What does she say?"], "June puts her glasses on. Then she takes them off again, and holds it out for you to read.",
-			"\"YOUR LETTER. Late, by nineteen years. Sentimental. Two spelling mistakes. FIVE STARS.\"", ["June", "She's never given anything above a two. She's the strict one."]])
+			"\"Your letter. Late, by nineteen years. Sentimental. Two spelling mistakes. Five stars.\"", ["June", "She's never given anything above a two. She's the strict one."]])
 		return true
 	if id != "@June" or not over() or int(st().day) == all.today() or st().get("said", false): return false
 	G.flags.favors[key]["said"] = true
@@ -69,7 +69,7 @@ func pressed(id: String) -> bool:
 ## She goes to mark it properly this time.
 func _told(id: String) -> void:
 	await g.talk([["You", "The concierge was the mailbox. The soup was the pool. And room service was the vending machine."], ["June", "...I told that mailbox about my sister."], ["You", "What did it say?"], ["June", "It didn't. It was extremely good about it."],
-		["June", "No. This won't do. I'll have to see it again. With my glasses ON."]])
+		["June", "No. This won't do. I'll have to see it again. With my glasses on."]])
 	await g.ui.fade(1.0, 0.4)
 	room_for(BOX + Vector3(1, 0, 1), 7.0, ["June", "Cal"])
 	g.put_you(BOX + Vector3(-1.5, 0, 0.9), 110.0)
@@ -88,7 +88,7 @@ func _told(id: String) -> void:
 	b.pose = "stand"
 	Sound.play("rustle", -10.0, 1.3)
 	await g.talk(["It's her glasses.", "She has another look. She's a good while over it."])
-	var i := await g.ask("June", "What would YOU give it?", ["Five. It listened.", "One. It's a mailbox.", "What's the most there is?"])
+	var i := await g.ask("June", "What would you give it?", ["Five. It listened.", "One. It's a mailbox.", "What's the most there is?"])
 	await g.talk([["June", ["It did. I never had that from anybody in Paris.", "Yes. That's what I'd put. With those on.", "Five. I've never had to look it up."][i]], "She holds the pen over the card. She moves it a bit to the left. She moves it back.",
 		["June", "You'd better write it. I can't see where the stars go."]])
 	await g.ui.fade(1.0, 0.4)
@@ -101,7 +101,7 @@ func dress() -> void: if n() == 3 and not waiting() or over(): add("f_plate", Ve
 
 
 func _plate(id: String) -> void:
-	await g.talk(["\"BEST CONCIERGE.\" Five stars, in brass. She's had it engraved. She's had it ENGRAVED.", "There's another card tucked in behind it. It's a fourth one. She didn't mention a fourth one.", "\"THE NIGHT PORTER. Enormous. Not a word. My blanket had come off, and then it was on again, and tucked in.\"", "\"I haven't given it any stars. I didn't know how many it goes up to.\"",
+	await g.talk(["\"BEST CONCIERGE.\" Five stars, in brass. She's had it engraved. She's had it engraved.", "There's another card tucked in behind it. It's a fourth one. She didn't mention a fourth one.", "\"THE NIGHT PORTER. Enormous. Not a word. My blanket had come off, and then it was on again, and tucked in.\"", "\"I haven't given it any stars. I didn't know how many it goes up to.\"",
 		"The motel doesn't have a night porter. It's got Otis. He's medium."])
 	g.tip(4.0)
 	g.postcard()

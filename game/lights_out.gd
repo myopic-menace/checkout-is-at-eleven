@@ -100,7 +100,7 @@ func _cord() -> Array:
 	_who("Theo", 14.4, 20.2, 90, "ground")
 	_put("hw_phone", 13.7, 21.6, 90)
 	_look(15.4, 21.0, 8.0)
-	return ["\"No,\" somebody's saying. \"No. YOU hang up.\"", "Room 3's door is open about as wide as a cord.", "There's a long pause.", "\"You're still THERE,\" says Theo.", "It's the dentist."]
+	return ["\"No,\" somebody's saying. \"No. You hang up.\"", "Room 3's door is open about as wide as a cord.", "There's a long pause.", "\"You're still there,\" says Theo.", "It's the dentist."]
 
 
 func _line() -> Array:

@@ -44,7 +44,7 @@ class Bed extends Mini:
 				Sound.play("boing", -6.0, 1.3)
 				var at: Vector2 = size / 2 + Vector2(0, 20) + WAYS[todo[n]][1] * Vector2(250, 150)
 				puff(at, Color("fffaf0"), 8, "feather")
-				cry(at, Fresh.of(["PING. It's come off again.", "PING. It didn't like it there.", "PING. There's always one."]), UI.PINK)
+				cry(at, Fresh.of(["Ping. It's come off again.", "Ping. It didn't like it there.", "Ping. There's always one."]), UI.PINK)
 		neat = lerpf(neat, float(n) / todo.size(), minf(1.0, dt * 9.0))
 
 	func _go(way: int) -> void:

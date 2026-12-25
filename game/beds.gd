@@ -11,7 +11,7 @@ const OWN := {
 	"breakfast": ["sweep", "shake", "Not a crumb."], "good_boy": ["chase", "lumps", "Good bed."], "luggage": ["corners", "roll", "Packed."],
 	"laundry": ["shake", "corners", "Fresh."], "phones": ["chase", "lumps", "It's for you."], "opera": ["roll", "pair", "Bravo."],
 	"tide": ["lumps", "pair", "High and dry."], "train": ["corners", "chase", "All aboard."], "jelly": ["lumps", "shake", "It's set."],
-	"mountain": ["shake", "lumps", "Fresh snow."], "roller": ["roll", "pair", "Smooth."], "gameshow": ["chase", "roll", "You've WON it."],
+	"mountain": ["shake", "lumps", "Fresh snow."], "roller": ["roll", "pair", "Smooth."], "gameshow": ["chase", "roll", "You've won it."],
 	"weather": ["shake", "sweep", "Bright spells."], "museum": ["sweep", "corners", "Please do touch."], "library": ["corners", "lumps", "The end."],
 	"exam": ["sweep", "corners", "Full credit."], "cake": ["lumps", "sweep", "Iced."], "socks": ["chase", "pair", "A pair."],
 	"clock": ["pair", "corners", "Right on time."], "beacon": ["shake", "lumps", "All clear."], "balloon": ["corners", "shake", "Hot off the press."],
@@ -25,7 +25,7 @@ const OWN := {
 	"moon": ["pair", "shake", "Full."], "sea": ["lumps", "pair", "Calm."], "winter": ["shake", "lumps", "No footprints."]}
 ## What's under the covers, where it's got to be something in particular.
 const UNDER := {"good_boy": "It's a tennis ball, and it's still warm.", "phones": "It's a phone. It's been trying to reach you.", "train": "It's a ticket. It's good for one more stop.", "gameshow": "It's tonight's star prize! It's a sock!",
-	"socks": "It's the left one. The right one's in there somewhere, being brave.", "pears": "It's a pear. No charge.", "balloons": "It's a very small balloon. It says again. AGAIN."}
+	"socks": "It's the left one. The right one's in there somewhere, being brave.", "pears": "It's a pear. No charge.", "balloons": "It's a very small balloon. It says again. Again."}
 ## What there is to sweep off it: [what colors, how big, what it's called].
 const BITS := {"breakfast": [["d89850", "f0c880", "a86030"], 9.0, "crumbs"], "exam": [["f0a0b0", "e07a90", "c8c0c0"], 8.0, "eraser dust"], "garden": [["5a8a40", "8a6a3a", "c89a3a"], 12.0, "leaves"], "cake": [["fff4f0", "ffb0c0", "f0e0a0"], 10.0, "icing"],
 	"weather": [["e8f4ff", "c0dcf4", "ffffff"], 10.0, "hail"], "museum": [["b0a898", "8a8278", "c8c0b0"], 10.0, "dust"]}

@@ -312,7 +312,7 @@ class Cocoa extends Mini:
 		if absf(full - HOW[want][1]) <= near():
 			part = 1
 			Sound.play("ding", -10.0, 1.2)
-		elif full > HOW[want][1]: _spoil("That's over. That's all down the duck." if want == 0 else "Ooh. That's a bit MUCH.")
+		elif full > HOW[want][1]: _spoil("That's over. That's all down the duck." if want == 0 else "Ooh. That's a bit much.")
 		# too little isn't spoiled. You can always put a bit more in
 
 	func _spoil(why: String) -> void:
@@ -327,7 +327,7 @@ class Cocoa extends Mini:
 			_spoil("I said %s." % TOPS[top][0].to_lower().replace(". it's perfect", ""))
 			return
 		cups += 1
-		said = ["Ahh.", "Oh, that's gone right down to my feet.", "You've done this before.", "I'm going to sit on the end of the bed with that.", "It's got a FACE. It's lovely."][cups % 5]
+		said = ["Ahh.", "Oh, that's gone right down to my feet.", "You've done this before.", "I'm going to sit on the end of the bed with that.", "It's got a face. It's lovely."][cups % 5]
 		part = 2
 		wait = 0.8
 		puff(area.position + Vector2(350, 120), Color("fff4f0"), 9, "suds")
@@ -436,7 +436,7 @@ class Arrivals extends Mini:
 	const AND := ["Keeper of the Spoons", "Holder of the Door", "Warden of the Geese", "Regent of the Buffet", "Hero of the Raffle", "Master of the Hat", "Friend to Moths", "Finder of Lost Gloves", "Bearer of the Trifle", "Third in Line"]
 	const LAST := ["and dog", "and Mrs.", "and this is a coat", "and guest, who's shy", "retired", "with bar", "(twice)", "by invitation", "and nephew", "late, as usual"]
 	const PARTS := [FIRST, NAME, MORE, OF, AND, LAST]
-	const NO := ["\"I beg your PARDON?\"", "\"That's my husband's second wife.\"", "\"Do I LOOK like one of those?\"", "Somebody drops a fork."]
+	const NO := ["\"I beg your pardon?\"", "\"That's my husband's second wife.\"", "\"Do I look like one of those?\"", "Somebody drops a fork."]
 	var many := 0
 	var slips := 0
 	var name_: Array = []
@@ -594,7 +594,7 @@ class Moved extends Mini:
 
 	const COLS := 5
 	const INKS := ["ffb04a", "7be8d8", "ff8ab0", "b8a0ff", "ffe08a", "8ad878"]
-	const SAID := ["It says it was always like that.", "It goes and stands where it was. It's sulking.", "\"Oh, you're GOOD,\" it says.", "It blushes. It wasn't a thing that could blush."]
+	const SAID := ["It says it was always like that.", "It goes and stands where it was. It's sulking.", "\"Oh, you're good,\" it says.", "It blushes. It wasn't a thing that could blush."]
 	var things: Array = [] # [which, which ink, upside down]
 	var was: Array = []
 	var odd := 0

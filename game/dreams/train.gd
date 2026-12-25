@@ -69,7 +69,7 @@ func build() -> void:
 	for q: Array in _hills: q[0].set_meta("keep", true)
 	lines = {"@Dotty": [[["Dotty", "Is it my stop? It's never my stop."]]], "@The Eleventh Sheep": [[["The Eleventh Sheep", "Shh. I'm driving. I think."]]], "loco": ["She's got a brass plate. THE FORTY WINKS."],
 		"trunk": ["It's got labels from every town on the line. They've all been stuck on by somebody else, while she was asleep."], "piano": ["It plays the first half of a lullaby. It's never been asked for the second."]}
-	fixes = {"@Dotty": {"duster": [["Dotty", "Ooh! Do the back of the mask!"]]}, "@The Eleventh Sheep": {"iron": [["The Eleventh Sheep", "You can't iron wool that's ON somebody!"]]}}
+	fixes = {"@Dotty": {"duster": [["Dotty", "Ooh! Do the back of the mask!"]]}, "@The Eleventh Sheep": {"iron": [["The Eleventh Sheep", "You can't iron wool that's on somebody!"]]}}
 	_pace = 9.0
 
 
@@ -164,17 +164,17 @@ func _dotty(_id: String) -> void:
 	g.cam(Vector3(30, 6, 6), 38.0)
 	await g.talk(["Room 6's window usually has a parking lot in it. Now it's got hills going by, and somebody's quilted them."])
 	g.cam_back()
-	await g.talk([["Dotty", "Is that the conductor? I can't see you, dear, I've got my mask on. I've always got my mask on."], ["You", "Where are you going?"], ["Dotty", "HOME, I think. I've had the ticket fifty years. But I'm such a good sleeper, you see. I get in, I put my feet up, and I wake at the end of the line."],
-		["Dotty", "Every time. Schools. Jobs. A very nice man in Delaware. \"Dotty, you slept right through it!\""], ["Dotty", "So I thought, this time I'll sit UP. And then the sheep got on."], ["You", "Sheep?"], ["Dotty", "They need counting. They will NOT settle until they're counted. And if I count them, dear, I'll go straight OFF."], ["You", "I'll do the tickets."]])
+	await g.talk([["Dotty", "Is that the conductor? I can't see you, dear, I've got my mask on. I've always got my mask on."], ["You", "Where are you going?"], ["Dotty", "Home, I think. I've had the ticket fifty years. But I'm such a good sleeper, you see. I get in, I put my feet up, and I wake at the end of the line."],
+		["Dotty", "Every time. Schools. Jobs. A very nice man in Delaware. \"Dotty, you slept right through it!\""], ["Dotty", "So I thought, this time I'll sit up. And then the sheep got on."], ["You", "Sheep?"], ["Dotty", "They need counting. They will not settle until they're counted. And if I count them, dear, I'll go straight off."], ["You", "I'll do the tickets."]])
 
 
 func _ticket(id: String) -> void:
 	Sound.play("baa", -4.0, 0.8 + int(id.right(1)) * 0.09)
 	await g.talk({"sheep1": ["Its ticket says ONE.", "It's framed. It'd like you to know it's always first."],
-		"sheep2": ["Its ticket says TWO. It's in a straw hat. It's going to a wedding.", ["Sheep 2", "It's ONE'S wedding. It's always about One."]],
+		"sheep2": ["Its ticket says TWO. It's in a straw hat. It's going to a wedding.", ["Sheep 2", "It's one's wedding. It's always about One."]],
 		"sheep3": ["This one has jumped the sofa eleven times since you came in.", ["Sheep 3", "It's a fence. Don't tell me it's a sofa. I've trained."]],
 		"sheep4": ["It doesn't have a ticket. It's got a note from Three.", "It's found one on the floor, if that's any help. HOUSEKEEPING, ONE WAY. It's been punched. It's not yours."],
-		"sheep5": ["Its ticket says FIVE, and then, in small letters, AND THAT'S USUALLY IT.", ["Sheep 5", "They drop off about here, mostly. I've never met Six. I've heard of Six."], ["You", "How many of you are there?"], ["Sheep 5", "There's a story about an ELEVEN."], ["Sheep 5", "But that's just what you tell lambs."]]}[id])
+		"sheep5": ["Its ticket says FIVE, and then, in small letters, AND THAT'S USUALLY IT.", ["Sheep 5", "They drop off about here, mostly. I've never met Six. I've heard of Six."], ["You", "How many of you are there?"], ["Sheep 5", "There's a story about an eleven."], ["Sheep 5", "But that's just what you tell lambs."]]}[id])
 
 
 func _dark() -> void:
@@ -231,7 +231,7 @@ func _geese() -> void:
 
 func _driver(_id: String) -> void:
 	await g.talk([["The Eleventh Sheep", "Are you a passenger? Passengers aren't allowed up here. I don't know. Nobody's ever come."], "It's got a hat on that says DRIVER. The hat's upside down. The ticket around its neck says ELEVEN.", ["You", "You're Eleven."],
-		["The Eleventh Sheep", "You've HEARD of me?"], ["The Eleventh Sheep", "I wait, you know. Every night. I get up on the fence and I do my stretches. One, two, three, and by six or seven they're always snoring."], ["The Eleventh Sheep", "I've never jumped. Not once. So I came and drove the train. It's the last job before you get to the end."]])
+		["The Eleventh Sheep", "You've heard of me?"], ["The Eleventh Sheep", "I wait, you know. Every night. I get up on the fence and I do my stretches. One, two, three, and by six or seven they're always snoring."], ["The Eleventh Sheep", "I've never jumped. Not once. So I came and drove the train. It's the last job before you get to the end."]])
 	var i := await g.ask("You", "(It's straightening its ticket. It's a very small ticket.)", ["\"What's your jump like?\"", "\"What do you do up there?\"", "\"Everybody wonders about you.\""])
 	G.flags["said_train"] = i
 	if i == 0: g.stage.shake = 0.6
@@ -241,7 +241,7 @@ func _driver(_id: String) -> void:
 
 ## It's catching. Count each of them as it goes over, and you'll keep your eyes open. Nearly.
 class Nod extends Mini:
-	const SAID := ["\"One.\"", "\"Two. In the hat, very smart.\"", "\"Three. Oh, well JUMPED.\"", "\"Four...\"", "\"...five...\"", "\"...mmm...\"", "\"...sixsev...\""]
+	const SAID := ["\"One.\"", "\"Two. In the hat, very smart.\"", "\"Three. Oh, well jumped.\"", "\"Four...\"", "\"...five...\"", "\"...mmm...\"", "\"...sixsev...\""]
 	var n := 0
 	var k := -0.15 # how far over it is
 	var lid := 0.12 # and how far down they are
@@ -339,8 +339,8 @@ func _count(_id: String) -> void:
 	await g.talk([["Dotty", "Who's this? This one's got a hat on. I can feel a hat."], ["You", "Dotty, take your mask off, and count."], ["Dotty", "I'll go straight off, dear."], ["You", "Go on. I'll sit here."], _line_up.bind(15.4, 1.5), "She pushes the mask up. She's got very blue eyes. The sheep line up along the hallway, and nobody pushes.",
 		"You sit where you can see. It's only sheep. It's only sheep, going over a sofa, one after another, and it's so warm in here."])
 	if g.robot == null: await g.play(Nod.new({}))
-	else: await g.talk([["Dotty", "One. Two. In the hat, very smart. Three. Oh, well JUMPED."], ["Dotty", "Four... five... mmm... sixsev..."]])
-	await g.talk([["The Eleventh Sheep", "(very quietly) It's fine. It's fine, I'm used to it."], ["Dotty", "...No. NO. Eight! NINE! TEN!"], ["Dotty", "And who are YOU, you beautiful creature?"], ["The Eleventh Sheep", "ELEVEN!!!"]])
+	else: await g.talk([["Dotty", "One. Two. In the hat, very smart. Three. Oh, well jumped."], ["Dotty", "Four... five... mmm... sixsev..."]])
+	await g.talk([["The Eleventh Sheep", "(very quietly) It's fine. It's fine, I'm used to it."], ["Dotty", "...No. No. Eight! Nine! Ten!"], ["Dotty", "And who are you, you beautiful creature?"], ["The Eleventh Sheep", "ELEVEN!!!"]])
 	await _jump()
 	Sound.play("win")
 	_pace = 5.0
@@ -349,7 +349,7 @@ func _count(_id: String) -> void:
 	var t := g.create_tween()
 	t.tween_property(self, "_pace", 0.0, 1.4 if g.robot == null else 0.01)
 	g.stage.shake = 0.6
-	await g.talk(["That's how somebody jumps who's been practicing since the beginning of time.", "And the train slows down, and sighs, and stops.", ["Dotty", "Which stop is it? Don't tell me. I'm going to LOOK."], "There's a platform, a bench and a lamp. The sign says HERE.", ["Dotty", "Well, I've been asleep right through it. For FIFTY YEARS."], ["Dotty", "Would you make up the bunk, dear? I won't be needing it. But that lamb's been on since the dawn of time."]])
+	await g.talk(["That's how somebody jumps who's been practicing since the beginning of time.", "And the train slows down, and sighs, and stops.", ["Dotty", "Which stop is it? Don't tell me. I'm going to look."], "There's a platform, a bench and a lamp. The sign says HERE.", ["Dotty", "Well, I've been asleep right through it. For fifty years."], ["Dotty", "Would you make up the bunk, dear? I won't be needing it. But that lamb's been on since the dawn of time."]])
 
 
 ## The one everybody's been waiting for, the sheep most of all. The hat hasn't been told.

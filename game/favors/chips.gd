@@ -32,20 +32,20 @@ func _hang() -> void: add("j_chips", AT + Vector3(0.48, 1.16, 0.18), 90)
 
 
 func _stuck(id: String) -> void:
-	await g.talk([["Burt", "A7. In the snack machine, in the laundry. I can't be in the same room as it."], ["You", "What did it do?"], ["Burt", "There's a bag in the window. It's hanging by one corner. It's been hanging there all week, LOOKING at people."],
-		["Burt", "I paid for that. Thursday. It came forward, it got as far as the glass, and it changed its mind."], ["Burt", "I've written to the company. The company's a mailbox in Delaware. So I've written to DELAWARE."]])
+	await g.talk([["Burt", "A7. In the snack machine, in the laundry. I can't be in the same room as it."], ["You", "What did it do?"], ["Burt", "There's a bag in the window. It's hanging by one corner. It's been hanging there all week, looking at people."],
+		["Burt", "I paid for that. Thursday. It came forward, it got as far as the glass, and it changed its mind."], ["Burt", "I've written to the company. The company's a mailbox in Delaware. So I've written to delaware."]])
 	var i := await g.ask("Burt", "And don't say \"push it.\" It weighs what I weigh, and it's got a better grip.", ["I'll push it.", "Buy another one.", "Ask it nicely."])
-	await g.talk([["Burt", ["There's a knack to it. Three people in this town know it. None of them will tell ME.", "I did. It's right behind the first one. They're holding on to each other.", "I've been asking it nicely since THURSDAY. That isn't a snack. That's a government department."][i]],
-		["Burt", "Walt knows a bit. Leon knows a bit. That kid in the gift shop knows a bit. YOU ask them. They like you. I've seen it happen."]])
+	await g.talk([["Burt", ["There's a knack to it. Three people in this town know it. None of them will tell me.", "I did. It's right behind the first one. They're holding on to each other.", "I've been asking it nicely since Thursday. That isn't a snack. That's a government department."][i]],
+		["Burt", "Walt knows a bit. Leon knows a bit. That kid in the gift shop knows a bit. You ask them. They like you. I've seen it happen."]])
 	got(id)
 
 
 func _knack(id: String) -> void:
 	match id:
-		"@Walt": await g.talk([["Walt", "You don't HIT it. People hit it. You lean on it, as if it's had bad news."], ["Walt", "Give it a push when it's going away from you. When it's coming back, leave it be. That's machines, and it's most people."],
+		"@Walt": await g.talk([["Walt", "You don't hit it. People hit it. You lean on it, as if it's had bad news."], ["Walt", "Give it a push when it's going away from you. When it's coming back, leave it be. That's machines, and it's most people."],
 			["You", "Thanks, Walt."], ["Walt", "It's my bag, mind. I put a quarter in on Wednesday."]])
-		"@Leon": await g.talk([["Leon", "It's... all rhythm. In. Out. In."], ["Leon", "You go... when IT goes. Little pushes. Never a big one."], ["You", "Have you done it before?"], ["Leon", "Every night... in my head. That's my bag. Tuesday. It's... for the carbs."]])
-		_: await g.talk([["Kit", "Everybody gets it nearly out, and then they WANT it. It can tell. It goes right back in."], ["You", "So what do you do?"], ["Kit", "Right at the end? Nothing. Look at something else. Act like you don't even like chips."],
+		"@Leon": await g.talk([["Leon", "It's... all rhythm. In. Out. In."], ["Leon", "You go... when it goes. Little pushes. Never a big one."], ["You", "Have you done it before?"], ["Leon", "Every night... in my head. That's my bag. Tuesday. It's... for the carbs."]])
+		_: await g.talk([["Kit", "Everybody gets it nearly out, and then they want it. It can tell. It goes right back in."], ["You", "So what do you do?"], ["Kit", "Right at the end? Nothing. Look at something else. Act like you don't even like chips."],
 			["You", "Does that work?"], ["Kit", "It's how I got this job. Anyway, it's mine. I've been not wanting it since Monday."]])
 	if got(id): g.bark("(Monday, Tuesday, Wednesday, Thursday. That's four people, and one bag.)")
 
@@ -55,7 +55,7 @@ func _out(id: String) -> void:
 	g.put_you(FRONT, 270.0)
 	park(Vector3(69.6, 0, 15.4), 90)
 	g.cam(FRONT + Vector3(0.1, 0, 0.5), 7.0)
-	await g.talk([["Burt", "What are THEY doing here?"], ["Kit", "Nothing. I don't even like chips."], ["Walt", "I'm only here for the machine."], ["Leon", "I'm... running. On the spot."]])
+	await g.talk([["Burt", "What are they doing here?"], ["Kit", "Nothing. I don't even like chips."], ["Walt", "I'm only here for the machine."], ["Leon", "I'm... running. On the spot."]])
 	await g.play(Rock.new({}))
 	_put[-1][1].visible = false # it's in the tray
 	Sound.play("thud", -8.0, 1.5)
@@ -66,7 +66,7 @@ func _out(id: String) -> void:
 	var i := await g.ask("You", "That leaves one.", ["Burt can have it.", "The machine's earned it.", "Break it in five."])
 	match i:
 		0: await g.talk([["Burt", "ME?"], "Burt holds it up to the light, and wraps it in a napkin, and puts it in a top pocket, and pats the pocket.", ["Burt", "That's evidence."]])
-		1: await g.talk(["You post it back in through the slot. There's a hum. It's a different hum from the usual one.", ["Walt", "Nobody's ever given it anything BACK."]])
+		1: await g.talk(["You post it back in through the slot. There's a hum. It's a different hum from the usual one.", ["Walt", "Nobody's ever given it anything back."]])
 		_: await g.talk(["You break it in five. It breaks in four.", "You say you weren't hungry. Nobody meets your eye."])
 	Sound.play("whir", -8.0)
 	await g.wait(0.7)
@@ -89,7 +89,7 @@ func pressed(id: String) -> bool:
 class Rock extends Mini:
 	const W := 3.4 # how fast it goes over and back
 	const SLIPS := ["It's slipped! It's holding on lower down.", "It's slipped again. It's thinking about its choices.", "It's hanging by one crumb. NOW LEAVE IT ALONE."]
-	const CALM := ["Whistle something.", "What an interesting wall.", "You don't even LIKE chips.", "Is that a bird?"]
+	const CALM := ["Whistle something.", "What an interesting wall.", "You don't even like chips.", "Is that a bird?"]
 	var a := 0.0 # how far over
 	var v := 0.0
 	var slips := 0
@@ -126,7 +126,7 @@ class Rock extends Mini:
 			v *= k
 		pushed = with
 		if with: said = ["There it goes.", "That's it.", "Over she goes."][int(t * 3.0) % 3]
-		else: said = "It was coming BACK. You've stopped it."
+		else: said = "It was coming back. You've stopped it."
 		Sound.play("thud" if with else "bonk", -14.0, 0.8 if with else 1.2)
 
 	func step(dt: float) -> void:

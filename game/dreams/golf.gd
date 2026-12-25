@@ -222,10 +222,10 @@ func _lou(_id: String) -> void:
 ## The bag's only got what's on the cart in it. Asked once a hole.
 func _bag() -> void:
 	var i := _hole()
-	_club = await g.ask("Lou", ["Clubs are in your cart. Well. What HAVE you got in your cart?", "It's a long one, this, with a door in it. What are you using?", "Last hole. What does a person use on a volcano?"][i], ["The iron. It's an iron.", "The mop.", "The vacuum, on blow."])
+	_club = await g.ask("Lou", ["Clubs are in your cart. Well. What have you got in your cart?", "It's a long one, this, with a door in it. What are you using?", "Last hole. What does a person use on a volcano?"][i], ["The iron. It's an iron.", "The mop.", "The vacuum, on blow."])
 	await g.talk([[["Lou", ["Can't argue with that. It's got steam.", "Good and straight. Crisp, even.", "It'll go in hot and come out pressed."][i]]],
 		[["Lou", ["You'll get a curl on it with that. It comes around to the left. You'll also get a very clean ball.", "It'll come around to the left, mind. It'll come around to the left and it'll squeak.", "I've never seen that done. I'm going to stand a bit further off."][i]]],
-		[["Lou", ["That's not in the rules. It's not NOT in the rules. It'll go a long way.", "Mind the mill. You'll have it going backward.", "At a VOLCANO? Go on, then. I want to see who blinks."][i]]]][_club])
+		[["Lou", ["That's not in the rules. It's not not in the rules. It'll go a long way.", "Mind the mill. You'll have it going backward.", "At a volcano? Go on, then. I want to see who blinks."][i]]]][_club])
 
 
 ## How fast it goes off, and how much it comes around. The dots know too.
@@ -410,7 +410,7 @@ func _thru(_id: String) -> void:
 		await g.wait(0.8)
 		g.you.face_to(BIG)
 		g.you.pose = "push"
-	await g.talk([["You lean. It thinks about it. Then it goes."], [["You", "THAT'S GOOD!"], "It goes off over the valley, good, good, good. There's a wait.", "Then there's a big sigh of relief. It's warm, and it's got some leaves in it. It rolls the ball in."], ["You both stand back, with your hands folded, being polite.", "It gets breezy. It's only from the one side. Lou holds her hat on. Somebody's BLOWING."]][i])
+	await g.talk([["You lean. It thinks about it. Then it goes."], [["You", "THAT'S GOOD!"], "It goes off over the valley, good, good, good. There's a wait.", "Then there's a big sigh of relief. It's warm, and it's got some leaves in it. It rolls the ball in."], ["You both stand back, with your hands folded, being polite.", "It gets breezy. It's only from the one side. Lou holds her hat on. Somebody's blowing."]][i])
 	var b := node("big")
 	if g.robot == null:
 		var t := b.create_tween()
@@ -443,7 +443,7 @@ func _last(_id: String) -> void:
 	Sound.music("")
 	g.cam(Vector3(66, 0, 34), 36.0)
 	await g.talk([["You", "What's wrong with the bunker?"], "It's a long dip, with a round end. At the other end there are five smaller dips, in a row. The ball's in the biggest.", ["Lou", "It's not a bunker, is it?"], ["You", "No."], ["Lou", "I've been raking that since I was nine."], ["Lou", "I found one like it out past the far ridge. That one was old. It had an oak in it. I found another one Tuesday, the far side of the interstate, and the grass was still coming back up."],
-		["You", "They're getting closer."], ["Lou", "One a year, it was. My granddad's got them in his notebook, my mother's got them in hers. Everybody's always said it was somebody going away. I waved to them all last night. I thought I was waving goodbye."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point HERE."], ["Lou", "Eleven. Ten. Nine. I wasn't counting how far they'd GOT. I was counting how far they've got LEFT."]])
+		["You", "They're getting closer."], ["Lou", "One a year, it was. My granddad's got them in his notebook, my mother's got them in hers. Everybody's always said it was somebody going away. I waved to them all last night. I thought I was waving goodbye."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point here."], ["Lou", "Eleven. Ten. Nine. I wasn't counting how far they'd got. I was counting how far they've got left."]])
 	var i := await g.ask("Lou", "What do you do, when somebody that size is coming over?", ["\"Fresh towels.\"", "\"Leave the light on.\"", "\"Get the good cups out.\""])
 	Sound.music("golf")
 	await g.talk([["Lou", ["That'll be a lot of towels.", "Yeah. Yeah, that's what you do. That's all there is to do.", "Maureen'll want to know. She'll say, \"What TIME?\" They always say what time."][i]], ["Lou", "I'm going to stand here a bit. Go on, you've got a bed to do. I'll just keep it company."]])

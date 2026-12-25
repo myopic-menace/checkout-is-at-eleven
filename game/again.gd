@@ -35,14 +35,14 @@ const NOTES := [
 	"I sat up with one of them till it got light. We didn't say anything. It was the best chat I've had all year.",
 	"I broke a cup today. I've put it back together. It pours out of the side now. I like it more.",
 	"The zipper always sticks at the same place. Don't pull. Go back a bit, and then go on. That's a tip for most things.",
-	"Last one. I took the late checkout. The cart's yours. You were always going to be good at it. P.S. It's the LEFT wheel."]
+	"Last one. I took the late checkout. The cart's yours. You were always going to be good at it. P.S. It's the left wheel."]
 ## What they say when they've a feeling they've met you.
 const FEELING := {
 	"Maureen": "Have we... no. You've just got one of those faces. I nearly gave you your own keys back.",
 	"Otis": "I had a dream you started here. Then you started here. I'm taking the day off.",
 	"Nell": "You know where everything is. On your first day. I'm writing that down.",
 	"Walt": "I've had a mitten in my pocket for you since before you came. I don't know why. It's a left.",
-	"Bev": "The usual? I don't know why I said that. What IS your usual?",
+	"Bev": "The usual? I don't know why I said that. What is your usual?",
 	"Mae": "I set a place for you before you walked in. Don't tell Bev. She thinks it was her.",
 	"Kit": "I've had the oddest feeling I've already oiled that wheel. It says I haven't.",
 	"Gil": "I've got a postcard here with your handwriting on it. It says \"back again\". It's dated tomorrow.",
@@ -53,13 +53,13 @@ const FEELING := {
 	"Mavis": "I know your voice, dear. You were in the second row.",
 	"Leon": "Didn't we have a race? You won. I don't remember when. My legs do.",
 	"Flo": "I've already put you on my map. There's a little cart on it. I must have been tired.",
-	"Aldo": "You again! Not again. The first time! It's this HEAT.",
+	"Aldo": "You again! Not again. The first time! It's this heat.",
 	"June": "Don't tell me. I've met you, and I was wearing something else.",
 	"Cal": "Zzz. Morning. Zzz. You're early this time. Zzz.",
 	"Reggie": "One has the distinct impression one has already thanked you.",
 	"Vera": "I wrote a chapter with you in it. I thought you were made up. I'd have given you more to do.",
 	"Dotty": "You were on the train, dear! You had the window. No? I kept you a sandwich.",
-	"Imani": "Don't make me laugh! You haven't said anything. You're GOING to. I can TELL!",
+	"Imani": "Don't make me laugh! You haven't said anything. You're going to. I can tell!",
 	"Sol": "(whispering) I've seen this one before. Same markings. It came back.",
 	"Burt": "I've already complained about you. It was glowing. I'd like to withdraw it, and send it in again.",
 	"Harlan": "Took the same exit twice, and here you are both times."}

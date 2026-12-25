@@ -135,8 +135,8 @@ func _window() -> Vector3:
 
 
 func _stamp(id: String) -> void:
-	await g.talk({"desk0": [["The Clerk", "Window A. Is this about a lost item, or a lost idea?"], ["You", "A suitcase."], ["The Clerk", "Suitcases are Window A. This is Window A. I'll need to see the suitcase."], ["You", "It's lost."], ["The Clerk", "Then how do I know it's a suitcase?"], ["You", "...It hums."], ["The Clerk", "Oh, THAT one. Bless its heart."]],
-		"desk1": [["The Clerk", "Window B. Good morning. We haven't met."], ["You", "You were just at another window. You've got a mustache on."], ["The Clerk", "I have ALWAYS had this mustache."], "It's a pine needle. It's coming off on one side.", ["The Clerk", "Reason for travel?"], ["You", "I'm the housekeeper."], ["The Clerk", "\"Fleeing\". Lovely."]],
+	await g.talk({"desk0": [["The Clerk", "Window A. Is this about a lost item, or a lost idea?"], ["You", "A suitcase."], ["The Clerk", "Suitcases are Window A. This is Window A. I'll need to see the suitcase."], ["You", "It's lost."], ["The Clerk", "Then how do I know it's a suitcase?"], ["You", "...It hums."], ["The Clerk", "Oh, that one. Bless its heart."]],
+		"desk1": [["The Clerk", "Window B. Good morning. We haven't met."], ["You", "You were just at another window. You've got a mustache on."], ["The Clerk", "I have always had this mustache."], "It's a pine needle. It's coming off on one side.", ["The Clerk", "Reason for travel?"], ["You", "I'm the housekeeper."], ["The Clerk", "\"Fleeing\". Lovely."]],
 		"desk2": [["The Clerk", "Window C. Final checks. Has anyone given you anything to carry?"], ["You", "A small moon. It was on the cart when I got it."], ["The Clerk", "Did you pack your dreams yourself?"], ["You", "They're not mine. I do the beds."], ["The Clerk", "They all say that. Between us: when did she last unpack it?"], ["You", "I don't think she ever has."], ["The Clerk", "No. That's what it's humming about."]]}[id])
 	Sound.play("stamp")
 	g.bark("STAMP.", node(id), 3.4)
@@ -151,7 +151,7 @@ func _case(_id: String) -> void:
 	g.put_you(p.spots["lawn"], 225)
 	p.folk["Odette"].turn(deg_to_rad(200), true)
 	await g.ui.fade(0.0, 0.8, Color("fffbe0"))
-	await g.talk([["Odette", "What is this? This isn't Lisbon."], ["The Case", "It's an afternoon. A Sunday one. You folded it up very small and said you'd use it when you had the time."], ["Odette", "...That's my garden. That's... is that Marmalade?"], "A cat, asleep, doesn't look up.", ["Odette", "What do we DO here?"]])
+	await g.talk([["Odette", "What is this? This isn't Lisbon."], ["The Case", "It's an afternoon. A Sunday one. You folded it up very small and said you'd use it when you had the time."], ["Odette", "...That's my garden. That's... is that Marmalade?"], "A cat, asleep, doesn't look up.", ["Odette", "What do we do here?"]])
 
 
 func _sit(_id: String) -> void:
@@ -159,7 +159,7 @@ func _sit(_id: String) -> void:
 	await g.talk([["Odette", "I'll just perch. I've got a..."], ["Odette", "...There's no departures board."], ["You", "No."]])
 	var i := await g.ask("Odette", "Then how do I know when it's over?", ["\"You sit there till it is.\"", "\"Somebody gets cold, usually.\"", "\"An ant comes.\""])
 	G.flags["said_luggage"] = i
-	await g.talk([[["Odette", "That's DREADFUL."]], [["Odette", "And then we leave?"], ["You", "Then somebody goes and gets a cardigan."], ["Odette", "And THEN we leave?"], ["You", "Then you've got a cardigan."]], [["Odette", "Is there a schedule?"], ["You", "There's an ant."], "She looks at her watch. She looks at the blanket.", ["Odette", "He's EARLY."]]][i]
+	await g.talk([[["Odette", "That's dreadful."]], [["Odette", "And then we leave?"], ["You", "Then somebody goes and gets a cardigan."], ["Odette", "And then we leave?"], ["You", "Then you've got a cardigan."]], [["Odette", "Is there a schedule?"], ["You", "There's an ant."], "She looks at her watch. She looks at the blanket.", ["Odette", "He's early."]]][i]
 		+ [["Odette", "Will you do it as well? I don't want to be the only one."]])
 
 

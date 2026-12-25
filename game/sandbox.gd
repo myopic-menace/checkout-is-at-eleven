@@ -303,7 +303,7 @@ func notes() -> Array:
 
 # ---------------------------------------------------------------- the owner
 
-const WHIMS := [["rooms", 2, "I want two beds made! I'm not tired! I just like looking at them!"], ["caught", 5, "Catch me five of anything that's loose! I'll know if it's four!"], ["back", 1, "There's a dream out! Put it back! It looked at my nuts!"], ["trouble", 1, "Something'll go wrong today! It always does! Put it right!"], ["rooms", 3, "THREE beds! In a row! I've got a bet on!"], ["talked", 6, "Go and say hello to six people! Tell them I'm tall!"]]
+const WHIMS := [["rooms", 2, "I want two beds made! I'm not tired! I just like looking at them!"], ["caught", 5, "Catch me five of anything that's loose! I'll know if it's four!"], ["back", 1, "There's a dream out! Put it back! It looked at my nuts!"], ["trouble", 1, "Something'll go wrong today! It always does! Put it right!"], ["rooms", 3, "Three beds! In a row! I've got a bet on!"], ["talked", 6, "Go and say hello to six people! Tell them I'm tall!"]]
 
 
 func whim() -> Dictionary:
@@ -341,7 +341,7 @@ func chat(who: String) -> bool:
 		count("talked")
 	if who == "The Squirrel" and rule("boss"):
 		var w := whim()
-		await g.talk([[who, "You DID it! I had eleven nuts on it! I've got twenty-two nuts!" if w.done else w.words]])
+		await g.talk([[who, "You did it! I had eleven nuts on it! I've got twenty-two nuts!" if w.done else w.words]])
 		return true
 	return false
 

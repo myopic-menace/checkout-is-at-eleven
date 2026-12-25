@@ -32,13 +32,13 @@ func _doris(id: String) -> void:
 	await g.talk([["Doris", "I'm one sheet short, dear."], ["You", "Which one?"], ["Doris", "No, I'm not. Who said that? I've never been short in my life."], "She's got her back to the dryer, and both arms out, like somebody keeping a very small goal.",
 		["Doris", "You go and have a nice away."]])
 	got(id)
-	g.bark("(A nice AWAY?)")
+	g.bark("(A nice away?)")
 
 
 func _cover(id: String) -> void:
 	await g.talk({"@Bev": ["Every fork on the counter's been tucked into its own napkin. They've got corners. One of them's being held shut with a toothpick.", ["Bev", "That's how they do it in Paris, hon."], ["You", "Have you been to Paris?"], ["Bev", "...There's one in Texas."]],
-		"@Walt": ["The ice machine's got a tarp on. It's been tucked in, all around, very tightly, and it's come out again, all around.", ["Walt", "It was cold."], ["You", "It's an ICE machine."], ["Walt", "Then it'd know."]],
-		"@Gil": ["There's a sign up. AT LUNCH. There's a leg sticking out from under the stand, and next to it there's most of a pillowcase.", ["Gil", "I'm not here. I'm at LUNCH."], ["You", "What are you having?"], ["Gil", "...A pillowcase."]]}[id])
+		"@Walt": ["The ice machine's got a tarp on. It's been tucked in, all around, very tightly, and it's come out again, all around.", ["Walt", "It was cold."], ["You", "It's an ice machine."], ["Walt", "Then it'd know."]],
+		"@Gil": ["There's a sign up. At lunch. There's a leg sticking out from under the stand, and next to it there's most of a pillowcase.", ["Gil", "I'm not here. I'm at lunch."], ["You", "What are you having?"], ["Gil", "...A pillowcase."]]}[id])
 	if got(id): g.bark("(Pim's just gone by and said \"No comment\". Nobody'd asked.)")
 
 
@@ -54,14 +54,14 @@ func _lesson(id: String) -> void:
 	g.cam(LOT + Vector3(0.4, 0.2, 1.2), 6.2)
 	await g.ui.fade(0.0, 0.4)
 	await g.talk(["They're all out here in the dark, around one mattress. Nobody's brought a light. They've brought June.", ["June", "Again. And this time nobody lie down on it."], ["Walt", "It's in. I've got it in. It's in. ...It's out."],
-		["Bev", "How's it DONE? I've watched it a hundred times. There's a sort of a flick, and then it's just FLAT."], ["Gil", "It's the hands. You'd have to buy the hands."], ["Doris", "I can wash them, and I can dry them. I've never been any use to anybody once they're lying down."]])
+		["Bev", "How's it done? I've watched it a hundred times. There's a sort of a flick, and then it's just flat."], ["Gil", "It's the hands. You'd have to buy the hands."], ["Doris", "I can wash them, and I can dry them. I've never been any use to anybody once they're lying down."]])
 	Sound.play("squeak", -6.0)
 	await g.talk(["That was your cart.", "Everybody freezes. It's six people and a mattress, pretending to be a parking lot."])
 	for w: String in ["Doris", "Walt", "Bev", "Gil", "June", "Pim"]:
 		var b := g.body(w) as Person
 		if b: b.turn(b.rotation.y + PI)
 	var i := await g.ask("You", "(Whatever this is, you're not supposed to see it.)", ["Admire the moon. Loudly.", "Say good evening to the parking lot.", "Notice a towel that needs folding."])
-	await g.talk([["\"What a MOON,\" you say. There isn't one.", "\"Good evening,\" you say. \"Evening,\" says the parking lot, in Walt's voice, and somebody steps on his foot.", "There's always a towel that needs folding. It's the best excuse in the business."][i],
+	await g.talk([["\"What a moon,\" you say. There isn't one.", "\"Good evening,\" you say. \"Evening,\" says the parking lot, in Walt's voice, and somebody steps on his foot.", "There's always a towel that needs folding. It's the best excuse in the business."][i],
 		"You get a clean towel off the cart. You lay it on the lid, with your back to them. You do a corner. You do it as if nobody in the world was looking, very, very slowly."])
 	await g.play(Show.new({}))
 	await g.talk([["You", "(To the towel.) Long side first. Then you just let it think it was its own idea."], "You don't look around. You can hear a pencil.", "All the way back to the lobby, you don't look around. It's the hardest thing you've done all day."])
@@ -72,8 +72,8 @@ func _lesson(id: String) -> void:
 func _bed(id: String) -> void:
 	g.cam(BED + Vector3(0.2, 0, 0.4), 3.6)
 	await g.talk(["Somebody's made your bed.", "You make everybody's. Yours, you get out of in the morning, and it waits."])
-	await g.talk(["One corner's got a crease in it that you could slice cheese on. That's Doris. One's got a fork in it.", "One's been done with two screws and a piece of wood. It's not coming out again. It's not coming out ever.", "One's got a price on, crossed out, and FREE, crossed out, and then just a sort of a heart. One's a drawing of a corner. There's a goose on it.",
-		"There's a card on the pillow. \"SEVEN. Points for nerve. J.\"", "You count them. A bed's got four corners. This one's got eleven."])
+	await g.talk(["One corner's got a crease in it that you could slice cheese on. That's Doris. One's got a fork in it.", "One's been done with two screws and a piece of wood. It's not coming out again. It's not coming out ever.", "One's got a price on, crossed out, and free, crossed out, and then just a sort of a heart. One's a drawing of a corner. There's a goose on it.",
+		"There's a card on the pillow. \"Seven. Points for nerve. J.\"", "You count them. A bed's got four corners. This one's got eleven."])
 	g.cam(BED + Vector3(0.1, -0.2, 1.1), 2.6)
 	Sound.play("clue", -6.0)
 	await g.talk(["Ten of them, you could put a name to.", "The other one's down at the foot. It's as wide as the bed. It's perfect. Somebody did the long side first.", "Somebody must have been watching from further back than the parking lot."])
@@ -85,7 +85,7 @@ func _bed(id: String) -> void:
 
 
 func pressed(id: String) -> bool:
-	const AFTER := {"Doris": "Sleep well, dear? No reason. I'm only asking everybody. I'm only asking you.", "Gil": "How's your... weather? In your room? On the left-hand side? Down by the foot?", "Bev": "You haven't seen a fork, have you, hon? No? Good. I mean, that's terrible.", "Walt": "If a person wanted to get OUT of a bed, and it was screwed down, I could bring something over. I'm only saying. As a remark.", "June": "Seven is a very good mark for amateurs. If you'd seen the earlier attempts. Which you didn't."}
+	const AFTER := {"Doris": "Sleep well, dear? No reason. I'm only asking everybody. I'm only asking you.", "Gil": "How's your... weather? In your room? On the left-hand side? Down by the foot?", "Bev": "You haven't seen a fork, have you, hon? No? Good. I mean, that's terrible.", "Walt": "If a person wanted to get out of a bed, and it was screwed down, I could bring something over. I'm only saying. As a remark.", "June": "Seven is a very good mark for amateurs. If you'd seen the earlier attempts. Which you didn't."}
 	var who := id.trim_prefix("@")
 	if not over() or not AFTER.has(who) or who in st().get("told", []) or int(st().day) == all.today(): return false
 	G.flags.favors[key].get_or_add("told", []).append(who)

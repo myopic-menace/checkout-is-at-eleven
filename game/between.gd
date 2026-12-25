@@ -300,7 +300,7 @@ func chat(who: String) -> bool:
 
 func _hand(q: Dictionary, k: String) -> void:
 	var o := other(q, k)
-	var i := await g.ask(named(k), fill(["You're going past %s, aren't you? Would you take this?", "I've written it down. I can't SAY it. Would you give it to %s?", "It's only a note. It's for %s. It's only a NOTE."][int(q.over) % 3] % named(o), k, o), ["Give it here.", "You'd better take it yourself."])
+	var i := await g.ask(named(k), fill(["You're going past %s, aren't you? Would you take this?", "I've written it down. I can't say it. Would you give it to %s?", "It's only a note. It's for %s. It's only a note."][int(q.over) % 3] % named(o), k, o), ["Give it here.", "You'd better take it yourself."])
 	if i == 1:
 		await g.talk(["They look at it. They look at the door. They put it back in their pocket, and it stays there, being a note."])
 		return
@@ -345,12 +345,12 @@ func _deliver(q: Dictionary, k: String) -> void:
 	var row: bool = n.kind == "row"
 	match how:
 		0:
-			await g.talk(["%s reads it. It takes a while, for something that size." % named(k), [named(k), fill(["\"%s\"... Well. That's a bit more like it.", "Oh. It says \"%s\". In INK.", "I'll keep this. \"%s\" It's going in my shoe."][int(n.n) % 3] % _short(words_), k, n.from)]])
+			await g.talk(["%s reads it. It takes a while, for something that size." % named(k), [named(k), fill(["\"%s\"... Well. That's a bit more like it.", "Oh. It says \"%s\". In ink.", "I'll keep this. \"%s\" It's going in my shoe."][int(n.n) % 3] % _short(words_), k, n.from)]])
 			nudge(q, 1, fill("{b} sent a note, and {a} has read it nine times.", k, n.from))
 		1:
 			Sound.play("pop")
 			var good: bool = int(n.n) % 2 == 0 or q.sweet
-			await g.talk(["You do a small x. It looks lonely, so you do another one.", [named(k), "There's KISSES on it." if good else "Is this... are these KISSES? From %s?" % named(n.from)]] + (["They fold it up again. They're smiling at the wall."] if good else ["They hold it a little further away. They look at it with the other eye."]))
+			await g.talk(["You do a small x. It looks lonely, so you do another one.", [named(k), "There's kisses on it." if good else "Is this... are these kisses? From %s?" % named(n.from)]] + (["They fold it up again. They're smiling at the wall."] if good else ["They hold it a little further away. They look at it with the other eye."]))
 			nudge(q, 2 if good else -1, fill("There were kisses on {b}'s note. {b} says it wasn't {b}." if not good else "There were kisses on {b}'s note, and nobody's owned up.", k, n.from))
 		_:
 			await g.talk(["You say it must have blown away.", [named(k), "Was it a nice one?"], ["You", "..."], [named(k), "It's all right. I'll ask."] if row else [named(k), "Oh. Never mind. Never mind!"]])
@@ -596,7 +596,7 @@ func _labels() -> void:
 	l.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(x.warm) < int(y.warm)) # whoever needs it most
 	var q: Dictionary = l[0]
 	await g.talk(["There are two suitcases left by the bus, the same size and the same brown. The labels have come off.", fill("One label says {a}. The other one says {b}. The driver's looking at his watch.", q.a, q.b)])
-	var i := await g.ask("You", "You've got a label in each hand.", ["Put them on right.", "Put them on wrong.", fill("Write \"{a} AND {b}\" on both.", q.a, q.b)], 0)
+	var i := await g.ask("You", "You've got a label in each hand.", ["Put them on right.", "Put them on wrong.", fill("Write \"{a} and {b}\" on both.", q.a, q.b)], 0)
 	Sound.play("paper")
 	await g.talk([fill(["{a} checks the label, and {b} checks the label. You can't fault it. They both look a bit let down.", "You've never done a thing like that in your life. The bus goes off down the hill, with {a}'s pajamas on their way to {b}'s house.", "{b} looks at the suitcase, and {a} looks at the suitcase. Nobody says anything. They both get hold of the handle."][i], q.a, q.b)])
 	if i == 0: return
@@ -610,7 +610,7 @@ func _bags_home() -> void:
 	var said: Array
 	if int(q.how) == 1:
 		said = [["Nell", fill("I've had {a} on the line, sugar. They got home, and they opened the suitcase, and it was {b}'s. It had {tb} in it.", q.a, q.b, int(q.over))], ["You", "Oh no."]]
-		said.append(["Nell", {"row": "They weren't speaking. So they've been not speaking long distance. Three hours, last night. You could hear them both breathing.", "sweet": "They're going to meet halfway, and swap. They got a map out. Halfway's HERE."}.get(q.kind, "They've called each other every night since, to arrange to swap back. They're being very THOROUGH.")])
+		said.append(["Nell", {"row": "They weren't speaking. So they've been not speaking long distance. Three hours, last night. You could hear them both breathing.", "sweet": "They're going to meet halfway, and swap. They got a map out. Halfway's here."}.get(q.kind, "They've called each other every night since, to arrange to swap back. They're being very thorough.")])
 	else:
 		said = [["Nell", fill("{a} called, sugar. Nobody could tell whose suitcase was whose. So {a} took them both, and {b} got off the bus after them.", q.a, q.b)], ["You", "And?"], ["Nell", fill("{b}'s still there. They've unpacked one, to see. It had {ta} in it. That didn't settle anything.", q.a, q.b, int(q.over))]]
 	await g.talk(said + [["Nell", "They'd like to know who did the labels."], ["You", "..."], ["Nell", "I said I couldn't think, sugar. They've booked for next week. The pair of them."]])

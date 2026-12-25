@@ -20,11 +20,11 @@ func _init() -> void:
 	picture = "title-main"
 	note = "\"Somebody's at the bus stop, and won't come in. Take them a cocoa. Take a coat. M.\""
 	cast = ["Winter"]
-	asks = [["Maureen", "There's somebody out by the bus stop. They've been there since it got light. I waved. They looked behind them."], ["Maureen", "They've got a reservation. It's written on the window. On the INSIDE."], ["You", "Why don't they come in?"], ["Maureen", "I think they're waiting to be told that they can't."]]
+	asks = [["Maureen", "There's somebody out by the bus stop. They've been there since it got light. I waved. They looked behind them."], ["Maureen", "They've got a reservation. It's written on the window. On the inside."], ["You", "Why don't they come in?"], ["Maureen", "I think they're waiting to be told that they can't."]]
 	so_far = "The Night Off, three: gave winter a first snow of its own."
 	paper = ["THE YAWNER. Wrap up.", "WINTER ARRIVES, STANDS OUTSIDE.", "\"NO, NO, I'M FINE HERE,\" it says.", "Weather: see above."]
-	since = {"Dotty": "I've put my name down for next year, dear. For the FIRST day. I'm going to be up for it.", "June": "I have skated on the pool. The edge was clean, the ice was honest, and somebody had left a chair out. Eleven.", "Aldo": "I got snowed on! I didn't burn! I didn't burn even a LITTLE!", "Bev": "I've had a postcard from it, hon. It melted. I got the gist.",
-		"Walt": "I've got a shovel. I've had it for thirty years. I was so happy that I cried on it, and it froze.", "Mae": "I kept a stew back. You don't get to do a stew like that in summer.", "Kit": "The snow globes were all beside themselves. They've got somebody to look up to.", "Pim": "I made a snow REPORTER. It's got my hat. It's still got my hat.",
+	since = {"Dotty": "I've put my name down for next year, dear. For the first day. I'm going to be up for it.", "June": "I have skated on the pool. The edge was clean, the ice was honest, and somebody had left a chair out. Eleven.", "Aldo": "I got snowed on! I didn't burn! I didn't burn even a little!", "Bev": "I've had a postcard from it, hon. It melted. I got the gist.",
+		"Walt": "I've got a shovel. I've had it for thirty years. I was so happy that I cried on it, and it froze.", "Mae": "I kept a stew back. You don't get to do a stew like that in summer.", "Kit": "The snow globes were all beside themselves. They've got somebody to look up to.", "Pim": "I made a snow reporter. It's got my hat. It's still got my hat.",
 		"Doris": "There's a sheet missing. I looked out, and it was lying on the hill, and I thought, no. It suits you.", "Sol": "(whispering) They go white, in the winter. The pillows. I'd never been able to tell."}
 
 
@@ -110,29 +110,29 @@ func town_tick(step: String, dt: float) -> void:
 
 
 func says(step: String, who: String) -> Variant:
-	if who == "Winter": return "I'm not in the way? I can be in the way over there, if that's better." if step != "night" else "It's STILL doing it. Look. It's still DOING it."
-	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "At LAST! Somebody I can stand NEXT to!", "Leon": "The pool's got a lid on it. I did a lap on my stomach. I've got a time I'm proud of.", "Maureen": "I took out a blanket. They said, \"Oh, no, that's how it starts.\"", "Mavis": "Is there a draft, dear, or have I got a visitor?", "Dotty": "I sleep right through it, usually. Nobody ever said there was somebody IN it.",
-		"Pim": "I asked, \"Are you COLD?\" Winter said, \"Everybody says that.\"", "Flo": "I passed them on the road. I said good morning. They looked at me as if I'd given them a horse."}.get(who)
-	if step in ["plan", "sacks", "shake"]: return {"Doris": "Mind the seams. I've got to put them all back.", "Leon": "I've got a snorkel. For the feathers.", "Pim": "I'm not telling ANYBODY. I've told Bev.", "Otis": "I'll keep the lobby lights down. It wants to be a surprise. I LOVE a surprise. I never used to be up for them.", "Bev": "I've got a pan of cocoa on, hon, as big as a hat.", "Walt": "Steady ladder. Good roof. I've waited my whole life to be told to do something silly on it."}.get(who)
-	if step in ["wake", "night"]: return {"Pim": "It's in my BOOTS! It's in BOTH my BOOTS!", "Aldo": "It's landing on me, and it's COLD, and I LOVE it!", "Leon": "Backstroke. Look. It leaves an ANGEL.", "Otis": "I came out in my slippers. I'm not going back in for shoes. Look at it.", "Walt": "I don't know when the feathers stopped and that started. I had one sack left. I've still got it.", "Doris": "It's all going to need folding.", "Gil": "WORLD'S LARGEST... no. I'll just look at it.", "Mavis": "I had my tongue out, dear. I'm eighty-one. I got THREE."}.get(who)
+	if who == "Winter": return "I'm not in the way? I can be in the way over there, if that's better." if step != "night" else "It's still doing it. Look. It's still doing it."
+	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "At last! Somebody I can stand next to!", "Leon": "The pool's got a lid on it. I did a lap on my stomach. I've got a time I'm proud of.", "Maureen": "I took out a blanket. They said, \"Oh, no, that's how it starts.\"", "Mavis": "Is there a draft, dear, or have I got a visitor?", "Dotty": "I sleep right through it, usually. Nobody ever said there was somebody in it.",
+		"Pim": "I asked, \"Are you cold?\" Winter said, \"Everybody says that.\"", "Flo": "I passed them on the road. I said good morning. They looked at me as if I'd given them a horse."}.get(who)
+	if step in ["plan", "sacks", "shake"]: return {"Doris": "Mind the seams. I've got to put them all back.", "Leon": "I've got a snorkel. For the feathers.", "Pim": "I'm not telling anybody. I've told Bev.", "Otis": "I'll keep the lobby lights down. It wants to be a surprise. I love a surprise. I never used to be up for them.", "Bev": "I've got a pan of cocoa on, hon, as big as a hat.", "Walt": "Steady ladder. Good roof. I've waited my whole life to be told to do something silly on it."}.get(who)
+	if step in ["wake", "night"]: return {"Pim": "It's in my boots! It's in both my boots!", "Aldo": "It's landing on me, and it's cold, and I love it!", "Leon": "Backstroke. Look. It leaves an angel.", "Otis": "I came out in my slippers. I'm not going back in for shoes. Look at it.", "Walt": "I don't know when the feathers stopped and that started. I had one sack left. I've still got it.", "Doris": "It's all going to need folding.", "Gil": "World's largest... no. I'll just look at it.", "Mavis": "I had my tongue out, dear. I'm eighty-one. I got three."}.get(who)
 	return null
 
 
 func _meet(_id: String) -> void:
 	await g.talk(["They're very tall, and they're standing very straight, so as to take up no room. Where they're standing it's January.", ["Winter", "I'm not stopping. I only came to see where it was."], ["You", "You've got a reservation."], ["Winter", "I know. I thought that I'd have it, and not use it. That way it's still nice."],
-		["Winter", "I let people get on. They're in a hurry, when I'm about. Heads down. They run from the door to the car, and they run from the car to the door."], ["Winter", "And then I go. I always go when I'm meant to. And they all come out on their steps, and they say..."], ["You", "What?"], ["Winter", "\"Thank goodness THAT'S over.\""], "A leaf comes down. It gets as far as Winter's shoulder, and it sits there, and goes white around the edges.", ["Winter", "They don't say it to be unkind. They say it to each other."]])
+		["Winter", "I let people get on. They're in a hurry, when I'm about. Heads down. They run from the door to the car, and they run from the car to the door."], ["Winter", "And then I go. I always go when I'm meant to. And they all come out on their steps, and they say..."], ["You", "What?"], ["Winter", "\"Thank goodness that's over.\""], "A leaf comes down. It gets as far as Winter's shoulder, and it sits there, and goes white around the edges.", ["Winter", "They don't say it to be unkind. They say it to each other."]])
 
 
 func _ask(id: String) -> void:
 	var last := last_of("ask")
-	await g.talk({"@Bev": [["Bev", "Winter? It's the only time anybody STAYS, hon. In July they eat it standing up."], ["Bev", "First really cold night, they all come in, and the windows go white, and nobody can see out. And nobody says so, but nobody wants to."]],
-		"@June": [["June", "I was seven. The pond had frozen overnight. There was not a mark on it. Not ONE."], ["June", "I stood there with my skates around my neck. I have been to four Olympics. I have never been so happy as I was for that minute, BEFORE."]],
-		"@Kit": [["Kit", "I sell four hundred snow globes a year. In a desert, near enough. You know what they all do? They pick it up, and they shake it, and they HOLD THEIR BREATH."]]}[id])
+	await g.talk({"@Bev": [["Bev", "Winter? It's the only time anybody stays, hon. In July they eat it standing up."], ["Bev", "First really cold night, they all come in, and the windows go white, and nobody can see out. And nobody says so, but nobody wants to."]],
+		"@June": [["June", "I was seven. The pond had frozen overnight. There was not a mark on it. Not one."], ["June", "I stood there with my skates around my neck. I have been to four Olympics. I have never been so happy as I was for that minute, before."]],
+		"@Kit": [["Kit", "I sell four hundred snow globes a year. In a desert, near enough. You know what they all do? They pick it up, and they shake it, and they hold their breath."]]}[id])
 	if last: await g.talk([["You", "Has anybody ever told them?"], "Everybody looks at their shoes.", ["Kit", "Well. You don't like to go out in it."]])
 
 
 func _bring(_id: String) -> void:
-	await g.talk([["You", "Come in. It's lovely and warm."], ["Winter", "That's what I'd be afraid of."], ["You", "We can turn it off."], ["Winter", "..."], ["Winter", "You'd turn it OFF?"], ["You", "Room 12. I'll open a window."]])
+	await g.talk([["You", "Come in. It's lovely and warm."], ["Winter", "That's what I'd be afraid of."], ["You", "We can turn it off."], ["Winter", "..."], ["Winter", "You'd turn it off?"], ["You", "Room 12. I'll open a window."]])
 	Sound.play("chime", -4.0, 1.3)
 	await g.talk(["They come in by the side door. They wipe their feet. It snows, very slightly, on the mat.", ["Winter", "I'll need to be up by the spring. If I oversleep, there's a whole lot of lambs."]])
 
@@ -186,7 +186,7 @@ func build() -> void:
 		var n := add("x_ball", fmod(i * 17.7, 72.0), fmod(i * 11.3, 54.0), 0, {}, {"s": 0.14 + (i % 3) * 0.05})
 		_flakes.append([n, n.position.x, n.position.z, fmod(i * 1.9, 9.0), 0.7 + (i % 5) * 0.16])
 	lines = {"@Winter": [[["Winter", "I like it before anybody's up. It's got no mistakes in it."]]], "bed": ["The covers are pulled right up. There's a hot water bottle in it. It's made of ice."]}
-	fixes = {"@Winter": {"iron": [["Winter", "Oh. No. Thank you. That's... could you put it a bit further away?"]], "vacuum": [["Winter", "You can't tidy it up YET. Nobody's even SEEN it."]], "duster": [["Winter", "That tickles. Nobody's ever... that TICKLES."]]}, "radio": {"spray": ["That's better. You can see the man now. He's got a list."]}}
+	fixes = {"@Winter": {"iron": [["Winter", "Oh. No. Thank you. That's... could you put it a bit further away?"]], "vacuum": [["Winter", "You can't tidy it up yet. Nobody's even seen it."]], "duster": [["Winter", "That tickles. Nobody's ever... that tickles."]]}, "radio": {"spray": ["That's better. You can see the man now. He's got a list."]}}
 
 
 func _by_things(q: Vector2) -> bool:
@@ -220,7 +220,7 @@ func tick(dt: float) -> void:
 
 
 func _hello(_id: String) -> void:
-	await g.talk(["It's dark still, but the ground isn't. It's come down in the night, all of it, and there's not a footprint anywhere. You feel bad about yours.", ["Winter", "You found it, then. This is it. This is my favorite bit."], ["You", "What happens?"], ["Winter", "Nothing. This is before."], ["Winter", "I did it when they were all asleep. I put it on EVERYTHING. I did the tops of the gateposts. I did each twig."],
+	await g.talk(["It's dark still, but the ground isn't. It's come down in the night, all of it, and there's not a footprint anywhere. You feel bad about yours.", ["Winter", "You found it, then. This is it. This is my favorite bit."], ["You", "What happens?"], ["Winter", "Nothing. This is before."], ["Winter", "I did it when they were all asleep. I put it on everything. I did the tops of the gateposts. I did each twig."],
 		["Winter", "And in a minute they'll be up, and there'll be shovels, and somebody'll say a word about a bus. So I go around the back."], ["You", "Have you never stayed to see?"], ["Winter", "See what?"]])
 
 
@@ -228,7 +228,7 @@ func _hill(_id: String) -> void:
 	await g.talk([["Winter", "That's been there since last year. It's just in case. I sort of... leave it where it might be found."], ["You", "Scoot over."]])
 	await g.play(Small.Sled.new({"head": "First down the hill", "what": "Mittens"}))
 	put_right("hill")
-	await g.talk(["You come to a stop upside down in a hedge. It's the best thing that you've done all week.", ["Winter", "Is that what it's FOR?"], ["You", "What did you think it was for?"], ["Winter", "I thought that it was firewood."]])
+	await g.talk(["You come to a stop upside down in a hedge. It's the best thing that you've done all week.", ["Winter", "Is that what it's for?"], ["You", "What did you think it was for?"], ["Winter", "I thought that it was firewood."]])
 
 
 func _rolling(dt: float) -> bool:
@@ -250,7 +250,7 @@ func _rolling(dt: float) -> bool:
 func _rolled(_id: String) -> void:
 	put_right("ball")
 	Sound.play("land", -4.0)
-	await g.talk(["It goes on the top. It's got a list to one side. It's perfect.", ["Winter", "Who IS it?"], ["You", "Whoever you like. It wants a hat."], "Winter thinks about it for a long time, and then takes off their scarf.", "They hold it. They put it back on.", ["Winter", "Sorry. I will. I just want to be sure that he's staying."]])
+	await g.talk(["It goes on the top. It's got a list to one side. It's perfect.", ["Winter", "Who is it?"], ["You", "Whoever you like. It wants a hat."], "Winter thinks about it for a long time, and then takes off their scarf.", "They hold it. They put it back on.", ["Winter", "Sorry. I will. I just want to be sure that he's staying."]])
 
 
 func _mitt(id: String) -> void:
@@ -259,38 +259,38 @@ func _mitt(id: String) -> void:
 	put_right("mitts:" + id)
 	g.bark({"post0": "A red one. It's got a string on it, and the string goes on up a sleeve that isn't here yet.", "post1": "A blue one. It's been chewed. It's had a good life.", "post2": "Yellow. It's got a name sewn in. It's somebody else's name."}[id])
 	await g.wait(0.6)
-	if last: await g.talk([["Winter", "I find them. In the spring, on the railings. All with one finger up, like that. I thought they'd been THROWN at me."], ["You", "Somebody puts them on the railings so that they can be found."], ["Winter", "..."], ["Winter", "They want them BACK?"]])
+	if last: await g.talk([["Winter", "I find them. In the spring, on the railings. All with one finger up, like that. I thought they'd been thrown at me."], ["You", "Somebody puts them on the railings so that they can be found."], ["Winter", "..."], ["Winter", "They want them back?"]])
 
 
 func _radio(_id: String) -> void:
 	Sound.play("crackle", -14.0)
-	await g.talk(["It crackles. Somebody rustles a very long piece of paper.", "\"...and it's six o'clock, and well, folks. Have you looked out of your window?\"", "\"I've got the list here. Number Four Elementary: closed. Pine Street: closed. Saint Agnes: closed. The dentist: CLOSED.\""])
+	await g.talk(["It crackles. Somebody rustles a very long piece of paper.", "\"...and it's six o'clock, and well, folks. Have you looked out of your window?\"", "\"I've got the list here. Number Four Elementary: closed. Pine Street: closed. Saint Agnes: closed. The dentist: Closed.\""])
 	Sound.play("cheer", -14.0, 1.4)
 	await g.talk(["A long way off, in one of the houses, there's a noise. It's a very high noise. It goes on for some time.", ["Winter", "What's that? Is somebody hurt?"], ["You", "No."], "There's another. There's one over there. They're going off all down the valley, like kettles.", ["Winter", "...I'd better go. That'll be the shovels."], ["You", "Stay there. Don't move. I'm going to have a look."]])
 
 
 func _pane(id: String) -> void:
 	var last := last_of("panes")
-	await g.talk({"pane0": ["There are two of them, with their noses on the glass. They've been there for so long that there's a pair of clear patches.", "\"It STUCK,\" says one. \"I told you. I DREAMED it.\""], "pane1": ["Three, in a row, in order. They're in their coats. They've got their coats on over their pajamas, and their boots on the wrong feet.", "They're not allowed out until seven. They're watching the clock like it's an egg."],
+	await g.talk({"pane0": ["There are two of them, with their noses on the glass. They've been there for so long that there's a pair of clear patches.", "\"It stuck,\" says one. \"I told you. I dreamed it.\""], "pane1": ["Three, in a row, in order. They're in their coats. They've got their coats on over their pajamas, and their boots on the wrong feet.", "They're not allowed out until seven. They're watching the clock like it's an egg."],
 		"pane2": ["It's only the one curtain. There's an old man behind it. He's got his hand flat on the glass.", "\"Hello, you,\" he says."]}[id])
 	if last: await g.talk(["You look back up the hill. Winter's standing where you left them, holding their own elbow.", "They can't see in. From out there, all that you'd ever see is the reflection."])
 
 
 func _tell(_id: String) -> void:
-	await g.talk([["Winter", "Are they cross?"], ["You", "They've been up since four."], ["Winter", "Because of the noise?"], ["You", "Because of YOU. They went to bed with their pajamas on inside out. They put spoons under their pillows. It's to make you come."], ["Winter", "To make me COME?"]])
+	await g.talk([["Winter", "Are they cross?"], ["You", "They've been up since four."], ["Winter", "Because of the noise?"], ["You", "Because of you. They went to bed with their pajamas on inside out. They put spoons under their pillows. It's to make you come."], ["Winter", "To make me come?"]])
 	g.cam(Vector3(36, 3, 28), 36.0)
 	Sound.play("cheer", -4.0, 1.2)
-	await g.talk(["And all the doors open.", "They don't run to the car. They run out into the MIDDLE of it, and they stop. They stand there with their arms out, and they tip their heads back, and they open their mouths.", "It's very quiet. You can hear it landing."])
+	await g.talk(["And all the doors open.", "They don't run to the car. They run out into the middle of it, and they stop. They stand there with their arms out, and they tip their heads back, and they open their mouths.", "It's very quiet. You can hear it landing."])
 	g.cam_back()
 	put_right("told")
-	await g.talk([["Winter", "..."], ["Winter", "That's before. That's what THEY look like before."], ["Winter", "I always go around the back."], "Something hits Winter on the shoulder. It's a snowball. It's a small one, and it's a very good shot.", ["Winter", "...What do I do?"], ["You", "I'd run."]])
+	await g.talk([["Winter", "..."], ["Winter", "That's before. That's what they look like before."], ["Winter", "I always go around the back."], "Something hits Winter on the shoulder. It's a snowball. It's a small one, and it's a very good shot.", ["Winter", "...What do I do?"], ["You", "I'd run."]])
 
 
 # ---------------------------------------------------------------- the evening
 
 func _plan(_id: String) -> void:
-	await g.talk([["Gil", "Asleep? With the window open? I've put a scarf on the pillow. The big one. She asked."], ["You", "They've never seen it, Gil. The first snow. They've only ever been the one doing it."], ["Gil", "..."], ["Gil", "Never been snowed ON?"], ["You", "Not once."], ["Gil", "How many pillows have we got?"], ["You", "It's a motel."],
-		"He's already running.", ["Gil", "(from a long way off) WALT! GET THE LADDER!"]])
+	await g.talk([["Gil", "Asleep? With the window open? I've put a scarf on the pillow. The big one. She asked."], ["You", "They've never seen it, Gil. The first snow. They've only ever been the one doing it."], ["Gil", "..."], ["Gil", "Never been snowed on?"], ["You", "Not once."], ["Gil", "How many pillows have we got?"], ["You", "It's a motel."],
+		"He's already running.", ["Gil", "(from a long way off) Walt! GET THE LADDER!"]])
 
 
 func _sack(id: String) -> void:
@@ -303,7 +303,7 @@ func _sack(id: String) -> void:
 
 
 func _shake(_id: String) -> void:
-	await g.talk([["Walt", "All set. Is it too much? Doris says that it's too much."], ["Doris", "I said it's not ENOUGH."], ["Walt", "On your word."]])
+	await g.talk([["Walt", "All set. Is it too much? Doris says that it's too much."], ["Doris", "I said it's not enough."], ["Walt", "On your word."]])
 	g.cam(Vector3(39.5, 0, 15.5), 19.0)
 	Sound.play("whoosh", -2.0, 0.6)
 	for who: String in UP: if s.town.p.folk.has(who): s.town.p.folk[who].pose = "cheer"
@@ -319,7 +319,7 @@ func _shake(_id: String) -> void:
 
 func _wake(_id: String) -> void:
 	Sound.play("thump", -4.0)
-	await g.talk(["Knock knock.", ["Winter", "Is it March? Am I LATE?"], ["You", "Look out of the window."]])
+	await g.talk(["Knock knock.", ["Winter", "Is it March? Am I late?"], ["You", "Look out of the window."]])
 	g.cam(Vector3(41, 1, 18), 17.0)
 	await g.wait(1.4)
 	Sound.play("chime", -2.0, 1.2)
@@ -334,13 +334,13 @@ func _wake(_id: String) -> void:
 	g.cam_back()
 
 
-func found() -> Array: return ["Your bed's made. It's got an extra blanket on it. It's the good one, from the cupboard that Maureen says is empty.", "The rabbit's wearing a scarf. Somebody's knitted it. It must have taken them AGES. It's about four stitches wide.", ["You", "All right. Who IS that?"], "There's a creak in the passage. There's a sort of a giggle. Then there's somebody trying to walk away in slippers, very slowly, so that it sounds like nobody."]
+func found() -> Array: return ["Your bed's made. It's got an extra blanket on it. It's the good one, from the cupboard that Maureen says is empty.", "The rabbit's wearing a scarf. Somebody's knitted it. It must have taken them ages. It's about four stitches wide.", ["You", "All right. Who is that?"], "There's a creak in the passage. There's a sort of a giggle. Then there's somebody trying to walk away in slippers, very slowly, so that it sounds like nobody."]
 
 
 func _bye(_id: String) -> void:
-	await g.talk([["Winter", "I got SNOW in my EAR."], ["You", "How was it?"], ["Winter", "It was COLD!"], "They're laughing. It sounds like a pond.", ["Winter", "I'd better go. I've got a town in Vermont that thinks it's gotten away with it."], ["Winter", "I'm going to do it in the night, the same. And then I'm going to sit on a wall. I'm going to stay for the windows."]])
+	await g.talk([["Winter", "I got snow in my ear."], ["You", "How was it?"], ["Winter", "It was cold!"], "They're laughing. It sounds like a pond.", ["Winter", "I'd better go. I've got a town in Vermont that thinks it's gotten away with it."], ["Winter", "I'm going to do it in the night, the same. And then I'm going to sit on a wall. I'm going to stay for the windows."]])
 	g.give("globe_winter")
 	g.tip(12.25)
 	await g.talk(["They've left the scarf. It's around the neck of the snowman, outside Room 12. It's summer in every direction, and he doesn't have so much as a drip.", ["Winter", "Do you know, you're the first one who's never said it to me. \"Thank goodness that's over.\""], ["You", "I was asleep."], ["Winter", "No, you weren't. You were up. You're always up. I've seen your light."],
-		["Winter", "I've done every house there is. I know who's in, and who's asleep. When do YOU stop?"], "It isn't a hard question. You just can't think of the answer."])
+		["Winter", "I've done every house there is. I know who's in, and who's asleep. When do you stop?"], "It isn't a hard question. You just can't think of the answer."])
 	await s.nights.finish()
