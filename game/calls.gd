@@ -33,7 +33,7 @@ const SAID := {
 			["You stay on. He stays on. You hear him stir a cup of tea. He hears the ice machine.", ["Theo", "I believe that's the best call I've ever had."]]],
 		[["Theo", "Well! I'll let you get on. That's a thing people say, isn't it? I've always wanted somebody to say it TO."]]],
 	7: [[["Odette", "Don't shout. I'm in an airport."], ["You", "You canceled Lisbon."], ["Odette", "I did! I was so proud of myself that I came down here to tell somebody."],
-			["Odette", "I'm not GOING anywhere. I haven't got a ticket. I'm on a chair, watching everybody else run. It's WONDERFUL."], "There's an announcement behind her. It's for the last passenger.", ["Odette", "..."]],
+			["Odette", "I'm not GOING anywhere. I don't have a ticket. I'm on a chair, watching everybody else run. It's WONDERFUL."], "There's an announcement behind her. It's for the last passenger.", ["Odette", "..."]],
 		"That isn't me, is it?", ["\"It isn't you.\"", "\"What's the chair like?\"", "\"Do you want it to be?\""],
 		[[["Odette", "No. It isn't me."], "Somebody goes past her, running, with a bag that's coming open.", ["Odette", "It's HIM! Run, dear! Left at the pretzels! ...He's done it. The whole row clapped."]],
 			[["Odette", "It's orange. It's bolted to the floor. It isn't going anywhere either."], ["Odette", "...I think we understand each other."]],

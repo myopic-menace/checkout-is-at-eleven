@@ -61,6 +61,13 @@ func _saw(id: String) -> void:
 	got(id)
 
 
+func pressed(id: String) -> bool:
+	if id != "@Flo" or not over() or int(st().day) == all.today() or st().get("said", false): return false
+	G.flags.favors[key]["said"] = true
+	await g.talk([["Flo", "Lou came up the mesa last night! All the way! To tell me to get down in PERSON!"], ["You", "And did you?"], ["Flo", "We had to wait! We were at forty-one!"]])
+	return true
+
+
 ## Ten cents' worth, a long way off. Each press is a wave.
 class Far extends Mini:
 	var waves := 0

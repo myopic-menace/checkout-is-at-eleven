@@ -4,12 +4,23 @@ extends Dream
 
 var _t := 0.0
 var _ray: Node3D
+var _out_there: Array = []
+var _found := {} # which of them the light's been on
+var _look := 0.0
 var _on := 0
 var _hold := 0.0
 var _dawn := 0.0
 const LAMP := Vector3(62.0, 0, 34.0)
 const R := 24.0
+var _moth: Node3D
+var _dark := false # the light's out
+var _told := false
 const BUSES := [205.0, 278.0, 338.0] # which way out they are, from the lamp
+## Who else is out there, if the light goes that way: [which way, what, how it's made, how big, how high, which way it's facing, what's said]. None of them's in the book.
+const OUT := [[242.0, "d_whaletail", {}, 0.8, 1.0, 30.0, "There's a whale asleep in the cloud, head down. \"Do you MIND?\" says the tail."],
+	[308.0, "d_moon", {}, 2.0, -5.0, 20.0, "It's the Moon, in the middle of getting changed. You both say sorry."],
+	[176.0, "d_rowboat", {}, 2.0, 1.0, 60.0, "There's a boat out there, with nobody in it. \"Any luck?\" you shout. There's a wait. \"THURSDAY,\" shouts the boat. \"I threw it in again.\""],
+	[18.0, "d_quilthill", {}, 1.0, 0.0, 0.0, "The cloud's got a hill in it. The light goes over it, and the hill turns over, and pulls some more cloud up."]]
 const LATE := ["The Punchline", "Tuesday's Sleep", "The Right Thing To Say"]
 
 
@@ -25,7 +36,7 @@ func steps() -> Array:
 		{"id": "otis", "goal": "Find Otis", "sub": "There's a light on. There's always a light on.", "at": "@Otis", "do": _otis},
 		{"id": "panes", "goal": "Clean the spare glass", "sub": "The old ones are black. It's a hundred years of moths having a look.", "at": ["pane0", "pane1", "pane2"], "tool": "spray", "do": _pane, "no": {"vacuum": "You get a moth. You say sorry, and put it back.", "duster": "It just moves the dark about.", "iron": "It's glass. It's thinking about it. Don't."}},
 		{"id": "lamp", "goal": "Get the light going around", "sub": "Otis has got the crank. He's only got the one speed.", "at": "crank", "verb": "Turn it", "do": _crank},
-		{"id": "buses", "goal": "Bring the buses in", "sub": "The light looks where you walk. Stand so that it's on them, and hold it there.", "live": _guiding, "bot": func() -> Vector3: return _spot(_on), "arrow": func() -> Vector3: return _spot(_on) + Vector3(0, 1.6, 0), "do": _in},
+		{"id": "buses", "goal": "Bring the buses in", "sub": "The light looks where you walk. Stand so that it's on them, and hold it there. There's more than buses out there.", "live": _guiding, "bot": func() -> Vector3: return _spot(_on), "arrow": func() -> Vector3: return _spot(_on) + Vector3(0, 1.6, 0), "do": _in},
 		{"id": "late", "goal": "Check in the late arrivals", "sub": "They've been out there for ages. They're all very sorry.", "at": LATE.map(func(q: String) -> String: return "@" + q), "verb": "Check in", "do": _late},
 		{"id": "switch", "goal": "Talk to Otis about the switch", "sub": "Everybody's in. There's one more thing to do, on nights.", "at": "switch", "verb": "Have a look at it", "do": _switch},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's by the window. It's never been slept in.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -76,6 +87,17 @@ func build() -> void:
 	sock(44.0, 40.6)
 	_on = 0
 	_dawn = 0.0
+	for i in OUT.size():
+		var o: Array = OUT[i]
+		var a := deg_to_rad(o[0])
+		var n := add(o[1], LAMP.x + cos(a) * 37.0, LAMP.z + sin(a) * 37.0, o[5], o[2], {"s": o[3], "free": true})
+		n.position.y = -16.0
+		n.set_meta("always", true)
+		_out_there.append(n)
+	_moth = add("d_moth", 57.0, 52.4, 0, {}, {"s": 0.32, "free": true})
+	_moth.set_meta("always", true)
+	_moth.position.y = 1.4
+	_moth.visible = false
 	lines = {"@Otis": [[["Otis", "Evening. Is it? Yes. Evening."]]], "@The Punchline": [[["The Punchline", "Wait for it."]]], "@Tuesday's Sleep": [[["Tuesday's Sleep", "Mmf. I'm early for NEXT Tuesday."]]], "@The Right Thing To Say": [[["The Right Thing To Say", "Oh, you look WELL. See? I'm good at this."]]]}
 	fixes = {"@Otis": {"duster": [["Otis", "Ha! You'll wake the... there's nobody asleep. Carry on."]], "iron": [["Otis", "Nobody's ever seen this shirt from the front, you know. The desk's in the way."]]}}
 
@@ -150,6 +172,7 @@ func _folk() -> void:
 
 func tick(dt: float) -> void:
 	_t += dt
+	_flit(dt)
 	if _ray.visible:
 		var d := you() - LAMP if not s.past("beacon_buses") else Vector3(-1.0, 0, sin(_t * 0.2) * 0.4)
 		_ray.rotation.y = lerp_angle(_ray.rotation.y, atan2(-d.x, -d.z), minf(1.0, dt * 5.0)) if g.robot == null else atan2(-d.x, -d.z)
@@ -162,9 +185,24 @@ func tick(dt: float) -> void:
 		if g.stage.sun: g.stage.sun.light_energy = lerpf(0.8, 1.7, _dawn)
 
 
+## It came off the second pane. It goes where the light goes, and the light goes where you go. When there isn't one, it knows who's always on.
+func _flit(dt: float) -> void:
+	_moth.visible = s.past("beacon_panes") or G.did("beacon_panes:pane1")
+	if not _moth.visible: return
+	var to := you() + Vector3(cos(_t * 1.7) * 1.3, 2.3 + sin(_t * 3.1) * 0.25, sin(_t * 1.7) * 1.3)
+	if _dark or s.past("beacon_switch"): to = p.folk["Otis"].position + Vector3(0.5, 1.25, -0.2) if p.folk.has("Otis") else to
+	_moth.position = _moth.position.lerp(to, 1.0 - exp(-dt * 3.0))
+	_moth.rotation.y = -_t * 1.7 if not _dark else 0.5
+	_moth.rotation.z = sin(_t * 26.0) * (0.22 if not _dark else 0.03)
+
+
 func _guiding(dt: float) -> bool:
 	if g.busy > 0: return false
+	if not _told and _t > 1.0:
+		_told = true
+		g.bark("The moth can't believe its luck. The light's following YOU.")
 	var d := (you() - LAMP) * Vector3(1, 0, 1)
+	_look_out(d, dt)
 	var b := (_out(_on, 44.0) - LAMP) * Vector3(1, 0, 1)
 	if d.length() > 4.0 and d.angle_to(b) < Settings.by(0.16, 0.1): _hold += dt
 	else: _hold = maxf(0.0, _hold - dt * 2.0)
@@ -177,9 +215,34 @@ func _guiding(dt: float) -> bool:
 	return _on >= 3
 
 
+## The light's on somebody who'd thought nobody was looking.
+func _look_out(d: Vector3, dt: float) -> void:
+	var on := -1
+	for i in OUT.size():
+		var a := deg_to_rad(OUT[i][0])
+		if not _found.has(i) and d.length() > 4.0 and d.angle_to(Vector3(cos(a), 0, sin(a))) < 0.14: on = i
+	_look = _look + dt if on >= 0 else 0.0
+	if _look < 0.5 or g.robot != null: return
+	_look = 0.0
+	_found[on] = true
+	var n: Node3D = _out_there[on]
+	var t := n.create_tween()
+	t.tween_property(n, "position:y", float(OUT[on][4]), 1.4).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	Sound.play("pop", -4.0, 0.6)
+	g.busy += 1
+	g.cam(n.position * Vector3(1, 0, 1) + Vector3(0, 1.5, 0), 21.0)
+	g.bark(OUT[on][6], n, 8.0)
+	await g.wait(3.4)
+	g.cam_back()
+	g.busy -= 1
+	if _found.size() < OUT.size(): return
+	await g.wait(1.5)
+	if is_instance_valid(n) and p.folk.has("Otis"): g.bark("\"That's four who aren't in the book,\" Otis shouts. \"I'll put them down as COMPANY.\"", p.folk["Otis"])
+
+
 func _otis(_id: String) -> void:
 	g.cam(Vector3(58, 6, 32), 58.0)
-	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "It's the top of a rock, and there's nothing around it but cloud. It goes off forever. There's a lighthouse. The light's not going around. It's just looking at the door."])
+	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "There's a light on, and it's looking at the door. It's on top of a lighthouse. The lighthouse is on top of a rock. The rock isn't on top of anything. There's only cloud, going off forever."])
 	g.cam_back()
 	await g.talk([["Otis", "Front desk, good evening. Oh. It's you. You're on days."], ["You", "What are you doing up here?"], ["Otis", "Nights. There's three still to come. It's in the book. \"LATE.\" I can't lock up till they're in."], ["You", "How late are they?"], "He turns the page back. He turns another one back.", ["Otis", "...Quite."],
 		["Otis", "It's the glass. It's gone black. I'd do it, but I can't leave the desk. If you leave the desk, that's when the bell goes. That's not a rule. It's just true."]])
@@ -188,7 +251,7 @@ func _otis(_id: String) -> void:
 
 func _pane(id: String) -> void:
 	Sound.play("splash", -8.0, 1.5)
-	g.bark({"pane0": "It comes off like a curtain. You can see Nebraska.", "pane1": "There's a face on the other side. It's a moth. It says you missed a bit. You did.", "pane2": "So clean that you walk into it."}[id])
+	g.bark({"pane0": "It comes off like a curtain. You can see Nebraska.", "pane1": "There's a face on the other side. It's a moth. It says you missed a bit. You did. It's coming along, to see that you do the rest.", "pane2": "So clean that you walk into it."}[id])
 	await g.wait(0.6)
 
 
@@ -220,11 +283,23 @@ func _switch(_id: String) -> void:
 	await g.talk([[["Otis", "One. Two. ...Is it on three, or after thr"]], [["Otis", "They are, aren't they?"], ["Otis", "They're all IN."]], [["Otis", "..."], ["Otis", "See you in the morning."]]][i])
 	Sound.play("clunk", 2.0, 0.7)
 	after("beacon_switch")
+	_dark = true
+	_dawn = 0.0
+	if g.robot == null:
+		p.glow = 0.1
+		p.light["se"] = 0.1
+		g.stage.relight()
+		g.cam(p.folk["Otis"], 9.0)
+		await g.wait(1.4)
+	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "Something soft goes past your ear. It's the moth. It goes around once, looking for the light. Then it sits down on Otis.", ["Otis", "...I'm not even ON."], "It doesn't seem to agree."])
+	p.glow = 0.4
+	p.light["se"] = 0.8
+	g.stage.relight()
 	_dawn = 0.01
 	g.cam(Vector3(48, 2, 26), 50.0)
-	await g.wait(1.6)
+	await g.wait(1.4)
 	Sound.play("chime")
-	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "And then it isn't. There's a line, right along the bottom. It goes pink. It goes a color that hasn't got a name, since everybody who's seen it was too busy looking.", "It was there the whole time. It was behind the lamp.", ["Otis", "Is it like that every day?"], ["You", "It's called morning."], ["Otis", "I've written that word in the book four thousand times."]])
+	await g.talk(["And then it isn't. There's a line, right along the bottom. It goes pink. It goes a color that doesn't have a name, since everybody who's seen it was too busy looking.", "It was there the whole time. It was behind the lamp.", ["Otis", "Is it like that every day?"], ["You", "It's called morning."], ["Otis", "I've written that word in the book four thousand times."]])
 	g.cam_back()
 
 

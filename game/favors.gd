@@ -5,7 +5,7 @@ extends RefCounted
 ## The words and the steps are in favors/, one file each.
 
 ## In the order they're offered.
-const ALL := {"halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
+const ALL := {"halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "soup": "res://favors/soup.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
 
 var g: Game:
 	set(to):
@@ -85,6 +85,20 @@ func past() -> Array: return _all.values().filter(func(f: Favor) -> bool: return
 
 
 func chat(who: String) -> bool: return await use("@" + who)
+
+
+## Something in passing, about whatever's going on, from anybody who's already said today's piece. It doesn't stop you.
+func aside(who: String) -> bool:
+	if not on() or not s.town.heard(who): return false
+	var said: Dictionary = G.flags.get("asides", {})
+	for i in Aside.ALL.size():
+		var q: Array = Aside.ALL[i]
+		var f := of(q[0])
+		if q[3] != who or f.n() < int(q[1]) or f.n() > int(q[2]) or f.over() or said.has(str(i)): continue
+		G.flags.get_or_add("asides", {})[str(i)] = true
+		g.bark(q[4], g.body(who))
+		return true
+	return false
 
 
 func use(id: String) -> bool:

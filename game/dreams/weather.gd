@@ -5,6 +5,7 @@ extends Dream
 
 var _t := 0.0
 var _loose: Chase
+var _over: Array = [] # what's got out of the jars, a bit, and is going about over your head
 ## The aisles: how far down, and what's in them.
 const ROWS := [14.0, 26.0, 38.0, 50.0]
 const JARS := [Vector2(10, 17.4), Vector2(10, 29.4), Vector2(86, 29.4), Vector2(86, 17.4)] # sun, rain, snow and thunder
@@ -22,7 +23,7 @@ func steps() -> Array:
 		{"id": "aldo", "goal": "Find Aldo", "sub": "He's by the carts. He's glowing. It's the sunburn.", "at": "@Aldo", "do": _aldo},
 		{"id": "till", "goal": "Ask at the register", "sub": "Take a number. It's eleven.", "at": "@The Cashier", "do": _till},
 		{"id": "jars", "goal": "Get the things on the list", "sub": "One of each. Every aisle's got its own weather.", "at": ["jar0", "jar1", "jar2", "jar3"], "verb": "Take it", "do": _jar},
-		{"id": "pay", "goal": "Take them to the register", "at": "@The Cashier", "do": _pay},
+		{"id": "pay", "goal": "Take them to the register", "sub": "Number eleven. That's still you.", "at": "@The Cashier", "do": _pay},
 		{"id": "storm", "goal": "Catch the thunder", "sub": "It's not dangerous. It's only little. It's VERY mad.", "start": _spill, "live": func(dt: float) -> bool: return _loose != null and _loose.tick(dt), "bot": func() -> Vector3: return _loose.nearest() if _loose else you(), "arrow": func() -> Vector3: return (_loose.nearest() if _loose else you()) + Vector3(0, 1.8, 0), "do": _caught},
 		{"id": "under", "goal": "Look under the umbrellas", "sub": "They've come out of the shelves with the noise. One of them's dripping.", "at": ["brolly0", "brolly1", "brolly2"], "verb": "Look under it", "do": _under},
 		{"id": "brian", "goal": "See what's under the shelf", "sub": "Something's sniffing.", "at": "@The Little Cloud", "do": _brian},
@@ -76,6 +77,14 @@ func after(id: String) -> void:
 			c.visible = true
 			c.position = Vector3(73.0, 1.4, 52.0)
 			p.things["@The Little Cloud"].at = Vector3(72.2, 0, 53.4)
+	if id.begins_with("weather_jars:") and not s.past("weather_pay"):
+		var q: Array = [["d_sun", {}, 0.13], ["d_cloud", {"c": "8ab0d0", "face": 0}, 0.36], ["d_cloud", {"c": "f4f8ff", "face": 0}, 0.36], ["d_cloud", {"c": "5a4a88"}, 0.36]][int(id.right(1))]
+		var w := add(q[0], you().x if g.you else 0.0, you().z if g.you else 0.0, 45, q[1], {"s": q[2], "free": true})
+		w.set_meta("always", true)
+		_over.append(w)
+	if id == "weather_pay":
+		for w: Node3D in _over: w.queue_free()
+		_over = []
 	if id.begins_with("weather_jars:") or id.begins_with("weather_under:"): gone(id.get_slice(":", 1))
 
 
@@ -92,6 +101,9 @@ func _put_out(n: int) -> void:
 func tick(dt: float) -> void:
 	_t += dt
 	g.push = Vector3.ZERO
+	for i in _over.size():
+		var a := _t * 0.9 + i * TAU / _over.size()
+		_over[i].position = you() + Vector3(cos(a) * 0.9, 1.9 + sin(_t * 2.0 + i) * 0.1, sin(a) * 0.9) * (1.0 if _over.size() > 1 else 0.0) + (Vector3(0, 2.0, 0) if _over.size() == 1 else Vector3.ZERO)
 	if g.busy > 0 or g.robot: return
 	var x := you().x
 	var z := you().z
@@ -109,9 +121,9 @@ func tick(dt: float) -> void:
 
 func _aldo(_id: String) -> void:
 	g.cam(Vector3(40, 4, 26), 56.0)
-	await g.talk(["Room 12's got a sliding door now. It goes \"shhhk\".", "It's a shop. It's the length of a town, and there's no roof on it, and every shelf has got weather in it, in jars, with the lids on tight."])
+	await g.talk(["Room 12's got a sliding door now. It goes \"shhhk\".", "There's a jar with a drizzle in it. There's one next to it with a breeze. The shelves go on for the length of a town, with no roof, and every lid's on tight."])
 	g.cam_back()
-	await g.talk([["Aldo", "Oh, thank goodness. Staff. I'm after a cloud."], ["You", "What sort?"], ["Aldo", "Small. To go over one man. I'm not greedy. I've been out in that sun nine days, and I only came on vacation to stop my wife worrying about me."], ["You", "Is she here?"],
+	await g.talk([["Aldo", "Do you work here? I'm after a cloud."], ["You", "What sort?"], ["Aldo", "Small. To go over one man. I'm not greedy. I've been out in that sun nine days, and I only came on vacation to stop my wife worrying about me."], ["You", "Is she here?"],
 		["Aldo", "She's at home. She's having a lovely time. She's got the fan."], ["Aldo", "They say you can't just buy a cloud. You've got to have the ingredients. I went down one aisle, and I came out in a scarf."], ["Aldo", "And mind the umbrellas. Somebody keeps leaving them open, right where I'm standing. I've had to walk around every one."]])
 
 
@@ -122,12 +134,14 @@ func _till(_id: String) -> void:
 
 func _jar(id: String) -> void:
 	Sound.play("ding", -6.0, 1.2)
-	g.bark({"jar0": "A sunny spell. Best before Thursday.", "jar1": "Soft rain. Somebody's put an umbrella out next to it. There's nobody under that, either.", "jar2": "One snow day. There's a very small school in there, and it's shut.", "jar3": "A bit of thunder. It's grumbling. It says CONTENTS MAY HAVE OPINIONS."}[id])
+	g.bark({"jar0": "A sunny spell. The lid's not quite on. You've gone warm all down one side.", "jar1": "Soft rain. Somebody's put an umbrella out next to it. There's nobody under that, either. It's got a drip.", "jar2": "One snow day. There's a very small school in there, and it's shut.", "jar3": "A bit of thunder. It's grumbling. It says CONTENTS MAY HAVE OPINIONS."}[id])
 	await g.wait(0.4)
 
 
 func _pay(_id: String) -> void:
 	await g.talk(["Beep. Beep. Beep.", ["The Cashier", "And the thunder. Oh, the lid's a bit..."]])
+	if g.robot == null:
+		for w: Node3D in _over: w.create_tween().tween_property(w, "scale", Vector3.ONE * 0.02, 0.3)
 	Sound.play("boom", 0.0, 1.3)
 	g.stage.shake = 1.2
 	await g.talk(["The lid comes off. It's a very small storm, and then it's five even smaller ones, and they go under the shelves with their collars up.", ["The Cashier", "CLEAN-UP IN ALL AISLES!"]])

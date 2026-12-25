@@ -21,11 +21,11 @@ func steps() -> Array:
 	return [
 		{"id": "abara", "goal": "Find the Professor", "sub": "She's among the machines.", "at": "@Professor Abara", "do": _abara},
 		{"id": "stars", "goal": "Catch seven loose stars", "sub": "They'll run, but they're only little.", "start": _loose, "live": _catch, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _caught},
-		{"id": "peg", "goal": "Hang them out in the right order", "at": "line", "verb": "Hang them out", "do": _peg},
+		{"id": "peg", "goal": "Hang them out in the right order", "sub": "There's a list. Of course there's a list.", "at": "line", "verb": "Hang them out", "do": _peg},
 		{"id": "stains", "goal": "Get the stains out of the night", "sub": "Something pink's been in with the darks.", "at": ["stain0", "stain1", "stain2"], "tool": "spray", "do": _stain, "no": {"vacuum": "It's soaked in. It wants something lemony.", "iron": "You'd set it. Never iron a stain.", "duster": "You're just moving it about."}},
 		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It wants ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
 		{"id": "sock", "goal": "Look behind the last machine", "sub": "Something's humming in there. Small, and woolly.", "at": "@The Sock", "do": _sock},
-		{"id": "pair", "goal": "Bring The Sock to the Professor", "at": "@Professor Abara", "do": _pair},
+		{"id": "pair", "goal": "Bring The Sock to the Professor", "sub": "It says not to say anything. It says you'll see.", "at": "@Professor Abara", "do": _pair},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's out on the edge, under everything.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -57,10 +57,11 @@ func build() -> void:
 	add("d_bigmoon", 27, 30, 0, {}, {"id": "bigmoon", "name": "The Moon", "y": 13.0, "free": true})
 	node("bigmoon").visible = false
 	for i in HOPS.size(): add("d_stain", HOPS[i].x, HOPS[i].y, 20 + i * 4, {"n": 0}, {"id": "hop%d" % i, "free": true, "s": 0.3}).visible = false
+	add("d_stain", 54.2, 41.6, 20, {"n": 0}, {"id": "print", "name": "A very small stain", "free": true, "s": 0.3, "look": "It's a footprint, and it's pink. It's a left. You have a look around for the right. There isn't one."})
 	bed(26, 47, 0, "3a4a9a", true)
 	soap("soap_cloud", 10.6, 40.6)
 	lines = {"@The Moon": [[["The Moon", "Do I look small to you? Be honest. No. Don't."]]], "@The Sock": [[["The Sock", "I'm not odd. I'm just early."]]], "@Professor Abara": [[["Professor Abara", "Mind the comet. It's drip-dry."]]],
-		"line": [["The clothespins are the size of canoes."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back. You'll both say you made it up."], "drum4": ["It's on its side. It says that's how it likes it."], "drum5": ["Hot wash. Very hot wash."]}
+		"line": [["You could row to an island in one of those clothespins. You'd only go around in circles."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back."], "drum4": ["It rolls along on its side. You'd have to be very sure of yourself."], "drum5": ["Hot wash. Very hot wash."]}
 	fixes = {"@The Sock": {"iron": [["The Sock", "Ooh. OOH. Do my heel."]], "vacuum": [["The Sock", "NO! That's how it happened LAST time!"]]}, "@Professor Abara": {"duster": [["Professor Abara", "I'm retired, dear, not antique."]]}}
 	_stars = []
 	_got = 0
@@ -192,6 +193,7 @@ func _tide() -> void:
 	for n in foam: t.tween_property(n, "position:y", 0.2, 2.4).set_trans(Tween.TRANS_SINE).set_delay((60.0 - n.position.x) * 0.012)
 	await t.finished
 	await g.talk(["It comes in from the edges. It's suds, it's every sud in the universe, and it's up to your apron.", "Jupiter floats by. So does somebody's cardigan. The Professor's standing on a basket, conducting."])
+	if g.robot == null: await _adrift()
 	Sound.play("whoosh", 0.0, 0.4)
 	t = g.create_tween().set_parallel()
 	t.tween_property(self, "_flood", 0.0, 0.1 if g.robot else 2.0).set_trans(Tween.TRANS_SINE)
@@ -204,14 +206,127 @@ func _tide() -> void:
 	await g.talk(["And out again, with the noise of somebody getting to the end of a milkshake.", ["The Moon", "STILL GOT IT!"], "It's left the whole floor clean. There's only one thing it couldn't shift. It's a row of little pink footprints.", "They're all the same foot. Something pink didn't just run. Something pink HOPPED."])
 
 
+## What else is in the wash: [what, how it's made, how big, what's said when you bump into it].
+const ADRIFT := [["d_pants", {"n": 1}, 1.7, "\"Excuse me,\" say the pants. There's nobody in them. They've got lovely manners."],
+	["d_boot", {}, 0.28, "Bonk. A boot, going the other way. It's got its own wake."],
+	["d_whale", {"c": "4a5ab8", "g": 0.4}, 0.5, "It's a whale. It says it was in with the delicates."],
+	["d_star", {"c": "ffe08a", "s": 1.6}, 1.4, "That's an eighth star. \"Shh,\" it says. \"She only counted seven.\""],
+	["d_paperboat", {}, 1.8, "Somebody's shopping list, folded into a boat. It says STARCH."],
+	["d_teacup", {}, 1.8, "Tink. There's a storm in this one. It's only small."]]
+
+
+## You're in a basket. It's half a minute of bumping into things, and there's nothing to win.
+func _adrift() -> void:
+	var tub := add("d_basket", you().x, you().z, 0, {"n": 3}, {"s": 1.7})
+	var home := you()
+	var all: Array = []
+	for i in ADRIFT.size():
+		var a := i * TAU / ADRIFT.size() + 0.5
+		var q := home + Vector3(cos(a), 0, sin(a)) * (6.0 + (i % 3) * 2.5)
+		var n := add(ADRIFT[i][0], clampf(q.x, 10.0, 56.0), clampf(q.z, 12.0, 42.0), i * 70, ADRIFT[i][1], {"s": ADRIFT[i][2]})
+		all.append([n, Vector3(-sin(a), 0, cos(a)) * 0.8, false])
+	g.you.pose = "sit"
+	g.cam(tub, 17.0)
+	var ride := Tub.new({"tick": _paddle.bind(tub, all)})
+	_v = Vector3.ZERO
+	_left = 30.0
+	_kick = 0.0
+	_met = 0
+	await g.play(ride)
+	g.put_you(tub.position * Vector3(1, 0, 1), rad_to_deg(g.you.rotation.y))
+	for q: Array in all: grow(q[0], 0.0, 1.4)
+	grow(tub, 0.0, 0.4)
+	g.cam(Vector3(32, 2, 27), 46.0)
+
+
+## Half a minute of paddling about, that anybody can stop.
+class Tub extends Mini:
+	func step(dt: float) -> void:
+		if not ended and o.tick.call(dt): end(1.0)
+
+	func auto() -> void: end(1.0)
+
+	func _draw() -> void:
+		var r := Rect2(size.x / 2 - 250, size.y - 110, 500, 62)
+		draw_rect(r, Color("1a1022"))
+		draw_rect(r, UI.LINE, false, 2.0)
+		middle(Vector2(size.x / 2, r.position.y + 26), "You're in a basket", 24, UI.TEAL)
+		middle(Vector2(size.x / 2, r.end.y - 10), "Paddle: %s.  Kick: %s.  Bump into things." % [Controls.key("move"), Controls.key("use")], 20, UI.TEXT)
+
+
+var _v := Vector3.ZERO
+var _left := 0.0
+var _kick := 0.0
+var _met := 0
+
+
+## Whether that's long enough.
+func _paddle(dt: float, tub: Node3D, all: Array) -> bool:
+	_left -= dt
+	_kick -= dt
+	var s := Controls.stick()
+	var way := Vector3(s.x + s.y, 0, s.y - s.x) * 0.707
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): way = ((g.stage.to_ground(g.get_viewport().get_mouse_position(), 0.0) - tub.position) * Vector3(1, 0, 1)).limit_length(1.0)
+	_v += way * dt * 13.0
+	if Input.is_action_just_pressed("g_use") and _kick <= 0.0:
+		_kick = 0.6
+		_v += (way.normalized() if way.length() > 0.1 else Vector3(sin(tub.rotation.y), 0, cos(tub.rotation.y))) * 5.0
+		Sound.play("splash", -8.0, 1.3)
+	_v = (_v * exp(-dt * 0.9)).limit_length(9.0)
+	var to_ := tub.position + _v * dt
+	if to_.x < 9.0 or to_.x > 57.0 or p.hits(Vector3(to_.x, 0, tub.position.z), 0.9): _v.x = -_v.x * 0.8
+	if to_.z < 10.0 or to_.z > 43.0 or p.hits(Vector3(tub.position.x, 0, to_.z), 0.9): _v.z = -_v.z * 0.8
+	tub.position += _v * dt
+	tub.position.y = _flood * 0.7 + sin(_t * 2.2) * 0.12
+	tub.rotation.y += _v.length() * dt * 0.25
+	tub.rotation.z = sin(_t * 1.9) * 0.08
+	g.you.position = tub.position + Vector3(0, 1.55, 0)
+	if _v.length() > 0.5: g.you.turn(atan2(_v.x, _v.z))
+	for q: Array in all:
+		var n: Node3D = q[0]
+		var to := (n.position - tub.position) * Vector3(1, 0, 1)
+		if q[2] == false: q[1] += -to.normalized() * dt * 0.35 # they've nowhere else to be
+		q[1] = q[1] * exp(-dt * 0.35)
+		if n.position.x < 9.0 or n.position.x > 57.0: q[1].x = absf(q[1].x) * (1.0 if n.position.x < 9.0 else -1.0)
+		if n.position.z < 10.0 or n.position.z > 43.0: q[1].z = absf(q[1].z) * (1.0 if n.position.z < 10.0 else -1.0)
+		n.position += q[1] * dt
+		n.position.y = _flood * 0.8 + sin(_t * 1.7 + n.position.x) * 0.15
+		n.rotation.y += q[1].length() * dt * 0.4
+		if to.length() > 2.1 or (_v - q[1]).dot(to) <= 0.0: continue
+		var push := to.normalized() * maxf(2.0, (_v - q[1]).length())
+		q[1] += push
+		_v -= push * 0.6
+		Sound.play("bonk", -6.0, 0.9 + _met * 0.08)
+		if q[2]: continue
+		q[2] = true
+		_met += 1
+		g.bark(ADRIFT[all.find(q)][3], n, 2.6)
+		if _met == all.size(): _left = minf(_left, 5.0) # that's everybody
+	return _left <= 0.0
+
+
 func _sock(_id: String) -> void:
-	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Are those your footprints?"], ["The Sock", "...I used to be REDDER."], ["You", "Whose are you?"], ["The Sock", "HERS. The night she found that constellation, she ran out onto the observatory roof with one sock on. In February."], ["The Sock", "She looked up for nine hours. She never even noticed her foot was cold. That's how good a night it was."],
-		["The Sock", "Then she went and got SENSIBLE. Always both socks. Always indoors by ten. And I thought, well, I'll wait here until she wants the other kind of night."], ["You", "I think it's now."], ["The Sock", "Is it? Have I still got my elastic?"]])
+	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Are those your footprints?"], ["The Sock", "...I used to be REDDER."], ["You", "Whose are you?"], ["The Sock", "HERS."], ["You", "Then what are you doing back here?"], ["The Sock", "Waiting till she's got a cold foot."],
+		["You", "Till she's got a WHAT?"], ["The Sock", "The tide's been in. She's been standing about. It'll be any minute now. Take me over. And don't SAY anything. Have I still got my elastic?"]])
 
 
 func _pair(_id: String) -> void:
-	await g.talk([["Professor Abara", "That's not one of mine, dear, mine are all..."], ["The Sock", "Hello, Professor."], ["Professor Abara", "...Oh."], ["Professor Abara", "I had such cold feet that night. I'd forgotten. I'd kept the notes and the coordinates and the medal, and I'd forgotten my FEET."],
-		["Professor Abara", "I've been so careful to keep it all in order. I don't believe I've LOOKED at it since."], "She sits down on the edge of everything, takes off one shoe, and looks up.", ["Professor Abara", "Would you mind doing the bed? I'll be a minute. I may be nine hours."]])
+	var her := at("@Professor Abara")
+	var n := being("The Sock", you().x + 1.4, you().z + 0.6, 45, 0.7) # it's hopped along behind you
+	var step := (her - n.position) * Vector3(1, 0, 1)
+	g.cam((her + n.position) / 2.0, 10.0)
+	await g.talk([["Professor Abara", "Would you hold this, dear? I've got such a cold foot. It's only the left one. It's gone right through the..."], "She stops. She puts down the comet. She takes off her shoe, and looks at her foot as if it's somebody she used to know.",
+		["Professor Abara", "I've had this before. I've had this very foot."], "You don't say anything. You've been told.", ["Professor Abara", "There was a roof. It was the observatory roof. I'd seen it on the plate, and I'd run up to be sure, and I'd only the one sock on. I meant to look for a minute."],
+		["Professor Abara", "It was light when I came down. NINE HOURS. I never felt the cold at all. When on earth was that?"], ["The Sock", "February."]])
+	if g.robot == null:
+		slide(n, n.position + step * maxf(0.0, 1.0 - 1.3 / maxf(step.length(), 1.4)), 0.8)
+		Sound.play("pop", -8.0, 1.2)
+		await g.wait(0.9)
+	await g.talk([["Professor Abara", "...Oh."], ["Professor Abara", "I looked everywhere for you."], ["The Sock", "You looked in the DRAWER."],
+		["Professor Abara", "I kept the notes, and the coordinates, and the medal. I've been so careful to keep it all in order. I don't believe I've LOOKED at it since."]])
+	gone("@The Sock")
+	await g.talk(["It goes on as if it had never been off. She sits down on the edge of everything, wiggles her toes, and looks up.", ["Professor Abara", "Would you mind doing the bed? I'll be a minute. I may be nine hours."]])
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:

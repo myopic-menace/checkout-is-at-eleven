@@ -150,7 +150,7 @@ func _whale(_id: String) -> void:
 
 const SCENE := [["The sea! I look upon the sea! And I say to it...", ["\"You've been ironed.\"", "\"Mother?\"", "\"Room service.\""], ["The house gasps. A lamp in row C switches itself off with emotion.", "A sob, from the balcony. The balcony's painted on.", "They ROAR. The sea takes a bow."]],
 	["And lo, a whale! O whale, what news of my brother?", ["\"He's fine. He's got a dog.\"", "\"He IS the whale.\"", "\"Which brother?\""], ["\"What kind of dog?\" shouts somebody. It brings the scene to life.", "Uproar. Nobody saw it coming, least of all the whale.", "There's a long, terrible, beautiful pause."]]]
-const LAST := ["Then there's one thing left to say to you all, and it is...", ["\"Thank you for coming.\"", "\"Checkout is at eleven.\"", "\"These ARE my pants.\""], ["He says it so quietly that two hundred lamps lean in to get it.", "It's the best line in the play. A draft goes along the front row, and nobody can say why.", "They're on their feet. They haven't got feet. They're ON them."]]
+const LAST := ["Then there's one thing left to say to you all, and it is...", ["\"Thank you for coming.\"", "\"Checkout is at eleven.\"", "\"These ARE my pants.\""], ["He says it so quietly that two hundred lamps lean in to get it.", "It's the best line in the play. A draft goes along the front row, and nobody can say why.", "They're on their feet. They don't have feet. They're ON them."]]
 
 
 func _lines(_id: String) -> void:
@@ -225,7 +225,7 @@ func _second(_id: String) -> void:
 	Sound.play("splash", -6.0, 1.3)
 	await g.talk(["He gets dressed behind the sea. There's a good deal of splashing."])
 	gone("wave0")
-	await g.talk([["Iggy", "I've never been this far. What's out here?"], ["You", "Nobody knows. That's why they've still got their coats on."], ["Iggy", "The Duke only comes with the one half. I haven't got a second half. There's only me."],
+	await g.talk([["Iggy", "I've never been this far. What's out here?"], ["You", "Nobody knows. That's why they've still got their coats on."], ["Iggy", "The Duke only comes with the one half. I don't have a second half. There's only me."],
 		"In row C, somebody unwraps a sandwich, very, very quietly.", ["The Prompter", "Then give them HIM, you great goose. And get a LIGHT on it!"]])
 	await g.play(Small.Spot.new({"lines": ["He's taken the hat off.", "He's telling them about the bus he came on.", "He's telling them about his landlady's soup.", "He's doing all the voices. One of them's the soup.", "He's stopped doing voices.", "He's just standing there, and they're all leaning in."]}))
 	await g.talk([["Iggy", "..."], ["Iggy", "All these years, I thought they came to watch me get it wrong."], ["You", "They came to see how it ends."], ["Iggy", "Well, so did I!"]])
