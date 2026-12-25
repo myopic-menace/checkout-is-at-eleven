@@ -30,6 +30,15 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if n == 0: m.bar(v(0.35, 0.78, 0.05), v(0.62, 0.8, 0.05), 0.02, Color("e8c040")).bar(v(0.3, 0.777, 0.05), v(0.35, 0.78, 0.05), 0.014, INKY)
 			if n > 0 and n < 11: m.say(v(0.55, 0.93, 0.02), v(0, 0, 0), "C.", 0.2, Color("4a3a4a"), "title")
 			m.light(v(0, 1.5, 0.7), Color("ffe0b0"), 0.45, 2.2)
+		"hw_towel": # over somebody, once. It's got a C in the corner
+			m.soft(v(0, 0.05, 0), v(0.95, 0.07, 1.5), 0.03, WHITE, 15)
+			for z: float in [-0.55, -0.45, 0.5]: m.box(v(0, 0.09, z), v(0.96, 0.012, 0.05), Color("4a90a0"))
+			m.soft(v(0.2, 0.1, 0.25), v(0.4, 0.09, 0.5), 0.04, WHITE, 15).say(v(0.3, 0.1, 0.6), v(-90, 0, 0), "C", 0.2, Color("4a3a4a"), "title")
+		"hw_board": # under the big sign, with whatever you've told it to say. It goes where that goes
+			var words: String = o.get("words", "COME IN")
+			m.box(v(-0.2, 1.62, 0.04), v(3.3, 0.6, 0.26), INKY).say(v(-0.2, 1.62, 0.2), v(0, 0, 0), words, minf(0.44, 5.4 / maxf(1.0, words.length())), Color("ffd0e0"), "bold")
+			for i in 12:
+				for y: float in [1.29, 1.95]: m.ball(v(-1.75 + i * 0.282, y, 0.17), v(0.035, 0.035, 0.03), Color("ffe08a"), 0, 1.7, 4, 6)
 		"hw_shoe": # size nine
 			var side := -1.0 if n == 0 else 1.0
 			m.soft(v(0, 0.06, 0.02), v(0.2, 0.08, 0.46), 0.04, WHITE).soft(v(0, 0.14, 0.09), v(0.185, 0.13, 0.27), 0.06, Color("4a90a0"), 15).soft(v(0, 0.19, -0.11), v(0.18, 0.2, 0.2), 0.05, Color("4a90a0"), 15)

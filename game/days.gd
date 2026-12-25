@@ -171,7 +171,7 @@ func _cart(_id: String) -> void:
 	g.give_tool("vacuum", "For steam, fog, weather and crumbs.")
 	g.put_you(g.you.position, 45.0)
 	await g.talk(["A cart. Towels, soap, a small moon somebody left, and one wheel with a mind of its own.", ["The Cart", "(squeak)"], "It's following you. You haven't touched it.", ["Doris", "Oh, it likes you! It bit the last one."],
-		"There's a notepad on it, on a string. \"TO WHOEVER'S NEXT. Things that nobody's going to tell you.\"", "\"1. Never sit down.\"", "It's signed. It just says C. The rest of the pad's been torn off."])
+		"There's a notepad on it, on a string. \"TO WHOEVER'S NEXT. Things that nobody's going to tell you.\"", "\"1. Never sit down.\"", "It's in pencil. The rest of the pad's been torn off."])
 	hallway.found(1)
 
 

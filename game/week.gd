@@ -56,6 +56,7 @@ func steps() -> Array:
 		{"id": "story", "goal": "Get a bedtime story", "sub": "It's next on the list. Pim's got a printing press.", "at": "@Pim", "hour": 19.5, "do": _story},
 		{"id": "sleep6", "goal": "Go to bed", "sub": "Take the paper.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall6", "place": "hall", "goal": "Read it to Room 11", "at": "door11", "verb": "Sit down and read", "do": _hall6},
+		{"id": "dawn7", "place": "hall", "goal": "Wake up", "sub": "You're in the hallway. It's morning in it.", "start": _asleep, "at": "towel", "verb": "Sit up", "do": _dawn},
 	]
 	out += s.later.steps()
 	out += s.staff.steps()
@@ -63,6 +64,13 @@ func steps() -> Array:
 	out += [
 		{"id": "rest", "day": Days.DONE, "hour": 9.0, "spot": "bed", "goal": "Do the rounds", "sub": "Any room, in any order. Your bed's there when you've had enough.", "cart": true, "stay": true, "start": s.rounds.morning, "do": s.rounds.use}]
 	return out
+
+
+func _asleep() -> void:
+	var p: Place = g.place
+	g.you.pose = "ground"
+	if p.things.has("towel"): return
+	p.put("hw_towel", Hallway.MID - 0.6, Hallway.END + 1.7, 20, {}, {"id": "towel", "name": "Something over you", "look": "It's a towel. You're under some of it.", "free": true, "reach": 60.0})
 
 
 ## Who's still asleep, and who's come out to say how it went.
@@ -99,7 +107,7 @@ const BIG := "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in
 # ---------------------------------------------------------------- day four
 
 func _four(_id: String) -> void:
-	await g.talk([["Maureen", "You've been in there. In 11. I can tell, you've got a look. My mother had it."], ["You", "It wants a wake-up call. For eleven."], ["Maureen", "Eleven WHEN?"], ["You", "It didn't say."], ["Maureen", "...Then we've got till it does."],
+	await g.talk([["Maureen", "You've been in there. In 11. I can tell, you've got a look. My mother had it."], ["You", "It wants a wake-up call. For eleven."], ["Maureen", "Eleven WHEN?"], ["You", "It didn't say."], ["Maureen", "...Then we've got till it does."], ["You", "There's writing on the wall down there. It's signed C."], "She puts the top back on her pen. She does it twice.", ["Maureen", "That'll be Constance."], ["You", "Was Constance the last housekeeper?"], ["Maureen", "We don't discuss Constance."],
 		["Maureen", "I'll tell you what we do. We do the beds. Nothing bad ever happened to anybody while the beds were being done."], ["Maureen", "Leon's not been out for his swim, and there's sand coming under his door. Room 4. Then there's Dotty."]])
 
 
@@ -309,6 +317,21 @@ func _hall6(_id: String) -> void:
 	await g.ui.fade(1.0, 1.4)
 	Sound.music("")
 	await g.ui.title("Checkout", "Is at Eleven", 0.05 if g.robot else 3.0, Art.pic("view-corridor"))
+
+
+## You only shut your eyes for a minute. (It's where day seven starts.)
+func _dawn(_id: String) -> void:
+	g.place.remove("towel")
+	g.you.pose = "sit"
+	await g.talk(["You only shut your eyes for a minute.", "It's morning. You can tell, because the carpet's got sun on it, and there's nowhere for it to be coming from.", "There's something over you. It's a towel. It's an ordinary towel, out of this motel, and it's covering one knee and your left ear.", "Whoever tucked you in did it with the end of one finger.",
+		["You", "...Is this mine?"], ["Room 11", "...oh, you're up. no, it's an old one. it was left behind. i didn't like to wake you..."], "There's a C on it, in pencil. You try to give it back. You push it under the door, and it stops halfway. There's somebody on the other end."])
+	await g.play(Tugs.new({}))
+	await g.talk([["Room 11", "...that was FUN. the last one never woke up in time for that..."], ["You", "What last one?"], ["Room 11", "...they came in with the towel. they said, i'll just sit with you for five minutes, so you're not on your own. wasn't that nice?..."],
+		["Room 11", "...and i yawned. i didn't mean to. and then they were breathing just like me..."], "You think about a pencil, going down a wall.", ["You", "Where are they now?"], ["Room 11", "...oh, i put them out. somewhere they'd be comfy. i put them down on a n..."], "In.", "Out.",
+		["You", "On a N?"], "It's gone off again. A nail? A nest? A nun?"])
+	G.done("last_one")
+	g.you.pose = "stand"
+	await g.talk(["It took you a long time to get down here last night. It's eleven steps back."])
 	G.day = 7
 	G.hour = 7.5
 	await g.go("town", "bed", 20.0)

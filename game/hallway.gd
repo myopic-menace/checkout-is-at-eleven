@@ -250,7 +250,7 @@ func found(n: int) -> void:
 
 ## For the notes in your bag.
 func notes() -> Array:
-	return range(1, RULES.size()).filter(func(n: int) -> bool: return G.did("rule_%d" % n)).map(func(n: int) -> Array: return ["C.'s list for whoever's next. " + ("%d: %s" % [n, RULES[n]] if n < 10 else "10: It's catching. (It trails off.)" if n == 10 else "11: (There's nothing after it.)"), true])
+	return ([["The last housekeeper sat with Room 11 for five minutes, and nodded off. It put them out somewhere comfy. It starts with an N.", s.past("bag_bed")]] if G.did("last_one") else []) + range(1, RULES.size()).filter(func(n: int) -> bool: return G.did("rule_%d" % n)).map(func(n: int) -> Array: return [("C.'s list" if G.did("rule_2") else "A list") + " for whoever's next. " + ("%d: %s" % [n, RULES[n]] if n < 10 else "10: It's catching. (It trails off.)" if n == 10 else "11: (There's nothing after it.)"), true])
 
 
 # ---------------------------------------------------------------- the second night: doors
@@ -440,7 +440,7 @@ func _push(_id: String) -> void:
 	if k + 1 < 3: return
 	p.remove("pillow")
 	Sound.play("pop", -2.0, 0.6)
-	await g.talk(["And she's through, all at once, like a cork. She goes off down the carpet by herself, brushing both walls."])
+	await g.talk(["And she's through, all at once, like a cork. She goes off down the carpet by herself, with her tag up."])
 	await s.advance()
 
 
@@ -519,7 +519,9 @@ func _window(_id: String) -> void:
 ## They got there in the end. Nobody's said anything about it. It's there for anybody to see.
 func in_town() -> void:
 	var t := s.town.p
-	if t == null or not is_instance_valid(t) or G.day >= Days.DONE: return
+	if t == null or not is_instance_valid(t): return
+	if G.flags.has("board") and not t.things.has("board") and s.past("board") and not s.rounds.sandbox.on(): s.later.hang_board()
+	if G.day >= Days.DONE: return
 	var there := G.day >= 11 and G.did("shoes_home") and not s.past("bag_bed")
 	if there == t.things.has("nines"): return
 	if not there:

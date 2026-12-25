@@ -188,6 +188,9 @@ func _open(g: Game, what: String) -> void:
 			for k in 60: await get_tree().process_frame
 		"carry": g.play(Small3.Carry.new({"head": "Don't chink", "n": 11, "to": "the heron"}))
 		"pies": g.play(Pies.new({}))
+		"tugs": g.play(Tugs.new({}))
+		"beam": g.play(Faraway.new({}))
+		"letters": g.play(Letters.new({"words": "COME IN CLIVE"}))
 		"stoke": g.play(Small3.Stoke.new({"head": "Forty winks"}))
 		"ease": g.play(Small3.Ease.new({"head": "The General's elbow", "rounds": [["The shoulder, first", 0.88], ["Now the elbow. GENTLY", 0.74], ["And the finger. Mind the pigeon", 0.62]]}))
 		"ease_face": g.play(Small3.Ease.new({"head": "So there's this horse", "what": "face", "who": "Imani", "yes": "Held it.", "rounds": [["He asks for a double room. For him and his wife", 0.74]]}))
