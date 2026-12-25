@@ -109,7 +109,7 @@ func tick(dt: float) -> void:
 
 func _iggy(_id: String) -> void:
 	g.cam(Vector3(34, 5, 24), 46.0)
-	await g.talk(["The lamps turn round to look at you. They're all in evening shades."])
+	await g.talk(["The lamps turn around to look at you. They're all in evening shades."])
 	g.cam_back()
 	await g.talk([["Iggy", "You're the understudy. Tell me you're the understudy."], ["You", "I'm the housekeeper."], ["Iggy", "We've ALL been the housekeeper, darling, it's a lovely part. Listen. There are two hundred people out there."], ["You", "They're lamps."], ["Iggy", "They're CRITICS. The curtain's up, the sea's on, and I don't know the play. I've never known the play. I've had this dream every night for thirty-one years."],
 		["You", "What usually happens?"], ["Iggy", "I open my mouth, and I look down, and I'm not wearing any pants. And then I wake up. EVERY time."], ["You", "You're wearing them now."], ["Iggy", "...So I am. Oh, that's NEW. Go and ask the Prompter what we're in. Quick, before they wear off."]])

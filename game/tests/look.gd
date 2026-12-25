@@ -29,6 +29,7 @@ func _ready() -> void:
 			for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
 		if a.begins_with("--unlike="): G.flags["unlike"] = {"day": int(G.flags.get("rested", 0)), "k": a.get_slice("=", 1), "got": [], "done": false}
 		if a == "--nods": Nods.always = true
+		if a == "--cats" or "@cat" in a: Cats.every = true
 		if a == "--cats": # and they've all been met
 			G.flags["cats"] = {}
 			for k: String in Cats.ALL: G.flags.cats[k] = 2
@@ -92,6 +93,7 @@ func _ready() -> void:
 		if f[2].begins_with("~"): spot = "@" + f[2].substr(1) # by somebody
 		if "," in f[2]: spot = Vector3(f[2].get_slice(",", 0).to_float(), 0, f[2].get_slice(",", 1).to_float())
 		await g.go(f[1], spot if f[2] != "by" else "in", 20.0)
+		if f[0] in ["lineup", "toe", "toesin", "dawn7", "ring", "wave"]: g.story.now.start.call() # what the step puts there itself
 		g.ui.black.color.a = 0.0
 		if G.place == "town": g.story.town.settle()
 		g.story.show_goal()
@@ -212,6 +214,10 @@ func _open(g: Game, what: String) -> void:
 			for k in 90: await get_tree().process_frame
 			var th := g.game_on as Theory
 			if th: th.level = 0.62
+		"pies": g.play(Pies.new({}))
+		"tugs": g.play(Tugs.new({}))
+		"beam": g.play(Faraway.new({}))
+		"letters": g.play(Letters.new({"words": "COME IN CLIVE"}))
 		"stoke": g.play(Small3.Stoke.new({"head": "Forty winks"}))
 		"ease": g.play(Small3.Ease.new({"head": "The General's elbow", "rounds": [["The shoulder, first", 0.88], ["Now the elbow. GENTLY", 0.74], ["And the finger. Mind the pigeon", 0.62]]}))
 		"ease_face": g.play(Small3.Ease.new({"head": "So there's this horse", "what": "face", "who": "Imani", "yes": "Held it.", "rounds": [["He asks for a double room. For him and his wife", 0.74]]}))
@@ -274,7 +280,7 @@ func _open(g: Game, what: String) -> void:
 				Input.action_release("g_left" if k > 35 else "g_right")
 				await get_tree().process_frame
 			for k: String in ["g_left", "g_right"]: Input.action_release(k)
-		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another go", "One size down", "Eleven of something"]}))
+		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another try", "One size down", "Eleven of something"]}))
 		"cart": # everything Kit sells
 			G.flags["cart"] = {"gold": true, "duck": true, "bell": true, "flag": true, "lamp": true, "ball": true, "wings": true}
 			g.dress_cart()

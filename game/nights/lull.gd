@@ -47,7 +47,7 @@ func _press() -> void:
 			end(1.0, 2.2 if not robot else 0.0)
 	else:
 		bad = 0.6
-		said = "Not yet. Wait for it to stop, and turn round."
+		said = "Not yet. Wait for it to stop, and turn around."
 		Sound.play("bonk", -16.0, 0.7)
 
 

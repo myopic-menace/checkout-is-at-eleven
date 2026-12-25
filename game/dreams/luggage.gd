@@ -9,7 +9,7 @@ const BELTS := [[60, 50, 18, 3, Vector3(-1, 0, 0)], [49, 28, 3, 14, Vector3(0, 0
 const HUB := Vector2(15.5, 49)
 const PICNIC := Vector2(16, 14)
 const CASES := [["c0", "3a7a8a", "A blue one", "It's full of hotel shampoo. All of it. Every hotel."], ["c1", "c8963a", "A yellow one", "It's got another, smaller case in it, and that one says STOP FOLLOWING ME."], ["hers", "b02a2a", "A red one, with a dent", "."],
-	["c3", "6a4a9a", "A purple one", "\"Occupied!\" says the case."], ["c4", "4a8a5a", "A green one", "It's somebody's lawn. Folded."], ["c5", "c8483a", "A red one, no dent", "Red, but it isn't humming. It's reading."], ["c6", "8a6a4a", "A brown one", "It's been going round since 1961. It likes it."]]
+	["c3", "6a4a9a", "A purple one", "\"Occupied!\" says the case."], ["c4", "4a8a5a", "A green one", "It's somebody's lawn. Folded."], ["c5", "c8483a", "A red one, no dent", "Red, but it isn't humming. It's reading."], ["c6", "8a6a4a", "A brown one", "It's been going around since 1961. It likes it."]]
 
 
 func _init() -> void:
@@ -23,7 +23,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "odette", "goal": "Find the guest in Room 9", "at": "@Odette", "do": _odette},
-		{"id": "form", "goal": "Get the claim form stamped", "sub": "Windows A, B and C. The belts go round.", "at": ["desk0", "desk1", "desk2"], "do": _stamp},
+		{"id": "form", "goal": "Get the claim form stamped", "sub": "Windows A, B and C. The belts go around.", "at": ["desk0", "desk1", "desk2"], "do": _stamp},
 		{"id": "case", "goal": "Pick out Odette's suitcase", "sub": "Red. A dent in one corner. It hums when it's nervous.", "at": "hers", "hide": true, "arrow": func() -> Variant: return Vector3(HUB.x, 3, HUB.y) if you().distance_to(Vector3(HUB.x, 0, HUB.y)) > 13.0 else null, "verb": "Take this one", "do": _case},
 		{"id": "sit", "goal": "Find Odette somewhere to sit", "sub": "There's a blanket under the tree.", "at": "picnic", "do": _sit},
 		{"id": "nothing", "goal": "Do nothing", "sub": "Just for a bit. Don't touch anything. Stand there.", "start": func() -> void: _still = 0.0, "live": _nothing, "do": _done},
@@ -123,12 +123,12 @@ func _odette(_id: String) -> void:
 	g.cam(Vector3(66, 2, 32), 44.0)
 	await g.talk(["Room 9 has a line. The line has a gift shop."])
 	g.cam_back()
-	await g.talk([["Odette", "Are you staff? Finally. They've lost my case."], ["You", "What's in it?"], ["Odette", "Everything. Sixty-one countries. I've a flight to Lisbon, and then one to somewhere after Lisbon, and I can't go without it. I never go without it."], ["You", "What was the best one?"], ["Odette", "The best what?"], ["You", "Country."],
+	await g.talk([["Odette", "Are you staff? Finally. They've lost my case."], ["You", "What's in it?"], ["Odette", "Everything. Sixty-one countries. I've got a flight to Lisbon, and then one to somewhere after Lisbon, and I can't go without it. I never go without it."], ["You", "What was the best one?"], ["Odette", "The best what?"], ["You", "Country."],
 		["Odette", "...I'd have to look at the photographs. I was mostly taking the photographs."], ["Odette", "It's red. It's got a dent in the corner. It hums when it's nervous. They've given me this form, and it's got three empty boxes on it."]])
 
 
 func _stamp(id: String) -> void:
-	await g.talk({"desk0": [["The Clerk", "Window A. Is this about a lost item, or a lost idea?"], ["You", "A suitcase."], ["The Clerk", "Suitcases are Window A. This is Window A. I'll need to see the suitcase."], ["You", "It's lost."], ["The Clerk", "Then how do I know it's a suitcase?"], ["You", "...It hums."], ["The Clerk", "Oh, THAT one. Bless it."]],
+	await g.talk({"desk0": [["The Clerk", "Window A. Is this about a lost item, or a lost idea?"], ["You", "A suitcase."], ["The Clerk", "Suitcases are Window A. This is Window A. I'll need to see the suitcase."], ["You", "It's lost."], ["The Clerk", "Then how do I know it's a suitcase?"], ["You", "...It hums."], ["The Clerk", "Oh, THAT one. Bless its heart."]],
 		"desk1": [["The Clerk", "Window B. Good morning. We haven't met."], ["You", "You were just at another window. You've got a mustache on."], ["The Clerk", "I have ALWAYS had this mustache."], "It's a pine needle. It's coming off on one side.", ["The Clerk", "Reason for travel?"], ["You", "I'm the housekeeper."], ["The Clerk", "\"Fleeing\". Lovely."]],
 		"desk2": [["The Clerk", "Window C. Final checks. Has anyone given you anything to carry?"], ["You", "A small moon. It was on the cart when I got it."], ["The Clerk", "Did you pack your dreams yourself?"], ["You", "They're not mine. I do the beds."], ["The Clerk", "They all say that. Between us: when did she last unpack it?"], ["You", "I don't think she ever has."], ["The Clerk", "No. That's what it's humming about."]]}[id])
 	Sound.play("stamp")
@@ -136,7 +136,7 @@ func _stamp(id: String) -> void:
 
 
 func _case(_id: String) -> void:
-	await g.talk(["It stops humming. It's been waiting for somebody to put a hand on it.", ["The Case", "Is she cross?"], ["You", "She's in a hurry."], ["The Case", "She's always in a hurry. I've got something of hers. I've been trying to give it back since 1998. Would you... could you open me?"], "Click. Click.", "It's a good deal bigger inside. There's a smell of cut grass."])
+	await g.talk(["It stops humming. It's been waiting for somebody to put a hand on it.", ["The Case", "Is she mad?"], ["You", "She's in a hurry."], ["The Case", "She's always in a hurry. I've got something of hers. I've been trying to give it back since 1998. Would you... could you open me?"], "Click. Click.", "It's a good deal bigger inside. There's a smell of cut grass."])
 	Sound.play("whoosh")
 	await g.ui.fade(1.0, 0.6, Color("fffbe0"))
 	after("luggage_case")

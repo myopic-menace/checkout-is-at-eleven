@@ -30,7 +30,7 @@ const MIND := {
 	"breakfast": {"mix": ["The Big", "Breakfast"], "place": "somebody's breakfast", "stuff": "syrup",
 		"leak": [["d_toast", {"n": 0}, 1.1], ["d_egg", {}, 1.1], ["d_fork", {}, 1.4], ["d_cup", {}, 0.6], ["d_berry", {"c": "e83a5a"}, 1.8]],
 		"things": [["d_toast", {"n": 1}, 0.7, "A slice of toast"], ["d_egg", {}, 0.8, "A fried egg"], ["d_fork", {}, 0.8, "A very big fork"]], "run": ["toast", "d_toast", "Buttered. Of course it's buttered.", 0.5],
-		"voice": "There's {stuff} on my toast. I've had worse. I've had truck stop toast.", "lost": "Took the exit after the pancakes. Now I'm in {place}. There's nowhere to turn a truck round.", "met": "Me and {who} are having breakfast tomorrow. Sitting down. We've shaken on it.", "swap": "I always wanted {thing}. There's never room in the cab."},
+		"voice": "There's {stuff} on my toast. I've had worse. I've had truck stop toast.", "lost": "Took the exit after the pancakes. Now I'm in {place}. There's nowhere to turn a truck around.", "met": "Me and {who} are having breakfast tomorrow. Sitting down. We've shaken on it.", "swap": "I always wanted {thing}. There's never room in the cab."},
 	"dog": {"mix": ["The Good", "Boy"], "place": "a garden with a lot of balls in it", "stuff": "tennis balls",
 		"leak": [["d_ball", {"r": 1.1}, 1.0], ["d_bone", {}, 2.4], ["d_hydrant", {}, 1.5], ["d_ball", {"r": 0.6}, 1.0], ["doghouse", {}, 1.4]],
 		"things": [["d_ball", {"r": 0.5}, 1.0, "A good ball"], ["d_bone", {}, 1.6, "A bone"], ["d_hydrant", {}, 0.8, "A small hydrant"]], "run": ["balls", "d_ball", "Boing.", 1.2],
@@ -94,7 +94,7 @@ const MIND := {
 	"cake": {"mix": ["Cake", "City"], "place": "a wedding, and it's three stories up", "stuff": "icing",
 		"leak": [["d_choux", {}, 1.4], ["d_bigcandle", {"n": 1}, 0.45], ["d_cakeslice", {}, 1.0], ["d_choux", {}, 1.1], ["d_bigcandle", {"n": 3}, 0.35]],
 		"things": [["d_cakeslice", {}, 0.6, "A slice of the north side"], ["d_choux", {}, 0.7, "A wedding guest"], ["d_bigcandle", {"n": 2}, 0.2, "A candle that comes back"]], "run": ["wedding guests", "d_choux", "It was only going for the buffet.", 0.7],
-		"voice": "There is {stuff} upon my cravat. One isn't angry. One is simply letting you know it's there.", "lost": "I stepped out to practise my speech, and stepped back into {place}. Nobody laughed at the bit about the fish.", "met": "I have lent {who} the second-best cravat. There's no greater trust.", "swap": "A gentleman never asks for {thing}. A gentleman coughs, and looks at it."},
+		"voice": "There is {stuff} upon my cravat. One isn't angry. One is simply letting you know it's there.", "lost": "I stepped out to practice my speech, and stepped back into {place}. Nobody laughed at the bit about the fish.", "met": "I have lent {who} the second-best cravat. There's no greater trust.", "swap": "A gentleman never asks for {thing}. A gentleman coughs, and looks at it."},
 	"golf": {"mix": ["Mountain", "Golf"], "place": "a golf course, and hole three's a volcano", "stuff": "sand",
 		"leak": [["d_golfball", {}, 1.2], ["d_club", {}, 1.2], ["d_golfhole", {"n": 7}, 1.0], ["d_castle", {}, 0.22], ["d_volcano", {}, 0.14]],
 		"things": [["d_club", {}, 0.8, "A golf club"], ["d_golfball", {}, 0.7, "A golf ball"], ["d_volcano", {}, 0.09, "A volcano, junior size"]], "run": ["golf balls", "d_golfball", "Out of bounds. So am I.", 0.6],
@@ -106,7 +106,7 @@ const MIND := {
 	"clock": {"mix": ["Lake", "Clock"], "place": "a lake, and it's nearly eleven", "stuff": "minutes",
 		"leak": [["d_minute", {}, 1.4], ["d_numeral", {"n": 11}, 0.7], ["d_giantclock", {}, 0.3], ["d_numeral", {"n": 3}, 0.6], ["d_minute", {}, 1.1]],
 		"things": [["d_minute", {}, 0.8, "A minute, in hand"], ["d_numeral", {"n": 5}, 0.35, "A five"], ["toolbox", {}, 0.8, "A box of wrenches"]], "run": ["minutes", "d_minute", "Got one. Take it. Sit down with it.", 0.6],
-		"voice": "It's got {stuff} in the works. I can hear it. It isn't a clunk. It's more of a giggle.", "lost": "I went round the back to look at the hinges. There weren't any hinges. There was {place}.", "met": "Me and {who} mended a thing. I don't know what it was. It goes, though.", "swap": "I could do something with {thing}. I don't know what. I'd just like to have it in the shed."},
+		"voice": "It's got {stuff} in the works. I can hear it. It isn't a clunk. It's more of a giggle.", "lost": "I went around the back to look at the hinges. There weren't any hinges. There was {place}.", "met": "Me and {who} mended a thing. I don't know what it was. It goes, though.", "swap": "I could do something with {thing}. I don't know what. I'd just like to have it in the shed."},
 	"pears": {"mix": ["The Pear", "Orchard"], "place": "an orchard, and they're NOT CHARGING", "stuff": "pears",
 		"leak": [["d_pear", {}, 1.0], ["d_pricetag", {"words": "$9"}, 1.3], ["d_pear", {}, 0.7], ["d_pricetag", {"words": "FREE"}, 1.3], ["crate", {}, 1.2]],
 		"things": [["d_pear", {}, 0.35, "A pear, very nearly ready"], ["d_pricetag", {"words": "50c"}, 0.7, "A price"], ["crate", {}, 0.7, "A crate, to stand on"]], "run": ["windfalls", "d_pear", "It says Thursday. About four.", 0.24],
@@ -114,7 +114,7 @@ const MIND := {
 	"exam": {"mix": ["The Field", "Exam"], "place": "an examination, and I have not studied", "stuff": "pencil shavings",
 		"leak": [["d_desk", {}, 1.2], ["d_paperstack", {}, 1.4], ["d_rubber", {}, 0.7], ["d_qmark", {}, 0.6], ["d_desk", {}, 1.0]],
 		"things": [["d_paperstack", {}, 0.7, "Some answers"], ["d_rubber", {}, 0.4, "An eraser that says OOPS"], ["d_qmark", {}, 0.32, "A question"]], "run": ["loose questions", "d_qmark", "It doesn't know, either.", 0.26],
-		"voice": "There is {stuff} in the data. I have drawn round it. It is now the best part of the graph.", "lost": "I sat down at the wrong desk. I put up my hand. Nobody came. I am in {place}, I think. I do not KNOW.", "met": "I asked {who}, \"How did you sleep?\", and then I LISTENED. It took an hour. It was very good.", "swap": "Is that {thing}? I should like to study it. I should like to study it by having it."},
+		"voice": "There is {stuff} in the data. I have drawn around it. It is now the best part of the graph.", "lost": "I sat down at the wrong desk. I put up my hand. Nobody came. I am in {place}, I think. I do not KNOW.", "met": "I asked {who}, \"How did you sleep?\", and then I LISTENED. It took an hour. It was very good.", "swap": "Is that {thing}? I should like to study it. I should like to study it by having it."},
 	"garden": {"mix": ["The Vegetable", "Garden"], "place": "somebody's garden, and somebody LIVES in it", "stuff": "soup",
 		"leak": [["d_sprout", {"n": 2}, 1.4], ["d_bigtom", {}, 0.9], ["d_sprout", {"n": 1}, 1.2], ["d_beanpole", {"h": 4.0}, 1.0], ["d_veghouse", {"n": 2}, 0.5]],
 		"things": [["d_sprout", {"n": 3}, 0.8, "An onion, in good spirits"], ["d_bigtom", {}, 0.4, "A tomato"], ["d_sprout", {"n": 4}, 0.7, "A shy beet"]], "run": ["vegetables", "d_sprout", "\"I've got a MEETING,\" it says.", 0.7],
@@ -300,7 +300,7 @@ func _at(id: String) -> Vector3: return g.place.things[id].at * Vector3(1, 0, 1)
 
 func _hello(_id: String, line: String) -> void:
 	var a := host().guest
-	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", "I'll have a look round."]])
+	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", "I'll have a look around."]])
 
 
 func _lost(_id: String, line: String) -> void:

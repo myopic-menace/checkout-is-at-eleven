@@ -52,7 +52,7 @@ func _home(id: String) -> void:
 	await g.talk([["Dotty", "Both of them! And look at the state of you two. You've been HAVING FUN."], ["Dotty", "Two tickets? In every town? And me fast asleep on top of the only person she wanted to go with."]])
 	var i := await g.ask("Dotty", "What's it like, out there? This one?", ["Quiet. Then it isn't. Then it is.", "Everybody's up to something kind.", "You'd like it. You should stay up."])
 	await g.talk([["Dotty", ["Oh, that's my favorite sort. That's like a good soup.", "Are they? And there was I, dreaming about duchesses. They never do a thing for anybody.", "Past NINE? The very idea. ...How far past?"][i]], ["Dotty", "I'll kick them BOTH off, from now on. And I'll leave the door open a bit."],
-		"She falls asleep in the middle of \"bit\". On the mat, two slippers turn round, very slowly, till they're facing out."])
+		"She falls asleep in the middle of \"bit\". On the mat, two slippers turn around, very slowly, till they're facing out."])
 	g.tip(4.0)
 	g.postcard()
 	got(id, {"like": i})

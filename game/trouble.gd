@@ -22,11 +22,11 @@ const ALL := {
 	"cases": ["Nell", "There's a tour bus in, and nobody's carried anything.", "Three suitcases at the bus stop, and somebody's been clever with the labels. They're not numbers. They're SUMS. Could you see them to the right doors?", "All in the right rooms. I've had a word with whoever does the labels. He's five."],
 	"plates": ["Bev", "Bev's short of a pair of hands.", "Hon! I've eleven plates for the pool, and Mae's only got the two arms. Can you walk and hold still at the same time?", "Look at that. I'd have you on the floor any day. I mean serving."],
 	"quiz": ["June", "June's testing the staff.", "I'm marking the staff for general knowledge. It's for the review. Three questions. Don't look at the postcard rack, it doesn't know either.", "I shall put \"well informed\". I've never put that before. I've had to look up how to spell it."],
-	"stray": ["Lou", "There's something big in the road.", "It's just stood there. I've asked it nicely. It wants a push, down to the bus stop. There's one along at noon.", "It's in the line. It let a lady go first."],
+	"stray": ["Lou", "There's something big in the road.", "It's just standing there. I've asked it nicely. It wants a push, down to the bus stop. There's one along at noon.", "It's in the line. It let a lady go first."],
 	"card": ["Pim", "It's somebody's birthday.", "It's %s's birthday and nobody's signed the CARD! I'd do it, but they can read my writing, so they'd know! Can you get three people?", "That's the best card there's ever been. I drew the goose."],
 	"pairs": ["Doris", "The socks have been shuffled.", "They were in twos, dear, and then somebody opened a window. You've got young eyes.", "Every one of them's got somebody. I'll just be a minute. It's the steam."],
-	"race": ["Leon", "Leon's looking for somebody to beat.", "Round the flags! You and me! There's five of them! I've been stretching since SIX!", ""],
-	"jars": ["Gil", "Gil's shelf has come down.", "The air's all over the floor! I mean the JARS are. The air's all right. Could you stack them? I shake.", "Seven high! I'll put a rope round it and charge."],
+	"race": ["Leon", "Leon's looking for somebody to beat.", "Around the flags! You and me! There's five of them! I've been stretching since SIX!", ""],
+	"jars": ["Gil", "Gil's shelf has come down.", "The air's all over the floor! I mean the JARS are. The air's all right. Could you stack them? I shake.", "Seven high! I'll put a rope around it and charge."],
 	"chop": ["Mae", "There's soup for forty, and one Mae.", "There's a tour bus wants soup. If you do the chopping, I'll do the worrying. It goes better to a tune.", "That's soup. That's about the most soup there's ever been."],
 	"pears": ["Kit", "It's raining fruit on the gift shop.", "There's fruit coming off the ROOF. I don't sell fruit. We haven't got a tree. Here's a basket. I'm not going out there.", "I'll put a sign up. FRUIT, it'll say. MIND."],
 	"tune": ["Mavis", "Mavis is one voice short.", "We've a choir, dear, and nobody to be the other bit. You only have to sing back what they sing. I'd do it, but I'm all the first bit.", "Oh, that was LOVELY. I'd have cried, but it'd get in my ears."]}
@@ -140,7 +140,7 @@ func add_steps() -> void:
 		"quiz": out = [{"goal": "Answer %s's questions" % w, "auto": true, "do": _quiz}]
 		"stray": out = [{"goal": "Push %s to the bus stop" % STRAYS[_stray()][1], "sub": "Get behind it, and lean.", "start": _put_stray, "live": func(dt: float) -> bool: return r.loose.herding(_load, BUS, dt), "bot": func() -> Vector3: return s.behind(_load, BUS, 2.4), "arrow": func() -> Vector3: return (_load.position if is_instance_valid(_load) else g.you.position) + Vector3(0, 3.0, 0)}]
 		"card": out = [{"goal": "Get the card signed", "sub": "Don't tell %s." % _whose(), "at": _signers().map(func(q: String) -> String: return "@" + q), "do": _sign}, {"goal": "Give %s the card" % _whose(), "at": "@" + _whose(), "do": _give}]
-		"race": out = [{"goal": "Beat Leon round the flags", "sub": "Five of them, in order. GO!", "start": _line_up, "live": _racing, "bot": func() -> Vector3: return _flag(), "arrow": func() -> Vector3: return _flag() + Vector3(0, 3.0, 0), "do": _raced}]
+		"race": out = [{"goal": "Beat Leon around the flags", "sub": "Five of them, in order. GO!", "start": _line_up, "live": _racing, "bot": func() -> Vector3: return _flag(), "arrow": func() -> Vector3: return _flag() + Vector3(0, 3.0, 0), "do": _raced}]
 		_: out = [{"goal": "Give %s a hand" % w, "auto": true, "do": _play.bind(now().k)}]
 	if not now().k in ["race", "quiz", "card", "plates", "pairs", "jars", "chop", "pears", "tune"]: out.append({"goal": "Tell %s it's done" % w, "at": "@" + w, "do": _done})
 	else: out[-1]["do"] = _and_done.bind(out[-1]["do"])
@@ -184,7 +184,7 @@ func _after_lights(w: String) -> void:
 
 
 func _after_washing(w: String) -> void:
-	await g.talk([["You", "They were all going the same way. West."], [w, "Well, of course, dear. It's sheets. They see a bit of wind, and they think they're SAILS."], "She hangs them all up again, except one. She takes that one round the end of the building, where there's nothing in front of it but the sky.", [w, "That one led. I know its sort. It only wants to have a look."], "It fills up, all the way to the corners. It doesn't go anywhere. It leans."])
+	await g.talk([["You", "They were all going the same way. West."], [w, "Well, of course, dear. It's sheets. They see a bit of wind, and they think they're SAILS."], "She hangs them all up again, except one. She takes that one around the end of the building, where there's nothing in front of it but the sky.", [w, "That one led. I know its sort. It only wants to have a look."], "It fills up, all the way to the corners. It doesn't go anywhere. It leans."])
 
 
 func _after_gnomes(w: String) -> void:
@@ -202,7 +202,7 @@ func _after_cases(w: String) -> void:
 
 
 func _after_plates(w: String) -> void:
-	await g.talk([["You", "There were eleven plates. There's ten people at the pool."], [w, "Is there?"], ["You", "I counted them. I had to walk round them."], [w, "Then I guess there's one over."], "She pulls out a stool with her foot. There's a fork by it already. There was a fork by it when you came in.", [w, "I've seen you eat, hon. Standing up, out of a napkin, looking at a door. Sit."]])
+	await g.talk([["You", "There were eleven plates. There's ten people at the pool."], [w, "Is there?"], ["You", "I counted them. I had to walk around them."], [w, "Then I guess there's one over."], "She pulls out a stool with her foot. There's a fork by it already. There was a fork by it when you came in.", [w, "I've seen you eat, hon. Standing up, out of a napkin, looking at a door. Sit."]])
 
 
 func _after_quiz(w: String) -> void:
@@ -231,14 +231,14 @@ func _after_pairs(w: String) -> void:
 
 
 func _after_race(w: String) -> void:
-	await g.talk([[w, "I time it, you know. Every day. I'm a second slower than I was in March."], ["You", "Who's got the watch?"], [w, "Ron! He's on the phone! He's got flags at his end. We both say GO."], "He's had the receiver in his hand the whole way round. It isn't plugged in to anything. He holds it to his ear.",
+	await g.talk([[w, "I time it, you know. Every day. I'm a second slower than I was in March."], ["You", "Who's got the watch?"], [w, "Ron! He's on the phone! He's got flags at his end. We both say GO."], "He's had the receiver in his hand the whole way around. It isn't plugged in to anything. He holds it to his ear.",
 		[w, "He says he won. He always says he won."], [w, "He's got a bad hip, has Ron. You can hear it. I've never said."]])
 
 
 func _after_jars(w: String) -> void:
-	await g.talk([[w, "Hold on. This one's empty."], ["You", "They're all empty, Gil."], [w, "No. They've got AIR in. This one's EMPTY. The lid's come off."], "He turns it round to read the label, and then he turns it round again, so that you can't. You've seen it. It says, \"THE DAY THE HOUSEKEEPER CAME. NOT FOR SALE.\""])
+	await g.talk([[w, "Hold on. This one's empty."], ["You", "They're all empty, Gil."], [w, "No. They've got AIR in. This one's EMPTY. The lid's come off."], "He turns it around to read the label, and then he turns it around again, so that you can't. You've seen it. It says, \"THE DAY THE HOUSEKEEPER CAME. NOT FOR SALE.\""])
 	var i := await g.ask(w, "It'll be all over the lot by now.", ["Breathe in.", "Wave the jar about, quick.", "What did it smell of?"])
-	await g.talk([["You both breathe in, as far as it goes.", "He waves it about. He gets a good lot of Tuesday, and a fly.", "\"Lemon,\" he says. \"And somebody about to turn round and get back on the bus.\""][i], [w, "...Yeah. That's it. That's the one."], "He puts the lid back on, tight, and doesn't say what he thinks he's got."])
+	await g.talk([["You both breathe in, as far as it goes.", "He waves it about. He gets a good lot of Tuesday, and a fly.", "\"Lemon,\" he says. \"And somebody about to turn around and get back on the bus.\""][i], [w, "...Yeah. That's it. That's the one."], "He puts the lid back on, tight, and doesn't say what he thinks he's got."])
 
 
 func _after_chop(w: String) -> void:
@@ -464,7 +464,7 @@ func _racing(dt: float) -> bool:
 	_race.gone = float(_race.gone) + dt * Settings.by(4.2, 4.95)
 	var to := minf(_race.gone, _race.long)
 	var way: PackedVector3Array = _race.way
-	g.ui.goal("Beat Leon round the flags", "%d of 5.  Leon's %s" % [int(_race.at), "nearly done!" if to > float(_race.long) * 0.85 else "on number %d" % (1 + int(5.0 * to / float(_race.long)))])
+	g.ui.goal("Beat Leon around the flags", "%d of 5.  Leon's %s" % [int(_race.at), "nearly done!" if to > float(_race.long) * 0.85 else "on number %d" % (1 + int(5.0 * to / float(_race.long)))])
 	var n: Node3D = _race.node
 	if not is_instance_valid(n): return false
 	for i in range(1, way.size()):

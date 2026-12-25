@@ -9,7 +9,7 @@ func _init() -> void:
 	done_ = "Found out who took Sol's picture"
 	steps = [
 		{"goal": "See what Sol's got a photograph of", "at": "@Sol", "do": _asked},
-		{"goal": "Leave Sol's camera where you found it", "at": "f_spot", "dark": true, "wait": "Put Sol's camera back where you found it, after dark. Don't look round", "do": _leave},
+		{"goal": "Leave Sol's camera where you found it", "at": "f_spot", "dark": true, "wait": "Put Sol's camera back where you found it, after dark. Don't look around", "do": _leave},
 		{"goal": "Fetch Sol's camera", "at": "f_camera", "later": true, "wait": "Leave Sol's camera alone till tomorrow. It's working", "do": _fetch},
 		{"goal": "Show Sol the pictures", "at": "@Sol", "do": _show}]
 
@@ -26,7 +26,7 @@ func _asked(id: String) -> void:
 	await g.talk([["Sol", "(whispering) I had the picture developed. It's the one of you, picking the camera up."], ["You", "Didn't it come out?"], ["Sol", "(whispering) It came out beautifully. You're in focus. You're in the middle. So who was HOLDING it?"],
 		"You look. It's a good picture. It's been taken from about eight inches off the ground.", ["Sol", "(whispering) What's eight inches tall, and knows about light?"]])
 	var i := await g.ask("Sol", "(whispering) Think.", ["A cat.", "A very short tourist.", "A pillow."])
-	await g.talk([["Sol", "(whispering) " + ["Cats won't do portraits. They've no interest in anybody else's good side.", "There's one in Room 10. I asked. He'd have got more sky in, he says.", "Don't. Don't say it unless you mean it."][i]], ["Sol", "(whispering) Take it back. Tonight. Put it down exactly where you found it, and walk away, and don't look round. They can tell."]])
+	await g.talk([["Sol", "(whispering) " + ["Cats won't do portraits. They've no interest in anybody else's good side.", "There's one in Room 10. I asked. He'd have got more sky in, he says.", "Don't. Don't say it unless you mean it."][i]], ["Sol", "(whispering) Take it back. Tonight. Put it down exactly where you found it, and walk away, and don't look around. They can tell."]])
 	got(id, {"guess": i})
 
 
@@ -40,11 +40,11 @@ func _leave(id: String) -> void:
 	g.you.pose = "stand"
 	var to := s.town.p.nearest_free(HERE + Vector3(1.6, 0, -4.4))
 	await g.walk(g.you, to, 2.2, 0.0)
-	await g.talk(["You walk away. You don't look round.", "Behind you there's a soft sort of noise, like somebody sitting down on nothing."])
+	await g.talk(["You walk away. You don't look around.", "Behind you there's a soft sort of noise, like somebody sitting down on nothing."])
 	Sound.play("camera", -4.0)
 	await g.wait(0.7)
 	got(id, {"pose": i})
-	g.bark("(You don't look round.)")
+	g.bark("(You don't look around.)")
 
 
 func _fetch(id: String) -> void:

@@ -136,7 +136,7 @@ func _imani(_id: String) -> void:
 	await g.talk(["Room 5's had the carpet cleaned. It didn't help. Now it's a canyon, and the canyon's strawberry."])
 	g.cam_back()
 	await g.talk([["Imani", "HA HA HA! Oh! Sorry! SORRY. I'm being quiet! I've been asked to leave two libraries and a TRAIN."], ["Imani", "It did the NOISE again!"], ["You", "What noise?"], ["Imani", "It goes..."], "She can't. She has to hold on to a rock.", ["Imani", "It's trying to tell me something. It keeps starting, and then it goes, and then I go, and then I wake up and I never KNOW."],
-		["Imani", "Somebody told it a joke. A long, long time ago. And they never told it the END."], ["You", "It's been holding it in?"], ["Imani", "The whole CANYON has! Look at it! If it goes before it's heard the last bit, it'll come DOWN!"], ["Imani", "The fruit might know. They were there when he TOLD it. Shh! Everybody round here says shh."], "The yellow pads look bouncy. You're wearing sensible shoes. You'll manage."])
+		["Imani", "Somebody told it a joke. A long, long time ago. And they never told it the END."], ["You", "It's been holding it in?"], ["Imani", "The whole CANYON has! Look at it! If it goes before it's heard the last bit, it'll come DOWN!"], ["Imani", "The fruit might know. They were there when he TOLD it. Shh! Everybody around here says shh."], "The yellow pads look bouncy. You're wearing sensible shoes. You'll manage."])
 
 
 func _fruit(id: String) -> void:
@@ -233,7 +233,10 @@ const NAP := "(Lie down. Don't say anything.)"
 
 
 func _tell(_id: String) -> void:
-	g.cam(node("@The Canyon"), 14.0)
+	g.cam(Vector3(26.4, 2.0, 12.0), 15.0) # down a bit, so there's something to be seen lying on
+	await g.walk(g.you, Vector3(27.0, 0, 12.0), 4.0, 45.0)
+	g._trail.clear() # the cart waits at the back. It'd be in the way of the best bit
+	g.cart.position = Vector3(28.0, p.floor_at(Vector3(28.0, 0, 5.0)), 5.0)
 	await g.talk([["You", "A very big fellow walks into a motel and asks for a wake-up call. \"What time?\" says the girl on the desk."], ["The Canyon", "Mm! Mm!"]])
 	var left := ENDS.duplicate()
 	while true: # as many goes as it takes. It's waited this long
@@ -242,6 +245,7 @@ func _tell(_id: String) -> void:
 		await g.talk([left[i][1]])
 		left.remove_at(i)
 	Sound.music("")
+	g.you.turn(deg_to_rad(-45), true) # sideways on, so it can see
 	g.you.pose = "lie"
 	await g.talk(["You lie down on the strawberry, and shut your eyes. You don't say anything at all.", ["The Canyon", "..."], ["The Canyon", "...What's he doing?"], ["You", "Zzz."], ["The Canyon", "He's ASLEEP?"], ["The Canyon", "He lay down to do the ACTIONS, and he... That wasn't a PAUSE?"]])
 	g.you.pose = "stand"
@@ -271,15 +275,19 @@ func _land(to: Vector3) -> void:
 	if im == null: return
 	im.position = Vector3(to.x, p.floor_at(to), to.z)
 	p.things["@" + guest].at = im.position
+	if p.folk.has(guest) and not s.past("jelly_loud"): # both hands over the mouth, and shaking
+		p.folk[guest].pose = "cower"
+		p.folk[guest].turn(deg_to_rad(40), true)
 
 
 ## Two of them, each being good for the other's sake.
 func _loud(_id: String) -> void:
-	g.cam(node("@The Canyon"), 15.0)
+	g.cam(Vector3(26.8, 2.0, 11.4), 15.0)
 	await g.talk([["Imani", "Mmf."], ["The Canyon", "Mmf."], ["Imani", "I'm being GOOD. I've had this one in since the grapes. They always say it's a bit much."], ["The Canyon", "They say that to me. I'm a canyon. I'm SUPPOSED to be a bit much."]])
 	var i := await g.ask("You", "They're both looking at you. They've both gone purple.", ["\"You're allowed.\"", "\"He's slept through a hundred years.\"", "\"Shh.\""])
 	Sound.music("")
 	await g.talk([[["Imani", "..."], ["Imani", "Nobody's ever SAID that."]], [["The Canyon", "...He HAS, hasn't he?"]], ["It's the \"shh\" that does it."]][i] + [["Imani", "Pff."], ["The Canyon", "Pfff."], ["Imani", "PfffffffHAHAHAHAHAHAHAHA!"]])
+	if p.folk.has(guest): p.folk[guest].pose = "cheer"
 	Sound.play("cheer")
 	Sound.play("boom", -2.0)
 	g.stage.shake = 1.6
@@ -300,6 +308,7 @@ func _loud(_id: String) -> void:
 	await g.wait(1.2)
 	await g.talk(["A very long way down, somebody turns over. And without waking up at all, they go: \"Huh.\"", ["The Canyon", "...He LIKED it."], ["Imani", "He laughs in his SLEEP! So do I! That's what I'm DOING!"]])
 	_going = 0.0
+	if p.folk.has(guest): p.folk[guest].pose = "stand"
 	for f: String in ["@The Cherries", "@The Grapes", "@The Pineapple", "@" + guest]: # and down again
 		if node(f): node(f).position.y = p.floor_at(node(f).position)
 	Sound.music("jelly")

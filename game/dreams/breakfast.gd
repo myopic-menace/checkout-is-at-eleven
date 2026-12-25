@@ -26,7 +26,7 @@ func steps() -> Array:
 		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them. They're sticky, but they're springy: {use} as you land, and you fly up.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
 		{"id": "harlan", "goal": "Have a word with Harlan", "at": "@Harlan", "do": _harlan},
 		{"id": "ring", "goal": "Tell the kitchen to stop", "sub": "There's only one bell it listens to.", "at": "@The Bell", "do": _ring},
-		{"id": "late", "goal": "Clear some room on the table", "sub": "Bat the late ones away as they come round.", "at": ["late0", "late1", "late2", "late3", "late4"], "verb": "Bat it away", "do": _late},
+		{"id": "late", "goal": "Clear some room on the table", "sub": "Bat the late ones away as they come around.", "at": ["late0", "late1", "late2", "late3", "late4"], "verb": "Bat it away", "do": _late},
 		{"id": "serve", "goal": "Serve number one", "sub": "It's been waiting long enough.", "at": "@Harlan", "verb": "Serve him", "do": _serve},
 		{"id": "bed", "goal": "Make the bed", "sub": "It was under the butter.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -87,7 +87,7 @@ func build() -> void:
 		"butter": ["There's a bed-shaped lump under it."],
 		"@Harlan": [[["Harlan", "Be with you in a second. I'm just going to finish this one."]]], "@The Bell": [[["The Bell", "One ring for service. Two rings for more service."]]],
 		"@The Little Pancake": [[["The Little Pancake", "I don't mind waiting. I've had practice."]], [["The Little Pancake", "Do I look more like it from the side?"]]],
-		"@Sunny": [[["Sunny", "I'm over easy. It took years."]], [["Sunny", "If you see a piece of toast with a hole in it, tell him I said hi."]]]}
+		"@Sunny": [[["Sunny", "I'm over easy. It took years."]], [["Sunny", "If you see a piece of toast with a hole in it, tell him I said hi."]], [["Sunny", "You're not the usual one, are you? The usual one had a pencil behind one ear."]]]}
 	lines["pepper"][0] = [["The Pepper", "P."]]
 	fixes = {"@Sunny": {"iron": [["Sunny", "NO. No, no, no. I've SEEN what you do to bacon."]], "vacuum": [["Sunny", "Careful, I'm runny!"]]}, "@The Little Pancake": {"iron": [["The Little Pancake", "I'm flat ENOUGH, thank you."]], "duster": [["The Little Pancake", "That's not dust. That's flour. I'm keeping it."]]}, "@The Bell": {"duster": [["The Bell", "(it dings, very quietly, in spite of itself)"]]}, "@Harlan": {"vacuum": ["He's got crumbs in that beard from 2009. The vacuum's asking for a raise."]}}
 
@@ -211,7 +211,16 @@ func _bacon(_id: String) -> void:
 func _steam(id: String) -> void:
 	Sound.play("vacuum")
 	await g.wait(0.5)
-	g.bark(["It goes up the hose with a little whistle.", "The vacuum floats a bit now.", "Gone. The bag's gone all round, like a cloud."][clampi(so_many("breakfast_steam"), 0, 2)])
+	g.bark(["It goes up the hose with a little whistle.", "The vacuum floats a bit now.", "Gone. The bag's gone all around, like a cloud."][clampi(so_many("breakfast_steam"), 0, 2)])
+	if so_many("breakfast_steam") == 2 and g.robot == null: # a vacuum full of steam's a balloon
+		await g.wait(1.0)
+		node(id).visible = false
+		g.cam(you() + Vector3(0, 7, 0), 34.0)
+		g.bark("Oh. It's not a cloud. It's a BALLOON.")
+		await g.leap(you(), 13.0, 3.4)
+		Sound.play("sigh", -4.0)
+		g.bark("Pfffffffft. And down again.")
+		g.cam_back()
 
 
 ## The first joke in here is what it's supposed to be. Harlan knows, and he's the only one who ever would.
@@ -221,7 +230,9 @@ func _little(_id: String) -> void:
 		"It's burnt at one end and raw in the middle, and it's got a thumbprint in it. It's quite a small thumb."])
 	var i := await g.ask("The Little Pancake", "Can you tell what I'm meant to be?", ["Ohio?", "A mitten?", "A very good pancake."])
 	await g.talk([[["The Little Pancake", "Everybody says Ohio. I looked Ohio up. I don't think I'm Ohio."]], [["The Little Pancake", "Ooh. I hadn't had mitten."]], [["The Little Pancake", "...Oh. Thank you. I'm meant to be something, though. Somebody tried really hard."]]][i])
+	var guess := i
 	await g.talk([["The Little Pancake", "I can't do hills. I can do bounces, if somebody else goes first."]])
+	G.flags["duck_guess"] = guess
 
 
 func _top(_id: String) -> void:
@@ -238,10 +249,13 @@ func _harlan(_id: String) -> void:
 	await g.wait(1.6)
 	g.cam(p.folk["Harlan"], 8.0)
 	await g.walk(g.you, Vector3(CUP.x + 1.3, 0, CUP.y - 0.9), 2.4, -70.0) # and out of the way of whoever's being talked to
+	g._trail.clear() # and the cart, so the one at the edge can be seen
+	g.cart.position = Vector3(CUP.x - 0.4, 6.0, CUP.y - 2.6)
 	await g.talk(["There is. A pancake the size of a trampoline goes by overhead, thinks about it, and carries on.", ["You", "Harlan? Housekeeping. How are you getting on?"], ["Harlan", "Behind. I'm way behind. I'm only up to 2011."]])
 	var i := await g.ask("Harlan", "I've got to be in Tucson by... I've got to be somewhere by something. Haven't I?", ["You're sitting down.", "When did you last taste one?", "Tucson's shut."])
 	await g.talk([[["Harlan", "I'm..."], ["Harlan", "I AM. Huh. There's a chair and everything. When'd that get there?"]], [["Harlan", "Taste one? I just..."], ["Harlan", "...It's got VANILLA in it. Has it always had vanilla in it?"]], [["Harlan", "The whole city?"], ["Harlan", "...Good for them."]]][i])
 
+	g.cam(Vector3(CUP.x + 0.6, 5.0, CUP.y + 0.8), 10.0) # there's somebody small at the edge
 	await g.talk([["Harlan", "They're good. They're ALL good. I've had about four thousand of them."], ["Harlan", "So how come I'm still hungry?"], "Everybody looks at the size of the hill you're standing on.", ["The Bell", "Ahem."]])
 	g.cam_back()
 
@@ -299,7 +313,7 @@ func _serve(_id: String) -> void:
 		t.tween_property(n, "position:y", 6.82, 0.15 if g.robot == null else 0.01)
 		n.rotation.y = 0.5 # it's shown to him from its best side
 	await g.wait(0.7)
-	await g.talk([["The Little Pancake", "Number one. Sorry about the wait."], "Harlan doesn't pick up his fork. He doesn't do anything at all, for a bit.", ["Harlan", "That's a duck."], ["The Little Pancake", "...I'm a DUCK?"],
+	await g.talk([["The Little Pancake", "Number one. Sorry about the wait."], "Harlan doesn't pick up his fork. He doesn't do anything at all, for a bit.", ["Harlan", "That's a duck."], ["The Little Pancake", "...I'm a DUCK?"], ["The Little Pancake", ["I looked OHIO up!", "I'd gotten used to mitten.", "Somebody told me I was a very good pancake. I'm not even a PANCAKE!"][clampi(int(G.flags.get("duck_guess", 0)), 0, 2)]],
 		["Harlan", "That's the bill. We'd run out of blueberries, so one of the eyes is a raisin."], ["Harlan", "There was a chair pushed up to the stove. There was flour on the DOG. And I'd got my keys in my hand."],
 		["Harlan", "I said, \"That's great. Stick it in a napkin, I'll have it on the way.\""], "He looks down at the chair he's sitting in.", ["Harlan", "It was on the dash till Amarillo. I told everybody it was delicious."]])
 	var i := await g.ask("The Little Pancake", "Well, go ON, then. Quick. While I'm still a duck.", ["Pull up a chair.", "Hold his keys for him."])

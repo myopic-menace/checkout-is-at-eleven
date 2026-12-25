@@ -30,7 +30,7 @@ func _who(id: String) -> void:
 		"@Walt":
 			await g.talk([["Walt", "I'm up to twenty-six mittens out of that washer. All lefts. I wrote to the people who made it. They wrote back, \"What washer?\""]])
 			var i := await g.ask("Walt", "Go on, then. How do you get a right out of a box of lefts?", ["Turn it inside out.", "Put it on backward.", "Ask the washer nicely."])
-			await g.talk([["Walt tries it. His thumb goes out like a small sail.", "Walt tries it. His thumb ends up in the wrong county. He pulls it off by the cuff, and it comes off inside out, and he looks at it.", "You ask. The washer goes round twice, and thinks, and hands you one. It's inside out."][i],
+			await g.talk([["Walt tries it. His thumb goes out like a small sail.", "Walt tries it. His thumb ends up in the wrong county. He pulls it off by the cuff, and it comes off inside out, and he looks at it.", "You ask. The washer goes around twice, and thinks, and hands you one. It's inside out."][i],
 				"He puts it on his other hand. It fits. He has to sit down on the washer.", ["Walt", "Twenty-six. I've had TWENTY-SIX rights."],
 				["You", "Who'd take a count of fifty to wave?"], ["Walt", "Somebody with a very heavy arm."]])
 	got(id)
@@ -52,7 +52,7 @@ func _wave(id: String) -> void:
 
 func _saw(id: String) -> void:
 	await g.talk([["Flo", "Well? WELL? Where did it come from? The diner? Is it BEV?"], ["You", "It was behind you."], ["Flo", "There isn't a behind me. Behind me's just sky, for about four states."], ["You", "They waved."],
-		["Flo", "But I only ever saw the SHADOW go up! On the road! I thought that was how you all DID it!"], "She thinks about it. You can see it go all the way round.", ["Flo", "...Did they have gloves on?"], ["You", "No."], ["Flo", "It's FREEZING up there!"],
+		["Flo", "But I only ever saw the SHADOW go up! On the road! I thought that was how you all DID it!"], "She thinks about it. You can see it go all the way around.", ["Flo", "...Did they have gloves on?"], ["You", "No."], ["Flo", "It's FREEZING up there!"],
 		"She's off up the road before you can say anything. She's back by lunch, with one mitten.", ["Flo", "I've left the other one on the pole at the top. I know it's only the one. But you've got to start somewhere."]])
 	g.tip(3.0)
 	g.postcard()

@@ -10,9 +10,9 @@ var yarn := Yarn.new()
 const JOBS := {
 	"sign": ["The sign", 8, "", "It says we've no room. We've always no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
 	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Wants digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
-	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come round to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
+	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come around to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
 	"cabin1": ["Cabin A", 14, "", "There's four cabins over the road, boarded up since '74. Under the boards there's a perfectly good cabin. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
-	"fire": ["A fire pit", 15, "cabin1", "For the evenings. You get a fire, you get folks sitting round it. You get folks sitting round it, you get stories.", "One story a night. That's not a rule. It's just how long the wood lasts.", Vector3(65.6, 0, 55.6)],
+	"fire": ["A fire pit", 15, "cabin1", "For the evenings. You get a fire, you get folks sitting around it. You get folks sitting around it, you get stories.", "One story a night. That's not a rule. It's just how long the wood lasts.", Vector3(65.6, 0, 55.6)],
 	"diner": ["The diner's other half", 18, "", "Bev's only ever run half of it. There's a pie case under a sheet. I looked. The pies looked back.", "Three new things on the menu. I had the spaghetti. They had to let me out lengthways.", Vector3(66, 0, 31.4)],
 	"pool": ["The pool", 22, "", "Wants scrubbing, and lamps in. It's got a tide mark and I don't want to know whose.", "You can see the bottom. The bottom waved.", Vector3(32, 0, 28.6)],
 	"lights": ["Lights over the lot", 16, "sign", "Strings of them, wall to wall. So folks can find their own feet.", "Four hundred bulbs. One's always out. It's never the same one.", Vector3(30, 0, 19)],
@@ -233,7 +233,7 @@ func mend(id: String) -> void:
 
 const SAID := {
 	"sign": [["Walt", "There. SOME VACANCY. First time in a hundred and eleven years we've said so."], ["Walt", "Seems only polite. You never know who's looking for a place."]],
-	"garden": [["Walt", "I put the seeds in and I turned round to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
+	"garden": [["Walt", "I put the seeds in and I turned around to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
 	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we haven't got."]],
 	"cabin1": [["Walt", "Boards are off. There was a kettle on in there. Still warm."], ["Walt", "I had a letter this morning. \"Dear Sir. Is it true you have cabins. I am rather tall. Yours, a Lighthouse.\""], ["You", "A lighthouse?"], ["Walt", "It's enclosed a deposit. In herring."], "There's somebody in Cabin A. You can go in whenever you like, and there's a dream in there to do."],
 	"cabin2": [["Walt", "The tree's moved to the back. It asked for a room with a view, and I said, \"You ARE the view.\""], ["Walt", "Fellow's checked in already. Bronze. He's very well turned out, but he will keep pointing at me."]],
@@ -283,7 +283,7 @@ func _pocket(from: int, to: int) -> void:
 
 ## She keeps the count.
 func _june(n: int) -> void:
-	await g.talk({2: [["June", "I've been round with my notebook. It's two. The second one's for effort. I don't usually give effort."]],
+	await g.talk({2: [["June", "I've been around with my notebook. It's two. The second one's for effort. I don't usually give effort."]],
 		3: [["June", "Three. I sat in the lot for an hour and nothing disappointed me. I found it very unsettling."], "She tears the page out and gives it to you."],
 		4: [["June", "Four stars. I've had to buy a new pencil. I've never got as far as four, and I'd let it go blunt."], "She tears the page out and gives it to you."],
 		5: [["June", "Well."], ["June", "I've written \"five\" and I've looked at it, and it isn't enough. There ought to be another one. I've drawn one in. It's a bit wonky."], ["Walt", "..."], ["Walt", "I'm all right. It's the paint. It's got in my eyes."], ["Maureen", "Four generations. My mother always said it'd be nice when it was finished."], ["Maureen", "It IS nice."]]}[n])

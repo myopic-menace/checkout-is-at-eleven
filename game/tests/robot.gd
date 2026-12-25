@@ -173,6 +173,15 @@ func day_over(date: String, q: Dictionary, sum: int, in_time: int) -> void:
 	g.story.rounds.day.begin(OneDay.date_of(OneDay.number(date) + 1))
 
 
+## It waits, and it goes on, and it starts again in the morning. It never goes back.
+var _was := [0, 0.0, 0.0]
+func _clock() -> void:
+	if not g or not g.playing or g.ui.black.color.a > 0.05: return
+	var day := G.day + int(G.flags.get("rested", 0))
+	if day == _was[0] and G.seconds >= _was[2] and G.hour < _was[1] - 0.01: print("CLOCK BACK at %s in %s: %.2f after %.2f" % [G.step_id, G.place, G.hour, _was[1]])
+	_was = [day, G.hour, G.seconds]
+
+
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why, ". ROUTE ", g.route, " BUSY ", g.busy, " OVER ", g.ui.over.get_child_count(), " NOW ", g.story.now.get("id"), " BOT ", g.story.now.bot.call() if g.story.now.has("bot") else null, " WALK ", g.story.rounds.loose._walk, " BIG ", g.story.rounds.loose._herd,  g.story.rounds.loose._herd.position if is_instance_valid(g.story.rounds.loose._herd) else null, " NEAR ", g.place.stood.filter(func(q: Array) -> bool: return q[1].distance_to(g.you.position) < 3.0) if g.you else [])
 	var c := g.story.rounds.chase
@@ -267,6 +276,7 @@ func _same(was: Dictionary, now: Dictionary) -> void:
 
 
 func _process(dt: float) -> void:
+	_clock()
 	if last != G.step_id and g.story.running:
 		last = G.step_id
 		stuck = 0.0
@@ -468,11 +478,25 @@ func _in_town() -> bool:
 	return false
 
 
-## Every cat, in every place it might be, and the one in every dream. They've all got to be got to.
+## How often there's one about, and then every cat in every place it might be, and one in every dream. They've all got to be got to.
 func _cats() -> void:
 	set_process(false)
 	var l := g.story.cats
 	var where := {}
+	var out := {}
+	var days := 0
+	for day in 200: # not often, and never two at once
+		G.flags["rested"] = day
+		for h: float in [9.0, 14.0, 20.0]:
+			G.hour = h
+			l.settle()
+			if l.here().size() > 1: return fail("%d cats at once" % l.here().size())
+			for c: Dictionary in l.here(): out[c.k] = true
+		days += int(l.today()[1] != "")
+	if days < 90 or days > 150 or out.size() < 5: return fail("cats on %d days in 200, %s" % [days, out.keys()])
+	G.flags.erase("cat_day")
+	Cats.every = true
+	g.story.town._part = ""
 	for day in 24:
 		G.flags["rested"] = day
 		G.hour = [9.0, 14.0, 20.0][day % 3]
@@ -490,6 +514,17 @@ func _cats() -> void:
 			if day % 6 == 0: print("CAT ", k, " ", g.story.cats.here().map(func(c: Dictionary) -> String: return "%s %s %s" % [c.k, c.n.pose, c.n.position.snappedf(0.1)]))
 	print("SPOTS ", where.size(), " ", where.keys())
 	if l.known() != 5: return fail("not all of them")
+	Cats.every = false
+	G.flags.erase("cat_bed")
+	var beds := 0
+	for day in 24:
+		G.flags["rested"] = day
+		G.hour = 20.0
+		l.settle()
+		if l.here().size() == 5: beds += 1
+		elif l.here().size() > 1: return fail("%d cats of an evening" % l.here().size())
+	if beds != 4: return fail("all five on the bed %d evenings in 24" % beds)
+	Cats.every = true
 	for day in 12: # the van comes and goes
 		G.flags["rested"] = day
 		G.hour = 14.0
@@ -513,7 +548,6 @@ func _cats() -> void:
 		for i in 60: await get_tree().process_frame
 		await g.use("kitty_" + c.k)
 		for i in 120: await get_tree().process_frame
-		if not l.here().any(func(q: Dictionary) -> bool: return q.k == "Ash"): print("NO ASH in ", key)
 	print("NO CAT in ", none)
 	if none != ["eleven"]: return fail("somebody hasn't got a cat")
 	done()

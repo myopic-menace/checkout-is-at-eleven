@@ -19,7 +19,7 @@ func steps() -> Array:
 	return [
 		{"id": "abara", "goal": "Find the Professor", "sub": "She's among the machines.", "at": "@Professor Abara", "do": _abara},
 		{"id": "stars", "goal": "Catch seven loose stars", "sub": "They'll run, but they're only little.", "start": _loose, "live": _catch, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _caught},
-		{"id": "peg", "goal": "Peg them out in the right order", "at": "line", "verb": "Peg them out", "do": _peg},
+		{"id": "peg", "goal": "Hang them out in the right order", "at": "line", "verb": "Hang them out", "do": _peg},
 		{"id": "stains", "goal": "Get the stains out of the night", "sub": "Something pink's been in with the darks.", "at": ["stain0", "stain1", "stain2"], "tool": "spray", "do": _stain, "no": {"vacuum": "It's soaked in. It wants something lemony.", "iron": "You'd set it. Never iron a stain.", "duster": "You're just moving it about."}},
 		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It wants ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
 		{"id": "sock", "goal": "Look behind the last machine", "sub": "Something's humming in there. Small, and woolly.", "at": "@The Sock", "do": _sock},
@@ -57,7 +57,7 @@ func build() -> void:
 	bed(26, 47, 0, "3a4a9a", true)
 	soap("soap_cloud", 10.6, 40.6)
 	lines = {"@The Moon": [[["The Moon", "Do I look small to you? Be honest. No. Don't."]]], "@The Sock": [[["The Sock", "I'm not odd. I'm just early."]]], "@Professor Abara": [[["Professor Abara", "Mind the comet. It's drip-dry."]]],
-		"line": [["The pegs are the size of canoes."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back. You'll both say you made it up."], "drum4": ["It's on its side. It says that's how it likes it."], "drum5": ["Hot wash. Very hot wash."]}
+		"line": [["The clothespins are the size of canoes."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back. You'll both say you made it up."], "drum4": ["It's on its side. It says that's how it likes it."], "drum5": ["Hot wash. Very hot wash."]}
 	fixes = {"@The Sock": {"iron": [["The Sock", "Ooh. OOH. Do my heel."]], "vacuum": [["The Sock", "NO! That's how it happened LAST time!"]]}, "@Professor Abara": {"duster": [["Professor Abara", "I'm retired, dear, not antique."]]}}
 	_stars = []
 	_got = 0
@@ -134,7 +134,7 @@ func _catch(dt: float) -> bool:
 
 
 func _caught(_id: String) -> void:
-	await g.talk([["Professor Abara", "(calling) There's a list on the pegs, dear! I numbered them! I ALWAYS number them!"]])
+	await g.talk([["Professor Abara", "(calling) There's a list on the clothespins, dear! I numbered them! I ALWAYS number them!"]])
 
 
 func _peg(_id: String) -> void:
@@ -158,7 +158,7 @@ func _moon(_id: String) -> void:
 	node("bigmoon").visible = true
 	grow(node("bigmoon"), 1.0, 0.8)
 	await g.wait(1.6)
-	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the laundry. I'll be lighting you now."]])
+	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the laundry. I'll be lighting you now."], ["The Moon", "Oh, that's sweet. You can see it from up here. Somebody's tucked the whole valley IN."]])
 	g.cam_back()
 	await g.talk([["Professor Abara", "Everything's up. Everything's in order. And I still feel I've left something in the machine."]])
 

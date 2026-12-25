@@ -59,7 +59,7 @@ func build() -> void:
 	_her.visible = false
 	bed(60.0, 40.0, 0, "8a7048", true)
 	sock(18.6, 57.0)
-	lines = {"@Sol": [[["Sol", "(whispering) I'm a bush."]]], "@The Foreman": [[["The Foreman", "(whispering) Safety first. Then a lie down."]]], "crane": ["It could lift a house. It's never been asked to put one down hard."], "load": ["A pillow the size of a bus. It's humming slightly. It might be the rope."]}
+	lines = {"@Sol": [[["Sol", "(whispering) I'm a bush."]]], "@The Foreman": [[["The Foreman", "(whispering) Safety first. Then a nap."]]], "crane": ["It could lift a house. It's never been asked to put one down hard."], "load": ["A pillow the size of a bus. It's humming slightly. It might be the rope."]}
 	fixes = {"@The Foreman": {"iron": [["The Foreman", "(whispering) Ooh. Left a bit."]], "vacuum": [["The Foreman", "(whispering) NOISE! NOISE ON SITE!"]]}, "@Sol": {"duster": [["Sol", "(whispering) Not now. I'm foliage."]]}}
 
 
@@ -97,7 +97,7 @@ func _sol(_id: String) -> void:
 
 func _oil(id: String) -> void:
 	Sound.play("fizz", -8.0)
-	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese.", "That's the lot. Listen. No. LISTEN."][clampi(so_many("quarry_oil"), 0, 2)])
+	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese. There's a tag on the axle. \"OILED. C.\" It must have been a while ago.", "That's the lot. Listen. No. LISTEN."][clampi(so_many("quarry_oil"), 0, 2)])
 	await g.wait(0.6)
 
 

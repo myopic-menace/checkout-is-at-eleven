@@ -86,7 +86,7 @@ func build() -> Place:
 	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
 	p.door(68, 17, 0, {"c": "2a7a72"}); p.window(70, 17, 0, 3)
-	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going round. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
+	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going around. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
 	p.put("table", 70.6, 12.6, 0, {}, {"solid": true}); add("laundry", 70.4, 12.6, 0, {}, {"y": 0.75}); add("laundry", 66.4, 14.6, 40); add("d_line", 69.6, 10.4, 0, {}, {"s": 0.45})
 	add("tube", 69.5, 12.5, 0, {"lc": "f0ffe0", "e": 1.6, "r": 8.0}, {"y": 2.4})
 	# the sleep clinic
@@ -106,7 +106,7 @@ func build() -> Place:
 	p.put("stove", 60.4, 25.7, 0, {}, {"solid": true}); p.put("fridge", 62.2, 25.7, 0, {}, {"solid": true}); p.put("counter", 65.0, 25.7, 0, {"on": "coffee"}, {"solid": true})
 	for i in 3: p.put("booth", 59.4 + i * 3.4, 33.4, 0, {"c": "b83038"}, {"solid": true})
 	add("jukebox", 71.0, 26.0, 0, {}, {"id": "jukebox", "name": "The jukebox", "look": "All eleven buttons play the same song. It's a lullaby, sort of. The locals hum it without noticing."})
-	add("arcade", 58.0, 30.4, 90, {"t": "AGAIN?", "c": "8a2a5a"}, {"id": "cabinet", "name": "The cabinet", "solid": true}); p.things["cabinet"].use = true; p.things["cabinet"].verb = "Have a go"
+	add("arcade", 58.0, 30.4, 90, {"t": "AGAIN?", "c": "8a2a5a"}, {"id": "cabinet", "name": "The cabinet", "solid": true}); p.things["cabinet"].use = true; p.things["cabinet"].verb = "Give it a try"
 	add("board", 66.8, 25.1, 0, {"t": "DREAMS ALL DAY"}, {"id": "menu", "name": "The menu", "free": true}); p.things["menu"].reach = 4.4; p.things["menu"].use = true
 	for q: Array in [[60, 31], [65, 31], [70, 31]]: add("bulb", q[0], q[1], 0, {"lc": "ffd090", "e": 1.8, "r": 7.5}, {"y": 2.3})
 	add("neon", 73.4, 36.8, 0, {"t": "DINER", "c": "ff5a7a"}, {"y": 1.4}); add("bulb", 73.4, 38.0, 0, {"lc": "ff6a8a", "e": 2.6, "r": 7.0}, {"y": 2.8})
@@ -124,7 +124,6 @@ func build() -> Place:
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
-	if G.day <= 3 or G.day >= Days.DONE: p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
 	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
@@ -169,7 +168,7 @@ func build() -> Place:
 	return p
 
 
-const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind that there's humming. It's got echoes.", 2: "It's cold round the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
+const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind that there's humming. It's got echoes.", 2: "It's cold around the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
 	7: "Scratching. Then a sort of happy thump thump thump.", 8: "Burt. \"IF THAT'S ABOUT THE REFUND, YES.\"", 9: "An announcement, a long way off. \"Would the last passenger...\"", 10: "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it.", 12: "Applause. It stops when you knock, and then there's a cough."}
 
 
@@ -299,7 +298,7 @@ func notes() -> Array:
 	far += s.manner.notes() + s.favors.past()
 	for q: Array in [[Strays.KEEP, "Left on pillows, and kept: %d"], [Strays.BACK, "Left on pillows, and given back: %d"], [Strays.LOOSE, "Left on pillows, and set loose: %d"]]:
 		if s.strays.count(q[0]) > 0: far.append([q[1] % s.strays.count(q[0]), true])
-	if not s.rounds.sandbox.on(): far += After.so_far(s)
+	if not s.rounds.sandbox.on(): far += After.so_far(s) + s.days.hallway.notes()
 	var out := []
 	for q: Array in [["Today", now_], ["People", folk], ["Things to find", find], ["So far", far]]:
 		if not q[1].is_empty(): out += [[q[0], false, "", true]] + q[1]
@@ -327,9 +326,18 @@ func part() -> String:
 	return "am" if h < 12.0 else "pm" if h < 18.5 else "eve"
 
 
+## It's only there when Harlan is: the first day, and whenever he's back for the pancakes. It comes and goes while you're asleep.
+func truck(there: bool) -> void:
+	if there == p.things.has("truck"): return
+	if there: p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
+	else: p.remove("truck")
+	if there and p.grid.region.size.x > 0: p._mark_paths()
+
+
 ## Puts everybody where they'd be by now.
 func settle() -> void:
 	if p == null or not is_instance_valid(p): return
+	truck(G.day == 1 or G.day >= Days.DONE and G.flags.get("rooms", []).any(func(q: Dictionary) -> bool: return q.key == "breakfast"))
 	s.cabins.settle()
 	s.nights.dress()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
@@ -544,11 +552,12 @@ func hall() -> Place:
 	for i in range(0, LONG - 8, 5): # the same, over and over, so that nobody can tell where they are
 		var z := 4 + i
 		var ten := (i / 5) % 2 == 0
-		add("d_halldoor", 2.08, z + 1.0, 90, {"n": 10 if ten else 12})
+		s.days.hallway.door(p, z + 1, ten)
 		if ten: add("tube", 4.5, z + 1.0, 0, {"lc": "ffc878", "e": 1.5, "r": 6.5}, {"y": 0.05}) # only the light of it: there's no ceiling to see it hang from
 		else: add("d_sconce", 2.1, z + 3.4, 90)
 	p.spots = {"in": Vector3(4.5, 0, LONG - 12)}
 	loops = 0
+	s.days.hallway.build(p)
 	p.finish()
 	return p
 
@@ -556,25 +565,28 @@ func hall() -> Place:
 const HALLWAY := ["This motel doesn't have a hallway.", "10. 12. 10. 12.", "It's carpet. It's a bit warm. It's going up and down, very slowly, about as much as a chest does.", "10. 12. The cart isn't with you. You hadn't noticed it go.", "Something is humming the jukebox song.", "There's no way of telling how long you've been walking. Long enough to have opinions about the wallpaper."]
 
 
-func hall_long() -> int: return 2 + G.day if G.day < 4 else 2 # it knows you by now
+const ROUNDS := 3 # how many times, on the first night. After that it knows you: see hallway.gd
 
 
 ## Walk far enough and it moves you back, without a word. After enough of that, there's an end to it.
 func tick_hall(dt: float) -> void:
 	_breath += dt
 	if g.place != p or not is_instance_valid(p): return
+	if s.days.hallway.night() > 1:
+		s.days.hallway.tick(dt)
+		return
 	g.stage.want_zoom = 11.0 + sin(_breath * 0.8) * 0.35
-	if g.you.position.z > 34.0 or loops > hall_long(): return
+	if g.you.position.z > 34.0 or loops > ROUNDS: return
 	loops += 1
-	if loops <= hall_long():
+	if loops <= ROUNDS:
 		var by := Vector3(0, 0, 30)
 		g.you.position += by
 		g.stage.focus += by
 		for i in g.route.size(): g.route[i] += by
-		if loops - 1 < HALLWAY.size(): g.bark(HALLWAY[(loops + G.day - 2) % HALLWAY.size()])
+		if loops - 1 < HALLWAY.size(): g.bark(HALLWAY[loops - 1])
 		p.look_round(g.you.position)
-		if loops == hall_long():
-			add("d_halldoor", 4.5, 26.0, 0, {"n": 11, "end": 1, "open": G.day == 3}, {"id": "door11", "name": "Room 11", "look": ".", "free": true})
+		if loops == ROUNDS:
+			add("d_halldoor", 4.5, 26.0, 0, {"n": 11, "end": 1}, {"id": "door11", "name": "Room 11", "look": ".", "free": true})
 			p.things["door11"].reach = 2.0
 			p.block(Vector3(4.5, 0, 25.7), Vector3(5, 3, 0.4))
 			p._mark_paths()

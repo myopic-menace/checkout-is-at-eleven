@@ -25,7 +25,7 @@ func visit() -> Array:
 		{"id": "wave", "goal": "Tell The Lighthouse", "at": "@The Lighthouse", "do": _wave}], [
 		{"id": "off", "goal": "Go to The Lighthouse", "sub": "It's got its coat on.", "at": "@The Lighthouse", "do": _off},
 		{"id": "lamps2", "goal": "Put the lamps out", "sub": "All of them. Say goodnight to each one.", "at": ["lamp0", "lamp1", "lamp2", "lamp3"], "verb": "Goodnight, lamp", "do": _out},
-		{"id": "switch", "goal": "Turn off the Lighthouse", "sub": "It's round the back. It's never been used.", "at": "@The Lighthouse", "verb": "Click", "do": _click}], []][ch]
+		{"id": "switch", "goal": "Turn off the Lighthouse", "sub": "It's around the back. It's never been used.", "at": "@The Lighthouse", "verb": "Click", "do": _click}], []][ch]
 
 
 func build() -> void:
@@ -45,7 +45,7 @@ func build() -> void:
 		add("d_paperboat", 18.0, 34.0, 40, {"c": "ffb04a"}, {"id": "boat", "name": "A small ship", "solid": true, "s": 1.8})
 	bed(58.0, 34.0, 0, "d83a3a")
 	_lamp = add("bulb", 60, 50, 0, {"lc": "ffd8a0", "e": 1.4, "r": 7.0}, {"y": 2.4})
-	lines = {"@The Lighthouse": [[["The Lighthouse", "It's round. I go round. That's why it's called rounds. Is that why it's called rounds?"]]], "bed": ["A bed, in a field. It's got a night light. It's got four."]}
+	lines = {"@The Lighthouse": [[["The Lighthouse", "It's round. I go around. That's why it's called rounds. Is that why it's called rounds?"]]], "bed": ["A bed, in a field. It's got a night light. It's got four."]}
 
 
 func put_right(id: String) -> void:
@@ -71,7 +71,7 @@ func _hello(_id: String) -> void:
 	g.cam(Vector3(44, 3, 36), 30.0)
 	await g.talk(["It's a field, at night. It goes on for as long as you like, and then a bit longer."])
 	g.cam_back()
-	await g.talk([["The Lighthouse", "Who's there! Stand in the light! ...Oh. Hello. You've got towels."], ["You", "Housekeeping. Is everything all right?"], ["The Lighthouse", "No. There's something behind me."], ["You", "What is it?"], ["The Lighthouse", "I don't KNOW. I turn round, and it's gone. And then it's behind me again. I've been at this for a hundred and ten years."],
+	await g.talk([["The Lighthouse", "Who's there! Stand in the light! ...Oh. Hello. You've got towels."], ["You", "Housekeeping. Is everything all right?"], ["The Lighthouse", "No. There's something behind me."], ["You", "What is it?"], ["The Lighthouse", "I don't KNOW. I turn around, and it's gone. And then it's behind me again. I've been at this for a hundred and ten years."],
 		["The Lighthouse", "People tell me about it. They say \"thank goodness for you, it's ever so dark out\". What's DARK? Is it big? Does it bite?"], ["You", "I'll go and have a look for you."], ["The Lighthouse", "You'd go IN it?"]])
 
 
@@ -91,7 +91,7 @@ func _house(_id: String) -> void:
 func _turn(_id: String) -> void:
 	await g.talk([["The Lighthouse", "You came BACK. What is it? Is it awful?"]])
 	var i := await g.ask("The Lighthouse", "What's in the dark?", ["\"Wheat, mostly.\"", "\"Everybody. They're asleep.\"", "\"Same as in the light, with its shoes off.\""])
-	await g.talk([["The Lighthouse", ["WHEAT? I've been frightened of BREAD?", "All of them? All that time? And nobody said?", "...Its shoes off. Oh. Oh, that's not frightening at all, is it."][i]], ["You", "Do you want to see? You'd have to stop going round."], "It stops. You can hear it stop. It's like a fridge going off.", "It turns to face the other way, very slowly, with its eyes shut. And then it opens one."])
+	await g.talk([["The Lighthouse", ["WHEAT? I've been frightened of BREAD?", "All of them? All that time? And nobody said?", "...Its shoes off. Oh. Oh, that's not frightening at all, is it."][i]], ["You", "Do you want to see? You'd have to stop going around."], "It stops. You can hear it stop. It's like a fridge going off.", "It turns to face the other way, very slowly, with its eyes shut. And then it opens one."])
 	g.cam(Vector3(36, 3, 24), 44.0)
 	Sound.play("chime")
 	await g.talk([["The Lighthouse", "..."], ["The Lighthouse", "There's little ones. There's little ones of ME."], ["You", "Those are lamps."], ["The Lighthouse", "They're doing ever so well."]])
@@ -146,7 +146,7 @@ func _click(_id: String) -> void:
 
 func bye() -> Array:
 	return [[["The Lighthouse", "I slept right through. I faced the WALL. It was marvelous."], ["The Lighthouse", "I'll be out the front, if anybody wants to be found."]],
-		[["The Lighthouse", "I've had a postcard. From a suitcase. It's got a picture of me on it."], ["The Lighthouse", "It says \"wish I was there\". That's the wrong way round. I think it's meant."]],
+		[["The Lighthouse", "I've had a postcard. From a suitcase. It's got a picture of me on it."], ["The Lighthouse", "It says \"wish I was there\". That's the wrong way around. I think it's meant."]],
 		[["The Lighthouse", "I'm keeping the switch. I've peeled the tape off. I won't use it much."], ["The Lighthouse", "It's just nice to know I'm doing it on purpose."]],
 		[["The Lighthouse", "All quiet. Everybody's home. I counted them twice, and then I counted me."]]][ch]
 
@@ -161,7 +161,7 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["There's fog in the wheat. It's lovely. It's like being hugged by a rumor.", "I've been round eleven times tonight. I waved at everyone. Some of them were scarecrows.", "It's you! I saw you coming. That's what I'm FOR."]
+func again_lines() -> Array: return ["There's fog in the wheat. It's lovely. It's like being hugged by a rumor.", "I've been around eleven times tonight. I waved at everyone. Some of them were scarecrows.", "It's you! I saw you coming. That's what I'm FOR."]
 
 
 ## Turning a light, to bring in six ships. They only come on when they can see where they're going.

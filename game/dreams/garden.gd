@@ -25,7 +25,7 @@ func steps() -> Array:
 		{"id": "beans", "goal": "Water the beans", "sub": "They ring the bell. They can't reach the bell.", "at": ["bean0", "bean1", "bean2"], "tool": "spray", "do": _bean, "no": {"vacuum": "\"I'm a SEED,\" it says. \"I'm not a CRUMB.\"", "iron": "It's a runner bean. It ran.", "duster": "\"Tee hee,\" says the bean. It doesn't grow, though."}},
 		{"id": "doors", "goal": "Knock on the doors", "sub": "Everybody's to come. Bring a chair.", "at": ["door0", "door1", "door2", "door3", "door4"], "verb": "Knock", "do": _door},
 		{"id": "chop", "goal": "Help Mae with the chopping", "sub": "They've brought their trimmings. It's a haircut, really.", "at": "board", "verb": "Pick up the knife", "do": _chop},
-		{"id": "stir", "goal": "Stir the pot", "sub": "Take hold of the spoon, and walk round it. Four times. It's a big pot.", "live": _stirring, "bot": _stir_bot, "arrow": func() -> Vector3: return POT + Vector3(0, 5.4, 0), "do": _stirred},
+		{"id": "stir", "goal": "Stir the pot", "sub": "Take hold of the spoon, and walk around it. Four times. It's a big pot.", "live": _stirring, "bot": _stir_bot, "arrow": func() -> Vector3: return POT + Vector3(0, 5.4, 0), "do": _stirred},
 		{"id": "say", "goal": "Go and stand by Mae", "sub": "It's gone quiet. They're all looking at her.", "at": "@Mae", "do": _say},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's a flower bed. It's got sheets on.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -109,7 +109,7 @@ func _mae(_id: String) -> void:
 
 func _mayor(_id: String) -> void:
 	await g.talk([["The Mayor", "Ah! The delegation! Is she coming? Is she nervous? She's a LEGEND, you know. My uncle was in one of hers."], ["You", "In one of her... you don't mind?"], ["The Mayor", "MIND? What do you think we're FOR? You sit in the ground all spring, you get rained on, you think, what's it all ABOUT? And then somebody comes along with a bit of butter."],
-		["The Mayor", "I'm not saying I want to be a CHUTNEY. There's limits."], ["The Mayor", "But nobody makes it like she does. We've had the results. People have two bowls, and then they call their mothers. We want to know what she puts IN."],
+		["The Mayor", "It's not as if there's anything DOWN there. The carrots go the deepest. They say it's warm, and it goes up and down, and you're not to use your elbows."], ["The Mayor", "I'm not saying I want to be a CHUTNEY. There's limits."], ["The Mayor", "But nobody makes it like she does. We've had the results. People have two bowls, and then they call their mothers. We want to know what she puts IN."],
 		["The Mayor", "I've called the whole town. Well, I've tried to. The beans do the bell, and look at them. They've not had a drop since Sunday."]])
 	g.give_tool("spray", "Rain, with a bit of lemon in it.")
 
@@ -131,7 +131,7 @@ func _chop(_id: String) -> void:
 	after("garden_doors")
 	await g.talk([["Mae", "They've brought me their TOPS. They've all had a trim. Look. It's in bags."], ["Mae", "Don't think about it. Don't look at your hands. Just go where the noise goes."]])
 	var k := await g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
-	await g.talk([["Mae", "Mm." if k < 0.6 else "MM."], ["Mae", "That's how my grandma did it. She'd say, you can always tell a cook. They're the one that's not talking."]])
+	await g.talk([["Mae", "Mm." if k < 0.6 else "MM."], ["Mae", "You can always tell a cook. They're the one that's not talking."]])
 
 
 func _angle() -> float:
@@ -161,7 +161,7 @@ func _stir_bot() -> Vector3:
 
 func _stirred(_id: String) -> void:
 	Sound.play("chime")
-	await g.talk(["It's done. You don't know how you know. The spoon stops, and leans on you.", ["The Mayor", "LADIES, GENTLEMEN AND SQUASHES! She's going to SAY something!"], "Every single vegetable in Yawning Gap turns round."])
+	await g.talk(["It's done. You don't know how you know. The spoon stops, and leans on you.", ["The Mayor", "LADIES, GENTLEMEN AND SQUASHES! She's going to SAY something!"], "Every single vegetable in Yawning Gap turns around."])
 
 
 func _say(_id: String) -> void:
@@ -171,9 +171,9 @@ func _say(_id: String) -> void:
 	await g.talk([["She takes a breath. \"All right,\" she says. \"What's IN it.\""], ["She turns her back on the lot of them. She tells it to you."], ["She holds on. She's got a grip like a jar lid."]][i])
 	await g.talk([["Mae", "An onion. You start with an onion. You don't rush it."], ["Mae", "Then I have a look through the hatch."], ["Mae", "I see who's come in. How they've sat down. If they've got their coat on. And if they look like nobody's asked them anything all day, I do them a bit more pepper, so they'll have to ask for the water, and then Bev'll come and TALK to them."],
 		["Mae", "If they look cold it's barley. If they've had words with somebody, it's two spoons. If they've lost somebody I leave it a bit plain. So there's room."], ["Mae", "I put in whatever they're short of. That's all. That's the recipe. I've never said it before. I thought they KNEW."],
-		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, love?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
+		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, ma'am?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
 	Sound.play("cheer", -4.0)
-	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "It wants a bit of salt. She doesn't say so. She has two bowls.", ["Mae", "...I ought to call my mom."]])
+	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water.", "The turnip brings it. The turnip pulls up a chair, and asks how her day was.", ["Mae", "...Oh, you CLEVER little so-and-sos."], "She has two bowls.", ["Mae", "...I ought to call my mom."]])
 	after("garden_say")
 	g.cam_back()
 

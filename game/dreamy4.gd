@@ -277,6 +277,11 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var r := sqrt(1.0 - y * y)
 				m.ball(v(cos(a) * r, y, sin(a) * r) * 0.53 + v(0, 0.55, 0), v(0.07, 0.07, 0.07), Color("b8bcd0"), 0, 0.15, 4, 6)
 			m.light(v(0, 1.2, 0.6), Color("f0f4ff"), 1.0, 3.5)
+		"d_footdip": # five toes, if you happen to be up a ladder
+			m.size = v(0, 0, 0)
+			var dips := [[-9.0, 0.0, 3.1], [-6.4, 0.2, 2.7], [-3.6, 0.7, 2.5], [-0.8, 0.5, 2.9], [2.0, 0.0, 3.5], [7.4, -3.0, 2.9], [8.2, 1.2, 1.7], [7.4, 4.0, 1.5], [6.2, 6.4, 1.3], [4.6, 8.3, 1.1]]
+			for q: Array in dips: m.cyl(v(q[0], 0.015, q[1]), q[2] + 0.35, q[2] + 0.35, 0.03, Color("7ab050"), 6, 0, 26)
+			for q: Array in dips: m.cyl(v(q[0], 0.03, q[1]), q[2], q[2], 0.04, Color("2a5436"), 6, 0, 26)
 		"d_golfhole":
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0.02, 0), 1.35, 1.35, 0.04, WHITE, 0, 0.5, 26).cyl(v(0, 0.07, 0), 1.18, 1.18, 0.02, Color("14141e"), 0, 0, 26)

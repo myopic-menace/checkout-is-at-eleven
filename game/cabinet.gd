@@ -114,7 +114,7 @@ static func run(g: Game, k: String) -> void:
 			g.ui.toast("Round %d" % (n + 1), MORE[(n - 1) % MORE.size()], UI.AMBER)
 		else:
 			lives -= 1
-			if lives > 0: g.ui.toast("Two goes left" if lives == 2 else "One go left", AGAIN[(n + lives) % AGAIN.size()], UI.PINK)
+			if lives > 0: g.ui.toast("Two tries left" if lives == 2 else "One try left", AGAIN[(n + lives) % AGAIN.size()], UI.PINK)
 		await g.wait(0.5)
 	if n > was: await g.talk([HIGH[n % HIGH.size()]])
 	elif lives == 0: await g.talk([LOW[(n + was) % LOW.size()]])

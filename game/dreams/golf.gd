@@ -15,6 +15,10 @@ var _through := false
 const HOLES := [[Vector3(80, 0, 52), Vector3(54, 0, 55), []], [Vector3(46, 0, 50), Vector3(18, 0, 24), [Vector3(27, 0, 44.4), 1.7, Vector3(27, 0, 33.0), Vector3(-2, 0, -5)]], [Vector3(34, 0, 17), Vector3(84, 0, 19), [Vector3(56, 0, 17.2), 2.4, Vector3(77, 0, 23), Vector3(3, 0, 1)]]]
 
 
+const BIG := Vector3(72.6, 0, 27.6) # a foot short of it
+const TOE := Vector3(71.4, -1.6, 32.0)
+
+
 func _init() -> void:
 	key = "golf"
 	room = 5
@@ -28,6 +32,7 @@ func steps() -> Array:
 		{"id": "one", "goal": "The first hole", "sub": "It goes the way you're not. Stand behind it.", "start": _tee.bind(0), "at": "ball", "verb": "Hit it", "stay": true, "do": _hit},
 		{"id": "two", "goal": "The second hole", "sub": "Through the windmill. Mind the sails.", "start": _tee.bind(1), "at": "ball", "verb": "Hit it", "stay": true, "do": _hit},
 		{"id": "three", "goal": "The third hole", "sub": "Into the volcano. You read that right.", "start": _tee.bind(2), "at": "ball", "verb": "Hit it", "stay": true, "do": _hit},
+		{"id": "thru", "goal": "Let them play through", "sub": "Somebody's shouted \"FORE\". It was a long way off, and a long time ago.", "start": _fore, "at": "big", "verb": "Have a look", "do": _thru},
 		{"id": "last", "goal": "Find Lou", "sub": "She's at the last hole. She's gone quiet.", "at": "@Lou", "do": _last},
 		{"id": "bed", "goal": "Make the bed", "sub": "In the clubhouse. There isn't a clubhouse. There's a bed.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -67,7 +72,11 @@ func build() -> void:
 	for i in 34:
 		var x := 3.0 + fmod(i * 27.7, 92.0)
 		var z := 3.0 + fmod(i * 19.1, 60.0)
-		if p.ground_c(x, z) and Vector2(x, z).distance_to(Vector2(88, 58)) > 6.0 and Vector2(x, z).distance_to(Vector2(58, 10)) > 9.5 and Vector2(x, z).distance_to(Vector2(27, 40)) > 6.0 and absf(z - 40.0) > 2.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.16})
+		if p.ground_c(x, z) and Vector2(x, z).distance_to(Vector2(88, 58)) > 6.0 and Vector2(x, z).distance_to(Vector2(58, 10)) > 9.5 and Vector2(x, z).distance_to(Vector2(66, 34)) > 13.0 and Vector2(x, z).distance_to(Vector2(27, 40)) > 6.0 and absf(z - 40.0) > 2.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.16})
+	add("d_footdip", 64.0, 35.0, 0, {}, {"id": "dip", "name": "A bunker", "free": true, "look": "No sand in it. It's a funny shape for a bunker."}); p.things["dip"].reach = 4.0
+	add("d_golfball", BIG.x, BIG.z, 40, {}, {"s": 5.0, "id": "big", "name": "Somebody's ball", "look": "It's as big as a shed. It's still warm from being hit."}); p.things["big"].reach = 5.0
+	node("big").visible = false
+	p.things["big"].at = Vector3(0, -40, 0)
 	for i in 7: add("lamppost", [92, 74, 60, 40, 14, 42, 74][i], [54, 45, 62, 42, 48, 28, 28][i], 0, {}, {"solid": true})
 	bed(90.0, 26.4, 200, "4a8a4a", true)
 	sock(94.0, 40.0)
@@ -89,6 +98,7 @@ func after(id: String) -> void:
 			_lou_to(80.0, 25.4)
 			node("ball").visible = false
 			p.things["ball"].at = Vector3(0, -40, 0)
+		"golf_thru": _big_at(TOE)
 		"golf_last": node("bed").visible = true
 
 
@@ -96,6 +106,42 @@ func _lou_to(x: float, z: float) -> void:
 	var f: Person = p.folk["Lou"]
 	f.position = Vector3(x, 0, z)
 	p.things["@Lou"].at = f.position
+
+
+func _big_at(to: Vector3) -> void:
+	node("big").visible = true
+	node("big").position = to
+	p.things["big"].at = Vector3(to.x, 0, to.z)
+
+
+## Somebody a good deal bigger is on the hole behind.
+func _fore() -> void:
+	var b := node("big")
+	b.visible = true
+	b.position = Vector3(-30, 40, 30)
+	if g.robot:
+		_big_at(BIG)
+		return
+	g.busy += 1
+	g.cam(Vector3(60, 0, 30), 46.0)
+	Sound.play("boom", -8.0, 0.6)
+	await g.wait(0.8)
+	var from := b.position
+	for hop: Array in [[Vector3(22, 0, 30), 8.0, 1.0], [Vector3(47, 0, 33), 13.0, 1.1], [Vector3(62, 0, 25), 5.0, 0.8], [BIG, 0.0, 1.6]]:
+		var t := b.create_tween()
+		t.tween_method(func(k: float) -> void:
+			b.position = from.lerp(hop[0], k if hop[1] > 0.0 else 1.0 - pow(1.0 - k, 2.5)) + Vector3(0, sin(k * PI) * hop[1], 0)
+			b.rotation.z = -b.position.x * 0.36, 0.0, 1.0, hop[2])
+		await t.finished
+		from = hop[0]
+		if hop[1] > 0.0:
+			Sound.play("thud", 0.0, 0.7)
+			g.stage.shake = 0.9
+	_big_at(BIG)
+	g.bark("\"...fore,\" says somebody, a very long way off.")
+	await g.wait(1.4)
+	g.cam_back()
+	g.busy -= 1
 
 
 func _put(at_: Vector3) -> void:
@@ -324,11 +370,50 @@ func _in(i: int) -> void:
 	await s.advance()
 
 
+func _thru(_id: String) -> void:
+	_lou_to(76.0, 30.6)
+	g.cam(Vector3(71, 0, 30), 32.0)
+	await g.talk([["Lou", "That's a golf ball."], ["You", "It's as big as a shed."], ["Lou", "Well, it's not OURS."], "It's come right over the ridge, past the mill and past the volcano. It's stopped about a foot short of the bunker.", ["Lou", "Ooh. That's cruel. I hate to see that."],
+		["Lou", "They've been stuck behind us. Did YOU look back? I didn't look back. You're supposed to let people play through."]])
+	var i := await g.ask("Lou", "It's only a foot short. What's the etiquette?", ["Lean on it. Nobody's looking.", "Shout, \"THAT'S GOOD!\"", "Leave it. It's their shot."])
+	if i == 0:
+		g.walk(g.you, BIG + Vector3(1.6, 0, -3.4), 4.0)
+		await g.wait(0.8)
+		g.you.pose = "push"
+	await g.talk([["You lean. It thinks about it. Then it goes."], [["You", "THAT'S GOOD!"], "It goes off over the valley, good, good, good. There's a wait.", "Then there's a big sigh of relief. It's warm, and it's got some leaves in it. It rolls the ball in."], ["You both stand back, with your hands folded, being polite.", "It gets breezy. It's only from the one side. Lou holds her hat on. Somebody's BLOWING."]][i])
+	var b := node("big")
+	if g.robot == null:
+		var t := b.create_tween()
+		t.tween_method(func(k: float) -> void:
+			b.position = BIG.lerp(TOE, k)
+			b.rotation.x = k * 1.6, 0.0, 1.0, 1.1).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await t.finished
+	_big_at(TOE)
+	g.you.pose = "stand"
+	Sound.play("chime", 0.0, 0.6)
+	g.stage.shake = 0.6
+	await g.talk(["In it goes. It fits. It fits very well.", "Past the ridge, a long way past it, two hands come up into the moonlight, and clap. There isn't any noise.", ["Lou", "Wait for it. It's like thunder. One. Two. Three..."], "She gets to eleven."])
+	await _clap()
+	await g.talk(["The hands go up again. They clap again.", ["Lou", "One. Two..."], "She gets to ten."])
+	await _clap()
+	await g.talk(["And again.", "She gets to nine."])
+	await _clap()
+	await g.talk([["Lou", "..."], ["Lou", "Go and stand over there a second, would you? No. Stay here. I'll go. I want to look at that bunker."]])
+	g.cam_back()
+
+
+func _clap() -> void:
+	if g.robot == null: await g.wait(0.5)
+	Sound.play("boom", 0.0, 1.5)
+	g.stage.shake = 0.8
+	await g.wait(0.7)
+
+
 func _last(_id: String) -> void:
 	Sound.music("")
-	g.cam(Vector3(84, 0, 24), 30.0)
-	await g.talk([["You", "Is this the last hole?"], ["Lou", "Depends what you call a hole."], "Past the green, the ground dips. It's a long dip, with a round end, and five smaller dips in a row at the other.", ["Lou", "I've had this down as a bunker for twenty years."], ["Lou", "I found one like it out past the far ridge. That one was old. It had an oak in it. I found another one Tuesday, the far side of the interstate, and the grass was still coming back UP."],
-		["You", "They're getting closer."], ["Lou", "One a year, I'd say. One step. My granddad's got them in his notebook, my mother's got them in hers. Everyone thought it was somebody going away."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point HERE."]])
+	g.cam(Vector3(66, 0, 34), 36.0)
+	await g.talk([["You", "What's wrong with the bunker?"], "It's a long dip, with a round end. At the other end there are five smaller dips, in a row. The ball's in the biggest.", ["Lou", "It's not a bunker, is it?"], ["You", "No."], ["Lou", "I've been raking that since I was NINE."], ["Lou", "I found one like it out past the far ridge. That one was old. It had an oak in it. I found another one Tuesday, the far side of the interstate, and the grass was still coming back UP."],
+		["You", "They're getting closer."], ["Lou", "One a year, it was. My granddad's got them in his notebook, my mother's got them in hers. Everybody's always said it was somebody going AWAY. I waved to them all last night. I thought I was waving goodbye."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point HERE."], ["Lou", "Eleven. Ten. Nine. I wasn't counting how far they'd GOT. I was counting how far they've got LEFT."]])
 	var i := await g.ask("Lou", "What do you do, when somebody that size is coming over?", ["\"Fresh towels.\"", "\"Leave the light on.\"", "\"Get the good cups out.\""])
 	Sound.music("golf")
 	await g.talk([["Lou", ["That'll be a lot of towels.", "Yeah. Yeah, that's what you do. That's all there is to do.", "Maureen'll want to know. She'll say, \"What TIME?\" They always say what time."][i]], ["Lou", "I'm going to stand here a bit. Go on, you've got a bed to do. I'll just keep it company."]])

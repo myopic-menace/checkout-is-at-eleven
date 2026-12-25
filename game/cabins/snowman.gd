@@ -18,7 +18,7 @@ func _init() -> void:
 func visit() -> Array:
 	return [[
 		{"id": "hello", "goal": "Find The Snowman", "sub": "He's got a towel down.", "at": "@The Snowman", "do": _hello},
-		{"id": "shade", "goal": "Put up three parasols", "sub": "All round him. Quickly, but without saying why.", "at": ["shade0", "shade1", "shade2"], "verb": "Put it up", "do": _shade},
+		{"id": "shade", "goal": "Put up three parasols", "sub": "All around him. Quickly, but without saying why.", "at": ["shade0", "shade1", "shade2"], "verb": "Put it up", "do": _shade},
 		{"id": "lolly", "goal": "Fetch a popsicle", "sub": "They're as big as you are.", "at": ["lolly0", "lolly1", "lolly2"], "verb": "Take it", "do": _lolly},
 		{"id": "sit", "goal": "Sit down with The Snowman", "at": "@The Snowman", "do": _sit}], [
 		{"id": "hello1", "goal": "See how The Snowman is", "sub": "He's got a letter.", "at": "@The Snowman", "do": _hello1},
@@ -78,13 +78,13 @@ func tick(dt: float) -> void:
 
 func _hello(_id: String) -> void:
 	await g.talk(["It's a beach. It's a hot one. There's a snowman on it.", ["The Snowman", "HELLO! Isn't it GLORIOUS? I've been saving up! Eleven years, in a garden in Duluth, looking at a FENCE!"], ["You", "Are you sure you should be..."], ["The Snowman", "I've got a hat."], ["You", "It's just that it's very warm."], ["The Snowman", "I KNOW!"],
-		"There's a small puddle round the bottom of him. He's put his towel over it.", ["The Snowman", "They all said, you'll never last. I said, I don't want to LAST. I want to have BEEN."], ["The Snowman", "...I wouldn't say no to a bit of shade, mind."]])
+		"There's a small puddle around the bottom of him. He's put his towel over it.", ["The Snowman", "They all said, you'll never last. I said, I don't want to LAST. I want to have BEEN."], ["The Snowman", "...I wouldn't say no to a bit of shade, mind."]])
 
 
 func _shade(id: String) -> void:
 	Sound.play("whoosh", -6.0, 1.3)
 	put_right("shade:" + id)
-	g.bark(["Up it goes. He says you needn't.", "That's the sun seen to. It's gone round the side.", "A bit of shade. He says he hadn't noticed. He's stopped dripping."][int(id.right(1))])
+	g.bark(["Up it goes. He says you needn't.", "That's the sun seen to. It's gone around the side.", "A bit of shade. He says he hadn't noticed. He's stopped dripping."][int(id.right(1))])
 	await g.wait(0.3)
 
 
@@ -101,7 +101,7 @@ func _sit(_id: String) -> void:
 	await g.talk([["The Snowman", "Three! One each, and one to look at!"], "You sit. He holds his up against his face. A bit of him goes firm again.", ["The Snowman", "D'you know what the best bit is? Everybody's in a good mood. In the winter they run past me with their heads down. Here they LIE DOWN."], ["You", "Don't you mind? Melting?"]])
 	var i := await g.ask("The Snowman", "Where d'you think it goes?", ["\"In the sea.\"", "\"Up. And then down again.\"", "\"I don't know.\""])
 	g.you.pose = "stand"
-	await g.talk([["The Snowman", ["I'll be the SEA? The whole of it? Nobody TOLD me!", "And then I'm snow! It's a RETURN ticket!", "No. Nor me. Isn't that exciting? I know everything about that fence."][i]], ["The Snowman", "Anyway. Not today. Today I've got a lolly."]])
+	await g.talk([["The Snowman", ["I'll be the SEA? The whole of it? Nobody TOLD me!", "And then I'm snow! It's a RETURN ticket!", "No. Nor me. Isn't that exciting? I know everything about that fence."][i]], ["The Snowman", "Anyway. Not today. Today I've got a popsicle."]])
 
 
 func _hello1(_id: String) -> void:
@@ -166,7 +166,7 @@ func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}
 func chats(v: int) -> Array:
 	var l := ["Come on in, the water's lovely! I can't. I'd BE it.", "Leon's lent me a rubber ring. I've got one. Now I've got two. I'm practically a boat."]
 	if v > 1: l.append("Clive says that if you put us both in a bucket, you'd get a very good path.")
-	if v > 2: l.append("I had my hand shaken this morning. By somebody big. I was looking at the ice machine, and this great soft hand came down round the end of the building, and it shook mine, ever so gently, with one finger. I looked round and there was only a hill.")
+	if v > 2: l.append("I had my hand shaken this morning. By somebody big. I was looking at the ice machine, and this great soft hand came down around the end of the building, and it shook mine, ever so gently, with one finger. I looked around and there was only a hill.")
 	return l
 
 

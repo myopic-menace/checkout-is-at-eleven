@@ -375,7 +375,7 @@ class Calendar extends Mini:
 			for j in 3: OneDay.towel(self, x + Vector2(200 + j * 52, 424), 1.1, j < int(q.towels))
 		else: text(x + Vector2(0, 432), "Not done yet", 24, UI.DIM)
 		draw_rect(play_(), Color(1.0, 0.3, 0.42, 0.85))
-		middle(play_().get_center() + Vector2(0, 9), "%s   %s" % [Controls.key("use"), "Clock on" if int(q.get("goes", 0)) == 0 else "Have another go"], 25, Color.WHITE, Kit.bold)
+		middle(play_().get_center() + Vector2(0, 9), "%s   %s" % [Controls.key("use"), "Clock on" if int(q.get("goes", 0)) == 0 else "Have another try"], 25, Color.WHITE, Kit.bold)
 		var sum := 0
 		var full := 0
 		for k: String in days:

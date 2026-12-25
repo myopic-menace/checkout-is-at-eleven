@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "till", "goal": "Ask at the register", "sub": "Take a number. It's eleven.", "at": "@The Cashier", "do": _till},
 		{"id": "jars", "goal": "Get the things on the list", "sub": "One of each. Every aisle's got its own weather.", "at": ["jar0", "jar1", "jar2", "jar3"], "verb": "Take it", "do": _jar},
 		{"id": "pay", "goal": "Take them to the register", "at": "@The Cashier", "do": _pay},
-		{"id": "storm", "goal": "Catch the thunder", "sub": "It's not dangerous. It's only little. It's VERY cross.", "start": _spill, "live": func(dt: float) -> bool: return _loose != null and _loose.tick(dt), "bot": func() -> Vector3: return _loose.nearest() if _loose else you(), "arrow": func() -> Vector3: return (_loose.nearest() if _loose else you()) + Vector3(0, 1.8, 0), "do": _caught},
+		{"id": "storm", "goal": "Catch the thunder", "sub": "It's not dangerous. It's only little. It's VERY mad.", "start": _spill, "live": func(dt: float) -> bool: return _loose != null and _loose.tick(dt), "bot": func() -> Vector3: return _loose.nearest() if _loose else you(), "arrow": func() -> Vector3: return (_loose.nearest() if _loose else you()) + Vector3(0, 1.8, 0), "do": _caught},
 		{"id": "under", "goal": "Look under the umbrellas", "sub": "They've come out of the shelves with the noise. One of them's dripping.", "at": ["brolly0", "brolly1", "brolly2"], "verb": "Look under it", "do": _under},
 		{"id": "brian", "goal": "See what's under the shelf", "sub": "Something's sniffing.", "at": "@The Little Cloud", "do": _brian},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's in Homewares. It's under Drizzle.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -58,7 +58,7 @@ func build() -> void:
 	being("The Little Cloud", 44.0, 45.0, 40, 1.0); node("@The Little Cloud").visible = false
 	bed(28.0, 56.0, 0, "6aa8d8", true)
 	sock(91.0, 40.6)
-	lines = {"@The Little Cloud": [[["The Little Cloud", "I'm working. I'm WORKING. Look at the shade on that."]]], "@Aldo": [[["Aldo", "I'm browsing. Don't let them sell me a heatwave. I've GOT one."]], [["Aldo", "Excuse me. Sorry. ...It's another umbrella."]]], "@The Cashier": [[["The Cashier", "Unexpected drizzle in the bagging area."]]]}
+	lines = {"@The Little Cloud": [[["The Little Cloud", "I'm working. I'm WORKING. Look at the shade on that."]]], "@Aldo": [[["Aldo", "I'm browsing. Don't let them sell me a heatwave. I've GOT one."]], [["Aldo", "Excuse me. Sorry. ...It's another umbrella."]]], "@The Cashier": [[["The Cashier", "Unexpected drizzle in the bagging area."]], [["The Cashier", "You're not the usual one. We offered the usual one a chair, once. You'd have thought it was on FIRE."]]]}
 	fixes = {"@The Cashier": {"vacuum": [["The Cashier", "Excuse me! That's my BACK!"], "You give it back its back."], "iron": [["The Cashier", "Oh, that's lovely, actually. I've gone all cirrus."]]}, "@Aldo": {"spray": [["Aldo", "AHHH. AHHHHH. ...Lemon?"]], "iron": [["Aldo", "Don't come near me with that. I'm ALREADY DONE."]]}}
 
 
@@ -112,7 +112,7 @@ func _aldo(_id: String) -> void:
 	await g.talk(["Room 12's got a sliding door now. It goes \"shhhk\".", "It's a shop. It's the length of a town, and there's no roof on it, and every shelf has got weather in it, in jars, with the lids on tight."])
 	g.cam_back()
 	await g.talk([["Aldo", "Oh, thank goodness. Staff. I'm after a cloud."], ["You", "What sort?"], ["Aldo", "Small. To go over one man. I'm not greedy. I've been out in that sun nine days, and I only came on vacation to stop my wife worrying about me."], ["You", "Is she here?"],
-		["Aldo", "She's at home. She's having a lovely time. She's got the fan."], ["Aldo", "They say you can't just buy a cloud. You've got to have the ingredients. I went down one aisle, and I came out in a scarf."], ["Aldo", "And mind the umbrellas. Somebody keeps leaving them open, right where I'm standing. I've had to walk round every one."]])
+		["Aldo", "She's at home. She's having a lovely time. She's got the fan."], ["Aldo", "They say you can't just buy a cloud. You've got to have the ingredients. I went down one aisle, and I came out in a scarf."], ["Aldo", "And mind the umbrellas. Somebody keeps leaving them open, right where I'm standing. I've had to walk around every one."]])
 
 
 func _till(_id: String) -> void:
@@ -159,7 +159,7 @@ func _under(id: String) -> void:
 func _brian(_id: String) -> void:
 	g.cam(node("@The Little Cloud"), 12.0)
 	await g.talk(["It's a cloud. It's about as big as an armchair. There's a sticker on it, and the sticker's got another sticker on it, and that one says REDUCED.", ["The Little Cloud", "..."], ["You", "Hello."], ["The Little Cloud", "I'm not really for sale. I'm only on the system."], ["The Little Cloud", "I'm meant to be for picnics. For RUINING them. I can't do it. They look so sad about the sandwiches."],
-		["The Little Cloud", "So I put them out an umbrella first. Then I wait till they're under it. Then I could do it, and nobody'd MIND."], ["You", "The umbrellas are YOU?"], ["The Little Cloud", "I've put out eleven for that man. He's walked round every one. He says \"excuse me\" to them."],
+		["The Little Cloud", "So I put them out an umbrella first. Then I wait till they're under it. Then I could do it, and nobody'd MIND."], ["You", "The umbrellas are YOU?"], ["The Little Cloud", "I've put out eleven for that man. He's walked around every one. He says \"excuse me\" to them."],
 		["You", "He's been in the sun for nine days. I think he'd LIKE to be rained on."], ["The Little Cloud", "On PURPOSE?"]])
 	var i := await g.ask("The Little Cloud", "What if I'm not the right size?", ["\"You're one man wide.\"", "\"He's not fussy. Look at his shorts.\"", "\"He's been asking for you by name. He just doesn't know it.\""])
 	await g.talk([["The Little Cloud", ["I AM one man wide. I've measured. I never knew what it was FOR.", "...Those are very big shorts for somebody who's not fussy.", "What's my name?"][i]]])
@@ -171,7 +171,7 @@ func _brian(_id: String) -> void:
 	_lift_off()
 	g.cam(Vector3(71, 4, 50), 30.0)
 	await g.wait(1.6)
-	await g.talk(["Every umbrella in the shop goes up at once. There's a surprising number. They're all round him. They've been all round him for hours.", ["Aldo", "..."], ["Aldo", "She does that. My wife. She holds it over ME, and she gets wet."], ["Aldo", "I don't think I'd ever noticed it was UP."]])
+	await g.talk(["Every umbrella in the shop goes up at once. There's a surprising number. They're all around him. They've been all around him for hours.", ["Aldo", "..."], ["Aldo", "She does that. My wife. She holds it over ME, and she gets wet."], ["Aldo", "I don't think I'd ever noticed it was UP."]])
 	g.cam_back()
 	await g.talk([["Aldo", "I'm going to call you Brian."], ["The Little Cloud", "(thunder, very small, and extremely happy)"]])
 	Sound.play("boom", -14.0, 1.8)

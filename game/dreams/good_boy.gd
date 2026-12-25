@@ -119,7 +119,7 @@ func _hello(_id: String) -> void:
 
 func _ball(id: String) -> void:
 	Sound.play("squeak")
-	await g.talk({"ball_first": [["Biscuit", "THE FIRST BALL! I was SMALL. It was BIGGER THAN ME. I bit it and it was STILL A BALL."]], "ball_good": [["Biscuit", "This is the good ball. I don't know why. It KNOWS why."]],
+	await g.talk({"ball_first": [["Biscuit", "THE FIRST BALL! I was SMALL. It was BIGGER THAN ME. I bit it and it was STILL A BALL."]], "ball_good": [["Biscuit", "This is the good ball. I don't know why. It KNOWS why."], ["Biscuit", "I buried it ONCE. I dug and I dug and then the ground said OW."], ["You", "The ground did?"], ["Biscuit", "It was a NICE ow. It was ASLEEP. I put it all back."]],
 		"ball_couch": [["Biscuit", "It went under the couch. For a YEAR. I could SEE it. I told EVERYBODY."], ["You", "How long were you lying there?"], ["Biscuit", "A YEAR."]]}[id])
 
 
@@ -184,7 +184,7 @@ func _tickle(_id: String) -> void:
 		var n := node("letter%d" % i)
 		slide(n, Vector3(n.position.x, 0, n.position.z), 0.5 + i * 0.22)
 	await g.wait(2.6)
-	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) KNEW IT!"], "He goes round the garden eleven times. Then he goes round his basket three times, and lies down."])
+	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) KNEW IT!"], "He goes around the garden eleven times. Then he goes around his basket three times, and lies down."])
 	g.cam_back()
 
 
