@@ -97,7 +97,7 @@ func _rng(k := 0) -> RandomNumberGenerator:
 	return rng
 
 
-func _at() -> Vector3: return s.town.p.spots["door%d" % _room]
+func _at() -> Vector3: return Town.outside(_room)
 func _out() -> Vector3: return Vector3(0, 0, 1) if _room > 4 else Vector3(1, 0, 0)
 func _along() -> Vector3: return Vector3(1, 0, 0) if _room > 4 else Vector3(0, 0, 1)
 

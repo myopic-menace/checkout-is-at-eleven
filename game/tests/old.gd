@@ -18,12 +18,30 @@ func _ready() -> void:
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	for i in 20: await get_tree().process_frame
+	if part[0] == 0: _names("--write" in OS.get_cmdline_user_args())
 	var l := Array(DirAccess.get_files_at(dir)).filter(func(f: String) -> bool: return f.ends_with(".json"))
 	for i in l.size():
 		if i % int(part[1]) == int(part[0]): await _open(dir + "/" + l[i], l[i])
 	for f in DirAccess.get_files_at("user://"): if f.begins_with("old"): DirAccess.remove_absolute("user://" + f)
 	print("OLD PASSED, %d of them" % l.size() if bad == 0 and not l.is_empty() else "OLD FAILED: %d" % bad)
 	get_tree().quit(1 if bad > 0 or l.is_empty() else 0)
+
+
+## Every step there's ever been, in tests/old/steps.txt. A saved game only knows where it was by the name of one, and if that's gone it
+## starts the whole story again, so whatever's in the list has to be here still, or in Story.WAS. --write puts the new ones in.
+func _names(write: bool) -> void:
+	g.story._hand_out()
+	var now := {}
+	for st: Dictionary in g.story.steps: now[st.id] = true
+	for k: String in Nights.ORDER: for st: Dictionary in g.story.nights.dreams[k].steps(): now["x_%s_%s" % [k, st.id]] = true
+	var was := FileAccess.get_file_as_string("res://tests/old/steps.txt").split("\n", false)
+	for id: String in was:
+		if now.has(id) or now.has(Story.WAS.get(id, "")): continue
+		bad += 1
+		print("WRONG a saved game could be at %s, and there's no such step any more. Story.WAS says where it carries on from" % id)
+	var new := now.keys().filter(func(id: String) -> bool: return not id in was)
+	if not new.is_empty(): print("NEW STEPS, for steps.txt: ", ", ".join(new))
+	if write: FileAccess.open("res://tests/old/steps.txt", FileAccess.WRITE).store_string("\n".join(Array(was) + new) + "\n")
 
 
 func _open(from: String, called: String) -> void:

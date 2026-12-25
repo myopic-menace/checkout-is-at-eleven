@@ -142,6 +142,16 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 2: m.box(v(0, 0.72 + i * 0.2, -0.28), v(2.0, 0.15, 0.05), Color("c03a3a"), 1)
 			for x: float in [-0.8, 0.8]: m.box(v(x, 0.24, 0), v(0.08, 0.48, 0.5), INKY).box(v(x, 0.7, -0.31), v(0.08, 0.6, 0.05), INKY)
 			m.box(v(0, 0.9, -0.24), v(0.42, 0.1, 0.02), GOLD, 0, 0.5).soft(v(-0.7, 0.6, 0.02), v(0.32, 0.24, 0.3), 0.05, Color("5a3a2a"))
+		"m_payphone": # on a post, under a small roof, like a bird table for one bird
+			m.size = v(0.8, 2.3, 0.7)
+			m.cyl(v(0, 0.02, 0), 0.34, 0.28, 0.08, Color("8a8a94")).bar(v(0, 0, -0.1), v(0, 1.0, -0.1), 0.07, Color("9aa0a8"))
+			m.soft(v(0, 1.45, -0.22), v(0.84, 1.1, 0.1), 0.04, Color("2a7a72"))
+			for x: float in [-0.4, 0.4]: m.soft(v(x, 1.5, 0.02), v(0.06, 1.0, 0.5), 0.03, Color("7ac0b8"))
+			m.soft(v(0, 2.08, 0.02), v(0.96, 0.24, 0.66), 0.06, Color("c86a3a")).say(v(0, 2.08, 0.36), v(0, 0, 0), "TELEPHONE", 0.13, Color("fff0d0"))
+			m.soft(v(0.04, 1.42, -0.1), v(0.42, 0.62, 0.2), 0.04, Color("32323c")).box(v(0.1, 1.44, 0.01), v(0.2, 0.24, 0.02), Color("c8ccd4")).box(v(0.1, 1.66, 0.01), v(0.2, 0.06, 0.02), Color("ffe8a0"), 0, 1.0)
+			for i in 9: m.box(v(0.04 + (i % 3) * 0.06, 1.5 - (i / 3) * 0.07, 0.025), v(0.04, 0.045, 0.02), Color("5a5a66"))
+			m.bar(v(-0.11, 1.6, 0.05), v(-0.11, 1.28, 0.05), 0.035, Color("1c1c24")).ball(v(-0.11, 1.61, 0.07), v(0.06, 0.05, 0.06), Color("1c1c24")).ball(v(-0.11, 1.27, 0.07), v(0.06, 0.05, 0.06), Color("1c1c24"))
+			m.light(v(0, 1.95, 0.25), Color("ffe0a0"), 1.3, 3.6)
 		"m_box": # it only rings when somebody means it
 			m.size = v(1.0, 2.4, 1.0)
 			m.box(v(0, 0.06, 0), v(1.05, 0.12, 1.05), INKY).box(v(0, 2.4, 0), v(1.1, 0.26, 1.1), Color("c02a2a")).box(v(0, 2.38, 0.56), v(0.8, 0.15, 0.02), Color("fff0d0"), 0, 1.2).say(v(0, 2.38, 0.575), v(0, 0, 0), "JUST TO SAY HELLO", 0.095, INKY)

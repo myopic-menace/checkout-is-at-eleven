@@ -54,7 +54,7 @@ func _ready() -> void:
 
 
 const LIST := ["title", "title2", "saved", "naming", "pause", "settings", "buttons", "credits", "maker", "said", "remind", "bag0", "bag1", "bag2", "bag3", "card", "board", "motel", "field", "calendar",
-	"bed", "bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all", "bed_quick", "bed_sweep", "bed_roll", "carry", "stoke", "ease", "ease_face", "tone", "hush", "hush_guests", "horn", "tucked", "lull", "shaft", "shaft_calls", "shaft_top", "buzz", "wobbly", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cabinet", "cocoa", "cocoa2", "arrivals", "moved"]
+	"bed", "bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all", "bed_quick", "bed_sweep", "bed_roll", "carry", "stoke", "theory_water", "theory_pillow", "theory_chair", "ease", "ease_face", "tone", "hush", "hush_guests", "horn", "tucked", "lull", "shaft", "shaft_calls", "shaft_top", "buzz", "wobbly", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cabinet", "cocoa", "cocoa2", "arrivals", "moved"]
 
 
 ## Somebody who's been at it for months: long names, full shelves, everything open.

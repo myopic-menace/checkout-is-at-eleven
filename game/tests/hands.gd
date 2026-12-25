@@ -113,8 +113,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, harder, doorsteps]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, calling, harder, doorsteps]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1730,6 +1730,78 @@ func off_and_on() -> void:
 
 
 ## Stopping in awkward places, and nothing being lost or left behind by it.
+## The three reasons everybody dreams here, whose goes in the paper, who's come for tomorrow, and the telephone in the lot.
+func calling() -> void:
+	await jump("why")
+	for q: Array in [["@Bev", "water"], ["@Gil", "pillow"], ["@Dr. Lindqvist", "chair"]]:
+		if not g.place.things.has(q[0]): g.story.town.settle()
+		await beside(q[0])
+		await press(JOY_BUTTON_A)
+		for i in 120:
+			if page() is Theory: break
+			await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+		var th := page() as Theory
+		check(th != null and th.which == q[1], "%s has got something for you to do" % q[0])
+		if th == null: return
+		await frames(70)
+		if q[1] == "water": # too much, and then just right
+			down(JOY_BUTTON_A, true)
+			for i in 400: if th.n == 0: await frames(1)
+			down(JOY_BUTTON_A, false)
+			check(th.n == 1 and not th.ended, "a glass that's been spilled can be filled again")
+			await frames(140)
+			down(JOY_BUTTON_A, true)
+			for i in 400: if th.level < Theory.LINE: await frames(1)
+			down(JOY_BUTTON_A, false)
+		for i in 900:
+			if not is_instance_valid(th) or th.ended: break
+			match q[1]:
+				"pillow": await press(JOY_BUTTON_A)
+				"chair": down(JOY_BUTTON_A, th.wait <= 0.0)
+			await frames(6)
+		down(JOY_BUTTON_A, false)
+		check(not is_instance_valid(th) or th.ended, "and it can be done (%s)" % q[1])
+		await frames(150)
+		await read_on()
+	check(G.step_id == "theory", "then Pim wants to know")
+	await beside("@Pim")
+	await press(JOY_BUTTON_A)
+	for i in 90:
+		if g.ui._asking: break
+		await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+	await frames(30)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(G.step_id == "otis" and int(G.flags.get("theory", -1)) == 1, "and it's gone in the paper (%s %s)" % [G.step_id, G.flags.get("theory")])
+	check(g.place.folk.has("Odette") and g.place.folk.has("Professor Abara"), "tomorrow's guests are waiting for their keys")
+	G.day = 2
+	check(Days.FRONT[1] in g.story.days.news() and g.story.days.lines("Gil")[0] == Days.NEXT.Gil[1], "and the next day everybody's read it")
+	check(g.story.calls.waiting() == 0, "nobody calls on day two")
+	await jump("yawns")
+	G.day = 3
+	g.story.town.settle()
+	check(g.story.calls.waiting() == 3 and "payphone" in g.story.town.errands() and not g.place.things.has("truck") == (G.day > 3), "on day three the telephone rings, and it's in the notes")
+	await beside("payphone")
+	await snap("payphone")
+	await press(JOY_BUTTON_A)
+	for i in 90:
+		if g.ui._asking: break
+		await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+	await frames(30)
+	check(g.ui._asking, "somebody asks you something")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(int(G.flags.get("said_3", -1)) == 1 and is_equal_approx(G.tips, 0.1) and g.story.calls.waiting() == 0 and G.step_id == "yawns", "you tell him, and that's a dime, and the story's where it was")
+	check(g.story.calls._heard(Calls.SAID[9][0], 9).has(Calls.SINCE[9][2][0]) and g.story.calls._heard("BISCUIT", 12) == Calls.SINCE[12][4], "what you said is remembered, and so is a call that was missed")
+	await beside("payphone")
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(g.busy == 0 and is_equal_approx(G.tips, 0.1), "after that it's only a telephone")
+	for k: int in Calls.DAYS: check(Calls.SAID.has(k) and Calls.SAID[k][2].size() == Calls.SAID[k][3].size() and (not Calls.SINCE.has(k) or Calls.SINCE[k].size() == 5 and Calls.DAYS.has(Calls.SINCE[k][0])), "day %d's call has an answer to everything" % k)
+
+
 func resting() -> void:
 	await jump("rest")
 	G.day = Days.DONE
