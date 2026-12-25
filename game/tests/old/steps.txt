@@ -435,3 +435,11 @@ x_you_night
 x_you_hall
 x_you_bye
 theory
+breakfast_little
+breakfast_late
+breakfast_serve
+opera_pants
+opera_second
+jelly_loud
+choir_ears
+weather_under
