@@ -92,7 +92,7 @@ func _night(id: String) -> void:
 	g.put_you(HER + Vector3(2.75, 0, 0.3), 270.0)
 	g.you.pose = "hold"
 	park(Vector3(71.8, 0, 54.6), 270)
-	g.cam(Vector3(66.8, 0.4, 58.2), 6.6)
+	g.cam(Vector3(67.7, 0.2, 59.1), 7.4)
 	await g.ui.fade(0.0, 0.4)
 	await g.talk([["Dr. Lindqvist", "So. We are alone. There is you, and there is me. You take hold of the far end, and when I look at you, you..."], ["Dr. Lindqvist", "...What is THAT?"]])
 	await g.ui.fade(1.0, 0.25)
@@ -102,7 +102,7 @@ func _night(id: String) -> void:
 	await g.ui.fade(0.0, 0.25)
 	await g.talk([["Mavis", "We heard that there wasn't a moose, dear. We've come to not see it."], ["Dr. Lindqvist", "You should all be in BED."], ["Doris", "We've brought it with us."], "They have. They've each got a pillow. Pim's got a pillow, a pencil and a net.",
 		["Dr. Lindqvist", "(to you) If they boo, YOU are the moose."], "She breathes in. There's a great deal of it. You take hold of the other end."])
-	g.cam(Vector3(66.8, 0.4, 57.8), 6.0)
+	g.cam(Vector3(67.6, 0.3, 58.8), 7.4)
 	await g.play(Slide.new({}))
 	for q: Array in EARS: if p.folk.has(q[0]): p.folk[q[0]].pose = "asleep"
 	await g.talk(["It goes down, and it sits there. And then there isn't any more of it. That's how it goes.", "Nobody claps."])

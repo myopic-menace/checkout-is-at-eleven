@@ -402,6 +402,7 @@ func _favors() -> void:
 	if G.hour < 18.5: G.hour = 21.0
 	else:
 		G.hour = 9.0
+		_was[1] = 0.0 # it's tomorrow
 		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
 		tried["days"] = tried.get("days", 0) + 1
 	f.again()
