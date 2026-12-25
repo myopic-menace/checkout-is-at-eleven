@@ -325,7 +325,7 @@ func _open(g: Game, what: String) -> void:
 			while fr.t < Hark.Far.FIRST[nf] + Hark.Far.EVERY[nf] + 0.9: await get_tree().process_frame
 			fr.marks = fr.about(fr.t - 0.9, 0.7)
 		"hark", "hark_two":
-			var hk := Hark.new({"which": "pool" if what == "hark" else "vending", "heard": 0 if what == "hark" else 2})
+			var hk := Hark.new({"which": "pool" if what == "hark" else "icebox", "heard": 0 if what == "hark" else 2})
 			g.play(hk)
 			for k in 60: await get_tree().process_frame
 			hk.count = 7.4

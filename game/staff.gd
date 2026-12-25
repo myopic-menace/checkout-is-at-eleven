@@ -269,7 +269,7 @@ func _woken(_id: String) -> void:
 	g.cam(Vector3(66, 0, 42), 34.0)
 	Sound.play("boom", -4.0, 0.5)
 	g.stage.shake = 1.0
-	await g.talk(["It starts at the gas pump end, and it goes right the way along, under everybody's shoes. FZZZZZZZZZZ.", "And Main Street wiggles its toes.", "Only a bit. About four feet. The diner goes up and comes down, and the pie case goes \"ting\".", ["Bev", "Nobody SPILLED! Did you see that? Nobody SPILLED!"], "There's a sigh, from everywhere. Somebody's got the last boot off.",
+	await g.talk(["It starts at the bus stop end, and it goes right the way along, under everybody's shoes. FZZZZZZZZZZ.", "And Main Street wiggles its toes.", "Only a bit. About four feet. The diner goes up and comes down, and the pie case goes \"ting\".", ["Bev", "Nobody SPILLED! Did you see that? Nobody SPILLED!"], "There's a sigh, from everywhere. Somebody's got the last boot off.",
 		["Mavis", "Well, I think that's the best dance we've ever had."], ["Leon", "Same time tomorrow?"], "And then the road goes \"pop\"."])
 	g.postcard()
 	_toe_out()
@@ -390,14 +390,14 @@ func _mae(_id: String) -> void:
 		"She holds out a ladle. There's a snow globe in it.", ["Mae", "Careful. It's hot."], "There's somebody in there, waving. It might be a leek."])
 	g.give("globe_garden")
 	g.tip(6.0)
-	await g.talk([["Mae", "I've written it down. The recipe. It's on the wall, by the hatch. It just says, \"LOOK WHO IT IS\"."]])
+	await g.talk([["Mae", "I've written it down. The recipe. It's on the wall, by the stove. It just says, \"LOOK WHO IT IS\"."]])
 
 
 func _bev(_id: String) -> void:
 	await g.talk([["Bev", "I had BREAKFAST, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was saying."], ["Bev", "Here. That's yours, it's still warm, and don't you dare tip me. I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
 	g.give("globe_orbit")
 	g.tip(9.99)
-	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."], "The hatch goes up an inch.", ["Mae", "You eat?"], ["Bev", "I ate. SITTING. You?"], ["Mae", "...Two bowls."], "They look at each other as if they've both been caught."])
+	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."], "There's a clank from the stove. Mae's put the ladle down.", ["Mae", "You eat?"], ["Bev", "I ate. SITTING. You?"], ["Mae", "...Two bowls."], "They look at each other as if they've both been caught."])
 
 
 func _list9(_id: String) -> void:

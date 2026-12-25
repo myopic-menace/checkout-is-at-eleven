@@ -40,8 +40,8 @@ func steps() -> Array:
 	out += _dream("luggage")
 	out += [
 		{"id": "odette", "goal": "See Odette off", "sub": "She's got one ear to the ground. She says it's about an earring.", "at": "@Odette", "cart": true, "day": 2, "hour": 11.0, "do": _odette},
-		{"id": "linda", "goal": "Help Dr. Lindqvist", "sub": "She's outside the clinic, looking at the floor.", "at": "@Dr. Lindqvist", "hour": 14.5, "do": _linda},
-		{"id": "measure", "goal": "Listen to the ground", "sub": "It's going up and down, and it isn't weather. The pool, the wall by Room 12, and the edge.", "at": ["pool", "vending", "look"], "verb": "Listen", "do": _measure},
+		{"id": "linda", "goal": "Help Dr. Lindqvist", "sub": "She's in the clinic, looking at the needles.", "at": "@Dr. Lindqvist", "hour": 14.5, "do": _linda},
+		{"id": "measure", "goal": "Listen to the ground", "sub": "It's going up and down, and it isn't weather. The pool, the wall by Room 12, and the edge.", "at": ["pool", "icebox", "look"], "verb": "Listen", "do": _measure},
 		{"id": "breath", "goal": "Tell Dr. Lindqvist", "sub": "She's going to want to sit down. She'll want you to sit down, too.", "at": "@Dr. Lindqvist", "do": _breath},
 		{"id": "book", "goal": "Look in the old register", "sub": "If somebody was here before the dreams were, they signed in. It's on the desk in the lobby. Otis is on.", "at": "register", "verb": "Read it", "hour": 20.5, "do": _book},
 		{"id": "sleep2", "goal": "Go to bed", "sub": "Otis says to sleep tight. He says it like you might not.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
@@ -82,6 +82,7 @@ func guests() -> Dictionary:
 		"odette": here.Odette = [34.0, 15.6, 30]
 		"theo": here.Theo = [15.2, 19.4, 60]
 		"iggy": here.Iggy = [41.4, 17.0, 30]
+		"linda", "measure", "breath": here["Dr. Lindqvist"] = [83.0, 12.4, 0] # she said she'd sit there and be excited
 		"ask": here.Maureen = [90.2, 33.4, 90]
 	s.week.guests(here)
 	s.later.guests(here)
@@ -289,19 +290,19 @@ func _odette(_id: String) -> void:
 
 
 func _linda(_id: String) -> void:
-	await g.talk([["Dr. Lindqvist", "Look. Look at the needles. Eight machines. I unplugged seven. They are all still drawing."], ["Dr. Lindqvist", "Very slow. Up for eleven seconds, down for eleven seconds. It is not weather. It is not trucks. What goes up and down for eleven seconds?"],
+	await g.talk([["Dr. Lindqvist", "Look. Look at the needles. There are eight. I unplugged seven. They are all still drawing."], ["Dr. Lindqvist", "Very slow. Up for eleven seconds, down for eleven seconds. It is not weather. It is not trucks. What goes up and down for eleven seconds?"],
 		["You", "The pool."], ["Dr. Lindqvist", "The...?"], ["Dr. Lindqvist", "Take this. It is a glass. You put it on the ground and you put your ear on the glass. Science was once very cheap."], ["Dr. Lindqvist", "The pool. The wall by Room 12. And the edge. Go, go, I will sit here and be excited."]])
 
 
 func _measure(id: String) -> void:
 	await g.talk({"pool": ["You put the glass to the tiles, and your ear to the glass."],
-		"vending": ["The wall between Room 10 and Room 12 is about as wide as a wall.", "You put the glass to it."],
+		"icebox": ["The wall between Room 10 and Room 12 is about as wide as a wall.", "You reach past the ice machine, and you put the glass to it."],
 		"look": ["There's warm air coming up, at the edge. It lifts your hair."]}[id])
-	g.cam({"pool": Vector3(31, 0, 26), "vending": Vector3(46, 1, 15), "look": Vector3(94, 0, 33)}[id], 8.0)
-	await g.play(Hark.new({"which": id, "heard": ["pool", "vending", "look"].filter(func(q: String) -> bool: return G.did("measure:" + q)).size()}))
+	g.cam({"pool": Vector3(31, 0, 26), "icebox": Vector3(42, 1, 15), "look": Vector3(94, 0, 33)}[id], 8.0)
+	await g.play(Hark.new({"which": id, "heard": ["pool", "icebox", "look"].filter(func(q: String) -> bool: return G.did("measure:" + q)).size()}))
 	match id:
 		"pool": await g.talk(["Eleven up. Eleven down. The water climbs a tile, and then it climbs back.", ["Leon", "It does that. I've stopped timing my laps."]])
-		"vending": await g.talk(["It's a very big room.", "In the wall."])
+		"icebox": await g.talk(["It's a very big room.", "In the wall."])
 		"look": await g.talk(["Your hair comes back down.", "It smells of clean sheets."])
 	g.cam_back()
 
@@ -376,7 +377,7 @@ func _ask11(_id: String) -> void:
 	g.cam(Vector3(97, 0, 27), 30.0)
 	var said := -1
 	for go in 3:
-		said = await g.ask("Maureen", ["Go on, then. You've been listening to walls all week. What do they look like to you?", "They do, a bit. Look again. Look at the way they go down together, at the far end.", "Warmer. What've YOU got, at the end of the bed, when you're lying in it?"][go], [["Knees.", "A pair of hats.", "Bread."], ["Knees.", "Two people in a tent."], ["Knees."]][go])
+		said = await g.ask("Maureen", ["Go on, then. You've been listening to walls for two days. What do they look like to you?", "They do, a bit. Look again. Look at the way they go down together, at the far end.", "Warmer. What've YOU got, at the end of the bed, when you're lying in it?"][go], [["Knees.", "A pair of hats.", "Bread."], ["Knees.", "Two people in a tent."], ["Knees."]][go])
 		if said == 0: break
 	Sound.play("hum", -4.0, 0.4)
 	g.stage.shake = 0.25
@@ -474,6 +475,7 @@ const TALK := {
 func lines(who: String) -> Array:
 	if G.day >= DONE: return After.lines(who)
 	if G.day == 2 and NEXT.has(who) and G.flags.has("theory"): return [NEXT[who][int(G.flags.theory)]] + TALK[who][2]
+	if G.day == 14 and not s.past("wave") and Finale.COMING.has(who): return Finale.COMING[who]
 	for t: Dictionary in [TALK, Week.TALK, Later.TALK, Staff.TALK, Finale.TALK]:
 		if t.get(who, {}).has(G.day): return t[who][G.day]
 	return ["Mm."]

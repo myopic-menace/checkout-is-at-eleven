@@ -128,7 +128,7 @@ func build() -> Place:
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
-	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
+	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0, {}, {"id": "icebox", "name": "The ice machine", "free": true, "look": "ICE. It hums when nobody's about. It thinks that nobody's about."})
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
 	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. There's a goat up there. He looks as if he knows something."})
@@ -339,9 +339,18 @@ func truck(there: bool) -> void:
 	if there and p.grid.region.size.x > 0: p._mark_paths()
 
 
+## Gerald's, in the diner. It's out on loan from when you've asked for a big glass till Room 11's finished with it.
+func tank(there: bool) -> void:
+	if there == p.things.has("gerald"): return
+	if there: p.put("fishtank", 67.3, 25.6, 0, {}, {"id": "gerald", "name": "Gerald", "look": "He's a goldfish. He goes to the end, and he looks at you, and he goes back to tell somebody."})
+	else: p.remove("gerald")
+	if there and p.grid.region.size.x > 0: p._mark_paths()
+
+
 ## Puts everybody where they'd be by now.
 func settle(walked := false) -> void: # `walked`: whoever you can see walks to wherever it is
 	if p == null or not is_instance_valid(p): return
+	tank(not s.past("glass") or s.past("hall4"))
 	truck(G.day == 1 or G.day >= Days.DONE and G.flags.get("rooms", []).any(func(q: Dictionary) -> bool: return q.key == "breakfast"))
 	s.cabins.settle()
 	s.nights.dress()

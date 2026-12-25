@@ -100,7 +100,7 @@ func tick(_dt: float) -> void: pass
 
 func _thirteen(_id: String) -> void:
 	await g.talk([["You", "It heard them. They sang the next line."], ["Maureen", "I know. My windows sang it. I was in the bath."], ["You", "They're close, Maureen."], ["Maureen", "Lou's been on the roof with the big glasses. There's a hill the far side of Kansas that wasn't there on Sunday. It's got its sleeves rolled up."],
-		"She isn't wringing her hands. She's got them flat on the desk. She's looking at them.", ["Maureen", "Two to go, on that list. And we've only got the six of us left who've not had a night in one. I drew up a schedule. I was going to put myself last."], ["You", "Are you scared?"], ["Maureen", "Do you know, I'm so tired of it that I can't tell."],
+		"She isn't wringing her hands. She's got them flat on the desk. She's looking at them.", ["Maureen", "Two to go, on that list. And we've only got the five of us left who've not had a night in one. I drew up a schedule. I was going to put myself last."], ["You", "Are you scared?"], ["Maureen", "Do you know, I'm so tired of it that I can't tell."],
 		["Maureen", "Pim's in 2. I read out the rules, and I got as far as \"no running\". And Nell's in 3. She's put a card on the switchboard. It says, \"SORT IT OUT AMONG YOURSELVES.\""]])
 
 
@@ -177,7 +177,7 @@ func _listen(id: String) -> void:
 
 
 func _list10(_id: String) -> void:
-	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're CROSS."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
+	await g.talk(["This one goes right across the ceiling, from the door to the desk. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're CROSS."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
 		["Otis", "And it isn't only them, is it? It's all of us. What do we say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
@@ -536,11 +536,31 @@ func news() -> Array:
 		15: ["THE YAWNER. There's only one thing in it today.", "IT'S TODAY.", "(The rest of the page has been left for you to write on.)"]}[G.day]
 
 
+## Day fourteen, till sundown: it's only a hat, a long way off, and nobody's met whoever's under it.
+const COMING := {
+	"Walt": ["There's a hat, out past the county line. I've gone and moved my ladder. It'd only be in the way."],
+	"Kit": ["I can see the hatband. I've looked at it through the bottom of a snow globe. It's still a hatband."],
+	"Gil": ["I've got a question for it, when it gets here. I've been practicing. You've got to shout, but NICELY."],
+	"Lou": ["It's stopping for every gate. I can see the hat stop. It's shutting them after it."],
+	"Doris": ["That's a good hat, dear. That's a hat that's been slept in."],
+	"Pim": ["I've got ONE question. I've been cutting it down since breakfast. It has to be a question you can SHOUT."],
+	"Mavis": ["I've put my good shawl on, dear. You never know who's coming to supper."],
+	"Leon": ["I've been waving my goggles since six. You've got to give a hat that size some time."],
+	"Flo": ["I'm timing it. It does the whole of a county, and then it stands there and gets its breath back. So do I."],
+	"Aldo": ["There's a shadow on the way. A BIG one. I've never looked forward to a shadow so MUCH!"],
+	"June": ["It's late. I've written down how late. I've had to borrow a pencil."],
+	"Reggie": ["I've seen the hat. I've changed twice. I will NOT be caught in a cardigan."],
+	"Vera": ["I've left the last page in the typewriter. I'm not touching it till I've seen who it is."],
+	"Imani": ["I'm going to tell it a joke. I've picked the one. It's got to be a joke that works from a mile OFF."],
+	"Sol": ["(whispering) There's a hat coming, and there's something asleep in the hatband. I'd know that shape anywhere."],
+	"Burt": ["I've washed my car. There's somebody coming, and I'd like it to be noticed."]}
+
+
 const TALK := {
 	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["I've had the vacancy sign on for thirty years. I'm wondering if it's big enough."], 15: ["Look at my hands. Look. Nothing in them."]},
 	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Afternoon! Good afternoon! I've only ever read about those."], 15: ["I've put the kettle on. I didn't know what else you did."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from TULSA. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
-	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked around my shed. It could've walked on it. It went around."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
+	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["There's one weed growing, out past the road. It could've stepped on it. It went around."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's the bandstand."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},
 	"Bev": {13: ["There's a cup out on the end of the counter, hon. A big one. In case."], 14: ["The forks have stopped pointing, hon. They don't need to."], 15: ["I'm not saying goodbye to anybody. I'm saying what I always say. See you in the morning, hon."]},
 	"Kit": {13: ["I've been trying to do a postcard of it. I can't get it all in. I've got an ankle."], 14: ["There's a bird's nest in that hatband. With BIRDS."], 15: ["I'm not keeping anything of today. I'm just going to have it."]},
@@ -551,7 +571,7 @@ const TALK := {
 	"Pim": {13: ["I've got a HEADLINE. I'm not SAYING. It's the best one there's EVER been."], 14: ["I interviewed it. I shouted, \"HOW WAS THE WALK?\" It said, \"LONG.\" That's a QUOTE."], 15: ["I'm not writing today down. I'm LOOKING at it. I'll write it down TOMORROW."]},
 	"Mavis": {13: ["I knew that second verse, dear. I'd just thought I'd made it up.", "I'd dropped my teeth in the ice machine, dear. And Maureen said, \"We're so glad you stopped here.\" I haven't left since."], 14: ["It winked at me. I'm eighty-one. I've still GOT it."], 15: ["I won't be a bit of trouble. I shall just lie here and be glad."]},
 	"Leon": {13: ["Pool's got two tides in it now. They're saying hello."], 14: ["I waved my goggles. It waved a barn. It put it back."], 15: ["I'm going to float. If the whole valley scoots over, I want to be the last to know."]},
-	"Flo": {13: ["Somebody who walked to BOTH OCEANS. I've got so many questions. They're all about boots."], 14: ["Its laces were undone. I did one. It took me all day."], 15: ["I always thought the good bit was getting there. It's when you get your boots off."]},
+	"Flo": {13: ["Somebody who walked to BOTH OCEANS. I've got so many questions. They're all about boots."], 14: ["One of its laces is undone. I've offered. It'd take me all day."], 15: ["I always thought the good bit was getting there. It's when you get your boots off."]},
 	"Aldo": {13: ["Brian won't come down. He says he wants to be FIRST to say hello!"], 14: ["She's put the big umbrella up. The BEACH one. She said, \"It'll want some shade, a head like that.\" I love her SO MUCH!"], 15: ["We've got one bed, and one cloud, and one hot water bottle, and I'm not sore ANYWHERE!"]},
 	"June": {13: ["I have rated the tremor. I've put \"considerate\"."], 14: ["Punctuality: poor. Everything else: I had to buy a longer pencil."], 15: ["I'm not going to mark tonight. I'm going to be in it."]},
 	"Reggie": {13: ["One hears that it's wearing a HAT. At LAST. Somebody one can talk to."], 14: ["It raised its hat to me. I raised mine. I've never been so outdone in my life. I was THRILLED."], 15: ["White tie. With slippers. I believe that's correct."]},
@@ -559,5 +579,5 @@ const TALK := {
 	"Dotty": {13: ["The sheep's packed a bag, dear. It's got a toothbrush in it."], 14: ["Stay up late, dear? Tonight? I've had a nap specially. I've had FOUR."], 15: ["I've been asleep for the good bit all my life. I'm going to be asleep for this one too. But on PURPOSE."]},
 	"Imani": {13: ["It's got a LAUGH, the one that's coming! You can hear it! It's about a mile WIDE!"], 14: ["I told it the one about the big fellow. It said, \"I KNOW him.\" HA! It said it KNEW him!"], 15: ["I'm not going to laugh. It's a solemn... don't LOOK at me. Look at the GOOSE. It's got a NIGHTCAP."]},
 	"Sol": {13: ["(whispering) They've all lined up along the road. Every pillow in the county. They're facing east."], 14: ["(whispering) There was one asleep in the hatband. It's got its foot over its face. I'm never going to be this happy again. I said that on Friday."], 15: ["(whispering) We've got one each, tonight. Nobody asked them. They just CAME."]},
-	"Burt": {13: ["I was asked to complain about the noise. I said, what noise? That's somebody coming HOME."], 14: ["It trod on my car. It left a NOTE. I've had it laminated."], 15: ["I've brought my own pillow. I'm not saying there's anything wrong with yours. I'm sharing."]},
+	"Burt": {13: ["I was asked to complain about the noise. I said, what noise? That's somebody coming HOME."], 14: ["It blew dust on my car. It sent a NOTE. I've had it laminated."], 15: ["I've brought my own pillow. I'm not saying there's anything wrong with yours. I'm sharing."]},
 	"Cal": {13: ["Zzz."], 14: ["Zzz. (He's smiling.)"], 15: ["Zzz. Told you. Zzz."]}}
