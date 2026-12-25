@@ -164,7 +164,7 @@ func _board(_id: String) -> void:
 
 func _haul(id: String) -> void:
 	Sound.play("splash", -4.0, 1.3)
-	await g.talk({"min0": ["It's the minute you had to yourself on Tuesday. It's still warm."], "min1": ["It's the one before the bus came."], "min2": ["This one's wet through. It's somebody's \"I'll be with you in a minute\". It's been waiting YEARS."], "min3": ["\"Just a minute,\" it says. It's quite offended. \"JUST a minute?\""], "min4": ["It's the last one of a very good party. It doesn't want to get in the boat."]}[id])
+	await g.talk({"min0": ["It's the minute you had to yourself on Tuesday. It's still warm."], "min1": ["It's the one before the bus came."], "min2": ["This one's wet through. It's somebody's \"I'll be with you in a minute\". It's been waiting YEARS."], "min3": ["\"Just a minute,\" it says. It's quite offended. \"JUST a minute?\"", "It's one of a set of five. It's got C. on the back, in pencil. The other four are still out."], "min4": ["It's the last one of a very good party. It doesn't want to get in the boat."]}[id])
 
 
 func _hub(_id: String) -> void:

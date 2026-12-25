@@ -77,6 +77,10 @@ func after(id: String) -> void:
 			_guests() # they're still eating, after a rest
 			node("bed").visible = true
 	if id.begins_with("pears_tags:"): gone(id.get_slice(":", 1))
+	if id == "pears_tags:tag4": # the color it's been keeping back
+		p.light = p.light.merged({"bg": Color("4a2450"), "sun": Color("ff7a6a"), "se": 1.25, "sat": 1.24}, true)
+		p.tint = Color("9a80b8")
+		if g.place == p: g.stage.relight()
 
 
 func tick(dt: float) -> void:

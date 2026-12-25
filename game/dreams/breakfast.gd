@@ -212,6 +212,15 @@ func _steam(id: String) -> void:
 	Sound.play("vacuum")
 	await g.wait(0.5)
 	g.bark(["It goes up the hose with a little whistle.", "The vacuum floats a bit now.", "Gone. The bag's gone all round, like a cloud."][clampi(so_many("breakfast_steam"), 0, 2)])
+	if so_many("breakfast_steam") == 2 and g.robot == null: # a vacuum full of steam's a balloon
+		await g.wait(1.0)
+		node(id).visible = false
+		g.cam(you() + Vector3(0, 7, 0), 34.0)
+		g.bark("Oh. It's not a cloud. It's a BALLOON.")
+		await g.leap(you(), 13.0, 3.4)
+		Sound.play("sigh", -4.0)
+		g.bark("Pfffffffft. And down again.")
+		g.cam_back()
 
 
 ## The first joke in here is what it's supposed to be. Harlan knows, and he's the only one who ever would.
@@ -238,6 +247,8 @@ func _harlan(_id: String) -> void:
 	await g.wait(1.6)
 	g.cam(p.folk["Harlan"], 8.0)
 	await g.walk(g.you, Vector3(CUP.x + 1.3, 0, CUP.y - 0.9), 2.4, -70.0) # and out of the way of whoever's being talked to
+	g._trail.clear() # and the cart, so the one at the edge can be seen
+	g.cart.position = Vector3(CUP.x - 0.4, 6.0, CUP.y - 2.6)
 	await g.talk(["There is. A pancake the size of a trampoline goes by overhead, thinks about it, and carries on.", ["You", "Harlan? Housekeeping. How are you getting on?"], ["Harlan", "Behind. I'm way behind. I'm only up to 2011."]])
 	var i := await g.ask("Harlan", "I've got to be in Tucson by... I've got to be somewhere by something. Haven't I?", ["You're sitting down.", "When did you last taste one?", "Tucson's shut."])
 	await g.talk([[["Harlan", "I'm..."], ["Harlan", "I AM. Huh. There's a chair and everything. When'd that get there?"]], [["Harlan", "Taste one? I just..."], ["Harlan", "...It's got VANILLA in it. Has it always had vanilla in it?"]], [["Harlan", "The whole city?"], ["Harlan", "...Good for them."]]][i])

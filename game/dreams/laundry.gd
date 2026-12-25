@@ -158,7 +158,7 @@ func _moon(_id: String) -> void:
 	node("bigmoon").visible = true
 	grow(node("bigmoon"), 1.0, 0.8)
 	await g.wait(1.6)
-	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the laundry. I'll be lighting you now."]])
+	await g.talk(["It lifts off the ironing board, and goes on lifting, and the whole laundry turns silver.", ["The Moon", "THAT'S better. Sorry about the laundry. I'll be lighting you now."], ["The Moon", "Oh, that's sweet. You can see it from up here. Somebody's tucked the whole valley IN."]])
 	g.cam_back()
 	await g.talk([["Professor Abara", "Everything's up. Everything's in order. And I still feel I've left something in the machine."]])
 

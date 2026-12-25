@@ -60,7 +60,7 @@ func build() -> void:
 	_cars = []
 	for i in 9: _cars.append(add("d_mitten", 0, 0, 0, {}, {"s": 2.0}))
 	for q: Array in [[4, 5, 16, 17, 0], [14, 2, 14, 12, 0], [2, 20, 12, 9, 90], [30, 2, 14, 11, 0], [44, 3, 15, 8, 0], [2, 40, 14, 9, 90], [2, 56, 14, 7, 90], [60, 5, 16, 7, 0]]: add("d_drape", q[0], q[1], q[4], {"w": float(q[2]), "h": float(q[3])}, {})
-	add("d_lodge", 12.6, 4.8, 0, {}, {"id": "lodge", "name": "The lodge", "solid": true, "look": "SUMMIT LODGE. OPEN WHEN SOMEBODY GETS HERE. It's got cobwebs on the register."})
+	add("d_lodge", 12.6, 4.8, 0, {}, {"id": "lodge", "name": "The lodge", "solid": true, "look": "SUMMIT LODGE. OPEN WHEN SOMEBODY GETS HERE. It's got cobwebs on the register. There's one name in it, in pencil. \"C. Just doing the towels.\""})
 	p.things["lodge"].reach = 5.0
 	add("d_bench", 16.6, 17.6, 45, {}, {"id": "seat", "name": "A bench", "solid": true}); p.things["seat"].reach = 2.0
 	add("d_tray", 13.0, 21.4, 40, {}, {"id": "tray", "name": "A tea tray"}); p.things["tray"].reach = 2.0

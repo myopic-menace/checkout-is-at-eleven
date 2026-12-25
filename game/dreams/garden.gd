@@ -109,7 +109,7 @@ func _mae(_id: String) -> void:
 
 func _mayor(_id: String) -> void:
 	await g.talk([["The Mayor", "Ah! The delegation! Is she coming? Is she nervous? She's a LEGEND, you know. My uncle was in one of hers."], ["You", "In one of her... you don't mind?"], ["The Mayor", "MIND? What do you think we're FOR? You sit in the ground all spring, you get rained on, you think, what's it all ABOUT? And then somebody comes along with a bit of butter."],
-		["The Mayor", "I'm not saying I want to be a CHUTNEY. There's limits."], ["The Mayor", "But nobody makes it like she does. We've had the results. People have two bowls, and then they call their mothers. We want to know what she puts IN."],
+		["The Mayor", "It's not as if there's anything DOWN there. The carrots go the deepest. They say it's warm, and it goes up and down, and you're not to use your elbows."], ["The Mayor", "I'm not saying I want to be a CHUTNEY. There's limits."], ["The Mayor", "But nobody makes it like she does. We've had the results. People have two bowls, and then they call their mothers. We want to know what she puts IN."],
 		["The Mayor", "I've called the whole town. Well, I've tried to. The beans do the bell, and look at them. They've not had a drop since Sunday."]])
 	g.give_tool("spray", "Rain, with a bit of lemon in it.")
 

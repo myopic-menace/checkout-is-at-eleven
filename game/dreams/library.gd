@@ -38,7 +38,7 @@ func build() -> void:
 	for q: Array in [[48, 24, 13, 7.0], [72, 27, 15, 8.0], [30, 42, 12, 6.0], [56, 46, 12, 6.4], [8, 34, 10, 7.0]]:
 		add("d_bookcliff", q[0], q[1], 0, {"w": float(q[2]), "h": q[3], "n": int(q[0])}, {"solid": true})
 	add("d_librarian", 21, 14.4, 30, {}, {"id": "@The Librarian", "name": "The Librarian", "solid": true, "s": 1.0}); p.things["@The Librarian"].reach = 6.4
-	add("d_returns", 24.4, 18.6, 0, {}, {"id": "desk", "name": "The desk", "solid": true, "look": "Three books and a bell. The bell's been told not to."})
+	add("d_returns", 24.4, 18.6, 0, {}, {"id": "desk", "name": "The desk", "solid": true, "look": "Three books and a bell. The bell's been told not to. The top one's called SITTING DOWN: A BEGINNER'S GUIDE. It's out to somebody called C. It's due back in five minutes."})
 	who("Vera", 78.0, 50.0, 30)
 	add("table", 75.8, 48.6, 0, {}, {"solid": true}); add("d_booktower", 80.6, 47.6, 0, {"n": 1}, {"solid": true}); add("d_booktower", 73.0, 51.0, 20, {"n": 4}, {"solid": true})
 	add("d_bigchair", 88, 40, 200, {}, {"solid": true, "s": 0.6})
@@ -145,6 +145,7 @@ func _ask(_id: String) -> void:
 	if i == 3: Sound.play("cheer", -10.0)
 	await g.talk([["The Librarian", ["(quietly) They're all out. They're always all out. People hang on to them.", "(quietly) Ah. The oldest kind. We've only the one copy.", "(quietly) \"She got there.\" That's the whole of it. It's a classic.", "(quietly) ...Oh, go on, then. Nobody's looking. I'm the one who looks."][i]],
 		"It goes along the shelf with one finger of light. It stops. It takes a book down, and it blows on it.", "It's thin. It's got no name on the front. It's a bit warm.", ["You", "When's it due back?"], ["The Librarian", "(quietly) That's the thing. It isn't late. It can't be late. Look at the stamp."], "There's a time on the stamp. It says eleven. Next to it, where the date goes, there's nothing at all.", ["The Librarian", "(quietly) Somebody else took out the other copy. A good while ago. Large feet."]])
+	G.flags["library_asked"] = i
 	g.cam_back()
 
 
@@ -155,7 +156,10 @@ func _gap(_id: String) -> void:
 	await g.talk(["It goes in as if it had been poured.", "All along the cliffs, one after another, the books straighten up. It sounds like a very long animal lying down.", "The ones in the sky come in to land. They fold themselves. They shuffle up to make room."])
 	g.cam_back()
 	await g.talk([["Vera", "What does it say? No! Don't! ...What does it say?"], ["You", "Shall I read you the last line?"], ["Vera", "Just the last one."]])
-	await g.talk([["You", "\"And the light was still on.\""], ["Vera", "..."], ["Vera", "Oh, that's not even... that's just SIX words. I had four HUNDRED pages of WEATHER in there."], ["Vera", "It was only ever about the LIGHT."], ["The Librarian", "Shh."], ["Vera", "(quietly) Sorry."], ["The Librarian", "(quietly) No, no. I was only saying. It's very good."]])
+	var how: int = G.flags.get("library_asked", -1)
+	if how == 3: await g.talk(["You clear your throat. You did ask for a LOUD one."])
+	await g.talk([["You", "\"AND THE LIGHT WAS STILL ON!\"" if how == 3 else "\"And the light was still on.\""], ["Vera", "..."], ["Vera", "Oh, that's not even... that's just SIX words. I had four HUNDRED pages of WEATHER in there."], ["Vera", "It was only ever about the LIGHT."], ["The Librarian", "Shh."], ["Vera", "(quietly) Sorry."], ["The Librarian", "(quietly) No, no. I was only saying. It's very good."]])
+	if how >= 0: await g.talk([["The Librarian", ["(quietly) That WAS a happy one. I had it down under Lamps.", "(quietly) And she did get there. I've peeked.", "(quietly) And it's short. People will be so pleased.", "(quietly) I felt that one in my SPINE."][how]]])
 
 
 func _bed(_id: String) -> void:
