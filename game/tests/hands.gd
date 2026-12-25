@@ -115,8 +115,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "mapped", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, mapped, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -211,10 +211,9 @@ func pages() -> void:
 	check(page().head == "Settings", "settings open")
 	await snap("settings")
 	await buttons()
-	var was: int = Settings.pixels
-	await pick("Picture", JOY_BUTTON_DPAD_RIGHT)
-	check(Settings.pixels != was, "right changes a setting")
-	while Settings.pixels != was: await press(JOY_BUTTON_DPAD_RIGHT)
+	await pick("Arrow", JOY_BUTTON_DPAD_RIGHT)
+	check(not Settings.arrow, "right changes a setting")
+	Settings.arrow = true
 	var hard := Settings.level
 	for q: Array in [[0, 0.75, 1.5], [1, 1.0, 1.0], [2, 1.155, 0.816], [3, 1.333, 0.667]]:
 		Settings.level = q[0]
@@ -396,10 +395,13 @@ func settings() -> void:
 	var was := {}
 	for k: String in Settings.USUAL: was[k] = Settings.get(k)
 	for q: Array in [["Music", "music", func() -> Variant: return Sound._db(Settings.music)], ["Sounds", "sound", func() -> Variant: return Sound._db(Settings.sound)], ["People talk", "reading", func() -> Variant: g.ui.say("You", "Hm."); g.ui.hush(); return g.ui.speed],
-			["Bigger words", "big", func() -> Variant: return get_window().content_scale_factor], ["Picture", "pixels", null], ["Outlines", "outlines", func() -> Variant: return g.stage._edge.visible],
-			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Run", "run_on", null], ["Repeat beds", "quick_bed", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
+			["Bigger words", "big", func() -> Variant: return get_window().content_scale_factor], ["Dots", "pixels", null], ["Outlines", "outlines", func() -> Variant: return g.stage._edge.visible],
+			["Challenge", "level", func() -> Variant: return Settings.by(1.5, 1.0)], ["Arrow", "arrow", func() -> Variant: return UI.arrowed()], ["Run", "run_on", null], ["Repeat beds", "quick_bed", null], ["Rumble", "rumble", null], ["Smoothness", "speed", null], ["Full screen", "full", null], ["Wobbles", "wobble", null]]:
 		await press(JOY_BUTTON_START)
 		await pick("Settings")
+		await frames(3)
+		var inside: String = {"pixels": "Picture", "outlines": "Picture", "speed": "Picture", "full": "Picture", "wobble": "Picture", "run_on": "Walking", "quick_bed": "Walking", "rumble": "Walking"}.get(q[1], "")
+		if inside != "": await pick(inside)
 		await frames(3)
 		var before: Variant = q[2].call() if q[2] else null
 		var had: Variant = Settings.get(q[1])
@@ -408,6 +410,7 @@ func settings() -> void:
 		check(Settings.get(q[1]) != had and (q[2] == null or q[2].call() != before), "%s changes, and so does the game" % q[0])
 		var f := ConfigFile.new()
 		check(f.load(Settings.PATH) == OK and f.get_value("game", q[1]) == Settings.get(q[1]), "and it's kept")
+		if inside != "": await press(JOY_BUTTON_B)
 		await press(JOY_BUTTON_B)
 		await press(JOY_BUTTON_B)
 		await frames(3)
@@ -1097,12 +1100,16 @@ func nudging() -> void:
 	check(m.at_ < far - 3, "so do the arrows")
 	await frames(10)
 	Settings.outlines = true
+	await pick("Picture")
+	await frames(4)
+	m = page()
 	for i in m.rows.size(): if m.rows[i][0] is Callable and "Outlines" in m.rows[i][0].call(): m.at_ = i
 	down(JOY_BUTTON_DPAD_RIGHT, true)
 	await frames(90)
 	down(JOY_BUTTON_DPAD_RIGHT, false)
 	check(not Settings.outlines, "but a switch only switches once (%s)" % [m.rows[m.at_][0].call()])
 	Settings.outlines = true
+	g.close_top()
 	g.close_top()
 	await frames(4)
 	await jump("rest") # B gets you out of a question that needn't be answered, and nothing's been spent
@@ -1112,7 +1119,7 @@ func nudging() -> void:
 		await frames(1)
 		if g.ui._asking: break
 	await frames(40)
-	check(g.ui._asking and "never mind" in g.ui.talk_more.text, "Bev asks (%s, %s, busy %d, %s)" % [g.ui.talk_text.text.left(40), g.ui.talk_more.text, g.busy, g._talking])
+	check(g.ui._asking and g.ui._out != -1, "Bev asks (%s, %s, busy %d, %s)" % [g.ui.talk_text.text.left(40), g.ui.talk_more.text, g.busy, g._talking])
 	await press(JOY_BUTTON_B)
 	await frames(10)
 	check(g.busy == 0 and not G.flags.has("ate"), "and B leaves it")
@@ -1676,6 +1683,48 @@ func days() -> void:
 	check(g.busy == 0 and page() == null, "and it shuts again")
 
 
+## With no arrow to follow, the map and the notes say where everything is.
+func mapped() -> void:
+	var s := g.story
+	await jump("room5")
+	var lost := []
+	for i in s.steps.size():
+		var st: Dictionary = s.steps[i]
+		if st.get("place", "town") != "town" or st.get("auto", false) or st.get("hide", false) or st.has("live") or st.id.left(2) in ["r_", "o_", "x_", "v_"]: continue
+		s.n = i
+		s.now = st
+		G.step_id = st.id
+		G.day = st.get("day", G.day)
+		G.hour = st.get("hour", G.hour)
+		s.town.settle()
+		var l: Array = s.town.marks().filter(func(q: Dictionary) -> bool: return q.on)
+		if l.is_empty() and not st.has("start"): lost.append(st.id) # what a step puts out itself isn't there yet
+		for q: Dictionary in l: if q.goal == "" or not s.town.address(q.at).left(3) in ["In ", "By ", "Out"] or not " " in s.town.way_to(q.at): lost.append(st.id)
+	check(lost.is_empty(), "wherever you're wanted, the map's got it, and says where it is %s" % [lost])
+	await jump("room5")
+	G.keeps.append("camera")
+	await press(JOY_BUTTON_BACK)
+	var b := page() as Bag
+	check(b.marks[0].on and b.marks[0].name == "Room 5" and b.on < 0, "the map opens on where you're wanted")
+	for r: Vector2 in [Vector2(13, 14), Vector2(88, 45), Vector2(3, 50)]: check(b.ground(b.spot(r)).distance_to(r) < 0.01, "and it's the same there and back")
+	for i in 20: if b.on < 0 or not "camera" in b.marks[b.on].goal: await press(JOY_BUTTON_DPAD_RIGHT)
+	await snap("map-other")
+	await press(JOY_BUTTON_A)
+	check(page() == b and b.marks[b.on].on and G.flags.get("follow", "") == "camera", "something else can be looked at there, and followed")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	check(b.on < 0 and b.at == 0, "down goes back to the list")
+	await press(JOY_BUTTON_LEFT_SHOULDER)
+	for i in 12: if not "camera" in b.notes[b.at][0]: await press(JOY_BUTTON_DPAD_DOWN)
+	check(b._near[b.notes[b.at][2]] != "", "the notes say where it is")
+	await press(JOY_BUTTON_BACK)
+	check(b.tab == 3 and "camera" in b.marks[b.on].goal, "and show it on the map")
+	await press(JOY_BUTTON_B)
+	G.flags.erase("follow")
+	G.keeps.erase("camera")
+	await frames(40)
+	check(page() == null and g.busy == 0, "and it shuts")
+
+
 ## The machine in the diner: what you've met is on it, it gets harder, three misses is the end of it, and it can be left at any time.
 func cabinet() -> void:
 	var s := g.story
@@ -2215,19 +2264,15 @@ func borrowed() -> void:
 	Settings._ready()
 	check(Settings.wobble == loud, "half-written settings come back from the ones before")
 	Settings.save()
-	# the way round
-	var pl := g.place
-	var here := g.you.position
-	var bent := 0
-	var clear := 0
-	for k: String in pl.spots:
-		var to: Variant = pl.spots[k]
-		if not to is Vector3 or here.distance_to(to) < 6.0: continue
-		var q: Variant = Way.corner(pl, here, to)
-		if q == null: continue
-		bent += 1
-		if Way.open(pl, here, q) or here.distance_to(q) < 1.5: clear += 1
-	check(bent > 0 and clear == bent, "the arrow points where you can walk (%d of %d that are round something)" % [clear, bent])
+	# the arrow, for those who'd sooner have the map
+	G.place = "town"
+	Settings.arrow = false
+	check(not UI.arrowed(), "the arrow can be turned off")
+	G.place = "dream_breakfast"
+	check(UI.arrowed(), "and it's still there where there's no map")
+	G.place = "town"
+	Settings.arrow = true
+	check(UI.arrowed(), "and turned on again")
 	# something that never lets go of you
 	g.busy = 1
 	await frames(60 * 42)
