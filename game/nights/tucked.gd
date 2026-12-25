@@ -18,6 +18,7 @@ func begin() -> void:
 
 
 func auto() -> void: pass
+func pings() -> bool: return false
 
 
 func step(dt: float) -> void:

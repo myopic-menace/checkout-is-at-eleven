@@ -309,5 +309,5 @@ func board() -> Array:
 	for k: String in Visitors.ALL:
 		var q: Dictionary = Visitors.ALL[k]
 		var n := mini(stays(k), q.ch.size())
-		l.append({"name": q.who, "letter": String(q.who).trim_prefix("The ").left(1), "met": n > 0, "got": n, "all": q.ch.size(), "about": q.about if n > 0 else "There's a pin here. It's waiting for a %s sort of place." % {"cozy": "cozy", "fancy": "fancy", "odd": "strange"}[q.kind], "note": Stories.card(k, q, n - 1) if n > 0 else ""})
+		l.append({"name": q.who, "letter": String(q.who).trim_prefix("The ").left(1), "met": n > 0, "got": n, "all": q.ch.size(), "about": q.about if n > 0 else "Waiting for a %s sort of place." % {"cozy": "cozy", "fancy": "fancy", "odd": "strange"}[q.kind], "note": Stories.card(k, q, n - 1) if n > 0 else ""})
 	return l
