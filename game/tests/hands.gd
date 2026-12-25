@@ -1799,6 +1799,12 @@ func calling() -> void:
 	await press(JOY_BUTTON_A)
 	await read_on()
 	check(g.busy == 0 and is_equal_approx(G.tips, 0.1), "after that it's only a telephone")
+	G.day = 4
+	G.hour = 20.0
+	g.story.calls.chat("Imani")
+	await read_on()
+	check(g.story._seen_lines.get("coming4Imani", 0) == 1 and g.busy == 0, "the evening before, there's something in it about tomorrow")
+	for k: int in Calls.EVE: for w: String in Calls.EVE[k]: check(Cast.LOOKS.has(w) and Calls.EVE[k][w].size() == 2 and Town.SPOTS[w].has("eve"), "%s is about on the evening of day %d" % [w, k])
 	for k: int in Calls.DAYS: check(Calls.SAID.has(k) and Calls.SAID[k][2].size() == Calls.SAID[k][3].size() and (not Calls.SINCE.has(k) or Calls.SINCE[k].size() == 5 and Calls.DAYS.has(Calls.SINCE[k][0])), "day %d's call has an answer to everything" % k)
 
 

@@ -90,6 +90,33 @@ const COMING := {
 			[["Iggy", "Do you ever dream that you're on, and you don't know a single line? No? How restful that must be."]]]}}
 
 
+## And from day three on it's people you know already, and what they say the evening before they've got a room. It's never the whole of it.
+const EVE := {
+	3: {"Leon": [[["Leon", "I'm in 4 tonight. It's got a bath. I asked how many lengths it was."], ["You", "What did Maureen say?"], ["Leon", "She said, \"One, love. And then you get out.\""]], [["Leon", "Do you ever get to the end of something, and turn around, and it's only the other end?"]]],
+		"Dotty": [[["Dotty", "Room 6, dear. I've brought my own blackout curtains, and a mask for the mask."], ["Dotty", "I've not slept since the spring. I do lie there beautifully."]], [["Dotty", "I've tried sheep. They got to nine hundred, and they asked ME if I was all right."]]]},
+	4: {"Imani": [[["Imani", "Ha! Sorry. Sorry. That wasn't at you."], ["You", "What was it at?"], ["Imani", "I don't know. They just get out. I'm in 5 tonight. If you hear anything, I've got a pillow over it."]], [["Imani", "I put it down as a cough, usually."]]],
+		"Flo": [[["Flo", "Room 7! I've seen it! It's got a CHAIR in it!"], ["You", "Will you sit in it?"], ["Flo", "I'll run around it!"]], [["Flo", "People say, \"What are you running from?\" And I say, \"I'm already past it!\""]]]},
+	5: {"Burt": [[["Burt", "Room 8. I've had a look, and I've got nothing to say about it. It's put me in a very awkward position."], ["Burt", "I've packed the form, in case something goes wrong in the night."]], [["Burt", "I'm not really asleep, you know, when I'm asleep. I like people to have to carry on talking."]]],
+		"June": [[["June", "Room 9. I'm told it's \"cozy\". I've seen that word do terrible things."], ["June", "I shall be fair. I was fair to the bus."]], [["June", "I've never given a five. One has to leave somewhere to go."]]]},
+	6: {"Vera": [[["Vera", "I'm in 2. I've asked for a lamp, and another lamp for when I've nodded off under the first one."], ["Vera", "I'm four hundred pages in. I've been four hundred pages in since I was thirty."]], [["Vera", "I know exactly how it ends. I just don't know what happens."]]],
+		"Mavis": [[["Mavis", "Lovely, dear."], ["You", "I didn't say anything."], ["Mavis", "Well, that's lovely too. I'm in Room 1. I've told her I don't need to go anywhere. I'm eighty-one, I've been."]], [["Mavis", "You nod, dear, and you smile, and you say \"lovely\". It's right nearly every time."]]]},
+	7: {"Sol": [[["Sol", "Don't move. No, you can. It wasn't you."], ["Sol", "I'm in 3 tonight. I've put a towel over the phone. If something comes and it hears a PHONE, that's another eleven years."]], [["Sol", "I've got four thousand photographs of where something just was."]]],
+		"Aldo": [["He trips over an umbrella. He says excuse me to it.", ["Aldo", "Room 12. I asked for one with some shade. She said, \"Which wall?\" I said, ALL of them."]], [["Aldo", "My wife packed me that umbrella. I said, it's the DESERT, love. I've not opened it. I just keep falling over it."]]]},
+	8: {"Lou": [[["Lou", "I'm not taking a room. I've got a tent."], ["You", "There's a light on in 5."], ["Lou", "I might look at it. From outside. I'm only saying, if somebody shouts \"fore\", you duck."]], [["Lou", "Nineteen years I've told people to keep to the path. You know what I've never done?"], ["You", "What?"], ["Lou", "Never mind. Keep to the path."]]],
+		"Reggie": [[["Reggie", "One's in 9. One has asked for quiet. One always gets it."], ["Reggie", "Do you know, I've stood up at eleven weddings, and I've never once sat down at one."]], [["Reggie", "It's perfectly all right. Somebody has to hold the rings."]]]},
+	9: {"Doris": [[["Doris", "I'm only going in 5 to see to the sheets, dear. If I happen to lie down on them, that's so I can check."], ["Doris", "I'll take my own clothespins."]], [["Doris", "There's a drawer at home I don't open. It's only socks."]]],
+		"Walt": [[["Walt", "The clock's stopped in 10. I'll fix it from the inside."], ["You", "The inside of the clock?"], ["Walt", "The room. ...I meant the room."]], [["Walt", "It isn't broken. It's just been waiting. You get to know the difference."]]]},
+	10: {"Gil": [[["Gil", "I'm in 8. I'm paying full price. I haggled, and I LOST. I was up against myself."], ["Gil", "I've put in a turnstile. You've got to have a turnstile."]], [["Gil", "You know what I got for free, once? No. Nor do I. I'd remember."]]],
+		"Dr. Lindqvist": [[["Dr. Lindqvist", "I am sleeping in 4. I will be the machine, and also the patient. I have asked myself for silence."], ["Dr. Lindqvist", "I have not studied for it. I do not know why I say this. There is nothing to study."]], [["Dr. Lindqvist", "Eleven years I have watched people sleep. Do you know who has watched me? I have checked. It is nobody."]]]},
+	11: {"Mae": [[["Mae", "6. Tonight."], "She thinks about whether that's everything.", ["Mae", "It's got a window box."]], [["Mae", "Onions are easy. You know where you are, with crying, if it's onions."]]],
+		"Bev": [[["Bev", "I'm just going to pop in on 7, hon. See if it needs anything."], ["You", "It's empty."], ["Bev", "Then it'll want topping up."]], [["Bev", "I haven't sat down since 1994. I leaned, once."]]]},
+	12: {"Pim": [[["Pim", "I'm doing an UNDERCOVER. In Room 2. I'm going under the COVERS. Get it? You can't tell anyone."], ["Pim", "I've told Bev. And Nell. And it's in the paper."]], [["Pim", "What if you go to sleep, and there's NEWS?"]]],
+		"Nell": [[["Nell", "Maureen's put me in 3, sugar. I said, who'll do the lines? She said they're all asleep, Nell. I said, that's when they CALL."]], [["Nell", "I can put anybody through to anybody. I've just never had anybody ask who's calling."]]]},
+	13: {"Kit": [[["Kit", "I'm trying Room 1. I've brought a few things, to make it feel like mine."], "There are eleven boxes.", ["Kit", "Just the essentials."]], [["Kit", "If I'd sold it all, I wouldn't have anything to remember. If I don't sell it, I can't pay for the shelves."]]],
+		"Otis": [[["Otis", "She's given me the key to 9. For the MORNING. I said, what do I do in it? She said, \"You'll think of something.\""], ["Otis", "I've been awake since March. I'm not sure I've still got the knack."]], [["Otis", "What's it like? When it gets light, and you're allowed to be in it?"]]]},
+	14: {"Maureen": [[["Maureen", "I might just put my feet up in 12, tonight, once they're all settled."], ["You", "You've never slept here."], ["Maureen", "I've never slept ANYWHERE, love. Somebody's got to be up."]], [["Maureen", "My mother's cup's still in the cabinet. I dust it. I've never had so much as a sip out of it."]]]}}
+
+
 # ---------------------------------------------------------------- the telephone
 
 ## Whoever's on the other end just now, by the day they'd call. 0 for nobody.
@@ -174,11 +201,21 @@ func guests(here: Dictionary) -> void:
 	for who: String in _tonight(): here[who] = _tonight()[who][0]
 
 
+func _eve(who: String) -> Array:
+	if G.day >= Days.DONE or G.hour < 18.5 or s.rounds.on() or s.rounds.day.on() or s.rounds.sandbox.on(): return []
+	return EVE.get(G.day, {}).get(who, [])
+
+
 func chat(who: String) -> bool:
-	if not _tonight().has(who): return false
-	var q: Array = _tonight()[who]
-	var k: String = "coming" + who
-	await g.talk(q[3] if s._seen_lines.has(k) else q[2])
+	var e := _eve(who)
+	if e.is_empty() and not _tonight().has(who): return false
+	var q: Array = _tonight()[who].slice(2) if e.is_empty() else e
+	var k := "coming%d%s" % [G.day, who]
+	if s._seen_lines.get(k, 0) > 1 and not e.is_empty(): return false # after that they've got their usual things to say
+	await g.talk(q[1] if s._seen_lines.has(k) else q[0])
+	if s._seen_lines.has(k) and not e.is_empty():
+		s._seen_lines[k] = 2
+		return true
 	s._seen_lines[k] = 1
 	return true
 
