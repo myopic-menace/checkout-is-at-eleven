@@ -179,7 +179,7 @@ func _draw_pillow(r: Rect2) -> void:
 	draw_circle(r.position + Vector2(730, 90), 40, Color("fff0c0"))
 	draw_rect(Rect2(r.position + Vector2(0, 336), Vector2(876, 100)), Color("8a5a38"))
 	for i in 4: draw_line(r.position + Vector2(0, 350 + i * 22), r.position + Vector2(876, 350 + i * 22), Color("6a4028"), 3)
-	var c := r.position + Vector2(400, 218)
+	var c := r.position + Vector2(344, 218)
 	var squash := 1.0 - shove * 0.14
 	var in_ := clampf(level, 0.0, 1.0)
 	# the case, with its mouth open to the right
