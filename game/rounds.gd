@@ -64,11 +64,11 @@ const TWISTS := {
 
 ## Who might turn up in it, wanting something.
 const CALLERS := ["The Sock", "The Moon", "The Clerk", "The Left Mitten", "The Eleventh Sheep", "The Operator", "The Case", "Sunny", "The Host", "The Prompter"]
-const LOSTS := [["d_ball", "my ball", "It bounced. It does that."], ["suitcase", "my suitcase", "It's got my other suitcase in it."], ["d_oddsock", "my better half", "We had words. They were about ankles."], ["d_paperboat", "my boat", "It said it was only going around the corner."], ["d_bone", "a bone", "I'm looking after it for somebody. He's very good."],
+const LOSTS := [["d_ball", "my ball", "It bounced. I said, not in the house. It said, whose house?"], ["suitcase", "my suitcase", "It's got my other suitcase in it."], ["d_oddsock", "my better half", "We had words. They were about ankles."], ["d_paperboat", "my boat", "It said it was only going around the corner."], ["d_bone", "a bone", "I'm looking after it for somebody. He's very good."],
 	["lavalamp", "my lamp", "I can't sleep without it. I can't sleep with it, either."], ["trophycup", "my trophy", "It's for losing things. I've LOST it."], ["d_globe", "a very small town", "There were people in it. They'll be fine. They'll be shaken."]]
-const RUNAWAYS := [["alarm clocks", "clock_", "It says it's five more minutes."], ["mittens", "d_mitten", "Another left."], ["stars", "d_star", "Fizzy."], ["toast", "d_toast", "Buttered. Of course it's buttered."], ["odd socks", "d_oddsock", "It's not lost. It's TRAVELING."], ["balls", "d_ball", "Boing."], ["snow globes", "d_globe", "Somebody in there's waving."], ["small whales", "d_whale", "It's never been picked up before. It's thrilled."]]
-## A mess: [what it's called, the prop, the tool, what's said about it, how big]
-const MESSES := [["a stain", "d_stain", "spray", "Lemon wins.", 1.0], ["glitter", "d_glitter", "vacuum", "That's never all of it.", 1.2], ["steam", "d_steam", "vacuum", "Slurp.", 0.7], ["a crease", "d_fold", "iron", "Flat as a rumor.", 0.5], ["a lamp nobody's dusted", "d_glimlamp", "duster", "It sneezed, and lit.", 1.1], ["suds", "d_suds", "vacuum", "It tastes of Tuesday.", 1.1]]
+const RUNAWAYS := [["alarm clocks", "clock_", ["It says it's five more minutes.", "It's holding its own hands. It's nervous.", "It goes off. It says sorry. It goes off.", "This one's a day behind. It's still looking forward to today.", "It wasn't running. It was running LATE."]], ["mittens", "d_mitten", ["Another left.", "It lets you think you've caught it. You're wearing it.", "That one's a right. It's very embarrassed.", "It's got you by the thumb. Who's caught who?", "It shakes on it. You've made some kind of deal."]], ["stars", "d_star", ["Fizzy.", "Somebody'd wished on it. It's trying to remember what for.", "It twinkles at you. You're not falling for that. It fell for YOU.", "It's smaller up close. Don't tell it.", "Warm. Like a plate."]], ["toast", "d_toast", ["Buttered. Of course it's buttered.", "It lands jam side up. It's as surprised as you are.", "It's gone cold. It says so have you.", "There's a bite out of it. It won't say whose.", "It popped up again. It's all it knows how to do."]], ["odd socks", "d_oddsock", ["It's not lost. It's TRAVELING.", "It's got stripes. It thought that'd make it look faster.", "It says there were two of it, when it left.", "It's got a hole in. It says that's the way out.", "You've got it by the toe. It goes limp. It's pretending to be laundry."]], ["balls", "d_ball", ["Boing.", "It'd have come back. They do. You've spoiled the ending.", "It bounces off your head, and thanks you.", "It says it was on a roll.", "It's out of breath. It's mostly breath."]], ["snow globes", "d_globe", ["Somebody in there's waving.", "It's snowing sideways. Hold it LEVEL.", "There's a very small person in there, holding a snow globe. You both look up.", "They've had a snow day. They say thank you.", "There's a motel in this one. All the lights are on."]], ["small whales", "d_whale", ["It's never been picked up before. It's thrilled.", "It sings something. It's about you. It's quite long.", "It fits in your pocket. It's still the biggest thing in there.", "It blows. It's only a little one. It's all down your apron.", "It isn't lost. It's small. It says people mix those up."]]]
+## A mess: [what it's called, the prop, the tool, what's said about each of the three, how big]
+const MESSES := [["a stain", "d_stain", "spray", ["Lemon wins.", "It was in the shape of a rabbit. You feel a bit bad.", "It's come out. It's on the cloth now, and it likes it there."], 1.0], ["glitter", "d_glitter", "vacuum", ["That's never all of it.", "You'll be finding it at Christmas. Not this one.", "It's on you. You look like an occasion."], 1.2], ["steam", "d_steam", "vacuum", ["Slurp.", "It had something written in it. It was \"HELLO\". Oh, dear.", "The kettle says that was his."], 0.7], ["a crease", "d_fold", "iron", ["Flat as a rumor.", "It had been a good fold, once. You tell it so.", "Hiss. It lets go of something it's been holding since the dryer."], 0.5], ["a lamp nobody's dusted", "d_glimlamp", "duster", ["It sneezed, and lit.", "It was only waiting to be asked.", "There's a moth on it. It's been waiting for THIS."], 1.1], ["suds", "d_suds", "vacuum", ["It tastes of Tuesday.", "One got away. It's got a rainbow on. Let it go.", "They pop one at a time. The last one looks around first."], 1.1]]
 
 
 # ---------------------------------------------------------------- a day of it
@@ -518,7 +518,7 @@ func _start_chase(goal: String, q: Array, n: int, a: int) -> void:
 	var size: float = {"d_mitten": 0.6, "d_whale": 0.28, "d_toast": 0.5, "clock_": 0.7, "d_globe": 1.4, "d_oddsock": 1.3}.get(q[1], 1.2)
 	chase = Chase.on(g, goal, _handy(_spots(n, a, 5.0, n * 2), n), func(i: int, at: Vector3) -> Node3D:
 		var k := _clock_or(q[1], i)
-		return s.dream().add(k[0], at.x, at.z, i * 50, k[1], {"s": size, "y": 0.4 if q[1] in ["d_whale", "d_star"] else 0.0}), [q[2], "Gotcha.", "In the pocket.", "Come here. Come HERE.", "It's laughing at me.", "That one gave itself up."], 3.4 + (a % 3) * 0.5)
+		return s.dream().add(k[0], at.x, at.z, i * 50, k[1], {"s": size, "y": 0.4 if q[1] in ["d_whale", "d_star"] else 0.0}), q[2] + ["Come here. Come HERE.", "It's laughing at me.", "That one gave itself up.", "Gotcha."], 3.4 + (a % 3) * 0.5)
 
 
 func _put_mess(ids: Array, q: Array, a: int) -> void:
@@ -531,7 +531,7 @@ func _put_mess(ids: Array, q: Array, a: int) -> void:
 
 func _cleaned(id: String, q: Array) -> void:
 	Sound.play("fizz")
-	g.bark(q[3])
+	g.bark(q[3][int(id.right(1)) % q[3].size()])
 	s.dream().gone(id)
 	await g.wait(0.4)
 
@@ -544,7 +544,7 @@ func _put_caller(who_: String, a: int) -> void:
 
 
 func _asked(_id: String, who_: String, q: Array) -> void:
-	await g.talk([[who_, ["Oh, thank goodness. Housekeeping!", "Are you the one who finds things?", "You've got a cart. You must be somebody."][hash(who_ + q[1]) % 3]], [who_, "I've lost %s. %s" % [q[1], q[2]]]])
+	await g.talk([[who_, Callers.by(who_, "hi")], [who_, "I've lost %s. %s" % [q[1], q[2]]]])
 
 
 func _put_lost(id: String, who_: String, q: Array, a: int) -> void:
@@ -563,7 +563,7 @@ func _found(id: String) -> void:
 
 func _returned(_id: String, who_: String) -> void:
 	g.tip(1.5)
-	await g.talk([[who_, Fresh.of(["You FOUND it! It's got a bit of fluff on. That's all right, so have I.", "That's the one! I'd know it anywhere! I didn't know it was there!", "Oh, you're good. You're very good. Do you do memories?", "Is it smaller? Or did I miss it more than there was of it?", "And it wasn't even in the last place I looked. I stopped looking ages ago."])]])
+	await g.talk([[who_, Callers.by(who_, "got")]])
 
 
 func _put_odd(id: String, a: int) -> void:
@@ -664,7 +664,7 @@ func _ceiling(_id: String, who_: String, a: int) -> void:
 	rng.seed = a
 	var q: Array = SHAPES[a % SHAPES.size()]
 	var pts: Array = q[1].map(func(v: Array) -> Vector2: return Vector2(v[0], v[1]))
-	await g.talk([[who_, "It was up there a minute ago. It was a picture of something. Can you put it back in order?"]])
+	await g.talk([[who_, Callers.by(who_, "sky")]])
 	await g.play(Small.Stars.new({"head": "Join them up", "name": q[0], "stars": pts, "art": [pts + [pts[0]]]}))
 	g.tip(1.75)
 	await g.talk([[who_, q[2]]])
