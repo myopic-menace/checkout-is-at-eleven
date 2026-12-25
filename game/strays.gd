@@ -226,12 +226,21 @@ func _show_shelf() -> void:
 		var q: Dictionary = ALL[l[i]]
 		var n := s.town.add(q.draw[0], TOP[i][0], TOP[i][1], 60, q.draw[1], {"y": 1.92, "free": true})
 		var big := Vector3.ONE * 0.1
-		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []): big = big.max((n.global_transform.affine_inverse() * m.global_transform * m.get_aabb()).size) # some of them don't say how big they are
+		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []): big = big.max((_from(n, m) * m.get_aabb()).size) # some of them don't say how big they are
 		n.scale = Vector3.ONE * minf(q.draw[2], 0.42 / maxf(0.1, maxf(big.x, maxf(big.y, big.z))))
 		for l_: OmniLight3D in n.find_children("*", "OmniLight3D", true, false): # it's only a small room
 			l_.set_meta("energy", float(l_.get_meta("energy", l_.light_energy)) * 0.15)
 			l_.light_energy *= 0.15
 		_kept.append(n)
+
+
+## Where one thing is inside another. The town's put away while you're in a dream, so there's no asking where anything is in the world.
+func _from(top: Node3D, n: Node3D) -> Transform3D:
+	var out := Transform3D.IDENTITY
+	while n != null and n != top:
+		out = n.transform * out
+		n = n.get_parent() as Node3D
+	return out
 
 
 ## Once, on the way out of the room: there it goes. After that you know.

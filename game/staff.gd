@@ -132,7 +132,7 @@ func _walt(_id: String) -> void:
 	await g.talk([["Walt", "What time is it?"], ["You", "Eleven."], ["Walt", "Is it."], "He doesn't look. He's got a white stripe around his wrist, where the sun's never been.", ["Walt", "I've left my watch in there. I'm not going back for it. It's got a lake."], ["Walt", "This was in the toolbox, though. Under \"WRENCH\"."]])
 	g.give("globe_clock")
 	g.tip(10.5)
-	await g.talk([["Walt", "I'm going to go and sit on some stairs. Not for anything. Just to see if anybody comes in."]])
+	await g.talk([["Walt", "Has your foot been fizzing?"], ["You", "No."], ["Walt", "No. Mine only does it on Main Street."], ["Walt", "I'm going to go and sit on some stairs. Not for anything. Just to see if anybody comes in."]])
 
 
 func _list7(_id: String) -> void:
@@ -216,7 +216,7 @@ func _elevens(_id: String) -> void:
 func _gil(_id: String) -> void:
 	await g.talk([["Gil", "I owe you a dollar. You said \"ooh\"."], ["You", "That's the other way around."], ["Gil", "Is it? I've got in a muddle. I woke up, and I'd got this in my hand, and I thought, that's twelve bucks. And then I thought, no, it isn't. It's a globe."]])
 	g.give("globe_pears")
-	await g.talk([["Gil", "There. No tip. I mean, there IS a tip. It's: a pear's only good for ten minutes."], ["Gil", "I'm changing the sign. On the pillow, when she's back. It's going to say, \"WORLD'S LARGEST. HAVE A SIT.\""], "He gives you an apple, out of his pocket. He doesn't say anything about it. He's trembling slightly."])
+	await g.talk([["Gil", "There. No tip. I mean, there IS a tip. It's: a pear's only good for ten minutes."], ["Gil", "I'm changing the sign. On the pillow, when she's back. It's going to say, \"WORLD'S LARGEST. HAVE A SIT.\""], ["Gil", "Mind the step on your way past. It's started tickling people."], "He gives you an apple, out of his pocket. He doesn't say anything about it. He's trembling slightly."])
 
 
 func _linda(_id: String) -> void:
