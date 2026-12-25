@@ -89,6 +89,27 @@ func _web(id: String) -> void:
 	g.stage.shake = 0.2
 	g.bark({"web0": "\"Pardon?\" says the mountain. It's been wanting to say that since the ice.", "web1": "There was a whole avalanche in there. It's very relieved.", "web2": "\"OH,\" says the tenor. \"There's a TUNE?\""}[id])
 	await g.wait(0.6)
+	if so_many("choir_webs") >= 2: await _avalanche()
+
+
+## It's all got to go somewhere.
+func _avalanche() -> void:
+	if g.robot: return
+	await g.wait(1.0)
+	Sound.play("slam", -4.0, 0.6)
+	g.stage.shake = 0.6
+	var n := add("d_snowman", you().x, you().z, 45, {}, {"free": true})
+	n.position.y = you().y
+	grow(n, 1.25, 0.25)
+	g.you.visible = false
+	g.bark("All of that had to go somewhere. It's gone on you.", n, 2.9)
+	await g.wait(2.6)
+	g.bark("\"Lovely HAT, dear!\"", p.folk["Mavis"])
+	await g.wait(1.8)
+	Sound.play("rustle")
+	g.stage.shake = 0.2
+	g.you.visible = true
+	n.queue_free()
 
 
 func _first(_id: String) -> void:

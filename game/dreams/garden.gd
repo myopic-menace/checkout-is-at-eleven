@@ -9,6 +9,8 @@ var _round := 0.0
 var _up: Array = [] # beans that have been watered
 const POT := Vector3(30, 0, 24)
 const HOUSES := [[76, 28, 0, "The Pumpkins"], [58, 14, 1, "The Cabbages"], [46, 52, 2, "The Beetroots"], [22, 50, 3, "The Onions"], [84, 12, 4, "The Cauliflowers"]]
+var _file: Array = [] # whoever's come out to walk behind you
+var _way: Array = [] # and where you've been
 
 
 func _init() -> void:
@@ -70,6 +72,14 @@ func after(id: String) -> void:
 	match id:
 		"garden_doors": _crowd()
 		"garden_say": node("bed").visible = true
+	if id == "garden_doors":
+		for n: Node3D in _file: n.queue_free()
+		_file = []
+	if id.begins_with("garden_doors:") and not s.past("garden_doors"):
+		var from := at(id.get_slice(":", 1)) + Vector3(3.0, 0, 3.0)
+		var who_ := add("d_sprout", from.x, from.z, 45, {"n": [2, 0, 4, 3, 1][int(id.right(1))]}, {"free": true})
+		who_.set_meta("always", true)
+		_file.append(who_)
 	if id.begins_with("garden_beans:"):
 		var i := int(id.get_slice("bean", 2))
 		var q := at("bean%d" % i)
@@ -97,7 +107,23 @@ func tick(dt: float) -> void:
 		var n := node("crowd%d" % i)
 		if n: n.position.y = absf(sin(_t * 2.4 + i * 1.3)) * 0.1
 	if node("@The Mayor"): node("@The Mayor").rotation.z = sin(_t * 1.1) * 0.03
+	if not _file.is_empty(): _march(dt)
 	if G.step_id != "garden_stir": _spoon.rotation.y = _t * 0.2
+
+
+## One behind another, a step apart, all the way to the pot.
+func _march(dt: float) -> void:
+	if _way.is_empty() or _way[0].distance_to(you()) > 0.3: _way.push_front(you())
+	if _way.size() > 70: _way.resize(70)
+	for i in _file.size():
+		var n: Node3D = _file[i]
+		var to: Vector3 = _way[mini(8 + i * 5, _way.size() - 1)]
+		var d := (to - n.position) * Vector3(1, 0, 1)
+		if d.length() > 0.15:
+			n.position += d.normalized() * minf(d.length(), dt * maxf(3.0, d.length() * 2.6))
+			n.rotation.y = lerp_angle(n.rotation.y, atan2(d.x, d.z), 1.0 - exp(-dt * 8.0))
+			n.position.y = p.floor_at(n.position) + absf(sin(_t * 9.0 + i * 1.4)) * 0.3
+		else: n.position.y = p.floor_at(n.position)
 
 
 func _mae(_id: String) -> void:
@@ -126,6 +152,8 @@ func _door(id: String) -> void:
 	Sound.play("thud", -6.0, 1.4)
 	await g.talk({"door0": ["The door's opened by a pumpkin in a bathrobe.", "\"Is it Halloween?\" it says. It's shaking. \"Is it HALLOWEEN?\"", ["You", "It's soup."], "\"Oh, thank GOODNESS.\""], "door1": ["The cabbage takes off one coat. Then another coat. Then another.", "\"I'll be with you in a minute,\" it says. \"I'm in here somewhere.\""], "door2": ["\"I'm not embarrassed,\" says the beet. \"This is just my FACE.\""],
 		"door3": ["You knock. The onion opens the door. You burst into tears.", "\"Everybody does that,\" it says. \"I used to take it personally.\" It gives you a hanky. It's got a drawer full of hankies."], "door4": ["\"MAE?\" says the cauliflower. \"Mae that did the CHEESE?\"", "It's got its hat on already. It's brought a spare, in case you're both cold."]}[id])
+	if so_many("garden_doors") >= 4: g.bark("There are five of them behind you. Somebody's started a song about gravy.")
+	elif so_many("garden_doors") == 1: g.bark("They've got into line. You didn't ask them to. It just seems to be how they walk.")
 
 
 func _chop(_id: String) -> void:
