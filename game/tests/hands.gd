@@ -1093,7 +1093,7 @@ func twists() -> void:
 		arm.end(0.2)
 		await frames(60)
 		check(page() is Mini.Menu and score[0] < 0.0, "a poor go can be had again")
-		if not yes: await press(JOY_BUTTON_DPAD_DOWN)
+		if yes: await press(JOY_BUTTON_DPAD_UP) # it starts on the other one, for anybody still pressing
 		await press(JOY_BUTTON_A)
 		await frames(70)
 		if yes:

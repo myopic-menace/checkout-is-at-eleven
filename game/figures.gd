@@ -5,7 +5,7 @@ extends Node
 
 const PX := 256
 var _kept := {} # who, and how: the view they're in
-var _new: Array = [] # [the view, frames since]
+var _new: Array = [] # [the view, frames since, how many had been drawn by the last one]
 
 
 ## Head and shoulders, or `whole` for all of them. Nothing at all, for somebody who doesn't look like anything.
@@ -25,7 +25,7 @@ func _view(who: String, wow: bool, whole: bool) -> SubViewport:
 	var key := "%s %s %s %s" % [who, wow, whole, Cast.look(who) if _body(who) else ""] # somebody can have something else on by now
 	if not _kept.has(key):
 		_kept[key] = _make(who, wow, whole)
-		_new.append([_kept[key], 0])
+		_new.append([_kept[key], 0, Engine.get_frames_drawn()])
 	return _kept[key]
 
 
@@ -84,7 +84,11 @@ func _make(who: String, wow: bool, whole: bool) -> SubViewport:
 
 func _process(_dt: float) -> void:
 	for q: Array in _new.duplicate():
+		if q[2] == Engine.get_frames_drawn() and DisplayServer.get_name() != "headless": continue # nothing's been on the screen, so there's no picture of them yet
+		q[2] = Engine.get_frames_drawn()
 		q[1] += 1
-		if q[1] < 3: continue
+		if q[1] < 3:
+			q[0].render_target_update_mode = SubViewport.UPDATE_ONCE # and again, in case the last one was lost
+			continue
 		_new.erase(q)
 		for c: Node in q[0].get_children(): c.queue_free() # the picture stays
