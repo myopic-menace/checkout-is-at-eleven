@@ -122,8 +122,8 @@ func _report(id: String) -> void:
 	g.cam(CONE + Vector3(0.2, 0, 0.7), 7.5)
 	await g.ui.fade(0.0, 0.25)
 	await g.talk([["Walt", "Best boss we've had. Doesn't hang over you. I asked it about the roll, and it let me think."], ["June", "Firm. Fair. Orange. Five stars."], ["You", "What's it done?"], ["Kit", "It gave everybody the day off. I asked if I could have it, and it didn't say no. So we all asked."],
-		["Kit", "Then it closed the road."], ["You", "Why?"], "Everybody turns around and looks at you.", ["Kit", "It's a CONE."], "There are five more of them this morning, all along the middle. Nobody put them there. They've got the look of people who've just been hired.",
-		["June", "I've got a meeting with it at three."], ["Walt", "What about?"], ["June", "I didn't like to ask."]])
+		["Kit", "Then it closed the road."], ["You", "Why?"], "Everybody turns around and looks at you.", ["Kit", "It's a CONE."], "There are five more of them today, all along the middle. Nobody put them there. They've got the look of people who've just been hired.",
+		["June", "I've got a meeting with it after this."], ["Walt", "What about?"], ["June", "I didn't like to ask."]])
 	g.tip(10.0)
 	g.postcard()
 	got(id)

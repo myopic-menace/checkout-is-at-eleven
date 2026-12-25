@@ -1,6 +1,7 @@
 class_name Dime
 extends Mini
 ## Ten cents in the machine at the edge of town, and a good look at two hills. {"all": true} is the same two hills, once you know.
+## {"far": true} is what anybody can see from the fence without a dime, on a good day.
 
 ## Where it is along the valley, how far down from the top, what it is, and what there is to be said about it.
 const SIGHTS := [[610.0, 30.0, "crease", "There's a crease along the top. Rock doesn't crease."], [1110.0, 190.0, "hem", "The pines go in a line. Then they turn a corner. That's a HEM."],
@@ -20,7 +21,7 @@ var pane := Control.new()
 
 
 func begin() -> void:
-	page_only = o.has("all")
+	page_only = _wide()
 	pane.clip_contents = true
 	pane.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	pane.draw.connect(_look)
@@ -31,7 +32,7 @@ func auto() -> void: end(1.0)
 
 
 func _input(e: InputEvent) -> void:
-	if o.has("all") and t > 2.0 and not ended and pressed(e):
+	if _wide() and t > 2.0 and not ended and (pressed(e) or e.is_action_pressed("g_back")):
 		get_viewport().set_input_as_handled()
 		end(1.0)
 
@@ -39,7 +40,7 @@ func _input(e: InputEvent) -> void:
 func step(dt: float) -> void:
 	var gone := last > 3.4
 	shut = move_toward(shut, 1.0 if gone else 0.0, dt * (5.0 if gone else 1.6))
-	if o.has("all"): return
+	if _wide(): return
 	if last > 0.0:
 		if last < 3.4 and last + dt >= 3.4: Sound.play("clunk", -4.0)
 		last += dt
@@ -64,6 +65,10 @@ func step(dt: float) -> void:
 	if seen.size() == SIGHTS.size(): last = 0.01
 
 
+## All of it at once, and nothing to look for.
+func _wide() -> bool: return o.has("all") or o.has("far")
+
+
 ## In, and out. One goes down as the other comes up.
 func breath() -> float: return sin(t * 0.95 - 0.6)
 
@@ -71,19 +76,24 @@ func breath() -> float: return sin(t * 0.95 - 0.6)
 ## How far down the picture the top of everything is, this far along.
 func top(x: float) -> float:
 	var b := breath() * (16.0 if o.has("all") else 9.0)
+	if o.has("far"): # turning over, a bit at a time, and then keeping still
+		var k := smoothstep(1.2, 3.4, t)
+		b = -46.0 * k + sin(k * PI) * 30.0
 	var hill := func(mid: float, wide: float) -> float: return 1.0 - smoothstep(0.34, 1.0, absf(x - mid) / wide)
 	var y: float = 640.0 - 60.0 * hill.call(1480.0, 420.0) - 14.0 * sin(x / 90.0) + b * 0.4 * hill.call(1480.0, 420.0)
 	return y - (290.0 + b) * hill.call(610.0, 260.0) - (270.0 - b) * hill.call(1010.0, 250.0) - (10.0 + b * 0.5) * hill.call(810.0, 120.0)
 
 
 func _draw() -> void:
-	frame("And then you see it" if o.has("all") else "Ten cents", "")
+	frame("And then you see it" if o.has("all") else "Two hills" if o.has("far") else "Ten cents", "")
 	pane.position = area.position + Vector2(2, 62)
 	pane.size = Vector2(876, 412)
 	pane.queue_redraw()
 	var mid := area.get_center().x
-	if o.has("all"):
-		middle(Vector2(mid, area.end.y - 24), "The left one goes down, and the right one comes up." if t < 5.0 else "All the pines lean over, and lean back.", 24, UI.TEXT)
+	if _wide():
+		var words := "The left one goes down, and the right one comes up." if t < 5.0 else "All the pines lean over, and lean back."
+		if o.has("far"): words = "They're hills." if t < 1.4 else "Very slowly, one of the hills gets more comfortable."
+		middle(Vector2(mid, area.end.y - 24), words, 24, UI.TEXT)
 		if t > 2.0: text(Vector2(area.end.x - 110, area.position.y + 42), "%s  next" % Controls.key("use"), 20, UI.DIM)
 		return
 	for i in SIGHTS.size(): draw_circle(area.position + Vector2(800 + i * 24, 36), 7, UI.AMBER if i < seen.size() else Color("3a3050"))
@@ -93,12 +103,12 @@ func _draw() -> void:
 
 
 func _look() -> void:
-	var z := 0.44 if o.has("all") else 1.6
-	var eye := Vector2(1070, 580) if o.has("all") else at
+	var z := 0.75 if o.has("far") else 0.44 if o.has("all") else 1.6
+	var eye := Vector2(810, 540) if o.has("far") else Vector2(1070, 580) if o.has("all") else at
 	pane.draw_set_transform(pane.size / 2 - eye * z, 0.0, Vector2(z, z))
 	_valley()
 	pane.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	if not o.has("all"): _lenses()
+	if not _wide(): _lenses()
 	var h := pane.size.y / 2 * shut
 	if shut > 0.0:
 		pane.draw_rect(Rect2(0, 0, pane.size.x, h), Color("0a0810"))
@@ -123,8 +133,9 @@ func _lenses() -> void:
 
 func _valley() -> void:
 	var know := smoothstep(0.8, 3.6, t) if o.has("all") else 0.0 # once you've seen it, you can't not
-	for i in 90: pane.draw_rect(Rect2(-100, 40 + i * 8, 2400, 9), Color("2a2450").lerp(Color("f08a5a"), clampf(i / 72.0, 0.0, 1.0)))
-	for i in 40: pane.draw_circle(Vector2(fmod(i * 317.0, 2300.0), 60 + fmod(i * 71.0, 200.0)), 1.6, Color(1, 0.95, 0.85, 0.5 + 0.3 * sin(t * 2.0 + i)))
+	var day: bool = o.has("far") and G.hour < 18.0 # the other two are only ever at sundown
+	for i in 90: pane.draw_rect(Rect2(-100, 40 + i * 8, 2400, 9), Color("5a9ad0" if day else "2a2450").lerp(Color("f4e4c0" if day else "f08a5a"), clampf(i / 72.0, 0.0, 1.0)))
+	if not day: for i in 40: pane.draw_circle(Vector2(fmod(i * 317.0, 2300.0), 60 + fmod(i * 71.0, 200.0)), 1.6, Color(1, 0.95, 0.85, 0.5 + 0.3 * sin(t * 2.0 + i)))
 	pane.draw_circle(Vector2(1660, 330), 34, Color("fff0d0"))
 	# what it breathes out
 	for i in 16:
@@ -145,18 +156,11 @@ func _valley() -> void:
 				for q in 4: pane.draw_line(l[q].lerp(l[q + 1], 0.2), l[q].lerp(l[q + 1], 0.7), Color(1, 0.95, 0.85, 0.55 * know), 2.5)
 	pane.draw_rect(Rect2(34 * CELL, 640, 122, 700), Color("120c20"))
 	pane.draw_rect(Rect2(34 * CELL + 120, 625, 400, 700), Color("5a3048"))
-	# the crease, which is a fold in the top of something
-	var fold := PackedVector2Array()
-	for i in 12: fold.append(Vector2(525 + i * 15.5, top(525 + i * 15.5) + 26 + sin(i * 0.9) * 5.0))
-	pane.draw_polyline(fold, Color("6a2c34"), 6, true)
-	for i in fold.size(): fold[i].y += 6
-	pane.draw_polyline(fold, Color("f0b888"), 3, true)
-	# pines, in rows. The hem's the row that turns a corner.
-	for i in 13: _pine(Vector2(890 + i * 18.5, top(890 + i * 18.5) + 200), 1.0)
-	for i in 9: _pine(Vector2(1112, top(1112) + 200 + i * 24), 1.0)
-	for i in 46:
+	if not o.has("far"): _signs() # from here, you'd only call it rock
+	for i in 46: # pines
 		var x := 20.0 + i * 41.0
 		if absf(x - 610) > 130 and absf(x - 1010) > 260: _pine(Vector2(x, top(x) + 130 + fmod(i * 53.0, 190.0)), 0.9)
+	if o.has("far"): return # everybody's behind you
 	# everybody
 	for i in 15:
 		var x := 1270.0 + i * 31.0
@@ -167,6 +171,19 @@ func _valley() -> void:
 	if seen.size() < 2 and not o.has("all"): return # it's only just wandered up
 	var trot := 0.0 if o.has("all") or seen.has("goat") else maxf(0.0, 1.0 - (t - float(seen.values().max())) / 2.6)
 	_goat(Vector2(812 - trot * 60.0, top(812 - trot * 60.0)))
+
+
+## The crease and the hem, for anybody who's paid to look.
+func _signs() -> void:
+	# the crease, which is a fold in the top of something
+	var fold := PackedVector2Array()
+	for i in 12: fold.append(Vector2(525 + i * 15.5, top(525 + i * 15.5) + 26 + sin(i * 0.9) * 5.0))
+	pane.draw_polyline(fold, Color("6a2c34"), 6, true)
+	for i in fold.size(): fold[i].y += 6
+	pane.draw_polyline(fold, Color("f0b888"), 3, true)
+	# pines, in rows. The hem's the row that turns a corner.
+	for i in 13: _pine(Vector2(890 + i * 18.5, top(890 + i * 18.5) + 200), 1.0)
+	for i in 9: _pine(Vector2(1112, top(1112) + 200 + i * 24), 1.0)
 
 
 func _pine(p: Vector2, s: float) -> void:
