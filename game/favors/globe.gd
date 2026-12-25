@@ -11,7 +11,7 @@ func _init() -> void:
 	done_ = "Found out what's on the outside. A label"
 	steps = [
 		{"goal": "See what Kit won't sell", "at": "@Kit", "do": _asked},
-		{"at": ["pool", "busstop", "bigpillow"], "goals": {"pool": "Stand by the pool, so Kit can look for you", "busstop": "Stand by the bus stop, and do something hard to guess", "bigpillow": "Stand by the big pillow. Kit's still looking"}, "do": _stand},
+		{"at": ["pool", "bigpillow"], "goals": {"pool": "Stand by the pool, so Kit can look for you", "bigpillow": "Stand by the big pillow. Kit's still looking"}, "do": _stand},
 		{"goal": "Hear what Kit saw", "at": "@Kit", "do": _saw},
 		{"goal": "Go and look up, with Kit", "at": "@Kit", "dark": true, "wait": "Go back to the gift shop after dark. Kit wants somebody to look up with", "do": _up}]
 
@@ -34,11 +34,10 @@ func _asked(id: String) -> void:
 
 func _stand(id: String) -> void:
 	match id:
-		"pool": await g.talk(["You stand by the pool. You've got a feeling that you're being looked at from slightly above.", ["Kit", FROM + "YOU'RE BY THE POOL!"], ["You", "I SAID I'd be by the pool!"], ["Kit", FROM + "YOU'VE GOT A LEAF ON YOU!"], "You've got a leaf on you."])
-		"busstop":
-			await g.talk([["Kit", FROM + "DO SOMETHING THAT I'D NEVER GUESS!"]])
+		"pool":
+			await g.talk(["You stand by the pool. You've got a feeling that you're being looked at from slightly above.", ["Kit", FROM + "YOU'RE BY THE POOL!"], ["You", "I SAID I'd be by the pool!"], ["Kit", FROM + "THEN DO SOMETHING THAT I'D NEVER GUESS!"]])
 			var i := await g.ask("You", "What would nobody ever guess?", ["Hop.", "Put a towel on your head.", "Nothing. Absolutely nothing."])
-			await g.talk([["You hop.", ["Kit", FROM + "...ARE YOU HOPPING?"], "You stop hopping. A lady at the bus stop starts. She's seen that it's allowed."],
+			await g.talk([["You hop.", ["Kit", FROM + "...ARE YOU HOPPING?"], "You stop hopping. A lady across the road starts. She's seen that it's allowed."],
 				["You put a towel on your head. It's dark, and it smells of lemons.", ["Kit", FROM + "SOMEBODY'S PUT A TOWEL ON YOU! DON'T PANIC! I'LL GET THE TWEEZERS!"], "You take it off quite quickly."],
 				["You do nothing. You're good at it.", ["Kit", FROM + "IT'S STOPPED! I'VE BROKEN IT!"], "You blink.", ["Kit", FROM + "NO, YOU'RE ALL RIGHT!"]]][i])
 		"bigpillow":

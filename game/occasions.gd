@@ -36,10 +36,15 @@ const HEARD := [
 	[["{a}", "Is that what I sound like?"], ["You", "..."], ["{b}", "It's what you sound like when somebody else does it."]]]
 
 const FIRST := [[["{a}", "It's the handshake. It's got eleven parts."], ["{b}", "One of them's a sit down."], ["{a}", "Do it right, all the way through, and you're in."], ["You", "In what?"], ["{b}", "We'll have to have a meeting about that."]],
-	["Eleven. You're in. Nobody breathes for a moment, and then everybody does.", ["{a}", "That's THREE members."], ["{b}", "Now you have to put one on the end. Everybody who gets in puts one on."], ["You", "What did you two put?"], ["{a}", "Teapot."], ["{b}", "The sit down. I was tired."]]]
+	["Eleven. You're in. Nobody breathes for a moment, and then everybody does.", ["{a}", "That's THREE members."], ["{b}", "Now you have to put one on the end. Everybody who gets in puts one on."], ["You", "What did you two put?"], ["{a}", "Teapot."], ["{b}", "The sit down. {a} never stops, all day. That's two seconds. It's my favorite part."]]]
 ## The twelfth part's yours. After that it gets about: [what it is, how they take it, how it looks when somebody else does it]
 const TWELVE := [["A small bow.", "They try it. They get their heads knocked together, and do it again on purpose.", "a small bow"], ["Both elbows.", "They try it. It's like shaking hands with a deckchair. They're delighted.", "both elbows"],
 	["Nothing at all. With eyebrows.", "They try it. Nobody moves. The eyebrows go up. A dog across the road gets up and leaves.", "nothing at all, with eyebrows"]]
+## And what it's for, between the two of them.
+const FOR := [
+	[["{a}", "I'd only put my hand up to wave. {b} did something to it."], ["{b}", "It looked like it wanted a second part."]],
+	[["{b}", "We do it if one of us has had a bad night. You can't do eleven parts and stay in one."], ["{a}", "I've tried. I got as far as the Drain."]],
+	[["{b}", "{a} forgets part nine. Every time."], ["{a}", "{b} waits. That's MY favorite part."]]]
 ## And there it is again. {twelve} is yours.
 const CAME_BACK := [
 	["Then they go straight on, without looking at each other, and do {twelve}.", ["You", "That's MINE."], ["{b}", "That's part twelve. It's traditional."], ["{a}", "It's from the old country, I think."]],
@@ -162,7 +167,7 @@ func _shake(q: Dictionary, k: String) -> void:
 		var i := await b.g.ask("You", "What goes on the end?", TWELVE.map(func(x: Array) -> String: return x[0]))
 		G.flags.occasions["twelve"] = i
 		await b.g.talk(_say([TWELVE[i][1], ["{b}", "Part twelve. That's in for good, now. We don't have any way of taking them out."]], k, o))
-	else: await b.g.talk(_mine(CAME_BACK[(times - 1) % CAME_BACK.size()], k, o))
+	else: await b.g.talk(_mine(CAME_BACK[(times - 1) % CAME_BACK.size()] + FOR[(times - 1) % FOR.size()], k, o))
 	b.nudge(q, 1, b.fill("{a} and {b} have let housekeeping into the club. There's still a waiting list. It's the goose.", k, o))
 	b.g.tip(3.0)
 
