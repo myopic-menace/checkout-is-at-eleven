@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.12.5"
+const VERSION := "0.12.6"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -395,7 +395,9 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	var at: Vector3 = spot if spot is Vector3 else p.spots.get(spot, Vector3(p.w / 2.0, 0, p.d / 2.0))
 	put_you(at, turn)
 	G.place = which
-	if which == "town": story.town.p = p
+	if which == "town":
+		story.town.p = p
+		story.people()
 	p.enter(you.position)
 	story.town.fed(dreaming)
 	if dreaming: story.rounds.after_go()

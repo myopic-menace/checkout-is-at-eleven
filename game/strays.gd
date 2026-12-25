@@ -194,8 +194,8 @@ func dress() -> void:
 
 ## What's in your room when it's all over, by how it ended: where it is, what it's called, what you find the first morning, and what there is to say about it after that.
 const MORNING := {
-	"keep": [Vector3(51.2, 0, 8.3), "A pinecone, with a label", ["They're all back on your shelf, in the right order. Somebody's dusted.", "There's one more than there was. It didn't fit, so it's on the floor. It's a pinecone, off the edge of the quilt.", "There's a label tied on. \"only a lend.\""],
-		"A pinecone. \"only a lend.\" It doesn't say when it wants it back. You've got a feeling there's no rush."],
+	"keep": [Vector3(51.2, 0, 8.3), "A pinecone, with a label", ["They're all back on your shelf, in the right order. Somebody's dusted.", "There's one more than there was. It didn't fit, so it's on the floor. It's a pinecone, off the edge of the quilt.", "There's a label tied on. \"only a loan.\""],
+		"A pinecone. \"only a loan.\" It doesn't say when it wants it back. You've got a feeling there's no rush."],
 	"back": [Vector3(50.5, 0, 8.2), "A very big envelope", ["There's a letter. It's leaning on the wall. It wouldn't go under the door.", "\"dear housekeeping. i have never written one of these before. i am asleep. how do you\"", "That's as far as it goes. The writing goes up, and it goes down. You put it where you can see it."],
 		"\"dear housekeeping. i have never written one of these before. i am asleep. how do you\" There's a new word. It's \"stop\"."],
 	"loose": [Vector3(52.4, 0, 6.6), "A lot of footprints", ["Your door's open. You didn't leave it open.", "There's footprints, all across the rug and out. They're every size there is, and they're in twos. They're doing the conga.", "There's a space, near the end of the line. You put your foot next to it. It's about your size."],
@@ -229,12 +229,21 @@ func _show_shelf() -> void:
 		var q: Dictionary = ALL[l[i]]
 		var n := s.town.add(q.draw[0], TOP[i][0], TOP[i][1], 60, q.draw[1], {"y": 1.92, "free": true})
 		var big := Vector3.ONE * 0.1
-		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []): big = big.max((n.global_transform.affine_inverse() * m.global_transform * m.get_aabb()).size) # some of them don't say how big they are
+		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []): big = big.max((_from(n, m) * m.get_aabb()).size) # some of them don't say how big they are
 		n.scale = Vector3.ONE * minf(q.draw[2], 0.42 / maxf(0.1, maxf(big.x, maxf(big.y, big.z))))
 		for l_: OmniLight3D in n.find_children("*", "OmniLight3D", true, false): # it's only a small room
 			l_.set_meta("energy", float(l_.get_meta("energy", l_.light_energy)) * 0.15)
 			l_.light_energy *= 0.15
 		_kept.append(n)
+
+
+## Where one thing is inside another. The town's put away while you're in a dream, so there's no asking where anything is in the world.
+func _from(top: Node3D, n: Node3D) -> Transform3D:
+	var out := Transform3D.IDENTITY
+	while n != null and n != top:
+		out = n.transform * out
+		n = n.get_parent() as Node3D
+	return out
 
 
 ## Once, on the way out of the room: there it goes. After that you know.

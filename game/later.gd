@@ -408,7 +408,7 @@ func _on_your_bed(yes: bool) -> void:
 
 
 func _hall9(_id: String) -> void:
-	await g.talk(["You don't have to lead her. She knows the way. She goes ahead of you down the carpet, brushing both walls.", "You knock.", ["Room 11", "...hello..."], ["You", "We've brought you something. It's only a lend."]])
+	await g.talk(["You don't have to lead her. She knows the way. She goes ahead of you down the carpet, brushing both walls.", "You knock.", ["Room 11", "...hello..."], ["You", "We've brought you something. It's only a loan."]])
 	Sound.play("creak", -6.0, 0.6)
 	await g.talk(["The door opens. It opens further than it's ever done.", "It's dark, and it's warm, and it smells of rain and wool. There's an arm. It goes back a long way. You can't see the shoulder. There's some weather in between.", "She doesn't wait to be asked. She goes in, and she gets under it, and turns around three times.", "The arm comes down. It comes down so slowly that you could have made a cup of tea.",
 		["Room 11", "..."], ["Room 11", "...oh, she's WARM..."], "It's quiet for such a long time that you think it's dropped off.", ["Room 11", "...i did have one of these. they gave it to me. they said, you have it, i've got my coat..."], ["Room 11", "...is it still on? the light..."], ["You", "It's still on."], ["Room 11", "...then i'll just shut my eyes a minute..."]])

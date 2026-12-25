@@ -1806,6 +1806,13 @@ func calling() -> void:
 	G.day = 3
 	g.story.town.settle()
 	var had: Dictionary = G.flags.get("favors", {}).duplicate(true)
+	var kept: Dictionary = G.flags.duplicate(true)
+	for k: String in Favors.ALL: # every step's got words for the mark that comes up once it's begun
+		var f: Favor = g.story.favors.of(k)
+		for i in f.steps.size():
+			G.flags["favors"] = {k: {"n": i, "day": 0}}
+			for id: String in f.left(): check(f.goal(id) != "", "%s knows what to do at step %d, with %s" % [k, i, id])
+	G.flags = kept
 	for q: Array in Aside.SINCE:
 		if not Cast.LOOKS.has(q[2]) or not Favors.ALL.has(q[0]): check(false, "nobody can ever say \"%s\"" % q[3])
 	for q: Array in Aside.ALL: # what's said in passing is said by somebody, about something that's going on
@@ -1938,6 +1945,22 @@ func clicking() -> void:
 
 
 func resting() -> void:
+	for id: String in ["hello", "otis", "rest"]: # everybody's in town before the lights come up
+		for c in g.ui.over.get_children(): c.free()
+		G.wipe()
+		G.looks = Maker.usual()
+		G.called = "Robin"
+		G.step_id = id
+		G.save()
+		var dark := false
+		g.begin(true)
+		for i in 900:
+			await frames(1)
+			dark = dark or g.ui.black.color.a > 0.99 and G.place == "town" and g.place != null
+			if dark and g.ui.black.color.a < 0.95: break
+		check(dark and g.place.folk.size() > 8, "%d people are in town before the lights come up, at %s" % [g.place.folk.size(), id])
+		await frames(200)
+		await read_on(200)
 	await jump("rest")
 	G.day = Days.DONE
 	for id: String in ["nine", "twelve", "fifteen"]: G.flags[id] = true
