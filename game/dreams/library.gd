@@ -46,11 +46,11 @@ func build() -> void:
 	add("table", 75.8, 48.6, 0, {}, {"solid": true}); add("d_booktower", 80.6, 47.6, 0, {"n": 1}, {"solid": true}); add("d_booktower", 73.0, 51.0, 20, {"n": 4}, {"solid": true})
 	add("d_bigchair", 88, 40, 200, {}, {"solid": true, "s": 0.6})
 	for i in 3: add("d_page", [64.0, 40.0, 88.0][i], [38.4, 56.0, 31.0][i], 0, {}, {"id": "page%d" % i, "name": "A chapter", "free": true, "s": 1.4})
-	for q: Array in [[12, 26, 5], [36, 27.4, 5], [60, 30, 0], [80, 31, 0], [20, 45, 0], [46, 49, 0]]: add("d_ladder", q[0], q[1], 0, {}, {"solid": true})
-	for i in 12: if not i in [5, 9, 11]: add("d_booktower", 8.0 + fmod(i * 31.7, 84.0), [58.0, 33.0, 60.0, 10.4][i % 4] + fmod(i * 1.3, 2.0), i * 40, {"n": i}, {"solid": true, "s": 0.8 + (i % 3) * 0.3})
+	for q: Array in [[13.0, 7.0, 1.3], [51.0, 26.0, 0.9], [76.0, 29.0, 1.05], [27.0, 43.9, 0.76], [58.6, 47.9, 0.8], [61.0, 9.0, 1.3]]: add("d_ladder", q[0], q[1], 0, {}, {"solid": true, "s": q[2]}) # each against a shelf
+	for i in 12: if not i in [0, 5, 9, 10, 11]: add("d_booktower", 8.0 + fmod(i * 31.7, 84.0), [58.0, 33.0, 60.0, 10.4][i % 4] + fmod(i * 1.3, 2.0), i * 40, {"n": i}, {"solid": true, "s": 0.8 + (i % 3) * 0.3})
 	for i in 7: add("lamppost", [92, 66, 50, 34, 14, 58, 82][i], [60, 52, 36, 32, 52, 14, 20][i], 0, {}, {"solid": true})
-	add("d_ajar", 37.0, 27.0, 0, {"c": "ffd890"}, {"id": "gap", "name": "A gap in the shelf", "s": 0.5, "free": true, "y": 1.2}); p.things["gap"].reach = 2.6; p.things["gap"].at = Vector3(37.0, 0, 28.0)
-	node("gap").position.y = 0.9
+	add("d_ajar", 45.0, 24.8, 0, {"c": "ffd890"}, {"id": "gap", "name": "A gap in the shelf", "s": 0.5, "free": true, "y": 1.2}); p.things["gap"].reach = 2.6; p.things["gap"].at = Vector3(45.0, 0, 26.6)
+	node("gap").position.y = 0.62
 	_flock = []
 	for i in 16: _flock.append(add("d_book", 50, 30, 0, {"c": ["8a2a30", "2a5a5c", "b8863a", "3a4a7a"][i % 4]}, {"s": 1.0 + (i % 3) * 0.5}))
 	_beam = SpotLight3D.new()

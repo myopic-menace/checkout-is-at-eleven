@@ -165,7 +165,7 @@ func build() -> void:
 	for i in 22:
 		var q := Vector2(4.0 + fmod(i * 23.9, 64.0), 5.0 + fmod(i * 15.7, 44.0))
 		if q.distance_to(Vector2(38, 40)) > 12.0 and q.distance_to(Vector2(22, 32)) > 9.0 and q.y < 46.0 and not _by_things(q): add("pine", q.x, q.y, i * 40, {"n": i % 3}, {"solid": true, "s": 1.1})
-	for i in 7: add("x_drift", [4.0, 28.0, 46.0, 66.0, 30.0, 68.0, 20.0][i], [30.0, 50.0, 48.0, 44.0, 13.0, 8.0, 46.0][i], i * 50, {}, {})
+	for i in 7: add("x_drift", [4.0, 28.0, 46.0, 71.0, 21.0, 77.0, 20.0][i], [30.0, 50.0, 48.0, 42.0, 14.0, 10.0, 46.0][i], i * 50, {}, {})
 	add("radio", 45.0, 38.0, 200, {}, {"id": "radio", "name": "A radio", "s": 2.2, "look": "It's warming up. So's the man in it."})
 	add("x_drift", 33.0, 18.4, 0, {}, {"id": "sled", "name": "A sled", "s": 0.6, "look": "There's a sled in it. It's been waiting since last year."})
 	p.things["sled"].reach = 2.2

@@ -47,7 +47,7 @@ func build() -> void:
 	p.block(Vector3(24, 0, 9.6), Vector3(4, 3, 4))
 	p.things["@The Canyon"].reach = 4.4
 	p.things["@The Canyon"].fix = true
-	for i in 2: add("d_suds", [55.0, 50.6][i], [22.0, 28.6][i], i * 90, {"c": "ff9ac0"}, {"id": "edge%d" % i, "name": "A loose edge", "fix": true, "free": true, "s": 1.3, "look": "It's shivering. It's trying so hard not to."}); p.things["edge%d" % i].reach = 2.6
+	for i in 2: add("d_suds", [55.0, 53.6][i], [22.0, 29.2][i], i * 90, {"c": "ff9ac0"}, {"id": "edge%d" % i, "name": "A loose edge", "fix": true, "free": true, "s": 1.3, "look": "It's shivering. It's trying so hard not to."}); p.things["edge%d" % i].reach = 2.6
 	spring = Spring.new(g)
 	_wob = []
 	for q: Array in [[6, 34, 9, 13, "ff5a8a"], [48, 2, 10, 15, "ff7ab0"], [80, 14, 11, 12, "ff6a7a"], [4, 62, 8, 7, "e86ae0"], [98, 34, 6, 8, "ff9a60"], [66, 68, 6, 3, "ff7ab0"]]:
@@ -55,12 +55,12 @@ func build() -> void:
 		n.position.y = -8.0
 		_wob.append(n)
 	add("d_bigspoon", 88, 40, 45, {}, {"id": "spoon", "name": "A spoon", "y": 0.0}); node("spoon").position.y = -4.0
-	for i in 6: add("rock", 78.6 + fmod(i * 7.3, 19.0), 50.4 + fmod(i * 5.9, 17.0), i * 60, {}, {"solid": true})
-	for i in 5: add("pine", [80, 97, 96, 84, 90][i], [62, 57, 50, 67, 49][i], i * 40, {"n": i % 3}, {"solid": true, "s": 1.2})
-	add("d_fruit", 71.0, 47.6, 20, {"n": 0}, {"s": 0.5}); add("d_fruit", 48.4, 56.0, 60, {"n": 1}, {"s": 0.5}); add("d_berry", 33.0, 35.6, 0, {}, {"s": 1.0})
+	for i in 6: if not i in [0, 3]: add("rock", 78.6 + fmod(i * 7.3, 19.0), 50.4 + fmod(i * 5.9, 17.0), i * 60, {}, {"solid": true})
+	for i in 5: add("pine", [80, 97, 95, 84, 90][i], [62, 57, 53, 67, 49.4][i], i * 40, {"n": i % 3}, {"solid": true, "s": 1.2})
+	add("d_fruit", 68.6, 50.6, 20, {"n": 0}, {"s": 0.5}); add("d_fruit", 48.4, 56.0, 60, {"n": 1}, {"s": 0.5}); add("d_berry", 33.0, 35.6, 0, {}, {"s": 1.0})
 	for i in 24: add("d_bubbles", fmod(i * 17.3, 100.0), fmod(i * 11.9, 70.0), i * 30, {}, {"y": 0.0}).position.y = -6.0
 	bed(30.0, 14.6, 0, "ff8ab0", true)
-	sock(47.8, 20.4)
+	sock(47.0, 24.2)
 	lines = {"@Imani": [[["Imani", "Don't look at it! If you LOOK at it I'll go AGAIN!"]]], "@The Canyon": [[["The Canyon", "Mmmf."], "It's biting its lip. It's about forty feet of lip."]],
 		"@The Cherries": [[["The Cherries", "We're BOTH in it. We're a double act."]]], "@The Grapes": [[["The Grapes", "We had to vote on whether to say hello. Hello."]]], "@The Pineapple": [[["The Pineapple", "I'm from a can. I've seen things. Mostly syrup."]]],
 		"spoon": ["DO NOT USE EXCEPT IN CASE OF PUDDING."]}

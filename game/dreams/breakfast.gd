@@ -51,6 +51,7 @@ func build() -> void:
 	# this side of the coffee
 	being("Sunny", 54.5, 50.4, 45, 1.5)
 	add("d_curl", 45.0, 46.6, 0, {}, {"id": "curl", "name": "Curly bacon", "fix": true, "free": true})
+	node("curl").position.y = -0.6 # it rests on its curl
 	p.things["curl"].reach = 3.4
 	p.block(Vector3(45, 0, 47.2), Vector3(5, 2, 1))
 	add("d_toast", 66, 50, 10, {"n": 0}, {"solid": true}); add("d_toast", 66, 50, 30, {"n": 1}); add("d_toast", 66, 50, 5, {"n": 2})
@@ -68,7 +69,7 @@ func build() -> void:
 	for i in 24:
 		var x := 3.0 + fmod(i * 13.7, 70.0)
 		var z := 2.0 + fmod(i * 8.3, 56.0)
-		if p.floor_at(Vector3(x, 0, z)) == 0.0 and [[56, 52, 4.0], [54.5, 50.4, 4.4], [38, 54, 3.8], [32, 50.5, 3.4], [66, 12, 6.0], [10, 8, 5.5], [28, 4.4, 3.4], [12, 36.6, 4.0]].all(func(q: Array) -> bool: return Vector2(x - q[0], z - q[1]).length() > q[2]): add("d_berry", x, z, i * 40, {"c": "3a4ab8" if i % 3 else "e83a5a"}, {"s": 1.2 + (i % 4) * 0.5, "solid": true})
+		if p.floor_at(Vector3(x, 0, z)) == 0.0 and [[56, 52, 4.0], [54.5, 50.4, 4.4], [38, 54, 3.8], [32, 50.5, 3.4], [66, 12, 6.0], [10, 8, 5.5], [28, 4.4, 3.4], [12, 36.6, 4.0], [25, 24, 15.0], [40, 34, 6.0], [41.6, 30, 4.6]].all(func(q: Array) -> bool: return Vector2(x - q[0], z - q[1]).length() > q[2]): add("d_berry", x, z, i * 40, {"c": "3a4ab8" if i % 3 else "e83a5a"}, {"s": 1.2 + (i % 4) * 0.5, "solid": true})
 	for i in 3: add("d_steam", [36.6, 41.6, 30.6][i], [38.0, 30.0, 38.6][i], i * 50, {"n": i}, {"id": "steam%d" % i, "name": "Steam", "fix": true, "s": 1.5, "look": "It's lovely and warm and you can't see a thing."})
 	for i in 3: p.things["steam%d" % i].reach = 2.8
 	being("The Little Pancake", FOOT.x, FOOT.y, 45, 1.0)

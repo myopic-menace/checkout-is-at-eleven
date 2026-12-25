@@ -46,7 +46,7 @@ func build() -> void:
 	being("The Cashier", 62.6, 45.4, 10, 1.15); p.things["@The Cashier"].reach = 4.0
 	who("Aldo", 74.0, 53.0, 20)
 	for i in 4: add("d_jar", JARS[i].x, JARS[i].y, 0, {"n": i}, {"id": "jar%d" % i, "name": ["A sunny spell", "A soft rain", "A snow day", "A bit of thunder"][i], "free": true, "s": 1.5})
-	for i in 5: add("d_cloud", [12.0, 30.0, 62.0, 84.0, 74.0][i], [30.0, 34.0, 33.0, 33.0, 19.0][i], 0, {"c": ["8a98b8", "8a98b8", "f0f2fa", "f0f2fa", "6a5a90"][i], "face": 0}, {"y": 0.0, "s": 1.7}).position.y = 7.0
+	for i in 5: add("d_cloud", [12.0, 38.0, 62.0, 90.0, 66.0][i], [30.0, 34.0, 33.0, 33.0, 19.0][i], 0, {"c": ["8a98b8", "8a98b8", "f0f2fa", "f0f2fa", "6a5a90"][i], "face": 0}, {"y": 0.0, "s": 1.7}).position.y = 7.0
 	for i in 9: add("d_umbrella", [16.0, 27.0, 36.0, 20.0, 8.0, 49.0, 47.0, 51.0, 80.0][i], [32.0, 30.0, 34.4, 35.0, 34.0, 20.0, 36.0, 52.0, 55.0][i], i * 40, {"c": ["d84a5a", "f0b040", "3a8ab0", "8a5ac0", "e87a9a"][i % 5]}, {"s": 1.2})
 	for i in 7: p.mound(57.0 + i * 5.4, 31.0 + (i % 3) * 1.8, 1.8, 0.16, Color("f8faff"), 15)
 	for i in 6: add("lamppost", [48, 48, 48, 88, 34, 52][i], [12, 33, 57, 48, 56, 23][i], 0, {}, {"solid": true})

@@ -31,9 +31,11 @@ func visit() -> Array:
 func build() -> void:
 	dreamland(70, 60, "4a4a72", 6, "4a4a98", 0.34 if ch != 2 else 0.42, {"bg": Color("05051a"), "sun": Color("7078d8"), "se": 0.3, "rot": Vector3(-40, 30, 0), "sat": 1.1}, "tide", 16.0)
 	p.spots = {"in": Vector3(60, 0, 50)}
-	for i in 46:
+	var homes := [Vector2(12, 12), Vector2(20, 6.6), Vector2(34, 8), Vector2(56, 10), Vector2(62, 22), Vector2(8, 44), Vector2(58, 34)] # and the bed
+	for i in 46: # wheat, but not through anybody's front room
 		var x := 4.0 + fmod(i * 23.9, 62.0)
 		var z := 4.0 + fmod(i * 14.3, 52.0)
+		if homes.any(func(q: Vector2) -> bool: return q.distance_to(Vector2(x, z)) < 4.4) or LAMPS.any(func(q: Vector2) -> bool: return q.distance_to(Vector2(x, z)) < 3.0): continue
 		if Vector2(x, z).distance_to(Vector2(60, 50)) > 5.0 and Vector2(x, z).distance_to(Vector2(52, 44)) > 4.0: add("m_wheat", x, z, i * 37, {"w": 5.0})
 	for i in 6: add("m_hutch", [12.0, 20.0, 34.0, 56.0, 62.0, 8.0][i], [12.0, 6.6, 8.0, 10.0, 22.0, 44.0][i], [30, 10, 0, -10, -40, 60][i], {"n": i * 2 + 1 if i == 2 else i * 2, "dark": i == 2}, {"solid": true, "id": "house" if i == 2 else "hutch%d" % i, "name": "The dark house" if i == 2 else "A house with its light on", "look": "Somebody's in. Somebody's doing a crossword."})
 	p.things["house"].at = Vector3(34.0, p.floor_at(Vector3(34, 0, 9.9)), 9.9) # the front step

@@ -170,7 +170,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.cyl(v(0, 0, 0), 0.34, 0.26, 0.12, GOLD).cyl(v(0, 0, 0), 0.05, 0.05, 1.5, GOLD).cyl(v(0, 1.45, 0), 0.46, 0.26, 0.5, Color("ffce80") if o.get("lit", 0) else Color("4a4450"), 15, 1.5 if o.get("lit", 0) else 0.0, 14)
 			if o.get("lit", 0): m.light(v(0, 1.6, 0.4), Color("ffce80"), 3.4, 10.0)
 			else:
-				for i in 5: m.bar(v(-0.3 + i * 0.15, 1.95, 0.3), v(-0.4 + i * 0.2, 1.3, 0.45), 0.015, Color("c8c8d8"), 0, 0.2, 3)
+				for i in 5: # finger marks, on the side you see
+					var a := PI / 4 + (i - 2) * 0.3
+					m.bar(v(cos(a) * 0.3, 1.88, sin(a) * 0.3), v(cos(a) * 0.46, 1.47, sin(a) * 0.46), 0.015, Color("c8c8d8"), 0, 0.2, 3)
 		# ---- it wobbles
 		"d_jellymesa":
 			var r: float = o.get("r", 6.0)
@@ -312,8 +314,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(3.2, 4, 7)
 			var l := Color(o.get("c", "ece0cc"))
 			m.soft(v(0, 2.0, 0.3), v(2.6, 1.7, 6.4), 0.8, l, 0, 0.04, 9, 18).soft(v(0, 3.4, -1.4), v(2.3, 4.2, 2.9), 0.7, l, 0, 0.04, 8, 16).cyl(v(0, 5.3, -1.4), 1.05, 1.05, 0.2, INKY, 0, 0, 16)
-			for i in 2: m.box(v(0, 2.7 + i * 0.5, -1.2 + i * 0.4), v(2.64 - i * 0.24, 0.22, 2.6), Color("c8303a"), 0, 0.05)
-			for i in 6: m.bar(v(-0.6, 2.95 + i * 0.38, 0.9 - i * 0.18), v(0.6, 3.1 + i * 0.38, 0.86 - i * 0.18), 0.09, WHITE, 0, 0.1)
+			for i in 2: m.box(v(0, 3.2 + i * 0.5, -1.4), v(2.36, 0.22, 2.96), Color("c8303a"), 0, 0.05)
+			for i in 6: m.bar(v(-0.6, 3.0 + i * 0.36, 0.1), v(0.6, 3.12 + i * 0.36, 0.1), 0.09, WHITE, 0, 0.1)
 			m.box(v(0, 1.1, 0.2), v(2.2, 0.35, 6.6), Color("5a4438"), 1)
 			for z: float in [-2.0, 2.2]:
 				m.box(v(0, 0.9, z), v(2.6, 0.24, 0.5), Color("a8b0bc"), 0, 0.1)

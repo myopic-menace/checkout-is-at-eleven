@@ -44,7 +44,7 @@ func build() -> void:
 	var words := ["GOOSE WINS", "LOST: ONE SHOE", "RAIN, POSSIBLY", "FOUND: ONE SHOE", "BAKE SALE", "MOON SEEN", "MAN WAVES", "CAT UP TREE"]
 	_up = []
 	for i in 8:
-		var n := add("d_balloon", 8.0 + i * 11.4, [28.6, 37.0, 44.0][i % 3], 0, {"r": 2.6 + (i % 3) * 0.6, "a": ["d84a40", "3a7ab0", "e0a030", "6a4a9a"][i % 4], "b": ["f4e8d0", "f0f0f8"][i % 2], "words": words[i]})
+		var n := add("d_balloon", 8.0 + i * 11.4 + (7.0 if i == 5 else 0.0), [44.0, 37.0, 28.6][i % 3], 0, {"r": 2.6 + (i % 3) * 0.6, "a": ["d84a40", "3a7ab0", "e0a030", "6a4a9a"][i % 4], "b": ["f4e8d0", "f0f0f8"][i % 2], "words": words[i]})
 		n.set_meta("always", true)
 		_up.append([n, n.position])
 	var grey := add("d_balloon", 24.0, 40.6, 0, {"r": 5.4, "a": "7a7e8a", "b": "8e929c", "words": "NOTHING HAPPENS HERE"}, {"id": "grey", "name": "The big gray one", "look": "NOTHING HAPPENS HERE, it says. It's parked across both lanes."})
