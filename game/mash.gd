@@ -431,10 +431,17 @@ func _holding(dt: float, id: String) -> bool:
 	return true
 
 
+func _let_go(who: String) -> String:
+	if who == "Biscuit": return "I THOUGHT IT WAS A GAME. IT WAS A GOOD GAME."
+	if who == "Cal": return "Zzz. Mine. Zzz. Yours. Zzz. OURS. Zzz."
+	if who == "Dr. Lindqvist": return "I was holding it for science. It was very warm science."
+	return Fresh.of(["I didn't know anybody ELSE was holding it.", "I only held on because it was being pulled.", "Was that them? I thought it was the WEATHER.", "I'd have let go. Nobody asked.", "Mine's the warm half. ...Oh, go on. They can have some."])
+
+
 func _held(_id: String, id: String) -> void:
 	Sound.play("win", -4.0)
 	g.tip(2.5)
-	await g.talk([Fresh.of(["Both sides stop at once. There's a bit of an embarrassed silence, and then a lot of blanket.", "Everybody lets go to be polite. It's the first thing they've agreed on.", "It stops. It turns out there's plenty of it. There always was. They'd only been looking at the edge.", "They both give up in the same second, and each of them thinks they've lost."]), [guest().guest, "I didn't know anybody ELSE was holding it." if guest().guest != "Biscuit" else "I THOUGHT IT WAS A GAME. IT WAS A GOOD GAME."]])
+	await g.talk([Fresh.of(["Both sides stop at once. There's a bit of an embarrassed silence, and then a lot of blanket.", "Everybody lets go to be polite. It's the first thing they've agreed on.", "It stops. It turns out there's plenty of it. There always was. They'd only been looking at the edge.", "They both give up in the same second, and each of them thinks they've lost."]), [guest().guest, _let_go(guest().guest)]])
 	host().gone(id)
 
 
