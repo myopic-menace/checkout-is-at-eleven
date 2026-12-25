@@ -668,7 +668,7 @@ func _come_in(dt: float, eye: Node3D) -> float:
 			who_.append(b)
 		if all.size() > 1:
 			if _came <= 0.0:
-				_side_step = _out_of_the_way(body(_between[0]) as Person) if eye == null else Vector3.INF
+				_side_step = _beside(body(_between[0]) as Person) if eye == null else Vector3.INF
 				_cart_side = _cart_away(all) if eye == null else Vector3.INF
 			_middle = box.get_center()
 			_shown = who_
@@ -689,7 +689,7 @@ func _come_in(dt: float, eye: Node3D) -> float:
 var _side_step := Vector3.INF
 
 ## You're stood between them and the camera, so all there'd be to see is the back of your head. Somewhere next to them, if there's room.
-func _out_of_the_way(p: Person) -> Vector3:
+func _beside(p: Person) -> Vector3:
 	if p == null or robot or story.now.has("live") or you.pose != "stand" or jump > 0.0 or not place.folk.values().has(p): return Vector3.INF
 	var across := stage.cam.global_basis.x
 	var toward := (Vector3(1, 0, 1)).normalized()
