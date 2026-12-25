@@ -113,7 +113,7 @@ func pick(id: String) -> void:
 		var new: bool = not k in l.map(func(v: Variant) -> int: return int(v))
 		if new: l.append(k)
 		G.flags["shelf"] = l
-		g.ui.toast("%s, all found" % theme()[1].capitalize(), "There'll be one on the floor of your room, to keep." if new else "There's one on the floor of your room from last time. It'll be so proud.", UI.AMBER)
+		g.ui.toast("%s, all found" % theme()[1].capitalize(), "One's on the floor of your room, to keep." if new else "The one in your room will be so proud.", UI.AMBER)
 
 
 func did_room() -> void:

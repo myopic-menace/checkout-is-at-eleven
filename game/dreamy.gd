@@ -186,7 +186,6 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				for z in 5: m.quad(v(i * 0.6, y, z * 0.3), v((i + 1) * 0.6, y2, z * 0.3), v((i + 1) * 0.6, y2, z * 0.3 + 0.3), v(i * 0.6, y, z * 0.3 + 0.3), [Color("a83a32"), Color("f0c8a0"), Color("b8443a"), Color("f0d0b0"), Color("98302a")][z]).quad(v(i * 0.6, y - 0.02, z * 0.3 + 0.3), v((i + 1) * 0.6, y2 - 0.02, z * 0.3 + 0.3), v((i + 1) * 0.6, y2 - 0.02, z * 0.3), v(i * 0.6, y - 0.02, z * 0.3), Color("80241f"))
 		"d_fork":
 			m.size = v(1, 5, 0.6)
-			m.bar(v(0, 0, 0), v(0, 0.9, 0), 0.1, WHITE)
 			for x in 4: m.bar(v(-0.48 + x * 0.32, 0.0, 0), v(-0.48 + x * 0.32, 1.3, 0), 0.08, Color("d0d8e4"), 0, 0.1)
 			m.soft(v(0, 1.6, 0), v(1.2, 0.8, 0.2), 0.1, Color("d0d8e4"), 0, 0.1).bar(v(0, 1.9, 0), v(0, 5.6, -0.3), 0.15, Color("d0d8e4"), 0, 0.1, 8, 0.24)
 		"d_cup":
@@ -220,7 +219,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			if not o.get("dark", false): m.light(v(0, h - 1.0, 0.8), hue(0.95 + n * 0.17), 1.6, 5.0)
 		"d_bigphone":
 			m.size = v(3, 2, 2.4)
-			m.soft(v(0, 0.7, 0), v(3.2, 1.4, 2.6), 0.45, Color("d8384a"), 0, 0.12).at(v(0, 1.35, 0.35), v(-20, 0, 0)).cyl(v(0, 0, 0), 0.95, 0.95, 0.12, WHITE, 0, 0.3, 22)
+			m.soft(v(0, 0.7, 0), v(3.2, 1.4, 2.6), 0.45, Color("d8384a"), 0, 0.12).at(v(0, 1.5, 0.36), v(14, 0, 0)).cyl(v(0, -0.5, 0), 1.04, 1.0, 0.5, Color("b82c3e"), 0, 0.12, 22).cyl(v(0, 0, 0), 0.95, 0.95, 0.08, WHITE, 0, 0.3, 22)
 			for i in 10: m.cyl(v(cos(i * 0.55 - 0.4) * 0.68, 0.1, -sin(i * 0.55 - 0.4) * 0.68), 0.15, 0.15, 0.05, INKY, 0, 0, 10)
 			m.cyl(v(0, 0.1, 0), 0.32, 0.32, 0.06, Color("ffe08a"), 0, 0.8).at()
 			m.soft(v(0, 2.15, -0.5), v(3.6, 0.42, 0.5), 0.2, Color("d8384a"), 0, 0.12)

@@ -114,7 +114,7 @@ func page(back: Callable) -> void:
 		if has(k): rows.append([ALL[k][0] + "  \u2713", func() -> void: pass, 0, ALL[k][4]])
 		elif rows.size() < got().size() + 4: rows.append(["%s: $%d" % [ALL[k][0], ALL[k][1]], _buy.bind(k), 0, ALL[k][2] if G.tips >= ALL[k][1] else ALL[k][2] + " You've got $%.2f." % G.tips])
 	rows.append(["Back", back])
-	g._over(Mini.Menu.new({"head": "The field over the road", "sub": "%d of %d. It all comes out of the jar." % [got().size(), ALL.size()], "rows": rows, "back": back, "shade": 0.8, "at": got().size() if got().size() < ALL.size() else rows.size() - 1}))
+	g._over(Mini.Menu.new({"head": "The field over the road", "sub": "%d of %d" % [got().size(), ALL.size()], "rows": rows, "back": back, "shade": 0.8, "at": got().size() if got().size() < ALL.size() else rows.size() - 1}))
 
 
 func _buy(k: String) -> void:

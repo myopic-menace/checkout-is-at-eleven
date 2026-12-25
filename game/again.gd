@@ -242,7 +242,7 @@ func feeling(who: String) -> bool:
 func notes() -> Array:
 	if not on(): return []
 	var n := mini(int(G.flags.get("notes", 0)), NOTES.size())
-	return [["Notes from whoever had the cart before: %d of %d, one in every dream" % [n, NOTES.size()], n == NOTES.size()]]
+	return [["Notes from whoever had the cart before: %d of %d" % [n, NOTES.size()], n == NOTES.size()]]
 
 
 func wall(p: Place) -> void:

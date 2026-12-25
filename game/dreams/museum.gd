@@ -350,7 +350,7 @@ func _toured(_id: String) -> void:
 	await g.ui.fade(0.0, 0.25)
 	Sound.play("flutter")
 	await g.talk([["You", "Kit? You're roped off."], "There's a rope around Kit. It's the good one. There's a card, too. It's in crayon.", ["Kit", "I'm not... I'm only standing at the back. I'm a member of the PUBLIC."], ["Pim", "Shh. You're number FIVE."],
-		"\"THE ONE WHO ASKS IF YOU HAD A NICE TIME,\" says the card. \"AND WAITS FOR YOU TO SAY.\"", ["Mavis", "We thought somebody ought to put one up, dear."], ["Kit", "..."], ["Kit", "They've spelled everything right."], "Flo leaves something by Kit's hand. It's a cup of tea. She doesn't say anything about it."])
+		"\"THE ONE WHO ASKS IF YOU HAD A NICE TIME,\" says the card. \"AND WAITS FOR YOU TO SAY.\"", ["Mavis", "We thought somebody ought to put one up, dear."], ["Kit", "...They've spelled everything right."], "Flo leaves something by Kit's hand. It's a cup of tea. She doesn't say anything about it."])
 	g.cam_back()
 
 

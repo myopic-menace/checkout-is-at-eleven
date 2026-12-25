@@ -91,6 +91,16 @@ func clean() -> void:
 	_put = []
 
 
+## The same, for something big enough to walk into. Nobody's ever left standing in the middle of it.
+func stand(kind: String, at: Vector3, turn: float, o: Dictionary, id: String, name_: String) -> Node3D:
+	var p := s.town.p
+	var node := p.put(kind, at.x, at.z, turn, o, {"id": id, "name": name_})
+	node.set_meta("always", true)
+	_put.append([id, node])
+	if g.place == p and is_instance_valid(g.you) and p.hits(g.you.position, 0.24): g.you.position = p.nearest_free(g.you.position)
+	return node
+
+
 ## The cart waits over there till you've gone a few steps, and doesn't stand in front of anybody.
 func park(at: Vector3, turn := 0.0) -> void:
 	g._trail.assign([g.you.position])
@@ -106,7 +116,14 @@ func room_for(at: Vector3, r: float, but := []) -> void:
 
 
 func guests(_extra: Dictionary) -> void: pass
+
+
+## Whoever this needs, where it needs them, whatever else they'd have been doing. Anybody who's away or asleep stays that way.
+func bring(extra: Dictionary, l: Dictionary) -> void:
+	for who: String in l: if not extra.has(who) or not extra[who].is_empty() and (extra[who].size() < 4 or str(extra[who][3]) != "asleep"): extra[who] = l[who]
+
 func dress() -> void: pass
+func tick(_dt: float) -> void: pass # every frame there's a town to be in
 func early() -> bool: return false # something of its own that's there before it's begun
 func news() -> Array: return []
 func notes() -> Array: return []

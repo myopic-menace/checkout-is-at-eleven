@@ -2,7 +2,7 @@ class_name ChapterMoon
 extends Chapter
 ## Two: Lights Out. The moon's never been anywhere in the evening.
 
-const SCOPES := [Vector2(14, 34), Vector2(22, 18), Vector2(44, 15), Vector2(54, 32)]
+const SCOPES := [Vector2(14, 34), Vector2(22, 18), Vector2(46.6, 15), Vector2(54, 32)]
 const NOTES := [Vector2(17, 25), Vector2(33, 40), Vector2(48, 24), Vector2(34, 12)]
 const TABLE := Vector3(34, 0, 26)
 const STARS := [Vector3(18, 0, 15.4), Vector3(36, 0, 32), Vector3(56, 0, 21.4), Vector3(74, 0, 21.4), Vector3(50.6, 0, 34), Vector3(70, 0, 40), Vector3(86, 0, 33)]

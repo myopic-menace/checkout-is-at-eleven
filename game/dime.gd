@@ -83,13 +83,13 @@ func _draw() -> void:
 	pane.queue_redraw()
 	var mid := area.get_center().x
 	if o.has("all"):
-		middle(Vector2(mid, area.end.y - 24), "The left one goes down a little, and the right one comes up." if t < 5.0 else "All the pines lean over, and lean back.", 24, UI.TEXT)
+		middle(Vector2(mid, area.end.y - 24), "The left one goes down, and the right one comes up." if t < 5.0 else "All the pines lean over, and lean back.", 24, UI.TEXT)
 		if t > 2.0: text(Vector2(area.end.x - 110, area.position.y + 42), "%s  next" % Controls.key("use"), 20, UI.DIM)
 		return
 	for i in SIGHTS.size(): draw_circle(area.position + Vector2(800 + i * 24, 36), 7, UI.AMBER if i < seen.size() else Color("3a3050"))
 	if seen.size() == 2 and t - _then > 3.5: middle(Vector2(mid, area.end.y - 24), "Something's moved. In the dip, in the middle.", 24, UI.TEXT)
 	elif said != "": middle(Vector2(mid, area.end.y - 24), said, 24, UI.TEXT)
-	else: middle(Vector2(mid, area.end.y - 24), "%s: look around." % Controls.key("move") if t < 10.0 else "%s: look around. Try along the tops, and down the sides." % Controls.key("move"), 22, UI.TEXT)
+	else: middle(Vector2(mid, area.end.y - 24), "%s: look around." % Controls.key("move") if t < 10.0 else "%s: look around. Try the edges." % Controls.key("move"), 22, UI.TEXT)
 
 
 func _look() -> void:

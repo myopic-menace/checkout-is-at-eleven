@@ -5,7 +5,7 @@ extends RefCounted
 ## The words and the steps are in favors/, one file each.
 
 ## In the order they're offered in: never two that go the same way one after the other, if it can be helped.
-const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "sol": "res://favors/sol.gd", "soup": "res://favors/soup.gd", "corners": "res://favors/corners.gd", "globe": "res://favors/globe.gd", "dotty": "res://favors/dotty.gd", "reggie": "res://favors/reggie.gd", "moose": "res://favors/moose.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd", "box": "res://favors/box.gd"}
+const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "cross": "res://favors/cross.gd", "june": "res://favors/june.gd", "chips": "res://favors/chips.gd", "gnome": "res://favors/gnome.gd", "tour": "res://favors/tour.gd", "mavis": "res://favors/mavis.gd", "sol": "res://favors/sol.gd", "soup": "res://favors/soup.gd", "corners": "res://favors/corners.gd", "globe": "res://favors/globe.gd", "dotty": "res://favors/dotty.gd", "reggie": "res://favors/reggie.gd", "moose": "res://favors/moose.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd", "box": "res://favors/box.gd"}
 
 var g: Game:
 	set(to):
@@ -169,7 +169,12 @@ func _come_in(f: Favor, id: String) -> Node3D:
 
 func guests(extra: Dictionary) -> void:
 	if not on(): return
-	for f: Favor in _all.values(): if f.n() > 0: f.guests(extra)
+	for f: Favor in _all.values(): if f.n() > 0 or f.early(): f.guests(extra)
+
+
+func tick(dt: float) -> void:
+	if not on(): return
+	for f: Favor in _all.values(): if f.n() > 0: f.tick(dt)
 
 
 func dress() -> void:

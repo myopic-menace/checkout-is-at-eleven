@@ -116,5 +116,5 @@ func _draw() -> void:
 	if said != "":
 		draw_rect(Rect2(r.position.x, r.position.y + 14, 876, 42), Color(0.08, 0.04, 0.1, 0.82))
 		middle(Vector2(c, r.position.y + 43), said, 24, UI.TEXT)
-	var mind := "" if ended else "It's tugging." if not turn else "Your turn. %s to tug, as many as you like." % Controls.key("use") if GO[go] == 0 else "Your turn. %s to tug back." % Controls.key("use")
+	var mind := "" if ended else "It's tugging." if not turn else "Your turn. %s to tug." % Controls.key("use") if GO[go] == 0 else "Your turn. %s to tug back." % Controls.key("use")
 	middle(Vector2(c, area.end.y - 16), mind, 22, UI.AMBER if turn else UI.DIM)

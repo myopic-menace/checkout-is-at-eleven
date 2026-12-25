@@ -15,11 +15,11 @@ var _for := ""
 
 ## What can be set: [its name, and what each of the five notches is called]
 const DIALS := {
-	"strange": ["How strange", ["Hardly", "A bit", "The usual", "Very", "Good grief"], ["Dreams stop in bed. Nothing gets out.", "Now and then a dream gets out, if it's left.", "Leave a room too long and its dream comes out after you.", "Two rooms a day won't wait.", "Hardly anything waits. Bring a coat."]],
-	"nosy": ["How nosy", ["Not at all", "Hardly", "The usual", "Very", "They know already"], ["You could ride through on a horse. Nobody'd look up.", "Somebody might ask how you are.", "They notice things. They'll mention it.", "Everybody's got a window, and they're all at it.", "They've got what you had for lunch in the paper. You haven't had lunch."]],
+	"strange": ["How strange", ["Hardly", "A bit", "The usual", "Very", "Good grief"], ["Nothing gets out.", "Now and then a dream gets out, if it's left.", "Leave a room too long, and its dream gets out.", "Two rooms a day won't wait.", "Hardly anything waits. Bring a coat."]],
+	"nosy": ["How nosy", ["Not at all", "Hardly", "The usual", "Very", "They know already"], ["You could ride through on a horse. Nobody'd look up.", "Somebody might ask how you are.", "They notice things. They'll mention it.", "Everybody's got a window, and they're all at it.", "Your lunch is in the paper. You haven't had it yet."]],
 	"unlucky": ["How unlucky", ["Not at all", "Hardly", "The usual", "Very", "Cursed"], ["Nothing ever goes wrong.", "Something goes wrong about once a week.", "Something goes wrong every other day.", "Something goes wrong most days.", "If it can fall off, it's fallen off."]],
 	"busy": ["How busy", ["Quiet", "Steady", "The usual", "Busy", "Heaving"], ["Two rooms a day.", "Three rooms a day.", "Three to five, depending on the day.", "Five rooms a day.", "Six rooms a day, and a line."]],
-	"generous": ["How generous", ["Tight", "Careful", "The usual", "Kind", "Silly with it"], ["Half tips. They'll say thank you.", "Tips are a bit thin.", "What people usually leave.", "Tips and a half.", "Double tips, and they'll come back to add some."]],
+	"generous": ["How generous", ["Tight", "Careful", "The usual", "Kind", "Silly with it"], ["Half tips.", "Tips are a bit thin.", "What people usually leave.", "Half as much again.", "Double tips."]],
 	"close": ["How the guests get on", ["Strangers", "Nodding", "The usual", "Thick as thieves", "It's like a play"], ["They keep themselves to themselves.", "The odd good morning.", "Friendships, feuds, and the odd romance.", "Something's always going on between two of them.", "Everybody's got something to do with everybody."]],
 	"odd": ["Who turns up", ["Regulars", "Mostly regulars", "The usual", "All sorts", "Anybody at all"], ["The same few faces.", "Somebody new, now and then.", "It depends what sort of motel you make it.", "New people most days.", "Nobody's checked who any of these people are."]]}
 const NOTCH := [0.0, 0.5, 1.0, 1.5, 2.0]
@@ -30,25 +30,25 @@ const STARTS := [["An ordinary week", "Everything how it comes, and one odd rule
 
 ## Things that are so in this town and no other: [its name, what's said about it]
 const RULES := {
-	"any": ["A different one every week", "Whatever's odd this week, it won't be next week. It'll be something else."],
+	"any": ["A different one every week", "It'll be something else next week."],
 	"night": ["It's always evening", "The sun went for a lie-down in March, and nobody's liked to knock."],
 	"paper": ["Walls like paper", "Every room's got two dreams in it."],
 	"sheep": ["Somebody left a gate open", "There are sheep. There are sheep in everything."],
-	"swap": ["Everybody's swapped jobs", "It was for a day. It was a good day. Nobody can remember who they were."],
-	"boss": ["The Squirrel's in charge", "It won the motel at cards. It's got one thing it wants done every day, and it pays."],
+	"swap": ["Everybody's swapped jobs", "It was for a day. Nobody can remember who they were."],
+	"boss": ["The Squirrel's in charge", "It wants one thing done every day, and it pays."],
 	"tiny": ["Small towels", "The towels are the right size. It's you."],
 	"giant": ["Mind your head", "You had the big breakfast. You had all of it."],
 	"wind": ["It never stops blowing", "Hold on to your hat. That isn't your hat."],
-	"bounce": ["They've had the road resprung", "The council did it. They'd some mattresses left over."],
-	"doors": ["The numbers have moved", "Room 5's behind Room 9. Room 9's behind Room 2. Knock first."],
+	"bounce": ["They've had the road resprung", "The council had some mattresses left over."],
+	"doors": ["The numbers have moved", "Room 5's behind Room 9. Knock first."],
 	"hurry": ["Nothing keeps", "Every room there is needs doing now."],
-	"dozy": ["They've all dropped off", "The whole town's asleep on its feet. It gets on with things. It's rather good at it."],
+	"dozy": ["They've all dropped off", "The whole town's asleep on its feet. It's rather good at it."],
 	"quiet": ["Half of them have gone to the coast", "It's you, and whoever missed the coach."],
 	"float": ["There isn't much gravity", "They're expecting some more on Thursday."]}
 
 ## Things worth doing, in no order. Each is worth a stamp: [what's counted, how many, what it says on the card]
 const AIMS := [["rooms", 3, "Make three beds"], ["back", 1, "Walk a dream back to bed"], ["caught", 10, "Catch ten things in the street"], ["trouble", 1, "Put one thing right that went wrong"], ["rooms", 15, "Make fifteen beds"], ["mixed", 1, "Let two dreams find each other"],
-	["back", 5, "Walk five dreams back to bed"], ["trouble", 5, "Put five things right"], ["weeks", 1, "See a week out"], ["whims", 3, "Do three things for The Squirrel, if it's ever in charge"], ["caught", 50, "Catch fifty things in the street"], ["rooms", 50, "Make fifty beds"], ["out", 12, "Let a dozen dreams out. It's not a competition"],
+	["back", 5, "Walk five dreams back to bed"], ["trouble", 5, "Put five things right"], ["weeks", 1, "See a week out"], ["whims", 3, "Do three things for The Squirrel"], ["caught", 50, "Catch fifty things in the street"], ["rooms", 50, "Make fifty beds"], ["out", 12, "Let a dozen dreams out"],
 	["mixed", 6, "Let six pairs of dreams find each other"], ["back", 20, "Walk twenty dreams back to bed"], ["trouble", 20, "Put twenty things right"], ["weeks", 4, "See a month out"], ["rooms", 150, "Make a hundred and fifty beds"], ["field", 10, "Fill the field over the road"], ["weeks", 11, "Eleven weeks. Of course it's eleven"]]
 
 
@@ -101,9 +101,9 @@ func page(fresh: bool) -> void:
 	var rows := [[func() -> String: return "Start from: " + STARTS[int(q.start)][0], func(way: int) -> void: q.merge(start(wrapi(int(q.start) + way, 0, STARTS.size())), true), 1, func() -> String: return STARTS[int(q.start)][1]]]
 	for k: String in DIALS: rows.append([func() -> String: return "%s: %s" % [DIALS[k][0], DIALS[k][1][int(q[k])].to_lower()], turn.call(k), 1, func() -> String: return DIALS[k][2][int(q[k])]])
 	for i in 3:
-		rows.append([func() -> String: return "%s: %s" % [["An odd rule", "And another", "And one more"][i], RULES[q.rules[i]][0].to_lower() if i < q.rules.size() else "none"], _turn_rule.bind(q, i), 1, func() -> String: return RULES[q.rules[i]][1] if i < q.rules.size() else "Something that's so in this town, and nowhere else."])
+		rows.append([func() -> String: return "%s: %s" % [["An odd rule", "And another", "And one more"][i], RULES[q.rules[i]][0].to_lower() if i < q.rules.size() else "none"], _turn_rule.bind(q, i), 1, func() -> String: return RULES[q.rules[i]][1] if i < q.rules.size() else "Only in this town."])
 	if fresh:
-		rows.append(["Open up", func() -> void: g._new(), 0, "Nothing here is forever. The bulletin board in the lobby changes any of it."])
+		rows.append(["Open up", func() -> void: g._new(), 0, "The bulletin board in the lobby changes any of it."])
 		rows.append(["Not today", g.close_top])
 		g._over(Mini.Menu.new({"head": "Just the motel", "sub": "No story. As many days as you like.", "rows": rows, "back": g.close_top, "shade": 0.8, "at": rows.size() - 2}))
 		return
@@ -113,7 +113,7 @@ func page(fresh: bool) -> void:
 		if str(was) != str(q): _changed()
 		g.close_top()
 	rows.append(["That'll do", out])
-	g._over(Mini.Menu.new({"head": "The bulletin board", "sub": "It takes effect as soon as you let go of the pin.", "rows": rows, "back": out, "shade": 0.8, "at": rows.size() - 1}))
+	g._over(Mini.Menu.new({"head": "The bulletin board", "sub": "", "rows": rows, "back": out, "shade": 0.8, "at": rows.size() - 1}))
 
 
 static func _turn_rule(way: int, q: Dictionary, i: int) -> void:

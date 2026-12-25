@@ -557,4 +557,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for x: float in [-0.2, 0.2]: m.box(v(x, 0.2, 0.155), v(0.06, 0.07, 0.02), STEEL)
 			m.size = v(0.65, 0.5, 0.35)
 		_:
-			if not FavorProps.build(kind, m, o) and not HallProps.build(kind, m, o) and not NightProps.build(kind, m, o) and not UnlikeProps.build(kind, m, o) and not PartyProps.build(kind, m, o) and not HomeProps.build(kind, m, o) and not MotelProps.build(kind, m, o) and not Dreamy6.build(kind, m, o) and not ReplayProps.build(kind, m, o) and not Dreamy4.build(kind, m, o) and not Dreamy3.build(kind, m, o) and not Dreamy2.build(kind, m, o): Dreamy.build(kind, m, o)
+			if not FavorProps.build(kind, m, o) and not ErrandProps.build(kind, m, o) and not HallProps.build(kind, m, o) and not NightProps.build(kind, m, o) and not UnlikeProps.build(kind, m, o) and not PartyProps.build(kind, m, o) and not HomeProps.build(kind, m, o) and not MotelProps.build(kind, m, o) and not Dreamy6.build(kind, m, o) and not ReplayProps.build(kind, m, o) and not Dreamy4.build(kind, m, o) and not Dreamy3.build(kind, m, o) and not Dreamy2.build(kind, m, o): Dreamy.build(kind, m, o)

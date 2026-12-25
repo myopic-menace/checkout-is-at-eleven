@@ -289,7 +289,7 @@ func _job(k: String, id: String, a: int) -> Array:
 			var goal := "Catch %d %s" % [n, q[0]]
 			return [{"id": id, "goal": goal, "sub": "They're not from this dream. They're making the most of it.", "start": _loose.bind(goal, q, n, a), "live": func(dt: float) -> bool: return r.chase != null and r.chase.tick(dt), "bot": func() -> Vector3: return r.chase.nearest(), "arrow": func() -> Vector3: return r.chase.nearest() + Vector3(0, 1.8, 0)}]
 		"hold":
-			return [{"id": id, "goal": "Hold the middle", "sub": "They're both pulling. Stand in the ring, and don't let either of them have it.", "start": _ring.bind(id, a), "live": _holding.bind(id), "bot": func() -> Vector3: return _at(id), "arrow": func() -> Vector3: return _at(id) + Vector3(0, 2.6, 0), "do": _held.bind(id)}]
+			return [{"id": id, "goal": "Hold the middle", "sub": "They're both pulling. Stay in the ring.", "start": _ring.bind(id, a), "live": _holding.bind(id), "bot": func() -> Vector3: return _at(id), "arrow": func() -> Vector3: return _at(id) + Vector3(0, 2.6, 0), "do": _held.bind(id)}]
 	return [{"id": id, "goal": "Walk %s home" % Cast.called(them), "sub": "Their door's come through as well. Don't get too far ahead." if them != "Biscuit" else "His door's come through as well. Don't get too far ahead.", "start": _walk.bind(id, a), "live": _walking.bind(id), "bot": _lead.bind(id), "arrow": func() -> Vector3: return _lead(id) + Vector3(0, 2.4, 0), "do": _walked}]
 
 

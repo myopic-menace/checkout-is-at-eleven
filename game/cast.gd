@@ -52,6 +52,10 @@ const LOOKS := {
 	"Imani": {"skin": "8a5638", "hair": "3a7a3a", "hair_style": "beehive", "dress": "4a7a3a", "glasses": "e08a30", "shoes": "8a5a30", "tall": 0.98, "ink": "a0e080"},
 	"Sol": {"skin": "b88058", "hair": "7a7068", "beard": "full", "hat": "straw", "top": "8a7048", "legs": "5a4c38", "shoes": "4a3424", "tall": 1.0, "ink": "d8c090"},
 	"Burt": {"skin": "ecbca0", "hair": "8a7a68", "hair_style": "spike", "top": "e85a3a", "pat": 16, "legs": "d8c8a0", "shorts": true, "sandals": true, "tall": 1.08, "ink": "ff8a5a"},
+	# in on the bus, for the afternoon: see favors/tour.gd
+	"Bernice": {"skin": "e8b898", "hair": "b84a3a", "hair_style": "bun", "hat": "visor", "top": "f0d060", "pat": 15, "legs": "4a6a9a", "belly": 0.4, "shoes": "f0f0f0", "tall": 0.94, "ink": "ffe07a"},
+	"Hal": {"skin": "7a4e36", "hair": "d8d4cc", "hair_style": "ring", "top": "5aa0c8", "pat": 15, "legs": "c8b890", "shorts": true, "socks": "f0f0f0", "belly": 0.7, "sandals": true, "tall": 1.05, "ink": "8ad0ff"},
+	"Wendell": {"skin": "f0ccb0", "hair": "4a3a30", "hair_style": "short", "hat": "straw", "coat": "8a9a6a", "top": "f0e8d8", "legs": "6a6048", "glasses": "3a2a20", "shoes": "5a3c26", "tall": 0.98, "ink": "c8e090"},
 	# who it remembers
 	"Ada": {"skin": "ecc0a0", "hair": "4a3428", "hair_style": "bun", "dress": "3a3a5a", "apron": "f4ecdc", "badge": 1, "belly": 0.3, "shoes": "1c1420", "tall": 0.94, "ink": "ffe0a0"},
 	"Clive": {"skin": "f0c8b0", "hair": "c8c4d0", "hair_style": "ring", "hat": "cap", "coat": "5a4a8a", "top": "f0e8d8", "tie": "d8a83a", "legs": "5a4a8a", "shoes": "2a2030", "tall": 0.36, "ink": "b8a0f0"},
