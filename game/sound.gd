@@ -48,10 +48,14 @@ static func _db(k: float) -> float:
 	return linear_to_db(maxf(k * k, 0.00001))
 
 
+## Something in the controller, for whoever wants it: the light motor, the heavy one, and for how long.
+func felt(light: float, heavy: float, secs: float) -> void:
+	if not Controls.pad or not Settings.rumble or quiet: return
+	for j in Input.get_connected_joypads(): Input.start_joy_vibration(j, light, heavy, secs)
+
+
 func play(n: String, db := 0.0, pitch := 1.0) -> void:
-	if Controls.pad and Settings.rumble and not quiet and FELT.has(n) and db > -14.0:
-		for j in Input.get_connected_joypads():
-			Input.start_joy_vibration(j, FELT[n][0], FELT[n][1], FELT[n][2])
+	if FELT.has(n) and db > -14.0: felt(FELT[n][0], FELT[n][1], FELT[n][2])
 	if quiet or Settings.sound <= 0.0:
 		return
 	var s := _stream("res://sounds/%s.ogg" % n)

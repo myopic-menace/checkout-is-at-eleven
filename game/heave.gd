@@ -37,7 +37,8 @@ func _exit_tree() -> void:
 func heaving() -> bool: return fmod(t, ROUND) < PULLING
 
 
-func auto() -> void:
+func auto() -> void: # nobody's left out for being skipped
+	for f: Person in o.crew: f.visible = true
 	k = 1.0
 	_place()
 	end(1.0)
