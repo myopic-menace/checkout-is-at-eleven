@@ -211,7 +211,7 @@ func to_bed() -> void:
 
 ## A night's sleep, and everything that goes on in one.
 func lie_down() -> void:
-	g.you.pose = "lie"
+	await g.to_bed()
 	Sound.play("sleep")
 	await g.wait(1.0)
 	await g.ui.fade(1.0, 1.0)
@@ -370,10 +370,42 @@ func _job(k: String, i: Variant, rng: RandomNumberGenerator) -> Array:
 	return [{"id": id, "goal": "Try the tea tray", "sub": "There's a hill in the corner. There wasn't before.", "at": id, "verb": "Get on", "start": _put_tray.bind(id, a), "do": _slid}]
 
 
-## Somewhere that can be walked to, and isn't on top of anything.
+## Whatever's big enough in there to stand behind, and not be seen: what it is, how big, and something that can be asked whether a line goes through it.
+func _bulk(p: Place) -> Array:
+	if g.place != p: return []
+	if p.has_meta("bulk"): return p.get_meta("bulk").filter(func(q: Array) -> bool: return is_instance_valid(q[0]))
+	var out := []
+	var solid := {}
+	for m: MeshInstance3D in p.find_children("*", "MeshInstance3D", true, false):
+		if m.mesh == null or not m.is_inside_tree() or not m.is_visible_in_tree(): continue
+		var box := m.global_transform * m.get_aabb()
+		if box.size.y > 2.5 and maxf(box.size.x, box.size.z) > 2.0:
+			if not solid.has(m.mesh): solid[m.mesh] = m.mesh.generate_triangle_mesh()
+			if solid[m.mesh]: out.append([m, box, solid[m.mesh]])
+	p.set_meta("bulk", out)
+	return out
+
+
+## Whether there's something between there and whoever's playing, going by somebody's feet, middle and head.
+func _behind(at: Vector3, bulk: Array) -> bool:
+	var eye := g.stage.cam.global_basis.z
+	var shut := 0
+	for y: float in [0.3, 0.9, 1.5]:
+		var from := at + Vector3(0, y, 0)
+		for q: Array in bulk:
+			if not (q[1] as AABB).intersects_segment(from, from + eye * 90.0): continue
+			var inv: Transform3D = q[0].global_transform.affine_inverse()
+			if (q[2] as TriangleMesh).intersect_ray(inv * from, (inv.basis * eye).normalized()).is_empty(): continue
+			shut += 1
+			break
+	return shut >= 2
+
+
+## Somewhere that can be walked to and seen, and isn't on top of anything.
 func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0, spare := false) -> Vector3:
 	var l := d.nooks()
 	var from: Vector3 = d.p.spots["in"] if on() or g.place != d.p else g.you.position
+	var big := _bulk(d.p)
 	for turn in 160:
 		var at := Vector3(rng.randf_range(3, d.p.w - 3), 0, rng.randf_range(3, d.p.d - 3))
 		if not l.is_empty():
@@ -382,6 +414,7 @@ func spot(d: Dream, rng: RandomNumberGenerator, taken: Array, apart := 7.0, spar
 		if d.p.floor_at(at) <= Place.NONE + 1.0 or d.p.hits(at, 0.9): continue
 		var near := apart * (1.0 - turn / 200.0)
 		if taken.any(func(q: Vector3) -> bool: return q.distance_to(at) < near): continue
+		if turn < 110 and _behind(Vector3(at.x, d.p.floor_at(at), at.z), big): continue # nobody wants to look for it by ear
 		if l.is_empty():
 			var way := d.p.path(from, at)
 			if way.is_empty() or way[-1].distance_to(at) > 0.36: continue # any farther, and it could be the other side of a drop

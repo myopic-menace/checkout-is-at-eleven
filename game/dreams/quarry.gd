@@ -59,7 +59,7 @@ func build() -> void:
 	add("hedge", 66.6, 59.0, 0, {}, {"solid": true}); add("bush", 64.0, 58.4, 0, {}, {"solid": true}); add("bush", 69.2, 58.4, 0, {}, {"solid": true})
 	_her = add("d_bolster", -20, 48, 0, {}, {"s": 0.9})
 	_her.visible = false
-	bed(60.0, 40.0, 0, "8a7048", true)
+	bed(64.0, 39.0, 0, "8a7048", true)
 	sock(18.6, 57.0)
 	lines = {"@Sol": [[["Sol", "(whispering) I'm a bush."]]], "@The Foreman": [[["The Foreman", "(whispering) Safety first. Then a nap."]]], "crane": ["It could lift a house. It's never been asked to put one down hard."], "load": ["It'd sleep sixty, if they were friends. It's humming slightly. It might be the rope."]}
 	fixes = {"@The Foreman": {"iron": [["The Foreman", "(whispering) Ooh. Left a bit."]], "vacuum": [["The Foreman", "(whispering) NOISE! NOISE ON SITE!"]]}, "@Sol": {"duster": [["Sol", "(whispering) Not now. I'm foliage."]]}}
@@ -171,13 +171,14 @@ func _stack(_id: String) -> void:
 func _hide(_id: String) -> void:
 	sit_on("hide")
 	Sound.music("")
-	g.cam(Vector3(52, 2, 48), 34.0)
+	g.cam(Vector3(68.0, 0, 58.6), 13.0)
 	await g.wait(1.2)
 	await g.talk(["You sit. You don't rustle.", "It's so quiet you can hear the lamps.", "And your nose starts to itch."])
 	var i := await g.ask("You", "(Of all the times.)", ["(Pinch it.)", "(Think about towels.)", "(Let it out. Very small.)"])
 	G.flags["said_quarry"] = i
 	if i == 2: Sound.play("pop", -10.0, 1.6)
 	await g.talk([["You pinch it shut. It looks around for another way out, and Sol hiccups."], ["You think about towels. One on another on another. It goes off. So, nearly, do you."], ["Pff.", "\"Bless you,\" says the bush. It's reminded that it's a bush."]][i] + [["Sol", "(not even whispering, just the shape of it) There."]])
+	g.cam(Vector3(52, 2, 48), 34.0)
 	_her.visible = true
 	_her.position = Vector3(-16, 0.0, 47)
 	slide(_her, Vector3(48, 0.0, 48), 7.0)

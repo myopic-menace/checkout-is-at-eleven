@@ -61,6 +61,10 @@ func guests(step: String) -> Dictionary:
 
 
 func dress(step: String) -> void:
+	_moonlight(0.1 if step in ["dark", "stars", "up"] else 1.0)
+	if step in ["meet", "ask"]:
+		put("plant", 53.0, 13.6, 40, {}, {"id": "behind", "name": "A potted plant", "s": 1.5, "look": "It's in full flower. It's plastic."})
+		for i in 5: put("d_star", 53.0 + sin(i * 1.3) * 0.3, 13.6 + cos(i * 1.3) * 0.3, i * 70, {"c": "ffe08a"}, {"s": 0.24}).position.y = 0.9 + (i % 3) * 0.18
 	var up := step == "night"
 	var n: Node3D = s.town.p.things["ourmoon"].node if s.town.p.things.has("ourmoon") else null
 	if n: n.position = Vector3(92.0, 1.5, 38.0) if not up else Vector3(92.0, 15.0, 32.0)
@@ -70,6 +74,12 @@ func dress(step: String) -> void:
 		s.nights.rabbit()
 		for i in 7: put("x_star", 88.0 + i * 1.2, 30.0 + (i % 3) * 2.4, i * 50, {}, {"s": 1.1}).position.y = 12.5 + (i % 4) * 1.3
 		put("bulb", 60, 34, 0, {"lc": "dfe6ff", "e": 2.4, "r": 40.0}, {"y": 13.0})
+
+
+## How much of it there is, on the ground.
+func _moonlight(much: float) -> void:
+	s.town.p.light["moon"] = much
+	if g.place == s.town.p: g.stage.relight()
 
 
 func says(step: String, who: String) -> Variant:
@@ -205,7 +215,7 @@ func _sun(_id: String) -> void:
 func _sit(_id: String) -> void:
 	await g.talk([["The Full Moon", "I'm not hungry."], ["You", "It isn't about that."], ["The Full Moon", "What if we've got nothing to say? We've got such a nice DOOR."], ["You", "Start with the dog."]])
 	put_right("sit")
-	g.cam(TABLE, 11.0)
+	g.cam(TABLE + Vector3(-0.9, 0, -0.9), 13.0)
 	Sound.play("whale", -14.0, 1.5)
 	await g.talk(["It pulls out the chair that's worn on the left.", ["The Sun", "Hello."], ["The Full Moon", "Hello."], ["The Sun", "You're a lot bigger up close."], ["The Full Moon", "So are you."], "Everybody, everywhere, in the middle of what they were doing, looks up. The birds stop. Somebody pulls over.", "They think that it's gone dark. It hasn't. It's just that it's all in here.",
 		["The Full Moon", "Tell me about the dog."], ["The Sun", "Oh, he was BROWN..."]])
@@ -244,6 +254,8 @@ func _up(_id: String) -> void:
 	if n:
 		var t := n.create_tween()
 		t.tween_property(n, "position", Vector3(92.0, 15.0, 32.0), 5.0 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)
+	var brighter := g.create_tween()
+	brighter.tween_method(_moonlight, 0.1, 1.0, 5.0)
 	await g.wait(2.6)
 	await g.talk(["It goes up past the fence. It goes up past the top of the sign, and it stops there, and looks down, and you can see it wish that it hadn't.", "Then the stars go by it, all seven, on their way to work. The last one takes its hand."])
 	await g.wait(1.6)
