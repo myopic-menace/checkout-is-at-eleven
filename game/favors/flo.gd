@@ -5,7 +5,7 @@ func _init() -> void:
 	done_ = "Waved to Flo. And to whoever takes a count of fifty"
 	steps = [
 		{"goal": "See who Flo's waving at", "at": "@Flo", "do": _asked},
-		{"at": ["@Leon", "@Lou", "@Walt"], "goals": {"@Leon": "Ask Leon if it's him waving back", "@Lou": "Ask Lou who waves back at Flo", "@Walt": "Ask Walt for a right mitten"}, "do": _who},
+		{"at": ["@Leon", "@Lou", "@Walt"], "chain": true, "goals": {"@Leon": "Ask Leon if it's him waving back", "@Lou": "Ask Lou who waves back at Flo", "@Walt": "Ask Walt for a right mitten"}, "do": _who},
 		{"goal": "Tell Flo who it isn't", "at": "@Flo", "do": _two},
 		{"goal": "Look for Flo, up on the mesa", "at": "look", "dark": true, "wait": "Flo's going up the mesa. Look for something red, after dark, from the end of the street", "do": _wave},
 		{"goal": "Tell Flo who you saw", "at": "@Flo", "later": true, "wait": "Flo will be back tomorrow. Tell her what you saw", "do": _saw}]
@@ -25,8 +25,8 @@ func _asked(id: String) -> void:
 
 func _who(id: String) -> void:
 	match id:
-		"@Leon": await g.talk([["Leon", "At night? I'm in the pool at night. If she's seen something of mine waving, it was a foot."], ["You", "Would it have taken a count of fifty?"], ["Leon", "No. I'm very quick, for a foot."], ["Leon", "It's a funny time to swim, though, when she's up there. The whole pool goes dark for a second. I put it down to owls."]])
-		"@Lou": await g.talk([["Lou", "I wave."], ["You", "It's YOU?"], ["Lou", "That's not hello. That's GET DOWN. It's dark, and it's a mesa. Every night this week I've been doing it."], ["Lou", "Last night she blew me a kiss."], ["You", "Do you leave it a count of fifty?"], ["Lou", "I leave it a count of nothing. I'm using both arms and a flashlight."], ["Lou", "There's a cloud goes over the road about then. Always the same cloud. It's got five ends."]])
+		"@Leon": await g.talk([["Leon", "At night? I'm in the pool at night. If she's seen something of mine waving, it was a foot."], ["You", "Would it have taken a count of fifty?"], ["Leon", "No. I'm very quick, for a foot."], ["Leon", "It's a funny time to swim, though, when she's up there. The whole pool goes dark for a second. I put it down to owls."], ["Leon", "Lou's up all night. Try Lou."]])
+		"@Lou": await g.talk([["Lou", "I wave."], ["You", "It's YOU?"], ["Lou", "That's not hello. That's GET DOWN. It's dark, and it's a mesa. Every night this week I've been doing it."], ["Lou", "Last night she blew me a kiss."], ["You", "Do you leave it a count of fifty?"], ["Lou", "I leave it a count of nothing. I'm using both arms and a flashlight."], ["Lou", "There's a cloud goes over the road about then. Always the same cloud. It's got five ends."], ["Lou", "Looks like a glove. Or a right mitten, with ideas. Walt'd know. He's got a box."]])
 		"@Walt":
 			await g.talk([["Walt", "I'm up to twenty-six mittens out of that washer. All lefts. I wrote to the people who made it. They wrote back, \"What washer?\""]])
 			var i := await g.ask("Walt", "Go on, then. How do you get a right out of a box of lefts?", ["Turn it inside out.", "Put it on backward.", "Ask the washer nicely."])
@@ -54,7 +54,7 @@ func _saw(id: String) -> void:
 	await g.talk([["Flo", "Well? WELL? Where did it come from? The diner? Is it BEV?"], ["You", "It was behind you."], ["Flo", "There isn't a behind me. Behind me's just sky, for about four states."], ["You", "They waved."],
 		["Flo", "But I only ever saw the SHADOW go up! On the road! I thought that was how you all DID it!"], "She thinks about it. You can see it go all the way around.", ["Flo", "...Did they have gloves on?"], ["You", "No."], ["Flo", "It's FREEZING up there!"],
 		"She's off up the road before you can say anything. She's back by lunch, with one mitten.", ["Flo", "I've left the other one on the pole at the top. I know it's only the one. But you've got to start somewhere."]])
-	g.tip(3.0)
+	g.tip(8.0)
 	g.postcard()
 	if G.did("fifteen"): await g.talk([["Flo", "And I faced the right WAY this time! I gave it both arms! I got TWO back!"]])
 	else: await g.talk([["Flo", "And I counted, while I was up there. I faced the right way, this time."], ["You", "Fifty?"], ["Flo", "Forty-six."]])

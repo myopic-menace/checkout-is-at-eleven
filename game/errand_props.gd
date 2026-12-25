@@ -51,4 +51,53 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.at(v(0, 0.82, 0), v(-24, 0, 0)).box(v(0, 0, 0), v(1.3, 0.56, 0.05), Color("7a5a24"), 0, 0.1).box(v(0, 0, 0.03), v(1.2, 0.47, 0.01), Color("e0b048"), 0, 0.25)
 				for i in words.size(): m.say(v(0, 0.11 - i * 0.2, 0.045), v(0, 0, 0), words[i], minf(0.17 if i == 0 else 0.11, 2.1 / maxf(1, words[i].length())), Color("3a2408")) 
 				m.at()
+		"j_cone": # hat: it's in charge. n: 1 is standing up very straight
+			m.size = v(0.5, 0.8, 0.5)
+			m.box(v(0, 0.03, 0), v(0.52, 0.06, 0.52), Color("e8622a"), 0, 0.15).cyl(v(0, 0.04, 0), 0.2, 0.05, 0.72, Color("ff7a34"), 0, 0.25, 14).cyl(v(0, 0.3, 0), 0.146, 0.11, 0.17, WHITE, 0, 0.3, 14)
+			if o.get("hat", false):
+				var tilt := 0.0 if n == 1 else 14.0
+				m.at(v(0, 0.72, 0), v(0, 0, tilt)).cyl(v(0, 0, 0), 0.17, 0.17, 0.09, Color("24346a"), 0, 0.12, 16).cyl(v(0, 0.09, 0), 0.17, 0.25, 0.12, Color("24346a"), 0, 0.12, 16).cyl(v(0, 0.015, 0), 0.178, 0.178, 0.045, Color("ffc83a"), 0, 0.5, 16)
+				m.soft(v(0, 0.0, 0.19), v(0.28, 0.03, 0.17), 0.012, INKY, 0, 0.2).ball(v(0, 0.14, 0.21), v(0.06, 0.06, 0.03), Color("ffd85a"), 0, 0.7, 6, 8).at()
+		"j_wire": # w: how long. It lies on the grass, in no hurry
+			var long := float(o.get("w", 4.0))
+			var many := maxi(4, int(long / 0.8))
+			var was := v(0, 0.03, -long / 2)
+			for i in many:
+				var to := v(sin((i + 1) * 1.3) * 0.16 if i < many - 1 else 0.0, 0.03, -long / 2 + long * (i + 1) / many)
+				m.bar(was, to, 0.035, Color("e86ab0"), 0, 0.45, 5)
+				was = to
+		"j_clip": # n: 1 is one wire of a great many
+			m.size = v(0.4, 0.5, 0.4)
+			m.bar(v(0, 0, 0), v(0, 0.5, 0), 0.03, Color("8a6a40"), 1)
+			for x: float in [-0.05, 0.05]: m.at(v(x, 0.52, 0), v(0, 0, x * 220)).box(v(0, 0.06, 0), v(0.05, 0.36, 0.08), Color("e0b878"), 1, 0.15).at()
+			m.ball(v(0, 0.5, 0), v(0.06, 0.05, 0.07), Color("b8c0cc"), 0, 0.3, 5, 8)
+			if n == 1:
+				for i in 5:
+					for k in 7:
+						var a := k * TAU / 7
+						var b := (k + 1) * TAU / 7
+						var r := 0.3 + i * 0.05
+						var c := v(i * 0.12 - 0.24, 0.05 + i * 0.02, 0.1 * (i % 2))
+						m.bar(c + v(cos(a) * r, 0, sin(a) * r), c + v(cos(b) * r, 0, sin(b) * r), 0.028, [Color("d85a4a"), Color("4a9ad8"), Color("e8b83a"), Color("8a5ac8"), Color("4ab87a")][i], 0, 0.3, 5)
+		"j_dough": # somebody asleep on the counter, under a dish towel
+			m.size = v(0.7, 0.4, 0.5)
+			m.box(v(0, 0.42, 0), v(0.86, 0.84, 0.62), Color("c8b090"), 1, 0.05).soft(v(0, 0.88, 0), v(0.62, 0.1, 0.44), 0.04, Color("8a8a94"), 0, 0.1)
+			m.ball(v(0, 0.98, 0), v(0.3, 0.2, 0.21), Color("f4e2b8"), 0, 0.25, 8, 14).ball(v(-0.02, 1.03, 0.01), v(0.27, 0.18, 0.2), Color("f4f8ff"), 15, 0.2, 8, 14)
+			for x: float in [-0.12, 0.08]: m.box(v(x, 1.13, 0.16), v(0.05, 0.02, 0.14), Color("5a90d8"), 0, 0.2)
+			m.light(v(0, 1.4, 0.7), Color("ffe0a0"), 0.6, 2.0)
+		"j_spade":
+			m.size = v(0.4, 1.2, 0.3)
+			m.at(v(0, 0, 0), v(0, 0, 7)).bar(v(0, 0.1, 0), v(0, 1.15, 0), 0.03, Color("b8844a"), 1).box(v(0, 1.17, 0), v(0.24, 0.05, 0.05), Color("8a5a2c"), 1).soft(v(0, 0.12, 0), v(0.26, 0.34, 0.05), 0.02, Color("b8c0cc"), 0, 0.25)
+			m.box(v(0.12, 0.92, 0.05), v(0.3, 0.17, 0.02), Color("fff4d8"), 15, 0.3).say(v(0.12, 0.92, 0.065), v(0, 0, 0), "TRY IT", 0.075, Color("8a2a2a"), "hand").at()
+		"j_x":
+			for a: float in [45.0, -45.0]: m.at(v(0, 0, 0), v(0, a, 0)).box(v(0, 0.02, 0), v(1.1, 0.02, 0.13), Color("ff9ac0"), 0, 0.5).at()
+		"j_hole":
+			m.cyl(v(0, 0.015, 0), 0.36, 0.36, 0.02, Color("6a4426"), 0, 0.05, 18).cyl(v(0, 0.03, 0), 0.24, 0.24, 0.02, Color("1a1008"), 0, 0, 18).ball(v(0.5, 0.05, -0.2), v(0.28, 0.17, 0.24), Color("7a4e2a"), 13, 0.05, 6, 10)
+		"j_tee": # two clubs, a bucket, and a very official sign
+			m.size = v(0.9, 1.0, 0.4)
+			m.bar(v(-0.3, 0, 0), v(-0.3, 0.9, 0), 0.035, Color("5a4a40"), 1).at(v(-0.3, 1.0, 0.03), v(-10, 0, 0)).box(v(0, 0, 0), v(0.86, 0.48, 0.04), Color("2f6a3a"), 15, 0.15)
+			m.say(v(0, 0.09, 0.03), v(0, 0, 0), "HOLES 1 TO 3", 0.12, WHITE, "bold").say(v(0, -0.1, 0.03), v(0, 0, 0), "made safe by the ranger", 0.068, Color("ffe9a0"), "hand").at()
+			m.cyl(v(0.42, 0, 0.1), 0.15, 0.2, 0.3, Color("4a8ab0"), 0, 0.2, 14)
+			for i in 5: m.ball(v(0.42 + cos(i * 1.3) * 0.1, 0.31, 0.1 + sin(i * 1.3) * 0.1), v(0.05, 0.05, 0.05), WHITE, 0, 0.35, 6, 8)
+			for x: float in [0.3, 0.52]: m.bar(v(x, 0.2, 0.05), v(x + (x - 0.41) * 1.4, 1.05, -0.1), 0.018, Color("c0c4d0"), 0, 0.2)
 	return true

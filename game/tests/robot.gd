@@ -25,6 +25,8 @@ var read := false # writes down everything that's said
 var before := [] # the step, and who was there, as it was before the rest
 var wrote := [] # what you had when it was last saved with something still going on
 var reload := false # goes out and comes back in again at every step, as anybody might
+var travel := false # writes down where in town every use was, and every tip
+var _had := 0.0
 var watch := false # keeps an eye out for anybody standing in anybody else
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
@@ -32,6 +34,7 @@ var visits := 0 # how many times to do every cabin, and nothing else
 var favors := "" # one of the small stories in town, or all of them, a day at a time, and nothing else
 var repairs := false # everything on Walt's list, then everything it brings, and nothing else
 var house := false # everything in the catalogue, and all that goes on between people, and nothing else
+var cans := false # every can filled, and two weeks of what comes of it, and nothing else
 var cats := false # all five, everywhere they get to
 var nights := false # the four chapters after the end, each on its day
 var visitors := false # who comes because of it, all three times each
@@ -77,9 +80,11 @@ func _ready() -> void:
 		if a == "--visitors": visitors = true
 		if a == "--nights": nights = true
 		if a == "--cats": cats = true
+		if a == "--cans": cans = true
 		if a.begins_with("--only="): only = a.get_slice("=", 1)
 		if a == "--read": read = true
 		if a == "--watch": watch = true
+		if a == "--travel": travel = true
 		if a == "--reload": reload = true
 	_start.call_deferred()
 
@@ -253,6 +258,7 @@ func choose(options: Array) -> int:
 	if options.is_empty(): fail("nothing to choose")
 	lines += 1 # or it asks for the same thing for ever
 	if options[0] == "I'll see to it.": return 0
+	if options[-1] == "Not today" and options[-2].contains("$"): return options.size() - 2 # all of it, in the can
 	return (lines if sandbox < 0 else randi()) % options.size()
 
 
@@ -280,6 +286,9 @@ func _same(was: Dictionary, now: Dictionary) -> void:
 
 func _process(dt: float) -> void:
 	_clock()
+	if travel and not is_equal_approx(G.tips, _had):
+		print("PAID\t%d\t%d\t%s\t%s\t%.2f\t%.2f" % [G.day, int(G.flags.get("rested", 0)), G.step_id, G.place, G.tips - _had, G.tips])
+		_had = G.tips
 	if last != G.step_id and g.story.running:
 		last = G.step_id
 		stuck = 0.0
@@ -321,6 +330,9 @@ func _process(dt: float) -> void:
 		return
 	if house:
 		_house()
+		return
+	if cans:
+		_cans()
 		return
 	if visitors and st.id == "rest": return _visitors()
 	if nights and st.id == "rest": return _nights()
@@ -443,6 +455,7 @@ func _repairs() -> void:
 	await f.walt()
 	for k: String in Fixup.JOBS:
 		G.tips = Fixup.JOBS[k][1]
+		G.flags.erase("mends") # it's tomorrow
 		if not f.can(k): return fail("can't do " + k)
 		await f.mend(k)
 		if not f.did(k): return fail("didn't do " + k)
@@ -505,6 +518,40 @@ func _in_town() -> bool:
 		_use("yourbed")
 		return true
 	return false
+
+
+## Every can filled, in two goes, and then whatever's at each of them, every day till they've all come round again.
+func _cans() -> void:
+	set_process(false)
+	var l := g.story.cans
+	G.flags["rooms"] = []
+	G.flags["rested"] = 1
+	g.story.town.settle()
+	for k: String in Cans.ALL:
+		if not g.place.things.has("can_" + k): return fail("there's no can for the " + k)
+		var way := g.place.path(g.you.position, g.place.things["can_" + k].at)
+		if way.is_empty() or way[-1].distance_to(g.place.things["can_" + k].at) > g.place.things["can_" + k].reach + 0.3: return fail("can't get to the can for the " + k)
+		for part: float in [0.4, 0.6]:
+			G.tips = Cans.ALL[k][1] * part + (3.0 if part > 0.5 else 0.0)
+			g.put_you(way[-1])
+			await g.use("can_" + k)
+		if not l.full(k) or absf(G.tips - 3.0) > 0.01: return fail("the can for the %s has got $%.2f in it, and there's $%.2f left" % [k, l.in_(k), G.tips])
+		if film != "": await snap(k)
+	for day in 26:
+		G.flags["rested"] = 2 + day
+		G.hour = 21.0
+		g.story.town._part = ""
+		g.story.town.settle()
+		for k: String in Cans.ALL:
+			for id: String in ["got_" + k] + (["rider"] if k == "bus" else ["bird"] if k == "birds" else []):
+				if not g.place.things.has(id) or not g.story.usable(id): return fail("nobody can use " + id)
+				var way := g.place.path(g.place.spots.street, g.place.things[id].at)
+				if way.is_empty() or way[-1].distance_to(g.place.things[id].at) > g.place.things[id].reach + 0.3: return fail("can't get to " + id)
+				await g.use(id)
+				if film != "" and k == "light" and day == 0: await snap("lit")
+		if l.today() != "" or g.stage.watch != null: return fail("there's something left over: " + l.today())
+	if not l.lit() or l.n("bus") != 26: return fail("it's only counted %s" % [G.flags.cans])
+	done()
 
 
 ## How often there's one about, and then every cat in every place it might be, and one in every dream. They've all got to be got to.
@@ -682,8 +729,13 @@ func _extra() -> bool:
 		ids.erase(aim)
 		ids.push_front(aim)
 	if aim in g.place.things and not g.story.usable(aim): aim = "" # it's gone back indoors, so going after it again counts as another try
+	var rested_ := int(G.flags.get("rested", 0))
+	var errands: Array = g.story.town.errands() + ids.filter(func(k: String) -> bool: return k.begins_with("can_") or k.begins_with("got_")) if travel and G.place == "town" else []
 	for id: String in ids:
 		var key := G.place + str(G.day) + ("" if G.place != "town" else g.story.town.part()) + id + (G.step_id + str((g.you.position / 9.0).round()) if id.begins_with("soap_") or id.begins_with("sock_") else "")
+		if travel and rested_ > 1 and G.place == "town": # every day after the end it does whatever there is to do, and doesn't stop to look at the rest
+			if not id in errands: continue
+			key += str(rested_)
 		if g.story.wants(id) or tried.has(key) or not g.story.usable(id): continue
 		if id.begins_with("lift") and G.place == "dream_lift": continue # it rides those by standing in them
 		if G.step_id.begins_with("r_") and not id.begins_with("w_") or G.step_id.begins_with("v_") or G.step_id.begins_with("x_") and G.place != "town" or id == "yourbed" or g.place.things[id].has("door") and G.day > 1: continue
@@ -724,6 +776,15 @@ func _to(at: Vector3) -> void:
 		if not g.route.is_empty(): g.route.remove_at(0)
 
 
+## Where it was, and what for: the story, a room, a job somebody's got, or only to have a look.
+func _went(id: String) -> void:
+	var what := "look"
+	for q: Dictionary in g.story.town.jobs(): if q.at == id: what = q.id.get_slice("_@", 0)
+	if g.story.wants(id): what = "room" if id.begins_with("door") else "story"
+	var at: Vector3 = g.place.things[id].at
+	print("WENT\t%d\t%d\t%.1f\t%s\t%s\t%s\t%.1f\t%.1f" % [G.day, int(G.flags.get("rested", 0)), G.hour, G.step_id, what, id, at.x, at.z])
+
+
 func _use(id: String, with := "", maybe := false) -> bool:
 	if aim != id:
 		aim = id
@@ -734,6 +795,7 @@ func _use(id: String, with := "", maybe := false) -> bool:
 		aim = ""
 		uses += 1
 		if uses < 90: stuck = 0.0 # it's getting somewhere
+		if travel and G.place == "town": _went(id)
 		if with == "": g.use(id)
 		else:
 			for i in Game.TOOLS.size():

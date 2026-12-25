@@ -106,7 +106,7 @@ func again() -> void:
 
 
 func tick(dt: float) -> void:
-	_t += dt
+	if g.busy == 0 or you().distance_to(Vector3(HUB.x, 0, HUB.y)) > 13.0: _t += dt # it waits while you've got a hand on one
 	for k in CASES.size():
 		if not p.things.has(CASES[k][0]): continue
 		var a := k * TAU / CASES.size() + _t * 0.16

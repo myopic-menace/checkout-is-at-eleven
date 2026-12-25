@@ -25,7 +25,7 @@ func steps() -> Array:
 		{"id": "storm", "goal": "Clear the line", "sub": "There's weather on it. It's blowing about.", "at": ["storm0", "storm1", "storm2"], "tool": "vacuum", "do": _storm, "no": {"duster": "It's a thunderstorm. It isn't dusty.", "iron": "You've ironed out the thunder. The lightning's still creased.", "spray": "You've made it rain up."}},
 		{"id": "fetch", "goal": "Tell Theo there's one he should take", "sub": "He's still under the table. He's got quite settled.", "at": "@Theo", "do": _fetch},
 		{"id": "call", "goal": "Go with him to the big phone", "sub": "He'd like somebody next to him. You don't have to say anything.", "at": "big", "verb": "Pick up", "do": _call},
-		{"id": "bed", "goal": "Make the bed", "sub": "On the receiver, where it's flat.", "at": "bed", "verb": "Make it", "do": _bed}]
+		{"id": "bed", "goal": "Make the bed", "sub": "In front of the big phone, where it's flat.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
 func build() -> void:
@@ -41,7 +41,7 @@ func build() -> void:
 		var at_ := Vector2(2.0 + fmod(i * 17.9, 72.0), 2.0 + fmod(i * 7.3, 56.0))
 		if at_.distance_to(RED) < 2.4 or absf((at_.x - RED.x) - (at_.y - RED.y)) < 4.0 and at_.x > RED.x and at_.x < RED.x + 9.0: continue # or there'd be one in front of it
 		if at_.distance_to(BIG) > 8.5 and at_.distance_to(Vector2(67, 52)) > 3.4 and at_.distance_to(Vector2(59, 45)) > 2.4: add("mushroom", at_.x, at_.y, i * 40, {}, {"s": 0.6 + (i % 3) * 0.5, "solid": i % 3 > 0})
-	add("d_bigphone", BIG.x, BIG.y, 40, {}, {"id": "big", "name": "The big phone", "s": 4.0}); p.things["big"].reach = 9.4
+	_big(false)
 	who("Theo", 58.4, 44.4, 45, "ground")
 	add("table", 58.4, 43.8, 0, {}, {"s": 1.4}); add("d_lampwave", 60.2, 43.4, 0, {"c": "ffd8a0"}, {"solid": true})
 	for q: Array in [[0, 44, 50, "ff7ab0"], [1, 62, 26, "8affd0"], [2, 28, 44, "ffd070"]]:
@@ -70,7 +70,9 @@ func after(id: String) -> void:
 		"phones_fetch":
 			p.folk["Theo"].pose = "stand"
 			p.folk["Theo"].position = Vector3(BIG.x + 9.4, 0, BIG.y + 4.4)
-		"phones_call": node("bed").visible = true
+		"phones_call":
+			node("bed").visible = true
+			_big(true)
 	if id.begins_with("phones_answer:"): gone(id.get_slice(":", 1).replace("ph", "r"))
 	if id.begins_with("phones_storm:"): gone(id.get_slice(":", 1))
 
@@ -193,10 +195,17 @@ func _fetch(_id: String) -> void:
 	after("phones_fetch")
 
 
+## The last one, with its receiver on or off.
+func _big(off: bool) -> void:
+	if node("big"): p.remove("big")
+	add("d_bigphone", BIG.x, BIG.y, 40, {"off": off}, {"id": "big", "name": "The big phone", "s": 4.0})
+	p.things["big"].reach = 9.4
+
+
 func _call(_id: String) -> void:
 	g.cam((node("big").position + you()) * 0.5 + Vector3(1.6, 0, 1.6), 27.0)
 	Sound.play("ring", 0.0, 0.7)
-	await g.talk(["Between you, you get the receiver off. It takes both arms and a foot."])
+	await g.talk([func() -> void: _big(true), "Between you, you get the receiver off. It takes both arms and a foot."])
 	Sound.play("clunk")
 	await g.talk([["Theo", "Danny? It's me. I'm sorry, I meant to, I was going to, there was a..."], ["The Phone", "Teddy! You'll never guess. Guess."], ["Theo", "...What?"], ["The Phone", "I found the walkie-talkie. It was in Mom's attic. It still WORKS. I've been talking into it for an hour, but there's nobody on the other one."], ["Theo", "Is that... is that why you called? Six years ago?"], ["The Phone", "Yeah! Why, what did you think it was?"]])
 	await g.ask("Theo", "(he looks at you, with his hand over the receiver) What do I SAY?", ["\"Over.\"", "\"Come in, Danny.\"", "\"I'm here.\""])

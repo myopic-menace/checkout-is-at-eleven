@@ -342,7 +342,7 @@ func _draw() -> void:
 	var what: String = ["", "%s  look closer     " % Controls.key("use"), "%s  follow this one     " % Controls.key("use") if can_follow(at) and not followed(at) else "", "%s  go there     " % Controls.key("use")][tab] if many() > 0 else ""
 	if tab == 3 and on >= 0: what = "%s  follow this one     " % Controls.key("use") if marks[on].id != "" and not marks[on].on else ""
 	if tab == 3 and marks.size() > 1: what = "Left, right  see the others     " + what
-	if tab == 2 and _map and at < notes.size() and notes[at].size() == 3 and marks.any(func(q: Dictionary) -> bool: return notes[at][2].trim_prefix("at:") in [q.id, q.thing]): what += "%s  on the map     " % Controls.key("map")
+	if tab == 2 and _map and at < notes.size() and notes[at].size() == 3 and marks.any(func(q: Dictionary) -> bool: return notes[at][2].trim_prefix("at:") in [q.id, q.thing]): what += "%s  show on the map     " % Controls.key("map")
 	if not big: middle(Vector2(size.x / 2, a.end.y + 34), what.strip_edges(), 21, UI.TEXT)
 	if tab == 3:
 		_town(a)
