@@ -267,6 +267,7 @@ func _in(_id: String) -> void:
 	after("beacon_buses")
 	await _down()
 	await g.talk(["They come up out of the cloud with their windows lit. The doors go \"tsss\". Three people get down. They're all holding a hat.", ["Otis", "It's them."], ["Otis", "It's really... I've kept their keys."]])
+	g.cam_back()
 
 
 ## Down they come, and they hold on to their hats.
