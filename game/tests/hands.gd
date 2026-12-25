@@ -1803,9 +1803,17 @@ func mapped() -> void:
 	check(b.tab == 3 and "camera" in b.marks[b.on].goal, "and show it on the map")
 	await press(JOY_BUTTON_B)
 	G.flags.erase("follow")
-	G.keeps.erase("camera")
+	G.keeps.append_array(["teeth", "slipper", "mitten"])
 	await frames(40)
 	check(page() == null and g.busy == 0, "and it shuts")
+	check(s.town.errands().size() > 1 and g.ui.extra.size() == 1, "however much there is to do, there's one pink arrow")
+	for who: String in s.town.errands():
+		if not g.place.things.has(who): continue
+		g.put_you(g.place.things[who].at + Vector3(0.6, 0, 0.6))
+		await frames(3)
+		var beside_it: bool = g.ui.target != null and Vector2(g.ui.target.x - g.place.things[who].at.x, g.ui.target.z - g.place.things[who].at.z).length() < 3.0
+		check(beside_it != (s._pinned == who), "it's on the nearest, unless the yellow one's there (%s, %s)" % [who, s._pinned])
+	for k: String in ["camera", "teeth", "slipper", "mitten"]: G.keeps.erase(k)
 
 
 ## The machine in the diner: what you've met is on it, it gets harder, three misses is the end of it, and it can be left at any time.
