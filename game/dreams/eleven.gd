@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "folk", "goal": "Ask them if they mind", "sub": "They've been here a while. They've all got their coats on.", "at": FOLK.map(func(q: Array) -> String: return "@" + str(q[0])), "do": _folk},
 		{"id": "wake", "goal": "Wake it up", "sub": "Gently. You know what to say. You worked it out.", "at": "@Room 11", "do": _wakes},
 		{"id": "form", "goal": "Fill in the form", "sub": "Ada's got it. She's had it in the drawer since the first night.", "at": "form", "verb": "Fill it in", "do": _form},
-		{"id": "corners", "goal": "Get hold of the blanket", "sub": "All four corners. It's going to have to budge up.", "at": ["corner0", "corner1", "corner2", "corner3"], "verb": "Pull", "do": _corner},
+		{"id": "corners", "goal": "Get hold of the blanket", "sub": "All four corners. It's going to have to scoot over.", "at": ["corner0", "corner1", "corner2", "corner3"], "verb": "Pull", "do": _corner},
 		{"id": "other", "goal": "Say hello", "sub": "It's eleven.", "at": "@The Other One", "do": _other},
 		{"id": "bed", "goal": "Tuck them in", "sub": "Both of them, and everybody.", "at": "bed", "verb": "Tuck in", "do": _bed}]
 
@@ -154,10 +154,10 @@ func tick(dt: float) -> void:
 
 func _ada(_id: String) -> void:
 	g.cam(Vector3(48, 3, 32), 60.0)
-	await g.talk(["You go through the door. You'd thought it would be dark.", "It's a street. It's THE street. It's got gas lamps, and there's nothing on it that you know, apart from all of it. It's patchwork, underfoot. There's a hill at the end, and it's got a nightcap on."])
+	await g.talk(["You go through the door. You'd thought it would be dark.", "It's a street. It's THE street. It's got gas lamps, and there's nothing on it that you know, apart from all of it.", "It's patchwork, underfoot. There's a hill at the end, and it's got a nightcap on."])
 	g.cam_back()
 	await g.talk([["Ada", "Good evening, dear. One night, is it?"], "She's got a bun, and a pencil in it, and a big ring of keys. She's got Maureen's way of standing, as if there might be a spill.", ["You", "You're Maureen's great-grandmother."], ["Ada", "Am I? How NICE. Is she tidy?"],
-		["Ada", "I'm only what it remembers. We all are. It dropped off, you see, with all of us still up. And it thought, I must keep that nice. So here we are. Nobody's checked out. It's never been eleven."], ["You", "Never?"], ["Ada", "It can't look at the clock, poor love. It thinks it's OVERSLEPT."],
+		["Ada", "I'm only what it remembers. We all are. It dropped off, you see, with all of us still up."], ["Ada", "And it thought, I must keep that nice. So here we are. Nobody's checked out. It's never been eleven."], ["You", "Never?"], ["Ada", "It can't look at the clock, poor love. It thinks it's OVERSLEPT."],
 		"There's a noise from the hill. It isn't snoring. It's what you'd do if you were awake, and pretending not to be.", ["Ada", "It thinks everybody's been standing in the road with their hats on, waiting for it to get up. For a hundred and eleven years. It thinks we're all CROSS."], ["You", "Are you?"], ["Ada", "You go and ask them, dear. I'll find the form."]])
 
 
@@ -198,7 +198,7 @@ func _form(_id: String) -> void:
 	Sound.play("stamp")
 	g.cam(Vector3(46, 4, 32), 40.0)
 	await g.talk(["She stamps it. It's a big stamp. It's brass, and it's never been used, and it says GRANTED.", ["Room 11", "...is that... am i ALLOWED?..."], ["Ada", "It's been stamped, love."], ["Room 11", "...oh..."], ["Room 11", "...oh, but what about... they're on their WAY. they've walked all that... there's only the one of me in here, and it's..."],
-		["You", "Budge up."], ["Room 11", "...what?..."], ["You", "It zips. There's another half. There's another PILLOW. You've been on the one side of it for a hundred and eleven years. Who did you think that was FOR?"], ["Room 11", "..."], ["Room 11", "...i just always sleep on this side..."]])
+		["You", "Scoot over."], ["Room 11", "...what?..."], ["You", "It zips. There's another half. There's another PILLOW. You've been on the one side of it for a hundred and eleven years. Who did you think that was FOR?"], ["Room 11", "..."], ["Room 11", "...i just always sleep on this side..."]])
 	g.cam_back()
 	Sound.play("chime")
 
@@ -241,7 +241,7 @@ func _corner(id: String) -> void:
 	await g.talk([["You get both arms around it, and you lean. It's like pulling a field."],
 		["\"HEAVE,\" say the Misses Pell. They've each got a boot up on a lamppost. They've been wanting to do that since 1911."],
 		["There's more people now. There's a row of them. You know that one. That's Harlan. That's Doris, with a clothespin in her mouth.", ["Harlan", "Went to sleep in the truck. Got here, and somebody said PULL."]],
-		["The last one. It's the whole town on it. It's Maureen at the front, and she's not being careful.", ["Maureen", "On THREE, you lot! And if it rips, it RIPS!"]]][mini(n, 3)])
+		["The last one. It's the whole town on it. It's Maureen at the front, and she's not being careful.", ["Maureen", "On THREE, all of you! And if it rips, it RIPS!"]]][mini(n, 3)])
 	await g.play(Heave.new({"crew": crew, "corner": node(id), "dir": WAY[c], "beats": [2.4, 2.4, 3.0, 3.6][mini(n, 3)], "late": 1 if n == 0 else 0}))
 	for f: Person in crew: f.rotation.x = 0.0
 	if n == 3: # it comes all at once
@@ -281,7 +281,7 @@ func _corner(id: String) -> void:
 func _other(_id: String) -> void:
 	Sound.music("eleven")
 	g.cam(Vector3(76, 6, 14), 36.0)
-	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath. There's a farm on its shoulder. Someone in it's putting the laundry out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned around to say look, and you weren't THERE."],
+	await g.talk(["It's got a hat on, and boots. It's got mud on them from every state there is. It's got a suitcase, and it's out of breath.", "There's a farm on its shoulder. Someone in it's putting the laundry out.", ["The Other One", "Sorry. SORRY. Am I late? I got as far as the sea, and I turned around to say look, and you weren't THERE."],
 		["The Other One", "So I came back. I'd have been quicker, only there's such a lot of FENCES. I owe Kansas a water tower."]] + _signed())
 	g.cam(Vector3(34, 5, 20), 36.0)
 	await g.talk([["Room 11", "..."], ["Room 11", "...i only sat down for a minute..."], ["The Other One", "I know you did."], ["Room 11", "...i was going to get up. i was going to be all ready. i've been so... i thought you'd be..."], ["The Other One", "Is that my PILLOW?"], ["Room 11", "..."], ["Room 11", "...i plumped it..."]])

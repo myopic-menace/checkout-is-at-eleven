@@ -70,6 +70,7 @@ func guests(here: Dictionary) -> void:
 	if st in ["seven", "room2b", "vera", "room1"]: here.Mavis = []
 	if st in ["eight", "room3b"]: here.Sol = []
 	if st in ["eight", "room3b", "sol2", "room12b"]: here.Aldo = []
+	_on_your_bed(st == "sleep9")
 	if st == "nine": here.Maureen = [89.0, 40.0, 120]
 	if st in ["nine", "room5c"]: here.Lou = []
 	if st in ["nine", "room5c", "lou", "room9c"]: here.Reggie = []
@@ -95,7 +96,7 @@ func tick(_dt: float) -> void:
 
 func _seven(_id: String) -> void:
 	await g.talk([["Maureen", "You've got carpet on your face, love."], ["You", "I sat down."], ["Maureen", "..."], ["Maureen", "Well, you got up again. That's one better than the last one."], ["Maureen", "It laughed. Did you hear? Half past eleven, all the lights went to and fro. My cardigan came down off its hook."], ["You", "I read it the paper."], ["Maureen", "All of it?"], ["You", "It liked the goose."],
-		["Maureen", "Four generations we've tiptoed around that thing. My great-grandmother wrote it in the register. \"DO NOT DISTURB\", three times, underlined. And nobody ever thought to ask it if it wanted anything."], ["Maureen", "...Well. Beds. Vera's not been down for her supper, and there's paper blowing about under Room 2. And then I want somebody to look in on Mavis. She's flat. No, not ill. Flat. B flat."]])
+		["Maureen", "Four generations we've tiptoed around that thing. My great-grandmother wrote it in the register. \"DO NOT DISTURB\", three times, underlined."], ["Maureen", "And nobody ever thought to ask it if it wanted anything."], ["Maureen", "...Well. Beds. Vera's not been down for her supper, and there's paper blowing about under Room 2."], ["Maureen", "And then I want somebody to look in on Mavis. She's flat. No, not ill. Flat. B flat."]])
 
 
 func _vera(_id: String) -> void:
@@ -113,7 +114,7 @@ func _mavis(_id: String) -> void:
 
 
 const WANTS := {"@June": "The one you could give a mark to", "@Burt": "The one you could complain about", "@Sol": "The quiet one", "@Imani": "The one that wobbles"}
-const NO := {"@June": [[["June", "This isn't mine. I'd have to be KIND about it."]], [["June", "Nor's this. I've written \"nor's this\". I've underlined it."]], [["June", "I admire the consistency. It's a two."]]], "@Burt": [[["Burt", "I can't complain about this. I don't know where I'd START."]], [["Burt", "That's somebody else's. I COULD be cross about that. I'll save it."]], [["Burt", "Three wrong. In a row. That's the best service I've ever HAD."]]],
+const NO := {"@June": [[["June", "This isn't mine. I'd have to be KIND about it."]], [["June", "Neither is this. I've written \"neither is this\". I've underlined it."]], [["June", "I admire the consistency. It's a two."]]], "@Burt": [[["Burt", "I can't complain about this. I don't know where I'd START."]], [["Burt", "That's somebody else's. I COULD be cross about that. I'll save it."]], [["Burt", "Three wrong. In a row. That's the best service I've ever HAD."]]],
 	"@Sol": [[["Sol", "(whispering) That one's looking at me."]], [["Sol", "(whispering) Too loud. I could hear it from the kitchen."]], [["Sol", "(whispering) Don't turn around. The other one's back."]]], "@Imani": [[["Imani", "Oh. It's very SENSIBLE, isn't it? I'd only feel sorry for it."]], [["Imani", "I looked at it, and I thought about TAXES."]], [["Imani", "Is there one that's a bit less like my uncle?"]]]}
 const PLATES := {"@June": ["It's soup, with a rosette on it.", ["June", "The temperature is correct. The spoon is a spoon. Eleven."]], "@Burt": ["It's a sandwich, with a complaints form in it instead of ham.", ["Burt", "It's exactly what I ordered. I don't know what to DO about that."], "He fills in the form. He puts \"nice\"."],
 	"@Sol": ["It's a boiled egg, in a cozy.", ["Sol", "(whispering) Is it a wild one?"], ["You", "(whispering) Free range."], ["Sol", "(whispering) Oh, WELL done."]], "@Imani": ["It's a jelly. A small one. It's been told not to.", ["Imani", "Don't. Don't you DARE."], "The jelly goes \"...\"", ["Imani", "HA! It's got TIMING!"]]}
@@ -178,7 +179,7 @@ func _song(_id: String) -> void:
 	await g.play(Small.Choir.new({"head": "Button eleven", "who": ["Mae", "Bev", "Walt", "Mavis"], "rounds": [3, 4, 5, 6], "grow": true}))
 	Sound.play("whale", -6.0, 0.6)
 	g.stage.shake = 0.4
-	await g.talk(["All down the street, people have come out on their steps. The goose is doing it. The ICE MACHINE'S doing it.", "And at the end, where it always just goes around again, something under the road doesn't. It does the last line, a bit flat, and it stops on the way up, with one foot in the air.", "Nobody goes around again. The whole street's leaning forward.", ["Bev", "...Well, it can't leave it THERE."]])
+	await g.talk(["All down the street, people have come out on their steps. The goose is doing it. The ICE MACHINE'S doing it.", "And at the end, where it always just goes around again, something under the road doesn't.", "It does the last line, a bit flat, and it stops on the way up, with one foot in the air.", "Nobody goes around again. The whole street's leaning forward.", ["Bev", "...Well, it can't leave it THERE."]])
 
 
 func _hall7(_id: String) -> void:
@@ -199,14 +200,14 @@ func _sol(_id: String) -> void:
 	await g.talk([["Sol", "I SAW her."], ["You", "Have you got a photograph?"], ["Sol", "No!"], ["Sol", "No, I haven't got a single one! Isn't that WONDERFUL?"], ["Sol", "I got this, though. I put my hat down, and when I picked it up, there it was. Listen to it. No, you can't. That's how you know."]])
 	g.give("globe_quarry")
 	g.tip(12.0)
-	await g.talk([["Sol", "I've been thinking about what he said, the fellow in the hard hat. \"She does that for one.\" There was a dip in the ground next to mine. An old one. You could have put this whole town in it."]])
+	await g.talk([["Sol", "I've been thinking about what he said, the fellow in the hard hat. \"She does that for one.\""], ["Sol", "There was a dip in the ground next to mine. An old one. You could have put this whole town in it."]])
 
 
 func _aldo(_id: String) -> void:
 	await g.talk([["Aldo", "Look UP! It's still HERE!"], "There's a cloud over him. It's about an armchair wide. It's come out of the dream with him, and it's trying to look as if it was always there.", ["Aldo", "I called my wife. I said, thank you for the umbrella. She said, what umbrella? I said, all of them."], ["Aldo", "She's getting the bus."]])
 	g.give("globe_weather")
 	g.tip(8.5)
-	await g.talk([["Aldo", "It's made for one person, but it's budged up. Brian. It says there's a big one coming. Not weather. It says it just shades things, like weather."]])
+	await g.talk([["Aldo", "It's made for one person, but it's scooted over. Brian. It says there's a big one coming. Not weather. It says it just shades things, like weather."]])
 
 
 func _needle(_id: String) -> void:
@@ -369,10 +370,37 @@ func _lead(dt: float) -> bool:
 
 
 func _there(_id: String) -> void:
-	if is_instance_valid(_pill): _pill.queue_free()
+	_come()
+	g.cam(Vector3(54, 1.2, 19.6), 13.0)
+	if g.you.position.distance_to(Vector3(54, 0, 20.4)) < 2.4: g.put_you(g.place.nearest_free(Vector3(57.2, 0, 20.6)), 250.0)
+	var wide: Vector3 = _pill.scale
+	var tw := _pill.create_tween().set_trans(Tween.TRANS_SINE)
+	tw.tween_property(_pill, "position", Vector3(54, 0, 22.4), 0.7)
+	tw.parallel().tween_property(_pill, "rotation:y", PI / 2, 0.7)
+	await g.talk(["She looks at the lobby door. She looks at how wide she is.", "She breathes in. It's a thing you didn't know that pillows did."])
+	if is_instance_valid(_pill):
+		Sound.play("rustle", -4.0, 0.6)
+		tw = _pill.create_tween().set_trans(Tween.TRANS_BACK)
+		tw.tween_property(_pill, "scale", wide * Vector3(1.1, 1.35, 0.34), 0.8)
+		tw.tween_interval(0.3)
+		tw.tween_property(_pill, "position", Vector3(54, 0, 15.6), 0.3).set_trans(Tween.TRANS_QUAD)
+		await g.wait(1.4)
+		if is_instance_valid(_pill): _pill.queue_free()
 	_pill = null
 	Sound.play("land", -4.0, 0.8)
-	await g.talk(["She looks at the lobby door. She looks at how wide she is.", "She breathes in. It's a thing you didn't know that pillows did.", "Fump.", ["Otis", "There's a... oh. Evening, ma'am."], "She's gone through to your room. She's got on the bed. There's still about a foot of it left."])
+	g.stage.shake = 0.25
+	_on_your_bed(true)
+	await g.talk(["Fump.", ["Otis", "There's a... oh. Evening, ma'am."], "She's gone through to your room. She's got on the bed. There's still about a foot of it left."])
+	g.cam_back()
+
+
+## She's only stopping the one night.
+func _on_your_bed(yes: bool) -> void:
+	var t := s.town
+	if yes and not t.p.things.has("bedpill"):
+		t.add("d_hugepillow", 51.8, 5.7, 90, {"tilt": 0.0, "roll": 0.0}, {"id": "bedpill", "name": "", "free": true, "y": 0.35, "s": 0.15})
+		t.p.things["bedpill"].use = false
+	elif not yes and t.p.things.has("bedpill"): t.p.remove("bedpill")
 
 
 func _hall9(_id: String) -> void:

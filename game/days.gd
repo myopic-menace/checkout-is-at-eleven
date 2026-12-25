@@ -207,7 +207,7 @@ func _why(id: String) -> void:
 			await g.play(Theory.new({"which": "pillow"}))
 			await g.talk([["You", "What did people dream on before you?"], ["Gil", "Rolled-up coats. Terrible. All their dreams had buttons."]])
 		"@Dr. Lindqvist":
-			await g.talk([["Dr. Lindqvist", "Ah, the staff! I have been measuring for eleven years, and nobody in this town will tell me the same reason twice. Water. Pillows. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
+			await g.talk([["Dr. Lindqvist", "Ah, the staff! I have been measuring for eleven years, and nobody in this town will tell me the same reason twice."], ["Dr. Lindqvist", "Water. Pillows. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
 				["Dr. Lindqvist", "I have only this. When one person here falls asleep, the next one falls asleep faster. And the next, faster than that. It goes down the street like gossip."], ["Dr. Lindqvist", "Sit in my chair. I will drop off. You will not."]])
 			await g.play(Theory.new({"which": "chair"}))
 			await g.talk([["Dr. Lindqvist", "...What time is it?"], ["You", "I don't know. I was asleep."], ["Dr. Lindqvist", "You SEE?"], ["You", "So who goes first?"], ["Dr. Lindqvist", "I have checked. I have checked for eleven years. Nobody goes first."], ["Dr. Lindqvist", "...I have had to sit down."]])

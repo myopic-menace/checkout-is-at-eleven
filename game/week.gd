@@ -184,7 +184,7 @@ func _ninth(_id: String) -> void:
 	await g.talk(["When you look around, there isn't a mitten.", "There isn't a hole, either. There's a bit of red wool, sticking out of the paint. It goes in, like spaghetti."])
 	g.tip(4.0)
 	await g.talk(["You take the other eight back to the laundry.", ["Doris", "They'll all go to good homes. I've had a call from a snowman. ...Where's the little one?"], ["You", "It went in the wall."], ["Doris", "..."], ["Doris", "Well. Whoever that's for, dear, they must have cold hands."],
-		["Doris", "There's always the one over, isn't there? I do worry about odd ones. If you find any odd socks in those dreams, you bring them to me. I've got the other halves. I've got a drawer. I've got a drawer that SIGHS."]])
+		["Doris", "There's always the one over, isn't there? I do worry about odd ones."], ["Doris", "If you find any odd socks in those dreams, you bring them to me. I've got the other halves. I've got a drawer. I've got a drawer that SIGHS."]])
 
 
 ## It's the size of a rug. It's trying to take up less room.

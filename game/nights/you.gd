@@ -283,7 +283,7 @@ func _bottom(_id: String) -> void:
 	put_right("ask")
 	Sound.play("cheer", -14.0, 0.9)
 	g.cam(Vector3(32, 1, 40), 20.0)
-	await g.talk([["Harlan", "Where d'you want me?"], "He's got his sleeves rolled up. They've ALL got their sleeves rolled up. June's brought a ruler. Odette's put her suitcase down. She's put it down as if she's not in any hurry to pick it up.", ["You", "You're GUESTS."], ["June", "I shall do corners. I have waited a long time to do corners."],
+	await g.talk([["Harlan", "Where d'you want me?"], "He's got his sleeves rolled up. They've ALL got their sleeves rolled up.", "June's brought a ruler. Odette's put her suitcase down. She's put it down as if she's not in any hurry to pick it up.", ["You", "You're GUESTS."], ["June", "I shall do corners. I have waited a long time to do corners."],
 		["The Sea", "I'll do the in and out."], ["The Full Moon", "I'll hold the light."], ["Winter", "I can do sheets. I've done whole COUNTIES."], ["You", "But I haven't finished. I've only got to..."], ["Harlan", "Friend. You did mine when it was forty feet deep in syrup."], ["Harlan", "Put the pillow down."]])
 	g.cam_back()
 
@@ -344,7 +344,7 @@ func _rota(_id: String) -> void:
 	Sound.play("paper")
 	await g.talk(["It says ROOM 0 at the top. It's got a column for the night, and a column for the name, and one that says REMARKS.", "\"DAY ONE. Maureen. Found them asleep on top of the covers, in uniform, holding a sponge. Made the bed around them.\"", "\"DAY TWO. Walt. Same again. Got the sponge off them.\"", "\"DAY THREE. Otis, 4 AM. Thought I'd leave something nice. It's meant to be a swan.\"",
 		"\"DAY FOUR. Nell. Saw the rabbit. Did another rabbit.\"", "After that they're all rabbits.", ["You", "I never saw one. Not till the sea came."], ["Maureen", "You were never awake to see it, love. You'd come in with your eyes shut, and go down on it like a tree."], ["Doris", "We got one out of your hair."]])
-	await g.talk(["It goes on down the page, and on to another page, and then somebody's had to staple a menu to it. Every night. There isn't a gap. Mae. Lou. Kit. Dr. Lindqvist (\"Subject smiled. Cause unknown.\"). Harlan did one on his way through to Omaha. June did the ninth. On the twentieth there's one in very small pencil: \"Zzz. Tested it first. C.\" It's got the best ears of the lot.",
+	await g.talk(["It goes on down the page, and on to another page, and then somebody's had to staple a menu to it. Every night. There isn't a gap.", "Mae. Lou. Kit. Dr. Lindqvist (\"Subject smiled. Cause unknown.\"). Harlan did one on his way through to Omaha. June did the ninth.", "On the twentieth there's one in very small pencil: \"Zzz. Tested it first. C.\" It's got the best ears of the lot.",
 		"There's one that hasn't got a name next to it. It's written right across, in pencil, in letters as tall as your hand, and very faint, by somebody who was trying not to press.", "\"I KEPT THE FLOOR STILL.\"", "You read that one a couple of times.", ["Otis", "Every time we went in, you'd just finished doing it for somebody else. It seemed only fair."]])
 
 
@@ -357,7 +357,7 @@ func _form(_id: String) -> void:
 	G.flags["yourtill"] = till
 	await g.talk([[["Maureen", "Tomorrow's eleven, or the one after?"], ["Maureen", "I'll leave it. It's always worked before."]], [["Maureen", "That's handy. There's a supper. I wasn't to say."], ["Bev", "MAUREEN."]], [["Maureen", "Thursday. EVERY Thursday. That's what's called a day off, love, and I should've been locked up."]]][till])
 	Sound.play("stamp")
-	await g.talk(["GRANTED.", "Then it goes around. Walt signs it, and Otis, and Bev, who puts a kiss. Pim signs it twice. Nell signs for everybody who called. There's a hoofprint, from somebody. There's a damp patch, which is the sea.", "There isn't any room left on it at all."])
+	await g.talk(["GRANTED.", "Then it goes around. Walt signs it, and Otis, and Bev, who puts a kiss.", "Pim signs it twice. Nell signs for everybody who called. There's a hoofprint, from somebody. There's a damp patch, which is the sea.", "There isn't any room left on it at all."])
 	g.give("lateform")
 
 
@@ -393,7 +393,7 @@ func _hall(_id: String) -> void:
 	await g.talk([["Room 11", "...is it a glass of water?..."], ["You", "No. I'm not here about anything."], ["Room 11", "...oh. are you all right?..."], ["You", "I've got the night off."], ["Room 11", "...what's it like?..."]])
 	s.days.hallway.settle()
 	await g.talk(["You sit down with your back on the door. The carpet comes up a bit, to be a cushion. It remembers how you like it.", ["You", "It's a bit like being you."],
-		["Room 11", "..."], ["Room 11", "...it's nice, isn't it? you just lie there, and they all come and stand about being fond of you. i didn't know what to do with my face..."], ["The Other One", "...budge up. they'll want some of the blanket..."]])
+		["Room 11", "..."], ["Room 11", "...it's nice, isn't it? you just lie there, and they all come and stand about being fond of you. i didn't know what to do with my face..."], ["The Other One", "...scoot over. they'll want some of the blanket..."]])
 	Sound.play("rustle", -6.0, 0.6)
 	await g.talk(["Something comes under the door. It's a corner. It's red and yellow, and it smells of rain and wool, and it's about as big as a tennis court. It goes around you twice.", ["Room 11", "...i asked for eleven things. you didn't ask for any..."], ["You", "I couldn't think of one."], ["Room 11", "...well. if you do..."], "In. Out. And then the other one, just behind. In. Out."])
 	Sound.play("sleep", 0.0, 0.6)
