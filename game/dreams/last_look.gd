@@ -16,7 +16,7 @@ const ALL := {
 	"mountain": [["Flo", ["The Left Mitten", 0.35], ["The Right Mitten", 0.35]], "Flo's boots are off. The mittens have got in with her, one on each side. That's where mittens go."],
 	"roller": [["June"], "June gives the bed a six. Then she remembers what it's out of, and leaves it."],
 	"gameshow": [["Burt"], "Burt isn't asleep. He's pretending. Somebody's bound to come along and carry him in."],
-	"weather": [["Aldo", ["The Little Cloud", 0.22]], "Aldo's asleep under an umbrella. Brian's under it as well. He's trying his best to keep it all to one side.", ["d_umbrella", {"c": "f0b040"}, 1.5, Vector3(0.7, -0.75, -0.9)]],
+	"weather": [["Aldo", ["The Little Cloud", 0.22]], "Aldo's asleep under an umbrella. Brian's under it as well. He's trying his best to keep it all to one side.", ["d_umbrella", {"c": "f0b040"}, 1.1, Vector3(0.75, 0.1, -1.5)]],
 	"museum": [["Kit"], "There's a new label by the bed. \"KIT. ASLEEP. THE ORIGINAL.\" The Attendant's put the good rope up, and is sitting very quietly.", ["d_label", {}, 1.0, Vector3(1.5, 0, 0.7)]],
 	"library": [["Vera"], "Vera's got the book on her face. The Librarian comes by to see to the lamp, reads the last line, and leaves it on.", ["d_book", {"c": "7a3038"}, 0.34, Vector3(0, 0.76, -1.0)]],
 	"exam": [["Dr. Lindqvist"], "Dr. Lindqvist's asleep. Nobody's written down when. She's smiling. You'll have to tell her."],
@@ -66,6 +66,9 @@ static func see(d: Dream) -> void:
 ## Everybody who's getting in, with the covers up.
 static func _in(d: Dream, bed: Node3D, row: Array) -> void:
 	var b := Basis(Vector3.UP, bed.rotation.y)
+	if (b * Vector3(0, 0, -1)).dot(Vector3(-1, 0, -1)) < -0.2: # the tall end's in the way, and there'd be nobody to see
+		bed.rotation.y += PI if d.key != "tide" else -PI / 2 # past the sail
+		b = Basis(Vector3.UP, bed.rotation.y)
 	var them: Array = row[0]
 	var many := them.size()
 	var up := 0.48 if d.key == "tide" else 0.0 # a boat's got sides
