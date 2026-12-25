@@ -117,6 +117,7 @@ func _whale(_id: String) -> void:
 	await g.talk([["The Whale", "Hello."], ["The Whale", "I came. For supper."], ["The Whale", "I was. Early."], ["You", "There's a chain around your tail."], ["The Whale", "Yes. I came. In a hurry. I caught it. On the way past."], ["You", "That's the PLUG. You pulled out the SEA."],
 		["The Whale", "I did. Wonder."], ["The Whale", "And then. I was the only one here. And everybody. Was looking. At where I'd sat."], ["The Whale", "So I have been. Holding very still."], ["You", "How long?"], ["The Whale", "Since Thursday."]])
 	var i := await g.ask("You", "(She's going pink. There's a great deal of her to go pink.)", ["\"Everybody's done it.\"", "\"Did anybody say anything?\"", "\"Did you bring a dish?\""])
+	G.flags["said_tide"] = i
 	await g.talk([[["The Whale", "Everybody. Has pulled out. The sea?"], ["You", "...A bath. Once."], ["The Whale", "Oh. That does. Help."]], [["The Whale", "No. They had. Binoculars."]], [["The Whale", "I brought. A salad."], ["The Whale", "It was. In the sea."]]][i])
 	g.cam_back()
 	await g.talk(["She's dry as a sofa. You couldn't shift her with a tractor."])

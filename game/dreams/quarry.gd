@@ -173,6 +173,7 @@ func _hide(_id: String) -> void:
 	await g.wait(1.2)
 	await g.talk(["You sit. You don't rustle.", "It's so quiet you can hear the lamps.", "And your nose starts to itch."])
 	var i := await g.ask("You", "(Of all the times.)", ["(Pinch it.)", "(Think about towels.)", "(Let it out. Very small.)"])
+	G.flags["said_quarry"] = i
 	if i == 2: Sound.play("pop", -10.0, 1.6)
 	await g.talk([["You pinch it shut. It looks around for another way out, and Sol hiccups."], ["You think about towels. One on another on another. It goes off. So, nearly, do you."], ["Pff.", "\"Bless you,\" says the bush. It's reminded that it's a bush."]][i] + [["Sol", "(not even whispering, just the shape of it) There."]])
 	_her.visible = true
