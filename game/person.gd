@@ -55,20 +55,63 @@ func show_through() -> void:
 		if m.material_override == Kit.solid: m.material_overlay = Kit.ghost
 
 
+## People come and go all day, and are the same shape every time, so the shapes are kept, by how they look. The ones nobody's been for
+## longest go first: there's no end to what can be tried on in the mirror.
+static var _shapes := {} # str(look) -> their parts, in the order they're made
+const KEPT := 160
+var _mine: Array
+var _nth := 0
+
+
 func _part(parent: Node3D, at: Vector3, f: Callable) -> Node3D:
 	var n := Node3D.new()
 	n.position = at
 	parent.add_child(n)
-	var m := Kit.Mesher.new()
-	f.call(m)
-	if not m.v.is_empty():
-		var mesh := Kit.show(m.done())
+	if _nth == _mine.size():
+		var m := Kit.Mesher.new()
+		f.call(m)
+		_mine.append(null if m.v.is_empty() else m.done())
+	var shape: ArrayMesh = _mine[_nth]
+	_nth += 1
+	if shape != null:
+		var mesh := Kit.show(shape)
 		mesh.set_instance_shader_parameter("dry", 0.94)
 		n.add_child(mesh)
 	return n
 
 
+## Makes the shapes of the next few people who'll be about, for as long as there's time for it, and then the cats and the few big
+## things that turn up in town while you're stood there. False when there's nothing left.
+const LATE := [["d_truck", {}], ["d_dog", {}], ["bus", {}], ["d_hugepillow", {"tilt": 0.0, "roll": 0.0}], ["hw_print", {}], ["hw_tape", {}], ["hw_shoe", {"n": 0}], ["hw_shoe", {"n": 1}]]
+static var _next := 0
+static func get_ready(ms: float) -> bool:
+	var till := Time.get_ticks_usec() + int(ms * 1000.0)
+	var l := Cast.LOOKS.keys()
+	var cats := Kitty.COATS.keys()
+	var all := l.size() + cats.size() + LATE.size()
+	while _next < l.size() and Time.get_ticks_usec() < till:
+		if not _shapes.has(str(Cast.LOOKS[l[_next]])): make("nobody", Cast.LOOKS[l[_next]]).free()
+		_next += 1
+	while _next >= l.size() and _next < all and Time.get_ticks_usec() < till:
+		var i := _next - l.size()
+		if i < cats.size(): Kitty.make(cats[i]).free()
+		else: Kit.prop(LATE[i - cats.size()][0], LATE[i - cats.size()][1]).free()
+		_next += 1
+	return _next < all
+
+
+static func let_go() -> void:
+	_shapes = {}
+	_next = 0
+
+
 func _build() -> void:
+	var key := str(look)
+	_mine = _shapes.get(key, [])
+	_nth = 0
+	_shapes.erase(key)
+	_shapes[key] = _mine # the newest is last
+	if _shapes.size() > KEPT: _shapes.erase(_shapes.keys()[0])
 	_build_human()
 	scale = Vector3.ONE * tall
 

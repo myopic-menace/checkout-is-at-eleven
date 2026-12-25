@@ -16,6 +16,8 @@ var speed := 0.0 # metres a second, for the legs
 var bold := false # mouth open
 var tilt := 0.0 # how far over it's rolled, for whoever does
 
+static var _shapes := {} # each cat's parts, once made: "Ash3" -> Mesh
+var _nth := 0
 var _t := randf() * 10.0
 var _step := 0.0
 var _body: Node3D
@@ -37,13 +39,21 @@ static func make(name_: String) -> Kitty:
 	return c
 
 
+## As the game closes.
+static func let_go() -> void: _shapes.clear()
+
+
 func _part(parent: Node3D, at: Vector3, f: Callable) -> Node3D:
 	var n := Node3D.new()
 	n.position = at
 	parent.add_child(n)
-	var m := Kit.Mesher.new()
-	f.call(m)
-	var mesh := Kit.show(m.done())
+	var k := who + str(_nth)
+	_nth += 1
+	if not _shapes.has(k):
+		var m := Kit.Mesher.new()
+		f.call(m)
+		_shapes[k] = m.done()
+	var mesh := Kit.show(_shapes[k])
 	mesh.set_instance_shader_parameter("dry", 0.94)
 	n.add_child(mesh)
 	return n
