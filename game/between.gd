@@ -544,7 +544,9 @@ func _meet(_id: String, k: String, o: String) -> void:
 	await g.talk([[named(o), fill(_of_them(o, w, int(q.over) + 1), o, k, int(q.over))]])
 	if w in ["pals", "new"]:
 		var m: Array = Tempers.MADE[int(G.flags.round.seed) % Tempers.MADE.size()]
+		var home := await _over(named(k), named(o))
 		await g.talk([fill(m[0], k, o), [named(k), fill(m[1], k, o)], [named(o), fill(m[2], o, k)]])
+		_back(home)
 		nudge(q, 1, fill(m[3], k, o))
 	else: await word(q, k)
 
