@@ -417,6 +417,18 @@ func _open(g: Game, what: String) -> void:
 		"list": g.play(Works.List.new({"f": g.story.fixup, "at": 2}))
 		"paint": g.play(Works.Paint.new({"c": "d8584e", "head": "Red doors"}))
 		"dive": g.play(Works.Dive.new({}))
+		"scores": # and what they made of it
+			var dv := Works.Dive.new({})
+			g.play(dv)
+			dv.part = 2
+			dv.wet = 1.6
+			dv.marks = [7.5, 6.0, 10.0]
+			dv.set_process(false)
+			for k in 6:
+				dv.queue_redraw()
+				await get_tree().process_frame
+		"horse": g.play(Small3.Ease.new({"head": "So there's this horse", "what": "face", "who": "Imani", "rounds": [["There's this horse.", 3.0]]}))
+		"foot": g.play(load("res://dreams/mountain.gd").Foot.new({}))
 		"rush": g.play(Works.Rush.new({}))
 		"guests": g.play(Works.Guests.new({"who": g.story.regulars.board()}))
 		"other": # the back of the guest board

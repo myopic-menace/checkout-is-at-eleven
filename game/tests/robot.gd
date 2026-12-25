@@ -204,7 +204,7 @@ func heard(who: String, text: String) -> void:
 	if read: print("SAID ", who, ": ", text)
 	if text.contains("\u2014") or text.contains("\u2013"): print("DASH: ", text)
 	if text.length() > 330: print("LONG: ", text)
-	if who != "You" and Art.face(who, "") == null and not Cast.THINGS.has(who) and not Cast.LOOKS.has(who) and not who in ["The Salt", "The Pepper", "The Phone", "Room 11", "The Whale"]: print("NOBODY CALLED: ", who)
+	if who != "You" and not Cast.THINGS.has(who) and not Cast.LOOKS.has(who) and not who in ["The Salt", "The Pepper", "The Phone", "Room 11", "The Whale"]: print("NOBODY CALLED: ", who)
 	if film != "" and (lines % 9 == 1 or favors != ""): await snap("say")
 	else: await get_tree().process_frame
 

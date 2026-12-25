@@ -499,12 +499,10 @@ class Ease extends Mini:
 			var at := c + Vector2.from_angle(i * 2.4) * (130.0 + k * 190.0)
 			if r.grow(-30).has_point(at) and at.y > r.position.y + 90: text(at, "ha" if i % 3 else "HA", int(15 + strain * 24.0), Color(1.0, 0.9, 0.7, (1.0 - k) * (0.15 + strain * 0.75)), Kit.bold)
 		var who: String = o.get("who", "")
-		var face := Art.face(who, "wow" if hurt > 0.0 or strain > most() - 0.1 else "")
-		var big := 124.0 * (1.0 + strain * 0.07)
-		var at := c + shake_ + Vector2(0, 14)
-		draw_rect(Rect2(at - Vector2(big, big), Vector2(big, big) * 2).grow(8), Color("2a1838"))
+		var face := Figures.pic(who, hurt > 0.0 or strain > most() - 0.1)
+		var big := 150.0 * (1.0 + strain * 0.07)
+		var at := Vector2(c.x + shake_.x, r.end.y - big + 4.0 + absf(shake_.y)) # up from the bottom of the picture
 		if face: draw_texture_rect(face, Rect2(at - Vector2(big, big), Vector2(big, big) * 2), false)
-		draw_rect(Rect2(at - Vector2(big, big), Vector2(big, big) * 2).grow(6), UI.PINK if hurt > 0.0 else UI.AMBER.lerp(UI.PINK, clampf(strain / most(), 0.0, 1.0)), false, 6)
 		# a serious mouth, on a card, held up in front of the other one. It slips
 		var slip := clampf(strain / most(), 0.0, 1.0)
 		var card := at + Vector2(0, 40 + slip * 26.0 + hurt * 150.0)

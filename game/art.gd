@@ -1,5 +1,5 @@
 class_name Art
-## The paintings: the title, the places, the postcards, and faces for the people who talk.
+## The paintings: the title, the places and the postcards.
 ## They were painted by ChatGPT. art/src/build_art.py makes them ready for the game.
 
 ## Kept hold of for a while: a painting that nobody holds is gone before it is drawn.
@@ -20,11 +20,3 @@ static func pic(name_: String) -> Texture2D:
 
 
 static func let_go() -> void: _held = {}
-
-
-## Somebody's painted face, or nothing, and then it's their own small one. "wow" is for when they shout.
-static func face(who: String, mood := "") -> Texture2D:
-	if who == "You": return null
-	var n := "face-" + who.to_lower().replace("professor ", "").replace("dr. ", "")
-	var t := pic(n + "-wow") if mood == "wow" else null
-	return t if t else pic(n)

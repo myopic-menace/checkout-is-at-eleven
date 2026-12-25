@@ -34,10 +34,10 @@ class Strings extends Mini:
 
 	func _face(who: String, r: Rect2) -> void:
 		draw_rect(r.grow(5), Color("fff6e0"))
-		var pic := Art.face(who)
+		var pic := Figures.pic(who)
+		draw_rect(r, Cast.ink(who).darkened(0.62))
 		if pic: draw_texture_rect(pic, r, false)
 		else:
-			draw_rect(r, Cast.ink(who).darkened(0.35))
 			middle(r.get_center() + Vector2(0, 14), who.left(1), 40, Color.WHITE, Kit.title)
 
 	func _heart(c: Vector2, r: float, col: Color) -> void:
@@ -375,9 +375,9 @@ class Cocoa extends Mini:
 		bar(q + Vector2(600, 28), 250, clock / 50.0, UI.AMBER)
 		text(q + Vector2(470, 44), "%d cup%s" % [cups, "" if cups == 1 else "s"], 26, UI.TEAL, Kit.bold)
 		var who: String = WHO[turn % WHO.size()]
-		var pic := Art.face(who, "wow" if part == 2 and said.length() > 6 else "")
+		var pic := Figures.pic(who, part == 2 and said.length() > 6)
 		if pic: draw_texture_rect(pic, Rect2(q + Vector2(34, 86), Vector2(150, 150)), false)
-		draw_rect(Rect2(q + Vector2(34, 86), Vector2(150, 150)), UI.LINE, false, 2)
+		draw_line(q + Vector2(34, 236), q + Vector2(184, 236), UI.LINE, 2)
 		text(q + Vector2(34, 266), who, 26, Cast.ink(who), Kit.bold)
 		var line: String = said if part == 2 else (WANTS[turn % WANTS.size()] % HOW[want][0] if part == 0 else ("%s on it, please." % TOPS[top][0] if top != 3 else "And nothing on it. It's perfect."))
 		line = line.left(1).to_upper() + line.substr(1)
