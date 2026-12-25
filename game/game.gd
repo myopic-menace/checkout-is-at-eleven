@@ -644,6 +644,7 @@ func _face_of(n: Node3D) -> Vector3:
 const CLOSE := 7.6 # how much there is to see, up and down, when two people are talking. It's 14 the rest of the time
 var _between: Array[String] = [] # who's in it, besides you
 var _middle := Vector3.ZERO
+var _shown: Array[Node3D] = [] # who the picture's been set up round
 var _came := 0.0 # it stays for a moment, or it'd bob in and out between one thing and the next
 var _how_close := 1.0
 
@@ -658,16 +659,19 @@ func _come_in(dt: float, eye: Node3D) -> float:
 		var c: Vector3 = you.global_position if eye == null else eye.global_position
 		var box := AABB(c, Vector3.ZERO)
 		var all: Array[Vector3] = [c]
+		var who_: Array[Node3D] = [you]
 		for who in _between:
 			var b := body(who)
 			if b == null or b.global_position.distance_to(c) > 7.5: continue
 			box = box.expand(b.global_position)
 			all.append(b.global_position)
+			who_.append(b)
 		if all.size() > 1:
 			if _came <= 0.0:
 				_side_step = _out_of_the_way(body(_between[0]) as Person) if eye == null else Vector3.INF
 				_cart_side = _cart_away(all) if eye == null else Vector3.INF
 			_middle = box.get_center()
+			_shown = who_
 			_came = 0.5
 			var far := 0.0 # across the picture, which is wider than it's high
 			var deep := 0.0
@@ -747,7 +751,7 @@ func _lean(dt: float) -> void:
 	if not ui.talk.visible or not is_instance_valid(heed) or not heed.is_visible_in_tree() or game_on: heed = null
 	if heed:
 		var at := _face_of(heed)
-		if at.distance_to(stage.focus) < EARSHOT and (_came <= 0.0 or at.distance_to(_middle) > 7.5): to = stage.over_to(stage.focus, [you.global_position + Vector3(0, 0.9, 0), at])
+		if at.distance_to(stage.focus) < EARSHOT and (_came <= 0.0 or not heed in _shown): to = stage.over_to(stage.focus, [you.global_position + Vector3(0, 0.9, 0), at])
 	if _came > 0.0: to -= stage.cam.global_basis.y * stage.want_zoom * stage.want_close * 0.09 # up a bit, clear of the words
 	stage.lean = stage.lean.lerp(to, 1.0 - exp(-dt * 5.0))
 
