@@ -147,7 +147,7 @@ func _grand(_id: String) -> void:
 
 func _guests() -> void:
 	for i in 4:
-		if not p.folk.has(GUESTS[i].substr(1)): who(GUESTS[i].substr(1), [62.0, 50.0, 40.0, 64.0][i], [48.0, 38.0, 46.0, 40.6][i], [40, 60, 30, 20][i])
+		if not p.folk.has(GUESTS[i].substr(1)): who(GUESTS[i].substr(1), [62.0, 50.0, 34.0, 64.0][i], [48.0, 38.0, 46.0, 40.6][i], [40, 60, 30, 20][i])
 
 
 func _slice(id: String) -> void:

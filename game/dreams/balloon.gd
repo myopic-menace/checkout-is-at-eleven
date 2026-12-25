@@ -277,8 +277,8 @@ func _leave_bike(to: Vector3) -> void:
 
 func _grey(_id: String) -> void:
 	g.cam(node("grey"), 26.0)
-	await g.talk(["It takes up the whole of the road. It's the color of a Sunday with nobody in. NOTHING HAPPENS HERE.", ["You", "Pim? Whose is this one?"], ["Pim", "...It's Ned's."], ["You", "Who's Ned?"], ["Pim", "My brother. He went to the city. He's got a job with a lanyard. And he got on the bus, and I said, why are you going? And he said, because nothing happens here."],
-		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every day, so he'd see. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's two lanes wide."], "You go around the other side.",
+	await g.talk(["It takes up the whole of the road. It's the color of a Sunday with nobody in. NOTHING HAPPENS HERE.", ["You", "Pim? Whose is this one?"], ["Pim", "...It's Ned's."], ["You", "Who's Ned?"], g.cam_back, ["Pim", "My brother. He went to the city. He's got a job with a lanyard. And he got on the bus, and I said, why are you going? And he said, because nothing happens here."],
+		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every day, so he'd see. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's two lanes wide."], "You go around the other side.", func() -> void: g.cam(node("grey"), 26.0),
 		"There's writing on it. It's ballpoint. It goes all the way down.", "\"Pim. I read them out at lunch. Everybody comes. We've got a chart up, for the goose. I tell them, that's where I'm from. I should have written. I didn't have any news. Ned.\""])
 	Sound.play("chime")
 	await g.talk([["Pim", "...They've got a chart?"], ["Pim", "He's got no news. He's in the city, and he's got no news!"], "Pim lets go of the rope. You don't think Pim means to."])

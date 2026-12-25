@@ -222,7 +222,7 @@ func _marks(_id: String) -> void:
 	await g.wait(1.7)
 	g.stage.shake = 0.4
 	Sound.play("boom", -4.0, 1.4)
-	await g.talk(["The lamps have got something out from under the desk. It took all three of them. It's gray with dust, and it's got a name on it.", ["June", "That's my name."], ["June", "I didn't wait for the end. I saw the cards, and I went home on the bus. I had my skates on. I told everybody it was hills."],
+	await g.talk(["The lamps have got something out from under the desk. It took all three of them. It's gray with dust, and it's got a name on it.", ["June", "That's my name."], g.cam_back, ["June", "I didn't wait for the end. I saw the cards, and I went home on the bus. I had my skates on. I told everybody it was hills."],
 		["June", "Fifty years. I've given the whole world five and a half, and I thought I was being hard on it."]])
 	g.cam_back()
 	var i := await g.ask("June", "I seem to have a card here. I seem to have written on it. What does it say?", ["Eleven.", "\"Whee.\"", "Just the star. Just one big star."])
