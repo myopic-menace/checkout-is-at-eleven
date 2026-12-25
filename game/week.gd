@@ -404,7 +404,25 @@ func _story(_id: String) -> void:
 	var i := await g.ask("Pim", "I need a headline. You've got to start with the headline. How DID it all turn out?", ["PEOPLE MOSTLY KIND, STUDY FINDS.", "STILL HERE. STILL ARGUING ABOUT PIE.", "SO MUCH HAPPENED. YOU'D HAVE LOVED IT.", "NOBODY KNOWS. ISN'T IT EXCITING?"])
 	G.flags["headline"] = i
 	Sound.play("stamp")
-	await g.talk([["Pim", "Oh, that's GOOD. That's a front page. Give me an hour. Give me all the paper in the building."], "It's a hundred and eleven years, on both sides, in crayon where the ink ran out. There's a weather map. There's a cartoon about a goose."])
+	await g.talk([["Pim", "Oh, that's GOOD. That's a front page. Give me an hour. Give me all the paper in the building."]])
+	await g.ui.fade(1.0, 0.6)
+	G.hour = maxf(G.hour, 20.5)
+	var here: Vector3 = s.town.p.folk["Pim"].position if s.town.p.folk.has("Pim") else g.you.position
+	var sheets: Array = []
+	for q: Array in [["hw_news", 0.6, -2.6, 20, 1.5], ["hw_bits", -2.6, -0.6, 0, 1.0], ["hw_bits", 2.4, 0.4, 130, 1.0], ["hw_bits", 0.2, 2.2, 250, 1.0]]:
+		var n := Kit.prop(q[0], {})
+		s.town.p.add_child(n)
+		n.position = Vector3(here.x + q[1], 0.02, here.z + q[2])
+		n.rotation_degrees.y = q[3]
+		n.scale = Vector3.ONE * q[4]
+		sheets.append(n)
+	Sound.play("paper")
+	await g.ui.fade(0.0, 0.6)
+	await g.talk(["It's a hundred and eleven years, on both sides, in crayon where the ink ran out. There's a weather map. There's a cartoon about a goose.", ["Pim", "I did the moon landing twice. The second time I got a better quote."]])
+	await g.ui.fade(1.0, 0.3)
+	for n: Node3D in sheets: n.queue_free()
+	Sound.play("paper")
+	await g.ui.fade(0.0, 0.3)
 
 
 func _hall6(_id: String) -> void:

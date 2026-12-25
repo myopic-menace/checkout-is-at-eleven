@@ -282,9 +282,17 @@ func _woken(_id: String) -> void:
 
 
 ## It's in the road, till you've gone to bed. It isn't always wearing the same thing.
+## Everybody, in a ring, for the time it takes.
+func _gather_round() -> void:
+	await g.ui.fade(1.0, 0.35)
+	for q: Array in [["Bev", -2.6, -0.4], ["Lou", -2.0, -2.0], ["Doris", 0.2, -2.7], ["Mavis", 2.4, -1.3], ["Walt", 2.6, 0.8], ["Kit", 1.1, 2.6], ["Nell", -0.9, 2.7]]:
+		s.town._stand(q[0], [64.0 + q[1], 41.6 + q[2], rad_to_deg(atan2(-q[1], -q[2]))])
+	await g.ui.fade(0.0, 0.35)
+
+
 func _toe_out() -> void:
 	if s.town.p.things.has("toe"): return
-	var on: String = ["", "towel", "sock", ""][int(G.flags.get("toe", 0))]
+	var on: String = ["", "heap", "sock", ""][int(G.flags.get("toe", 0))]
 	s.town.add("hw_toe", 64.0, 41.6, 20, {"on": on}, {"id": "toe", "name": "The big toe", "solid": true, "look": "It's as big as a car. It wriggles when you look at it."})
 	s.town.p.things["toe"].reach = 3.0
 	s.town.p._mark_paths()
@@ -294,13 +302,19 @@ func _toe(_id: String) -> void:
 	await g.talk(["You didn't know a toe could have gooseflesh. You can see that it'd rather be back in.", ["Doris", "It's caught cold, dear. Look at it. It's blue around the edges."], ["Lou", "We can't push it. That's four counties of leg."]])
 	var i := await g.ask("You", "It's looking at you. It's a toe, and it's looking at you.", ["Put a towel on it", "Ask Doris for a sock", "Just hold it for a bit"])
 	G.flags["toe"] = i + 1
-	if i < 2:
+	if i == 0:
 		s.town.p.remove("toe")
-		_toe_out()
+		s.town.add("hw_toe", 64.0, 41.6, 20, {"on": "towel"}, {"id": "toe", "name": "The big toe", "solid": true})
 		Sound.play("rustle", -2.0, 0.7)
-	await g.talk([["You put a towel on it. It's a bath towel. It looks like a napkin on a whale.", "You put another one on. Then Mavis takes off her cardigan. Then there's a line, and everybody's got something.", ["Mavis", "It doesn't want to be covered, dear. It wants to know that somebody's minded."]],
+		await g.talk(["You put a towel on it. It's a bath towel. It looks like a napkin on a whale."])
+	if i == 2: await g.talk(["You put your arms around it. They don't go around. It's like holding a cold loaf."])
+	else: s.town.p.remove("toe")
+	if i != 1: await _gather_round()
+	_toe_out()
+	if i < 2: Sound.play("rustle", -2.0, 0.7)
+	await g.talk([["You put another one on. Then Mavis takes off her cardigan. Then there's a line, and everybody's got something.", ["Mavis", "It doesn't want to be covered, dear. It wants to know that somebody's minded."]],
 		[["Doris", "I've got one. It came up out of the wash in 1988, and I've never known who to ask."], "It's brown, with a yellow top. It takes four of you, with a corner each, and Lou on a ladder shouting \"HEEL\". There isn't a heel.", "It fits. There's a hole in it, and the nail looks out.", ["Doris", "...I've got the other one, too. I'll keep it by."]],
-		["You put your arms around it. They don't go around. It's like holding a cold loaf.", "After a while it isn't so cold. After a while there's somebody next to you. It's Bev. Then it's Lou. Then it's the whole street, in a ring, not saying anything, holding a toe.", ["Bev", "I've been on worse dates."]]][i])
+		["After a while it isn't so cold. After a while there's somebody next to you. It's Bev. Then it's Lou. Then it's the whole street, in a ring, not saying anything, holding a toe.", ["Bev", "I've been on worse dates."]]][i])
 	Sound.play("whale", -8.0, 1.0)
 	await g.talk(["It wriggles. The road gives a sort of a hiccup. It'll go back in by itself, when it thinks that nobody's looking.", "So everybody looks at the sky for a bit, and hums."])
 
