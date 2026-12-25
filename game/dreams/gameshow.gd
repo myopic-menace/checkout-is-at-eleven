@@ -224,7 +224,7 @@ func _gold(_id: String) -> void:
 	g.walk(g.you, Vector3(51.4, 0, 17.6), 3.0)
 	await g.wait(1.4)
 	node("behind2").visible = true
-	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he off?\" and somebody else says, \"He's right off.\""])
+	await g.talk(["It isn't a car. It isn't a boat, or money.", "It's the back seat of an old brown station wagon, at night. The heater's on. It's raining outside, and somebody's humming.", ["Burt", "...That's it. That's IT. That's the whole..."], "The car stops. The door opens. Somebody says, \"Is he out?\" and somebody else says, \"He's OUT.\""])
 	await _home()
 	await g.talk(["And a very small Burt, who isn't asleep at all, gets picked up, and carried in out of the rain.", ["Burt", "I was pretending."], ["Burt", "I was seven. I could've walked. I was PRETENDING, so he'd carry me."], ["You", "How long was it?"], ["Burt", "From the car to the front door? It's about eleven seconds."]])
 	Sound.music("gameshow")

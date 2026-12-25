@@ -79,7 +79,7 @@ func build() -> void:
 	bed(24, 19, 0, "ffe08a", true)
 	soap("soap_shell", 95.6, 25.4)
 	lines = {"@Odette": [[["Odette", "I've got a connection in ten minutes. I've always got a connection in ten minutes."]]], "@The Case": [[["The Case", "Not me. I'm carry-on."]], [["The Case", "I've been waiting for my person since the summer. I expect there's a line."]]],
-		"board": ["LISBON: BOARDING. LISBON: BOARDED. LISBON: BORED. YAWNING GAP: ON TIME."], "cat": ["It's asleep. It's been asleep since 1989. It's very good at it."], "picnic": ["Lemonade, two plates, one crossword, four across missing."]}
+		"board": ["LISBON: BOARDING. LISBON: BOARDED. LISBON: BORED. YAWNING GAP: ON TIME."], "cat": ["It's asleep. It's been asleep since 1989."], "picnic": ["Lemonade, two plates, one crossword, four across missing."]}
 	_still = 0.0
 
 

@@ -195,7 +195,7 @@ func _caught(_id: String) -> void:
 	await g.talk([["The Cashier", "All in? Lid on? I'll put it all through together, then."]])
 	if G.flags.has("said_weather"): await g.talk([["The Thunder", "(all together, to itself) " + ["Here. I could carry you.", "Stay close. I like company.", "Far enough to wave at."][int(G.flags.said_weather)]]])
 	await _accordion()
-	await g.talk(["That was a noise like somebody sitting on an accordion.", ["The Cashier", "...That's odd. It's out of stock. It says there's one. It says it's been out the back since before I started."], "Something sniffs. It isn't the Cashier. You could swear it was an umbrella."])
+	await g.talk(["That was a noise like somebody sitting on an accordion.", ["The Cashier", "...That's odd. It's out of stock. It says there's one. It says it's been out back since before I started."], "Something sniffs. It isn't the Cashier. You could swear it was an umbrella."])
 
 
 ## Four jars go in at one end. What comes out at the other thinks better of it.
