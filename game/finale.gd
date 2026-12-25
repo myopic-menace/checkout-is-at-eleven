@@ -143,13 +143,13 @@ func _listen(id: String) -> void:
 
 
 func _list10(_id: String) -> void:
-	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're cross."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
+	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're mad."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
 		["Otis", "And it isn't only them, is it? It's all of us. What do we say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
 func _how(_id: String) -> void:
 	Sound.play("pick", -10.0)
-	await g.talk([["You", "If somebody'd missed the whole thing, Bev. If they'd slept through, and they thought everyone was cross. What'd you say?"], ["Bev", "I had a fella fall asleep in his eggs, hon. A trucker. Three hours. He came to, and he was so ashamed."], ["You", "What did you tell him?"], ["Bev", "I said, \"It's all right. You were tired.\" And he cried like a faucet."],
+	await g.talk([["You", "If somebody'd missed the whole thing, Bev. If they'd slept through, and they thought everyone was mad. What'd you say?"], ["Bev", "I had a fella fall asleep in his eggs, hon. A trucker. Three hours. He came to, and he was so ashamed."], ["You", "What did you tell him?"], ["Bev", "I said, \"It's all right. You were tired.\" And he cried like a faucet."],
 		["Bev", "But that's eggs. Walt's wife used to say, \"There's no rush.\" And Maureen says, \"We're so glad you stopped here.\" She said it to Mavis. Mavis only came in to use the phone."]])
 
 

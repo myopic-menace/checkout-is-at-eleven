@@ -327,7 +327,7 @@ func _open(g: Game, what: String) -> void:
 		"stoke": g.play(Small3.Stoke.new({"head": "Forty winks"}))
 		"ease": g.play(Small3.Ease.new({"head": "The General's elbow", "rounds": [["The shoulder, first", 0.88], ["Now the elbow. GENTLY", 0.74], ["And the finger. Mind the pigeon", 0.62]]}))
 		"ease_face": g.play(Small3.Ease.new({"head": "So there's this horse", "what": "face", "who": "Imani", "yes": "Held it.", "rounds": [["He asks for a double room. For him and his wife", 0.74]]}))
-		"tone": g.play(Small3.Tone.new({"head": "Being a traffic light", "rounds": [["Red. Firm, but not cross", "e8483a"], ["Amber. As if you've just thought of something", "f0b030"], ["Green. Like opening a window", "4ac878"]]}))
+		"tone": g.play(Small3.Tone.new({"head": "Being a traffic light", "rounds": [["Red. Firm, but not mad", "e8483a"], ["Yellow. As if you've just thought of something", "f0b030"], ["Green. Like opening a window", "4ac878"]]}))
 		"hush": g.play(Small3.Hush.new({"head": "The pause", "who": "balloon", "rounds": ["\"Why did the balloon go to school?\"", "Not yet. Look at the ceiling. There isn't one", "Here it comes. Wait for ALL of them"]}))
 		"hush_guests": g.play(Small3.Hush.new({"head": "Not yet, not yet", "rounds": ["They're looking for the good cookies", "They've sat down"]}))
 		"horn": g.play(Small3.Horn.new({"head": "Something better", "who": ["The big one", "The brass one", "The shy one", "The ferry"], "rounds": [4, 5]}))

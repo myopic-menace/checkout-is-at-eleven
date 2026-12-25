@@ -105,7 +105,7 @@ const ALL := {
 	"choir": {"love": "tea", "hate": "quiet",
 		"pals": ["{b} sang the low bit, dear, and I did the high bit, and the ice machine came in on the chorus.", "I've done {b} a pair of mittens. {b}'s only small in the thumb."],
 		"row": ["I said \"lovely morning\", and {b} said \"is it\". Well, it WAS, dear.", "{b} said I was flat. I'm eighty-four. I'm allowed to be flat."],
-		"sweet": ["{b} turned up my hearing aid for me. Ever so gently. I heard a bird.", "I've had my hair done. Don't tell {b} it was on purpose."],
+		"sweet": ["{b} turned up my hearing aid for me. Very gently. I heard a bird.", "I've had my hair done. Don't tell {b} it was on purpose."],
 		"yes": ["Ooh, you've used the pot. You can taste a pot. I'll take one to {b}, dear.", "There. That's better. I couldn't tell you what was wrong, now. It's gone down with the biscuit."], "no": ["Pardon? ...Pardon? ...Oh, you didn't SAY anything.", "Speak up, dear. You're just standing there with your face."]},
 	"quarry": {"love": "quiet", "hate": "joke",
 		"pals": ["(whispering) {b} saw a wild cushion this morning, and didn't shout. Didn't even POINT. You can't teach that.", "(whispering) We were in a bush for four hours, me and {b}. We didn't see anything. It was wonderful."],
@@ -181,7 +181,7 @@ const NEWS := {
 	"sweet": ["{a} put a note under {b}'s door. {b} had just put one under {a}'s.", "{a} and {b} went to look at the edge. They came back an hour later. They couldn't say what it looked like.", "{b} did {a} a stack of towels in the shape of a swan. Or it might be a boot. {a}'s slept next to it.", "{a} walked {b} home. It's four doors. It took until midnight.", "{a} has learned three words of {b}'s favorite song. They're all \"baby\"."]}
 
 const NOTES := {
-	"row": ["I'm sorry about {ta}. I didn't know it was breathing. {a}.", "I may have been hasty. I was certainly loud. {a}.", "You were right about the waffle. I've been thinking about it since. It was YOUR waffle. {a}.", "I'd like to go back to when we didn't know each other, and then do it better. {a}.", "I'm still cross. I thought you'd like to know I'm nearly not. {a}."],
+	"row": ["I'm sorry about {ta}. I didn't know it was breathing. {a}.", "I may have been hasty. I was certainly loud. {a}.", "You were right about the waffle. I've been thinking about it since. It was YOUR waffle. {a}.", "I'd like to go back to when we didn't know each other, and then do it better. {a}.", "I'm still mad. I thought you'd like to know I'm nearly not. {a}."],
 	"pals": ["Meet me at the ice machine at nine. Bring {tb}. Say nothing to anybody. {a}.", "I've thought of a name for our band. You won't like it. It's very good. {a}.", "I saw a cloud that looked like you. It had your ears. {a}.", "You left your laugh in my room. Come and get it. {a}."],
 	"sweet": ["I had a speech. I've lost it. It had you in it. {a}.", "I've kept you the chair with the good leg. {a}.", "It's {a}. I'm the one from the towels. Are you busy, at all, for some time?", "I looked up \"lovely\" and there wasn't a picture, so I've drawn one in. It isn't a very good likeness. Come and sit for it. {a}."],
 	"new": ["Hello. That's all. I just thought somebody should start. {a}.", "Is it you that hums? Please don't stop. {a}."]}

@@ -40,7 +40,7 @@ const GONE := [["Gone to see if the water's in.", Vector3(30.0, 0, 30.4)], ["Gon
 	["Gone to buy a postcard of here. I'm sending it here.", Vector3(80.5, 0, 38.0)], ["Gone to ring the bell on the front desk. I've always wanted to.", Vector3(54.5, 0, 20.4)], ["Gone as far as it goes. It goes quite a way.", Vector3(86.6, 0, 33.0)]]
 const FOUND := ["You read them! Nobody ever reads them. I once left one that said \"HELP\", and somebody corrected the spelling.", "Is it time? I only came out for a second. I think it was a second yesterday.", "I was going to leave one more. It said \"Behind you\"."]
 const HEAVY := [["suitcase", "A suitcase", "It's full of other suitcases."], ["trophycup", "A trophy", "It's for weightlifting. It looks pleased."], ["d_teapot", "A teapot", "It's still got the tea in."], ["rock", "A rock", "It's had nothing on all day."], ["gnome", "A gnome", "Solid. He'll be insufferable about it."], ["toilet", "A toilet", "Nobody says anything about the toilet."]]
-const MUTTER := ["Zzz. Two tickets, please. One's for the horse.", "Zzz. No, YOU hang up.", "Zzz. It was like that when I got here.", "Zzz. Left a bit. That's Belgium.", "Zzz. I'd like to speak to the soup.", "Zzz. I'm not asleep. This is just my walk.", "Zzz. Tell the goose I'll pay on Friday."]
+const MUTTER := ["Zzz. Two tickets, please. One's for the horse.", "Zzz. Could you hold the ladder? Both ends.", "Zzz. It was like that when I got here.", "Zzz. Left a bit. That's Belgium.", "Zzz. I'd like to speak to the soup.", "Zzz. I'm not asleep. This is just my walk.", "Zzz. Tell the goose I'll pay on Friday."]
 const PAY := 3.0
 
 static var only := "" # for looking at one of them

@@ -93,7 +93,7 @@ func _meet(_id: String) -> void:
 	await g.talk(["It's standing by the pool, trying to take up less room than it does. The pool's gone very quiet, like somebody whose boss has come in.", ["The Sea", "Hello. I've got a reservation. I've got it in writing. It's in a bottle, and I can't find the bottle."], ["You", "That's all right. Have you come far?"],
 		["The Sea", "In, mostly. And then out."], ["The Sea", "I've never stopped anywhere. I get up to the front step, and I have a look, and it all looks so NICE. And then I'm wanted back."], ["You", "What happens if you don't go back?"], ["The Sea", "I don't know. It's never come up."]])
 	var i := await g.ask("The Sea", "Do you think they'd manage? The beaches? If it was only the one night?", ["\"They'll be glad of the rest.\"", "\"We'll find somebody to do it for you.\"", "\"What does it involve, exactly?\""])
-	await g.talk([["The Sea", ["Oh. I hadn't thought of that. I've been at them since they were ROCKS.", "Would you? You'd need boots.", "Well. You go in. And then you go out. It's not hard. It's just that there's ever such a lot of it."][i]], ["The Sea", "Somebody would have to walk it. The tide. It gets fidgety if it isn't walked."]])
+	await g.talk([["The Sea", ["Oh. I hadn't thought of that. I've been at them since they were ROCKS.", "Would you? You'd need boots.", "Well. You go in. And then you go out. It's not hard. It's just that there's such a lot of it."][i]], ["The Sea", "Somebody would have to walk it. The tide. It gets fidgety if it isn't walked."]])
 
 
 func _ask(id: String) -> void:
