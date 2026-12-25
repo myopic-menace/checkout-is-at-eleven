@@ -146,8 +146,14 @@ func _bus() -> void:
 	g.cam(Vector3(13.5, 0, 44.4), 12.5)
 	while g.ui.view.modulate.a > 0.05 and is_instance_valid(bus): await g.get_tree().process_frame # the picture's still up
 	if not is_instance_valid(bus): return
+	var him := t.person("The Driver", g.you.position.x - 1.15, g.you.position.z + 0.15, 90) # down off it, or he'd be a voice behind a bus
+	him.set_meta("always", true)
+	him.face_to(g.you.position)
+	g.you.face_to(him.position)
 	await g.talk([["The Driver", "Yawning Gap. You're sure?"], ["You", "I've got a job here."], ["The Driver", "I'm not turning the engine off. I shut my eyes at this stop once, just while a lady found her change."],
 		["The Driver", "I was a lighthouse for forty years. I had a WIFE."], ["You", "...What happened?"], ["The Driver", "She found her change."]])
+	if is_instance_valid(him): await g.walk(him, Vector3(him.position.x, 0, 45.6), 3.4) # round behind it, and in
+	t.drop("The Driver")
 	Sound.play("door", -6.0, 0.7)
 	if not is_instance_valid(bus): return
 	if g.robot == null:
