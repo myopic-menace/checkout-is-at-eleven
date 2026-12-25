@@ -81,6 +81,11 @@ func by(gentle: float, regular: float) -> float:
 	return regular * pow(regular / gentle, how)
 
 
+## The same, for the ones that are easy even when they're Tricky: from there up it goes half as far again.
+func by_more(gentle: float, regular: float) -> float:
+	return by(gentle, regular) * (pow(regular / gentle, [0.0, 0.0, 0.25, 0.5][level]))
+
+
 func save() -> void:
 	if Game.me and Game.me.robot == null: note_theirs(Game.me.playing)
 	var f := ConfigFile.new()

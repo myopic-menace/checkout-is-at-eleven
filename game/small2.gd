@@ -221,7 +221,7 @@ class Chop extends Mini:
 	const WHAT := ["e8782e", "8ab858", "e8482e", "8a2a4a", "f0e8d0"]
 
 	func begin() -> void:
-		var beat := Settings.by(0.62, 0.5)
+		var beat := Settings.by_more(0.62, 0.5)
 		var k := 0.0
 		for bar: String in o.get("tune", ["x-x-", "x-xx", "x-x-", "xxx-", "x-x-", "x-xx", "xxxx", "x---"]):
 			for q in bar:
@@ -258,7 +258,7 @@ class Chop extends Mini:
 		if ended: return
 		knife = 1.0
 		for q: Array in notes:
-			if q[2] == 0 and absf(clock - q[0]) < Settings.by(0.2, 0.15):
+			if q[2] == 0 and absf(clock - q[0]) < Settings.by_more(0.2, 0.15):
 				q[2] = 1
 				good += 1
 				run += 1

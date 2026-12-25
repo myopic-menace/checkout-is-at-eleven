@@ -110,8 +110,8 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	if only in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days]:
+	if only in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "harder"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, harder]:
 		if only == "" or part.get_method() == only or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1714,6 +1714,63 @@ func cabinet() -> void:
 
 
 ## Every kind of day there is: it's put out, it can be done, it pays the once, and it's gone in the morning.
+## The late small games, played by somebody who sees things a quarter of a second after they've happened and presses a bit
+## unevenly: nobody's stuck, however hard they like it, and it does get harder.
+func harder() -> void:
+	var was: int = Settings.level
+	var mean := {}
+	for level in 4:
+		Settings.level = level
+		for kind: String in ["cups", "tray", "chop"]:
+			var sum := 0.0
+			for turn in 3:
+				seed(turn * 7 + 3)
+				var m: Mini = Small3.Carry.new({}) if kind == "cups" else Small.Sled.new({"what": "Mittens"}) if kind == "tray" else Small2.Chop.new({})
+				var got := [-1.0]
+				var run := func() -> void: got[0] = await g.play(m)
+				run.call()
+				await frames(60)
+				var sees := []
+				var due := {}
+				for i in 60 * 120:
+					if m.ended or got[0] >= 0.0: break
+					match kind:
+						"cups":
+							var c := m as Small3.Carry
+							sees.append(Vector2(0.45 if c.to_edge() * Small3.Carry.LONG < 260.0 or c.gone < 0.02 else 0.9, 0))
+						"tray":
+							var c := m as Small.Sled
+							var to := 0.0
+							var best := INF
+							for q: Array in c.things: if not q[3] and q[2] == 0 and q[0] > c.gone and q[0] - c.gone < best:
+								best = q[0] - c.gone
+								to = q[1]
+							sees.append(Vector2(clampf((to - c.x) * 4.0, -1.0, 1.0), 0))
+						"chop":
+							var c := m as Small2.Chop
+							for q: Array in c.notes:
+								if not due.has(q[0]): due[q[0]] = q[0] + randfn(0.0, 0.045)
+								if q[2] == 0 and due[q[0]] > 0.0 and c.clock >= due[q[0]]:
+									due[q[0]] = -1.0
+									c._chop()
+					if sees.size() > 15: sees.pop_front()
+					if not sees.is_empty(): stick(sees[0])
+					await frames(1)
+				stick(Vector2.ZERO)
+				for i in 300:
+					if got[0] >= 0.0: break
+					await frames(1)
+				if got[0] < 0.0: check(false, "%s can be finished at level %d" % [kind, level])
+				sum += got[0]
+				await frames(20)
+			mean["%s%d" % [kind, level]] = sum / 3.0
+			print("HARDER %s level %d: %.2f" % [kind, level, sum / 3.0])
+	Settings.level = was
+	for kind: String in ["cups", "tray", "chop"]:
+		check(mean[kind + "3"] >= 0.45, "%s can be done on Extra spicy (%.2f)" % [kind, mean[kind + "3"]])
+		check(mean[kind + "3"] <= mean[kind + "1"] + 0.05, "and it's no easier than on Regular (%.2f)" % mean[kind + "1"])
+
+
 func unlike() -> void:
 	await jump("rest")
 	G.day = Days.DONE

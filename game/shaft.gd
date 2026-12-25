@@ -155,7 +155,7 @@ func step(dt: float) -> void:
 		still = 0.0
 	else:
 		var near_ := absf(y - roundf(y / GAP) * GAP)
-		speed = move_toward(speed, 0.0, dt * (13.0 if near_ > 0.7 else 13.0 + absf(speed) * Settings.by(5.0, 2.0))) # it wants to stop where there's somewhere to
+		speed = move_toward(speed, 0.0, dt * (13.0 if near_ > 0.7 else 13.0 + absf(speed) * Settings.by_more(5.0, 2.0))) # it wants to stop where there's somewhere to
 	y += speed * dt
 	if y < 0.0 or y > (floors - 1) * GAP:
 		if absf(speed) > 3.0:
@@ -198,7 +198,7 @@ func _finish() -> void:
 func _land() -> void:
 	var f := roundi(y / GAP)
 	_off = absf(y - f * GAP)
-	if _off > Settings.by(1.5, 1.0):
+	if _off > Settings.by_more(1.5, 1.0):
 		if _between >= 0 and shown <= 0.0:
 			_say("", BETWEEN[_between % BETWEEN.size()])
 			_between += 1
@@ -208,7 +208,7 @@ func _land() -> void:
 	if f == last and lands > 0: return
 	last = f
 	lands += 1
-	if _off < Settings.by(0.4, 0.22):
+	if _off < Settings.by_more(0.4, 0.22):
 		level_ += 1
 		Sound.play("ding", -4.0, 1.0 + f * 0.09)
 	else:
