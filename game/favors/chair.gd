@@ -2,10 +2,10 @@ extends Favor
 ## The chair Walt made after everything was mended, so that something would want mending. It's got a bolt in it that he found left over.
 ## It never says anything, and it's never seen to move but the once. All it does is the rounds.
 
-const HOME := Vector3(65.2, 0, 17.0)
-const DINER := Vector3(59.0, 0, 33.4)
-const LOBBY := Vector3(54.6, 0, 16.6)
-const YOURS := Vector3(53.5, 0, 6.6)
+const HOME := Vector3(63.8, 0, 18.6)
+const DINER := Vector3(62.2, 0, 36.2)
+const LOBBY := Vector3(47.0, 0, 18.0)
+const YOURS := Vector3(52.3, 0, 7.7)
 const TRAP := ["Put flour down, all around it.", "Tie a bell to it.", "Leave it a note, and ask."]
 const DOORS_ := [6, 7, 9, 10, 12]
 
@@ -111,23 +111,26 @@ func _night(id: String) -> void:
 	G.hour = 23.0
 	room_for(Vector3(38, 0, 16), 26.0)
 	g.stage.relight()
-	g.put_you(Vector3(50.2, 0, 19.4), 200.0)
+	g.put_you(Vector3(47.8, 0, 21.4), 200.0)
+	park(Vector3(58.0, 0, 21.0)) # it isn't a bush
+	g.ui.goal_box.modulate.a = 0.0
 	var bush: Node3D = Kit.prop("bush", {})
 	s.town.p.add_child(bush)
-	bush.position = Vector3(50.0, 0, 20.3)
+	bush.position = Vector3(47.9, 0, 21.9)
 	var c: Node3D = s.town.p.things["f_chair"].node
-	g.cam(LOBBY + Vector3(-2, 0, 1), 9.0)
+	g.cam(LOBBY + Vector3(-0.6, 0, 2.6), 8.5)
 	await g.ui.fade(0.0, 0.8)
 	await g.talk(["Eleven o'clock. You're a bush. You've been one since ten.", "You're nearly off, when...", "Eek."])
 	for door: int in [12, 10, 9]:
 		await _along(c, by(door))
 		if door == 12: await g.talk(["It's stopped outside Room 12. It waits. You can nearly hear it plumping.", "It gives the doormat a small nudge, till it's straight."])
-		elif door == 10: await g.talk(["Room 10. It isn't long. She only sleeps on the one side."])
+		elif door == 10: await g.talk(["Room 10. It isn't long. Whoever it is only sleeps on the one side."])
 		else: await g.talk(["You know this. You know it with your feet. Now it'll go back for the other corner."])
 	g.cam(by(9), 8.0)
 	await g.talk(["It goes back for the other corner.", ["You", "...It's doing the ROUNDS."], "It does the whole row. It doesn't miss one. Then it stops, in the middle of the parking lot, and it seems to be counting on its legs.", "And it turns around, and it goes in at the lobby. There's one more. There's one that's never on the list."])
 	await g.ui.fade(1.0, 0.8)
 	bush.queue_free()
+	g.ui.goal_box.modulate.a = 1.0
 	G.hour = maxf(hour, 23.0)
 	g.put_you(Vector3(54.6, 0, 15.6), 180.0)
 	g.cam_back()
@@ -157,8 +160,25 @@ func _yours(id: String) -> void:
 	await g.talk(["It's by your bed. It's a bit to one side.", "Your bed's been made. It's got corners on it. They're YOUR corners. Nobody else does the little tuck.", "There's a swan on the seat. It's the best one yet, and it's holding a card, off your own cart. It says HOUSEKEEPING.",
 		"You've done every bed in this motel. It hadn't crossed your mind that there was one nobody did."])
 	Sound.play("good")
+	park(Vector3(54.4, 0, 6.2))
+	_sit()
 	await g.talk(["You sit down.", "You've got nothing in your hands.", "...", "It's a VERY good chair."])
+	_up()
 	got(id)
+
+
+## In it, and out of it again. The swan minds not being sat on, so it's on your lap.
+func _sit() -> void:
+	var c: Node3D = s.town.p.things["f_chair"].node
+	g.put_you(c.position + Vector3(0.05, 0, 0.12), 20.0)
+	g.you.pose = "sit"
+	g.cam(c.position, 6.5)
+
+
+func _up() -> void:
+	g.cam_back()
+	g.you.pose = "stand"
+	g.put_you(s.town.p.nearest_free(g.you.position + Vector3(0.3, 0, 0.9)), 20.0)
 
 
 func _told(id: String) -> void:
@@ -174,11 +194,18 @@ func _told(id: String) -> void:
 
 func pressed(id: String) -> bool:
 	if id != "f_chair" or n() in [2, 3, 4, 5, 6] and not waiting(): return false
+	if n() == 7:
+		_sit()
+		await g.talk(["You sit down again. There's no hurry. Walt's not going anywhere, and now neither is this."])
+		_up()
+		return true
 	if not over():
-		await g.talk(["Walt's chair. It's a good, plain chair. It's keeping very still. It's keeping stiller than it needs to."] if n() != 7 else ["You sit down again. There's no hurry. Walt's not going anywhere, and now neither is this."])
+		await g.talk(["Walt's chair. It's a good, plain chair. It's keeping very still. It's keeping stiller than it needs to."])
 		return true
 	var i := await g.ask("You", "Walt's chair. It's got a fresh swan on it. It must have been a long night.", ["Sit down for a minute.", "Take the swan in to whoever's room it is.", "Leave it to its work."])
 	if i == 0:
+		_sit()
 		await g.talk(Fresh.of([["You sit. A bird does a bit of something. Nobody wants anything.", "Then you both get back to work."], ["You sit, with the swan on your lap. You nod at a passing goose. It nods back. It thinks you're somebody."], ["You put your feet out in front of you. They're your feet. You'd been meaning to look at them."], ["You sit just long enough to hear Walt coming.", ["Walt", "THERE it is."], "He's been looking since eight. He's having a wonderful morning."]]))
+		_up()
 	elif i == 1: await g.talk(Fresh.of([["You hang it on the door handle. It'll be a nice surprise for somebody with wet hands."], ["Somebody opens up, takes the swan, and says, \"Oh, THANK you.\" They say it to the chair. That's fair."], ["You leave it on the mat. By the time you look back, there's a small hand, and then there isn't a swan."]]))
 	return true
