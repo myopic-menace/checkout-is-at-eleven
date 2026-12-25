@@ -328,6 +328,6 @@ func remark(who: String) -> Array:
 
 
 ## What they make of what you've been doing: [who, which way, how many of them, what they say]
-const LEANS := [["Otis", KEEP, 3, "There's a light on under your door. It's about four different lights. I'm not saying anything."], ["Maureen", KEEP, 6, "You've a lot in that room, love. You know you can keep a thing without having it."], ["Otis", KEEP, 10, "Your room's got bigger. I paced it. Don't tell Maureen, she'll let half of it."],
+const LEANS := [["Otis", KEEP, 3, "There's a light on under your door. It's about four different lights. I'm not saying anything."], ["Maureen", KEEP, 6, "You have a lot in that room, love. You know you can keep a thing without having it."], ["Otis", KEEP, 10, "Your room's got bigger. I paced it. Don't tell Maureen, she'll let half of it."],
 	["Maureen", BACK, 3, "That's the third thank-you letter this week. We've never had ONE. I've started a drawer."], ["Pim", BACK, 6, "I did a survey. Everybody you've cleaned for is nicer than they were. I don't have a headline for that."], ["Maureen", BACK, 10, "They all want to come back. I've told them, it's a motel, you're meant to LEAVE."],
 	["Pim", LOOSE, 3, "Things keep turning up in town that weren't there when I went to bed. I LOVE it."], ["Dr. Lindqvist", LOOSE, 6, "I have made a list of what in this street is a dream, and what is not. I am on both."], ["Maureen", LOOSE, 10, "A man asked me this morning if he was awake. I said, \"Does it matter?\" And I MEANT it. I had to have a cookie."]]

@@ -8,7 +8,7 @@ var yarn := Yarn.new()
 
 ## id: [what it's called, how much, what has to be done first, what Walt's written, what he's written since, where to stand and look at it]
 const JOBS := {
-	"sign": ["The sign", 8, "", "It says we've no room. We've always no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
+	"sign": ["The sign", 8, "", "It says we have no room. We always have no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
 	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Needs digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
 	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come around to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
 	"cabin1": ["Cabin A", 14, "", "There's four cabins over the road, boarded up since '74. Under the boards there's a perfectly good cabin. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
@@ -145,7 +145,7 @@ func _first() -> void:
 		g.show_off(Vector3(34.0, 1.5, 34.4), 10.0)
 		await g.wait(1.8)
 		g.cam_back()
-		await g.talk([["Walt", "It makes out we've no room. We've always got room. I'd like it to say there's a bit."]])
+		await g.talk([["Walt", "It makes out we have no room. We've always got room. I'd like it to say there's a bit."]])
 	if await g.ask("Walt", "Eight dollars, and I'll do the ladder.", ["Go on, then. ($8)", "Not just now."], 1) != 0: return
 	await mend("sign")
 	await g.talk([["Walt", "That's what a tip's for. There's plenty more needs doing. I'm writing you a list."]])

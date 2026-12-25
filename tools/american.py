@@ -38,7 +38,7 @@ AROUND = re.compile(r"(?<![\w-])(?<!round and )(?<!same )(?<!have it )(?<!like i
 	r"|(?<=turn )round|(?<=turns )round|(?<=turned )round|(?<=go )round|(?<=goes )round|(?<=going )round|(?<=went )round|(?<=gone )round|(?<=been )round|(?<=look )round|(?<=looks )round|(?<=looked )round|(?<=come )round|(?<=comes )round|(?<=coming )round|(?<=came )round|(?<=all )round|(?<=\bway )round|(?<=them )round|(?<=[a-z] it )round|(?<=somebody )round)(?! of | and round)\b", re.I)
 LINES = {  # where only that one's wrong
     "That's the lot. ": "That's everything. ", "I've done the lot.": "I've done them all.", "the spoon, the lot.": "the spoon, all of it.", "of us that stops up.": "of us that stays up.", "he's only just gone off.": "he's only just dropped off.",
-    "I've gone off symbolism": "I'm done with symbolism", "you think it's gone off.": "you think it's dropped off.", "that aren't from round here": "that aren't from around here", "written a nought over": "written a zero over", "We don't want paying": "We don't want to be paid",
+    "I've gone off symbolism": "I'm done with symbolism", "you think it's gone off.": "you think it's dropped off.", "that aren't from round here": "that aren't from around here", "written a nought over": "written a zero over", "We've always no room.": "We always have no room.", "We don't want paying": "We don't want to be paid",
     "and doesn't want painting": "and doesn't want to be painted", "I haven't ever had one": "I've never had one", "I've not ever had one": "I've never had one", "wants a going over with": "needs a going over with",
     "We haven't got it any more": "We don't have it anymore",
     "It isn't off a shirt. It's off a lift.": "It isn't off a shirt. It's off an elevator.", "There's somebody in the lift with a tray": "There's somebody in the elevator with a tray", "Six floors, no lift.": "Six floors, no elevator.",
@@ -62,6 +62,7 @@ HAVE = re.compile(r"\b(haven't|hasn't|hadn't) got\b(?! (?:to|there|it any ?more)
 WANT = re.compile(r"\b(want)(s?)\b(?= (?!anything|something|nothing|everything|paying|painting)[a-z]+ing\b(?! (?:with|to)\b))", re.I)  # a sign doesn't want mending, it needs it
 IVE = re.compile(r"\b(I|you|we|they)('ve) not got\b(?! to\b)", re.I)
 NOT = re.compile(r"\b(I|you|we|they)'ve (not|never not)\b(?! (?:only|just|so much))", re.I)
+GOT = re.compile(r"\b(I|you|we|they)'ve (only )?(?=(?:a|an|the|no|one|two|three|some|any|enough|plenty|my|your|half)\b(?! good mind to))", re.I)  # "if you've a minute"
 DO = {"haven't": "don't have", "hasn't": "doesn't have", "hadn't": "didn't have"}
 
 
@@ -78,6 +79,7 @@ def right(q):
     t = WANT.sub(lambda m: like(m.group(1), "need") + m.group(2), t)
     t = IVE.sub(lambda m: m.group(1) + " don't have", t)
     t = NOT.sub(lambda m: m.group(1) + " haven't", t)
+    t = GOT.sub(lambda m: m.group(1) + " " + (m.group(2) or "") + "have ", t)
     return AROUND.sub(lambda m: like(m.group(0), "around"), t)
 
 
