@@ -51,7 +51,7 @@ func build() -> void:
 	add("d_bigteapot", 35.6, 52.2, 0, {}, {"id": "pot", "name": "The pot", "solid": true, "s": 0.8, "look": "It's Sunday best. It's never seen a Sunday."}); p.things["pot"].reach = 3.8
 	who("Maureen", 78.0, 55.0, 40)
 	add("sign", 83.4, 51.4, 20, {"t": "DO NOT\nTOUCH", "w": 1.9, "h": 1.0}, {"id": "sign", "name": "A sign", "look": "DO NOT TOUCH. DO NOT TOUCH. DO NOT TOUCH. (It's been underlined by four different people.)"})
-	for i in 11: add("d_teacup", CUPS[i][0], CUPS[i][1], i * 40, {}, {"id": "tea%d" % i, "name": "A cup", "free": true, "s": 1.2, "look": "It's so thin that you can see your fingers through it. You put your fingers away."})
+	for i in 11: add("d_teacup", CUPS[i][0], CUPS[i][1], i * 40, {}, {"id": "tea%d" % i, "name": "A cup", "free": true, "s": 1.2, "look": ["It's so thin that you can see your fingers through it. You put your fingers away.", "There's a cobweb in it. The spider's wiped her feet.", "It's got a rose in the bottom, where nobody's ever got to.", "You look at it. It feels as if it's looking at you, and hoping.", "It's got a gold rim. It's never met a lip.", "The handle's for one finger, and the finger's got to have been to college."][i % 6]})
 	for i in 26:
 		var q := Vector3(4.0 + fmod(i * 37.3, 88.0), 0, 6.0 + fmod(i * 23.9, 62.0))
 		if isles.all(func(l: Array) -> bool: return Vector2(q.x - l[0], q.z - l[1]).length() > float(l[2]) + 2.6):

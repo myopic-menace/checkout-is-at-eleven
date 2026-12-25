@@ -129,7 +129,29 @@ func _aldo(_id: String) -> void:
 
 func _till(_id: String) -> void:
 	await g.talk([["The Cashier", "Number eleven! ...Number eleven? ...It's you, sir, madam, there's only you."], ["You", "We'd like a cloud, please. A small one."], ["The Cashier", "Ooh. We don't stock them loose. You need one sunny spell, one soft rain, one snow day, and a bit of thunder for body."],
-		["The Cashier", "Sun and rain on the left. Snow and thunder on the right. Do hold on to your hat in Thunder. We've lost several. Hats. And customers."], ["The Cashier", "And if you see who's doing the UMBRELLAS, tell me. Somebody takes one off the shelf, opens it, and leaves it in the way. There's never anybody under it."], ["You", "Do they pay?"], ["The Cashier", "Exact change. It's always wet."]])
+		["The Cashier", "Sun and rain on the left. Snow and thunder on the right. Do hold on to your hat in Thunder. We've lost several. Hats. And customers."]])
+	await _excuse_me()
+	await g.talk([["The Cashier", "And if you see who's doing THAT, tell me. Somebody takes one off the shelf, opens it, and leaves it in the way. There's never anybody under it."], ["You", "Do they pay?"], ["The Cashier", "Exact change. It's always wet."]])
+
+
+## Pop. And he's as polite to it as he'd be to anybody.
+func _excuse_me() -> void:
+	if g.robot: return
+	var f: Person = p.folk["Aldo"]
+	_put_out(_out.size() + 1)
+	var n: Node3D = _out[-1]
+	n.scale = Vector3.ONE * 0.01
+	g.cam(f.position + Vector3(-0.6, 0.2, 0), 9.0)
+	await g.wait(0.9)
+	Sound.play("flutter")
+	Sound.play("pop", -6.0, 0.8)
+	grow(n, 1.25, 0.3)
+	await g.wait(0.7)
+	f.face_to(n.position)
+	g.bark("\"Excuse me,\" says Aldo, to an umbrella.", f)
+	await g.wait(2.2)
+	g.ui.quiet()
+	g.cam_back()
 
 
 func _jar(id: String) -> void:

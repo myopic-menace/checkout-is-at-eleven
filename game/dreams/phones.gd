@@ -48,7 +48,7 @@ func build() -> void:
 	being("The Operator", 41, 33, 45, 1.5)
 	p.things["@The Operator"].reach = 2.8
 	add("d_deskphone", 10, 46, 60, {"c": "a01a2a"}, {"id": "red", "name": "A red phone", "s": 1.6}); p.things["red"].reach = 2.4
-	for i in 3: add("d_storm", [30, 24, 34][i], [24, 29, 17][i], i * 60, {"n": i}, {"id": "storm%d" % i, "name": "Bad weather", "fix": true, "free": true, "s": 1.7, "look": "It's a small thunderstorm. It says SORRY I MISSED YOU, in lightning."}); p.things["storm%d" % i].reach = 3.2
+	for i in 3: add("d_storm", [30, 24, 34][i], [24, 29, 17][i], i * 60, {"n": i}, {"id": "storm%d" % i, "name": "Bad weather", "fix": true, "free": true, "s": 1.7, "look": ["It's a small thunderstorm. It says SORRY I MISSED YOU, in lightning.", "This one's smaller. It says IT'S ONLY ME, and rumbles a bit, to show there's no hard feelings.", "This one's got as far as SORRY I. It's been trying to finish it since March."][i]}); p.things["storm%d" % i].reach = 3.2
 	bed(BIG.x + 9.0, BIG.y + 9.0, 0, "5a5ab8", true)
 	soap("soap_mint", 71.0, 10.4)
 	lines = {"@Theo": [[["Theo", "Is it for me? Don't tell me."]]], "@The Operator": [[["The Operator", "Please hold. PLEASE hold. I've only got eight of these."]]], "big": ["It'd need its own room. It isn't ringing. It's holding its breath."],

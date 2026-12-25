@@ -205,7 +205,7 @@ func _button(_id: String) -> void:
 	Sound.play("flutter")
 	await g.wait(0.5)
 	Sound.play("ding", 0.0, 0.7)
-	await g.talk(["You take off the doily. You get the feathers right around the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you haven't... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "..."], ["Nell", "It's my sister's number."]])
+	await g.talk(["You take off the doily. You get the feathers right around the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you haven't... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "..."], ["Nell", "It's my sister's number."], ["Nell", "I've had a gentleman under a table over one of these, sugar. He had two hundred and fourteen. I've only got the ONE."]])
 	after("lift_button")
 
 
