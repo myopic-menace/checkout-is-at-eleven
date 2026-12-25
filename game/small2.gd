@@ -33,14 +33,14 @@ class Pairs extends Mini:
 		if cards[up[0]][0] == cards[up[1]][0]:
 			for i: int in up: cards[i][2] = true
 			Sound.play("chime", -6.0)
-			said = ["Together at last.", "They've not stopped talking.", "They did meet once, in a sleeve.", "One's shrunk. They don't mind.", "Snap."].pick_random()
+			said = Fresh.of(["Together at last.", "They've not stopped talking.", "They did meet once, in a sleeve.", "One's shrunk. They don't mind.", "Snap."])
 			if cards.all(func(q: Array) -> bool: return q[2]):
 				said = "All paired."
 				Sound.play("win", -6.0)
 				end(clampf(float(cards.size()) / maxf(tries * 2.0, 1.0), 0.0, 1.0), 1.2 if not robot else 0.0)
 		else:
 			Sound.play("rustle", -10.0, 0.8)
-			said = ["Not a pair. They shake hands. They haven't got hands.", "No. But they've swapped addresses.", "Different feet entirely.", "They say it's not you."].pick_random()
+			said = Fresh.of(["Not a pair. They shake hands. They haven't got hands.", "No. But they've swapped addresses.", "Different feet entirely.", "They say it's not you."])
 		up = []
 
 	func _turn(i: int) -> void:
@@ -242,7 +242,7 @@ class Chop extends Mini:
 			if q[2] == 0 and clock > q[0] + 0.2:
 				q[2] = -1
 				run = 0
-				said = ["It rolled on by. It's waving.", "That one's a free vegetable.", "It'll go in whole."].pick_random()
+				said = Fresh.of(["It rolled on by. It's waving.", "That one's a free vegetable.", "It'll go in whole."])
 		if notes[-1][2] != 0:
 			var k := float(good) / notes.size()
 			said = "Every one!" if k == 1.0 else "That's soup." if k > 0.6 else "Rustic."

@@ -253,7 +253,7 @@ func _walking(dt: float) -> bool:
 	elif far < 1.2 and _trail.size() > 2: _trail = _trail.slice(-2)
 	n.position = Vector3(at_.x, absf(sin(_t * 7.0)) * (0.16 if pace > 0.0 else 0.03), at_.z)
 	s.town.p.things["tide"].at = at_
-	if randf() < dt * 0.04: g.bark(["It's stopped to smooth out some gravel.", "It's brought you a stick. It's driftwood.", "It's been in a flowerbed. The flowerbed's a rock pool now."].pick_random(), n)
+	if randf() < dt * 0.04: g.bark(Fresh.of(["It's stopped to smooth out some gravel.", "It's brought you a stick. It's driftwood.", "It's been in a flowerbed. The flowerbed's a rock pool now."]), n)
 	if me_.distance_to(WALK[_way]) < 3.0 and at_.distance_to(WALK[_way]) < 6.0:
 		_way += 1
 		Sound.play("good", -6.0)

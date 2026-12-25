@@ -317,7 +317,7 @@ func _set_face(who: String) -> void:
 		if who == "Room 11" and Game.me.place.things.has("awake"): up_and_about = ["d_sleeper", 6.0, 11.0, {"n": 1}]
 		elif who == "The Other One" and Game.me.place.things.has("friend"): up_and_about = ["d_friend", 9.0, 14.0]
 		elif who == "The Whale" and G.place == "dream_opera": up_and_about = ["d_whale", 0.1, 4.7, {"c": "7a6ad8", "g": 0.25}] # not the one that's only a tail
-	var sig := who + str(up_and_about) + _mood + (str(G.looks) if who == "You" else "")
+	var sig := who + str(up_and_about) + _mood + (str(G.looks) if who == "You" else str(here.look) if here else "") # somebody can have something else on by now
 	if sig == _face_who:
 		return
 	_face_who = sig
@@ -339,6 +339,9 @@ func _set_face(who: String) -> void:
 		_face_root.add_child(_face_person)
 		var y: float = 1.62 * _face_person.tall
 		cam.size = 0.64 * _face_person.tall
+		if _face_person.look.get("hat", "") in ["nightcap", "tophat", "lampshade", "cone"]: # and all of what's on top of it
+			cam.size *= 1.3
+			y += 0.1 * _face_person.tall
 		cam.look_at_from_position(up + Vector3(0.75, y + 0.16, 2.0), up + Vector3(0, y - 0.02, 0))
 	else: # somebody who can't be seen: a telephone
 		_face_root.add_child(Kit.prop("d_bigphone", {}))
@@ -585,6 +588,12 @@ func _tick_today(dt: float) -> void:
 func toast(text: String, small := "", c := TEAL) -> void:
 	_later.append([text, small, c])
 	if over.get_child_count() == 0: _next_news()
+
+
+## Somebody else's game: nobody's to hear in one what they've got in the other.
+func no_news() -> void:
+	_later.clear()
+	for c in toasts.get_children(): c.free()
 
 
 func _next_news() -> void:

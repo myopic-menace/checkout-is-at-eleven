@@ -293,8 +293,11 @@ func _leave_place() -> void:
 	steer = 1.0
 	boost = 1.0
 	story.stop()
+	heeding = ""
+	_wordy = {}
 	ui.hush()
 	ui.quiet()
+	ui.no_news()
 	ui.goal("")
 	ui.target = null
 	ui.extra = []
@@ -1162,7 +1165,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("g_bag"): bag()
 	elif e.is_action_pressed("g_map"):
 		if G.place == "town": bag(3)
-		else: bark(["There's no map of this. Somebody's asleep, that's all.", "It'd be different by the time you'd drawn it."].pick_random())
+		else: bark(Fresh.of(["There's no map of this. Somebody's asleep, that's all.", "It'd be different by the time you'd drawn it."]))
 	elif e is InputEventMouseButton and e.pressed and e.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]: _look_from(0.92 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.08)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT: _click(e.position)
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_RIGHT:
