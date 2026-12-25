@@ -346,6 +346,7 @@ func settle() -> void:
 		var q := Doors.at(s, n)
 		p.things["door%d" % n].look = q[0]
 		if is_instance_valid(_under.get(n)): _under[n].visible = q[1] or s.rounds.sandbox.on()
+	for id: String in Signs.ALL: if p.things.has(id) and Signs.at(id) != "": p.things[id].look = Signs.at(id)
 	s.strays.settle()
 	for r: Node3D in _rails: r.visible = not s.past("lou") or s.rounds.sandbox.on() # Lou took it down
 	var extra: Dictionary = s.days.guests()
