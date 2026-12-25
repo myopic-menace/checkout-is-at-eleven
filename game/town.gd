@@ -8,6 +8,7 @@ var p: Place
 var lines := {}
 var _seen := {}
 var _part := ""
+var strolls := Strolls.new(self)
 var loops := 0 # how far down the hallway
 var _breath := 0.0
 var swell := -1.0 # how far up it's gone, while somebody's got a glass to the ground (hark.gd)
@@ -337,7 +338,7 @@ func truck(there: bool) -> void:
 
 
 ## Puts everybody where they'd be by now.
-func settle() -> void:
+func settle(walked := false) -> void: # `walked`: whoever you can see walks to wherever it is
 	if p == null or not is_instance_valid(p): return
 	truck(G.day == 1 or G.day >= Days.DONE and G.flags.get("rooms", []).any(func(q: Dictionary) -> bool: return q.key == "breakfast"))
 	s.cabins.settle()
@@ -345,6 +346,8 @@ func settle() -> void:
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
+	var was := strolls.before() if walked else {}
+	if not walked: strolls.on = {}
 	for n: int in Doors.IN:
 		var q := Doors.at(s, n)
 		p.things["door%d" % n].look = q[0]
@@ -366,7 +369,7 @@ func settle() -> void:
 	s.favors.dress()
 	var l := s.rounds.sandbox.spots(SPOTS)
 	for who: String in p.folk.keys():
-		if not (l.has(who) and l[who].has(part())) and not extra.has(who): p.drop(who)
+		if not (l.has(who) and l[who].has(part())) and not extra.has(who): _gone(who, walked)
 	for who: String in l:
 		if not extra.has(who) and l[who].has(part()): _stand(who, l[who][part()])
 	for who: String in extra:
@@ -376,12 +379,18 @@ func settle() -> void:
 				var at := Vector3(extra[who][0], 0, extra[who][1])
 				if g.place == p and g.you and g.you.position.distance_to(at) < 1.1: at = p.nearest_free(g.you.position + (Vector3(1.5, 0, 0.6) if at.x >= g.you.position.x else Vector3(-1.5, 0, 0.6))) # not on top of you
 				add(Cast.THINGS[who][0], at.x, at.z, extra[who][2], {}, {"id": "@" + who, "name": who, "free": true, "s": extra[who][3] if extra[who].size() > 3 else 1.0})
-		elif extra[who].is_empty(): p.drop(who)
+		elif extra[who].is_empty(): _gone(who, walked)
 		else: _stand(who, extra[who])
 	for who: String in extra: _room_for(who)
 	s.between.mark()
 	s.nods.settle()
 	s.cats.settle()
+	strolls.after(was)
+
+
+func _gone(who: String, walked: bool) -> void:
+	if walked: strolls.leave(who)
+	else: p.drop(who)
 
 
 ## Whoever's turned up where somebody already was takes a step or two along.
@@ -421,6 +430,7 @@ func _inch() -> void:
 
 func tick(dt: float) -> void:
 	_breath += dt
+	if p and is_instance_valid(p) and g.place == p: strolls.tick(dt)
 	if G.step_id == "room7" and g.busy == 0 and not G.flags.has("inch") and not G.did("pool_inch") and not s.rounds.sandbox.on() and p and g.place == p and g.you.position.distance_to(Vector3(31, 0, 26)) < 8.0: _inch()
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
