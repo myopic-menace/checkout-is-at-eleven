@@ -109,6 +109,15 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.78, 0), v(0.84, 0.46, 0.52), Color("7ac8e0"), 0, 0.35).box(v(0, 1.0, 0), v(0.86, 0.03, 0.54), Color("d8f4ff"), 0, 0.6)
 			m.ball(v(0.2, 0.8, 0.27), v(0.08, 0.05, 0.02), Color("ff9a4a"), 0, 0.3).ball(v(0.11, 0.8, 0.27), v(0.03, 0.045, 0.015), Color("ff9a4a"), 0, 0.3)
 			for x: float in [-0.25, 0.25]: m.cyl(v(x, 0.19, 0), 0.13, 0.17, 0.26, Color("c8d0d8"), 0, 0.05, 12).cyl(v(x, 0.43, 0), 0.155, 0.155, 0.02, Color("a8e4f8"), 0, 0.5, 12)
+		"hw_news": # a hundred and eleven years, on both sides
+			m.size = v(0, 0, 0)
+			for x: float in [-1.0, 1.0]:
+				m.at(v(x * 0.52, 0.5, 0), v(-32, x * -14, 0)).box(v(0, 0, 0), v(1.05, 1.1, 0.02), Color("f4ecd8"), 13, 0.12)
+				m.box(v(0, 0.42, 0.015), v(0.86, 0.1, 0.01), INKY).box(v(0, 0.42, -0.015), v(0.86, 0.1, 0.01), INKY)
+				for i in 6:
+					for z: float in [-0.015, 0.015]: m.box(v(-0.02 * (i % 3), 0.24 - i * 0.13, z), v(0.84 - (i * 5 % 3) * 0.12, 0.035, 0.01), Color(["8a8478", "c8303a", "8a8478", "3a7ab0", "8a8478", "3a9a5a"][i]))
+				m.at()
+			for i in 3: m.at(v(-1.2 + i * 1.1, 0.03, 0.7 + (i % 2) * 0.4), v(0, i * 50, 0)).box(v(0, 0, 0), v(0.9, 0.015, 0.7), Color("ece2cc"), 13, 0.05).at()
 		"hw_card": # what came through the mail slot. It's got its corners up the furniture
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0.03, 0), v(5.2, 0.03, 2.6), Color("f6ecd2"), 13)

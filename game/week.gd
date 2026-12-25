@@ -328,7 +328,9 @@ func _tuckin(_id: String) -> void:
 
 func _hall5(_id: String) -> void:
 	await g.talk(["In. Out. In. It's slower than it was.", ["Room 11", "...is that you..."], ["You", "It's only me."], ["Room 11", "...they're never usually awake when I am. it's always shh. shh shh shh..."], ["Room 11", "...i thought everybody must be very tired..."], ["You", "They thought you were."], ["Room 11", "...i am..."],
-		["Room 11", "...but i'm meant to be up. i said i'd be up. somebody's coming for me at eleven..."], ["You", "Who is?"], "In.", "Out.", "It's gone. It went in the middle of a word. You sit there a bit longer, in case it wants anything."])
+		["Room 11", "...but i'm meant to be up. i said i'd be up. somebody's coming for me at eleven..."], ["You", "Who is?"], "In.", "Out."])
+	s.days.hallway.settle()
+	await g.talk(["It's gone. It went in the middle of a word. You sit there a bit longer, in case it wants anything."])
 	await s.days._wake()
 
 
@@ -375,6 +377,7 @@ func _story(_id: String) -> void:
 
 func _hall6(_id: String) -> void:
 	var h: String = ["\"People mostly kind, study finds.\"", "\"Still here. Still arguing about pie.\"", "\"So much happened. You'd have loved it.\"", "\"Nobody knows. Isn't it exciting?\""][int(G.flags.get("headline", 0)) % 4]
+	s.days.hallway.settle(true)
 	await g.talk(["You sit down with your back against the door. It's warm. It gives a little, like a mattress.", ["You", "%s" % h], ["Room 11", "...oh, good..."], "You read all of it. The wars, quite fast. The moon landing twice. It wants to know about the dogs. It wants to know if they ever finished the railway.", "It laughs at the goose. All the lights in the hall swing.",
 		["Room 11", "...and did they wait for me?"], ["You", "Who?"], ["Room 11", "...the other one. we were walking. i said, i'll just shut my eyes a minute, you go on ahead, i'll be up at eleven. and they said, all right. they said, don't be long..."], ["Room 11", "...how long have i been?"], "It's a hundred and some years. You don't know how to say it. You look down at the paper.", ["You", "Not long."], ["Room 11", "..."], ["Room 11", "...you're very kind..."]])
 	Sound.play("sleep", 0.0, 0.6)

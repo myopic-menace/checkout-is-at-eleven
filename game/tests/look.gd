@@ -147,6 +147,7 @@ func _open(g: Game, what: String) -> void:
 			g.stage.zoom = 34.0
 			g.ui.say("You", "It walks two fingers along the top of the mesas. They go a very long way.")
 			for k in 30: await get_tree().process_frame
+		"news": g.story.days.hallway.settle(true)
 		"finger": g.place.put("hw_fingertip", Hallway.MID, Hallway.END + 0.2, 0, {}, {"free": true})
 		"seated": g.story.staff.sit_down()
 		"stray": g.story.strays.choose(g.story.dream().key)

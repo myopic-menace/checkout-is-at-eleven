@@ -133,7 +133,9 @@ func _folk(id: String) -> void:
 
 func _wakes(_id: String) -> void:
 	g.cam(Vector3(34, 5, 20), 34.0)
-	await g.talk(["You go right up. The road stops at its chin.", ["You", "Housekeeping."], ["Room 11", "...zzz..."], ["You", "You're awake."], ["Room 11", "...no i'm not..."], "You sit down on the edge of the quilt. You don't say anything for a bit. It's what you'd do for anybody.",
+	await g.talk(["You go right up. The road stops at its chin.", ["You", "Housekeeping."], ["Room 11", "...zzz..."], ["You", "You're awake."], ["Room 11", "...no i'm not..."]])
+	g.you.pose = "ground"
+	await g.talk(["You sit down on the edge of the quilt. You don't say anything for a bit. It's what you'd do for anybody.",
 		["Room 11", "...is everybody very cross?..."], ["You", "I've been and asked them."], "You tell it. You tell it about the forty lamps. You tell it about the fellow with the brushes. You tell it about the window seat."])
 	var w := int(G.flags.get("words", 0))
 	await g.talk(["And then you say it. You've been saying it to yourself since the diner.", ["You", Finale.WORDS[w][0]], "It's quiet."])
@@ -141,6 +143,7 @@ func _wakes(_id: String) -> void:
 	Sound.play("whale", -2.0, 0.7)
 	g.stage.shake = 0.5
 	await g.wait(1.4)
+	g.you.pose = "stand"
 	await g.talk(["It opens its eyes.", "They're brown. You don't know why you'd thought they'd be anything else. They're as big as swimming pools, and there's a very small housekeeper in each of them.", ["Room 11", "..."], ["Room 11", "...you're LITTLE..."], ["You", "You're not."], ["Room 11", "...i know. i'm sorry. i do try and lie flat..."],
 		["Room 11", "...is it eleven?..."], ["You", "It's nearly eleven."], ["Room 11", "...then i've got to get up. they said eleven. i've got to get up, and there's a town on me. there's a SCHOOL. i can feel the little chairs..."], "There's a tear. It's about a pond. A duck comes down on it.", ["Room 11", "...i can't get up without tipping them all off. and i can't NOT..."],
 		["You", "You asked for five more minutes."], ["Room 11", "...i did, didn't i. that was a lot to ask..."], ["You", "I'm housekeeping. Hold on. There's a FORM."]])

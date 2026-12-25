@@ -390,7 +390,9 @@ func _fold(_id: String) -> void:
 
 
 func _hall(_id: String) -> void:
-	await g.talk([["Room 11", "...is it a glass of water?..."], ["You", "No. I'm not here about anything."], ["Room 11", "...oh. are you all right?..."], ["You", "I've got the night off."], ["Room 11", "...what's it like?..."], "You sit down with your back on the door. The carpet comes up a bit, to be a cushion. It remembers how you like it.", ["You", "It's a bit like being you."],
+	await g.talk([["Room 11", "...is it a glass of water?..."], ["You", "No. I'm not here about anything."], ["Room 11", "...oh. are you all right?..."], ["You", "I've got the night off."], ["Room 11", "...what's it like?..."]])
+	s.days.hallway.settle()
+	await g.talk(["You sit down with your back on the door. The carpet comes up a bit, to be a cushion. It remembers how you like it.", ["You", "It's a bit like being you."],
 		["Room 11", "..."], ["Room 11", "...it's nice, isn't it? you just lie there, and they all come and stand about being fond of you. i didn't know what to do with my face..."], ["The Other One", "...budge up. they'll want some of the blanket..."]])
 	Sound.play("rustle", -6.0, 0.6)
 	await g.talk(["Something comes under the door. It's a corner. It's red and yellow, and it smells of rain and wool, and it's about as big as a tennis court. It goes around you twice.", ["Room 11", "...i asked for eleven things. you didn't ask for any..."], ["You", "I couldn't think of one."], ["Room 11", "...well. if you do..."], "In. Out. And then the other one, just behind. In. Out."])
