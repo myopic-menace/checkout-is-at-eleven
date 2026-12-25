@@ -242,6 +242,7 @@ func _harlan(_id: String) -> void:
 	var i := await g.ask("Harlan", "I've got to be in Tucson by... I've got to be somewhere by something. Haven't I?", ["You're sitting down.", "When did you last taste one?", "Tucson's shut."])
 	await g.talk([[["Harlan", "I'm..."], ["Harlan", "I AM. Huh. There's a chair and everything. When'd that get there?"]], [["Harlan", "Taste one? I just..."], ["Harlan", "...It's got VANILLA in it. Has it always had vanilla in it?"]], [["Harlan", "The whole city?"], ["Harlan", "...Good for them."]]][i])
 
+	g.cam(Vector3(CUP.x + 0.6, 5.0, CUP.y + 0.8), 10.0) # there's somebody small at the edge
 	await g.talk([["Harlan", "They're good. They're ALL good. I've had about four thousand of them."], ["Harlan", "So how come I'm still hungry?"], "Everybody looks at the size of the hill you're standing on.", ["The Bell", "Ahem."]])
 	g.cam_back()
 

@@ -151,7 +151,8 @@ func _second(_id: String) -> void:
 	await g.play(Small.Choir.new({"head": "Everybody", "who": ["The alto", "The tenor", "The bass", "The other bass"], "rounds": [3, 5], "grow": true}))
 	Sound.music("")
 	_sing = 1.0
-	g.cam(node("@The Smallest Mountain"), 16.0)
+	g.cam(Vector3(82, 0.6, 36), 16.0)
+	await g.wait(1.5) # it's a long way along the row
 	await g.talk(["Then there's the bar where nobody does anything. It's coming up now. It's nearly somebody's go."])
 	await g.play(Glance.new({"head": "Look at it. Not a big look", "what": "look", "who": "The Smallest Mountain", "yes": "It saw.", "no": "Too much. It's gone pink.", "noise": "hum", "bad": "squeak", "rounds": [["The end of the line before", 0.8], ["The breath", 0.66]]}))
 	Sound.play("aah", 0.0, 1.0)
@@ -159,7 +160,7 @@ func _second(_id: String) -> void:
 	Sound.play("boom", -4.0)
 	g.stage.shake = 1.1
 	_tall = TALL
-	g.cam(Vector3(72, 12, 24), 62.0)
+	g.cam(Vector3(74, 4, 30), 64.0)
 	await g.wait(3.2)
 	await g.talk(["It goes up. It goes on going up. The clouds move over for it.", "It hadn't been small. It had been CROUCHING.", ["The Smallest Mountain", "...Was that in the way?"], ["Mavis", "It was LOVELY!"], "She means that one. You can hear the difference."])
 	Sound.play("win")
@@ -168,8 +169,10 @@ func _second(_id: String) -> void:
 	g.stage.shake = 0.9
 	g.cam(Vector3(46, 7, 18), 58.0)
 	await g.talk(["The snow comes off the pines. The river stops to listen. Somewhere a long way below the river, something very large hums the next line, a bit flat, and doesn't wake up.", ["Mavis", "Who's THAT on the bottom?"], ["You", "I think that's Room 11."], ["Mavis", "Well, he can come again."]])
-	g.cam_back()
+	g.cam(Vector3(AT[0][0], 4, AT[0][1] + 4.0), 34.0)
+	await g.wait(1.2)
 	await g.talk(["The bass opens one eye. It clears its throat. A road closes, somewhere.", "\"Pink ticket,\" it says. \"Number forty-one.\"", ["Mavis", "That's ME!"], "It WAS a raffle. First prize is the goat."])
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:
