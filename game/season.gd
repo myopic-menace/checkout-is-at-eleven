@@ -148,8 +148,10 @@ func sum_up() -> void:
 	var score := int(w.rooms) * 10 + int(w.got) * 5 + int(w.bells) * 3
 	var b := Record.box("week")
 	var was := int(b.get("best", 0))
+	var which := "%s %s %d %.2f" % [G.path, G.called, int(w.n), float(w.get("from", 0.0))]
 	b["best"] = maxi(was, score)
-	b["done"] = int(b.get("done", 0)) + 1
+	if b.get("last", "") != which: b["done"] = int(b.get("done", 0)) + 1 # not twice, for whoever stopped halfway through the night
+	b["last"] = which
 	Record.save()
 	var full: bool = int(w.got) >= WANT
 	var page := OneDay.Done.new({"head": t[0], "name": "That's week %d" % (int(w.n) + 1), "key": ["overlook", "main-street", "lobby", "diner", "edge"][int(w.n) % 5], "score": score, "was": was,

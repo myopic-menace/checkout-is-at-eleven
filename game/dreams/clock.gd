@@ -99,6 +99,7 @@ func after(id: String) -> void:
 		"clock_land": _ashore()
 		"clock_push":
 			_hand = 0.0
+			_lamps()
 			node("bed").visible = true
 	if id.begins_with("clock_hours:"): gone(id.get_slice(":", 1))
 
@@ -193,11 +194,15 @@ func _safe() -> bool:
 	return false
 
 
+func _lamps() -> void:
+	if p.things.has("lampgap"): return
+	add("lamppost", _on(315, R + 2.6).x, _on(315, R + 2.6).z, 0, {}, {"id": "lampgap", "name": "A lamp", "solid": true, "look": "Good place to stand."})
+	add("lamppost", _on(345, R + 2.6).x, _on(345, R + 2.6).z, 0, {}, {"solid": true})
+
+
 func _pushing(dt: float) -> bool:
 	_sec.visible = true
-	if not p.things.has("lampgap"):
-		add("lamppost", _on(315, R + 2.6).x, _on(315, R + 2.6).z, 0, {}, {"id": "lampgap", "name": "A lamp", "solid": true, "look": "Good place to stand."})
-		add("lamppost", _on(345, R + 2.6).x, _on(345, R + 2.6).z, 0, {}, {"solid": true})
+	_lamps()
 	var was := _red
 	_red = fposmod(_red - dt * 60.0 * Settings.by(0.75, 1.0), 360.0) # the wrong way. She's making a point
 	var a := _angle()

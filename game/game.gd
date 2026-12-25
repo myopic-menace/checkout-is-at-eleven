@@ -200,6 +200,7 @@ func begin(old_one: bool) -> void:
 ## Saved, wherever you're standing.
 func _keep() -> bool:
 	if you and place and G.place == "town" and not story.now.has("live"): G.at = [you.position.x, 0, you.position.z]
+	if you and place and not story.now.has("live") and not story.now.is_empty(): story.note_down()
 	return G.save()
 
 

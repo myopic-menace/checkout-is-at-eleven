@@ -272,6 +272,7 @@ func pay() -> void:
 	owed["tips"] = 0.0
 	Record.save()
 	g.tip(tips)
+	G.save()
 
 
 ## The days of a month, with what there was on each of them.

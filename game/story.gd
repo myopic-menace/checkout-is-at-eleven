@@ -141,8 +141,10 @@ func start() -> void:
 	if rounds.on(): rounds.add_steps()
 	if G.flags.get("fixing", false) and rounds.trouble.on(): rounds.trouble.add_steps()
 	elif not rounds.loose.putting().is_empty(): rounds.loose.add_steps()
+	else: rounds.doorstep.resume()
 	cabins.resume()
 	n = index.get(G.step_id, index["rest"] if G.step_id.begins_with("o_") else rounds.again.lost_step() if G.step_id.begins_with("r_") else 0)
+	while n < steps.size() - 1 and steps[n].get("at") is Array and steps[n].at.size() > 1 and not steps[n].get("one", false) and not steps[n].get("stay", false) and steps[n].at.all(func(id: String) -> bool: return G.did(steps[n].id + ":" + id)): n += 1 # stopped between the last of them and what's next
 	running = true
 	var st: Dictionary = steps[n]
 	var spot: Variant = st.get("spot", "in")
@@ -150,7 +152,9 @@ func start() -> void:
 	var mine := goes
 	var turn := starts
 	if n > 0: # the first morning has an entrance of its own
+		_back = true
 		await g.go(st.get("place", "town"), spot, 45.0)
+		_back = false
 		if goes != mine: return # they were out of the door again before the lights were up
 	if g.away >= 3: await g.play(Remind.new({"days": g.away, "story": self}))
 	g.away = 0
@@ -182,8 +186,54 @@ func stop() -> void:
 	now = {}
 
 
+## Where everybody's got to in a dream, for whoever comes back to it after a rest.
+func note_down() -> void:
+	var d := dream()
+	if d == null or not G.place.begins_with("dream_"):
+		G.flags.erase("where")
+		return
+	var out := {}
+	for w: String in d.p.folk:
+		var n: Person = d.p.folk[w]
+		if not is_instance_valid(n): continue
+		var at: Vector3 = d.p.things["@" + w].at if d.p.things.has("@" + w) else n.position
+		out[w] = [n.position.x, n.position.y, n.position.z, n.rotation.y, n.pose, at.x, at.y, at.z]
+	var also := {}
+	for id: String in d.p.things:
+		var n: Variant = d.p.things[id].node
+		if id.begins_with("@") and Cast.THINGS.has(id.substr(1)) and is_instance_valid(n) and not n is Person: also[id.substr(1)] = [n.position.x, n.position.z, rad_to_deg(n.rotation.y), n.scale.x, d.p.things[id].reach]
+	G.flags["where"] = {"in": G.place, "step": now.id, "folk": out, "also": also}
+
+
+## And puts them there. Told while the dream's being made.
+func put_back(d: Dream) -> void:
+	var was: Dictionary = G.flags.get("where", {})
+	if was.is_empty() or was["in"] != "dream_" + d.key or was.step != steps[n].id: return
+	for w: String in was.folk:
+		var q: Array = was.folk[w]
+		if not d.p.folk.has(w):
+			if not Cast.LOOKS.has(w): continue
+			d.who(w, q[0], q[2])
+		var f: Person = d.p.folk[w]
+		f.position = Vector3(q[0], q[1], q[2])
+		f.turn(q[3], true)
+		f.pose = q[4]
+		if d.p.things.has("@" + w): d.p.things["@" + w].at = Vector3(q[5], q[6], q[7])
+	for w: String in was.also:
+		if d.p.things.has("@" + w): continue
+		var q: Array = was.also[w]
+		d.being(w, q[0], q[1], q[2], maxf(0.2, q[3]))
+		d.p.things["@" + w].reach = q[4]
+	for w: String in d.p.folk.keys(): if not was.folk.has(w): d.p.drop(w) # they'd gone home
+
+
+var _back := false # carrying on with a saved game, and not there yet
+
 func begin_step() -> void:
 	now = steps[n]
+	if now.id.begins_with("o_") and rounds.doorstep._k == "" and rounds.doorstep.resume(): # it was packed away while they were out
+		now = steps[n]
+		town._part = ""
 	if now.id == "rest" and not rounds.sandbox.on(): # the story used to stop here, and now it goes on
 		for q: Array in MORE:
 			if not G.flags.has(q[0]):
@@ -201,6 +251,7 @@ func begin_step() -> void:
 		if goes != mine: return
 	if g.place:
 		G.at = [g.you.position.x, 0, g.you.position.z]
+		note_down()
 		G.save()
 		if G.place == "town": town.settle()
 	show_goal()
@@ -352,6 +403,7 @@ func _do(id: String) -> void:
 		if d: d.after(now.id + ":" + id)
 		show_goal()
 		G.at = [g.you.position.x, 0, g.you.position.z]
+		note_down()
 		G.save()
 		if l.any(func(q: String) -> bool: return not G.did(now.id + ":" + q)): return
 		Sound.play("good", -6.0)

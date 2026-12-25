@@ -56,6 +56,7 @@ var _with := false # they've seen you
 var _nodes: Array = []
 var _was := Vector3.INF
 var _cord: MeshInstance3D
+var _just: Array = [] # tied on this minute, and not written down yet
 var _off: Array = [] # lampposts that would have stood in front of it all
 
 
@@ -212,6 +213,7 @@ func knock(q: Dictionary) -> bool:
 
 func _over(q: Dictionary, paid: bool) -> void:
 	q["upped"] = true
+	G.flags.erase("upon")
 	if not paid: return
 	G.flags["ups_done"] = int(G.flags.get("ups_done", 0)) + 1
 	g.tip(PAY + int(q.seed) % 5 * 0.5)
@@ -219,12 +221,32 @@ func _over(q: Dictionary, paid: bool) -> void:
 
 
 func _begin() -> void:
-	s.rounds.loose.drop_steps()
 	for f: String in G.flags.keys(): if f.begins_with("o_"): G.flags.erase(f)
+	G.flags["upon"] = _room
+	_steps()
+
+
+## Carried on with, after a rest or a stay in a cabin: it's all put back but what's been seen to. Whether there was one.
+func resume() -> bool:
+	var room := int(G.flags.get("upon", 0))
+	if room == 0: return false
+	_room = room
+	var q := _q()
+	if q.is_empty() or q.get("done", false) or q.get("upped", false) or not q.get("up", "") in AWAY or not (G.step_id.begins_with("o_") or s.now.get("id", "").begins_with("o_")):
+		G.flags.erase("upon")
+		return false
+	_k = q.up
+	_steps()
+	return true
+
+
+func _steps() -> void:
+	s.rounds.loose.drop_steps()
 	_t = 0.0
 	_trail = []
 	_with = false
 	_was = Vector3.INF
+	_just = []
 	var w := who()
 	var out := []
 	match _k:
@@ -626,20 +648,23 @@ func _caught(_id: String) -> void:
 
 # ---------------------------------------------------------------- up by the gutter
 
-func _tied_on() -> int: return 3 - range(3).filter(func(i: int) -> bool: return s.town.p.things.has("o_heavy%d" % i)).size()
+func _tied_on() -> int: return range(3).filter(func(i: int) -> bool: return G.did("o_0:o_heavy%d" % i) or i in _just).size()
 
 
 func _aloft() -> void:
 	var n := _node()
 	if n == null: return
-	n.position.y = 3.9
+	n.position.y = 1.3 * (3 - _tied_on())
 	n.pose = "float"
 	n.set_meta("always", true)
-	s.town.p.things["@" + who()].at = n.position * Vector3(1, 0, 1)
+	n.set_meta("below", n.position * Vector3(1, 0, 1)) # they're talked to from underneath
 	var rng := _rng()
 	var l := HEAVY.duplicate()
 	var taken := [_at(), n.position * Vector3(1, 0, 1)]
 	for i in 3:
+		if G.did("o_0:o_heavy%d" % i): # it's on there already
+			l.pop_at(rng.randi() % l.size())
+			continue
 		var at := Vector3.ZERO
 		for turn in 200:
 			at = _at() + _out() * rng.randf_range(2.0, 14.0) + _along() * rng.randf_range(-15.0, 15.0)
@@ -660,6 +685,7 @@ func _tied(id: String) -> void:
 	Sound.play("lock", -4.0)
 	await g.talk([said])
 	s.town.p.remove(id)
+	_just.append(int(id.right(1)))
 	var left := 3 - _tied_on()
 	if left > 0:
 		Sound.play("creak", -10.0, 1.3)

@@ -68,6 +68,7 @@ func make() -> Place:
 		if s.past(st.id): after(st.id)
 	if s.rounds.on(key): again()
 	if guest != own: s.manner.stand_in(self)
+	if s._back: s.put_back(self)
 	s.cats.dream(self) # there's always one
 	return p
 
@@ -112,6 +113,7 @@ func who(name_: String, x: float, z: float, turn := 45.0, pose := "stand") -> Pe
 ## Somebody who isn't a person, or not that sort: Sunny is a fried egg.
 func being(name_: String, x: float, z: float, turn := 45.0, size := 1.0) -> Node3D:
 	var f: Array = Cast.THINGS[name_]
+	if p.things.has("@" + name_): p.remove("@" + name_) # there's only one of them
 	var n := p.put(f[0], x, z, turn, f[3] if f.size() > 3 else {}, {"id": "@" + name_, "name": name_, "s": size, "free": true})
 	p.things["@" + name_].reach = 1.3 * size
 	return n
