@@ -109,6 +109,7 @@ func _press(id: String) -> void:
 	Sound.play("fizz")
 	g.bark(["It broke, very politely, on the butter dish.", "That was a small one. It's gone to be a napkin.", "Flat calm."][clampi(so_many("tide_cloth"), 0, 2)])
 	await g.wait(0.5)
+	if so_many("tide_cloth") == 0 and not s.rounds.on(key): await g.talk(["Iggy's was a sheet that thought it was a sea. This is a sea that thinks it's a sheet. It all comes out the same on Medium."])
 
 
 ## Up goes the tail, down it comes, and the plug goes the long way over.
