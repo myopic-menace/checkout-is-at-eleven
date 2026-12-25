@@ -38,7 +38,7 @@ func known() -> Array:
 	if r.loose._in != "": l.append("You're standing in somebody's dream. I'm only telling you what everybody's thinking.")
 	elif r.loose.all().size() > 1: l.append("%d dreams out, and you're having a walk. I would as well." % r.loose.all().size())
 	if G.hour >= 18.0: l += ["You're up late. I know, because so am I.", "Your light went off at ten last night. Then it went on again. Then it was a cookie."]
-	if G.called != "": l += ["There goes %s. I said to them, there goes %s." % [G.called, G.called], "%s. Two sugars, sleeps on the left. Don't ask me how I know." % G.called, "Morning, %s. I've told everybody you were coming." % G.called if G.hour < 12.0 else "Afternoon, %s. You're later than I'd got written down." % G.called]
+	if G.called != "": l += ["There goes %s. I said to them, there goes %s." % [G.called, G.called], "%s. Two sugars, sleeps on the left. Don't ask me how I know." % G.called, "Morning, %s. I've told everybody you were coming." % G.called if G.hour < 12.0 else "Afternoon, %s. You're later than I had written down." % G.called]
 	l += ["That wheel's squeaking. I know it's you from four doors down.", "New shoes? No. You've walked them in, then. Good.", "Don't mind me. I'm only looking at everything you do."]
 	return l
 

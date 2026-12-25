@@ -90,7 +90,7 @@ const MIND := {
 	"weather": {"mix": ["The Weather", "Market"], "place": "a shop, and it's raining in aisle four", "stuff": "drizzle",
 		"leak": [["d_cloud", {"c": "f0f2fa"}, 0.8], ["d_umbrella", {"c": "d84a5a"}, 1.4], ["d_jar", {"n": 0}, 1.4], ["d_umbrella", {"c": "3a8ab0"}, 1.2], ["d_jar", {"n": 2}, 1.4]],
 		"things": [["d_jar", {"n": 1}, 1.0, "A jar of soft rain"], ["d_umbrella", {"c": "f0b040"}, 0.9, "An umbrella"], ["d_jar", {"n": 3}, 1.0, "A jar of thunder"]], "run": ["stray breezes", "d_umbrella", "It turned inside out. It's embarrassed.", 0.8],
-		"voice": "I only asked if they'd got anything COOLER, and they sold me {stuff}!", "lost": "I was looking for the changing rooms. It's {place}. They don't have it in my size.", "met": "{who} and I have gone halves on a breeze.", "swap": "How much is {thing}? Does it come in a shade? Does it GIVE any shade?"},
+		"voice": "I only asked if they had anything COOLER, and they sold me {stuff}!", "lost": "I was looking for the changing rooms. It's {place}. They don't have it in my size.", "met": "{who} and I have gone halves on a breeze.", "swap": "How much is {thing}? Does it come in a shade? Does it GIVE any shade?"},
 	"cake": {"mix": ["Cake", "City"], "place": "a wedding, and it's three stories up", "stuff": "icing",
 		"leak": [["d_choux", {}, 1.4], ["d_bigcandle", {"n": 1}, 0.45], ["d_cakeslice", {}, 1.0], ["d_choux", {}, 1.1], ["d_bigcandle", {"n": 3}, 0.35]],
 		"things": [["d_cakeslice", {}, 0.6, "A slice of the north side"], ["d_choux", {}, 0.7, "A wedding guest"], ["d_bigcandle", {"n": 2}, 0.2, "A candle that comes back"]], "run": ["wedding guests", "d_choux", "It was only going for the buffet.", 0.7],
@@ -194,7 +194,7 @@ func all() -> int:
 
 # ---------------------------------------------------------------- what comes through the wall
 
-## Told while the place is being made: the light's a bit of both, and there are things in it that aren't from round here.
+## Told while the place is being made: the light's a bit of both, and there are things in it that aren't from around here.
 func dress(d: Dream) -> void:
 	var e := guest()
 	var was: Color = d.p.tint
