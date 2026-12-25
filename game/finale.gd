@@ -5,6 +5,10 @@ extends RefCounted
 var g: Game
 var s: Story
 var _hill: Node3D
+var _hands: Array[Node3D] = []
+var _cord: Cord
+var _glow: OmniLight3D
+var _home := -35.0 # which way the hill's facing
 const HILL := Vector3(104.0, -2.0, 20.0)
 const LOOK := Vector3(88.0, 0, 34.0)
 const BEDS := [["Otis", 48.0, 41.4], ["Bev", 54.6, 41.8], ["Walt", 61.2, 41.2], ["Pim", 67.8, 41.8], ["Doris", 74.4, 41.4]]
@@ -19,13 +23,13 @@ func steps() -> Array:
 		{"id": "last2", "goal": "Clean Room 2", "sub": "There's a bike outside, chained to itself. That's Pim.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("balloon", "Balloon Traffic")}]
 	out += d._dream("balloon")
 	out += [
-		{"id": "pim2", "goal": "See how Pim is", "at": "@Pim", "cart": true, "day": 13, "hour": 11.0, "do": _pim},
+		{"id": "pim2", "goal": "See what Pim's writing", "sub": "It isn't the paper. It's got \"Dear\" at the top.", "at": "@Pim", "cart": true, "day": 13, "hour": 11.0, "do": _pim},
 		{"id": "last3", "goal": "Clean Room 3", "sub": "Nell's in there. All the phones in town have stopped, to let her sleep.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("lift", "The Sky Elevator")}]
 	out += d._dream("lift")
 	out += [
-		{"id": "nell2", "goal": "See how Nell is", "at": "@Nell", "cart": true, "day": 13, "hour": 11.0, "do": _nell},
-		{"id": "ring", "goal": "Answer the phone", "sub": "They've all been switched off. One of them's ringing.", "at": "oldphone", "verb": "Pick it up", "hour": 15.0, "start": _phone_in, "do": _ring},
-		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in, "do": _listen},
+		{"id": "nell2", "goal": "See who Nell's got on the line", "sub": "She's laughing. It's long distance.", "at": "@Nell", "cart": true, "day": 13, "hour": 11.0, "do": _nell},
+		{"id": "ring", "goal": "Answer the phone", "sub": "They've all been switched off. One of them's ringing.", "at": "oldphone", "verb": "Pick it up", "hour": 15.0, "start": _phone_in.bind(false), "do": _ring},
+		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
 		{"id": "list10", "goal": "Read number ten", "sub": "Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
 		{"id": "how", "goal": "Ask Bev how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": "@Bev", "do": _how},
 		{"id": "words", "goal": "Work out what to say", "sub": "Otis has got a pencil.", "at": "@Otis", "do": _words},
@@ -36,21 +40,21 @@ func steps() -> Array:
 		{"id": "last1", "goal": "Clean Room 1", "sub": "There's a rope across the door. It's velvet. It's Kit.", "at": "door1", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("museum", "The Ordinary Museum")}]
 	out += d._dream("museum")
 	out += [
-		{"id": "kit2", "goal": "See how Kit is", "at": "@Kit", "cart": true, "day": 14, "hour": 11.0, "do": _kit},
+		{"id": "kit2", "goal": "See what Kit's done to the prices", "sub": "There's a lot of string around, and some very small labels.", "at": "@Kit", "cart": true, "day": 14, "hour": 11.0, "do": _kit},
 		{"id": "last9", "goal": "Clean Room 9", "sub": "Otis went in at six this morning. He's never been in one of these before with his shoes off.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("beacon", "The Cloud Lighthouse")}]
 	out += d._dream("beacon")
 	out += [
-		{"id": "otis2", "goal": "See how Otis is", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
-		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven. It's the last one. Otis hasn't read it. He wanted to wait for you.", "at": "@Otis", "hour": 20.0, "do": _list11},
-		{"id": "wave", "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
-		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
+		{"id": "otis2", "goal": "Find Otis in the daytime", "sub": "He's in his socks, and he's looking up.", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
+		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven. It's the last one. Otis hasn't read it. He wanted to wait for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
+		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
+		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "hour": 20.0, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall14", "place": "hall", "goal": "Tell Room 11 they're nearly here", "sub": "Take a breath first. Take two.", "at": "door11", "verb": "Tell it", "do": _hall14},
 		# ------------------------------------------------ day fifteen
 		{"id": "fifteen", "goal": "Find out where Maureen is", "sub": "There's nobody on the desk. There's a note.", "at": "@Otis", "day": 15, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day fifteen", "Checkout is at eleven"), "do": _fifteen},
 		{"id": "last12", "goal": "Clean Room 12", "sub": "Maureen's in it. She's put the DO NOT DISTURB on UPSIDE DOWN.", "at": "door12", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("china", "The China Marsh")}]
 	out += d._dream("china")
 	out += [
-		{"id": "maureen2", "goal": "See how Maureen is", "at": "@Maureen", "cart": true, "day": 15, "hour": 11.0, "do": _maureen},
+		{"id": "maureen2", "goal": "Ask Maureen what the crash was", "sub": "Something broke. Then somebody laughed.", "at": "@Maureen", "cart": true, "day": 15, "hour": 11.0, "do": _maureen},
 		{"id": "toesin", "goal": "Look at the shoes outside Room 10", "sub": "You've met these.", "start": func() -> void: s.days.hallway.in_town(), "at": "nines", "verb": "Pick them up", "cart": true, "do": _toes_in},
 		{"id": "last10", "goal": "Clean Room 10", "sub": "Somebody's finally noticed Cal. They've moved him to a bed. He didn't notice.", "at": "door10", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("bag", "The Sleeping Bag")}]
 	out += d._dream("bag")
@@ -97,7 +101,7 @@ func _thirteen(_id: String) -> void:
 
 
 func _pim(_id: String) -> void:
-	await g.talk([["Pim", "I'm going to write to him."], ["You", "You write to him every day."], ["Pim", "No, I send him the PAPER. I'm going to write, \"Dear Ned, how are you?\" I never ASKED. I'm a REPORTER, and I never ASKED."], ["Pim", "This was in my helmet. It's snowing in it, and then it all goes UP."]])
+	await g.talk([["Pim", "I'm going to write to him."], ["You", "You write to him every day."], ["Pim", "No, I send him the PAPER. I'm going to write, \"Dear Ned, how are you?\" I never ASKED. I'm a REPORTER, and I never ASKED."], ["Pim", "And that's your copy. It isn't paper. It was all snowing when I woke up, and then it went UP."]])
 	g.give("globe_balloon")
 	g.tip(1.91)
 	await g.talk([["Pim", "That's a cent for every issue. I've got a front page, too. I know what it says. I'm not telling anyone. It's in my SOCK."]])
@@ -110,8 +114,10 @@ func _nell(_id: String) -> void:
 	await g.talk([["Nell", "I've been putting it off for thirty-one years, and it took one ring. I think people ought to be told that."]])
 
 
-func _phone_in() -> void:
-	if not s.town.p.things.has("oldphone"): s.town.add("hw_phone", 47.6, 19.4, 20, {}, {"id": "oldphone", "name": "A telephone", "solid": true, "look": "It's off. It's very definitely off."})
+func _phone_in(out: bool) -> void:
+	if out: s.town.p.remove("oldphone") # it's in your hand, and there's only the table
+	if not s.town.p.things.has("oldphone"): s.town.add("hw_phone", 47.6, 19.4, 20, {"n": int(out)}, {"id": "oldphone", "name": "A telephone", "solid": true, "look": "It's off. It's very definitely off." if not out else "Only the table's left, and an end of cord. It goes off across the lot."})
+	if out and not is_instance_valid(_cord): _cord = Cord.pay_out(g, s.town.p, Vector3(47.6, 0, 19.9))
 
 
 func _ring(_id: String) -> void:
@@ -127,6 +133,10 @@ func _listen(id: String) -> void:
 		"jukebox": ["You hold it up in the middle of the diner. Everybody finds out who it is. Everybody stops talking.", "Nobody can think of a thing to say. Then somebody drops a fork.", ["Room 11", "...what was THAT?..."], ["You", "That was a fork."], ["Room 11", "...do it again..."], "They all do it. The whole diner. It goes on for some time."]}[id])
 	if not last: return
 	await g.talk([["Room 11", "...is it like that all the time?..."], ["You", "Pretty much."], ["Room 11", "...i thought it'd all have stopped. till i was up. i thought they'd all be out in the road with their coats on..."], ["You", "No. They've just been having days."], ["Room 11", "..."], ["Room 11", "...i've been ever so worried about nothing, haven't i. i'll have to think what to SAY..."], "Click. It puts the phone down very gently. Every window in town goes \"ting\"."])
+	if is_instance_valid(_cord):
+		Sound.play("whoosh", -6.0)
+		await _cord.reel()
+		await g.talk(["The cord goes home, all four hundred feet of it, like spaghetti."])
 	s.town.p.remove("oldphone")
 
 
@@ -194,26 +204,37 @@ func _hat() -> void:
 
 func _wave(_id: String) -> void:
 	_hat()
-	g.cam(Vector3(98, 2, 24), 34.0)
+	g.cam(Vector3(100, -1, 24), 34.0)
 	await g.talk(["There's the edge of town, and there's the Gap, and there's the sunset going on behind you.", "And there's a hill, with a hat on. It's come around the end of the mesas, sideways, so as not to knock anything. It's got a suitcase.", "It sees you. You're about as big as a crumb, and it sees you."])
 	Sound.play("thud", 2.0, 0.35)
 	g.stage.shake = 0.6
 	await g.wait(1.0)
 	var i := await g.ask("You", "It's looking right at you.", ["Wave", "Wave the towel", "Put a finger on your lips"])
 	G.flags["waved"] = i + 1
+	_face(true)
+	_mimes([["all", -10.5, 8.0, 4.0, 14.0]] if i < 2 else [["one", 0.0, 2.8, 7.4, 0.0]])
 	await g.talk([["You wave. It thinks about it. It waves back. It does it very small, with one finger, down by its side."], ["You wave the towel. Its whole face goes up. It gets a hanky out. It's a cornfield. It waves that."], ["You go \"shh\". It goes \"shh\" as well. It puts its hand right over its mouth. All the birds in Kansas land."]][i])
+	_mimes([["three", -10.0, 7.5, 5.0, 0.0]])
 	await g.talk(["It opens its mouth. It looks at the mesas. It shuts it again, and it holds up three fingers.", ["You", "...Three words?"], "It nods. A reservoir slops over."])
+	_mimes([["walk", -11.0, 5.0, 7.5, 0.0]], Vector3(17, 0, 0))
 	await _mime("It walks two fingers along the top of the mesas. They go a very long way. One of them gets a blister.", [
 		["You walked here", ""], ["You're a spider", "It looks at its hand. It can see how you got there. It does it again, with a limp."], ["You play the piano", "It's flattered. It shakes its head. That's tomorrow's weather, that is."]],
 		"It taps its nose. A mesa falls over. It stands it back up, and looks to see if you noticed.")
+	_mimes([["all", -3.0, 3.9, 6.6, -74.0], ["all", -2.6, 2.5, 6.2, -74.0]])
 	await _mime("Then it points. It points at the mesas, and the pines, and the little lights. It puts its hands together, under its cheek.", [
 		["You want a pillow", "It shakes its head. It looks as if it might come back to that."], ["It's asleep", ""], ["You're saying grace", "It's very polite about it. It says a quick one, in case. Then it shakes its head."]],
 		"You see its shoulders come down. You hadn't known that they were up. There's a landslide, but it's only a small one.")
-	await _mime("There's one more. It points to itself, this time. It puts its hands together, under its cheek. It keeps them there.", [
+	_mimes([["one", -6.4, 4.0, 6.6, -70.0]])
+	await g.talk(["There's one more. It points to itself, this time."])
+	_mimes([["all", -3.0, 3.9, 6.6, -74.0], ["all", -2.6, 2.5, 6.2, -74.0]])
+	_nod_off()
+	await _mime("It puts its hands together, under its cheek. It keeps them there.", [
 		["You want to wake it up", "It shakes its head so hard that its hat goes around."], ["You're asleep as well", "It opens one eye. It very nearly is."], ["You're tired", ""]],
 		"It goes to tap its nose. It misses.")
+	_mimes([])
 	await g.talk([["You", "I've got a cookie, if that's any good."], "You hold it up. A thumb and a finger come down out of the clouds. They take it as if it were asleep.", "It looks at the cookie for a long time. It breaks it down the middle. It eats the one half, and it puts the other in its hatband."])
 	G.flags["cookie"] = true
+	_face(false)
 	await g.talk(["It looks for somewhere to sit where there isn't anybody. It takes ages. It sits down on the county line, with its suitcase on its knees, like somebody at a station.",
 		"It isn't here to fetch anyone. You can tell. It's just got here. It's WORN OUT."])
 	g.cam_back()
@@ -235,12 +256,52 @@ func _mime(act: String, guesses: Array, got: String) -> void:
 	await g.talk([got])
 
 
+## Its hands, as [how, x, y, z, how far it's tipped], from where its feet are. They go "by" that much and back, for as long as they're out.
+func _mimes(l: Array, by := Vector3.ZERO) -> void:
+	for h in _hands: if is_instance_valid(h): h.queue_free()
+	_hands.clear()
+	if not is_instance_valid(_hill): return
+	for q: Array in l:
+		var h := Kit.prop("hw_hand", {"how": q[0]})
+		_hill.add_child(h)
+		_hands.append(h)
+		var at := Vector3(q[1], q[2], q[3])
+		h.position = at
+		h.rotation.z = deg_to_rad(q[4])
+		h.scale = Vector3.ONE * 0.2
+		h.create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT).tween_property(h, "scale", Vector3.ONE * 1.35, 0.35)
+		var t := h.create_tween().set_loops().set_trans(Tween.TRANS_SINE)
+		if by != Vector3.ZERO:
+			for k in range(1, 9): t.tween_property(h, "position", at + by * k / 8.0 + Vector3(0, 0.7 * (k % 2), 0), 0.24)
+			t.tween_interval(0.5)
+			t.tween_property(h, "position", at, 0.4)
+		else:
+			t.tween_property(h, "position", at + Vector3(0, 0.25, 0), 0.8)
+			t.tween_property(h, "position", at, 0.8)
+
+
+## Round to where you can see it, or back to looking at the town.
+func _face(you: bool) -> void:
+	if not is_instance_valid(_hill): return
+	_home = 22.0 if you else -35.0
+	if is_instance_valid(_glow): _glow.queue_free()
+	if you:
+		_glow = Kit.lamp(Vector3(-6, 10, 15), Color("ffc89a"), 5.0, 34.0) # the last of the sun, on its face
+		_hill.add_child(_glow)
+		g.stage.relight()
+	_hill.create_tween().set_trans(Tween.TRANS_SINE).set_parallel().tween_property(_hill, "rotation", Vector3(0, deg_to_rad(_home), 0), 0.8)
+
+
+func _nod_off() -> void:
+	if is_instance_valid(_hill): _hill.create_tween().set_trans(Tween.TRANS_SINE).tween_property(_hill, "rotation:z", 0.14, 1.2)
+
+
 ## A nod or a shake of the head, from something with a county on its shoulders.
 func _sway(yes: bool) -> void:
 	if not is_instance_valid(_hill): return
 	Sound.play("thud", -6.0, 0.4)
 	g.stage.shake = 0.25
-	var home := deg_to_rad(-35)
+	var home := deg_to_rad(_home)
 	var t := _hill.create_tween().set_trans(Tween.TRANS_SINE)
 	for k: float in [1.0, -1.0, 0.0]:
 		if yes: t.tween_property(_hill, "position:y", HILL.y - absf(k) * 0.9 * float(k > 0), 0.28)

@@ -65,7 +65,13 @@ func wake() -> void:
 		rng.seed = hash("between%d%s" % [int(b.day), b.salt])
 		for q: Dictionary in b.ties: _night(q, rng)
 	G.flags["between"] = b
+	for q: Dictionary in b.ties: _been(q)
 	mark()
+
+
+## What they've been to each other, for when it's blown over and somebody asks.
+func _been(q: Dictionary) -> void:
+	if kind(q) != "new": q["was"] = kind(q)
 
 
 func _draw(n: int, was: Dictionary) -> Dictionary:
@@ -77,9 +83,17 @@ func _draw(n: int, was: Dictionary) -> Dictionary:
 	rng.seed = hash("ties%d%s" % [n, b.salt])
 	var left: Array = Tempers.ALL.keys()
 	var many := clampi(roundi(PAIRS * busy_()), 0, 6)
+	var back: Array = G.flags.get("bags", {}).get("back", []) # who's coming to swap their suitcases
 	while b.ties.size() < many and left.size() > 1:
 		var a: String = left.pop_at(rng.randi() % left.size())
 		var c: String = left.pop_at(rng.randi() % left.size())
+		if b.ties.is_empty() and back.size() == 2:
+			left.append_array([a, c])
+			a = back[0]
+			c = back[1]
+			left.erase(a)
+			left.erase(c)
+			G.flags.bags.erase("back")
 		var q := {"a": a, "b": c, "warm": [-3, -2, -1, 0, 1, 1, 2][rng.randi() % 7], "sweet": false, "over": rng.randi() % 1000, "said": "", "day": -1}
 		for old: Dictionary in b.past: # they've met
 			if [old.a, old.b] in [[a, c], [c, a]]:
@@ -286,6 +300,9 @@ func _short(t: String) -> String:
 
 ## Somebody who isn't in it, and has an opinion. Once a day each.
 func _gossip(who: String) -> bool:
+	if who == "Nell" and G.flags.get("bags", {}).has("a") and s.rounds.season.rested() > int(G.flags.bags.day) + 1:
+		await _bags_home()
+		return true
 	if who not in Tempers.TELLERS or all().is_empty() or s._seen_lines.has("told_%s%d" % [who, s.rounds.season.rested()]): return false
 	s._seen_lines["told_%s%d" % [who, s.rounds.season.rested()]] = 1
 	var q: Dictionary = all()[(hash(who) + s.rounds.season.rested()) % all().size()]
@@ -483,13 +500,57 @@ func bye(r: Dictionary) -> void:
 func sum_up() -> void:
 	if all().is_empty(): return
 	var out := ["That's the week. People are bringing their bags out."]
+	var used := []
 	for q: Dictionary in all():
-		var l: Array = Tempers.END["sweet" if q.sweet and int(q.warm) > 0 else "pals" if int(q.warm) > 1 else "row" if int(q.warm) < 0 else "new"]
-		out.append(fill(l[int(q.over) % l.size()], q.a, q.b, int(q.over)))
+		var l: Array = (Tempers.STAYED if _stays(q) else Tempers.END)["sweet" if q.sweet and int(q.warm) > 0 else "pals" if int(q.warm) > 1 else "row" if int(q.warm) < 0 else q.get("was", "new")]
+		for i in l.size(): # nobody says goodbye the way the last two did
+			var said := fill(l[(int(q.over) + i) % l.size()], q.a, q.b, int(q.over))
+			if not used.has(l[(int(q.over) + i) % l.size()]) or i == l.size() - 1:
+				used.append(l[(int(q.over) + i) % l.size()])
+				out.append(said)
+				break
 	await g.talk(out)
+	if G.flags.get("bags", {}).has("a"): await _bags_home() # nobody asked Nell all week
+	await _labels()
 	var good := all().filter(func(q: Dictionary) -> bool: return int(q.warm) >= 3).size()
 	if good > 0: g.tip(good * 2.5)
 	if good >= 3: g.postcard()
+
+
+## One of them lives here, and isn't going anywhere.
+func _stays(q: Dictionary) -> bool: return Tempers.HERE.has(q.a) or Tempers.HERE.has(q.b)
+
+
+## The last thing anybody does for the week's guests. It's not always the right thing.
+func _labels() -> void:
+	var l := all().filter(func(q: Dictionary) -> bool: return not _stays(q))
+	if l.is_empty(): return
+	l.sort_custom(func(x: Dictionary, y: Dictionary) -> bool: return int(x.warm) < int(y.warm)) # whoever needs it most
+	var q: Dictionary = l[0]
+	await g.talk(["There are two suitcases left by the bus, the same size and the same brown. The labels have come off.", fill("One label says {a}. The other one says {b}. The driver's looking at his watch.", q.a, q.b)])
+	var i := await g.ask("You", "You've got a label in each hand.", ["Put them on right.", "Put them on wrong.", fill("Write \"{a} AND {b}\" on both.", q.a, q.b)], 0)
+	Sound.play("paper")
+	await g.talk([fill(["{a} checks the label, and {b} checks the label. You can't fault it. They both look a bit let down.", "You've never done a thing like that in your life. The bus goes off down the hill, with {a}'s pajamas on their way to {b}'s house.", "{b} looks at the suitcase, and {a} looks at the suitcase. Nobody says anything. They both get hold of the handle."][i], q.a, q.b)])
+	if i == 0: return
+	if not G.flags.has("bags"): G.flags["bags"] = {}
+	G.flags.bags.merge({"a": q.a, "b": q.b, "how": i, "kind": kind(q), "over": int(q.over), "day": s.rounds.season.rested()}, true)
+
+
+## What came of it.
+func _bags_home() -> void:
+	var q: Dictionary = G.flags.bags
+	var said: Array
+	if int(q.how) == 1:
+		said = [["Nell", fill("I've had {a} on the line, dear. They got home, and they opened the suitcase, and it was {b}'s. It had {tb} in it.", q.a, q.b, int(q.over))], ["You", "Oh no."]]
+		said.append(["Nell", {"row": "They weren't speaking. So they've been not speaking long distance. Three hours, last night. You could hear them both breathing.", "sweet": "They're going to meet halfway, and swap. They got a map out. Halfway's HERE."}.get(q.kind, "They've called each other every night since, to arrange to swap back. They're being very THOROUGH.")])
+	else:
+		said = [["Nell", fill("{a} called, dear. Nobody could tell whose suitcase was whose. So {a} took them both, and {b} got off the bus after them.", q.a, q.b)], ["You", "And?"], ["Nell", fill("{b}'s still there. They've unpacked one, to see. It had {ta} in it. That didn't settle anything.", q.a, q.b, int(q.over))]]
+	await g.talk(said + [["Nell", "They'd like to know who did the labels."], ["You", "..."], ["Nell", "I said I couldn't think, dear. They've booked for next week. The pair of them."]])
+	for old: Dictionary in G.flags.get("between", {}).get("past", []):
+		if [old.a, old.b] in [[q.a, q.b], [q.b, q.a]]:
+			old.warm = 2
+			break
+	G.flags["bags"] = {"back": [q.a, q.b]}
 
 
 func headlines() -> Array:

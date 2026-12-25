@@ -20,47 +20,47 @@ func steps() -> Array:
 		{"id": "room5", "goal": "Clean Room 5", "sub": "First door on the long side. There's a card on it: NO SYRUP LEFT. ASK HIM WHY.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("breakfast", "The Big Breakfast")}]
 	out += _dream("breakfast")
 	out += [
-		{"id": "harlan", "goal": "See Harlan off", "at": "@Harlan", "cart": true, "day": 1, "hour": 11.0, "do": _harlan},
+		{"id": "harlan", "goal": "See Harlan off", "sub": "He's got the keys in his hand. He isn't doing anything with them.", "at": "@Harlan", "cart": true, "day": 1, "hour": 11.0, "do": _harlan},
 		{"id": "room7", "goal": "Clean Room 7", "sub": "Bring something for a dog, says the card on the door.", "at": "door7", "verb": "Go in", "cart": true, "hour": 8.5, "do": _enter.bind("dog", "The Good Boy")}]
 	out += _dream("dog")
 	out += [
-		{"id": "biscuit", "goal": "Check Biscuit out", "at": "@Biscuit", "cart": true, "day": 1, "hour": 11.0, "do": _biscuit},
+		{"id": "biscuit", "goal": "Check Biscuit out", "sub": "He's packed. It didn't take long.", "at": "@Biscuit", "cart": true, "day": 1, "hour": 11.0, "do": _biscuit},
 		{"id": "why", "goal": "Ask why everybody dreams here", "sub": "Bev, Gil and Dr. Lindqvist. They'll all know. That's the trouble.", "at": ["@Bev", "@Gil", "@Dr. Lindqvist"], "hour": 14.0, "do": _why},
 		{"id": "theory", "goal": "Tell Pim why everybody dreams here", "sub": "It's for the front page. You only get the one.", "at": "@Pim", "hour": 16.0, "do": _theory},
 		{"id": "otis", "goal": "Get your own room key", "sub": "Otis has the desk in the evenings.", "at": "@Otis", "hour": 20.5, "do": _otis},
 		{"id": "sleep1", "goal": "Go to bed", "sub": "Room 0, behind the lobby.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
-		{"id": "hall1", "place": "hall", "goal": "Find your way back", "at": "door11", "verb": "Try the door", "do": _hall1},
+		{"id": "hall1", "place": "hall", "goal": "Find your way back", "sub": "You were in bed a minute ago. You were pretty sure of that.", "at": "door11", "verb": "Try the door", "do": _hall1},
 		# ------------------------------------------------ day two
 		{"id": "two", "goal": "Tell Maureen about the hallway", "sub": "She'll say there isn't one.", "at": "@Maureen", "day": 2, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day two", "Delicates"), "do": _two},
 		{"id": "room2", "goal": "Clean Room 2", "sub": "On the short side. There's a card on it: DO NOT TOUCH. STILL DAMP.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("laundry", "Laundry Night")}]
 	out += _dream("laundry")
 	out += [
-		{"id": "abara", "goal": "See Professor Abara off", "at": "@Professor Abara", "cart": true, "day": 2, "hour": 11.0, "do": _abara},
+		{"id": "abara", "goal": "See Professor Abara off", "sub": "There's a professor on the walk, holding one sock.", "at": "@Professor Abara", "cart": true, "day": 2, "hour": 11.0, "do": _abara},
 		{"id": "room9", "goal": "Clean Room 9", "sub": "Please have your ticket ready.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": _enter.bind("luggage", "Lost Luggage")}]
 	out += _dream("luggage")
 	out += [
-		{"id": "odette", "goal": "See Odette off", "at": "@Odette", "cart": true, "day": 2, "hour": 11.0, "do": _odette},
+		{"id": "odette", "goal": "See Odette off", "sub": "She's got one ear to the ground. She says it's about an earring.", "at": "@Odette", "cart": true, "day": 2, "hour": 11.0, "do": _odette},
 		{"id": "linda", "goal": "Help Dr. Lindqvist", "sub": "She's outside the clinic, looking at the floor.", "at": "@Dr. Lindqvist", "hour": 14.5, "do": _linda},
 		{"id": "measure", "goal": "Listen to the ground", "sub": "The pool, the wall by Room 12, and the edge.", "at": ["pool", "vending", "look"], "verb": "Listen", "do": _measure},
-		{"id": "breath", "goal": "Tell Dr. Lindqvist", "at": "@Dr. Lindqvist", "do": _breath},
+		{"id": "breath", "goal": "Tell Dr. Lindqvist", "sub": "She's going to want to sit down. She'll want you to sit down, too.", "at": "@Dr. Lindqvist", "do": _breath},
 		{"id": "book", "goal": "Look in the old register", "sub": "It's on the desk in the lobby. Otis is on.", "at": "register", "verb": "Read it", "hour": 20.5, "do": _book},
-		{"id": "sleep2", "goal": "Go to bed", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
-		{"id": "hall2", "place": "hall", "goal": "Follow the humming", "at": "door11", "verb": "Knock", "do": _hall2},
+		{"id": "sleep2", "goal": "Go to bed", "sub": "Otis says to sleep tight. He says it like you might not.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
+		{"id": "hall2", "place": "hall", "goal": "Follow the humming", "sub": "It's stopped at a door. It hasn't stopped humming.", "at": "door11", "verb": "Knock", "do": _hall2},
 		# ------------------------------------------------ day three
-		{"id": "three", "goal": "Show Maureen the slip", "at": "@Maureen", "day": 3, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day three", "Do not disturb"), "do": _three},
+		{"id": "three", "goal": "Show Maureen the slip", "sub": "It says sorry. It doesn't say what for.", "at": "@Maureen", "day": 3, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day three", "Do not disturb"), "do": _three},
 		{"id": "room3", "goal": "Clean Room 3", "sub": "It's for you.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("phones", "Missed Calls")}]
 	out += _dream("phones")
 	out += [
-		{"id": "theo", "goal": "See Theo off", "at": "@Theo", "cart": true, "day": 3, "hour": 11.0, "do": _theo},
+		{"id": "theo", "goal": "See Theo off", "sub": "He's just come off the phone. He looks like somebody's been nice to him.", "at": "@Theo", "cart": true, "day": 3, "hour": 11.0, "do": _theo},
 		{"id": "room12", "goal": "Clean Room 12", "sub": "Places, please.", "at": "door12", "verb": "Go in", "cart": true, "hour": 8.5, "do": _enter.bind("opera", "Opening Night")}]
 	out += _dream("opera")
 	out += [
-		{"id": "iggy", "goal": "See Iggy off", "at": "@Iggy", "cart": true, "day": 3, "hour": 11.0, "do": _iggy},
+		{"id": "iggy", "goal": "See Iggy off", "sub": "He's taking a bow. There's nobody there. It doesn't seem to matter.", "at": "@Iggy", "cart": true, "day": 3, "hour": 11.0, "do": _iggy},
 		{"id": "yawns", "goal": "Find out what's going around", "sub": "Ask Bev, Lou and Pim. The whole town's at it.", "at": ["@Bev", "@Lou", "@Pim"], "hour": 15.0, "do": _yawns},
 		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "She's gone out to look at the edge of town.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
 		{"id": "sleep3", "goal": "Go to bed", "sub": "You know what's coming. You brush your teeth anyway.", "at": "yourbed", "verb": "Go to sleep", "hour": 21.0, "do": _sleep},
-		{"id": "hall3", "place": "hall", "goal": "Room 11", "at": "door11", "verb": "Go in", "do": _hall3},
-		{"id": "eleven", "place": "eleven", "goal": "Say hello", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven}]
+		{"id": "hall3", "place": "hall", "goal": "Room 11", "sub": "It's only a door. You do doors.", "at": "door11", "verb": "Go in", "do": _hall3},
+		{"id": "eleven", "place": "eleven", "goal": "Say hello", "sub": "It's been waiting a lot longer than you have.", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven}]
 	return hallway.weave(out + s.week.steps())
 
 

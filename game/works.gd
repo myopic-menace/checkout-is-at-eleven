@@ -245,7 +245,7 @@ class Dive extends Mini:
 		var me := q + Vector2(286 + (0.0 if part == 0 else minf((330.0 + 270.0 * high - vy) * 0.28, 300.0)), 178 + (bend if part == 0 else -y))
 		if part < 2:
 			draw_set_transform(me, spin, Vector2.ONE)
-			var skin := Color("ecc0a4")
+			var skin := Small3.own("skin")
 			var suit := Color(G.looks.get("top", "2f8a80")) if G.looks.get("top") is String else UI.TEAL
 			if tuck and part == 1:
 				draw_circle(Vector2.ZERO, 23, suit)

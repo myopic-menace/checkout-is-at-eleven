@@ -15,11 +15,11 @@ func steps() -> Array:
 		{"id": "room2b", "goal": "Clean Room 2", "sub": "Vera's in it. Something keeps turning over.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("library", "The Library Cliffs")}]
 	out += d._dream("library")
 	out += [
-		{"id": "vera", "goal": "See how Vera is", "at": "@Vera", "cart": true, "day": 7, "hour": 11.0, "do": _vera},
+		{"id": "vera", "goal": "Ask Vera how it ends", "sub": "She's got the book under her arm, and it's shut.", "at": "@Vera", "cart": true, "day": 7, "hour": 11.0, "do": _vera},
 		{"id": "room1", "goal": "Clean Room 1", "sub": "Mavis says she doesn't need one. She's never said why.", "at": "door1", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("choir", "The Mountain Choir")}]
 	out += d._dream("choir")
 	out += [
-		{"id": "mavis", "goal": "See how Mavis is", "at": "@Mavis", "cart": true, "day": 7, "hour": 11.0, "do": _mavis},
+		{"id": "mavis", "goal": "Talk to Mavis. Quietly", "sub": "She's got her ears in. You could hear a pin drop. So could she.", "at": "@Mavis", "cart": true, "day": 7, "hour": 11.0, "do": _mavis},
 		{"id": "lunch", "goal": "Help Bev", "sub": "Everybody's ordered at once, and nobody's said what.", "at": "@Bev", "hour": 13.0, "do": _lunch},
 		{"id": "plates", "goal": "Take the lunches around", "sub": "Bev's written down what they look like. The lunches, not the people.", "at": ["@June", "@Burt", "@Sol", "@Imani"], "verb": "Lunch", "do": _plate},
 		{"id": "four", "goal": "Read number four", "sub": "There's a new bit of list. Otis is standing on a chair to see it.", "at": "@Otis", "hour": 20.0, "do": _list4},
@@ -31,11 +31,11 @@ func steps() -> Array:
 		{"id": "room3b", "goal": "Clean Room 3", "sub": "There's a towel over the phone. There's a note. It's whispering.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("quarry", "The Quiet Quarry")}]
 	out += d._dream("quarry")
 	out += [
-		{"id": "sol2", "goal": "See how Sol is", "at": "@Sol", "cart": true, "day": 8, "hour": 11.0, "do": _sol},
+		{"id": "sol2", "goal": "Ask Sol if he got the picture", "sub": "He's grinning, and he's got his lens cap on.", "at": "@Sol", "cart": true, "day": 8, "hour": 11.0, "do": _sol},
 		{"id": "room12b", "goal": "Clean Room 12", "sub": "It goes \"shhhk\" when you get near it.", "at": "door12", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("weather", "The Weather Market")}]
 	out += d._dream("weather")
 	out += [
-		{"id": "aldo", "goal": "See how Aldo is", "at": "@Aldo", "cart": true, "day": 8, "hour": 11.0, "do": _aldo},
+		{"id": "aldo", "goal": "See what's following Aldo", "sub": "It's keeping very close, and trying to look natural.", "at": "@Aldo", "cart": true, "day": 8, "hour": 11.0, "do": _aldo},
 		{"id": "needle", "goal": "Help Dr. Lindqvist", "sub": "She's got a machine for listening to Nebraska.", "at": "@Dr. Lindqvist", "hour": 14.0, "do": _needle},
 		{"id": "ears", "goal": "Listen at the three boxes", "sub": "Put your ear on. Count.", "start": _boxes, "at": ["ear0", "ear1", "ear2"], "verb": "Listen", "do": _ear},
 		{"id": "list5", "goal": "Read number five", "sub": "Otis has got it by the window.", "at": "@Otis", "hour": 20.5, "do": _list5},
@@ -47,12 +47,12 @@ func steps() -> Array:
 		{"id": "room5c", "goal": "Clean Room 5", "sub": "It isn't let. Somebody's shouting \"FORE\" in it.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("golf", "Mountain Golf")}]
 	out += d._dream("golf")
 	out += [
-		{"id": "lou", "goal": "Find Lou", "at": "@Lou", "cart": true, "day": 9, "hour": 11.0, "do": _lou},
+		{"id": "lou", "goal": "Find Lou", "sub": "She's got her hat on backwards. That isn't like her.", "at": "@Lou", "cart": true, "day": 9, "hour": 11.0, "do": _lou},
 		{"id": "board", "goal": "See Walt about the big sign", "sub": "He's up a ladder. He's got a box of letters.", "at": "@Walt", "cart": true, "do": _board},
 		{"id": "room9c", "goal": "Clean Room 9", "sub": "Reggie's asked for quiet. There are bells in there.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("cake", "Cake City")}]
 	out += d._dream("cake")
 	out += [
-		{"id": "reggie", "goal": "See how Reggie is", "at": "@Reggie", "cart": true, "day": 9, "hour": 11.0, "do": _reggie},
+		{"id": "reggie", "goal": "Ask Reggie how it went", "sub": "He's humming. He isn't a man who hums.", "at": "@Reggie", "cart": true, "day": 9, "hour": 11.0, "do": _reggie},
 		{"id": "list6", "goal": "Read number six", "sub": "Otis says it's the hardest one yet.", "at": "@Otis", "hour": 20.0, "do": _list6},
 		{"id": "askher", "goal": "Ask the World's Largest Pillow", "sub": "Nicely.", "at": "bigpillow", "verb": "Ask her", "do": _ask_her},
 		{"id": "lead", "goal": "Lead her to the lobby", "sub": "She'll follow you. Don't get too far ahead: she's got short corners.", "start": _come, "live": _lead, "bot": func() -> Vector3: return LOBBY if not _pill or _pill.position.distance_to(g.you.position) < 9.0 else g.you.position, "arrow": func() -> Vector3: return LOBBY + Vector3(0, 2.4, 0), "do": _there},
@@ -96,14 +96,14 @@ func _seven(_id: String) -> void:
 
 
 func _vera(_id: String) -> void:
-	await g.talk([["Vera", "I've FINISHED it! It's nine pages!"], ["You", "It was four hundred."], ["Vera", "It was mostly weather. It turns out it's just somebody walking home, and somebody who's left a light on. That's the whole book!"], ["Vera", "This was in the drawer, where the paperback used to be. It rustles."]])
+	await g.talk([["Vera", "I've FINISHED it! It's nine pages!"], ["You", "It was four hundred."], ["Vera", "It was mostly weather. It turns out it's just somebody walking home, and somebody who's left a light on. That's the whole book!"], ["Vera", "I've been using this to hold it down. I don't think I need to. You have it. It rustles."]])
 	g.give("globe_library")
 	g.tip(9.0)
 	await g.talk([["Vera", "The funny thing is, I don't remember making her up. The one who's walking. I think I just heard her go by."]])
 
 
 func _mavis(_id: String) -> void:
-	await g.talk([["Mavis", "I've got my ears in! I put them in specially! I can hear everything!"], ["You", "What's it like?"], ["Mavis", "There's a FRIDGE, dear. It's been humming all this time, and it's lovely, and nobody told me."], ["Mavis", "This was in the tea caddy. It's a bit flat, but I won't say."]])
+	await g.talk([["Mavis", "I've got my ears in! I put them in specially! I can hear everything!"], ["You", "What's it like?"], ["Mavis", "There's a FRIDGE, dear. It's been humming all this time, and it's lovely, and nobody told me."], ["Mavis", "I thought it was ALL the fridge, but some of it was this, in with the tea. It's flat, dear. I haven't said."]])
 	g.give("globe_choir")
 	g.tip(7.77)
 	await g.talk([["Mavis", "That one on the bottom, though. The low one. He knew all the words. I don't think there's anybody left alive that knows all the words."]])
@@ -321,7 +321,7 @@ func _hall9(_id: String) -> void:
 	await g.talk(["The door opens. It opens further than it's ever done.", "It's dark, and it's warm, and it smells of rain and wool. There's an arm. It goes back a long way. You can't see the shoulder. There's some weather in between.", "She doesn't wait to be asked. She goes in, and she gets under it, and turns around three times.", "The arm comes down. It comes down so slowly that you could have made a cup of tea.",
 		["Room 11", "..."], ["Room 11", "...oh, she's WARM..."], "It's quiet for such a long time that you think it's gone off.", ["Room 11", "...i did have one of these. they gave it to me. they said, you have it, i've got my coat..."], ["Room 11", "...is it still on? the light..."], ["You", "It's still on."], ["Room 11", "...then i'll just shut my eyes a minute..."]])
 	Sound.play("sleep", 0.0, 0.6)
-	await g.talk(["In.", "Out.", "You pull the door to, the way you do, so there's a bit of light left down the side.", "And under your feet, not in the hall, not in the motel, out past the fence that isn't there any more, as softly as anything that size has ever done anything:"])
+	await g.talk(["In.", "Out.", "You pull the door to, the way you do, so there's a bit of light left down the side.", "And under your feet, not in the hall, not in the motel, out past the fence that isn't there anymore, as softly as anything that size has ever done anything:"])
 	Sound.play("thud", -9.0, 0.4)
 	g.stage.shake = 0.15
 	await g.wait(1.6)
