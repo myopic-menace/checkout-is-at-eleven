@@ -113,11 +113,11 @@ func _ready() -> void:
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
-	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
+	# harder, doorsteps and errands are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "twists", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "mapped", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, twists, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, mapped, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
-		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
+	if some[0] in ["sticks", "pushing", "finds", "games", "twists", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "mapped", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps", "errands"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, twists, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, mapped, resting, clicking, strolling, calling, borrowed, harder, doorsteps, errands, valley]:
+		if only == "" and not part in [harder, doorsteps, errands] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
 	get_tree().quit(bad)
@@ -2143,6 +2143,82 @@ func clicking() -> void:
 		c.end(1.0, 0.0)
 		await frames(10)
 		await read_on()
+
+
+## The jobs that take you farther from the motel: their small games, played well, badly and not at all, and a tour that's got to keep up.
+func errands() -> void:
+	var was := Settings.level
+	for level in 4:
+		Settings.level = level
+		for how: String in ["well", "badly", "asleep"]:
+			var c: Mini = load("res://favors/cross.gd").Stop.new({})
+			add_child(c)
+			c.set_process(false)
+			var secs := 0.0
+			var think := 0.0
+			while not c.ended and secs < 200.0:
+				think -= 1.0 / 60
+				if think < 0.0 and how != "asleep":
+					think = 0.35 if how == "well" else 0.8
+					var worst := 0 if c.cars[0].calm + c.cars[0].far < c.cars[1].calm + c.cars[1].far else 1
+					if how == "badly" and randf() < 0.4: worst = 1 - worst
+					c.side = [-1, 1][worst]
+				c.step(1.0 / 60)
+				secs += 1.0 / 60
+			print("stop, level %d, %s: %.0f seconds, into its shell %d times" % [level, how, secs, c.hides])
+			check(c.ended and (secs < 50.0 if how != "asleep" else true) and (how != "well" or c.hides <= [1, 2, 4, 6][level]), "it gets across, on %d, played %s" % [level, how])
+			c.queue_free()
+			if how == "asleep": continue
+			c = load("res://favors/chips.gd").Rock.new({})
+			add_child(c)
+			c.set_process(false)
+			secs = 0.0
+			think = 0.0
+			var push := InputEventAction.new()
+			push.action = "g_use"
+			push.pressed = true
+			while not c.ended and secs < 200.0:
+				think -= 1.0 / 60
+				if think < 0.0 and c.slips < 3 and (c.v > 0.1 or absf(c.a) < 0.05 and absf(c.v) < 0.1 or how == "badly" and randf() < 0.012):
+					think = 0.9 if how == "well" else 0.5
+					c._input(push)
+				if how == "badly" and c.slips == 3 and c.fell == 0.0 and randf() < 0.003: c._input(push)
+				c.step(1.0 / 60)
+				secs += 1.0 / 60
+			print("rock, level %d, %s: %.0f seconds" % [level, how, secs])
+			check(c.ended and secs < (30.0 if how == "well" else 90.0), "the bag comes down, on %d, played %s" % [level, how])
+			c.queue_free()
+	Settings.level = was
+	await jump("rest")
+	G.flags["favors"] = {"tour": {"n": 2, "day": 0}}
+	g.story.town._part = ""
+	g.story.town.settle()
+	g.put_you(Vector3(10, 0, 43), 90)
+	await frames(30)
+	var p := g.place
+	check(p.folk.has("Bernice") and p.folk.has("Wendell") and p.folk.has("Hal"), "the tour's all there")
+	for to: Vector3 in [Vector3(56, 0, 40), Vector3(64.5, 0, 33), Vector3(79, 0, 49), Vector3(68.5, 0, 14), Vector3(89, 0, 34)]:
+		var bad_ := 0
+		var far := 0.0
+		var way := p.path(g.you.position, p.nearest_free(to))
+		check(way.size() > 1, "there's a way to %s" % to)
+		for q in way:
+			while (q - g.you.position).slide(Vector3.UP).length() > 0.1:
+				g.you.position += ((q - g.you.position) * Vector3(1, 0, 1)).limit_length(4.6 / 60)
+				await frames(1)
+				for who: String in ["Bernice", "Wendell", "Hal"]:
+					far = maxf(far, p.folk[who].position.distance_to(g.you.position))
+					if p.hits(p.folk[who].position, 0.02): bad_ += 1
+		await frames(120)
+		var near: bool = ["Bernice", "Wendell", "Hal"].all(func(who: String) -> bool: return p.folk[who].position.distance_to(g.you.position) < 5.6)
+		check(near and far < 14.0 and bad_ < 20, "they keep up as far as %s (%.1f behind at most, %d times in a wall)" % [to, far, bad_])
+	g.put_you(Vector3(12, 0, 42), 0) # and off you go on the map
+	await frames(30)
+	check(p.folk.Hal.position.distance_to(g.you.position) < 5.0, "and they catch up")
+	g.story.town._part = ""
+	g.story.town.settle()
+	await frames(10)
+	check(p.folk.Hal.position.distance_to(g.you.position) < 5.0, "and stay there, when the time of day moves on")
 
 
 func resting() -> void:

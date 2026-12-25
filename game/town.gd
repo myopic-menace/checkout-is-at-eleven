@@ -490,7 +490,9 @@ func _inch() -> void:
 
 func tick(dt: float) -> void:
 	_breath += dt
-	if p and is_instance_valid(p) and g.place == p: strolls.tick(dt)
+	if p and is_instance_valid(p) and g.place == p:
+		strolls.tick(dt)
+		s.favors.tick(dt)
 	if G.step_id == "room7" and g.busy == 0 and not G.flags.has("inch") and not G.did("pool_inch") and not s.rounds.sandbox.on() and p and g.place == p and g.you.position.distance_to(Vector3(31, 0, 26)) < 8.0: _inch()
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
