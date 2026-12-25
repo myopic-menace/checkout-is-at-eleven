@@ -305,7 +305,7 @@ func _heat(_id: String) -> void:
 
 func _static(_id: String) -> void:
 	await g.talk([["Dad", "Mind the cat."], "You mind the cat. You start at the top, and do it in circles. He crackles. Every hair on your arm's trying to join in.", ["Dad", "Ha! Ha ha! It's building up! It's building UP, kiddo! Stand well b-"]])
-	Sound.play("static", 0.0, 0.8)
+	Sound.play("crackle", 0.0, 0.8)
 	await g.ui.fade(1.0, 0.08, Color("fffbe0"))
 	put_right("static")
 	await g.ui.fade(0.0, 0.5)

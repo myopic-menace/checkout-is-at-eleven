@@ -61,7 +61,7 @@ func evening() -> Array:
 		{"id": "up", "cart": false, "goal": "See who's whispering", "sub": "It's past five. There's somebody outside your door. There are several somebodies.", "at": "@Pim", "hour": 17.4, "do": _caught},
 		{"id": "rota", "cart": false, "goal": "Read what's on the wall", "sub": "It's behind the desk. It's always had a coat hung on it.", "at": "rota", "verb": "Read it", "do": _rota},
 		{"id": "form", "cart": false, "goal": "Talk to Maureen", "sub": "She's got something behind her back.", "at": "@Maureen", "do": _form},
-		{"id": "supper", "cart": false, "goal": "Sit down", "sub": "They've put the tables out, in the road. There's a chair with your name on it.", "at": "seat", "verb": "Sit down", "hour": 19.4, "do": _supper},
+		{"id": "supper", "cart": false, "goal": "Sit down", "sub": "They've put tables out in the road. One chair's got your name on it.", "at": "seat", "verb": "Sit down", "hour": 19.4, "do": _supper},
 		{"id": "night", "cart": false, "goal": "Go to bed", "sub": "You didn't wash up. They wouldn't let you see the sink.", "at": "yourbed", "verb": "Have a look", "hour": 21.5, "do": _fold},
 		{"id": "hall", "place": "hall", "goal": "Say goodnight to Room 11", "sub": "Down the hall. Keep going.", "at": "door11", "verb": "Knock", "do": _hall},
 		{"id": "bye", "goal": "Go and see Maureen", "sub": "It's twenty past eleven. In the MORNING.", "at": "@Maureen", "hour": 11.35, "do": _bye}]

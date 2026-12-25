@@ -47,11 +47,13 @@ func build() -> void:
 	being("The Foreman", 50.6, 27.4, 40, 1.2)
 	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {}, {"id": "wheel%d" % i, "name": "A squeaky wheel", "fix": true, "solid": true, "look": ["Eek. Eek. Eek. It's not even connected to anything.", "Eek. It's doing it as quietly as it can. That's what's so awful.", "Eek... eek... It's holding the next one in. ...EEK."][i]}); p.things["wheel%d" % i].reach = 2.6
 	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {"loud": 0}, {"id": "hushed%d" % i, "name": "A wheel", "free": true, "look": "Nothing. Not a peep. It's glowing with it."}).visible = false
+	var lamps := [Vector2(88, 48), Vector2(74, 44), Vector2(62, 48), Vector2(48, 40), Vector2(34, 30), Vector2(20, 46), Vector2(18, 62), Vector2(58, 28), Vector2(88, 22)]
+	for q: Vector2 in lamps: add("lamppost", q.x, q.y, 0, {}, {"solid": true})
 	for i in 26:
 		var x := 17.0 + fmod(i * 23.7, 72.0)
 		var z := 20.0 + fmod(i * 13.1, 44.0)
+		if lamps.any(func(q: Vector2) -> bool: return q.distance_to(Vector2(x, z)) < 2.6): continue
 		if i != 2 and Vector2(x, z).distance_to(Vector2(84, 60)) > 7.0 and Vector2(x, z).distance_to(Vector2(48, 25)) > 9.0 and Vector2(x, z).distance_to(Vector2(64, 58)) > 9.0: add("d_pillowblock", x, z, i * 37, {"n": i, "w": 1.8 + (i % 4) * 0.7}, {"solid": true})
-	for i in 9: add("lamppost", [88, 74, 62, 48, 34, 20, 18, 58, 88][i], [48, 44, 48, 40, 30, 46, 62, 28, 22][i], 0, {}, {"solid": true})
 	for i in 3: add("bush", 80.6 + i * 1.6, 53.0 - i * 0.4, i * 90, {}, {"solid": true})
 	add("d_bench", 66.6, 57.0, 200, {}, {"id": "hide", "name": "The hide", "solid": true}); p.things["hide"].reach = 2.2
 	add("hedge", 66.6, 59.0, 0, {}, {"solid": true}); add("bush", 64.0, 58.4, 0, {}, {"solid": true}); add("bush", 69.2, 58.4, 0, {}, {"solid": true})

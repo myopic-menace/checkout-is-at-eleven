@@ -77,7 +77,18 @@ const ALL := [
 	["chair", 3, 5, "Reggie", "I bade it good morning. It had the manners not to get up."],
 	["chair", 4, 5, "Burt", "It did MY room. I've got no complaints. I've told it so. In writing."],
 	["chair", 4, 5, "Otis", "I know everybody's step. That one's got four, and it's in a good mood."],
-	["chair", 4, 5, "June", "Turndown: prompt. Swan: assured. I didn't see who. I don't wish to be told."]]
+	["chair", 4, 5, "June", "Turndown: prompt. Swan: assured. I didn't see who. I don't wish to be told."],
+	["cross", 1, 1, "Flo", "I've crossed whole COUNTRIES faster than that, and I kept stopping for pie."],
+	["cross", 1, 2, "Lou", "It's a protected species. So's the bus driver, by the look of things."],
+	["cross", 2, 2, "June", "It's moved. I had to sit down. I was sitting down."],
+	["cross", 2, 2, "Bev", "I've sent sandwiches over, hon. One of them's just lettuce. That one's not for Burt."],
+	["chips", 1, 2, "Doris", "It hums at night, dear, that machine. I think it's pleased with itself."],
+	["chips", 1, 2, "Bev", "They all come in here and order toast, hon, and then they look out of the window at the laundry."],
+	["chips", 2, 2, "Burt", "Don't tell the others I'm going. I'll just be passing."],
+	["tour", 1, 2, "Mae", "Three people looked in at the kitchen window. One of them clapped. I was only peeling."],
+	["tour", 2, 4, "Lou", "That's a lot of people following you. You don't have food on you, have you?"],
+	["tour", 2, 4, "Gil", "Look at them GO! That's six dollars, walking around!"],
+	["tour", 3, 4, "Doris", "There's a man watching the washers, dear. He clapped."]]
 
 
 ## And what's come of it since: somebody else, some days after it was over. Each of them once. New ones go on the end of these too.
@@ -122,4 +133,13 @@ const SINCE := [
 	["box", 3, "Gil", "There's a new one in the box! I can't tell you! It's got WHEELS!"],
 	["chair", 1, "Maureen", "It did my office, love. It put the pens in order. I hadn't known they had one."],
 	["chair", 3, "Walt", "I've made a stool. It's only small. It follows the chair around."],
-	["chair", 5, "Dr. Lindqvist", "It has been leaving me two swans. I have not asked. I think I have been promoted."]]
+	["chair", 5, "Dr. Lindqvist", "It has been leaving me two swans. I have not asked. I think I have been promoted."],
+	["cross", 1, "Gil", "I'm taking bets on what it had for LUNCH! It's lettuce! It's always been lettuce! I'm RUINED!"],
+	["cross", 2, "The Driver", "It's got its own seat. It takes from here to the edge of town to climb up on it."],
+	["cross", 3, "June", "I've seen it four times now. It holds up. Five stars, and a leaf."],
+	["chips", 1, "Leon", "I went by... for a run. There's another one stuck. I didn't look. I looked."],
+	["chips", 2, "Burt", "Delaware wrote back. They've got one, too."],
+	["chips", 4, "Kit", "I've been not wanting an old bike since Friday. Somebody just left one out."],
+	["tour", 1, "Walt", "I've had to put a rail up, by the rock. It gets a lot of leaning."],
+	["tour", 2, "Bev", "There were nine of them in for pie, hon. They took a picture of the napkins."],
+	["tour", 4, "Gil", "Bernice wrote! She's bringing her SISTER! We're going to need another rock!"]]

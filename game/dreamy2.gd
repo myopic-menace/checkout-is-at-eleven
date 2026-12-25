@@ -157,7 +157,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"d_giantbed":
 			m.size = v(30, 9, 32)
 			m.soft(v(0, 2.0, 2), v(34, 5.0, 36), 1.6, Color("e8dcc8"), 15, 0.03, 8, 24).box(v(0, 6, -17), v(37, 15, 1.6), Color("6a3424"), 1).soft(v(0, 13.4, -17), v(38, 1.6, 2.2), 0.7, Color("8a4a30"), 1)
-			m.at(v(-8, 6.4, -10), v(-12, 4, 0)).soft(v(0, 0, 0), v(14, 5.0, 10), 2.4, Color("fff6e8"), 15, 0.08, 10, 20).at().at(v(8.6, 6.6, -10), v(-14, -5, 0)).soft(v(0, 0, 0), v(14, 5.0, 10), 2.4, Color("fff6e8"), 15, 0.08, 10, 20).at()
+		"d_giantpillow": m.at(v(0, 0, 0), v(-12, 4 if n == 0 else -5, 0)).soft(v(0, 0, 0), v(14, 5.0, 10), 2.4, Color("fff6e8"), 15, 0.08, 10, 20).at()
+		"d_giantquilt":
 			for x in 6: # a quilt, with somebody very large under it
 				for z in 4:
 					var h := 5.4 + 3.6 * exp(-pow((x - 2.5) / 1.7, 2)) + (1.6 if z == 1 else 0.0)
@@ -226,7 +227,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 26: m.ball(v(sin(i * 2.4) * (0.4 + (i % 5) * 0.34), 0.5 + (i % 9) * 0.42, cos(i * 2.4) * (0.4 + (i % 5) * 0.34)), Vector3.ONE * (0.55 + (i * 7 % 5) * 0.12), Color("e8d4dc"), 0, 0.12)
 		"d_shaker":
 			m.size = v(2, 5, 2)
-			m.cyl(v(0, 0, 0), 1.2, 0.85, 3.4, Color("b8d0e0"), 0, 0.12, 14).cyl(v(0, 0.1, 0), 1.23, 1.05, 1.9, WHITE if o.get("t", "S") == "S" else Color("4a4040"), 12, 0.05, 14).cyl(v(0, 3.4, 0), 0.95, 0.75, 0.8, Color("b0b8c0"), 0, 0.1, 14).ball(v(0, 4.2, 0), v(0.75, 0.3, 0.75), Color("c8d0d8"), 0, 0.1).say(v(0, 2.5, 1.05), v(0, 0, 0), o.get("t", "S"), 1.3, INKY)
+			m.cyl(v(0, 0, 0), 1.2, 0.85, 3.4, Color("b8d0e0"), 0, 0.12, 14).cyl(v(0, 0.1, 0), 1.23, 1.05, 1.9, WHITE if o.get("t", "S") == "S" else Color("4a4040"), 12, 0.05, 14).cyl(v(0, 3.4, 0), 0.95, 0.75, 0.8, Color("b0b8c0"), 0, 0.1, 14).ball(v(0, 4.2, 0), v(0.75, 0.3, 0.75), Color("c8d0d8"), 0, 0.1).say(v(0.7, 2.5, 0.7), v(0, 45, 0), o.get("t", "S"), 1.3, INKY)
 		# ---- the dog
 		"d_letter":
 			m.size = v(3.6, 6, 1)
@@ -294,7 +295,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 16: m.ball(v(-w * 0.28 + fmod(i * 7.7, w * 0.56), h * (0.3 + fmod(i * 0.37, 0.5)), 0.0), v(0.16, 0.16, 0.06), GOLD, 0, 1.6)
 			for x: float in [-1.0, 1.0]:
 				m.cyl(v(x * w / 2, 0, 0.8), 1.3, 1.1, h, Color("c89a3a"), 17, 0.08, 14).ball(v(x * w / 2, h + 0.8, 0.8), v(1.5, 1.3, 1.5), GOLD, 0, 0.3)
-			for i in 24: m.ball(v(-w / 2 + i * w / 23.0, 0.75, 19.3), v(0.32, 0.26, 0.22), Color("fff0b0"), 0, 1.5)
+			for i in 24: m.ball(v(-w * 0.45 + i * w * 0.9 / 23.0, 0.75, 19.3), v(0.32, 0.26, 0.22), Color("fff0b0"), 0, 1.5)
 			m.light(v(-w * 0.25, 9, 6), Color("ffdca0"), 5.0, 20.0).light(v(w * 0.25, 9, 6), Color("ffdca0"), 5.0, 20.0)
 		"d_box":
 			m.size = v(4, 6, 2)

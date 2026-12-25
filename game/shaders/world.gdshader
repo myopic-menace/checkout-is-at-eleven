@@ -28,6 +28,7 @@ void fragment() {
 	float away = indoors > 0.0 && world_at.y < 500.0 ? indoors * (1.0 - at_home()) : 0.0;
 	float dim = away > 0.0 ? held_back(seen) : 1.0;
 	if (world_at.y > 2.62) seen = max(seen, open_sky);
+	seen = max(seen, open_sky * smoothstep(0.97, 1.0, at.x)); // and past the edge of town, over the Gap
 	seen = mix(seen, dim, away);
 	if (world_at.y > 500.0 || world_at.y < -4.0) seen = 1.0; // portraits live far above the world, and clouds a long way under it
 	c = mix(c, flash.rgb, flash.a);

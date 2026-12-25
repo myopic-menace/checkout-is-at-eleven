@@ -67,7 +67,7 @@ static func deal(k: String, n: int) -> Mini:
 		"ease":
 			o["rounds"] = [["The shoulder", 0.86], ["The elbow", 0.76], ["That one finger", 0.68]].slice(0, 2 + mini(n / 2, 1))
 			return Small3.Ease.new(o)
-	o.merge({"rival": "The Machine", "asked": Gameshow.ASKED, "quips": ["BEEP. That was me.", "I am a box, and I knew that.", "I have been here since 1981. I've had time.", "BEEP BEEP.", "I do not have a thumb. Think about that."],
+	o.merge({"rival": "The Machine", "crowd": "guests", "asked": Gameshow.ASKED, "quips": ["BEEP. That was me.", "I am a box, and I knew that.", "I have been here since 1981. I've had time.", "BEEP BEEP.", "I do not have a thumb. Think about that."],
 		"cheers": ["CORRECT. I'm flashing.", "YES. A little light's come on.", "RIGHT. I'd clap.", "CORRECT. Tell nobody.", "YES. I felt that in my coin slot."], "jump": "ELEVEN. ...I was adding something up."})
 	return Buzz.new(o)
 
@@ -192,5 +192,4 @@ class Page extends Mini:
 			var says := "Best %d" % b if b > 0 else "New"
 			text(Vector2(r.end.x - 18 - Kit.bold.get_string_size(says, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, r.position.y + 38), says, 24, UI.AMBER if b > 0 else UI.TEAL, Kit.bold)
 		middle(Vector2(size.x / 2, size.y / 2 + 234), Cabinet.ALL[ids[at]][1] if can(at) else "You'll know it when you've dreamed it.", 26, UI.TEXT)
-		middle(Vector2(size.x / 2, a.end.y - 28), "%s  choose     %s     %s  close" % [Controls.key("move"), "%s  play" % Controls.key("use") if can(at) else "", Controls.key("back")] if can(at) else "%s  choose     %s  close" % [Controls.key("move"), Controls.key("back")], 22, UI.DIM)
 		for i in 160: draw_line(Vector2(a.position.x, a.position.y + i * 4 + 2), Vector2(a.end.x, a.position.y + i * 4 + 2), Color(0, 0, 0, 0.1)) # it's an old screen

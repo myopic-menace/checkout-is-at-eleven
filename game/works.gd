@@ -69,7 +69,6 @@ class List extends Mini:
 		var s: float = o.f.stars()
 		text(x + Vector2(0, 338), "How the motel's doing", 23, UI.DIM)
 		for i in 5: Works.star(self, x + Vector2(30 + i * 62, 384), 26, clampf(s - i, 0, 1))
-		middle(Vector2(size.x / 2 + 250, a.end.y - 20), "%s  choose     %s  close" % [Controls.key("move"), Controls.key("back")], 21, UI.DIM)
 
 
 static func star(c: CanvasItem, at: Vector2, r: float, k: float) -> void:
@@ -97,6 +96,7 @@ class Paint extends Mini:
 	var _auto := 0.0
 	var _hiss := 0.0
 
+	func party() -> Array: return ["dot", Color(o.get("c", "2a7a72"))]
 	func begin() -> void: wet.resize(W * H)
 
 	func auto() -> void:
@@ -190,6 +190,7 @@ class Dive extends Mini:
 	var words := ""
 	const WHO := ["Leon", "June", "Doris"]
 
+	func party() -> Array: return ["suds", Color("c8f4ff")]
 	func auto() -> void: _press()
 
 	func _input(e: InputEvent) -> void:
@@ -363,6 +364,7 @@ class Rush extends Mini:
 			seats[on] = null
 			fed += 1
 			_say(YES[fed % YES.size()])
+			puff(seat(on) + Vector2(0, 40), Color("ffe08a"), 9, "star")
 			Sound.play("chime", -8.0, 0.9 + (fed % 5) * 0.07)
 			_next(0)
 
@@ -532,4 +534,3 @@ class Guests extends Mini:
 			draw_rect(c, Color("fff6e0"))
 			draw_circle(c.position + Vector2(205, 4), 6, Color("3a7ab0"))
 			para(Kit.hand, c.position + Vector2(20, 40), q.note, HORIZONTAL_ALIGNMENT_LEFT, 372, 22, -1, Color("3a2430"))
-		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look around     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("c8a888"))

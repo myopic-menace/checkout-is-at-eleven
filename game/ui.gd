@@ -52,6 +52,7 @@ var _asked := 9.0 # seconds since the question was put
 var _options: Array = []
 var extra: Array = [] # and for a side job, where that is
 var target: Variant = null # where the goal is, on screen
+var next: Variant = null # and where to go first, in a dream with more than one floor
 var stage: Stage
 var today_box: PanelContainer
 var _today := 0.0 # how much longer it's up
@@ -138,20 +139,24 @@ func _ready() -> void:
 	today_box.modulate.a = 0.0
 	today_box.visible = false
 	add_child(today_box)
-	hints = words("", 24, AMBER)
+	hints = words("", 20, AMBER)
 	hints.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	hints.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9)) # it's often over a sunny pavement
 	hints.add_theme_constant_override("outline_size", 9)
 	_place(hints, [0, 1, 1, 1], [0, -112, 0, -78])
-	prompt = panel(Color(0.06, 0.035, 0.09, 0.9), Color(0.48, 0.91, 0.85, 0.6), 7)
-	prompt_label = words("", 21)
+	prompt = panel(Color(0.06, 0.035, 0.09, 0.9), Color(0.48, 0.91, 0.85, 0.35), 4)
+	(prompt.get_theme_stylebox("panel") as StyleBoxFlat).set_border_width_all(1)
+	for side: Side in [SIDE_LEFT, SIDE_RIGHT]: prompt.get_theme_stylebox("panel").set_content_margin(side, 9)
+	prompt_label = words("", 17)
 	prompt.add_child(prompt_label)
 	add_child(prompt)
 	prompt.visible = false
-	tool_box = panel(Color(0.085, 0.055, 0.12, 0.82), LINE, 8)
-	_place(tool_box, [1, 1, 1, 1], [-20, -66, -20, -22])
+	tool_box = panel(Color(0.085, 0.055, 0.12, 0.82), LINE, 5)
+	(tool_box.get_theme_stylebox("panel") as StyleBoxFlat).set_border_width_all(1)
+	for side: Side in [SIDE_LEFT, SIDE_RIGHT]: tool_box.get_theme_stylebox("panel").set_content_margin(side, 11)
+	_place(tool_box, [1, 1, 1, 1], [-20, -54, -20, -20])
 	tool_box.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	tool_label = words("", 21)
+	tool_label = words("", 18)
 	tool_box.add_child(tool_label)
 	tool_box.visible = false
 	toasts = VBoxContainer.new()
@@ -216,7 +221,7 @@ func _ready() -> void:
 
 ## The things said and wanted, at whatever size they've picked. The rest of "bigger words" is the whole picture's.
 func _sizes() -> void:
-	for q: Array in [[goal_label, 22], [goal_sub, 19], [hints, 24], [prompt_label, 21], [tool_label, 21], [talk_name, 24], [talk_text, 27], [talk_more, 19]]:
+	for q: Array in [[goal_label, 22], [goal_sub, 19], [hints, 20], [prompt_label, 17], [tool_label, 18], [talk_name, 24], [talk_text, 27], [talk_more, 19]]:
 		q[0].add_theme_font_size_override("font_size", px(q[1]))
 	goal_label.custom_minimum_size.x = 356 if not Settings.huge else 410
 	goal(goal_label.text, _goal_words)
@@ -250,6 +255,7 @@ func _make_talk() -> void:
 	v.add_child(choices)
 	talk_more = words("", 19, DIM)
 	talk_more.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	talk_more.draw.connect(_draw_more)
 	v.add_child(talk_more)
 	talk.visible = false
 
@@ -276,6 +282,8 @@ func say(who: String, text: String, alias := "") -> void:
 	for c in choices.get_children():
 		c.queue_free()
 	talk_more.text = ""
+	talk_more.visible = true
+	talk_more.queue_redraw()
 
 
 func finish_line() -> void:
@@ -283,12 +291,21 @@ func finish_line() -> void:
 	talk_text.visible_characters = -1
 	if not _asking:
 		talk_more.text = _next_words()
+		talk_more.queue_redraw()
 
 
 func _next_words() -> String:
-	if _asking: return "%s  %s" % [Controls.key("back"), "never mind"] if _out != -1 else ""
-	var long := Said.lines.size() > 12 and not G.did("told_hurry") # they might like to know
-	return "%s  next%s" % [Controls.key("use"), ", or hold it down to hurry" if long else ""]
+	if _asking: return ""
+	var so_far := Said.lines.size() # which button's soon learned, and after that there's only a small mark
+	if so_far > 12 and so_far < 60 and not G.did("told_hurry"): return "Hold %s to hurry" % Controls.key("use")
+	return "%s  next" % Controls.key("use") if so_far <= 6 else ""
+
+
+## They've finished, and there's more.
+func _draw_more() -> void:
+	if _asking or not _full or talk_more.text != "": return
+	var at := Vector2(talk_more.size.x - 10, talk_more.size.y - 12)
+	talk_more.draw_colored_polygon(PackedVector2Array([at + Vector2(-7, -5), at + Vector2(7, -5), at + Vector2(0, 5)]), DIM)
 
 
 func line_done() -> bool:
@@ -305,7 +322,7 @@ func ask(options: Array, out := -1) -> void:
 	_options = options
 	talk.visible = true
 	finish_line()
-	talk_more.text = _next_words()
+	talk_more.visible = false
 	_choice = 0
 	for c in choices.get_children():
 		c.queue_free()
@@ -618,6 +635,9 @@ func _process(dt: float) -> void:
 	saved = maxf(0.0, saved - dt)
 	_saved.modulate.a = minf(1.0, saved * 2.0)
 	leave.text = "%s  %s" % [Controls.key("back"), Game.me.game_on.way_words()] if Game.me and Game.me.way_out() else ""
+	if leave.text != "": # there to begin with, and again if it's all taking a while
+		var on := Game.me.game_on.t
+		leave.modulate.a = clampf(7.0 - on, 0.0, 1.0) if on < 40.0 else clampf(on - 40.0, 0.0, 1.0)
 	_hurry(dt)
 	if talk.visible and not _full:
 		_breath -= dt
@@ -653,7 +673,7 @@ func _process(dt: float) -> void:
 		goal_box.size.y = 0
 	var low := -60.0
 	if talk.visible: low = minf(low, talk.global_position.y - size.y - 14.0)
-	elif hints.text != "" and hints.is_visible_in_tree() and size.x / 2 - Kit.ui.get_string_size(hints.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x / 2 < 450.0: low = hints.offset_top - 8.0 # there's something being said along there
+	elif hints.text != "" and hints.is_visible_in_tree() and size.x / 2 - Kit.ui.get_string_size(hints.text, HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x / 2 < 450.0: low = hints.offset_top - 8.0 # there's something being said along there
 	var news := Vector2.ZERO # how big it all is
 	for c: Control in toasts.get_children(): news = Vector2(maxf(news.x, c.size.x), news.y + c.size.y + 6.0)
 	var over_it := false # and it keeps off whatever there is to press, down in that corner
@@ -702,10 +722,16 @@ func clear_of(c: Control, before := []) -> void:
 func _draw_arrow() -> void:
 	if talk.visible or over.get_child_count() > 0 or size.x < 200.0 or size.y < 200.0:
 		return
+	if not arrowed(): return
 	for at: Vector3 in extra: _point(at, PINK)
 	if target != null and goal_box.visible: _point(target, AMBER)
 
 
+## Whether there's an arrow. Some would sooner go by the map, and where there's no map there's an arrow whatever they said.
+static func arrowed() -> bool: return Settings.arrow or G.place != "town"
+
+
+## Straight at it, from where you are, whatever's in between.
 func _point(at: Vector3, col: Color) -> void:
 	var p := stage.to_screen(at)
 	var r := Rect2(Vector2(70, 90), size - Vector2(140, 170))
@@ -716,9 +742,9 @@ func _point(at: Vector3, col: Color) -> void:
 		_arrow.draw_colored_polygon(tri, col)
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 	else:
-		var c := size / 2
-		var d := Way.toward(stage, at, p - c)
-		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
+		var c := stage.to_screen(Game.me.you.position + Vector3(0, 0.7, 0)).clamp(r.position + Vector2(20, 20), r.end - Vector2(20, 20))
+		var d := (p - c).normalized()
+		var k := minf((r.end.x - c.x if d.x > 0.0 else c.x - r.position.x) / maxf(absf(d.x), 0.001), (r.end.y - c.y if d.y > 0.0 else c.y - r.position.y) / maxf(absf(d.y), 0.001))
 		var q := c + d * k + d * sin(t * 4.0) * 4.0
 		if today_box.visible and today_box.get_rect().grow(22.0).has_point(q): q.y = today_box.get_rect().end.y + 26.0
 		var s := d.orthogonal() * 15

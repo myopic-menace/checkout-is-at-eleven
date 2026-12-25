@@ -15,12 +15,12 @@ func begin() -> void:
 	var far: Array = After.so_far(s) if not G.flags.has("sandbox") else []
 	for q: Array in far.slice(maxi(0, far.size() - 3)): lines.append(q[0])
 	if G.flags.has("sandbox"): lines.append("Just the motel, day %d. Nobody's checked out who wasn't meant to." % (int(G.flags.get("rested", 0)) + 1))
-	elif int(G.flags.get("rested", 0)) > 0: lines.append("That was all a while ago. You've done %d more day%s since." % [int(G.flags.rested), "" if int(G.flags.rested) == 1 else "s"])
-	elif far.is_empty(): lines.append("You'd only just started. You've got a cart, and it squeaks.")
+	elif int(G.flags.get("rested", 0)) > 0: lines.append("You've done %d more day%s since." % [int(G.flags.rested), "" if int(G.flags.rested) == 1 else "s"])
+	elif far.is_empty(): lines.append("You'd only just started.")
 	for i in range(G.said.size() - 1, -1, -1): # the last thing anybody else said
 		var q: Array = G.said[i]
 		if q[0] in ["", "You", "News", G.called] or str(q[1]).length() > 150: continue
-		lines.append("The last thing you heard was %s: \"%s\"" % [q[0], q[1]])
+		lines.append("%s said, \"%s\"" % [q[0], q[1]])
 		break
 
 
@@ -38,7 +38,7 @@ func _input(e: InputEvent) -> void:
 func _draw() -> void:
 	frame("Where were we?", "%s to get on with it" % Controls.key("use"))
 	var s: Story = o.story
-	text(area.position + Vector2(26, 86), "You've been away %d days. It's day %d here, and it's %s." % [int(o.days), G.day + int(G.flags.get("rested", 0)), s.clock().split("  ")[-1].strip_edges()], 23, UI.DIM)
+	text(area.position + Vector2(26, 86), "Away %d days. Here it's day %d, %s." % [int(o.days), G.day + int(G.flags.get("rested", 0)), s.clock().split("  ")[-1].strip_edges()], 23, UI.DIM)
 	var y := area.position.y + 132.0
 	for l: String in lines:
 		para(Kit.ui, Vector2(area.position.x + 26, y), l, HORIZONTAL_ALIGNMENT_LEFT, 828, 24, 3, UI.TEXT)

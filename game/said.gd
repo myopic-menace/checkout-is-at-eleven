@@ -47,7 +47,7 @@ func step(dt: float) -> void:
 
 
 func _draw() -> void:
-	frame("What was said", "%s: back up and down     %s: close" % [Controls.key("move"), Controls.key("back")])
+	frame("What was said", "")
 	var r := Rect2(area.position + Vector2(24, 64), Vector2(832, 410))
 	if lines.is_empty():
 		middle(r.get_center(), "Nothing yet. Enjoy it while it lasts.", 23, UI.DIM)

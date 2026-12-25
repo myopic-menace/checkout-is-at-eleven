@@ -167,7 +167,7 @@ func _lean() -> Array:
 func _cross() -> Array:
 	_alone(Vector3(47, 0, 33), 13.0)
 	var l: Array[Node3D] = []
-	for i in 2: l.append(_put("hw_shoe", 49.3 + i * 0.36, 35.8, 200, {"n": i}, {"s": 1.35}))
+	for i in 2: l.append(_put("hw_shoe", 49.3 + i * 0.26, 35.8, 200, {"n": i}, {"s": 0.85}))
 	_look(47.0, 35.2, 8.5)
 	var turn := func(a: float) -> Callable: return func() -> void:
 		Sound.play("squeak", -12.0, 1.3)

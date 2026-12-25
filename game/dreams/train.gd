@@ -79,10 +79,12 @@ func after(id: String) -> void:
 			p.glow = 0.5
 			if g.place == p: g.stage.relight()
 		"train_driver":
-			if p.things.has("@The Eleventh Sheep"): p.remove("@The Eleventh Sheep")
+			lines["@The Eleventh Sheep"] = [[["The Eleventh Sheep", "After y... No. I'm coming. I'm right behind you."]]]
+			if g.place != p: being("The Eleventh Sheep", 10.4, 22.4, 20, 1.0)
 		"train_jumped": being("The Eleventh Sheep", 10.4, 21.6, 60, 1.0)
 		"train_count":
 			_pace = 0.0
+			_line_up(26.6, 2.0)
 			being("The Eleventh Sheep", 13.4, 22.0, 20, 1.0)
 			node("bed").visible = true
 	if id.begins_with("train_lamps:"):
@@ -98,9 +100,63 @@ func tick(dt: float) -> void:
 		q[1] = fposmod(q[1] - dt * _pace * q[2], LONG)
 		var n: Node3D = q[0]
 		n.position.x = q[1] - 8.0
+	if G.step_id == "train_count" and g.place == p and g.busy == 0 and g.robot == null: _after_you(dt)
 	if _pace > 1.0:
 		g.stage.shake = maxf(g.stage.shake, 0.015)
 		if fmod(_t, 1.36) < dt: Sound.play("tick", -20.0, 0.5)
+
+
+var _tail: Array = [] # who's behind you, nearest first
+var _been: Array[Vector3] = [] # and where you've been
+
+
+## The Driver's on your heels, and everybody you go past joins on. They've never been counted all the way before.
+func _after_you(dt: float) -> void:
+	if _tail.is_empty(): _tail = ["@The Eleventh Sheep"]
+	if _been.is_empty() or _been[-1].distance_to(you()) > 0.3: _been.append(you())
+	for i in range(5, 0, -1):
+		var id := "sheep%d" % i
+		if not id in _tail and you().x < at(id).x - 1.5:
+			_tail.append(id)
+			Sound.play("baa", -14.0, 0.8 + i * 0.09)
+	for i in _tail.size():
+		var n := node(_tail[i])
+		var far := 3.4 + i * 1.7
+		var to := n.position * Vector3(1, 0, 1)
+		var was := you()
+		for k in range(_been.size() - 1, -1, -1):
+			far -= was.distance_to(_been[k])
+			was = _been[k]
+			if far <= 0.0:
+				to = was
+				break
+		_trot(n, to, dt, i)
+		p.things[_tail[i]].at = n.position * Vector3(1, 0, 1)
+
+
+func _trot(n: Node3D, to: Vector3, dt: float, i: int) -> void:
+	var d := (to - n.position) * Vector3(1, 0, 1)
+	var at_ := n.position * Vector3(1, 0, 1)
+	if d.length() > 0.15:
+		at_ += d.limit_length(dt * maxf(4.0, d.length() * 3.0))
+		n.rotation.y = lerp_angle(n.rotation.y, atan2(d.x, d.z), minf(1.0, dt * 8.0))
+	n.position = at_ + Vector3(0, absf(sin(_t * 9.0 + i)) * 0.22 if d.length() > 0.4 else 0.0, 0)
+
+
+## In order, along the carriage, looking at the sofa.
+func _line_up(x: float, apart: float) -> void:
+	for i in 5:
+		var id := "sheep%d" % (i + 1)
+		var n := node(id)
+		var to := Vector3(x + i * apart, 0, 21.9)
+		p.things[id].at = to
+		if g.place != p or g.robot:
+			n.position = to
+			continue
+		if n.position.x > to.x + 9.0: n.position = Vector3(to.x + 9.0, 0, 20.0)
+		n.create_tween().tween_property(n, "rotation:y", deg_to_rad(-90.0), 0.4)
+		var from := n.position * Vector3(1, 0, 1)
+		n.create_tween().tween_method(func(k: float) -> void: n.position = from.lerp(to, k) + Vector3(0, absf(sin(k * PI * 4.0)) * 0.25, 0), 0.0, 1.0, 1.4)
 
 
 func _dotty(_id: String) -> void:
@@ -280,7 +336,7 @@ class Nod extends Mini:
 
 func _count(_id: String) -> void:
 	Sound.play("baa", -2.0, 1.4)
-	await g.talk([["Dotty", "Who's this? This one's got a hat on. I can feel a hat."], ["You", "Dotty, take your mask off, and count."], ["Dotty", "I'll go straight off, dear."], ["You", "Go on. I'll sit here."], "She pushes the mask up. She's got very blue eyes. The sheep line up along the hallway, and nobody pushes.",
+	await g.talk([["Dotty", "Who's this? This one's got a hat on. I can feel a hat."], ["You", "Dotty, take your mask off, and count."], ["Dotty", "I'll go straight off, dear."], ["You", "Go on. I'll sit here."], _line_up.bind(15.4, 1.5), "She pushes the mask up. She's got very blue eyes. The sheep line up along the hallway, and nobody pushes.",
 		"You sit where you can see. It's only sheep. It's only sheep, going over a sofa, one after another, and it's so warm in here."])
 	if g.robot == null: await g.play(Nod.new({}))
 	else: await g.talk([["Dotty", "One. Two. In the hat, very smart. Three. Oh, well JUMPED."], ["Dotty", "Four... five... mmm... sixsev..."]])
@@ -298,11 +354,12 @@ func _count(_id: String) -> void:
 
 ## The one everybody's been waiting for, the sheep most of all. The hat hasn't been told.
 func _jump() -> void:
+	if p.things.has("@The Eleventh Sheep"): p.remove("@The Eleventh Sheep") # it's gone around to the far side, for a run at it
 	if g.robot: return
 	var sofa := Vector3(7.4, 0, 21.4)
 	var lands := Vector3(10.3, 0, 21.4)
-	if minf(you().distance_to(sofa), you().distance_to(lands)) < 4.0: await g.walk(g.you, Vector3(14.6, 0, 22.4), 5.0)
-	if g.cart.position.distance_to(lands) < 4.0 or g.cart.position.distance_to(sofa) < 4.0: g.cart.position = Vector3(16.4, 0, 21.0)
+	if minf(you().distance_to(sofa), you().distance_to(lands)) < 4.0: await g.walk(g.you, Vector3(13.4, 0, 20.2), 5.0)
+	if g.cart.position.distance_to(lands) < 4.0 or g.cart.position.distance_to(sofa) < 4.0: g.cart.position = Vector3(14.6, 0, 19.7)
 	var fence := add("couch", sofa.x, sofa.z, 90, {"c": "a83a4a"})
 	fence.scale = Vector3.ONE * 0.01
 	grow(fence, 1.5, 0.4)

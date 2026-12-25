@@ -102,7 +102,7 @@ func _boat(id: String) -> void:
 		"boat1": ["\"Mr. Leon, sir. We are the Minnows, ages six to eight. You said 'well done' to us once, without stopping. We have been telling people. YES PLEASE. Is there dessert?\""],
 		"boat2": ["\"Leon. You won't remember me. We were both holding the wall. You nearly said something. So did I. I'll be there. I'll come by sea.\""]}[id])
 	if ["boat0", "boat1", "boat2"].filter(func(q: String) -> bool: return G.did("tide_boats:" + q)).size() == 2:
-		await g.talk([["Leon", "(a long way off) WHAT DO THEY SAY?"], ["You", "They all say YES!"], ["Leon", "..."], ["Leon", "ALL of them?"], ["Leon", "Oh no. The state of that tablecloth."]])
+		await g.talk([["Leon", "(a long way off) WHAT DO THEY SAY?"], ["You", "They all say YES!"], ["Leon", "...ALL of them?"], ["Leon", "Oh no. The state of that tablecloth."]])
 
 
 func _press(id: String) -> void:

@@ -42,6 +42,7 @@ func _ready() -> void:
 			G.tips = 21.5
 	g.playing = true
 	g.ui.black.color.a = 0.0
+	RenderingServer.render_loop_enabled = false
 	var i := 0
 	var late: Array[Callable] = []
 	for a in OS.get_cmdline_user_args():
@@ -118,12 +119,15 @@ func _ready() -> void:
 		if f.size() > 3 and f[3] != "": g.stage.zoom = f[3].to_float()
 		if "=" in a: await _open(g, a.get_slice("=", 1))
 		g.ui.black.color.a = 0.0
-		for k in 3: await get_tree().process_frame
+		RenderingServer.render_loop_enabled = true # it isn't drawn till there's something to see
+		for k in 6: await get_tree().process_frame
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_jpg("%s-%02d.jpg" % [out, i], 0.9)
 		print("SHOT ", a.left(60), " \"", g.ui.hints.text, "\"", " draws ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_DRAW_CALLS_IN_FRAME), " tris ", RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_TOTAL_PRIMITIVES_IN_FRAME))
 		for c in g.ui.over.get_children(): c.free()
 		g.ui.hush()
+		RenderingServer.render_loop_enabled = false
+		get_tree().paused = false
 		i += 1
 	get_tree().quit()
 
@@ -160,9 +164,14 @@ func _open(g: Game, what: String) -> void:
 			G.keeps = Keeps.ALL.keys()
 			g.bag(1)
 			g.ui.over.get_child(-1).big = true
-		"pause": g.pause()
+		"pause":
+			g.playing = true
+			g.pause()
 		"settings": g.settings()
 		"credits": g._over(Mini.Credits.new({"back": g.close_top}))
+		"settings3":
+			g.settings()
+			g.ui.over.get_child(-1).rows[7][1].call()
 		"settings2":
 			g.settings()
 			g.ui.over.get_child(-1).at_ = 3
@@ -187,6 +196,17 @@ func _open(g: Game, what: String) -> void:
 			g.story.dream()._flyby()
 			for k in 9: await get_tree().process_frame
 		"title": g.title()
+		"title2": # with something to go back to
+			G.path = Slots.file(0)
+			G.flags.erase("oneday")
+			G.save()
+			g.title()
+		"calendar": g.story.rounds.day.calendar()
+		"done", "done2":
+			var l := [["Bells answered", "21 of 24"], ["Tips, doubled", "$18.40"]] if what == "done2" else []
+			g.ui.over.add_child(OneDay.Done.new({"head": "Six o'clock" if what == "done2" else "It's eleven", "name": "That's the night over", "key": "lobby", "score": 2140, "was": 1800, "towels": 2, "lines": l,
+				"rows": [["To bed", g.close_top]] if what == "done2" else [["Again", g.close_top], ["Another day", g.close_top], ["To the title", g.close_top]]}))
+			await g.wait(2.0)
 		"remind":
 			G.said = [["Maureen", "You're late. You're not late. I say it to everybody.", "ffffff"]]
 			g.play(Remind.new({"days": 14, "story": g.story}))
@@ -227,6 +247,25 @@ func _open(g: Game, what: String) -> void:
 			c._soon = 0.0
 			c.n = {"cards": 0, "cards2": 2, "cards3": 1}[what]
 			c.back = what == "cards2"
+		"stop", "stop2", "stop3": # a paddle, and two directions
+			var c: Mini = load("res://favors/cross.gd").Stop.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.side = 1
+			c.gone = {"stop": 0.02, "stop2": 0.55, "stop3": 0.8}[what]
+			c.cars[0].merge({"far": 0.3, "calm": 9.0 if what != "stop" else 0.0, "n": 2 if what == "stop3" else 4}, true)
+			c.cars[1].merge({"far": 0.5, "calm": 9.0 if what == "stop3" else 0.0, "held": 0.8, "n": 1}, true)
+			if what == "stop2":
+				c.hid = 9.0
+				c.said = "HONK. It's gone in. Give it a moment."
+			elif what == "stop3": c.said = "The one on the right has gotten the knitting out."
+		"rock", "rock2", "rock3": # a machine that's got a grip on something
+			var c: Mini = load("res://favors/chips.gd").Rock.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.a = {"rock": 0.0, "rock2": 0.8, "rock3": 0.0}[what]
+			c.slips = {"rock": 0, "rock2": 2, "rock3": 3}[what]
+			if what != "rock": c.said = "It saw you! It's gotten a better grip. Look at something else."
 		"roll", "roll2": # six nights
 			var c: Mini = load("res://favors/sol.gd").Roll.new({})
 			g.play(c)
@@ -400,6 +439,10 @@ func _open(g: Game, what: String) -> void:
 		"basket": g.play(Small2.Basket.new({"head": "Mind your head", "n": 11}))
 		"chop": g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
 		"balance": g.play(Small2.Balance.new({"head": "Nine plates, no gravity", "n": 9}))
+		"balance_town": g.play(Small2.Balance.new({"head": "Eleven plates", "n": 11, "where": "town"}))
+		"stars": g.play(Small.Stars.new({"head": "Pegging out", "name": "The Great Sock", "stars": [Vector2(0.34, 0.04), Vector2(0.36, 0.42), Vector2(0.3, 0.72), Vector2(0.5, 0.94), Vector2(0.78, 0.86), Vector2(0.6, 0.6), Vector2(0.56, 0.06)]}))
+		"calls": g.play(Small.Board.new({"to": ["The vet", "Lost and found", "The weather report", "Theo, aged nine", "The bishop's mother"], "calls": [["Hello, I've lost a glove, a hat and most of March, and I've somebody here who'd like a word about it.", 1, "Good."]], "wrong": ["a", "b", "c", "d", "e"]}))
+		"another": Fuss.again(g)
 		"sled":
 			var sl := Small.Sled.new({})
 			g.play(sl)

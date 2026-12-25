@@ -445,7 +445,7 @@ func errands() -> Array:
 func notes() -> Array:
 	if not on(): return []
 	var out := []
-	if G.flags.has("note"): out.append(["A note from %s, to give to %s" % [named(G.flags.note.from), named(G.flags.note.to)], false])
+	if G.flags.has("note"): out.append(["A note from %s, to give to %s" % [named(G.flags.note.from), named(G.flags.note.to)], false, "at:@" + named(G.flags.note.to)])
 	for q: Dictionary in all(): out.append_array(occasions.notes(q))
 	for q: Dictionary in all(): out.append(["%s and %s: %s" % [named(q.a), named(q.b), words(q).left(1).to_lower() + words(q).substr(1)], int(q.warm) >= 3])
 	return out

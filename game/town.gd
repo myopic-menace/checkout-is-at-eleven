@@ -85,7 +85,7 @@ func build() -> Place:
 	add("bed", 51.5, 5.6, 0, {"c": "4a90a0"}, {"id": "yourbed", "name": "Your bed"})
 	p.put("dresser", 54.8, 4.6, 0, {}, {"id": "mirror", "name": "The mirror", "look": "."}); p.things["mirror"].use = true
 	add("rug", 53.0, 7.6, 0); add("bulb", 53, 7.4, 0, {"lc": "ffc890", "e": 1.6, "r": 6.0}, {"y": 2.3})
-	add("shelf", 55.4, 8.6, 270, {}, {"id": "shelf", "name": "Your shelf"})
+	add("shelf", 53.35, 4.3, 0, {}, {"id": "shelf", "name": "Your shelf"})
 	# the laundry
 	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
@@ -122,14 +122,14 @@ func build() -> Place:
 	p.put("counter", 83.6, 30.4, 90, {}, {"solid": true}); p.put("d_cards", 78.0, 32.0, 20, {}, {"id": "cards", "name": "The postcard rack", "look": "WISH YOU WERE HERE. WISH YOU WERE THERE. I'M NOT SURE WHERE YOU ARE."})
 	add("d_globes", 80.4, 30.0, 0, {}, {"id": "globes", "name": "Snow globes", "look": "Each one's got the motel in it. In one of them there's somebody looking at a snow globe."})
 	add("bulb", 80, 31, 0, {"lc": "ffdca0", "e": 1.8, "r": 8.0}, {"y": 2.3})
-	add("sign", 82.6, 37.0, 0, {"t": "GIFTS"})
+	add("sign", 85.2, 37.0, 0, {"t": "GIFTS"}) # clear of the door
 	# outside
 	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	p.put("lawnchair", CHAIR.x, CHAIR.z, 0, {}, {"id": "calschair", "name": "The chair"}) # and Cal's in it
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
-	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
+	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 41.1, 13.6, 0) # and nothing on the wall between 10 and 12
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
 	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. There's a goat up there. He looks as if he knows something."})
@@ -248,18 +248,77 @@ func jobs() -> Array:
 	return out
 
 
+## Where each of the places is, for saying what's by what: [its name, how much of the town it takes up].
+const GROUND := [["the lobby", Rect2(50, 4, 12, 14)], ["Rooms 1 to 4", Rect2(6, 13, 7, 20)], ["Rooms 5 to 12", Rect2(12, 7, 35, 7)], ["the laundry", Rect2(65, 8, 9, 9)], ["the clinic", Rect2(77, 9, 10, 8)], ["the diner", Rect2(57, 25, 15, 11)],
+	["the gift shop", Rect2(75, 26, 11, 10)], ["the pool", Rect2(24, 22, 10, 6)], ["the bus stop", Rect2(7, 44, 3, 3)], ["the edge", Rect2(90, 4, 3, 40)], ["the big pillow", Rect2(35, 46, 4, 4)], ["the cabins", Rect2(53, 47, 29, 7)]]
+
+
 ## The nearest place with a name.
 func whereabouts(id: String) -> String:
-	if G.place != "town" or p == null or not p.things.has(id): return ""
+	return near_to(p.things[id].at) if G.place == "town" and p != null and p.things.has(id) else ""
+
+
+func near_to(at: Vector3) -> String:
 	var best := ""
 	var far := INF
-	for q: Array in PLACES:
-		var d: float = p.things[id].at.distance_to(q[1])
+	for q: Array in GROUND:
+		var r: Rect2 = q[1]
+		var d := Vector2(at.x, at.z).distance_to(Vector2(at.x, at.z).clamp(r.position, r.end))
 		if d < far:
 			far = d
 			best = q[0]
-	if p.things[id].at.z > 41.0 and far > 9.0: return "the road, on the far side"
-	return best if best.begins_with("Rooms") else "the " + best.trim_prefix("The ").to_lower()
+	return best
+
+
+## The same, as an address: "In the diner", "By the pool".
+func address(at: Vector3) -> String:
+	var near := near_to(at)
+	var r := p.room_at[clampi(int(at.z), 0, p.d - 1) * p.w + clampi(int(at.x), 0, p.w - 1)]
+	return ("Out by " if near == "the edge" else "By " if r < 0 else "In ") + near
+
+
+func address_of(id: String) -> String:
+	if G.place != "town" or p == null or not p.things.has(id): return ""
+	return near_to(p.things[id].at) if id.begins_with("door") and not s.cabins.DOORS.has(id) else address(p.things[id].at)
+
+
+## How far it is on foot, and which way: "40 steps east".
+func way_to(at: Vector3) -> String:
+	var me := g.you.position * Vector3(1, 0, 1)
+	var to := at * Vector3(1, 0, 1)
+	if me.distance_to(to) < 3.0: return "Right here"
+	var far := 0.0
+	var was := me
+	for q: Vector3 in p.path(me, to) + PackedVector3Array([to]):
+		far += was.distance_to(q * Vector3(1, 0, 1))
+		was = q * Vector3(1, 0, 1)
+	var points := ["east", "southeast", "south", "southwest", "west", "northwest", "north", "northeast"]
+	return "%d steps %s" % [maxi(5, roundi(far * 1.4 / 5.0) * 5), points[posmod(roundi(atan2(to.z - me.z, to.x - me.x) / (PI / 4)), 8)]]
+
+
+## Everywhere on the map there's something to do: where, what, whose it is, what it is to the arrow, and whether that's what the arrow's on.
+func marks() -> Array:
+	var out := []
+	var f := s.follow()
+	var goal: String = s.now.get("goal", "")
+	var story := []
+	if goal != "" and s.rounds.day.rule() != "lost": # it's no good asking the map, that day
+		for id: String in s.targets(s.now): if not s.now.get("hide", false) and s.wants(id) and p.things.has(id): story.append([id, p.things[id].at])
+		if story.is_empty() and s.now.has("arrow"):
+			var to: Variant = s.now.arrow.call()
+			if to != null: story.append(["", to])
+	for q: Array in story: out.append({"at": q[1], "goal": goal, "name": _short(q[0]), "id": "story", "on": f.is_empty(), "thing": q[0]})
+	if not s.rounds.bell.on:
+		for q: Dictionary in jobs(): if p.things.has(q.at): out.append({"at": p.things[q.at].at, "goal": q.goal, "name": _short(q.at), "id": q.id, "on": q.id == f.get("id", ""), "thing": q.at})
+		var said := {}
+		for q: Array in s.between.notes(): if q.size() == 3: said[q[2].trim_prefix("at:")] = q[0]
+		for id: String in s.between.errands() + (s.cabins.doors() if s.fixup.quiet() else []): if p.things.has(id): out.append({"at": p.things[id].at, "goal": said.get(id, "Look in on " + _short(id)), "name": _short(id), "id": "", "on": false, "thing": id})
+	for q: Dictionary in out: q["far"] = q.at.distance_to(g.you.position)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return a.on if a.on != b.on else a.far < b.far) # what the arrow's on, and then whatever's nearest
+	return out
+
+
+func _short(id: String) -> String: return "" if not p.things.has(id) else String(p.things[id].name)
 
 
 ## All there is to know, sorted: [what it says, whether it's done, and what it is to the arrow, if the arrow can go there]. The ones with a
@@ -273,22 +332,21 @@ func notes() -> Array:
 		for q: Array in l: (far if q[1] else open_).append(q)
 	if s.now.get("goal", "") != "": now_.append([s.now.goal, false, "story"])
 	for q: Dictionary in jobs():
-		var near := whereabouts(q.at)
 		if q.id in ["trouble", "night", "unlike"]: continue
-		(now_ if q.id in ["post", "box", "first", "call"] else folk).append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
+		(now_ if q.id in ["post", "box", "first", "call"] else folk).append([q.goal, false, q.id])
 	sort.call(s.favors.notes() + s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
-	else: now_.append(["The diner's menu does something to your dreams, they say", false])
+	else: now_.append(["Eat at the diner. They say it changes your dreams", false, "at:menu"])
 	# people
 	if s.regulars.expecting() != "": folk.append([s.regulars.expecting(), false])
 	sort.call(s.between.notes() + s.calls.notes(), folk)
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
-		folk.append(["Walt's got a list of what needs mending, by the laundry", s.fixup.many() == Fixup.JOBS.size()])
-		folk.append(["Kit does things for carts, if you've got tips to spend", false])
+		folk.append(["Walt's list of what needs mending", s.fixup.many() == Fixup.JOBS.size(), "at:works"])
+		folk.append(["Kit does up carts, for tips", false, "at:@Kit"])
 	# things to find
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Kinds of soap, in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 else ""], soaps == 6])
@@ -298,7 +356,7 @@ func notes() -> Array:
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Postcards: %d of 12" % cards, cards == 12])
 	find += s.rounds.season.notes() + s.rounds.again.notes() + s.cats.notes()
-	if G.flags.has("pairs"): find.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
+	if G.flags.has("pairs"): find.append(["Dreams that have met: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	# and what's behind you
 	if s.rounds.made_up() > 0: far.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
 	far += s.manner.notes() + s.favors.past()
@@ -319,7 +377,7 @@ const SPOTS := {
 	"Maureen": {"am": [56.8, 11.4, 0], "pm": [48.8, 21.0, 60], "eve": [56.8, 11.4, 0]}, "Otis": {"eve": [58.2, 11.4, 0], "pm": [59.8, 21.4, 30, "bored"]},
 	"Nell": {"am": [60.4, 14.6, 270], "pm": [58.2, 11.4, 0]}, "Walt": {"am": [39.4, 15.2, 200], "pm": [70.8, 15.2, 200], "eve": [70.8, 15.2, 200]},
 	"Bev": {"am": [63.6, 27.0, 0], "pm": [63.6, 27.0, 0], "eve": [63.6, 27.0, 0]}, "Mae": {"am": [61.2, 27.0, 0], "pm": [68.4, 27.0, 0], "eve": [61.2, 27.0, 0]},
-	"Kit": {"am": [84.8, 30.4, 270], "pm": [84.8, 30.4, 270], "eve": [84.8, 30.4, 270]}, "Gil": {"am": [44.0, 44.9, 30], "pm": [44.0, 44.9, 30], "eve": [44.0, 44.9, 30]},
+	"Kit": {"am": [84.8, 30.4, 270], "pm": [84.8, 30.4, 270], "eve": [84.8, 30.4, 270]}, "Gil": {"am": [46.3, 46.0, 50], "pm": [46.3, 46.0, 50], "eve": [46.3, 46.0, 50]},
 	"Dr. Lindqvist": {"am": [83.0, 12.4, 0], "pm": [83.4, 19.4, 40], "eve": [83.0, 12.4, 0]}, "Lou": {"am": [88.8, 45.8, 20], "pm": [88.8, 45.8, 20], "eve": [90.4, 30.0, 90]},
 	"Doris": {"am": [70.6, 14.0, 0], "pm": [68.2, 10.8, 0], "eve": [70.6, 14.0, 0]}, "Pim": {"am": [48.4, 20.4, 20], "pm": [66.8, 38.6, 0], "eve": [51.0, 39.6, 30]},
 	"Mavis": {"am": [14.2, 28.2, 90], "pm": [58.6, 32.4, 0, "sit"], "eve": [14.2, 28.2, 90]}, "Leon": {"am": [22.6, 22.2, 60], "pm": [22.6, 22.2, 60], "eve": [34.8, 23.0, 270]}, "Flo": {"am": [50.6, 41.0, 40], "pm": [89.6, 28.6, 90], "eve": [46.8, 34.0, 40]},
@@ -462,7 +520,9 @@ func _inch() -> void:
 
 func tick(dt: float) -> void:
 	_breath += dt
-	if p and is_instance_valid(p) and g.place == p: strolls.tick(dt)
+	if p and is_instance_valid(p) and g.place == p:
+		strolls.tick(dt)
+		s.favors.tick(dt)
 	if G.step_id == "room7" and g.busy == 0 and not G.flags.has("inch") and not G.did("pool_inch") and not s.rounds.sandbox.on() and p and g.place == p and g.you.position.distance_to(Vector3(31, 0, 26)) < 8.0: _inch()
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
@@ -481,7 +541,7 @@ func use(id: String) -> bool:
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
 		g.give(k)
-		await g.talk(["%s. That's somebody's. (The pink arrow points to whose. It's in your notes, too.)" % Keeps.called(k)])
+		await g.talk(["%s. That's somebody's. (Whose is in your notes, and on the map.)" % Keeps.called(k)])
 		return true
 	if id.begins_with("@"):
 		await chat(id.substr(1))
@@ -520,6 +580,7 @@ func use(id: String) -> bool:
 			return true
 		"bell":
 			Sound.play("ding")
+			s.neighbors.saw("bell")
 			await g.talk(["Ding.", ["The Cart", "(squeak)"]] if g.cart.visible else ["Ding. Somewhere a long way under the floor, something turns over."])
 			return true
 		"register":
@@ -530,7 +591,9 @@ func use(id: String) -> bool:
 
 func mirror() -> void:
 	var m := Maker.new({"pick": G.flags.get("made", {}), "called": G.called})
+	var was := str(G.flags.get("made", {}))
 	await g.play(m)
+	if was != "{}" and str(G.flags.get("made", {})) != was: s.neighbors.saw("look")
 	g.dress()
 	G.save()
 
@@ -608,6 +671,9 @@ func chat(who: String) -> void:
 	await g.talk(new[0] if new[0] is Array else [[who, new[0]]])
 
 
+func has_said(who: String, day: int, line: String) -> bool: return line in (_seen.get("%s%d" % [who, day + s.rounds.season.rested()], []) as Array)
+
+
 ## What people do when you come by again, and they've already told you.
 const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still here!", "I haven't thought of another one yet.", "Same as before, only later.", "Come back tomorrow. I'll have more.", "You've had my best one.", "Me again. No, that's you."],
 	"Cal": ["...zzz...", "...zzz... you again... zzz..."], "Mae": ["Mm."], "Sol": ["(a very quiet wave)", "(he points at his lips, then at a cushion)"], "Dotty": ["Hello again, dear. Or is it the first time?"], "Mavis": ["Lovely, dear.", "Pardon? Oh, you didn't say anything."],
@@ -676,7 +742,7 @@ func tick_hall(dt: float) -> void:
 		if loops == ROUNDS:
 			add("d_halldoor", 4.5, 26.0, 0, {"n": 11, "end": 1}, {"id": "door11", "name": "Room 11", "look": ".", "free": true})
 			p.things["door11"].reach = 2.0
-			p.block(Vector3(4.5, 0, 25.7), Vector3(5, 3, 0.4))
+			s.days.hallway.stops(p)
 			p._mark_paths()
 
 
@@ -692,10 +758,16 @@ func eleven() -> Place:
 	p.light = {"bg": Color("120a20"), "sun": Color("ffd8a0"), "se": 0.55, "rot": Vector3(-30, 40, 0), "sat": 1.12}
 	p.tune = "hallway"
 	add("d_giantbed", 32, 22, 0)
+	for i in 2: add("d_giantpillow", 24.0 + i * 16.6, 12.0, 0, {"n": i}, {"y": 6.4 + i * 0.2, "id": "bigpillow%d" % i, "name": "", "free": true})
+	add("d_giantquilt", 32, 22, 0, {}, {"id": "quilt", "name": "", "free": true})
+	for id: String in ["bigpillow0", "bigpillow1", "quilt"]: p.things[id].use = false
+	var tw := p.things["quilt"].node.create_tween().set_loops() as Tween # eleven up, eleven down
+	for k: float in [1.05, 1.0]: tw.tween_property(p.things["quilt"].node, "scale:y", k, 5.5).set_trans(Tween.TRANS_SINE)
+	p.things["quilt"].node.set_meta("breath", tw)
 	add("d_halldoor", 61.5, 52.0, 225, {"n": 11, "end": 1, "open": true})
 	add("d_giantlamp", 60, 16, 0); add("d_giantclock", 50, 12, 0)
 	add("d_giantslipper", 56, 40, 20)
-	add("d_note", 47.0, 41.0, 20, {}, {"id": "note", "name": "A card on the blanket", "look": ".", "free": true})
+	add("d_note", 51.0, 45.4, 20, {}, {"id": "note", "name": "A card", "look": ".", "free": true})
 	p.things["note"].reach = 2.0
 	p.block(Vector3(28, 0, 20), Vector3(38, 6, 36))
 	p.spots = {"in": Vector3(57, 0, 48.6)}

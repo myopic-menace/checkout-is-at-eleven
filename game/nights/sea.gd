@@ -48,7 +48,7 @@ func day() -> Array:
 func evening() -> Array:
 	return [
 		{"id": "lead", "goal": "Collect the Tide", "sub": "It's outside Room 4. It's been sitting very nicely.", "at": "@The Tide", "verb": "Take its leash", "hour": 20.5, "do": _lead},
-		{"id": "walk", "goal": "Walk the Tide", "sub": "In as far as the lobby, out as far as the edge, and in again.", "start": _off, "live": _walking, "hour": 20.5, "do": _walked,
+		{"id": "walk", "goal": "Walk the Tide", "sub": "In to the lobby, out to the edge, and in again.", "start": _off, "live": _walking, "hour": 20.5, "do": _walked,
 			"bot": func() -> Vector3: return WALK[mini(_way, 2)] if _tide() == null or _flat(_tide().position).distance_to(_flat(g.you.position)) < 9.0 else g.you.position, "arrow": func() -> Vector3: return WALK[mini(_way, 2)] + Vector3(0, 2.2, 0)},
 		{"id": "pool", "goal": "Put the Tide to bed", "sub": "Leon's left the shallow end turned down.", "live": _walking, "at": "pool", "verb": "In you go", "do": _pool},
 		{"id": "night", "goal": "Go to bed", "at": "yourbed", "verb": "Go to sleep", "do": sleep},
