@@ -58,6 +58,9 @@ func _open(from: String, called: String) -> void:
 		if i > 30 and g.playing and g.busy == 0 and not g.ui.talk.visible and g.ui.goal_label.text != "": break
 	var why := []
 	if G.step_id != was.step_id and not (was.step_id == "rest" and G.day < Days.DONE): why.append("it was at %s, and it's at %s" % [was.step_id, G.step_id]) # there's more story now than there was
+	elif G.place == was.get("place") and was.get("at", []).size() == 3 and not g.story.now.has("live"):
+		var off := Vector3(was.at[0], 0, was.at[2]).distance_to(g.you.position * Vector3(1, 0, 1))
+		if off > 4.0: why.append("you're %.0f away from where you stopped" % off)
 	if G.called != was.called or G.tips < was.tips or int(G.day) != int(was.day) and int(G.day) != int(g.story.now.get("day", -1)): why.append("somebody else's name, tips or day")
 	for k: String in was.keeps: if not k in G.keeps: why.append("%s has gone" % k)
 	if not g.playing or g.place == null or g.you == null or g.place.floor_at(g.you.position) <= Place.NONE + 1.0: why.append("there's nowhere to stand in %s" % G.place)

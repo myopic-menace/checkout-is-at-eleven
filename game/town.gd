@@ -156,6 +156,8 @@ func build() -> Place:
 		var hat := add("d_hillhat", 74, -10, 30, {}, {"s": 0.8, "free": true})
 		hat.position.y = 11.0
 		hat.rotation.z = -0.12
+		var goat := add("hw_goat", 74.0, -9.4, 60, {}, {"s": 1.7, "free": true})
+		goat.position.y = 14.1
 	s.fixup.build(p)
 	s.manner.build(p)
 	s.nods.build(p)
@@ -533,7 +535,8 @@ func chat(who: String) -> void:
 		if Keeps.LOST[id][0] == who and G.has(id):
 			g.take(id)
 			G.done("back_" + id)
-			await g.talk([["You", "I think this is yours."]] + Keeps.LOST[id][1].map(func(t: String) -> Array: return [who, t]))
+			var said: Array = Keeps.LATE[id][1] if Keeps.LATE.has(id) and G.did(Keeps.LATE[id][0]) else Keeps.LOST[id][1]
+			await g.talk([["You", "I think this is yours."]] + said.map(func(t: String) -> Array: return [who, t]))
 			g.tip(2.0 + (id.length() % 4) * 0.75)
 			g.postcard()
 			G.save()

@@ -303,7 +303,12 @@ func _open(g: Game, what: String) -> void:
 			for k in 90: await get_tree().process_frame
 			var th := g.game_on as Theory
 			if th: th.level = 0.62
-		"pies": g.play(Pies.new({}))
+		"pies":
+			var pi := Pies.new({})
+			g.play(pi)
+			for k in 60: await get_tree().process_frame
+			pi.said = "Leave it, hon. It's happier there."
+			pi.shown = 2.0
 		"tugs": g.play(Tugs.new({}))
 		"acre":
 			g.story.now.start.call()

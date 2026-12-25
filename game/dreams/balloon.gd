@@ -65,7 +65,7 @@ func build() -> void:
 		n.position.y = q[3]
 	for i in 5:
 		var d: Vector2 = DOORS[i]
-		add("mailbox", d.x, d.y, 180 if d.y > 40 else 0, {}, {"id": "door%d" % i, "name": ["Number 1", "Number 14", "Number 9", "Number 40", "Number 11"][i], "look": "There's nothing in it yet. It's got its flap up."})
+		add("mailbox", d.x, d.y, 180 if d.y > 40 else 0, {}, {"id": "door%d" % i, "name": ["Number 1", "Number 14", "Number 9", "Number 40", "Number 11"][i], "look": ["There's nothing in it yet. It's got its flap up.", "Its flap's up. It thinks you might be the mail.", "There's a note in it. PLEASE KNOCK. The door's four inches high.", "It's got a coat of paint on for you. It's still tacky.", "It's empty. It's a good, warm, waiting sort of empty."][i]})
 		p.things["door%d" % i].reach = 4.6 # you've got an arm
 	add("d_bike", 78.0, 50.6, 60, {}, {"id": "bike", "name": "Pim's bike", "free": true})
 	node("bike").set_meta("always", true)
@@ -273,8 +273,31 @@ func _grey(_id: String) -> void:
 		["Pim", "So I started a paper."], ["Pim", "I send him it. Every day. The goose, and the pillow, and the... every DAY, so he'd SEE. That's a hundred and ninety-one. He's never written back."], "The rope's tied to the handlebars. Pim's been towing it.", ["You", "Have you ever looked around the other side?"], ["Pim", "It's TWO LANES WIDE."], "You go around the other side.",
 		"There's writing on it. It's ballpoint. It goes all the way down.", "\"PIM. I read them out at lunch. Everybody comes. We've got a chart up, for the goose. I tell them, that's where I'm from. I should have written. I didn't have any news. NED.\""])
 	Sound.play("chime")
-	await g.talk([["Pim", "..."], ["Pim", "They've got a CHART?"], ["Pim", "He's got NO NEWS. He's in the CITY, and he's got NO NEWS!"], "Pim lets go of the rope. You don't think Pim means to. It goes up past the chimneys, and then there's only sky, and the whole street goes \"OH\", and moves."])
+	await g.talk([["Pim", "..."], ["Pim", "They've got a CHART?"], ["Pim", "He's got NO NEWS. He's in the CITY, and he's got NO NEWS!"], "Pim lets go of the rope. You don't think Pim means to."])
+	await _lets_go()
+	await g.talk(["There's only sky, where it was. The whole street goes \"OH\", and moves."])
 	g.cam_back()
+
+
+## Up it goes, past the chimneys. It's been wanting to for a hundred and ninety-one days.
+func _lets_go() -> void:
+	if g.robot: return
+	var n := node("grey")
+	var y := n.position.y
+	g.cam(n.position + Vector3(0, 5.0, 0), 30.0)
+	var t := n.create_tween()
+	t.tween_property(n, "position:y", y - 0.5, 0.5).set_trans(Tween.TRANS_SINE)
+	t.tween_property(n, "position:y", y + 34.0, 5.0).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	await g.wait(1.0)
+	Sound.play("whoosh", -6.0, 0.6)
+	await t.finished
+	n.visible = false
+	g.stage.shake = 0.25
+	Sound.play("aah", -4.0, 1.1)
+	for i in _up.size(): # everybody, at last
+		var b: Node3D = _up[i][0]
+		b.create_tween().tween_property(b, "position:x", b.position.x + 4.0, 2.4).set_trans(Tween.TRANS_SINE).set_delay(fmod(i * 0.13, 0.6))
+	await g.wait(1.6)
 
 
 func _press(_id: String) -> void:

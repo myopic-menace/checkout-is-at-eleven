@@ -198,13 +198,14 @@ const MORNING := {
 		"A pinecone. \"only a lend.\" It doesn't say when it wants it back. You've got a feeling there's no rush."],
 	"back": [Vector3(50.5, 0, 8.2), "A very big envelope", ["There's a letter. It's leaning on the wall. It wouldn't go under the door.", "\"dear housekeeping. i have never written one of these before. i am asleep. how do you\"", "That's as far as it goes. The writing goes up, and it goes down. You put it where you can see it."],
 		"\"dear housekeeping. i have never written one of these before. i am asleep. how do you\" There's a new word. It's \"stop\"."],
-	"loose": [Vector3(53.0, 0, 6.2), "A lot of footprints", ["Your door's open. You didn't leave it open.", "There's footprints, all across the rug and out. They're every size there is, and they're in twos. They're doing the conga.", "There's a space, near the end of the line. You put your foot next to it. It's about your size."],
+	"loose": [Vector3(52.4, 0, 6.6), "A lot of footprints", ["Your door's open. You didn't leave it open.", "There's footprints, all across the rug and out. They're every size there is, and they're in twos. They're doing the conga.", "There's a space, near the end of the line. You put your foot next to it. It's about your size."],
 		"Everybody's feet, going out of the door, one behind the other. There's a space in the line. It's still about your size."],
 	"all": [Vector3(51.2, 0, 8.3), "Something small, on a pillow", ["Something's been left, at the end of your bed. It's got its own pillow.", "It's a hill. It's about as big as a loaf. It's got two knees and some trees, and it's asleep.", "It must have come in with the hat. You look at it. You think: well, then. What would YOU like?"],
 		"It's asleep. It goes up a quarter of an inch, and down a quarter of an inch. You've put a sock over it."]}
 
 
 func _left(way: String) -> void:
+	s.town.add("hw_signed", 51.5, 7.02, 0, {}, {"id": "signed", "name": "DO NOT DISTURB", "look": "They've all signed it. There's Maureen, and Otis, and all of them. There's a paw, and a wing, and a squeak. There's one that starts at the left margin, and doesn't fit.", "free": true})
 	var q: Array = MORNING[way]
 	s.town.add("hw_left", q[0].x, q[0].z, 90 if way == "back" else 0, {"way": way}, {"id": "left", "name": q[1], "look": q[3], "free": true})
 
@@ -224,8 +225,12 @@ func _show_shelf() -> void:
 	for i in l.size():
 		var q: Dictionary = ALL[l[i]]
 		var n := s.town.add(q.draw[0], TOP[i][0], TOP[i][1], 60, q.draw[1], {"y": 1.92, "free": true})
-		var big: Vector3 = n.get_meta("size", Vector3.ONE)
+		var big := Vector3.ONE * 0.1
+		for m: MeshInstance3D in n.find_children("*", "MeshInstance3D", true, false) + ([n] if n is MeshInstance3D else []): big = big.max((n.global_transform.affine_inverse() * m.global_transform * m.get_aabb()).size) # some of them don't say how big they are
 		n.scale = Vector3.ONE * minf(q.draw[2], 0.42 / maxf(0.1, maxf(big.x, maxf(big.y, big.z))))
+		for l_: OmniLight3D in n.find_children("*", "OmniLight3D", true, false): # it's only a small room
+			l_.set_meta("energy", float(l_.get_meta("energy", l_.light_energy)) * 0.15)
+			l_.light_energy *= 0.15
 		_kept.append(n)
 
 
