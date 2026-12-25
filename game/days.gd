@@ -351,7 +351,7 @@ func _measure(id: String) -> void:
 	await g.talk({"pool": ["You put the glass to the tiles, and your ear to the glass."],
 		"vending": ["The wall between Room 10 and Room 12 is about as wide as a wall.", "You put the glass to it."],
 		"look": ["There's warm air coming up, at the edge. It lifts your hair."]}[id])
-	g.cam({"pool": Vector3(31, 0, 26), "vending": Vector3(46, 1, 15), "look": Vector3(94, 0, 33)}[id], 8.0)
+	g.cam({"pool": Vector3(31, 0, 26), "vending": Vector3(46, 1, 15), "look": Vector3(91.5, 0, 30.5)}[id], 8.0)
 	await g.play(Hark.new({"which": id, "heard": ["pool", "vending", "look"].filter(func(q: String) -> bool: return G.did("measure:" + q)).size()}))
 	match id:
 		"pool": await g.talk(["Eleven up. Eleven down. The water climbs a tile, and then it climbs back.", ["Leon", "It does that. I've stopped timing my laps."]])
