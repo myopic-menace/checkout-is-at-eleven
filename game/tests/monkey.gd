@@ -64,6 +64,7 @@ func _land(id: String) -> void:
 		var n := 0
 		while g.busy > 0 and n < 6000:
 			n += 1
+			if g.ui._asking: for k in 14: await get_tree().process_frame
 			if g.game_on is Cabinet.Page: await _pad(JOY_BUTTON_B)
 			elif g.ui.talk.visible or g.ui.over.get_child_count() > 0: await _pad(JOY_BUTTON_A)
 			if g.game_on: g.game_on.robot = true
@@ -146,6 +147,7 @@ func _settle(id: String, again := true) -> void:
 		elif g.game_on is Cabinet.Page: await _pad(JOY_BUTTON_B) # A would only have another go, and there's no end to those
 		elif g.ui.over.get_child_count() > 0: g.game_on.robot = true
 		elif g.busy == 0: break
+		if g.ui._asking: for k in 14: await get_tree().process_frame # an answer that's pressed too soon after the last press isn't one
 		if g.ui._asking and rng.randf() < 0.6: await _pad(JOY_BUTTON_DPAD_DOWN) # some of them only take the right answer
 		var page: bool = g.ui.over.get_child_count() > 0 and g.game_on == null # A picks a postcard up again as fast as B puts it down
 		if (g.ui.talk.visible or g.busy > 0) and not get_tree().paused and (not page or rng.randf() < 0.4): await _pad(JOY_BUTTON_A)

@@ -55,7 +55,7 @@ func build() -> void:
 	for z in range(61, 68): for x in range(46, 59): if p.floor_at(Vector3(x + 0.5, 0, z + 0.5)) > -1.0 and z > 64: river(x, z, 1, 1, "3a8ab0", 0.3)
 	add("d_umbrella", 56.6, 59.6, 0, {"c": "e84a5a"}, {"solid": true, "s": 1.3}); add("rowboat", 47.4, 62.4, 30, {}, {"solid": true}); add("lawnchair", 55.0, 62.4, 200, {}, {"solid": true})
 	add("d_cactus", 19.0, 58.0, 0, {}, {"solid": true}); add("d_cactus", 29.4, 53.6, 60, {}, {"solid": true, "s": 0.8}); add("rock", 21.0, 61.0, 0, {}, {"solid": true, "s": 1.6}); add("d_mesa", 8.0, 44.0, 0, {}, {"s": 0.6}).position.y = -4.0
-	add("d_snowman", 11.6, 30.4, 30, {}, {"id": "snowman", "name": "A snowman", "solid": true, "look": "He's holding the elevator for somebody. He's been holding it since March. He's got so much to tell them."}); add("pine", 20.8, 24.0, 0, {}, {"solid": true}); add("pine", 11.0, 24.4, 0, {"n": 1}, {"solid": true})
+	add("d_snowman", 11.6, 30.4, 30, {}, {"id": "snowman", "name": "A snowman", "solid": true, "look": "He's holding the elevator for somebody. He's been holding it since the last thaw. He's got so much to tell them."}); add("pine", 20.8, 24.0, 0, {}, {"solid": true}); add("pine", 11.0, 24.4, 0, {"n": 1}, {"solid": true})
 	for i in 5: add(["tree", "pine", "bush", "tree", "mushroom"][i], [38.6, 49.6, 38.0, 50.0, 46.8][i], [30.0, 30.6, 37.6, 37.8, 39.6][i], i * 60, {"n": i % 3}, {"solid": true})
 	add("campfire", 40.6, 39.0, 0, {}, {"solid": true})
 	add("d_tallphone", 74.0, 27.4, 20, {}, {"id": "phone", "name": "The phone at the top", "solid": true, "look": "It's clean. Somebody's been up and polished it. There's nobody up here."}); p.things["phone"].reach = 2.6

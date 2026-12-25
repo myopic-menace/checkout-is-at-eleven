@@ -287,7 +287,7 @@ func _in_she_comes() -> void:
 	if g.robot: return
 	var all: Array[Node3D] = []
 	var door := add("d_ajar", PORCH.x, PORCH.z, 45, {"c": "ffc878"}, {"s": 1.3, "free": true})
-	door.scale = Vector3(0.05, 1.3, 1.3) # it's only open a crack
+	door.scale = Vector3(0.24, 1.3, 1.3) # it's only open a crack
 	var mom := Person.make("Somebody", {"skin": "ecbca0", "hair": "7a5a40", "hair_style": "bun", "top": "34507a", "legs": "2a3450", "shoes": "2a2020", "hat": "cap", "hat_color": "34507a"})
 	p.add_child(mom)
 	mom.set_meta("always", true)

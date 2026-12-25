@@ -241,7 +241,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 7: m.ball(v(-0.42 + i * 0.14, 0.32 if o.get("up", 0) == 0 else 0.32, 0), v(0.11, 0.2, 0.34), WHITE, 15, 0.1, 5, 7)
 			if o.get("face", 0):
 				eyes(m, v(0, 1.2, 0.34), 0.19, 0.12)
-				m.bar(v(-0.13, 0.9, 0.36), v(0.13, 0.93, 0.36), 0.03, INKY)
+				if o["face"] < 2: m.bar(v(-0.13, 0.9, 0.36), v(0.13, 0.93, 0.36), 0.03, INKY)
+				else: # it's pleased
+					for i in 6: m.bar(v(-0.21 + i * 0.07, 0.97 - sin(i * PI / 6.0) * 0.12, 0.37), v(-0.14 + i * 0.07, 0.97 - sin((i + 1) * PI / 6.0) * 0.12, 0.37), 0.035, INKY)
+					for x: float in [-0.34, 0.34]: m.ball(v(x, 1.02, 0.3), v(0.08, 0.06, 0.04), Color("ff9aa8"), 0, 0.1)
 				for x: float in [-0.2, 0.2]: m.bar(v(x, 0.2, 0), v(x, 0, 0.05), 0.06, WHITE)
 		"d_lodge":
 			m.size = v(7, 4, 5)
