@@ -39,6 +39,8 @@ var between: Between # and what goes on between them
 var manner: Manner # what sort of a place it's got to be
 var cats: Cats # there are five
 var nods: Nods # and there's somebody else's van
+var calls: Calls # and the telephone in the lot
+var favors: Favors # and what everybody's got going on
 var running := false
 var starts := 0 # and this only counts those
 var goes := 0 # how many times somebody has stopped and gone back to the title
@@ -64,6 +66,8 @@ func _init() -> void:
 	today.s = self
 	rounds = Rounds.new()
 	rounds.s = self
+	favors = Favors.new()
+	favors.s = self
 	fixup = Fixup.new()
 	fixup.s = self
 	cabins = Cabins.new()
@@ -80,15 +84,45 @@ func _init() -> void:
 	cats.s = self
 	nods = Nods.new()
 	nods.s = self
+	calls = Calls.new()
+	calls.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
 			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new(), Balloon.new(), Lift.new(), Museum.new(), Beacon.new(), China.new(), SleepingBag.new(), Eleven.new()]:
 		d.s = self
 		d.own = d.guest
 		dreams[d.key] = d
 	steps = days.steps()
+	_forward()
 	for i in steps.size():
 		assert(not index.has(steps[i].id), "two steps called " + steps[i].id)
 		index[steps[i].id] = i
+
+
+## Steps that have gone, and where a saved game that stopped at one carries on from. A step's name is never used for anything else.
+const WAS := {}
+
+
+## The clock waits for you, but it never goes back. There are two rooms a morning, so whoever's out of the first one is seen off
+## around half past nine, and it's eleven once the second's done.
+func _forward() -> void:
+	var was := {} # the last thing that said what time it was
+	for st: Dictionary in steps:
+		if st.has("day") and st.day != was.get("day", st.day): was = {}
+		if not st.has("hour"): continue
+		if st.hour < was.get("hour", 0.0):
+			was.step["hour"] = 9.5
+			st["hour"] = 9.75
+		was = {"hour": st.hour, "step": st, "day": st.get("day", was.get("day", G.day))}
+
+
+## What time it is when you come out of the dream you're in.
+func out_at() -> float:
+	if G.step_id.left(2) in ["r_", "o_"] and not rounds.day.on():
+		var l: Array = G.flags.get("rooms", [])
+		var done := 1 + l.filter(func(q: Dictionary) -> bool: return q.done).size()
+		return maxf(G.hour, 11.0 if done >= l.size() else 8.5 + 2.5 * done / l.size())
+	if dreams.has(G.place.trim_prefix("dream_")) and n + 1 < steps.size() and index.has(G.step_id): return steps[n + 1].get("hour", 11.0)
+	return 11.0
 
 
 ## Where a story that thought it was over picks up again: [what's been seen by the end of it, the step it starts at]
@@ -122,7 +156,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, calls, favors]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 	nights.ready()
@@ -143,6 +177,7 @@ func start() -> void:
 	elif not rounds.loose.putting().is_empty(): rounds.loose.add_steps()
 	else: rounds.doorstep.resume()
 	cabins.resume()
+	G.step_id = WAS.get(G.step_id, G.step_id)
 	n = index.get(G.step_id, index["rest"] if G.step_id.begins_with("o_") else rounds.again.lost_step() if G.step_id.begins_with("r_") else 0)
 	while n < steps.size() - 1 and steps[n].get("at") is Array and steps[n].at.size() > 1 and not steps[n].get("one", false) and not steps[n].get("stay", false) and steps[n].at.all(func(id: String) -> bool: return G.did(steps[n].id + ":" + id)): n += 1 # stopped between the last of them and what's next
 	running = true
@@ -243,8 +278,9 @@ func begin_step() -> void:
 				now = steps[n]
 				break
 	G.step_id = now.id
+	var same: bool = now.get("day", G.day) == G.day and not now.id.begins_with("x_") # and those four go on all night
 	if now.has("day"): G.day = now.day
-	if now.has("hour"): G.hour = now.hour
+	if now.has("hour"): G.hour = maxf(G.hour, now.hour) if same else now.hour
 	if g.place and G.place != now.get("place", "town"): # a story that has moved on, or a spoiled save
 		var mine := goes
 		await g.go(now.get("place", "town"), now.get("spot", "in"))
@@ -416,6 +452,7 @@ func tick(dt: float) -> void:
 	if d and g.place == d.p: d.tick(dt)
 	if G.place == "town":
 		town.tick(dt)
+		calls.tick(dt)
 		week.tick(dt)
 		later.tick(dt)
 		staff.tick(dt)

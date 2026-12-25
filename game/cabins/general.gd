@@ -96,7 +96,7 @@ func _plaque(_id: String) -> void:
 	Sound.play("fizz")
 	put_right("plaque")
 	await g.wait(0.6)
-	await g.talk(["The moss comes off all in one go, like a sock.", "\"HERE STOOD THE GENERAL, WHO WAS ASKED TO WAIT.\"", "That's all. There isn't any more. You look round the back."])
+	await g.talk(["The moss comes off all at once, like a sock.", "\"HERE STOOD THE GENERAL, WHO WAS ASKED TO WAIT.\"", "That's all. There isn't any more. You look around the back."])
 
 
 func _tell(_id: String) -> void:
@@ -110,7 +110,7 @@ func _hello1(_id: String) -> void:
 
 
 func _shop(_id: String) -> void:
-	await g.talk([["The Baker", "NEXT!"], ["You", "Hello. I think somebody was in here. A general. A while ago."], ["The Baker", "Big hat? Very polite? He said, \"I'll have one of those, please,\" and I said \"one of WHICH, sir\", and he pointed."], ["The Baker", "And I said \"just a moment, sir\". And I turned round to get a bag."], ["You", "And then?"],
+	await g.talk([["The Baker", "NEXT!"], ["You", "Hello. I think somebody was in here. A general. A while ago."], ["The Baker", "Big hat? Very polite? He said, \"I'll have one of those, please,\" and I said \"one of WHICH, sir\", and he pointed."], ["The Baker", "And I said \"just a moment, sir\". And I turned around to get a bag."], ["You", "And then?"],
 		["The Baker", "And then somebody'd cast him in bronze. It was that sort of a summer."], ["The Baker", "It'll be on the shelf still, the one he wanted. They're good, my buns. They last."]])
 
 

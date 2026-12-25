@@ -53,11 +53,11 @@ func steps(n: int) -> Array:
 		3: return [{"id": "h3_shoes", "goal": "Go down the hall", "sub": "You know the way by now.", "at": "shoes", "verb": "Take yours off, too", "do": _shoes_off}]
 		4: return [{"id": "h4_carry", "goal": "Take it down the hall", "sub": "Walk. When the floor comes up, stand still.", "live": _carrying, "bot": _down, "arrow": _ahead, "do": _carried}]
 		5: return [{"id": "h5_which", "goal": "Find the right door", "sub": "They all say 11 tonight. Only one of them's breathing.", "at": ["nd0", "nd1", "nd2", "nd3"], "one": true, "right": "nd2", "hide": true, "verb": "Listen", "do": _which}]
-		6: return [{"id": "h6_walk", "goal": "Read it to Room 11", "sub": "Keep walking.", "live": _followed, "bot": _down, "arrow": _ahead, "do": _stop}, {"id": "h6_turn", "goal": "Turn round", "sub": "You'll have to, sooner or later.", "at": "behind", "verb": "Turn round", "start": _put_behind, "do": _turned}]
+		6: return [{"id": "h6_walk", "goal": "Read it to Room 11", "sub": "Keep walking.", "live": _followed, "bot": _down, "arrow": _ahead, "do": _stop}, {"id": "h6_turn", "goal": "Turn around", "sub": "You'll have to, sooner or later.", "at": "behind", "verb": "Turn around", "start": _put_behind, "do": _turned}]
 		7: return [{"id": "h7_doors", "goal": "Hum it on the way", "sub": "There's a light on in some of these.", "at": ["hum0", "hum1", "hum2"], "verb": "Hum it", "do": _hummed}]
 		8: return [{"id": "h8_still", "goal": "Listen for footsteps", "sub": "Stand quite still. It's a long way off.", "live": _listening, "bot": func() -> Vector3: return g.you.position, "hide": true, "do": _listened}]
 		9: return [{"id": "h9_push", "goal": "Get her down the hall", "sub": "She's wider than it is.", "at": "pillow", "verb": "Push", "stay": true, "do": _push}]
-		10: return [{"id": "h10_walkers", "goal": "Turn the sleepwalkers round", "sub": "By the shoulders. Gently. Don't wake them.", "at": ["@Kit", "@Gil", "@Mae"], "verb": "Turn them round", "do": _walker}]
+		10: return [{"id": "h10_walkers", "goal": "Turn the sleepwalkers round", "sub": "By the shoulders. Gently. Don't wake them.", "at": ["@Kit", "@Gil", "@Mae"], "verb": "Turn them around", "do": _walker}]
 		11: return [{"id": "h11_pins", "goal": "Get down the hall", "sub": "It's had pins and needles. It's getting over it.", "live": _staggering, "bot": _down, "arrow": _ahead, "do": _steady}]
 		12: return [{"id": "h12_beg", "goal": "See who's whispering", "at": "beg", "verb": "Bend down", "do": _begged}]
 		13: return [{"id": "h13_rule", "goal": "Go down the hall", "sub": "There's a clean bit of wallpaper, and there's a pencil.", "at": "blank", "verb": "Write something", "do": _wrote}]
@@ -258,7 +258,7 @@ func notes() -> Array:
 func _odd(id: String) -> void:
 	match id:
 		"odd0":
-			await g.talk(["It's a 12. It's the right number. It's only on its head.", "You turn it the right way up. It squeaks, and it's grateful, and it swings straight back round again.", "You leave it. Some of them are just like that."])
+			await g.talk(["It's a 12. It's the right number. It's only on its head.", "You turn it the right way up. It squeaks, and it's grateful, and it swings straight back around again.", "You leave it. Some of them are just like that."])
 		"odd1":
 			Sound.play("dog", -14.0, 1.7)
 			await g.talk(["It comes up to your knee. It doesn't say 10 or 12. It says 1.", "You knock, with one finger. There's a scuffling.", "\"Next along,\" says a very small voice. \"EVERYBODY does that.\""])
@@ -371,7 +371,7 @@ func _turned(_id: String) -> void:
 	for n: Node3D in _shoes: n.visible = true
 	g.you.turn(0.0)
 	Sound.play("creak", -12.0, 1.6)
-	await g.talk(["You turn round.", "It's the shoes.", "There's nobody in them. They're standing there with their toes turned in, the way you do when you've been caught.", ["You", "...Are you lost?"], "The left one goes up and down, once. The right one looks at the carpet.", ["You", "Whose are you?"], "They don't know the word for it. They've only got the walk."])
+	await g.talk(["You turn around.", "It's the shoes.", "There's nobody in them. They're standing there with their toes turned in, the way you do when you've been caught.", ["You", "...Are you lost?"], "The left one goes up and down, once. The right one looks at the carpet.", ["You", "Whose are you?"], "They don't know the word for it. They've only got the walk."])
 	p.remove("behind")
 	for n: Node3D in _shoes: if is_instance_valid(n): n.queue_free()
 	_sit()

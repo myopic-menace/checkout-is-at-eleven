@@ -14,6 +14,10 @@ var _fog: Array = [] # it comes up at night
 var _rails: Array = []
 
 
+## Where you stand at a room's door. It's the same before the town's been made.
+static func outside(n: int) -> Vector3: return Vector3(13.4, 0, 14.5 + (4 - n) * 5) if n < 5 else Vector3(13.5 + [5, 6, 7, 8, 9, 10, 12].find(n) * 5, 0, 14.4)
+
+
 func make(which: String) -> Place:
 	match which:
 		"hall": return hall()
@@ -82,7 +86,7 @@ func build() -> Place:
 	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
 	p.door(68, 17, 0, {"c": "2a7a72"}); p.window(70, 17, 0, 3)
-	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going round. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
+	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going around. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
 	p.put("table", 70.6, 12.6, 0, {}, {"solid": true}); add("laundry", 70.4, 12.6, 0, {}, {"y": 0.75}); add("laundry", 66.4, 14.6, 40); add("d_line", 69.6, 10.4, 0, {}, {"s": 0.45})
 	add("tube", 69.5, 12.5, 0, {"lc": "f0ffe0", "e": 1.6, "r": 8.0}, {"y": 2.4})
 	# the sleep clinic
@@ -102,7 +106,7 @@ func build() -> Place:
 	p.put("stove", 60.4, 25.7, 0, {}, {"solid": true}); p.put("fridge", 62.2, 25.7, 0, {}, {"solid": true}); p.put("counter", 65.0, 25.7, 0, {"on": "coffee"}, {"solid": true})
 	for i in 3: p.put("booth", 59.4 + i * 3.4, 33.4, 0, {"c": "b83038"}, {"solid": true})
 	add("jukebox", 71.0, 26.0, 0, {}, {"id": "jukebox", "name": "The jukebox", "look": "All eleven buttons play the same song. It's a lullaby, sort of. The locals hum it without noticing."})
-	add("arcade", 58.0, 30.4, 90, {"t": "AGAIN?", "c": "8a2a5a"}, {"id": "cabinet", "name": "The cabinet", "solid": true}); p.things["cabinet"].use = true; p.things["cabinet"].verb = "Have a go"
+	add("arcade", 58.0, 30.4, 90, {"t": "AGAIN?", "c": "8a2a5a"}, {"id": "cabinet", "name": "The cabinet", "solid": true}); p.things["cabinet"].use = true; p.things["cabinet"].verb = "Give it a try"
 	add("board", 66.8, 25.1, 0, {"t": "DREAMS ALL DAY"}, {"id": "menu", "name": "The menu", "free": true}); p.things["menu"].reach = 4.4; p.things["menu"].use = true
 	for q: Array in [[60, 31], [65, 31], [70, 31]]: add("bulb", q[0], q[1], 0, {"lc": "ffd090", "e": 1.8, "r": 7.5}, {"y": 2.3})
 	add("neon", 73.4, 36.8, 0, {"t": "DINER", "c": "ff5a7a"}, {"y": 1.4}); add("bulb", 73.4, 38.0, 0, {"lc": "ff6a8a", "e": 2.6, "r": 7.0}, {"y": 2.8})
@@ -120,7 +124,6 @@ func build() -> Place:
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
 	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 18.6, 0, "5aa0b8"], [41.0, 24.2, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
-	p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
 	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
@@ -144,8 +147,7 @@ func build() -> Place:
 	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [83, 55], [50, 56]] + ([] if s.rounds.sandbox.on() else [[4, 56], [24, 54], [12, 53]]): add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
 	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [49.4, 52], [81.6, 46.8]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
 	p.spots = {"in": Vector3(11, 0, 42), "lot": Vector3(35, 0, 32), "lobby": Vector3(54.5, 0, 15), "bed": Vector3(52.8, 0, 6.4), "diner": Vector3(64.5, 0, 34.6), "street": Vector3(56, 0, 40), "edge": Vector3(88, 0, 33)}
-	for n: int in numbers: p.spots["door%d" % n] = Vector3(13.5 + numbers.find(n) * 5, 0, 14.4)
-	for i in 4: p.spots["door%d" % (4 - i)] = Vector3(13.4, 0, 14.5 + i * 5)
+	for n: int in numbers + [1, 2, 3, 4]: p.spots["door%d" % n] = outside(n)
 	if s.past("light") and not s.rounds.sandbox.on(): s.later.hang_moon()
 	if G.did("fifteen") and not s.rounds.sandbox.on(): # there's two of them now, and they're next to each other
 		add("d_mesa", 56, -13, 70, {}, {"s": 2.0})
@@ -156,6 +158,7 @@ func build() -> Place:
 	s.fixup.build(p)
 	s.manner.build(p)
 	s.nods.build(p)
+	s.calls.build(p)
 	s.rounds.sandbox.field.build(p)
 	s.strays.dress()
 	_lost()
@@ -165,7 +168,7 @@ func build() -> Place:
 	return p
 
 
-const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind that there's humming. It's got echoes.", 2: "It's cold round the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
+const KNOCK := {1: "Mavis. \"NO THANK YOU, I'VE GOT ONE,\" says somebody. Behind that there's humming. It's got echoes.", 2: "It's cold around the edges. There's starlight in the keyhole.", 3: "It's ringing. The door is ringing.", 4: "Leon. There's splashing. There isn't a bath in Room 4.", 5: "It smells of pancakes. A great many pancakes.", 6: "Dotty. A small sign says DREAMING, COME BACK LATER. The sign yawns.",
 	7: "Scratching. Then a sort of happy thump thump thump.", 8: "Burt. \"IF THAT'S ABOUT THE REFUND, YES.\"", 9: "An announcement, a long way off. \"Would the last passenger...\"", 10: "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it.", 12: "Applause. It stops when you knock, and then there's a cough."}
 
 
@@ -230,7 +233,9 @@ func jobs() -> Array:
 	if socks > 0 and not s.rounds.day.on(): out.append({"id": "socks", "at": "@Doris", "goal": "Take Doris %s" % ("an odd sock" if socks == 1 else "%d odd socks" % socks)})
 	if s.fixup.first() and not G.did("walt_first"): out.append({"id": "first", "at": "@Walt", "goal": "See Walt about the sign"})
 	if not s.strays.letters().is_empty(): out.append({"id": "post", "at": "post", "goal": "Read your letter from %s" % s.dreams[s.strays.letters()[0]].own})
+	out += s.calls.jobs()
 	if not s.strays.undecided().is_empty(): out.append({"id": "box", "at": "leftbox", "goal": "Look in Otis's box of things left on pillows"})
+	out += s.favors.jobs()
 	for id: String in s.rounds.trouble.errand(): out.append({"id": "trouble", "at": id, "goal": s.rounds.trouble.notes()[0][0]})
 	for id: String in s.rounds.unlike.errand(): out.append({"id": "unlike", "at": id, "goal": s.rounds.unlike.notes()[0][0]})
 	for id: String in s.nights.errand(): out.append({"id": "night", "at": id, "goal": s.nights.notes()[0][0]})
@@ -264,15 +269,15 @@ func notes() -> Array:
 	for q: Dictionary in jobs():
 		var near := whereabouts(q.at)
 		if q.id in ["trouble", "night", "unlike"]: continue
-		(now_ if q.id in ["post", "box", "first"] else folk).append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
-	sort.call(s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
+		(now_ if q.id in ["post", "box", "first", "call"] else folk).append([q.goal + (". By %s" % near if near != "" else ""), false, q.id])
+	sort.call(s.favors.notes() + s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
 	else: now_.append(["The diner's menu does something to your dreams, they say", false])
 	# people
 	if s.regulars.expecting() != "": folk.append([s.regulars.expecting(), false])
-	sort.call(s.between.notes(), folk)
+	sort.call(s.between.notes() + s.calls.notes(), folk)
 	for id: String in Keeps.LOST:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
@@ -290,7 +295,7 @@ func notes() -> Array:
 	if G.flags.has("pairs"): find.append(["Dreams that have met in the night: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	# and what's behind you
 	if s.rounds.made_up() > 0: far.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
-	far += s.manner.notes()
+	far += s.manner.notes() + s.favors.past()
 	for q: Array in [[Strays.KEEP, "Left on pillows, and kept: %d"], [Strays.BACK, "Left on pillows, and given back: %d"], [Strays.LOOSE, "Left on pillows, and set loose: %d"]]:
 		if s.strays.count(q[0]) > 0: far.append([q[1] % s.strays.count(q[0]), true])
 	if not s.rounds.sandbox.on(): far += After.so_far(s) + s.days.hallway.notes()
@@ -321,9 +326,18 @@ func part() -> String:
 	return "am" if h < 12.0 else "pm" if h < 18.5 else "eve"
 
 
+## It's only there when Harlan is: the first day, and whenever he's back for the pancakes. It comes and goes while you're asleep.
+func truck(there: bool) -> void:
+	if there == p.things.has("truck"): return
+	if there: p.put("d_truck", 40.6, 30.6, 0, {}, {"id": "truck", "name": "A big truck", "look": "HARLAN'S HAULING. Under that: IF YOU CAN READ THIS I'M ASLEEP."})
+	else: p.remove("truck")
+	if there and p.grid.region.size.x > 0: p._mark_paths()
+
+
 ## Puts everybody where they'd be by now.
 func settle() -> void:
 	if p == null or not is_instance_valid(p): return
+	truck(G.day == 1 or G.day >= Days.DONE and G.flags.get("rooms", []).any(func(q: Dictionary) -> bool: return q.key == "breakfast"))
 	s.cabins.settle()
 	s.nights.dress()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
@@ -335,11 +349,14 @@ func settle() -> void:
 	s.rounds.sandbox.guests(extra)
 	s.between.guests(extra)
 	s.nods.guests(extra)
+	s.calls.guests(extra)
 	s.rounds.loose.guests(extra)
 	s.nights.guests(extra)
 	s.rounds.doorstep.guests(extra)
+	s.favors.guests(extra)
 	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
+	s.favors.dress()
 	var l := s.rounds.sandbox.spots(SPOTS)
 	for who: String in p.folk.keys():
 		if not (l.has(who) and l[who].has(part())) and not extra.has(who): p.drop(who)
@@ -394,7 +411,7 @@ func tick(dt: float) -> void:
 
 func use(id: String) -> bool:
 	if G.place == "hall": return false
-	if await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id): return true
+	if not id.begins_with("@") and await s.favors.use(id) or await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id): return true
 	if id.begins_with("lost_"):
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
@@ -417,6 +434,7 @@ func use(id: String) -> bool:
 			return true
 		"news":
 			var l := s.rounds.loose.news()
+			if l.is_empty(): l = s.favors.news()
 			if not s.nights.news().is_empty(): l = s.nights.news()
 			await g.talk(l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s))
 			return true
@@ -482,7 +500,8 @@ func fed(dreaming: bool) -> void:
 
 
 func chat(who: String) -> void:
-	if await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
+	if await s.calls.chat(who): return
+	if await s.favors.chat(who) or await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
 	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await s.week.shop()

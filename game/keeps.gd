@@ -61,7 +61,7 @@ const ALL := {
 	"sock_socks": ["Sock, a right", "keep-sock-socks", "It says \"Frank\" in it, in marker pen. It's gone back to being one of a pair."],
 	"sock_clock": ["Sock, wind-up", "keep-sock-clock", "It ticks when it's on. It's never once been late."],
 	"sock_pears": ["Sock, reduced", "keep-sock-pears", "Was $9. Was $4. Was a dollar. Now it's just a sock, and it's a lot happier."],
-	"sock_exam": ["Sock, revised", "keep-sock-exam", "It's got the answers written round the ankle. They're all \"SOCK\"."],
+	"sock_exam": ["Sock, revised", "keep-sock-exam", "It's got the answers written around the ankle. They're all \"SOCK\"."],
 	"sock_garden": ["Sock, home grown", "keep-sock-garden", "It came up in a row with the beet."],
 	"sock_orbit": ["Sock, weightless", "keep-sock-orbit", "You have to put a shoe on it, or it goes up to the ceiling."],
 	"sock_balloon": ["Sock, full of hot air", "keep-sock-balloon", "FOUND: ONE SOCK, it says. It's very pleased about it."],
@@ -88,7 +88,11 @@ const ALL := {
 	"card_vacancy": ["Vacancy in the Sky", "card-vacancy", ""], "card_sleep": ["Sleep Loudly", "card-sleep", ""], "card_pool": ["No Diving in Bed", "card-pool", ""],
 	"card_view": ["The View Stares Back", "card-view", ""], "card_towels": ["Towels Migrate South", "card-towels", ""], "card_breakfast": ["Breakfast Gets Away", "card-breakfast", ""],
 	"card_parking": ["Free Parking Above", "card-parking", ""], "card_wildlife": ["Do Not Feed the Pillows", "card-wildlife", ""], "card_laundry": ["Socks Go Solo", "card-laundry", ""],
-	"card_silence": ["Quiet Hours Roar", "card-silence", ""], "card_return": ["Wish You Were Awake", "card-return", ""], "card_checkout": ["Even Ghosts Check Out", "card-checkout", ""]}
+	"card_silence": ["Quiet Hours Roar", "card-silence", ""], "card_return": ["Wish You Were Awake", "card-return", ""], "card_checkout": ["Even Ghosts Check Out", "card-checkout", ""],
+	# from people in town
+	"presscard": ["Press card", "keep-train-ticket", "PRESS (HOUSEKEEPING). It's on a safety pin. It's the only safety pin."],
+	"bigmint": ["Mint, very large", "keep-mint-soap", "It's the size of a hubcap. You've licked it twice. It's not got any smaller."],
+	"townphoto": ["Photograph, from high up", "keep-camera", "The whole town, at night. Your light's on. There's a thumb over the corner."]}
 
 const SOAPS := ["soap_peach", "soap_shell", "soap_duck", "soap_cloud", "soap_mint", "soap_rose"]
 const SOCKS := ["sock_tide", "sock_train", "sock_mountain", "sock_jelly", "sock_roller", "sock_gameshow", "sock_library", "sock_choir", "sock_quarry", "sock_weather", "sock_cake", "sock_golf", "sock_socks", "sock_clock", "sock_pears", "sock_exam", "sock_garden", "sock_orbit", "sock_balloon", "sock_lift", "sock_museum", "sock_beacon", "sock_china", "sock_bag"]

@@ -194,6 +194,49 @@ class Mesher:
 		lights.append([xf * p, col, energy, reach])
 		return self
 
+	## Two faces in the same plane in different colors show through each other in ragged dashes. The one that was added
+	## later is on top, so it comes out by a hair. tests/flicker.tscn finds what's left.
+	func apart() -> void:
+		if c.is_empty() or c.count(c[0]) == c.size(): return # all one color
+		var planes := {} # {facing and how far out: [first corners of the triangles]}
+		for i in range(0, v.size() - 2, 3):
+			var f := (v[i + 2] - v[i]).cross(v[i + 1] - v[i])
+			if f.length_squared() < 0.00000004: continue
+			f = f.normalized()
+			if n[i].dot(f) < 0.0: f = -f
+			if f.y < -0.3: continue # nobody looks from below
+			var key := Vector4(snappedf(f.x, 0.01), snappedf(f.y, 0.01), snappedf(f.z, 0.01), snappedf(f.dot(v[i]), 0.002))
+			if planes.has(key): planes[key].append(i)
+			else: planes[key] = [i]
+		for key: Vector4 in planes:
+			var l: Array = planes[key]
+			if l.size() < 3 or l.size() > 200: continue
+			var first := c[l[0]]
+			if l.all(func(i: int) -> bool: return c[i] == first): continue
+			var f := Vector3(key.x, key.y, key.z).normalized()
+			var x := f.cross(Vector3.UP if absf(f.y) < 0.9 else Vector3.RIGHT).normalized()
+			var y := f.cross(x)
+			var flat: Array = l.map(func(i: int) -> PackedVector2Array: return PackedVector2Array([Vector2(x.dot(v[i]), y.dot(v[i])), Vector2(x.dot(v[i + 1]), y.dot(v[i + 1])), Vector2(x.dot(v[i + 2]), y.dot(v[i + 2]))]))
+			var room: Array = flat.map(func(q: PackedVector2Array) -> Rect2: return Rect2(q[0], Vector2.ZERO).expand(q[1]).expand(q[2]))
+			var up: Array[int] = [] # how many hairs out each one is
+			for a in l.size():
+				var most := 0
+				var not_: Array[int] = []
+				for b in a:
+					if not room[a].intersects(room[b]) or c[l[a]].is_equal_approx(c[l[b]]): continue
+					for poly: PackedVector2Array in Geometry2D.intersect_polygons(flat[a], flat[b]):
+						var area := 0.0
+						for k in poly.size(): area += poly[k].cross(poly[(k + 1) % poly.size()])
+						if absf(area) > minf(room[a].get_area(), room[b].get_area()) * 0.1: most = maxi(most, up[b] + 1) # on it
+						elif absf(area) > 0.0004: not_.append(up[b]) # only just touching: a row of stripes mustn't climb
+				while most in not_: most += 1
+				up.append(mini(most, 5))
+				if a > 0 and l[a] == l[a - 1] + 3 and c[l[a]] == c[l[a - 1]]: # two halves of one face
+					up[a] = maxi(up[a], up[a - 1])
+					up[a - 1] = up[a]
+			for a in l.size():
+				for k in 3: v[l[a] + k] += f * 0.005 * up[a]
+
 	func done() -> ArrayMesh:
 		var m := ArrayMesh.new()
 		if v.is_empty():
@@ -223,10 +266,12 @@ func prop(kind: String, o := {}) -> Node3D:
 	if not meshes.has(key):
 		var m := Mesher.new()
 		Props.build(kind, m, o)
+		m.apart()
 		meshes[key] = [m.done(), m.size, m.texts, m.lights]
 	var made: Array = meshes[key]
 	var node := show(made[0])
 	node.set_meta("size", made[1])
+	node.set_meta("kind", kind)
 	for t: Array in made[2]:
 		node.add_child(label(t[0], t[1], t[2], t[3], t[4]))
 	for l: Array in made[3]:

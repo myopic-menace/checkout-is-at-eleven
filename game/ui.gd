@@ -317,7 +317,7 @@ func _set_face(who: String) -> void:
 		if who == "Room 11" and Game.me.place.things.has("awake"): up_and_about = ["d_sleeper", 6.0, 11.0, {"n": 1}]
 		elif who == "The Other One" and Game.me.place.things.has("friend"): up_and_about = ["d_friend", 9.0, 14.0]
 		elif who == "The Whale" and G.place == "dream_opera": up_and_about = ["d_whale", 0.1, 4.7, {"c": "7a6ad8", "g": 0.25}] # not the one that's only a tail
-	var sig := who + str(up_and_about) + _mood + (str(G.looks) if who == "You" else "")
+	var sig := who + str(up_and_about) + _mood + (str(G.looks) if who == "You" else str(here.look) if here else "") # somebody can have something else on by now
 	if sig == _face_who:
 		return
 	_face_who = sig
@@ -339,6 +339,9 @@ func _set_face(who: String) -> void:
 		_face_root.add_child(_face_person)
 		var y: float = 1.62 * _face_person.tall
 		cam.size = 0.64 * _face_person.tall
+		if _face_person.look.get("hat", "") in ["nightcap", "tophat", "lampshade", "cone"]: # and all of what's on top of it
+			cam.size *= 1.3
+			y += 0.1 * _face_person.tall
 		cam.look_at_from_position(up + Vector3(0.75, y + 0.16, 2.0), up + Vector3(0, y - 0.02, 0))
 	else: # somebody who can't be seen: a telephone
 		_face_root.add_child(Kit.prop("d_bigphone", {}))
@@ -461,6 +464,12 @@ func _pick(i: int) -> void:
 	picked.emit(i)
 
 
+## Everything's stopped for a page. It goes in front of the dark between two places, and nobody talks over it. See _process for the way back.
+func stand_back() -> void:
+	over.z_index = 10
+	talk.modulate.a = 0.0
+
+
 func hush() -> void:
 	talk.visible = false
 	_asking = false
@@ -493,7 +502,7 @@ func handle(e: InputEvent) -> bool:
 			if not _too_soon(): _pick(_out)
 			return true
 		elif e is InputEventKey and e.pressed and not e.echo and e.keycode >= KEY_1 and e.keycode < KEY_1 + n:
-			_pick(e.keycode - KEY_1)
+			if not _too_soon(): _pick(e.keycode - KEY_1)
 			return true
 		_mark()
 		return true
@@ -578,7 +587,13 @@ func _tick_today(dt: float) -> void:
 ## News, bottom left. A few at a time: the rest wait for theirs.
 func toast(text: String, small := "", c := TEAL) -> void:
 	_later.append([text, small, c])
-	_next_news()
+	if over.get_child_count() == 0: _next_news()
+
+
+## Somebody else's game: nobody's to hear in one what they've got in the other.
+func no_news() -> void:
+	_later.clear()
+	for c in toasts.get_children(): c.free()
 
 
 func _next_news() -> void:
@@ -600,9 +615,10 @@ func _show_news(text: String, small: String, c: Color) -> void:
 		v.add_child(s)
 	toasts.add_child(p)
 	p.modulate.a = 0
+	Said.note("News", text + (("" if text[-1] in ".!?" else ".") + " " + small if small != "" else ""), c)
 	var t := p.create_tween()
 	t.tween_property(p, "modulate:a", 1.0, 0.2)
-	t.tween_interval(2.6 + small.length() * 0.045)
+	t.tween_interval((2.6 + small.length() * 0.045) * linger())
 	t.tween_property(p, "modulate:a", 0.0, 0.5)
 	t.tween_callback(p.queue_free)
 
@@ -622,7 +638,11 @@ func bark(who: Node3D, text: String, c := TEXT, lift := 2.05) -> void:
 	l.custom_minimum_size.x = minf(420.0, 40.0 + text.length() * 11.0)
 	add_child(l)
 	move_child(l, 1)
-	barks.append([who, l, 1.6 + text.length() * 0.062, lift])
+	barks.append([who, l, (1.6 + text.length() * 0.062) * linger(), lift])
+
+
+## How long what nobody presses a button for stays up. Unhurried is for all of it, not only for talks.
+static func linger() -> float: return 1.6 if Settings.reading == 0 else 1.0
 
 
 func quiet() -> void:
@@ -675,6 +695,9 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 
 
 func _process(dt: float) -> void:
+	if over.z_index > 0 and not get_tree().paused:
+		over.z_index = 0
+		talk.modulate.a = 1.0
 	_buttons()
 	_asked += dt
 	saved = maxf(0.0, saved - dt)
@@ -715,8 +738,10 @@ func _process(dt: float) -> void:
 		var p := stage.to_screen((b[0] as Node3D).global_position + Vector3(0, b[3], 0))
 		l.reset_size()
 		l.position = Vector2(clampf(p.x - l.size.x / 2, 8, size.x - l.size.x - 8), clampf(p.y - l.size.y, 8, size.y - l.size.y - 8)).round()
-		clear_of(l)
-	if not _later.is_empty(): _next_news()
+		clear_of(l, barks.slice(0, barks.find(b)))
+	var under := over.get_child_count() > 0 # news waits till it can be seen
+	toasts.process_mode = Node.PROCESS_MODE_DISABLED if under else Node.PROCESS_MODE_INHERIT
+	if not _later.is_empty() and not under: _next_news()
 	if goal_box.visible and goal_box.size.y > goal_box.get_combined_minimum_size().y:
 		goal_box.size.y = 0
 	var low := -60.0
@@ -737,8 +762,10 @@ func _process(dt: float) -> void:
 
 
 ## Out from under what's to be done, the clock and what's in hand, wherever somebody's standing. What's said keeps off the button too.
-func clear_of(c: Control) -> void:
+## Two people talking at once go one over the other: `before` is who was there first.
+func clear_of(c: Control, before := []) -> void:
 	var l: Array[Rect2] = []
+	for b: Array in before: if b[1].visible: l.append(b[1].get_rect())
 	if goal_box.visible: l.append(goal_box.get_rect())
 	if today_box.visible: l.append(today_box.get_rect())
 	if clock.text != "":
@@ -782,7 +809,7 @@ func _point(at: Vector3, col: Color) -> void:
 		_arrow.draw_polyline(PackedVector2Array([tri[0], tri[1], tri[2], tri[0]]), Color(0, 0, 0, 0.8), 2.0)
 	else:
 		var c := size / 2
-		var d := (p - c).normalized()
+		var d := Way.toward(stage, at, p - c)
 		var k := minf((r.size.x / 2) / maxf(absf(d.x), 0.001), (r.size.y / 2) / maxf(absf(d.y), 0.001))
 		var q := c + d * k + d * sin(t * 4.0) * 4.0
 		if today_box.visible and today_box.get_rect().grow(22.0).has_point(q): q.y = today_box.get_rect().end.y + 26.0

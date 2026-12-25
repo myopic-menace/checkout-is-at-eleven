@@ -113,8 +113,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, harder, doorsteps]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, calling, borrowed, harder, doorsteps]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1018,7 +1018,7 @@ func left() -> void:
 	check(int(G.flags.get("seen_stray_dog", 0)) == 1, "and it can be played with")
 	await read_on()
 	await beside("post")
-	check(t.post.name == "You've got post", "a letter comes")
+	check(t.post.name == "You've got mail", "a letter comes")
 	await press(JOY_BUTTON_A)
 	await frames(6)
 	await read_on()
@@ -1730,6 +1730,78 @@ func off_and_on() -> void:
 
 
 ## Stopping in awkward places, and nothing being lost or left behind by it.
+## The three reasons everybody dreams here, whose goes in the paper, who's come for tomorrow, and the telephone in the lot.
+func calling() -> void:
+	await jump("why")
+	for q: Array in [["@Bev", "water"], ["@Gil", "pillow"], ["@Dr. Lindqvist", "chair"]]:
+		if not g.place.things.has(q[0]): g.story.town.settle()
+		await beside(q[0])
+		await press(JOY_BUTTON_A)
+		for i in 120:
+			if page() is Theory: break
+			await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+		var th := page() as Theory
+		check(th != null and th.which == q[1], "%s has got something for you to do" % q[0])
+		if th == null: return
+		await frames(70)
+		if q[1] == "water": # too much, and then just right
+			down(JOY_BUTTON_A, true)
+			for i in 400: if th.n == 0: await frames(1)
+			down(JOY_BUTTON_A, false)
+			check(th.n == 1 and not th.ended, "a glass that's been spilled can be filled again")
+			await frames(140)
+			down(JOY_BUTTON_A, true)
+			for i in 400: if th.level < Theory.LINE: await frames(1)
+			down(JOY_BUTTON_A, false)
+		for i in 900:
+			if not is_instance_valid(th) or th.ended: break
+			match q[1]:
+				"pillow": await press(JOY_BUTTON_A)
+				"chair": down(JOY_BUTTON_A, th.wait <= 0.0)
+			await frames(6)
+		down(JOY_BUTTON_A, false)
+		check(not is_instance_valid(th) or th.ended, "and it can be done (%s)" % q[1])
+		await frames(150)
+		await read_on()
+	check(G.step_id == "theory", "then Pim wants to know")
+	await beside("@Pim")
+	await press(JOY_BUTTON_A)
+	for i in 90:
+		if g.ui._asking: break
+		await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+	await frames(30)
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(G.step_id == "otis" and int(G.flags.get("theory", -1)) == 1, "and it's gone in the paper (%s %s)" % [G.step_id, G.flags.get("theory")])
+	check(g.place.folk.has("Odette") and g.place.folk.has("Professor Abara"), "tomorrow's guests are waiting for their keys")
+	G.day = 2
+	check(Days.FRONT[1] in g.story.days.news() and g.story.days.lines("Gil")[0] == Days.NEXT.Gil[1], "and the next day everybody's read it")
+	check(g.story.calls.waiting() == 0, "nobody calls on day two")
+	await jump("yawns")
+	G.day = 3
+	g.story.town.settle()
+	check(g.story.calls.waiting() == 3 and "payphone" in g.story.town.errands(), "on day three the telephone rings, and it's in the notes")
+	await beside("payphone")
+	await snap("payphone")
+	await press(JOY_BUTTON_A)
+	for i in 90:
+		if g.ui._asking: break
+		await press(JOY_BUTTON_A) if g.ui.talk.visible else await frames(4)
+	await frames(30)
+	check(g.ui._asking, "somebody asks you something")
+	await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(int(G.flags.get("said_3", -1)) == 1 and is_equal_approx(G.tips, 0.1) and g.story.calls.waiting() == 0 and G.step_id == "yawns", "you tell him, and that's a dime, and the story's where it was")
+	check(g.story.calls._heard(Calls.SAID[9][0], 9).has(Calls.SINCE[9][2][0]) and g.story.calls._heard("BISCUIT", 12) == Calls.SINCE[12][4], "what you said is remembered, and so is a call that was missed")
+	await beside("payphone")
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(g.busy == 0 and is_equal_approx(G.tips, 0.1), "after that it's only a telephone")
+	for k: int in Calls.DAYS: check(Calls.SAID.has(k) and Calls.SAID[k][2].size() == Calls.SAID[k][3].size() and (not Calls.SINCE.has(k) or Calls.SINCE[k].size() == 5 and Calls.DAYS.has(Calls.SINCE[k][0])), "day %d's call has an answer to everything" % k)
+
+
 func resting() -> void:
 	await jump("rest")
 	G.day = Days.DONE
@@ -1842,6 +1914,107 @@ func resting() -> void:
 		await off_and_on()
 		check(G.step_id == next, "%s was all done, so it's %s (%s)" % [st.id, next, G.step_id])
 		break
+
+
+## What The Basement Files taught us: stopping while somebody's talking, a controller that dies with a button held, two people talking at once,
+## news behind a page, settings that got spoiled, and something that forgets to let go of you.
+func borrowed() -> void:
+	g._leave_place() # the last part stops in the middle of a dream
+	await jump("room5")
+	# stopping in the middle of a sentence
+	g.talk([["Maureen", "This is a sentence that somebody's in the middle of."]])
+	await frames(20)
+	check(g.ui.talk.visible, "somebody's talking")
+	await press(JOY_BUTTON_START)
+	await frames(4)
+	check(page() is Mini.Menu and g.ui.talk.modulate.a == 0.0 and g.ui.over.z_index > 0, "stopping puts what's being said out of the way")
+	await press(JOY_BUTTON_B)
+	await frames(4)
+	check(page() == null and g.ui.talk.visible and g.ui.talk.modulate.a == 1.0 and g.ui.over.z_index == 0, "and it's back afterward")
+	await read_on()
+	# the controller goes with everything held down
+	down(JOY_BUTTON_X, true)
+	stick(Vector2(0, 1))
+	await frames(12)
+	Input.joy_connection_changed.emit(0, false)
+	await frames(10)
+	check(InputMap.get_actions().filter(func(a: StringName) -> bool: return Input.is_action_pressed(a)).is_empty(), "nothing's held once the controller's gone")
+	get_tree().paused = false
+	while page(): g.close_top(); await frames(2)
+	var was := g.you.position
+	await frames(60)
+	check(g.you.position.distance_to(was) < 0.1, "and you don't walk off by yourself")
+	stick(Vector2.ZERO)
+	down(JOY_BUTTON_X, false)
+	await frames(4)
+	# two at once
+	var said := G.said.size()
+	var p := Person.make("Maureen", Cast.look("Maureen"))
+	g.place.add_child(p)
+	p.position = g.you.position + Vector3(0.8, 0, 0.6)
+	g.ui.quiet()
+	g.bark("This is something quite long about the ice machine.")
+	g.bark("And this is somebody next to you, with just as much to say.", p)
+	await frames(8)
+	check(g.ui.barks.size() == 2 and not g.ui.barks[0][1].get_rect().intersects(g.ui.barks[1][1].get_rect()), "two people talking at once can both be read")
+	check(G.said.size() == said + 2, "and both are in what was said")
+	p.queue_free()
+	g.ui.quiet()
+	var speed: int = Settings.reading
+	Settings.reading = 0
+	check(UI.linger() > 1.3, "unhurried goes for what's said in passing too")
+	Settings.reading = speed
+	# news behind a page
+	for c in g.ui.toasts.get_children(): c.free()
+	g.settings()
+	await frames(4)
+	g.ui.toast("Something happened", "It really did.")
+	await frames(60)
+	check(g.ui.toasts.get_child_count() == 0, "news waits while there's a page up")
+	# putting the settings back
+	var loud: Variant = Settings.wobble
+	Settings.wobble = not loud
+	var m := page() as Mini.Menu
+	for i in m.rows.size(): if m.rows[i][0] is String and m.rows[i][0].begins_with("Put them back"): m.at_ = i
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(page() != m and Settings.wobble != loud, "putting the settings back asks first")
+	await press(JOY_BUTTON_A)
+	await frames(4)
+	check(page() == m and Settings.wobble != loud, "and it's on the one that leaves them alone")
+	Settings.wobble = loud
+	while page(): g.close_top(); await frames(2)
+	await frames(10)
+	check(g.ui.toasts.get_child_count() == 1, "and then the news can be seen")
+	# settings that only got half written
+	Settings.save()
+	Settings.save()
+	var f := FileAccess.open(Settings.PATH, FileAccess.WRITE)
+	f.store_string("[game]\n\nwob")
+	f.close()
+	Settings.wobble = not loud
+	Settings._ready()
+	check(Settings.wobble == loud, "half-written settings come back from the ones before")
+	Settings.save()
+	# the way round
+	var pl := g.place
+	var here := g.you.position
+	var bent := 0
+	var clear := 0
+	for k: String in pl.spots:
+		var to: Variant = pl.spots[k]
+		if not to is Vector3 or here.distance_to(to) < 6.0: continue
+		var q: Variant = Way.corner(pl, here, to)
+		if q == null: continue
+		bent += 1
+		if Way.open(pl, here, q) or here.distance_to(q) < 1.5: clear += 1
+	check(bent > 0 and clear == bent, "the arrow points where you can walk (%d of %d that are round something)" % [clear, bent])
+	# something that never lets go of you
+	g.busy = 1
+	await frames(60 * 42)
+	check(g.busy == 0, "nobody's stuck for good")
+	g.busy -= 1
+	check(g.busy == 0, "and letting go twice doesn't matter")
 
 
 func doorsteps() -> void:

@@ -10,6 +10,8 @@ const EVERY := 0.095
 
 static var again := false # this press is only something that's still being held
 
+static var me: Nudge
+
 var g: Game
 var _pulled := {} # triggers with something on them: {action: true}
 var _x := 0.0
@@ -21,7 +23,18 @@ var _for := 0.0
 
 func _init(game: Game) -> void:
 	g = game
+	me = self
 	process_mode = PROCESS_MODE_ALWAYS
+
+
+## The controller's gone, and nothing on it's being held.
+static func let_go() -> void:
+	if not is_instance_valid(me): return
+	me._x = 0.0
+	me._y = 0.0
+	me._way = ""
+	me._held = ""
+	me._pulled = {}
 
 
 func _input(e: InputEvent) -> void:

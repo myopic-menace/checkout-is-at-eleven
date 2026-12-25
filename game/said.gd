@@ -8,7 +8,7 @@ static var lines: Array: # [who, words, their colour], oldest first. The saved g
 
 static func note(who: String, words: String, c: Color) -> void:
 	G.said.append([who, words, c.to_html(false)])
-	if G.said.size() > 80: G.said.pop_front()
+	if G.said.size() > 140: G.said.pop_front()
 
 
 var up := 0.0 # how far back it's been scrolled

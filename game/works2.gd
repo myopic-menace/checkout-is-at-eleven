@@ -101,7 +101,7 @@ class Strings extends Mini:
 				text(Vector2(x.x, a.position.y + 560), "Before that", 20, UI.DIM)
 				var p: Dictionary = o.past[at % o.past.size()]
 				text(Vector2(x.x, a.position.y + 588), "Week %d: %s and %s%s" % [p.n, p.a, p.b, {"row": " didn't speak", "sweet": ", hand in hand", "pals": " got on"}.get(p.kind, " nodded")], 21, UI.TEXT)
-		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look round     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("d8b898"))
+		middle(Vector2(size.x / 2, a.end.y - 20), "%s  look around     %s  close" % [Controls.key("move"), Controls.key("back")], 21, Color("d8b898"))
 
 	const LIKES := {"joke": "a joke", "tea": "a cup of tea", "plain": "straight talk", "quiet": "a bit of quiet"}
 	func _known(k: Dictionary) -> String:
@@ -198,10 +198,10 @@ class Catalogue extends Mini:
 
 	func _input(e: InputEvent) -> void:
 		if ended: return
-		if e.is_action_pressed("g_down"): row = (row + 1) % 6
-		elif e.is_action_pressed("g_up"): row = (row + 5) % 6
-		elif e.is_action_pressed("g_right"): col = (col + 1) % 3
-		elif e.is_action_pressed("g_left"): col = (col + 2) % 3
+		if e.is_action_pressed("g_down"): row = Nudge.along(row, 1, 6)
+		elif e.is_action_pressed("g_up"): row = Nudge.along(row, -1, 6)
+		elif e.is_action_pressed("g_right"): col = Nudge.along(col, 1, 3)
+		elif e.is_action_pressed("g_left"): col = Nudge.along(col, -1, 3)
 		elif e.is_action_pressed("g_back") or e.is_action_pressed("g_pause"): end(-1.0)
 		elif e is InputEventMouseMotion:
 			for i in 18:
@@ -618,6 +618,8 @@ class Moved extends Mini:
 		var row := i / COLS
 		var here := mini(COLS, things.size() - row * COLS)
 		return area.position + Vector2(440 + (i % COLS - (here - 1) / 2.0) * 158, 284 + (row - (rows - 1) / 2.0) * 130)
+
+	func carries(_way: String) -> bool: return true
 
 	func _input(e: InputEvent) -> void:
 		if ended: return

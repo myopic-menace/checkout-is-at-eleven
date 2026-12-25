@@ -29,6 +29,7 @@ func _ready() -> void:
 			for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
 		if a.begins_with("--unlike="): G.flags["unlike"] = {"day": int(G.flags.get("rested", 0)), "k": a.get_slice("=", 1), "got": [], "done": false}
 		if a == "--nods": Nods.always = true
+		if a == "--cats" or "@cat" in a: Cats.every = true
 		if a == "--cats": # and they've all been met
 			G.flags["cats"] = {}
 			for k: String in Cats.ALL: G.flags.cats[k] = 2
@@ -186,6 +187,25 @@ func _open(g: Game, what: String) -> void:
 			G.said = [["Maureen", "You're late. You're not late. I say it to everybody.", "ffffff"]]
 			g.play(Remind.new({"days": 14, "story": g.story}))
 		"bed": g.play(Small.Bed.new({}))
+		"awake", "awake2": # keeping your eyes open, and not quite
+			g.play(load("res://favors/pim.gd").Awake.new({}))
+			var m: Mini = g.ui.over.get_child(-1)
+			m._soon = 0.0
+			m.t = 15.0 if what == "awake" else 25.0
+			m.open = 0.72 if what == "awake" else 0.24
+		"show": # one corner, slowly
+			g.play(load("res://favors/corners.gd").Show.new({}))
+			var m: Mini = g.ui.over.get_child(-1)
+			m._soon = 0.0
+			m.n = 3
+			m.at = [3.0, 3.0, 3.0, 2.4, 1.9]
+		"far", "far2": # ten cents' worth
+			g.play(load("res://favors/flo.gd").Far.new({"late": what == "far2"}))
+			var m: Mini = g.ui.over.get_child(-1)
+			m._soon = 0.0
+			m.waves = 3
+			m.hers = 2.0
+			m.other = 1.5
 		"tucked": g.play(Tucked.new({}))
 		"lull": g.play(Lull.new({"head": "In, and out", "n": 6, "said": ["That's it."]}))
 		"bed_quick":
@@ -200,6 +220,11 @@ func _open(g: Game, what: String) -> void:
 			(g.game_on as Small.Swing).turn = 0.1
 			for k in 60: await get_tree().process_frame
 		"carry": g.play(Small3.Carry.new({"head": "Don't chink", "n": 11, "to": "the heron"}))
+		"theory_water", "theory_pillow", "theory_chair":
+			g.play(Theory.new({"which": what.get_slice("_", 1)}))
+			for k in 90: await get_tree().process_frame
+			var th := g.game_on as Theory
+			if th: th.level = 0.62
 		"pies": g.play(Pies.new({}))
 		"tugs": g.play(Tugs.new({}))
 		"beam": g.play(Faraway.new({}))
@@ -266,7 +291,7 @@ func _open(g: Game, what: String) -> void:
 				Input.action_release("g_left" if k > 35 else "g_right")
 				await get_tree().process_frame
 			for k: String in ["g_left", "g_right"]: Input.action_release(k)
-		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another go", "One size down", "Eleven of something"]}))
+		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another try", "One size down", "Eleven of something"]}))
 		"cart": # everything Kit sells
 			G.flags["cart"] = {"gold": true, "duck": true, "bell": true, "flag": true, "lamp": true, "ball": true, "wings": true}
 			g.dress_cart()

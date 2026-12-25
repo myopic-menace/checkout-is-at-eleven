@@ -16,8 +16,8 @@ const LOOSE := "loose"
 ## what happens, and what comes of it. "at" is where it lives in town, and "says" is who mentions it.
 const ALL := {
 	"breakfast": {"name": "A small fried egg", "draw": ["d_sunny", {}, 0.45, 0.0], "found": ["There's something left on the pillow. It's a very small fried egg.", "It's looking for the rest of breakfast. It's trying not to look as if it's looking."],
-		"keep": "You make it a nest out of a washcloth. It turns round twice, and shines.", "shelf": "The egg comes up at seven and goes down at nine. You haven't needed the lamp.",
-		"back": "You put it in Harlan's lunchbox, under the napkin. The lid glows round the edges.", "post": "\"Housekeeping. There's an EGG on my dashboard. He points at things. I've pulled over nine times since Amarillo. I never knew there was a lake. Yours, not in a hurry, H.\"",
+		"keep": "You make it a nest out of a washcloth. It turns around twice, and shines.", "shelf": "The egg comes up at seven and goes down at nine. You haven't needed the lamp.",
+		"back": "You put it in Harlan's lunchbox, under the napkin. The lid glows around the edges.", "post": "\"Housekeeping. There's an EGG on my dashboard. He points at things. I've pulled over nine times since Amarillo. I never knew there was a lake. Yours, not in a hurry, H.\"",
 		"loose": "You open the door. It bowls off down the walk like a hubcap, waving at everybody.", "at": [58.0, 37.4], "look": ["It's got a job outside the diner. It's the sign. It takes it very seriously.", "It waves at a car. The car comes back."], "says": ["Bev", "That egg's brought in more trade than the neon, hon. I'm paying it in salt."]},
 	"dog": {"name": "The first ball", "draw": ["d_ball", {}, 0.4, 0.0], "found": ["There's a ball in the blankets. It's THE ball. It's got every throw it ever had still in it.", "It rolls into your hand. It isn't on a slope."],
 		"keep": "It goes in your pocket. All day, you feel as if somebody's just about to say \"go on, then\".", "shelf": "The ball gives a small bounce whenever a car goes by.",
@@ -35,12 +35,12 @@ const ALL := {
 		"keep": "You put it by the bed. It rings once, at bedtime, to see if you're there.", "shelf": "The little telephone's learned a new noise. It's you, saying \"hello?\"",
 		"back": "You leave it in Theo's good shoe. It's stopped ringing. It's listening for him.", "post": "\"It only takes calls from people I'd like to talk to. There turned out to be six. We've had a dinner. T.\"",
 		"loose": "You put it down on the walk. It rings, and every phone in town looks up.", "at": [73.4, 20.8], "look": ["It's ringing. You pick it up. \"Nothing,\" says somebody. \"I just thought I'd ring.\"", "It's for you. It's the ice machine."], "says": ["Nell", "There's a baby phone on my line! It's called up the BANK! It said \"boo\"!"]},
-	"opera": {"name": "One of the audience", "draw": ["d_seatlamp", {}, 0.7, 0.0], "found": ["They've all gone home but one. There's a lamp, in the front row of the pillows.", "It's still got its program. It's hoping there's a second half."],
+	"opera": {"name": "One of the audience", "draw": ["d_seatlamp", {}, 0.7, 0.0], "found": ["They've all gone home but one. There's a lamp, in the front row of the pillows.", "It's still got its program. It's hoping there's a THIRD half."],
 		"keep": "You take it home. You fold a towel. It goes bright. It thinks you're WONDERFUL.", "shelf": "You put your socks on. The lamp gives you a standing ovation. It's always standing.",
 		"back": "You leave it in Iggy's dressing room, which is his car.", "post": "\"Played Tulsa. House of nine. Eight and a LAMP. I have never been so good. It has asked for my autograph every night, and it can't read. Yours, trousered, Iggy.\"",
 		"loose": "You let it out. It goes along the walk, looking in at every window, and claps.", "at": [43.4, 17.8], "look": ["It's watching the vending machine. It's gripped.", "Somebody gets a packet of chips. It weeps."], "says": ["Walt", "I changed a washer, and I got an encore. I've not had that before. I did it AGAIN."]},
 	"tide": {"name": "A letter nobody's opened", "draw": ["d_paperboat", {}, 0.3, 0.0], "found": ["One more boat's come in, right up onto the pillow. It isn't one of Leon's.", "On the side it says, \"To whoever's in the next lane\"."],
-		"keep": "You don't open it. You put it where you'll see it. It's nice to have post.", "shelf": "The paper boat rises when the pool does. You still haven't opened it.",
+		"keep": "You don't open it. You put it where you'll see it. It's nice to have mail.", "shelf": "The paper boat rises when the pool does. You still haven't opened it.",
 		"back": "You tuck it under the strap of Leon's goggles.", "post": "\"It was from RON! He'd been meaning to say hello since FEBRUARY! We've both been doing it! We're thinking of getting a third! L.\"",
 		"loose": "You set it down in the gutter. There isn't any water in the gutter. It sails off anyway.", "at": [22.0, 41.0], "look": ["It's anchored in the road. It's got a small lamp up, and it's waiting for the tide.", "Somebody's left a stamp on it."], "says": ["Doris", "A little boat went by my window this morning. I thought, well, good for you."]},
 	"train": {"name": "The twelfth sheep", "draw": ["d_sheep", {}, 0.4, 0.0], "found": ["You counted eleven. You counted them twice.", "There's a twelfth one, under the blanket. It's very small. It's got a ticket. The ticket says \"SORRY\"."],
@@ -60,9 +60,9 @@ const ALL := {
 		"back": "You put it in Burt's coat, in the pocket with the complaints.", "post": "\"Dear Sir or Madam. My wife asked did I want to stay in tonight. I pressed it. DING. Yours, correct, B.\"",
 		"loose": "You leave it on the wall outside. Within the hour, everybody's an expert.", "at": [52.4, 21.6], "look": ["\"WHAT'S FOR LUNCH,\" it says. DING. \"SOUP.\"", "You press it. \"FOR TWO POINTS,\" it says. \"ARE YOU HAPPY?\" You think about it for ages."], "says": ["Otis", "It asked me what the capital of Peru was. I said, Lima. I've been smiling since."]},
 	"roller": {"name": "The other pair of skates", "draw": ["d_skate", {}, 0.16, 0.0], "found": ["There's a pair of skates on the end of the bed, side by side. They aren't June's.", "They're a size and a half up from yours. They look as if they've been waiting for a slow one."],
-		"keep": "You try them on, in your room. There's not a lot of room. You go round twice.", "shelf": "The skates have moved a bit since this morning. They've done a figure of eight on the shelf.",
+		"keep": "You try them on, in your room. There's not a lot of room. You go around twice.", "shelf": "The skates have moved a bit since this morning. They've done a figure of eight on the shelf.",
 		"back": "You hang them on June's door handle, by the laces.", "post": "\"The skates were a size too big for me. I have had to find somebody to wear them. They fall over a great deal. Eleven. J.\"",
-		"loose": "You set them down and give them a push. They go off hand in hand, if they'd had hands.", "at": [66.0, 40.8], "look": ["They're going round the lamppost. It's a couples' skate.", "They stop. They bow. They go the other way."], "says": ["Gil", "Two skates went past me with nobody in 'em, and I thought: aw."]},
+		"loose": "You set them down and give them a push. They go off hand in hand, if they'd had hands.", "at": [66.0, 40.8], "look": ["They're going around the lamppost. It's a couples' skate.", "They stop. They bow. They go the other way."], "says": ["Gil", "Two skates went past me with nobody in 'em, and I thought: aw."]},
 	"library": {"name": "Page ten", "draw": ["d_page", {}, 0.7, 0.3], "found": ["Nine pages, Vera's book was. There's another one, under the pillow.", "It's page ten. There's nothing on it. It's got a number, and a lot of room."],
 		"keep": "You put it on the shelf. There's a pencil next to it. You didn't put that there.", "shelf": "Page ten. You've written one word on it. It's \"So\".",
 		"back": "You slide it into Vera's typewriter, and turn it up a line.", "post": "\"Chapter ten. She got home. They had soup. I hadn't known you were ALLOWED to do that. V.\"",
@@ -89,11 +89,11 @@ const ALL := {
 		"loose": "You put it down on the edge of the Gap, and you give it a good one.", "at": [89.4, 41.6], "look": ["It comes back every morning, a bit wet. Something's been playing the other end.", "There's a new dent in it. It's about nine feet across."], "says": ["Lou", "Somebody's hitting that ball back. I've been keeping score. They're letting us win."]},
 	"socks": {"name": "The glove", "draw": ["d_loner", {"n": 4}, 0.55, 0.0], "found": ["There's somebody sitting on the edge of the pillow, with their one leg crossed.", "It's the glove. It never was a sock. It just liked the company."],
 		"keep": "You try it on. It holds your hand. It's what it does.", "shelf": "The glove's on the shelf. It gives you a thumbs up. It gives everything a thumbs up.",
-		"back": "You put it in the pocket of Doris's apron. A minute later, so does her hand.", "post": "\"Dear, it's ever so good at pegs. We do the high ones together. I've knitted it a sock. It's a bit loose. It says it's PERFECT. Doris.\"",
+		"back": "You put it in the pocket of Doris's apron. A minute later, so does her hand.", "post": "\"Dear, it's ever so good at clothespins. We do the high ones together. I've knitted it a sock. It's a bit loose. It says it's PERFECT. Doris.\"",
 		"loose": "It shakes hands with you. It goes off up the walk, waving at people it knows. It knows everyone.", "at": [54.0, 40.0], "look": ["It's directing the traffic. There's a tumbleweed. It's got it waiting.", "It gives you a wave. A goose goes past, on its signal."], "says": ["Flo", "A little glove stopped the road for me. It put its whole palm up. I've never felt so IMPORTANT."]},
 	"clock": {"name": "A spare minute", "draw": ["d_minute", {}, 0.7, 0.0], "found": ["You put in five. You counted.", "There's a sixth one in the bed. It isn't off any clock. It says SPARE."],
 		"keep": "You put it somewhere safe. You've never got a minute. You've got one now.", "shelf": "The spare minute's still there. You nearly used it on the ironing. You're so glad you didn't.",
-		"back": "You leave it in Walt's toolbox. It hasn't got a label. He'll think of one.", "post": "\"Got the boy next door round. He's got a clock that won't go. We didn't mend it. We had a minute, so we looked at it. W.\"",
+		"back": "You leave it in Walt's toolbox. It hasn't got a label. He'll think of one.", "post": "\"Got the boy next door over. He's got a clock that won't go. We didn't mend it. We had a minute, so we looked at it. W.\"",
 		"loose": "You open your hand, on the step. Everybody in the street slows down, and looks up, and can't think why.", "at": [47.0, 38.0], "look": ["You stand near it. You haven't got to be anywhere. It goes on for ages.", "There's a man here who only stopped to tie his shoe. That was Tuesday."], "says": ["Reggie", "I had a minute to myself, outside the diner. I don't know whose it was. I've written to thank them."]},
 	"pears": {"name": "A pip", "draw": ["d_pear", {}, 0.18, 0.0], "found": ["There's a seed on the pillow. It's the size of an egg, and it's warm.", "You can hear it. It's going, \"hard, hard, hard, hard\"."],
 		"keep": "You put it in a pot on the sill. You don't look at it all the time. You look at it a bit.", "shelf": "There's a green bit. It's a very small green bit. You tell it that it's doing ever so well.",
@@ -107,10 +107,10 @@ const ALL := {
 		"keep": "It sleeps in a matchbox. You wake up ever so straight.", "shelf": "The pea's on the shelf, in its matchbox. It can tell if you've moved the shelf.",
 		"back": "You put it back in Mae's boot. There was room by the carrot.", "post": "\"It sits on the hatch. It tells me who's not all right. It's better at it than me. We've changed the soup twice. Mae.\"",
 		"loose": "You put it down on the step. It rolls off to see the world. It's going to tell the world if it's lumpy.", "at": [62.6, 36.6], "look": ["It's lying in the road. \"There's something UNDER here,\" it says. \"It's BIG.\"", "It's got a little sign up. \"LUMPY. BUT NICE.\""], "says": ["Lou", "There's a pea out there says that the whole valley's got something under it. I told it, take a number."]},
-	"orbit": {"name": "A crumb of toast, in orbit", "draw": ["d_toastrock", {"n": 1}, 0.16, 0.9], "found": ["There's a crumb. You go to brush it off, and it goes round your hand.", "It goes round it again. It's found something to go round. It's delighted."],
-		"keep": "It goes round your head all day. People keep saying you look well.", "shelf": "The crumb's going round the lamp. It's got a very small season. It's spring.",
-		"back": "You leave it in Bev's apron pocket. It goes round the pencil.", "post": "\"Hon, it goes round the coffee pot, and I just stand there and WATCH it. I let two tables go cold. They were watching too. Bev.\"",
-		"loose": "You give it a push. It picks a lamppost, and leans into the bend.", "at": [77.6, 38.8], "look": ["Round it goes. It's got a year. It's nine seconds. You wish it a happy birthday.", "A moth's going round with it. They're holding hands, or whatever it is."], "says": ["Mavis", "There's a bit of toast going round the lamp, dear. I counted it. It's a hundred and four."]},
+	"orbit": {"name": "A crumb of toast, in orbit", "draw": ["d_toastrock", {"n": 1}, 0.16, 0.9], "found": ["There's a crumb. You go to brush it off, and it goes around your hand.", "It goes around it again. It's found something to go around. It's delighted."],
+		"keep": "It goes around your head all day. People keep saying you look well.", "shelf": "The crumb's going around the lamp. It's got a very small season. It's spring.",
+		"back": "You leave it in Bev's apron pocket. It goes around the pencil.", "post": "\"Hon, it goes around the coffee pot, and I just stand there and WATCH it. I let two tables go cold. They were watching too. Bev.\"",
+		"loose": "You give it a push. It picks a lamppost, and leans into the bend.", "at": [77.6, 38.8], "look": ["Around it goes. It's got a year. It's nine seconds. You wish it a happy birthday.", "A moth's going around with it. They're holding hands, or whatever it is."], "says": ["Mavis", "There's a bit of toast going around the lamp, dear. I counted it. It's a hundred and four."]},
 	"balloon": {"name": "A balloon with nothing on it", "draw": ["d_balloon", {"a": "7ac8d8", "b": "f4e8d0"}, 0.34, 0.0], "found": ["There's one balloon left, tied to the bedpost. Nobody's written on it.", "It isn't NO news. It just hasn't happened yet."],
 		"keep": "You tie it to the lamp in your room. It goes to bed when you do.", "shelf": "The balloon's still blank. You look at it, and you think, well, anything, then.",
 		"back": "You tie it to the handlebars of Pim's bike. The front wheel comes up a bit.", "post": "\"EXTRA! I went to write something on it and I couldn't think of ANYTHING WRONG. So I drew a dog. It's the best one I've ever done. PIM.\"",
@@ -122,7 +122,7 @@ const ALL := {
 	"museum": {"name": "A label with nothing to go on", "draw": ["d_label", {}, 0.5, 0.0], "found": ["There's a label standing on the pillow. There isn't anything by it, except you.", "\"ON LOAN,\" it says. \"DO TOUCH.\""],
 		"keep": "You stand it at the end of your bed. You wake up on show. You've never slept so tidily.", "shelf": "The label's behind the soap today. \"SOAP,\" it says. \"HALF WAY THROUGH. LOVELY.\"",
 		"back": "You stand it by Kit's till, facing in.", "post": "\"People keep reading it, and then looking at me, and going \"mm\". A man took his hat off. I've started standing up straighter. Kit.\"",
-		"loose": "You put it down outside, and it goes to stand next to things.", "at": [44.6, 24.4], "look": ["It's by a crack in the walk. \"CRACK,\" it says. \"IT'S COMING ON.\" You have a proper look. It is.", "It's by a puddle. \"SKY,\" it says. \"(DETAIL.)\""], "says": ["Dr. Lindqvist", "It stood beside me, on the walk. It said, \"ONE OF ONE\". I have had to rewrite a chapter."]},
+		"loose": "You put it down outside, and it goes to stand next to things.", "at": [44.6, 24.4], "look": ["It's by a crack in the walk. \"CRACK,\" it says. \"IT'S COMING ON.\" You have a good look. It is.", "It's by a puddle. \"SKY,\" it says. \"(DETAIL.)\""], "says": ["Dr. Lindqvist", "It stood beside me, on the walk. It said, \"ONE OF ONE\". I have had to rewrite a chapter."]},
 	"beacon": {"name": "The end of the beam", "draw": ["d_beamend", {}, 0.8, 0.0], "found": ["You turned the light off. You did it right. But there's a bit left on the pillow, about so long.", "It's the very end of the beam. It hadn't heard. It was a long way out."],
 		"keep": "You put it in your sock drawer. You'll never wonder which one's black again.", "shelf": "There's a line of light under the drawer. Good night, you say. It dips.",
 		"back": "You leave it under the desk, in Otis's slippers. One each foot. It'll sort itself out.", "post": "\"I got up for a glass of water. I didn't put a lamp on. It came along the hall in front of me. I went back to BED. In the NIGHT. Otis.\"",
@@ -134,7 +134,7 @@ const ALL := {
 	"bag": {"name": "The other end of the zipper", "draw": ["d_bagfind", {"n": 2}, 0.8, 0.0], "found": ["You've got right down to the bottom, and there's one more thing in the toe.", "It's small, and it's warm, and it's been looked for since 1998. \"Oh,\" it says. \"Is it morning?\" \"No,\" you say. \"Oh, GOOD.\""],
 		"keep": "It goes in the bottom of your bed. Your feet haven't been cold since.", "shelf": "You put your hand down the side of the chair, for no reason. It's there. It squeezes back.",
 		"back": "You put it back in the bag with Cal. He doesn't wake up. He moves over.", "post": "It's written very large, and it goes off the edge. \"Zzz. FOUND it. Zzz. Barnaby says hello. Zzz.\" There's a bit of drool on it.",
-		"loose": "You put it out on the grass, in the sun. It turns round three times.", "at": [24.0, 36.8], "look": ["It's asleep. There's a dog asleep on it. There's a cat asleep on the dog.", "You only meant to look. You've been sitting here twenty minutes. Your shoulders have come down."], "says": ["Leon", "I had a nap. In the DAY. On the VERGE. I don't even LIKE lying down. There was somebody there already, and they budged up."]}}
+		"loose": "You put it out on the grass, in the sun. It turns around three times.", "at": [24.0, 36.8], "look": ["It's asleep. There's a dog asleep on it. There's a cat asleep on the dog.", "You only meant to look. You've been sitting here twenty minutes. Your shoulders have come down."], "says": ["Leon", "I had a nap. In the DAY. On the VERGE. I don't even LIKE lying down. There was somebody there already, and they budged up."]}}
 
 
 func choices() -> Dictionary:
@@ -232,7 +232,7 @@ func word() -> void:
 	var l := letters()
 	if l.is_empty() or G.place != "town" or int(G.flags.get("post_day", -1)) == today(): return
 	G.flags["post_day"] = today()
-	g.ui.toast("You've got post", "It's from %s. The mailbox is on the street." % s.dreams[l[0]].own, UI.PINK)
+	g.ui.toast("You've got mail", "It's from %s. The mailbox is on the street." % s.dreams[l[0]].own, UI.PINK)
 
 
 func _put(key: String) -> void:
@@ -307,7 +307,7 @@ func settle() -> void:
 	if wants and not p.things.has("leftbox"):
 		s.town.add("crate", 60.2, 16.6, 10, {}, {"id": "leftbox", "name": "Left on pillows", "s": 0.8, "free": true})
 		p.things["leftbox"].use = true
-	if p.things.has("post"): p.things["post"].name = "You've got post" if not letters().is_empty() else "The mailbox"
+	if p.things.has("post"): p.things["post"].name = "You've got mail" if not letters().is_empty() else "The mailbox"
 
 
 func shelf() -> Array:

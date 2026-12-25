@@ -24,7 +24,7 @@ func steps() -> Array:
 	return [
 		{"id": "otis", "goal": "Find Otis", "sub": "There's a light on. There's always a light on.", "at": "@Otis", "do": _otis},
 		{"id": "panes", "goal": "Clean the spare glass", "sub": "The old ones are black. It's a hundred years of moths having a look.", "at": ["pane0", "pane1", "pane2"], "tool": "spray", "do": _pane, "no": {"vacuum": "You get a moth. You say sorry, and put it back.", "duster": "It just moves the dark about.", "iron": "It's glass. It's thinking about it. Don't."}},
-		{"id": "lamp", "goal": "Get the light going round", "sub": "Otis has got the crank. He's only got the one speed.", "at": "crank", "verb": "Turn it", "do": _crank},
+		{"id": "lamp", "goal": "Get the light going around", "sub": "Otis has got the crank. He's only got the one speed.", "at": "crank", "verb": "Turn it", "do": _crank},
 		{"id": "buses", "goal": "Bring the buses in", "sub": "The light looks where you walk. Stand so that it's on them, and hold it there.", "live": _guiding, "bot": func() -> Vector3: return _spot(_on), "arrow": func() -> Vector3: return _spot(_on) + Vector3(0, 1.6, 0), "do": _in},
 		{"id": "late", "goal": "Check in the late arrivals", "sub": "They've been out there for ages. They're all very sorry.", "at": LATE.map(func(q: String) -> String: return "@" + q), "verb": "Check in", "do": _late},
 		{"id": "switch", "goal": "Talk to Otis about the switch", "sub": "Everybody's in. There's one more thing to do, on nights.", "at": "switch", "verb": "Have a look at it", "do": _switch},
@@ -179,7 +179,7 @@ func _guiding(dt: float) -> bool:
 
 func _otis(_id: String) -> void:
 	g.cam(Vector3(58, 6, 32), 58.0)
-	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "It's the top of a rock, and there's nothing round it but cloud. It goes off forever. There's a lighthouse. The light's not going round. It's just looking at the door."])
+	await g.talk(["Room 9's got a mat outside. It says WELCOME, and under that, \"(ANY TIME)\".", "It's the top of a rock, and there's nothing around it but cloud. It goes off forever. There's a lighthouse. The light's not going around. It's just looking at the door."])
 	g.cam_back()
 	await g.talk([["Otis", "Front desk, good evening. Oh. It's you. You're on days."], ["You", "What are you doing up here?"], ["Otis", "Nights. There's three still to come. It's in the book. \"LATE.\" I can't lock up till they're in."], ["You", "How late are they?"], "He turns the page back. He turns another one back.", ["Otis", "...Quite."],
 		["Otis", "It's the glass. It's gone black. I'd do it, but I can't leave the desk. If you leave the desk, that's when the bell goes. That's not a rule. It's just TRUE."]])
@@ -208,7 +208,7 @@ func _in(_id: String) -> void:
 func _late(id: String) -> void:
 	Sound.play("ding", -4.0)
 	await g.talk({"@The Punchline": [["The Punchline", "Is this the... am I too late? There was a man, and he walked into a bar."], ["Otis", "When was that?"], ["The Punchline", "1987. I got stuck behind a tractor."], ["The Punchline", "He's been standing there. They've all been STANDING there."], ["You", "Go on, then."], ["The Punchline", "\"OUCH.\""], "It goes very quiet. And then you hear it. It's a long way down, under all the cloud. It's about forty people, and they've waited such a long time.", ["Otis", "Room 4. Hot water's on the left."]],
-		"@Tuesday's Sleep": [["Tuesday's Sleep", "Name of Sleep. I'm for Tuesday. I got the wrong bus."], ["Otis", "Which Tuesday?"], ["Tuesday's Sleep", "All of them. The four in the morning bit. When you lie there, and you think about a thing you said to a dentist."], ["Otis", "I had one of those LAST night."], ["Tuesday's Sleep", "I know, love. I could see your light."]],
+		"@Tuesday's Sleep": [["Tuesday's Sleep", "Name of Sleep. I'm for Tuesday. I got the wrong bus."], ["Otis", "Which Tuesday?"], ["Tuesday's Sleep", "All of them. The four in the morning bit. When you lie there, and you think about a thing you said to a dentist."], ["Otis", "I had one of those LAST night."], ["Tuesday's Sleep", "I know, hon. I could see your light."]],
 		"@The Right Thing To Say": [["The Right Thing To Say", "Oh, thank goodness. I ran. I always run. I get there, and they're on the stairs, with their coat on, and the door's just shut."], ["The Right Thing To Say", "I'm for Otis."], ["Otis", "..."], ["Otis", "It's all right. It's, um. It was a long time ago."], ["The Right Thing To Say", "I know it was. I've come all the way."]]}[id])
 
 
