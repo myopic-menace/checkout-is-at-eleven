@@ -221,7 +221,7 @@ func _hello(_id: String) -> void:
 
 
 func _hill(_id: String) -> void:
-	await g.talk([["Winter", "That's been there since last year. It's just in case. I sort of... leave it where it might be found."], ["You", "Budge up."]])
+	await g.talk([["Winter", "That's been there since last year. It's just in case. I sort of... leave it where it might be found."], ["You", "Scoot over."]])
 	await g.play(Small.Sled.new({"head": "First down the hill", "what": "Mittens"}))
 	put_right("hill")
 	await g.talk(["You come to a stop upside down in a hedge. It's the best thing that you've done all week.", ["Winter", "Is that what it's FOR?"], ["You", "What did you think it was for?"], ["Winter", "I thought that it was firewood."]])

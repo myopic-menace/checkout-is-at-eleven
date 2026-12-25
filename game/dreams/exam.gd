@@ -60,7 +60,7 @@ func build() -> void:
 			add("d_desk", q.x, q.z, 270 + (k * 7) % 9, {}, {"solid": true})
 	add("d_desk", DESK.x, DESK.z, 270, {}, {"id": "desk", "name": "Your desk", "solid": true}); p.things["desk"].reach = 2.2
 	who("Dr. Lindqvist", 78.0, 38.0, 60, "ground")
-	add("d_desk", 78.35, 38.35, 315, {}, {"id": "hide", "name": "A desk", "free": true, "s": 1.25, "look": "It's a perfectly ordinary desk. It's breathing."})
+	add("d_desk", 77.95, 37.95, 315, {}, {"id": "hide", "name": "A desk", "free": true, "s": 1.25, "look": "It's a perfectly ordinary desk. It's breathing."})
 	add("d_rubber", 58.0, 8.6, 20, {}, {"id": "rubber", "name": "The eraser", "s": 1.6, "solid": true, "look": "It says OOPS. It's been worn right down on one side."})
 	for i in 5: add("d_paperstack", [28, 14, 88, 12, 66][i], [22, 40, 24, 58, 62][i], i * 40, {}, {"solid": true, "s": 1.3})
 	for i in 5: add("d_qmark", [10, 90, 14, 30, 6][i], [16, 46, 64, 62, 40][i], 0, {}, {"solid": true, "s": 1.2})
@@ -89,7 +89,7 @@ func after(id: String) -> void:
 
 
 ## She doesn't come out. She brings it with her.
-func _desk_to(to: Vector3, out := 0.35) -> void:
+func _desk_to(to: Vector3, out := -0.05) -> void:
 	var f: Person = p.folk["Dr. Lindqvist"]
 	f.position = to
 	p.things["@Dr. Lindqvist"].at = to

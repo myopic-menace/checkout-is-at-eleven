@@ -404,8 +404,22 @@ func _stand(who: String, q: Array) -> void:
 	f.pose = pose
 
 
+## The first odd thing anybody could see, if anybody looked. It's on the way from one room to the next.
+func _inch() -> void:
+	G.flags["inch"] = true
+	var was := (sin(_breath * TAU / 22.0) + 1.0) / 2.0
+	var tw := g.create_tween().set_trans(Tween.TRANS_SINE)
+	tw.tween_method(func(k: float) -> void: swell = k, was, 1.0, 1.4)
+	tw.tween_method(func(k: float) -> void: swell = k, 1.0, 0.0, 2.2)
+	tw.tween_callback(func() -> void:
+		_breath = -5.5
+		swell = -1.0)
+	g.bark("The pool goes up an inch. It goes down an inch. Nobody looks.", p.things["pool"].node, 1.6)
+
+
 func tick(dt: float) -> void:
 	_breath += dt
+	if G.step_id == "room7" and g.busy == 0 and not G.flags.has("inch") and not G.did("pool_inch") and not s.rounds.sandbox.on() and p and g.place == p and g.you.position.distance_to(Vector3(31, 0, 26)) < 8.0: _inch()
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
 		var up := sin(_breath * TAU / 22.0)

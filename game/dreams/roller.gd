@@ -105,7 +105,7 @@ func tick(dt: float) -> void:
 	if g.busy > 0:
 		_v *= exp(-dt * 3.0)
 		return
-	var k := Controls.stick()
+	var k := g.leaning()
 	var want := (Vector3(1, 0, -1) * k.x + Vector3(1, 0, 1) * k.y).normalized() * minf(1.0, k.length())
 	_v += want * dt * Settings.by(11.0, 9.0)
 	_v *= exp(-dt * maxf(0.5, Settings.by(1.5, 0.75)))

@@ -94,6 +94,7 @@ static func words(t: String, px := 22, c := TEXT, f: Font = null) -> Label:
 static func panel(c := BACK, line := LINE, pad := 12) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", box(c, line, pad))
+	p.mouse_filter = Control.MOUSE_FILTER_IGNORE # a click goes on through to the ground behind
 	return p
 
 
@@ -218,6 +219,7 @@ func _ready() -> void:
 	card.add_child(card_big)
 	card.modulate.a = 0
 	add_child(card)
+	for c: Control in find_children("*", "Control", true, false): c.mouse_filter = Control.MOUSE_FILTER_IGNORE # the answers mind their own, later on
 	_sizes()
 	Settings.changed.connect(_sizes)
 
@@ -711,6 +713,17 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 	t.tween_property(view, "modulate:a", 0.0, 0.4)
 	await t.finished
 	view.texture = null
+
+
+## A painting that stays up while something's told over it, on nights when there's nothing else to look at. Nothing takes it down again.
+func behind(pic: Texture2D) -> void:
+	if pic:
+		view.texture = pic
+		view.scale = Vector2.ONE
+	var t := create_tween()
+	t.tween_property(view, "modulate:a", 1.0 if pic else 0.0, 0.5)
+	await t.finished
+	if pic == null: view.texture = null
 
 
 func _process(dt: float) -> void:

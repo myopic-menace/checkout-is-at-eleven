@@ -31,20 +31,20 @@ const TALK := {
 	"Biscuit": ["YOU. HELLO. YOU. HELLO.", "I HAVE BEEN OUT. NOW I AM OUT AGAIN.", "I SLEPT ON MY OWN LEG. IT IS A DIFFERENT LEG NOW."]}
 ## What they make of the way the town's been set up. Said now and then instead of the other sort.
 const RULED := {
-	"night": ["It's a lovely evening. It was a lovely evening at breakfast.", "I've got a sundial. It's just an ornament, now.", "I said good morning to somebody, and they laughed at me."],
-	"paper": ["I had somebody else's dream all night. It was better than mine. I've written to say thanks.", "The walls are so thin, I turned over, and next door said \"budge up\"."],
-	"sheep": ["There's a sheep in my kitchen. It's done the dishes.", "I tried counting them. I woke up on Thursday.", "I asked one what it wanted. It said \"baa\". I said, \"Haven't we all.\""],
-	"swap": ["I'm only doing this till whoever does it comes back. I think it's me.", "I've been somebody else for a week. She's got a better coat.", "Don't ask me anything technical. I'm the florist. Or I was. Do we HAVE a florist?"],
-	"boss": ["The new owner's put everybody on nuts. It's not a diet. It's a wage.", "I had a meeting with the boss. It went up a tree halfway through.", "Say what you like, it's a hands-on sort of owner. And teeth."],
-	"tiny": ["Mind out down there! Oh, it's you.", "I nearly put you in my pocket. I thought you were my keys.", "You're coming along. I can see your hat from here."],
-	"giant": ["Could you get my kite down, while you're up there?", "It's gone dark. Oh. It's you.", "What's the weather like? Is it different?"],
-	"wind": ["I had a newspaper. I've got a different newspaper now.", "That's my hat. No, that one. It WAS my hat.", "I leaned on the wind all morning, and at noon it stopped. I'm all right. The hedge isn't."],
-	"bounce": ["I dropped an egg. I've still got it. It's been back twice.", "It takes me no time to get to the shops, now. It's getting IN."],
-	"float": ["I put my tea down and it went the other way.", "Hold on to something, love. Not me."],
-	"doors": ["I went to bed in 5 and I got up in 9. I've still got my slippers. They're not my slippers.", "I knocked at my own door. I wasn't in."],
-	"hurry": ["Don't stop to talk. There's one coming under a door as we speak.", "They don't keep like they used to. I had a dream that lasted a week, once."],
-	"dozy": ["(asleep) Morning. (asleep) Is it?", "(asleep) That'll be two dollars. (asleep) Keep the change.", "(asleep) I'm awake. I'm just resting everything."],
-	"quiet": ["They've all gone to the coast. I missed the coach. I was on the wrong side of a sandwich.", "You can hear the ice machine think."]}
+	"night": ["It's a lovely evening. It was a lovely evening at breakfast.", "I've got a sundial. It's just an ornament, now.", "I said good morning to somebody, and they laughed at me.", "I put my sunglasses on, for old times' sake. I walked into Lou.", "The moths have had to take shifts."],
+	"paper": ["I had somebody else's dream all night. It was better than mine. I've written to say thanks.", "The walls are so thin, I turned over, and next door said \"scoot over\".", "There were three of us in my dream last night. Two of us had only come to borrow a chair.", "Somebody through the wall was counting sheep. I had the leftovers."],
+	"sheep": ["There's a sheep in my kitchen. It's done the dishes.", "I tried counting them. I woke up on Thursday.", "I asked one what it wanted. It said \"baa\". I said, \"Haven't we all.\"", "One of them's got my number. I don't mean the telephone. I mean I'm nine.", "They've formed a line at the bus stop. The driver fell asleep."],
+	"swap": ["I'm only doing this till whoever does it comes back. I think it's me.", "I've been somebody else for a week. She's got a better coat.", "Don't ask me anything technical. I'm the florist. Or I was. Do we HAVE a florist?", "I've got the hang of it now, so I expect it'll change.", "Somebody asked who's in charge. We all looked behind us."],
+	"boss": ["The new owner's put everybody on nuts. It's not a diet. It's a wage.", "I had a meeting with the boss. It went up a tree halfway through.", "Say what you like, it's a hands-on sort of owner. And teeth.", "I asked for a raise. I got an acorn. It was a big one, to be fair.", "Staff meeting's at noon, on the wire."],
+	"tiny": ["Mind out down there! Oh, it's you.", "I nearly put you in my pocket. I thought you were my keys.", "You're coming along. I can see your hat from here.", "Somebody's left a very small mop out. ...OH. Sorry.", "D'you want a leg up onto that curb?"],
+	"giant": ["Could you get my kite down, while you're up there?", "It's gone dark. Oh. It's you.", "What's the weather like? Is it different?", "I felt you coming. My tea felt you coming.", "You've got a bird on you. It's all right. It looks settled."],
+	"wind": ["I had a newspaper. I've got a different newspaper now.", "That's my hat. No, that one. It WAS my hat.", "I leaned on the wind all morning, and at noon it stopped. I'm all right. The hedge isn't.", "Hold my arm. No, hold my OTHER arm. That one's holding the mailbox.", "It's blown the T off the MOTEL. We're a MOEL."],
+	"bounce": ["I dropped an egg. I've still got it. It's been back twice.", "It takes me no time to get to the shops, now. It's getting IN.", "I sat down at ten. I finished sitting down at quarter past.", "Don't sneeze. That's all I'll say.", "I waved to somebody over a roof. We both looked pleased about it."],
+	"float": ["I put my tea down and it went the other way.", "Hold on to something, love. Not me.", "I've had to tie the dog's bowl down. And the dog.", "I dropped a dime an hour ago. I'm waiting.", "Mind your head. That's somebody's lunch."],
+	"doors": ["I went to bed in 5 and I got up in 9. I've still got my slippers. They're not my slippers.", "I knocked at my own door. I wasn't in.", "I only wanted the bathroom. I've been to the diner, the laundry, and somebody's wedding.", "There's a door in my door. I haven't liked to ask.", "I went out to get the mail, and I came in with it. I never turned around."],
+	"hurry": ["Don't stop to talk. There's one coming under a door as we speak.", "They don't keep like they used to. I had a dream that lasted a week, once.", "I had half a dream. I've still got my hand out.", "Ask me later! There isn't one! Ask me now!", "Somebody's was so quick, they'd only got as far as the hat."],
+	"dozy": ["(asleep) Morning. (asleep) Is it?", "(asleep) That'll be two dollars. (asleep) Keep the change.", "(asleep) I'm awake. I'm just resting everything.", "(asleep) No, you first. (asleep) No, you.", "(asleep) I've got it written down. (asleep) It says \"zzz\"."],
+	"quiet": ["They've all gone to the coast. I missed the coach. I was on the wrong side of a sandwich.", "You can hear the ice machine think.", "I said \"hello\" this morning, to see. It took a while to come back.", "I've started leaving the radio on, so there's somebody to disagree with.", "I had the whole counter to myself. I still sat at the end."]}
 ## True, all of them: [the question, the answers, which one's right, what's said about it]
 const FACTS := [
 	["How many bones are there in a giraffe's neck?", ["Seven.", "Forty.", "It's all one bone."], 0, "Seven. Same as you. They've just been roomier about it."],
@@ -83,9 +83,10 @@ static func lines(s: Story, who: String) -> Array:
 	var day := s.rounds.season.rested()
 	var from := hash(who + str(day))
 	out = out.slice(from % out.size()) + out.slice(0, from % out.size()) # something different first, each day
-	for i in l.size(): if (from / 7 + i) % 2 == 0 and who != "The Squirrel":
+	for i in l.size(): # each of them's said by one person, or two, and it's somebody else tomorrow
 		var q: Array = RULED[l[i]]
-		out.insert(mini(1, out.size()) if day % 2 else 0, q[(from / 3) % q.size()])
+		var turn := posmod(TALK.keys().find(who) * 5 + day * 7 + i * 3, 11)
+		if turn < q.size() and not who in ["The Squirrel", "Cal", "Biscuit"]: out.insert(mini(1, out.size()) if day % 2 else 0, q[turn])
 	if b.nosy.much() > 1 and (from / 11) % 3 < b.nosy.much() - 1: out.insert(mini(1, out.size()), b.nosy.one())
 	return out
 

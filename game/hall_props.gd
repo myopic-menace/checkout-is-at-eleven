@@ -58,6 +58,12 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 9: m.box(v(cos(i * 0.7) * 1.75, 0.08, sin(i * 0.7) * 1.75), v(0.6, 0.14, 0.45), Color("4a4458").lightened((i % 3) * 0.06), 9)
 			if o.get("on", "") == "sock": m.cyl(v(0, 0.1, 0), 1.5, 1.47, 1.1, Color("a86a3a"), 15, 0, 20).ball(v(0, 1.2, 0), v(1.48, 1.24, 1.48), Color("a86a3a"), 15, 0, 10, 20).cyl(v(0, 0.05, 0), 1.6, 1.58, 0.3, Color("e8c84a"), 15, 0, 20)
 			elif o.get("on", "") == "towel": m.soft(v(0.1, 2.3, 0), v(1.5, 0.1, 1.0), 0.04, WHITE, 15).box(v(0.1, 2.36, 0.36), v(1.5, 0.015, 0.06), Color("4a90a0"))
+			elif o.get("on", "") == "heap": # what everybody had with them
+				m.soft(v(0.1, 2.3, 0), v(1.5, 0.1, 1.0), 0.04, WHITE, 15)
+				var had := ["c84a6a", "4a7a8a", "e8c84a", "7a5aa0", "5a9a6a", "e08a4a", "f0e4cc", "4a5aa8", "b05a7a"]
+				for i in 9: # over the top, and down all around, but not over the nail
+					var turn := 60.0 + i * 37.0
+					m.at(v(0, 0.55 + (i % 3) * 0.42, 0), v(0, turn, 0)).at(v(0, 0.55 + (i % 3) * 0.42, 0), v(0, turn, 0)).soft(v(0, 0, 1.36 - (i % 3) * 0.05), v(0.95, 0.75, 0.16), 0.06, Color(had[i]), 15, 0, 6, 10).at()
 		"hw_phone": # on a small table, with rather a lot of cord
 			m.size = v(0.8, 1.0, 0.7)
 			m.box(v(0, 0.72, 0), v(0.7, 0.05, 0.55), Color("7a4a2a"), 1)
@@ -136,6 +142,16 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(0, 0, 0)
 			var hem := ["6a4a7a", "4a5a8a", "a84a5a", "4a7a6a", "b08a4a", "5a4a78"]
 			for i in int(o.get("n", 0)) + 3: m.soft(v(0, sin(i * 1.7) * 0.05, 0.4 + i * 1.05), v(0.5, 0.2, 1.12), 0.09, Color(hem[i % 6]).lightened(0.12), 15, 0.1, 6, 10)
+		"hw_flap": # an acre of valley, with the hem showing. It hangs from its near edge
+			m.size = v(0, 0, 0)
+			m.box(v(4.5, -0.3, 0), v(9.0, 0.6, 13.0), Color("c8a848"), 15)
+			for i in 5: # there's patches, once you see the side of it
+				m.box(v(4.5, -0.62, -5.2 + i * 2.6), v(9.0, 0.1, 2.5), Color(["6a4a7a", "a84a5a", "4a7a6a", "b08a4a", "4a5a8a"][i]).lightened(0.1), 15)
+			for i in 12: m.soft(v(9.1, -0.3, -6.0 + i * 1.09), v(0.7, 0.8, 1.16), 0.25, Color(["e8d8b0", "f0b0a0"][i % 2]), 15, 0.08, 6, 10)
+			for q: Array in [[2.4, -4.2, 1.0], [5.6, -2.2, 1.25], [3.0, 0.6, 0.9], [6.6, 2.4, 1.1], [2.6, 4.4, 1.2], [7.2, 5.2, 0.8]]:
+				var tall: float = q[2]
+				m.cyl(v(q[0], 0, q[1]), 0.16 * tall, 0.12 * tall, 0.8 * tall, Color("5a4030"))
+				for k in 3: m.cyl(v(q[0], (0.6 + k * 0.75) * tall, q[1]), (1.05 - k * 0.27) * tall, 0.06, 1.15 * tall, Color("4a7a4a").lightened(k * 0.05), 15, 0, 9)
 		"hw_pillow": # one each
 			m.size = v(0, 0, 0)
 			var pc := Color(["f4ead8", "f0b0a0", "9ac0d8", "c8b0e0", "b0d0a0", "f0d890"][int(o.get("n", 0)) % 6])
@@ -154,6 +170,15 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 					for z: float in [-0.015, 0.015]: m.box(v(-0.02 * (i % 3), 0.24 - i * 0.13, z), v(0.84 - (i * 5 % 3) * 0.12, 0.035, 0.01), Color(["8a8478", "c8303a", "8a8478", "3a7ab0", "8a8478", "3a9a5a"][i]))
 				m.at()
 			for i in 3: m.at(v(-1.2 + i * 1.1, 0.03, 0.7 + (i % 2) * 0.4), v(0, i * 50, 0)).box(v(0, 0, 0), v(0.9, 0.015, 0.7), Color("ece2cc"), 13, 0.05).at()
+		"hw_double": # the one blanket, for the both of them, up to the chin
+			m.size = v(0, 0, 0)
+			var bits := ["d84a5a", "f0e0c0", "3a8a8a", "e0a040", "7a5aa0", "5a8a5a", "e8a0a0"]
+			for i in 8:
+				for z in 3: m.soft(v(-17.5 + i * 5.0, 0.9 + sin(i * 1.3) * 0.15 - z * 0.25, z * 3.0), v(5.2, 2.4 - z * 0.5, 3.4), 0.7, Color(bits[(i * 3 + z * 2) % 7]), 15, 0.12, 6, 10)
+				m.soft(v(-17.5 + i * 5.0, 1.9, -1.9), v(5.2, 0.8, 1.6), 0.35, Color("fff4e4"), 15, 0.18, 6, 10)
+		"hw_bits": # the pages that went wrong
+			m.size = v(0, 0, 0)
+			for i in 6: m.at(v(sin(i * 2.4) * (0.4 + i * 0.16), 0.02 + i * 0.004, cos(i * 2.4) * (0.4 + i * 0.14)), v(0, i * 67, 0)).box(v(0, 0, 0), v(0.6, 0.015, 0.45), Color("ece2cc").darkened((i % 3) * 0.05), 13, 0.05).box(v(0, 0.01, -0.14), v(0.46, 0.01, 0.06), INKY).at()
 		"hw_card": # what came through the mail slot. It's got its corners up the furniture
 			m.size = v(0, 0, 0)
 			m.box(v(0, 0.03, 0), v(5.2, 0.03, 2.6), Color("f6ecd2"), 13)
