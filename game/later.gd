@@ -11,7 +11,7 @@ var _trail: Array = []
 func steps() -> Array:
 	var d := s.days
 	var out: Array = [
-		{"id": "seven", "day": 7, "hour": 7.5, "spot": "bed", "goal": "See what Maureen heard", "sub": "It laughed. The whole street's picking its hats up.", "at": "@Maureen", "start": d._morning.bind("Day seven", "Read all about it"), "do": _seven},
+		{"id": "seven", "day": 7, "hour": 7.5, "spot": "bed", "goal": "See what Maureen heard", "sub": "Room 11 laughed in the night. The whole street's picking its hats up.", "at": "@Maureen", "start": d._morning.bind("Day seven", "Read all about it"), "do": _seven},
 		{"id": "room2b", "goal": "Clean Room 2", "sub": "Vera's in it. Something keeps turning over.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("library", "The Library Cliffs")}]
 	out += d._dream("library")
 	out += [
@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "lunch", "goal": "Help Bev", "sub": "Everybody's ordered at once, and nobody's said what.", "at": "@Bev", "hour": 13.0, "do": _lunch},
 		{"id": "plates", "goal": "Take the lunches around", "sub": "Bev's written down what they look like. The lunches, not the people.", "at": ["@June", "@Burt", "@Sol", "@Imani"], "verb": "Lunch", "do": _plate},
 		{"id": "four", "goal": "Read number four", "sub": "Room 11's list. That's three done. Otis is standing on a chair to see the next one.", "at": "@Otis", "hour": 20.0, "do": _list4},
-		{"id": "song", "goal": "Get everybody singing", "sub": "Button eleven. Bev knows it. Everybody does.", "at": "@Bev", "hour": 21.0, "do": _song},
+		{"id": "song", "goal": "Get everybody singing", "sub": "That's what Room 11 asked for. It's button eleven. Bev knows it. Everybody does.", "at": "@Bev", "hour": 21.0, "do": _song},
 		{"id": "sleep7", "goal": "Go to bed", "sub": "You're still humming.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall7", "place": "hall", "goal": "Hum it to Room 11", "sub": "You've only got the first bit. It'll know.", "at": "door11", "verb": "Hum it", "do": _hall7},
 		# ------------------------------------------------ day eight
@@ -36,8 +36,8 @@ func steps() -> Array:
 	out += d._dream("weather")
 	out += [
 		{"id": "aldo", "goal": "See what's following Aldo", "sub": "It's keeping very close, and trying to look natural.", "at": "@Aldo", "cart": true, "day": 8, "hour": 11.0, "do": _aldo},
-		{"id": "needle", "goal": "Help Dr. Lindqvist", "sub": "She's got a machine for listening to Nebraska.", "at": "@Dr. Lindqvist", "hour": 14.0, "do": _needle},
-		{"id": "ears", "goal": "Listen at the three boxes", "sub": "Put your ear on. Count.", "start": _boxes, "at": ["ear0", "ear1", "ear2"], "verb": "Listen", "do": _ear},
+		{"id": "needle", "goal": "Help Dr. Lindqvist", "sub": "Somebody's on their way to Room 11. She's got a machine for listening to Nebraska.", "at": "@Dr. Lindqvist", "hour": 14.0, "do": _needle},
+		{"id": "ears", "goal": "Listen at the three boxes", "sub": "There's something behind the breathing. Put your ear on. Count.", "start": _boxes, "at": ["ear0", "ear1", "ear2"], "verb": "Listen", "do": _ear},
 		{"id": "list5", "goal": "Read number five", "sub": "Room 11's list. Four done, seven to go. Otis has got it by the window.", "at": "@Otis", "hour": 20.5, "do": _list5},
 		{"id": "light", "goal": "Leave a light on", "sub": "For whoever's on their way here. Hang it at the edge of town, where they'll see it.", "at": "look", "verb": "Hang it up", "do": _light},
 		{"id": "sleep8", "goal": "Go to bed", "sub": "You can see it from your window.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
@@ -48,7 +48,7 @@ func steps() -> Array:
 	out += d._dream("golf")
 	out += [
 		{"id": "lou", "goal": "Find Lou", "sub": "She's got her hat on backwards. That isn't like her.", "at": "@Lou", "cart": true, "day": 9, "hour": 11.0, "do": _lou},
-		{"id": "board", "goal": "See Walt about the big sign", "sub": "He's up a ladder. He's got a box of letters.", "at": "@Walt", "cart": true, "do": _board},
+		{"id": "board", "goal": "See Walt about the big sign", "sub": "It'll be the first thing they read, whoever's coming. He's up a ladder. He's got a box of letters.", "at": "@Walt", "cart": true, "do": _board},
 		{"id": "room9c", "goal": "Clean Room 9", "sub": "Reggie's asked for quiet. There are bells in there.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("cake", "Cake City")}]
 	out += d._dream("cake")
 	out += [

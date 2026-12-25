@@ -31,7 +31,7 @@ func steps() -> Array:
 		{"id": "sleep1", "goal": "Go to bed", "sub": "Room 0, behind the lobby.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
 		{"id": "hall1", "place": "hall", "goal": "Find your way back", "sub": "You were in bed a minute ago. You were pretty sure of that.", "at": "door11", "verb": "Try the door", "do": _hall1},
 		# ------------------------------------------------ day two
-		{"id": "two", "goal": "Tell Maureen about the hallway", "sub": "She'll say there isn't one.", "at": "@Maureen", "day": 2, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day two", "Delicates"), "do": _two},
+		{"id": "two", "goal": "Tell Maureen about the hallway", "sub": "There was one last night, with a Room 11 at the end of it. She'll say there wasn't.", "at": "@Maureen", "day": 2, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day two", "Delicates"), "do": _two},
 		{"id": "room2", "goal": "Clean Room 2", "sub": "On the short side. There's a card on it: DO NOT TOUCH. STILL DAMP.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("laundry", "Laundry Night")}]
 	out += _dream("laundry")
 	out += [
@@ -41,13 +41,13 @@ func steps() -> Array:
 	out += [
 		{"id": "odette", "goal": "See Odette off", "sub": "She's got one ear to the ground. She says it's about an earring.", "at": "@Odette", "cart": true, "day": 2, "hour": 11.0, "do": _odette},
 		{"id": "linda", "goal": "Help Dr. Lindqvist", "sub": "She's outside the clinic, looking at the floor.", "at": "@Dr. Lindqvist", "hour": 14.5, "do": _linda},
-		{"id": "measure", "goal": "Listen to the ground", "sub": "The pool, the wall by Room 12, and the edge.", "at": ["pool", "vending", "look"], "verb": "Listen", "do": _measure},
+		{"id": "measure", "goal": "Listen to the ground", "sub": "It's going up and down, and it isn't weather. The pool, the wall by Room 12, and the edge.", "at": ["pool", "vending", "look"], "verb": "Listen", "do": _measure},
 		{"id": "breath", "goal": "Tell Dr. Lindqvist", "sub": "She's going to want to sit down. She'll want you to sit down, too.", "at": "@Dr. Lindqvist", "do": _breath},
-		{"id": "book", "goal": "Look in the old register", "sub": "It's on the desk in the lobby. Otis is on.", "at": "register", "verb": "Read it", "hour": 20.5, "do": _book},
+		{"id": "book", "goal": "Look in the old register", "sub": "If somebody was here before the dreams were, they signed in. It's on the desk in the lobby. Otis is on.", "at": "register", "verb": "Read it", "hour": 20.5, "do": _book},
 		{"id": "sleep2", "goal": "Go to bed", "sub": "Otis says to sleep tight. He says it like you might not.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
 		{"id": "hall2", "place": "hall", "goal": "Follow the humming", "sub": "It's stopped at a door. It hasn't stopped humming.", "at": "door11", "verb": "Knock", "do": _hall2},
 		# ------------------------------------------------ day three
-		{"id": "three", "goal": "Show Maureen the slip", "sub": "It says sorry. It doesn't say what for.", "at": "@Maureen", "day": 3, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day three", "Do not disturb"), "do": _three},
+		{"id": "three", "goal": "Show Maureen the slip", "sub": "It came out from under Room 11's door. It says sorry. It doesn't say what for.", "at": "@Maureen", "day": 3, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day three", "Do not disturb"), "do": _three},
 		{"id": "room3", "goal": "Clean Room 3", "sub": "It's for you.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("phones", "Missed Calls")}]
 	out += _dream("phones")
 	out += [
@@ -57,7 +57,7 @@ func steps() -> Array:
 	out += [
 		{"id": "iggy", "goal": "See Iggy off", "sub": "He's taking a bow. There's nobody there. It doesn't seem to matter.", "at": "@Iggy", "cart": true, "day": 3, "hour": 11.0, "do": _iggy},
 		{"id": "yawns", "goal": "Find out what's going around", "sub": "Ask Bev, Lou and Pim. The whole town's at it.", "at": ["@Bev", "@Lou", "@Pim"], "hour": 15.0, "do": _yawns},
-		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "She's gone out to look at the edge of town.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
+		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "There's a guest in it, and it's asleep. She's gone out to look at the edge of town.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
 		{"id": "sleep3", "goal": "Go to bed", "sub": "You know what's coming. You brush your teeth anyway.", "at": "yourbed", "verb": "Go to sleep", "hour": 21.0, "do": _sleep},
 		{"id": "hall3", "place": "hall", "goal": "Room 11", "sub": "It's only a door. You do doors.", "at": "door11", "verb": "Go in", "do": _hall3},
 		{"id": "eleven", "place": "eleven", "goal": "Say hello", "sub": "It's been waiting a lot longer than you have.", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven}]
@@ -448,7 +448,7 @@ const TALK := {
 	"Maureen": {1: [[["You", "And if I don't put it right?"], ["Maureen", "Then I've got a room with a sea in it and a couple from Ohio at three."]], [["Maureen", "You've done housekeeping before? Beds, trash, bathrooms?"], ["You", "Beds, trash, bathrooms."], ["Maureen", "Lovely. This is mostly the beds."]], "Beds, love. The beds are the thing.", "If a dream follows you out, don't feed it.", "Late checkout? There was a form for it, once. It was in a drawer. I don't know where they put the drawer."], 2: ["Lovely corners on that bed. My mother would've cried. She cried at towels too.", "We don't have a hallway. I'd know. I'd have to clean it."], 3: ["Not now, love. I'm listening.", "Mind how you walk today. Softly."]},
 	"Otis": {1: ["I had a dream here once. I was the night clerk. It went on for eight hours."], 2: ["The bell rang at three. By itself. I said \"front desk\" and it said \"thank you\"."], 3: ["I'm on the last of the coffee. I can see the bottom of the cup. There's a face. It's mine."]},
 	"Nell": {1: ["I do the bookings. We're full till March, and the March after that.", "They ask for a room with a view. I say of what, and they say surprise me."], 2: ["Someone's called to book Room 11. I said we don't have one. They said, \"I know, dear, I'm in it.\" I assume a prank."], 3: ["Nobody's called all day. It's as if everybody's waiting."]},
-	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I levelled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship.", [["Walt", "Somebody here's going around in their socks. I'm not naming names. I don't have any."], ["You", "How can you tell?"], ["Walt", "You can always tell. Somebody's in shoes, they say good morning like they're on their way. Socks, they're STAYING."]]], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."]},
+	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I leveled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship.", [["Walt", "Somebody here's going around in their socks. I'm not naming names. I don't have any."], ["You", "How can you tell?"], ["Walt", "You can always tell. Somebody's in shoes, they say good morning like they're on their way. Socks, they're STAYING."]]], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."]},
 	"Mae": {1: ["Bev does the talking and I do the food. I put things in the food so I can get a word in."], 2: ["A pancake got away this morning. I let it go. You've got to, sometimes."], 3: ["...zzz... table four... zzz..."]},
 	"Bev": {1: ["Sit anywhere, hon. Not there. That's where the draft sits."], 2: ["You did 5, didn't you? He came in, ordered one egg, and ENJOYED it. I didn't know where to look."], 3: ["Good cups are on the floor. Step over."]},
 	"Kit": {1: ["Postcards are free if you've done something nice. I just know. It's a gift. It's a gift shop.", "Don't shake that snow globe. They've only just got it all put back."], 2: ["I sold a stuffed trout to a lady who said it looked relaxed. It's not stuffed. It's just relaxed."], 3: ["All the snow globes are snowing. I haven't touched them."]},

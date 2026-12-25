@@ -269,7 +269,7 @@ func _odd(id: String) -> void:
 		"odd0":
 			await g.talk(["It's a 12. It's the right number. It's only on its head.", "You turn it the right way up. It squeaks, and it's grateful, and it swings straight back around again.", "You leave it. Some of them are just like that."])
 		"odd1":
-			Sound.play("dog", -14.0, 1.7)
+			Sound.play("chitter", -12.0, 1.3)
 			await g.talk(["It comes up to your knee. It doesn't say 10 or 12. It says 1.", "You knock, with one finger. There's a scuffling.", "\"Next along,\" says a very small voice. \"EVERYBODY does that.\""])
 		"odd2":
 			Sound.play("squeak", -10.0, 0.6)
@@ -390,7 +390,7 @@ func _turned(_id: String) -> void:
 # ---------------------------------------------------------------- the seventh: the tune
 
 func _hummed(id: String) -> void:
-	Sound.play("choir", -8.0, 0.8 + int(id.right(1)) * 0.2)
+	Sound.play("aah", -8.0, 0.8 + int(id.right(1)) * 0.2)
 	await g.talk({"hum0": ["You hum the first bit at the crack in the door. Hm hm hmmm.", "\"Hm,\" says somebody in there. They go back to sleep on it. They've got a lovely \"hm\"."],
 		"hum1": ["This one knows it already. It's doing the low part.", "It's got the words wrong. There aren't any words. It's managed it all the same, and it's put a potato in."],
 		"hum2": ["You've hardly started, and it's all of them. It's every door in the place, open an inch, and coming in on the second bar.", "You've never been good at this. You're SURROUNDED by it. You sound marvelous."]}[id])

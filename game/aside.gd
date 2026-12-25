@@ -86,7 +86,7 @@ const SINCE := [
 	["pim", 1, "Bev", "One salt, one pepper, hon. They've been moved closer together. I didn't do it."],
 	["pim", 2, "Walt", "Both hands warm. I don't know what to do with the pocket."],
 	["pim", 3, "Pim", "I've left out a third cup. In case it's a FAMILY."],
-	["june", 1, "Nell", "The mailbox has been standing up so straight, dear. I put my good coat on to post a letter."],
+	["june", 1, "Nell", "The mailbox has been standing up so straight, sugar. I put my good coat on to post a letter."],
 	["june", 2, "Burt", "I tipped the mailbox. I don't know if that's right. I got a very nice postcard."],
 	["june", 3, "June", "I went down in the night, and somebody had tucked in the vending machine."],
 	["gnome", 1, "Gil", "I can't stop. I'm HIDING. Did you see a little fellow? Did he look WARM?"],
