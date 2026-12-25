@@ -1790,8 +1790,8 @@ func calling() -> void:
 	g.story.town.settle()
 	if g.place.folk.has("Walt"):
 		check(not g.story.favors.aside("Walt"), "nothing's said in passing till they've said today's piece")
-		var k_ := "Walt%d%s" % [G.day + g.story.rounds.season.rested(), "am"]
-		g.story.town._seen[k_] = 9
+		var k_ := "Walt%d all" % (G.day + g.story.rounds.season.rested())
+		g.story.town._seen[k_] = true
 		check(g.story.favors.aside("Walt") and not g.story.favors.aside("Walt"), "and then it's said, once")
 		g.story.town._seen.erase(k_)
 	else: check(false, "Walt's about, to say something in passing")
