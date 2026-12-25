@@ -132,6 +132,7 @@ func use(id: String) -> bool:
 	if not on(): return false
 	for f: Favor in going():
 		if f.waiting() or not id in f.left(): continue
+		await _aside(f, id)
 		var eye := _come_in(f, id)
 		await f.now().do.call(id)
 		if eye and g.stage.watch == eye: g.cam_back()
@@ -139,6 +140,21 @@ func use(id: String) -> bool:
 	for f: Favor in _all.values():
 		if await f.pressed(id): return true
 	return false
+
+
+## Half a step over, if you'd be standing right in front of them once the picture's come in.
+func _aside(f: Favor, id: String) -> void:
+	if f.n() != 0 and f.n() != f.steps.size() - 1 or g.robot or not id.begins_with("@") or not s.town.p.things.has(id): return
+	var d: Vector3 = g.you.position - s.town.p.things[id].node.global_position
+	if d.x < 0.25 or d.z < 0.25 or absf(d.x - d.z) > 0.9 or d.length() > 3.0: return
+	for side in [Vector3(0.7, 0, -0.7), Vector3(-0.7, 0, 0.7)] if d.x > d.z else [Vector3(-0.7, 0, 0.7), Vector3(0.7, 0, -0.7)]:
+		var to: Vector3 = g.you.position + side
+		if s.town.p.nearest_free(to).distance_to(to) > 0.3: continue
+		var t := g.create_tween().set_trans(Tween.TRANS_SINE)
+		t.tween_property(g.you, "position", to, 0.3)
+		await t.finished
+		g._face(id)
+		return
 
 
 ## The picture comes in a bit for how one starts, and for how it ends. A step that's got its own way of looking at things takes over from here.

@@ -20,6 +20,8 @@ var _rails: Array = []
 static func outside(n: int) -> Vector3: return Vector3(13.4, 0, 14.5 + (4 - n) * 5) if n < 5 else Vector3(13.5 + [5, 6, 7, 8, 9, 10, 12].find(n) * 5, 0, 14.4)
 
 
+const HANDED := ["I think this is yours.", "This was sitting out there, all by itself.", "Somebody's lost this. It looks like a you sort of thing.", "Lost and found. I'm doing deliveries.", "I found this. Or it found me.", "Is this anybody's you know?"]
+
 func make(which: String) -> Place:
 	match which:
 		"hall": return hall()
@@ -546,7 +548,7 @@ func chat(who: String) -> void:
 			g.take(id)
 			G.done("back_" + id)
 			var said: Array = Keeps.LATE[id][1] if Keeps.LATE.has(id) and G.did(Keeps.LATE[id][0]) else Keeps.LOST[id][1]
-			await g.talk([["You", "I think this is yours."]] + said.map(func(t: String) -> Array: return [who, t]))
+			await g.talk([["You", Fresh.of(HANDED)]] + said.map(func(t: String) -> Array: return [who, t]))
 			g.tip(2.0 + (id.length() % 4) * 0.75)
 			g.postcard()
 			G.save()
