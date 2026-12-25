@@ -129,7 +129,7 @@ func _pick(id: String) -> void:
 		G.flags.erase("v_general_bun:" + id)
 		return
 	Sound.play("win", -4.0)
-	await g.talk(["Third from the left. It's got a cherry on it. It's still warm. It's been still warm since 1911."])
+	await g.talk(["Third from the left, with the cherry. It's still warm. It's been still warm since 1911."])
 	put_right("bun")
 	G.done("odd_right")
 

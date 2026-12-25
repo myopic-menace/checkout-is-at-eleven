@@ -243,7 +243,7 @@ func _riding(_dt: float) -> bool:
 
 func _hello(_id: String) -> void:
 	g.cam(Vector3(40, 3, 14), 52.0)
-	await g.talk(["Cabin A's got no ceiling. It's got a party in it. It's all balloons, and it's a very long way up."])
+	await g.talk(["Cabin A's got no ceiling. It's got a party. It's all balloons, and it's a very long way up."])
 	g.cam_back()
 	await g.talk([["Wren", "Oh, thank goodness. Feet."], ["You", "Housekeeping. Is this your room?"], ["Wren", "It's my dad's. I'm just visiting. I come up most Sundays."], ["You", "Which one's your dad?"], ["Wren", "The balloon."], ["You", "..."], ["Wren", "The one with the glasses."]])
 
