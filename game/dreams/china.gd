@@ -131,7 +131,7 @@ func _cup(_id: String) -> void:
 	var i := await g.ask("You", "She wants to know. And then what?", ["\"Then I'll get the brush.\"", "\"Then you'll have your hands back.\"", "\"Let's see.\""])
 	await g.talk([[["Maureen", "...You would, too."]], [["Maureen", "..."], "She turns one of them over, while it's still round the cup. She looks at the back of it as if she knew it once."], [["Maureen", "Ha."], "It's a very small one. It's got out by itself."]][i])
 	Sound.music("")
-	await g.talk(["She opens her hands.", "It takes ever such a long time to fall."])
+	await g.talk(["She opens her hands.", "It takes a very long time to fall."])
 	Sound.play("chime", 2.0, 1.6)
 	Sound.play("ding", 0.0, 1.9)
 	g.stage.shake = 0.3

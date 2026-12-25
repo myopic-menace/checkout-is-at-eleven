@@ -9,6 +9,7 @@ var _beam: SpotLight3D
 var _flock: Array = []
 var _landing := false # they've seen there's room
 var _landed := 0.0
+var _clapping := false
 const DESK := Vector3(22, 0, 21)
 
 
@@ -83,6 +84,10 @@ func tick(dt: float) -> void:
 			var shut := clampf(_landed * 1.7 - i * 0.045, 0.0, 1.0)
 			_flock[i].rotation = _flock[i].rotation.lerp(Vector3.ZERO, shut)
 			_flock[i].scale = Vector3.ONE * lerpf(1.0, 0.34, shut) * Vector3(1.0 - shut * 0.45, 1.0, 1.0)
+		if _clapping: # up on their ends, and flapping
+			_flock[i].position.y += absf(sin(_t * 9.0 + i * 1.7)) * 1.5
+			_flock[i].scale = Vector3(0.3 + absf(sin(_t * 9.0 + i * 1.7)) * 0.7, 0.8, 0.8)
+	if node("@The Librarian"): node("@The Librarian").rotation.z = sin(_t * 12.0) * 0.07 if _clapping else 0.0
 	if _landing or s.past("library_gap"): _landed = minf(1.0, _landed + dt * (0.24 if _landing else 10.0))
 	if s.now.get("id", "") != "library_hush": _beam.light_energy = move_toward(_beam.light_energy, 0.0, dt * 20.0)
 
@@ -172,6 +177,26 @@ func _gap(_id: String) -> void:
 	if how == 3: await g.talk(["You clear your throat. You did ask for a LOUD one."])
 	await g.talk([["You", "\"AND THE LIGHT WAS STILL ON!\"" if how == 3 else "\"And the light was still on.\""], ["Vera", "..."], ["Vera", "Oh, that's not even... that's just SIX words. I had four HUNDRED pages of WEATHER in there."], ["Vera", "It was only ever about the LIGHT."], ["The Librarian", "Shh."], ["Vera", "(quietly) Sorry."], ["The Librarian", "(quietly) No, no. I was only saying. It's very good."]])
 	if how >= 0: await g.talk([["The Librarian", ["(quietly) That WAS a happy one. I had it down under Lamps.", "(quietly) And she did get there. I've peeked.", "(quietly) And it's short. People will be so pleased.", "(quietly) I felt that one in my SPINE."][how]]])
+	await _bravo()
+
+
+## They've got two covers each. It turns out that's what they're for.
+func _bravo() -> void:
+	Sound.music("")
+	g.cam(Vector3(39, 4, 22), 36.0)
+	await g.wait(0.5 if g.robot == null else 0.0)
+	await g.talk(["Somewhere up on the shelf, one of them shuts itself. Then it opens, and shuts itself again.", "It's a small noise. Clap."])
+	Sound.play("cheer", -8.0, 0.8)
+	_clapping = true
+	await g.talk(["Then they're all at it. Every book in the valley's got two covers, and not one of them has ever been told what they were for.", "The Librarian puts up a finger. It takes a breath. You put your hands over your ears."])
+	await g.talk([["The Librarian", "..."], ["The Librarian", "(quietly) Four hundred years I've been wanting to do this."]])
+	Sound.play("cheer", 2.0)
+	Sound.play("boom", -2.0, 1.3)
+	g.stage.shake = 1.0
+	await g.talk([["The Librarian", "BRAVO! BRAVO! OH, WELL DONE! ENCORE!"], ["Vera", "..."], ["Vera", "I didn't know you COULD."], ["The Librarian", "(hoarsely) Neither did I. Is it always so TICKLISH?"]])
+	_clapping = false
+	Sound.music("library")
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:
