@@ -63,8 +63,27 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.72, 0), v(0.7, 0.05, 0.55), Color("7a4a2a"), 1)
 			for x: float in [-0.3, 0.3]:
 				for z: float in [-0.22, 0.22]: m.bar(v(x, 0, z), v(x, 0.72, z), 0.022, Color("7a4a2a"))
-			m.soft(v(0, 0.83, 0), v(0.36, 0.17, 0.3), 0.05, Color("c8303a"), 0).soft(v(0, 0.97, -0.02), v(0.46, 0.08, 0.1), 0.035, Color("c8303a"), 0).cyl(v(0, 0.86, 0.13), 0.09, 0.09, 0.03, WHITE, 0, 0.1, 14)
+			if n == 0: m.soft(v(0, 0.83, 0), v(0.36, 0.17, 0.3), 0.05, Color("c8303a"), 0).soft(v(0, 0.97, -0.02), v(0.46, 0.08, 0.1), 0.035, Color("c8303a"), 0).cyl(v(0, 0.86, 0.13), 0.09, 0.09, 0.03, WHITE, 0, 0.1, 14)
 			for i in 40: m.bar(v(cos(i * 0.55) * (0.5 + (i % 7) * 0.03), 0.05 + i * 0.008, 0.55 + sin(i * 0.55) * 0.34), v(cos(i * 0.55 + 0.55) * (0.5 + (i % 7) * 0.03), 0.058 + i * 0.008, 0.55 + sin(i * 0.55 + 0.55) * 0.34), 0.02, Color("e8dcc4"))
+		"hw_handset": # the same one, when you've got hold of it
+			m.soft(v(0, 0, 0), v(0.4, 0.18, 0.32), 0.05, Color("c8303a"), 0).soft(v(0, 0.15, -0.02), v(0.52, 0.09, 0.12), 0.035, Color("c8303a"), 0).cyl(v(0, 0.03, 0.14), 0.1, 0.1, 0.03, WHITE, 0, 0.1, 14)
+		"hw_cord": # a yard or so of it, lying where it's been walked. It's curly
+			var was := v(0, 0, 0)
+			for i in range(1, 9):
+				var to := v(sin(i / 8.0 * PI * (2.0 if n % 2 == 0 else 1.0)) * (0.16 if n < 2 else -0.13), 0.0, i / 8.0 * 1.1)
+				m.bar(was, to, 0.04, Color("f0e4cc"), 0, 0.25, 5)
+				was = to
+		"hw_hand": # as big as a truck. It's for talking with, when you can't talk
+			var skin := Color("b8c88c")
+			var how: String = o.get("how", "three")
+			if how == "walk": m.at(v(0, 0, 0), v(0, 0, 180)) # going along on two fingers
+			m.soft(v(0, 0, 0), v(2.5, 2.4, 1.2), 0.5, skin, 6, 0.35)
+			var up: Array = {"three": [0, 1, 1, 1], "walk": [0, 1, 1, 0], "one": [0, 0, 1, 0], "all": [1, 1, 1, 1]}[how]
+			for i in 4:
+				var x := -0.92 + i * 0.61
+				if up[i] == 1: m.bar(v(x, 0.9, 0), v(x * (1.35 if how != "all" else 1.05), 2.9 - absf(i - 1.6) * 0.25, 0.15 if how != "walk" else (0.9 if i == 1 else -0.9)), 0.33, skin.lightened(0.06), 6, 0.35, 8)
+				else: m.ball(v(x, 1.1, 0.45), v(0.36, 0.4, 0.5), skin.lightened(0.06), 6, 0.35)
+			m.bar(v(1.1, -0.3, 0.2), v(1.7, 0.7, 0.7) if how == "all" else v(0.5, 0.4, 0.9), 0.36, skin.lightened(0.04), 6, 0.35, 8)
 		"hw_board": # under the big sign, with whatever you've told it to say. It goes where that goes
 			var words: String = o.get("words", "COME IN")
 			m.box(v(-0.2, 1.62, 0.04), v(3.3, 0.6, 0.26), INKY).say(v(-0.2, 1.62, 0.2), v(0, 0, 0), words, minf(0.44, 5.4 / maxf(1.0, words.length())), Color("ffd0e0"), "bold")

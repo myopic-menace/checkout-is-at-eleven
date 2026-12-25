@@ -24,7 +24,7 @@ func dress() -> void:
 
 func _asked(id: String) -> void:
 	await g.talk([["Dotty", "Lefty's gone out again, dear. She does it in every town. I wake up, and there's a wet slipper on the mat, looking innocent."], ["Dotty", "And now RIGHTY'S stopped speaking to me. I think she knows something."],
-		"She puts a pink slipper in your hands. It's stiff with not saying anything.", ["You", "Where does Lefty go?"], ["Dotty", "I couldn't tell you. I've slept through twenty-nine towns. You take Righty round, and see if she looks guilty."]])
+		"She puts a pink slipper in your hands. It's stiff with not saying anything.", ["You", "Where does Lefty go?"], ["Dotty", "I couldn't tell you. I've slept through twenty-nine towns. You take Righty around, and see if she looks guilty."]])
 	got(id)
 
 

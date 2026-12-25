@@ -114,7 +114,7 @@ func use(id: String) -> bool:
 	match id:
 		"catalogue": await _catalogue()
 		"strings":
-			if not s.between.on(): await g.talk(["Red string, and drawing pins, and nobody on it. \"I'm keeping an eye out,\" says a note. \"O.\""])
+			if not s.between.on(): await g.talk(["Red string, and thumbtacks, and nobody on it. \"I'm keeping an eye out,\" says a note. \"O.\""])
 			else:
 				if not G.did("saw_strings"):
 					G.done("saw_strings")

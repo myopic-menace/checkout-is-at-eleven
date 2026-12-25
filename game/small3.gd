@@ -15,6 +15,12 @@ static func sky(m: CanvasItem, r: Rect2, top: Color, low: Color) -> void:
 	m.draw_polygon(PackedVector2Array([r.position, r.position + Vector2(r.size.x, 0), r.end, r.position + Vector2(0, r.size.y)]), PackedColorArray([top, top, low, low]))
 
 
+## Your own skin, hair or top, however you've been made.
+static func own(what: String) -> Color:
+	var c: Variant = Cast.look("You").get(what, "")
+	return Color(c) if c is String and c != "" or c is Color else Color({"skin": "ecc0a4", "hair": "5a4030"}.get(what, "2f8a80"))
+
+
 ## You, side on, going right. `foot` is where you're standing, `walk` how far through a step you are, and `hands` how far up they're held.
 static func you(m: CanvasItem, foot: Vector2, walk: float, tilt := 0.0, hands := Vector2(40, -92)) -> void:
 	var l := Cast.look("You")

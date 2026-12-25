@@ -466,14 +466,14 @@ class Sled extends Mini:
 			draw_line(Vector2(k * 8, 4), Vector2(k * 10, 27), Color("2c3448"), 10)
 			draw_circle(Vector2(k * 10, 28), 7, Color("20222e"))
 			draw_line(Vector2(k * 13, -10), Vector2(k * 23, 8), top_.darkened(0.15), 8)
-			draw_circle(Vector2(k * 23, 9), 5, Color("ecc0a4"))
+			draw_circle(Vector2(k * 23, 9), 5, Small3.own("skin"))
 		draw_circle(Vector2(0, -4), 16, top_)
 		draw_rect(Rect2(-16, -4, 32, 13), top_)
 		var fly := PackedVector2Array() # a scarf, in the wind
 		for k in 6: fly.append(Vector2(6 + lean * k * 5.0 + sin(t * 14.0 - k) * k * 1.4, -16 - k * 7.0))
 		draw_polyline(fly, Color("e8b040"), 7.0, true)
-		draw_circle(Vector2(0, -14), 12, Color("5a3a28"))
-		draw_circle(Vector2(0, -10), 9, Color("ecc0a4"))
+		draw_circle(Vector2(0, -14), 12, Small3.own("hair"))
+		draw_circle(Vector2(0, -10), 9, Small3.own("skin"))
 		draw_line(Vector2(-9, -3), Vector2(9, -3), Color("e8b040"), 6)
 		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
