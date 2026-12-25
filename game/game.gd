@@ -45,6 +45,8 @@ var _said_tool := 0.0
 var game_on: Mini # the small game that's being played
 var _going := Vector3.ZERO # a moment to get up to speed, and another to stop
 var _running := false
+var _let_up := 0.0 # how long the stick's been let go
+var _pressed := 0.0 # the button, a step too soon: it still counts for this long
 var _led := false # the mouse is held down on open ground, and you follow it
 var _left_behind := 0.0
 var _leading := false # and it's been held for longer than a click
@@ -853,7 +855,7 @@ func _process(dt: float) -> void:
 	place.tick(dt, you.position)
 	ride.settle(dt)
 	_push_cart(dt)
-	_reach()
+	_reach(dt)
 	_left_behind = _left_behind + dt if busy == 0 and you.speed > 0.5 and stage.watch and is_instance_valid(stage.watch) and stage.watch != you else 0.0
 	if _left_behind > 0.4: cam_back() # whoever had the picture last forgot to give it back
 	stage.light(story.rounds.sandbox.hour())
@@ -1000,7 +1002,8 @@ func _move(dt: float) -> void:
 		if not route.is_empty(): route.remove_at(0)
 		_stuck = 0.0
 	if Settings.run_on and Input.is_action_just_pressed("g_run"): _running = not _running
-	if s.length() < 0.1 and route.is_empty(): _running = false
+	_let_up = 0.0 if s.length() >= 0.1 or not route.is_empty() else _let_up + dt
+	if _let_up > 0.12: _running = false # and not when the stick's only going past the middle, on its way round
 	var run := _running if Settings.run_on else Input.is_action_pressed("g_run")
 	var pace := (RUN if run else WALK) * boost
 	if riding: pace = 10.5
@@ -1012,6 +1015,7 @@ func _move(dt: float) -> void:
 		route = PackedVector3Array()
 		route_use = ""
 		var to := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized() * pace * minf(1.0, s.length())
+		if ride.on: to = ride.steer(to)
 		_going = _going.move_toward(to, dt * (24.0 if not ride.on else 19.0)) if robot == null else to
 		step = _going * dt
 	elif not route.is_empty():
@@ -1036,8 +1040,10 @@ func _move(dt: float) -> void:
 			return
 	var before := you.position
 	if step.length() > 0.0001:
-		you.position = place.slide(you.position, step)
-		you.turn(atan2(step.x, step.z))
+		you.position = place.round_off(you.position, step) if robot == null else place.slide(you.position, step)
+		var went := (you.position - before) * Vector3(1, 0, 1)
+		if ride.on and went.length() > step.length() * 0.35: you.turn(atan2(went.x, went.z)) # along the wall, and not nose first into it
+		else: you.turn(atan2(step.x, step.z))
 		if you.pose in ["sit", "lie", "ground"] and riding == null: you.pose = "stand"
 	you.speed = ((you.position - before) * Vector3(1, 0, 1)).length() / maxf(dt, 0.0001) if step.length() > 0.0001 else 0.0
 	if push.length() > 0.01: you.position = place.slide(you.position, push * dt)
@@ -1095,8 +1101,11 @@ func _in_reach(id: String) -> float:
 	return d.length() - q.reach * 0.4 - (0.55 if you.facing().dot(d.normalized()) > 0.5 else 0.0) - (1.4 if story.wants(id) else 0.0) - (0.2 if id.begins_with("@") else 0.0)
 
 
-func _reach() -> void:
+func _reach(dt := 0.0) -> void:
+	var was := near
 	near = ""
+	_pressed = maxf(0.0, _pressed - dt)
+	if busy > 0 or aloft or ui.over.get_child_count() > 0: _pressed = 0.0
 	if busy == 0 and not aloft:
 		var best := 90.0
 		var jobs: Array = story.town.errands() if G.place == "town" else []
@@ -1104,9 +1113,14 @@ func _reach() -> void:
 			var d := _in_reach(id)
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
 			elif d < 90.0 and id in jobs: d -= 2.0 # and then the pink ones
+			if id == was: d -= 0.12 # and it doesn't flicker between two of them
 			if d < best and story.usable(id):
 				best = d
 				near = id
+		if _pressed > 0.0 and near != "":
+			_pressed = 0.0
+			use(near)
+			return
 	var n: Node3D = place.things[near].node if near != "" else null
 	if n != _glow_on:
 		if _glow_on and is_instance_valid(_glow_on): _tint(_glow_on, 0.0)
@@ -1177,6 +1191,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	if busy > 0: return
 	if e.is_action_pressed("g_use"):
 		if near != "": use(near)
+		elif you.speed > 0.5: _pressed = 0.22
 	elif e.is_action_pressed("g_tool"):
 		if near != "" and place.bright and tool_id() != "" and story.takes(near): use_tool(near)
 		else: muse()

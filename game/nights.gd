@@ -148,7 +148,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 	if n.has_meta("wall"): # it goes when the wall it's on does, as if it had always been there
 		var at := n.position + n.basis.z.normalized() * 0.3
 		var r := p.room_of(at)
-		if r >= 0: p._indoors.append([n, p.cell(at), [p.rooms[r].house, 0, roundi(n.position.z)]])
+		if r >= 0: p._indoors.append([n, p.cell(at), [p.rooms[r].house, 0, roundi(n.position.z)], p._stands_out(n, p.houses[p.rooms[r].house].rect), p.rooms[r].house])
 	return n
 
 
