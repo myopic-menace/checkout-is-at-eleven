@@ -41,7 +41,7 @@ func build() -> void:
 	for q: Array in [[48, 24, 13, 7.0], [72, 27, 15, 8.0], [30, 42, 12, 6.0], [56, 46, 12, 6.4], [8, 34, 10, 7.0]]:
 		add("d_bookcliff", q[0], q[1], 0, {"w": float(q[2]), "h": q[3], "n": int(q[0])}, {"solid": true})
 	add("d_librarian", 21, 14.4, 30, {}, {"id": "@The Librarian", "name": "The Librarian", "solid": true, "s": 1.0}); p.things["@The Librarian"].reach = 6.4
-	add("d_returns", 24.4, 18.6, 0, {}, {"id": "desk", "name": "The desk", "solid": true, "look": "Three books and a bell. The bell's been told not to. The top one's called SITTING DOWN: A BEGINNER'S GUIDE. It's out to somebody called C. It's due back in five minutes."})
+	add("d_returns", 24.4, 18.6, 0, {}, {"id": "desk", "name": "The desk", "solid": true, "look": "Three books and a bell. The bell's been told not to. The top one's called SITTING DOWN: A BEGINNER'S GUIDE. It's out to somebody called C. There's a pencil in it, to keep the place. It's at page two."})
 	who("Vera", 78.0, 50.0, 30)
 	add("table", 75.8, 48.6, 0, {}, {"solid": true}); add("d_booktower", 80.6, 47.6, 0, {"n": 1}, {"solid": true}); add("d_booktower", 73.0, 51.0, 20, {"n": 4}, {"solid": true})
 	add("d_bigchair", 88, 40, 200, {}, {"solid": true, "s": 0.6})
