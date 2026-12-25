@@ -72,7 +72,7 @@ func _lesson(id: String) -> void:
 func _bed(id: String) -> void:
 	g.cam(BED + Vector3(0.2, 0, 0.4), 3.6)
 	await g.talk(["Somebody's made your bed.", "You make everybody's. Yours, you get out of in the morning, and it waits."])
-	await g.talk(["One corner's got a crease in it that you could slice cheese on. That's Doris. One's got a fork in it.", "One's been done with two screws and a piece of wood. It's not coming out again. It's not coming out ever.", "One's got a price on, crossed out, and FREE, crossed out, and then just a sort of a heart. One's a drawing of a corner. It's got a goose on.",
+	await g.talk(["One corner's got a crease in it that you could slice cheese on. That's Doris. One's got a fork in it.", "One's been done with two screws and a piece of wood. It's not coming out again. It's not coming out ever.", "One's got a price on, crossed out, and FREE, crossed out, and then just a sort of a heart. One's a drawing of a corner. There's a goose on it.",
 		"There's a card on the pillow. \"SEVEN. Showed willing. J.\"", "You count them. A bed's got four corners. This one's got eleven."])
 	g.cam(BED + Vector3(0.1, -0.2, 1.1), 2.6)
 	Sound.play("clue", -6.0)

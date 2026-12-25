@@ -604,16 +604,24 @@ func _house() -> void:
 		for i in 4: await g.use("gift_" + who)
 	await g.use("guests")
 	var seen := {}
+	var big := {}
 	for night in 21:
 		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
 		G.hour = [9.0, 14.0, 20.0][night % 3]
 		t.wake()
 		g.story.town.settle()
+		if night in [1, 2, 3, 4, 5]: # as far as each of the three ways goes
+			for i in t.all().size():
+				t.all()[i].erase("big")
+				t.all()[i].merge({"warm": [-4, 3, 4][(i + night) % 3], "sweet": (i + night) % 3 == 2 and t._might(t.all()[i]), "day": -1}, true)
+			g.story.town._part = ""
+			g.story.town.settle()
 		for q: Dictionary in t.all():
 			seen[t.kind(q)] = int(seen.get(t.kind(q), 0)) + 1
 			for k: String in [q.a, q.b]:
 				await g.story.town.chat(t.named(k))
 				if G.flags.has("note"): await g.story.town.chat(t.named(G.flags.note.to))
+			if q.has("big"): big[q.big] = true
 		for who: String in Tempers.TELLERS: await t.chat(who)
 		await g.use("strings")
 		if night % 7 == 2 and night > 6 and t.on(): # what came of the labels, both ways
@@ -623,6 +631,7 @@ func _house() -> void:
 				await t.chat("Nell")
 				if not G.flags.bags.has("back"): return fail("nobody asked Nell about the suitcases")
 		if night % 7 == 6: await t.sum_up()
+	for what: String in ["row", "pals", "sweet"]: if not big.has(what): return fail("it never came to anything, of a %s" % what)
 	print("TIES ", seen, " known ", G.flags.between.known.size(), " past ", G.flags.between.past.size())
 	done()
 

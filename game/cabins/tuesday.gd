@@ -77,7 +77,7 @@ func _ask(id: String) -> void:
 
 func _card(_id: String) -> void:
 	Sound.play("paper")
-	await g.talk(["It was behind Tuesday's page. It's been there a while. It's got a footprint on it. It looks like a Wednesday.", "There's nothing written on the front."])
+	await g.talk(["It was behind Tuesday's page. It's been there a while. There's a footprint on it. It looks like a Wednesday.", "There's nothing written on the front."])
 
 
 func _table(_id: String) -> void:

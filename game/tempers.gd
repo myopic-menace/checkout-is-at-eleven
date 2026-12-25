@@ -69,7 +69,7 @@ const ALL := {
 		"yes": ["HA! Oh, you villain. Oh, that's gone right in. Where are they? I shall go down on one KNEE!", "Again! Tell it again! No, I'll tell {b}! I'll do it in a VOICE!"], "no": ["You've gone QUIET. Was it my entrance?", "Is that a pause? Whose line is it?"]},
 	"tide": {"love": "quiet", "hate": "joke",
 		"pals": ["{b} held my towel. The whole forty lengths. You don't know what that MEANS to a swimmer.", "Taught {b} to float. {b} went very quiet, and then {b} said, \"Is this allowed?\""],
-		"row": ["{b} did a bomb in the slow lane. The SLOW lane.", "{b} said it's not a real pool. I've had to go and tell it it is."],
+		"row": ["{b} did a cannonball in the slow lane. The SLOW lane.", "{b} said it's not a real pool. I've had to go and tell it it is."],
 		"sweet": ["{b} said I've got nice shoulders. I went under. I stopped there for a bit.", "I lost count at seven. {b} was sitting on the edge with their feet in."],
 		"yes": ["...Yeah. That's what it's like under the water. Everybody's all right, under the water.", "I'll go and hold the wall next to {b}. That's how you do it."], "no": ["I laughed, and I swallowed some. That's not good for a swimmer.", "Was that about swimming? It sounded like it was about swimming."]},
 	"train": {"love": "tea", "hate": "plain",
@@ -188,11 +188,11 @@ const NOTES := {
 
 ## Caught in the vacuum, one at a time. They were all said by somebody.
 const WORDS := ["\"I'm not SHOUTING, I'm TALKING UP!\" It goes down the hose, and rattles.", "\"And ANOTHER thing...\" There wasn't one. It's only got the front end on.", "\"FINE.\" It's very heavy, for a small one.", "It's a sigh. It's a long one. It goes in like spaghetti.", "\"I never said {sb}. I said SLIPPERS.\"", "\"You ALWAYS.\" There's another, stuck to the back of it. It's \"you NEVER\".", "\"No, no. It doesn't matter.\" It matters. It's blocked the nozzle.", "\"I'd have thought {b} would KNOW.\" It's got nowhere to go. It's been waiting to be picked up.", "It's a door, slamming. Just the noise. You have to fold it.", "\"Hmph.\" It's quite sweet, on its own."]
-const BLOOMS := [["A bedside rose", "It's got a little lampshade. It clicks on when you smell it."], ["A yawning lily", "It opens very wide, and then it looks embarrassed."], ["A bunch of slippers", "They grow in pairs. That's what's nice about them."], ["A forget-me-what", "It's trying to think of something. It's on the tip of its petal."], ["A night daisy", "She loves me. She loves me not. It says it'd rather not get involved."]]
+const BLOOMS := [["A bedside rose", "There's a little lampshade on it. It clicks on when you smell it."], ["A yawning lily", "It opens very wide, and then it looks embarrassed."], ["A bunch of slippers", "They grow in pairs. That's what's nice about them."], ["A forget-me-what", "It's trying to think of something. It's on the tip of its petal."], ["A night daisy", "She loves me. She loves me not. It says it'd rather not get involved."]]
 
 ## What two of them have been making in there: [what it is, what the first one says, and the second, how it's told after]
 const MADE := [
-	["They put it all in a heap, and stand back. It's a boat. It's got a doorbell.", "We don't know where it goes.", "It goes where {b} goes.", "{a} and {b} built a boat in the night. There's sawdust in the hallway. There isn't a hallway."],
+	["They put it all in a heap, and stand back. It's a boat, with a doorbell.", "We don't know where it goes.", "It goes where {b} goes.", "{a} and {b} built a boat in the night. There's sawdust in the hallway. There isn't a hallway."],
 	["It all goes in a pot. It goes on to boil. It sings.", "It's soup, or it's a choir.", "You have to eat it to find out. {b}'s going first.", "{a} and {b} have made a soup you can hum."],
 	["They wire it up to a bell. They both hold their breath. It goes DING, and a small door opens, and there's a cookie.", "It's taken us all NIGHT.", "There was a cookie in the tin, as well. But this one's EARNED.", "{a} and {b} have invented a way of getting a cookie. It takes nine hours."],
 	["They hang it from the ceiling. It turns around. It's terrible, and you can't stop looking at it.", "It's called \"Us\".", "It's called \"Untitled\". ...No, all right. It's called \"Us\".", "{a} and {b} have done some art. June's been asked to be gentle."],
@@ -215,7 +215,7 @@ const END := {
 	"new": ["{a} said \"bye, then\" to {b}. {b} was so surprised, it came out as \"thank you\".", "{a} and {b} never did get talking. They both waved, though. They both thought the other one started it.", "{b} left {a} half a packet of crackers. There wasn't a note. It was just \"from 6\".", "{a} held {b}'s bag for a second while the driver found his keys. They've both been standing up straighter since.", "{a} and {b} got in line for the bus, and each of them said the other one was first. The bus is running late.", "{b} asked {a} what the time was. {a} told them. It went very well."]}
 
 const PAPER := {
-	"row": ["{a} AND {b} NOT SPEAKING. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: it's got a bend in it. {b} blames {a}."],
+	"row": ["{a} AND {b} NOT SPEAKING. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: there's a bend in it. {b} blames {a}."],
 	"pals": ["{a} AND {b} SEEN LAUGHING. Cause unknown. It may have been a goose.", "SECRET CLUB NOT VERY SECRET, SAYS {a}, IN HAT.", "{b} TEACHES {a} TO WHISTLE. Letters, page two. Complaints, pages three to eleven."],
 	"sweet": ["{a} AND {b}: \"WE'RE JUST LOOKING AT THE PARKING LOT.\" Third night running.", "TWO CUPS, ONE SAUCER. {a} and {b} have no comment, and they had it at the same time.", "ICE MACHINE EMPTY. {a} and {b} keep meeting at it."],
 	"new": ["{a} SAYS \"MORNING\" TO {b}. More as we get it.", "TWO GUESTS NEARLY TALK. {a} was going to. So was {b}."]}

@@ -246,7 +246,7 @@ func _after_chop(w: String) -> void:
 
 
 func _after_pears(w: String) -> void:
-	await g.talk([[w, "I've been up the ladder. There's a squirrel up there. It's got a table, and a cloth on it."], ["You", "A table?"], [w, "It's a SHOP. It's got a little sign. Everything's cheaper than mine."], [w, "I bought a pear. It gave me the right change."]])
+	await g.talk([[w, "I've been up the ladder. There's a squirrel up there. With a table. There's a CLOTH on it."], ["You", "A table?"], [w, "It's a SHOP. It's got a little sign. Everything's cheaper than mine."], [w, "I bought a pear. It gave me the right change."]])
 
 
 func _after_tune(w: String) -> void:

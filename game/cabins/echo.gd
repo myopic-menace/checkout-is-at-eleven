@@ -63,7 +63,7 @@ func _hello(_id: String) -> void:
 
 
 func _shout(id: String) -> void:
-	var q: Array = {"rock0": ["There's a sheep asleep in the road. It's got a line behind it.", ["\"Would you mind if you moved?\"", "\"Wake up, it's nearly morning!\"", "\"Excuse me, I do love ewe!\""], ["If you moved.", "Nearly morning!", "I do love ewe!"], ["The sheep says it would, if you did. You do. It does.", "The sheep looks at its wrist. It hasn't got one. It goes anyway.", "The sheep goes pink, and lets everybody by."]],
+	var q: Array = {"rock0": ["There's a sheep asleep in the road. There's a line behind it.", ["\"Would you mind if you moved?\"", "\"Wake up, it's nearly morning!\"", "\"Excuse me, I do love ewe!\""], ["If you moved.", "Nearly morning!", "I do love ewe!"], ["The sheep says it would, if you did. You do. It does.", "The sheep looks at its wrist. It hasn't got one. It goes anyway.", "The sheep goes pink, and lets everybody by."]],
 		"rock1": ["There's somebody on the other side, shouting. They want to know if it's this way to the motel.", ["\"I'm not sure, but I think so, yes!\"", "\"It's down there, and it's on the left!\"", "\"You can't miss it, you'll be all right!\""], ["I think so, yes!", "On the left!", "You'll be all right!"], ["\"THANK YOU!\" says somebody, a long way off. They sound big.", "\"MUCH OBLIGED!\" says somebody, from a very long way off.", "There's a pause. \"...THAT'S VERY KIND,\" says somebody. \"I'D BEEN WONDERING.\""]],
 		"rock2": ["The Smallest Mountain's crying. It's the smallest.", ["\"Don't cry! You're a mountain!\"", "\"Somebody's got to be the one that's near!\"", "\"I bet you've got a lovely view!\""], ["You're a mountain!", "The one that's near!", "A lovely view!"], ["It looks down at itself. So it is.", "It stops. It shuffles in, a bit nearer.", "It has a look. It's got YOU in it, it says."]]}[id]
 	var i := await g.ask("You", q[0], q[1])
@@ -132,4 +132,4 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["Guess what I'm going to say! ...That was it! You'll never get it!", "There's a new echo in the next valley. It's very little. I say things to it slowly.", "I've written a speech. It's got a beginning AND an end."]
+func again_lines() -> Array: return ["Guess what I'm going to say! ...That was it! You'll never get it!", "There's a new echo in the next valley. It's very little. I say things to it slowly.", "I've written a speech. There's a beginning AND an end."]

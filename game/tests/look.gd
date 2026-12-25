@@ -217,6 +217,24 @@ func _open(g: Game, what: String) -> void:
 			c.n = 2
 			c.at = 3
 			if what == "roll2": c.flick = 3.6
+		"shake", "shake2", "shake3": # eleven parts
+			var c: Mini = Occasions.Shake.new({"who": "Bev"})
+			g.play(c)
+			c._soon = 0.0
+			c.n = {"shake": 2, "shake2": 5, "shake3": 4}[what]
+			c.last = 1
+			if what == "shake3": c.clap = 0.9
+			c.met = {0: true}
+		"tied0", "tied1", "tied2": # three pairs, all as far as it goes
+			g.story.between.wake()
+			var l: Array = G.flags.between.ties
+			for i in l.size(): l[i].merge({"warm": [4, 3, -4, 1][i], "sweet": i == 0}, true)
+			if l.size() > 0: l[0]["big"] = "sweet"
+			g.story.town._part = ""
+			g.story.town.settle()
+			var mid: Vector3 = g.story.between.occasions._mid(l[int(what.right(1))])
+			g.put_you(mid + Vector3(0.4, 0, 1.5), 180)
+			g.story.between.mark()
 		"spell", "spell2": # a few words, in noodles
 			var c: Mini = load("res://favors/soup.gd").Spell.new({"say": "YOU FIRST"})
 			g.play(c)

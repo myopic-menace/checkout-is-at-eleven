@@ -45,7 +45,7 @@ func build() -> void:
 		add("d_paperboat", 18.0, 34.0, 40, {"c": "ffb04a"}, {"id": "boat", "name": "A small ship", "solid": true, "s": 1.8})
 	bed(58.0, 34.0, 0, "d83a3a")
 	_lamp = add("bulb", 60, 50, 0, {"lc": "ffd8a0", "e": 1.4, "r": 7.0}, {"y": 2.4})
-	lines = {"@The Lighthouse": [[["The Lighthouse", "It's round. I go around. That's why it's called rounds. Is that why it's called rounds?"]]], "bed": ["A bed, in a field. It's got a night light. It's got four."]}
+	lines = {"@The Lighthouse": [[["The Lighthouse", "It's round. I go around. That's why it's called rounds. Is that why it's called rounds?"]]], "bed": ["A bed, in a field, with a night light. With four."]}
 
 
 func put_right(id: String) -> void:
@@ -146,7 +146,7 @@ func _click(_id: String) -> void:
 
 func bye() -> Array:
 	return [[["The Lighthouse", "I slept right through. I faced the WALL. It was marvelous."], ["The Lighthouse", "I'll be out the front, if anybody wants to be found."]],
-		[["The Lighthouse", "I've had a postcard. From a suitcase. It's got a picture of me on it."], ["The Lighthouse", "It says \"wish I was there\". That's the wrong way around. I think it's meant."]],
+		[["The Lighthouse", "I've had a postcard. From a suitcase. There's a picture of me on it."], ["The Lighthouse", "It says \"wish I was there\". That's the wrong way around. I think it's meant."]],
 		[["The Lighthouse", "I'm keeping the switch. I've peeled the tape off. I won't use it much."], ["The Lighthouse", "It's just nice to know I'm doing it on purpose."]],
 		[["The Lighthouse", "All quiet. Everybody's home. I counted them twice, and then I counted me."]]][ch]
 

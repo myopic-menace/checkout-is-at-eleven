@@ -13,7 +13,7 @@ const INK := {"cozy": "ffb070", "fancy": "ffe08a", "odd": "b8a0ff"}
 ## [where it goes, and for each kind: what it's called, how much, what the catalogue says]
 const SPOTS := {
 	"doors": ["By the doors", ["Slippers and mats", 12, "A mat for every door, and a pair of slippers on it. They're all your size. They're all everybody's size."], ["Clipped little trees", 16, "In tubs. Each one's been trimmed into the shape of a smaller tree."], ["Mushrooms, with eyes", 14, "They don't do anything. They just like to see who's in."]],
-	"lot": ["In the lot", ["A long table", 20, "With a cloth on, and a lantern, and not one chair that matches. There's always somebody at it."], ["A fountain", 28, "Three tiers. It's got a small stone man on it, being sick, but nobly."], ["A moon, on a rope", 24, "It's not THE moon. It's had a bit of a leak, and it wanted somewhere to sit."]],
+	"lot": ["In the lot", ["A long table", 20, "With a cloth on, and a lantern, and not one chair that matches. There's always somebody at it."], ["A fountain", 28, "Three tiers. There's a small stone man on top, being sick, but nobly."], ["A moon, on a rope", 24, "It's not THE moon. It's had a bit of a leak, and it wanted somewhere to sit."]],
 	"lobby": ["In the lobby", ["Quilts, strung up", 14, "Eleven of them, hung across the ceiling. It's like being in somebody's bed, with your shoes on."], ["Crystal, a lot of it", 22, "It tinkles when anybody has a thought."], ["A very small sky", 20, "It's got its own clouds. There's a chance of drizzle by the desk."]],
 	"pool": ["In the pool", ["A family of ducks", 12, "Rubber. They've been told that they're rubber. They took it well."], ["Swans", 18, "Two. They're not speaking. It's how you know they're swans."], ["Somebody's tail", 26, "It goes up, and it goes down. Leon's asked it how long it can hold its breath. It's still holding it."]],
 	"street": ["Along the street", ["Lanterns", 14, "Paper ones, on sticks. They come on when you're nearly home."], ["Urns", 18, "Three. With ferns in. There's nobody in them. We asked."], ["Ears", 16, "Big ones, on stalks. The street's a very good listener."]],
@@ -82,7 +82,7 @@ func _dress(p: Place) -> void:
 		"fancy": for i in 7: t.add("h_topiary", 14.75 + i * 5, 13.4, 0, {"n": i}, {})
 		"odd": for i in 7: t.add("h_eyeshroom", 14.8 + i * 5, 13.4, 0, {"n": i}, {})
 	match out("lot"):
-		"cozy": t.add("h_longtable", 37.0, 23.2, 90, {}, _say("lot_out", "The long table", ["There's half a cake on it, and a pack of cards, and a sweater nobody's claimed.", "Somebody's laid a place for you. It's got a daisy on the plate."]))
+		"cozy": t.add("h_longtable", 37.0, 23.2, 90, {}, _say("lot_out", "The long table", ["There's half a cake on it, and a pack of cards, and a sweater nobody's claimed.", "Somebody's laid a place for you. There's a daisy on the plate."]))
 		"fancy": t.add("h_fountain", 37.0, 23.2, 0, {}, _say("lot_out", "The fountain", ["You throw a penny in. The small stone man looks better for a moment.", "There's eleven dollars in it, and a button."]))
 		"odd": t.add("h_moonrope", 37.0, 23.2, 0, {}, _say("lot_out", "The moon on a rope", ["You give it a pat. It's cold, and it's a bit chalky, and it hums.", "It's had a puncture. It's been mended with a bandage."]))
 	match out("lobby"):
