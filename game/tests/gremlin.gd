@@ -393,7 +393,7 @@ func check(dt: float) -> void:
 	had_hour = here
 	held_secs = held_secs + dt if g.busy > 0 and not g.ui.talk.visible and top() == null and g.ui.card.modulate.a < 0.05 and g.ui.view.modulate.a < 0.05 and not _anybody() else 0.0
 	if held_secs > 16.0 and held_secs - dt <= 16.0: # the longest there is on purpose is eleven, and a bit
-		 fail("held, with nothing going on", id)
+		fail("held, with nothing going on", id)
 	if n % 60 == 0 and g.busy == 0 and top() == null and mode == "" and id not in ["rest", "night"]:
 		var l: Array = g.story.targets(g.story.now)
 		if G.place != "hall" and not l.is_empty() and not g.story.now.has("live") and l.all(func(q: String) -> bool: return not g.place.things.has(q)): fail("nothing it wants is here", "%s wants %s in %s" % [id, l, G.place])
