@@ -526,6 +526,7 @@ func chat(who: String) -> void:
 	if not more.is_empty():
 		await g.talk(more)
 		return
+	if s.favors.aside(who): return
 	var l: Array = s.days.lines(who) if not s.rounds.sandbox.on() else Patter.lines(s, who)
 	var k := "%s%d%s" % [who, G.day + s.rounds.season.rested(), part()]
 	var i: int = _seen.get(k, 0)
@@ -533,6 +534,13 @@ func chat(who: String) -> void:
 	if l.is_empty(): return
 	var line: Variant = l[i % l.size()]
 	await g.talk(line if line is Array else [[who, line]])
+
+
+## Whether they've said everything they had for today, in the morning or since.
+func heard(who: String) -> bool:
+	var n := 0
+	for w: String in ["am", "pm", "eve"]: n += int(_seen.get("%s%d%s" % [who, G.day + s.rounds.season.rested(), w], 0))
+	return n >= s.days.lines(who).size()
 
 
 # ---------------------------------------------------------------- the hallway

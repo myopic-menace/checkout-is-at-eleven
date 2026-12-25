@@ -81,6 +81,20 @@ func past() -> Array: return _all.values().filter(func(f: Favor) -> bool: return
 func chat(who: String) -> bool: return await use("@" + who)
 
 
+## Something in passing, about whatever's going on, from anybody who's already said today's piece. It doesn't stop you.
+func aside(who: String) -> bool:
+	if not on() or not s.town.heard(who): return false
+	var said: Dictionary = G.flags.get("asides", {})
+	for i in Aside.ALL.size():
+		var q: Array = Aside.ALL[i]
+		var f := of(q[0])
+		if q[3] != who or f.n() < int(q[1]) or f.n() > int(q[2]) or f.over() or said.has(str(i)): continue
+		G.flags.get_or_add("asides", {})[str(i)] = true
+		g.bark(q[4], g.body(who))
+		return true
+	return false
+
+
 func use(id: String) -> bool:
 	if not on(): return false
 	for f: Favor in going():
