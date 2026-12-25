@@ -562,6 +562,10 @@ func _process(dt: float) -> void:
 			tor.z = sin(_t * 30) * 0.02
 		"point":
 			a1 = Vector3(-1.55 + sin(_t * 6) * 0.04, 0, 0.1); f1.x = -0.05
+		"push": # both hands on it, and all your weight
+			tor = Vector3(0.5, 0, 0); head = Vector3(-0.25, 0, 0)
+			a0 = Vector3(-1.9, 0, 0.08); a1 = Vector3(-1.9, 0, -0.08); f0 = Vector3(-0.15, 0, 0); f1 = Vector3(-0.15, 0, 0)
+			l0 = Vector3(-0.35, 0, 0); l1 = Vector3(0.6, 0, 0); s1 = Vector3.ZERO
 		"hold":
 			a0 = Vector3(-0.8, 0, 0.1); a1 = Vector3(-0.8, 0, -0.1); f0.x = -1.0; f1.x = -1.0
 		"cheer":
