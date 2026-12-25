@@ -108,7 +108,7 @@ func _linda(_id: String) -> void:
 	g.cam(Vector3(47, 5, 30), 52.0)
 	await g.talk(["There's a sign on Room 4. It says SILENCE, and under that, YOU MAY TURN OVER YOUR PILLOWS NOW.", "It's a field. There's a desk in it. There's another desk. There's a pencil. There's a small cloud, about halfway up it."])
 	g.cam_back()
-	await g.talk([["Dr. Lindqvist", "Get DOWN."], ["You", "What is this?"], ["Dr. Lindqvist", "It is the exam. In SLEEP. It is three hours, and it is worth all of the marks there are, and I have not studied."], ["You", "You've been doing it for thirty years."], ["Dr. Lindqvist", "I have been doing NEEDLES for thirty years! It will ask me WHY!"],
+	await g.talk([["Dr. Lindqvist", "(whispering) You are STANDING. In an EXAM."], ["You", "What is this?"], ["Dr. Lindqvist", "It is the exam. In SLEEP. It is three hours, and it is worth all of the marks there are, and I have not studied."], ["You", "You've been doing it for thirty years."], ["Dr. Lindqvist", "I have been doing NEEDLES for thirty years! It will ask me WHY!"],
 		["Dr. Lindqvist", "Also I am not wearing any shoes."], "She isn't. She's got nice feet. They look worried.", ["You", "I'll sit it with you."], ["Dr. Lindqvist", "...You would do that? You have not even got a pen."]])
 
 
@@ -167,7 +167,7 @@ func _crept(_id: String) -> void:
 	node("@The Proctor").rotation.y = deg_to_rad(45)
 	Sound.play("paper")
 	await g.talk(["You've got it. It's one sheet, folded over. You don't look.", "You look."])
-	await g.talk(["\"QUESTION FOUR,\" it says. \"WHY DO WE SLEEP?\"", "Under that there's a hundred and eleven years of erasing."])
+	await g.talk(["\"QUESTION FOUR,\" it says. \"WHY DO WE SLEEP?\"", "Under that, somebody's erased the answer so many times that you can see through the paper."])
 	if g.robot == null:
 		g.cam(Vector3(33, 0, 37.5), 10.0)
 		var t := g.create_tween()

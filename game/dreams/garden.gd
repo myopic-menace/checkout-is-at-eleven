@@ -210,7 +210,7 @@ func _say(_id: String) -> void:
 	_warm()
 	await g.talk(["The pot's changed color. The smell gets to the back row. Somebody at the back sits down, quite suddenly.", ["The Mayor", "(with his mouth full) I want to call my MOTHER."], ["You", "Mae. THAT'S what you put in."], ["Mae", "What is?"], ["Mae", "I only put in whatever they're short of."],
 		["Mae", "...Is that a recipe? I've never said it before. I thought they knew."], ["Mae", "And if they look like nobody's asked them anything all day, I do a bit more pepper. So they'll have to ask for the water, and then Bev'll come and talk to them."],
-		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, ma'am?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
+		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) That's the best speech I ever HEARD."], ["Mae", "I haven't done it yet."], ["You", "Mae. That was it. That was a few words."], ["Mae", "...Was it?"]])
 	Sound.play("cheer", -4.0)
 	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water.", "The turnip brings it. The turnip pulls up a chair, and asks how her day was.", ["Mae", "...Oh, you CLEVER little so-and-sos."], "She has two bowls.", ["Mae", "...I ought to call my mom."]])
 	after("garden_say")

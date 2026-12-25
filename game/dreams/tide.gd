@@ -98,8 +98,8 @@ func _leon(_id: String) -> void:
 
 func _boat(id: String) -> void:
 	Sound.play("paper")
-	await g.talk({"boat0": ["\"Dear Leon. Lane 4 here. You overtook me every Tuesday for six years. I'd LOVE to come. What does your face look like?\""],
-		"boat1": ["\"Mr. Leon, sir. We are the under-nines. You said 'well done' to us once, without stopping. We have been telling people. YES PLEASE. Is there pudding?\""],
+	await g.talk({"boat0": ["\"Dear Leon. Lane 4 here. You passed me every Tuesday for six years. I'd LOVE to come. What does your face look like?\""],
+		"boat1": ["\"Mr. Leon, sir. We are the Minnows, ages six to eight. You said 'well done' to us once, without stopping. We have been telling people. YES PLEASE. Is there dessert?\""],
 		"boat2": ["\"Leon. You won't remember me. We were both holding the wall. You nearly said something. So did I. I'll be there. I'll come by sea.\""]}[id])
 	if ["boat0", "boat1", "boat2"].filter(func(q: String) -> bool: return G.did("tide_boats:" + q)).size() == 2:
 		await g.talk([["Leon", "(a long way off) WHAT DO THEY SAY?"], ["You", "They all say YES!"], ["Leon", "..."], ["Leon", "ALL of them?"], ["Leon", "Oh no. The state of that tablecloth."]])
@@ -170,7 +170,7 @@ func _home(_id: String) -> void:
 		grow(node("guest%d" % i), 1.1, 0.6 + i * 0.12)
 	await g.talk(["You're %s. Behind you the sea comes in like somebody pulling up a sheet." % ("bone dry, by about a shoe" if dry else "soaked to the knee, and so is he"), "And on it, all the way back to the sunset, there are little paper boats with a candle in each.", ["Leon", "That's lane 4! Look! LOOK AT HIS FACE! He's got such a nice FACE!"]])
 	g.cam_back()
-	await g.talk([["Leon", "I thought if I stopped, I'd sink."], ["You", "And?"], ["Leon", "It's up to my shins. It's warm. There's a child asking me about pudding."], ["The Whale", "Is this seat. Taken?"], "It is now. It's all of them.", ["Leon", "I'm going to stay at the wall a while. I'm going to say hello to everybody. In order."]])
+	await g.talk([["Leon", "I thought if I stopped, I'd sink."], ["You", "And?"], ["Leon", "It's up to my shins. It's warm. There's a child asking me about dessert."], ["The Whale", "Is this seat. Taken?"], "It is now. It's all of them.", ["Leon", "I'm going to stay at the wall a while. I'm going to say hello to everybody. In order."]])
 
 
 func _bed(_id: String) -> void:

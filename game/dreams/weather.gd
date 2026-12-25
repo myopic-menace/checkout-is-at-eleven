@@ -121,9 +121,9 @@ func tick(dt: float) -> void:
 
 func _aldo(_id: String) -> void:
 	g.cam(Vector3(40, 4, 26), 56.0)
-	await g.talk(["Room 12's got a sliding door now. It goes \"shhhk\".", "It's a shop. It's the length of a town, and there's no roof on it, and every shelf has got weather in it, in jars, with the lids on tight."])
+	await g.talk(["Room 12's got a sliding door now. It goes \"shhhk\".", "There's a jar with a drizzle in it. There's one next to it with a breeze. The shelves go on for the length of a town, with no roof, and every lid's on tight."])
 	g.cam_back()
-	await g.talk([["Aldo", "Oh, thank goodness. Staff. I'm after a cloud."], ["You", "What sort?"], ["Aldo", "Small. To go over one man. I'm not greedy. I've been out in that sun nine days, and I only came on vacation to stop my wife worrying about me."], ["You", "Is she here?"],
+	await g.talk([["Aldo", "Do you work here? I'm after a cloud."], ["You", "What sort?"], ["Aldo", "Small. To go over one man. I'm not greedy. I've been out in that sun nine days, and I only came on vacation to stop my wife worrying about me."], ["You", "Is she here?"],
 		["Aldo", "She's at home. She's having a lovely time. She's got the fan."], ["Aldo", "They say you can't just buy a cloud. You've got to have the ingredients. I went down one aisle, and I came out in a scarf."], ["Aldo", "And mind the umbrellas. Somebody keeps leaving them open, right where I'm standing. I've had to walk around every one."]])
 
 

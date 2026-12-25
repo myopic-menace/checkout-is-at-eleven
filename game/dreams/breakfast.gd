@@ -333,7 +333,7 @@ func _serve(_id: String) -> void:
 	node("bed").visible = true
 	gone("butter")
 	await g.wait(0.6)
-	await g.talk(["The butter's melted. There was a bed under it the whole time."])
+	await g.talk(["The butter's melted. It wasn't only butter. There's a bed."])
 
 
 ## Sixty pancakes, leaving, the way geese do.
