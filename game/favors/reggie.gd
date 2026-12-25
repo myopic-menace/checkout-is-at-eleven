@@ -118,7 +118,7 @@ func _supper(id: String) -> void:
 	await g.talk([["Mavis", "Thunday would be lovely."], "At the next table two sets of teeth are sitting side by side. They're not saying anything. They've let the other two do the talking."])
 	await g.ui.fade(1.0, 0.8)
 	g.cam_back()
-	g.tip(6.0)
+	g.tip(8.0)
 	g.postcard()
 	got(id)
 	await g.ui.fade(0.0, 0.8)

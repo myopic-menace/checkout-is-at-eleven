@@ -54,7 +54,7 @@ func _saw(id: String) -> void:
 	await g.talk([["Flo", "Well? WELL? Where did it come from? The diner? Is it BEV?"], ["You", "It was behind you."], ["Flo", "There isn't a behind me. Behind me's just sky, for about four states."], ["You", "They waved."],
 		["Flo", "But I only ever saw the SHADOW go up! On the road! I thought that was how you all DID it!"], "She thinks about it. You can see it go all the way around.", ["Flo", "...Did they have gloves on?"], ["You", "No."], ["Flo", "It's FREEZING up there!"],
 		"She's off up the road before you can say anything. She's back by lunch, with one mitten.", ["Flo", "I've left the other one on the pole at the top. I know it's only the one. But you've got to start somewhere."]])
-	g.tip(3.0)
+	g.tip(8.0)
 	g.postcard()
 	if G.did("fifteen"): await g.talk([["Flo", "And I faced the right WAY this time! I gave it both arms! I got TWO back!"]])
 	else: await g.talk([["Flo", "And I counted, while I was up there. I faced the right way, this time."], ["You", "Fifty?"], ["Flo", "Forty-six."]])

@@ -167,7 +167,7 @@ func _mint(id: String) -> void:
 	g.cam(Vector3(51.9, 0.5, 5.6), 3.0)
 	await g.talk(["It's a mint. It's the size of a hubcap.", "It's on a napkin, and somebody's tried to tuck the corners in. Three of them have come undone. The fourth one's nearly right.", "You didn't teach anybody that. But then, somebody might have been watching."])
 	g.give("bigmint")
-	g.tip(5.0)
+	g.tip(8.0)
 	g.postcard()
 	got(id)
 	g.cam_back()
