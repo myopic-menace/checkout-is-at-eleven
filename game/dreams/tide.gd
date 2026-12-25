@@ -111,6 +111,33 @@ func _press(id: String) -> void:
 	await g.wait(0.5)
 
 
+## Up goes the tail, down it comes, and the plug goes the long way over.
+func _flick() -> void:
+	var plug := node("plug")
+	var to := Vector3(26, -0.6, 46)
+	if g.robot:
+		plug.position = to
+		return
+	var tail := node("@The Whale")
+	var y := tail.position.y
+	plug.set_meta("always", true)
+	var t := tail.create_tween()
+	t.tween_property(tail, "position:y", y - 1.2, 0.5).set_trans(Tween.TRANS_SINE)
+	t.tween_property(tail, "position:y", y + 3.4, 0.22).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	t.tween_property(tail, "position:y", y, 0.7).set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
+	await g.wait(0.6)
+	Sound.play("whoosh", 0.0, 0.6)
+	g.cam(plug, 34.0)
+	var from := plug.position
+	var turn := plug.rotation
+	var f := plug.create_tween()
+	f.tween_method(func(k: float) -> void:
+		plug.position = from.lerp(to, k) + Vector3(0, sin(k * PI) * 13.0, 0)
+		plug.rotation = turn + Vector3(k * TAU * 2.0, 0, 0), 0.0, 1.0, 2.1)
+	await f.finished
+	plug.rotation = turn
+
+
 func _whale(_id: String) -> void:
 	Sound.play("whale")
 	g.cam(Vector3(16, 8, 11), 34.0)
@@ -129,13 +156,14 @@ func _damp(_id: String) -> void:
 	g.stage.shake = 1.0
 	Sound.play("whale", 0.0, 1.2)
 	g.cam(Vector3(16, 9, 12), 38.0)
-	await g.talk([["The Whale", "Oh. That's nice. Oh. That's. OH."], "The tail goes up, and the chain goes with it. Four tons of bath plug go over your head, and land exactly where a plug goes."])
-	slide(node("plug"), Vector3(26, -0.6, 46), 1.0)
-	await g.wait(1.1)
+	await g.talk([["The Whale", "Oh. That's nice. Oh. That's. OH."], "The tail goes up, and the chain goes with it."])
+	await _flick()
 	Sound.play("boom")
 	g.stage.shake = 0.7
+	await g.wait(0.7)
+	await g.talk(["Glug.", "That was four tons of bath plug. It's gone in exactly where a plug goes."])
 	g.cam_back()
-	await g.talk(["Glug.", "A long way off, all along the edge of everything, something goes shhhhhhhh.", ["The Whale", "I would. Run."]])
+	await g.talk([ "A long way off, all along the edge of everything, something goes shhhhhhhh.", ["The Whale", "I would. Run."]])
 
 
 func _coming() -> void:
