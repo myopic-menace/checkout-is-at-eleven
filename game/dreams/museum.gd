@@ -163,7 +163,7 @@ func _kit(_id: String) -> void:
 
 
 func _chair(_id: String) -> void:
-	await g.talk([["The Attendant", "Halt. Bag."], ["You", "It's a cart."], ["The Attendant", "It's a big bag."], ["The Attendant", "Forty years I've stood here. A folding chair, in a museum. Do you know what they SAY to me? They say, \"Ooh, is this seat taken?\" I'm not a SEAT. I'm SECURITY."],
+	await g.talk([["The Attendant", "Halt. Bag."], ["You", "It's a cart."], ["The Attendant", "It's a big bag."], ["The Attendant", "Twenty-three years I've stood here. A folding chair, in a museum. Do you know what they SAY to me? They say, \"Ooh, is this seat taken?\" I'm not a SEAT. I'm SECURITY."],
 		["You", "Don't you ever sit down?"], ["The Attendant", "...How would I do that?"], "You both think about it.", ["The Attendant", "You'll want the feathers, for the big ones. Don't look up while you're doing it. You feel very small. It's lovely, but it slows you down."]])
 	g.give_tool("duster", "For high things, and for things with a great deal of dignity.")
 
@@ -176,7 +176,7 @@ func _dust(id: String) -> void:
 
 ## What to say about a thing. There's one that's true, and two that are only correct.
 const LABELS := {"spoon": ["It's a spoon. What does it say under it?", ["Stainless steel, 7 in.", "The one you always go for", "PRICELESS"], 1, [["Kit", "That's what it IS. It isn't what it's LIKE."], ["Kit", "That's it. That's the one. It's got a slightly bent neck, and you'd know it in the dark."], ["Kit", "That's what I had. Everybody read it, and nobody looked up."]]],
-	"shoe": ["And the shoe?", ["Took him to work for nineteen years", "Shoe, left, brown", "Please do not try on"], 0, [["Kit", "And home again. Put \"and home again\"."], ["Kit", "I can see it's a SHOE."], ["Kit", "People will only try it on."]]],
+	"shoe": ["And the shoe?", ["Took him to work for seventeen years", "Shoe, left, brown", "Please do not try on"], 0, [["Kit", "And home again. Put \"and home again\"."], ["Kit", "I can see it's a SHOE."], ["Kit", "People will only try it on."]]],
 	"cup": ["And the tea?", ["Beverage, hot", "Circa ten to four", "You were tired, and somebody made it for you"], 2, [["Kit", "I feel as if I've been told off."], ["Kit", "Closer. It IS about ten to four. But that's only when. It's not why."], ["Kit", "..."]]],
 	"button": ["What about the button?", ["Kept, in case", "Button, origin unknown", "Not for sale"], 0, [["Kit", "In a jar. With all the others. In case of WHAT? Nobody knows. That's hope, that is. That's what hope LOOKS like."], ["Kit", "They'll walk straight past that. I nearly did."], ["Kit", "Gil's sent somebody around. He's asked what I'd take for it."]]]}
 
@@ -215,7 +215,7 @@ func _card(what: String) -> void:
 
 ## What they make of what you put, in the order they come to them.
 const ARGUE := {"spoon": [[["Leon", "Seven inches."], ["Mavis", "It never is. I've measured mine. I've measured it with a COOKIE."]], [["Flo", "\"The one you always go for\"."], ["Leon", "I don't have one."], ["Mavis", "You DO, dear. It's the one you've got in your top pocket."]], [["Pim", "What's \"priceless\"?"], ["Leon", "It's when they've lost the sticker."]]],
-	"shoe": [[["Pim", "Nineteen YEARS? How far's that?"], ["Mavis", "There and back, dear."]], [["Leon", "\"Shoe, left, brown.\" Well, they've covered themselves."], ["Flo", "Where's the right one?"], "Nobody likes to say."], [["Pim", "I only want to put my HEAD in."], ["Flo", "It says please."]]],
+	"shoe": [[["Pim", "Seventeen YEARS? How far's that?"], ["Mavis", "There and back, dear."]], [["Leon", "\"Shoe, left, brown.\" Well, they've covered themselves."], ["Flo", "Where's the right one?"], "Nobody likes to say."], [["Pim", "I only want to put my HEAD in."], ["Flo", "It says please."]]],
 	"cup": [[["Leon", "\"Beverage.\" My wife would've had something to say about \"beverage\"."], ["Mavis", "It's a cup of TEA."]], [["Mavis", "It is, you know. It's about ten to four."], ["Leon", "It's always about ten to four."], ["Pim", "Is that why I'm always HUNGRY?"]], [["Mavis", "Who made it?"], ["Leon", "It says. \"Somebody\"."], ["Mavis", "It's always somebody. I'd like to shake her hand."]]],
 	"button": [[["Mavis", "In case of what?"], ["Leon", "In case of a shirt."]], [["Leon", "\"Origin unknown.\" That's what it says on MY file."], "Nobody asks."], [["Flo", "I wasn't going to buy it."], ["Pim", "How much ISN'T it for sale for?"]]]}
 
@@ -260,7 +260,7 @@ func _show(i: int) -> void:
 
 func _say(i: int) -> void:
 	g.cam(node(SHOWS[i][0]), 26.0)
-	await g.talk([[["Mavis", "Oh! We had that one. It's in my drawer NOW. It stirs lovely."], ["Mavis", "I've been eating with it for fifty years, dear, and I've never once said thank you."]],
+	await g.talk([[["Mavis", "Oh! We had that one. It's in my drawer NOW. It stirs lovely."], ["Mavis", "I've been eating with it for sixty years, dear, and I've never once said thank you."]],
 		[["Leon", "My dad had those."], ["Leon", "Same crease. He'd sit on the stairs and do the laces. You'd hear it, and you'd know it was morning."], "He takes his hat off to it. He isn't wearing a hat."],
 		[["Flo", "Who made it?"], ["You", "Who made yours?"], ["Flo", "..."], ["Flo", "My aunt. When I'd come in off the hill. She never said anything. She'd just put it by my HAND."]],
 		[["Pim", "What did it come OFF?"], ["You", "Nobody knows."], ["Pim", "So it could be off ANYTHING. It could be off a PIRATE."], "Pim turns out a pocket. There's a button in it. Pim looks at it for quite a long time, and puts it back."]][i])

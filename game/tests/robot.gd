@@ -591,6 +591,12 @@ func _house() -> void:
 				if G.flags.has("note"): await g.story.town.chat(t.named(G.flags.note.to))
 		for who: String in Tempers.TELLERS: await t.chat(who)
 		await g.use("strings")
+		if night % 7 == 2 and night > 6 and t.on(): # what came of the labels, both ways
+			var l := t.all().filter(func(q: Dictionary) -> bool: return not t._stays(q))
+			if not l.is_empty():
+				G.flags["bags"] = {"a": l[0].a, "b": l[0].b, "how": 1 + night / 7 % 2, "kind": t.kind(l[0]), "over": 5, "day": 0}
+				await t.chat("Nell")
+				if not G.flags.bags.has("back"): return fail("nobody asked Nell about the suitcases")
 		if night % 7 == 6: await t.sum_up()
 	print("TIES ", seen, " known ", G.flags.between.known.size(), " past ", G.flags.between.past.size())
 	done()

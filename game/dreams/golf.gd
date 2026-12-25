@@ -373,8 +373,8 @@ func _in(i: int) -> void:
 func _thru(_id: String) -> void:
 	_lou_to(76.0, 30.6)
 	g.cam(Vector3(71, 0, 30), 32.0)
-	await g.talk([["Lou", "That's a golf ball."], ["You", "It's as big as a shed."], ["Lou", "Well, it's not OURS."], "It's come right over the ridge, past the mill and past the volcano. It's stopped about a foot short of the bunker.", ["Lou", "Ooh. That's cruel. I hate to see that."],
-		["Lou", "They've been stuck behind us. Did YOU look back? I didn't look back. You're supposed to let people play through."]])
+	await g.talk([["Lou", "That's a golf ball."], ["You", "It's as big as a shed."], ["Lou", "Well, it's not ours."], "It's come right over the ridge, past the mill and past the volcano. It's stopped about a foot short of the bunker.", ["Lou", "Ooh. That's cruel. I hate to see that."],
+		["Lou", "They've been stuck behind us. Did you look back? I didn't look back. You're supposed to let people play through."]])
 	var i := await g.ask("Lou", "It's only a foot short. What's the etiquette?", ["Lean on it. Nobody's looking.", "Shout, \"THAT'S GOOD!\"", "Leave it. It's their shot."])
 	if i == 0:
 		g.walk(g.you, BIG + Vector3(1.6, 0, -3.4), 4.0)
@@ -412,8 +412,8 @@ func _clap() -> void:
 func _last(_id: String) -> void:
 	Sound.music("")
 	g.cam(Vector3(66, 0, 34), 36.0)
-	await g.talk([["You", "What's wrong with the bunker?"], "It's a long dip, with a round end. At the other end there are five smaller dips, in a row. The ball's in the biggest.", ["Lou", "It's not a bunker, is it?"], ["You", "No."], ["Lou", "I've been raking that since I was NINE."], ["Lou", "I found one like it out past the far ridge. That one was old. It had an oak in it. I found another one Tuesday, the far side of the interstate, and the grass was still coming back UP."],
-		["You", "They're getting closer."], ["Lou", "One a year, it was. My granddad's got them in his notebook, my mother's got them in hers. Everybody's always said it was somebody going AWAY. I waved to them all last night. I thought I was waving goodbye."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point HERE."], ["Lou", "Eleven. Ten. Nine. I wasn't counting how far they'd GOT. I was counting how far they've got LEFT."]])
+	await g.talk([["You", "What's wrong with the bunker?"], "It's a long dip, with a round end. At the other end there are five smaller dips, in a row. The ball's in the biggest.", ["Lou", "It's not a bunker, is it?"], ["You", "No."], ["Lou", "I've been raking that since I was nine."], ["Lou", "I found one like it out past the far ridge. That one was old. It had an oak in it. I found another one Tuesday, the far side of the interstate, and the grass was still coming back up."],
+		["You", "They're getting closer."], ["Lou", "One a year, it was. My granddad's got them in his notebook, my mother's got them in hers. Everybody's always said it was somebody going away. I waved to them all last night. I thought I was waving goodbye."], ["Lou", "It's the toes. We'd been reading it backwards. The toes point HERE."], ["Lou", "Eleven. Ten. Nine. I wasn't counting how far they'd GOT. I was counting how far they've got LEFT."]])
 	var i := await g.ask("Lou", "What do you do, when somebody that size is coming over?", ["\"Fresh towels.\"", "\"Leave the light on.\"", "\"Get the good cups out.\""])
 	Sound.music("golf")
 	await g.talk([["Lou", ["That'll be a lot of towels.", "Yeah. Yeah, that's what you do. That's all there is to do.", "Maureen'll want to know. She'll say, \"What TIME?\" They always say what time."][i]], ["Lou", "I'm going to stand here a bit. Go on, you've got a bed to do. I'll just keep it company."]])

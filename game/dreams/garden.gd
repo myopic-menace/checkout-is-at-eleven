@@ -103,8 +103,8 @@ func _mae(_id: String) -> void:
 	g.cam(Vector3(50, 2, 28), 52.0)
 	await g.talk(["Somebody's left a pair of rain boots outside Room 6. There's a small carrot in one of them. It's waiting for a bus.", "There's a whole town in there. It's got streetlights, and a pumpkin with a porch."])
 	g.cam_back()
-	await g.talk([["Mae", "..."], ["You", "Morning, Mae."], ["Mae", "They want me to say a few words."], ["You", "What about?"], ["Mae", "Soup."], "She looks at her hands. They're good hands. They've got a knife scar on each finger, and a ring.", ["Mae", "I don't DO words. Bev does words. I've never needed any. I put it all in the pot."],
-		["Mae", "They've built a STAGE."]])
+	await g.talk([["Mae", "..."], ["You", "Morning, Mae."], ["Mae", "They want me to say a few words."], ["You", "What about?"], ["Mae", "Soup."], "She looks at her hands. They're good hands. They've got a knife scar on each finger, and a ring.", ["Mae", "I don't do words. Bev does words. I've never needed any. I put it all in the pot."],
+		["Mae", "They've built a stage."]])
 
 
 func _mayor(_id: String) -> void:
@@ -129,7 +129,7 @@ func _door(id: String) -> void:
 
 func _chop(_id: String) -> void:
 	after("garden_doors")
-	await g.talk([["Mae", "They've brought me their TOPS. They've all had a trim. Look. It's in bags."], ["Mae", "Don't think about it. Don't look at your hands. Just go where the noise goes."]])
+	await g.talk([["Mae", "They've brought me their tops. They've all had a trim. Look. It's in bags."], ["Mae", "Don't think about it. Don't look at your hands. Just go where the noise goes."]])
 	var k := await g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
 	await g.talk([["Mae", "Mm." if k < 0.6 else "MM."], ["Mae", "You can always tell a cook. They're the one that's not talking."]])
 
@@ -166,11 +166,11 @@ func _stirred(_id: String) -> void:
 
 func _say(_id: String) -> void:
 	g.cam(Vector3(36, 1, 24), 30.0)
-	await g.talk([["Mae", "..."], "Somewhere at the back, a pea coughs.", ["Mae", "I can't. I don't know what to... what do they WANT?"]])
+	await g.talk([["Mae", "..."], "Somewhere at the back, a pea coughs.", ["Mae", "I can't. I don't know what to... what do they want?"]])
 	var i := await g.ask("You", "What do you tell her?", ["Just say what's in it.", "Tell it to me. They can listen.", "(hold her hand)"])
 	await g.talk([["She takes a breath. \"All right,\" she says. \"What's IN it.\""], ["She turns her back on the lot of them. She tells it to you."], ["She holds on. She's got a grip like a jar lid."]][i])
-	await g.talk([["Mae", "An onion. You start with an onion. You don't rush it."], ["Mae", "Then I have a look through the hatch."], ["Mae", "I see who's come in. How they've sat down. If they've got their coat on. And if they look like nobody's asked them anything all day, I do them a bit more pepper, so they'll have to ask for the water, and then Bev'll come and TALK to them."],
-		["Mae", "If they look cold it's barley. If they've had words with somebody, it's two spoons. If they've lost somebody I leave it a bit plain. So there's room."], ["Mae", "I put in whatever they're short of. That's all. That's the recipe. I've never said it before. I thought they KNEW."],
+	await g.talk([["Mae", "An onion. You start with an onion. You don't rush it."], ["Mae", "Then I have a look through the hatch."], ["Mae", "I see who's come in. How they've sat down. If they've got their coat on. And if they look like nobody's asked them anything all day, I do them a bit more pepper, so they'll have to ask for the water, and then Bev'll come and talk to them."],
+		["Mae", "If they look cold it's barley. If they've had words with somebody, it's two spoons. If they've lost somebody I leave it a bit plain. So there's room."], ["Mae", "I put in whatever they're short of. That's all. That's the recipe. I've never said it before. I thought they knew."],
 		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, ma'am?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
 	Sound.play("cheer", -4.0)
 	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water.", "The turnip brings it. The turnip pulls up a chair, and asks how her day was.", ["Mae", "...Oh, you CLEVER little so-and-sos."], "She has two bowls.", ["Mae", "...I ought to call my mom."]])

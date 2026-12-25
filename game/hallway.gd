@@ -59,7 +59,7 @@ func steps(n: int) -> Array:
 		9: return [{"id": "h9_push", "goal": "Get her down the hall", "sub": "She's wider than it is.", "at": "pillow", "verb": "Push", "stay": true, "do": _push}]
 		10: return [{"id": "h10_walkers", "goal": "Turn the sleepwalkers around", "sub": "By the shoulders. Gently. Don't wake them.", "at": ["@Kit", "@Gil", "@Mae"], "verb": "Turn them around", "do": _walker}]
 		11: return [{"id": "h11_pins", "goal": "Get down the hall", "sub": "It's had pins and needles. It's getting over it.", "live": _staggering, "bot": _down, "arrow": _ahead, "do": _steady}]
-		12: return [{"id": "h12_beg", "goal": "See who's whispering", "at": "beg", "verb": "Bend down", "do": _begged}]
+		12: return [{"id": "h12_beg", "goal": "See who's whispering", "sub": "Somebody's up, and it isn't you.", "at": "beg", "verb": "Bend down", "do": _begged}]
 		13: return [{"id": "h13_rule", "goal": "Go down the hall", "sub": "There's a clean bit of wallpaper, and there's a pencil.", "at": "blank", "verb": "Write something", "do": _wrote}]
 		14: return [{"id": "h14_window", "goal": "Look out of the window", "sub": "There's never been a window.", "at": "window", "verb": "Look out", "do": _window}]
 	return []
@@ -489,6 +489,7 @@ func _steady(_id: String) -> void:
 
 func _begged(_id: String) -> void:
 	var i := await g.ask("You", "There's a door open, about an inch, down by the floor. \"Excuse us,\" says somebody. \"We can smell PIE.\"", ["Give them a bit of the crust.", "\"It's spoken for.\"", "\"How many of you are there?\""])
+	G.flags["crust"] = i + 1
 	await g.talk([["It's taken in through the crack, very politely, by a great many small hands.", "\"It's BARLEY,\" says somebody. There's a noise like a church emptying."], ["\"Oh,\" they say. \"Who for?\"", ["You", "Next door."], "\"Oh, THEM,\" they say. \"Oh, no, they should have it. They never ask for anything.\"", "Something's pushed out to you, under the door. It's a very small fork."],
 		["There's some counting. It goes on for a while. There's an argument about somebody called Clive.", "\"Ten,\" they say. \"Or twelve. It depends which door.\"", "You leave them the crust. It ought to do ten. It'd do twelve if Clive's good."]][i])
 
