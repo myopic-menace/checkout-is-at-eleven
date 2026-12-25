@@ -1735,7 +1735,7 @@ func doorsteps() -> void:
 			ds.clean()
 			G.flags.erase("round")
 			g.story.rounds.clear_steps()
-			var room: int = [3, 7, 1, 10][turn % 4]
+			var room: int = [3, 7, 12, 10][turn % 4]
 			var q := {"key": key, "room": room, "seed": 1200 + turn * 77, "twist": "gold", "done": false, "up": k}
 			G.flags["rooms"] = [q]
 			g.story.n = g.story.index["rest"]
@@ -1755,10 +1755,12 @@ func doorsteps() -> void:
 				if G.place != "town" or g.busy == 0 and G.step_id == "o_0": break
 				if g.ui.talk.visible and i % 6 == 5: await press(JOY_BUTTON_A)
 			if not k in Doorstep.AWAY:
+				check(ds._off.is_empty(), "%s: the lampposts are back" % named)
 				check(G.place != "town" and q.get("upped", false) and G.tips > tips, "%s: seen to on the step, and in you go" % named)
 				await read_on()
 				continue
 			check(G.step_id == "o_0" and G.place == "town", "%s: off you go" % named)
+			if k == "twins": check(g.story.cats._town.all(func(c: Dictionary) -> bool: return c.high or c.n.position.distance_to(ds._at()) > 4.0), "%s: and no cat's sitting on anybody's feet" % named)
 			await frames(60)
 			await snap("%s%d-out" % [k, room])
 			var who: String = g.story.dreams[key].own
@@ -1800,6 +1802,9 @@ func doorsteps() -> void:
 		G.flags["rooms"] = [{"key": "museum", "room": room, "seed": 7, "twist": "gold", "done": false}]
 		ds._room = room
 		for far: float in [1.9, 3.4]: check(ds._by_door(ds._yours(far)) and ds._yours(far) != ds._at(), "room %d: you've somewhere to stand (%s)" % [room, ds._yours(far)])
+		var by: Vector3 = ds._yours(1.9) - ds._at() - ds._out() * 0.5
+		check(by.x + by.z < 1.6 and absf(by.x - by.z) > 1.4, "room %d: and it's not in front of whoever's talking (%s)" % [room, by])
+		check(ds._along().dot(ds._yours(1.9, true) - ds._at()) * ds._side() < 0.5, "room %d: and nothing marches through you" % room)
 		check(ds._row().all(ds._by_door), "room %d: so have three of them (%s)" % [room, ds._row()])
 		check(ds._by_door(g.place.nearest_free(ds._up())), "room %d: and somebody coming down (%s)" % [room, ds._up()])
 		var off := ds._far()

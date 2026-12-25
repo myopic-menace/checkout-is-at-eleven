@@ -97,6 +97,24 @@ func settle() -> void:
 		_town.append(c)
 
 
+## Somebody needs the room. They've gone to sit just the other side of it, and it was their own idea.
+func shoo(from: Vector3, far: float) -> void:
+	for c: Dictionary in _town:
+		if not is_instance_valid(c.n) or c.high or c.has("bed") or c.n.position.distance_to(from) > far: continue
+		var p: Place = c.p
+		for i in 60:
+			var at := p.nearest_free(from + Vector3.FORWARD.rotated(Vector3.UP, i * 2.4) * (far + 0.5 + i * 0.12))
+			if at.distance_to(from) <= far or p.hits(at, 0.4) or p.room_of(at) >= 0 or p.behind(at, 0.3) != "" or p.path(from, at).is_empty(): continue
+			if _town.any(func(o: Dictionary) -> bool: return o.k != c.k and is_instance_valid(o.n) and o.n.position.distance_to(at) < 1.2): continue
+			at.y = p.floor_at(at)
+			c.n.position = at
+			c.n.tilt = 0.0
+			c.n.speed = 0.0
+			c.merge({"home": at, "after": false, "way": PackedVector3Array(), "part": 0, "t": 0.0}, true)
+			p.things["kitty_" + c.k].at = at
+			break
+
+
 ## Something of somebody's, next to her. For now.
 func _beside(c: Dictionary, kind: String, o: Dictionary, size: float, off: Vector3) -> void:
 	var n := Kit.prop(kind, o)
