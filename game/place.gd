@@ -327,8 +327,7 @@ func remove(id: String) -> void:
 func unblock(n: Node) -> void:
 	for t: Vector2i in blocks:
 		blocks[t] = blocks[t].filter(func(b: Array) -> bool: return b[1] != n)
-	if grid.region.size.x > 0:
-		_mark_paths()
+	_moved = grid.region.size.x > 0 # the ways round are worked out again when somebody next wants one, and not once for every bit that's taken away
 
 
 func person(who: String, x: float, z: float, turn := 0.0, pose := "stand", name_ := "") -> Person:

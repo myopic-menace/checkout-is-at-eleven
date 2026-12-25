@@ -78,6 +78,7 @@ func tick(dt: float) -> bool:
 
 ## Never into a corner that nobody could follow it to.
 func _free(at: Vector3) -> bool:
+	if g.place._moved: g.place._mark_paths()
 	var c := g.place.cell(at)
 	return g.place.grid.is_in_boundsv(c) and not g.place.grid.is_point_solid(c)
 

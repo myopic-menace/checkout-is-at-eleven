@@ -265,19 +265,39 @@ func put_back(d: Dream) -> void:
 
 var _back := false # carrying on with a saved game, and not there yet
 
+## A town that's just been built gets everybody in it before the lights come up. It's a third of a second's work, and they'd be seen turning up.
+func people() -> void:
+	if not town.p.folk.is_empty(): return
+	var was := now
+	var id := G.step_id
+	if _back:
+		now = steps[n]
+		_goes_on()
+		G.step_id = now.id
+	if n == 0: G.step_id = steps[1].id
+	town.settle()
+	now = was
+	G.step_id = id
+
+
+## The story used to stop at "rest", and now there's more of it.
+func _goes_on() -> void:
+	if now.id != "rest" or rounds.sandbox.on(): return
+	for q: Array in MORE:
+		if G.flags.has(q[0]): continue
+		G.flags["rested"] = 0
+		for c: Array in strays.choices().values(): c[1] = mini(c[1], G.day - 1)
+		n = index[q[1]]
+		now = steps[n]
+		return
+
+
 func begin_step() -> void:
 	now = steps[n]
 	if now.id.begins_with("o_") and rounds.doorstep._k == "" and rounds.doorstep.resume(): # it was packed away while they were out
 		now = steps[n]
 		town._part = ""
-	if now.id == "rest" and not rounds.sandbox.on(): # the story used to stop here, and now it goes on
-		for q: Array in MORE:
-			if not G.flags.has(q[0]):
-				G.flags["rested"] = 0
-				for c: Array in strays.choices().values(): c[1] = mini(c[1], G.day - 1)
-				n = index[q[1]]
-				now = steps[n]
-				break
+	_goes_on()
 	G.step_id = now.id
 	var same: bool = now.get("day", G.day) == G.day and not now.id.begins_with("x_") # and those four go on all night
 	if now.has("day"): G.day = now.day
