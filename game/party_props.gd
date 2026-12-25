@@ -106,7 +106,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.size = v(8.0, 3.0, 0.3)
 			for x: float in [-4.6, 4.6]: m.cyl(v(x, 0, 0), 0.12, 0.09, 4.6, Color("f0e0c0"), 1).ball(v(x, 4.7, 0), Vector3.ONE * 0.22, GOLD, 0, 0.2)
 			if n: m.soft(v(0, 0.3, 0), v(5.0, 0.5, 1.1), 0.24, Color("fff4e0"), 15).soft(v(1.4, 0.5, 0.2), v(1.8, 0.4, 0.9), 0.2, Color("fff4e0"), 15)
-			else: m.box(v(0, 3.6, 0), v(9.0, 1.5, 0.08), Color("fff4e0"), 15, 0.12).say(v(0, 3.58, 0.06), Vector3.ZERO, str(o.get("words", "HI, SWEETHEART")), 1.0, Color("d04a5a"))
+			else: m.box(v(0, 3.6, 0), v(9.0, 1.5, 0.08), Color("fff4e0"), 15, 0.12).say(v(0, 3.58, 0.06), Vector3.ZERO, str(o.get("words", "HI, SWEETHEART")), 1.0, Color("d04a5a")).say(v(0, 3.58, -0.06), v(0, 180, 0), str(o.get("words", "HI, SWEETHEART")), 1.0, Color("d04a5a"))
 		"p_thermo": # everybody's told not to touch it. n is how far up it's been turned
 			m.size = v(1.0, 2.4, 0.4)
 			m.soft(v(0, 1.3, 0), v(1.9, 2.6, 0.36), 0.12, Color("f4ecd8")).cyl(v(0, 0, 0), 0.9, 0.7, 0.2, Color("d8c8a8"))
