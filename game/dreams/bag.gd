@@ -135,7 +135,7 @@ func _riding(_dt: float) -> bool:
 
 func _cal(_id: String) -> void:
 	g.cam(Vector3(48, 2, 28), 52.0)
-	await g.talk(["Room 10's open. Cal's not in the bed. There's a sleeping bag on the bed. It's moving.", "You get in. You keep getting in. There's hills in here. There's a sky, where the lining's gone."])
+	await g.talk(["Room 10's open. Cal's not in the bed. A sleeping bag's on it, moving.", "You get in. You keep getting in. There are hills in here, and a sky, where the lining's gone."])
 	g.cam_back()
 	await g.talk([["Cal", "Zzzzz."], ["You", "Cal?"], ["Cal", "Mm. Hi. I'm asleep."], ["You", "You're talking."], ["Cal", "I do that. Did you want something?"], ["You", "I'm meant to clean your room."], ["Cal", "'S not really a room, is it? It's more of a..."], "He waves an arm at it. There's a small moon over there. It's got somebody's socks on it.",
 		["Cal", "People think I'm lazy. It's just, I can hear it. When I'm down here. Him, or her. Them. The one downstairs. I thought, they've been asleep on their own all that time. So I come and do it with them. For company."], ["You", "That's why you're always asleep?"], ["Cal", "Somebody ought to. I only sat down for five minutes. I was doing the towels."], ["Cal", "Has somebody got my cart?"], ["You", "...Me."], ["Cal", "Does it still bite?"], ["You", "Only when it's going downhill."], ["Cal", "Aw. Zzz."],
@@ -144,7 +144,7 @@ func _cal(_id: String) -> void:
 
 func _find(id: String) -> void:
 	Sound.play("rustle")
-	await g.talk({"find0": ["It's a flashlight. It's still on. It's all on its own, and it's reading a comic. It's got as far as the last page, and it doesn't want it to end."], "find1": ["It's a cheese sandwich. It's in a bag. It's got a label on. \"CAL. EMERGENCY.\"", ["Cal", "(a long way off) Is it an emergency?"], "There's a stub of pencil in with it, worn right down, and a page off a motel notepad.", "\"11. All right. Sit down. Five minutes. C.\""], "find2": ["It's a marshmallow. It's asleep. You tuck it in your top pocket.", "It snores. It's about the size of a snore that you'd get from a marshmallow."],
+	await g.talk({"find0": ["It's a flashlight, still on, all on its own, reading a comic. It's got as far as the last page, and it doesn't want it to end."], "find1": ["It's a cheese sandwich, in a bag, with a label on. \"CAL. EMERGENCY.\"", ["Cal", "(a long way off) Is it an emergency?"], "There's a stub of pencil in with it, worn right down, and a page off a motel notepad.", "\"11. All right. Sit down. Five minutes. C.\""], "find2": ["It's a marshmallow, asleep. You tuck it in your top pocket.", "It snores. It's about the size of a snore that you'd get from a marshmallow."],
 		"find3": ["It's a bear. He's had one ear sucked flat. He looks at you as if you've come about something else, and he's too polite to say.", ["Cal", "BARNABY?"], "It's the only time you've ever heard him wake up. It's for about a second."]}[id])
 
 
@@ -164,7 +164,7 @@ func _bottom(_id: String) -> void:
 	after("bag_ride")
 	await g.talk([["The Zipper", "I did it! I'm at the bottom! There's nothing down here! It's just warm!"], "It is, too. It's warm like the inside of a loaf. The draft's gone. Way back up the valley, Cal turns over, and says \"ahh\".", ["The Zipper", "Hang on. That's funny. There's another set of teeth."], ["You", "Where?"], ["The Zipper", "On the outside. All down the edge. They don't go to anything. They look as if they're waiting for..."], "It stops.",
 		["The Zipper", "I'm half a zipper."]])
-	var i := await g.ask("You", "(It's taking this quite hard. It's got a lot of teeth to grit.)", ["\"Since when?\"", "\"Which half?\"", "\"Half of something big, though.\""])
+	var i := await g.ask("You", "It's taking this quite hard. It's got a lot of teeth to grit.", ["\"Since when?\"", "\"Which half?\"", "\"Half of something big, though.\""])
 	G.flags["said_bag"] = i
 	await g.talk([[["The Zipper", "Since just now! I was fine till I got to the bottom!"]], [["The Zipper", "I'd always thought, the good half."]], [["The Zipper", "...Look at the size of me. And that's only half."]]][i])
 

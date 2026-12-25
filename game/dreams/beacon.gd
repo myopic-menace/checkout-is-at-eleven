@@ -79,7 +79,7 @@ func build() -> void:
 	for i in 3:
 		add("d_pane", [64.0, 57.0, 50.0][i], [49.0, 51.0, 47.6][i], [0, 0, 20][i], {"n": 0}, {"id": "pane%d" % i, "name": "A spare pane", "fix": true, "look": ["You rub a bit with your sleeve. There's an eye. It's yours.", "You rub a bit. There's Otis, upside down, very small, writing something in a book.", "You rub a bit. It's somebody else's eye. It's only a gull. You both apologize."][i]}); p.things["pane%d" % i].reach = 1.8
 	add("d_crank", 66.8, 39.4, 0, {}, {"id": "crank", "name": "The crank", "s": 1.6}); p.things["crank"].reach = 2.0
-	add("d_switch", 67.0, 41.8, 30, {}, {"id": "switch", "name": "The switch", "look": "It says NIGHT. There's a bit of tape over the other side. There's writing on the tape. It says DON'T."}); p.things["switch"].reach = 1.8
+	add("d_switch", 67.0, 41.8, 30, {}, {"id": "switch", "name": "The switch", "look": "It says NIGHT. Over the other side there's a bit of tape, and on the tape it says DON'T."}); p.things["switch"].reach = 1.8
 	add("busstop", 80.0, 38.0, 90, {}, {"solid": true})
 	for i in 7: add("lamppost", [82, 73, 58, 45, 44, 54, 76][i], [41, 51, 54, 43, 28, 15, 21][i], 0, {}, {"solid": true})
 	for i in 10: add(["rock", "pine", "bush"][i % 3], [82, 47.6, 43, 45, 66, 72, 80, 56, 69, 52][i], [30, 45.2, 36, 20, 13, 16, 26, 18, 54, 42][i], i * 40, {"n": i % 3}, {"solid": true})
@@ -209,7 +209,7 @@ func _guiding(dt: float) -> bool:
 	if _hold > (1.4 if g.robot == null else 0.05):
 		_hold = 0.0
 		Sound.play("honk", -4.0, 0.8 + _on * 0.1)
-		g.bark(["Parp! It's seen you. It puts its indicator on. There's nobody behind it.", "Parp parp! There's somebody waving out of the top window. They've been waving since Thursday.", "PAAARP. That's the last one. The whole cloud goes \"ahh\"."][_on])
+		g.bark(["Parp! It's seen you. It puts its blinker on. There's nobody behind it.", "Parp parp! There's somebody waving out of the top window. They've been waving since Thursday.", "PAAARP. That's the last one. The whole cloud goes \"ahh\"."][_on])
 		_park(_on)
 		_on += 1
 	return _on >= 3
@@ -251,7 +251,7 @@ func _otis(_id: String) -> void:
 
 func _pane(id: String) -> void:
 	Sound.play("splash", -8.0, 1.5)
-	g.bark({"pane0": "It comes off like a curtain. You can see Nebraska.", "pane1": "There's a face on the other side. It's a moth. It says you missed a bit. You did. It's coming along, to see that you do the rest.", "pane2": "So clean that you walk into it."}[id])
+	g.bark({"pane0": "It comes off like a curtain. You can see Nebraska.", "pane1": "A face comes up on the other side. It's a moth. It says you missed a bit. You did. It's coming along, to see that you do the rest.", "pane2": "So clean that you walk into it."}[id])
 	await g.wait(0.6)
 
 
@@ -301,7 +301,7 @@ func _late(id: String) -> void:
 
 func _switch(_id: String) -> void:
 	await g.talk([["Otis", "My dad did nights. Same desk. He'd come off as I was going out to school. We'd be in the door together, about as long as it takes to get through a door."], ["Otis", "He'd say, \"It's all yours.\" And I never knew what you said back. I'd say, \"Right.\" Twelve years. \"Right.\""], ["Otis", "And then he retired, and I got the desk. And there's nobody coming in the door."],
-		["The Right Thing To Say", "(it's very quiet, for something so round) You say, \"See you in the morning.\""], ["Otis", "..."], ["Otis", "That's it? That's all it was?"], ["The Right Thing To Say", "It's a good one. It's got everything in it."], "He looks at the switch. There's tape on it. It's his dad's writing.",
+		["The Right Thing To Say", "(it's very quiet, for something so round) You say, \"See you in the morning.\""], ["Otis", "..."], ["Otis", "That's it? That's all it was?"], ["The Right Thing To Say", "It's a good one. It's got everything in it."], "He looks at the switch, and the tape on it. It's his dad's writing.",
 		["Otis", "I've never turned it off. You think, there might be one more. There's always one more. And if there isn't, then what am I... what's the night clerk for?"], ["You", "What happens if you turn it off?"], ["Otis", "I don't know. I'm always in bed by then."]])
 	var i := await g.ask("You", "It's a big switch. It'll want two of you.", ["\"Together. On three.\"", "\"They're all in, Otis.\"", "\"See you in the morning.\""])
 	await g.talk([[["Otis", "One. Two. ...Is it on three, or after thr"]], [["Otis", "They are, aren't they?"], ["Otis", "They're all in."]], [["Otis", "..."], ["Otis", "See you in the morning."]]][i])

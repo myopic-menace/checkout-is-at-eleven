@@ -175,7 +175,7 @@ func _top(_id: String) -> void:
 func _right(_id: String) -> void:
 	await g.talk([["The Right Mitten", "Can't stop. Door. If I let go, the whole lift goes to sleep."], ["You", "There's somebody at the bottom who waves at you."], ["The Right Mitten", "...There is?"],
 		["The Right Mitten", "Eleven o'clock, every day, I do a wave. I've never been sure about the other end. I thought it might be a flag."], ["You", "Why don't you go and look?"], ["The Right Mitten", "Who'd hold the door?"]])
-	var i := await g.ask("You", "(Flo's doing up her boots again. She's got one foot on the next bit.)", ["\"Flo. Can you hold a door?\"", "\"Flo's very strong.\"", "\"You'd have to sit still for ages. Nobody could.\""])
+	var i := await g.ask("You", "Flo's doing up her boots again. She's got one foot on the next bit.", ["\"Flo. Can you hold a door?\"", "\"Flo's very strong.\"", "\"You'd have to sit still for ages. Nobody could.\""])
 	await g.talk([[["Flo", "I can hold a door! I've held a tent! For how long?"]], [["Flo", "I AM very strong! What are we lifting?"]], [["Flo", "Who couldn't? I could sit still! I could sit still for the county!"]]][i] + [["You", "Till they've said hello properly. You do it with your foot. From the bench."], ["Flo", "From the... That's sitting. That's sitting down."], ["The Right Mitten", "It's a seated position, yes."]])
 
 

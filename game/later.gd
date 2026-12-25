@@ -129,7 +129,7 @@ func _brian(dt: float) -> void:
 
 func _seven(_id: String) -> void:
 	await g.talk([["Maureen", "You've got carpet on your face, love."], ["You", "I sat down."], ["Maureen", "...Well, you got up again. That's one better than the last one."], ["Maureen", "It laughed. Did you hear? Half past eleven, all the lights went to and fro. My cardigan came down off its hook."], ["You", "I read it the paper."], ["Maureen", "All of it?"], ["You", "It liked the goose."],
-		["Maureen", "Four generations we've tiptoed around that thing. My great-grandmother wrote it in the register. \"DO NOT DISTURB\", three times, underlined."], ["Maureen", "And nobody ever thought to ask it if it wanted anything."], ["Maureen", "...Well. Beds. Vera's not been out for her supper, and there's paper blowing about under Room 2."], ["Maureen", "And then I want somebody to look in on Mavis. She's flat. No, not ill. Flat. B flat."]])
+		["Maureen", "My great-grandmother wrote it in the register. \"DO NOT DISTURB\", three times, underlined. We've been on tiptoe ever since."], ["Maureen", "And nobody ever thought to ask it if it wanted anything."], ["Maureen", "...Well. Beds. Vera's not been out for her supper, and there's paper blowing about under Room 2."], ["Maureen", "And then I want somebody to look in on Mavis. She's flat. No, not ill. Flat. B flat."]])
 
 
 func _vera(_id: String) -> void:
