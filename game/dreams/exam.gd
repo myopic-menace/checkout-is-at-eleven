@@ -136,7 +136,7 @@ func _creep(dt: float) -> bool:
 		if _saw > 0.3 and me.distance_to(DESK) > 6.0 and g.robot == null:
 			_saw = 0.0
 			Sound.play("buzzer", -8.0)
-			g.bark(["\"Tk. SIT. Down.\"", "\"Tk. I can SEE you.\"", "\"Tk. That is. NOT. Your desk.\"", "\"Tk. A chair. Tk. Does not. RUN.\""].pick_random(), node("@The Proctor"), 5.0)
+			g.bark(Fresh.of(["\"Tk. SIT. Down.\"", "\"Tk. I can SEE you.\"", "\"Tk. That is. NOT. Your desk.\"", "\"Tk. A chair. Tk. Does not. RUN.\""]), node("@The Proctor"), 5.0)
 			_back()
 	return me.distance_to(FRONT + Vector3(2.4, 0, 0.6)) < 2.2
 

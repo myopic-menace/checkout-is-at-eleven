@@ -39,6 +39,7 @@ var between: Between # and what goes on between them
 var manner: Manner # what sort of a place it's got to be
 var cats: Cats # there are five
 var nods: Nods # and there's somebody else's van
+var calls: Calls # and the telephone in the lot
 var running := false
 var starts := 0 # and this only counts those
 var goes := 0 # how many times somebody has stopped and gone back to the title
@@ -80,6 +81,8 @@ func _init() -> void:
 	cats.s = self
 	nods = Nods.new()
 	nods.s = self
+	calls = Calls.new()
+	calls.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
 			Socks.new(), Clock.new(), Pears.new(), Exam.new(), Garden.new(), Orbit.new(), Balloon.new(), Lift.new(), Museum.new(), Beacon.new(), China.new(), SleepingBag.new(), Eleven.new()]:
 		d.s = self
@@ -90,6 +93,9 @@ func _init() -> void:
 		assert(not index.has(steps[i].id), "two steps called " + steps[i].id)
 		index[steps[i].id] = i
 
+
+## Steps that have gone, and where a saved game that stopped at one carries on from. A step's name is never used for anything else.
+const WAS := {}
 
 ## Where a story that thought it was over picks up again: [what's been seen by the end of it, the step it starts at]
 const MORE := [["nine", "seven"], ["twelve", "ten"], ["fifteen", "thirteen"]]
@@ -122,7 +128,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods]: q.set("g", g)
+	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, calls]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 	nights.ready()
@@ -143,6 +149,7 @@ func start() -> void:
 	elif not rounds.loose.putting().is_empty(): rounds.loose.add_steps()
 	else: rounds.doorstep.resume()
 	cabins.resume()
+	G.step_id = WAS.get(G.step_id, G.step_id)
 	n = index.get(G.step_id, index["rest"] if G.step_id.begins_with("o_") else rounds.again.lost_step() if G.step_id.begins_with("r_") else 0)
 	while n < steps.size() - 1 and steps[n].get("at") is Array and steps[n].at.size() > 1 and not steps[n].get("one", false) and not steps[n].get("stay", false) and steps[n].at.all(func(id: String) -> bool: return G.did(steps[n].id + ":" + id)): n += 1 # stopped between the last of them and what's next
 	running = true
@@ -416,6 +423,7 @@ func tick(dt: float) -> void:
 	if d and g.place == d.p: d.tick(dt)
 	if G.place == "town":
 		town.tick(dt)
+		calls.tick(dt)
 		week.tick(dt)
 		later.tick(dt)
 		staff.tick(dt)

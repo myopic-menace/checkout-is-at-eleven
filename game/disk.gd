@@ -12,6 +12,13 @@ static func put(path: String, d: Dictionary) -> bool:
 	return DirAccess.rename_absolute(path + ".new", path) == OK and FileAccess.get_file_as_string(path) == words
 
 
+## The same for words of any kind: `fits` says whether what's in a file is all there.
+static func put_words(path: String, words: String, fits: Callable) -> bool:
+	if not _write(path + ".new", words) or not fits.call(path + ".new"): return false
+	if FileAccess.file_exists(path) and fits.call(path): DirAccess.rename_absolute(path, path + ".bak")
+	return DirAccess.rename_absolute(path + ".new", path) == OK
+
+
 static func _write(path: String, words: String) -> bool:
 	var f := FileAccess.open(path, FileAccess.WRITE)
 	if f == null: return false

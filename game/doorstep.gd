@@ -97,7 +97,7 @@ func _rng(k := 0) -> RandomNumberGenerator:
 	return rng
 
 
-func _at() -> Vector3: return s.town.p.spots["door%d" % _room]
+func _at() -> Vector3: return Town.outside(_room)
 func _out() -> Vector3: return Vector3(0, 0, 1) if _room > 4 else Vector3(1, 0, 0)
 func _along() -> Vector3: return Vector3(1, 0, 0) if _room > 4 else Vector3(0, 0, 1)
 
@@ -341,7 +341,7 @@ func _done() -> void:
 func use(id: String) -> bool:
 	if not on() or id != "@" + who(): return false
 	match _k:
-		"walker": g.bark(MUTTER.pick_random(), _node())
+		"walker": g.bark(Fresh.of(MUTTER), _node())
 		"tiny": g.bark("LEAD ON! I'm right BEHIND you!" if _with else "THERE you are!", _node(), 0.9)
 		_: g.bark("Any time you like.", _node())
 	return true
@@ -558,7 +558,7 @@ func _steer(dt: float) -> bool:
 	n.speed = lerpf(n.speed, minf(4.0, went.length() / maxf(dt, 0.001)), minf(1.0, dt * 8.0))
 	if went.length() > 0.004: n.turn(atan2(went.x, went.z))
 	s.town.p.things["@" + who()].at = n.position
-	if randf() < dt * 0.16: g.bark(MUTTER.pick_random(), n)
+	if randf() < dt * 0.16: g.bark(Fresh.of(MUTTER), n)
 	return there
 
 
