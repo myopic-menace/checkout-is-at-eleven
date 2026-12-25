@@ -363,13 +363,16 @@ func _favors() -> void:
 		tried["lost"] = true
 		for k: String in Keeps.LOST: G.done("back_" + k)
 		if favors != "all": for k: String in Favors.ALL: if k != favors: G.flags.get_or_add("favors", {})[k] = {"n": 99}
-		if favors in ["walt", "all"]: for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+		if favors in ["walt", "moose", "all"]:
+			for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+			G.flags.get_or_add("favors", {})["halt"] = {"n": 99} # it's open already
 		G.save()
 		f.again()
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--favors=") and ":" in a and not tried.has("partway"):
 			tried["partway"] = true
 			G.flags.favors[favors] = {"n": int(a.get_slice(":", 1)), "day": 0}
+			G.save()
 			f.again()
 	var one := func(id: String) -> bool: return favors == "all" or id == favors
 	var l := f.jobs()
@@ -404,12 +407,13 @@ func _repairs() -> void:
 	if "--fires" in OS.get_cmdline_user_args(): # only what's told round it
 		for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
 		await f.rebuild(Fixup.JOBS.fire[5])
+		for q: Dictionary in G.flags.get("rooms", []): q.done = true # nobody sits down with rooms still to do
 		G.hour = 21.0
 		for i in 16: # every story there is, and what comes of yours
 			G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
 			await f._fire()
 			if film != "": await snap("fire")
-		if not G.flags.get("yarn", {}).get("n", 0) == 7: return fail("the story round the fire never came back")
+		if not G.flags.get("yarn", {}).get("n", 0) == 7: return fail("the story round the fire never came back (%s, %s)" % [G.flags.get("yarn"), G.flags.get("rested")])
 		return done()
 	await f.walt()
 	for k: String in Fixup.JOBS:

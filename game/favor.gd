@@ -11,6 +11,7 @@ var all: Favors
 var key := ""
 var done_ := "" # what the notes say of it for ever after
 var steps: Array = []
+var brief := false # only the way in to something else: it can be offered at any time, and it isn't an ending
 var _put: Array = []
 
 
@@ -28,8 +29,13 @@ func left() -> Array:
 	return l.filter(func(id: String) -> bool: return not id in st().get("got", []))
 
 
-func waiting() -> bool:
+func waiting() -> bool: return full() or not_yet()
+func not_yet() -> bool:
 	return now().get("dark", false) and not all.dark() or now().get("later", false) and int(st().get("day", 0)) == all.today()
+
+
+## The end of one is worth an evening. While the story's still going there's room for two of them in a day, and the others keep till tomorrow.
+func full() -> bool: return not brief and G.day < 16 and n() == steps.size() - 1 and all.ended() >= Favors.MOST
 
 
 ## It's yours to work out where. After that many wrong guesses the arrows come out.
@@ -48,6 +54,7 @@ func got(id: String, more := {}) -> bool:
 		q["n"] = n() + 1
 		q["got"] = []
 		q["day"] = all.today()
+		if int(q.n) == steps.size() and not brief: G.flags["fav_ends"] = [all.today(), all.ended() + 1]
 	G.flags.get_or_add("favors", {})[key] = q
 	G.save()
 	if last: all.again()

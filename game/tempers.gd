@@ -98,7 +98,7 @@ const ALL := {
 		"sweet": ["{b} held the door. I've been trying to write it up all day. I've only got \"door\".", "I'd say more, but I'm reviewing it. It isn't finished. I hope it isn't finished."],
 		"yes": ["Clear. Brief. No middle section. Eleven. I'll go and apologize. I'll keep it to one act.", "That was honest. I'm moved. I'll put it in the notes."], "no": ["I've heard it. It was longer, last time.", "I see what you were attempting."]},
 	"library": {"love": "plain", "hate": "quiet",
-		"pals": ["{b} read all nine pages, and asked what happened NEXT. I had to go and stand in the parking lot.", "{b}'s in the book now. {b} comes in at the end and everybody cheers up."],
+		"pals": ["{b} read all nine pages, and asked what happened NEXT. I had to look something up. I looked up \"next\".", "{b}'s in the book now. {b} comes in at the end and everybody cheers up."],
 		"row": ["{b} said it could do with a car chase. It's about a TEAPOT.", "I've killed {b} off. Only in the draft. It was very sudden, and nobody missed them."],
 		"sweet": ["I've written \"and then {b} came in\" eleven times, and I can't get past it. {b} keeps coming in.", "{b} lent me a pen. I haven't written with it. I've just been holding it."],
 		"yes": ["See, THAT'S dialogue. Nobody ever just SAYS it. I'll go and say it.", "Cut the middle, get to the point. Yes. I'd have told me the same."], "no": ["You can't just leave a blank page there. What am I supposed to put on it?", "Is that symbolism? I've gone off symbolism."]},
@@ -128,7 +128,7 @@ const ALL := {
 		"sweet": ["I named a trail. I said it was after a bird. There's no bird called {b}.", "{b} asked me what the stars were for. I had a leaflet. I didn't use the leaflet."],
 		"yes": ["Yep.", "That about covers it. I'll walk over."], "no": ["I've got a flask. I've had a flask since I was nine.", "That's kind. I'll put it on the fence post."]},
 	"socks": {"love": "tea", "hate": "joke",
-		"pals": ["{b} held the other end of a sheet, dear. You can tell everything about a person from the other end of a sheet.", "I found {b}'s other sock before {b} knew it was gone. That's what I call close."],
+		"pals": ["{b} held the other end of a sheet, dear. You find out who somebody is when it comes to the last fold, and you've got to meet in the middle.", "I found {b}'s other sock before {b} knew it was gone. That's what I call close."],
 		"row": ["{b} put a red one in with the whites. Nobody's going to say who. It's PINK who.", "{b} said they're only socks. ONLY."],
 		"sweet": ["I've ironed {b}'s handkerchiefs. I did the corners. You don't do corners for just anybody.", "{b} asked me what I do of an evening. I said \"fold\". {b} said, \"Would you like some company?\""],
 		"yes": ["That's a real cup. Right. I'll take {b}'s socks over. That'll do for a sorry.", "You're a love, dear. You warmed the POT."], "no": ["I'm sure it's very funny, dear. I've got forty pillowcases.", "Was it a CLEAN bishop?"]},
@@ -158,6 +158,11 @@ const ALL := {
 		"sweet": ["{b} leaves the exact change, and then a dollar, and then goes red. It's the red I look forward to.", "I sat DOWN, hon. At {b}'s table. I don't sit. I've got a stool behind there I've never used."],
 		"yes": ["HA! Oh, I've got one about a bishop as well. It isn't for daytime. I'm going to go and tell {b}.", "You're wasted on beds, hon. All right. {b}'s next coffee's on the house."], "no": ["I've had that from my mother, hon, and she did it with her eyebrows.", "Don't you be straight with me before I've had my coffee."]}}
 
+## For when they've said all they've got to say about it, and somebody asks again.
+const ANYBODY := {
+	"pals": ["Me and {b}? Same as yesterday. That's the good part.", "{b} saved me a seat. There were forty seats.", "{b} told me the ending of my own story, and got it better.", "We had a disagreement about toast. We enjoyed it so much that we're having it again tomorrow."],
+	"row": ["I walked past {b} with my chin up. I walked into the ice machine.", "{b} said \"no hard feelings\". I've counted mine. There's six.", "I'm not talking about {b}. Ask me what I'm not saying.", "{b} started it. I only went on with it."],
+	"sweet": ["I had something to say to {b}. I said, \"Is that your door?\" It was. We were both standing at it.", "{b} laughed at something I said. I'd like to know what. I'd like to say it every day.", "I've been the long way around to breakfast. {b}'s on the long way.", "Don't tell {b}. ...You could tell {b} a BIT."]}
 const EH := ["Mm. Maybe.", "I'll have a think.", "I see. I see. ...Is that what I look like?", "Well. It's good of you to say."]
 const NEW := ["That's {b}, isn't it? We've said \"morning\". Twice, now.", "{b}'s next door but one. Nice slippers. That's all I know.", "I nearly said something to {b}. I had it all ready. It was going to be \"hello\"."]
 const TELLERS := {"Otis": ["I'm on nights. I see things. I see {a}, and I see {b}.", "I've had to buy more string."], "Maureen": ["You'll have noticed {a} and {b}. I don't say anything. I put them at the same end.", "It's none of my business, love, so I'll be quick."],

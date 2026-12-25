@@ -96,12 +96,14 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.at(v(0, 1.7, 0), v(-24, 0, 5)).soft(v(0, 0, 0), v(4.4, 1.5, 2.7), 0.75, Color("e8f0ff"), 15, 0.05, 10, 18)
 			for i in 5: m.box(v(-1.7 + i * 0.85, 0.0, 0), v(0.12, 1.52, 2.4), Color("7aa8e0"), 15)
 			m.at().box(v(0, 0.4, 1.74), v(4.2, 0.5, 0.06), Color("2a5a7a")).say(v(0, 0.4, 1.79), v(0, 0, 0), "WORLD'S LARGEST PILLOW", 0.32, Color("ffe8a0")).light(v(0, 1.4, 2.6), Color("ffe8c0"), 1.4, 5.0)
+			m.box(v(0, 0.4, -1.74), v(4.2, 0.5, 0.06), Color("2a5a7a")).say(v(0, 0.4, -1.79), v(0, 180, 0), "WORLD'S LARGEST PILLOW", 0.32, Color("ffe8a0")).light(v(0, 1.4, -2.6), Color("ffe8c0"), 1.4, 5.0) # for whoever's behind it, and that's you
 		"d_stand":
 			m.size = v(3.4, 2.6, 1.6)
 			m.box(v(0, 0.55, 0), v(3.2, 1.1, 1.2), Color("4a8a9a"), 17).box(v(0, 1.12, 0.05), v(3.4, 0.08, 1.4), WHITE)
 			for x: float in [-1.6, 1.6]: m.box(v(x, 1.4, -0.5), v(0.1, 2.8, 0.1), WHITE)
 			for i in 8: m.at(v(-1.4 + i * 0.4, 2.7, 0.1), v(18, 0, 0)).box(v(0, 0, 0), v(0.4, 0.06, 1.8), Color("ff7a90") if i % 2 else WHITE, 15).at()
 			m.box(v(0, 0.6, 0.62), v(2.8, 0.56, 0.04), INKY).say(v(0, 0.6, 0.65), v(0, 0, 0), "I SLEPT HERE", 0.42, Color("ffe08a"))
+			m.box(v(0, 0.6, -0.62), v(2.8, 0.56, 0.04), INKY).say(v(0, 0.6, -0.65), v(0, 180, 0), "I SLEPT HERE", 0.42, Color("ffe08a"))
 			for i in 6: m.soft(v(-1.3 + i * 0.5, 1.26, 0.2), v(0.34, 0.2, 0.3), 0.08, hue(i * 0.17), 15)
 			m.light(v(0, 2.2, 0.8), Color("ffe0b0"), 1.4, 5.0)
 		"d_cart": # hers, or theirs

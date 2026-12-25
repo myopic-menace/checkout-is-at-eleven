@@ -231,6 +231,14 @@ func mend(id: String) -> void:
 	G.save()
 
 
+## One that's seen to itself, and costs nothing.
+func given(id: String) -> void:
+	var was := stars()
+	G.flags.get_or_add("fixed", {})[id] = true
+	await rebuild(JOBS[id][5])
+	if stars() > was and stars() == floorf(stars()): await _june(int(stars()))
+
+
 const SAID := {
 	"sign": [["Walt", "There. SOME VACANCY. First time in a hundred and eleven years we've said so."], ["Walt", "Seems only polite. You never know who's looking for a place."]],
 	"garden": [["Walt", "I put the seeds in and I turned around to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],

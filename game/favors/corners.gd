@@ -14,7 +14,7 @@ func _init() -> void:
 		{"goal": "Go to your room. Act natural", "at": "f_corners", "later": true, "wait": "You didn't see anything. You're to go on not seeing it till tomorrow", "do": _bed}]
 
 
-func opens() -> bool: return G.day > 6 and Favors.ALL.keys().filter(func(k: String) -> bool: return k != key and all.of(k).over()).size() > 3
+func opens() -> bool: return G.day > 6 and Favors.ALL.keys().filter(func(k: String) -> bool: return k != key and not all.of(k).brief and all.of(k).over()).size() > 3
 
 
 func guests(extra: Dictionary) -> void:
