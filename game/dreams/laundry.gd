@@ -145,7 +145,7 @@ func _caught(_id: String) -> void:
 
 
 func _peg(_id: String) -> void:
-	await g.play(Small.Stars.new({"head": "Pegging out", "name": "The Great Sock", "stars": [Vector2(0.34, 0.04), Vector2(0.36, 0.42), Vector2(0.3, 0.72), Vector2(0.5, 0.94), Vector2(0.78, 0.86), Vector2(0.6, 0.6), Vector2(0.56, 0.06)],
+	await g.play(Small.Stars.new({"head": "On the line", "name": "The Great Sock", "stars": [Vector2(0.34, 0.04), Vector2(0.36, 0.42), Vector2(0.3, 0.72), Vector2(0.5, 0.94), Vector2(0.78, 0.86), Vector2(0.6, 0.6), Vector2(0.56, 0.06)],
 		"art": [[Vector2(0.34, 0.04), Vector2(0.36, 0.42), Vector2(0.3, 0.72), Vector2(0.5, 0.94), Vector2(0.78, 0.86), Vector2(0.6, 0.6), Vector2(0.56, 0.06), Vector2(0.34, 0.04)]]}))
 	await g.talk([["Professor Abara", "The Great Sock! I found that one. 1974. They let me name it, and I'd had a long night."]])
 

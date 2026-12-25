@@ -66,7 +66,7 @@ func _knot(id: String) -> void:
 	clean()
 	dress()
 	Sound.play("ding", -10.0)
-	await g.talk(["That's the one. It gives a sort of a sigh when you pick it out.", "You plug the telephone back in, too. It rings once, straight away. It's for the clothesline."])
+	await g.talk(["That's the one. It gives a sort of a sigh when you pick it out.", "You plug the telephone back in, too. It rings once, right away. It's for the clothesline."])
 	got(id)
 
 

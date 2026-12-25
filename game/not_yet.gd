@@ -34,7 +34,7 @@ const TILL := {
 		"Reggie": ["stamp", "I led off with", "One's spats are prickling. One has had a word with them."],
 		"Dotty": ["stamp", "The sheep's asleep on my foot", "My foot's gone to sleep without me, dear. After all I've done for it!"],
 		"Imani": ["stamp", "It's TICKLISH", "The sidewalk's fizzy! It's like standing on a soda! It gets you right in the arches!"],
-		"Burt": ["stamp", "Somebody trod on my toe", "The sidewalk's gone prickly. I'd write to somebody, only it seems sorry."]},
+		"Burt": ["stamp", "Somebody stepped on my toe", "The sidewalk's gone prickly. I'd write to somebody, only it seems sorry."]},
 	12: {
 		"Leon": ["pie", "The water's gone all savory", "I carried a plate this morning. With food on it. I took the turns wide."],
 		"Reggie": ["pie", "I've written a toast", "I'm in cream. There's a pie coming. It's a calculated risk."],
@@ -54,7 +54,7 @@ const TILL := {
 		"Reggie": ["wave", "It raised its hat", "Which hat does one wear, to meet a hat? I've brought four. I'm wearing three."],
 		"Vera": ["wave", "I wrote \"The End\"", "I've typed \"Chapter Fourteen\". Since then I've mainly been looking east."],
 		"Imani": ["wave", "I told it the one", "I've got a joke ready for it! It's got a big fellow in! What if it's heard it?"],
-		"Burt": ["wave", "It trod on my car", "I've parked with plenty of room on both sides. I'm being reasonable."]},
+		"Burt": ["wave", "It stepped on my car", "I've parked with plenty of room on both sides. I'm being reasonable."]},
 	15: {
 		"Walt": ["plan", "There isn't a tool", "I've checked off the whole list. I turned it over, in case. There wasn't anything on the back."],
 		"Mavis": ["plan", "I won't be a bit", "I only booked the one night, dear. I was looking at the slip. One night! Isn't that silly?"],

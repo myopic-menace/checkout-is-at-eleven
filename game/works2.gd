@@ -106,7 +106,7 @@ class Strings extends Mini:
 	func _known(k: Dictionary) -> String:
 		var out := ""
 		for w: String in LIKES: if int(k.get(w, 0)) > 0: out = "likes " + LIKES[w]
-		for w: String in LIKES: if k.has(w) and int(k[w]) < 0: out += (", " if out != "" else "") + "can't be doing with " + LIKES[w]
+		for w: String in LIKES: if k.has(w) and int(k[w]) < 0: out += (", " if out != "" else "") + "has no patience for " + LIKES[w]
 		var no := LIKES.keys().filter(func(w: String) -> bool: return k.has(w) and int(k[w]) == 0).map(func(w: String) -> String: return LIKES[w])
 		if out == "" and not no.is_empty(): out = "not bothered about " + " or ".join(no)
 		return out + "." if out != "" else "nobody's tried."
