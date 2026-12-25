@@ -333,14 +333,14 @@ func _helping(_id: String) -> void:
 
 func _mae(_id: String) -> void:
 	await g.talk([["Mae", "I called my mom."], ["You", "What did she say?"], ["Mae", "She said, \"Who's this?\" I said, it's Mae. She said, \"It can't be. Mae doesn't call. Mae sends SOUP.\""], ["Mae", "We were on for an hour. I did most of it."], "That's four sentences in a row. She looks as surprised as you do.",
-		["Mae", "This was in my boot. There's somebody in it, waving. I think it's a leek."]])
+		"She holds out a ladle. There's a snow globe in it.", ["Mae", "Careful. It's hot."], "There's somebody in there, waving. It might be a leek."])
 	g.give("globe_garden")
 	g.tip(6.0)
 	await g.talk([["Mae", "I've written it down. The recipe. It's on the wall, by the hatch. It just says, \"LOOK WHO IT IS\"."]])
 
 
 func _bev(_id: String) -> void:
-	await g.talk([["Bev", "I had BREAKFAST, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was saying."], ["Bev", "This was in my apron. It's still warm. I'm giving it to you, and then I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
+	await g.talk([["Bev", "I had BREAKFAST, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for thirty years, \"enjoy your breakfast\". I'd no idea what I was saying."], ["Bev", "Here. That's yours, it's still warm, and don't you dare tip me. I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
 	g.give("globe_orbit")
 	g.tip(9.99)
 	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"]])

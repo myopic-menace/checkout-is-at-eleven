@@ -97,7 +97,7 @@ func _thirteen(_id: String) -> void:
 
 
 func _pim(_id: String) -> void:
-	await g.talk([["Pim", "I'm going to write to him."], ["You", "You write to him every day."], ["Pim", "No, I send him the PAPER. I'm going to write, \"Dear Ned, how are you?\" I never ASKED. I'm a REPORTER, and I never ASKED."], ["Pim", "This was in my helmet. It's snowing in it, and then it all goes UP."]])
+	await g.talk([["Pim", "I'm going to write to him."], ["You", "You write to him every day."], ["Pim", "No, I send him the PAPER. I'm going to write, \"Dear Ned, how are you?\" I never ASKED. I'm a REPORTER, and I never ASKED."], ["Pim", "And that's your copy. It isn't paper. It was all snowing when I woke up, and then it went UP."]])
 	g.give("globe_balloon")
 	g.tip(1.91)
 	await g.talk([["Pim", "That's a cent for every issue. I've got a front page, too. I know what it says. I'm not telling anyone. It's in my SOCK."]])
