@@ -292,7 +292,7 @@ func _hall2(_id: String) -> void:
 
 func _three(_id: String) -> void:
 	await g.talk([["You", "This came under the door."], ["Maureen", "What door?"], "She's seen it before. She's gone the color of the towels.", ["Maureen", "\"Sorry.\" Oh, bless it."], ["You", "Who's in 11, Maureen?"], ["Maureen", "There's two rooms want doing and it's past seven."], ["You", "Maureen."],
-		["Maureen", "A guest. It's a guest, and it's asleep, and in this business we don't WAKE people. My mother didn't. Her mother didn't. Now, Room 3's been ringing since four."]])
+		["Maureen", "A guest. It's a guest, and it's asleep, and in this business we don't wake people. My mother didn't. Her mother didn't. Now, Room 3's been ringing since four."]])
 	g.give("key3")
 
 
@@ -323,7 +323,7 @@ func _yawns(id: String) -> void:
 			await g.talk([["Bev", "What'll you haaaaaave. Sorry, hon. It's been all morning. Mae's asleep in the pies."], ["Bev", "My grandmother had a word for days like this. \"Turning over,\" she called it. You put the good cups on the floor and you stay off the stairs."], "She puts a cup on the floor. It goes across the diner by itself, and it stops by the door.", ["Bev", "...Hon. The PIES."]])
 			var kept := await g.play(Pies.new({}))
 			await g.talk([["Bev", "Not ONE. I've seen people do that job for thirty years, and they've never..."] if kept > 0.99 else ["Bev", "There's floor pie, and there's shelf pie. We've got both, now. It's more of a RANGE."], "Mae's gone the length of the counter and back. She's got a cherry on her nose. She hasn't woken up.", ["Mae", "...zzz... mind the gap... zzz..."]])
-		"@Lou": await g.talk([["Lou", "Trail's shut. I walked the north mesa at dawn. Same path I've walked nineteen years."], ["Lou", "It's moved. Both of them have. They're a foot closer together, and the crease on top's gone, like..."], ["Lou", "Like when you pull your knees up. I'm putting \"erosion\". Don't tell the kid."]])
+		"@Lou": await g.talk([["Lou", "Trail's shut. I walked the north mesa at dawn. Same path I've walked twenty years."], ["Lou", "It's moved. Both of them have. They're a foot closer together, and the crease on top's gone, like..."], ["Lou", "Like when you pull your knees up. I'm putting \"erosion\". Don't tell the kid."]])
 		"@Pim":
 			await g.talk([["Pim", "EXTRA! I've got a headline and no story. That's never happened. It's usually the other way about."], ["Pim", "\"IT'S NEARLY MORNING.\" I woke up and I'd already printed it. Four hundred copies! It isn't even my handwriting! It's PRINT!"]])
 			if G.flags.has("theory"): await g.talk([["Pim", ["You said it was the WATER. I drank eleven glasses, to check. I didn't dream anything. I was just UP.", "You said it was the pillows. So I slept on a loaf. I dreamed about the loaf.", "You said it goes down the street, like gossip. I've made a map of who yawned at who. It's got everybody on it.", "You said nobody knows. I printed that, and people were FURIOUS. They'd all thought it was only them."][clampi(int(G.flags.theory), 0, 3)]]])
@@ -334,7 +334,7 @@ func _yawns(id: String) -> void:
 
 ## You've had the pool, the needles, the register and a smell of clean sheets. It's you who gets to say it.
 func _ask11(_id: String) -> void:
-	await g.talk([["Maureen", "I come out here when I can't settle. My mother did, too."], ["Maureen", "Those two hills. It says \"mesas\" on the map. My great-grandmother drew the map, and she had to put SOMETHING."]])
+	await g.talk([["Maureen", "I come out here when I can't settle. My mother did, too."], ["Maureen", "Those two hills. It says \"mesas\" on the map. My great-grandmother drew the map, and she had to put something."]])
 	g.cam(Vector3(97, 0, 27), 30.0)
 	var said := -1
 	for go in 3:
@@ -346,7 +346,7 @@ func _ask11(_id: String) -> void:
 		["Maureen", "The town's on the BLANKET, %s. School, diner, everybody. My great-grandmother checked it in. One night, it said. It was so tired." % G.called]])
 	g.cam_back()
 	await g.talk([["Maureen", "And it lay down, and it yawned. And that's never quite finished, has it. You're looking at it. MIND THE GAP."], ["You", "So everybody who sleeps here..."], ["Maureen", "Catches it. Yes. They're catching, yawns."],
-		["Maureen", "Four generations we've kept it asleep. Warm milk down the drains. That song on the jukebox. Because if it ever wakes up and sits UP..."], ["You", "Maureen. It said sorry. It thinks it's overslept."], ["Maureen", "..."],
+		["Maureen", "Four generations we've kept it asleep. Warm milk down the drains. That song on the jukebox. Because if it ever wakes up and sits up..."], ["You", "Maureen. It said sorry. It thinks it's overslept."], ["Maureen", "..."],
 		["You", "The last housekeeper. Did they go in there?"], ["Maureen", "I sent them down with a clean towel."], ["Maureen", "It was one of my good towels."], ["Maureen", "Go to bed, love. Whatever it is you're thinking of doing, you'd have to do it there anyway."]])
 
 

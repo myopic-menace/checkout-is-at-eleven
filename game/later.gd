@@ -91,7 +91,7 @@ func tick(_dt: float) -> void:
 # ---------------------------------------------------------------- day seven
 
 func _seven(_id: String) -> void:
-	await g.talk([["Maureen", "You've got carpet on your face, love."], ["You", "I sat down."], ["Maureen", "..."], ["Maureen", "Well, you got UP again. That's one better than the last one."], ["Maureen", "It laughed. Did you hear? Half past eleven, all the lights went to and fro. My cardigan came down off its hook."], ["You", "I read it the paper."], ["Maureen", "All of it?"], ["You", "It liked the goose."],
+	await g.talk([["Maureen", "You've got carpet on your face, love."], ["You", "I sat down."], ["Maureen", "..."], ["Maureen", "Well, you got up again. That's one better than the last one."], ["Maureen", "It laughed. Did you hear? Half past eleven, all the lights went to and fro. My cardigan came down off its hook."], ["You", "I read it the paper."], ["Maureen", "All of it?"], ["You", "It liked the goose."],
 		["Maureen", "Four generations we've tiptoed round that thing. My great-grandmother wrote it in the register. \"DO NOT DISTURB\", three times, underlined. And nobody ever thought to ask it if it wanted anything."], ["Maureen", "...Well. Beds. Vera's not been down for her supper, and there's paper blowing about under Room 2. And then I want somebody to look in on Mavis. She's flat. No, not ill. Flat. B flat."]])
 
 
@@ -124,7 +124,7 @@ func _plate(id: String) -> void:
 
 
 func _list4(_id: String) -> void:
-	await g.talk([["Otis", "It's checked off three. It's put a little star by the goose."], "\"4. THERE WAS A SONG. SOMEBODY USED TO SING IT. I CAN ONLY GET THE FIRST BIT.\"", "Under that it's drawn some music. It's drawn it on the wallpaper. The notes are the size of dinner plates.", ["Otis", "Hm hm hmmm, hm... I know that. Why do I know that? I'm from PHOENIX."], ["You", "It's button eleven."], ["Otis", "It's all button eleven."]])
+	await g.talk([["Otis", "It's checked off three. It's put a little star by the goose."], "\"4. THERE WAS A SONG. SOMEBODY USED TO SING IT. I CAN ONLY GET THE FIRST BIT.\"", "Under that it's drawn some music. It's drawn it on the wallpaper. The notes are the size of dinner plates.", ["Otis", "Hm hm hmmm, hm... I know that. Why do I know that? I'm from Phoenix."], ["You", "It's button eleven."], ["Otis", "It's all button eleven."]])
 
 
 func _song(_id: String) -> void:
@@ -146,7 +146,7 @@ func _hall7(_id: String) -> void:
 # ---------------------------------------------------------------- day eight
 
 func _eight(_id: String) -> void:
-	await g.talk([["Maureen", "I woke up humming. I've not hummed since the boiler went. Hm hm hmmm, hm..."], "She stops. She frowns. She goes back, and has another run at it, and stops in the same place.", ["Maureen", "It always runs out there. My mother stopped there, and her mother. I thought somebody'd forgotten the rest."], ["You", "It isn't forgotten. It does that on purpose. It leaves a gap."], ["Maureen", "What for?"], ["You", "For whoever sings the other half."],
+	await g.talk([["Maureen", "I woke up humming. I've not hummed since the boiler went. Hm hm hmmm, hm..."], "She stops. She frowns. She goes back, and has another run at it, and stops in the same place.", ["Maureen", "It always runs out there. My mother stopped there, and her mother. I thought somebody'd forgotten the rest."], ["You", "I think it's leaving a gap."], ["Maureen", "What for?"], ["You", "For whoever sings the other half."],
 		["Maureen", "..."], ["Maureen", "It's a DUET?"], ["Maureen", "Four generations we've been going about the place singing one half of a duet. And nobody ever came in."], "She gets out the good cups. She looks at the big one, the one that's always been a planter. She gets down another one, from behind it, the same size.", ["Maureen", "There's always been two. I thought it was a set."], ["Maureen", "Room 3. Go on. Before I start."]])
 
 
@@ -227,7 +227,7 @@ func _lou(_id: String) -> void:
 	await g.talk([["Lou", "I slept in a bed. First time in a month. I keep looking for the pebbles."], ["You", "Do you remember any of it?"], ["Lou", "I remember my score, and I'm not telling you."], ["Lou", "I found this in my hat. The volcano's got a cold."]])
 	g.give("globe_golf")
 	g.tip(6.18)
-	await g.talk(["She looks out at the mesas. Her hat's on backwards.", ["Lou", "So they're coming here. Toes and all. We've both seen it. Then why's it gone QUIET?"]])
+	await g.talk(["She looks out at the mesas. Her hat's on backwards.", ["Lou", "So they're coming here. Toes and all. We've both seen it. Then why's it gone quiet?"]])
 	var tries := [0, 0, 0]
 	while true: # it's yours to work out
 		var i := await g.ask("Lou", "Say it's the middle of the night, and you're home late, and there's one light been left on. What do you do?", ["Turn it off", "Take your shoes off", "See what's in the fridge"])
@@ -236,7 +236,7 @@ func _lou(_id: String) -> void:
 		if tries[i] > 1:
 			await g.talk([["Lou", ["You'd turn it off? Again? Somebody's STILL in bed. Think about your feet.", "", "I know what's in the fridge. It's pie. You've got to get past the squeaky board first. What's on your feet?"][i]]])
 			continue
-		await g.talk([["Lou", "And who's that for, up on the fence? No. You see it, and you think, ah, somebody left that on for ME. And then what?"]] if i == 0 else [["Lou", "Well, yes. Obviously. But what do you do before the fridge, so nobody hears you at the fridge?"]])
+		await g.talk([["Lou", "And who's that for, up on the fence? No. You see it, and you think, ah, somebody left that on for me. And then what?"]] if i == 0 else [["Lou", "Well, yes. Obviously. But what do you do before the fridge, so nobody hears you at the fridge?"]])
 	await g.talk([["You", "You take your shoes off."], ["Lou", "..."], ["You", "They're not going away. They saw the light. They think we're all asleep."], ["Lou", "They're on TIPTOE?"], "A long way off, very, very softly, something goes: tup.", "And then something else goes clang, and there's a pause, as if somebody was standing there with one foot up, wincing.",
 		["Lou", "I'm taking that fence down. You don't put up a fence when you've got people coming."], ["Lou", "And have a word with Walt about that sign. You read it, if you were them. CHECKOUT AT 11. It tells you when to leave. There's nothing on it about coming in."]])
 	G.hour = 11.5
@@ -350,11 +350,11 @@ func news() -> Array:
 
 
 const TALK := {
-	"Maureen": {7: ["Nobody ASKED it. A hundred and eleven years. We should be ashamed of ourselves. Have a cookie."], 8: ["Two cups. Two saucers. I've been growing a FERN in one."], 9: ["I've put a card in the window. NO VACANCIES, BUT WE'LL MANAGE."]},
-	"Otis": {7: ["It did a little star by the goose. I've had bosses who never did me a star."], 8: ["I'm on NO coffees. I just stand here, and I'm AWAKE. Is this what it's like?"], 9: ["I read number six four times. I had to go and stand in the ice."]},
+	"Maureen": {7: ["Nobody asked it. A hundred and eleven years. We should be ashamed of ourselves. Have a cookie."], 8: ["Two cups. Two saucers. I've been growing a fern in one."], 9: ["I've put a card in the window. NO VACANCIES, BUT WE'LL MANAGE."]},
+	"Otis": {7: ["It did a little star by the goose. I've had bosses who never did me a star."], 8: ["I'm on no coffees. I just stand here, and I'm AWAKE. Is this what it's like?"], 9: ["I read number six four times. I had to go and stand in the ice."]},
 	"Nell": {7: ["Room 11 called down, and asked for nothing. It just said, \"Goodnight, Nell.\" It knows my NAME."], 8: ["That long-distance line's lit up again. It isn't just wind, now. It's wind and HUMMING."], 9: ["I've had Kansas, I've had Iowa, and I've had a ship."]},
-	"Walt": {7: ["It hummed, and every pipe in the place hummed back. I've been trying to get that B flat out for YEARS. It was on purpose."], 8: ["I'm no singer. I came in on \"hmm\". I'm told it was a good \"hmm\"."], 9: ["I've oiled the gate. I've oiled all the gates. I've oiled a few things that aren't gates."]},
-	"Mae": {7: ["The big pie's done. It's taking up the clinic. It's got a PULSE, but that's the clinic."], 8: ["My mom's song. I sang it to the pie, and it ROSE."], 9: ["Two pies, now. If there's two of them. I'm not having anybody SHARE."]},
+	"Walt": {7: ["It hummed, and every pipe in the place hummed back. I've been trying to get that B flat out for years. It was on purpose."], 8: ["I'm no singer. I came in on \"hmm\". I'm told it was a good \"hmm\"."], 9: ["I've oiled the gate. I've oiled all the gates. I've oiled a few things that aren't gates."]},
+	"Mae": {7: ["The big pie's done. It's taking up the clinic. It's got a pulse, but that's the clinic."], 8: ["My mom's song. I sang it to the pie, and it rose."], 9: ["Two pies, now. If there's two of them. I'm not having anybody share."]},
 	"Bev": {7: ["You did good with those plates, hon. June left a tip. It said, \"Keep going.\""], 8: ["All those years it just went round. I never thought to wonder who'd stopped."], 9: ["I've left the coffee on, too. It's a long walk, from wherever."]},
 	"Kit": {7: ["The books have started selling themselves. I heard one do a VOICE."], 8: ["New card. It's just the word HMM. It's sold out."], 9: ["Everybody wants a moon. I've only got the one, and it's a lamp, and it's four dollars."]},
 	"Gil": {7: ["She did a lap of the lot this morning. She's getting ever so confident."], 8: ["I said, what do you want for your tea? And she rolled over. I'm putting that on the PLAQUE."], 9: ["If anybody asks, she's on LOAN. Like a painting."]},

@@ -184,7 +184,7 @@ func _hall10(_id: String) -> void:
 # ---------------------------------------------------------------- day eleven
 
 func _elevens(_id: String) -> void:
-	await g.talk([["Maureen", "There's a fingerprint on my pool."], ["You", "It was helping with the laundry."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it FENCED."], "She's got a calendar out. She looks at the day. She turns it round, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
+	await g.talk([["Maureen", "There's a fingerprint on my pool."], ["You", "It was helping with the laundry."], ["Maureen", "I know it was. I'm having it framed. I don't know how. I'm having it fenced."], "She's got a calendar out. She looks at the day. She turns it round, so that you can see.", ["Maureen", "Eleven. I've always hated an eleven. I've always kept my coat on."],
 		["Maureen", "I've not got my coat on."], ["Maureen", "Gil's in 8. He's put a turnstile on it. He's charging himself. And the doctor's in 4, and she told me she's only going in to take readings. She had her pajamas on, love. They've got needles on them."]])
 
 
@@ -320,7 +320,7 @@ func _hall11(_id: String) -> void:
 
 func _twelve(_id: String) -> void:
 	await g.talk([["You", "It's waking up."], ["Maureen", "I know, love. My house moved eighteen inches. I've got a new view. It's nicer."], ["You", "It's worried it'll roll over on us."], ["Maureen", "Is it?"], "She sits down. She doesn't do it because she's frightened. She does it the way you do when somebody's given you something.",
-		["Maureen", "All those years, I lay there thinking, what if it hurts us. And it's lying there thinking the same."], ["Maureen", "...I don't know what we do. I don't. But I know that you don't do it on an empty stomach. Mae's in 6. Bev's in 7. The diner's got a sign up. It says \"HELP YOURSELF\". It's CHAOS. Somebody's made a trifle."]])
+		["Maureen", "All those years, I lay there thinking, what if it hurts us. And it's lying there thinking the same."], ["Maureen", "...I don't know what we do. I don't. But I know that you don't do it on an empty stomach. Mae's in 6. Bev's in 7. The diner's got a sign up. It says \"HELP YOURSELF\". It's chaos. Somebody's made a trifle."]])
 
 
 ## Mae's asleep and Bev's asleep, and there are eleven people in there with a whisk.
@@ -414,11 +414,11 @@ func news() -> Array:
 
 
 const TALK := {
-	"Maureen": {10: ["I had a dream, love. Me. I was a deckchair. It was MARVELOUS."], 11: ["I looked at the calendar, and I thought, oh, get on with it."], 12: ["I've measured. It's eighteen and a half. I've had to move the path."]},
+	"Maureen": {10: ["I had a dream, love. Me. I was a deckchair. It was marvelous."], 11: ["I looked at the calendar, and I thought, oh, get on with it."], 12: ["I've measured. It's eighteen and a half. I've had to move the path."]},
 	"Otis": {10: ["I'm the night clerk, and there's nobody up. I put my feet on the desk. Nothing happened. I put them on it again."], 11: ["It rang the bell for me last night. Just the once. I said, \"Front desk.\" It said, \"...just checking.\""], 12: ["I read it the menu. All of it. It wanted to know what a \"side\" was."]},
 	"Nell": {10: ["No calls. Not ONE. I called the time lady, to see if it was all right."], 11: ["Everybody's booked in for a night. The whole street. I've put us down as \"the locals\"."], 12: ["That long-distance line's ringing on the HOUR. I pick up, and it's boots."]},
 	"Walt": {10: ["I don't know what time it is. Ask me. Go on. I don't KNOW."], 11: ["Pressure's up in the hot faucet. It's got a pulse. Seventy-two. That's a healthy faucet."], 12: ["I've put everything on wheels. Just in case. The clinic, the diner. The mailbox."]},
-	"Mae": {10: ["Two more in the oven. Small ones. You could only get a cow in."], 11: ["It'll want feeding, a thing that size. When did it last... oh, love."], 12: ["I start with an onion. I tell people now. I told the MILKMAN."]},
+	"Mae": {10: ["Two more in the oven. Small ones. You could only get a cow in."], 11: ["It'll want feeding, a thing that size. When did it last... oh, love."], 12: ["I start with an onion. I tell people now. I told the milkman."]},
 	"Bev": {10: ["Doris slept in, hon. I took her tea. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. WEST."], 12: ["I'm sitting down. Look at me. I've been sitting down for eleven minutes."]},
 	"Kit": {10: ["I'm knitting. I don't knit. I woke up, and I was ALREADY DOING IT."], 11: ["I've got a new card. \"WISH YOU WERE HERE. OH! YOU ARE.\""], 12: ["The whole shop did a hop last night. Every snow globe's snowing."]},
 	"Gil": {10: ["They're all in there DREAMING, for NOTHING. ...What's it like?"], 11: ["Go on, take a jar. It's only air. I got it for free."], 12: ["I gave away eleven things today. I feel sick. I'm going to do it again tomorrow."]},

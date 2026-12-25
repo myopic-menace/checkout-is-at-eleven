@@ -132,7 +132,7 @@ func _listen(id: String) -> void:
 
 func _list10(_id: String) -> void:
 	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're cross."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
-		["Otis", "And it isn't only them, is it? It's all of us. What do WE say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
+		["Otis", "And it isn't only them, is it? It's all of us. What do we say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
 func _how(_id: String) -> void:
@@ -146,7 +146,7 @@ func _words(_id: String) -> void:
 	var i := await g.ask("Otis", "It'll only want the one. What do we say?", WORDS.map(func(q: Array) -> String: return q[1]))
 	G.flags["words"] = i
 	await g.talk([["Otis", "..."], ["Otis", ["That's it. That's the whole thing. That'd do for nearly anybody.", "I'd like that. I'd like somebody to come in the door and say that to ME.", "\"Morning.\" You'd just say it as if it was ANY morning. Yes. YES."][i]], ["Otis", "You'd better have a run at it, though. On somebody. Hang on. I'll be it."],
-		"He gets up on the desk, and he pulls the tablecloth over his head, and he makes himself as large as he can. It's mostly elbows.", ["Otis", "...i'm late... i've missed all of it... i've only gone and missed ALL of it..."], ["You", WORDS[i][1]], "The tablecloth doesn't say anything. It's shaking a bit.", ["You", "Otis?"], ["Otis", "It's DUSTY under here."], ["Otis", "..."], ["Otis", "It works."],
+		"He gets up on the desk, and he pulls the tablecloth over his head, and he makes himself as large as he can. It's mostly elbows.", ["Otis", "...i'm late... i've missed all of it... i've only gone and missed all of it..."], ["You", WORDS[i][1]], "The tablecloth doesn't say anything. It's shaking a bit.", ["You", "Otis?"], ["Otis", "It's DUSTY under here."], ["Otis", "..."], ["Otis", "It works."],
 		"He pins it up under the ceiling, where it can be seen from bed."])
 
 
@@ -162,7 +162,7 @@ func _hall13(_id: String) -> void:
 
 func _fourteen(_id: String) -> void:
 	await g.talk([["You", "Maureen. It doesn't WANT to get up."], ["Maureen", "What?"], ["You", "It's comfy. It only thinks it ought to. It thinks it promised."], ["Maureen", "All that time. My mother, with the lamp. \"Don't let it wake.\" And it's lying there going, \"I mustn't sleep in\"."], "She starts to laugh. It isn't a big one. It's rusty. She has to hold on to the bell.",
-		["Maureen", "Well, it can't stop there like that. There's somebody coming for it. You can see them from the parking lot, love. You can see the hat."], ["Maureen", "...Kit's in 1. There's a rope. And you'll never guess who's in 9."], "You look round. There's nobody at the night desk. There's a coffee. It's still going round.", ["Maureen", "He took his SHOES off."]])
+		["Maureen", "Well, it can't stop there like that. There's somebody coming for it. You can see them from the parking lot, love. You can see the hat."], ["Maureen", "...Kit's in 1. There's a rope. And you'll never guess who's in 9."], "You look round. There's nobody at the night desk. There's a coffee. It's still going round.", ["Maureen", "He took his shoes off."]])
 
 
 func _kit(_id: String) -> void:
@@ -180,7 +180,7 @@ func _otis(_id: String) -> void:
 
 
 func _list11(_id: String) -> void:
-	await g.talk([["Otis", "I haven't looked. I've been standing here with my hand over my eyes. I walked into the fern."], "You look up together. It's all the ceiling there is. It's gone on to the walls.", "It must have taken it all day. You can see where it's leaned on the pencil. It's the biggest it's ever written, and it's the shortest one there's been.", "\"11. FIVE MORE MINUTES.\"", ["Otis", "..."], ["Otis", "That's IT?"],
+	await g.talk([["Otis", "I haven't looked. I've been standing here with my hand over my eyes. I walked into the fern."], "You look up together. It's all the ceiling there is. It's gone on to the walls.", "It must have taken it all day. You can see where it's leaned on the pencil. It's the biggest it's ever written, and it's the shortest one there's been.", "\"11. FIVE MORE MINUTES.\"", ["Otis", "..."], ["Otis", "That's it?"],
 		"There's something else, down by the baseboard. You have to get on your knees for it.", "\"IF THAT'S ALL RIGHT WITH EVERYBODY.\"", ["Otis", "...What's five minutes? To something that size?"], ["You", "I don't know. How long was \"a minute\"?"], ["Otis", "Hundred and eleven years."], "You both do the math.", ["Otis", "Oh, I LIKE that."],
 		["You", "It can't, though. Somebody's come all this way to fetch it."], ["Otis", "Then you'd better go and have a look at them. Take a flashlight. Take a cookie."]])
 
@@ -257,12 +257,12 @@ func _hall14(_id: String) -> void:
 # ---------------------------------------------------------------- day fifteen
 
 func _fifteen(_id: String) -> void:
-	await g.talk([["Otis", "She's not here. She left a note."], "It's on the back of a breakfast card. \"GONE TO BED. DON'T LET ANYTHING HAPPEN. DO LET IT, IF IT WANTS TO. M.\"", ["Otis", "I'm on days. Look at me. There was a DELIVERY."], ["You", "They're both tired, Otis. That's all it is. They're both just tired."], ["Otis", "And there's one bed."], ["You", "There's one bed."],
+	await g.talk([["Otis", "She's not here. She left a note."], "It's on the back of a breakfast card. \"GONE TO BED. DON'T LET ANYTHING HAPPEN. DO LET IT, IF IT WANTS TO. M.\"", ["Otis", "I'm on days. Look at me. There was a delivery."], ["You", "They're both tired, Otis. That's all it is. They're both just tired."], ["Otis", "And there's one bed."], ["You", "There's one bed."],
 		["Otis", "..."], ["Otis", "Well, that's not eleven o'clock's problem. That's a rooms problem. We're a motel."], ["Otis", "She's in 12. And somebody's found Cal. He's been in that chair since June. They've put him in 10. He said, \"Ooh, thanks\", and he didn't open an eye. I'd go and see him. He always seems like a person who'd know about beds."]])
 
 
 func _maureen(_id: String) -> void:
-	await g.talk([["Maureen", "I've broken my best cup."], ["You", "I know."], ["Maureen", "No, love. The real one. I woke up, and I went to the cabinet, and I got it out, and I looked at it. And then I had my tea in it."], ["You", "Did it break?"], ["Maureen", "I dropped it doing the dishes. I was DANCING."],
+	await g.talk([["Maureen", "I've broken my best cup."], ["You", "I know."], ["Maureen", "No, love. The real one. I woke up, and I went to the cabinet, and I got it out, and I looked at it. And then I had my tea in it."], ["You", "Did it break?"], ["Maureen", "I dropped it doing the dishes. I was dancing."],
 		"There's a bandage on her finger. She's very proud of it.", ["Maureen", "I've stuck it back. It's got a wobbly bit. I like the wobbly bit. Here, this was in the saucer."]])
 	g.give("globe_china")
 	g.tip(19.11)
@@ -278,13 +278,13 @@ func _toes_in(_id: String) -> void:
 func _ledger(_id: String) -> void:
 	g.give("globe_bag")
 	await g.talk([["Maureen", "How was he?"], "You put a pencil down on the desk. It's about an inch long. It's been chewed.", ["You", "I know what a N is. It was a nice chair."],
-		["Maureen", "You've lost me, love."], ["You", "Cal's not a guest. Cal's C. He's your last housekeeper."], "She gets down the big ledger. She turns the pages back, quite slowly, and then quite fast.", ["Maureen", "\"June the eleventh. Young man about the job. Gave him a towel.\""], ["Maureen", "\"June the twelfth. Young man asleep in chair. Eleven dollars.\""], ["Maureen", "\"June the thirteenth. Young man asleep in...\""]])
+		["Maureen", "You've lost me, love."], ["You", "Cal's not a guest. Cal's C. He's your last housekeeper."] if int(G.flags.get("accused", 0)) != 3 else ["You", "I told Pim it was Cal. I had it down as a guess. That's his pencil."], "She gets down the big ledger. She turns the pages back, quite slowly, and then quite fast.", ["Maureen", "\"June the eleventh. Young man about the job. Gave him a towel.\""], ["Maureen", "\"June the twelfth. Young man asleep in chair. Eleven dollars.\""], ["Maureen", "\"June the thirteenth. Young man asleep in...\""]])
 	Sound.play("thud", -8.0, 0.6)
 	await g.talk([["Maureen", "I've been CHARGING him."], ["You", "He never stopped working, you know. He could hear that it was on its own down there. So he's been asleep with it, ever since, to keep it company."],
 		"She looks out of the window, at the empty chair, for some time.", ["Maureen", "Four generations of us, frightened to death. And he took it a towel, and he sat down."], "She crosses out GUEST. She does it with a ruler. She writes STAFF. There's a column for hours. She thinks about it, and she puts: ALL OF THEM."])
 	g.tip(11.0)
 	var said := int(G.flags.get("accused", 0))
-	if said > 0: await g.talk([["Maureen", "I'd better say sorry to Constance."] if said == 1 else ["Maureen", "And Pim had you down as saying it was the GOOSE."] if said == 2 else ["Maureen", "You TOLD Pim? On day eleven? And nobody told ME?"]])
+	if said > 0: await g.talk([["Maureen", "I'd better say sorry to Constance."] if said == 1 else ["Maureen", "And Pim had you down as saying it was the goose."] if said == 2 else ["Maureen", "You told Pim? On day eleven? And nobody told ME?"]])
 
 
 func _plan(_id: String) -> void:
@@ -380,15 +380,15 @@ func news() -> Array:
 
 const TALK := {
 	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["I've had the vacancy sign on for thirty years. I'm wondering if it's big enough."], 15: ["Look at my hands. Look. Nothing in them."]},
-	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting post."], 14: ["Good... what is it? Afternoon! Good AFTERNOON! I've only ever read about those."], 15: ["I've put the kettle on. I didn't know what else you did."]},
+	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting post."], 14: ["Good... what is it? Afternoon! Good afternoon! I've only ever read about those."], 15: ["I've put the kettle on. I didn't know what else you did."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from TULSA. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
-	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked round my shed. It could've walked on it. It went ROUND."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
+	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked round my shed. It could've walked on it. It went round."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's the bandstand."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},
 	"Bev": {13: ["There's a cup out on the end of the counter, hon. A big one. In case."], 14: ["All the spoons are pointing EAST."], 15: ["I'm not saying goodbye to anybody. I'm saying what I always say. See you in the morning, hon."]},
 	"Kit": {13: ["I've been trying to do a postcard of it. I can't get it all in. I've got an ankle."], 14: ["There's a bird's nest in that hatband. With BIRDS."], 15: ["I'm not keeping anything of today. I'm just going to have it."]},
 	"Gil": {13: ["WORLD'S LARGEST HAT. I've got the sign done. I'm not going to put it up till I've asked."], 14: ["I asked it. I shouted. It took it OFF to me. I had to sit down."], 15: ["I've given the whole shop away. There's one magnet left. It's shaped like a yawn. You have it."]},
 	"Dr. Lindqvist": {13: ["Both needles are pointing at each other. They are trembling. I have had to look away."], 14: ["I have done the math, for how far it walked. Then I did the math for why. It is a much bigger number."], 15: ["I have put away my machine. If there is anything to know, it will tell me. Or it will not. How LOVELY."]},
-	"Lou": {13: ["I've done forty miles of fence since breakfast. I've been taking it DOWN."], 14: ["New rule. If it's bigger than you, and it's being careful, you say thank you."], 15: ["Trail's closed. Trail's asleep."]},
+	"Lou": {13: ["I've done forty miles of fence since breakfast. I've been taking it down."], 14: ["New rule. If it's bigger than you, and it's being careful, you say thank you."], 15: ["Trail's closed. Trail's asleep."]},
 	"Doris": {13: ["What size do you think it takes? In a sock. Roughly. In acres."], 14: ["That hat wants a brush. I'd need a ladder. I'd need a HILL."], 15: ["I've aired everything. If they want a clean pair of sheets, there's Ohio."]},
 	"Pim": {13: ["I've got a HEADLINE. I'm not SAYING. It's the best one there's EVER been."], 14: ["I interviewed it. I shouted, \"HOW WAS THE WALK?\" It said, \"LONG.\" That's a QUOTE."], 15: ["I'm not writing today down. I'm LOOKING at it. I'll write it down TOMORROW."]},
 	"Mavis": {13: ["I knew that second verse, dear. I'd just thought I'd made it up.", "I'd dropped my teeth in the ice machine, dear. And Maureen said, \"We're so glad you stopped here.\" I've not left since."], 14: ["It winked at me. I'm eighty-one. I've still GOT it."], 15: ["I won't be a bit of trouble. I shall just lie here and be glad."]},

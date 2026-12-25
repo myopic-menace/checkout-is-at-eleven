@@ -126,7 +126,7 @@ func _ada(_id: String) -> void:
 
 func _folk(id: String) -> void:
 	await g.talk({"@The Lamplighter": [["The Lamplighter", "Cross? I've got forty lamps, and it's always just dusk. D'you know what I'd have GIVEN for that? I'd get one lit, and I'd turn round, and it'd be morning."], ["The Lamplighter", "It let me see them all on at once. You tell it that. You tell it, all forty."]],
-		"@Mr. Tuttle": [["Mr. Tuttle", "Tuttle. Brushes. Room 10."], ["You", "Do you mind waiting?"], ["Mr. Tuttle", "Young person, I was on the road for thirty-one years. A different bed every night. I'd lie there with my shoes on. And then I put up here, and the fellow next door was so QUIET."], ["Mr. Tuttle", "It's the only place that ever asked me to stop."], "He gives you a brush. It's a very good one. It's for you to keep."],
+		"@Mr. Tuttle": [["Mr. Tuttle", "Tuttle. Brushes. Room 10."], ["You", "Do you mind waiting?"], ["Mr. Tuttle", "Young person, I was on the road for forty-four years. A different bed every night. I'd lie there with my shoes on. And then I put up here, and the fellow next door was so QUIET."], ["Mr. Tuttle", "It's the only place that ever asked me to stop."], "He gives you a brush. It's a very good one. It's for you to keep."],
 		"@The Misses Pell": [["The Misses Pell", "We were only going to stay the one night."], ["The Misses Pell", "We were going to Mother's. We'd have been in the back bedroom. For GOOD."], ["The Misses Pell", "And it's been one long evening, and we've had the window seat."], "They look at each other. They've each got one glove on, off the same pair.",
 			["The Misses Pell", "You might say thank you to it, from us. If it's awake. Which it is."]]}[id])
 
