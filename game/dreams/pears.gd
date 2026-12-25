@@ -158,7 +158,10 @@ func _slice(id: String) -> void:
 
 
 func _free(_id: String) -> void:
-	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."], ["Gil", "How much?"], ["You", "Gil."], ["Gil", "I don't... I haven't got any change."], "He takes it. He holds the plate as if it might go off.",
+	await g.talk([["Gil", "They're all just... EATING it."], ["You", "I brought you some."]])
+	var i := await g.ask("Gil", "How much?", ["\"It's on the house.\"", "\"What have you got?\"", "\"Gil.\""])
+	await g.talk([[["Gil", "Whose house?"], "You both look up at what's left of the pear."], ["He goes through his pockets. There's a button, a peppermint, and a ticket to his own orchard.", "You take the peppermint. He looks relieved."], [["Gil", "I don't... I haven't got any change."]]][i])
+	await g.talk(["He takes it. He holds the plate as if it might go off.",
 		["Gil", "I've never had one."], ["You", "You've never had a slice?"], ["Gil", "I've never had a PEAR. Thirty-six summers. I always said, I'll have the one that doesn't sell."], ["Gil", "They all SOLD! I'm very GOOD at it!"], "He eats a bit of pear.", "Nothing happens to his face for a while. Then all of it does.",
 		["Gil", "...I've been telling people that's worth a DOLLAR."], ["You", "What's it worth?"], ["Gil", "I don't KNOW! I'd have to stop EATING it!"], "There's one tag left. It's the one on his back. You don't know if he knows. You turn it over.", "It says \"FREE\"."])
 	Sound.play("win", -8.0)
