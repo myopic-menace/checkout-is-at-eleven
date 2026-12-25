@@ -391,14 +391,35 @@ func _favors() -> void:
 					return
 			_use(q.at)
 			return
-	if Favors.ALL.keys().all(func(k: String) -> bool: return f.of(k).over() or not one.call(k)): return done()
+	if Favors.ALL.keys().all(func(k: String) -> bool: return f.of(k).over() or not one.call(k)):
+		if tried.has("after"): return
+		tried["after"] = true
+		_favors_after(Favors.ALL.keys().filter(func(k: String) -> bool: return one.call(k) and not f.of(k).brief))
+		return
+	for k: Favor in f.going(): # it's been started, and nobody can go on with it just now. It has to say so somewhere
+		if k.n() > 0 and one.call(k.key) and f.notes().is_empty(): return fail("%s has gone out of the notes, at step %d" % [k.key, k.n()])
 	if tried.get("days", 0) > 60: return fail("nobody's got anything: %s" % [G.flags.get("favors")])
 	if G.hour < 18.5: G.hour = 21.0
 	else:
 		G.hour = 9.0
+		_was[1] = 0.0 # it's tomorrow
 		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
 		tried["days"] = tried.get("days", 0) + 1
 	f.again()
+
+
+## What there is to say about it on the days that come after, till nobody's got anything new.
+func _favors_after(l: Array) -> void:
+	set_process(false)
+	for day_ in 3:
+		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+		g.story.favors.again()
+		for k: String in l:
+			var had: Array = []
+			for id: String in g.place.things.keys():
+				if (id.begins_with("f_") or id.begins_with("@")) and await g.story.favors.of(k).pressed(id): had.append(id)
+			if not had.is_empty(): print("AFTER ", k, ": ", had)
+	done()
 
 
 func _repairs() -> void:
@@ -583,16 +604,24 @@ func _house() -> void:
 		for i in 4: await g.use("gift_" + who)
 	await g.use("guests")
 	var seen := {}
+	var big := {}
 	for night in 21:
 		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
 		G.hour = [9.0, 14.0, 20.0][night % 3]
 		t.wake()
 		g.story.town.settle()
+		if night in [1, 2, 3, 4, 5]: # as far as each of the three ways goes
+			for i in t.all().size():
+				t.all()[i].erase("big")
+				t.all()[i].merge({"warm": [-4, 3, 4][(i + night) % 3], "sweet": (i + night) % 3 == 2 and t._might(t.all()[i]), "day": -1}, true)
+			g.story.town._part = ""
+			g.story.town.settle()
 		for q: Dictionary in t.all():
 			seen[t.kind(q)] = int(seen.get(t.kind(q), 0)) + 1
 			for k: String in [q.a, q.b]:
 				await g.story.town.chat(t.named(k))
 				if G.flags.has("note"): await g.story.town.chat(t.named(G.flags.note.to))
+			if q.has("big"): big[q.big] = true
 		for who: String in Tempers.TELLERS: await t.chat(who)
 		await g.use("strings")
 		if night % 7 == 2 and night > 6 and t.on(): # what came of the labels, both ways
@@ -602,6 +631,7 @@ func _house() -> void:
 				await t.chat("Nell")
 				if not G.flags.bags.has("back"): return fail("nobody asked Nell about the suitcases")
 		if night % 7 == 6: await t.sum_up()
+	for what: String in ["row", "pals", "sweet"]: if not big.has(what): return fail("it never came to anything, of a %s" % what)
 	print("TIES ", seen, " known ", G.flags.between.known.size(), " past ", G.flags.between.past.size())
 	done()
 

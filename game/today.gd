@@ -8,7 +8,7 @@ var s: Story
 
 ## The one thing, by day, so that a card in the morning doesn't give away what the afternoon's got in it.
 const AFTER := {1: "Ask in town why everybody dreams here", 2: "Call on Dr. Lindqvist", 3: "Have a walk around town", 4: "Look in on Doris, at the laundry", 5: "Look in on Sol, by the pillow", 6: "Look in on Nell, at the desk", 7: "Lunch, at the diner", 8: "Call on Dr. Lindqvist",
-	9: "See Otis, once it's evening", 10: "See Otis, once it's evening", 11: "See Otis, once it's evening", 12: "See Otis, once it's evening", 13: "See Otis, once it's evening", 14: "See Otis, once it's evening", 15: "Everybody's meeting in the lobby"}
+	9: "Ask a pillow a favor", 10: "Something about clothespins", 11: "Somebody's under suspicion", 12: "Pie, if there's any left", 13: "Keep your ears open", 14: "Look east, about sundown", 15: "Everybody's meeting in the lobby"}
 
 
 ## Where today starts and stops, in the story's steps.

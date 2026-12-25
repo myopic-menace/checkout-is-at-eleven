@@ -77,7 +77,7 @@ func _ask(id: String) -> void:
 
 func _card(_id: String) -> void:
 	Sound.play("paper")
-	await g.talk(["It was behind Tuesday's page. It's been there a while. It's got a footprint on it. It looks like a Wednesday.", "There's nothing written on the front."])
+	await g.talk(["It was behind Tuesday's page. It's been there a while. There's a footprint on it. It looks like a Wednesday.", "There's nothing written on the front."])
 
 
 func _table(_id: String) -> void:
@@ -134,7 +134,7 @@ func _fetch(_id: String) -> void:
 		["Wednesday", "You go first, you know. Every week. I only ever know what to do because I've watched you do it."]])
 	var i := await g.ask("Tuesday", "I've got to blow them out. What do I wish for?", ["\"Same again next week.\"", "\"Something small.\"", "\"You don't have to say.\""])
 	Sound.play("whoosh")
-	await g.talk([["Tuesday", ["Oh, that's a good one. And I'll GET it.", "Yes. About the size of a sock.", "I haven't got one left. It's this. It was this."][i]], "It blows out all five. Friday says woo, but softly."])
+	await g.talk([["Tuesday", ["Oh, that's a good one. And I'll GET it.", "Yes. About the size of a sock.", "I don't have one left. It's this. It was this."][i]], "It blows out all five. Friday says woo, but softly."])
 	g.cam_back()
 
 

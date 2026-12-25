@@ -116,7 +116,7 @@ func _ticket(id: String) -> void:
 	await g.talk({"sheep1": ["Its ticket says ONE.", "It's framed. It'd like you to know it's always first."],
 		"sheep2": ["Its ticket says TWO. It's in a straw hat. It's going to a wedding.", ["Sheep 2", "It's ONE'S wedding. It's always about One."]],
 		"sheep3": ["This one has jumped the sofa eleven times since you came in.", ["Sheep 3", "It's a fence. Don't tell me it's a sofa. I've trained."]],
-		"sheep4": ["It hasn't got a ticket. It's got a note from Three.", "It's found one on the floor, if that's any help. HOUSEKEEPING, ONE WAY. It's been punched. It's not yours."],
+		"sheep4": ["It doesn't have a ticket. It's got a note from Three.", "It's found one on the floor, if that's any help. HOUSEKEEPING, ONE WAY. It's been punched. It's not yours."],
 		"sheep5": ["Its ticket says FIVE, and then, in small letters, AND THAT'S USUALLY IT.", ["Sheep 5", "They drop off about here, mostly. I've never met Six. I've heard of Six."], ["You", "How many of you are there?"], ["Sheep 5", "There's a story about an ELEVEN."], ["Sheep 5", "But that's just what you tell lambs."]]}[id])
 
 

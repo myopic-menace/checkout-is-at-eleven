@@ -281,7 +281,7 @@ func hop(high := 5.0, secs := 1.2) -> void:
 ## The last thing in every dream: the corners get tucked in, somebody wakes up, and it's eleven, or getting on for it.
 func tuck(back: Callable) -> void:
 	var n := node("bed")
-	var new: bool = s.now.get("id", "") != "r_bed" and not G.did("dream_" + key) and s.dreams[key].guest == s.dreams[key].own
+	var new: bool = s.now.get("id", "") != "r_bed" and not G.did("dream_" + key) and s.dreams.has(key) and s.dreams[key].guest == s.dreams[key].own
 	g.cam(n, g.home_zoom() * 0.62)
 	await g.play(Beds.make(guest, key, _cover))
 	G.done("dream_" + key)

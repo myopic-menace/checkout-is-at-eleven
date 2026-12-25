@@ -313,7 +313,7 @@ func _wake(_id: String) -> void:
 	g.cam(Vector3(41, 1, 18), 17.0)
 	await g.wait(1.4)
 	Sound.play("chime", -2.0, 1.2)
-	await g.talk(["The curtain moves. There's a hand on the glass. There's a clear patch, about as big as a nose.", ["Winter", "..."], ["Winter", "It STUCK."], "The door bangs open. They haven't got their shoes on."])
+	await g.talk(["The curtain moves. There's a hand on the glass. There's a clear patch, about as big as a nose.", ["Winter", "..."], ["Winter", "It STUCK."], "The door bangs open. They don't have their shoes on."])
 	var them := put("x_winter", 46.4, 15.2, 20, {"n": 1}, {})
 	var run := them.create_tween()
 	run.tween_property(them, "position", Vector3(39.4, 0, 21.4), 1.4).set_trans(Tween.TRANS_SINE)
@@ -331,6 +331,6 @@ func _bye(_id: String) -> void:
 	await g.talk([["Winter", "I got SNOW in my EAR."], ["You", "How was it?"], ["Winter", "It was COLD!"], "They're laughing. It sounds like a pond.", ["Winter", "I'd better go. I've got a town in Vermont who think that they've got away with it."], ["Winter", "I'm going to do it in the night, the same. And then I'm going to sit on a wall. I'm going to stay for the windows."]])
 	g.give("globe_winter")
 	g.tip(12.25)
-	await g.talk(["They've left the scarf. It's around the neck of the snowman, outside Room 12. It's June in every direction, and he hasn't got so much as a drip.", ["Winter", "Do you know, you're the first one who's never said it to me. \"Thank goodness that's over.\""], ["You", "I was asleep."], ["Winter", "No, you weren't. You were up. You're always up. I've seen your light."],
+	await g.talk(["They've left the scarf. It's around the neck of the snowman, outside Room 12. It's June in every direction, and he doesn't have so much as a drip.", ["Winter", "Do you know, you're the first one who's never said it to me. \"Thank goodness that's over.\""], ["You", "I was asleep."], ["Winter", "No, you weren't. You were up. You're always up. I've seen your light."],
 		["Winter", "I've done every house there is. I know who's in, and who's asleep. When do YOU stop?"], "It isn't a hard question. You just can't think of the answer."])
 	await s.nights.finish()

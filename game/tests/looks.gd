@@ -54,7 +54,7 @@ func _ready() -> void:
 
 
 const LIST := ["title", "title2", "saved", "naming", "pause", "settings", "buttons", "credits", "maker", "said", "remind", "bag0", "bag1", "bag2", "bag3", "card", "board", "motel", "field", "calendar",
-	"bed", "bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all", "bed_quick", "bed_sweep", "bed_roll", "carry", "pies", "tugs", "beam", "letters", "stoke", "theory_water", "theory_pillow", "theory_chair", "ease", "ease_face", "tone", "hush", "hush_guests", "horn", "tucked", "lull", "shaft", "shaft_calls", "shaft_top", "buzz", "wobbly", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cabinet", "far", "show", "globe", "globe2", "slide", "slide2", "cocoa", "cocoa2", "arrivals", "moved"]
+	"bed", "bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all", "bed_quick", "bed_sweep", "bed_roll", "carry", "pies", "tugs", "beam", "letters", "stoke", "theory_water", "theory_pillow", "theory_chair", "ease", "ease_face", "tone", "hush", "hush_guests", "horn", "tucked", "lull", "shaft", "shaft_calls", "shaft_top", "buzz", "wobbly", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cabinet", "far", "show", "globe", "globe2", "slide", "slide2", "shake", "shake2", "shake3", "spell", "spell2", "cards", "cards2", "cards3", "roll", "roll2", "cocoa", "cocoa2", "arrivals", "moved"]
 
 
 ## Somebody who's been at it for months: long names, full shelves, everything open.

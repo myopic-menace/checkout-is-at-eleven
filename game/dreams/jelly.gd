@@ -142,7 +142,7 @@ func _imani(_id: String) -> void:
 func _fruit(id: String) -> void:
 	Sound.play("squeak", -4.0, 1.2)
 	await g.talk({"@The Cherries": [["The Cherries", "The joke? We've got the START of it!"], ["The Cherries", "\"A very big fellow walks into a motel...\""], ["You", "And?"], ["The Cherries", "He did the VOICES. He did the actions! He did the walking IN! And then we got set."], ["The Cherries", "We've been dining out on it for years. We've been dined ON, some of us."]],
-		"@The Grapes": [["The Grapes", "We have the middle. We had a show of hands. We haven't got hands."], ["The Grapes", "\"...and he says, 'I'd like a wake-up call.' And the girl on the desk says, 'What time?'\""], ["You", "What does he say?"], ["The Grapes", "He'd slowed down by then. He was yawning. We thought that was part of it. It's split the bunch."]],
+		"@The Grapes": [["The Grapes", "We have the middle. We had a show of hands. We don't have hands."], ["The Grapes", "\"...and he says, 'I'd like a wake-up call.' And the girl on the desk says, 'What time?'\""], ["You", "What does he say?"], ["The Grapes", "He'd slowed down by then. He was yawning. We thought that was part of it. It's split the bunch."]],
 		"@The Pineapple": [["The Pineapple", "I've got the bit just before the end. It's the worst bit to have."], ["The Pineapple", "\"...and he lies down, and he thinks about it, and he says...\""], ["The Pineapple", "He got right down on the floor to do that bit. And then it went quiet, and somebody said \"shh\", and somebody put the lid on."], ["You", "So nobody knows how it finishes."], ["The Pineapple", "Kid, I've been in a can with that since 1911."]]}[id])
 
 

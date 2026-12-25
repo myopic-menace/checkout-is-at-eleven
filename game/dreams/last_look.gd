@@ -20,7 +20,7 @@ const ALL := {
 	"museum": [["Kit"], "There's a new label by the bed. \"KIT. ASLEEP. THE ORIGINAL.\" The Attendant's put the good rope up, and is sitting very quietly.", ["d_label", {}, 1.0, Vector3(1.5, 0, 0.7)]],
 	"library": [["Vera"], "Vera's got the book on her face. The Librarian comes by to see to the lamp, reads the last line, and leaves it on.", ["d_book", {"c": "7a3038"}, 0.34, Vector3(0, 0.76, -1.0)]],
 	"exam": [["Dr. Lindqvist"], "Dr. Lindqvist's asleep. Nobody's written down when. She's smiling. You'll have to tell her."],
-	"cake": [["Reggie"], "The buns go home on tiptoe, so as not to wake Reggie. They haven't got toes."],
+	"cake": [["Reggie"], "The buns go home on tiptoe, so as not to wake Reggie. They don't have toes."],
 	"socks": [["Doris"], "Doris has gone to bed in odd socks. One of them's hers."],
 	"clock": [["Walt"], "It's one minute past eleven. A long way off, somebody turns out the light on a porch."],
 	"beacon": [["Otis"], ""],

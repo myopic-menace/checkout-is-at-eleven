@@ -79,7 +79,7 @@ func nooks() -> Array: return [[72, 52, 8], [80, 42, 6], [30, 46, 6]]
 
 func after(id: String) -> void:
 	match id:
-		"exam_creep": _desk_to(Vector3(29.6, 0, 34.4))
+		"exam_creep": _desk_to(Vector3(29.6, 0, 34.4), -0.55) # and she's come out from under it
 		"exam_pencil":
 			while _dots < 80: _ink(_dots / 80.0)
 			_ink(1.2)
@@ -89,11 +89,11 @@ func after(id: String) -> void:
 
 
 ## She doesn't come out. She brings it with her.
-func _desk_to(to: Vector3) -> void:
+func _desk_to(to: Vector3, out := 0.35) -> void:
 	var f: Person = p.folk["Dr. Lindqvist"]
 	f.position = to
 	p.things["@Dr. Lindqvist"].at = to
-	node("hide").position = to + Vector3(0.35, 0, 0.35)
+	node("hide").position = to + Vector3(out, 0, out)
 	p.things["hide"].at = node("hide").position
 
 

@@ -123,7 +123,7 @@ const ALL := {
 		"@Lou": {"vacuum": "You keep that away from my divots.", "iron": "You're holding it backward. I've seen folks win with it backward."},
 		"castle": {"duster": "Somebody small holds up a card. It says THANK YOU. They turn it over. It says SHH."},
 		"mill": {"duster": "You get one sail. You wait. You get the next one. It could go on like this all day, and be very happy."},
-		"volcano": {"spray": "Hisssss. It gets a hankie out. It hasn't got a hankie. It gets a small cloud out."},
+		"volcano": {"spray": "Hisssss. It gets a hankie out. It doesn't have a hankie. It gets a small cloud out."},
 		"ball": {"iron": "It's got three hundred dimples, and you've done one. It's smiling on the other side.", "duster": "It rolls over, to have its other side done."}
 		},
 	"socks": {

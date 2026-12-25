@@ -59,7 +59,7 @@ func done(more := {}) -> void:
 # ---------------------------------------------------------------- how it goes
 
 func _asked() -> Array:
-	return [["Pim", "Your turn!"], ["You", "I haven't got one."], ["Pim", "EVERYBODY'S got one. What did you do today?"], ["You", "I made some beds."], ["Pim", "..."], ["Pim", "We'll come back to you."], func() -> void: done()]
+	return [["Pim", "Your turn!"], ["You", "I don't have one."], ["Pim", "EVERYBODY'S got one. What did you do today?"], ["You", "I made some beds."], ["Pim", "..."], ["Pim", "We'll come back to you."], func() -> void: done()]
 
 
 func _asked_again() -> Array:
@@ -85,7 +85,7 @@ func _bigger() -> Array:
 
 func _played() -> Array:
 	return ["Reggie stands up. He's got notes.", ["Reggie", "I have been asked to do the %s. Nobody asked. But I felt it." % ["goose", "very tall man", "judge"][st().who]], ["Pim", "And I'm YOU! I've got a MOP!"], ["You", "I didn't have a mop."], ["Pim", "The mop's the best PART."],
-		"%s He gets a round of applause. The mop gets a bigger one." % ["Reggie honks, once. It's got a whole marriage in it.", "Reggie doesn't stand on anything. He just looks down at everybody, sadly, until he's tall.", "Reggie bangs a log and sentences the fire to life."][st().who], func() -> void: done()]
+		"%s He gets a round of applause. The mop gets a bigger one." % ["Reggie honks, once. There's a whole marriage in it.", "Reggie doesn't stand on anything. He just looks down at everybody, sadly, until he's tall.", "Reggie bangs a log and sentences the fire to life."][st().who], func() -> void: done()]
 
 
 func _mended() -> Array:
