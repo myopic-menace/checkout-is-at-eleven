@@ -178,7 +178,7 @@ func _quiz(_id: String) -> void:
 	await g.talk([["Burt", "Because I PAID for them."], ["The Host", "Ooh. The judges are looking at their shoes. They're cactuses, so that's a commitment."], ["The Host", "We'll come BACK to that one! On to THE WHEEL!"]])
 
 
-const PRIZES := ["A small cough", "Bankrupt", "Somebody else's umbrella", "One size up", "The good chair", "Bees (gentle)", "A round of applause", "Lunch, but yesterday's", "Another go", "One size down", "Eleven of something"]
+const PRIZES := ["A small cough", "Bankrupt", "Somebody else's umbrella", "One size up", "The good chair", "Bees (gentle)", "A round of applause", "Lunch, but yesterday's", "Another try", "One size down", "Eleven of something"]
 
 
 func _wheel(_id: String) -> void:
@@ -186,7 +186,7 @@ func _wheel(_id: String) -> void:
 	_clap()
 	var said: Array = [[["The Host", "A SMALL COUGH!"], "Somewhere in row three, a cactus coughs. It takes a bow."], [["The Host", "BANKRUPT!"], ["Burt", "I'm not even surprised. I've brought my own barrel."]], [["The Host", "SOMEBODY ELSE'S UMBRELLA!"], "It's got a name in it. It's yours. You lost it in 2009."],
 		[["The Host", "ONE SIZE UP!"], "The stage gets smaller. No. No, it doesn't."], [["The Host", "THE GOOD CHAIR!"], ["Burt", "Where is it?"], ["The Host", "Oh, it's at HOME, Burt! It's always been at home!"]], [["The Host", "BEES!"], "They're very gentle. One of them asks if you've eaten."],
-		[["The Host", "A ROUND OF APPLAUSE!"], "It lasts a bit too long. Everybody's crying. Nobody knows why."], [["The Host", "LUNCH! BUT YESTERDAY'S!"], ["Burt", "That's just lunch."]], [["The Host", "ANOTHER GO! Which will be the SAME! So we'll SKIP it!"]], [["The Host", "ONE SIZE DOWN!"], "The podium's got taller. Everything's got taller. Oh."], [["The Host", "ELEVEN OF SOMETHING!"], "It doesn't say what. You can hear them, though. They're ticking."]][i]
+		[["The Host", "A ROUND OF APPLAUSE!"], "It lasts a bit too long. Everybody's crying. Nobody knows why."], [["The Host", "LUNCH! BUT YESTERDAY'S!"], ["Burt", "That's just lunch."]], [["The Host", "ANOTHER TRY! Which will be the SAME! So we'll SKIP it!"]], [["The Host", "ONE SIZE DOWN!"], "The podium's got taller. Everything's got taller. Oh."], [["The Host", "ELEVEN OF SOMETHING!"], "It doesn't say what. You can hear them, though. They're ticking."]][i]
 	G.flags["gameshow_prize"] = i
 	_is = -1
 	await g.talk(said)

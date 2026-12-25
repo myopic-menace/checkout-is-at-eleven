@@ -136,7 +136,7 @@ func _imani(_id: String) -> void:
 	await g.talk(["Room 5's had the carpet cleaned. It didn't help. Now it's a canyon, and the canyon's strawberry."])
 	g.cam_back()
 	await g.talk([["Imani", "HA HA HA! Oh! Sorry! SORRY. I'm being quiet! I've been asked to leave two libraries and a TRAIN."], ["Imani", "It did the NOISE again!"], ["You", "What noise?"], ["Imani", "It goes..."], "She can't. She has to hold on to a rock.", ["Imani", "It's trying to tell me something. It keeps starting, and then it goes, and then I go, and then I wake up and I never KNOW."],
-		["Imani", "Somebody told it a joke. A long, long time ago. And they never told it the END."], ["You", "It's been holding it in?"], ["Imani", "The whole CANYON has! Look at it! If it goes before it's heard the last bit, it'll come DOWN!"], ["Imani", "The fruit might know. They were there when he TOLD it. Shh! Everybody round here says shh."], "The yellow pads look bouncy. You're wearing sensible shoes. You'll manage."])
+		["Imani", "Somebody told it a joke. A long, long time ago. And they never told it the END."], ["You", "It's been holding it in?"], ["Imani", "The whole CANYON has! Look at it! If it goes before it's heard the last bit, it'll come DOWN!"], ["Imani", "The fruit might know. They were there when he TOLD it. Shh! Everybody around here says shh."], "The yellow pads look bouncy. You're wearing sensible shoes. You'll manage."])
 
 
 func _fruit(id: String) -> void:

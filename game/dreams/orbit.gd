@@ -154,7 +154,7 @@ func steps() -> Array:
 	return [
 		{"id": "bev", "goal": "Find Bev", "sub": "It's a long way up. Mind the gap.", "at": "@Bev", "do": _bev},
 		{"id": "orders", "goal": "Take the orders", "sub": "The regulars. They've come a long way.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "What'll it be?", "do": _order},
-		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's EVER ordered that.", "duster": "It goes round it.", "iron": "It hisses. It's toast-flavored."}},
+		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's EVER ordered that.", "duster": "It goes around it.", "iron": "It hisses. It's toast-flavored."}},
 		{"id": "plates", "goal": "Pick up the plates", "sub": "There are nine of them. You've got an arm.", "at": "pass", "verb": "All of them", "do": _plates},
 		{"id": "serve", "goal": "Give them their breakfasts", "sub": "You took the orders. You'll know.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
 		{"id": "table", "goal": "See about table two", "sub": "Bev says it's been waiting since the ice age.", "at": "@Bev", "do": _table},
@@ -200,7 +200,7 @@ func build() -> void:
 	for i in 3: add("d_blob", [80.6, 41.0, 29.0][i], [50.0, 59.6, 24.6][i], 0, {"c": "7a4020"}, {"id": "blob%d" % i, "name": "Some coffee", "fix": true, "free": true, "look": "It's about a cupful. It's got away. It's looking in at the windows."}); p.things["blob%d" % i].reach = 2.6
 	bed(66.6, 28.0, 0, "d8404a", true)
 	sock(19.0, 44.6)
-	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no OTHER way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I CAN'T stop! It's a whole THING!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go round, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favorite place. I have been to all of the places."]]]}
+	lines = {"@Bev": [[["Bev", "Counter's this way, hon. Everything's this way. There's no OTHER way, it's a circle."]]], "@The Comet": [[["The Comet", "Can't stop! I CAN'T stop! It's a whole THING!"]]], "@The Satellite": [[["The Satellite", "Beep. (It means it nicely.)"]]], "@The Small Moon": [[["The Small Moon", "I just go around, really. Somebody's got to."]]], "@Somebody From Further Out": [[["Somebody From Further Out", "This is my favorite place. I have been to all of the places."]]]}
 	fixes = {"@The Satellite": {"duster": [["The Satellite", "Beep! Beep beep! (nobody's done that since the launch)"]]}, "@The Comet": {"spray": [["The Comet", "Ooh, I'm ALL ice. Do my back!"]]}}
 
 
@@ -270,7 +270,7 @@ func tick(dt: float) -> void:
 
 func _bev(_id: String) -> void:
 	g.cam(Vector3(68, 0, 14), 44.0)
-	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going round an egg."])
+	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going around an egg."])
 	g.cam_back()
 	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and that's not a joke, hon, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on SHIFT."],
 		"She's got a pot in each hand. She hasn't got her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])
@@ -284,14 +284,14 @@ func _order(id: String) -> void:
 
 func _blob(id: String) -> void:
 	Sound.play("vacuum", -6.0, 1.2)
-	g.bark({"blob0": "Shloop. The vacuum's never had coffee before. It's gone a bit bright round the eyes.", "blob1": "Shloop. IT FEELS GREAT. IT COULD DO THE STAIRS.", "blob2": "Shloop. It wants to know if you've ever really LOOKED at a carpet."}[id])
+	g.bark({"blob0": "Shloop. The vacuum's never had coffee before. It's gone a bit bright around the eyes.", "blob1": "Shloop. IT FEELS GREAT. IT COULD DO THE STAIRS.", "blob2": "Shloop. It wants to know if you've ever really LOOKED at a carpet."}[id])
 	await g.wait(0.6)
 
 
 func _plates(_id: String) -> void:
 	await g.talk([["Bev", "ORDER UP! That's nine. Stack them on the inside of your arm, like you're carrying a cat that's made of plates."], ["Bev", "And don't look down, hon. There isn't one."]])
 	var k := await g.play(Small2.Balance.new({"head": "Nine plates, no gravity", "n": 9}))
-	await g.talk([["Bev", "Would you LOOK at that. Thirty years, I've never seen it done first go." if k > 0.9 else "They bounce, up here. That's the one good thing about it."]])
+	await g.talk([["Bev", "Would you LOOK at that. Thirty years, I've never seen it done first try." if k > 0.9 else "They bounce, up here. That's the one good thing about it."]])
 
 
 func _serve(id: String) -> void:
@@ -302,7 +302,7 @@ func _serve(id: String) -> void:
 		for tries in 3: # you took the orders
 			var some: Array = left.map(func(q: int) -> String: return fed[q])
 			if right == 3: some.append("Um.")
-			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that MINE?", 1: "Beep?", 2: "Ooh. Is it round?", 3: "I have my fork."}[right], some)
+			var i := await g.ask(id.trim_prefix("@"), {0: "Hi! Hello! Is that MINE?", 1: "Beep?", 2: "Ooh. Is it around?", 3: "I have my fork."}[right], some)
 			var got: int = left[i] if i < left.size() else 3
 			if got == right: break
 			left.erase(got)
@@ -332,7 +332,7 @@ func _seated() -> void:
 
 
 func _sit(_id: String) -> void:
-	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what TABLE?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going round.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole COUNTY has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've not ever HAD one. I have the corner off a toast, standing up."]])
+	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what TABLE?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going around.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole COUNTY has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've not ever HAD one. I have the corner off a toast, standing up."]])
 	var i := await g.ask("You", "There's a stool. What do you put in front of her?", ["Pancakes. All of them.", "One egg, looked after.", "Toast. With all four corners."])
 	Sound.play("chime")
 	await g.talk([["It's a stack, and it's got a cherry on. She looks at it as if it's going to ask her for something."], ["It's only one egg. You did it slowly. It looks up at her."], ["Nobody's had the corners off it. She counts them. She counts them again."]][i])
@@ -340,7 +340,7 @@ func _sit(_id: String) -> void:
 	await g.talk(["She sits down. She does it a bit at a time, like getting into the sea.", "Nobody says anything. The comet's got its fork down. All the way along the counter, all the way out, everybody who's ever had a breakfast is watching her have one.", ["Bev", "..."], ["Bev", "Oh. Oh, that's... is it always like THIS?"], ["Somebody From Further Out", "Yes."],
 		["Somebody From Further Out", "I will have what she's having."]])
 	Sound.play("cheer", -6.0)
-	await g.talk([["Bev", "Who's on the pots?"], ["You", "I am."], ["Bev", "You're good, hon. You're real good. You want to go round to the left, though."], ["Bev", "...No. No, you know what? Go round however you like."]])
+	await g.talk([["Bev", "Who's on the pots?"], ["You", "I am."], ["Bev", "You're good, hon. You're real good. You want to go around to the left, though."], ["Bev", "...No. No, you know what? Go around however you like."]])
 	after("orbit_sit")
 
 

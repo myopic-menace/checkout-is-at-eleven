@@ -168,7 +168,7 @@ func _hooped(_id: String) -> void:
 
 
 func _ask(_id: String) -> void:
-	await g.talk([["June", "Your turns are lazy, you wave at people, and at one point I believe you said \"whee\"."], ["You", "Come on, then."], ["June", "I beg your pardon?"], ["You", "Show me how it's done."], ["June", "I told you, I don't..."], ["June", "..."], ["June", "I was very good, you know. I was nine. There was a competition, in the church hall. I went round, and I didn't fall, and I looked up at the judges."],
+	await g.talk([["June", "Your turns are lazy, you wave at people, and at one point I believe you said \"whee\"."], ["You", "Come on, then."], ["June", "I beg your pardon?"], ["You", "Show me how it's done."], ["June", "I told you, I don't..."], ["June", "..."], ["June", "I was very good, you know. I was nine. There was a competition, in the church hall. I went around, and I didn't fall, and I looked up at the judges."],
 		["June", "Five point five. All three of them."], ["June", "And I thought, I'd rather be holding the card."], "The jukebox clicks. The last button's lit. JUNE'S CHOICE.", ["June", "...If I fall, it's going in the review."]])
 
 
@@ -181,7 +181,7 @@ func _pair(dt: float) -> bool:
 	var near_ := you().distance_to(at("@June")) < Settings.by(6.5, 5.0)
 	if near_: _near += dt * (1.0 if g.robot == null else 8.0)
 	var was := int(_near / 4.0)
-	g.ui.goal("Stay with June", ["She's holding on to nothing, with both hands.", "She's let go of the notebook.", "She's humming.", "She's gone BACKWARDS.", "She's stopped looking at the judges."][mini(int(_near / 3.2), 4)] if near_ else ["Catch up! She's off!", "She's looking round for you.", "She's doing a slow bit. It's so you can catch up.", "She's left a gap. It's you-shaped."][int(_near / 3.2) % 4])
+	g.ui.goal("Stay with June", ["She's holding on to nothing, with both hands.", "She's let go of the notebook.", "She's humming.", "She's gone BACKWARDS.", "She's stopped looking at the judges."][mini(int(_near / 3.2), 4)] if near_ else ["Catch up! She's off!", "She's looking around for you.", "She's doing a slow bit. It's so you can catch up.", "She's left a gap. It's you-shaped."][int(_near / 3.2) % 4])
 	if int(_near / 4.0) != was: Sound.play("chime", -8.0)
 	return _near >= 16.0
 
@@ -226,7 +226,7 @@ func _marks(_id: String) -> void:
 	g.cam_back()
 	var i := await g.ask("June", "I seem to have a card here. I seem to have written on it. What does it say?", ["Eleven.", "\"Whee.\"", "Just the star. Just one big star."])
 	Sound.play("win")
-	await g.talk([["June", ["ELEVEN! Out of SIX! It isn't even ALLOWED!", "\"Whee.\" With a period. I'll stand by that.", "One star. It's THIS big. I've drawn round the PLATE."][i]], "The lamps look at each other. There's one card they've never had out. They blow the dust off it."])
+	await g.talk([["June", ["ELEVEN! Out of SIX! It isn't even ALLOWED!", "\"Whee.\" With a period. I'll stand by that.", "One star. It's THIS big. I've drawn around the PLATE."][i]], "The lamps look at each other. There's one card they've never had out. They blow the dust off it."])
 	await _card("6.0", 0.3)
 	Sound.play("cheer", -2.0)
 	_glitz()

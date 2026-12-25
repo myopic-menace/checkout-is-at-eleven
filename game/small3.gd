@@ -201,7 +201,7 @@ class Stoke extends Mini:
 	var blaze := 0.4
 
 	func feed(i: int) -> Array:
-		var l: Array = o.get("feed", [["Ten winks", 0.2], ["A duvet", 0.42], ["Ten winks", 0.2], ["A good pillow", 0.3]])
+		var l: Array = o.get("feed", [["Ten winks", 0.2], ["A comforter", 0.42], ["Ten winks", 0.2], ["A good pillow", 0.3]])
 		return l[i % l.size()]
 
 	## Whether the next one would go in.

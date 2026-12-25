@@ -272,7 +272,7 @@ func _sit(_id: String) -> void:
 	Sound.play("sleep", -6.0, 0.8)
 	slide(_more, Vector3(_more.position.x, -9.0, _more.position.z), 3.2)
 	await g.wait(1.6)
-	await g.talk(["The hem comes down soft all round, and stays down. There isn't any more of it.", ["Flo", "It's stopped. What did I DO?"], ["You", "Nothing. I think that was it."]])
+	await g.talk(["The hem comes down soft all around, and stays down. There isn't any more of it.", ["Flo", "It's stopped. What did I DO?"], ["You", "Nothing. I think that was it."]])
 	Sound.music("mountain")
 	g.stage.shake = 0.3
 	await g.talk(["Then, a long way underneath, the whole mountain moves. Just a bit. The way a knee does.", ["Flo", "Did you feel that?"], ["You", "Somebody getting comfy."]])

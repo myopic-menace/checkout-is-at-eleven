@@ -26,7 +26,7 @@ func steps() -> Array:
 		{"id": "climb", "goal": "Climb the pancakes", "sub": "All ten of them. They're sticky, but they're springy: {use} as you land, and you fly up.", "arrow": func() -> Vector3: return Vector3(CUP.x, 8.6, CUP.y), "live": func(_dt: float) -> bool: return p.floor_at(you()) > 5.5, "bot": func() -> Vector3: return Vector3(CUP.x + 2.0, 0, CUP.y + 2.0), "do": _top},
 		{"id": "harlan", "goal": "Have a word with Harlan", "at": "@Harlan", "do": _harlan},
 		{"id": "ring", "goal": "Tell the kitchen to stop", "sub": "There's only one bell it listens to.", "at": "@The Bell", "do": _ring},
-		{"id": "late", "goal": "Clear some room on the table", "sub": "Bat the late ones away as they come round.", "at": ["late0", "late1", "late2", "late3", "late4"], "verb": "Bat it away", "do": _late},
+		{"id": "late", "goal": "Clear some room on the table", "sub": "Bat the late ones away as they come around.", "at": ["late0", "late1", "late2", "late3", "late4"], "verb": "Bat it away", "do": _late},
 		{"id": "serve", "goal": "Serve number one", "sub": "It's been waiting long enough.", "at": "@Harlan", "verb": "Serve him", "do": _serve},
 		{"id": "bed", "goal": "Make the bed", "sub": "It was under the butter.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -211,7 +211,7 @@ func _bacon(_id: String) -> void:
 func _steam(id: String) -> void:
 	Sound.play("vacuum")
 	await g.wait(0.5)
-	g.bark(["It goes up the hose with a little whistle.", "The vacuum floats a bit now.", "Gone. The bag's gone all round, like a cloud."][clampi(so_many("breakfast_steam"), 0, 2)])
+	g.bark(["It goes up the hose with a little whistle.", "The vacuum floats a bit now.", "Gone. The bag's gone all around, like a cloud."][clampi(so_many("breakfast_steam"), 0, 2)])
 	if so_many("breakfast_steam") == 2 and g.robot == null: # a vacuum full of steam's a balloon
 		await g.wait(1.0)
 		node(id).visible = false

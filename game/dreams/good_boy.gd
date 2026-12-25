@@ -184,7 +184,7 @@ func _tickle(_id: String) -> void:
 		var n := node("letter%d" % i)
 		slide(n, Vector3(n.position.x, 0, n.position.z), 0.5 + i * 0.22)
 	await g.wait(2.6)
-	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) KNEW IT!"], "He goes round the garden eleven times. Then he goes round his basket three times, and lies down."])
+	await g.talk([["Biscuit", "IT'S ME!!!"], ["Biscuit", "IT'S ME! IT WAS ME! THE WHOLE TIME! EVERYBODY! IT'S ME!"], ["The Squirrel", "(from a long way off) KNEW IT!"], "He goes around the garden eleven times. Then he goes around his basket three times, and lies down."])
 	g.cam_back()
 
 

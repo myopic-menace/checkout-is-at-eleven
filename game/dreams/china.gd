@@ -99,8 +99,8 @@ func _maureen(_id: String) -> void:
 	g.cam(Vector3(58, 6, 34), 54.0)
 	await g.talk(["You've never been in Room 12. It's right next to where 11 would be. There's a mat, and it's been vacuumed in a stripe.", "It's a marsh, in the evening. The lily pads are plates. The bird's a VASE. It's as high as a church, and it's looking at its feet."])
 	g.cam_back()
-	await g.talk([["Maureen", "Don't MOVE."], "You don't move.", ["Maureen", "It's the best set. It's my great-grandmother's. It's never been used."], ["You", "Never?"], ["Maureen", "It might get BROKEN."], "She's got a cup in her hands. She's got both hands round it. You don't think she's put it down for some time.",
-		["Maureen", "She gave it to my grandma, and she held it, and she gave it to my mother. Four of us. You don't put it down. You don't run. You keep your VOICE down. That's how it's been kept so NICE."], ["Maureen", "Only I turned round, and there's a crack in it. And then there was another one. And I hadn't even BREATHED."]])
+	await g.talk([["Maureen", "Don't MOVE."], "You don't move.", ["Maureen", "It's the best set. It's my great-grandmother's. It's never been used."], ["You", "Never?"], ["Maureen", "It might get BROKEN."], "She's got a cup in her hands. She's got both hands around it. You don't think she's put it down for some time.",
+		["Maureen", "She gave it to my grandma, and she held it, and she gave it to my mother. Four of us. You don't put it down. You don't run. You keep your VOICE down. That's how it's been kept so NICE."], ["Maureen", "Only I turned around, and there's a crack in it. And then there was another one. And I hadn't even BREATHED."]])
 	g.give_tool("spray", "It's got something else in it today. It's heavy. It's the color of toast.")
 
 
@@ -111,14 +111,14 @@ func _crack(id: String) -> void:
 
 
 func _pour(_id: String) -> void:
-	await g.talk(["You put your arms round the handle. It comes out like a bath. It's hot. It's been hot since 1911.", ["Maureen", "(a long way off, in a whisper that you can hear in Kansas) MIND THE SAUCERS."]])
+	await g.talk(["You put your arms around the handle. It comes out like a bath. It's hot. It's been hot since 1911.", ["Maureen", "(a long way off, in a whisper that you can hear in Kansas) MIND THE SAUCERS."]])
 	var k := await g.play(Small3.Carry.new({"head": "Don't chink", "n": 11, "to": "the heron", "oops": "It's all right. They bounce. Nobody tell Maureen."}))
 	await g.talk(["You got there. Nobody breathed. Not even the reeds." if k > 0.9 else "One of them went over. It didn't break. It bounced. You look at it. It looks at you. Neither of you is going to say."])
 
 
 func _heron(_id: String) -> void:
 	g.cam(Vector3(69, 9, 24), 30.0)
-	await g.talk([["The Heron", "(it's hardly a voice at all. It's what you hear when you run a wet finger round a glass) ...is it all right to talk?"], ["You", "Of course it is."], ["The Heron", "...only, everybody always whispers. so I thought I'd better not..."], ["You", "Do you want your tea?"], ["The Heron", "...may I? I've been looking at it. I've only ever been SHOWN tea."],
+	await g.talk([["The Heron", "(it's hardly a voice at all. It's what you hear when you run a wet finger around a glass) ...is it all right to talk?"], ["You", "Of course it is."], ["The Heron", "...only, everybody always whispers. so I thought I'd better not..."], ["You", "Do you want your tea?"], ["The Heron", "...may I? I've been looking at it. I've only ever been SHOWN tea."],
 		"It drinks it. You watch it go down. It takes a while. It goes pink, all the way.", ["The Heron", "...oh. it's WARM. you didn't say it was warm..."], ["The Heron", "...my foot's been asleep for a hundred years. I didn't like to put it down. she looked so WORRIED..."], ["The Heron", "...would she mind, do you think? if I were to splash?"], ["You", "I'll ask."]])
 	Sound.play("chime")
 	g.cam_back()
@@ -129,7 +129,7 @@ func _cup(_id: String) -> void:
 		["Maureen", "...I don't know. I kept thinking somebody'd say."], ["Maureen", "My mother had it in her hands at my WEDDING. She never got a dance. My grandma had it in the bath. I've never thrown a ball. I've never once run for a BUS. I've had this... and it's a CUP, it's only a..."], "Her hands are shaking. They've been shaking for years. She's just let you see.",
 		["Maureen", "If I let go of it, it'll break."], ["You", "Yes."], ["Maureen", "And then what?"]])
 	var i := await g.ask("You", "She wants to know. And then what?", ["\"Then I'll get the brush.\"", "\"Then you'll have your hands back.\"", "\"Let's see.\""])
-	await g.talk([[["Maureen", "...You would, too."]], [["Maureen", "..."], "She turns one of them over, while it's still round the cup. She looks at the back of it as if she knew it once."], [["Maureen", "Ha."], "It's a very small one. It's got out by itself."]][i])
+	await g.talk([[["Maureen", "...You would, too."]], [["Maureen", "..."], "She turns one of them over, while it's still around the cup. She looks at the back of it as if she knew it once."], [["Maureen", "Ha."], "It's a very small one. It's got out by itself."]][i])
 	Sound.music("")
 	await g.talk(["She opens her hands.", "It takes a very long time to fall."])
 	Sound.play("chime", 2.0, 1.6)
@@ -181,7 +181,7 @@ func _smashed(_id: String) -> void:
 	await g.talk(["The heron puts its foot down. It puts the other one down. It goes right through the marsh, end to end, with its knees up, and it's singing, and it doesn't chip."])
 	g.cam_back()
 	await g.talk([["Maureen", "LOOK at it. Look at it GO."], ["Maureen", "I kept it so still. I thought that's what looking after something WAS."],
-		["Maureen", "Is there any of that tea?"], "There isn't a cup left. You have it out of the lid. She has first go, and it goes down her cardigan, and she doesn't even look."])
+		["Maureen", "Is there any of that tea?"], "There isn't a cup left. You have it out of the lid. She goes first, and it goes down her cardigan, and she doesn't even look."])
 	after("china_smash")
 
 
