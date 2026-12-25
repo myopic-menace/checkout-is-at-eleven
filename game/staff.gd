@@ -369,7 +369,7 @@ func _helping(_id: String) -> void:
 	sit_down()
 	await g.talk(["They sit down. You've never seen anybody look so relieved. You find an apron. It says BEV, and it goes around you twice."])
 	var fed := int(await g.play(Works.Rush.new({})))
-	await g.talk(["It goes quiet, bit by bit, the way it does when everybody's got their mouth full.", ["Leon", ("You did %d. With your HANDS." % fed) if fed > 1 else "Well, nobody starved. There's always the trifle."], "You've got egg up one sleeve. You look at the end stool, the one that nobody's ever seen anyone sit on.", ["You", "They do this EVERY day?"], ["Leon", "Three times."]])
+	await g.talk(["It goes quiet, bit by bit, the way it does when everybody's got their mouth full.", ["Leon", ("You did %s. With your HANDS." % (["TWO", "THREE", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN"][fed - 2] if fed <= 10 else "about a HUNDRED")) if fed > 1 else "Well, nobody starved. There's always the trifle."], "You've got egg up one sleeve. You look at the end stool, the one that nobody's ever seen anyone sit on.", ["You", "They do this EVERY day?"], ["Leon", "Three times."]])
 	var from := g.you.position
 	g.you.position = Vector3(60.0, 0, 29.6)
 	g.you.turn(PI, true)

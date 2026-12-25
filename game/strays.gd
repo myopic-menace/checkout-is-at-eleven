@@ -194,8 +194,8 @@ func dress() -> void:
 
 ## What's in your room when it's all over, by how it ended: where it is, what it's called, what you find the first morning, and what there is to say about it after that.
 const MORNING := {
-	"keep": [Vector3(51.2, 0, 8.3), "A pinecone, with a label", ["They're all back on your shelf, in the right order. Somebody's dusted.", "There's one more than there was. It didn't fit, so it's on the floor. It's a pinecone, off the edge of the quilt.", "There's a label tied on. \"only a lend.\""],
-		"A pinecone. \"only a lend.\" It doesn't say when it wants it back. You've got a feeling there's no rush."],
+	"keep": [Vector3(51.2, 0, 8.3), "A pinecone, with a label", ["They're all back on your shelf, in the right order. Somebody's dusted.", "There's one more than there was. It didn't fit, so it's on the floor. It's a pinecone, off the edge of the quilt.", "There's a label tied on. \"only a loan.\""],
+		"A pinecone. \"only a loan.\" It doesn't say when it wants it back. You've got a feeling there's no rush."],
 	"back": [Vector3(50.5, 0, 8.2), "A very big envelope", ["There's a letter. It's leaning on the wall. It wouldn't go under the door.", "\"dear housekeeping. i have never written one of these before. i am asleep. how do you\"", "That's as far as it goes. The writing goes up, and it goes down. You put it where you can see it."],
 		"\"dear housekeeping. i have never written one of these before. i am asleep. how do you\" There's a new word. It's \"stop\"."],
 	"loose": [Vector3(52.4, 0, 6.6), "A lot of footprints", ["Your door's open. You didn't leave it open.", "There's footprints, all across the rug and out. They're every size there is, and they're in twos. They're doing the conga.", "There's a space, near the end of the line. You put your foot next to it. It's about your size."],
