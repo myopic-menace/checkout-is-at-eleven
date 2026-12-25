@@ -61,7 +61,7 @@ func _round(id: String) -> void:
 	await g.talk([["Lou", "%s. That's the course record." % ("%d" % k if k > 0 else "Well")], ["You", "Nobody else has played it."], ["Lou", "That's how you get one."], "She puts a ball down. She takes her hat off, and gives it to you to hold. She looks at the flag for a long time. She swings.", "It's the best noise you've ever heard."])
 	Sound.play("whoosh", -4.0)
 	await g.talk(["You both watch it go. It goes over the road. It goes over the motel. It gets very small, and it doesn't come down.", ["You", "..."], ["You", "FORE?"], ["Lou", "Five or six, I'd say."], "She writes out a ticket, and tears it off, and tucks it in her own hatband.", ["You", "What's that for?"], ["Lou", "Littering."], ["Lou", "I'll fight it. I know the ranger."]])
-	g.tip(6.0)
+	g.tip(8.0)
 	g.postcard()
 	got(id)
 

@@ -103,7 +103,7 @@ func _toast(id: String) -> void:
 		["Dr. Lindqvist", "\"%s went to bed at a sensible hour. They worried about nothing. They were no trouble to anyone, and they got up when they were done.\" Nobody has ever slept so well, and I have met a cat." % name_], "You both look at the plate.", ["You", "You don't have to."], ["Dr. Lindqvist", "It is what they were for."]])
 	Sound.play("munch", -6.0)
 	await g.talk(["She chews. She shuts her eyes.", ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "Very well rested."], ["Bev", "I've got rolls in tonight, hon. A dozen."], "Dr. Lindqvist puts her toast down. She gets her pencil out. Her hand's shaking a bit.", ["Dr. Lindqvist", "TWINS?"]])
-	g.tip(5.0)
+	g.tip(9.0)
 	g.postcard()
 	got(id)
 	g.cam_back()
