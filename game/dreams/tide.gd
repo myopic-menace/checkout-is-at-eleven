@@ -58,8 +58,8 @@ func build() -> void:
 	add("d_whale", 48, -3, 20, {"c": "4a6a98"}, {"y": 6.0, "s": 1.4}); add("d_card", 66, 8, 10, {"c": "ff9a6a", "g": 0.5, "y": 5.0, "s": 2.0}); add("d_card", 90, 3, 10, {"c": "ffd06a", "g": 0.5, "y": 6.0, "s": 2.4})
 	sock(104.0, 55.4)
 	lines = {"@Leon": [[["Leon", "I keep hearing it. Then it's just me, breathing out."]]], "@The Whale": [[["The Whale", "Good. Evening."], "It takes her a minute and a half."]],
-		"bigchair": [["The place card says 11. The chair's as tall as a house, and it's been dusted.", ["You", "Who's this one for, Leon?"], ["Leon", "I don't know. I counted the chairs twice. I never laid that one."]], ["Whoever it is, they're late. The napkin's been folded into a small, worried swan."]],
-		"plug": ["It's a bath plug. It's as big as a car. The chain goes up, and up, and it's around somebody's tail."]}
+		"bigchair": [["The place card says 11. You'd want a ladder, and a packed lunch, to sit in the chair. It's been dusted.", ["You", "Who's this one for, Leon?"], ["Leon", "I don't know. I counted the chairs twice. I never laid that one."]], ["Whoever it is, they're late. The napkin's been folded into a small, worried swan."]],
+		"plug": ["It's a bath plug. You'd get a picnic on it. The chain goes up, and up, and it's around somebody's tail."]}
 	fixes = {"@Leon": {"duster": [["Leon", "Is there sand on me? There's sand on me. Thank you."]], "spray": [["Leon", "Ahh. That's the wettest I've been all night."]]}}
 	_in = 0.0
 
@@ -98,8 +98,8 @@ func _leon(_id: String) -> void:
 
 func _boat(id: String) -> void:
 	Sound.play("paper")
-	await g.talk({"boat0": ["\"Dear Leon. Lane 4 here. You overtook me every Tuesday for six years. I'd LOVE to come. What does your face look like?\""],
-		"boat1": ["\"Mr. Leon, sir. We are the under-nines. You said 'well done' to us once, without stopping. We have been telling people. YES PLEASE. Is there pudding?\""],
+	await g.talk({"boat0": ["\"Dear Leon. Lane 4 here. You passed me every Tuesday for six years. I'd LOVE to come. What does your face look like?\""],
+		"boat1": ["\"Mr. Leon, sir. We are the Minnows, ages six to eight. You said 'well done' to us once, without stopping. We have been telling people. YES PLEASE. Is there dessert?\""],
 		"boat2": ["\"Leon. You won't remember me. We were both holding the wall. You nearly said something. So did I. I'll be there. I'll come by sea.\""]}[id])
 	if ["boat0", "boat1", "boat2"].filter(func(q: String) -> bool: return G.did("tide_boats:" + q)).size() == 2:
 		await g.talk([["Leon", "(a long way off) WHAT DO THEY SAY?"], ["You", "They all say YES!"], ["Leon", "..."], ["Leon", "ALL of them?"], ["Leon", "Oh no. The state of that tablecloth."]])
@@ -126,7 +126,7 @@ func _damp(_id: String) -> void:
 	g.stage.shake = 1.0
 	Sound.play("whale", 0.0, 1.2)
 	g.cam(Vector3(16, 9, 12), 38.0)
-	await g.talk([["The Whale", "Oh. That's nice. Oh. That's. OH."], "The tail goes up, and the chain goes with it. A bath plug the size of a car goes over your head, and lands exactly where a plug goes."])
+	await g.talk([["The Whale", "Oh. That's nice. Oh. That's. OH."], "The tail goes up, and the chain goes with it. Four tons of bath plug go over your head, and land exactly where a plug goes."])
 	slide(node("plug"), Vector3(26, -0.6, 46), 1.0)
 	await g.wait(1.1)
 	Sound.play("boom")
@@ -170,7 +170,7 @@ func _home(_id: String) -> void:
 		grow(node("guest%d" % i), 1.1, 0.6 + i * 0.12)
 	await g.talk(["You're %s. Behind you the sea comes in like somebody pulling up a sheet." % ("bone dry, by about a shoe" if dry else "soaked to the knee, and so is he"), "And on it, all the way back to the sunset, there are little paper boats with a candle in each.", ["Leon", "That's lane 4! Look! LOOK AT HIS FACE! He's got such a nice FACE!"]])
 	g.cam_back()
-	await g.talk([["Leon", "I thought if I stopped, I'd sink."], ["You", "And?"], ["Leon", "It's up to my shins. It's warm. There's a child asking me about pudding."], ["The Whale", "Is this seat. Taken?"], "It is now. It's all of them.", ["Leon", "I'm going to stay at the wall a while. I'm going to say hello to everybody. In order."]])
+	await g.talk([["Leon", "I thought if I stopped, I'd sink."], ["You", "And?"], ["Leon", "It's up to my shins. It's warm. There's a child asking me about dessert."], ["The Whale", "Is this seat. Taken?"], "It is now. It's all of them.", ["Leon", "I'm going to stay at the wall a while. I'm going to say hello to everybody. In order."]])
 
 
 func _bed(_id: String) -> void:

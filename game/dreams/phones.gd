@@ -22,8 +22,8 @@ func steps() -> Array:
 		{"id": "board", "goal": "Help The Operator", "sub": "It's got eight arms and nine callers.", "at": "@The Operator", "do": _board},
 		{"id": "red", "goal": "Answer the other phone", "sub": "It isn't on the switchboard. Follow the ringing.", "at": "red", "verb": "Pick up", "start": _hush, "do": _red},
 		{"id": "storm", "goal": "Clear the line", "sub": "There's weather on it. It's blowing about.", "at": ["storm0", "storm1", "storm2"], "tool": "vacuum", "do": _storm, "no": {"duster": "It's a thunderstorm. It isn't dusty.", "iron": "You've ironed out the thunder. The lightning's still creased.", "spray": "You've made it rain up."}},
-		{"id": "fetch", "goal": "Tell Theo there's one he should take", "at": "@Theo", "do": _fetch},
-		{"id": "call", "goal": "Go with him to the big phone", "at": "big", "verb": "Pick up", "do": _call},
+		{"id": "fetch", "goal": "Tell Theo there's one he should take", "sub": "He's still under the table. He's got quite settled.", "at": "@Theo", "do": _fetch},
+		{"id": "call", "goal": "Go with him to the big phone", "sub": "He'd like somebody next to him. You don't have to say anything.", "at": "big", "verb": "Pick up", "do": _call},
 		{"id": "bed", "goal": "Make the bed", "sub": "On the receiver, where it's flat.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -51,7 +51,7 @@ func build() -> void:
 	for i in 3: add("d_storm", [30, 24, 34][i], [24, 29, 17][i], i * 60, {"n": i}, {"id": "storm%d" % i, "name": "Bad weather", "fix": true, "free": true, "s": 1.7, "look": "It's a small thunderstorm. It says SORRY I MISSED YOU, in lightning."}); p.things["storm%d" % i].reach = 3.2
 	bed(BIG.x + 9.0, BIG.y + 9.0, 0, "5a5ab8", true)
 	soap("soap_mint", 71.0, 10.4)
-	lines = {"@Theo": [[["Theo", "Is it for me? Don't tell me."]]], "@The Operator": [[["The Operator", "Please hold. PLEASE hold. I've only got eight of these."]]], "big": ["It's as big as the lobby. It isn't ringing. It's holding its breath."],
+	lines = {"@Theo": [[["Theo", "Is it for me? Don't tell me."]]], "@The Operator": [[["The Operator", "Please hold. PLEASE hold. I've only got eight of these."]]], "big": ["It'd need its own room. It isn't ringing. It's holding its breath."],
 		"red": ["A red phone, by itself. It isn't plugged into anything. It isn't ringing yet."]}
 	fixes = {"@Theo": {"duster": [["Theo", "I'm not here."]]}, "@The Operator": {"spray": [["The Operator", "Ooh, thanks. It gets dry with all the talking."]]}}
 	_dark = 0.0
@@ -156,10 +156,10 @@ func _answer(id: String) -> void:
 
 func _board(_id: String) -> void:
 	await g.talk([["The Operator", "Help. Hello! Help. Putting you through. HELP."], ["The Operator", "I've been doing this whole forest on my own. I've got a bishop on hold since Easter. Take the headset, take a plug, you're hired."]])
-	await g.play(Small.Board.new({"to": ["The vet", "Lost and found", "A shipping forecast", "Theo, aged nine", "The bishop's mother"], "calls": [
-		["Hello, I've lost a glove, a hat and most of March.", 1, "\"Lost and found. We've got April, if that's any good?\""], ["My cat's gone all the way around.", 0, "\"Is it a black one or a loud one?\" They're getting on well."], ["Good evening. It's rather wet, moderate, occasionally poor, and I'm IN it.", 2, "\"Dogger. Fisher. Me.\" \"Oh, thank goodness.\""],
+	await g.play(Small.Board.new({"to": ["The vet", "Lost and found", "The weather report", "Theo, aged nine", "The bishop's mother"], "calls": [
+		["Hello, I've lost a glove, a hat and most of March.", 1, "\"Lost and found. We've got April, if that's any good?\""], ["My cat's gone all the way around.", 0, "\"Is it a black one or a loud one?\" They're getting on well."], ["Good evening. It's mostly cloudy, it's gusting to forty, and I'm IN it.", 2, "\"Seventy percent chance of you by morning.\" \"Oh, thank goodness.\""],
 		["This is the bishop. I'd like my mom.", 4, "\"Hello, bubba.\" It all goes very quiet and nice."], ["I want to talk to somebody about being a train driver.", 3, "\"Do you get to do the horn?\" \"That's ALL I do.\""]],
-		"wrong": ["\"Is it a bird?\" It isn't a bird. Try another.", "\"We haven't got one of those. We've never had one of those.\"", "\"Rain later. Good.\" It isn't what they wanted.", "\"I'm not allowed to talk to strangers.\" Fair.", "\"That's not my boy.\" Oh dear. Try again."]}))
+		"wrong": ["\"Is it a bird?\" It isn't a bird. Try another.", "\"We don't have one of those. We've never had one of those.\"", "\"Clearing by noon.\" It isn't what they wanted.", "\"I'm not allowed to talk to strangers.\" Fair.", "\"That's not my boy.\" Oh dear. Try again."]}))
 	await g.talk([["The Operator", "You're a NATURAL. That's everybody. That's every line on the board."], ["The Operator", "..."], ["The Operator", "Well, there's one on hold from June, but they said don't mind them. They've got their hands full of towels."], ["The Operator", "..."], ["The Operator", "So what's THAT one?"]])
 
 

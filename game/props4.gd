@@ -102,7 +102,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for x: float in [-0.11, 0.11]:
 				m.at(v(x, 1.34, -0.1), v(-90, 0, 0)).cyl(v(0, 0, 0), 0.075, 0.09, 0.26, BLACK).at()
 				m.ball(v(x, 1.34, 0.15), v(0.06, 0.06, 0.03), WHITE)
-			m.say(v(0, 1.18, 0.155), v(0, 0, 0), "25c", 0.12, Color("f0d84a"))
+			m.say(v(0, 1.18, 0.155), v(0, 0, 0), "10c", 0.12, Color("f0d84a"))
 		"bigfork": # the world's second largest
 			m.size = v(1.6, 7.0, 0.9)
 			m.box(v(0, 0.2, 0), v(1.8, 0.4, 1.2), Color("8c897e"), 13)

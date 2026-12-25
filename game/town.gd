@@ -127,7 +127,7 @@ func build() -> Place:
 	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 42.0, 13.6, 0)
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
-	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. They've got a sort of crease along the top, like something under a blanket."})
+	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. There's a goat up there. He looks as if he knows something."})
 	for i in 24:
 		if absf(1.5 + i * 2.4 - 41) > 3.4: _rails.append(p.put("rail", 92.2, 1.5 + i * 2.4, 90))
 	for i in 3: p.put("crate", 91.6, 39.0 + i * 1.9, 0, {}, {"solid": true})
@@ -346,6 +346,7 @@ func settle() -> void:
 		var q := Doors.at(s, n)
 		p.things["door%d" % n].look = q[0]
 		if is_instance_valid(_under.get(n)): _under[n].visible = q[1] or s.rounds.sandbox.on()
+	for id: String in Signs.ALL: if p.things.has(id) and Signs.at(id) != "": p.things[id].look = Signs.at(id)
 	s.strays.settle()
 	for r: Node3D in _rails: r.visible = not s.past("lou") or s.rounds.sandbox.on() # Lou took it down
 	var extra: Dictionary = s.days.guests()
@@ -370,7 +371,7 @@ func settle() -> void:
 			p.remove("@" + who)
 			if not extra[who].is_empty():
 				var at := Vector3(extra[who][0], 0, extra[who][1])
-				if g.place == p and g.you.position.distance_to(at) < 1.1: at = p.nearest_free(g.you.position + (Vector3(1.5, 0, 0.6) if at.x >= g.you.position.x else Vector3(-1.5, 0, 0.6))) # not on top of you
+				if g.place == p and g.you and g.you.position.distance_to(at) < 1.1: at = p.nearest_free(g.you.position + (Vector3(1.5, 0, 0.6) if at.x >= g.you.position.x else Vector3(-1.5, 0, 0.6))) # not on top of you
 				add(Cast.THINGS[who][0], at.x, at.z, extra[who][2], {}, {"id": "@" + who, "name": who, "free": true, "s": extra[who][3] if extra[who].size() > 3 else 1.0})
 		elif extra[who].is_empty(): p.drop(who)
 		else: _stand(who, extra[who])
@@ -528,19 +529,32 @@ func chat(who: String) -> void:
 		return
 	if s.favors.aside(who): return
 	var l: Array = s.days.lines(who) if not s.rounds.sandbox.on() else Patter.lines(s, who)
-	var k := "%s%d%s" % [who, G.day + s.rounds.season.rested(), part()]
-	var i: int = _seen.get(k, 0)
-	_seen[k] = i + 1
 	if l.is_empty(): return
-	var line: Variant = l[i % l.size()]
-	await g.talk(line if line is Array else [[who, line]])
+	var k := "%s%d" % [who, G.day + s.rounds.season.rested()]
+	var had: Array = _seen.get_or_add(k, [])
+	var new := l.filter(func(q: Variant) -> bool: return not str(q) in had)
+	if new.is_empty(): # you've had all there is for today. Once, that's just a nod. After that you must want to hear it again
+		had.clear()
+		if p.folk.has(who):
+			Sound.play("pop", -16.0, 1.2)
+			g.bark((NODS.get(who, NODS[""]) as Array)[absi(hash(k)) % NODS.get(who, NODS[""]).size()], p.folk[who])
+			return
+		new = l
+	had.append(str(new[0]))
+	if had.size() >= l.size(): _seen[k + " all"] = true
+	await g.talk(new[0] if new[0] is Array else [[who, new[0]]])
+
+
+## What people do when you come by again, and they've already told you.
+const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still here!", "I've not thought of another one yet.", "Same as before, only later.", "Come back tomorrow. I'll have more.", "You've had my best one.", "Me again. No, that's you."],
+	"Cal": ["...zzz...", "...zzz... you again... zzz..."], "Mae": ["Mm."], "Sol": ["(a very quiet wave)", "(he points at his lips, then at a cushion)"], "Dotty": ["Hello again, dear. Or is it the first time?"], "Mavis": ["Lovely, dear.", "Pardon? Oh, you didn't say anything."],
+	"Dr. Lindqvist": ["I have no new results. I have an old cookie.", "You are still awake. I have written it down."], "June": ["I've nothing to add. It's a strong nothing."], "Reggie": ["One nods.", "(the hat goes up an inch)"], "Pim": ["NO COMMENT!", "I'm on a DEADLINE!"], "Doris": ["Hello again, dear."],
+	"Imani": ["HA! ...No, it was still that one."], "Burt": ["I've no complaints. I'm looking into it."], "Otis": ["Evening. Still."], "Lou": ["Yep.", "Trail's where it was."], "Vera": ["Shh. I'm nearly at a comma."], "Leon": ["(he waves. He goes under a bit)"], "Gil": ["Still twelve dollars!"]}
 
 
 ## Whether they've said everything they had for today, in the morning or since.
 func heard(who: String) -> bool:
-	var n := 0
-	for w: String in ["am", "pm", "eve"]: n += int(_seen.get("%s%d%s" % [who, G.day + s.rounds.season.rested(), w], 0))
-	return n >= s.days.lines(who).size()
+	return _seen.has("%s%d all" % [who, G.day + s.rounds.season.rested()]) or s.days.lines(who).is_empty()
 
 
 # ---------------------------------------------------------------- the hallway

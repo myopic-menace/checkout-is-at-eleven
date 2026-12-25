@@ -115,8 +115,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, calling, borrowed, harder, doorsteps]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "resting", "calling", "borrowed", "valley", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, resting, calling, borrowed, harder, doorsteps, valley]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -1797,8 +1797,8 @@ func calling() -> void:
 	for k_: String in Hobby.ALL: if not Cast.LOOKS.has(k_) or not Hobby.ADS.has(k_): check(false, "%s isn't anybody" % k_)
 	if g.place.folk.has("Walt"):
 		check(not g.story.favors.aside("Walt"), "nothing's said in passing till they've said today's piece")
-		var k_ := "Walt%d%s" % [G.day + g.story.rounds.season.rested(), "am"]
-		g.story.town._seen[k_] = 9
+		var k_ := "Walt%d all" % (G.day + g.story.rounds.season.rested())
+		g.story.town._seen[k_] = true
 		check(g.story.favors.aside("Walt") and int(G.flags.get("hobbies", {}).get("Walt", 0)) == 0, "and then it's about what's going on")
 		check(g.story.favors.aside("Walt") and int(G.flags.hobbies.Walt) == 1 and not g.story.favors.aside("Walt"), "and then it's about a ladder, and that's all for this morning")
 		G.flags.hobbies["Walt"] = 99
@@ -2330,3 +2330,70 @@ func unlike() -> void:
 	G.flags["unlike"] = {"day": int(G.flags.rested), "k": "sheep", "got": [], "done": false}
 	await frames(10)
 	check(g.place.things.keys().filter(func(id: String) -> bool: return id.begins_with("u_")) == ["u_sheep"] and not g.place.snow, "and yesterday's has all gone")
+
+
+## The hills through the machine at the edge of town, and the blanket, with everybody on it.
+func valley() -> void:
+	await jump("ask")
+	await frames(60)
+	await read_on()
+	g.play(Dime.new({}))
+	await frames(60)
+	var di := page() as Dime
+	di.at = Vector2(812, di.top(812.0) - 12.0)
+	await frames(60)
+	check(di.seen.is_empty(), "there's no goat till you've seen the rest")
+	for q: Array in [[610.0, 30.0], [1110.0, 190.0]]:
+		di.at = Vector2(q[0], di.top(q[0]) + q[1])
+		await frames(40)
+	check(di.seen.size() == 2, "a crease and a hem")
+	var way := Vector2(812.0, di.top(812.0) - 12.0) - di.at
+	while di.seen.size() < 3 and di.t < 60.0: # all the way there on the stick
+		way = Vector2(812.0, di.top(812.0) - 12.0) - di.at
+		stick((way / 60.0).limit_length(1.0))
+		await frames(1)
+	stick(Vector2.ZERO)
+	check(di.seen.has("goat"), "and then there's a goat")
+	await frames(330)
+	check(page() == null and g.busy == 0, "and that's your ten cents")
+	await jump("eleven_corners")
+	await frames(90)
+	await read_on()
+	var d: Eleven = g.story.dreams.eleven
+	await beside("corner0")
+	await press(JOY_BUTTON_A)
+	for i in 300:
+		if page() is Heave: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		else: await frames(5)
+	var h := page() as Heave
+	check(h != null and d.crew.size() == 1 and not d.crew[0].visible, "you've got hold of a corner, on your own")
+	if h == null: return
+	await frames(240)
+	check(h.k == 0.0, "it won't pull itself")
+	while is_instance_valid(h) and not h.ended and h.t < 40.0:
+		var was := h.k
+		var on := not h.heaving()
+		down(JOY_BUTTON_A, true)
+		await frames(1)
+		if on and is_instance_valid(h) and not h.heaving() and h.k > was: check(false, "pulling while they breathe does nothing")
+	down(JOY_BUTTON_A, false)
+	await frames(30)
+	check(d.crew.is_empty() or d.crew[0].visible, "and there's somebody behind you")
+	await read_on()
+	await frames(20)
+	check(G.did("eleven_corners:corner0") and d.crew.is_empty() and g.you.pose == "stand" and g.busy == 0, "one corner, and you're back on your feet")
+	await beside("corner1")
+	await press(JOY_BUTTON_A)
+	for i in 300:
+		if page() is Heave: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		else: await frames(5)
+	check(d.crew.size() == 3, "three of them, on the next")
+	await press(JOY_BUTTON_B) # and somebody who's had enough of pulling
+	await frames(10)
+	await pick("Skip")
+	await frames(60)
+	await read_on()
+	await frames(20)
+	check(G.did("eleven_corners:corner1") and g.busy == 0 and d.p.folk["Mr. Tuttle"].visible, "it can be skipped, and nobody's gone missing")

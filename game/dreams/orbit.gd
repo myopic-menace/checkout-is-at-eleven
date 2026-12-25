@@ -11,7 +11,7 @@ const WHO := ["The Comet", "The Satellite", "The Small Moon", "Somebody From Fur
 
 
 ## What they say to somebody else's breakfast.
-const WRONG := {0: {1: ["The Comet", "Ooh! No! It'd be all down my TAIL!"], 2: ["The Comet", "I can't carry that! I haven't got HANDS! I've got a TAIL!"]}, 1: {0: ["The Satellite", "Beep. (It's a no. It's a very brave no.)"], 2: ["The Satellite", "...Beep? (It's never been offered a doughnut. It's going to think about it for years.)"]},
+const WRONG := {0: {1: ["The Comet", "Ooh! No! It'd be all down my TAIL!"], 2: ["The Comet", "I can't carry that! I don't have HANDS! I've got a TAIL!"]}, 1: {0: ["The Satellite", "Beep. (It's a no. It's a very brave no.)"], 2: ["The Satellite", "...Beep? (It's never been offered a doughnut. It's going to think about it for years.)"]},
 	2: {0: ["The Small Moon", "But it's in a BOX. A box is ALL corners!"], 1: ["The Small Moon", "It WAS round. What have you done to it?"]}, 3: {0: ["Somebody From Further Out", "It is a very nice box. It is not what she is having."], 1: ["Somebody From Further Out", "I have had eggs. I was there for the first one."], 2: ["Somebody From Further Out", "I have come nine hundred years for this. It is not a doughnut."]}}
 
 
@@ -273,7 +273,7 @@ func _bev(_id: String) -> void:
 	await g.talk(["There's a line outside Room 7. It goes around the corner, and up.", "The diner's in there. All of it. It's come apart a bit, and it's going around an egg."])
 	g.cam_back()
 	await g.talk([["Bev", "There you are, hon! Grab a pad! Table two's been waiting since the ICE AGE, and that's not a joke, hon, I mean they ordered in it."], ["You", "How long have you been up here?"], ["Bev", "What time is it?"], ["You", "I don't think there is one."], ["Bev", "Then I'm still on shift."],
-		"She's got a pot in each hand. She hasn't got her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])
+		"She's got a pot in each hand. She doesn't have her feet on the floor. She hasn't noticed.", ["Bev", "They come in every morning. All the way from wherever. You can't not be OPEN."]])
 
 
 func _order(id: String) -> void:
@@ -284,8 +284,24 @@ func _order(id: String) -> void:
 
 func _blob(id: String) -> void:
 	Sound.play("vacuum", -6.0, 1.2)
-	g.bark({"blob0": "Shloop. The vacuum's never had coffee before. It's gone a bit bright around the eyes.", "blob1": "Shloop. IT FEELS GREAT. IT COULD DO THE STAIRS.", "blob2": "Shloop. It wants to know if you've ever really LOOKED at a carpet."}[id])
+	var before := clampi(so_many("orbit_coffee"), 0, 2)
+	g.bark(["Shloop. The vacuum's never had coffee before. It's gone a bit bright around the eyes.", "Shloop. It wants to know if you've ever really LOOKED at a carpet.", "Shloop. IT FEELS GREAT. IT COULD DO THE STAIRS."][before])
 	await g.wait(0.6)
+	if before == 2 and g.robot == null: await _all_go()
+
+
+## Three cups, in something with wheels.
+func _all_go() -> void:
+	var from := atan2(g.cart.position.z - you().z, g.cart.position.x - you().x)
+	var t := g.create_tween()
+	t.tween_interval(1.0)
+	t.tween_callback(Sound.play.bind("vacuum", -2.0, 1.6))
+	t.tween_method(func(k: float) -> void:
+		var a := from + k * TAU * 4.0
+		g._trail.assign([you() + Vector3(cos(a), 0, sin(a)) * (1.2 + sin(k * PI) * 1.6), you()]), 0.0, 1.0, 3.4).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	await t.finished
+	g.bark("It's stopped. It's got a headache. It's very sorry about the carpet thing.")
+	await g.wait(0.5)
 
 
 func _plates(_id: String) -> void:
@@ -320,7 +336,7 @@ func _table(_id: String) -> void:
 	await g.play(Sling.new({}))
 	Sound.play("ding", -4.0)
 	g.cam(_egg, 40.0)
-	await g.talk(["Ding, goes a very small bell, on the far side of breakfast.", ["Bev", "Hold on, hon. I've got a spoon for this."], "She holds it out over the edge, at arm's length. You can see around the back of the egg in it, upside down. It's a table for two.", "Somebody's asleep at it. They've got one enormous cheek on the menu. The other stool hasn't got anybody on it. It's got a coat on it, to save it.",
+	await g.talk(["Ding, goes a very small bell, on the far side of breakfast.", ["Bev", "Hold on, hon. I've got a spoon for this."], "She holds it out over the edge, at arm's length. You can see around the back of the egg in it, upside down. It's a table for two.", "Somebody's asleep at it. They've got one enormous cheek on the menu. The other stool doesn't have anybody on it. It's got a coat on it, to save it.",
 		["Bev", "...Oh, hon."], ["You", "They ordered for two."], ["Bev", "They said, we'll start when the other one gets here. They said, any minute."], "One stack's got a hat put over it, to keep it warm. The other one's gone."])
 	g.cam_back()
 	await g.talk(["Something comes sailing back round. It's the tip. It's a dime and a penny, and they're both from 1911.", ["Bev", "Well, somebody go and tell them it's on the house."]])

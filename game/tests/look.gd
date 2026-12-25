@@ -93,9 +93,10 @@ func _ready() -> void:
 		if f[2].begins_with("~"): spot = "@" + f[2].substr(1) # by somebody
 		if "," in f[2]: spot = Vector3(f[2].get_slice(",", 0).to_float(), 0, f[2].get_slice(",", 1).to_float())
 		await g.go(f[1], spot if f[2] != "by" else "in", 20.0)
-		if f[0] in ["lineup", "toe", "toesin", "dawn7", "ring", "listen"]: g.story.now.start.call() # what the step puts there itself
+		if f[0] in ["lineup", "toe", "toesin", "dawn7", "ring", "listen", "ninth", "slip", "glass", "water"]: g.story.now.start.call() # what the step puts there itself
 		g.ui.black.color.a = 0.0
 		if G.place == "town": g.story.town.settle()
+		if f[0] == "plan": g.story.now.start.call() # there's got to be somebody to hold them
 		g.story.show_goal()
 		g.story.running = true
 		if G.place == "town" and (G.flags.has("loose") or G.flags.has("sandbox")):
@@ -147,6 +148,9 @@ func _open(g: Game, what: String) -> void:
 			g.stage.zoom = 34.0
 			g.ui.say("You", "It walks two fingers along the top of the mesas. They go a very long way.")
 			for k in 30: await get_tree().process_frame
+		"dish": g.place.put("hw_dish", 27.4, 23.0, 45, {}, {"free": true, "s": 0.85}).position.y = -0.45
+		"news": g.story.days.hallway.settle(true)
+		"finger": g.place.put("hw_fingertip", Hallway.MID, Hallway.END + 0.2, 0, {}, {"free": true})
 		"seated": g.story.staff.sit_down()
 		"stray": g.story.strays.choose(g.story.dream().key)
 		"bag0", "bag1", "bag2", "bag3":
@@ -284,6 +288,21 @@ func _open(g: Game, what: String) -> void:
 			if th: th.level = 0.62
 		"pies": g.play(Pies.new({}))
 		"tugs": g.play(Tugs.new({}))
+		"dime", "dime_hem", "dime_crease":
+			var dm := Dime.new({})
+			g.play(dm)
+			if what != "dime": dm.at = Vector2(1112, 560) if what == "dime_hem" else Vector2(610, 380)
+			for k in 90: await get_tree().process_frame
+		"dime_goat":
+			var di := Dime.new({})
+			g.play(di)
+			for k in 60: await get_tree().process_frame
+			di.at = Vector2(812, di.top(812) - 12)
+			di.said = Dime.SIGHTS[2][3]
+			di.seen = {"crease": 0.0, "hem": 0.0, "goat": 0.0}
+		"dime_all":
+			g.play(Dime.new({"all": true}))
+			for k in 170: await get_tree().process_frame
 		"beam": g.play(Faraway.new({}))
 		"letters": g.play(Letters.new({"words": "COME IN CLIVE"}))
 		"stoke": g.play(Small3.Stoke.new({"head": "Forty winks"}))

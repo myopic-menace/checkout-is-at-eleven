@@ -63,7 +63,7 @@ func build() -> void:
 	sock(93.4, 24.0)
 	_said = ""
 	lines = {"@Vera": [[["Vera", "Don't talk to me, I'm nearly having an idea."]]], "@The Librarian": [[["The Librarian", "Shh."]], [["The Librarian", "Shh?"]]], "gap": ["There's a gap on the shelf. It's about one book wide. It's been dusted around."]}
-	fixes = {"@The Librarian": {"vacuum": [["The Librarian", "SHHHHHHHH."], "You've never been shushed that hard. Your hair's moved."], "duster": [["The Librarian", "Ah. AH. Ah... (it doesn't sneeze. It's got four hundred years of practice.)"]]}, "@Vera": {"iron": [["Vera", "Do the draft. No. Don't. It's meant to be rough. It's CALLED a rough draft."]]}}
+	fixes = {"@The Librarian": {"vacuum": [["The Librarian", "SHHHHHHHH."], "You've never been shushed that hard. Your hair's moved."], "duster": [["The Librarian", "Ah. AH. Ah... (it doesn't sneeze. It's had a lot of practice.)"]]}, "@Vera": {"iron": [["Vera", "Do the draft. No. Don't. It's meant to be rough. It's CALLED a rough draft."]]}}
 
 
 func after(id: String) -> void:

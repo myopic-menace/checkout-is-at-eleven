@@ -144,7 +144,7 @@ func _cal(_id: String) -> void:
 
 func _find(id: String) -> void:
 	Sound.play("rustle")
-	await g.talk({"find0": ["It's a flashlight. It's on. It's been on the whole time, all on its own, reading a comic."], "find1": ["It's a cheese sandwich. It's in a bag. It's got a label on. \"CAL. EMERGENCY.\"", ["Cal", "(a long way off) Is it an EMERGENCY?"], "There's a stub of pencil in with it, worn right down, and a page off a motel notepad.", "\"11. All right. Sit down. Five minutes. C.\""], "find2": ["It's a marshmallow. It's asleep. You tuck it in your top pocket.", "It snores. It's about the size of a snore that you'd get from a marshmallow."],
+	await g.talk({"find0": ["It's a flashlight. It's still on. It's all on its own, and it's reading a comic. It's got as far as the last page, and it doesn't want it to end."], "find1": ["It's a cheese sandwich. It's in a bag. It's got a label on. \"CAL. EMERGENCY.\"", ["Cal", "(a long way off) Is it an EMERGENCY?"], "There's a stub of pencil in with it, worn right down, and a page off a motel notepad.", "\"11. All right. Sit down. Five minutes. C.\""], "find2": ["It's a marshmallow. It's asleep. You tuck it in your top pocket.", "It snores. It's about the size of a snore that you'd get from a marshmallow."],
 		"find3": ["It's a bear. He's had one ear sucked flat. He looks at you as if you've come about something else, and he's too polite to say.", ["Cal", "BARNABY?"], "It's the only time you've ever heard him wake up. It's for about a second."]}[id])
 
 
