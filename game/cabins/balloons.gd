@@ -271,7 +271,7 @@ func _pin(_id: String) -> void:
 	await g.talk([["The Pin", "Hello. I've brought a card. It says HI. I did it in big letters, so people could read it from a long way off. They mostly are."], ["You", "You're a pin."], ["The Pin", "I've never POPPED anybody! I've never even LEANED on anybody! I just like parties! I can hear them from my cushion!"],
 		["The Pin", "I got as far as the gate, last time. Somebody said \"eek\". It was a very quiet \"eek\". They were being nice about it."]])
 	var i := await g.ask("The Pin", "Should I go? I can go.", ["\"What are you good at?\"", "\"You could stand near me.\"", "\"Did you know the banner's on the floor?\""])
-	await g.talk([["The Pin", ["Notices. I'm VERY good at notices. I once held up a lost cat for a year. They found him. I felt awful, I'd got to like him.", "Near you? How near? ...This near? Oh, that's very near.", "It's on the FLOOR? With all the people it's got to say hi to?"][i]], "You both look at the banner. It's in a heap. A balloon tried it earlier. A balloon doesn't have anything to push with."])
+	await g.talk([["The Pin", ["Notices. I'm VERY good at notices. I once held up a lost cat for a year. They found him. I felt awful, I'd gotten to like him.", "Near you? How near? ...This near? Oh, that's very near.", "It's on the FLOOR? With all the people it's got to say hi to?"][i]], "You both look at the banner. It's in a heap. A balloon tried it earlier. A balloon doesn't have anything to push with."])
 
 
 func _banner(_id: String) -> void:

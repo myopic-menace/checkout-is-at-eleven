@@ -73,6 +73,13 @@ const LIGHT := [["Light the candle.", "Hum something.", "Stand behind the ice ma
 	["You light it. They both lean in to look at it. It's a perfectly ordinary candle. They look for some time.", "You do the only one you know. It's from the radio, and it's for carpets. They sway.", "You stand behind the ice machine. You can hear them not saying anything. It's a very good one, as they go."]]
 const BILL := [["Give it to {a}.", "Give it to {b}.", "Say it's on the motel."],
 	["{a} gets to it first. {b} had a hand on it too. Nobody's let go. That'll do for a bill.", "{b} pays, in quarters, slowly, so it takes longer. {a} helps count. They lose their place on purpose.", "They'd like to argue about it, and there's nothing to argue about. They thank you. They leave a tip each, and each says it's from the other."]]
+## Every other time. By then they've got ideas of their own about who's looking after who.
+const DISH_2 := [["Something with a lid on it.", "Toast.", "The last of the pie."],
+	["Nobody lifts the lid. \"Let's not know yet,\" says {a}. They have the crackers, and look at it.", "{a} butters {b}'s. {b} butters {a}'s. It takes twice as long, and it's the wrong amount on both.", "There's one piece, and two forks. They get down to one bite, and stop. It's still there now. You're not to touch it."]]
+const ICE := [["Bow, as if it was planned.", "Say it was thunder.", "Bring them some ice."],
+	["They clap. The ice machine does it again. It doesn't need encouraging.", "\"Then we'd better stay here till it's over,\" says {b}. There isn't a cloud. Nobody's going to bring that up.", "You put it in a bucket, with a towel over it. There's nothing in there but ice. {a} says it's a very good year."]]
+const CHAIR := [["Sit down.", "Take it back inside.", "Put the towel on it."],
+	["You've been on your feet since nine. {a} pours. {b} does your napkin. They get all the corners wrong. You don't say a word.", "You take it in. When you come out there's another one. They've both got very straight faces.", "\"It's the towel's night off, too,\" says {a}. When you look around it's been folded into a swan. It isn't a good swan. It's had two people at it."]]
 
 
 func _init(b_: Between) -> void: b = b_
@@ -187,9 +194,12 @@ func _table(q: Dictionary, k: String) -> void:
 	await b.g.talk(_say(["It's the same table. You keep it behind the ice machine, now. You know which leg to fold the napkin under." if times > 0 else "You find a table. You find a cloth, or a pillowcase. You've got a towel over one arm. You've ALWAYS got a towel over one arm."], k, o))
 	var head := ["What's on the tray?", "It's gone quiet. It's a nice quiet, but it's quiet.", "They both ask for the bill, at the same time."]
 	var three := [DISH, LIGHT, BILL]
+	if times % 2 == 1:
+		head = [head[0], "The ice machine drops its ice, all at once. Everybody jumps.", "There's a third chair at the table. There wasn't before."]
+		three = [DISH_2, ICE, CHAIR]
 	for n in 3:
 		var i := await b.g.ask("You", head[n], _say(three[n][0], k, o))
-		if n == 1 and i == 0: Sound.play("pop")
+		if three[n] == LIGHT and i == 0: Sound.play("pop")
 		await b.g.talk(_say([three[n][1][i]], k, o))
 	await b.g.talk(_say(LAST[times % LAST.size()], k, o))
 	b.nudge(q, 1, b.fill("{a} and {b} had a table for two, outside, in this weather. It's still there. So were they, till four.", k, o))

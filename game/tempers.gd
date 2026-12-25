@@ -40,7 +40,7 @@ const ALL := {
 	"bag": {"love": "quiet", "hate": "plain",
 		"pals": ["Zzz. {b}'s all right. Zzz. {b} lay down on the next bit of path. Zzz. Good path.", "Zzz. Barnaby likes {b}. Zzz. He doesn't like everyone. Zzz."],
 		"row": ["Zzz. {b} STEPPED on me. Zzz. Said \"sorry, rug\". Zzz.", "Zzz. Tell {b} I'm turning over. Zzz. The OTHER way."],
-		"sweet": ["Zzz. {b}. Zzz. (He's smiling. He's saved a bit of the pillow.)", "Zzz. {b} put a blanket on me. Zzz. I'd got one. Zzz. I've got two. Zzz. I'm never getting up."],
+		"sweet": ["Zzz. {b}. Zzz. (He's smiling. He's saved a bit of the pillow.)", "Zzz. {b} put a blanket on me. Zzz. I had one. Zzz. I've got two. Zzz. I'm never getting up."],
 		"yes": ["Zzz. (He nods. It might only be his head. It's a very friendly nod.)", "Zzz. Yeah. Zzz. Send {b} over. Zzz. There's room."], "no": ["Zzz. Too many words. Zzz. One of them had corners.", "Zzz. (He's pulled the hood up.)"]},
 	"dog": {"love": "quiet", "hate": "plain", "heart": false,
 		"pals": ["{B} DROPPED A SANDWICH. ON PURPOSE. {B} IS THE BEST ONE.", "{B} THROWS IT. I BRING IT. {B} THROWS IT AGAIN. NOBODY HAS EVER UNDERSTOOD ME LIKE THIS."],
@@ -54,7 +54,7 @@ const ALL := {
 		"yes": ["Two sugars. Well. I suppose one can't be at odds with two sugars.", "How sensible you are, dear. I'll take the cup around to them."], "no": ["Is that a joke, dear? I'm sure it's very good. I'm sure it's in the delivery.", "I don't follow. Was the bishop in the bath?"]},
 	"luggage": {"love": "quiet", "hate": "plain",
 		"pals": ["{b} asked how long I was staying. I said, \"Ages!\" I've never SAID that before!", "We swapped labels, me and {b}. I'm going to {b}'s house by mistake. I can't wait."],
-		"row": ["{b} said I'd got one foot out of the door. It was only the front one!", "I waved, and {b} looked at the bus. I KNOW what that means. I invented it."],
+		"row": ["{b} said I had one foot out of the door. It was only the front one!", "I waved, and {b} looked at the bus. I KNOW what that means. I invented it."],
 		"sweet": ["I unpacked a CARDIGAN. {b} said it was cold out, and I had one, and it was in a DRAWER.", "I missed three buses. {b} was telling me something. I don't know what. There were three buses' worth."],
 		"yes": ["You didn't ask me when I'm leaving. ...I'll go and find {b}. I'll WALK there.", "It's nice, isn't it? Stopping. I'll go and stop next to {b}."], "no": ["Yes. Yes, you're right. Is that my taxi?", "I'll think about it on the way. I don't know the way to what."]},
 	"phones": {"love": "plain", "hate": "quiet", "heart": false,
@@ -206,7 +206,7 @@ const STAYED := {
 	"pals": ["{a} and {b} said goodbye for an hour. One of them was only going to the diner.", "{a} and {b} have shaken on it. Nobody's said on what. It's a very long handshake.", "{b} has been given {ta} to look after till next time. {a} has gone back twice to check on it."],
 	"sweet": ["{a} said, \"Well.\" {b} said, \"Well.\" They've both said it four times now, and nobody's moved.", "{a} stood in the lot and waved to {b} until it was dark, and then waved a flashlight."],
 	"row": ["{a} didn't say goodbye to {b}. {a} walked past three times, not saying it.", "{b} hoped {a} would have a pleasant week. It was the way it was hoped."],
-	"new": ["{a} and {b} never did get talking. They've each asked Nell who the other one was.", "{a} nodded to {b} on the last day. It was a good nod. There's something to build on.", "{b} borrowed a pen from {a}. That'll have to be given back, some day.", "{a} said \"see you\" to {b}, and then went and looked in the mirror, to check who'd said it."]}
+	"new": ["{a} and {b} missed each other by a door, all week. They've each asked Nell who the other one was.", "{a} nodded to {b} on the last day. It was a good nod. There's something to build on.", "{b} borrowed a pen from {a}. That'll have to be given back, some day.", "{a} said \"see you\" to {b}, and then went and looked in the mirror, to check who'd said it."]}
 
 const END := {
 	"pals": ["{a} and {b} have booked the same week next year. They've booked the same ROOM. They haven't thought it through.", "{a}'s bus came. {b} got on it by mistake, talking.", "{a} and {b} shake hands. All eleven parts. The bus waits.", "{a} has given {b} {ta}. {b} has given {a} {tb}. They both think they got the better deal."],
@@ -215,7 +215,7 @@ const END := {
 	"new": ["{a} said \"bye, then\" to {b}. {b} was so surprised, it came out as \"thank you\".", "{a} and {b} never did get talking. They both waved, though. They both thought the other one started it.", "{b} left {a} half a packet of crackers. There wasn't a note. It was just \"from 6\".", "{a} held {b}'s bag for a second while the driver found his keys. They've both been standing up straighter since.", "{a} and {b} got in line for the bus, and each of them said the other one was first. The bus is running late.", "{b} asked {a} what the time was. {a} told them. It went very well."]}
 
 const PAPER := {
-	"row": ["{A} AND {B} NOT SPEAKING. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: there's a bend in it. {b} blames {a}."],
+	"row": ["{A} AND {B} NOT SPEAKING. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: there's a bend in it. {b} blames {a}.", "{A} CROSSES LOBBY TO AVOID {B}. {b} was crossing it to avoid {a}. They met in the middle."],
 	"pals": ["{A} AND {B} SEEN LAUGHING. Cause unknown. It may have been a goose.", "SECRET CLUB NOT VERY SECRET, SAYS {A}, IN HAT.", "{B} TEACHES {A} TO WHISTLE. Letters, page two. Complaints, pages three to eleven."],
 	"sweet": ["{A} AND {B}: \"WE'RE JUST LOOKING AT THE PARKING LOT.\" Third night running.", "TWO CUPS, ONE SAUCER. {a} and {b} have no comment, and they had it at the same time.", "ICE MACHINE EMPTY. {a} and {b} keep meeting at it."],
-	"new": ["{A} SAYS \"MORNING\" TO {B}. More as we get it.", "TWO GUESTS NEARLY TALK. {a} was going to. So was {b}."]}
+	"new": ["{A} SAYS \"MORNING\" TO {B}. More as we get it.", "TWO GUESTS NEARLY TALK. {a} was going to. So was {b}.", "{B} HOLDS DOOR FOR {A}. It was held very nicely. The door has no comment.", "ONE EMPTY STOOL BETWEEN {A} AND {B} AT BREAKFAST. Stool hopeful."]}

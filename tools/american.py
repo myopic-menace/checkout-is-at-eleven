@@ -85,6 +85,8 @@ def right(q):
     return AROUND.sub(lambda m: like(m.group(0), "around"), t)
 
 
+torn = [f for f in glob.glob("game/**/*.gd", recursive=True) + glob.glob("tools/*") if any(l.startswith(("<<<<<<" "< ", ">>>>>>" "> ")) for l in open(f, errors="replace"))]
+if torn: sys.exit("Two versions of it, half joined: " + ", ".join(torn))
 bad = 0
 for f in sorted(glob.glob("game/**/*.gd", recursive=True)):
     if "/tests/" in f: continue
