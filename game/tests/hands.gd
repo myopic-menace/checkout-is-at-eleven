@@ -1788,6 +1788,12 @@ func calling() -> void:
 		if not Cast.LOOKS.has(q[3]) or q[1] < 1 or q[2] >= g.story.favors.of(q[0]).steps.size() or q[1] > q[2]: check(false, "nobody can ever say \"%s\"" % q[4])
 	G.flags["favors"] = {"pim": {"n": 1}}
 	g.story.town.settle()
+	G.flags["box_pick"] = "jars" # what goes in the box comes out of it
+	g.story.rounds.trouble.deal()
+	check(G.flags.trouble.k == "jars" and G.flags.trouble.mine and not G.flags.has("box_pick"), "what's put in the box is what goes wrong")
+	G.flags.erase("trouble")
+	G.flags.erase("troubles")
+	for k_: String in Trouble.ALL: if not load("res://favors/box.gd").OWN.has(k_): check(false, "nobody owns up to the %s" % k_)
 	for k_: String in Hobby.ALL: if not Cast.LOOKS.has(k_) or not Hobby.ADS.has(k_): check(false, "%s isn't anybody" % k_)
 	if g.place.folk.has("Walt"):
 		check(not g.story.favors.aside("Walt"), "nothing's said in passing till they've said today's piece")
