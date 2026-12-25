@@ -6,7 +6,7 @@ extends RefCounted
 ## What's said about it first thing, what it says in the notes, and what's said when it's done.
 const ALL := {
 	"tune": ["Somebody's been at the road in the night. It's got notes on it.", "The road's got a tune in it, if you walk on it right", "That's the one. The whole street's humming it. The street sweeper's going to be late."],
-	"balls": ["There are three balls out there the size of armchairs. Whatever's throwing them wants them back.", "Three very big balls want knocking into the pool", "That's all three. Somewhere a long way off, something wags."],
+	"balls": ["There are three balls out there the size of armchairs. Whatever's throwing them wants them back.", "Three very big balls need knocking into the pool", "That's all three. Somewhere a long way off, something wags."],
 	"snow": ["It's snowed. Only here. You can see where it stops.", "There's snow enough for a snowman. Roll three balls till they're big", "He's got a hat. Nobody gave him a hat. He'll be gone by the morning, and he's all right about it."],
 	"doors": ["There are four doors in town that weren't there yesterday. They don't go in anywhere. They go to each other.", "Four doors have turned up. Go through both pairs", "That's both of them. You've been to the far end of town twice, and you've only walked home."],
 	"dominoes": ["There's a line of dominoes down the middle of the street. Nobody's going near it. Everybody's looking at you.", "The street's full of dominoes. Knock the first one", "All down. Four people clap, and a fifth says it was the wind."],
@@ -14,7 +14,7 @@ const ALL := {
 	"calls": ["There's a telephone ringing in the street. The one in the lot says it isn't him.", "There's a phone ringing somewhere in the street", "It's stopped. The booth's gone, and there's a dry patch where it was."],
 	"moon": ["The moon's in the parking lot. It's got its eyes open. It says it can't settle.", "The moon's in the parking lot, and it can't settle", "Up it goes. It'll be early tonight."],
 	"pancake": ["There's a pancake in the road. It's thirty feet round, and it's got a lot of give.", "There's a very big pancake in the road. Bounce on it, higher and higher", "Four in a row. You could see your room. You could see the moon's bald patch."],
-	"sheep": ["There's a line of sheep in the lot. They say they can't get to sleep till somebody's counted them.", "Some sheep in the parking lot want counting", "They write it down, and lie down, and that's them."]}
+	"sheep": ["There's a line of sheep in the lot. They say they can't get to sleep till somebody's counted them.", "Some sheep in the parking lot need counting", "They write it down, and lie down, and that's them."]}
 const PAY := 4.0
 const NOTES := [1.0, 1.122, 1.26, 1.335, 1.498, 1.682, 1.888, 2.0]
 const TUNE := [0, 2, 4, 2, 5, 4, 2, 1, 3, 2, 0]

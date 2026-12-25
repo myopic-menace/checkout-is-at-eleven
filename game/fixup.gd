@@ -9,12 +9,12 @@ var yarn := Yarn.new()
 ## id: [what it's called, how much, what has to be done first, what Walt's written, what he's written since, where to stand and look at it]
 const JOBS := {
 	"sign": ["The sign", 8, "", "It says we've no room. We've always no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
-	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Wants digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
+	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Needs digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
 	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come around to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
 	"cabin1": ["Cabin A", 14, "", "There's four cabins over the road, boarded up since '74. Under the boards there's a perfectly good cabin. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
 	"fire": ["A fire pit", 15, "cabin1", "For the evenings. You get a fire, you get folks sitting around it. You get folks sitting around it, you get stories.", "One story a night. That's not a rule. It's just how long the wood lasts.", Vector3(65.6, 0, 55.6)],
 	"diner": ["The diner's other half", 18, "", "Bev's only ever run half of it. There's a pie case under a sheet. I looked. The pies looked back.", "Three new things on the menu. I had the spaghetti. They had to let me out lengthways.", Vector3(66, 0, 31.4)],
-	"pool": ["The pool", 22, "", "Wants scrubbing, and lamps in. It's got a tide mark and I don't want to know whose.", "You can see the bottom. The bottom waved.", Vector3(32, 0, 28.6)],
+	"pool": ["The pool", 22, "", "Needs scrubbing, and lamps in. It's got a tide mark and I don't want to know whose.", "You can see the bottom. The bottom waved.", Vector3(32, 0, 28.6)],
 	"lights": ["Lights over the lot", 16, "sign", "Strings of them, wall to wall. So folks can find their own feet.", "Four hundred bulbs. One's always out. It's never the same one.", Vector3(30, 0, 19)],
 	"cabin2": ["Cabin B", 24, "cabin1", "Same again. The roof's got a tree through it. The tree's been paying.", "We came to an arrangement with the tree.", Vector3(63, 0, 54.6)],
 	"counter": ["The breakfast counter", 26, "diner", "Six more stools and Bev needs hands. Not mine. I've seen what I do to toast.", "It gets busy first thing. Bev says come and hand out plates, once a day, for tips.", Vector3(64.6, 0, 31.2)],
@@ -148,7 +148,7 @@ func _first() -> void:
 		await g.talk([["Walt", "It makes out we've no room. We've always got room. I'd like it to say there's a bit."]])
 	if await g.ask("Walt", "Eight dollars, and I'll do the ladder.", ["Go on, then. ($8)", "Not just now."], 1) != 0: return
 	await mend("sign")
-	await g.talk([["Walt", "That's what a tip's for. There's plenty more wants doing. I'm writing you a list."]])
+	await g.talk([["Walt", "That's what a tip's for. There's plenty more needs doing. I'm writing you a list."]])
 
 
 func walt() -> bool:
@@ -246,7 +246,7 @@ const SAID := {
 	"cabin1": [["Walt", "Boards are off. There was a kettle on in there. Still warm."], ["Walt", "I had a letter this morning. \"Dear Sir. Is it true you have cabins. I am rather tall. Yours, a Lighthouse.\""], ["You", "A lighthouse?"], ["Walt", "It's enclosed a deposit. In herring."], "There's somebody in Cabin A. You can go in whenever you like, and there's a dream in there to do."],
 	"cabin2": [["Walt", "The tree's moved to the back. It asked for a room with a view, and I said, \"You ARE the view.\""], ["Walt", "Fellow's checked in already. Bronze. He's very well turned out, but he will keep pointing at me."]],
 	"cabin3": [["Walt", "Third one's done. I had to stop at the end of the path. The guest was on red."], ["You", "The guest was what?"], ["Walt", "You'll see. Don't cross on amber. It gets upset."]],
-	"cabin4": [["Walt", "That's the lot. That's all four. I'd got so used to the boards I said good morning to where they were."], ["Walt", "There's somebody in D. I said, \"Anybody there?\" and it said, \"There.\" So that's settled."]],
+	"cabin4": [["Walt", "That's everything. That's all four. I'd got so used to the boards I said good morning to where they were."], ["Walt", "There's somebody in D. I said, \"Anybody there?\" and it said, \"There.\" So that's settled."]],
 	"fire": [["Walt", "Logs, stones, matches. Wants an evening, a fire does. It's shy in the daylight."], ["Walt", "Sit down by it when your rooms are done. Somebody'll start talking. Somebody always does."]],
 	"diner": [["Bev", "Would you LOOK at it. I'd forgotten there was a window at that end. I'd forgotten there was an END."], ["Bev", "That case has been shut since my mother. I've put three new things on the menu, hon. I wouldn't drive after them."]],
 	"counter": [["Bev", "Stools! Now I've got twice the customers and the same two hands."], ["Bev", "Ring that bell on the counter if you want to help with the rush. Once a day. Pies up, coffee right, eggs down, toast left. Don't think. If you think, you're lost."]],

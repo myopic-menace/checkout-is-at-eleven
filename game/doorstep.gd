@@ -437,7 +437,7 @@ func _fit(n: Node3D) -> float:
 
 func _helper(q: Dictionary) -> void:
 	_stand()
-	await g.talk([_says("I've done it. I thought I'd save you the bother. I've done the lot."), "You look in. The bed's made, with the lamp in it. The towels have been folded into something. It might be a swan. It might be a warning."])
+	await g.talk([_says("I've done it. I thought I'd save you the bother. I've done them all."), "You look in. The bed's made, with the lamp in it. The towels have been folded into something. It might be a swan. It might be a warning."])
 	var i := await g.ask(who(), "Well? You can be honest.", ["It's the best I've ever seen.", "You've made the bed on top of the lamp.", "Is that a swan?"])
 	await g.talk([_says(["I KNEW it. I've been wasted on the other thing.", "He looked tired.", "It's a towel. You're thinking of a different towel."][i]), _says("I've started on the dream, too. There's only a couple of things left. I couldn't reach them.")])
 	q["jobs"] = 2
