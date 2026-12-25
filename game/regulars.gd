@@ -238,11 +238,18 @@ func _remark(dt: float, left: float) -> void:
 		_way.n += 1
 
 
+## Where to go next, following somebody. If they've doubled back and come right past you, you don't go all the way around after them.
+static func short_cut(trail: Array, from: Vector3) -> Array:
+	for i in range(trail.size() - 1, 0, -1): if trail[i].distance_to(from) < 1.1: return trail.slice(i)
+	return trail
+
+
 func _leading(dt: float) -> bool:
 	if not is_instance_valid(_with) or not g.place.things.has("r_place"): return false
 	var at := g.you.position * Vector3(1, 0, 1)
 	var from := _with.position * Vector3(1, 0, 1)
 	if _trail.is_empty() and at.distance_to(from) < 3.0 or not _trail.is_empty() and _trail[-1].distance_to(at) > 0.3: _trail.append(at)
+	_trail.assign(short_cut(_trail, from))
 	var p := _with as Person
 	var going := false
 	_remark(dt, from.distance_to(_where()))

@@ -45,8 +45,24 @@ func _lights(dt: float) -> void:
 	print("LOOK ", G.step_id, " ", G.place, ": it's pitch dark, saying \"", g.ui.talk_text.text.left(60) if g.ui.talk.visible else "", "\"")
 
 
+## The picture goes with whoever's walking.
+var _lost := 0.0
+func _follows(dt: float) -> void:
+	if not g.playing or g.busy > 0 or g.you == null or g.you.speed < 0.5 or g.stage.watch == null or not is_instance_valid(g.stage.watch):
+		_lost = 0.0
+		return
+	_lost += dt
+	var k := "%s left behind" % G.step_id
+	if _lost < 1.0 or said.has(k): return
+	said[k] = true
+	_lost = 0.0
+	var at := g.stage.to_screen(g.you.position) / g.stage.size
+	print("LOOK ", G.step_id, " ", G.place, ": the picture stayed behind, on ", g.stage.watch.name, ", and you're at ", at.snappedf(0.01), " of it")
+
+
 func _process(dt: float) -> void:
 	_lights(dt)
+	_follows(dt)
 	var l: Array = Mini.noted if Mini.noted != null else []
 	Mini.noted = []
 	var now := {}
