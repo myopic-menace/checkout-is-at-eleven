@@ -54,7 +54,7 @@ const FACTS := [
 	["How does a bee tell the others where the flowers are?", ["It does a dance.", "It leaves a note.", "It's a secret."], 0, "It dances. The better the flowers, the longer the dance. I've known people like that."],
 	["How many hearts has an octopus got?", ["One.", "Three.", "One in each leg."], 1, "Three. And it's still shy."],
 	["What are a wombat's droppings shaped like?", ["Cubes.", "Commas.", "Wombats."], 0, "Cubes. They stack them. They're very proud."],
-	["What's the longest anybody's stayed awake for an experiment at school?", ["Four days.", "Eleven days.", "Till the bus came."], 1, "Eleven days, in 1964. Then he slept for fourteen hours and got up for a wee."],
+	["What's the longest anybody's stayed awake for an experiment at school?", ["Four days.", "Eleven days.", "Till the bus came."], 1, "Eleven days, in 1964. Then he slept for fourteen hours, and got up to go to the bathroom. They wrote that down too."],
 	["Which of these is a berry?", ["A strawberry.", "A raspberry.", "A banana."], 2, "The banana. The other two have just got good publicity."],
 	["What's Scotland's national animal?", ["The unicorn.", "The haggis.", "The midge."], 0, "The unicorn. They're not extinct. They're just very good at it."],
 	["How does a sea otter sleep?", ["Holding hands.", "In a tree.", "It doesn't, it's a teacher."], 0, "Holding hands, so nobody drifts off. Well. So nobody drifts OFF."],

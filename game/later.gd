@@ -94,14 +94,14 @@ func _seven(_id: String) -> void:
 
 
 func _vera(_id: String) -> void:
-	await g.talk([["Vera", "I've FINISHED it! It's nine pages!"], ["You", "It was four hundred."], ["Vera", "It was mostly weather. It turns out it's just somebody walking home, and somebody who's left a light on. That's the whole BOOK!"], ["Vera", "This was in the drawer, where the paperback used to be. It rustles."]])
+	await g.talk([["Vera", "I've FINISHED it! It's nine pages!"], ["You", "It was four hundred."], ["Vera", "It was mostly weather. It turns out it's just somebody walking home, and somebody who's left a light on. That's the whole BOOK!"], ["Vera", "I've been using this to hold it down. I don't think I need to. You have it. It rustles."]])
 	g.give("globe_library")
 	g.tip(9.0)
 	await g.talk([["Vera", "The funny thing is, I don't remember making her up. The one who's walking. I think I just heard her go by."]])
 
 
 func _mavis(_id: String) -> void:
-	await g.talk([["Mavis", "I've got my ears in! I put them in specially! I can hear EVERYTHING!"], ["You", "What's it like?"], ["Mavis", "There's a FRIDGE, dear. It's been humming all this time, and it's lovely, and nobody TOLD me."], ["Mavis", "This was in the tea caddy. It's a bit flat, but I won't say."]])
+	await g.talk([["Mavis", "I've got my ears in! I put them in specially! I can hear EVERYTHING!"], ["You", "What's it like?"], ["Mavis", "There's a FRIDGE, dear. It's been humming all this time, and it's lovely, and nobody TOLD me."], ["Mavis", "I thought it was ALL the fridge, but some of it was this, in with the tea. It's flat, dear. I haven't said."]])
 	g.give("globe_choir")
 	g.tip(7.77)
 	await g.talk([["Mavis", "That one on the bottom, though. The low one. He knew all the words. I don't think there's anybody left alive that knows all the words."]])
