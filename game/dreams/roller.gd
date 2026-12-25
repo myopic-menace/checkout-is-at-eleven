@@ -26,9 +26,9 @@ func steps() -> Array:
 		{"id": "june", "goal": "Find June", "sub": "By the rail, with a notebook.", "at": "@June", "do": _june},
 		{"id": "glitter", "goal": "Clear the rink", "sub": "The mirror ball's been molting.", "at": ["glitter0", "glitter1", "glitter2"], "tool": "vacuum", "do": _glitter, "no": {"duster": "Now it's on the duster. Now it's on you. It's on everything. It's for life.", "spray": "Wet glitter. You've made it angry.", "iron": "It's bonded. You're going to have to say that was on purpose."}},
 		{"id": "hoops", "goal": "Skate through eight hoops", "sub": "Push off, and let it carry you.", "start": _on, "live": _hoops, "bot": _hoop, "arrow": func() -> Vector3: return _hoop() + Vector3(0, 4.2, 0), "do": _hooped},
-		{"id": "slow", "goal": "Get June to skate", "at": "@June", "do": _ask},
+		{"id": "slow", "goal": "Get June to skate", "sub": "She knows an awful lot about it, for somebody holding the rail.", "at": "@June", "do": _ask},
 		{"id": "pair", "goal": "Stay with June", "sub": "It's a couples' skate. Keep close.", "start": _on, "live": _pair, "bot": func() -> Vector3: return at("@June"), "arrow": func() -> Vector3: return at("@June") + Vector3(0, 2.6, 0), "do": _paired},
-		{"id": "marks", "goal": "See what the judges say", "at": "@The Judges", "do": _marks},
+		{"id": "marks", "goal": "See what the judges say", "sub": "She says she doesn't mind. She's said it three times.", "at": "@The Judges", "do": _marks},
 		{"id": "bed", "goal": "Make the bed", "sub": "Middle of the rink. It's on wheels.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 

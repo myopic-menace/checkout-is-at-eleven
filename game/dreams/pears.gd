@@ -21,7 +21,7 @@ func steps() -> Array:
 		{"id": "tags", "goal": "Get the price tags off", "sub": "They tickle. Something with feathers.", "at": ["tag0", "tag1", "tag2", "tag3", "tag4"], "tool": "duster", "do": _tag, "no": {"vacuum": "It takes the number off. Now it's priceless, and that's dearer.", "spray": "Now it's a WET $9.", "iron": "Nice and flat. Still nine dollars."}},
 		{"id": "wind", "goal": "Catch what's coming down", "sub": "Without the tags on, they've all let go at once.", "at": "basket", "verb": "Pick it up", "do": _wind},
 		{"id": "boing", "goal": "Get up to the big one", "sub": "She's at the end of the long branch. Pears are bouncier than they look.", "at": "bouncer", "verb": "Bounce", "do": _up},
-		{"id": "grand", "goal": "Talk to The World's Largest Pear", "at": "@The Largest Pear", "do": _grand},
+		{"id": "grand", "goal": "Talk to The World's Largest Pear", "sub": "She's been up here the longest. She'll have a view.", "at": "@The Largest Pear", "do": _grand},
 		{"id": "share", "goal": "Take them each a slice", "sub": "Quick, now. She's only perfect for ten minutes.", "at": GUESTS, "verb": "Have some", "start": _guests, "do": _slice},
 		{"id": "free", "goal": "Take Gil his", "sub": "He's standing behind his stall. There's one tag left.", "at": "@Gil", "do": _free},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's under the tree. There's no charge.", "at": "bed", "verb": "Make it", "do": _bed}]

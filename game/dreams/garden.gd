@@ -87,7 +87,8 @@ func _crowd() -> void:
 		var r := 11.0 + (i % 3) * 1.6
 		var q := POT + Vector3(cos(a) * r, 0, sin(a) * r)
 		if q.distance_to(Vector3(42, 0, 21)) < 5.0: continue
-		add("d_sprout", q.x, q.z, rad_to_deg(atan2(POT.x - q.x, POT.z - q.z)), {"n": i}, {"id": "crowd%d" % i if i else "crowd0", "name": "Somebody in the crowd", "free": true, "look": ["\"I've come straight from the bath,\" it says. \"I'm a salad.\"", "\"Is it soup? I LOVE soup. I've BEEN soup.\"", "\"Shh! She's going to SAY something!\""][i % 3]})
+		add("d_sprout", q.x, q.z, rad_to_deg(atan2(POT.x - q.x, POT.z - q.z)), {"n": i}, {"id": "crowd%d" % i if i else "crowd0", "name": "Somebody in the crowd", "free": true, "look": ["\"I've come straight from the bath,\" it says. \"I'm a salad.\"", "\"Is it soup? I LOVE soup. I've BEEN soup.\"", "\"Shh! She's going to SAY something!\"", "\"I got here at DAWN,\" it says. \"I get everywhere at dawn. I'm a mushroom.\"", "\"Down in front!\" It's a leek. It's been asked to sit down twice.", "\"I was nearly a pickle,\" it says. It doesn't want to talk about it.",
+			"It's brought a cushion, and a flask, and a small sprout who needs the bathroom.", "\"She did my cousin with NUTMEG,\" it says. It has to stop for a second."][i % 8]})
 
 
 func tick(dt: float) -> void:
