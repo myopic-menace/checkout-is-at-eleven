@@ -177,7 +177,7 @@ func _ask(key: String, options: Array, n: Node3D = null) -> bool:
 	if way == KEEP: _show_shelf()
 	if not G.did("chose_" + way): # what it comes to, the first time each way
 		G.done("chose_" + way)
-		g.ui.toast(["You kept something", "You gave something back", "You set something loose"][i], ["It'll be on top of the shelf in your room, Room 0.", "People write, when they've got home. The mailbox is on the street.", "It lives in town now. You'll run into it, and people will talk about it."][i], UI.TEAL)
+		g.ui.toast(["You kept something", "You gave something back", "You set something loose"][i], ["It's on the shelf in your room.", "They'll write, when they've got home.", "It lives in town now."][i], UI.TEAL)
 	return true
 
 
@@ -267,7 +267,7 @@ func word() -> void:
 	var l := letters()
 	if l.is_empty() or G.place != "town" or int(G.flags.get("post_day", -1)) == today(): return
 	G.flags["post_day"] = today()
-	g.ui.toast("You've got mail", "It's from %s. The mailbox is on the street." % s.dreams[l[0]].own, UI.PINK)
+	g.ui.toast("You've got mail", "From %s. The mailbox is on the street." % s.dreams[l[0]].own, UI.PINK)
 
 
 func _put(key: String) -> void:

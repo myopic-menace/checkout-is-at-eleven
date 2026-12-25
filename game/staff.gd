@@ -24,21 +24,21 @@ func steps() -> Array:
 	out += d._dream("socks")
 	out += [
 		{"id": "doris2", "goal": "See if Doris is up", "sub": "It's a weekday. It's past nine. Nobody's said a word.", "at": "@Doris", "cart": true, "day": 10, "hour": 11.0, "do": _doris},
-		{"id": "room10", "goal": "Clean Room 10", "sub": "You've never been in 10. It's ticking. No, it isn't. That's what's wrong with it.", "at": "door10", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("clock", "Lake Clock")}]
+		{"id": "room10", "goal": "Clean Room 10", "sub": "It isn't ticking. That's what's wrong with it.", "at": "door10", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("clock", "Lake Clock")}]
 	out += d._dream("clock")
 	out += [
 		{"id": "walt2", "goal": "Tell Walt what time it is", "sub": "He's only asking to be polite.", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
-		{"id": "list7", "goal": "Read number seven", "sub": "Room 11's list. Six done. Otis says this one isn't asking for anything. He's read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
-		{"id": "pegs", "goal": "Hang up the big one", "sub": "Room 11 wants to help with the laundry. This is a pillowcase about its size. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Hang it", "do": _peg},
+		{"id": "list7", "goal": "Read number seven", "sub": "Six done. This one isn't asking for anything. Otis has read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
+		{"id": "pegs", "goal": "Hang up the big one", "sub": "Room 11 wants to help with the laundry. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Hang it", "do": _peg},
 		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall10", "place": "hall", "goal": "Say thank you to Room 11", "sub": "It did a whole pillowcase. With one finger.", "at": "door11", "verb": "Say thank you", "do": _hall10},
 		# ------------------------------------------------ day eleven
-		{"id": "elevens", "goal": "See what Maureen's measuring", "sub": "She's out at the pool, with a tape. Room 11 did help with the laundry.", "at": "@Maureen", "day": 11, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day eleven", "It had to happen"), "do": _elevens},
+		{"id": "elevens", "goal": "See what Maureen's measuring", "sub": "She's out at the pool, with a tape measure.", "at": "@Maureen", "day": 11, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day eleven", "It had to happen"), "do": _elevens},
 		{"id": "room8b", "goal": "Clean Room 8", "sub": "There's a turnstile on it. Gil's in there. It's his turnstile.", "at": "door8", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("pears", "The Pear Orchard")}]
 	out += d._dream("pears")
 	out += [
 		{"id": "gil2", "goal": "See what Gil's giving away", "sub": "That's never been written down before.", "at": "@Gil", "cart": true, "day": 11, "hour": 11.0, "do": _gil},
-		{"id": "suspects", "goal": "Go to the line-up", "sub": "Who was the last housekeeper? Pim's got everybody outside Room 10. There aren't any police.", "at": "@Pim", "start": _suspects_in, "do": _suspects},
+		{"id": "suspects", "goal": "Go to the line-up", "sub": "Pim's got everybody outside Room 10. There aren't any police.", "at": "@Pim", "start": _suspects_in, "do": _suspects},
 		{"id": "lineup", "goal": "Have a look at the suspects", "sub": "Pim says not to touch the one on the end.", "at": ["sus0", "sus1", "@Cal"], "verb": "Question", "start": _suspects_in, "do": _suspect},
 		{"id": "accuse", "goal": "Tell Pim who it was", "sub": "Choose carefully. It's going in the paper.", "at": "@Pim", "start": _suspects_in, "do": _accuse},
 		{"id": "room4b", "goal": "Clean Room 4", "sub": "There's a sign on it that says SILENCE. She made it herself.", "at": "door4", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("exam", "The Field Exam")}]
@@ -46,7 +46,7 @@ func steps() -> Array:
 	out += [
 		{"id": "linda2", "goal": "Ask Dr. Lindqvist for a reading", "sub": "She's got a crease down one side of her face, and no needles.", "at": "@Dr. Lindqvist", "cart": true, "day": 11, "hour": 11.0, "do": _linda},
 		{"id": "list8", "goal": "Read number eight", "sub": "Room 11's list. Seven done. The whole street's got pins and needles.", "at": "@Otis", "hour": 20.0, "do": _list8},
-		{"id": "stamp", "goal": "Stamp where the light is", "sub": "Room 11's foot's asleep. It's got to be woken up gently. In time, if you can.", "start": _gather, "live": _stamping, "bot": _spot, "arrow": func() -> Vector3: return _spot() + Vector3(0, 1.6, 0), "do": _woken},
+		{"id": "stamp", "goal": "Stamp where the light is", "sub": "Room 11's foot's asleep. Wake it gently. In time, if you can.", "start": _gather, "live": _stamping, "bot": _spot, "arrow": func() -> Vector3: return _spot() + Vector3(0, 1.6, 0), "do": _woken},
 		{"id": "toe", "goal": "Do something about the toe", "sub": "It's come up through the road. It's out in the cold.", "at": "toe", "verb": "Well?", "start": _toe_out, "do": _toe},
 		{"id": "sleep11", "goal": "Go to bed", "sub": "Your own feet are lovely and warm.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall11", "place": "hall", "goal": "Ask Room 11 about its foot", "sub": "It went very quiet, after.", "at": "door11", "verb": "Ask", "do": _hall11},
@@ -61,9 +61,9 @@ func steps() -> Array:
 	out += d._dream("orbit")
 	out += [
 		{"id": "bev2", "goal": "See what Bev's having", "sub": "That's her line. She's never had it said to her.", "at": "@Bev", "cart": true, "day": 12, "hour": 11.0, "do": _bev},
-		{"id": "list9", "goal": "Read number nine", "sub": "Room 11's list. Eight done. This one's very small. Otis has got the ladder out.", "at": "@Otis", "hour": 20.0, "do": _list9},
-		{"id": "askpie", "goal": "Ask Mae about the big pie", "sub": "Room 11's hungry. The pie's been in the clinic since day six. It's got a pulse.", "at": "@Mae", "do": _askpie},
-		{"id": "pie", "goal": "Push the pie to the pool", "sub": "It's for Room 11. Get behind it. It's on wheels. Mind the corners: it doesn't have any.", "start": _wheel, "live": _pushing, "bot": func() -> Vector3: return s.behind(_pie, PIE_HOME, 2.8), "arrow": func() -> Vector3: return (_pie.position if is_instance_valid(_pie) else g.you.position) + Vector3(0, 3.0, 0), "do": _served},
+		{"id": "list9", "goal": "Read number nine", "sub": "Eight done. This one's very small. Otis has got the ladder out.", "at": "@Otis", "hour": 20.0, "do": _list9},
+		{"id": "askpie", "goal": "Ask Mae about the big pie", "sub": "It's been in the clinic since day six. It's got a pulse.", "at": "@Mae", "do": _askpie},
+		{"id": "pie", "goal": "Push the pie to the pool", "sub": "Get behind it. It's on wheels. Mind the corners.", "start": _wheel, "live": _pushing, "bot": func() -> Vector3: return s.behind(_pie, PIE_HOME, 2.8), "arrow": func() -> Vector3: return (_pie.position if is_instance_valid(_pie) else g.you.position) + Vector3(0, 3.0, 0), "do": _served},
 		{"id": "sleep12", "goal": "Go to bed", "sub": "You had a slice. Everybody had a slice.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall12", "place": "hall", "goal": "See if Room 11's had enough", "sub": "It was a big pie. It's a big guest.", "at": "door11", "verb": "Knock", "do": _hall12}]
 	return out

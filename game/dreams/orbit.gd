@@ -156,7 +156,7 @@ func steps() -> Array:
 		{"id": "orders", "goal": "Take the orders", "sub": "The regulars. They've come a long way.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "What'll it be?", "do": _order},
 		{"id": "coffee", "goal": "Get the coffee back in the pot", "sub": "It's got loose. It's going about in blobs.", "at": ["blob0", "blob1", "blob2"], "tool": "vacuum", "do": _blob, "no": {"spray": "Now it's lemon coffee. Nobody ordered that. Nobody's EVER ordered that.", "duster": "It goes around it.", "iron": "It hisses. It's toast-flavored."}},
 		{"id": "plates", "goal": "Pick up the plates", "sub": "There are nine of them. You've got an arm.", "at": "pass", "verb": "All of them", "do": _plates},
-		{"id": "serve", "goal": "Give them their breakfasts", "sub": "It's on your pad: one to GO, one BEEP, one with NO CORNERS, and one you couldn't spell.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
+		{"id": "serve", "goal": "Give them their breakfasts", "sub": "One to GO, one BEEP, one with NO CORNERS, and one you couldn't spell.", "at": ["@The Comet", "@The Satellite", "@The Small Moon", "@Somebody From Further Out"], "verb": "Breakfast", "do": _serve},
 		{"id": "table", "goal": "See about table two", "sub": "Bev says it's been waiting since the ice age.", "at": "@Bev", "do": _table},
 		{"id": "sit", "goal": "Get Bev to sit down", "sub": "There's an empty stool. There's always been an empty stool.", "at": "@Bev", "do": _sit},
 		{"id": "bed", "goal": "Make the bed", "sub": "Booth eleven. It folds out.", "at": "bed", "verb": "Make it", "do": _bed}]

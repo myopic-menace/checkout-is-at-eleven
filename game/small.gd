@@ -139,7 +139,7 @@ class Stars extends Mini:
 			_peg()
 
 	func _draw() -> void:
-		frame("", "" if ended else "%s to a star, %s to pin it. Follow the numbers on the laundry tags." % [Controls.key("move"), Controls.key("use")])
+		frame("", "" if ended else "%s to a star, %s to pin it. Follow the numbers." % [Controls.key("move"), Controls.key("use")])
 		text(area.position + Vector2(26, 50), o.head, 44, UI.PINK, Kit.neon)
 		for i in 60: draw_circle(area.position + Vector2(fmod(i * 173.0, 860) + 10, fmod(i * 97.0, 440) + 62), 1.6, Color(1, 1, 1, 0.12 + 0.12 * sin(t * 2.0 + i)))
 		for i in range(1, n): draw_line(where(i - 1), where(i), Color("ffe08a", 0.9), 4)

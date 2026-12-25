@@ -344,11 +344,11 @@ func show_goal() -> void:
 	_shown = f.get("goal", "")
 	if _shown != "":
 		var near := town.whereabouts(f.at)
-		g.ui.goal(_shown, ("By %s." % near if near != "" else "") + ("  After that: %s" % now.goal if now.get("goal", "") != "" else ""))
+		g.ui.goal(_shown, ("By %s." % near if near != "" else "") + ("  Then: %s" % now.goal if now.get("goal", "") != "" else ""))
 		return
 	var l := targets(now)
 	var sub: String = now.get("sub", "")
-	if now.id == "rest": sub = ("All done. Have a wander, or go to bed. The night bell's by it." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
+	if now.id == "rest": sub = ("All done. Wander, go to bed, or ring the night bell." if rounds.loose.still() == "" else "All done. " + rounds.loose.still() + " Bed's there when you want it.") if l == ["yourbed"] else sub + "  %d\u00a0to\u00a0go" % l.size() + ("" if rounds.loose.hint() == "" else ".  " + rounds.loose.hint())
 	elif now.get("one", false): pass
 	elif l.size() > 1:
 		sub += ("  " if sub != "" else "") + "%d\u00a0of\u00a0%d" % [l.filter(func(id: String) -> bool: return G.did(now.id + ":" + id)).size(), l.size()]

@@ -76,7 +76,7 @@ func _ready() -> void:
 	G.kept.connect(func(ok: bool) -> void:
 		if not playing or robot: return
 		if ok: ui.saved = 1.6
-		else: ui.toast("That didn't save", "There may be no room left on the disk. It'll try again at the next thing you do.", UI.PINK))
+		else: ui.toast("That didn't save", "The disk may be full. It'll try again.", UI.PINK))
 	stage = Stage.new()
 	add_child(stage)
 	ui = UI.new()
@@ -271,7 +271,7 @@ func _kept_or(then: Callable) -> void:
 	get_tree().paused = true
 	ui.stand_back()
 	var out := func() -> void: get_tree().paused = false; close_top()
-	_over(Mini.Menu.new({"head": "It wouldn't save", "sub": "There might be no room left on the disk. The last time it did save is still there.", "back": out,
+	_over(Mini.Menu.new({"head": "It wouldn't save", "sub": "The disk may be full. Your last save is still there.", "back": out,
 		"rows": [["Try again", func() -> void: out.call(); _kept_or(then)], ["Carry on playing", out], ["Go anyway", func() -> void: out.call(); then.call(), 0, "You'd start from the last time it saved."]]}))
 
 

@@ -247,4 +247,4 @@ class Beam extends Mini:
 		text(q0 + Vector2(24, 48), "Bring them in", 42, UI.PINK, Kit.neon)
 		text(q0 + Vector2(720, 44), "%d of %d home" % [home, ALL], 24, UI.AMBER, Kit.bold)
 		if said_t > 0.0: middle(Vector2(area.get_center().x, area.end.y + 34), said, 24, UI.TEXT)
-		else: middle(Vector2(area.get_center().x, area.end.y + 34), "Point the light: %s. They come in while they can see it." % Controls.key("move"), 21, UI.DIM)
+		else: middle(Vector2(area.get_center().x, area.end.y + 34), "Point the light: %s. Keep it on them." % Controls.key("move"), 21, UI.DIM)

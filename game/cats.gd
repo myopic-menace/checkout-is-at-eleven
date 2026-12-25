@@ -415,7 +415,7 @@ func use(id: String) -> bool:
 	elif c.get("after", false): c.t = 4.0 # that's better
 	if n == 0 and known() == ALL.size():
 		Sound.play("win")
-		g.ui.toast("That's all five of them", "Ash, Margot, Magnus, Chip and Alice. Have a look at your bed, some evening.", UI.AMBER)
+		g.ui.toast("That's all five of them", "Have a look at your bed, some evening.", UI.AMBER)
 		G.save()
 	return true
 

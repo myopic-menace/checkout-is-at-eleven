@@ -909,7 +909,7 @@ class Horn extends Mini:
 
 	func _draw() -> void:
 		var hear := listening()
-		frame(o.get("head", "Say it back"), "A tap for a short one, hold for a long one: %s" % Controls.key("use"))
+		frame(o.get("head", "Say it back"), "Tap for short, hold for long: %s" % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		Small3.sky(self, r, Color("3c5068"), Color("a8b8c4"))
 		for i in 5: draw_circle(r.position + Vector2(438, 212), 206.0 - i * 36.0, Color(1.0, 0.95, 0.8, 0.03))
