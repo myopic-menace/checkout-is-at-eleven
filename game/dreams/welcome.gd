@@ -32,7 +32,7 @@ static func put(dream: Dream) -> void:
 	var w := Welcome.new()
 	w.d = dream
 	w.row = ALL[dream.key]
-	w._said = G.did("dream_" + dream.key)
+	w._said = G.did("dream_" + dream.key) or dream.s.past(dream.key + "_" + str(dream.steps()[0].id))
 	if w.row[0] != "":
 		var at: Vector3 = dream.p.spots["in"] + Vector3(-4.2, 0, -1.4)
 		w.n = dream.add(w.row[0], at.x, at.z, 60, w.row[1], {"id": "welcome", "name": w.row[3], "s": w.row[2], "look": w.row[6], "free": true} if w.row[6] != "" else {"s": w.row[2], "free": true})

@@ -9,6 +9,9 @@ var _hold := 0.0
 var _dawn := 0.0
 const LAMP := Vector3(62.0, 0, 34.0)
 const R := 24.0
+var _moth: Node3D
+var _dark := false # the light's out
+var _told := false
 const BUSES := [205.0, 278.0, 338.0] # which way out they are, from the lamp
 const LATE := ["The Punchline", "Tuesday's Sleep", "The Right Thing To Say"]
 
@@ -76,6 +79,10 @@ func build() -> void:
 	sock(44.0, 40.6)
 	_on = 0
 	_dawn = 0.0
+	_moth = add("d_moth", 57.0, 52.4, 0, {}, {"s": 0.32, "free": true})
+	_moth.set_meta("always", true)
+	_moth.position.y = 1.4
+	_moth.visible = false
 	lines = {"@Otis": [[["Otis", "Evening. Is it? Yes. Evening."]]], "@The Punchline": [[["The Punchline", "Wait for it."]]], "@Tuesday's Sleep": [[["Tuesday's Sleep", "Mmf. I'm early for NEXT Tuesday."]]], "@The Right Thing To Say": [[["The Right Thing To Say", "Oh, you look WELL. See? I'm good at this."]]]}
 	fixes = {"@Otis": {"duster": [["Otis", "Ha! You'll wake the... there's nobody asleep. Carry on."]], "iron": [["Otis", "Nobody's ever seen this shirt from the front, you know. The desk's in the way."]]}}
 
@@ -150,6 +157,7 @@ func _folk() -> void:
 
 func tick(dt: float) -> void:
 	_t += dt
+	_flit(dt)
 	if _ray.visible:
 		var d := you() - LAMP if not s.past("beacon_buses") else Vector3(-1.0, 0, sin(_t * 0.2) * 0.4)
 		_ray.rotation.y = lerp_angle(_ray.rotation.y, atan2(-d.x, -d.z), minf(1.0, dt * 5.0)) if g.robot == null else atan2(-d.x, -d.z)
@@ -162,8 +170,22 @@ func tick(dt: float) -> void:
 		if g.stage.sun: g.stage.sun.light_energy = lerpf(0.8, 1.7, _dawn)
 
 
+## It came off the second pane. It goes where the light goes, and the light goes where you go. When there isn't one, it knows who's always on.
+func _flit(dt: float) -> void:
+	_moth.visible = s.past("beacon_panes") or G.did("beacon_panes:pane1")
+	if not _moth.visible: return
+	var to := you() + Vector3(cos(_t * 1.7) * 1.3, 2.3 + sin(_t * 3.1) * 0.25, sin(_t * 1.7) * 1.3)
+	if _dark or s.past("beacon_switch"): to = p.folk["Otis"].position + Vector3(0.5, 1.25, -0.2) if p.folk.has("Otis") else to
+	_moth.position = _moth.position.lerp(to, 1.0 - exp(-dt * 3.0))
+	_moth.rotation.y = -_t * 1.7 if not _dark else 0.5
+	_moth.rotation.z = sin(_t * 26.0) * (0.22 if not _dark else 0.03)
+
+
 func _guiding(dt: float) -> bool:
 	if g.busy > 0: return false
+	if not _told and _t > 1.0:
+		_told = true
+		g.bark("The moth can't believe its luck. The light's following YOU.")
 	var d := (you() - LAMP) * Vector3(1, 0, 1)
 	var b := (_out(_on, 44.0) - LAMP) * Vector3(1, 0, 1)
 	if d.length() > 4.0 and d.angle_to(b) < Settings.by(0.16, 0.1): _hold += dt
@@ -188,7 +210,7 @@ func _otis(_id: String) -> void:
 
 func _pane(id: String) -> void:
 	Sound.play("splash", -8.0, 1.5)
-	g.bark({"pane0": "It comes off like a curtain. You can see Nebraska.", "pane1": "There's a face on the other side. It's a moth. It says you missed a bit. You did.", "pane2": "So clean that you walk into it."}[id])
+	g.bark({"pane0": "It comes off like a curtain. You can see Nebraska.", "pane1": "There's a face on the other side. It's a moth. It says you missed a bit. You did. It's coming along, to see that you do the rest.", "pane2": "So clean that you walk into it."}[id])
 	await g.wait(0.6)
 
 
@@ -220,11 +242,23 @@ func _switch(_id: String) -> void:
 	await g.talk([[["Otis", "One. Two. ...Is it on three, or after thr"]], [["Otis", "They are, aren't they?"], ["Otis", "They're all IN."]], [["Otis", "..."], ["Otis", "See you in the morning."]]][i])
 	Sound.play("clunk", 2.0, 0.7)
 	after("beacon_switch")
+	_dark = true
+	_dawn = 0.0
+	if g.robot == null:
+		p.glow = 0.1
+		p.light["se"] = 0.1
+		g.stage.relight()
+		g.cam(p.folk["Otis"], 9.0)
+		await g.wait(1.4)
+	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "Something soft goes past your ear. It's the moth. It goes around once, looking for the light. Then it sits down on Otis.", ["Otis", "...I'm not even ON."], "It doesn't seem to agree."])
+	p.glow = 0.4
+	p.light["se"] = 0.8
+	g.stage.relight()
 	_dawn = 0.01
 	g.cam(Vector3(48, 2, 26), 50.0)
-	await g.wait(1.6)
+	await g.wait(1.4)
 	Sound.play("chime")
-	await g.talk(["The light goes out. It's black, for as long as it takes to be sorry.", "And then it isn't. There's a line, right along the bottom. It goes pink. It goes a color that hasn't got a name, since everybody who's seen it was too busy looking.", "It was there the whole time. It was behind the lamp.", ["Otis", "Is it like that every day?"], ["You", "It's called morning."], ["Otis", "I've written that word in the book four thousand times."]])
+	await g.talk(["And then it isn't. There's a line, right along the bottom. It goes pink. It goes a color that hasn't got a name, since everybody who's seen it was too busy looking.", "It was there the whole time. It was behind the lamp.", ["Otis", "Is it like that every day?"], ["You", "It's called morning."], ["Otis", "I've written that word in the book four thousand times."]])
 	g.cam_back()
 
 

@@ -169,7 +169,8 @@ func _second(_id: String) -> void:
 	_sing = 1.0
 	g.stage.shake = 0.9
 	g.cam(Vector3(46, 7, 18), 58.0)
-	await g.talk(["The snow comes off the pines. The river stops to listen. Somewhere a long way below the river, something very large hums the next line, a bit flat, and doesn't wake up.", ["Mavis", "Who's THAT on the bottom?"], ["You", "I think that's Room 11."], ["Mavis", "Well, he can come again."]])
+	await g.talk(["The snow comes off the pines. The river stops to listen. Somewhere a long way below the river, something very large hums the next line, a bit flat, and doesn't wake up.", ["Mavis", "Who's THAT on the bottom?"], ["You", "I think that's Room 11."], ["Mavis", "Well, he can come again."],
+		"Then there's a bar with nothing written in it. Nobody's told them to, but they all leave it. They all look off at the far hills, till it's gone by.", ["Mavis", "Somebody's missed their turn, dear."]])
 	g.cam(Vector3(AT[0][0], 4, AT[0][1] + 4.0), 34.0)
 	await g.wait(1.2)
 	await g.talk(["The bass opens one eye. It clears its throat. A road closes, somewhere.", "\"Pink ticket,\" it says. \"Number sixty-six.\"", ["Mavis", "That's ME!"], "It WAS a raffle. First prize is the goat."])
