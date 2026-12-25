@@ -174,7 +174,7 @@ func _mittened(_id: String) -> void:
 	await g.talk(["That's eight. You've got them in a pillowcase. It's purring."])
 
 
-const WARM := Vector3(43.2, 0, 13.7) # the bit of wall between 10 and 12
+const WARM := Vector3(42.5, 0, 13.7) # the bit of wall between 10 and 12
 
 
 func _ninth(_id: String) -> void:

@@ -7,10 +7,10 @@ var s: Story
 var _hill: Node3D
 var _hands: Array[Node3D] = []
 var _cord: Cord
-var _glow: OmniLight3D
-var _home := -35.0 # which way the hill's facing
+var _home := 8.0 # which way the hill's facing
 const HILL := Vector3(104.0, -2.0, 20.0)
 const LOOK := Vector3(88.0, 0, 34.0)
+const BANK := [[-4.0, -5.4, 7.0, 1.0], [3.0, -5.8, 8.0, 1.2], [10.0, -5.6, 4.0, 1.2], [14.0, -5.4, -6.0, 1.4], [8.0, -5.0, -12.0, 1.4], [20.0, -6.4, -14.0, 1.6], [8.0, -10.0, 17.0, 1.5], [18.0, -9.0, 8.0, 1.6], [-2.0, -11.0, 24.0, 1.4]] # the clouds it stands in: how far off, how high, how big
 const BEDS := [["Otis", 48.0, 41.4], ["Bev", 54.6, 41.8], ["Walt", 61.2, 41.2], ["Pim", 67.8, 41.8], ["Doris", 74.4, 41.4]]
 ## What you've decided to say, and what it was made of.
 const WORDS := [["It's all right. You were tired.", "It's all right. You were tired."], ["We're so glad you stopped here.", "We're so glad you stopped here."], ["Morning. There's no rush.", "Morning. There's no rush."]]
@@ -234,9 +234,21 @@ func _list11(_id: String) -> void:
 
 func _hat() -> void:
 	if is_instance_valid(_hill): return
-	_hill = s.town.add("d_friend", HILL.x, HILL.z, -35, {}, {"free": true})
+	_hill = s.town.add("d_friend", HILL.x, HILL.z, _home, {}, {"free": true})
 	_hill.position.y = HILL.y
 	_hill.set_meta("always", true)
+	_sunlit()
+	for q: Array in BANK: # it's up to its boots in cloud, and there's more behind
+		var n := s.town.add("d_cloudbank", HILL.x + q[0], HILL.z + q[2], q[0] * 9.0, {}, {"free": true, "s": q[3]})
+		n.position.y = q[1]
+		n.set_meta("always", true)
+
+
+## The last of the sun, on its face.
+func _sunlit() -> void:
+	var glow := Kit.lamp(Vector3(-6, 10, 15), Color("ffc89a"), 5.0, 34.0)
+	_hill.add_child(glow)
+	g.stage.relight()
 
 
 func _wave(_id: String) -> void:
@@ -320,12 +332,7 @@ func _mimes(l: Array, by := Vector3.ZERO) -> void:
 ## Round to where you can see it, or back to looking at the town.
 func _face(you: bool) -> void:
 	if not is_instance_valid(_hill): return
-	_home = 22.0 if you else -35.0
-	if is_instance_valid(_glow): _glow.queue_free()
-	if you:
-		_glow = Kit.lamp(Vector3(-6, 10, 15), Color("ffc89a"), 5.0, 34.0) # the last of the sun, on its face
-		_hill.add_child(_glow)
-		g.stage.relight()
+	_home = 22.0 if you else 8.0
 	_hill.create_tween().set_trans(Tween.TRANS_SINE).set_parallel().tween_property(_hill, "rotation", Vector3(0, deg_to_rad(_home), 0), 0.8)
 
 

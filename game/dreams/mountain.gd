@@ -70,7 +70,7 @@ func build() -> void:
 		var ok := Vector2(x, z).distance_to(Vector2(76, 82)) > 8.0 and maxf(x, z - 4) > 24.0
 		for q: Array in TERRACES:
 			if absf(maxf(x, z - 4) - q[0]) < 3.0 or absf(x - q[2] - 2.5) < 5.0 and z > q[0] and z < q[0] + 18: ok = false
-		if ok: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.2})
+		if ok and Vector2(x, z).distance_to(Vector2(72, 8)) > 8.0: add("pine", x, z, i * 40, {"n": i % 3}, {"solid": true, "s": 1.0 + (i % 4) * 0.2})
 	for i in 5: add("d_hugepillow", [84, 90, 72, -8, -6][i], [30, 52, 8, 78, 96][i], i * 40, {}, {"y": 0.0, "s": 0.8 + (i % 2) * 0.4})
 	bed(64.0, 85.0, 90, "c8303a", true)
 	sock(7.0, 29.6)
