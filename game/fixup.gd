@@ -257,7 +257,7 @@ const SAID := {
 
 ## Whatever's mended, there's something in pencil behind it. They come in this order, whichever way round the jobs are done: [what it says, what comes of it]
 const PENCIL := [
-	["THIS WILL DO FOR NOW. A.", [["Walt", "That's a liberty. That's what I was going to write."]]],
+	["THIS WILL DO FOR NOW. A.", [["Walt", "Now, hang on. That's what I was going to write."]]],
 	["IF YOU'RE READING THIS, IT DIDN'T.", [["Walt", "I don't know who A is. I'd have liked working with A."]]],
 	["TEN NAILS, AND ONE THING I HAD ON ME.", ["Walt pulls the nails out, and counts them. The eleventh one's a hairpin."]],
 	["DON'T TELL T. HE THINKS HE FIXED IT.", [["Walt", "So there was a handyman. And there was somebody going around after the handyman."]]],
