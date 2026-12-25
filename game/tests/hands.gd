@@ -1890,6 +1890,13 @@ func strolling() -> void:
 	await jump("maureen")
 	var t := g.story.town
 	var f: Person = g.place.folk.Maureen
+	var at_: Variant = g.story.now.at
+	var there := t.strolls.before()
+	f.position = g.place.nearest_free(f.position + Vector3(4, 0, 3))
+	t.strolls.after(there)
+	check(t.strolls.on.is_empty(), "whoever the goal's about is there already")
+	f.position = there.Maureen[1]
+	g.story.now["at"] = "" # and now it's not about them
 	g.put_you(g.place.nearest_free(f.position + Vector3(1.6, 0, 1.6)), 200)
 	await frames(60)
 	var was := t.strolls.before()
@@ -1926,6 +1933,7 @@ func strolling() -> void:
 	check(is_instance_valid(f) and not g.place.folk.has("Maureen"), "and whoever's done for the day walks off")
 	await frames(900)
 	check(not is_instance_valid(f), "till they're out of sight")
+	g.story.now["at"] = at_
 
 
 func clicking() -> void:

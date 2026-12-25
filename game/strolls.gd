@@ -48,9 +48,11 @@ func _done(who: String) -> void:
 ## And now they walk it.
 func after(was: Dictionary) -> void:
 	if was.is_empty(): return
+	var wanted: Variant = t.s.now.get("at", "")
 	for who: String in t.p.folk:
 		var f: Person = t.p.folk[who]
 		if f.has_meta("going"): continue
+		if wanted is String and wanted == "@" + who or wanted is Array and "@" + who in wanted: continue # what they've got to say goes with where they'll be, and not with halfway there
 		var from: Vector3 = was[who][1] if was.has(who) else _outside(f.position)
 		if from == Vector3.INF or was.has(who) and (was[who][0] != f or not was[who][3] and not _shown(f.position)) or from.distance_to(f.position) < 1.5: continue
 		var way := t.p.path(from, f.position)
