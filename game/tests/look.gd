@@ -204,6 +204,19 @@ func _open(g: Game, what: String) -> void:
 			c.n = {"globe": 0, "globe_in": 1, "globe2": 4}[what]
 			if what == "globe_in": c.deep = 0.62
 			if what == "globe2": c.clear_ = 4
+		"cards", "cards2", "cards3": # from somebody small
+			var c: Mini = load("res://favors/dotty.gd").Cards.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.n = {"cards": 0, "cards2": 2, "cards3": 1}[what]
+			c.back = what == "cards2"
+		"roll", "roll2": # six nights
+			var c: Mini = load("res://favors/sol.gd").Roll.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.n = 2
+			c.at = 3
+			if what == "roll2": c.flick = 3.6
 		"spell", "spell2": # a few words, in noodles
 			var c: Mini = load("res://favors/soup.gd").Spell.new({"say": "YOU FIRST"})
 			g.play(c)

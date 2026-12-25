@@ -35,7 +35,7 @@ func guests(extra: Dictionary) -> void:
 
 func dress() -> void:
 	if n() == 5 and not waiting(): add("f_bowl", WRONG_SIDE, 0, {"t": "YOU TOO"}, "f_bowl", "A bowl of soup", 1.45)
-	if over() and int(st().day) != all.today(): add("f_bowl", WRONG_SIDE, 0, {"t": ["PEAS", "NEW PAN", "SALT"][all.today() % 3]}, "f_bowl", "A bowl of soup", 1.45)
+	if over() and int(st().get("day", 0)) != all.today(): add("f_bowl", WRONG_SIDE, 0, {"t": ["PEAS", "NEW PAN", "SALT"][all.today() % 3]}, "f_bowl", "A bowl of soup", 1.45)
 
 
 func _asked(id: String) -> void:
@@ -151,7 +151,7 @@ func _tell(id: String) -> void:
 	t.tween_property(bev, "position:z", 27.55, 0.9)
 	t.tween_property(bev, "rotation:x", 0.2, 0.9)
 	await t.finished
-	await g.talk(["Bev leans.", "It's only about four inches. The counter doesn't know what to do with itself."])
+	await g.talk(["Bev leans.", "It's only about four inches."])
 	await g.ui.fade(1.0, 0.7)
 	bev.rotation.x = 0.0
 	g.cam_back()
@@ -186,7 +186,7 @@ func pressed(id: String) -> bool:
 		G.flags.favors[key].get_or_add("sat", []).append(who)
 		await g.talk([[who, DOWN[who]]])
 		return true
-	if not over() or int(st().day) == all.today(): return false
+	if not over() or int(st().get("day", 0)) == all.today(): return false
 	if id == "f_bowl":
 		await g.talk([["\"PEAS,\" it says. Bev's been looking at it since two. She thinks it might just be peas.", "\"NEW PAN,\" it says. There's a napkin next to it, in pencil. \"SAW IT, HON. LOVELY.\"", "\"SALT,\" it says. Somebody's moved three of the noodles. It says \"LAST\" now. It's a conversation."][all.today() % 3]])
 		return true
