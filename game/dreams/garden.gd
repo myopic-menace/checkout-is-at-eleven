@@ -25,7 +25,7 @@ func steps() -> Array:
 		{"id": "beans", "goal": "Water the beans", "sub": "They ring the bell. They can't reach the bell.", "at": ["bean0", "bean1", "bean2"], "tool": "spray", "do": _bean, "no": {"vacuum": "\"I'm a SEED,\" it says. \"I'm not a CRUMB.\"", "iron": "It's a runner bean. It ran.", "duster": "\"Tee hee,\" says the bean. It doesn't grow, though."}},
 		{"id": "doors", "goal": "Knock on the doors", "sub": "Everybody's to come. Bring a chair.", "at": ["door0", "door1", "door2", "door3", "door4"], "verb": "Knock", "do": _door},
 		{"id": "chop", "goal": "Help Mae with the chopping", "sub": "They've brought their trimmings. It's a haircut, really.", "at": "board", "verb": "Pick up the knife", "do": _chop},
-		{"id": "stir", "goal": "Stir the pot", "sub": "Take hold of the spoon, and walk round it. Four times. It's a big pot.", "live": _stirring, "bot": _stir_bot, "arrow": func() -> Vector3: return POT + Vector3(0, 5.4, 0), "do": _stirred},
+		{"id": "stir", "goal": "Stir the pot", "sub": "Take hold of the spoon, and walk around it. Four times. It's a big pot.", "live": _stirring, "bot": _stir_bot, "arrow": func() -> Vector3: return POT + Vector3(0, 5.4, 0), "do": _stirred},
 		{"id": "say", "goal": "Go and stand by Mae", "sub": "It's gone quiet. They're all looking at her.", "at": "@Mae", "do": _say},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's a flower bed. It's got sheets on.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -161,7 +161,7 @@ func _stir_bot() -> Vector3:
 
 func _stirred(_id: String) -> void:
 	Sound.play("chime")
-	await g.talk(["It's done. You don't know how you know. The spoon stops, and leans on you.", ["The Mayor", "LADIES, GENTLEMEN AND SQUASHES! She's going to SAY something!"], "Every single vegetable in Yawning Gap turns round."])
+	await g.talk(["It's done. You don't know how you know. The spoon stops, and leans on you.", ["The Mayor", "LADIES, GENTLEMEN AND SQUASHES! She's going to SAY something!"], "Every single vegetable in Yawning Gap turns around."])
 
 
 func _say(_id: String) -> void:

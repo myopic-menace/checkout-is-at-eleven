@@ -28,7 +28,7 @@ const NOTES := [
 	"I dreamed I was in one of my own rooms last night. It was very tidy. I left myself a tip.",
 	"I've done every room there is, now. All of them, twice. I thought I'd be tired.",
 	"People keep asking when I'll do something else. I made four hundred beds this year, and somebody woke up in every one of them, feeling better.",
-	"I'm nearly at the end of the pad. If you've found all these you've looked in every corner, which makes you a proper housekeeper. There's no badge. There's this.",
+	"I'm nearly at the end of the pad. If you've found all these you've looked in every corner, which makes you a real housekeeper. There's no badge. There's this.",
 	"Tip: when two of them want the same pillow, give it to the one who hasn't asked.",
 	"There's an elevator in one of these that goes to a beach. I had my lunch on it. I've never told anybody. I'm telling you.",
 	"Somebody asked me what I'd put in a museum. I said the noise a bed makes when you get in it.",

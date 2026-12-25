@@ -32,7 +32,7 @@ func visit() -> Array:
 		{"id": "joke", "goal": "Help Dad with his speech", "sub": "He's got one joke. It's all in the pause.", "at": "@Dad", "do": _joke}], [
 		{"id": "news", "goal": "See what's the matter with Wren", "sub": "She's sitting next to something under a sheet.", "at": "@Wren", "do": _news},
 		{"id": "tell", "goal": "Go with Wren to tell Dad", "at": "@Dad", "do": _tell},
-		{"id": "strings", "goal": "Fly round and fetch everybody", "sub": "Sit on the suitcase. Hold on to the string.", "live": _riding, "bot": _ahead, "arrow": func() -> Vector3: return _ahead() + Vector3(0, 5.4, 0), "do": _all_on},
+		{"id": "strings", "goal": "Fly around and fetch everybody", "sub": "Sit on the suitcase. Hold on to the string.", "live": _riding, "bot": _ahead, "arrow": func() -> Vector3: return _ahead() + Vector3(0, 5.4, 0), "do": _all_on},
 		{"id": "launch", "goal": "Launch the boat", "sub": "There isn't any water. Nobody's mentioned it.", "at": "boat", "verb": "Give it a push", "do": _launch},
 		{"id": "string", "goal": "See how Dad is", "at": "@Dad", "do": _string}], []][ch]
 
@@ -85,7 +85,7 @@ func build() -> void:
 	me("The Helium", 20.0, 40.0, 30, 1.2, {})
 	me("The Long One", 71.0, 25.0, 0, 1.2, {})
 	for x: String in ["Number Nine", "Get Well Soon", "The Long One"]: _bob.append([node("@" + x), 0.0, 0.14, 1.0 + x.length() * 0.05])
-	add("p_thermo", 69.0, 20.0, 20, {"n": 1 if ch == 1 else 0}, {"id": "heat", "name": "The thermostat", "free": true, "look": "DO NOT TOUCH. He's written it on the front. He's written it on the back, for anybody who comes round that way."}); p.things["heat"].reach = 2.4
+	add("p_thermo", 69.0, 20.0, 20, {"n": 1 if ch == 1 else 0}, {"id": "heat", "name": "The thermostat", "free": true, "look": "DO NOT TOUCH. He's written it on the front. He's written it on the back, for anybody who comes around that way."}); p.things["heat"].reach = 2.4
 	add("p_boat", 48.0, 18.0, 180, {"n": 1 if ch > 2 else 0}, {"id": "boat", "name": "The boat" if ch > 2 else "Something under a sheet", "solid": true, "look": "It's boat-sized. It's boat-shaped. There's a sign on it that says NOT A BOAT."}); p.things["boat"].reach = 4.0
 	if ch == 3: _away()
 	match ch:
@@ -235,7 +235,7 @@ func _riding(_dt: float) -> bool:
 		_tie(i)
 		Sound.play("chime", -3.0, 0.8 + _tied.size() * 0.1)
 		g.bark(["\"Hop on! There's room! There's always room!\"", "\"You've got a string? Everybody got a string?\"", "\"Mind your knots on the way up!\"", "\"I could do this all DAY. Is it all day? It's all day.\"", "\"That's everybody! Who's hungry?\""][_tied.size() - 1], node("@Dad"), 6.4)
-	g.ui.goal("Fly round and fetch everybody", "%d of 5 bunches." % _tied.size() if _tied.size() < 5 else "To the boat.")
+	g.ui.goal("Fly around and fetch everybody", "%d of 5 bunches." % _tied.size() if _tied.size() < 5 else "To the boat.")
 	return _tied.size() >= 5 and flat(you()).distance_to(Vector3(45, 0, 25)) < 4.0
 
 
@@ -251,7 +251,7 @@ func _hello(_id: String) -> void:
 func _dad(_id: String) -> void:
 	g.cam(node("@Dad"), 9.0)
 	await g.talk([["Dad", "HI, SWEETHEART!"], ["Wren", "That's not me, Dad. I'm over here."], ["Dad", "I know that! I say it to everybody. That way I've never missed you once."], ["Dad", "You must be Housekeeping. I'm Dad."], ["You", "You're a balloon."], ["Dad", "Hi, a Balloon. I'm Dad."]])
-	var i := await g.ask("Dad", "Did you get that one, or shall I go round again?", ["\"I got it.\"", "\"Does it bother you? Being a balloon?\"", "\"Has he always been like this?\""])
+	var i := await g.ask("Dad", "Did you get that one, or shall I go around again?", ["\"I got it.\"", "\"Does it bother you? Being a balloon?\"", "\"Has he always been like this?\""])
 	await g.talk([[["Dad", "You GOT it! Eleven years I've been waiting for somebody to get it! Wren! Housekeeping GOT it!"], ["Dad", "Bother me? I've lost weight. I've got a better view. My knees haven't hurt since I stopped having them."], ["Wren", "Yes. He didn't used to be round. Otherwise, yes."]][i]])
 	await g.talk([["You", "What's the suitcase for?"], ["Dad", "It's so I don't float off in the middle of a sentence. I like to finish a sentence."], ["Dad", "Go and say hi to the gang! Tell them I sent you! They'll know! I send everybody!"]])
 	g.cam_back()
@@ -388,7 +388,7 @@ func _launch(_id: String) -> void:
 	await g.talk(["And then it isn't touching anything.", ["Wren", "DAD! IT FLOATS!"], ["Dad", "OF COURSE IT FLOATS! YOU MADE IT!"]])
 	g.cam(Vector3(46, 6, 4), 46.0)
 	Sound.play("win")
-	await g.talk(["It goes up past the banner. It goes up past the whale, and the whale turns round to look.", "Everybody's got a string. Everybody's got hold of the same boat. You didn't know you could hear a balloon cheer. It's mostly squeaking.", "She waves till she's about the size of a button. Then she waves again, in case."])
+	await g.talk(["It goes up past the banner. It goes up past the whale, and the whale turns around to look.", "Everybody's got a string. Everybody's got hold of the same boat. You didn't know you could hear a balloon cheer. It's mostly squeaking.", "She waves till she's about the size of a button. Then she waves again, in case."])
 	await g.ui.fade(1.0, 0.5, Color("fff4e8"))
 	put_right("launch")
 	g.cam_back()
@@ -397,7 +397,7 @@ func _launch(_id: String) -> void:
 
 func _string(_id: String) -> void:
 	g.cam(node("@Dad"), 14.0)
-	await g.talk([["You", "Are you all right?"], ["Dad", "Me? I'm GREAT. I'm a bit... it's the wind. It's windy, up here, round the glasses."]])
+	await g.talk([["You", "Are you all right?"], ["Dad", "Me? I'm GREAT. I'm a bit... it's the wind. It's windy, up here, around the glasses."]])
 	Sound.play("beep", -2.0, 1.4)
 	await g.talk(["The suitcase starts ringing. You open it for him. There's one phone in it, and nothing else.", ["Dad", "HI, SWEETHEART!"], ["Wren", "(very small, and very clear) Hi, Dad. I'm at the first nice bit."], ["Dad", "Is it nice?"], ["Wren", "It's so nice, Dad."],
 		"He listens for ages. He nods. She can't see him nod. He knows that.", ["Dad", "You know, everybody thinks it's them holding on to MY string."], ["Dad", "I've had the other end of hers since she was seven pounds. It's a good long one. It goes all the way around."], ["Dad", "Well! That bed won't make itself! ...Ha. It would if it was WATER. No. Hang on. I'll get it."]])

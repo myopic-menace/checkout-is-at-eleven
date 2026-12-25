@@ -23,7 +23,7 @@ func _init() -> void:
 	note = "\"Somebody's checked in. You'd best bring towels. ALL the towels. M.\""
 	cast = ["The Sea", "The Tide"]
 	asks = [["Maureen", "It's got about, you know. Late checkout. There's a motel where you can stop for a bit, and nobody minds."], ["Maureen", "I thought we'd get salesmen."], ["You", "Who've we got?"],
-		"She turns the register round. The name's in blue, and it's still wet, and it's running down the page. Then it runs back up.", ["Maureen", "It's out by the pool. It's being very good about it. But the carpet's floating."]]
+		"She turns the register around. The name's in blue, and it's still wet, and it's running down the page. Then it runs back up.", ["Maureen", "It's out by the pool. It's being very good about it. But the carpet's floating."]]
 	so_far = "The Night Off, one: gave the sea a night in, and walked its tide."
 	paper = ["THE YAWNER. This page is slightly damp.", "SEA CHECKS IN. \"One night, one suitcase, no view required.\"", "COASTS OF THE WORLD: \"It just went. It left a note.\"", "Weather: salt."]
 	since = {"Leon": "It did a width with me. The whole of it. I've swum in it all my life, and I never knew that it couldn't DIVE.", "Doris": "I've had salt out of forty towels. I kept a bit. It's in a jar. It goes up and down.",
@@ -84,8 +84,8 @@ func says(step: String, who: String) -> Variant:
 	if who == "The Sea": return "I keep thinking I've left something on. It's Portugal."
 	if who == "The Tide": return ["It looks at the edge of town. It looks at you. It looks at the edge of town."]
 	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "It said good morning to me. I'm WADING.", "Maureen": "It asked if there was a charge for the extra bed. I said, love, WHICH extra bed?", "Flo": "I've walked to it. Eleven times. It's never once walked to ME.", "Burt": "I complained that the pool was cold. It got in, and put it right. I've nothing left.", "June": "Fluent. Slightly repetitive.",
-		"Mavis": "Somebody's got the tap on, dear.", "Bev": "It had the chowder, hon. I didn't know where to look.", "Pim": "The SEA is HERE. It's got a SUITCASE. I've run out of CAPITALS."}.get(who)
-	if step in ["lead", "walk", "pool"]: return {"Flo": "Heel! Oh, it's no good. It's never heard of heels.", "Lou": "Leash law stops at the high-water mark. Go on through.", "Kit": "It went past the window, and all the shells on the shelf stood up.", "Doris": "I've put newspaper down. As far as the bus stop.", "Bev": "It came in, had a look round, and went out again. I've got customers like that.", "Otis": "In, out. In, out. It's like working the desk."}.get(who)
+		"Mavis": "Somebody's got the faucet on, dear.", "Bev": "It had the chowder, hon. I didn't know where to look.", "Pim": "The SEA is HERE. It's got a SUITCASE. I've run out of CAPITALS."}.get(who)
+	if step in ["lead", "walk", "pool"]: return {"Flo": "Heel! Oh, it's no good. It's never heard of heels.", "Lou": "Leash law stops at the high-water mark. Go on through.", "Kit": "It went past the window, and all the shells on the shelf stood up.", "Doris": "I've put newspaper down. As far as the bus stop.", "Bev": "It came in, had a look around, and went out again. I've got customers like that.", "Otis": "In, out. In, out. It's like working the desk."}.get(who)
 	return null
 
 
@@ -149,7 +149,7 @@ func build() -> void:
 	add("bulb", 34, 30, 0, {"lc": "ffd8a0", "e": 2.2, "r": 16.0}, {"y": 5.0, "free": true})
 	lines = {"@The Sea": [[["The Sea", "Is it always this FLAT, being indoors?"]]], "@The Tide": ["It's having a lovely time with the rug."], "bed": ["It's a bed. It's got a high-water mark."]}
 	fixes = {"@The Sea": {"iron": [["The Sea", "That's how you get a millpond. No, thank you. I went out with one."]], "vacuum": ["You get about eleven gallons. The cart's stopped squeaking. It's sloshing."], "spray": [["The Sea", "That's very kind. I've got some."]]},
-		"whale": {"duster": ["She likes that. She's lost her place now. She'll have to start being chased again from the beginning."], "spray": ["She turns round, so you can do her back."]}}
+		"whale": {"duster": ["She likes that. She's lost her place now. She'll have to start being chased again from the beginning."], "spray": ["She turns around, so you can do her back."]}}
 
 
 func put_right(id: String) -> void:
@@ -226,7 +226,7 @@ func _tide() -> Node3D: return s.town.p.things["tide"].node if s.town.p and s.to
 
 
 func _lead(_id: String) -> void:
-	await g.talk(["The Sea's asleep. You can tell, because it's stopped at the doorstep.", "What it does all day is sitting outside on the mat. It's got a collar. It's about as big as a dog, and it's looking at you, and then at the road, and then at you.", ["You", "Come on, then. In, and then out."], "It's off before you've got the lead round your hand."])
+	await g.talk(["The Sea's asleep. You can tell, because it's stopped at the doorstep.", "What it does all day is sitting outside on the mat. It's got a collar. It's about as big as a dog, and it's looking at you, and then at the road, and then at you.", ["You", "Come on, then. In, and then out."], "It's off before you've got the lead around your hand."])
 
 
 func _off() -> void:
@@ -270,14 +270,14 @@ func _pool(_id: String) -> void:
 	var n := _tide()
 	if n: n.visible = false
 	Sound.play("splash", -4.0, 0.9)
-	await g.talk(["It goes round three times, to flatten it, and it lies down in the shallow end with its nose on the steps.", "The pool goes up a bit. The pool goes down a bit. It always did that, but it's got company now.", ["Leon", "I'll sit with it. Go on. You've been in and out all day."]])
+	await g.talk(["It goes around three times, to flatten it, and it lies down in the shallow end with its nose on the steps.", "The pool goes up a bit. The pool goes down a bit. It always did that, but it's got company now.", ["Leon", "I'll sit with it. Go on. You've been in and out all day."]])
 
 
 func found() -> Array: return ["Somebody's made your bed. It wasn't you. You've not been in here since this morning.", "There's a towel on it, folded into a rabbit.", "It's a good one. It's got the ears.", "Nobody's about."]
 
 
 func _bye(_id: String) -> void:
-	await g.talk([["The Sea", "I did NOTHING. I did it all night. I lay there, and it all went by without me."], ["You", "How was it?"], ["The Sea", "I dreamed that I was a puddle, and somebody jumped in me. On purpose. With both feet."], ["You", "Your tide's been out. It's had a run."], "It comes round the end of the building with its lead in its mouth. There's a good deal of licking.",
+	await g.talk([["The Sea", "I did NOTHING. I did it all night. I lay there, and it all went by without me."], ["You", "How was it?"], ["The Sea", "I dreamed that I was a puddle, and somebody jumped in me. On purpose. With both feet."], ["You", "Your tide's been out. It's had a run."], "It comes around the end of the building with its lead in its mouth. There's a good deal of licking.",
 		["The Sea", "Did they manage? The beaches?"], ["You", "They had a lie-in."], ["The Sea", "I'm glad. I'll be gentle. I'll just do up to their ankles, to start with."]])
 	g.give("globe_sea")
 	g.tip(11.11)

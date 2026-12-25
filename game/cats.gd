@@ -33,11 +33,11 @@ const MET := {
 	"Ash": ["A gray cat, so gray he's nearly blue. He's been waiting for you to finish whatever that was.", "ASH, it says on his collar. He lifts his chin, so you can read it again."],
 	"Margot": ["A black cat, in a white shirt front. \"MAAAAOW,\" she says.", "MARGOT, it says on her collar. You could have guessed it'd be in capitals."],
 	"Magnus": ["A Siamese cat's going round and round. He's nearly got it. It's his.", "His collar goes by. Then it goes by again. MAGNUS."],
-	"Chip": ["A tabby cat falls over. On purpose, and on your feet.", "You find the collar the third time she comes round. CHIP."],
+	"Chip": ["A tabby cat falls over. On purpose, and on your feet.", "You find the collar the third time she comes around. CHIP."],
 	"Alice": ["A black cat's sitting very nicely next to where something was.", "ALICE, says her collar. She gives you a long, slow, innocent blink. Behind you, something else falls over."],
 }
 const PETS := {
-	"Ash": ["He leans. That's it. That's the whole of him.", "He looks round, to see who's watching. Everybody should be.", "You stop. He puts your hand back.", "He's purring before you get there. It saves time.", "He'd like it noted that he was first."],
+	"Ash": ["He leans. That's it. That's the whole of him.", "He looks around, to see who's watching. Everybody should be.", "You stop. He puts your hand back.", "He's purring before you get there. It saves time.", "He'd like it noted that he was first."],
 	"Margot": ["\"MRAAAAOW.\" She's right, you know.", "You pet her. She tells everybody about it.", "She stops yelling. You both listen to that. She starts again.", "\"MAOW.\" \"Is that so?\" \"MAOW.\"", "She's purring and yelling. It's like a very small motorbike with news."],
 	"Magnus": ["He's found your shoelace. You weren't using it, were you?", "He looks at his tail. His tail looks at him.", "He's purring. Then the end of him moves, and he's off.", "He's caught it before now. It hurt. He can't work out why.", "Is that string? It isn't. It might be, though."],
 	"Chip": ["She goes over like a dropped towel.", "She's all tummy. It's very good tummy.", "You pick her up, and she pours out again.", "She rolls away, and waits for you to catch up.", "She's upside down. She says it's you."],

@@ -62,7 +62,7 @@ func build() -> void:
 	bed(30.6, 24.4, 90, "7a3038", true)
 	sock(93.4, 24.0)
 	_said = ""
-	lines = {"@Vera": [[["Vera", "Don't talk to me, I'm nearly having an idea."]]], "@The Librarian": [[["The Librarian", "Shh."]], [["The Librarian", "Shh?"]]], "gap": ["There's a gap on the shelf. It's about one book wide. It's been dusted round."]}
+	lines = {"@Vera": [[["Vera", "Don't talk to me, I'm nearly having an idea."]]], "@The Librarian": [[["The Librarian", "Shh."]], [["The Librarian", "Shh?"]]], "gap": ["There's a gap on the shelf. It's about one book wide. It's been dusted around."]}
 	fixes = {"@The Librarian": {"vacuum": [["The Librarian", "SHHHHHHHH."], "You've never been shushed that hard. Your hair's moved."], "duster": [["The Librarian", "Ah. AH. Ah... (it doesn't sneeze. It's got four hundred years of practice.)"]]}, "@Vera": {"iron": [["Vera", "Do the draft. No. Don't. It's meant to be rough. It's CALLED a rough draft."]]}}
 
 
@@ -137,7 +137,7 @@ func _caught() -> void:
 
 func _vera(_id: String) -> void:
 	g.cam(Vector3(40, 4, 20), 52.0)
-	await g.talk(["Room 2 had one paperback in the drawer.", "It's had the whole night to think about it. There are cliffs now, all shelves, right up to where the sky starts, and a river of books going round at the top like starlings."])
+	await g.talk(["Room 2 had one paperback in the drawer.", "It's had the whole night to think about it. There are cliffs now, all shelves, right up to where the sky starts, and a river of books going around at the top like starlings."])
 	g.cam_back()
 	await g.talk([["Vera", "Don't touch anything! It's all in order! I don't know what order!"], ["You", "Is this your book?"], ["Vera", "It's all THE book. I've done the beginning four hundred times. That's those. I've done the middle. That's the cliff with the damp."], ["Vera", "There's just a gap where the end goes. She's walking, and it's night, and somebody's waiting up for her. And I can't get her there."],
 		["You", "Where's the rest of it?"], ["Vera", "It blew about. One, two and nine. And you'll have to ask at the desk, for endings. They're kept behind the desk."], ["Vera", "Mind The Librarian. It doesn't like it when you... anything."]])

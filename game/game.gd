@@ -328,7 +328,7 @@ func settings() -> void:
 		[func() -> String: return "Repeat beds: " + ("one good shake" if Settings.quick_bed else "the whole way"), flip.call("quick_bed"), 1, "When you've made that one before. The first time's always the whole way."],
 		[func() -> String: return "Rumble: " + on.call(Settings.rumble), func(way: int) -> void: flip.call("rumble").call(way); Sound.play("bonk", -10.0), 1, "Bumps, bangs and landings, in a controller."],
 		[func() -> String: return "Picture: " + ["", "sharp", "chunky", "chunkier"][Settings.pixels], func(way: int) -> void: Settings.pixels = wrapi(Settings.pixels + way, 1, 4); Settings.save(), 1, "How big the dots are that everything's drawn in."],
-		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line round everything."],
+		[func() -> String: return "Outlines: " + on.call(Settings.outlines), flip.call("outlines"), 1, "A dark line around everything."],
 		[func() -> String: return "Smoothness: " + ("%d a second" % Settings.speed if Settings.speed else "all it can"), func(way: int) -> void:
 			var l := [0, 60, 40, 30]
 			Settings.speed = l[posmod(l.find(Settings.speed) + way, 4)]

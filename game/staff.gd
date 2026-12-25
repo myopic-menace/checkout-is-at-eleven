@@ -18,7 +18,7 @@ func steps() -> Array:
 	var d := s.days
 	var out: Array = [
 		{"id": "ten", "day": 10, "hour": 7.5, "spot": "bed", "goal": "See who's still up", "sub": "Hardly anybody. It's the first time since 1911.", "at": "@Maureen", "start": d._morning.bind("Day ten", "Staff rates"), "do": _ten},
-		{"id": "room5d", "goal": "Clean Room 5", "sub": "Doris is in it. She took her own pegs.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("socks", "The Sock Desert")}]
+		{"id": "room5d", "goal": "Clean Room 5", "sub": "Doris is in it. She took her own clothespins.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("socks", "The Sock Desert")}]
 	out += d._dream("socks")
 	out += [
 		{"id": "doris2", "goal": "See how Doris is", "at": "@Doris", "cart": true, "day": 10, "hour": 11.0, "do": _doris},
@@ -27,7 +27,7 @@ func steps() -> Array:
 	out += [
 		{"id": "walt2", "goal": "See how Walt is", "at": "@Walt", "cart": true, "day": 10, "hour": 11.0, "do": _walt},
 		{"id": "list7", "goal": "Read number seven", "sub": "Otis says it isn't asking for anything. He's read it twice.", "at": "@Otis", "hour": 20.0, "do": _list7},
-		{"id": "pegs", "goal": "Peg out the big one", "sub": "The pillowcase used to be a circus tent. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Peg it", "do": _peg},
+		{"id": "pegs", "goal": "Hang up the big one", "sub": "The pillowcase used to be a circus tent. It goes over the pool.", "start": _line, "at": ["peg0", "peg1", "peg2"], "verb": "Hang it", "do": _peg},
 		{"id": "sleep10", "goal": "Go to bed", "sub": "Everything smells of clean laundry, for miles.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall10", "place": "hall", "goal": "Say thank you to Room 11", "sub": "It did a whole pillowcase. With one finger.", "at": "door11", "verb": "Say thank you", "do": _hall10},
 		# ------------------------------------------------ day eleven
@@ -376,7 +376,7 @@ func _pushing(dt: float) -> bool:
 
 func _served(_id: String) -> void:
 	g.cam(POOL + Vector3(0, 1, 3), 26.0)
-	await g.talk([["Mae", "Mind your fingers. Mind its fingers."], "It goes in very gently, with a noise like a duck sitting down. It floats round once, steaming. The pool goes gold.", "And then it isn't there."])
+	await g.talk([["Mae", "Mind your fingers. Mind its fingers."], "It goes in very gently, with a noise like a duck sitting down. It floats around once, steaming. The pool goes gold.", "And then it isn't there."])
 	if is_instance_valid(_pie): _pie.queue_free()
 	_pie = null
 	Sound.play("splash", 0.0, 0.5)
@@ -427,7 +427,7 @@ const TALK := {
 	"Doris": {10: ["Both feet warm. BOTH."], 11: ["That tent came up like a cloud. It ironed it with its THUMB.", [["Doris", "Your cart always stops in the same place. By the chair outside 10. I've watched it. You let go, and it rolls over there, and it waits."], ["You", "It's got a bad wheel."], ["Doris", "A bad wheel goes round in circles, dear. That one goes THERE."]]], 12: ["I've started on a second pillowcase. I'm using the sky. No, I'm not. I'm using a parachute."]},
 	"Pim": {10: ["Everybody's asleep. I could write ANYTHING. I wrote \"BUTT\". I took it out again."], 11: ["It's the ELEVENTH. Of the ELEVENS. I've got eleven pencils. I'm READY."], 12: ["ORDER UP! I'm a waiter now. I'm also press. I ask people how it was, and then I PRINT it."]},
 	"Mavis": {10: ["It's ever so quiet. I can hear the moon, dear. It's a bit flat."], 11: ["I did a stamp in the bath. The bath did one back."], 12: ["It was my slippers that did it. I'm not one to boast. I've told everybody."]},
-	"Leon": {10: ["There's a sign on the pool: LAUNDRY. I've been swimming round a finger."], 11: ["Its nail's got a little white moon in it. I did six lengths of the moon."], 12: ["The water's gone all savory. I'm not complaining. I've had thirds."]},
+	"Leon": {10: ["There's a sign on the pool: LAUNDRY. I've been swimming around a finger."], 11: ["Its nail's got a little white moon in it. I did six lengths of the moon."], 12: ["The water's gone all savory. I'm not complaining. I've had thirds."]},
 	"Flo": {10: ["I had a day off. On PURPOSE. Then I didn't know what to do, so I had another one."], 11: ["I've been walking on a FOOT. I've been walking up a foot for TWELVE DAYS. It's all the same foot!"], 12: ["I danced on it. I've got a blister. I've NAMED it."]},
 	"Aldo": {10: ["She's HERE! She got off the bus, and Brian rained on her, and she said, \"Oh, he's LOVELY.\""], 11: ["We went and looked at the edge. She held my hand. It didn't even sting."], 12: ["Brian's gone very still. He says there's something coming with its own weather."]},
 	"June": {10: ["The silence was well judged. Eleven."], 11: ["Group stamping. Raw. Untrained. I was in the second row. I'm told I was magnificent."], 12: ["The trifle had a sense of humor. It fell off. Eleven."]},

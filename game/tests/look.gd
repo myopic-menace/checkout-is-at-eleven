@@ -279,7 +279,7 @@ func _open(g: Game, what: String) -> void:
 				Input.action_release("g_left" if k > 35 else "g_right")
 				await get_tree().process_frame
 			for k: String in ["g_left", "g_right"]: Input.action_release(k)
-		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another go", "One size down", "Eleven of something"]}))
+		"wheel": g.play(Small.Wheel.new({"prizes": ["A small cough", "Bankrupt", "One size up", "The good chair", "Bees (gentle)", "Another try", "One size down", "Eleven of something"]}))
 		"cart": # everything Kit sells
 			G.flags["cart"] = {"gold": true, "duck": true, "bell": true, "flag": true, "lamp": true, "ball": true, "wings": true}
 			g.dress_cart()

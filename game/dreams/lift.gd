@@ -189,7 +189,7 @@ func _drive(_id: String) -> void:
 	g.cam_back()
 
 
-const CALLS := [["I can HEAR it, but I can't see it. It's coming out of a shell.", 1, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a parcel for a Mr. Tumbleweed. He keeps leaving.", 2, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 3, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
+const CALLS := [["I can HEAR it, but I can't see it. It's coming out of a shell.", 1, "\"Hello, seaside. ...He wants to know if you're in.\" \"Tell him, twice a day.\""], ["I've got a package for a Mr. Tumbleweed. He keeps leaving.", 2, "\"You've JUST missed him.\" They've always just missed him."], ["I've lost my carrot. It was in the middle of my FACE.", 3, "\"We'll send one up.\" \"Could it be a GOOD one?\""],
 	["It's about the tree. It fell over, and nobody heard. I'm calling to say.", 4, "\"What did it sound like?\" \"Oh, thank you for ASKING.\""], ["Is that the place with the couch? I've got a man here who only wants the couch.", 0, "\"Send him down.\" It creaks. You can hear it from here."]]
 const WRONG := ["\"There's nobody on the couch, dear.\" Not that one.", "\"It's the sea,\" says the sea. That isn't it.", "Nobody answers. You can hear a lizard not answering.", "\"B-b-b-b-b?\" No. Try another.", "\"Who?\" says somebody. \"Who?\" You could be here all night."]
 
@@ -205,7 +205,7 @@ func _button(_id: String) -> void:
 	Sound.play("flutter")
 	await g.wait(0.5)
 	Sound.play("ding", 0.0, 0.7)
-	await g.talk(["You take off the doily. You get the feathers right round the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you've not... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "..."], ["Nell", "It's my sister's number."]])
+	await g.talk(["You take off the doily. You get the feathers right around the edge. A lot of quiet comes out. It goes off across the carpet, and under the couch.", "The button comes up, with a click.", ["Nell", "Oh, you've not... Oh, dear. Well, now it'll be wanting to go."], ["You", "Who's at the top, Nell?"], ["Nell", "..."], ["Nell", "It's my sister's number."]])
 	after("lift_button")
 
 

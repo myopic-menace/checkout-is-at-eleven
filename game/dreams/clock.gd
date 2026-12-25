@@ -30,7 +30,7 @@ func steps() -> Array:
 		{"id": "hours", "goal": "Haul in the lost minutes", "sub": "Five went over the side. They float, but they're sulking.", "at": ["min0", "min1", "min2", "min3", "min4"], "verb": "Haul it in", "do": _haul},
 		{"id": "hub", "goal": "See to the middle of the clock", "sub": "Row up to it. Something for a squeak, Walt says.", "at": "@The Clock", "tool": "spray", "do": _hub, "no": {"vacuum": "It vacuums up a second. It has to give it back.", "duster": "It sneezes. It's five past, for a second, and then it isn't.", "iron": "It's a clock. You're not pressing a clock."}},
 		{"id": "land", "goal": "Row back to Walt", "sub": "He's on the bank, by the five.", "live": func(_dt: float) -> bool: return you().distance_to(_on(150.0, R - 3.0)) < 3.4, "bot": func() -> Vector3: return _on(150.0, R - 3.0), "arrow": func() -> Vector3: return _on(150.0, R - 1.0) + Vector3(0, 1.6, 0), "do": _land},
-		{"id": "push", "goal": "Push the big hand round to eleven", "sub": "Get on the rim, behind it, and walk. When the red one comes round, stand by a number.", "live": _pushing, "bot": _bot, "arrow": func() -> Vector3: return _on(_hand) + Vector3(0, 2.4, 0), "do": _struck},
+		{"id": "push", "goal": "Push the big hand around to eleven", "sub": "Get on the rim, behind it, and walk. When the red one comes around, stand by a number.", "live": _pushing, "bot": _bot, "arrow": func() -> Vector3: return _on(_hand) + Vector3(0, 2.4, 0), "do": _struck},
 		{"id": "watch", "goal": "Go and see Walt", "sub": "He's not got his tools out. You've never seen that.", "at": "@Walt", "do": _watch},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's come up from the bottom. It's bone dry.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -150,7 +150,7 @@ func tick(dt: float) -> void:
 
 func _walt(_id: String) -> void:
 	g.cam(MID, 56.0)
-	await g.talk(["Room 10's got a waiting list. It's always had one. Nobody's ever said what for.", "It's a lake. It's got a gold rim, and numbers round it. It isn't going."])
+	await g.talk(["Room 10's got a waiting list. It's always had one. Nobody's ever said what for.", "It's a lake. It's got a gold rim, and numbers around it. It isn't going."])
 	g.cam_back()
 	await g.talk([["Walt", "Ten to eleven. It's been ten to eleven since I got here, and I've been here all night."], ["You", "What's wrong with it?"], ["Walt", "Don't know. I can hear it. It's not a CLUNK. I can do a clunk. It's not a grind."], ["Walt", "It's more of a sigh."],
 		["Walt", "It's shed some minutes, look. There's five of them bobbing about out there. You get those in, I'll look at the drawings."], "He's got the drawings upside down. He's got them upside down on purpose. He doesn't want you to see that he's worried."])
@@ -248,7 +248,7 @@ func _struck(_id: String) -> void:
 		Sound.play("ding", 0.0, 0.4)
 		g.stage.shake = 0.3
 		await g.wait(0.9)
-	await g.talk(["It goes on till eleven. The whole lake rings, like a finger round a glass.", "And a door opens. It's a long way off. It's a screen door, and there's a step on the porch, and somebody puts down a bag.", ["The Clock", "...Is that somebody coming IN?"], ["You", "Eleven o'clock. There's always one."]])
+	await g.talk(["It goes on till eleven. The whole lake rings, like a finger around a glass.", "And a door opens. It's a long way off. It's a screen door, and there's a step on the porch, and somebody puts down a bag.", ["The Clock", "...Is that somebody coming IN?"], ["You", "Eleven o'clock. There's always one."]])
 	Sound.music("clock")
 	after("clock_push")
 	g.cam_back()

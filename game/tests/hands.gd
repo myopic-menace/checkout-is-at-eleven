@@ -1018,7 +1018,7 @@ func left() -> void:
 	check(int(G.flags.get("seen_stray_dog", 0)) == 1, "and it can be played with")
 	await read_on()
 	await beside("post")
-	check(t.post.name == "You've got post", "a letter comes")
+	check(t.post.name == "You've got mail", "a letter comes")
 	await press(JOY_BUTTON_A)
 	await frames(6)
 	await read_on()

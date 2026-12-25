@@ -151,7 +151,7 @@ func _tell(_id: String) -> void:
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["The Traffic Light", "Oh, good, it's you. I've got DUCKS."], ["The Traffic Light", "Seven. They've come to go to the pond. They'll go behind anybody, in a line. They'd go behind a trash can. They HAVE gone behind a trash can."], ["The Traffic Light", "I can hold it for four seconds. After that there's rules. Would you be the bin?"]])
+	await g.talk([["The Traffic Light", "Oh, good, it's you. I've got DUCKS."], ["The Traffic Light", "Seven. They've come to go to the pond. They'll go behind anybody, in a line. They'd go behind a trash can. They HAVE gone behind a trash can."], ["The Traffic Light", "I can hold it for four seconds. After that there's rules. Would you be the trash can?"]])
 
 
 func _line_up() -> void:
@@ -184,7 +184,7 @@ func _ducking(dt: float) -> bool:
 
 func _ducked(_id: String) -> void:
 	Sound.play("cheer", -6.0)
-	await g.talk(["Seven over. The last one's got a little hat on. It turns round on the curb, and it looks back at The Traffic Light, and it nods.", ["The Traffic Light", "(from a long way off) DID THEY GO? ARE THEY ALL RIGHT?"], ["You", "ALL SEVEN!"], ["The Traffic Light", "(from a long way off) IS IT A NICE POND?"],
+	await g.talk(["Seven over. The last one's got a little hat on. It turns around on the curb, and it looks back at The Traffic Light, and it nods.", ["The Traffic Light", "(from a long way off) DID THEY GO? ARE THEY ALL RIGHT?"], ["You", "ALL SEVEN!"], ["The Traffic Light", "(from a long way off) IS IT A NICE POND?"],
 		"There's a bit in its voice, when it says that. You've got half a sofa's worth of road between you, and you can still hear it."])
 
 
@@ -230,7 +230,7 @@ func dressed(v: int) -> Dictionary: return {"n": 2 if v >= 3 else 0}
 func chats(v: int) -> Array:
 	var l := ["Stop! ...Go on. Sorry. Stop! ...No, go on.", "There's not much traffic. There was a tumbleweed at nine. I let it go first."]
 	if v > 1: l.append("Reggie crossed on my green. He raised his hat to me. I went all three.")
-	if v > 2: l.append("There was somebody stood at the crossing up on the north road. Ever so tall. No cars, nothing for miles. He'd been waiting there since Sunday for the man to go green. There isn't a man! It's a CATTLE GUARD! I went up and did it for him.")
+	if v > 2: l.append("There was somebody standing at the crossing up on the north road. Ever so tall. No cars, nothing for miles. He'd been waiting there since Sunday for the man to go green. There isn't a man! It's a CATTLE GUARD! I went up and did it for him.")
 	return l
 
 

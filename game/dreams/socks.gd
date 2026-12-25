@@ -29,7 +29,7 @@ func steps() -> Array:
 		{"id": "wool", "goal": "Roll the wool to the needles", "sub": "Get behind it and push. It's only the size of a bus.", "start": _come, "live": _rolling, "bot": func() -> Vector3: return behind(_ball, HOME, 5.0), "arrow": func() -> Vector3: return (_ball.position if _ball else you()) + Vector3(0, 5.4, 0), "do": _knitted},
 		{"id": "odd", "goal": "Walk the odd ones to the drawer", "sub": "Five of them. They'll follow anybody who'll look at them.", "start": _loners, "live": _leading, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 2.4, 0), "do": _paired},
 		{"id": "frank", "goal": "Go and see Doris", "sub": "There's one more. It's a left.", "at": "@Doris", "do": _frank},
-		{"id": "bed", "goal": "Make the bed", "sub": "Knitted, all in one go, with a pattern on.", "at": "bed", "verb": "Make it", "do": _bed}]
+		{"id": "bed", "goal": "Make the bed", "sub": "Knitted, all at once, with a pattern on.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
 func build() -> void:
@@ -149,7 +149,7 @@ func _rolling(dt: float) -> bool:
 		add("d_yarnbit", m.x, m.z, rad_to_deg(atan2(at_.x - _yarn.x, at_.z - _yarn.z)), {}, {}).position.y = p.floor_at(m) + 0.08
 		_yarn = at_
 	if was.distance_to(_ball.position) > 0.01 and randf() < dt * 1.5: Sound.play("thud", -16.0, 0.6)
-	if randf() < dt * 0.06: g.bark(pick("wool", ["Rumble. It's very soft, for a rumble.", "It's unwinding. It's having a lovely time.", "A sock looks up, and gets out of the way.", "It's picked up a button on the way. It isn't saying whose.", "There's a mitten going round in there, waving every time it comes up.", "You've got fluff up to the elbows. You could knit yourself a second you.", "It goes over a small dune, and the dune's wearing a hat now."]))
+	if randf() < dt * 0.06: g.bark(pick("wool", ["Rumble. It's very soft, for a rumble.", "It's unwinding. It's having a lovely time.", "A sock looks up, and gets out of the way.", "It's picked up a button on the way. It isn't saying whose.", "There's a mitten going around in there, waving every time it comes up.", "You've got fluff up to the elbows. You could knit yourself a second you.", "It goes over a small dune, and the dune's wearing a hat now."]))
 	return done
 
 
@@ -211,7 +211,7 @@ func _paired(_id: String) -> void:
 func _frank(_id: String) -> void:
 	await g.talk([["Doris", "You're good at that. You don't rush them."], "She's got one in her hand. It's a man's. It's brown. It's been darned so often that it's mostly darn.", ["Doris", "That's Frank's. It's a left. He only ever lost the LEFT."], ["Doris", "Eleven rights, I've got at home. In the drawer. I said to him, where are they all going? He said, \"They've gone on ahead, Dor. To warm the place up.\""],
 		["Doris", "Six years, it'll be, in the spring. I still put a load in, on a Thursday. There's only me. I put one of his rights in. It's silly. It's just so there's something to... so I'm not doing it for ONE."], "She turns it over. There's a bit of new wool on the heel. It's hers. It's her stitch. She doesn't remember doing it.",
-		["Doris", "They're all here, aren't they? All eleven."], "They're on the line. They've been on the line the whole time. Eleven brown lefts, all pegged the way she pegs.", ["Doris", "He never could PEG."], ["You", "He's learned."]])
+		["Doris", "They're all here, aren't they? All eleven."], "They're on the line. They've been on the line the whole time. Eleven brown lefts, all pinned the way she pins.", ["Doris", "He never could PIN."], ["You", "He's learned."]])
 	Sound.play("chime")
 	await g.talk([["Doris", "..."], ["Doris", "Well. They're dry. I'd better get them in."]])
 

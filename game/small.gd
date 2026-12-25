@@ -139,7 +139,7 @@ class Stars extends Mini:
 			_peg()
 
 	func _draw() -> void:
-		frame("", "" if ended else "%s to a star, %s to peg it. Follow the numbers on the laundry tags." % [Controls.key("move"), Controls.key("use")])
+		frame("", "" if ended else "%s to a star, %s to pin it. Follow the numbers on the laundry tags." % [Controls.key("move"), Controls.key("use")])
 		text(area.position + Vector2(26, 50), o.head, 44, UI.PINK, Kit.neon)
 		for i in 60: draw_circle(area.position + Vector2(fmod(i * 173.0, 860) + 10, fmod(i * 97.0, 440) + 62), 1.6, Color(1, 1, 1, 0.12 + 0.12 * sin(t * 2.0 + i)))
 		for i in range(1, n): draw_line(where(i - 1), where(i), Color("ffe08a", 0.9), 4)
@@ -625,7 +625,7 @@ class Choir extends Mini:
 		var mine := showing >= line.size()
 		for i in line.size(): draw_circle(Vector2(c.x + (i - (line.size() - 1) / 2.0) * 30, c.y + 4), 9, UI.TEAL if mine and i < got else UI.AMBER if not mine and i <= showing else Color(UI.TEAL, 0.45) if i < known else Color(1, 1, 1, 0.2))
 		middle(Vector2(c.x, c.y - 24), "Ooh. Not quite. Listen again." if wrong > 0.0 or showing < -0.9 else "Now you" if mine else "You know this bit" if known > 0 and showing < known else "And now the new bit" if known > 0 else "Listen", 28, UI.PINK if wrong > 0.0 else UI.TEAL if mine else UI.AMBER, Kit.bold)
-		middle(Vector2(c.x, size.y - 34), "Go %d of %d.  Point at who's next: %s" % [mini(go + 1, o.rounds.size()), o.rounds.size(), Controls.key("move")], 21, UI.TEXT)
+		middle(Vector2(c.x, size.y - 34), "Round %d of %d.  Point at who's next: %s" % [mini(go + 1, o.rounds.size()), o.rounds.size(), Controls.key("move")], 21, UI.TEXT)
 
 
 ## Pillows off a crane, one on top of another. `n` is how many. What hangs over's not a disaster: it's a pillow.

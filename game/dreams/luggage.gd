@@ -9,7 +9,7 @@ const BELTS := [[60, 50, 18, 3, Vector3(-1, 0, 0)], [49, 28, 3, 14, Vector3(0, 0
 const HUB := Vector2(15.5, 49)
 const PICNIC := Vector2(16, 14)
 const CASES := [["c0", "3a7a8a", "A blue one", "It's full of hotel shampoo. All of it. Every hotel."], ["c1", "c8963a", "A yellow one", "It's got another, smaller case in it, and that one says STOP FOLLOWING ME."], ["hers", "b02a2a", "A red one, with a dent", "."],
-	["c3", "6a4a9a", "A purple one", "\"Occupied!\" says the case."], ["c4", "4a8a5a", "A green one", "It's somebody's lawn. Folded."], ["c5", "c8483a", "A red one, no dent", "Red, but it isn't humming. It's reading."], ["c6", "8a6a4a", "A brown one", "It's been going round since 1961. It likes it."]]
+	["c3", "6a4a9a", "A purple one", "\"Occupied!\" says the case."], ["c4", "4a8a5a", "A green one", "It's somebody's lawn. Folded."], ["c5", "c8483a", "A red one, no dent", "Red, but it isn't humming. It's reading."], ["c6", "8a6a4a", "A brown one", "It's been going around since 1961. It likes it."]]
 
 
 func _init() -> void:
@@ -23,7 +23,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "odette", "goal": "Find the guest in Room 9", "at": "@Odette", "do": _odette},
-		{"id": "form", "goal": "Get the claim form stamped", "sub": "Windows A, B and C. The belts go round.", "at": ["desk0", "desk1", "desk2"], "do": _stamp},
+		{"id": "form", "goal": "Get the claim form stamped", "sub": "Windows A, B and C. The belts go around.", "at": ["desk0", "desk1", "desk2"], "do": _stamp},
 		{"id": "case", "goal": "Pick out Odette's suitcase", "sub": "Red. A dent in one corner. It hums when it's nervous.", "at": "hers", "hide": true, "arrow": func() -> Variant: return Vector3(HUB.x, 3, HUB.y) if you().distance_to(Vector3(HUB.x, 0, HUB.y)) > 13.0 else null, "verb": "Take this one", "do": _case},
 		{"id": "sit", "goal": "Find Odette somewhere to sit", "sub": "There's a blanket under the tree.", "at": "picnic", "do": _sit},
 		{"id": "nothing", "goal": "Do nothing", "sub": "Just for a bit. Don't touch anything. Stand there.", "start": func() -> void: _still = 0.0, "live": _nothing, "do": _done},

@@ -175,7 +175,7 @@ func _hall4(_id: String) -> void:
 # ---------------------------------------------------------------- day five
 
 func _five(_id: String) -> void:
-	await g.talk([["Maureen", "The pool's an inch down, and there's a ring round the valley. Pim's measured it. What did you do?"], ["You", "I took it a glass of water."], ["Maureen", "You took it..."], ["Maureen", "Four generations. Lullabies in the jukebox, milk down the drains. Nobody opens a window without asking me."], ["Maureen", "And nobody ever took it a glass of water?"],
+	await g.talk([["Maureen", "The pool's an inch down, and there's a ring around the valley. Pim's measured it. What did you do?"], ["You", "I took it a glass of water."], ["Maureen", "You took it..."], ["Maureen", "Four generations. Lullabies in the jukebox, milk down the drains. Nobody opens a window without asking me."], ["Maureen", "And nobody ever took it a glass of water?"],
 		["You", "Did anybody ask?"], ["Maureen", "..."], ["Maureen", "Room 5. Imani. She's been laughing since two, and the wall's going in and out. Then Flo's in 7, and she's let the weather in."]])
 
 
@@ -244,7 +244,7 @@ func _herded(_id: String) -> void:
 	Sound.play("land")
 	g.place.things["bigpillow"].node.visible = true
 	g.tip(12.0)
-	await g.talk(["She stops. She looks at the plinth. She goes round on it three times, and lies down, and there's a noise like a sofa being sat on by a choir.", ["Sol", "(whispering) Did you SEE her? Did you see her CORNERS?"], ["Gil", "...I'm going to need a bigger plaque. I'm going to need \"LIVE\"."], ["Sol", "Something settled. Down there. Did you feel it? She knew. They always know."]])
+	await g.talk(["She stops. She looks at the plinth. She goes around on it three times, and lies down, and there's a noise like a sofa being sat on by a choir.", ["Sol", "(whispering) Did you SEE her? Did you see her CORNERS?"], ["Gil", "...I'm going to need a bigger plaque. I'm going to need \"LIVE\"."], ["Sol", "Something settled. Down there. Did you feel it? She knew. They always know."]])
 
 
 func _corner(_id: String) -> void:
@@ -283,7 +283,7 @@ func _burt(_id: String) -> void:
 
 
 func _june(_id: String) -> void:
-	await g.talk([["June", "I've been asked to leave the pool. I was skating round it."], ["You", "What did you give it?"], ["June", "Eleven. I'm giving everything eleven. It's saving a great deal of time."]])
+	await g.talk([["June", "I've been asked to leave the pool. I was skating around it."], ["You", "What did you give it?"], ["June", "Eleven. I'm giving everything eleven. It's saving a great deal of time."]])
 	g.give("globe_roller")
 	g.tip(11.0)
 	g.postcard()
@@ -341,7 +341,7 @@ func _dawn(_id: String) -> void:
 
 func news() -> Array:
 	return {4: ["THE YAWNER. Two for a dime. Or one, twice.", "SEA FOUND IN ROOM 4, LOST AGAIN, FOUND AGAIN.", "MAUREEN HAS A THINK. Witnesses describe it as \"quiet\"."] + ([] if not G.flags.has("whogone") else ["LAST HOUSEKEEPER: \"%s\" Says NEW housekeeper, who ought to know." % Days.THEORIES[int(G.flags.whogone) - 1]]) + [ "Lost: sea. Found: sea."],
-		5: ["THE YAWNER. Slightly damp.", "WHO DRANK THE POOL?", "Police have a suspect. We haven't got police. Lou has a suspect. Lou won't say.", "Weather: a ring round the valley, like on a bath."],
+		5: ["THE YAWNER. Slightly damp.", "WHO DRANK THE POOL?", "Police have a suspect. We haven't got police. Lou has a suspect. Lou won't say.", "Weather: a ring around the valley, like on a bath."],
 		6: ["THE YAWNER. Cardigan number.", "DRAFT STOPS AFTER 111 YEARS.", "PILLOW FOUND GRAZING: \"SHE HAD LOVELY CORNERS,\" SAYS MAN.", "Letters: \"Sir, no complaints.\" B., Room 8. (We've had this framed.)"]}.get(G.day, ["THE YAWNER. Today's number.", ["ROOMS CLEANED, SAYS CART.", "GOOSE UPDATE: STILL A GOOSE.", "GUEST DREAMS SAME DREAM, BUT DIFFERENT, BUT SAME.", "MAN HAS NICE TIME. FULL STORY, PAGES 2 TO 9.", "ALL QUIET. TOO QUIET. NO, JUST QUIET."][int(G.flags.get("rested", 0)) % 5], "Weather: %s." % ["pillowy", "mostly hills", "a small amount of everything", "the usual breathing"][int(G.flags.get("rested", 0)) % 4]])
 
 
@@ -349,7 +349,7 @@ const TALK := {
 	"Maureen": {4: ["Have a cookie. I'm having a think. I've not had one since my wedding.", "It said please. Nobody's said please since the ice machine went in."], 5: ["A glass of water. I could kick myself. I'd need somebody to hold my cardigan."], 6: ["I got the good cups out. There's one that's always been too big. I thought it was a planter."]},
 	"Otis": {4: ["I slept! I slept ALL DAY! Somebody else dreamed for me!"], 5: ["It's got lovely handwriting. You just have to stand on the roof."], 6: ["I read it the shipping news last night, through the vent. It said \"ooh\"."]},
 	"Nell": {4: ["Someone called for Room 11. A long way off. The line was all wind.", "I said they were asleep. It said, \"Still?\""], 5: ["It's a new booking. No name. Under \"arriving\", it says \"presently\".", "It wants a double. I said, we've only the one big bed, and somebody's in it."], 6: ["My hair's gone flat on one side. That's not me. That's a change in the AIR."]},
-	"Walt": {4: ["That's not a bearing. I've been in washers thirty years. I know a bearing."], 5: ["There's a tide mark round the parking lot. I've got a brush, but I haven't got a BRUSH brush."], 6: ["Every door shuts now. First time. They go \"click\". I stood there an hour, clicking."]},
+	"Walt": {4: ["That's not a bearing. I've been in washers thirty years. I know a bearing."], 5: ["There's a tide mark around the parking lot. I've got a brush, but I haven't got a BRUSH brush."], 6: ["Every door shuts now. First time. They go \"click\". I stood there an hour, clicking."]},
 	"Mae": {4: ["I had a pan boil over and it was only lukewarm. The sea's got into everything."], 5: ["Somebody that size, and we've been sending it soup. I'm doing a pie. I'll need the swimming pool."], 6: ["The big pie's in. I've got it in the kiln. We haven't got a kiln. I've got it in the clinic."]},
 	"Bev": {4: ["On the house, hon. The house insisted.", [["Bev", "That plate? That's eggs over easy. I'm keeping it for somebody, hon. They said \"back in five minutes\"."], ["You", "When was that?"], ["Bev", "June."], ["Bev", "I turn it round every morning. So it doesn't think I've forgotten."]]], 5: ["Its favorite song's button eleven. It's all button eleven. I've had that tune in my head since I was born."], 6: ["It's gone lovely and still. I put a cup down and it STAYED."]},
 	"Kit": {4: ["I've started a card that says THINKING OF YOU, IN MY SLEEP. Too much?", "If you've got tips burning a hole, I do things for carts now. You'd be amazed what people do for a cart."], 5: ["You got a globe out of a DREAM? I get mine from a man in Reno."], 6: ["I've sold out of pillows to a pillow."]},
