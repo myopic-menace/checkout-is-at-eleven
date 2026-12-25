@@ -119,6 +119,9 @@ func _wet(yes: bool) -> void:
 func _afloat() -> void:
 	_wet(true)
 	var q := _on(150.0, R - 4.0)
+	if g.story._back and G.at.size() == 3: # out in the middle of it already, last time
+		var was := Vector3(G.at[0], 0, G.at[2])
+		if was.distance_to(MID) < R - 3.0: q = was
 	g.riding = node("boat")
 	g.ride_y = 0.35
 	g.put_you(q, 200)
