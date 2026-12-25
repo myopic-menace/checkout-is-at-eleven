@@ -100,6 +100,7 @@ func after(id: String) -> void:
 		node(k).visible = false
 		add("d_traffic", q.x, q.z, 20, {"n": 2})
 	if id.begins_with("balloon_sag:"): _off(id.get_slice(":", 1))
+	if id == "balloon_round" and g.place != p and G.flags.has("balloon_bike"): _leave_bike(Vector3(G.flags.balloon_bike[0], 0, G.flags.balloon_bike[1]))
 	if id.begins_with("balloon_round:"):
 		var q := at(id.get_slice(":", 1))
 		if id.right(1) in ["0", "3"]: add("d_news", q.x + 0.8, q.z + 0.4, 20, {}, {"s": 0.7})
@@ -263,8 +264,15 @@ func _park() -> void:
 	g.riding = null
 	g.ride_y = 0.0
 	g.you.pose = "stand"
-	node("bike").position = you() + Vector3(1.2, 0, 0)
-	p.things["bike"].at = node("bike").position
+	var to := you() + Vector3(1.2, 0, 0)
+	G.flags["balloon_bike"] = [to.x, to.z] # where you left it
+	_leave_bike(to)
+
+
+func _leave_bike(to: Vector3) -> void:
+	to.y = p.floor_at(to)
+	node("bike").position = to
+	p.things["bike"].at = to
 
 
 func _grey(_id: String) -> void:
