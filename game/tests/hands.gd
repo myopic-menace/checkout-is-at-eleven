@@ -1890,6 +1890,13 @@ func strolling() -> void:
 	await jump("maureen")
 	var t := g.story.town
 	var f: Person = g.place.folk.Maureen
+	var at_: Variant = g.story.now.at
+	var there := t.strolls.before()
+	f.position = g.place.nearest_free(f.position + Vector3(4, 0, 3))
+	t.strolls.after(there)
+	check(t.strolls.on.is_empty(), "whoever the goal's about is there already")
+	f.position = there.Maureen[1]
+	g.story.now["at"] = "" # and now it's not about them
 	g.put_you(g.place.nearest_free(f.position + Vector3(1.6, 0, 1.6)), 200)
 	await frames(60)
 	var was := t.strolls.before()
@@ -1918,10 +1925,22 @@ func strolling() -> void:
 	check(t.strolls.on.is_empty() and f.pose == "asleep", "nobody walks there asleep")
 	f.position = was.Maureen[1]
 	f.pose = "stand"
+	was = t.strolls.before() # and back again, with you right in the middle of the way
+	var back: Vector3 = was.Maureen[1]
+	f.position = g.place.nearest_free(to + Vector3(-4, 0, -3))
+	var way := g.place.path(back, f.position)
+	g.put_you(way[way.size() / 2], 0)
+	var by := 9.0
+	t.strolls.after(was)
+	for i in 240:
+		await frames(1)
+		by = minf(by, ((f._hips.global_position - g.you.position) * Vector3(1, 0, 1)).length())
+	check(by > 0.4 and t.strolls.on.is_empty(), "they go round you, and not through you (%.2f off)" % by)
 	t.strolls.leave("Maureen")
 	check(is_instance_valid(f) and not g.place.folk.has("Maureen"), "and whoever's done for the day walks off")
 	await frames(900)
 	check(not is_instance_valid(f), "till they're out of sight")
+	g.story.now["at"] = at_
 
 
 func clicking() -> void:

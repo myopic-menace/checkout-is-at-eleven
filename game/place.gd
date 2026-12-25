@@ -946,10 +946,11 @@ var _was_at := Vector3.ZERO
 ## Nobody's ever in the way, and nobody's ever walked through: they step to one side, and back again when you've gone by.
 func _give_way(p: Person, at: Vector3) -> void:
 	var d := (p.position - at) * Vector3(1, 0, 1)
-	if d.length() > ROOM or absf(p.position.y - at.y) > 1.0 or p.speed > 0.1 or p.pose in ["sit", "lie", "asleep", "type", "float"]:
+	var strolling := p.has_meta("stroll") # they see you coming
+	if d.length() > (ROOM if not strolling else 1.5) or absf(p.position.y - at.y) > 1.0 or p.speed > 0.1 and not strolling or p.pose in ["sit", "lie", "asleep", "type", "float"]:
 		p.aside = Vector3.ZERO
 		return
-	var way := (at - _was_at) * Vector3(1, 0, 1)
+	var way := (at - _was_at) * Vector3(1, 0, 1) if p.speed < 0.1 else p.facing() # somebody on their way goes round you
 	if p.aside == Vector3.ZERO or not p.has_meta("side"):
 		var side := way.normalized().cross(Vector3.UP) if way.length() > 0.001 else d.normalized() if d.length() > 0.01 else Vector3.RIGHT
 		if side.dot(d) < 0.0: side = -side
@@ -958,7 +959,7 @@ func _give_way(p: Person, at: Vector3) -> void:
 	var to: Vector3 = p.get_meta("side")
 	var lean := d.dot(to)
 	var along := (d - to * lean).length()
-	p.aside = to * maxf(0.001, sqrt(maxf(0.0, ROOM * ROOM - along * along)) - lean)
+	p.aside = to * maxf(0.001, (sqrt(maxf(0.0, ROOM * ROOM - along * along)) if not strolling else ROOM) - lean)
 
 
 func _open_house(id: String, open: bool) -> void:

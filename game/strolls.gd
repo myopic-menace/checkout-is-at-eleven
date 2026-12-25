@@ -28,20 +28,31 @@ func _about() -> bool: return g.robot == null and g.playing and g.place == t.p a
 ## Where everybody is, just before they're put somewhere else.
 func before() -> Dictionary:
 	var out := {}
+	stop()
 	if not _about(): return out
 	for who: String in t.p.folk:
 		var f: Person = t.p.folk[who]
 		if is_instance_valid(f) and not f.has_meta("going"): out[who] = [f, f.position, f.rotation.y, _shown(f.position)]
-	on = {}
 	return out
+
+
+## Nobody's on their way anywhere anymore.
+func stop() -> void: for who: String in on.keys(): _done(who)
+
+
+func _done(who: String) -> void:
+	if is_instance_valid(on[who].f): on[who].f.remove_meta("stroll")
+	on.erase(who)
 
 
 ## And now they walk it.
 func after(was: Dictionary) -> void:
 	if was.is_empty(): return
+	var wanted: Variant = t.s.now.get("at", "")
 	for who: String in t.p.folk:
 		var f: Person = t.p.folk[who]
 		if f.has_meta("going") or f.pose == "asleep": continue # nobody walks anywhere asleep, only in the hallway
+		if wanted is String and wanted == "@" + who or wanted is Array and "@" + who in wanted: continue # what they've got to say goes with where they'll be, and not with halfway there
 		var from: Vector3 = was[who][1] if was.has(who) else _outside(f.position)
 		if from == Vector3.INF or was.has(who) and (was[who][0] != f or not was[who][3] and not _shown(f.position)) or from.distance_to(f.position) < 1.5: continue
 		var way := t.p.path(from, f.position)
@@ -49,6 +60,7 @@ func after(was: Dictionary) -> void:
 		on[who] = {"f": f, "way": way, "to": f.position, "turn": f.rotation.y, "pose": f.pose, "last": from}
 		f.position = from
 		f.pose = "stand"
+		f.set_meta("stroll", true)
 		if was.has(who): f.turn(was[who][2], true)
 
 
@@ -76,7 +88,7 @@ func tick(dt: float) -> void:
 	for who: String in on.keys():
 		var q: Dictionary = on[who]
 		if not is_instance_valid(q.f) or t.p.folk.get(who) != q.f or q.f.position.distance_to(q.last) > 0.6: # gone, or there's a scene that wants them somewhere else
-			on.erase(who)
+			_done(who)
 			continue
 		var f: Person = q.f
 		if _wanted(who, f):
@@ -87,7 +99,7 @@ func tick(dt: float) -> void:
 			f.position = q.to
 			f.turn(q.turn)
 			f.pose = q.pose
-			on.erase(who)
+			_done(who)
 		q.last = f.position
 	for q: Array in off.duplicate():
 		if is_instance_valid(q[1]) and not t.p.folk.has(q[0]) and _shown(q[1].position) and not _step(q[1], q[2], dt): continue
@@ -95,10 +107,10 @@ func tick(dt: float) -> void:
 		off.erase(q)
 
 
-## They stop for you: while there's something going on right here, when you're on your way over to them, and when you'd be in each other.
+## They stop for you: while there's something going on right here, and when you're on your way over to them.
 func _wanted(who: String, f: Person) -> bool:
 	var near := f.position.distance_to(g.you.position)
-	return near < 6.0 and (g.busy > 0 or g.route_use == "@" + who) or near < 0.8 and g.you.speed > 0.1
+	return near < 6.0 and (g.busy > 0 or g.route_use == "@" + who)
 
 
 ## One step along, and whether that was the last.

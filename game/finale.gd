@@ -82,11 +82,11 @@ func guests(here: Dictionary) -> void:
 			if st == "listen": for w: String in LUNCH: here[w] = LUNCH[w]
 		"pim2": here.Pim = [15.4, 24.0, 60]
 		"nell2": here.Nell = [15.4, 20.0, 60]
-		"kit2": here.Kit = [15.4, 29.0, 60]
 		"otis2": here.Otis = [35.4, 16.0, 30]
 		"fifteen": here.Otis = [53.4, 11.4, 30]
 		"toesin": here.Walt = [45.0, 16.4, 200]
 		"maureen2": here.Maureen = [44.6, 16.0, 30]
+		"ledger": here.Maureen = [56.8, 11.3, 30] # at the desk, with the big ledger under it
 		"plan":
 			for w: String in ALL: here[w] = ALL[w]
 		"beds", "sleep15":

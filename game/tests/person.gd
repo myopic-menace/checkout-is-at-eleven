@@ -401,6 +401,11 @@ func _wanted(st: Dictionary) -> String:
 func _walk(to: Vector3, dt: float) -> void:
 	var me := g.you.position
 	to.y = 0.0
+	if to.distance_to(me * Vector3(1, 0, 1)) < 0.01: # it's to stay right where it is
+		away = 0.0
+		there = 0.0
+		stick(Vector2.ZERO)
+		return
 	if path.is_empty() or n % 30 == 0 or for_.distance_to(to) > 0.8:
 		path = g.place.path(me, to)
 		for_ = to
