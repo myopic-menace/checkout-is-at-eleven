@@ -196,6 +196,8 @@ func _caught(_id: String) -> void: await spring.settle()
 
 ## The whole canyon, in a stack, trying not to.
 class Wobbly extends Small2.Balance:
+	func sits() -> bool: return false
+
 	func _draw() -> void:
 		frame(o.get("head", ""), "Lean the other way: %s" % Controls.key("move"))
 		var foot := Vector2(area.get_center().x, area.position.y + 446)

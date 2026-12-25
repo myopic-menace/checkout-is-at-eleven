@@ -152,11 +152,11 @@ func _burt(_id: String) -> void:
 		["Burt", "They gave me my money back. It didn't help. So now I'm going to win it."], ["Burt", "And don't let me take the money. I always take the money."]])
 
 
-const ASKED := [["What time is checkout?", "Eleven.", ["Whenever.", "Tuesday.", "When it stops raining.", "Six, but gently."]], ["What do you say when you knock?", "\"Housekeeping!\"", ["\"Who is it?\"", "Nothing. You hum.", "\"I've got a warrant!\""]],
-	["What's left on the pillow?", "A mint.", ["A small ham.", "The bill.", "Somebody's uncle."]], ["What hangs on the door handle?", "The little sign.", ["A coat. It's yours.", "A bat.", "The other door handle."]],
-	["Finish it off: Do Not...", "Disturb.", ["Iron.", "Worry.", "Feed.", "Lend him money."]], ["What's got four corners and a fitted sheet?", "A bed.", ["Kansas.", "A pie.", "My last marriage."]],
-	["Where's the ice machine?", "Down the hall.", ["In your heart.", "It's shy.", "Ohio."]], ["What do you put out for the birds?", "Seed.", ["A chair.", "The cat.", "A strongly worded card."]],
-	["What's a vacuum FOR?", "The carpet.", ["Company.", "Soup.", "Sundays."]]]
+const ASKED := [["What time is checkout?", "Eleven.", ["Eleven-ish.", "Whenever.", "When it stops raining.", "Six, but gently."]], ["What do you say when you knock?", "\"Housekeeping!\"", ["\"Horsekeeping!\"", "Nothing. You hum.", "\"I've got a warrant!\""]],
+	["What's left on the pillow?", "A mint.", ["A small ham.", "A hint.", "Somebody's uncle."]], ["What hangs on the door handle?", "The little sign.", ["A coat. It's yours.", "The little sigh.", "The other door handle."]],
+	["Finish it off: Do Not...", "Disturb.", ["Iron.", "Disrobe.", "Feed.", "Lend him money."]], ["What's got four corners and a fitted sheet?", "A bed.", ["Kansas.", "A bread.", "My last marriage."]],
+	["Where's the ice machine?", "Down the hall.", ["In your heart.", "Down the wall.", "Ohio."]], ["What do you put out for the birds?", "Seed.", ["Speed.", "The cat.", "A strongly worded card."]],
+	["What's a vacuum FOR?", "The carpet.", ["Company.", "The car. Then the pet.", "Sundays."]]]
 
 
 func _quiz(_id: String) -> void:

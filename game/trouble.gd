@@ -467,7 +467,7 @@ func _quiz(_id: String) -> void:
 func _play(_id: String, k: String) -> void:
 	var m: Mini
 	match k:
-		"plates": m = Small2.Balance.new({"head": "Eleven plates"})
+		"plates": m = Small2.Balance.new({"head": "Eleven plates", "n": 11, "where": "town"})
 		"pairs": m = Small2.Pairs.new({"head": "Who goes with whom"})
 		"jars": m = Small.Stack.new({"head": "Seven jars of air", "n": 7})
 		"chop": m = Small2.Chop.new({"head": "Soup for forty"})

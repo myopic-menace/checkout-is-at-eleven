@@ -672,10 +672,19 @@ func play(m: Mini) -> float:
 	while get_tree().paused: await get_tree().process_frame # or it'd open on top of your break, and neither could be shut
 	m.robot = robot != null
 	game_on = m
-	if not m.page_only and robot == null: m.hold_on(0.7)
+	if not m.page_only and robot == null:
+		m.hold_on(0.7)
+		if not m.own_way():
+			m.fuss = Fuss.new()
+			m.add_child(m.fuss)
 	ui.over.add_child(m)
 	var s: float = await m.over
 	game_on = null
+	var retry := s < m.poor() and m.fuss != null and not m.robot and not (m.o.has("cabinet") or m.o.has("once"))
+	if retry and await Fuss.again(self):
+		m.visible = false
+		m.o["once"] = true
+		s = maxf(s, await play((m.get_script() as GDScript).new(m.o)))
 	m.queue_free()
 	busy -= 1
 	return s

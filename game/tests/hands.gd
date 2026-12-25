@@ -115,8 +115,8 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
 	# harder and doorsteps are long, and are only done when they're asked for: the checks ask for them by themselves
 	var some := only.split(",")
-	if some[0] in ["sticks", "pushing", "finds", "games", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "mapped", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
-	for part: Callable in [making, pages, sticks, pushing, finds, games, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, mapped, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
+	if some[0] in ["sticks", "pushing", "finds", "games", "twists", "others", "cart", "riding", "nudging", "quick", "left", "facts", "endings", "saving", "oneday", "again", "motel", "jobs", "cabinet", "unlike", "days", "mapped", "resting", "calling", "borrowed", "valley", "clicking", "strolling", "harder", "doorsteps"]: await jump("maureen")
+	for part: Callable in [making, pages, sticks, pushing, finds, games, twists, others, cart, riding, nudging, quick, left, facts, endings, saving, oneday, again, motel, jobs, cabinet, unlike, days, mapped, resting, clicking, strolling, calling, borrowed, harder, doorsteps, valley]:
 		if only == "" and not part in [harder, doorsteps] or part.get_method() in some or only == "pages" and part == making: await part.call()
 	_forget()
 	print("HANDS PASSED" if bad == 0 else "HANDS FAILED: %d" % bad)
@@ -980,6 +980,92 @@ func endings() -> void:
 		check(g.place.things.has("left") and g.place.things["left"].name == Strays.MORNING[way][1], "and there's something in your room the morning after: " + Strays.MORNING[way][1])
 		G.day = day
 		print(l.filter(func(q: Variant) -> bool: return q is String)[0])
+
+
+## What a small game does back, on every level: a corner that pings off, wind, socks that swap places, somebody sat on the plates, and another go.
+func twists() -> void:
+	var score := [-1.0]
+	var run := func(m: Mini) -> void:
+		score[0] = -1.0
+		score[0] = await g.play(m)
+	var was := Settings.level
+	var ways := [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN, JOY_BUTTON_DPAD_LEFT]
+	for level in 4:
+		Settings.level = level
+		run.call(Small.Bed.new({}))
+		await frames(70)
+		var bed := page() as Small.Bed
+		var pressed := 0
+		while not bed.ended and pressed < 60:
+			await press(ways[bed.todo[bed.n]])
+			pressed += 1
+		await frames(100)
+		check(score[0] == 1.0 and page() == null, "level %d: a bed can be made, in %d corners" % [level, pressed])
+		run.call(Small.Stars.new({"head": "Pegging out", "name": "The Sock", "stars": [Vector2(0.1, 0.1), Vector2(0.5, 0.1), Vector2(0.9, 0.1), Vector2(0.9, 0.9), Vector2(0.5, 0.9)]}))
+		await frames(70)
+		var st := page() as Small.Stars
+		st.n = 2
+		st.next_gust = 0.0
+		await frames(20)
+		check(st.gust > 0.0, "level %d: the wind gets up" % level)
+		for i in 400:
+			if st.gust <= 0.0: break
+			await frames(1)
+		check(st.gust <= 0.0, "level %d: and drops" % level)
+		for i in range(2, 5):
+			st.at = i
+			await press(JOY_BUTTON_A)
+		check(st.ended, "level %d: and it can all be pegged" % level)
+		await frames(260)
+		run.call(Small2.Pairs.new({"n": 6}))
+		await frames(70)
+		var pairs := page() as Small2.Pairs
+		var moved := 0
+		for i in 80:
+			if not is_instance_valid(pairs) or pairs.ended: break
+			var to := pairs.cards.find_custom(func(q: Array) -> bool: return not q[2]) if pairs.up.is_empty() else -1
+			for k in pairs.cards.size(): if to < 0 and k != pairs.up[0] and pairs.cards[k][0] == pairs.cards[pairs.up[0]][0]: to = k
+			pairs.at = to
+			await press(JOY_BUTTON_A)
+			await frames(85)
+			if is_instance_valid(pairs): moved = pairs._slid
+		await frames(160)
+		check(score[0] > 0.0 and moved == [0, 1, 1, 2][level], "level %d: socks can be paired, with %d swaps" % [level, moved])
+		run.call(Small2.Balance.new({"n": 9}))
+		await frames(70)
+		var arm := page() as Small2.Balance
+		var sat := 0.0
+		for i in 3600:
+			if arm.ended: break
+			stick(Vector2(clampf(-(arm.lean * 3.0 + arm.pace * 1.6), -1, 1), 0))
+			await frames(1)
+			sat = arm.perch
+		stick(Vector2.ZERO)
+		check(arm.ended and sat >= 1.0 and arm.drops < 3, "level %d: plates can be carried with somebody on them, dropping them %d times" % [level, arm.drops])
+		await frames(160)
+		check(page() == null, "level %d: and that's that" % level)
+	Settings.level = was
+	for yes: bool in [true, false]: # a poor one's offered again, once, and the better one counts
+		run.call(Small2.Balance.new({"n": 9}))
+		await frames(70)
+		var arm := page() as Small2.Balance
+		check(arm.fuss != null, "bits can fly")
+		arm.end(0.2)
+		await frames(60)
+		check(page() is Mini.Menu and score[0] < 0.0, "a poor go can be had again")
+		if not yes: await press(JOY_BUTTON_DPAD_DOWN)
+		await press(JOY_BUTTON_A)
+		await frames(70)
+		if yes:
+			check(page() is Small2.Balance and page() != arm and not page().ended, "and it starts from the beginning")
+			(page() as Mini).end(0.1)
+			await frames(30)
+		check(score[0] == 0.2 and page() == null, "and the better one counts, and it isn't asked twice" if yes else "and it needn't be")
+	run.call(Small2.Balance.new({"n": 9, "once": true}))
+	await frames(70)
+	(page() as Mini).end(0.2)
+	await frames(30)
+	check(score[0] == 0.2 and page() == null, "some are only done once")
 
 
 ## What a quick thumb does: out of a page before it's finished arriving, and out of a night before it's over.

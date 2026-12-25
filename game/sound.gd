@@ -54,7 +54,14 @@ func felt(light: float, heavy: float, secs: float) -> void:
 	for j in Input.get_connected_joypads(): Input.start_joy_vibration(j, light, heavy, secs)
 
 
+## How many of each there's been, for whoever's watching a small game (see fuss.gd).
+var nice := 0
+var nasty := 0
+
+
 func play(n: String, db := 0.0, pitch := 1.0) -> void:
+	if n in ["win", "good", "chime", "ding"]: nice += 1
+	elif n in ["bonk", "bad"]: nasty += 1
 	if FELT.has(n) and db > -14.0: felt(FELT[n][0], FELT[n][1], FELT[n][2])
 	if quiet or Settings.sound <= 0.0:
 		return
