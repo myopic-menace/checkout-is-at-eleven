@@ -218,6 +218,9 @@ const TOP := [[55.42, 8.98], [55.42, 8.6], [55.42, 8.22]]
 func _show_shelf() -> void:
 	var p := s.town.p
 	if p == null or not is_instance_valid(p): return
+	if not p.is_inside_tree(): # you're in somebody's dream, and it can't be measured till you're home
+		if not p.tree_entered.is_connected(_show_shelf): p.tree_entered.connect(_show_shelf, CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+		return
 	for n: Variant in _kept: if is_instance_valid(n): n.free()
 	_kept = []
 	var l := shelf()
