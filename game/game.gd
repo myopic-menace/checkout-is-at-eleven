@@ -1252,9 +1252,8 @@ func _park(spot: Vector3) -> void:
 ## Up onto your own bed, if it's there, and flat on your back.
 func to_bed() -> void:
 	if place and place == story.town.p and place.things.has("yourbed"):
-		cart_aside(place.things["yourbed"].node)
-		_cart_off(place.things["yourbed"].node.position)
 		await leap(Vector3(51.5, 0, 5.75), 0.6, 0.35)
+		if cart.visible and not robot: _park(Vector3(51.3, 0, 8.8)) # by the wall, or it's in front of the bed
 		if place.things.has("rabbit"): place.things["rabbit"].node.visible = false # it goes on the floor, for the night
 		jump = 0.46
 		you.turn(0.0, true)
