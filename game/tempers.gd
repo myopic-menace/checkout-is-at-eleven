@@ -43,9 +43,9 @@ const ALL := {
 		"sweet": ["Zzz. {b}. Zzz. (He's smiling. He's saved a bit of the pillow.)", "Zzz. {b} put a blanket on me. Zzz. I'd got one. Zzz. I've got two. Zzz. I'm never getting up."],
 		"yes": ["Zzz. (He nods. It might only be his head. It's a very friendly nod.)", "Zzz. Yeah. Zzz. Send {b} over. Zzz. There's room."], "no": ["Zzz. Too many words. Zzz. One of them had corners.", "Zzz. (He's pulled the hood up.)"]},
 	"dog": {"love": "quiet", "hate": "plain", "heart": false,
-		"pals": ["{b} DROPPED A SANDWICH. ON PURPOSE. {b} IS THE BEST ONE.", "{b} THROWS IT. I BRING IT. {b} THROWS IT AGAIN. NOBODY HAS EVER UNDERSTOOD ME LIKE THIS."],
-		"row": ["{b} SAID \"DOWN\". I WAS ALREADY DOWN. I HAVE NEVER BEEN MORE DOWN.", "{b} SMELLS OF A DIFFERENT DOG. I AM NOT ANGRY. I AM JUST GOING TO FACE THIS WALL."],
-		"sweet": ["I LOVE {b}. I ALSO LOVE THE TRASH."],
+		"pals": ["{B} DROPPED A SANDWICH. ON PURPOSE. {B} IS THE BEST ONE.", "{B} THROWS IT. I BRING IT. {B} THROWS IT AGAIN. NOBODY HAS EVER UNDERSTOOD ME LIKE THIS."],
+		"row": ["{B} SAID \"DOWN\". I WAS ALREADY DOWN. I HAVE NEVER BEEN MORE DOWN.", "{B} SMELLS OF A DIFFERENT DOG. I AM NOT ANGRY. I AM JUST GOING TO FACE THIS WALL."],
+		"sweet": ["I LOVE {B}. I ALSO LOVE THE TRASH."],
 		"yes": ["YOU STOOD NEXT TO ME. THAT IS ALL OF IT. THAT IS THE WHOLE THING.", "OK. I WILL GO AND LEAN ON THEM."], "no": ["THAT WAS A LOT OF WORDS. I HEARD ONE OF THEM. IT WAS \"NO\".", "I THINK I AM IN TROUBLE. I WILL EAT SOMETHING."]},
 	"laundry": {"love": "tea", "hate": "joke",
 		"pals": ["{b} asked me what's past the last star, dear, and I said \"more\", and we both had to hold on to the wall.", "I've explained tides to {b}. {b} explained {tb} to me. I believe I had the better of it."],
@@ -215,7 +215,7 @@ const END := {
 	"new": ["{a} said \"bye, then\" to {b}. {b} was so surprised, it came out as \"thank you\".", "{a} and {b} never did get talking. They both waved, though. They both thought the other one started it.", "{b} left {a} half a packet of crackers. There wasn't a note. It was just \"from 6\".", "{a} held {b}'s bag for a second while the driver found his keys. They've both been standing up straighter since.", "{a} and {b} got in line for the bus, and each of them said the other one was first. The bus is running late.", "{b} asked {a} what the time was. {a} told them. It went very well."]}
 
 const PAPER := {
-	"row": ["{a} AND {b} NOT SPEAKING. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: there's a bend in it. {b} blames {a}."],
-	"pals": ["{a} AND {b} SEEN LAUGHING. Cause unknown. It may have been a goose.", "SECRET CLUB NOT VERY SECRET, SAYS {a}, IN HAT.", "{b} TEACHES {a} TO WHISTLE. Letters, page two. Complaints, pages three to eleven."],
-	"sweet": ["{a} AND {b}: \"WE'RE JUST LOOKING AT THE PARKING LOT.\" Third night running.", "TWO CUPS, ONE SAUCER. {a} and {b} have no comment, and they had it at the same time.", "ICE MACHINE EMPTY. {a} and {b} keep meeting at it."],
-	"new": ["{a} SAYS \"MORNING\" TO {b}. More as we get it.", "TWO GUESTS NEARLY TALK. {a} was going to. So was {b}."]}
+	"row": ["{A} AND {B} NOT SPEAKING. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: there's a bend in it. {b} blames {a}."],
+	"pals": ["{A} AND {B} SEEN LAUGHING. Cause unknown. It may have been a goose.", "SECRET CLUB NOT VERY SECRET, SAYS {A}, IN HAT.", "{B} TEACHES {A} TO WHISTLE. Letters, page two. Complaints, pages three to eleven."],
+	"sweet": ["{A} AND {B}: \"WE'RE JUST LOOKING AT THE PARKING LOT.\" Third night running.", "TWO CUPS, ONE SAUCER. {a} and {b} have no comment, and they had it at the same time.", "ICE MACHINE EMPTY. {a} and {b} keep meeting at it."],
+	"new": ["{A} SAYS \"MORNING\" TO {B}. More as we get it.", "TWO GUESTS NEARLY TALK. {a} was going to. So was {b}."]}
