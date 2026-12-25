@@ -116,7 +116,7 @@ func _work(id: String) -> void:
 func _cart(_id: String) -> void:
 	await g.talk([["You", "You're on at six, Otis."], ["Otis", "I swapped. With me."], ["You", "Where's my cart?"], ["Otis", "It came in here by itself. It's parked. It's put its own brake on. I never touched it."], ["The Cart", "(...squeak.)"], ["You", "I've got to do SOMETHING."], ["Otis", "Why?"],
 		"It isn't a trick. He's really asking. He's a man who sat up for nineteen years.", ["You", "In case somebody needs anything."], ["Otis", "I used to think that. I used to think that if I shut my eyes, it'd all stop. The ice. The sign. All of it."], ["Otis", "And then I did, and I came down in the morning, and it had all just been... going ON. It was the nicest thing that anybody's ever done for me."]])
-	await g.talk([["Otis", "Look, there is one job. It's not much. It's a sign wants hanging up."]])
+	await g.talk([["Otis", "Look, there is one job. It's not much. It's a sign needs hanging up."]])
 	Sound.play("item")
 	await g.talk(["It's red, and it's got a hole in the top for the hook. You must have straightened four hundred of them. You've never been on this side of one."])
 
@@ -365,7 +365,7 @@ func _supper(_id: String) -> void:
 	g.cam(Vector3(61, 1, 41.4), 15.0)
 	await g.talk(["It's got your name on it, in chalk. You sit down.", "You get up, to give Mae a hand with the pie. Nineteen people say \"SIT\".", "You sit down.", ["Mae", "I've done you a bit of everything. It's the only way that I know how to say it."], "Somebody passes the potatoes. They come to you FIRST. You hold on to them for a while. You're not sure what happens next.", ["Doris", "You put some on your plate, dear."]])
 	await g.talk([["Nell", "There's mail. The blue one's damp. \"Dear all, I'm at Portugal. I did one very slow one, just for me. Nobody noticed. It was WONDERFUL.\""], "It's a clear night. The moon's come up a bit early. It isn't looking. It's got its eyes shut. You can tell it's only being polite.", "And one snowflake comes down out of nowhere at all, and lands on the butter, and stays there.", ["Pim", "It's not even COLD."], ["Aldo", "Say hello, then!"]])
-	await g.talk([["Maureen", "I don't do speeches."], "She gets up. She holds on to the back of the chair.", ["Maureen", "There's a board of hooks behind that desk. My great-grandmother put it up. There's a key on it for everybody who's ever only been stopping the night."], ["Maureen", "I put up another one this morning. It's just a nail. I've written a nought over it."], ["Maureen", "It's not for a guest, that one. And it isn't for the staff."],
+	await g.talk([["Maureen", "I don't do speeches."], "She gets up. She holds on to the back of the chair.", ["Maureen", "There's a board of hooks behind that desk. My great-grandmother put it up. There's a key on it for everybody who's ever only been stopping the night."], ["Maureen", "I put up another one this morning. It's just a nail. I've written a zero over it."], ["Maureen", "It's not for a guest, that one. And it isn't for the staff."],
 		"She sits down. Then she gets up again.", ["Maureen", "It's so you know you live here. That's all. Eat your potatoes."]])
 	Sound.play("cheer", -10.0)
 	await g.talk(["Somebody starts on button eleven. Everybody knows how it finishes, now. The hills do the low part, both of them, and they only move one fence.", "You don't do the plates."])
@@ -406,7 +406,7 @@ func _bye(_id: String) -> void:
 		"You think about it. You've asked it about four hundred times. Nobody's ever told you how hard a question it is.", ["You", "Like a town."]])
 	g.give("globe_you")
 	g.tip(11.0)
-	await g.talk([["Maureen", "That's from the kitty. We'd put it by for a swan."], ["Maureen", "There's three want doing, when you're ready. They'll keep. I asked them."], ["The Cart", "(squeak!)"], "It's taken its brake off.", "There's a rabbit on your bed. It's got the ears."])
+	await g.talk([["Maureen", "That's from the kitty. We'd put it by for a swan."], ["Maureen", "There's three need doing, when you're ready. They'll keep. I asked them."], ["The Cart", "(squeak!)"], "It's taken its brake off.", "There's a rabbit on your bed. It's got the ears."])
 	Sound.play("chime")
 	await g.ui.fade(1.0, 1.0)
 	await g.ui.title("The Night Off", "Everybody ought to have one", 0.05 if g.robot else 4.0, Art.pic("title-rabbit"))

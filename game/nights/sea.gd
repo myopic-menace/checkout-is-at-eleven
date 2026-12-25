@@ -273,7 +273,7 @@ func _pool(_id: String) -> void:
 	await g.talk(["It goes around three times, to flatten it, and it lies down in the shallow end with its nose on the steps.", "The pool goes up a bit. The pool goes down a bit. It always did that, but it's got company now.", ["Leon", "I'll sit with it. Go on. You've been in and out all day."]])
 
 
-func found() -> Array: return ["Somebody's made your bed. It wasn't you. You've not been in here since this morning.", "There's a towel on it, folded into a rabbit.", "It's a good one. It's got the ears.", "Nobody's about."]
+func found() -> Array: return ["Somebody's made your bed. It wasn't you. You haven't been in here since this morning.", "There's a towel on it, folded into a rabbit.", "It's a good one. It's got the ears.", "Nobody's about."]
 
 
 func _bye(_id: String) -> void:

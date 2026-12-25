@@ -97,12 +97,12 @@ func _sol(_id: String) -> void:
 
 func _oil(id: String) -> void:
 	Sound.play("fizz", -8.0)
-	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese. There's a tag on the axle. \"OILED. C.\" It must have been a while ago.", "That's the lot. Listen. No. LISTEN."][clampi(so_many("quarry_oil"), 0, 2)])
+	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese. There's a tag on the axle. \"OILED. C.\" It must have been a while ago.", "That's everything. Listen. No. LISTEN."][clampi(so_many("quarry_oil"), 0, 2)])
 	await g.wait(0.6)
 
 
 func _boss(_id: String) -> void:
-	await g.talk([["The Foreman", "(whispering) That's better. That's MUCH better. I've had a headache since 1911."], ["You", "(whispering) When does she come?"], ["The Foreman", "(whispering) When it's ready. There's got to be a stack put out. Seven, best white, one on another. It's manners."], ["The Foreman", "(whispering) I'd do it, only I've not been filled since Thursday, and I've gone all..."], "He goes all. He has to be helped up.",
+	await g.talk([["The Foreman", "(whispering) That's better. That's MUCH better. I've had a headache since 1911."], ["You", "(whispering) When does she come?"], ["The Foreman", "(whispering) When it's ready. There's got to be a stack put out. Seven, best white, one on another. It's manners."], ["The Foreman", "(whispering) I'd do it, only I haven't been filled since Thursday, and I've gone all..."], "He goes all. He has to be helped up.",
 		["The Foreman", "(whispering) You take the levers. If you drop one, don't worry, it's a pillow. If you drop it LOUDLY, worry."]])
 	after("quarry_boss")
 

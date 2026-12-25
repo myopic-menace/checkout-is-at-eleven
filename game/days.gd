@@ -325,7 +325,7 @@ func _hall2(_id: String) -> void:
 # ---------------------------------------------------------------- day three
 
 func _three(_id: String) -> void:
-	await g.talk([["You", "This came under the door."], ["Maureen", "What door?"], "She's seen it before. She's gone the color of the towels.", ["Maureen", "\"Sorry.\" Oh, bless it."], ["You", "Who's in 11, Maureen?"], ["Maureen", "There's two rooms want doing and it's past seven."], ["You", "Maureen."],
+	await g.talk([["You", "This came under the door."], ["Maureen", "What door?"], "She's seen it before. She's gone the color of the towels.", ["Maureen", "\"Sorry.\" Oh, bless it."], ["You", "Who's in 11, Maureen?"], ["Maureen", "There's two rooms need doing and it's past seven."], ["You", "Maureen."],
 		["Maureen", "A guest. It's a guest, and it's asleep, and in this business we don't wake people. My mother didn't. Her mother didn't. Now, Room 3's been ringing since four."]])
 	g.give("key3")
 

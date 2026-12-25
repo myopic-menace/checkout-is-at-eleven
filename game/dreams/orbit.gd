@@ -348,7 +348,7 @@ func _seated() -> void:
 
 
 func _sit(_id: String) -> void:
-	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what table?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going around.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole county has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've not ever had one. I have the corner off a toast, standing up."]])
+	await g.talk([["You", "What do you want for breakfast, Bev?"], ["Bev", "Ha! What? No, hon, who's it for?"], ["You", "You."], ["Bev", "No, but what table?"], "She's stopped. The pots have stopped. Up over the counter, the egg's stopped going around.", ["Bev", "..."], ["Bev", "I don't know."], ["Bev", "Isn't that the... I could tell you what the whole county has. I know who's off dairy. I know who has it cut in triangles. Nobody's ever... I've never had one. I have the corner off a toast, standing up."]])
 	var i := await g.ask("You", "There's a stool. What do you put in front of her?", ["Pancakes. All of them.", "One egg, looked after.", "Toast. With all four corners."])
 	Sound.play("chime")
 	await g.talk([["It's a stack, and it's got a cherry on. She looks at it as if it's going to ask her for something."], ["It's only one egg. You did it slowly. It looks up at her."], ["Nobody's had the corners off it. She counts them. She counts them again."]][i])
