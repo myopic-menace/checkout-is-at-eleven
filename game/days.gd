@@ -71,7 +71,7 @@ func _dream(k: String) -> Array:
 func guests() -> Dictionary:
 	var here := {"Harlan": [], "Biscuit": [], "Professor Abara": [], "Odette": [], "Theo": [], "Iggy": []}
 	match G.step_id:
-		"harlan": here.Harlan = [38.6, 27.4, 45]
+		"harlan": here.Harlan = [42.6, 33.6, 45]
 		"biscuit": here.Biscuit = [24.0, 16.0, 45]
 		"abara": here["Professor Abara"] = [15.2, 25.0, 60]
 		"odette": here.Odette = [34.0, 15.6, 30]

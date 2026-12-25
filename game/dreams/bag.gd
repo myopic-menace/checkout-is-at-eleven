@@ -115,12 +115,14 @@ func _on() -> void:
 	g.you.pose = "sit"
 
 
-func _ahead() -> Vector3: return _track[mini(_done + 1, _track.size() - 1)][0]
+func _ahead() -> Vector3: return _track[mini(_done, _track.size() - 1)][0]
 
 
 func _riding(_dt: float) -> bool:
 	if g.busy > 0: return false
-	while _done < _track.size() and _track[_done][0].distance_to(you() * Vector3(1, 0, 1)) < 3.0:
+	var to := _done # a corner can be cut: whatever's behind the furthest one you've reached does itself up
+	for i in range(_done, mini(_done + 4, _track.size())): if _track[i][0].distance_to(you() * Vector3(1, 0, 1)) < 3.0: to = i + 1
+	while _done < to:
 		var q: Array = _track[_done]
 		q[1].visible = false
 		q[2].visible = true
