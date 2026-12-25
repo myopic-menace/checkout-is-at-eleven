@@ -355,7 +355,16 @@ func show_goal() -> void:
 	elif now.get("one", false): pass
 	elif l.size() > 1:
 		sub += ("  " if sub != "" else "") + "%d\u00a0of\u00a0%d" % [l.filter(func(id: String) -> bool: return G.did(now.id + ":" + id)).size(), l.size()]
-	g.ui.goal(now.get("goal", ""), sub)
+	_near = _by()
+	g.ui.goal(now.get("goal", ""), sub + ("  " if sub != "" and _near != "" else "") + _near)
+
+
+var _near := "" # where that is, for whoever's got the arrow off
+
+func _by() -> String:
+	if Settings.get("arrow") != false or G.place != "town" or town.p == null or now.get("hide", false): return ""
+	var l := targets(now).filter(wants)
+	return town.address_of(l[0]) + "." if l.size() == 1 and town.p.things.has(l[0]) else ""
 
 
 func advance() -> void:
@@ -525,10 +534,11 @@ func _least(l: Array) -> String:
 
 func _arrow() -> void:
 	g.ui.target = null
+	g.ui.next = null
 	g.ui.extra = []
 	if g.busy > 0 or now.is_empty(): return # or nothing has begun yet
 	var f := follow()
-	if _shown != f.get("goal", ""): show_goal()
+	if _shown != f.get("goal", "") or _shown == "" and _near != _by(): show_goal()
 	var l: Array = targets(now).filter(func(id: String) -> bool: return wants(id) and g.place.things.has(id)) if not now.get("hide", false) else []
 	if not l.is_empty():
 		var id := _least(l)
@@ -543,8 +553,8 @@ func _arrow() -> void:
 	if rounds.day.rule() == "lost": g.ui.target = null
 	var d := dream()
 	if d and d.p == g.place and g.ui.target != null:
-		var first := d.via(g.ui.target)
-		if first != g.ui.target: g.ui.target = first + Vector3(0, 2.0, 0)
+		var first := d.via(g.ui.target) # the arrow goes straight to it all the same
+		if first != g.ui.target: g.ui.next = first
 	if not f.is_empty(): g.ui.target = g.place.things[f.at].at + Vector3(0, 2.4, 0)
 	if G.place == "town" and not rounds.bell.on:
 		for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
