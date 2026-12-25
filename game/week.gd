@@ -96,8 +96,7 @@ func guests(here: Dictionary) -> void:
 
 func tick(_dt: float) -> void:
 	if g.place and g.place.things.has("bigpillow") and G.place == "town":
-		if Engine.get_process_frames() % 20 == 0: _lent = on_loan()
-		var lent := _lent
+		var lent := on_loan()
 		var out := G.step_id == "herd" or G.step_id == "sol" or lent
 		var n: Node3D = g.place.things["bigpillow"].node
 		if n.visible == out:
@@ -105,7 +104,6 @@ func tick(_dt: float) -> void:
 			g.place.things["bigpillow"].look = "WORLD'S LARGEST PILLOW, it says. ON LOAN. There's a dent in the stone. It's still warm." if lent else "The plinth says WORLD'S LARGEST PILLOW. There's no pillow on it. There are some feathers, and a feeling." if out else BIG
 
 
-var _lent := false
 ## She's down the hall from the ninth night on. If somebody's little job needs her, she's popped home for it.
 func on_loan() -> bool:
 	return (G.day > 9 or s.past("lead")) and G.day < 16 and not s.rounds.sandbox.on() and not s.favors.going().any(func(f: Favor) -> bool: return "bigpillow" in f.left() and not f.waiting())
