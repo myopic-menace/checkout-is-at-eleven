@@ -2225,6 +2225,60 @@ func errands() -> void:
 			print("rock, level %d, %s: %.0f seconds" % [level, how, secs])
 			check(c.ended and secs < (30.0 if how == "well" else 90.0), "the bag comes down, on %d, played %s" % [level, how])
 			c.queue_free()
+		for q in 12: # and the ones farther out: nobody gets stuck in any of them
+			var c: Mini = load("res://favors/wire.gd").Tangle.new({})
+			add_child(c)
+			c.set_process(false)
+			while not c.ended:
+				var l: Array = c.ends.duplicate()
+				l.sort()
+				if l != range(c.many()) or c.rows.size() != 4 + c.n: check(false, "every wire comes out somewhere")
+				if c.wait <= 0.0: c._pick(c.ends.find(c.ours) if randf() < 0.7 else randi() % c.many())
+				c.step(0.1)
+			c.queue_free()
+			c = load("res://favors/holes.gd").Dig.new({"n": q % 3})
+			add_child(c)
+			c.set_process(false)
+			while c.found == 0.0: # it goes by what it's been told, and by nothing else
+				var fits: Array = []
+				for x in c.W: for y in c.H:
+					var cell := Vector2i(x, y)
+					if c.dug.has(cell): continue
+					var can: Vector2i = c.can
+					c.can = cell
+					if c.dug.keys().all(func(d: Vector2i) -> bool: return c._far(d) == c.dug[d]): fits.append(cell)
+					c.can = can
+				c.at = fits.pick_random()
+				c._spade()
+			check(c.dug.size() <= 14, "the can's found in %d" % c.dug.size())
+			c.queue_free()
+		for how: String in ["patiently", "in a temper"]:
+			var c: Mini = load("res://favors/holes.gd").Putt.new({})
+			add_child(c)
+			c.set_process(false)
+			var secs := 0.0
+			while not c.ended and secs < 400.0:
+				if c.wait <= 0.0 and c.v == Vector2.ZERO:
+					c.k = randf_range(0.35, 0.7) if how == "patiently" else 1.0
+					c.way = (Vector2(c.HOLES[c.n].cup) - c.ball).angle() + randf_range(-0.5, 0.5)
+					c._hit()
+				c.step(1.0 / 60)
+				c.t += 1.0 / 60
+				secs += 1.0 / 60
+				var out: bool = not Rect2(Vector2.ZERO, c._field().size).has_point(c.ball) or c.HOLES[c.n].in.any(func(w: Array) -> bool: return w[0].has_point(c.ball))
+				if out: check(false, "the ball's out of bounds, at %s on hole %d" % [c.ball, c.n + 1])
+			check(c.ended and c.total >= 3 and c.total <= 24, "three holes, played %s, in %d" % [how, c.total])
+			c.queue_free()
+		var st: Mini = load("res://favors/boss.gd").Stamp.new({})
+		add_child(st)
+		st.set_process(false)
+		var long := 0.0
+		while not st.ended and long < 300.0:
+			if st.mine() and st.next <= 0.0: st._stamp(st.own >= 2) # the rest see to themselves
+			st.step(0.1)
+			long += 0.1
+		check(st.ended and st.own == 2, "everything's settled in the end, whoever does it (%.0f seconds)" % long)
+		st.queue_free()
 	Settings.level = was
 	await jump("rest")
 	G.flags["favors"] = {"tour": {"n": 2, "day": 0}}

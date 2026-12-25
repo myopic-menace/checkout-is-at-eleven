@@ -247,6 +247,41 @@ func _open(g: Game, what: String) -> void:
 			c._soon = 0.0
 			c.n = {"cards": 0, "cards2": 2, "cards3": 1}[what]
 			c.back = what == "cards2"
+		"stamp", "stamp2": # who's in charge
+			var c: Mini = load("res://favors/boss.gd").Stamp.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.n = 12 if what == "stamp2" else 9
+			if what == "stamp": c._stamp(true)
+			c.next = 99.0 if what == "stamp" else 0.0
+		"tangle", "tangle2": # hers, and everybody else's
+			var c: Mini = load("res://favors/wire.gd").Tangle.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.n = 2
+			c._deal()
+			if what == "tangle2":
+				c._pick((c.ends.find(c.ours) + 1) % c.many())
+				c.wait = 99.0
+		"dig", "dig2":
+			var c: Mini = load("res://favors/holes.gd").Dig.new({"n": 1})
+			g.play(c)
+			c._soon = 0.0
+			if what == "dig2":
+				c.can = Vector2i(6, 1)
+				for q in [Vector2i(1, 0), Vector2i(7, 3), Vector2i(4, 1), Vector2i(5, 1)]:
+					c.at = q
+					c._spade()
+		"putt", "putt2", "putt3":
+			var c: Mini = load("res://favors/holes.gd").Putt.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.n = ["putt", "putt2", "putt3"].find(what)
+			c._tee()
+			c.holding = true
+			c.held = 0.7
+			c.hits = 2
+			if what == "putt2": c.said = "Over the edge. ...And then it comes back up. Somebody's thrown it back."
 		"stop", "stop2", "stop3": # a paddle, and two directions
 			var c: Mini = load("res://favors/cross.gd").Stop.new({})
 			g.play(c)
