@@ -300,7 +300,7 @@ func _at(id: String) -> Vector3: return g.place.things[id].at * Vector3(1, 0, 1)
 
 func _hello(_id: String, line: String) -> void:
 	var a := host().guest
-	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", "I'll have a look around."]])
+	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", ["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first."][int(G.flags.get("rested", 0)) % 4]]])
 
 
 func _lost(_id: String, line: String) -> void:
@@ -434,7 +434,7 @@ func _holding(dt: float, id: String) -> bool:
 func _held(_id: String, id: String) -> void:
 	Sound.play("win", -4.0)
 	g.tip(2.5)
-	await g.talk(["Both sides stop at once. There's a bit of an embarrassed silence, and then a lot of blanket.", [guest().guest, "I didn't know anybody ELSE was holding it." if guest().guest != "Biscuit" else "I THOUGHT IT WAS A GAME. IT WAS A GOOD GAME."]])
+	await g.talk([["Both sides stop at once. There's a bit of an embarrassed silence, and then a lot of blanket.", "Everybody lets go to be polite. It's the first thing they've agreed on.", "It stops. It turns out there's plenty of it. There always was. They'd only been looking at the edge.", "They both give up in the same second, and each of them thinks they've lost."][int(G.flags.get("rested", 0)) % 4], [guest().guest, "I didn't know anybody ELSE was holding it." if guest().guest != "Biscuit" else "I THOUGHT IT WAS A GAME. IT WAS A GOOD GAME."]])
 	host().gone(id)
 
 

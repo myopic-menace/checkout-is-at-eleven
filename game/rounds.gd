@@ -606,7 +606,7 @@ func _counted(_id: String, n: int) -> void:
 	var i := await g.ask(who_, "How many was it?" if who_ != "Biscuit" else "HOW MANY? I COUNTED ONE, AND THEN A LOT.", l.map(func(q: int) -> String: return "%d." % q))
 	if int(l[i]) == n or g.robot:
 		g.tip(2.0)
-		await g.talk(["Spot on. There's a small, woolly cheer."])
+		await g.talk([["Right on the nose. There's a small, woolly cheer.", "That's it. They'd been hoping somebody would notice.", "Exactly. One of them had money on it.", "Yes. They count you back. They get one."][int(G.flags.get("rested", 0)) % 4]])
 	else: await g.talk(["It was %d. One of them says it was behind a thing. They don't mind. They've dropped off." % n])
 	for k in n: s.dream().gone("r_sheep%d" % k)
 
@@ -653,7 +653,7 @@ func _raced(_id: String) -> void:
 	if _race < 1.0:
 		g.tip(2.5)
 		Sound.play("cheer")
-		await g.talk([["The Squirrel", "Oh, WELL done. I let you. I didn't. How did you DO that?"]])
+		await g.talk([["The Squirrel", ["Oh, WELL done. I let you. I didn't. How did you DO that?", "I had a cramp! I've got a LOT of legs, for my size!", "That's my best one! I'd only just got it how I LIKE it!"][int(G.flags.get("rested", 0)) % 3]]])
 	else: await g.talk([["The Squirrel", "There you are! I've had a sandwich. Same time tomorrow?"]])
 	for k: String in ["runner", "flag"]:
 		if is_instance_valid(_things.get(k)): s.dream().grow(_things[k], 0.0, 0.4)
