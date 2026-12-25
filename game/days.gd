@@ -361,7 +361,11 @@ func _yawns(id: String) -> void:
 
 ## You've had the pool, the needles, the register and a smell of clean sheets. It's you who gets to say it.
 func _ask11(_id: String) -> void:
-	await g.talk([["Maureen", "I come out here when I can't settle. My mother did, too."], ["Maureen", "Those two hills. It says \"mesas\" on the map. My great-grandmother drew the map, and she had to put something."]])
+	await g.talk([["Maureen", "I come out here when I can't settle. My mother did, too."], ["Maureen", "Those two hills. It says \"mesas\" on the map. My great-grandmother drew the map, and she had to put something."],
+		"She puts a dime in the binoculars. She doesn't look. She holds them still for you."])
+	Sound.play("pin", -4.0)
+	await g.play(Dime.new({}))
+	await g.talk([["You", "There's a goat."], ["Maureen", "He's been up there for years. He LIKES it. He says nothing."]])
 	g.cam(Vector3(97, 0, 27), 30.0)
 	var said := -1
 	for go in 3:
@@ -369,7 +373,9 @@ func _ask11(_id: String) -> void:
 		if said == 0: break
 	Sound.play("hum", -4.0, 0.4)
 	g.stage.shake = 0.25
-	await g.talk([["Maureen", "..."], ["Maureen", "Took me till I was forty."], "As you look, the left one goes down a little, and the right one comes up. All the pines lean over, and lean back.", ["You", "It's lying down. It's under the town."],
+	await g.talk([["Maureen", "..."], ["Maureen", "Took me till I was forty."]])
+	await g.play(Dime.new({"all": true}))
+	await g.talk([["You", "It's lying down. It's under the town."],
 		["Maureen", "The town's on the BLANKET, %s. School, diner, everybody. My great-grandmother checked it in. One night, it said. It was so tired." % G.called]])
 	g.cam_back()
 	await g.talk([["Maureen", "And it lay down, and it yawned. And that's never quite finished, has it. You're looking at it. MIND THE GAP."], ["You", "So everybody who sleeps here..."], ["Maureen", "Catches it. Yes. They're catching, yawns."],

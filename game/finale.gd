@@ -30,7 +30,7 @@ func steps() -> Array:
 		{"id": "nell2", "goal": "See who Nell's got on the line", "sub": "She's laughing. It's long distance.", "at": "@Nell", "cart": true, "day": 13, "hour": 11.0, "do": _nell},
 		{"id": "ring", "goal": "Answer the phone", "sub": "They've all been switched off. One of them's ringing.", "at": "oldphone", "verb": "Pick it up", "hour": 15.0, "start": _phone_in.bind(false), "do": _ring},
 		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
-		{"id": "list10", "goal": "Read number ten", "sub": "Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
+		{"id": "list10", "goal": "Read number ten", "sub": "Room 11's list. Nine done. Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
 		{"id": "how", "goal": "Ask Bev how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": "@Bev", "do": _how},
 		{"id": "words", "goal": "Work out what to say", "sub": "Otis has got a pencil.", "at": "@Otis", "do": _words},
 		{"id": "sleep13", "goal": "Go to bed", "sub": "You say it over to yourself, on the way.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
@@ -45,7 +45,7 @@ func steps() -> Array:
 	out += d._dream("beacon")
 	out += [
 		{"id": "otis2", "goal": "Find Otis in the daytime", "sub": "He's in his socks, and he's looking up.", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
-		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven. It's the last one. Otis hasn't read it. He wanted to wait for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
+		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven, the last on Room 11's list. Otis hasn't read it. He waited for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
 		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
 		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "hour": 20.0, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall14", "place": "hall", "goal": "Tell Room 11 they're nearly here", "sub": "Take a breath first. Take two.", "at": "door11", "verb": "Tell it", "do": _hall14},
@@ -60,7 +60,7 @@ func steps() -> Array:
 	out += d._dream("bag")
 	out += [
 		{"id": "ledger", "goal": "Tell Maureen", "sub": "Somebody's got to. Take the pencil.", "at": "@Maureen", "day": 15, "hour": 12.0, "do": _ledger},
-		{"id": "plan", "goal": "Tell everybody the plan", "sub": "They're all in the lobby. They've all brought a pillow.", "at": "@Maureen", "day": 15, "hour": 20.0, "do": _plan},
+		{"id": "plan", "goal": "Tell everybody the plan", "sub": "They're all in the lobby. They've all brought a pillow.", "at": "@Maureen", "day": 15, "hour": 20.0, "start": _pillows, "do": _plan},
 		{"id": "beds", "goal": "Tuck the town in", "sub": "They're sleeping out. If it's got to budge up, it'll want everybody lying down.", "start": _beds, "at": ["sb0", "sb1", "sb2", "sb3", "sb4"], "verb": "Tuck in", "do": _tuck},
 		{"id": "sleep15", "goal": "Go to bed", "sub": "It's ten to eleven.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall15", "place": "hall", "goal": "Go in", "sub": "It's open. It's been open since the third night. You've still never gone in without knocking.", "at": "door11", "verb": "Go in", "do": _hall15}]
@@ -85,6 +85,8 @@ func guests(here: Dictionary) -> void:
 		"fifteen": here.Otis = [53.4, 11.4, 30]
 		"toesin": here.Walt = [45.0, 16.4, 200]
 		"maureen2": here.Maureen = [44.6, 16.0, 30]
+		"plan":
+			for w: String in ALL: here[w] = ALL[w]
 		"beds", "sleep15":
 			for q: Array in BEDS: here[q[0]] = []
 
@@ -220,7 +222,7 @@ func _wave(_id: String) -> void:
 	_mimes([["walk", -11.0, 5.0, 7.5, 0.0]], Vector3(17, 0, 0))
 	await _mime("It walks two fingers along the top of the mesas. They go a very long way. One of them gets a blister.", [
 		["You walked here", ""], ["You're a spider", "It looks at its hand. It can see how you got there. It does it again, with a limp."], ["You play the piano", "It's flattered. It shakes its head. That's tomorrow's weather, that is."]],
-		"It taps its nose. A mesa falls over. It stands it back up, and looks to see if you noticed.")
+		"It taps its nose. A mesa falls over. It stands it back up, and the goat with it, and looks to see if you noticed.")
 	_mimes([["all", -3.0, 3.9, 6.6, -74.0], ["all", -2.6, 2.5, 6.2, -74.0]])
 	await _mime("Then it points. It points at the mesas, and the pines, and the little lights. It puts its hands together, under its cheek.", [
 		["You want a pillow", "It shakes its head. It looks as if it might come back to that."], ["It's asleep", ""], ["You're saying grace", "It's very polite about it. It says a quick one, in case. Then it shakes its head."]],
@@ -349,11 +351,34 @@ func _ledger(_id: String) -> void:
 	if said > 0: await g.talk([["Maureen", "I'd better say sorry to Constance."] if said == 1 else ["Maureen", "And Pim had you down as saying it was the goose."] if said == 2 else ["Maureen", "You told Pim? On day eleven? And nobody told ME?"]])
 
 
+## Where everybody is, for the plan. There's room to get to the desk.
+const ALL := {"Nell": [59.4, 13.9, 300], "Dr. Lindqvist": [60.9, 13.3, 300], "Lou": [60.7, 15.2, 290], "Gil": [58.9, 15.6, 300], "Leon": [57.3, 15.3, 310], "Mae": [56.9, 16.9, 320],
+	"Kit": [58.2, 17.3, 320], "Walt": [51.6, 12.0, 70], "Otis": [52.9, 11.4, 60], "Bev": [53.4, 13.0, 70], "Pim": [55.0, 14.2, 20], "Doris": [51.5, 17.2, 60]}
+
+
+## One each. They've come as they are.
+func _pillows() -> void:
+	if not s.town.p.things.has("plangoose"): s.town.add("hw_goose", 53.0, 14.6, 60, {}, {"id": "plangoose", "name": "A goose", "look": "It's still got the pencil. It'd like the plan in writing.", "free": true})
+	for i in ALL.size():
+		var f: Person = s.town.p.folk.get(ALL.keys()[i])
+		if f == null or f.has_node("pillow"): continue
+		var q := Kit.prop("hw_pillow", {"n": i})
+		q.name = "pillow"
+		f.add_child(q)
+		q.position = Vector3(0.36, 0.78, 0.12)
+
+
 func _plan(_id: String) -> void:
 	g.give("globe_bag")
-	await g.talk(["They're all here. There's Nell, and the doctor. There's Leon, in a towel. There's a goose. Everybody's talking, and then everybody stops, and they look at you.", ["You", "It zips."], ["Gil", "What does?"], ["You", "The whole... it's a double. The valley. It's been lying on the one side of it. There's a pillow on the other side, and it's had a ribbon around it since 1911."],
+	await g.talk(["They're all here. There's Nell, and the doctor. There's Leon, in his trunks, with a pillow. There's a goose. Everybody's talking, and then everybody stops, and they look at you.", ["You", "It zips."], ["Gil", "What does?"], ["You", "The whole... it's a double. The valley. It's been lying on the one side of it. There's a pillow on the other side, and it's had a ribbon around it since 1911."],
 		"Nobody says anything.", ["You", "It doesn't have to get up. They don't have to go. We don't have to DO anything. It's just got to be told that it's all right, and then it's got to budge up."], ["Dr. Lindqvist", "With the town on it."], ["You", "Yes."], ["Dr. Lindqvist", "How far?"], ["You", "About a bed."], ["Lou", "...I can move the signs."],
 		["Maureen", "Right. Then I want everybody lying down. I'm not having anybody standing on a ladder when it goes. Walt, how many of those beds have got wheels?"], ["Walt", "All of them. I did it Friday. I didn't know why."], ["Maureen", "Main Street. Everybody. Bring a blanket. Bring next door."], ["Maureen", "And you, %s. You do the rounds. And then you go and tell it." % G.called]])
+	await g.ui.fade(1.0, 0.6)
+	Sound.play("roll", -6.0)
+	s.town.p.remove("plangoose")
+	for w: String in ALL:
+		var f: Person = s.town.p.folk.get(w)
+		if f and f.has_node("pillow"): f.get_node("pillow").free()
 
 
 func _beds() -> void:
@@ -429,7 +454,7 @@ func ending() -> void:
 	g.stage.watch = null
 	await g.go("town", "bed", 20.0)
 	Sound.music("motel")
-	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
+	await g.talk(["It's morning. It's past nine. Nobody woke you.", "You go to the window. The mesas have moved over. There's another two behind them, and there's a hat on the end one. The goat's on the hat. It'll be a nice place for a parking lot.", "There's somebody on the bus. There's always somebody on the bus. They've got a pillow under their arm, and they look as if they could sleep for a hundred years.", "You leave the notepad where they'll find it. There's a new page.", "\"12. %s\"" % Hallway.OWN[clampi(int(G.flags.get("rule", 1)) - 1, 0, Hallway.OWN.size() - 1)]])
 
 
 # ---------------------------------------------------------------- the paper, and what they all say

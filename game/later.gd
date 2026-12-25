@@ -22,12 +22,12 @@ func steps() -> Array:
 		{"id": "mavis", "goal": "Talk to Mavis. Quietly", "sub": "She's got her ears in. You could hear a pin drop. So could she.", "at": "@Mavis", "cart": true, "day": 7, "hour": 11.0, "do": _mavis},
 		{"id": "lunch", "goal": "Help Bev", "sub": "Everybody's ordered at once, and nobody's said what.", "at": "@Bev", "hour": 13.0, "do": _lunch},
 		{"id": "plates", "goal": "Take the lunches around", "sub": "Bev's written down what they look like. The lunches, not the people.", "at": ["@June", "@Burt", "@Sol", "@Imani"], "verb": "Lunch", "do": _plate},
-		{"id": "four", "goal": "Read number four", "sub": "There's a new bit of list. Otis is standing on a chair to see it.", "at": "@Otis", "hour": 20.0, "do": _list4},
+		{"id": "four", "goal": "Read number four", "sub": "Room 11's list. That's three done. Otis is standing on a chair to see the next one.", "at": "@Otis", "hour": 20.0, "do": _list4},
 		{"id": "song", "goal": "Get everybody singing", "sub": "Button eleven. Bev knows it. Everybody does.", "at": "@Bev", "hour": 21.0, "do": _song},
 		{"id": "sleep7", "goal": "Go to bed", "sub": "You're still humming.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall7", "place": "hall", "goal": "Hum it to Room 11", "sub": "You've only got the first bit. It'll know.", "at": "door11", "verb": "Hum it", "do": _hall7},
 		# ------------------------------------------------ day eight
-		{"id": "eight", "goal": "Tell Maureen about the gap", "sub": "You don't leave a gap in a song for nobody.", "at": "@Maureen", "day": 8, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day eight", "The one that goes hmm hmm"), "do": _eight},
+		{"id": "eight", "goal": "Tell Maureen about the gap", "sub": "The song stopped halfway last night. Room 11 was waiting for somebody to do the rest.", "at": "@Maureen", "day": 8, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day eight", "The one that goes hmm hmm"), "do": _eight},
 		{"id": "room3b", "goal": "Clean Room 3", "sub": "There's a towel over the phone. There's a note. It's whispering.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("quarry", "The Quiet Quarry")}]
 	out += d._dream("quarry")
 	out += [
@@ -38,8 +38,8 @@ func steps() -> Array:
 		{"id": "aldo", "goal": "See what's following Aldo", "sub": "It's keeping very close, and trying to look natural.", "at": "@Aldo", "cart": true, "day": 8, "hour": 11.0, "do": _aldo},
 		{"id": "needle", "goal": "Help Dr. Lindqvist", "sub": "She's got a machine for listening to Nebraska.", "at": "@Dr. Lindqvist", "hour": 14.0, "do": _needle},
 		{"id": "ears", "goal": "Listen at the three boxes", "sub": "Put your ear on. Count.", "start": _boxes, "at": ["ear0", "ear1", "ear2"], "verb": "Listen", "do": _ear},
-		{"id": "list5", "goal": "Read number five", "sub": "Otis has got it by the window.", "at": "@Otis", "hour": 20.5, "do": _list5},
-		{"id": "light", "goal": "Leave a light on", "sub": "At the edge, where it'll be seen.", "at": "look", "verb": "Hang it up", "do": _light},
+		{"id": "list5", "goal": "Read number five", "sub": "Room 11's list. Four done, seven to go. Otis has got it by the window.", "at": "@Otis", "hour": 20.5, "do": _list5},
+		{"id": "light", "goal": "Leave a light on", "sub": "For whoever's on their way here. Hang it at the edge of town, where they'll see it.", "at": "look", "verb": "Hang it up", "do": _light},
 		{"id": "sleep8", "goal": "Go to bed", "sub": "You can see it from your window.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall8", "place": "hall", "goal": "Tell Room 11 it's on", "sub": "It asked you if anybody would.", "at": "door11", "verb": "Tell it", "do": _hall8},
 		# ------------------------------------------------ day nine
@@ -53,8 +53,8 @@ func steps() -> Array:
 	out += d._dream("cake")
 	out += [
 		{"id": "reggie", "goal": "Ask Reggie how it went", "sub": "He's humming. He isn't a man who hums.", "at": "@Reggie", "cart": true, "day": 9, "hour": 11.0, "do": _reggie},
-		{"id": "list6", "goal": "Read number six", "sub": "Otis says it's the hardest one yet.", "at": "@Otis", "hour": 20.0, "do": _list6},
-		{"id": "askher", "goal": "Ask the World's Largest Pillow", "sub": "Nicely.", "at": "bigpillow", "verb": "Ask her", "do": _ask_her},
+		{"id": "list6", "goal": "Read number six", "sub": "Room 11's list. Five done. Otis says this is the hardest one yet.", "at": "@Otis", "hour": 20.0, "do": _list6},
+		{"id": "askher", "goal": "Ask the World's Largest Pillow", "sub": "If she'd keep Room 11 company tonight. Nicely.", "at": "bigpillow", "verb": "Ask her", "do": _ask_her},
 		{"id": "lead", "goal": "Lead her to the lobby", "sub": "She'll follow you. Don't get too far ahead: she's got short corners.", "start": _come, "live": _lead, "bot": func() -> Vector3: return LOBBY if not _pill or _pill.position.distance_to(g.you.position) < 9.0 else g.you.position, "arrow": func() -> Vector3: return LOBBY + Vector3(0, 2.4, 0), "do": _there},
 		{"id": "sleep9", "goal": "Go to bed", "sub": "She's taken your side.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall9", "place": "hall", "goal": "Take her to Room 11", "sub": "Knock first. She'll want a second to breathe in.", "at": "door11", "verb": "Knock", "do": _hall9}]
@@ -112,8 +112,8 @@ func _mavis(_id: String) -> void:
 
 
 const WANTS := {"@June": "The one you could give a mark to", "@Burt": "The one you could complain about", "@Sol": "The quiet one", "@Imani": "The one that wobbles"}
-const NO := {"@June": [["June", "This isn't mine. I'd have to be KIND about it."]], "@Burt": [["Burt", "I can't complain about this. I don't know where I'd START."]],
-	"@Sol": [["Sol", "(whispering) That one's looking at me."]], "@Imani": [["Imani", "Oh. It's very SENSIBLE, isn't it? I'd only feel sorry for it."]]}
+const NO := {"@June": [[["June", "This isn't mine. I'd have to be KIND about it."]], [["June", "Nor's this. I've written \"nor's this\". I've underlined it."]], [["June", "I admire the consistency. It's a two."]]], "@Burt": [[["Burt", "I can't complain about this. I don't know where I'd START."]], [["Burt", "That's somebody else's. I COULD be cross about that. I'll save it."]], [["Burt", "Three wrong. In a row. That's the best service I've ever HAD."]]],
+	"@Sol": [[["Sol", "(whispering) That one's looking at me."]], [["Sol", "(whispering) Too loud. I could hear it from the kitchen."]], [["Sol", "(whispering) Don't turn around. The other one's back."]]], "@Imani": [[["Imani", "Oh. It's very SENSIBLE, isn't it? I'd only feel sorry for it."]], [["Imani", "I looked at it, and I thought about TAXES."]], [["Imani", "Is there one that's a bit less like my uncle?"]]]}
 const PLATES := {"@June": ["It's soup, with a rosette on it.", ["June", "The temperature is correct. The spoon is a spoon. Eleven."]], "@Burt": ["It's a sandwich, with a complaints form in it instead of ham.", ["Burt", "It's exactly what I ordered. I don't know what to DO about that."], "He fills in the form. He puts \"nice\"."],
 	"@Sol": ["It's a boiled egg, in a cozy.", ["Sol", "(whispering) Is it a wild one?"], ["You", "(whispering) Free range."], ["Sol", "(whispering) Oh, WELL done."]], "@Imani": ["It's a jelly. A small one. It's been told not to.", ["Imani", "Don't. Don't you DARE."], "The jelly goes \"...\"", ["Imani", "HA! It's got TIMING!"]]}
 const HUMS := {"@June": ["She hums, while she blows on it. Hm hm hmmm, hm... She stops. She has a spoonful. She goes back to the start.", ["June", "It's got no ending. I've had to take half a point off, and I don't know who from."]],
@@ -135,10 +135,12 @@ func _hum(low: float) -> void:
 
 func _plate(id: String) -> void:
 	var left := WANTS.keys().filter(func(q: String) -> bool: return q == id or not G.did("plates:" + q))
+	var wrong := 0
 	while left.size() > 1:
 		var i := await g.ask("You", "Which one's for %s?" % id.trim_prefix("@"), left.map(func(q: String) -> String: return WANTS[q]))
 		if left[i] == id: break
-		await g.talk(NO[id])
+		await g.talk(NO[id][mini(wrong, 2)])
+		wrong += 1
 		left.remove_at(i)
 	await g.talk(PLATES[id])
 	Sound.play("munch")

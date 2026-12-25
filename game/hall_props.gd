@@ -116,6 +116,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 13: m.at(v(0, 3.05, 0.1), v(62, 0, 0)).at(v(sin(i * TAU / 13) * 0.75, 3.1 + cos(i * TAU / 13) * 0.62, 0.12 - cos(i * TAU / 13) * 0.36), v(-30, 0, -i * 360.0 / 13)).ball(v(0, 0, 0), v(0.2, 0.46, 0.07), WHITE, 0, 0.35, 6, 9).at()
 			m.ball(v(0, 3.1, 0.2), v(0.36, 0.34, 0.24), Color("ffc840"), 0, 0.5, 8, 12)
 			m.light(v(0, 3.4, 2.0), Color("fff0c0"), 1.6, 8.0)
+		"hw_pillow": # one each
+			m.size = v(0, 0, 0)
+			var pc := Color(["f4ead8", "f0b0a0", "9ac0d8", "c8b0e0", "b0d0a0", "f0d890"][int(o.get("n", 0)) % 6])
+			m.at(v(0, 0, 0), v(12, 0, 78)).soft(v(0, 0, 0), v(0.62, 0.2, 0.42), 0.1, pc, 15, 0.06, 6, 10).at()
 		"hw_fork": # brought from home
 			m.size = v(0, 0, 0)
 			var tin := Color("e4e8f0")
