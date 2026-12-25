@@ -107,12 +107,12 @@ func _draw() -> void:
 	# you, in front of it
 	var y := Vector2(me * WIDE, 0)
 	var bob := absf(sin(walk)) * 5.0
-	draw_rect(Rect2(y + Vector2(-25, 40 - bob), Vector2(50, 140)), Color("2f8a80"))
+	draw_rect(Rect2(y + Vector2(-25, 40 - bob), Vector2(50, 140)), Small3.own("top"))
 	draw_rect(Rect2(y + Vector2(-19, 66 - bob), Vector2(38, 114)), Color("f4ead8"))
-	draw_circle(y + Vector2(0, 14 - bob), 27, Color("5a3a2a"))
+	draw_circle(y + Vector2(0, 14 - bob), 27, Small3.own("hair"))
 	for q: float in [-1.0, 1.0]:
-		draw_line(y + Vector2(q * 22, 56 - bob), y + Vector2(q * 42, 20), Color("2f8a80"), 17, true)
-		draw_line(y + Vector2(q * 42, 20), y + Vector2(q * 40, -16), Color("e4b494"), 14, true)
+		draw_line(y + Vector2(q * 22, 56 - bob), y + Vector2(q * 42, 20), Small3.own("top"), 17, true)
+		draw_line(y + Vector2(q * 42, 20), y + Vector2(q * 40, -16), Small3.own("skin"), 14, true)
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 	for q: Array in pies: # and over they go
 		if q[2] <= 0.0 or q[2] > 0.9: continue

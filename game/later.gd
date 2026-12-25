@@ -321,7 +321,7 @@ func _hall9(_id: String) -> void:
 	await g.talk(["The door opens. It opens further than it's ever done.", "It's dark, and it's warm, and it smells of rain and wool. There's an arm. It goes back a long way. You can't see the shoulder. There's some weather in between.", "She doesn't wait to be asked. She goes in, and she gets under it, and turns around three times.", "The arm comes down. It comes down so slowly that you could have made a cup of tea.",
 		["Room 11", "..."], ["Room 11", "...oh, she's WARM..."], "It's quiet for such a long time that you think it's gone off.", ["Room 11", "...i did have one of these. they gave it to me. they said, you have it, i've got my coat..."], ["Room 11", "...is it still on? the light..."], ["You", "It's still on."], ["Room 11", "...then i'll just shut my eyes a minute..."]])
 	Sound.play("sleep", 0.0, 0.6)
-	await g.talk(["In.", "Out.", "You pull the door to, the way you do, so there's a bit of light left down the side.", "And under your feet, not in the hall, not in the motel, out past the fence that isn't there any more, as softly as anything that size has ever done anything:"])
+	await g.talk(["In.", "Out.", "You pull the door to, the way you do, so there's a bit of light left down the side.", "And under your feet, not in the hall, not in the motel, out past the fence that isn't there anymore, as softly as anything that size has ever done anything:"])
 	Sound.play("thud", -9.0, 0.4)
 	g.stage.shake = 0.15
 	await g.wait(1.6)

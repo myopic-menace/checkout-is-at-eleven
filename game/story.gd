@@ -294,6 +294,7 @@ func begin_step() -> void:
 	if now.has("start"):
 		await now.start.call()
 		if now.get("id", "") == "rest" and not now.get("auto", false): show_goal() # it's the morning that deals the rooms
+	if g.place and running and not now.get("auto", false) and g.ui.black.color.a > 0.05: g.ui.fade(0.0, 0.8) # the last one ended in the dark, and it's the same place
 	if G.place == "town" and running and not rounds.day.on():
 		await strays.glance()
 		strays.word()

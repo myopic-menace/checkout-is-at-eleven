@@ -27,7 +27,7 @@ const MOST := 4 # any more, and there'd be no town
 const OUT := {
 	"breakfast": ["small", "BREAKFAST GETS OUT. TOWN ASKED TO BRING A PLATE.", ["There's a pancake on my car. It's not ON my car. It's PARKED.", "I had a slice of the street. It wanted salt."]],
 	"dog": ["quick", "EVERYTHING SMELLS AMAZING, SAYS EVERYBODY, SUDDENLY.", ["I chased a van. I don't know what I'd have done if I'd got it.", "Somebody told me I was good. I've been thinking about it all day."]],
-	"laundry": ["float", "NIGHT SKY FOUND ON LAWN, STILL DAMP.", ["I've got the Plow on my washing line.", "I'm a bit lighter over there. I weighed myself. I weighed the scales as well."]],
+	"laundry": ["float", "NIGHT SKY FOUND ON LAWN, STILL DAMP.", ["I've got the Plow on my clothesline.", "I'm a bit lighter over there. I weighed myself. I weighed the scales as well."]],
 	"luggage": ["drift", "ALL TOWN NOW BOARDING.", ["I stood still for a minute, and I'd gone to the diner.", "My name's been called. It said it was the final call. It was only lunch."]],
 	"phones": ["", "IT'S FOR YOU, SAYS TREE.", ["I picked up a mushroom, and it was my dentist.", "It rings once, and then it thinks better of it. I know how it feels."]],
 	"opera": ["", "MAN BUYS STAMP TO STANDING OVATION.", ["I dropped a spoon and got three curtain calls.", "I went to say good morning, and there was an orchestra UNDER it."]],

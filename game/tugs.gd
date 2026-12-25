@@ -67,7 +67,7 @@ func step(dt: float) -> void:
 		said = ""
 		_theirs(mine, 0.5)
 	elif mine == GO[go] or misses >= 1:
-		said = ["That's right. It sounds pleased. It's a sort of settling.", "There's a small bump, behind the door. It might be clapping.", "It's stopped. It's waiting. It's your go to start."][go] if mine == GO[go] else "Near enough, it seems to think."
+		said = ["That's right. It sounds pleased. It's a sort of settling.", "There's a small bump, behind the door. It might be clapping.", "It's stopped. It's waiting. It's your turn to start."][go] if mine == GO[go] else "Near enough, it seems to think."
 		Sound.play("good", -10.0)
 		go += 1
 		misses = 0
@@ -108,13 +108,13 @@ func _draw() -> void:
 	draw_line(Vector2(c - 16, lerpf(top, y, 0.1)), Vector2(c - 20, y - 8), Color("d8ccb8"), 3, true)
 	draw_line(Vector2(c + 20, lerpf(top, y, 0.2)), Vector2(c + 24, y - 8), Color("d8ccb8"), 3, true)
 	for q: float in [-1.0, 1.0]: # your hands
-		draw_line(Vector2(c + q * (w - 8), y + 4), Vector2(c + q * 130, r.end.y), Color("2f8a80"), 40, true)
-		draw_circle(Vector2(c + q * (w - 8), y + 2), 23, Color("e4b494"))
-		for i in 3: draw_line(Vector2(c + q * (w - 24) + (i - 1) * 11, y - 14), Vector2(c + q * (w - 24) + (i - 1) * 11, y + 4), Color("d09a7a"), 4, true)
+		draw_line(Vector2(c + q * (w - 8), y + 4), Vector2(c + q * 130, r.end.y), Small3.own("top"), 40, true)
+		draw_circle(Vector2(c + q * (w - 8), y + 2), 23, Small3.own("skin"))
+		for i in 3: draw_line(Vector2(c + q * (w - 24) + (i - 1) * 11, y - 14), Vector2(c + q * (w - 24) + (i - 1) * 11, y + 4), Small3.own("skin").darkened(0.12), 4, true)
 	draw_rect(Rect2(area.position.x + 1, r.end.y, 878, area.end.y - r.end.y - 1), Color("1a1022"))
 	for i in mine if turn or copy else 0: draw_circle(Vector2(c + (i - (mine - 1) / 2.0) * 26, r.position.y + 180), 8, UI.AMBER)
 	if said != "":
 		draw_rect(Rect2(r.position.x, r.position.y + 14, 876, 42), Color(0.08, 0.04, 0.1, 0.82))
 		middle(Vector2(c, r.position.y + 43), said, 24, UI.TEXT)
-	var mind := "" if ended else "It's tugging." if not turn else "Your go. %s to tug, as many as you like." % Controls.key("use") if GO[go] == 0 else "Your go. %s to tug back." % Controls.key("use")
+	var mind := "" if ended else "It's tugging." if not turn else "Your turn. %s to tug, as many as you like." % Controls.key("use") if GO[go] == 0 else "Your turn. %s to tug back." % Controls.key("use")
 	middle(Vector2(c, area.end.y - 16), mind, 22, UI.AMBER if turn else UI.DIM)
