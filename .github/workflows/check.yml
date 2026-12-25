@@ -54,6 +54,17 @@ jobs:
             HOME=$(mktemp -d) timeout 150 godot --headless --fixed-fps 30 --path game res://tests/monkey.tscn -- --seed=$s --goes=30 --long=700 2>&1 | tee monkey.log
             grep -q "MONKEY PASSED" monkey.log && ! grep -q "SCRIPT ERROR" monkey.log || exit 1
           done
+      - name: Try the installer
+        run: |
+          export HOME=$(mktemp -d)
+          bash release/install-checkout-is-at-eleven.sh --native --no-steam "$PWD"/build/CheckoutIsAtEleven-*-Linux.zip
+          test -x "$HOME/Games/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64"
+  world: # what there is to see, and old saves. On its own machine, or it'd take too long
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/godot
       - name: Nothing's standing in anything else
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --path game res://tests/apart.tscn -- --window 2>&1 | tee apart.log
@@ -106,8 +117,3 @@ jobs:
         run: |
           HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 60 --path game res://tests/smooth.tscn -- --limit=150 2>&1 | tee smooth.log
           grep -q "SMOOTH PASSED" smooth.log && ! grep -q "SCRIPT ERROR" smooth.log
-      - name: Try the installer
-        run: |
-          export HOME=$(mktemp -d)
-          bash release/install-checkout-is-at-eleven.sh --native --no-steam "$PWD"/build/CheckoutIsAtEleven-*-Linux.zip
-          test -x "$HOME/Games/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64"
