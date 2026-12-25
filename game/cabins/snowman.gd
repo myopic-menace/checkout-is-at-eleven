@@ -132,7 +132,7 @@ func _together(_id: String) -> void:
 
 
 func _hello2(_id: String) -> void:
-	await g.talk([["The Snowman", "Last day of the season. You can smell it. It smells of chips going cold."], ["The Snowman", "I've had a grand time. I've only the one regret. I never got to hold anything. Not to HOLD. It's the twigs. You offer somebody a twig, and they think you're giving them a twig."],
+	await g.talk([["The Snowman", "Last day of the season. You can smell it. It smells of chips going cold."], ["The Snowman", "I've had a grand time. I only have the one regret. I never got to hold anything. Not to HOLD. It's the twigs. You offer somebody a twig, and they think you're giving them a twig."],
 		["You", "What did you want to hold?"], ["The Snowman", "Oh, I'm not fussy. A cup. A hand."], "Something red goes by, very low, and extremely fast. It's laughing.", ["The Snowman", "Not again. They come every year. MITTENS. They're all over the promenade."]])
 
 

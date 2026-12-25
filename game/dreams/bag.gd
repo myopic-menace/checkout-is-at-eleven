@@ -156,7 +156,7 @@ func _stars(_id: String) -> void:
 
 
 func _zip(_id: String) -> void:
-	await g.talk([["The Zipper", "I'm not STUCK."], ["You", "You've not moved."], ["The Zipper", "It's a big JOB. It's four hundred miles! And every time I get going, somebody says \"ow\", and I've got a bit of their PAJAMAS."], ["The Zipper", "...It's dark down there. I've never been to the bottom. What if there's a... what if there's a FOOT?"], ["You", "I'll come with you."], ["The Zipper", "Will you? Will you sit on me? Hold on to the tag. If I shut my eyes, you're DRIVING."]])
+	await g.talk([["The Zipper", "I'm not STUCK."], ["You", "You haven't moved."], ["The Zipper", "It's a big JOB. It's four hundred miles! And every time I get going, somebody says \"ow\", and I've got a bit of their PAJAMAS."], ["The Zipper", "...It's dark down there. I've never been to the bottom. What if there's a... what if there's a FOOT?"], ["You", "I'll come with you."], ["The Zipper", "Will you? Will you sit on me? Hold on to the tag. If I shut my eyes, you're DRIVING."]])
 	Sound.play("creak")
 
 

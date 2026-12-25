@@ -121,7 +121,7 @@ func _doris(_id: String) -> void:
 	await g.talk(["The door of Room 5 is warm. It smells of the inside of a drawer.", "You step in, and the ground's knitted. So are the hills. So's the horizon. Somebody cast on a desert, and never stopped."])
 	g.cam_back()
 	await g.talk([["Doris", "Oh, it's you, dear. Look at it."], ["You", "Is this where they go?"], ["Doris", "Forty-four years I've been putting them in, in twos, and getting them out in ones. I thought it was the filter."], ["Doris", "They come HERE. They're having a lovely time. There's one over there with a DRINK."],
-		["Doris", "And that's not my pinning."], "There's a line behind her, with eleven brown socks on it. They've been hung up by the toe.", ["Doris", "Who pins a sock by the toe?"], ["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket wants pairing. You can't leave a basket."]])
+		["Doris", "And that's not my pinning."], "There's a line behind her, with eleven brown socks on it. They've been hung up by the toe.", ["Doris", "Who pins a sock by the toe?"], ["You", "Do you want to go home?"], ["Doris", "I can't, dear. There's a basket needs pairing. You can't leave a basket."]])
 
 
 func _pairs(_id: String) -> void:
@@ -200,7 +200,7 @@ func _rolling(dt: float) -> bool:
 func _knitted(_id: String) -> void:
 	g.cam(Vector3(24, 3, 18), 30.0)
 	Sound.play("snip", -4.0, 0.7)
-	await g.talk(["The needles stop. They've not stopped since anybody can remember. They have a feel of the wool.", "Clickclickclickclickclickclickclick."])
+	await g.talk(["The needles stop. They haven't stopped since anybody can remember. They have a feel of the wool.", "Clickclickclickclickclickclickclick."])
 	await _laid()
 	await g.talk(["A tablecloth. Curtains. A hat, for you. A very small hat, for somebody else. And then a bed comes off the end, with the corners already in.",
 		["The Moth", "Oh, I say. OH, I say. And there's a place laid."], "There are two places laid.", ["The Moth", "Nobody's... I've never had anybody lay TWO."], ["Doris", "Well, budge up, then. Did somebody say there was wine?"]])

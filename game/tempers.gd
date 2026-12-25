@@ -101,7 +101,7 @@ const ALL := {
 		"pals": ["{b} read all nine pages, and asked what happened NEXT. I had to look something up. I looked up \"next\".", "{b}'s in the book now. {b} comes in at the end and everybody cheers up."],
 		"row": ["{b} said it could do with a car chase. It's about a TEAPOT.", "I've killed {b} off. Only in the draft. It was very sudden, and nobody missed them."],
 		"sweet": ["I've written \"and then {b} came in\" eleven times, and I can't get past it. {b} keeps coming in.", "{b} lent me a pen. I haven't written with it. I've just been holding it."],
-		"yes": ["See, THAT'S dialogue. Nobody ever just SAYS it. I'll go and say it.", "Cut the middle, get to the point. Yes. I'd have told me the same."], "no": ["You can't just leave a blank page there. What am I supposed to put on it?", "Is that symbolism? I've gone off symbolism."]},
+		"yes": ["See, THAT'S dialogue. Nobody ever just SAYS it. I'll go and say it.", "Cut the middle, get to the point. Yes. I'd have told me the same."], "no": ["You can't just leave a blank page there. What am I supposed to put on it?", "Is that symbolism? I'm done with symbolism."]},
 	"choir": {"love": "tea", "hate": "quiet",
 		"pals": ["{b} sang the low bit, dear, and I did the high bit, and the ice machine came in on the chorus.", "I've done {b} a pair of mittens. {b}'s only small in the thumb."],
 		"row": ["I said \"lovely morning\", and {b} said \"is it\". Well, it WAS, dear.", "{b} said I was flat. I'm eighty-four. I'm allowed to be flat."],

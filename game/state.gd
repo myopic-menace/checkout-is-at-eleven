@@ -41,6 +41,7 @@ func wipe() -> void:
 
 ## Whether it got written down.
 func save() -> bool:
+	if flags.has("oneday") and path != OneDay.OWN: return true # something of the daily dream's still finishing, and that's the real game's file
 	var d := {}
 	for k: String in KEPT:
 		d[k] = get(k)

@@ -251,7 +251,7 @@ func _tell(_id: String) -> void:
 	g.you.pose = "stand"
 	g.stage.shake = 0.5
 	await g.talk([["The Canyon", "I thought it was his TIMING! I've waited a hundred years for the end, and that WAS the end!"], ["The Canyon", "Mm. Mmmmf. MMMMMF. No. No! I can't!"],
-		["You", "Why not?"], ["The Canyon", "He's still DOWN there. They all said shh, he's only just gone off. If I go, I'll WAKE him!"], ["Imani", "(a long way off) Is it FUNNY? Can I COME?"]])
+		["You", "Why not?"], ["The Canyon", "He's still DOWN there. They all said shh, he's only just dropped off. If I go, I'll WAKE him!"], ["Imani", "(a long way off) Is it FUNNY? Can I COME?"]])
 	Sound.music("jelly")
 	for k in 3:
 		Sound.play("boing", -14.0 + k * 5.0, 0.9 + k * 0.1)
