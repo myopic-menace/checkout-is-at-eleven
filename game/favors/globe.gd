@@ -123,6 +123,7 @@ class In extends Mini:
 
 	func step(dt: float) -> void:
 		deep = minf(n, deep + dt * 0.62 * (9.0 if robot else 1.0))
+		if n >= TIMES and deep >= n and seen <= 0.0: Sound.play("chime", -14.0, 1.5)
 		if n >= TIMES and deep >= n: seen += dt * (9.0 if robot else 1.0)
 		if seen > 3.0: end(1.0)
 
@@ -361,7 +362,9 @@ class Up extends Mini:
 
 	func step(dt: float) -> void:
 		lid = maxf(0.0, lid - dt * 2.4 * (6.0 if robot else 1.0))
-		if lid < 0.5: clear_ = n
+		if lid < 0.5 and clear_ < n:
+			clear_ = n
+			Sound.play("chime", -18.0, 0.7 + n * 0.15)
 		if n >= TIMES and lid <= 0.0: idle += dt * (9.0 if robot else 1.0)
 		if idle > 3.2: end(1.0)
 

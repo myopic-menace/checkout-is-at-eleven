@@ -916,6 +916,7 @@ class Swing extends Mini:
 			k = clampf(k - s.y * dt * 0.5, 0.0, 1.0)
 			turn = clampf(turn + s.x * dt * 0.5, -0.6, 0.6)
 		if _shown != Vector2(k, turn) and o.has("show"):
+			if int(_shown.x * 11.0) != int(k * 11.0) and _shown.x >= 0.0: Sound.play("tick", -17.0, 0.7 + k * 0.9)
 			_shown = Vector2(k, turn)
 			o.show.call(k, turn)
 
