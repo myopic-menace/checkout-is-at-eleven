@@ -203,10 +203,49 @@ func _wave(_id: String) -> void:
 	var i := await g.ask("You", "It's looking right at you.", ["Wave", "Wave the towel", "Put a finger on your lips"])
 	G.flags["waved"] = i + 1
 	await g.talk([["You wave. It thinks about it. It waves back. It does it very small, with one finger, down by its side."], ["You wave the towel. Its whole face goes up. It gets a hanky out. It's a cornfield. It waves that."], ["You go \"shh\". It goes \"shh\" as well. It puts its hand right over its mouth. All the birds in Kansas land."]][i])
-	await g.talk(["Then it points. It points at the mesas, and the pines, and the little lights. It puts its hands together, under its cheek.", ["You", "Yes. It's asleep."], "You see its shoulders come down. You hadn't known that they were up. There's a landslide, but it's only a small one.", "It looks for somewhere to sit where there isn't anybody. It takes ages. It sits down on the county line, with its suitcase on its knees, like somebody at a station.",
+	await g.talk(["It opens its mouth. It looks at the mesas. It shuts it again, and it holds up three fingers.", ["You", "...Three words?"], "It nods. A reservoir slops over."])
+	await _mime("It walks two fingers along the top of the mesas. They go a very long way. One of them gets a blister.", [
+		["You walked here", ""], ["You're a spider", "It looks at its hand. It can see how you got there. It does it again, with a limp."], ["You play the piano", "It's flattered. It shakes its head. That's tomorrow's weather, that is."]],
+		"It taps its nose. A mesa falls over. It stands it back up, and looks to see if you noticed.")
+	await _mime("Then it points. It points at the mesas, and the pines, and the little lights. It puts its hands together, under its cheek.", [
+		["You want a pillow", "It shakes its head. It looks as if it might come back to that."], ["It's asleep", ""], ["You're saying grace", "It's very polite about it. It says a quick one, in case. Then it shakes its head."]],
+		"You see its shoulders come down. You hadn't known that they were up. There's a landslide, but it's only a small one.")
+	await _mime("There's one more. It points to itself, this time. It puts its hands together, under its cheek. It keeps them there.", [
+		["You want to wake it up", "It shakes its head so hard that its hat goes round."], ["You're asleep as well", "It opens one eye. It very nearly is."], ["You're tired", ""]],
+		"It goes to tap its nose. It misses.")
+	await g.talk([["You", "I've got a cookie, if that's any good."], "You hold it up. A thumb and a finger come down out of the clouds. They take it as if it were asleep.", "It looks at the cookie for a long time. It breaks it down the middle. It eats the one half, and it puts the other in its hatband."])
+	G.flags["cookie"] = true
+	await g.talk(["It looks for somewhere to sit where there isn't anybody. It takes ages. It sits down on the county line, with its suitcase on its knees, like somebody at a station.",
 		"It isn't here to fetch anyone. You can tell. It's just got here. It's WORN OUT."])
 	g.cam_back()
 	g.postcard()
+
+
+## Charades, with a hill. It acts it out, and you guess till you've got it; what you've already guessed isn't asked again.
+func _mime(act: String, guesses: Array, got: String) -> void:
+	await g.talk([act])
+	var left := guesses.duplicate()
+	while true:
+		var i := await g.ask("You", "What's it doing?", left.map(func(q: Array) -> String: return q[0]))
+		var q: Array = left[i]
+		_sway(q[1] == "")
+		if q[1] == "": break
+		left.remove_at(i)
+		await g.talk([q[1]])
+	Sound.play("good", -8.0)
+	await g.talk([got])
+
+
+## A nod or a shake of the head, from something with a county on its shoulders.
+func _sway(yes: bool) -> void:
+	if not is_instance_valid(_hill): return
+	Sound.play("thud", -6.0, 0.4)
+	g.stage.shake = 0.25
+	var home := deg_to_rad(-35)
+	var t := _hill.create_tween().set_trans(Tween.TRANS_SINE)
+	for k: float in [1.0, -1.0, 0.0]:
+		if yes: t.tween_property(_hill, "position:y", HILL.y - absf(k) * 0.9 * float(k > 0), 0.28)
+		else: t.tween_property(_hill, "rotation:y", home + k * 0.12, 0.28)
 
 
 func _hall14(_id: String) -> void:

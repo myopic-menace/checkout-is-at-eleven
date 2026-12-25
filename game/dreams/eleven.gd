@@ -213,7 +213,7 @@ func _bed(_id: String) -> void:
 	if node("friend"):
 		slide(node("friend"), Vector3(56.0, -1.0, 13.0), 2.6)
 		await g.wait(2.8)
-	await g.talk(["It takes its boots off. It does it sitting on the edge of the Rockies. It puts them side by side.", "It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way."] + ([] if int(G.flags.get("toe", 0)) != 2 else ["Doris is there, with the other sock. She's had it by since 1988. It takes eleven of you, and nobody mentions the heel."]) + ["And you go all the way round, with everybody, and you do it properly. Hospital corners."])
+	await g.talk(["It takes its boots off. It does it sitting on the edge of the Rockies. It puts them side by side."] + ([] if not G.flags.has("cookie") else ["It feels about in its hatband. It's got half a cookie.", ["The Other One", "I saved you half."], ["Room 11", "...is it OATMEAL?..."], "You could lose it under a fingernail. They both look at it as if it were a cake."]) + ["It gets in. There's a lot of \"sorry\", and \"is that your foot\", and \"your feet are FREEZING\". There's a bit of the river goes the other way."] + ([] if int(G.flags.get("toe", 0)) != 2 else ["Doris is there, with the other sock. She's had it by since 1988. It takes eleven of you, and nobody mentions the heel."]) + ["And you go all the way round, with everybody, and you do it properly. Hospital corners."])
 	await g.play(Beds.of("all", {"who": "everybody", "c": "8a5a9a", "motif": 4}))
 	Sound.play("stamp", 0.0, 0.5)
 	await g.talk(["ZZZZZZZZZZZZZZZIP.", ["The Zipper", "(from a very long way down) I'm a WHOLE ZIPPER!"]])
