@@ -35,7 +35,7 @@ const ALL := {
 		"keep": "You put it by the bed. It rings once, at bedtime, to see if you're there.", "shelf": "The little telephone's learned a new noise. It's you, saying \"hello?\"",
 		"back": "You leave it in Theo's good shoe. It's stopped ringing. It's listening for him.", "post": "\"It only takes calls from people I'd like to talk to. There turned out to be six. We've had a dinner. T.\"",
 		"loose": "You put it down on the walk. It rings, and every phone in town looks up.", "at": [73.4, 20.8], "look": ["It's ringing. You pick it up. \"Nothing,\" says somebody. \"I just thought I'd call.\"", "It's for you. It's the ice machine."], "says": ["Nell", "There's a baby phone on my line! It's called up the BANK! It said \"boo\"!"]},
-	"opera": {"name": "One of the audience", "draw": ["d_seatlamp", {}, 0.7, 0.0], "found": ["They've all gone home but one. There's a lamp, in the front row of the pillows.", "It's still got its program. It's hoping there's a THIRD half."],
+	"opera": {"name": "One of the audience", "draw": ["d_seatlamp", {}, 0.7, 0.0], "found": ["They've all dropped off but one. There's a lamp, in the front row of the pillows.", "It's still got its program. It's hoping there's a THIRD half."],
 		"keep": "You take it home. You fold a towel. It goes bright. It thinks you're WONDERFUL.", "shelf": "You put your socks on. The lamp gives you a standing ovation. It's always standing.",
 		"back": "You leave it in Iggy's dressing room, which is his car.", "post": "\"Played Tulsa. House of nine. Eight and a LAMP. I have never been so good. It has asked for my autograph every night, and it can't read. Yours, trousered, Iggy.\"",
 		"loose": "You let it out. It goes along the walk, looking in at every window, and claps.", "at": [43.4, 17.8], "look": ["It's watching the vending machine. It's gripped.", "Somebody gets a packet of chips. It weeps."], "says": ["Walt", "I changed a washer, and I got an encore. I haven't had that before. I did it AGAIN."]},
@@ -105,7 +105,7 @@ const ALL := {
 		"loose": "You let it go. It goes down the street, and it stops in front of everybody.", "at": [88.0, 27.0], "look": ["\"AND HOW ARE YOU?\" it says. You'd only been going to walk past.", "Two people are standing by it. They're on the second hour. They'd never met."], "says": ["Nell", "A bit of paper asked how I was, and I TOLD it. I told it about my SISTER. I feel ten pounds lighter."]},
 	"garden": {"name": "A pea", "draw": ["d_sprout", {"n": 0}, 0.4, 0.0], "found": ["You lie down, to see if you've got the sheets right. There's something under the mattress.", "It's a pea. \"I didn't like to say,\" it says."],
 		"keep": "It sleeps in a matchbox. You wake up perfectly straight.", "shelf": "The pea's on the shelf, in its matchbox. It can tell if you've moved the shelf.",
-		"back": "You put it back in Mae's boot. There was room by the carrot.", "post": "\"It sits on the hatch. It tells me who's not all right. It's better at it than me. We've changed the soup twice. Mae.\"",
+		"back": "You put it back in Mae's boot. There was room by the carrot.", "post": "\"It sits by the stove. It tells me who's not all right. It's better at it than me. We've changed the soup twice. Mae.\"",
 		"loose": "You put it down on the step. It rolls off to see the world. It's going to tell the world if it's lumpy.", "at": [62.6, 36.6], "look": ["It's lying in the road. \"There's something UNDER here,\" it says. \"It's BIG.\"", "It's got a little sign up. \"LUMPY. BUT NICE.\""], "says": ["Lou", "There's a pea out there says that the whole valley's got something under it. I told it, take a number."]},
 	"orbit": {"name": "A crumb of toast, in orbit", "draw": ["d_toastrock", {"n": 1}, 0.16, 0.9], "found": ["There's a crumb. You go to brush it off, and it goes around your hand.", "It goes around it again. It's found something to go around. It's delighted."],
 		"keep": "It goes around your head all day. People keep saying you look well.", "shelf": "The crumb's going around the lamp. It has very small seasons. This one's spring.",
@@ -160,7 +160,8 @@ func choose(key: String) -> void:
 		g.cam(n, 9.0)
 	Sound.play("chime", -8.0)
 	await g.talk(q.found)
-	await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].own, "Set it loose"], n)
+	if ITSELF.has(key): await _goes(key, ITSELF[key][0], n, ITSELF[key][1])
+	else: await _ask(key, ["Keep it", "Give it back to " + s.dreams[key].own, "Set it loose"], n)
 	g.cam_back()
 
 
@@ -168,17 +169,29 @@ func _ask(key: String, options: Array, n: Node3D = null) -> bool:
 	var q: Dictionary = ALL[key]
 	var i := await g.ask("You", q.name + ". What do you do with it?", options)
 	if i > 2: return false
+	await _goes(key, i, n, [ALL[key][[KEEP, BACK, LOOSE][i]]])
+	return true
+
+
+## Three of them don't wait to be asked, one each way.
+const ITSELF := {
+	"roller": [2, ["You reach for them. They've already gone. One goes, and then the other one, and they wait for each other at the foot of the bed.", "You get the door. That's all there is to do."]],
+	"quarry": [0, ["You go to put it down. It's got hold of your sleeve. It's asleep.", "Well. That's that, then. It sleeps on your head. You're meant to do that the other way up. It doesn't know."]],
+	"orbit": [1, ["You hold out your hand, to ask it what it'd like. It isn't there. It's found Bev.", "It goes around her twice, and in at her apron pocket. She pats the pocket. She doesn't know why."]]}
+
+
+## Which way it went, and what was said about it.
+func _goes(key: String, i: int, n: Node3D, says: Array) -> void:
 	var way: String = [KEEP, BACK, LOOSE][i]
 	choices()[key] = [way, today()]
 	Sound.play(["pop", "paper", "whoosh"][i], -6.0)
 	if n: n.visible = false
-	await g.talk([q[way]])
+	await g.talk(says)
 	if way == LOOSE: _put(key)
 	if way == KEEP: _show_shelf()
 	if not G.did("chose_" + way): # what it comes to, the first time each way
 		G.done("chose_" + way)
 		g.ui.toast(["You kept something", "You gave something back", "You set something loose"][i], ["It's on the shelf in your room.", "They'll write, when they've got home.", "It lives in town now."][i], UI.TEAL)
-	return true
 
 
 # ---------------------------------------------------------------- what comes of it

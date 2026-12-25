@@ -3,7 +3,7 @@ extends RefCounted
 ## One small story about somebody in town. What's happened so far is kept in G.flags.favors: how many steps are done ("n"), which of
 ## a step's people have been seen ("got"), the day it last got anywhere ("day"), and whatever was chosen on the way.
 ## A step is {goal, at: one or several, do, and: goals (a goal for each), dark (only after dark), later (not on the same day), wait (what the notes say till then), hide (how many
-## wrong guesses before there are arrows)}.
+## wrong guesses before there are arrows), chain (one of them at a time: each sends you to the next)}.
 
 var g: Game
 var s: Story
@@ -25,6 +25,11 @@ func goal(id: String) -> String: return now().get("goals", {}).get(id, now().get
 
 ## Whoever's still to be seen in this step.
 func left() -> Array:
+	var l := _all_left()
+	return l.slice(0, 1) if now().get("chain", false) else l
+
+
+func _all_left() -> Array:
 	var l: Array = now().at if now().at is Array else [now().at]
 	return l.filter(func(id: String) -> bool: return not id in st().get("got", []))
 
@@ -49,7 +54,7 @@ func got(id: String, more := {}) -> bool:
 	var l: Array = q.get("got", [])
 	l.append(id)
 	q["got"] = l
-	var last: bool = left().all(func(k: String) -> bool: return k in l)
+	var last: bool = _all_left().all(func(k: String) -> bool: return k in l)
 	if last:
 		q["n"] = n() + 1
 		q["got"] = []

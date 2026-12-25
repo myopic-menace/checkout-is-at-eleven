@@ -35,7 +35,7 @@ func _init() -> void:
 ## And not on top of the chair: it's one thing in the night at a time.
 func opens() -> bool: return G.day >= 16 and int(G.flags.get("troubles_done", 0)) >= 3 and all.of("chair").over() and all.today() - int(all.of("chair").st().get("day", 0)) > 1
 func early() -> bool: return opens()
-func dress() -> void: add("f_box", AT, 6, {}, "f_box", "A box with a slot in it")
+func dress() -> void: if n() > 0 or all.offered(key): add("f_box", AT, 6, {}, "f_box", "A box with a slot in it")
 
 
 ## What's overheard on the way, the first few times you put something right.

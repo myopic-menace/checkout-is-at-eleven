@@ -60,7 +60,7 @@ func _show(id: String) -> void:
 		["Sol", "(whispering) I sit out there so STILL. And I always drop off, and I always think, well, I've missed them again..."], "Sol stops whispering.", ["Sol", "They've been photographing ME."], ["Sol", "Forty years I've been trying to get close enough. How close would you say this is?"], ["You", "About eight inches."],
 		"Sol has to hold on to you for a bit.", ["Sol", "I'm not the photographer. I'm the WILDLIFE."], ["Sol", "What's that one, at the bottom?"], "It's the whole town, at night, from very high up. You can see the sign, and the pool, and a small light in Room 0."] + (["There's a thumb over one corner. There's a different thumb over the other corner. They're each about the size of a bus.", ["Sol", "They're SHARING it. Oh, bless them. They've only just got the one camera."]] if G.did("fifteen") else ["There's a thumb over the corner of the lens. It's a big thumb. There's a lamppost next to it, for scale.", ["Sol", "(whispering) ...Well, that's not a pillow."]]))
 	g.give("townphoto")
-	g.tip(4.0)
+	g.tip(7.0)
 	g.postcard()
 	got(id)
 

@@ -24,7 +24,7 @@ func steps() -> Array:
 		{"id": "mittens", "goal": "Catch nine mittens", "sub": "Washer 2's had a litter.", "start": _mittens, "live": _catching, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _mittened},
 		{"id": "ninth", "goal": "Find the ninth mitten", "sub": "It wasn't running away. It was going somewhere.", "start": _patting, "at": "ninth", "verb": "Go and get it", "do": _ninth},
 		{"id": "slip", "goal": "See what's come through the mail slot", "sub": "Otis has got it in the lobby. It brought the mail slot with it.", "at": "@Otis", "hour": 20.5, "start": big_card, "do": _slip},
-		{"id": "glass", "goal": "Find a big enough glass", "sub": "Bev, Gil and Walt. Somebody's got to have one.", "at": ["@Bev", "@Gil", "@Walt"], "hour": 20.5, "do": _glass},
+		{"id": "glass", "goal": "Find a big enough glass", "sub": "Bev's got glasses.", "at": ["@Bev", "@Gil", "@Walt"], "chain": true, "goals": _next_glass, "hour": 20.5, "do": _glass},
 		{"id": "water", "goal": "Fetch a glass of water", "sub": "For Room 11. It's number one on its list. You'd better ask the pool.", "at": "pool", "verb": "Fill it up", "start": _trolley, "do": _water},
 		{"id": "sleep4", "goal": "Go to bed", "sub": "The glass is full. Gerald's watching it.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall4", "place": "hall", "goal": "Take it to Room 11", "sub": "Two hands. Don't run.", "at": "door11", "verb": "Leave it outside", "do": _hall4},
@@ -100,11 +100,26 @@ func guests(here: Dictionary) -> void:
 func tick(_dt: float) -> void:
 	if g.place and g.place.things.has("bigpillow") and G.place == "town":
 		var lent := on_loan()
-		var out := G.step_id == "herd" or G.step_id == "sol" or lent
+		var out := (G.step_id == "herd" and not _settled) or G.step_id == "sol" or lent
 		var n: Node3D = g.place.things["bigpillow"].node
 		if n.visible == out:
 			n.visible = not out
+			_plinth(out)
 			g.place.things["bigpillow"].look = "WORLD'S LARGEST PILLOW, it says. ON LOAN. There's a dent in the stone. It's still warm." if lent else "The plinth says WORLD'S LARGEST PILLOW. There's no pillow on it. There are some feathers, and a feeling." if out else BIG
+
+
+var _settled := false # home, and there's still something to say about it
+var _stone: Node3D
+
+## What she's usually on, by itself.
+func _plinth(out: bool) -> void:
+	if is_instance_valid(_stone): _stone.queue_free()
+	_stone = null
+	if not out: return
+	var n: Node3D = g.place.things["bigpillow"].node
+	_stone = Kit.prop("d_pillow", {"bare": true})
+	n.get_parent().add_child(_stone)
+	_stone.transform = n.transform
 
 
 ## She's down the hall from the ninth night on. If somebody's little job needs her, she's popped home for it.
@@ -212,18 +227,41 @@ func _slip(_id: String) -> void:
 func _glass(id: String) -> void:
 	match id:
 		"@Bev":
-			await g.talk([["You", "Have you got a big glass?"], ["Bev", "How big, hon?"], ["You", "How big have you got?"], "She looks at you. She looks at the fish tank, by the register.", ["Bev", "That's Gerald's."], "Gerald's a goldfish. He looks at you too.", ["You", "It's for Room 11. It's thirsty."], ["Bev", "...Thirty years I've been pouring coffee on top of that poor thing's head."], "She holds a coffee cup up to the glass, for Gerald. Gerald goes and stands at the back.", ["Bev", "He says he's going with it. You tell them, hon. He's not a GARNISH."]])
+			await g.talk([["You", "Have you got a big glass?"], ["Bev", "How big, hon?"], ["You", "How big have you got?"], "She looks at you. She looks at the fish tank, by the coffee.", ["Bev", "That's Gerald's."], "Gerald's a goldfish. He looks at you too.", ["You", "It's for Room 11. It's thirsty."], ["Bev", "...Thirty years I've been pouring coffee on top of that poor thing's head."], "She holds a coffee cup up to the glass, for Gerald. Gerald goes and stands at the back.", ["Bev", "He says he's going with it. You tell them, hon. He's not a GARNISH."]])
+			if not G.did("glass:@Gil"): await g.talk([["Bev", "It won't go far, though, will it? Not in something that size. Try Gil, hon. He's got half a teapot. He won't have told you that it's half."]])
 		"@Gil":
 			await g.talk([["Gil", "Twelve dollars."], ["You", "You don't know what I want yet."], ["Gil", "World's Largest Teapot, 1962. I've only got the lid. The teapot's in court."], ["You", "If you turned it over, it'd be a bowl."], ["Gil", "It's not a BOWL. It's a..."], "He turns it over.", ["Gil", "...It's the WORLD'S LARGEST SAUCER."],
 				["Gil", "Take it! Take it, it's on loan! I've got to go and do a SIGN!"]])
+			if not G.did("glass:@Walt"):
+				await _walt_comes()
+				await _glass("@Walt")
+				G.done("glass:@Walt")
 		"@Walt":
 			await g.talk([["Walt", "Where's the leak?"], ["You", "It isn't a leak. Somebody wants a drink of water."], "He doesn't ask who. He goes and gets a bucket. He looks at it. He goes and gets the other one.", ["Walt", "There's a noise in the pipes here, nights. I've had every one of them out. It's like somebody swallowing, only there's nothing there."],
 				["Walt", "I've always put down \"air\"."], ["Walt", "That's my good bucket. That's my other good bucket. You tell them, there's plenty."]])
 	Sound.play("chime", -6.0)
 
 
+func _next_glass(id: String) -> Array:
+	return {"@Gil": ["Ask Gil about his teapot", "Gerald's tank is big. It isn't that big."], "@Walt": ["Ask Walt for a bucket", "Two. Ask him for two."]}.get(id, ["Find a big enough glass", "Try Bev. She's got glasses. She's got nothing BUT glasses."])
+
+
+## He's heard that somebody's going around asking for something to put water in.
+func _walt_comes() -> void:
+	var w := s.town.p.person("Walt", 52.4, 41.0, 270)
+	g.cam(w)
+	Sound.play("clunk", -8.0, 1.2)
+	await g.walk(w, s.town.p.nearest_free(g.you.position + Vector3(2.0, 0, 0.4)), 4.2)
+	if not is_instance_valid(w): return
+	w.face_to(g.you.position)
+	g.you.face_to(w.position)
+	s.town.p.things["@Walt"].at = w.position
+	g.cam_back()
+
+
 func _trolley() -> void:
 	if s.town.p.things.has("trolley"): return
+	s.town.tank(false)
 	s.town.add("hw_tank", 34.6, 24.8, 90, {}, {"id": "trolley", "name": "Three sorts of glass", "look": "Gerald's doing laps. He's checking the edges.", "free": true}).set_meta("always", true)
 
 
@@ -277,11 +315,11 @@ func _sol(_id: String) -> void:
 ## There she is, down the road, before anybody's asked to go after her.
 func _grazing() -> void:
 	_loose()
-	g.place.things["bigpillow"].node.visible = false
 	g.cam(_pill.position + Vector3(0, 1.0, 0), 16.0)
 
 
 func _loose() -> void:
+	_settled = false
 	if is_instance_valid(_pill): return
 	_pill = s.town.add("d_hugepillow", 62.0, 41.0, 30, {"tilt": 0.0, "roll": 0.0}, {"s": 0.3})
 	_pill.set_meta("always", true)
@@ -322,7 +360,7 @@ func _herded(_id: String) -> void:
 	if is_instance_valid(_pill): _pill.queue_free()
 	_pill = null
 	Sound.play("land")
-	g.place.things["bigpillow"].node.visible = true
+	_settled = true
 	g.tip(12.0)
 	var on: Node3D = g.place.things["bigpillow"].node
 	g.cam(on.position + Vector3(0, 1.0, 0), 16.0)
@@ -487,7 +525,7 @@ const TALK := {
 	"Bev": {4: ["On the house, hon. The house insisted.", [["Bev", "That plate? That's eggs over easy. I'm keeping it for somebody, hon. They said \"back in five minutes\"."], ["You", "When was that?"], ["Bev", "June."], ["Bev", "I turn it around every morning. So it doesn't think I've forgotten."]]], 5: ["Its favorite song's button eleven. It's all button eleven. I've had that tune in my head since I was born."], 6: ["It's gone lovely and still. I put a cup down and it STAYED."]},
 	"Kit": {4: ["I've started a card that says THINKING OF YOU, IN MY SLEEP. Too much?", "If you've got tips burning a hole, I do things for carts now. You'd be amazed what people do for a cart."], 5: ["You got a globe out of a DREAM? I get mine from a man in Reno."], 6: ["I've sold out of pillows to a pillow."]},
 	"Gil": {4: ["Fifteen dollars. They're rested."], 5: ["If anybody asks, it's always been able to walk. It's EXTRA."], 6: ["WORLD'S LARGEST LIVE PILLOW. Do not feed. Do feed. She likes thistles."]},
-	"Dr. Lindqvist": {4: ["I am publishing. The paper is one word long. It is \"shh\"."], 5: ["It was THIRSTY. Thirty years of science, and nobody has written down \"thirsty\"."], 6: ["There is a second needle moving. On the machine that is pointing at Nebraska."]},
+	"Dr. Lindqvist": {4: ["I am publishing. The paper is one word long. It is \"shh\"."], 5: ["It was THIRSTY. Thirty years of science, and nobody has written down \"thirsty\"."], 6: ["One needle has stopped agreeing with the others. It is the one that is pointing at Nebraska."]},
 	"Lou": {4: ["Quiet up there. Good quiet. I left the gate open."], 5: ["I put up a new sign. PLEASE WIPE YOUR FEET. Feels like the least we can do."], 6: ["There's tracks out past the far ridge. Old ones. I had lunch in one. It was a heel."]},
 	"Doris": {4: ["You bring me any odd socks, dear. I've got a drawer. It sighs."], 5: ["Eight of them took a bottle. I hear that the ninth's settled in. Is it nice, where it is?"], 6: ["No draft! I can hang out facing EITHER WAY!"]},
 	"Pim": {4: ["Front page is \"WET\". Page two is \"WHY\"."], 5: ["I measured the pool with a goose. It's one goose down."], 6: ["I've been asked to cover EVERYTHING. That's my whole BEAT!"]},

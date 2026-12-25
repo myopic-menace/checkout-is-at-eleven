@@ -279,12 +279,20 @@ func hop(high := 5.0, secs := 1.2) -> void:
 			return
 
 
+## The first time, one or two of them have seen to it themselves.
+const MADE := {
+	"library": ["It's made. It's got all its pillows on, and they've been put in order of height.", ["You", "Did you do this?"], ["Vera", "I was THINKING. I do beds when I'm thinking. My house is SPOTLESS."], "You look for something to straighten. There isn't anything. You straighten it anyway."],
+	"clock": ["It's been made. He's done all four corners, and then he's undone one, so there's a way in.", ["Walt", "I had the time."], "He hears himself say it. He looks at his wrist. There's only a stripe on it."],
+	"lift": ["It's made. There's a mint on the pillow. There are two mints on the pillow.", ["Nell", "I was waiting on a line, sugar. You'd be amazed what I get done, waiting on a line."], ["You", "That's my job."], ["Nell", "Then you have a sit-down. Go on. I'll tell you if anybody calls."], "You sit down. Nobody calls. It's wonderful."]}
+
+
 ## The last thing in every dream: the corners get tucked in, somebody wakes up, and it's eleven, or getting on for it.
 func tuck(back: Callable) -> void:
 	var n := node("bed")
 	var new: bool = s.now.get("id", "") != "r_bed" and not G.did("dream_" + key) and s.dreams.has(key) and s.dreams[key].guest == s.dreams[key].own
 	g.cam(n, g.home_zoom() * 0.62)
-	await g.play(Beds.make(guest, key, _cover))
+	if new and MADE.has(key): await g.talk(MADE[key])
+	else: await g.play(Beds.make(guest, key, _cover))
 	G.done("dream_" + key)
 	Sound.play("win")
 	await s.strays.choose(key)

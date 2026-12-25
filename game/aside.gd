@@ -88,7 +88,20 @@ const ALL := [
 	["tour", 1, 2, "Mae", "Three people looked in at the kitchen window. One of them clapped. I was only peeling."],
 	["tour", 2, 4, "Lou", "That's a lot of people following you. You don't have food on you, have you?"],
 	["tour", 2, 4, "Gil", "Look at them GO! That's six dollars, walking around!"],
-	["tour", 3, 4, "Doris", "There's a man watching the washers, dear. He clapped."]]
+	["tour", 3, 4, "Doris", "There's a man watching the washers, dear. He clapped."],
+	["boss", 1, 5, "Nell", "You're still carrying that parcel, sugar. It's starting to look like you."],
+	["boss", 1, 5, "Pim", "I'm holding the FRONT PAGE. I've left a gap for a NAME."],
+	["boss", 6, 7, "Burt", "I've got a list for whoever's in charge. It's alphabetical. I'm still on A."],
+	["boss", 7, 8, "Doris", "I've ironed a thing for you, dear. I don't know what it is. It seemed like you should have one."],
+	["boss", 9, 9, "Lou", "I saluted it. I don't know why. It's got that sort of a stance."],
+	["wire", 1, 4, "Walt", "That pink wire? I've been stepping over it since spring. I thought it was yours."],
+	["wire", 1, 5, "Otis", "There was a hum on it last night. It was sort of a content hum."],
+	["wire", 6, 6, "Mae", "The doctor looked in through the hatch. She took her hat off to the toaster."],
+	["wire", 7, 7, "Nell", "She's asked me what you'd wear, sugar. For breakfast. If it was somebody."],
+	["holes", 1, 2, "Walt", "Somebody's had my spade. They've sharpened it. I'm not even mad."],
+	["holes", 1, 3, "Gil", "Is there TREASURE? If there's treasure, I sold you that spade!"],
+	["holes", 1, 2, "June", "There's a new hole. It's a very good hole. I walked around it twice."],
+	["holes", 4, 4, "Bev", "Lou's bought every flag in the gift shop, hon. She says it's for safety."]]
 
 
 ## And what's come of it since: somebody else, some days after it was over. Each of them once. New ones go on the end of these too.
@@ -99,7 +112,7 @@ const SINCE := [
 	["pim", 3, "Pim", "I've left out a third cup. In case it's a FAMILY."],
 	["june", 1, "Nell", "The mailbox has been standing up so straight, sugar. I put my good coat on to post a letter."],
 	["june", 2, "Burt", "I tipped the mailbox. I don't know if that's right. I got a very nice postcard."],
-	["june", 3, "June", "I went down in the night, and somebody had tucked in the vending machine."],
+	["june", 3, "June", "I went out in the night, and somebody had tucked in the vending machine."],
 	["gnome", 1, "Gil", "I can't stop. I'm HIDING. Did you see a little fellow? Did he look WARM?"],
 	["gnome", 2, "Bev", "Gil's been under booth four since breakfast, hon. I've been passing him toast."],
 	["gnome", 4, "Lou", "Found the gnome up on the trail. He said Tulsa. I said no. He said \"cold\"."],
@@ -128,7 +141,7 @@ const SINCE := [
 	["flo", 3, "Lou", "There's a pole at the top, with a mitten on it. It was the left one yesterday. Today it's the right."],
 	["moose", 1, "Pim", "I'm not printing the moose. I KNOW about the moose. That's what makes it so GOOD."],
 	["moose", 2, "Otis", "I heard it do the whole tune last night. Then there was a bit of a gap, for clapping. So I did."],
-	["moose", 4, "Dr. Lindqvist", "Someone has left antlers in my lost and found. They are a very small size. I have put out a cookie."],
+	["moose", 4, "Dr. Lindqvist", "Someone has left antlers in the lost and found. They are a very small size. I have put out a cookie."],
 	["box", 1, "Lou", "Nothing's gone wrong today. I checked twice. You all right?"],
 	["box", 3, "Gil", "There's a new one in the box! I can't tell you! It's got WHEELS!"],
 	["chair", 1, "Maureen", "It did my office, love. It put the pens in order. I hadn't known they had one."],
@@ -142,4 +155,13 @@ const SINCE := [
 	["chips", 4, "Kit", "I've been not wanting an old bike since Friday. Somebody just left one out."],
 	["tour", 1, "Walt", "I've had to put a rail up, by the rock. It gets a lot of leaning."],
 	["tour", 2, "Bev", "There were nine of them in for pie, hon. They took a picture of the napkins."],
-	["tour", 4, "Gil", "Bernice wrote! She's bringing her SISTER! We're going to need another rock!"]]
+	["tour", 4, "Gil", "Bernice wrote! She's bringing her SISTER! We're going to need another rock!"],
+	["boss", 1, "Maureen", "I asked it about the bills, love. It didn't flinch."],
+	["boss", 2, "Gil", "I tried to sell it a hat! It's got a BETTER one!"],
+	["boss", 4, "Leon", "It told me... to take it easy. Well. It didn't say... not to."],
+	["wire", 1, "Bev", "Doctor's been in to say good night to the dough, hon. She brought a very small blanket."],
+	["wire", 2, "Doris", "She's sent me an armband to wash, dear. It's got crumbs in it."],
+	["wire", 4, "Dr. Lindqvist", "The rolls all breathe in at the same time. I have had to sit down."],
+	["holes", 1, "Lou", "There's a fella in Kansas who's sent it back. He got it in two."],
+	["holes", 2, "Reggie", "One played a round before breakfast. One lost to a goose."],
+	["holes", 4, "Walt", "She's had me mow around the holes. In circles. It's a good job I like circles."]]

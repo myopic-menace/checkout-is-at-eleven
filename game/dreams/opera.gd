@@ -72,6 +72,7 @@ func build() -> void:
 
 func after(id: String) -> void:
 	match id:
+		"opera_wear": _dress(true)
 		"opera_sea":
 			for r in 4:
 				var n := node("wave%d" % r)
@@ -87,10 +88,17 @@ func after(id: String) -> void:
 			n.position = Vector3(36, 0.6, 21.5)
 			n.scale = Vector3(0.13, 1.9, 1.0)
 		"opera_second":
+			_dress(false)
 			if p.things.has("wave0"): p.remove("wave0")
 		"opera_yawn": node("bed").visible = true
 	if id == "opera_wear:hat" or id == "opera_wear:sword" or id == "opera_wear:tache":
 		if p.things.has(id.get_slice(":", 1)): p.remove(id.get_slice(":", 1))
+
+
+## The Duke's hat, and the Duke's bread.
+func _dress(on: bool) -> void:
+	var w := guest if p.folk.has(guest) else "Iggy"
+	p.folk[w].wear(Cast.look(w).merged({"hat": "ship", "held": "baguette"} if on else {}, true))
 
 
 func tick(dt: float) -> void:
@@ -154,6 +162,7 @@ const LAST := ["Then there's one thing left to say to you all, and it is...", ["
 
 
 func _lines(_id: String) -> void:
+	_dress(true)
 	await g.talk([["Iggy", "Hat. Sword. Mustache. I feel... I feel like a duke who's been washed ashore in a bakery."], ["Iggy", "But I still don't know a single WORD."], ["You", "I'll be in the wings. If you dry, look at me."], ["Iggy", "And you'll know what to say?"], ["You", "No."], ["Iggy", "...That's the kindest thing anybody's ever said to me."]])
 	var ig: Person = p.folk["Iggy"]
 	await g.walk(ig, Vector3(36, 0, 20.5), 5.0, 0)
@@ -228,6 +237,7 @@ func _second(_id: String) -> void:
 	gone("wave0")
 	await g.talk([["Iggy", "I've never been this far. What's out here?"], ["You", "Nobody knows. That's why they've still got their coats on."], ["Iggy", "The Duke only comes with the one half. I don't have a second half. There's only me."],
 		"In row C, somebody unwraps a sandwich, very, very quietly.", ["The Prompter", "Then give them HIM, you great goose. And get a LIGHT on it!"]])
+	_dress(false)
 	await g.play(Small.Spot.new({"lines": ["He's taken the hat off.", "He's telling them about the bus he came on.", "He's telling them about his landlady's soup.", "He's doing all the voices. One of them's the soup.", "He's stopped doing voices.", "He's just standing there, and they're all leaning in."]}))
 	await g.talk([["Iggy", "...All these years, I thought they came to watch me get it wrong."], ["You", "They came to see how it ends."], ["Iggy", "Well, so did I!"]])
 	await _say_it(LAST, ig)

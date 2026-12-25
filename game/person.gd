@@ -4,6 +4,7 @@ extends Node3D
 
 var look := {}
 var alien := false
+var seat := 0.0 # how high up they are, when they've dropped off in a chair
 var pose := "stand" # stand sit lie float panic cower point hold cheer bored asleep type carry
 var speed := 0.0 # metres a second, for the legs
 var sneaking := false
@@ -290,7 +291,8 @@ func _build_human() -> void:
 		_arm.append(a)
 		_fore.append(_part(a, Vector3(0, -0.27, 0), func(m: Kit.Mesher) -> void:
 			m.soft(Vector3(0, -0.1, 0), Vector3(0.1, 0.26, 0.11), 0.05, sleeve if look.has("coat") or look.get("sleeves", true) else skin, 15)
-			m.ball(Vector3(0, -0.25, 0.01), Vector3(0.05, 0.06, 0.055), skin)))
+			m.ball(Vector3(0, -0.25, 0.01), Vector3(0.05, 0.06, 0.055), skin)
+			if x > 0.0 and look.get("held", "") == "baguette": m.bar(Vector3(0, -0.27, -0.12), Vector3(0, -0.33, 0.62), 0.045, Color("d89848"), 12)))
 		var l := _part(_hips, Vector3(x * 0.1, -0.02, 0), func(m: Kit.Mesher) -> void:
 			m.soft(Vector3(0, -0.19, 0), Vector3(0.17, 0.4, 0.18), 0.07, skin if dress else pants, 15))
 		_leg.append(l)
@@ -418,6 +420,10 @@ func _hat(m: Kit.Mesher, hat: String, y: float) -> void:
 			for i in 6:
 				var a := i * TAU / 6
 				m.bar(Vector3(cos(a) * 0.145, y + 0.05, sin(a) * 0.145), Vector3(cos(a) * 0.165, y + 0.15, sin(a) * 0.165), 0.035, Color("e8b83a"), 0, 0.1, 5, 0.006)
+		"ship": # with a ship on it. The ship's got a hat on
+			m.soft(Vector3(0, y, 0), Vector3(0.48, 0.05, 0.36), 0.025, Color("2a2438")).soft(Vector3(0, y + 0.08, 0), Vector3(0.3, 0.18, 0.26), 0.07, Color("2a2438"))
+			m.box(Vector3(0, y + 0.2, 0), Vector3(0.26, 0.08, 0.1), Color("b06a3a")).bar(Vector3(0, y + 0.22, 0), Vector3(0, y + 0.46, 0), 0.012, Color("f0e4d0"))
+			m.box(Vector3(0.07, y + 0.35, 0), Vector3(0.12, 0.15, 0.014), Color("f4f0ea")).cyl(Vector3(0, y + 0.46, 0), 0.05, 0.05, 0.012, Color("2a2438"), 0, 0, 8).cyl(Vector3(0, y + 0.46, 0), 0.03, 0.03, 0.05, Color("2a2438"), 0, 0, 8)
 		"bowler":
 			m.cyl(Vector3(0, y, 0), 0.22, 0.22, 0.02, Color("2a2624"), 0, 0, 16).ball(Vector3(0, y + 0.02, 0), Vector3(0.16, 0.15, 0.16), Color("2a2624"))
 		"visor":
@@ -587,6 +593,9 @@ func _process(dt: float) -> void:
 			head = Vector3(0.5 + breathe * 0.05, 0, 0.25)
 			l0 = Vector3(-1.4, 0, -0.2); l1 = Vector3(-1.4, 0, 0.2); s0 = Vector3.ZERO; s1 = Vector3.ZERO
 			a0 = Vector3(0, 0, -0.15); a1 = Vector3(0, 0, 0.15); tor.x = 0.1
+			if seat > 0.0:
+				hip.y += seat; tor.x = -0.12
+				l0 = Vector3(-1.45, 0, -0.14); l1 = Vector3(-1.45, 0, 0.14); s0.x = 1.15; s1.x = 0.95
 		"arms":
 			a0 = Vector3(-0.75, 0.6, 0.5); a1 = Vector3(-0.75, -0.6, -0.5); f0.x = -1.7; f1.x = -1.7
 		"hips":
@@ -628,7 +637,7 @@ func _process(dt: float) -> void:
 	if _zz:
 		_zz.visible = pose in ["asleep", "sleepwalk"]
 		_zz.text = "z" if fmod(_t, 1.8) < 0.6 else ("zz" if fmod(_t, 1.8) < 1.2 else "zZz")
-		_zz.position.y = (1.35 if pose == "asleep" else 2.0) + fmod(_t, 1.8) * 0.15
+		_zz.position.y = (1.35 + seat if pose == "asleep" else 2.0) + fmod(_t, 1.8) * 0.15
 
 
 ## A small ball of static that says something is wrong with this person.

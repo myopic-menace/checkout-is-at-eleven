@@ -24,7 +24,7 @@ func _init() -> void:
 	so_far = "The Night Off, three: gave winter a first snow of its own."
 	paper = ["THE YAWNER. Wrap up.", "WINTER ARRIVES, STANDS OUTSIDE.", "\"NO, NO, I'M FINE HERE,\" it says.", "Weather: see above."]
 	since = {"Dotty": "I've put my name down for next year, dear. For the FIRST day. I'm going to be up for it.", "June": "I have skated on the pool. The edge was clean, the ice was honest, and somebody had left a chair out. Eleven.", "Aldo": "I got snowed on! I didn't burn! I didn't burn even a LITTLE!", "Bev": "I've had a postcard from it, hon. It melted. I got the gist.",
-		"Walt": "I've got a shovel. I've had it for thirty years. I was so happy that I cried on it, and it froze.", "Mae": "I kept a stew back. You don't get to do a stew like that in May.", "Kit": "The snow globes were all beside themselves. They've got somebody to look up to.", "Pim": "I made a snow REPORTER. It's got my hat. It's still got my hat.",
+		"Walt": "I've got a shovel. I've had it for thirty years. I was so happy that I cried on it, and it froze.", "Mae": "I kept a stew back. You don't get to do a stew like that in summer.", "Kit": "The snow globes were all beside themselves. They've got somebody to look up to.", "Pim": "I made a snow REPORTER. It's got my hat. It's still got my hat.",
 		"Doris": "There's a sheet missing. I looked out, and it was lying on the hill, and I thought, no. It suits you.", "Sol": "(whispering) They go white, in the winter. The pillows. I'd never been able to tell."}
 
 
@@ -331,6 +331,6 @@ func _bye(_id: String) -> void:
 	await g.talk([["Winter", "I got SNOW in my EAR."], ["You", "How was it?"], ["Winter", "It was COLD!"], "They're laughing. It sounds like a pond.", ["Winter", "I'd better go. I've got a town in Vermont that thinks it's gotten away with it."], ["Winter", "I'm going to do it in the night, the same. And then I'm going to sit on a wall. I'm going to stay for the windows."]])
 	g.give("globe_winter")
 	g.tip(12.25)
-	await g.talk(["They've left the scarf. It's around the neck of the snowman, outside Room 12. It's June in every direction, and he doesn't have so much as a drip.", ["Winter", "Do you know, you're the first one who's never said it to me. \"Thank goodness that's over.\""], ["You", "I was asleep."], ["Winter", "No, you weren't. You were up. You're always up. I've seen your light."],
+	await g.talk(["They've left the scarf. It's around the neck of the snowman, outside Room 12. It's summer in every direction, and he doesn't have so much as a drip.", ["Winter", "Do you know, you're the first one who's never said it to me. \"Thank goodness that's over.\""], ["You", "I was asleep."], ["Winter", "No, you weren't. You were up. You're always up. I've seen your light."],
 		["Winter", "I've done every house there is. I know who's in, and who's asleep. When do YOU stop?"], "It isn't a hard question. You just can't think of the answer."])
 	await s.nights.finish()

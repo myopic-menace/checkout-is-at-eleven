@@ -119,7 +119,7 @@ func _night(id: String) -> void:
 	await g.ui.fade(1.0, 0.8)
 	g.you.pose = "stand"
 	g.cam_back()
-	g.tip(6.0)
+	g.tip(9.0)
 	g.postcard()
 	got(id)
 	await g.ui.fade(0.0, 0.8)
@@ -137,7 +137,7 @@ func pressed(id: String) -> bool:
 		if not over(): await g.talk(["There's a trombone in the lost and found. It's extremely shiny, for something nobody wants."])
 		else: await g.talk([["The tag's been filled in. HANDED IN BY: THE MOOSE. CLAIMED BY: THE MOOSE.", "Where's the glove? You look in the box. You look behind it. It's on the trombone. It's holding the far end.", "There's a pamphlet tucked in the bell. TROUBLE SLEEPING? it says. WEDNESDAYS. BRING A PILLOW."][all.today() % 3]])
 		return true
-	const AFTER := {"Pim": "I was there for the whole thing! I've got nine pages of notes! Eight of them are a line!", "Otis": "I've sat up for eleven years. I've had coffee you could stand on. And I got as far as the second VERSE.", "Lou": "I've torn up the ticket. You can't fine a moose for that. I slept till the TOURISTS came.", "Dr. Lindqvist": "I now give two prescriptions. The pamphlet, and the moose. Nobody has asked for the pamphlet.", "Doris": "The sock's come in with a note on it, dear. \"Not needed.\""}
+	const AFTER := {"Pim": "I was there for the whole thing! I've got nine pages of notes! Eight of them are a line!", "Otis": "I've sat up for nineteen years. I've had coffee you could stand on. And I got as far as the second VERSE.", "Lou": "I've torn up the ticket. You can't fine a moose for that. I slept till the TOURISTS came.", "Dr. Lindqvist": "I now give two prescriptions. The pamphlet, and the moose. Nobody has asked for the pamphlet.", "Doris": "The sock's come in with a note on it, dear. \"Not needed.\""}
 	var who := id.trim_prefix("@")
 	if not over() or not AFTER.has(who) or who in st().get("said", []) or int(st().day) == all.today(): return false
 	G.flags.favors[key].get_or_add("said", []).append(who)

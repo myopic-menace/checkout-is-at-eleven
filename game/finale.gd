@@ -29,7 +29,7 @@ func steps() -> Array:
 	out += [
 		{"id": "nell2", "goal": "See who Nell's got on the line", "sub": "She's laughing. It's long distance.", "at": "@Nell", "cart": true, "day": 13, "hour": 11.0, "do": _nell},
 		{"id": "ring", "goal": "Answer the phone", "sub": "They've all been switched off. One of them's ringing.", "at": "oldphone", "verb": "Pick it up", "hour": 15.0, "start": _phone_in.bind(false), "do": _ring},
-		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
+		{"id": "listen", "goal": "Take the phone for a walk", "sub": "The cord's four hundred feet long. Let it have a listen.", "at": ["pool", "@Mavis", "jukebox"], "chain": true, "goals": _next_ear, "verb": "Hold the phone out", "start": _phone_in.bind(true), "do": _listen},
 		{"id": "list10", "goal": "Read number ten", "sub": "Room 11's list. Nine done. Otis says it isn't a thing you can fetch.", "at": "@Otis", "hour": 20.0, "do": _list10},
 		{"id": "how", "goal": "Ask Bev how you'd say it", "sub": "To somebody who thinks they've let everyone down.", "at": "@Bev", "do": _how},
 		{"id": "words", "goal": "Work out what to say", "sub": "The first thing Room 11 hears, when it wakes up. Otis has got a pencil.", "at": "@Otis", "do": _words},
@@ -100,7 +100,7 @@ func tick(_dt: float) -> void: pass
 
 func _thirteen(_id: String) -> void:
 	await g.talk([["You", "It heard them. They sang the next line."], ["Maureen", "I know. My windows sang it. I was in the bath."], ["You", "They're close, Maureen."], ["Maureen", "Lou's been on the roof with the big glasses. There's a hill the far side of Kansas that wasn't there on Sunday. It's got its sleeves rolled up."],
-		"She isn't wringing her hands. She's got them flat on the desk. She's looking at them.", ["Maureen", "Two to go, on that list. And we've only got the six of us left who've not had a night in one. I drew up a schedule. I was going to put myself last."], ["You", "Are you scared?"], ["Maureen", "Do you know, I'm so tired of it that I can't tell."],
+		"She isn't wringing her hands. She's got them flat on the desk. She's looking at them.", ["Maureen", "Two to go, on that list. And we've only got the five of us left who've not had a night in one. I drew up a schedule. I was going to put myself last."], ["You", "Are you scared?"], ["Maureen", "Do you know, I'm so tired of it that I can't tell."],
 		["Maureen", "Pim's in 2. I read out the rules, and I got as far as \"no running\". And Nell's in 3. She's put a card on the switchboard. It says, \"SORT IT OUT AMONG YOURSELVES.\""]])
 
 
@@ -157,6 +157,10 @@ func _forks() -> void:
 	await g.wait(0.6)
 
 
+func _next_ear(id: String) -> Array:
+	return {"@Mavis": ["Let Room 11 hear who's humming", "It's Mavis. She doesn't know that she does it."], "jukebox": ["Take the phone to lunch", "It can hear the forks from here. The cord'll reach."]}.get(id, ["Take the phone for a walk", "The cord's four hundred feet long. Start with the pool. It can hear splashing."])
+
+
 func _listen(id: String) -> void:
 	var last := ["pool", "@Mavis", "jukebox"].filter(func(q: String) -> bool: return G.did("listen:" + q)).size() >= 2
 	if id == "jukebox": g.cam(Vector3(64.6, 0, 32.0), 9.0)
@@ -167,6 +171,8 @@ func _listen(id: String) -> void:
 		await _forks()
 		await g.talk(["They all do it. The whole diner. It goes on for some time.", ["Room 11", "...that's my FAVORITE..."]])
 		g.cam_back()
+	if id == "pool" and not G.did("listen:@Mavis"): await g.talk([["Room 11", "...and who's THAT? there's somebody humming..."], "You listen. There is, too. She's just along the walk."])
+	if id == "@Mavis" and not G.did("listen:jukebox"): await g.talk([["Room 11", "...is it raining?..."], ["You", "No. Why?"], ["Room 11", "...something's going clink. a long way off. there's ever so much of it..."], ["You", "Oh. That's LUNCH."]])
 	if not last: return
 	await g.talk([["Room 11", "...is it like that all the time?..."], ["You", "Pretty much."], ["Room 11", "...i thought it'd all have stopped. till i was up. i thought they'd all be out in the road with their coats on..."], ["You", "No. They've just been having days."], ["Room 11", "...i've been ever so worried about nothing, haven't i. i'll have to think what to SAY..."], "Click. It puts the phone down very gently. Every window in town goes \"ting\"."])
 	if is_instance_valid(_cord):
@@ -177,7 +183,7 @@ func _listen(id: String) -> void:
 
 
 func _list10(_id: String) -> void:
-	await g.talk(["This one goes right across the ceiling, from the door to the ice machine. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're CROSS."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
+	await g.talk(["This one goes right across the ceiling, from the door to the desk. It's been erased, and done again.", "\"10. WHAT DO I SAY WHEN THEY GET HERE.\"", ["Otis", "There's a bit under it that's been crossed out. I got the ladder. It says, \"THEY'LL BE SO CROSS.\""], ["You", "They've come all that way on tiptoe. Nobody goes on tiptoe when they're CROSS."], ["Otis", "It doesn't know that. It thinks it's ruined it."],
 		["Otis", "And it isn't only them, is it? It's all of us. What do we say? When it opens its eyes, and there's a town on it, and everybody looking?"], "Neither of you knows. You've done beds, trash and bathrooms.", ["Otis", "Ask around. Somebody must've had to say it to someone."]])
 
 
@@ -558,7 +564,7 @@ const TALK := {
 	"Pim": {13: ["I've got a HEADLINE. I'm not SAYING. It's the best one there's EVER been."], 14: ["I interviewed it. In a WHISPER. I said, \"How was the walk?\" It said, \"Long.\" That's a QUOTE."], 15: ["I'm not writing today down. I'm LOOKING at it. I'll write it down TOMORROW."]},
 	"Mavis": {13: ["I knew that second verse, dear. I'd just thought I'd made it up.", "I'd dropped my teeth in the ice machine, dear. And Maureen said, \"We're so glad you stopped here.\" I haven't left since."], 14: ["It winked at me. I'm eighty-one. I've still GOT it."], 15: ["I won't be a bit of trouble. I shall just lie here and be glad."]},
 	"Leon": {13: ["Pool's got two tides in it now. They're saying hello."], 14: ["I waved my goggles. It waved a barn. It put it back."], 15: ["I'm going to float. If the whole valley scoots over, I want to be the last to know."]},
-	"Flo": {13: ["Somebody who walked to BOTH OCEANS. I've got so many questions. They're all about boots."], 14: ["Its laces were undone. I did one. It took me all day."], 15: ["I always thought the good bit was getting there. It's when you get your boots off."]},
+	"Flo": {13: ["Somebody who walked to BOTH OCEANS. I've got so many questions. They're all about boots."], 14: ["Its laces were undone. I did one. It took me till dark."], 15: ["I always thought the good bit was getting there. It's when you get your boots off."]},
 	"Aldo": {13: ["Brian won't come down. He says he wants to be FIRST to say hello!"], 14: ["She's put the big umbrella up. The BEACH one. She said, \"It'll want some shade, a head like that.\" I love her SO MUCH!"], 15: ["We've got one bed, and one cloud, and one hot water bottle, and I'm not sore ANYWHERE!"]},
 	"June": {13: ["I have rated the tremor. I've put \"considerate\"."], 14: ["Punctuality: poor. Everything else: I had to buy a longer pencil."], 15: ["I'm not going to mark tonight. I'm going to be in it."]},
 	"Reggie": {13: ["One hears that it's wearing a HAT. At LAST. Somebody one can talk to."], 14: ["It raised its hat to me. I raised mine. I've never been so outdone in my life. I was THRILLED."], 15: ["White tie. With slippers. I believe that's correct."]},

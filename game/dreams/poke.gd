@@ -60,7 +60,7 @@ const ALL := {
 	"train": {
 		"@Dotty": {"iron": "Mind the cape, it's got a secret pocket. It's got a secret SANDWICH.", "vacuum": "That's evidence! ...Actually, that's crackers."},
 		"@The Eleventh Sheep": {"duster": "I'm trying to be COUNTED. You're making me go in and out.", "vacuum": "NO! I've SEEN what you do to fluff!"},
-		"loco": {"spray": "It goes \"toot\", very quietly, in a shower cap sort of way.", "duster": "It's got a tickle in its chimney. A small around cloud comes out, and apologizes."},
+		"loco": {"spray": "It goes \"toot\", very quietly, in a shower cap sort of way.", "duster": "It's got a tickle in its chimney. A little round cloud comes out, and apologizes."},
 		"firebox": {"iron": "You warm the iron on it. Nobody's ever thought to say thank you to the iron."},
 		"sheep1": {"vacuum": "\"One,\" says the vacuum. It's feeling sleepy."},
 		"piano": {"duster": "It plays the bit from the film where somebody's tied to the track. Everybody looks at the track."}},
@@ -177,7 +177,7 @@ const ALL := {
 		"door4": {"duster": "You dust the box. A long way down, something large goes \"...hee...\"."}
 		},
 	"lift": {
-		"@Nell": {"spray": "Not on the BOARD, dear, you'll have Paris talking to Paris.", "iron": "I've got a line through to a laundry, if you want a second opinion."},
+		"@Nell": {"spray": "Not on the BOARD, sugar, you'll have Paris talking to Paris.", "iron": "I've got a line through to a laundry, if you want a second opinion."},
 		"@The Penguin": {"iron": "The shirt's already done. It's always done. I'm BORN done.", "spray": "Is it cold? It's a START."},
 		"@The Cactus": {"duster": "Go on. I'll wait. ...That's what everybody's duster looks like, after."},
 		"@The Deckchair": {"duster": "I'll fold! I'm warning you! I'll FOLD! Mind your FINGERS!"},
