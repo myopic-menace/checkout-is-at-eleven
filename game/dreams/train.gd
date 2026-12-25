@@ -80,6 +80,7 @@ func after(id: String) -> void:
 			if g.place == p: g.stage.relight()
 		"train_driver":
 			if p.things.has("@The Eleventh Sheep"): p.remove("@The Eleventh Sheep")
+		"train_jumped": being("The Eleventh Sheep", 10.4, 21.6, 60, 1.0)
 		"train_count":
 			_pace = 0.0
 			being("The Eleventh Sheep", 13.4, 22.0, 20, 1.0)
@@ -148,9 +149,9 @@ func _fire(_id: String) -> void:
 func _driver(_id: String) -> void:
 	await g.talk([["The Eleventh Sheep", "Are you a passenger? Passengers aren't allowed up here. I don't know. Nobody's ever come."], "It's got a hat on that says DRIVER. The hat's upside down. The ticket around its neck says ELEVEN.", ["You", "You're Eleven."],
 		["The Eleventh Sheep", "You've HEARD of me?"], ["The Eleventh Sheep", "I wait, you know. Every night. I get up on the fence and I do my stretches. One, two, three, and by six or seven they're always snoring."], ["The Eleventh Sheep", "I've never jumped. Not once. So I came and drove the train. It's the last job before you get to the end."]])
-	var i := await g.ask("You", "(It's straightening its ticket. It's a very small ticket.)", ["\"What's your jump like?\"", "\"You could go first.\"", "\"Everybody wonders about you.\""])
+	var i := await g.ask("You", "(It's straightening its ticket. It's a very small ticket.)", ["\"What's your jump like?\"", "\"What do you do up there?\"", "\"Everybody wonders about you.\""])
 	if i == 0: g.stage.shake = 0.6
-	await g.talk([["It does you a little one, on the spot. The whole train does it too."], [["The Eleventh Sheep", "FIRST? I'm ELEVEN. They'd have to do me a new TICKET."]], [["The Eleventh Sheep", "What do they wonder?"], ["You", "If you're real."], ["The Eleventh Sheep", "...So do I, some nights."]]][i])
+	await g.talk([["It does you a little one, on the spot. The whole train does it too."], [["The Eleventh Sheep", "I say, \"After you.\" I've gotten very good at \"After you.\""]], [["The Eleventh Sheep", "What do they wonder?"], ["You", "If you're real."], ["The Eleventh Sheep", "...So do I, some nights."]]][i])
 	await g.talk([["You", "Do you know which stop is Dotty's?"], ["The Eleventh Sheep", "Oh yes. It's the one just after me."], ["You", "...Come on. Bring your hat."]])
 
 
@@ -256,6 +257,7 @@ func _count(_id: String) -> void:
 	if g.robot == null: await g.play(Nod.new({}))
 	else: await g.talk([["Dotty", "One. Two. In the hat, very smart. Three. Oh, well JUMPED."], ["Dotty", "Four... five... mmm... sixsev..."]])
 	await g.talk([["The Eleventh Sheep", "(very quietly) It's fine. It's fine, I'm used to it."], ["Dotty", "...No. NO. Eight! NINE! TEN!"], ["Dotty", "And who are YOU, you beautiful creature?"], ["The Eleventh Sheep", "ELEVEN!!!"]])
+	await _jump()
 	Sound.play("win")
 	_pace = 5.0
 	await g.wait(0.5)
@@ -263,7 +265,64 @@ func _count(_id: String) -> void:
 	var t := g.create_tween()
 	t.tween_property(self, "_pace", 0.0, 1.4 if g.robot == null else 0.01)
 	g.stage.shake = 0.6
-	await g.talk(["It jumps. It jumps like somebody who's been practicing since the beginning of time.", "And the train slows down, and sighs, and stops.", ["Dotty", "Which stop is it? Don't tell me. I'm going to LOOK."], "There's a platform, a bench and a lamp. The sign says HERE.", ["Dotty", "Well, I've been asleep right through it. For FIFTY YEARS."], ["Dotty", "Would you make up the bunk, dear? I won't be needing it. But that lamb's been on since the dawn of time."]])
+	await g.talk(["That's how somebody jumps who's been practicing since the beginning of time.", "And the train slows down, and sighs, and stops.", ["Dotty", "Which stop is it? Don't tell me. I'm going to LOOK."], "There's a platform, a bench and a lamp. The sign says HERE.", ["Dotty", "Well, I've been asleep right through it. For FIFTY YEARS."], ["Dotty", "Would you make up the bunk, dear? I won't be needing it. But that lamb's been on since the dawn of time."]])
+
+
+## The one everybody's been waiting for, the sheep most of all. The hat hasn't been told.
+func _jump() -> void:
+	if g.robot: return
+	var sofa := Vector3(7.4, 0, 21.4)
+	if you().distance_to(sofa) < 4.0: await g.walk(g.you, Vector3(13.0, 0, 22.0), 5.0)
+	var fence := add("couch", sofa.x, sofa.z, 90, {"c": "a83a4a"})
+	fence.scale = Vector3.ONE * 0.01
+	grow(fence, 1.5, 0.4)
+	var n := add("d_sheep", 4.7, sofa.z, 90, {"n": 11, "hat": 0}, {"s": 1.25})
+	var hat := add("d_driverhat", 4.7, sofa.z, 90, {}, {"s": 1.25})
+	for q: Node3D in [fence, n, hat]: q.set_meta("always", true)
+	var head := Vector3(0.52, 1.7, 0) # from its feet to its hat
+	hat.position = n.position + head
+	g.cam(Vector3(8.4, 0.6, 21.4), 9.5)
+	await g.wait(0.8)
+	for i in 2: # you'd want to be sure, too
+		var t := n.create_tween()
+		t.tween_property(n, "scale", Vector3(1.4, 1.0, 1.4), 0.16)
+		t.tween_property(n, "scale", Vector3.ONE * 1.25, 0.16)
+		var h := hat.create_tween()
+		h.tween_property(hat, "position:y", head.y - 0.32, 0.16)
+		h.tween_property(hat, "position:y", head.y, 0.16)
+		await t.finished
+		await g.wait(0.15)
+	Sound.play("boing", -4.0, 0.8)
+	var from := n.position
+	var fly := n.create_tween()
+	fly.tween_method(func(k: float) -> void:
+		n.position = from + Vector3(5.6 * k, sin(k * PI) * 3.6, 0)
+		n.rotation.x = -sin(k * TAU) * 0.4 # nose up, and then nose down
+		if k < 0.5:
+			hat.position = n.position + head.rotated(Vector3.BACK, -n.rotation.x)
+			hat.rotation.x = n.rotation.x, 0.0, 1.0, 1.7)
+	await g.wait(0.85)
+	Sound.play("chime", -6.0, 1.3)
+	var up := hat.create_tween() # it stops at the top, for a look
+	up.tween_property(hat, "rotation:x", 0.0, 0.2)
+	up.parallel().tween_property(hat, "position:y", hat.position.y + 0.7, 0.35).set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
+	up.parallel().tween_property(hat, "position:x", from.x + 5.6 + head.x, 1.1)
+	up.tween_interval(0.35)
+	await fly.finished
+	Sound.play("land", -4.0)
+	g.stage.shake = 0.3
+	await up.finished
+	var down := hat.create_tween()
+	down.tween_property(hat, "position:y", head.y, 0.55).set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_QUAD)
+	await down.finished
+	Sound.play("pop", -4.0, 0.8)
+	Sound.play("baa", -4.0, 1.2)
+	await g.wait(0.9)
+	hat.queue_free()
+	n.queue_free()
+	grow(fence, 0.0, 0.4)
+	after("train_jumped")
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:

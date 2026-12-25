@@ -86,6 +86,8 @@ func _open(q: Array) -> bool:
 func _process(dt: float) -> void:
 	if d.g.place != d.p or d.g.robot: return
 	if d.g.busy > 0 or not d.g.playing or d.s.now.has("live"): # somebody's got something to say to YOU
+		if not _on.is_empty(): # and they stop, the way you would
+			for b: Array in d.g.ui.barks: if b[0] == _there(_on[0]) or b[0] == _there(_on[1]): b[2] = minf(b[2], 0.3)
 		_on = []
 		_still = maxf(_still, 4.0)
 		return
