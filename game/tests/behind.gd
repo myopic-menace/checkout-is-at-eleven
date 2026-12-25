@@ -141,14 +141,7 @@ func _meets(q: MeshInstance3D, at: Vector3) -> Vector3:
 func _left_out(p: Place, id: String, hit: Vector3, stand: Vector3) -> bool:
 	if _as_it_was: return false
 	var r: Rect2 = p._parts[id][2]
-	var lands := Place.shadow(hit)
 	var side := minf(hit.x - r.position.x, hit.z - r.position.y) / 1.1316 # metres down
 	if side + 0.15 >= hit.y: return false
 	if side * 1.6 < -0.3 and hit.y < 1.0: return false
-	var first := Vector2(hit.x, hit.z) - Vector2.ONE * 1.1316 * clampf(side + 0.35, 0.0, hit.y)
-	for at: Vector2 in [lands, first, (lands + first) / 2.0]:
-		if hit.x - r.position.x < hit.z - r.position.y: at.x = minf(at.x, r.position.x - 0.3)
-		else: at.y = minf(at.y, r.position.y - 0.3)
-		var a := Vector3(at.x, 0, at.y)
-		if a.distance_to(stand) < 15.0 and p.clear(stand, a): return true
-	return false
+	return Place._behind_it(r, stand)
