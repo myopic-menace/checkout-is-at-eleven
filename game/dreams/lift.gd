@@ -211,7 +211,7 @@ func _button(_id: String) -> void:
 
 func _top(_id: String) -> void:
 	g.cam(Vector3(74, 1, 26), 20.0)
-	await g.talk(["You can see everything from up here. There's the snow, and the sea, and four small people waving. There's one telephone.", ["Nell", "Peg. She's in Tulsa. She was in Tulsa. We had words about a hat."], ["You", "What words?"], ["Nell", "I said it was a nice hat. It was how I SAID it."], ["Nell", "That's thirty-one years. And every night, last thing, I think, I'll put a call through. And I've got the plug in my hand. And I put through somebody else's."],
+	await g.talk(["You can see everything from up here. There's the snow, and the sea, and four small people waving. There's one telephone.", ["Nell", "Peg. She's in Tulsa. She was in Tulsa. We had words about a hat."], ["You", "What words?"], g.cam_back, ["Nell", "I said it was a nice hat. It was how I SAID it."], ["Nell", "That's thirty-one years. And every night, last thing, I think, I'll put a call through. And I've got the plug in my hand. And I put through somebody else's."],
 		["Nell", "I've done four hundred thousand calls. I've done a man in a submarine. I've never once..."], ["You", "What would you say to her, if she was somebody else's sister?"], "She thinks about it. She puts her headset straight.", ["Nell", "I'd say, \"Hold the line, caller. I'm connecting you now.\""]])
 	Sound.play("ring", -4.0)
 	await g.wait(1.0)
