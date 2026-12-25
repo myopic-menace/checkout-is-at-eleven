@@ -33,7 +33,7 @@ class Pairs extends Mini:
 		if cards[up[0]][0] == cards[up[1]][0]:
 			for i: int in up: cards[i][2] = true
 			Sound.play("chime", -6.0)
-			said = Fresh.of(["Together at last.", "They've not stopped talking.", "They did meet once, in a sleeve.", "One's shrunk. They don't mind.", "Snap."])
+			said = Fresh.of(["Together at last.", "They haven't stopped talking.", "They did meet once, in a sleeve.", "One's shrunk. They don't mind.", "Snap."])
 			if cards.all(func(q: Array) -> bool: return q[2]):
 				said = "All paired."
 				Sound.play("win", -6.0)

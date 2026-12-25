@@ -47,6 +47,7 @@ func build() -> void:
 		var along: bool = b[4].x != 0.0
 		add("d_belt", b[0] + b[2] / 2.0, b[1] + b[3] / 2.0, 0 if along else 90, {"w": b[2] if along else b[3], "way": b[4].x if along else -b[4].z})
 	p.spots = {"in": Vector3(93, 0, 57), "lawn": Vector3(PICNIC.x + 6, 0, PICNIC.y + 5)}
+	if G.step_id in ["luggage_sit", "luggage_nothing", "luggage_done", "luggage_bed"]: p.spots["in"] = p.spots["lawn"] # there's no walking there
 	var cs := ["b8483a", "3a7a8a", "c8963a", "6a4a9a", "4a8a5a", "c86a8a", "8a6a4a", "3a5aa0"]
 	var i := 0
 	for q: Array in [[70, 38, 5, 10], [66, 30, 4, 12], [74, 32, 4, 9], [38, 34, 5, 9], [32, 32, 4, 8], [56, 5, 5, 22], [66, 7, 5, 27], [72, 3, 4, 20], [92, 3, 6, 21], [82, 2, 4, 26], [36, 6, 4, 19], [38, 18, 4, 9], [44, 2, 5, 19], [66, 58, 4, 9], [36, 60, 4, 8], [22, 32, 4, 7], [2, 33, 4, 7], [96, 34, 4, 8], [70, 24, 4, 11], [60, 34, 4, 9], [62, 4, 4, 17], [74, 36, 4, 12]]: # they start a long way down
@@ -149,7 +150,10 @@ func _case(_id: String) -> void:
 
 func _sit(_id: String) -> void:
 	after("luggage_sit")
-	await g.talk([["Odette", "I'll just perch. I've got a..."], ["Odette", "..."], ["Odette", "There's no departures board."], ["You", "No."], ["Odette", "Then how do I know when it's over?"], ["You", "I think you just sit there till it is."], ["Odette", "That's DREADFUL. Will you do it as well? I don't want to be the only one."]])
+	await g.talk([["Odette", "I'll just perch. I've got a..."], ["Odette", "..."], ["Odette", "There's no departures board."], ["You", "No."]])
+	var i := await g.ask("Odette", "Then how do I know when it's over?", ["\"You sit there till it is.\"", "\"Somebody gets cold, usually.\"", "\"An ant comes.\""])
+	await g.talk([[["Odette", "That's DREADFUL."]], [["Odette", "And then we leave?"], ["You", "Then somebody goes and gets a cardigan."], ["Odette", "And THEN we leave?"], ["You", "Then you've got a cardigan."]], [["Odette", "Is there a timetable?"], ["You", "There's an ant."], "She looks at her watch. She looks at the blanket.", ["Odette", "He's EARLY."]]][i]
+		+ [["Odette", "Will you do it as well? I don't want to be the only one."]])
 
 
 func _nothing(dt: float) -> bool:

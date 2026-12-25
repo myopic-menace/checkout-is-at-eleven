@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.12.1"
+const VERSION := "0.12.2"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -296,6 +296,7 @@ func _leave_place() -> void:
 	heeding = ""
 	_wordy = {}
 	ui.hush()
+	ui.unseen = false
 	ui.quiet()
 	ui.no_news()
 	ui.goal("")

@@ -23,7 +23,7 @@ func steps() -> Array:
 		{"id": "stars", "goal": "Catch seven loose stars", "sub": "They'll run, but they're only little.", "start": _loose, "live": _catch, "bot": _nearest, "arrow": func() -> Vector3: return _nearest() + Vector3(0, 1.6, 0), "do": _caught},
 		{"id": "peg", "goal": "Hang them out in the right order", "sub": "There's a list. Of course there's a list.", "at": "line", "verb": "Hang them out", "do": _peg},
 		{"id": "stains", "goal": "Get the stains out of the night", "sub": "Something pink's been in with the darks.", "at": ["stain0", "stain1", "stain2"], "tool": "spray", "do": _stain, "no": {"vacuum": "It's soaked in. It wants something lemony.", "iron": "You'd set it. Never iron a stain.", "duster": "You're just moving it about."}},
-		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It wants ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
+		{"id": "moon", "goal": "See to The Moon", "sub": "It shrank. It needs ironing out.", "at": "@The Moon", "tool": "iron", "do": _moon, "no": {"spray": "It's damp enough, it says.", "vacuum": "NOT up the hose. Put it down.", "duster": "It giggles, but it stays small."}},
 		{"id": "sock", "goal": "Look behind the last machine", "sub": "Something's humming in there. Small, and woolly.", "at": "@The Sock", "do": _sock},
 		{"id": "pair", "goal": "Bring The Sock to the Professor", "sub": "It says not to say anything. It says you'll see.", "at": "@Professor Abara", "do": _pair},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's out on the edge, under everything.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -96,7 +96,7 @@ func _abara(_id: String) -> void:
 	g.cam(Vector3(30, 4, 14), 36.0)
 	await g.talk(["Room 2 has a kettle, a chair and a view of the parking lot. It doesn't usually have Jupiter."])
 	g.cam_back()
-	await g.talk([["Professor Abara", "Oh, wonderful. You'll know about this. Is it cold for darks?"], ["You", "What's in there?"], ["Professor Abara", "The sky."], ["Professor Abara", "It was looking so grubby, and I'm retired, so I've the time. I took it down, I put it all in together, and I'm afraid I didn't read the label."],
+	await g.talk([["Professor Abara", "Oh, wonderful. You'll know about this. Is it cold for darks?"], ["You", "What's in there?"], ["Professor Abara", "The sky."], ["Professor Abara", "It was looking so grubby, and I'm retired, so I have the time. I took it down, I put it all in together, and I'm afraid I didn't read the label."],
 		["Professor Abara", "The stars have come out of the dryer in no order at all. Something pink has RUN. And the Moon... well. The Moon was wool."], ["Professor Abara", "Forty years I kept those in order. I could have told you any one of them by its first name."], ["You", "We'll start with the stars."], "Behind you, the dryer goes ping. Seven small bright things look at you, look at each other, and make a run for it."])
 
 
@@ -307,7 +307,10 @@ func _paddle(dt: float, tub: Node3D, all: Array) -> bool:
 
 func _sock(_id: String) -> void:
 	await g.talk([["The Sock", "Shh. I'm in hiding. I've been in hiding since 1974."], ["You", "Are those your footprints?"], ["The Sock", "...I used to be REDDER."], ["You", "Whose are you?"], ["The Sock", "HERS."], ["You", "Then what are you doing back here?"], ["The Sock", "Waiting till she's got a cold foot."],
-		["You", "Till she's got a WHAT?"], ["The Sock", "The tide's been in. She's been standing about. It'll be any minute now. Take me over. And don't SAY anything. Have I still got my elastic?"]])
+		["You", "Till she's got a WHAT?"], ["The Sock", "The tide's been in. She's been standing about. It'll be any minute now. Take me over. And don't SAY anything."]])
+	var i := await g.ask("The Sock", "Have I still got my elastic?", ["\"You've got some.\"", "\"You look lovely.\"", "(Ping it.)"])
+	if i == 2: Sound.play("boing", -8.0, 1.6)
+	await g.talk([[["The Sock", "SOME?"]], [["The Sock", "I didn't ask about LOVELY."]], ["Ping.", ["The Sock", "Ow. ...Good. OW."]]][i])
 
 
 func _pair(_id: String) -> void:

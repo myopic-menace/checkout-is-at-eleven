@@ -1385,7 +1385,13 @@ func oneday() -> void:
 	await press(JOY_BUTTON_DPAD_RIGHT)
 	await press(JOY_BUTTON_A)
 	await frames(10)
-	check(page() is Game.TitlePage and G.path == home and JSON.stringify(G.saved()) == was, "and the real game's as it was")
+	var now := JSON.stringify(G.saved())
+	check(page() is Game.TitlePage and G.path == home, "and it's back at the front, with the real game")
+	var from := 0
+	while from < mini(now.length(), was.length()) and now[from] == was[from]: from += 1
+	G.save()
+	check(JSON.stringify(G.saved()) == was, "and nothing left over from the dream can be saved on top of it")
+	check(now == was, "and the real game's as it was%s" % ("" if now == was else ": %s, and it was %s" % [now.substr(maxi(from - 60, 0), 120), was.substr(maxi(from - 60, 0), 120)]))
 	await press(JOY_BUTTON_A)
 	await frames(90)
 	await read_on()
@@ -2334,6 +2340,21 @@ func unlike() -> void:
 
 ## The hills through the machine at the edge of town, and the blanket, with everybody on it.
 func valley() -> void:
+	await jump("measure")
+	await frames(60)
+	await read_on()
+	for round: Array in [["pool", 0], ["look", 2]]:
+		g.play(Hark.new({"which": round[0], "heard": round[1]}))
+		await frames(60)
+		var hk := page() as Hark
+		await press(JOY_BUTTON_A)
+		check(hk.got < 0.0 and hk.said != "", "too soon, and it says so, and nothing's lost")
+		while hk.count < 10.6 and hk.t < 20.0: await frames(1)
+		check(hk.told() == (round[1] == 0), "it stops telling you the number once you know it")
+		await press(JOY_BUTTON_A)
+		check(hk.got > 9.7, "you say when it turns")
+		await frames(330)
+		check(page() == null and g.busy == 0 and g.story.town.swell < 0.0, "and it's a hill, and the pool's a pool again")
 	await jump("ask")
 	await frames(60)
 	await read_on()

@@ -36,6 +36,8 @@ var there := 0.0 # how long it's stood where the arrow is, with nothing happenin
 var away := 0.0
 var poked := {}
 var off := Vector2.ZERO
+var keys := false
+var down := {} # which keys are
 
 
 func _ready() -> void:
@@ -55,6 +57,7 @@ func _ready() -> void:
 		if a.begins_with("--jobs="): More.only = Array(v.split(","))
 		if a == "--each": each = true
 		if a == "--loud": loud = true
+		if a == "--keys": keys = true
 	Game.tame = true
 	G.path = "user://person.json"
 	Record.path = "user://person-record.json"
@@ -107,7 +110,22 @@ func _land(id: String) -> void:
 
 # ---------------------------------------------------------------- its hands
 
+## The same as a button on the controller, but on whatever key that's on.
+const SAME := {JOY_BUTTON_A: "use", JOY_BUTTON_B: "back", JOY_BUTTON_X: "tool", JOY_BUTTON_RIGHT_SHOULDER: "next", JOY_BUTTON_DPAD_DOWN: "down"}
+func _key(what: String, on: bool) -> void:
+	if down.get(what, false) == on: return
+	down[what] = on
+	var e := InputEventKey.new()
+	e.physical_keycode = Controls.button(what, 0) as Key
+	e.keycode = e.physical_keycode
+	e.pressed = on
+	Input.parse_input_event(e)
+
+
 func stick(v: Vector2) -> void:
+	if keys:
+		for q: Array in [["left", -v.x], ["right", v.x], ["up", -v.y], ["down", v.y]]: _key(q[0], q[1] > v.length() * 0.39 and v != Vector2.ZERO)
+		return
 	for a in 2:
 		var e := InputEventJoypadMotion.new()
 		e.axis = [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y][a]
@@ -116,6 +134,7 @@ func stick(v: Vector2) -> void:
 
 
 func trigger(on: bool) -> void:
+	if keys: return _key("run", on)
 	var e := InputEventJoypadMotion.new()
 	e.axis = JOY_AXIS_TRIGGER_RIGHT
 	e.axis_value = 1.0 if on else 0.0
@@ -129,6 +148,7 @@ func press(b: JoyButton) -> void:
 
 
 func _event(b: JoyButton, on: bool) -> void:
+	if keys: return _key(SAME[b], on)
 	var e := InputEventJoypadButton.new()
 	e.button_index = b
 	e.pressed = on

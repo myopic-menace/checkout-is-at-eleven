@@ -159,7 +159,7 @@ func _slip() -> void:
 	var to := _on([80.0, 236.0][_slips - 1], 15.0)
 	p.things["min4"].at = Vector3(to.x, -0.35, to.z)
 	Sound.play("splash", -6.0, 1.6)
-	g.bark(["\"Oh, is it LATE? I'm just getting my COAT.\" It's gone under.", "\"I've not said goodbye to EVERYBODY yet!\" Under it goes."][_slips - 1])
+	g.bark(["\"Oh, is it LATE? I'm just getting my COAT.\" It's gone under.", "\"I haven't said goodbye to EVERYBODY yet!\" Under it goes."][_slips - 1])
 	if g.robot: n.position = Vector3(to.x, n.position.y, to.z)
 	else:
 		var t := n.create_tween()
@@ -190,7 +190,7 @@ func _haul(id: String) -> void:
 func _hub(_id: String) -> void:
 	Sound.play("fizz")
 	g.cam(node("@The Clock"), 17.0)
-	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I've not stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a flashlight."],
+	await g.talk([["The Clock", "Ooh. That's cold. What's that for?"], ["You", "You've stopped."], ["The Clock", "I haven't stopped. I'm having a SIT DOWN."], ["You", "Are you broken?"], ["The Clock", "Why does it always have to be BROKEN? You sit down, don't you? Nobody comes and looks at YOU with a flashlight."],
 		["Walt", "(a long way off) HIT IT WITH SOMETHING!"], ["The Clock", "Who's that?"], ["You", "That's Walt. He's got the drawings."], ["The Clock", "I can see the drawings. They're for a TOASTER."],
 		["You", "It's been ten to eleven all night."], ["The Clock", "I'm WAITING. I was told to. He said, \"Don't you go to eleven till she's in.\""], ["You", "Who said?"], ["The Clock", "Small. Cold feet. He had me on his knee, and he wound me up with both hands."], ["The Clock", "And then he went away. And nobody's ever said I could stop."]])
 	var i := await g.ask("You", "(It's holding on to the ten with both hands.)", ["\"It must be hard.\"", "\"Couldn't you go around it?\"", "\"Can I get you a glass of water?\""])
