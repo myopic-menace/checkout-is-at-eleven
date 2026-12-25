@@ -242,7 +242,7 @@ func given(id: String) -> void:
 const SAID := {
 	"sign": [["Walt", "There. SOME VACANCY. First time in a hundred and eleven years we've said so."], ["Walt", "Seems only polite. You never know who's looking for a place."]],
 	"garden": [["Walt", "I put the seeds in and I turned around to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
-	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we haven't got."]],
+	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we don't have."]],
 	"cabin1": [["Walt", "Boards are off. There was a kettle on in there. Still warm."], ["Walt", "I had a letter this morning. \"Dear Sir. Is it true you have cabins. I am rather tall. Yours, a Lighthouse.\""], ["You", "A lighthouse?"], ["Walt", "It's enclosed a deposit. In herring."], "There's somebody in Cabin A. You can go in whenever you like, and there's a dream in there to do."],
 	"cabin2": [["Walt", "The tree's moved to the back. It asked for a room with a view, and I said, \"You ARE the view.\""], ["Walt", "Fellow's checked in already. Bronze. He's very well turned out, but he will keep pointing at me."]],
 	"cabin3": [["Walt", "Third one's done. I had to stop at the end of the path. The guest was on red."], ["You", "The guest was what?"], ["Walt", "You'll see. Don't cross on amber. It gets upset."]],

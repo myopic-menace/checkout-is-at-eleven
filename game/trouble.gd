@@ -28,11 +28,11 @@ const ALL := {
 	"race": ["Leon", "Leon's looking for somebody to beat.", "Around the flags! You and me! There's five of them! I've been stretching since SIX!", ""],
 	"jars": ["Gil", "Gil's shelf has come down.", "The air's all over the floor! I mean the JARS are. The air's all right. Could you stack them? I shake.", "Seven high! I'll put a rope around it and charge."],
 	"chop": ["Mae", "There's soup for forty, and one Mae.", "There's a tour bus wants soup. If you do the chopping, I'll do the worrying. It goes better to a tune.", "That's soup. That's about the most soup there's ever been."],
-	"pears": ["Kit", "It's raining fruit on the gift shop.", "There's fruit coming off the ROOF. I don't sell fruit. We haven't got a tree. Here's a basket. I'm not going out there.", "I'll put a sign up. FRUIT, it'll say. MIND."],
+	"pears": ["Kit", "It's raining fruit on the gift shop.", "There's fruit coming off the ROOF. I don't sell fruit. We don't have a tree. Here's a basket. I'm not going out there.", "I'll put a sign up. FRUIT, it'll say. MIND."],
 	"tune": ["Mavis", "Mavis is one voice short.", "We've a choir, dear, and nobody to be the other bit. You only have to sing back what they sing. I'd do it, but I'm all the first bit.", "Oh, that was LOVELY. I'd have cried, but it'd get in my ears."]}
 const STRAYS := [["cow", "a cow", 1.0], ["dinosaur", "a dinosaur", 0.6], ["d_piano", "a grand piano", 0.8], ["tractor", "a tractor nobody's driving", 0.8], ["d_bigtom", "a tomato", 0.5], ["statue", "a statue of somebody", 0.8], ["d_teapot", "a teapot", 0.0]]
 const CASES := [["Half of a dozen, and then the one after that.", 7], ["As many as a spider's got legs.", 8], ["Two, and two more, and a bit of a think, and take away one.", 3], ["All your fingers. Not the thumbs. And then the thumbs.", 10], ["A cat's lives.", 9], ["A dozen. I got bored.", 12], ["A handful.", 5], ["Wheels on a car. One car.", 4], ["Sides on a snowflake.", 6], ["Moons you can see from here.", 1], ["Socks, if you're lucky.", 2]]
-const SIGNED := ["I put \"Many happy returns\". Then I thought about it, and I put \"but not of the toaster\".", "I've done a drawing. It's a horse. It's a chair now.", "I put my name. Then I put it again, in case they didn't believe me.", "\"To whoever it is.\" There. That's from the heart.", "I wrote the inside of a joke. The outside of it's on last year's.", "I've signed it from my cat. I haven't got one. It'll give them something to ask about.", "I put \"You don't look it\". I didn't say what.", "I pressed too hard. It's on the next eleven cards as well."]
+const SIGNED := ["I put \"Many happy returns\". Then I thought about it, and I put \"but not of the toaster\".", "I've done a drawing. It's a horse. It's a chair now.", "I put my name. Then I put it again, in case they didn't believe me.", "\"To whoever it is.\" There. That's from the heart.", "I wrote the inside of a joke. The outside of it's on last year's.", "I've signed it from my cat. I don't have one. It'll give them something to ask about.", "I put \"You don't look it\". I didn't say what.", "I pressed too hard. It's on the next eleven cards as well."]
 
 
 func now() -> Dictionary: return G.flags.get("trouble", {})
@@ -223,7 +223,7 @@ func _after_stray(w: String) -> void:
 func _after_card(w: String) -> void:
 	await g.talk([["You", "%s says it isn't anybody's birthday." % _whose()], [w, "..."], [w, "I look in the mailboxes. For the press. And if somebody hasn't had any mail for a really long time, it's their BIRTHDAY."], ["You", "Who decides that?"], [w, "Me. I'm the EDITOR."]])
 	var i := await g.ask("You", "(There's something you'd like to know.)", ["\"When's YOURS, Pim?\"", "\"Who does you?\""])
-	await g.talk([[w, ["It was Tuesday. It's fine. I put it in the paper. Page nine.", "Nobody. I'd know my own writing."][i]], "You haven't got a card. You've got a clean towel. You fold it over, and over again, and stand it up, and put a mint on top.", [w, "Is that a CAKE?"], "Pim holds it in both hands the whole way home, like something that might go out."])
+	await g.talk([[w, ["It was Tuesday. It's fine. I put it in the paper. Page nine.", "Nobody. I'd know my own writing."][i]], "You don't have a card. You've got a clean towel. You fold it over, and over again, and stand it up, and put a mint on top.", [w, "Is that a CAKE?"], "Pim holds it in both hands the whole way home, like something that might go out."])
 
 
 func _after_pairs(w: String) -> void:

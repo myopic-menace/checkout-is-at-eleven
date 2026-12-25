@@ -102,7 +102,7 @@ func dress() -> void: if n() == 3 and not waiting() or over(): add("f_plate", Ve
 
 func _plate(id: String) -> void:
 	await g.talk(["\"BEST CONCIERGE.\" Five stars, in brass. She's had it engraved. She's had it ENGRAVED.", "There's another card tucked in behind it. It's a fourth one. She didn't mention a fourth one.", "\"THE NIGHT PORTER. Enormous. Not a word. My blanket had come off, and then it was on again, and tucked in.\"", "\"I haven't given it any stars. I didn't know how many it goes up to.\"",
-		"The motel hasn't got a night porter. It's got Otis. He's medium."])
+		"The motel doesn't have a night porter. It's got Otis. He's medium."])
 	g.tip(4.0)
 	g.postcard()
 	got(id)

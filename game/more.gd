@@ -16,7 +16,7 @@ const WHY := [["I'm packing. It only shuts if it goes in the right way around.",
 const NOT_NEXT := ["Not that one yet. It gets back in line, and it doesn't make a fuss.", "It's too soon for that. It says it'll wait. It's brought a book.", "That one's later. It's flattered to be asked."]
 const FOUND := ["You FOUND me! I'd got as far as being furniture!", "Was it the breathing? It's always the breathing.", "I'd forgotten I was hiding. I thought everybody else was.", "Best of three? No? I'll stay here, then. I like it here."]
 const GIGGLES := ["(Somebody's giggling.)", "(Somebody shushes themselves.)", "(\"They'll never look here,\" says somebody.)"]
-const STAKES := ["Loser has to be the pillow.", "Loser has to tell the squirrel.", "There's a button on it. It's a GOOD button.", "Loser does the dishes. We haven't got any dishes. We'd have to get some."]
+const STAKES := ["Loser has to be the pillow.", "Loser has to tell the squirrel.", "There's a button on it. It's a GOOD button.", "Loser does the dishes. We don't have any dishes. We'd have to get some."]
 
 static var only := [] # what every room's jobs are, for a robot that wants to try them
 

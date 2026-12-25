@@ -527,6 +527,7 @@ func chat(who: String) -> void:
 	if not more.is_empty():
 		await g.talk(more)
 		return
+	if s.favors.aside(who): return
 	var l: Array = s.days.lines(who) if not s.rounds.sandbox.on() else Patter.lines(s, who)
 	if l.is_empty(): return
 	var k := "%s%d" % [who, G.day + s.rounds.season.rested()]
@@ -548,6 +549,13 @@ const NODS := {"": ["Hello again.", "That was it. That was my news.", "Still her
 	"Cal": ["...zzz...", "...zzz... you again... zzz..."], "Mae": ["Mm."], "Sol": ["(a very quiet wave)", "(he points at his lips, then at a cushion)"], "Dotty": ["Hello again, dear. Or is it the first time?"], "Mavis": ["Lovely, dear.", "Pardon? Oh, you didn't say anything."],
 	"Dr. Lindqvist": ["I have no new results. I have an old cookie.", "You are still awake. I have written it down."], "June": ["I've nothing to add. It's a strong nothing."], "Reggie": ["One nods.", "(the hat goes up an inch)"], "Pim": ["NO COMMENT!", "I'm on a DEADLINE!"], "Doris": ["Hello again, dear."],
 	"Imani": ["HA! ...No, it was still that one."], "Burt": ["I've no complaints. I'm looking into it."], "Otis": ["Evening. Still."], "Lou": ["Yep.", "Trail's where it was."], "Vera": ["Shh. I'm nearly at a comma."], "Leon": ["(he waves. He goes under a bit)"], "Gil": ["Still twelve dollars!"]}
+
+
+## Whether they've said everything they had for today, in the morning or since.
+func heard(who: String) -> bool:
+	var n := 0
+	for w: String in ["am", "pm", "eve"]: n += int(_seen.get("%s%d%s" % [who, G.day + s.rounds.season.rested(), w], 0))
+	return n >= s.days.lines(who).size()
 
 
 # ---------------------------------------------------------------- the hallway

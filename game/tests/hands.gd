@@ -1784,6 +1784,17 @@ func calling() -> void:
 	G.day = 3
 	g.story.town.settle()
 	var had: Dictionary = G.flags.get("favors", {}).duplicate(true)
+	for q: Array in Aside.ALL: # what's said in passing is said by somebody, about something that's going on
+		if not Cast.LOOKS.has(q[3]) or q[1] < 1 or q[2] >= g.story.favors.of(q[0]).steps.size() or q[1] > q[2]: check(false, "nobody can ever say \"%s\"" % q[4])
+	G.flags["favors"] = {"pim": {"n": 1}}
+	g.story.town.settle()
+	if g.place.folk.has("Walt"):
+		check(not g.story.favors.aside("Walt"), "nothing's said in passing till they've said today's piece")
+		var k_ := "Walt%d%s" % [G.day + g.story.rounds.season.rested(), "am"]
+		g.story.town._seen[k_] = 9
+		check(g.story.favors.aside("Walt") and not g.story.favors.aside("Walt"), "and then it's said, once")
+		g.story.town._seen.erase(k_)
+	else: check(false, "Walt's about, to say something in passing")
 	G.flags["favors"] = {"mavis": {"n": 4}}
 	G.hour = 21.0
 	var both: Array = g.story.favors.jobs().map(func(q: Dictionary) -> String: return q.at)
