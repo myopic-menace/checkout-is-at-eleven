@@ -204,6 +204,16 @@ func _open(g: Game, what: String) -> void:
 			c.n = {"globe": 0, "globe_in": 1, "globe2": 4}[what]
 			if what == "globe_in": c.deep = 0.62
 			if what == "globe2": c.clear_ = 4
+		"tweezers", "tweezers2", "tweezers3":
+			var c: Mini = load("res://favors/globe.gd").Tweezers.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.n = {"tweezers": 0, "tweezers2": 1, "tweezers3": 2}[what]
+			if what == "tweezers2":
+				c.held = true
+				c.goal = Vector2(150, 90)
+				c.said = c.JOBS[0][4]
+			if what == "tweezers3": c.said = c.JOBS[1][4]
 		"cards", "cards2", "cards3": # from somebody small
 			var c: Mini = load("res://favors/dotty.gd").Cards.new({})
 			g.play(c)

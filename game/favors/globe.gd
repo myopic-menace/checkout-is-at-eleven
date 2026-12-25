@@ -50,6 +50,12 @@ func _stand(id: String) -> void:
 func _saw(id: String) -> void:
 	await g.talk([["Kit", "I had you in my HAND."], ["You", "What was I like?"], ["Kit", "Busy. You've got a cart like a grain of rice, and it squeaks. I had to hold my breath to hear it."],
 		["Kit", "I've been dusting you since the day I got here. All of you. And nobody ever said."], ["You", "We thought it was the weather."]])
+	await g.talk([["Kit", "Only, now I've had a good look, there's things in there that aren't where they go. It'll keep me up."], "Kit takes hold of the top, and unscrews it. Outside everything stops. There isn't any weather at all.",
+		["Kit", "I've got the tweezers. I don't have the hands. LOOK at them. You do it."]])
+	var how := await g.play(Tweezers.new({}))
+	Sound.play("creak", -10.0, 1.3)
+	await g.talk(["Kit screws the top back on. The weather starts up again, where it left off."])
+	if g.place.folk.has("Gil"): await g.talk([["Gil", "(from the street) DID ANYBODY SEE THAT? MY VISOR CAME DOWN! OUT OF THE SKY! IT'S ON %s!" % ("STRAIGHT" if how > 0.8 else "BACKWARD")], ["Kit", "(not turning around) That's nice, Gil."]])
 	var i := await g.ask("Kit", "I'm never shaking it again. But what if somebody picks it up, who doesn't KNOW? It wants a label. What do I put?", ["Please don't shake.", "Mind the people.", "This way up."])
 	Sound.play("paper")
 	await g.talk(["Kit does it in capitals, and licks the back, and sticks it on the outside of the glass. Pat, pat. One for each side."])
@@ -166,6 +172,170 @@ class In extends Mini:
 		_globe(still + (c - still) * big, r * big, 5)
 		draw_rect(Rect2(size.x / 2 - 330, 26, 660, 54), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(size.x / 2, 61), "%s to look closer." % Controls.key("use") if n == 0 else "..." if deep < n else ["", "There's a gift shop. %s to look closer." % Controls.key("use"), "There's another gift shop. %s to look closer." % Controls.key("use"), "They've seen you." if seen > 1.0 else "There's another..."][n], 27, UI.TEXT)
+
+
+## The lid's off, and three things aren't where they go. It's a very small town and quite a big pair of tweezers.
+class Tweezers extends Mini:
+	const GROUND := 200.0
+	## [what's said about it, what's said once you've got it, where it is, where it goes, what's said when it's there, by whom]
+	const JOBS := [
+		["That's Gil's visor, up on the sign.", "It goes on Gil. He's jumping. Wait for him.", Vector2(-150, 22), Vector2(-86, 143), "IT CAME BACK!"],
+		["Those are Leon's goggles, in the pool.", "They go on Leon. Mind the mustache.", Vector2(84, 200), Vector2(172, 152), "I can SEE! It's all so BIG!"],
+		["That cloud's been over the laundry since Monday.", "Put it over the pillow. She gets hot.", Vector2(262, 62), Vector2(-14, 92), "Well! It's brightened up."]]
+	const OOPS := ["(from outside) Did something just go THUD?", "(from outside) Is that HAIL?", "(from outside) Everybody stay where you are!"]
+	var n := 0
+	var held := false
+	var goal := Vector2(20, -170)
+	var tip := Vector2(20, -170)
+	var fast := 0.0
+	var where: Array = [] # each of the three, as it's lying now
+	var fall := 0.0
+	var oops := 0
+	var said := ""
+	var since := 0.0
+	var pinch := 0.0
+	var idle := 0.0
+
+	func own_way() -> bool: return false
+	func begin() -> void: where = JOBS.map(func(q: Array) -> Vector2: return q[2])
+	func u() -> float: return size.y / 800.0
+	func mid() -> Vector2: return Vector2(size.x / 2, size.y * 0.54)
+	func hop() -> float: return absf(sin(t * 2.6)) * 30.0 if n == 0 else 0.0
+	func to() -> Vector2: return JOBS[n][3] - Vector2(0, hop() if n == 0 else 0.0)
+	func reach() -> float: return Settings.by(44.0, 32.0)
+
+	func auto() -> void:
+		if n >= JOBS.size(): return
+		goal = to() if held else where[n]
+		if tip.distance_to(goal) < 12.0: _press()
+
+	func _input(e: InputEvent) -> void:
+		if ended or _soon > 0.0: return
+		if e is InputEventMouseMotion: goal = _keep((e.position - mid()) / u())
+		if not pressed(e): return
+		get_viewport().set_input_as_handled()
+		_press()
+
+	func _keep(at: Vector2) -> Vector2: return at.clamp(Vector2(-310, -230), Vector2(310, 206))
+
+	func _press() -> void:
+		if n >= JOBS.size(): return
+		pinch = 1.0
+		if not held:
+			held = tip.distance_to(where[n]) < reach()
+			Sound.play("pick" if held else "tick", -8.0, 1.3)
+			return
+		held = false
+		if tip.distance_to(to()) < reach():
+			where[n] = to()
+			said = JOBS[n][4]
+			since = 0.0
+			n += 1
+			Sound.play("chime", -6.0, 1.0 + n * 0.12)
+			return
+		oops += 1
+		fall = 0.0
+		said = ""
+
+	func step(dt: float) -> void:
+		var was := tip
+		goal = _keep(goal + Controls.stick() * dt * 330.0)
+		tip = tip.lerp(goal, minf(1.0, dt * (5.0 if not robot else 20.0)))
+		fast = lerpf(fast, (tip - was).length() / maxf(dt, 0.001), minf(1.0, dt * 4.0))
+		if not robot: tip += Vector2(sin(t * 7.1), sin(t * 9.7 + 1.0)) * minf(2.0, 0.25 + fast * 0.004) # it's hard to be this careful in a hurry
+		pinch = maxf(0.0, pinch - dt * 3.0)
+		since += dt
+		if n >= JOBS.size():
+			idle += dt * (6.0 if robot else 1.0)
+			if idle > 2.6: end(1.0 / (1.0 + oops * 0.15))
+			return
+		if held: where[n] = tip
+		elif where[n].y < GROUND and where[n] != JOBS[n][2] and n < 2: # it's been let go of
+			fall += dt * 900.0
+			where[n].y = minf(GROUND, where[n].y + fall * dt)
+			if where[n].y >= GROUND:
+				Sound.play("thump", -6.0, 0.7)
+				said = OOPS[(oops - 1) % OOPS.size()]
+				since = 0.0
+
+	func _man(at: Vector2, top: Color, hair: Color, up := 0.0) -> void:
+		draw_line(at + Vector2(-6, 0), at + Vector2(-5, -20), Color("6a7a9a"), 8, true)
+		draw_line(at + Vector2(6, 0), at + Vector2(5, -20), Color("6a7a9a"), 8, true)
+		draw_line(at + Vector2(0, -20), at + Vector2(0, -34), top, 22, true)
+		for side: float in [-1.0, 1.0]: draw_line(at + Vector2(side * 11, -34), at + Vector2(side * 19, -20 - up * 30), top, 7, true)
+		draw_circle(at + Vector2(0, -48), 12, Color("e4ac88"), true, -1.0, true)
+		draw_arc(at + Vector2(0, -49), 11, PI * 1.05, PI * 1.95, 14, hair, 6, true)
+		for side: float in [-1.0, 1.0]: draw_circle(at + Vector2(side * 4, -50), 1.8, Color("2a1a24"))
+
+	func _thing(i: int) -> void:
+		var at: Vector2 = where[i]
+		if i == 0 and n > 0: at = JOBS[0][3]
+		match i:
+			0:
+				draw_line(at + Vector2(-13, 0), at + Vector2(13, 0), Color("4ac0a8"), 7, true)
+				draw_line(at + Vector2(6, 3), at + Vector2(25, 5), Color("7be8d8"), 6, true)
+			1:
+				for side: float in [-1.0, 1.0]:
+					draw_circle(at + Vector2(side * 6, 0), 6, Color("ff7a4a"), true, -1.0, true)
+					draw_circle(at + Vector2(side * 6, 0), 3.4, Color("c8f0ff"), true, -1.0, true)
+			2: for q: Array in [[-24, 4, 17], [-4, -6, 23], [20, 2, 18], [2, 8, 18]]: draw_circle(at + Vector2(q[0], q[1]), q[2], Color(0.96, 0.96, 1.0, 0.95), true, -1.0, true)
+
+	func _ring(at: Vector2) -> void:
+		draw_arc(at, 30 + sin(t * 5.0) * 3, 0, TAU, 32, Color(UI.AMBER, 0.9), 3.5, true)
+
+	func _draw() -> void:
+		draw_rect(Rect2(Vector2.ZERO, size), Color("3e2a3c"))
+		draw_rect(Rect2(0, size.y * 0.88, size.x, size.y), Color("7a4a34"))
+		draw_set_transform(mid(), 0.0, Vector2.ONE * u())
+		draw_circle(Vector2(0, -10), 340, Color("7ab0e0"), true, -1.0, true)
+		var low := PackedVector2Array()
+		var edge := asin((GROUND + 10.0 - 6.0) / 340.0)
+		for i in 33: low.append(Vector2(0, -10) + Vector2.from_angle(lerpf(edge, PI - edge, i / 32.0)) * 339)
+		draw_colored_polygon(low, Color("d8a880"))
+		for q: Array in [[-176, 130], [-104, 80], [134, 110], [212, 66]]: # a long way off
+			draw_colored_polygon(PackedVector2Array([Vector2(q[0] - q[1] * 0.6, GROUND - 5), Vector2(q[0] - q[1] * 0.4, GROUND - q[1]), Vector2(q[0] + q[1] * 0.4, GROUND - q[1]), Vector2(q[0] + q[1] * 0.6, GROUND - 5)]), Color("c88a78"))
+		draw_rect(Rect2(-262, 142, 104, 58), Color("f4e6cc")) # the motel, and its sign
+		draw_rect(Rect2(-270, 132, 118, 14), Color("e0607a"))
+		for i in 3: draw_rect(Rect2(-250 + i * 32, 160, 17, 40), Color("3a9a8a"))
+		draw_line(Vector2(-150, GROUND), Vector2(-150, 32), Color("5a4a5a"), 6, true)
+		draw_rect(Rect2(-178, 32, 56, 32), Color("e0607a"))
+		draw_rect(Rect2(-172, 38, 44, 20), Color("ffe9b0"))
+		draw_set_transform(mid() + Vector2(-14, GROUND - 16) * u(), 0.0, Vector2(1.0, 0.42) * u()) # her
+		draw_circle(Vector2.ZERO, 44, Color("fbf4ff"), true, -1.0, true)
+		draw_set_transform(mid() + Vector2(84, GROUND + 12) * u(), 0.0, Vector2(1.0, 0.24) * u())
+		draw_circle(Vector2.ZERO, 58, Color("f4ece0"), true, -1.0, true)
+		draw_circle(Vector2.ZERO, 50, Color("48c8d8"), true, -1.0, true)
+		draw_set_transform(mid(), 0.0, Vector2.ONE * u())
+		for x: float in [220.0, 296.0]: draw_line(Vector2(x, GROUND - 4), Vector2(x, 122), Color("8a6a4a"), 5, true) # the laundry
+		draw_line(Vector2(220, 126), Vector2(296, 126), Color("f4ece0"), 2, true)
+		for i in 3: draw_rect(Rect2(227 + i * 23, 126, 17, 30 + (sin(t * 3.0 + i) * 3 if n > 2 else 0.0)), Color(["f4f0ff", "ffd0dc", "d0f0e8"][i]) if n > 2 else Color(["f4f0ff", "ffd0dc", "d0f0e8"][i]).darkened(0.22))
+		_man(Vector2(-86, GROUND - hop()), Color("e08a7a"), Color("a88858"), 1.0 if n == 0 else 0.0)
+		_man(Vector2(172, GROUND + 4), Color("4a8ac0"), Color("6a4a3a"))
+		draw_arc(Vector2(172, GROUND - 38), 5, PI, TAU, 10, Color("6a4a3a"), 4, true)
+		for i in 3: _thing(i)
+		if n < JOBS.size(): _ring(to() if held else where[n])
+		if since < 2.6 and said != "" and n > 0 and not said.begins_with("("): # they're only little, and so's what they say
+			var by: Vector2 = [Vector2(-86, 98), Vector2(172, 100), Vector2(258, 100)][n - 1]
+			var w := Kit.ui.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 22).x
+			draw_rect(Rect2(by.x - w / 2 - 10 - maxf(0.0, by.x + w / 2 - 290), by.y - 52, w + 20, 34), Color(0.06, 0.03, 0.1, 0.86))
+			draw_string(Kit.ui, Vector2(by.x - w / 2 - maxf(0.0, by.x + w / 2 - 290), by.y - 28), said, HORIZONTAL_ALIGNMENT_LEFT, -1, 22, UI.TEXT)
+		draw_arc(Vector2(0, -10), 340, -PI * 0.5 + 0.62, PI * 1.5 - 0.62, 90, Color(1, 1, 1, 0.5), 7, true) # the glass, with the top off
+		draw_arc(Vector2(0, -10), 312, PI * 1.02, PI * 1.2, 24, Color(1, 1, 1, 0.4), 14, true)
+		draw_colored_polygon(PackedVector2Array([Vector2(-222, 252), Vector2(222, 252), Vector2(290, 400), Vector2(-290, 400)]), Color("7a3a34")) # what it stands on
+		draw_line(Vector2(-222, 254), Vector2(222, 254), Color("a85a4a"), 8, true)
+		var open := lerpf(17.0, 4.0, maxf(pinch, 1.0 if held else 0.0))
+		var top := Vector2(tip.x * 0.55 + 60, -560)
+		for side: float in [-1.0, 1.0]: # and these
+			var knee := tip.lerp(top, 0.42) + Vector2(side * (open + 13), 0)
+			draw_polyline(PackedVector2Array([top + Vector2(side * 9, 0), knee, tip + Vector2(side * open, -2)]), Color("5a6478"), 17, true)
+			draw_polyline(PackedVector2Array([top + Vector2(side * 9, 0), knee, tip + Vector2(side * open, -2)]), Color("c8d2e4"), 10, true)
+		draw_set_transform(Vector2.ZERO)
+		var hint: String = "..." if n >= JOBS.size() else JOBS[n][1] if held else JOBS[n][0]
+		if n == 0 and not held and t < 7.0: hint = "%s to move, %s to pinch. " % [Controls.key("move"), Controls.key("use")] + hint
+		if since < 2.2 and said.begins_with("("): hint = said
+		var wide := Kit.ui.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 60
+		draw_rect(Rect2(size.x / 2 - wide / 2, 26, wide, 54), Color(0.06, 0.03, 0.1, 0.86))
+		middle(Vector2(size.x / 2, 61), hint, 27, UI.TEXT)
 
 
 ## It takes a few blinks before you can see what's on the outside.
