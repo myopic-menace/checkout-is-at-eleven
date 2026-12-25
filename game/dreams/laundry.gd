@@ -57,10 +57,11 @@ func build() -> void:
 	add("d_bigmoon", 27, 30, 0, {}, {"id": "bigmoon", "name": "The Moon", "y": 13.0, "free": true})
 	node("bigmoon").visible = false
 	for i in HOPS.size(): add("d_stain", HOPS[i].x, HOPS[i].y, 20 + i * 4, {"n": 0}, {"id": "hop%d" % i, "free": true, "s": 0.3}).visible = false
+	add("d_stain", 54.2, 41.6, 20, {"n": 0}, {"id": "print", "name": "A very small stain", "free": true, "s": 0.3, "look": "It's a footprint, and it's pink. It's a left. You have a look around for the right. There isn't one."})
 	bed(26, 47, 0, "3a4a9a", true)
 	soap("soap_cloud", 10.6, 40.6)
 	lines = {"@The Moon": [[["The Moon", "Do I look small to you? Be honest. No. Don't."]]], "@The Sock": [[["The Sock", "I'm not odd. I'm just early."]]], "@Professor Abara": [[["Professor Abara", "Mind the comet. It's drip-dry."]]],
-		"line": [["The clothespins are the size of canoes."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back. You'll both say you made it up."], "drum4": ["It's on its side. It says that's how it likes it."], "drum5": ["Hot wash. Very hot wash."]}
+		"line": [["You could row to an island in one of those clothespins. You'd only go around in circles."]], "drum0": ["Red. It says WASH SEPARATELY. It's why nobody goes."], "drum1": ["It's been on spin for four billion years."], "drum2": ["There are fish in the porthole. They've got the window seats."], "drum3": ["Something in there waves. You wave back."], "drum4": ["It rolls along on its side. You'd have to be very sure of yourself."], "drum5": ["Hot wash. Very hot wash."]}
 	fixes = {"@The Sock": {"iron": [["The Sock", "Ooh. OOH. Do my heel."]], "vacuum": [["The Sock", "NO! That's how it happened LAST time!"]]}, "@Professor Abara": {"duster": [["Professor Abara", "I'm retired, dear, not antique."]]}}
 	_stars = []
 	_got = 0

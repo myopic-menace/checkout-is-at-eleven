@@ -49,7 +49,7 @@ func build() -> void:
 		var a := i * TAU / 88
 		var at_ := MID + Vector2.from_angle(a) * (R + 0.9)
 		if absf(wrapf(a - 0.785, -PI, PI)) > 0.17 and at_.distance_to(Vector2(52, 10.6)) > 6.4: add("rail", at_.x, at_.y, 90 - rad_to_deg(a), {}, {"solid": true})
-	add("d_skate", 34, 32, 60, {}, {"id": "skate", "name": "A skate", "s": 1.6, "solid": true, "look": "A roller skate as big as a bus. Size eleven, it says inside. Then it says THOUSAND."}); p.things["skate"].reach = 7.0
+	add("d_skate", 34, 32, 60, {}, {"id": "skate", "name": "A skate", "s": 1.6, "solid": true, "look": "It's a roller skate. There's room in the toe for a waltz. Size eleven, it says inside. Then it says THOUSAND."}); p.things["skate"].reach = 7.0
 	add("d_skate", 52, 10.6, 110, {}, {"s": 1.6, "solid": true})
 	add("mirrorball", 44, 40, 0, {}, {"id": "ball", "name": "The mirror ball", "s": 8.0, "free": true}); node("ball").position.y = 1.0
 	for i in 8: add("d_hoop", HOOPS[i].x, HOOPS[i].y, [45, 0, 315, 45, 315, 0, 45, 90][i], {"c": ["ff7ab0", "ffe08a", "7ae8ff"][i % 3], "lit": 1}, {"id": "hoop%d" % i, "name": "A hoop"}).visible = false
@@ -63,7 +63,7 @@ func build() -> void:
 	for q: Array in [[84, 40], [6, 60], [80, 16], [10, 8], [30, 72]]: add("tree", q[0], q[1], q[0] * 9, {"n": int(q[0]) % 3}, {"s": 1.7, "solid": true})
 	bed(44, 41, 45, "5a5a3a", true)
 	sock(7.4, 71.0)
-	lines = {"@June": [[["June", "The railing is adequate."]]], "@The Judges": [["Three lamps with clipboards. They're looking at your shoes."], ["There's a card under the desk with dust on it. It's got a 6 on. You don't think that it's ever been held up."]], "ball": ["It's as big as a house. It's very slowly looking at everybody."]}
+	lines = {"@June": [[["June", "Somebody has waxed this. By HAND. ...It's not a compliment. It's a finding."]]], "@The Judges": [["Three lamps with clipboards. They're looking at your shoes."], ["There's a card under the desk with dust on it. It's got a 6 on. You don't think that it's ever been held up."]], "ball": ["It's very slowly looking at everybody. It's done you twice."]}
 	fixes = {"@June": {"duster": [["June", "Four out of ten. No follow-through."]], "spray": [["June", "Lemon. How brave."]]}}
 	_next = 0
 	_along = 0.0
@@ -134,7 +134,7 @@ func _on() -> void:
 
 func _june(_id: String) -> void:
 	g.cam(Vector3(44, 5, 34), 42.0)
-	await g.talk(["Room 9 has a carpet, a lamp and a pants press. June gave it two stars.", "Tonight it's got a roller rink in it as big as a lake, and somebody's left their skates out. They're the size of buses."])
+	await g.talk(["Room 9 has a carpet, a lamp and a pants press. June gave it two stars.", "Tonight it's got a roller rink in it as big as a lake, and somebody's left their skates out. You could rent out the insides."])
 	g.cam_back()
 	await g.talk([["June", "You're late. Six out of ten. The entrance had promise."], ["You", "Are you going to skate?"], ["June", "I'm REVIEWING it."], ["June", "The lighting is pleasant. The music has a tune. There is a rail, which I have leaned on, and it's a perfectly good rail."],
 		["You", "But have you been on it?"], ["June", "I don't go ON things. If you go on things you can't see them properly."], ["June", "The floor, I'll tell you now, is a disgrace. It's covered in glitter. One star."], ["You", "If I clear it up?"], ["June", "Then I'd be forced to look at it again."]])

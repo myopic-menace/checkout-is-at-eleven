@@ -45,7 +45,7 @@ func build() -> void:
 	for i in 3: # pleats, to walk up
 		var q: Array = TERRACES[i]
 		for j in 8: p.raise(int(q[2]), int(q[0]) + 4 + j, 5, 1, q[1] - 0.36 - j * 0.38 + (0.0 if j < 7 else 0.1), Color("ccd0ea"), 15)
-		add("d_fold", q[2] + 2.5, q[0] + 6.4, 0, {"w": 5.4}, {"id": "fold%d" % i, "name": "A crease", "fix": true, "solid": true, "look": "A crease as tall as a house. You can't climb it. You could press it."})
+		add("d_fold", q[2] + 2.5, q[0] + 6.4, 0, {"w": 5.4}, {"id": "fold%d" % i, "name": "A crease", "fix": true, "solid": true, "look": "It's a crease. You could keep a horse in there. You can't climb it. You could press it."})
 		p.things["fold%d" % i].reach = 7.0
 	who("Flo", 70.0, 76.0, 45)
 	being("The Left Mitten", 22.0, 30.6, 45, 1.5)

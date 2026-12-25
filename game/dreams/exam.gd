@@ -61,7 +61,7 @@ func build() -> void:
 	add("d_desk", DESK.x, DESK.z, 270, {}, {"id": "desk", "name": "Your desk", "solid": true}); p.things["desk"].reach = 2.2
 	who("Dr. Lindqvist", 78.0, 38.0, 60, "ground")
 	add("d_desk", 78.35, 38.35, 315, {}, {"id": "hide", "name": "A desk", "free": true, "s": 1.25, "look": "It's a perfectly ordinary desk. It's breathing."})
-	add("d_rubber", 58.0, 8.6, 20, {}, {"id": "rubber", "name": "The eraser", "s": 1.6, "solid": true, "look": "It says OOPS. It's been worn right down on one side. That's a lot of oops."})
+	add("d_rubber", 58.0, 8.6, 20, {}, {"id": "rubber", "name": "The eraser", "s": 1.6, "solid": true, "look": "It says OOPS. It's been worn right down on one side."})
 	for i in 5: add("d_paperstack", [28, 14, 88, 12, 66][i], [22, 40, 24, 58, 62][i], i * 40, {}, {"solid": true, "s": 1.3})
 	for i in 5: add("d_qmark", [10, 90, 14, 30, 6][i], [16, 46, 64, 62, 40][i], 0, {}, {"solid": true, "s": 1.2})
 	for i in 7: add("lamppost", [90, 74, 64, 30, 18, 36, 8][i], [55, 56, 4, 40, 50, 6, 28][i], 0, {}, {"solid": true})
@@ -106,7 +106,7 @@ func tick(dt: float) -> void:
 
 func _linda(_id: String) -> void:
 	g.cam(Vector3(47, 5, 30), 52.0)
-	await g.talk(["There's a sign on Room 4. It says SILENCE, and under that, YOU MAY TURN OVER YOUR PILLOWS NOW.", "It's a field. There's a desk in it. There's another desk. There's a pencil the size of a church."])
+	await g.talk(["There's a sign on Room 4. It says SILENCE, and under that, YOU MAY TURN OVER YOUR PILLOWS NOW.", "It's a field. There's a desk in it. There's another desk. There's a pencil. There's a small cloud, about halfway up it."])
 	g.cam_back()
 	await g.talk([["Dr. Lindqvist", "Get DOWN."], ["You", "What is this?"], ["Dr. Lindqvist", "It is the exam. In SLEEP. It is three hours, and it is worth all of the marks there are, and I have not studied."], ["You", "You've been doing it for thirty years."], ["Dr. Lindqvist", "I have been doing NEEDLES for thirty years! It will ask me WHY!"],
 		["Dr. Lindqvist", "Also I am not wearing any shoes."], "She isn't. She's got nice feet. They look worried.", ["You", "I'll sit it with you."], ["Dr. Lindqvist", "...You would do that? You have not even got a pen."]])

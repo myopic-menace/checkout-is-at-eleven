@@ -42,12 +42,12 @@ func build() -> void:
 	for i in 6: p.raise(38 + i * 3, 30, 2, 6, 0.0, Color("5a3a28"), 12) # an allotment, in the allotment
 	for i in HOUSES.size():
 		var q: Array = HOUSES[i]
-		add("d_veghouse", q[0], q[1], [20, 10, 30, 30, 10][i], {"n": q[2]}, {"id": "door%d" % i, "name": q[3], "solid": true, "s": 1.5, "look": "They've got their feet up."})
+		add("d_veghouse", q[0], q[1], [20, 10, 30, 30, 10][i], {"n": q[2]}, {"id": "door%d" % i, "name": q[3], "solid": true, "s": 1.5, "look": ["There's a doormat. It says WIPE YOUR ROOTS.", "The curtains twitch. That'll be a runner bean.", "Somebody in there's practicing the piano. It's all the one note. It's a bean.", "There's a very small light on in the hall, in case.", "There's a milk bottle out. There's a note in it. NOT TODAY, WE'RE SOUP."][i]})
 		p.block(Vector3(q[0], 0, q[1]), Vector3(6, 4, 6) if q[2] != 0 else Vector3(8, 4, 8)); p.things["door%d" % i].reach = 5.4
 	for i in 5: add("d_veghouse", [10, 8, 40, 68, 90][i], [12, 34, 8, 56, 36][i], 20, {"n": i + 1}, {"solid": true, "s": 1.1})
 	add("d_pot", POT.x, POT.z, 0, {}, {"id": "pot", "name": "The pot", "look": "It's the town's pot. Everybody's had their feet in it."}); p.block(POT, Vector3(5.6, 4, 5.6))
 	_spoon = add("d_bigspoon", POT.x, POT.z, 0, {}, {"s": 0.8}); _spoon.position.y = 3.0
-	add("d_board0", 42.0, 21.0, 0, {}, {"id": "board", "name": "The chopping board", "look": "It's as big as a stage. It's got knife marks on, and initials."}); p.things["board"].reach = 4.4
+	add("d_board0", 42.0, 21.0, 0, {}, {"id": "board", "name": "The chopping board", "look": "It's got knife marks on, and initials."}); p.things["board"].reach = 4.4
 	being("The Mayor", 37.6, 14.6, 30, 1.7); p.things["@The Mayor"].reach = 2.6
 	who("Mae", 50.0, 26.4, 40)
 	for i in 3: add("d_sprout", [70.0, 54.0, 36.0][i], [44.0, 40.0, 40.0][i], 40, {"n": 0}, {"id": "bean%d" % i, "name": "A bean", "fix": true, "free": true, "s": 0.6, "look": "\"I'm going to be TALL,\" it says. \"When's that?\""}); p.things["bean%d" % i].reach = 2.4
@@ -124,7 +124,7 @@ func _bean(id: String) -> void:
 func _door(id: String) -> void:
 	Sound.play("thud", -6.0, 1.4)
 	await g.talk({"door0": ["The door's opened by a pumpkin in a bathrobe.", "\"Is it Halloween?\" it says. It's shaking. \"Is it HALLOWEEN?\"", ["You", "It's soup."], "\"Oh, thank GOODNESS.\""], "door1": ["The cabbage takes off one coat. Then another coat. Then another.", "\"I'll be with you in a minute,\" it says. \"I'm in here somewhere.\""], "door2": ["\"I'm not embarrassed,\" says the beet. \"This is just my FACE.\""],
-		"door3": ["You knock. The onion opens the door. You burst into tears.", "\"Everybody does that,\" it says. \"I used to take it personally.\" It gives you a hanky. It's got a drawer full of hankies."], "door4": ["\"MAE?\" says the cauliflower. \"Mae that did the CHEESE?\"", "It's got its hat on already. It's all hat."]}[id])
+		"door3": ["You knock. The onion opens the door. You burst into tears.", "\"Everybody does that,\" it says. \"I used to take it personally.\" It gives you a hanky. It's got a drawer full of hankies."], "door4": ["\"MAE?\" says the cauliflower. \"Mae that did the CHEESE?\"", "It's got its hat on already. It's brought a spare, in case you're both cold."]}[id])
 
 
 func _chop(_id: String) -> void:
