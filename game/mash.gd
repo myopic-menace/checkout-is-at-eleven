@@ -300,13 +300,13 @@ func _at(id: String) -> Vector3: return g.place.things[id].at * Vector3(1, 0, 1)
 
 func _hello(_id: String, line: String) -> void:
 	var a := host().guest
-	await g.talk([[a, line], [a, "Is somebody ELSE in here?" if a != "Biscuit" else "ALSO THERE IS SOMEBODY ELSE. I CAN SMELL THEIR SHOES."], ["You", Fresh.of(["I'll have a look around.", "Leave it with me.", "I'll go and see. Stay in bed.", "You wouldn't be the first."])]])
+	await g.talk([[a, line], [a, Walls.by(a, Walls.ELSE)], ["You", Fresh.of(Walls.LOOK)]])
 
 
 func _lost(_id: String, line: String) -> void:
 	var a := host()
 	var b := guest()
-	await g.talk([[b.guest, line], ["You", "This is Room %d. Yours is Room %d." % [a.room, b.room]] if a.room != b.room else ["You", "This is Room %d. So's yours. They've gone in on top of each other." % a.room], [b.guest, "The walls are ever so thin." if b.guest != "Biscuit" else "I CAN DO DOORS."]])
+	await g.talk([[b.guest, line], ["You", Fresh.of(Walls.ROOMS) % [a.room, b.room]] if a.room != b.room else ["You", "This is Room %d. So's yours. They've gone in on top of each other." % a.room], [b.guest, Walls.by(b.guest, Walls.THIN)]])
 
 
 # ---------------------------------------------------------------- the seams
@@ -380,19 +380,19 @@ func _whose(id: String) -> void:
 
 func _wants(_id: String, y: Array) -> void:
 	var a := host().guest
-	await g.talk([[a, say(MIND[host().key].swap, {"thing": _lower(y[3])}, a)], ["You", "It's %s's. I could ask." % Cast.called(guest().guest)]])
+	await g.talk([[a, say(MIND[host().key].swap, {"thing": _lower(y[3])}, a)], ["You", Fresh.of(Walls.THEIRS) % Cast.called(guest().guest)]])
 
 
 func _trade(_id: String, x: Array, y: Array) -> void:
 	var b := guest().guest
-	await g.talk([["You", "Would you part with %s?" % _lower(y[3])], [b, "For what?" if b != "Biscuit" else "FOR WHAT? I MEAN YES. I MEAN FOR WHAT?"], [b, say(MIND[guest().key].swap, {"thing": _lower(x[3])}, b)]])
+	await g.talk([["You", Fresh.of(Walls.PART) % _lower(y[3])], [b, Walls.by(b, Walls.SWAP)], [b, say(MIND[guest().key].swap, {"thing": _lower(x[3])}, b)]])
 
 
 func _deal(_id: String, x: Array, y: Array) -> void:
 	var a := host().guest
 	Sound.play("win", -6.0)
 	g.tip(2.0)
-	await g.talk([["You", "It's yours, if %s can have %s." % [Cast.called(guest().guest), _lower(x[3])]], [a, "Is that all? I've got HUNDREDS." if a != "Biscuit" else "DEAL. DEAL DEAL DEAL."], "You carry %s one way, and %s the other. They pass each other on the cart, and nod." % [_lower(x[3].get_slice(",", 0)), _lower(y[3].get_slice(",", 0))]])
+	await g.talk([["You", Fresh.of(Walls.YOURS) % [Cast.called(guest().guest), _lower(x[3])]], [a, Walls.by(a, Walls.DEAL)], Fresh.of(Walls.OVER).format({"x": _lower(x[3].get_slice(",", 0)), "y": _lower(y[3].get_slice(",", 0))})])
 
 
 func _loose(goal: String, q: Array, n: int, a: int) -> void:
@@ -510,7 +510,7 @@ func _walked(_id: String) -> void:
 	if other is Person: (other as Person).speed = 0.0
 	Sound.play("door")
 	g.tip(2.5)
-	await g.talk([[b, "That's me. That's my door. I'd know that draft anywhere." if b != "Biscuit" else "THAT IS MY DOOR. I HAVE SCRATCHED IT. SEE."], [b, "Say goodnight to %s for me." % Cast.called(host().guest) if b != "Biscuit" else "TELL THEM GOODNIGHT. TELL THEM THEY ARE GOOD."]])
+	await g.talk([[b, Walls.by(b, Walls.DOOR)], [b, Walls.by(b, Walls.NIGHT).format({"x": Cast.called(host().guest)})]])
 	G.done("r_home_" + host().key)
 	Sound.play("lock", -6.0)
 	host().grow(other, 0.0, 0.5)
