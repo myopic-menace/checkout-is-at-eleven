@@ -92,7 +92,20 @@ func aside(who: String) -> bool:
 		G.flags.get_or_add("asides", {})[str(i)] = true
 		g.bark(q[4], g.body(who))
 		return true
-	return false
+	return _hobby(who)
+
+
+## And if there's nothing going on, there's whatever they've got on themselves. One in a morning, one in an afternoon, one in an evening.
+func _hobby(who: String) -> bool:
+	var all_: Dictionary = G.flags.get_or_add("hobbies", {})
+	var l: Array = Hobby.ALL.get(who, [])
+	var i := int(all_.get(who, 0))
+	var when := "%d%s" % [today(), s.town.part()]
+	if G.day < 2 or i >= l.size() or all_.get(who + " when", "") == when: return false
+	all_[who] = i + 1
+	all_[who + " when"] = when
+	g.bark(l[i], g.body(who))
+	return true
 
 
 func use(id: String) -> bool:
