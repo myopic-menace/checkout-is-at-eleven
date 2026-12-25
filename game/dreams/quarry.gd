@@ -110,7 +110,7 @@ func _boss(_id: String) -> void:
 func _stack(_id: String) -> void:
 	var k := await g.play(Small.Stack.new({"head": "Seven of the best white", "n": 7}))
 	Sound.play("sleep", -6.0)
-	await g.talk([["The Foreman", "(whispering) Look at that. Straight as a die." if k > 0.7 else "(whispering) It leans. It's got character. She likes character."], ["The Foreman", "(whispering) Everybody down. Lamps low. Bush: be a bush."]])
+	await g.talk([["The Foreman", "(whispering) Look at that. Straight as an arrow." if k > 0.7 else "(whispering) It leans. It's got character. She likes character."], ["The Foreman", "(whispering) Everybody down. Lamps low. Bush: be a bush."]])
 
 
 func _hide(_id: String) -> void:

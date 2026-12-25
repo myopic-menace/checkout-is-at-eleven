@@ -179,7 +179,7 @@ const ALL := {
 		"grey": {"duster": "It's a very big, very quiet laugh. You feel it more than hear it."},
 		"bike": {"duster": "Ting, goes the bell. It's saying hello. It's a bike. It's the only thing it can say."},
 		"light0": {"spray": "It goes green with envy. It'd been going to go amber."},
-		"door4": {"duster": "Number 11's very clean already. It's nearly as if somebody's been doing it."},
+		"door4": {"duster": "You dust the box. A long way down, something large goes \"...hee...\"."},
 		"welcome": {"duster": "\"BEEP!\" it says. \"Bee-hee-hee-HEEP!\""}},
 	"lift": {
 		"@Nell": {"spray": "Not on the BOARD, dear, you'll have Paris talking to Paris.", "iron": "I've got a line through to a laundry, if you want a second opinion."},
