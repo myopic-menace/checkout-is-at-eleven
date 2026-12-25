@@ -481,7 +481,8 @@ func chat(who: String) -> bool:
 		await g.talk([[who, "Zzz." if who != "Biscuit" else "ZZZ. BALL. ZZZ."]])
 		return true
 	var line: String = Mash.say(Mash.MIND[q.key].voice, {"stuff": "parking lot"}, who) if who == s.dreams[q.key].own else Mash.say(Mash.MIND[q["with"]].lost, {"place": "the street"}, who)
-	await g.talk([[who, "(asleep) " + line]])
+	if who != "Biscuit": line = Fresh.of([line] + Walls.SLEEP.get(who, []))
+	await g.talk([[who, ("(asleep) " + line) if who != "Biscuit" else Fresh.of([line] + Walls.SLEEP.Biscuit)]])
 	var i := await g.ask("You", "%s is having a lovely time out here." % _up(_the(called(q))), ["Come on. Let's get you both back to bed." if q["with"] != "" else "Come on. Back to bed.", "Let it be for now. It's doing no harm."], 1)
 	if i == 1: return true
 	begin(all().find(q))
@@ -703,7 +704,8 @@ func roomy(near_: Vector3, home: Vector3) -> Vector3:
 
 func _gone_in(_id: String) -> void:
 	Sound.play("whoosh")
-	await g.talk([["It goes in, a corner at a time. The door shuts behind it, and leans.", "The door opens. It breathes in. It goes through with a noise like a cork.", "It won't fit. You tell it that. It's so embarrassed that it does."][int(putting().get("seed", 0)) % 3]])
+	await g.talk([Fresh.of(["It goes in, a corner at a time. The door shuts behind it, and leans.", "The door opens. It breathes in. It goes through with a noise like a cork.", "It won't fit. You tell it that. It's so embarrassed that it does.",
+		"It wipes its feet. It didn't have feet. It's grown some, for the mat.", "It goes in backward, so that it can wave.", "It's in. A bit of it's still out. You hold the door, and you both look the other way, and then it's in.", "The room goes \"oof\". Then it goes \"ahh\"."])])
 	if is_instance_valid(_herd): _herd.queue_free()
 	_herd = null
 
@@ -805,7 +807,7 @@ func _in_bed(_id: String) -> void:
 	dress()
 	Sound.play("lock", -6.0)
 	await g.ui.fade(0.0, 0.5)
-	await g.talk([Fresh.of(["The street gives a sort of shrug, and it's a street again.", "The street looks down at itself, and remembers. It's a street.", "It all goes back to being a street. One of the lampposts takes a bit longer.", "There's a small pop, and it's only Main. You'd gotten used to it the other way.", "The street has a stretch, and puts its curbs back on.", "It's a street again. It's still a bit warm, where the dream was."]) if all().is_empty() else "That's one of them. The street gets a bit of itself back."])
+	await g.talk([Fresh.of(["The street gives a sort of shrug, and it's a street again.", "The street looks down at itself, and remembers. It's a street.", "It all goes back to being a street. One of the lampposts takes a bit longer.", "There's a small pop, and it's only Main. You'd gotten used to it the other way.", "The street has a stretch, and puts its curbs back on.", "It's a street again. It's still a bit warm, where the dream was."]) if all().is_empty() else Fresh.of(["That's one of them. The street gets a bit of itself back.", "One in. The lampposts at that end stand up straighter.", "That's another corner that's only a corner.", "One less. Somebody's found their front step again. They say hello to it.", "That one's home. The mailbox has stopped floating. It misses it."])])
 	g.tip(pay)
 	if keys.size() > 1:
 		var met: Dictionary = G.flags.get("pairs", {})
