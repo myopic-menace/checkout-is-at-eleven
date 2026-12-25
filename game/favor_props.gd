@@ -142,6 +142,13 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(-0.6, 0.06, 0.4), v(0.12, 0.012, 0.08), Color("ffd84a"), 0, 0.3)
 			m.box(v(0, 0.05, 0.86), v(1.24, 0.035, 0.34), WHITE, 15, 0.2)
 			m.at(v(0, 0.075, 0.74), v(0, 0, 0)).box(v(0, 0, 0), v(1.24, 0.02, 0.05), Color("cfd8ea"), 15, 0.1).at()
+		"f_globe": # the only one that isn't for sale, on a stand of its own. t: what it says on the glass
+			m.size = v(0.6, 1.4, 0.6)
+			m.cyl(v(0, 0.42, 0), 0.2, 0.26, 0.84, Color("7a4a34"), 1).cyl(v(0, 0.9, 0), 0.2, 0.24, 0.12, Color("8a2a3a"))
+			m.ball(v(0, 1.16, 0), Vector3.ONE * 0.26, Color("a8c8f0"), 0, 0.35)
+			m.box(v(0.05, 1.02, 0.2), v(0.16, 0.08, 0.02), Color("d84a5a"), 0, 0.3)
+			if o.get("t", "") != "": m.at(v(-0.04, 1.2, 0.27), v(-6, 0, 4)).box(v(0, 0, 0), v(0.4, 0.13, 0.01), Color("fff6dc"), 0, 0.4).say(v(0, 0, 0.012), v(0, 0, 0), o.t, 0.036, Color("3a2a3a")).at()
+			m.light(v(0, 1.5, 0.3), Color("c0e0ff"), 0.5, 2.0)
 		"f_mint": # somebody's idea of how big a person is
 			m.size = v(0.7, 0.3, 0.7)
 			m.at(v(0, 0.01, 0), v(0, 9, 0)).box(v(0, 0, 0), v(0.98, 0.02, 0.9), WHITE, 15, 0.1).at().at(v(0.42, 0.03, 0.36), v(0, 40, 6)).box(v(0, 0, 0), v(0.26, 0.03, 0.2), Color("ece8dc"), 15, 0.1).at()

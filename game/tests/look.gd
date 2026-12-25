@@ -181,6 +181,13 @@ func _open(g: Game, what: String) -> void:
 			m._soon = 0.0
 			m.t = 15.0 if what == "awake" else 25.0
 			m.open = 0.72 if what == "awake" else 0.24
+		"globe", "globe_in", "globe2": # what's in it, and what's on the outside
+			var c: Mini = load("res://favors/globe.gd").Up.new({"t": "PLEASE DON'T SHAKE"}) if what == "globe2" else load("res://favors/globe.gd").In.new({})
+			g.play(c)
+			c._soon = 0.0
+			c.n = {"globe": 0, "globe_in": 1, "globe2": 4}[what]
+			if what == "globe_in": c.deep = 0.62
+			if what == "globe2": c.clear_ = 4
 		"show": # one corner, slowly
 			g.play(load("res://favors/corners.gd").Show.new({}))
 			var m: Mini = g.ui.over.get_child(-1)
