@@ -606,7 +606,7 @@ func _counted(_id: String, n: int) -> void:
 	var i := await g.ask(who_, "How many was it?" if who_ != "Biscuit" else "HOW MANY? I COUNTED ONE, AND THEN A LOT.", l.map(func(q: int) -> String: return "%d." % q))
 	if int(l[i]) == n or g.robot:
 		g.tip(2.0)
-		await g.talk([Fresh.of(["Spot on. There's a small, woolly cheer.", "Exactly right. They check, by counting you.", "That's all of them. One puts its hand down. It had a question, but it's gone."])])
+		await g.talk([Fresh.of(["Right on the nose. There's a small, woolly cheer.", "Exactly right. They check, by counting you.", "That's all of them. One puts its hand down. It had a question, but it's gone."])])
 	else: await g.talk([Fresh.of(["It was %d. One of them says it was behind a thing. They don't mind. They've dropped off.", "It was %d. Two of them were standing very close together. They've got nothing to say about it."]) % n])
 	for k in n: s.dream().gone("r_sheep%d" % k)
 
