@@ -389,6 +389,8 @@ func _favors() -> void:
 			_use(q.at)
 			return
 	if Favors.ALL.keys().all(func(k: String) -> bool: return f.of(k).over() or not one.call(k)): return done()
+	for k: Favor in f.going(): # it's been started, and nobody can go on with it just now. It has to say so somewhere
+		if k.n() > 0 and one.call(k.key) and f.notes().is_empty(): return fail("%s has gone out of the notes, at step %d" % [k.key, k.n()])
 	if tried.get("days", 0) > 60: return fail("nobody's got anything: %s" % [G.flags.get("favors")])
 	if G.hour < 18.5: G.hour = 21.0
 	else:

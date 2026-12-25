@@ -63,8 +63,14 @@ func jobs() -> Array:
 ## What can't be done just now, and why not.
 func notes() -> Array:
 	var out := []
-	for f: Favor in going(): out += [[f.now().wait, false]] if f.waiting() else f.notes()
+	for f: Favor in going(): out += [[f.now().wait, false]] if f.waiting() else f.notes() + _away(f)
 	return out
+
+
+## Somebody who's wanted, and is asleep in a room or off on the bus. It mustn't look as if it's all been forgotten.
+func _away(f: Favor) -> Array:
+	if f.n() == 0 or f.hidden(): return []
+	return f.left().filter(func(id: String) -> bool: return id.begins_with("@") and not s.town.p.things.has(id)).map(func(id: String) -> Array: return ["%s (%s's not around just now)" % [f.goal(id), id.trim_prefix("@")], false])
 
 
 func past() -> Array: return _all.values().filter(func(f: Favor) -> bool: return f.over()).map(func(f: Favor) -> Array: return [f.done_, true])
