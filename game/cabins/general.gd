@@ -96,13 +96,14 @@ func _plaque(_id: String) -> void:
 	Sound.play("fizz")
 	put_right("plaque")
 	await g.wait(0.6)
-	await g.talk(["The moss comes off all in one go, like a sock.", "\"HERE STOOD THE GENERAL, WHO WAS ASKED TO WAIT.\"", "That's all. There isn't any more. You look round the back."])
+	await g.talk(["The moss comes off all at once, like a sock.", "\"HERE STOOD THE GENERAL, WHO WAS ASKED TO WAIT.\"", "That's all. There isn't any more. You look around the back."])
 
 
 func _tell(_id: String) -> void:
 	await g.talk([["The General", "Well? Out with it, soldier. Was it the ridge?"]])
 	var i := await g.ask("The General", "What does it say I did?", ["\"You waited.\"", "\"You stood your ground.\"", "\"It says you were very patient.\""])
 	await g.talk([["The General", ["WAITED? For whom? They must have been frightfully important.", "I did! I DID! I'm doing it now! I can't seem to stop!", "PATIENT? My wife will be astonished."][i]], ["The General", "I remember... I remember a bell. A little one. It went \"ting\". And somebody said \"just a moment, sir\"."], ["The General", "And I've been here ever since."], ["The General", "Come back, won't you? I feel I'm on the edge of something. It's the plinth."]])
+	if G.day > 7: await g.talk([["The General", "And look in on the other one, would you? Across the road. There's somebody over there who's waiting, too."], ["The General", "One can always tell. They never once ask what time it is."]])
 
 
 func _hello1(_id: String) -> void:
@@ -110,7 +111,7 @@ func _hello1(_id: String) -> void:
 
 
 func _shop(_id: String) -> void:
-	await g.talk([["The Baker", "NEXT!"], ["You", "Hello. I think somebody was in here. A general. A while ago."], ["The Baker", "Big hat? Very polite? He said, \"I'll have one of those, please,\" and I said \"one of WHICH, sir\", and he pointed."], ["The Baker", "And I said \"just a moment, sir\". And I turned round to get a bag."], ["You", "And then?"],
+	await g.talk([["The Baker", "NEXT!"], ["You", "Hello. I think somebody was in here. A general. A while ago."], ["The Baker", "Big hat? Very polite? He said, \"I'll have one of those, please,\" and I said \"one of WHICH, sir\", and he pointed."], ["The Baker", "And I said \"just a moment, sir\". And I turned around to get a bag."], ["You", "And then?"],
 		["The Baker", "And then somebody'd cast him in bronze. It was that sort of a summer."], ["The Baker", "It'll be on the shelf still, the one he wanted. They're good, my buns. They last."]])
 
 

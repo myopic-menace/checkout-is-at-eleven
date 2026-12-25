@@ -31,7 +31,7 @@ func steps() -> Array:
 		{"id": "linda", "goal": "Find Dr. Lindqvist", "sub": "There are eighty desks. She's under one.", "at": "@Dr. Lindqvist", "do": _linda},
 		{"id": "sit", "goal": "Sit at your desk", "sub": "There's one with your name on. There always is.", "at": "desk", "verb": "Sit down", "do": _sit},
 		{"id": "creep", "goal": "Creep up to the front", "sub": "She needs the paper off its desk. When it looks your way, DON'T MOVE.", "live": _creep, "bot": _creep_bot, "arrow": func() -> Vector3: return FRONT + Vector3(0, 2.4, 0), "do": _crept},
-		{"id": "read", "goal": "Take it to Dr. Lindqvist", "at": "@Dr. Lindqvist", "do": _read},
+		{"id": "read", "goal": "Show Dr. Lindqvist", "sub": "She's followed you. So has her desk.", "at": "@Dr. Lindqvist", "do": _read},
 		{"id": "pencil", "goal": "Keep up with the pencil", "sub": "It's writing something. Stay in the light, by its point.", "live": _write, "bot": func() -> Vector3: return _tip(), "arrow": func() -> Vector3: return _tip() + Vector3(0, 2.0, 0), "do": _written},
 		{"id": "hand", "goal": "Hand it in", "sub": "You know the answer. So does she.", "at": "@The Proctor", "verb": "Hand it in", "do": _hand},
 		{"id": "bed", "goal": "Make the bed", "sub": "Row C, seat eleven. It's got a lid.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -60,7 +60,7 @@ func build() -> void:
 			add("d_desk", q.x, q.z, 270 + (k * 7) % 9, {}, {"solid": true})
 	add("d_desk", DESK.x, DESK.z, 270, {}, {"id": "desk", "name": "Your desk", "solid": true}); p.things["desk"].reach = 2.2
 	who("Dr. Lindqvist", 78.0, 38.0, 60, "ground")
-	add("d_desk", 77.4, 35.6, 270, {}, {"solid": true})
+	add("d_desk", 78.35, 38.35, 315, {}, {"id": "hide", "name": "A desk", "free": true, "s": 1.25, "look": "It's a perfectly ordinary desk. It's breathing."})
 	add("d_rubber", 58.0, 8.6, 20, {}, {"id": "rubber", "name": "The eraser", "s": 1.6, "solid": true, "look": "It says OOPS. It's been worn right down on one side. That's a lot of oops."})
 	for i in 5: add("d_paperstack", [28, 14, 88, 12, 66][i], [22, 40, 24, 58, 62][i], i * 40, {}, {"solid": true, "s": 1.3})
 	for i in 5: add("d_qmark", [10, 90, 14, 30, 6][i], [16, 46, 64, 62, 40][i], 0, {}, {"solid": true, "s": 1.2})
@@ -79,12 +79,22 @@ func nooks() -> Array: return [[72, 52, 8], [80, 42, 6], [30, 46, 6]]
 
 func after(id: String) -> void:
 	match id:
+		"exam_creep": _desk_to(Vector3(29.6, 0, 34.4))
 		"exam_pencil":
 			while _dots < 80: _ink(_dots / 80.0)
 			_ink(1.2)
 			_spot.visible = false
 			node("pencil").position = Vector3(47, 0.1, 56)
 		"exam_hand": node("bed").visible = true
+
+
+## She doesn't come out. She brings it with her.
+func _desk_to(to: Vector3) -> void:
+	var f: Person = p.folk["Dr. Lindqvist"]
+	f.position = to
+	p.things["@Dr. Lindqvist"].at = to
+	node("hide").position = to + Vector3(0.35, 0, 0.35)
+	p.things["hide"].at = node("hide").position
 
 
 func tick(dt: float) -> void:
@@ -158,10 +168,21 @@ func _crept(_id: String) -> void:
 	Sound.play("paper")
 	await g.talk(["You've got it. It's one sheet, folded over. You don't look.", "You look."])
 	await g.talk(["\"QUESTION FOUR,\" it says. \"WHY DO WE SLEEP?\"", "Under that there's a hundred and eleven years of erasing."])
+	if g.robot == null:
+		g.cam(Vector3(33, 0, 37.5), 10.0)
+		var t := g.create_tween()
+		t.tween_method(func(k: float) -> void:
+			_desk_to(Vector3(43.0, 0, 41.0).lerp(Vector3(29.6, 0, 34.4), k))
+			node("hide").position.y = absf(sin(k * 25.0)) * 0.22, 0.0, 1.0, 2.6)
+		for i in 8: g.create_tween().tween_callback(Sound.play.bind("tick", -8.0, 0.8 + (i % 2) * 0.2)).set_delay(i * 0.32)
+		await t.finished
+	after("exam_creep")
+	await g.talk(["A desk has crept up behind you. It's done it very well. It's got bare feet."])
+	g.cam_back()
 
 
 func _read(_id: String) -> void:
-	await g.talk([["Dr. Lindqvist", "Read it to me. No. Do not read it to me. Read it to me."], ["You", "\"Why do we sleep?\""], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "That is the only question I ever had."], ["Dr. Lindqvist", "I was six. I asked my grandmother. She said, \"So that the morning can get in.\" I said, that is not an ANSWER. I went and got a needle."],
+	await g.talk([["Dr. Lindqvist", "I could not wait. I have crept. It is only shuffling, with fear. Read it to me. No. Do not read it to me. Read it to me."], ["You", "\"Why do we sleep?\""], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "That is the only question I ever had."], ["Dr. Lindqvist", "I was six. I asked my teacher. She said, \"Ask me tomorrow.\" And she yawned. And then the whole CLASS yawned. I went home, and I got a needle."],
 		["Dr. Lindqvist", "I have eleven thousand nights on paper. I have forty pages of whether it is in COLOR. And every person I have ever met, I have asked them, \"And how did you sleep?\" And I have written down the NUMBER."], "Behind you, something creaks. It's the pencil. It's picked itself up.",
 		["Dr. Lindqvist", "Oh no. It is starting without us."]])
 	Sound.play("creak", 0.0, 0.5)
@@ -223,8 +244,25 @@ func _hand(_id: String) -> void:
 		"She says it louder each time. She looks better every time she says it.", ["The Proctor", "A hundred and eleven years I've been giving this exam. They write me PAGES."], ["The Proctor", "I only ever wanted to know if anybody ELSE was wondering."]])
 	Sound.music("exam")
 	Sound.play("cheer", -4.0)
-	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full marks. Class dismissed. I'm going to go and have a lie down, and see if I can find OUT."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
+	await _check()
+	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full marks. Class dismissed. I'm going to go and take a nap, and see if I can find OUT."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
 	after("exam_hand")
+
+
+## A short stroke down, and a long one up, facing whoever got it right.
+func _check() -> void:
+	if g.robot: return
+	g.cam(Vector3(48, 7, 34), 34.0)
+	await g.wait(0.6)
+	for i in 26:
+		var q := Vector2(-4.0, 9.0).lerp(Vector2(-1.4, 5.0), i / 8.0) if i < 8 else Vector2(-1.4, 5.0).lerp(Vector2(6.0, 15.0), (i - 8) / 17.0)
+		var n := add("d_star", 46.0 + q.x * 0.707, 32.0 - q.x * 0.707, 45, {"c": "8af0a0"}, {"s": 1.1, "y": q.y})
+		n.scale = Vector3.ONE * 0.01
+		grow(n, 1.5, 0.3)
+		if i % 3 == 0: Sound.play("chime", -12.0, 0.8 + i * 0.03)
+		await g.wait(0.035)
+	await g.wait(0.7)
+	g.cam_back()
 
 
 func _bed(_id: String) -> void:

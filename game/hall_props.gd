@@ -1,0 +1,123 @@
+class_name HallProps
+extends Dreamy
+## What's in the hallway there isn't, on one night or another.
+
+const BRASS := Color("ffe08a")
+
+
+static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
+	if not kind.begins_with("hw_"): return false
+	var c := Color(o.get("c", "2a7a72"))
+	var n := int(o.get("n", 0))
+	m.size = v(0.1, 0.1, 0.1)
+	match kind:
+		"hw_door": # one of the doors, with whatever it says it is on it. "flip" and it's on its head, "ajar" and there's a light on inside, "warm" and somebody's in
+			m.box(v(0, 1.12, 0.02), v(1.24, 2.24, 0.1), Color("5a2a1a"), 1)
+			m.box(v(0, 1.05, 0.07), v(0.96, 2.06, 0.06), c, 1).ball(v(-0.38 if o.get("left", false) else 0.38, 1.0, 0.13), v(0.05, 0.05, 0.05), BRASS, 0, 0.4)
+			for y: float in [0.55, 1.5]: m.box(v(0, y, 0.1), v(0.68, 0.7, 0.03), c.lightened(0.08), 1)
+			m.box(v(0, 1.72, 0.125), v(0.42, 0.26, 0.03), INKY)
+			if o.get("words", "") != "": m.say(v(0, 1.72, 0.15), v(0, 0, 180 if o.get("flip", false) else 0), o.words, 0.24, BRASS)
+			if o.get("ajar", false): m.box(v(0.5, 1.05, 0.115), v(0.09, 2.0, 0.02), Color("ffe0a0"), 0, 1.8).light(v(0.4, 1.0, 0.9), Color("ffd890"), 1.8, 4.0)
+			if o.get("warm", false): m.box(v(0, 0.02, 0.16), v(0.96, 0.03, 0.12), BRASS, 0, 1.6).light(v(0, 0.3, 0.8), Color("ffc070"), 1.8, 4.0)
+			if o.get("wet", false): # it's been painted on, and not by anybody with a small brush
+				m.box(v(0, 1.72, 0.145), v(0.5, 0.3, 0.02), c.lightened(0.2)).say(v(0, 1.72, 0.16), v(0, 0, -6), "12", 0.26, WHITE, "title")
+				for i in 4: m.bar(v(-0.18 + i * 0.12, 1.58, 0.15), v(-0.18 + i * 0.12, 1.4 - (i * 7 % 4) * 0.07, 0.15), 0.018, WHITE)
+		"hw_writing": # in pencil, on the wallpaper
+			m.box(v(0, 1.3, 0.005), v(1.5, 0.95, 0.01), Color("e8bc62"), 8)
+			m.say(v(-0.5, 1.52, 0.02), v(0, 0, 3), "%d." % n if n > 0 else "", 0.3, Color("4a3a4a"), "title")
+			for i in 3 if n > 0 and n != 11 else 0: # it's not meant to be read from there
+				for k in 5 - i % 2: m.bar(v(-0.2 + k * 0.17 if i == 0 else -0.6 + k * 0.25, 1.52 - i * 0.24 + (k * 3 % 2) * 0.02, 0.02), v(-0.09 + k * 0.17 if i == 0 else -0.43 + k * 0.25, 1.53 - i * 0.24 - (k % 2) * 0.03, 0.02), 0.014, Color("4a3a4a"))
+			if n == 0: m.bar(v(0.35, 0.78, 0.05), v(0.62, 0.8, 0.05), 0.02, Color("e8c040")).bar(v(0.3, 0.777, 0.05), v(0.35, 0.78, 0.05), 0.014, INKY)
+			if n > 0 and n < 11: m.say(v(0.55, 0.93, 0.02), v(0, 0, 0), "C.", 0.2, Color("4a3a4a"), "title")
+			m.light(v(0, 1.5, 0.7), Color("ffe0b0"), 0.45, 2.2)
+		"hw_towel": # over somebody, once. It's got a C in the corner
+			m.soft(v(0, 0.05, 0), v(0.95, 0.07, 1.5), 0.03, WHITE, 15)
+			for z: float in [-0.55, -0.45, 0.5]: m.box(v(0, 0.09, z), v(0.96, 0.012, 0.05), Color("4a90a0"))
+			m.soft(v(0.2, 0.1, 0.25), v(0.4, 0.09, 0.5), 0.04, WHITE, 15).say(v(0.3, 0.1, 0.6), v(-90, 0, 0), "C", 0.2, Color("4a3a4a"), "title")
+		"hw_constance": # a vacuum cleaner, from when they were built to last, and to frighten people
+			m.size = v(0.9, 1.5, 0.9)
+			m.soft(v(0, 0.2, 0.28), v(0.86, 0.32, 0.5), 0.1, Color("3a4a5a"), 1).box(v(0, 0.07, 0.5), v(0.78, 0.07, 0.1), INKY)
+			for x: float in [-0.24, 0.24]: m.ball(v(x, 0.32, 0.5), v(0.085, 0.085, 0.06), Color("ffd070"), 0, 1.4)
+			for x: float in [-0.38, 0.38]: m.ball(v(x, 0.15, -0.05), v(0.05, 0.15, 0.15), INKY)
+			m.soft(v(0, 0.92, -0.06), v(0.52, 1.05, 0.44), 0.18, Color("8a2a3a"), 15).bar(v(0, 1.35, -0.12), v(0, 1.95, -0.34), 0.035, Color("c8d0d8")).bar(v(-0.14, 1.95, -0.34), v(0.14, 1.95, -0.34), 0.045, INKY)
+			m.box(v(0, 1.0, 0.17), v(0.46, 0.13, 0.02), BRASS, 0, 0.3).say(v(0, 1.0, 0.185), v(0, 0, 0), "CONSTANCE", 0.085, INKY, "bold")
+			for i in 6: m.box(v(-0.3 + i * 0.12, 0.13, 0.545), v(0.05, 0.05, 0.03), WHITE)
+		"hw_goose": # it's got a pencil. It won't say whose
+			m.size = v(0.6, 1.0, 0.8)
+			m.ball(v(0, 0.5, -0.05), v(0.24, 0.22, 0.38), WHITE, 0, 0.05).ball(v(0, 0.58, -0.4), v(0.12, 0.09, 0.14), WHITE)
+			for x: float in [-0.22, 0.22]: m.ball(v(x, 0.53, -0.08), v(0.05, 0.15, 0.3), Color("e8e4dc"))
+			m.bar(v(0, 0.55, 0.22), v(0, 1.02, 0.34), 0.075, WHITE).ball(v(0, 1.07, 0.37), v(0.095, 0.09, 0.12), WHITE)
+			m.ball(v(0, 1.045, 0.51), v(0.05, 0.03, 0.09), Color("f0942a"))
+			for x: float in [-0.07, 0.07]: m.ball(v(x, 1.1, 0.42), v(0.017, 0.02, 0.017), INKY).bar(v(x * 1.3, 0.34, 0), v(x * 1.3, 0.04, 0.02), 0.022, Color("f0942a")).box(v(x * 1.5, 0.025, 0.1), v(0.12, 0.03, 0.2), Color("f0942a"))
+			m.bar(v(-0.2, 1.035, 0.52), v(0.2, 1.045, 0.52), 0.016, Color("e8c040")).bar(v(0.2, 1.045, 0.52), v(0.23, 1.045, 0.52), 0.01, INKY)
+		"hw_toe": # the big one. It's come out from under
+			m.size = v(2.6, 2.0, 2.6)
+			var skin := Color("c87a58")
+			m.cyl(v(0, -0.5, 0), 1.45, 1.34, 1.7, skin, 12, 0.04, 20).ball(v(0, 1.2, 0), v(1.38, 1.1, 1.38), skin, 12, 0.04, 10, 20)
+			m.ball(v(0, 1.62, 0.72), v(0.84, 0.66, 0.66), Color("f0c8b0"), 0, 0.2, 9, 16)
+			for i in 9: m.box(v(cos(i * 0.7) * 1.75, 0.08, sin(i * 0.7) * 1.75), v(0.6, 0.14, 0.45), Color("4a4458").lightened((i % 3) * 0.06), 9)
+			if o.get("on", "") == "sock": m.cyl(v(0, 0.1, 0), 1.5, 1.47, 1.1, Color("a86a3a"), 15, 0, 20).ball(v(0, 1.2, 0), v(1.48, 1.24, 1.48), Color("a86a3a"), 15, 0, 10, 20).cyl(v(0, 0.05, 0), 1.6, 1.58, 0.3, Color("e8c84a"), 15, 0, 20)
+			elif o.get("on", "") == "towel": m.soft(v(0.1, 2.3, 0), v(1.5, 0.1, 1.0), 0.04, WHITE, 15).box(v(0.1, 2.36, 0.36), v(1.5, 0.015, 0.06), Color("4a90a0"))
+		"hw_phone": # on a small table, with rather a lot of cord
+			m.size = v(0.8, 1.0, 0.7)
+			m.box(v(0, 0.72, 0), v(0.7, 0.05, 0.55), Color("7a4a2a"), 1)
+			for x: float in [-0.3, 0.3]:
+				for z: float in [-0.22, 0.22]: m.bar(v(x, 0, z), v(x, 0.72, z), 0.022, Color("7a4a2a"))
+			if n == 0: m.soft(v(0, 0.83, 0), v(0.36, 0.17, 0.3), 0.05, Color("c8303a"), 0).soft(v(0, 0.97, -0.02), v(0.46, 0.08, 0.1), 0.035, Color("c8303a"), 0).cyl(v(0, 0.86, 0.13), 0.09, 0.09, 0.03, WHITE, 0, 0.1, 14)
+			for i in 40: m.bar(v(cos(i * 0.55) * (0.5 + (i % 7) * 0.03), 0.05 + i * 0.008, 0.55 + sin(i * 0.55) * 0.34), v(cos(i * 0.55 + 0.55) * (0.5 + (i % 7) * 0.03), 0.058 + i * 0.008, 0.55 + sin(i * 0.55 + 0.55) * 0.34), 0.02, Color("e8dcc4"))
+		"hw_handset": # the same one, when you've got hold of it
+			m.soft(v(0, 0, 0), v(0.4, 0.18, 0.32), 0.05, Color("c8303a"), 0).soft(v(0, 0.15, -0.02), v(0.52, 0.09, 0.12), 0.035, Color("c8303a"), 0).cyl(v(0, 0.03, 0.14), 0.1, 0.1, 0.03, WHITE, 0, 0.1, 14)
+		"hw_cord": # a yard or so of it, lying where it's been walked. It's curly
+			var was := v(0, 0, 0)
+			for i in range(1, 9):
+				var to := v(sin(i / 8.0 * PI * (2.0 if n % 2 == 0 else 1.0)) * (0.16 if n < 2 else -0.13), 0.0, i / 8.0 * 1.1)
+				m.bar(was, to, 0.04, Color("f0e4cc"), 0, 0.25, 5)
+				was = to
+		"hw_hand": # as big as a truck. It's for talking with, when you can't talk
+			var skin := Color("b8c88c")
+			var how: String = o.get("how", "three")
+			if how == "walk": m.at(v(0, 0, 0), v(0, 0, 180)) # going along on two fingers
+			m.soft(v(0, 0, 0), v(2.5, 2.4, 1.2), 0.5, skin, 6, 0.35)
+			var up: Array = {"three": [0, 1, 1, 1], "walk": [0, 1, 1, 0], "one": [0, 0, 1, 0], "all": [1, 1, 1, 1]}[how]
+			for i in 4:
+				var x := -0.92 + i * 0.61
+				if up[i] == 1: m.bar(v(x, 0.9, 0), v(x * (1.35 if how != "all" else 1.05), 2.9 - absf(i - 1.6) * 0.25, 0.15 if how != "walk" else (0.9 if i == 1 else -0.9)), 0.33, skin.lightened(0.06), 6, 0.35, 8)
+				else: m.ball(v(x, 1.1, 0.45), v(0.36, 0.4, 0.5), skin.lightened(0.06), 6, 0.35)
+			m.bar(v(1.1, -0.3, 0.2), v(1.7, 0.7, 0.7) if how == "all" else v(0.5, 0.4, 0.9), 0.36, skin.lightened(0.04), 6, 0.35, 8)
+		"hw_board": # under the big sign, with whatever you've told it to say. It goes where that goes
+			var words: String = o.get("words", "COME IN")
+			m.box(v(-0.2, 1.62, 0.04), v(3.3, 0.6, 0.26), INKY).say(v(-0.2, 1.62, 0.2), v(0, 0, 0), words, minf(0.44, 5.4 / maxf(1.0, words.length())), Color("ffd0e0"), "bold")
+			for i in 12:
+				for y: float in [1.29, 1.95]: m.ball(v(-1.75 + i * 0.282, y, 0.17), v(0.035, 0.035, 0.03), Color("ffe08a"), 0, 1.7, 4, 6)
+		"hw_shoe": # size nine
+			var side := -1.0 if n == 0 else 1.0
+			m.soft(v(0, 0.06, 0.02), v(0.2, 0.08, 0.46), 0.04, WHITE).soft(v(0, 0.14, 0.09), v(0.185, 0.13, 0.27), 0.06, Color("4a90a0"), 15).soft(v(0, 0.19, -0.11), v(0.18, 0.2, 0.2), 0.05, Color("4a90a0"), 15)
+			m.ball(v(0, 0.29, -0.11), v(0.065, 0.02, 0.075), INKY)
+			for i in 3: m.bar(v(-0.06, 0.215, 0.13 - i * 0.055), v(0.06, 0.215, 0.11 - i * 0.055), 0.011, WHITE)
+			m.ball(v(side * 0.05, 0.225, 0.02), v(0.05, 0.02, 0.025), WHITE)
+		"hw_ring": # where somebody put something down in a hurry
+			var r: float = o.get("r", 0.5)
+			for i in 20:
+				var a := i * TAU / 20
+				m.ball(v(cos(a) * r, 0.012, sin(a) * r), v(0.11, 0.008, 0.11), Color("d89a9a"))
+			for i in 7: m.ball(v(cos(i * 2.4) * (r + 0.25 + (i % 3) * 0.2), 0.012, sin(i * 2.4) * (r + 0.2 + (i % 3) * 0.2)), v(0.09, 0.008, 0.07), Color("d89a9a"))
+		"hw_tank": # a fish tank, a teapot lid and two buckets, on somebody's cake trolley. It's full
+			m.size = v(1.0, 1.1, 0.7)
+			for y: float in [0.16, 0.52]: m.box(v(0, y, 0), v(1.0, 0.05, 0.66), Color("d8b060"), 0, 0.05)
+			for x: float in [-0.46, 0.46]:
+				for z: float in [-0.29, 0.29]: m.bar(v(x, 0.12, z), v(x, 0.6, z), 0.025, Color("d8b060")).ball(v(x, 0.07, z), v(0.07, 0.07, 0.04), INKY)
+			m.box(v(0, 0.78, 0), v(0.84, 0.46, 0.52), Color("7ac8e0"), 0, 0.35).box(v(0, 1.0, 0), v(0.86, 0.03, 0.54), Color("d8f4ff"), 0, 0.6)
+			m.ball(v(0.2, 0.8, 0.27), v(0.08, 0.05, 0.02), Color("ff9a4a"), 0, 0.3).ball(v(0.11, 0.8, 0.27), v(0.03, 0.045, 0.015), Color("ff9a4a"), 0, 0.3)
+			for x: float in [-0.25, 0.25]: m.cyl(v(x, 0.19, 0), 0.13, 0.17, 0.26, Color("c8d0d8"), 0, 0.05, 12).cyl(v(x, 0.43, 0), 0.155, 0.155, 0.02, Color("a8e4f8"), 0, 0.5, 12)
+		"hw_pencil": # it's gone for a walk by itself, along the wall
+			var long: float = o.get("w", 5.0)
+			var k := int(long / 0.25)
+			for i in k: m.bar(v(-long / 2 + i * 0.25, 1.1 + sin(i * 0.7 + n * 1.9) * 0.1 - (i * 0.02 if o.get("down", false) else 0.0), 0.02), v(-long / 2 + (i + 1) * 0.25, 1.1 + sin((i + 1) * 0.7 + n * 1.9) * 0.1 - ((i + 1) * 0.02 if o.get("down", false) else 0.0), 0.02), 0.016, Color("4a3a4a"))
+		"hw_window": # there's never been one
+			m.box(v(0, 1.45, 0.02), v(1.9, 1.5, 0.06), Color("6a3a24"), 1).box(v(0, 1.45, 0.05), v(1.7, 1.3, 0.02), Color("1a2a5a"), 0, 0.5)
+			for i in 9: m.ball(v(-0.75 + fmod(i * 0.47, 1.5), 1.55 + fmod(i * 0.31, 0.45), 0.07), v(0.015, 0.015, 0.008), WHITE, 0, 1.6)
+			m.ball(v(0.55, 1.85, 0.065), v(0.13, 0.13, 0.01), Color("fff0c0"), 0, 1.3)
+			m.ball(v(-0.1, 0.95, 0.065), v(0.62, 0.55, 0.012), Color("2c3a70"), 0, 0.35).ball(v(-0.1, 1.48, 0.075), v(0.42, 0.05, 0.012), Color("c07a4a"), 0, 0.5).ball(v(-0.1, 1.58, 0.075), v(0.22, 0.14, 0.012), Color("c07a4a"), 0, 0.5)
+			m.box(v(0, 1.45, 0.09), v(0.05, 1.3, 0.03), Color("6a3a24"), 1).box(v(0, 1.45, 0.09), v(1.7, 0.05, 0.03), Color("6a3a24"), 1).box(v(0, 0.68, 0.14), v(2.0, 0.07, 0.24), Color("6a3a24"), 1)
+			m.light(v(0, 1.4, 1.0), Color("a0b8ff"), 1.8, 4.5)
+	return true

@@ -4,14 +4,15 @@ extends RefCounted
 
 var g: Game
 var s: Story
+var yarn := Yarn.new()
 
 ## id: [what it's called, how much, what has to be done first, what Walt's written, what he's written since, where to stand and look at it]
 const JOBS := {
 	"sign": ["The sign", 8, "", "It says we've no room. We've always no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
 	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Wants digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
-	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come round to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
+	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come around to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
 	"cabin1": ["Cabin A", 14, "", "There's four cabins over the road, boarded up since '74. Under the boards there's a perfectly good cabin. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
-	"fire": ["A fire pit", 15, "cabin1", "For the evenings. You get a fire, you get folks sitting round it. You get folks sitting round it, you get stories.", "One story a night. That's not a rule. It's just how long the wood lasts.", Vector3(65.6, 0, 55.6)],
+	"fire": ["A fire pit", 15, "cabin1", "For the evenings. You get a fire, you get folks sitting around it. You get folks sitting around it, you get stories.", "One story a night. That's not a rule. It's just how long the wood lasts.", Vector3(65.6, 0, 55.6)],
 	"diner": ["The diner's other half", 18, "", "Bev's only ever run half of it. There's a pie case under a sheet. I looked. The pies looked back.", "Three new things on the menu. I had the spaghetti. They had to let me out lengthways.", Vector3(66, 0, 31.4)],
 	"pool": ["The pool", 22, "", "Wants scrubbing, and lamps in. It's got a tide mark and I don't want to know whose.", "You can see the bottom. The bottom waved.", Vector3(32, 0, 28.6)],
 	"lights": ["Lights over the lot", 16, "sign", "Strings of them, wall to wall. So folks can find their own feet.", "Four hundred bulbs. One's always out. It's never the same one.", Vector3(30, 0, 19)],
@@ -226,12 +227,21 @@ func mend(id: String) -> void:
 	await g.talk(SAID[id])
 	g.cam_back()
 	if stars() > was and stars() == floorf(stars()): await _june(int(stars()))
+	await behind_it()
 	G.save()
+
+
+## One that's seen to itself, and costs nothing.
+func given(id: String) -> void:
+	var was := stars()
+	G.flags.get_or_add("fixed", {})[id] = true
+	await rebuild(JOBS[id][5])
+	if stars() > was and stars() == floorf(stars()): await _june(int(stars()))
 
 
 const SAID := {
 	"sign": [["Walt", "There. SOME VACANCY. First time in a hundred and eleven years we've said so."], ["Walt", "Seems only polite. You never know who's looking for a place."]],
-	"garden": [["Walt", "I put the seeds in and I turned round to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
+	"garden": [["Walt", "I put the seeds in and I turned around to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
 	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we haven't got."]],
 	"cabin1": [["Walt", "Boards are off. There was a kettle on in there. Still warm."], ["Walt", "I had a letter this morning. \"Dear Sir. Is it true you have cabins. I am rather tall. Yours, a Lighthouse.\""], ["You", "A lighthouse?"], ["Walt", "It's enclosed a deposit. In herring."], "There's somebody in Cabin A. You can go in whenever you like, and there's a dream in there to do."],
 	"cabin2": [["Walt", "The tree's moved to the back. It asked for a room with a view, and I said, \"You ARE the view.\""], ["Walt", "Fellow's checked in already. Bronze. He's very well turned out, but he will keep pointing at me."]],
@@ -242,12 +252,46 @@ const SAID := {
 	"counter": [["Bev", "Stools! Now I've got twice the customers and the same two hands."], ["Bev", "Ring that bell on the counter if you want to help with the rush. Once a day. Pies up, coffee right, eggs down, toast left. Don't think. If you think, you're lost."]],
 	"pool": [["Leon", "It's CLEAN! I can see my FEET! I'd forgotten which was which!"], ["Walt", "There's lamps in. I couldn't find where the bottom was to screw them down. They've stopped where they are, so I've left them."]],
 	"slide": [["Walt", "There's your board. It's bouncy. I went to test it and I came down Wednesday."], ["June", "I shall be judging. Nobody has to ask me. Nobody did."], ["Leon", "Bend your knees! And let go of the duck!"]],
-	"lights": [["Walt", "Hold on. Hold on. It's the last plug."], "Every one of them comes on at once. All along the wing, people come out in their dressing gowns and don't say anything, for quite a while.", ["Walt", "...That's what I meant. When I wrote it down. That's what I meant."]]}
+	"lights": [["Walt", "Hold on. Hold on. It's the last plug."], "Every one of them comes on at once. All along the wing, people come out in their bathrobes and don't say anything, for quite a while.", ["Walt", "...That's what I meant. When I wrote it down. That's what I meant."]]}
+
+
+## Whatever's mended, there's something in pencil behind it. They come in this order, whichever way round the jobs are done: [what it says, what comes of it]
+const PENCIL := [
+	["THIS WILL DO FOR NOW. A.", [["Walt", "That's a liberty. That's what I was going to write."]]],
+	["IF YOU'RE READING THIS, IT DIDN'T.", [["Walt", "I don't know who A is. I'd have liked working with A."]]],
+	["TEN NAILS, AND ONE THING I HAD ON ME.", ["Walt pulls the nails out, and counts them. The eleventh one's a hairpin."]],
+	["DON'T TELL T. HE THINKS HE FIXED IT.", [["Walt", "So there was a handyman. And there was somebody going around after the handyman."]]],
+	["HE HANGS A DOOR THE WAY OTHER PEOPLE HANG A HAT.", [["Walt", "She's right. Look at that hinge. That's a hinge that was put on by a man looking at something else."]]],
+	["HE CAME BACK ABOUT THE DRIP. HE STAYED FOR SOUP.", ["Walt reads it. He reads it again. He puts his hand in his pocket, and doesn't say what he's got in there."]],
+	["TUESDAY. LOOSENED THIS ONE. HE'S DUE THURSDAY.", [["You", "LOOSENED?"], "Walt sits down on his toolbox.", ["Walt", "She wasn't mending them. All these years I've been following the worst handyman in the county, and it wasn't him. She was UNDOING them."], ["Walt", "Everything on my list. Every squeak. Somebody did that on purpose, so he'd have to come back."]]],
+	["I KNOW. T.", ["That one's in a different hand. It's in a big, flat carpenter's pencil.", ["Walt", "He KNEW!"]]],
+	["WHY D'YOU THINK I KEEP BRINGING THE WRONG SCREWS? T.", [["Walt", "I had him down as a fool. He was a genius. I've been insulting that man's hinges for years."]]],
+	["NOTHING WRONG WITH THIS ONE. I JUST LIKE WHERE YOU STAND TO HOLD THE LAMP. T.", [["Walt", "Hold the lamp a minute, would you? ...No. That's just a lamp. You did it fine. It's not that."]]],
+	["THAT'S ELEVEN. WE'LL RUN OUT OF THINGS. T.", ["And under it, in the other hand: \"THERE'S A WHOLE MOTEL, THOMAS.\""]],
+	["MARRIED SUNDAY. LEFT THE GATE SQUEAKING, FOR OLD TIMES' SAKE. A.", [["Walt", "I oiled that gate."], ["Walt", "...I'm going to go and put that back how it was."]]],
+	["YOU CAN MEND IT ALL NOW. WE'RE NOT GOING ANYWHERE.", ["It's in both hands. They've done a word each.", "Walt doesn't say anything. He gets his handkerchief out, and polishes a hinge with it."]]]
+
+
+## One for each job. Anybody who'd mended a few before there was anything behind them gets those out of Walt's pocket first.
+func behind_it() -> void:
+	if s.rounds.sandbox.on(): return
+	var k := many()
+	var had := int(G.flags.get("pencil", 0))
+	if k <= had or k > PENCIL.size(): return
+	Sound.play("paper", -8.0)
+	if had < k - 1: await _pocket(had, k - 1)
+	await g.talk([["There's something behind it. It's in pencil, on the bare wood. \"%s\"", "There's pencil behind this one, too. \"%s\"", "Walt looks behind it before he does anything else, now. \"%s\""][clampi(k - 1, 0, 2)] % PENCIL[k - 1][0]] + PENCIL[k - 1][1])
+	G.flags["pencil"] = k
+
+
+func _pocket(from: int, to: int) -> void:
+	await g.talk([["Walt", "Hang on. You'll want to see these. They've been turning up behind things. I've been keeping them for somebody to show."]])
+	for i in range(from, to, 2): await g.talk(["\"%s\"" % PENCIL[i][0] + ("" if i + 1 >= to else "  \"%s\"" % PENCIL[i + 1][0])])
 
 
 ## She keeps the count.
 func _june(n: int) -> void:
-	await g.talk({2: [["June", "I've been round with my notebook. It's two. The second one's for effort. I don't usually give effort."]],
+	await g.talk({2: [["June", "I've been around with my notebook. It's two. The second one's for effort. I don't usually give effort."]],
 		3: [["June", "Three. I sat in the lot for an hour and nothing disappointed me. I found it very unsettling."], "She tears the page out and gives it to you."],
 		4: [["June", "Four stars. I've had to buy a new pencil. I've never got as far as four, and I'd let it go blunt."], "She tears the page out and gives it to you."],
 		5: [["June", "Well."], ["June", "I've written \"five\" and I've looked at it, and it isn't enough. There ought to be another one. I've drawn one in. It's a bit wonky."], ["Walt", "..."], ["Walt", "I'm all right. It's the paint. It's got in my eyes."], ["Maureen", "Four generations. My mother always said it'd be nice when it was finished."], ["Maureen", "It IS nice."]]}[n])
@@ -327,17 +371,28 @@ func _fire() -> void:
 		g.stage.relight()
 		s.town.settle()
 		await g.ui.fade(0.0, 0.8)
-	G.flags["last_fire"] = today()
 	var k := int(G.flags.get("tales", 0))
-	G.flags["tales"] = k + 1
-	g.cam(Vector3(66.6, 0, 57), 9.0)
-	Sound.play("rustle", -8.0, 0.7)
 	var l := range(Tales.ALL.size())
 	if s.rounds.sandbox.on(): l = l.filter(func(i: int) -> bool: return not i in Tales.HINTS)
-	await g.talk(Tales.ALL[l[k % l.size()]])
-	g.cam_back()
+	var tale: Array = Tales.ALL[l[k % l.size()]]
+	yarn.g = g
+	yarn.s = s
+	var more := yarn.after()
+	await g.ui.fade(1.0, 0.4)
+	yarn.gather(tale + more)
+	g.cam(Vector3(66.6, 0, 57), 9.0)
+	await g.ui.fade(0.0, 0.5)
+	Sound.play("rustle", -8.0, 0.7)
+	await g.talk(tale)
+	if not more.is_empty(): await g.talk(more)
+	G.flags["last_fire"] = today()
+	G.flags["tales"] = k + 1
 	if k < Tales.ALL.size() and k % 4 == 3: g.postcard()
 	G.save()
+	await g.ui.fade(1.0, 0.4)
+	g.cam_back()
+	yarn.home()
+	await g.ui.fade(0.0, 0.5)
 
 
 # ---------------------------------------------------------------- the other half of the menu

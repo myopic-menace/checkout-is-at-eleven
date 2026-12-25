@@ -25,7 +25,7 @@ func steps() -> Array:
 		{"id": "beans", "goal": "Water the beans", "sub": "They ring the bell. They can't reach the bell.", "at": ["bean0", "bean1", "bean2"], "tool": "spray", "do": _bean, "no": {"vacuum": "\"I'm a SEED,\" it says. \"I'm not a CRUMB.\"", "iron": "It's a runner bean. It ran.", "duster": "\"Tee hee,\" says the bean. It doesn't grow, though."}},
 		{"id": "doors", "goal": "Knock on the doors", "sub": "Everybody's to come. Bring a chair.", "at": ["door0", "door1", "door2", "door3", "door4"], "verb": "Knock", "do": _door},
 		{"id": "chop", "goal": "Help Mae with the chopping", "sub": "They've brought their trimmings. It's a haircut, really.", "at": "board", "verb": "Pick up the knife", "do": _chop},
-		{"id": "stir", "goal": "Stir the pot", "sub": "Take hold of the spoon, and walk round it. Four times. It's a big pot.", "live": _stirring, "bot": _stir_bot, "arrow": func() -> Vector3: return POT + Vector3(0, 5.4, 0), "do": _stirred},
+		{"id": "stir", "goal": "Stir the pot", "sub": "Take hold of the spoon, and walk around it. Four times. It's a big pot.", "live": _stirring, "bot": _stir_bot, "arrow": func() -> Vector3: return POT + Vector3(0, 5.4, 0), "do": _stirred},
 		{"id": "say", "goal": "Go and stand by Mae", "sub": "It's gone quiet. They're all looking at her.", "at": "@Mae", "do": _say},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's a flower bed. It's got sheets on.", "at": "bed", "verb": "Make it", "do": _bed}]
 
@@ -103,13 +103,13 @@ func _mae(_id: String) -> void:
 	g.cam(Vector3(50, 2, 28), 52.0)
 	await g.talk(["Somebody's left a pair of rain boots outside Room 6. There's a small carrot in one of them. It's waiting for a bus.", "There's a whole town in there. It's got streetlights, and a pumpkin with a porch."])
 	g.cam_back()
-	await g.talk([["Mae", "..."], ["You", "Morning, Mae."], ["Mae", "They want me to say a few words."], ["You", "What about?"], ["Mae", "Soup."], "She looks at her hands. They're good hands. They've got a knife scar on each finger, and a ring.", ["Mae", "I don't DO words. Bev does words. I've never needed any. I put it all in the pot."],
-		["Mae", "They've built a STAGE."]])
+	await g.talk([["Mae", "..."], ["You", "Morning, Mae."], ["Mae", "They want me to say a few words."], ["You", "What about?"], ["Mae", "Soup."], "She looks at her hands. They're good hands. They've got a knife scar on each finger, and a ring.", ["Mae", "I don't do words. Bev does words. I've never needed any. I put it all in the pot."],
+		["Mae", "They've built a stage."]])
 
 
 func _mayor(_id: String) -> void:
 	await g.talk([["The Mayor", "Ah! The delegation! Is she coming? Is she nervous? She's a LEGEND, you know. My uncle was in one of hers."], ["You", "In one of her... you don't mind?"], ["The Mayor", "MIND? What do you think we're FOR? You sit in the ground all spring, you get rained on, you think, what's it all ABOUT? And then somebody comes along with a bit of butter."],
-		["The Mayor", "I'm not saying I want to be a CHUTNEY. There's limits."], ["The Mayor", "But nobody makes it like she does. We've had the results. People have two bowls, and then they call their mothers. We want to know what she puts IN."],
+		["The Mayor", "It's not as if there's anything DOWN there. The carrots go the deepest. They say it's warm, and it goes up and down, and you're not to use your elbows."], ["The Mayor", "I'm not saying I want to be a CHUTNEY. There's limits."], ["The Mayor", "But nobody makes it like she does. We've had the results. People have two bowls, and then they call their mothers. We want to know what she puts IN."],
 		["The Mayor", "I've called the whole town. Well, I've tried to. The beans do the bell, and look at them. They've not had a drop since Sunday."]])
 	g.give_tool("spray", "Rain, with a bit of lemon in it.")
 
@@ -129,9 +129,9 @@ func _door(id: String) -> void:
 
 func _chop(_id: String) -> void:
 	after("garden_doors")
-	await g.talk([["Mae", "They've brought me their TOPS. They've all had a trim. Look. It's in bags."], ["Mae", "Don't think about it. Don't look at your hands. Just go where the noise goes."]])
+	await g.talk([["Mae", "They've brought me their tops. They've all had a trim. Look. It's in bags."], ["Mae", "Don't think about it. Don't look at your hands. Just go where the noise goes."]])
 	var k := await g.play(Small2.Chop.new({"head": "Mae's got the tune"}))
-	await g.talk([["Mae", "Mm." if k < 0.6 else "MM."], ["Mae", "That's how my grandma did it. She'd say, you can always tell a cook. They're the one that's not talking."]])
+	await g.talk([["Mae", "Mm." if k < 0.6 else "MM."], ["Mae", "You can always tell a cook. They're the one that's not talking."]])
 
 
 func _angle() -> float:
@@ -161,21 +161,59 @@ func _stir_bot() -> Vector3:
 
 func _stirred(_id: String) -> void:
 	Sound.play("chime")
-	await g.talk(["It's done. You don't know how you know. The spoon stops, and leans on you.", ["The Mayor", "LADIES, GENTLEMEN AND SQUASHES! She's going to SAY something!"], "Every single vegetable in Yawning Gap turns round."])
+	await g.talk(["It's done. You don't know how you know. The spoon stops, and leans on you.", ["The Mayor", "LADIES, GENTLEMEN AND SQUASHES! She's going to SAY something!"], "The Mayor has the first spoonful. He holds it in his cheeks for some time.", ["The Mayor", "It's... it's very HOT."], ["The Mayor", "(whispering) It doesn't taste of anything. Is it meant to not taste of anything?"], ["Mae", "...It's never done that before."], "It's gone quiet. Every single vegetable in Yawning Gap turns around."])
 
 
 func _say(_id: String) -> void:
 	g.cam(Vector3(36, 1, 24), 30.0)
-	await g.talk([["Mae", "..."], "Somewhere at the back, a pea coughs.", ["Mae", "I can't. I don't know what to... what do they WANT?"]])
+	await g.talk([["Mae", "..."], "Somewhere at the back, a pea coughs.", ["Mae", "I can't. I don't know what to... what do they want?"]])
 	var i := await g.ask("You", "What do you tell her?", ["Just say what's in it.", "Tell it to me. They can listen.", "(hold her hand)"])
 	await g.talk([["She takes a breath. \"All right,\" she says. \"What's IN it.\""], ["She turns her back on the lot of them. She tells it to you."], ["She holds on. She's got a grip like a jar lid."]][i])
-	await g.talk([["Mae", "An onion. You start with an onion. You don't rush it."], ["Mae", "Then I have a look through the hatch."], ["Mae", "I see who's come in. How they've sat down. If they've got their coat on. And if they look like nobody's asked them anything all day, I do them a bit more pepper, so they'll have to ask for the water, and then Bev'll come and TALK to them."],
-		["Mae", "If they look cold it's barley. If they've had words with somebody, it's two spoons. If they've lost somebody I leave it a bit plain. So there's room."], ["Mae", "I put in whatever they're short of. That's all. That's the recipe. I've never said it before. I thought they KNEW."],
-		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, love?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
+	await g.talk([["Mae", "An onion. You start with an onion. You don't rush it."], ["Mae", "Then I have a look through the hatch. I see who's come in."], ["Mae", "...There isn't a hatch."], "She's been looking at her hands all night. She looks up.", "They've made a line. They've each brought a bowl."])
+	await _short_of(0, "That one's got its coat on. All of its coats. Why's that?", ["It's cold", "It's getting ready to leave", "It's a cabbage"],
+		[["Mae", "Barley, then."], ["Mae", "Then it wants something that takes a while. Barley."], ["Mae", "It's a cabbage that's COLD. Barley."]], "A handful goes in. The front row undoes a button.")
+	await _short_of(4, "That one's gone very red.", ["It says that's just its face", "Everybody's looking at it", "It came on its own"],
+		[["Mae", "They all say that. Two spoons in the bowl. Somebody'll have to go and sit with it."], ["Mae", "Then we'll put two spoons in the bowl, and give them something else to look at."], ["Mae", "Two spoons in the bowl, then. It won't be on its own for long."]], "In goes the butter. The beet moves up, to make room.")
+	await _short_of(3, "And that one? With the hankies?", ["It makes everybody cry", "It says that it doesn't mind", "It minds"],
+		[["Mae", "And who asks after the onion?"], ["Mae", "Mm. You'd say that, too."], ["Mae", "Mm. I thought so."]], "She doesn't put anything in for that one. \"You leave it a bit plain,\" she says. \"So there's room.\"")
+	g.cam(Vector3(36, 1, 24), 30.0)
+	Sound.play("chime", 0.0, 0.8)
+	_warm()
+	await g.talk(["The pot's changed color. The smell gets to the back row. Somebody at the back sits down, quite suddenly.", ["The Mayor", "(with his mouth full) I want to call my MOTHER."], ["You", "Mae. THAT'S what you put in."], ["Mae", "What is?"], ["Mae", "I only put in whatever they're short of."],
+		["Mae", "...Is that a recipe? I've never said it before. I thought they knew."], ["Mae", "And if they look like nobody's asked them anything all day, I do a bit more pepper. So they'll have to ask for the water, and then Bev'll come and talk to them."],
+		"Nobody says anything. Then the onion goes. Then EVERYBODY goes. You've never seen a cauliflower cry.", ["The Mayor", "(blowing his nose on his chain) And who does YOURS, ma'am?"], ["Mae", "..."], ["Mae", "Nobody. I have what's left."]])
 	Sound.play("cheer", -4.0)
-	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "It wants a bit of salt. She doesn't say so. She has two bowls.", ["Mae", "...I ought to call my mom."]])
+	await g.talk(["They've got a bowl. It takes six carrots to carry it. They've all put something in.", "There's too much pepper in it. She has to ask somebody for some water.", "The turnip brings it. The turnip pulls up a chair, and asks how her day was.", ["Mae", "...Oh, you CLEVER little so-and-sos."], "She has two bowls.", ["Mae", "...I ought to call my mom."]])
 	after("garden_say")
 	g.cam_back()
+
+
+## Somebody in the crowd, and what you know about them from being at their door.
+func _short_of(i: int, asks: String, says: Array, then: Array, last: String) -> void:
+	var n := node("crowd%d" % i)
+	var home := n.position if n else Vector3.ZERO
+	g.cam(Vector3(49.0, -0.8, 27.8), 9.0)
+	if n and g.robot == null: # up it comes, with its bowl
+		n.rotation.y = deg_to_rad(70)
+		var t := n.create_tween()
+		t.tween_property(n, "position", Vector3(47.8, 0, 27.4), 1.1).set_trans(Tween.TRANS_SINE)
+		for j in 3: n.create_tween().tween_callback(Sound.play.bind("boing", -16.0, 1.3 + j * 0.1)).set_delay(j * 0.35)
+		await t.finished
+	var k := await g.ask("Mae", asks, says)
+	Sound.play("splash", -12.0, 0.8 + i * 0.1)
+	await g.talk([then[k], last])
+	if n: n.create_tween().tween_property(n, "position", home, 1.2)
+
+
+## You can see it from the back.
+func _warm() -> void:
+	if g.robot: return
+	for i in 30:
+		var n := add("d_star", POT.x + randf_range(-2.4, 2.4), POT.z + randf_range(-2.4, 2.4), randf() * 90.0, {"c": ["ffc060", "ffe8a0", "ff9a5a"][i % 3]}, {"s": randf_range(0.3, 0.8), "y": 3.4})
+		var t := n.create_tween().set_parallel()
+		t.tween_property(n, "position", n.position + Vector3(randf_range(-9, 9), randf_range(6, 14), randf_range(-9, 9)), 5.0).set_delay(i * 0.12)
+		t.tween_property(n, "scale", Vector3.ONE * 0.01, 5.0).set_delay(i * 0.12)
+		t.chain().tween_callback(n.queue_free)
 
 
 func _bed(_id: String) -> void:

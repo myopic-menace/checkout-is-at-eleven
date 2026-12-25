@@ -80,7 +80,7 @@ func _mavis(_id: String) -> void:
 	g.cam(Vector3(46, 7, 18), 54.0)
 	await g.talk(["Room 1 is where the singing's coming from. You'd thought it was the pipes.", "It's mountains. It's a row of them, as big as mountains are, with their eyes shut and their mouths open, holding a note."])
 	g.cam_back()
-	await g.talk([["Mavis", "Hello, dear! They asked if I'd do it, and I hadn't got my ears in, so I said \"lovely\"."], ["You", "Do what?"], ["Mavis", "Well, I thought it was a raffle. I've got a ticket. Pink. Forty-one."], "The mountains are looking at her. As much as you can with your eyes shut.", ["Mavis", "They've been holding that one note since I got here. I think they're waiting to be told the next one."],
+	await g.talk([["Mavis", "Hello, dear! They asked if I'd do it, and I didn't have my ears in, so I said \"lovely\"."], ["You", "Do what?"], ["Mavis", "Well, I thought it was a raffle. I've got a ticket. Pink. Sixty-six."], "The mountains are looking at her. As much as you can with your eyes shut.", ["Mavis", "They've been holding that one note since I got here. I think they're waiting to be told the next one."],
 		["Mavis", "Only they can't hear me! I said, \"One, two, three,\" very nicely. It's snow. They've got it packed in both sides."], ["You", "So they can't hear you, and you can't hear them."], ["Mavis", "Lovely."]])
 
 
@@ -96,13 +96,14 @@ func _first(_id: String) -> void:
 	await g.play(Small.Choir.new({"head": "Take it from the top", "who": ["The alto", "The tenor", "The bass", "The other bass"], "rounds": [3, 4]}))
 	_sing = 1.0
 	Sound.play("cheer", -6.0)
-	await g.talk(["Something rolls down the valley. It might be thunder. It might be a man clearing his throat with intent.", ["Mavis", "Oh, that's got the hairs up. That's got everybody's hairs up. It's got the MOSS up."], ["Mavis", "One of them's only doing the mouth, though. You needn't HEAR that. I can spot it from here."]])
+	await g.talk(["Something rolls down the valley. It might be thunder. It might be a man clearing his throat with intent.", ["Mavis", "Oh, that's got the hairs up. That's got everybody's hairs up. It's got the MOSS up."], ["Mavis", "One of them's only doing the mouth, though. You don't have to HEAR that. I can spot it from here."]])
 
 
 func _peak(_id: String) -> void:
 	await g.talk([["The Smallest Mountain", "I was! I was singing!"], ["You", "Were you?"], ["The Smallest Mountain", "...I was doing the mouth."], ["The Smallest Mountain", "I'm not really a mountain. I'm a hill with a good coat. I keep down, and I do the mouth, and nobody's said anything. They'll HEAR."]])
 	var i := await g.ask("You", "(It's got snow on its boots. It's trying to look taller.)", ["\"I've only been doing this a week.\"", "\"They can't hear you. That's why they stopped.\"", "\"Mavis thought it was a raffle.\""])
-	await g.talk([["The Smallest Mountain", ["A week? And they let you wave the STICK?", "They stopped... for ME?", "...Did she win?"][i]], ["The Smallest Mountain", "There's a note in the middle nobody does. I hear it every time. I thought everybody could hear it, and they were being polite."], ["You", "I think that one's yours."], ["The Smallest Mountain", "..."], ["The Smallest Mountain", "Will you look at me when it's nearly my go? Not a big look."]])
+	await g.talk([["The Smallest Mountain", ["A week? And they let you wave the STICK?", "They stopped... for ME?", "...Did she win?"][i]], ["The Smallest Mountain", "There's a note in the middle nobody does. I hear it every time. I thought everybody could hear it, and they were being polite."], ["You", "I think that one's yours."], ["The Smallest Mountain", "..."], ["The Smallest Mountain", "Will you look at me when it's nearly my turn? Not a big look."]])
+	G.flags["choir_told"] = i
 
 
 ## She does it as well. She's done it for years.
@@ -151,7 +152,8 @@ func _second(_id: String) -> void:
 	await g.play(Small.Choir.new({"head": "Everybody", "who": ["The alto", "The tenor", "The bass", "The other bass"], "rounds": [3, 5], "grow": true}))
 	Sound.music("")
 	_sing = 1.0
-	g.cam(node("@The Smallest Mountain"), 16.0)
+	g.cam(Vector3(82, 0.6, 36), 16.0)
+	await g.wait(1.5) # it's a long way along the row
 	await g.talk(["Then there's the bar where nobody does anything. It's coming up now. It's nearly somebody's go."])
 	await g.play(Glance.new({"head": "Look at it. Not a big look", "what": "look", "who": "The Smallest Mountain", "yes": "It saw.", "no": "Too much. It's gone pink.", "noise": "hum", "bad": "squeak", "rounds": [["The end of the line before", 0.8], ["The breath", 0.66]]}))
 	Sound.play("aah", 0.0, 1.0)
@@ -159,7 +161,7 @@ func _second(_id: String) -> void:
 	Sound.play("boom", -4.0)
 	g.stage.shake = 1.1
 	_tall = TALL
-	g.cam(Vector3(72, 12, 24), 62.0)
+	g.cam(Vector3(74, 4, 30), 64.0)
 	await g.wait(3.2)
 	await g.talk(["It goes up. It goes on going up. The clouds move over for it.", "It hadn't been small. It had been CROUCHING.", ["The Smallest Mountain", "...Was that in the way?"], ["Mavis", "It was LOVELY!"], "She means that one. You can hear the difference."])
 	Sound.play("win")
@@ -168,8 +170,11 @@ func _second(_id: String) -> void:
 	g.stage.shake = 0.9
 	g.cam(Vector3(46, 7, 18), 58.0)
 	await g.talk(["The snow comes off the pines. The river stops to listen. Somewhere a long way below the river, something very large hums the next line, a bit flat, and doesn't wake up.", ["Mavis", "Who's THAT on the bottom?"], ["You", "I think that's Room 11."], ["Mavis", "Well, he can come again."]])
+	g.cam(Vector3(AT[0][0], 4, AT[0][1] + 4.0), 34.0)
+	await g.wait(1.2)
+	await g.talk(["The bass opens one eye. It clears its throat. A road closes, somewhere.", "\"Pink ticket,\" it says. \"Number sixty-six.\"", ["Mavis", "That's ME!"], "It WAS a raffle. First prize is the goat."])
+	if int(G.flags.get("choir_told", -1)) == 2: await g.talk([["The Smallest Mountain", "(from a very long way up) She WON! You said! Did she WIN? She WON!"]])
 	g.cam_back()
-	await g.talk(["The bass opens one eye. It clears its throat. A road closes, somewhere.", "\"Pink ticket,\" it says. \"Number forty-one.\"", ["Mavis", "That's ME!"], "It WAS a raffle. First prize is the goat."])
 
 
 func _bed(_id: String) -> void:

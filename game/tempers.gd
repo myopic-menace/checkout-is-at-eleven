@@ -11,7 +11,7 @@ const ALL := {
 		"pals": ["{b} showed me how to fold a napkin into a hat. I've been wearing it. Nobody's said.", "Me and {b} had a sit on the tailgate. We did all the makes of truck. {b} knows two."],
 		"row": ["{b} said my rig was \"big\". It's how it was said.", "I let {b} have the window seat. I'd have liked to be ASKED."],
 		"sweet": ["{b} laughed at my mudflaps. The good kind. I've had to go and polish something.", "I've cleaned the cab. In case {b} wants to see a cab."],
-		"yes": ["That's fair. That's fairly said. I'll go round.", "Straight down the road, no exits. I like that."], "no": ["I don't get it. Is it about me?", "Everybody's laughing. I'm holding a kettle."]},
+		"yes": ["That's fair. That's fairly said. I'll go around.", "Straight down the road, no exits. I like that."], "no": ["I don't get it. Is it about me?", "Everybody's laughing. I'm holding a kettle."]},
 	"balloon": {"love": "joke", "hate": "quiet", "heart": false,
 		"pals": ["{b} gave me an EXCLUSIVE. It's about a cookie. It's running on page one, two AND three.", "Me and {b} are doing a paper route together. {b} does the folding. I do the shouting."],
 		"row": ["{b} said \"no comment\". That's the RUDEST thing you can say to a person.", "{b} used my front page to dry a shoe. My FRONT PAGE. The headline came off on the shoe."],
@@ -24,14 +24,14 @@ const ALL := {
 		"yes": ["Well, that's plain enough. Going down, dear. {b}'s door.", "Nobody ever just SAYS it. Thank you. I'll ring. No, I'll walk. No, I'll ring, and THEN walk."], "no": ["I've had nine cups, dear. If I have another I'll be able to hear colors.", "That's kind. It's got a skin on it. So have I."]},
 	"museum": {"love": "quiet", "hate": "joke",
 		"pals": ["{b} came in and looked at a mug for an hour. That's my kind of person.", "I fixed {b}'s zipper. {b} fixed my shelf. Nobody was charged."],
-		"row": ["{b} said it was cheaper up the road. There isn't a \"up the road\". It's a cliff.", "{b} put a mug back facing the wrong way. I've turned it round. I've turned it round LOUDLY."],
+		"row": ["{b} said it was cheaper up the road. There isn't a \"up the road\". It's a cliff.", "{b} put a mug back facing the wrong way. I've turned it around. I've turned it around LOUDLY."],
 		"sweet": ["I've put a sticker on a thing. It says \"not for sale\". It's for {b}.", "{b} asked the price of something, and I said \"yes\"."],
 		"yes": ["...", "Hm. Good. I'll shut the shop for ten minutes. I'll go and stand near {b}."], "no": ["I don't really do jokes. I had one in stock. It went back.", "Is there a second half to that, or was that it?"]},
 	"beacon": {"love": "tea", "hate": "quiet",
 		"pals": ["{b} sat up with me. We did four in the morning. It's a lot better with two.", "{b} waves at the desk, going by. I've started waving back BEFORE. We're nearly in step."],
 		"row": ["{b} slept straight through. I was RIGHT there, being up.", "{b} said nights must be easy, with nobody about. I've been thinking about it since Tuesday. All night. Each night."],
 		"sweet": ["I leave the porch light on. For everybody. A bit more for {b}.", "{b} said \"see you in the morning\". I've never looked forward to a morning. I usually just hand it over."],
-		"yes": ["Oh, that's proper. That's got a spoon in it. I'll take {b} the other one.", "I've been on since ten, and that's the first thing anybody's brought me. All right. I'll go round."], "no": ["I get a lot of quiet. I'm sort of up to here with it.", "Is it broken? Are you? You've stopped."]},
+		"yes": ["Oh, that's a real one. That's got a spoon in it. I'll take {b} the other one.", "I've been on since ten, and that's the first thing anybody's brought me. All right. I'll go around."], "no": ["I get a lot of quiet. I'm sort of up to here with it.", "Is it broken? Are you? You've stopped."]},
 	"china": {"love": "plain", "hate": "joke", "heart": false,
 		"pals": ["{b} dried while I washed, love. Didn't say \"where does this go\" once. Just KNEW.", "I let {b} use the good cup. Don't make anything of it."],
 		"row": ["{b} put a wet spoon in the sugar. In the SUGAR.", "I'm not mad at {b}, love. I'm just putting things down quite firmly."],
@@ -45,13 +45,13 @@ const ALL := {
 	"dog": {"love": "quiet", "hate": "plain", "heart": false,
 		"pals": ["{b} DROPPED A SANDWICH. ON PURPOSE. {b} IS THE BEST ONE.", "{b} THROWS IT. I BRING IT. {b} THROWS IT AGAIN. NOBODY HAS EVER UNDERSTOOD ME LIKE THIS."],
 		"row": ["{b} SAID \"DOWN\". I WAS ALREADY DOWN. I HAVE NEVER BEEN MORE DOWN.", "{b} SMELLS OF A DIFFERENT DOG. I AM NOT ANGRY. I AM JUST GOING TO FACE THIS WALL."],
-		"sweet": ["I LOVE {b}. I ALSO LOVE THE BIN."],
+		"sweet": ["I LOVE {b}. I ALSO LOVE THE TRASH."],
 		"yes": ["YOU STOOD NEXT TO ME. THAT IS ALL OF IT. THAT IS THE WHOLE THING.", "OK. I WILL GO AND LEAN ON THEM."], "no": ["THAT WAS A LOT OF WORDS. I HEARD ONE OF THEM. IT WAS \"NO\".", "I THINK I AM IN TROUBLE. I WILL EAT SOMETHING."]},
 	"laundry": {"love": "tea", "hate": "joke",
 		"pals": ["{b} asked me what's past the last star, dear, and I said \"more\", and we both had to hold on to the wall.", "I've explained tides to {b}. {b} explained {tb} to me. I believe I had the better of it."],
 		"row": ["{b} called it astrology. TWICE, dear.", "I've nothing against {b}. I have a great deal of nothing. I've measured it."],
 		"sweet": ["{b} asked to see my slides. Nobody has ever asked to see my slides.", "I looked at {b} through the small telescope. Quite by accident. For about an hour."],
-		"yes": ["Two sugars. Well. I suppose one can't be at odds with two sugars.", "How sensible you are, dear. I'll take the cup round to them."], "no": ["Is that a joke, dear? I'm sure it's very good. I'm sure it's in the delivery.", "I don't follow. Was the bishop in the bath?"]},
+		"yes": ["Two sugars. Well. I suppose one can't be at odds with two sugars.", "How sensible you are, dear. I'll take the cup around to them."], "no": ["Is that a joke, dear? I'm sure it's very good. I'm sure it's in the delivery.", "I don't follow. Was the bishop in the bath?"]},
 	"luggage": {"love": "quiet", "hate": "plain",
 		"pals": ["{b} asked how long I was stopping. I said, \"Ages!\" I've never SAID that before!", "We swapped labels, me and {b}. I'm going to {b}'s house by mistake. I can't wait."],
 		"row": ["{b} said I'd got one foot out of the door. It was only the front one!", "I waved, and {b} looked at the bus. I KNOW what that means. I invented it."],
@@ -76,9 +76,9 @@ const ALL := {
 		"pals": ["I dropped off, dear, and when I woke up {b} had put a coat on me. A whole coat!", "{b} and I are doing all the cookies. In ORDER."],
 		"row": ["{b} woke me up. To tell me I was asleep!", "I'd kept {b} the end seat, and {b} went and stood. I've never been so awake."],
 		"sweet": ["{b} asked me to dance, dear. I said I hadn't since 1974. {b} said, \"Well, you'll be rested.\"", "I stayed up till ELEVEN. We only looked at the parking lot. It's a very good parking lot."],
-		"yes": ["Oh, is that for me? With the good saucer? I'll take it round to {b}. We'll have half each.", "You can't be mad at a cup of tea in your hand, dear. You'd spill it."], "no": ["You needn't be so BRISK, dear. I've only just woken up.", "I'm going to lie down, and I'm going to do it at you."]},
+		"yes": ["Oh, is that for me? With the good saucer? I'll take it around to {b}. We'll have half each.", "You can't be mad at a cup of tea in your hand, dear. You'd spill it."], "no": ["You needn't be so BRISK, dear. I've only just woken up.", "I'm going to lie down, and I'm going to do it at you."]},
 	"jelly": {"love": "joke", "hate": "plain",
-		"pals": ["{b} said \"pants\", and I was GONE. I had to be carried to the ice machine!", "Me and {b} can't sit together at breakfast any more. Bev says it's the noise."],
+		"pals": ["{b} said \"pants\", and I was GONE. I had to be carried to the ice machine!", "Me and {b} can't sit together at breakfast anymore. Bev says it's the noise."],
 		"row": ["I laughed at {b}'s hat! It was a FUNNY HAT! It turns out it was just a hat!", "{b} told a joke, and it wasn't funny, and I didn't laugh. It HURT, not laughing. It hurt us BOTH."],
 		"sweet": ["{b} looked at me, and I STOPPED laughing. That's never HAPPENED. I went and had a lie down!", "I've got one joke I've never told anybody. I'm saving it. I'm saving it for {b}."],
 		"yes": ["HA! The BISHOP! Oh, I'm telling {b}! {b}! {b}, there's a BISHOP!", "Stop! STOP! I forgive them! I forgive EVERYBODY!"], "no": ["Oh, it's SERIOUS. I can't do serious. It makes me... it makes me... HA! Sorry!", "Don't say it with that FACE!"]},
@@ -98,7 +98,7 @@ const ALL := {
 		"sweet": ["{b} held the door. I've been trying to write it up all day. I've only got \"door\".", "I'd say more, but I'm reviewing it. It isn't finished. I hope it isn't finished."],
 		"yes": ["Clear. Brief. No middle section. Eleven. I'll go and apologize. I'll keep it to one act.", "That was honest. I'm moved. I'll put it in the notes."], "no": ["I've heard it. It was longer, last time.", "I see what you were attempting."]},
 	"library": {"love": "plain", "hate": "quiet",
-		"pals": ["{b} read all nine pages, and asked what happened NEXT. I had to go and stand in the parking lot.", "{b}'s in the book now. {b} comes in at the end and everybody cheers up."],
+		"pals": ["{b} read all nine pages, and asked what happened NEXT. I had to look something up. I looked up \"next\".", "{b}'s in the book now. {b} comes in at the end and everybody cheers up."],
 		"row": ["{b} said it could do with a car chase. It's about a TEAPOT.", "I've killed {b} off. Only in the draft. It was very sudden, and nobody missed them."],
 		"sweet": ["I've written \"and then {b} came in\" eleven times, and I can't get past it. {b} keeps coming in.", "{b} lent me a pen. I haven't written with it. I've just been holding it."],
 		"yes": ["See, THAT'S dialogue. Nobody ever just SAYS it. I'll go and say it.", "Cut the middle, get to the point. Yes. I'd have told me the same."], "no": ["You can't just leave a blank page there. What am I supposed to put on it?", "Is that symbolism? I've gone off symbolism."]},
@@ -128,15 +128,15 @@ const ALL := {
 		"sweet": ["I named a trail. I said it was after a bird. There's no bird called {b}.", "{b} asked me what the stars were for. I had a leaflet. I didn't use the leaflet."],
 		"yes": ["Yep.", "That about covers it. I'll walk over."], "no": ["I've got a flask. I've had a flask since I was nine.", "That's kind. I'll put it on the fence post."]},
 	"socks": {"love": "tea", "hate": "joke",
-		"pals": ["{b} held the other end of a sheet, dear. You can tell everything about a person from the other end of a sheet.", "I found {b}'s other sock before {b} knew it was gone. That's what I call close."],
+		"pals": ["{b} held the other end of a sheet, dear. You find out who somebody is when it comes to the last fold, and you've got to meet in the middle.", "I found {b}'s other sock before {b} knew it was gone. That's what I call close."],
 		"row": ["{b} put a red one in with the whites. Nobody's going to say who. It's PINK who.", "{b} said they're only socks. ONLY."],
 		"sweet": ["I've ironed {b}'s handkerchiefs. I did the corners. You don't do corners for just anybody.", "{b} asked me what I do of an evening. I said \"fold\". {b} said, \"Would you like some company?\""],
-		"yes": ["That's a proper cup. Right. I'll take {b}'s smalls round. That'll do for a sorry.", "You're a love, dear. You warmed the POT."], "no": ["I'm sure it's very funny, dear. I've got forty pillowcases.", "Was it a CLEAN bishop?"]},
+		"yes": ["That's a real cup. Right. I'll take {b}'s socks over. That'll do for a sorry.", "You're a love, dear. You warmed the POT."], "no": ["I'm sure it's very funny, dear. I've got forty pillowcases.", "Was it a CLEAN bishop?"]},
 	"clock": {"love": "tea", "hate": "plain",
 		"pals": ["{b} passed me the wrenches. Right one, every time. I didn't even need a wrench. I just kept asking.", "Fixed {b}'s faucet. Then we sat and listened to it not drip."],
 		"row": ["{b} said it was \"only a squeak\". It's NEVER only a squeak.", "{b} borrowed my good hammer, and I got back A hammer."],
 		"sweet": ["I oiled {b}'s door. Then I thought, now I won't hear when {b} comes out. So I've put a bit of the squeak back.", "{b} said I'm good with my hands. I put them in my pockets. I didn't know where else you put them."],
-		"yes": ["That's a good strong one. You could stand a wrench in it. I'll go and see if {b} wants anything fixed.", "Ah. Thanks. You know, I think it was only a loose screw. It might've been mine."], "no": ["I know. I KNOW. You don't have to tighten it any more, it'll strip.", "I'll be under the sink."]},
+		"yes": ["That's a good strong one. You could stand a wrench in it. I'll go and see if {b} wants anything fixed.", "Ah. Thanks. You know, I think it was only a loose screw. It might've been mine."], "no": ["I know. I KNOW. You don't have to tighten it anymore, it'll strip.", "I'll be under the sink."]},
 	"pears": {"love": "joke", "hate": "quiet",
 		"pals": ["I gave {b} ten per cent off. OFF. I don't know what came over me. It was only on air, but still.", "{b} bought a jar, opened it, and said \"fresh\". There's a person who KNOWS."],
 		"row": ["{b} asked for a REFUND. We don't use that word. I've had to wash the stall.", "{b} said it's bigger in Finland. I KNOW it's bigger in Finland!"],
@@ -150,7 +150,7 @@ const ALL := {
 	"garden": {"love": "tea", "hate": "quiet",
 		"pals": ["{b} had thirds. And {b} WASHED UP. I've been telling people.", "I made {b}'s mom's soup. I'd never met her. {b} had one spoonful, and had to go outside."],
 		"row": ["{b} put salt on it. Before TASTING it. I was standing right there.", "{b} left the crusts. In a pile. FACING me."],
-		"sweet": ["I did {b}'s pie with a little pastry heart on. I told them it was a leaf.", "{b} came round the back for the recipe. I said there isn't one. We stood there and didn't have a recipe for an hour."],
+		"sweet": ["I did {b}'s pie with a little pastry heart on. I told them it was a leaf.", "{b} came around the back for the recipe. I said there isn't one. We stood there and didn't have a recipe for an hour."],
 		"yes": ["You've made ME one? Nobody makes ME one! Oh, I'll do {b} a crumble. I'll do {b} a crumble this MINUTE.", "That's got love in it, that has. And a bit too much milk. Sit down."], "no": ["Say something, love. Are you hungry? Is that it?", "I can't be doing with a silence. I put a radio in it."]},
 	"orbit": {"love": "joke", "hate": "plain",
 		"pals": ["{b} sat at the counter till closing, hon. Didn't order. Just kept me company. I charged for the stool, but only the once.", "I tell {b} everything. It's all right, hon, {b} doesn't listen. It's perfect."],
@@ -158,6 +158,11 @@ const ALL := {
 		"sweet": ["{b} leaves the exact change, and then a dollar, and then goes red. It's the red I look forward to.", "I sat DOWN, hon. At {b}'s table. I don't sit. I've got a stool behind there I've never used."],
 		"yes": ["HA! Oh, I've got one about a bishop as well. It isn't for daytime. I'm going to go and tell {b}.", "You're wasted on beds, hon. All right. {b}'s next coffee's on the house."], "no": ["I've had that from my mother, hon, and she did it with her eyebrows.", "Don't you be straight with me before I've had my coffee."]}}
 
+## For when they've said all they've got to say about it, and somebody asks again.
+const ANYBODY := {
+	"pals": ["Me and {b}? Same as yesterday. That's the good part.", "{b} saved me a seat. There were forty seats.", "{b} told me the ending of my own story, and got it better.", "We had a disagreement about toast. We enjoyed it so much that we're having it again tomorrow."],
+	"row": ["I walked past {b} with my chin up. I walked into the ice machine.", "{b} said \"no hard feelings\". I've counted mine. There's six.", "I'm not talking about {b}. Ask me what I'm not saying.", "{b} started it. I only went on with it."],
+	"sweet": ["I had something to say to {b}. I said, \"Is that your door?\" It was. We were both standing at it.", "{b} laughed at something I said. I'd like to know what. I'd like to say it every day.", "I've been the long way around to breakfast. {b}'s on the long way.", "Don't tell {b}. ...You could tell {b} a BIT."]}
 const EH := ["Mm. Maybe.", "I'll have a think.", "I see. I see. ...Is that what I look like?", "Well. It's good of you to say."]
 const NEW := ["That's {b}, isn't it? We've said \"morning\". Twice, now.", "{b}'s next door but one. Nice slippers. That's all I know.", "I nearly said something to {b}. I had it all ready. It was going to be \"hello\"."]
 const TELLERS := {"Otis": ["I'm on nights. I see things. I see {a}, and I see {b}.", "I've had to buy more string."], "Maureen": ["You'll have noticed {a} and {b}. I don't say anything. I put them at the same end.", "It's none of my business, love, so I'll be quick."],
@@ -167,9 +172,9 @@ const TELLERS := {"Otis": ["I'm on nights. I see things. I see {a}, and I see {b
 ## What went on in the night.
 const NEWS := {
 	"met": ["{a} held a door for {b}. It was the wrong door. They both went in.", "{a} and {b} got to the ice machine at the same moment, and both said \"after you\" for a quarter of an hour.", "{a} picked up {b}'s key by mistake. {b} hasn't asked for it back.", "{b} said \"bless you\" to {a}, through a wall."],
-	"pals": ["{a} and {b} were up till two, making shadows on the laundry wall. The goose got a round of applause.", "{b} woke up with {ta} on the pillow. There was a bow on it. It was from {a}.", "{a} and {b} have started a club. There's two members, and a waiting list.", "{b} taught {a} how to whistle. Nobody else has slept.", "{a} and {b} swapped slippers. They say it's just to see. They're both a bit taller.", "{a} and {b} have got a handshake. It's got eleven parts, and one of them's a sit down.", "{a} had {b} round for toast. They did it over the lamp.", "{a} and {b} found a bat in the vending machine. They've called it C4."],
+	"pals": ["{a} and {b} were up till two, making shadows on the laundry wall. The goose got a round of applause.", "{b} woke up with {ta} on the pillow. There was a bow on it. It was from {a}.", "{a} and {b} have started a club. There's two members, and a waiting list.", "{b} taught {a} how to whistle. Nobody else has slept.", "{a} and {b} swapped slippers. They say it's just to see. They're both a bit taller.", "{a} and {b} have got a handshake. It's got eleven parts, and one of them's a sit down.", "{a} had {b} over for toast. They did it over the lamp.", "{a} and {b} found a bat in the vending machine. They've called it C4."],
 	"row": ["{b} borrowed {ta}, and it came back wet.", "{a} got {sb} all over the good towels, and said it was like that when they found it.", "{a} snores. {b} knocked on the wall. {a} knocked back, to be friendly.", "{b} said {a}'s dream was \"a bit much\". It carries, down that walkway.", "There was one waffle left. {a} was looking at it. {b} was holding a fork.", "{a} told {b} how it ends. {b} was on page two.", "{b} parked across {a}. They were both on foot.", "{a} hummed. For four hours. It was the same bit."],
-	"worse": ["{a} has moved the bed to the other wall. {b} heard it go.", "{b} has put up a sign about {sa}. It doesn't say who it's for. It's got an arrow.", "{a} and {b} both had soup on their own, at the next table, loudly.", "{a} gave back {tb}. It was a present.", "{b} walked all the way round the motel so as not to pass {a}. {a} was doing the same, the other way.", "{a} has drawn a line down the walkway in chalk. {b} has drawn one next to it, straighter."],
+	"worse": ["{a} has moved the bed to the other wall. {b} heard it go.", "{b} has put up a sign about {sa}. It doesn't say who it's for. It's got an arrow.", "{a} and {b} both had soup on their own, at the next table, loudly.", "{a} gave back {tb}. It was a present.", "{b} walked all the way around the motel so as not to pass {a}. {a} was doing the same, the other way.", "{a} has drawn a line down the walkway in chalk. {b} has drawn one next to it, straighter."],
 	"thaw": ["{b} left the last clean towel on {a}'s handle, and ran.", "{a} laughed at something {b} said, and then remembered.", "It rained on {a}'s laundry. {b} got it in. Nobody's mentioned it.", "{a} was seen looking at {b}'s door. The door was seen looking back."],
 	"made": ["{a} knocked at midnight and said sorry. {b} said sorry. They had to take turns.", "{a} and {b} were both hiding from each other in the laundry. It's a small laundry.", "{b} got stuck in the ice machine, and {a} pulled. You can't stay mad at somebody you've pulled.", "{a} pushed a cookie under {b}'s door. It took some doing. It's a thin biscuit now."],
 	"spark": ["{a} and {b} both reached for the same towel. Neither of them's let go.", "The lights went out at ten. {a} and {b} didn't notice till they came back on.", "{a} said \"goodnight\". {b} said \"goodnight\". This went on until twenty to four.", "{b} fell asleep on {a}'s shoulder, on the bench. {a} hasn't used that arm since."],
@@ -190,15 +195,24 @@ const MADE := [
 	["They put it all in a heap, and stand back. It's a boat. It's got a doorbell.", "We don't know where it goes.", "It goes where {b} goes.", "{a} and {b} built a boat in the night. There's sawdust in the hallway. There isn't a hallway."],
 	["It all goes in a pot. It goes on to boil. It sings.", "It's soup, or it's a choir.", "You have to eat it to find out. {b}'s going first.", "{a} and {b} have made a soup you can hum."],
 	["They wire it up to a bell. They both hold their breath. It goes DING, and a small door opens, and there's a cookie.", "It's taken us all NIGHT.", "There was a cookie in the tin, as well. But this one's EARNED.", "{a} and {b} have invented a way of getting a cookie. It takes nine hours."],
-	["They hang it from the ceiling. It turns round. It's terrible, and you can't stop looking at it.", "It's called \"Us\".", "It's called \"Untitled\". ...No, all right. It's called \"Us\".", "{a} and {b} have done some art. June's been asked to be gentle."],
+	["They hang it from the ceiling. It turns around. It's terrible, and you can't stop looking at it.", "It's called \"Us\".", "It's called \"Untitled\". ...No, all right. It's called \"Us\".", "{a} and {b} have done some art. June's been asked to be gentle."],
 	["It's a hat. It's for two people. You both have to want to go the same way.", "I'm the left.", "I'm the left as WELL.", "{a} and {b} came down to breakfast in one hat."],
-	["They post it all under the door, a bit at a time. There's a thank you from the other side.", "Who IS it, in there?", "I thought YOU knew!", "{a} and {b} have a pen pal. It's a cupboard."]]
+	["They slip it all under the door, a bit at a time. There's a thank you from the other side.", "Who IS it, in there?", "I thought YOU knew!", "{a} and {b} have a pen pal. It's a cupboard."]]
+
+## Who's still here on Monday, so that nobody waves Bev off on a bus.
+const HERE := ["socks", "clock", "orbit", "garden", "golf", "pears", "exam", "museum", "lift", "beacon", "china", "balloon", "bag", "dog"]
+
+const STAYED := {
+	"pals": ["{a} and {b} said goodbye for an hour. One of them was only going to the diner.", "{a} and {b} have shaken on it. Nobody's said on what. It's a very long handshake.", "{b} has been given {ta} to look after till next time. {a} has gone back twice to check on it."],
+	"sweet": ["{a} said, \"Well.\" {b} said, \"Well.\" They've both said it four times now, and nobody's moved.", "{a} stood in the lot and waved to {b} until it was dark, and then waved a flashlight."],
+	"row": ["{a} didn't say goodbye to {b}. {a} walked past three times, not saying it.", "{b} hoped {a} would have a pleasant week. It was the way it was hoped."],
+	"new": ["{a} and {b} never did get talking. They've each asked Nell who the other one was.", "{a} nodded to {b} on the last day. It was a good nod. There's something to build on.", "{b} borrowed a pen from {a}. That'll have to be given back, some day.", "{a} said \"see you\" to {b}, and then went and looked in the mirror, to check who'd said it."]}
 
 const END := {
 	"pals": ["{a} and {b} have booked the same week next year. They've booked the same ROOM. They haven't thought it through.", "{a}'s bus came. {b} got on it by mistake, talking.", "{a} and {b} shake hands. All eleven parts. The bus waits.", "{a} has given {b} {ta}. {b} has given {a} {tb}. They both think they got the better deal."],
 	"sweet": ["{a} and {b} left at the same time, in the same direction, very slowly. They're still in sight.", "{b} missed the bus. So did {a}. There wasn't a lot of effort put in.", "{a} and {b} have got one suitcase between them. It won't shut. They're both sitting on it."],
 	"row": ["{a} went out by the front. {b} went out by the back. We haven't got a back.", "{a} and {b} sat at opposite ends of the bus. It's a small bus. You could see them both looking.", "{b} has left a note for {a}. It says \"HMPH\". There's a phone number on it."],
-	"new": ["{a} said \"bye, then\" to {b}. {b} was so surprised, it came out as \"thank you\".", "{a} and {b} never did get talking. They both waved, though. They both thought the other one started it."]}
+	"new": ["{a} said \"bye, then\" to {b}. {b} was so surprised, it came out as \"thank you\".", "{a} and {b} never did get talking. They both waved, though. They both thought the other one started it.", "{b} left {a} half a packet of crackers. There wasn't a note. It was just \"from 6\".", "{a} held {b}'s bag for a second while the driver found his keys. They've both been standing up straighter since.", "{a} and {b} got in line for the bus, and each of them said the other one was first. The bus is running late.", "{b} asked {a} what the time was. {a} told them. It went very well."]}
 
 const PAPER := {
 	"row": ["{a} AND {b} NOT SPEAKING. Whole street can hear it.", "WAFFLE DISPUTE ENTERS NEW DAY. {a}: \"Ask {b}.\" {b}: \"Ask {a}.\"", "CHALK LINE LATEST: it's got a bend in it. {b} blames {a}."],

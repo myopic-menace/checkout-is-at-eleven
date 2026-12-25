@@ -11,7 +11,7 @@ const ALL := {
 	"doors": ["There are four doors in town that weren't there yesterday. They don't go in anywhere. They go to each other.", "Four doors have turned up. Go through both pairs", "That's both of them. You've been to the far end of town twice, and you've only walked home."],
 	"dominoes": ["There's a line of dominoes down the middle of the street. Nobody's going near it. Everybody's looking at you.", "The street's full of dominoes. Knock the first one", "All down. Four people clap, and a fifth says it was the wind."],
 	"bubbles": ["Somebody's left the bath running. There are bubbles all over town, and there's something in every one.", "Eleven bubbles are loose in town, each with something in it", "That's the last. The air's clean behind the ears."],
-	"calls": ["There's a telephone ringing in the street. There isn't a telephone in the street.", "There's a phone ringing somewhere in the street", "It's stopped. The booth's gone, and there's a dry patch where it was."],
+	"calls": ["There's a telephone ringing in the street. The one in the lot says it isn't him.", "There's a phone ringing somewhere in the street", "It's stopped. The booth's gone, and there's a dry patch where it was."],
 	"moon": ["The moon's in the parking lot. It's got its eyes open. It says it can't settle.", "The moon's in the parking lot, and it can't settle", "Up it goes. It'll be early tonight."],
 	"pancake": ["There's a pancake in the road. It's thirty feet round, and it's got a lot of give.", "There's a very big pancake in the road. Bounce on it, higher and higher", "Four in a row. You could see your room. You could see the moon's bald patch."],
 	"sheep": ["There's a line of sheep in the lot. They say they can't get to sleep till somebody's counted them.", "Some sheep in the parking lot want counting", "They write it down, and lie down, and that's them."]}
@@ -28,7 +28,7 @@ const CALLS := [[["The Phone", "Is that you?"], ["You", "Yes."], ["The Phone", "
 	[["The Phone", "Hello, is that the motel? What time's checkout?"], ["You", "Eleven."], ["The Phone", "I KNEW it. I've had a bet on. Thank you."]],
 	[["The Phone", "Have you got a room with a view?"], ["You", "Which view?"], ["The Phone", "Any. I've been in a telephone."]],
 	[["The Phone", "This is a recording. If you'd like to speak to a person, so would I."], "You stay on for a bit. It doesn't say anything else. It doesn't hang up, either."],
-	[["The Phone", "Don't look round."], ["You", "Why not?"], ["The Phone", "There's nothing there. I didn't want you to be let down."]],
+	[["The Phone", "Don't look around."], ["You", "Why not?"], ["The Phone", "There's nothing there. I didn't want you to be let down."]],
 	[["The Phone", "Wrong number."], ["You", "You called me."], ["The Phone", "I know. I'm telling you what you're going to say when I ask for Gerald."]]]
 
 const SOLID := ["d_bigdoor", "d_tallphone", "u_moon", "d_snowman"]
@@ -605,7 +605,7 @@ func _count() -> void:
 	var i := await g.ask("The Sheep", "How many was that? We'd like to know. We'd like to SLEEP.", l.map(func(q: int) -> String: return "%d." % q))
 	g.cam_back()
 	if l[i] != many:
-		await g.talk([["The Sheep", "That's not what I got. I got %d. We'll go round again, if you like." % many if g.robot == null else "Once more."]])
+		await g.talk([["The Sheep", "That's not what I got. I got %d. We'll go around again, if you like." % many if g.robot == null else "Once more."]])
 		_gather()
 		return
 	s.town.p.remove("u_sheep")

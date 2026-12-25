@@ -107,6 +107,7 @@ func finish() -> void:
 	for f: String in G.flags.keys(): if f.begins_with("x_"): G.flags.erase(f)
 	clear_steps()
 	s.n = s.index["rest"]
+	if G.hour > 12.0: G.hour = 9.0 # they've slept
 	await s.begin_step()
 
 

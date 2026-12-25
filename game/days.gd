@@ -3,7 +3,11 @@ extends RefCounted
 ## The first three days in Yawning Gap: the steps between the dreams, what's in the paper, and what everybody has to say.
 
 var g: Game
-var s: Story
+var s: Story:
+	set(to):
+		s = to
+		hallway.s = to
+var hallway := Hallway.new() # what happens in the night
 
 
 func steps() -> Array:
@@ -16,48 +20,48 @@ func steps() -> Array:
 		{"id": "room5", "goal": "Clean Room 5", "sub": "First door on the long side. There's a card on it: NO SYRUP LEFT. ASK HIM WHY.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("breakfast", "The Big Breakfast")}]
 	out += _dream("breakfast")
 	out += [
-		{"id": "harlan", "goal": "See Harlan off", "at": "@Harlan", "cart": true, "day": 1, "hour": 11.0, "do": _harlan},
+		{"id": "harlan", "goal": "See Harlan off", "sub": "He's got the keys in his hand. He isn't doing anything with them.", "at": "@Harlan", "cart": true, "day": 1, "hour": 11.0, "do": _harlan},
 		{"id": "room7", "goal": "Clean Room 7", "sub": "Bring something for a dog, says the card on the door.", "at": "door7", "verb": "Go in", "cart": true, "hour": 8.5, "do": _enter.bind("dog", "The Good Boy")}]
 	out += _dream("dog")
 	out += [
-		{"id": "biscuit", "goal": "Check Biscuit out", "at": "@Biscuit", "cart": true, "day": 1, "hour": 11.0, "do": _biscuit},
+		{"id": "biscuit", "goal": "Check Biscuit out", "sub": "He's packed. It didn't take long.", "at": "@Biscuit", "cart": true, "day": 1, "hour": 11.0, "do": _biscuit},
 		{"id": "why", "goal": "Ask why everybody dreams here", "sub": "Bev, Gil and Dr. Lindqvist. They'll all know. That's the trouble.", "at": ["@Bev", "@Gil", "@Dr. Lindqvist"], "hour": 14.0, "do": _why},
 		{"id": "theory", "goal": "Tell Pim why everybody dreams here", "sub": "It's for the front page. You only get the one.", "at": "@Pim", "hour": 16.0, "do": _theory},
 		{"id": "otis", "goal": "Get your own room key", "sub": "Otis has the desk in the evenings.", "at": "@Otis", "hour": 20.5, "do": _otis},
 		{"id": "sleep1", "goal": "Go to bed", "sub": "Room 0, behind the lobby.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
-		{"id": "hall1", "place": "hall", "goal": "Find your way back", "at": "door11", "verb": "Try the door", "do": _hall1},
+		{"id": "hall1", "place": "hall", "goal": "Find your way back", "sub": "You were in bed a minute ago. You were pretty sure of that.", "at": "door11", "verb": "Try the door", "do": _hall1},
 		# ------------------------------------------------ day two
-		{"id": "two", "goal": "See what Maureen's got for you", "at": "@Maureen", "day": 2, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day two", "Delicates"), "do": _two},
+		{"id": "two", "goal": "Tell Maureen about the hallway", "sub": "She'll say there isn't one.", "at": "@Maureen", "day": 2, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day two", "Delicates"), "do": _two},
 		{"id": "room2", "goal": "Clean Room 2", "sub": "On the short side. There's a card on it: DO NOT TOUCH. STILL DAMP.", "at": "door2", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("laundry", "Laundry Night")}]
 	out += _dream("laundry")
 	out += [
-		{"id": "abara", "goal": "See Professor Abara off", "at": "@Professor Abara", "cart": true, "day": 2, "hour": 11.0, "do": _abara},
+		{"id": "abara", "goal": "See Professor Abara off", "sub": "There's a professor on the walk, holding one sock.", "at": "@Professor Abara", "cart": true, "day": 2, "hour": 11.0, "do": _abara},
 		{"id": "room9", "goal": "Clean Room 9", "sub": "Please have your ticket ready.", "at": "door9", "verb": "Go in", "cart": true, "hour": 8.5, "do": _enter.bind("luggage", "Lost Luggage")}]
 	out += _dream("luggage")
 	out += [
-		{"id": "odette", "goal": "See Odette off", "at": "@Odette", "cart": true, "day": 2, "hour": 11.0, "do": _odette},
+		{"id": "odette", "goal": "See Odette off", "sub": "She's got one ear to the ground. She says it's about an earring.", "at": "@Odette", "cart": true, "day": 2, "hour": 11.0, "do": _odette},
 		{"id": "linda", "goal": "Help Dr. Lindqvist", "sub": "She's outside the clinic, looking at the floor.", "at": "@Dr. Lindqvist", "hour": 14.5, "do": _linda},
 		{"id": "measure", "goal": "Listen to the ground", "sub": "The pool, the wall by Room 12, and the edge.", "at": ["pool", "vending", "look"], "verb": "Listen", "do": _measure},
-		{"id": "breath", "goal": "Tell Dr. Lindqvist", "at": "@Dr. Lindqvist", "do": _breath},
+		{"id": "breath", "goal": "Tell Dr. Lindqvist", "sub": "She's going to want to sit down. She'll want you to sit down, too.", "at": "@Dr. Lindqvist", "do": _breath},
 		{"id": "book", "goal": "Look in the old register", "sub": "It's on the desk in the lobby. Otis is on.", "at": "register", "verb": "Read it", "hour": 20.5, "do": _book},
-		{"id": "sleep2", "goal": "Go to bed", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
-		{"id": "hall2", "place": "hall", "goal": "Follow the humming", "at": "door11", "verb": "Knock", "do": _hall2},
+		{"id": "sleep2", "goal": "Go to bed", "sub": "Otis says to sleep tight. He says it like you might not.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
+		{"id": "hall2", "place": "hall", "goal": "Follow the humming", "sub": "It's stopped at a door. It hasn't stopped humming.", "at": "door11", "verb": "Knock", "do": _hall2},
 		# ------------------------------------------------ day three
-		{"id": "three", "goal": "Show Maureen the slip", "at": "@Maureen", "day": 3, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day three", "Do not disturb"), "do": _three},
+		{"id": "three", "goal": "Show Maureen the slip", "sub": "It says sorry. It doesn't say what for.", "at": "@Maureen", "day": 3, "hour": 7.5, "spot": "bed", "start": _morning.bind("Day three", "Do not disturb"), "do": _three},
 		{"id": "room3", "goal": "Clean Room 3", "sub": "It's for you.", "at": "door3", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("phones", "Missed Calls")}]
 	out += _dream("phones")
 	out += [
-		{"id": "theo", "goal": "See Theo off", "at": "@Theo", "cart": true, "day": 3, "hour": 11.0, "do": _theo},
+		{"id": "theo", "goal": "See Theo off", "sub": "He's just come off the phone. He looks like somebody's been nice to him.", "at": "@Theo", "cart": true, "day": 3, "hour": 11.0, "do": _theo},
 		{"id": "room12", "goal": "Clean Room 12", "sub": "Places, please.", "at": "door12", "verb": "Go in", "cart": true, "hour": 8.5, "do": _enter.bind("opera", "Opening Night")}]
 	out += _dream("opera")
 	out += [
-		{"id": "iggy", "goal": "See Iggy off", "at": "@Iggy", "cart": true, "day": 3, "hour": 11.0, "do": _iggy},
-		{"id": "yawns", "goal": "Find out what's going round", "sub": "Ask Bev, Lou and Pim. The whole town's at it.", "at": ["@Bev", "@Lou", "@Pim"], "hour": 15.0, "do": _yawns},
+		{"id": "iggy", "goal": "See Iggy off", "sub": "He's taking a bow. There's nobody there. It doesn't seem to matter.", "at": "@Iggy", "cart": true, "day": 3, "hour": 11.0, "do": _iggy},
+		{"id": "yawns", "goal": "Find out what's going around", "sub": "Ask Bev, Lou and Pim. The whole town's at it.", "at": ["@Bev", "@Lou", "@Pim"], "hour": 15.0, "do": _yawns},
 		{"id": "ask", "goal": "Ask Maureen about Room 11", "sub": "She's gone out to look at the edge of town.", "at": "@Maureen", "hour": 19.4, "do": _ask11},
 		{"id": "sleep3", "goal": "Go to bed", "sub": "You know what's coming. You brush your teeth anyway.", "at": "yourbed", "verb": "Go to sleep", "hour": 21.0, "do": _sleep},
-		{"id": "hall3", "place": "hall", "goal": "Room 11", "at": "door11", "verb": "Go in", "do": _hall3},
-		{"id": "eleven", "place": "eleven", "goal": "Say hello", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven}]
-	return out + s.week.steps()
+		{"id": "hall3", "place": "hall", "goal": "Room 11", "sub": "It's only a door. You do doors.", "at": "door11", "verb": "Go in", "do": _hall3},
+		{"id": "eleven", "place": "eleven", "goal": "Say hello", "sub": "It's been waiting a lot longer than you have.", "start": _look_up, "at": "note", "verb": "Read it", "do": _eleven}]
+	return hallway.weave(out + s.week.steps())
 
 
 func _dream(k: String) -> Array:
@@ -83,6 +87,7 @@ func guests() -> Dictionary:
 	s.later.guests(here)
 	s.staff.guests(here)
 	s.finale.guests(here)
+	hallway.in_town()
 	return here
 
 
@@ -110,16 +115,34 @@ func _morning(big: String, small: String) -> void:
 
 func _hello(_id: String) -> void:
 	await g.go("town", "in", 45.0, "overlook", ["Day one", "Yawning Gap"])
+	await _bus()
 	var pim := s.town.p.person("Pim", 16.0, 42.4, 270)
 	g.cam(pim)
-	while g.ui.view.modulate.a > 0.05 and is_instance_valid(pim): await g.get_tree().process_frame # the picture's still up
-	if not is_instance_valid(pim): return
 	await g.walk(pim, Vector3(12.6, 0, 42.2), 4.2, 270)
 	await g.talk([["Pim", "You got off the bus! Nobody gets off the bus. People get off the bus, but not like that."], ["Pim", "You're the new housekeeper. I can tell. Tourists look at the mesas first. You looked at the gutters."],
 		["Pim", "I'm Pim. I do the paper. I write it and print it and deliver it, and I'm the weather."],
 		["Pim", "Maureen's in the lobby. It's that way, past the pool. Mind the Gap!"]])
 	g.cam_back()
 	_off(pim)
+
+
+## It doesn't stop here. It slows down.
+func _bus() -> void:
+	var t := s.town.p
+	var bus := t.put("bus", 12.6, 47.6, 270, {}, {"free": true})
+	bus.set_meta("always", true)
+	g.cam(Vector3(13.5, 0, 45.0), 15.0)
+	while g.ui.view.modulate.a > 0.05 and is_instance_valid(bus): await g.get_tree().process_frame # the picture's still up
+	if not is_instance_valid(bus): return
+	await g.talk([["The Driver", "Yawning Gap. You're sure?"], ["You", "I've got a job here."], ["The Driver", "I'm not turning the engine off. I shut my eyes at this stop once, just while a lady found her change."],
+		["The Driver", "I was a lighthouse for forty years. I had a WIFE."], ["You", "...What happened?"], ["The Driver", "She found her change."]])
+	Sound.play("door", -6.0, 0.7)
+	if not is_instance_valid(bus): return
+	if g.robot == null:
+		var out := bus.create_tween()
+		out.tween_property(bus, "position:x", -24.0, 3.2).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		await g.wait(1.6)
+	if is_instance_valid(bus): bus.queue_free()
 
 
 ## All the way to wherever they'd be at this time of day, on their own two feet.
@@ -135,6 +158,7 @@ func _maureen(_id: String) -> void:
 		["Maureen", "Guests come here to dream. We advertise it. Trouble is, a really good one doesn't fit in a head. It gets out. By morning it's all over the room."],
 		["Maureen", "So you go in, you find what's bothering it, you put it right, you make the bed. Then the guest wakes up and has the rest of their life. Tips are yours."],
 		["Maureen", "One rule. Checkout is at eleven."], ["You", "What happens at eleven?"], ["Maureen", "Checkout."], ["Maureen", "Don't look so worried, the clock's very good about it. It waits till you're done. It always has."],
+		["You", "What happened to the last housekeeper?"], ["Maureen", "Sat down."], ["You", "...Is that all?"], "She's gone back to her paperwork. She's got it upside down.",
 		["Maureen", "Your cart's outside the laundry. Start with Room 5. He's a truck driver. %s" % ("Keep the apron on." if G.looks.has("apron") else "I'd wear an apron.")]])
 	g.give("key5")
 
@@ -147,7 +171,9 @@ func _cart(_id: String) -> void:
 	s.town.p.remove("newcart")
 	g.give_tool("vacuum", "For steam, fog, weather and crumbs.")
 	g.put_you(g.you.position, 45.0)
-	await g.talk(["A cart. Towels, soap, a small moon somebody left, and one wheel with a mind of its own.", ["The Cart", "(squeak)"], "It's following you. You haven't touched it.", ["Doris", "Oh, it likes you! It bit the last one."]])
+	await g.talk(["A cart. Towels, soap, a small moon somebody left, and one wheel with a mind of its own.", ["The Cart", "(squeak)"], "It's following you. You haven't touched it.", ["Doris", "Oh, it likes you! It bit the last one."],
+		"There's a notepad on it, on a string. \"TO WHOEVER'S NEXT. Things that nobody's going to tell you.\"", "\"1. Never sit down.\"", "It's in pencil. The rest of the pad's been torn off."])
+	hallway.found(1)
 
 
 func _harlan(_id: String) -> void:
@@ -156,7 +182,7 @@ func _harlan(_id: String) -> void:
 	g.give("egg")
 	g.tip(8.5)
 	g.postcard()
-	await g.talk([["Harlan", "I'm going to sit in the truck a minute and not go anywhere. Then I'm going to go somewhere."], "Room 7 is next. There's a card on the door, in very bad handwriting."])
+	await g.talk([["Harlan", "I keep thinking about a duck."], ["You", "What sort of a duck?"], ["Harlan", "Burnt."], "He thinks about it some more.", ["Harlan", "I'm going to go sit in the truck a minute, and make a call. I don't know what I'm going to say. I'm going to open with the duck."], "Room 7 is next. There's a card on the door, in very bad handwriting."])
 	g.give("key7")
 	if s.fixup.first(): g.ui.toast("Walt's got an idea for that tip", "He's by the ice machine. The pink arrow's him.", UI.PINK)
 
@@ -188,16 +214,16 @@ func _why(id: String) -> void:
 
 
 ## Whose reason goes in the paper. It's nobody's, as it turns out, but everybody's got something to say about it.
-const FRONT := ["IT'S THE WATER, SAYS HOUSEKEEPER. Diner runs out of cups.", "IT'S THE PILLOWS, SAYS HOUSEKEEPER. Pillow man asks for forty copies, and a frame.", "IT GOES ROUND LIKE GOSSIP, SAYS HOUSEKEEPER. Town hurt. Town had heard by ten.", "NOBODY KNOWS, SAYS HOUSEKEEPER. Town relieved. \"We thought it was only us.\""]
-const SORRY := ["CORRECTION. We said it was the water. It's a good deal bigger than that. We'd like to apologize to the water.", "CORRECTION. We said it was the pillows. It was who was on them. The pillows have been very good about it.", "CORRECTION. We said it goes round like gossip. It does. We'd only not said who started it.", "CORRECTION. We said nobody knows. Everybody knows now. It was nicer when it was a secret, so please don't mention it."]
+const FRONT := ["IT'S THE WATER, SAYS HOUSEKEEPER. Diner runs out of cups.", "IT'S THE PILLOWS, SAYS HOUSEKEEPER. Pillow man asks for forty copies, and a frame.", "IT GOES AROUND LIKE GOSSIP, SAYS HOUSEKEEPER. Town hurt. Town had heard by ten.", "NOBODY KNOWS, SAYS HOUSEKEEPER. Town relieved. \"We thought it was only us.\""]
+const SORRY := ["CORRECTION. We said it was the water. It's a good deal bigger than that. We'd like to apologize to the water.", "CORRECTION. We said it was the pillows. It was who was on them. The pillows have been very good about it.", "CORRECTION. We said it goes around like gossip. It does. We'd only not said who started it.", "CORRECTION. We said nobody knows. Everybody knows now. It was nicer when it was a secret, so please don't mention it."]
 const NEXT := {"Bev": ["\"It's the water.\" I've had eleven people in since six, hon, and they all want it NEAT.", "Pillows. PILLOWS. Your coffee's on the house, hon, but I want you to know that it's read the paper.", "Like GOSSIP, is it? I wouldn't know, hon. Nell told me you'd said it before you'd said it.", "\"Nobody knows.\" Well, I do, hon. It's the water."],
-	"Gil": ["Water! Fine. I've stood a bowl of it next to the pillows. Thirteen dollars.", "Did you SEE it? It's framed. It's got its own light. The light was twelve bucks.", "If it goes round, then it goes round on a PILLOW. I've done a sign.", "\"Nobody knows.\" That's not a NO. I've put that on the sign. \"THAT'S NOT A NO.\""],
+	"Gil": ["Water! Fine. I've stood a bowl of it next to the pillows. Thirteen dollars.", "Did you SEE it? It's framed. It's got its own light. The light was twelve bucks.", "If it goes around, then it goes around on a PILLOW. I've done a sign.", "\"Nobody knows.\" That's not a NO. I've put that on the sign. \"THAT'S NOT A NO.\""],
 	"Dr. Lindqvist": ["I have tested the water. It is water. I drank the rest of it, and I had a lovely afternoon.", "I have bought a pillow. It is for SCIENCE. ...It is an excellent pillow.", "You have quoted me! In a NEWSPAPER! I have sent it to my mother.", "\"Nobody knows.\" It is the best paper that has come out of this town, and I did not write it."]}
 
 
 func _theory(_id: String) -> void:
 	await g.talk([["Pim", "You've been ASKING. I can tell. You've got a wet shoe, and a feather on you, and you've been asleep in a chair."], ["Pim", "I've got a hole in the front page, and it's this big."]])
-	var i := await g.ask("Pim", "So why DOES everybody dream here?", ["\"It's the water.\"", "\"It's the pillows.\"", "\"It goes round. Like gossip.\"", "\"I don't know yet.\""])
+	var i := await g.ask("Pim", "So why DOES everybody dream here?", ["\"It's the water.\"", "\"It's the pillows.\"", "\"It goes around. Like gossip.\"", "\"I don't know yet.\""])
 	Sound.play("stamp")
 	await g.talk([[["Pim", "WATER. Oh, that's good. That's got a headline in it already. Bev's going to be UNBEARABLE."]], [["Pim", "PILLOWS. Gil's going to want it framed. He'll want ME framed."]], [["Pim", "GOSSIP? I can't print that. They'll all want to know who said it."], ["You", "I did."], ["Pim", "...I'd already told Bev it was Gil."]],
 		[["Pim", "You can't print THAT."], ["Pim", "\"NOBODY KNOWS.\""], ["Pim", "...I think that might be the first true one I've ever had."]]][i])
@@ -206,7 +232,8 @@ func _theory(_id: String) -> void:
 
 func _otis(_id: String) -> void:
 	await g.talk([["Otis", "Evening. I'm nights. I'm Otis. This is a coffee. It's the same coffee, I've been on it since March."], ["Otis", "You're in Room 0. It's staff. It's behind the desk, it's got a bed, a mirror and a shelf. I think the shelf's the nicest part."],
-		["You", "You don't sleep?"], ["Otis", "Not here, no. Not on purpose."], ["Otis", "Can I ask you something? If you're up in the night, and you happen to see a hallway..."], ["You", "It's a motel. All the doors are outside."], ["Otis", "Right. Yeah. Exactly. That's what I say."], ["Otis", "...I just don't go down it, is all."], ["Otis", "The last one went down it with a towel. I heard the shoes go. I know everybody's shoes."], ["You", "And?"], ["Otis", "And I'm still listening."]])
+		["You", "You don't sleep?"], ["Otis", "Not here, no. Not on purpose."], ["Otis", "Can I ask you something? If you're up in the night, and you happen to see a hallway..."], ["You", "It's a motel. All the doors are outside."], ["Otis", "Right. Yeah. Exactly. That's what I say."],
+		["Otis", "The last one went down it with a towel. I heard the shoes go. I know everybody's shoes."], ["You", "And?"], ["Otis", "And I'm still listening."], ["Otis", "...I just don't go down it, is all."]])
 
 
 func _sleep(_id: String) -> void:
@@ -279,11 +306,11 @@ func _breath(_id: String) -> void:
 
 func _book(_id: String) -> void:
 	await g.talk([["Otis", "The register? Help yourself. It goes back to the start. Nobody reads it, on account of it being a list of names."], "The first page. 1911. November.", "Room 10, a Mr. Tuttle, brushes. Room 12, the Misses Pell.", "And between them, one line. The ink's gone through six pages. The signature starts at the left margin and doesn't fit.",
-		"\"Room 11. One guest. Arrived 11:00, 11th of the 11th. Nights: \"", "It's blank. Nights, blank. Checked out, blank.", ["Otis", "Huh. So whoever that is, they're still..."], ["Otis", "..."], ["Otis", "I'm going to get another coffee. I'm going to get it in a different building."]])
+		"\"Room 11. One guest.\" Then there's a smudge. It might be a word. It might be gravy.", "\"Arrived 11:00, 11th of the 11th. Nights: \"", "It's blank. Nights, blank. Checked out, blank.", ["Otis", "Huh. So whoever that is, they're still..."], ["Otis", "..."], ["Otis", "I'm going to get another coffee. I'm going to get it in a different building."]])
 
 
 func _hall2(_id: String) -> void:
-	await g.talk(["You knock. You're housekeeping. It's what you do.", "The breathing stops.", "It's a very long eleven seconds.", "Something slides out from under the door. It's a breakfast card, the sort you hang on the handle. It's as big as a tablecloth.", "It's filled in, in enormous careful pencil.", "BREAKFAST FOR: 1. TIME: 11. ANYTHING ELSE WE SHOULD KNOW:", "\"sorry\""])
+	await g.talk(["Room 11. It's got its own number on. It must have run out of paint.", "You knock. You're housekeeping. It's what you do.", "The breathing stops.", "It's a very long eleven seconds.", "Something slides out from under the door. It's a breakfast card, the sort you hang on the handle. It's as big as a tablecloth.", "It's filled in, in enormous careful pencil.", "BREAKFAST FOR: 1. TIME: 11. ANYTHING ELSE WE SHOULD KNOW:", "\"sorry\""])
 	Sound.play("paper")
 	await _wake()
 
@@ -292,7 +319,7 @@ func _hall2(_id: String) -> void:
 
 func _three(_id: String) -> void:
 	await g.talk([["You", "This came under the door."], ["Maureen", "What door?"], "She's seen it before. She's gone the color of the towels.", ["Maureen", "\"Sorry.\" Oh, bless it."], ["You", "Who's in 11, Maureen?"], ["Maureen", "There's two rooms want doing and it's past seven."], ["You", "Maureen."],
-		["Maureen", "A guest. It's a guest, and it's asleep, and in this business we don't WAKE people. My mother didn't. Her mother didn't. Now, Room 3's been ringing since four."]])
+		["Maureen", "A guest. It's a guest, and it's asleep, and in this business we don't wake people. My mother didn't. Her mother didn't. Now, Room 3's been ringing since four."]])
 	g.give("key3")
 
 
@@ -307,27 +334,47 @@ func _theo(_id: String) -> void:
 
 
 func _iggy(_id: String) -> void:
-	await g.talk([["Iggy", "They LOVED it. Did they love it? Who were they?"], ["You", "They were lamps."], ["Iggy", "Tough crowd, lamps."], ["Iggy", "Thirty-one years I've had that dream. No lines, no pants. Last night I had no lines and I had YOU. It's never going to come back, is it?"], ["You", "I made the bed. That's usually it."],
+	await g.talk([["Iggy", "They stayed to the END. Did you see? Who WERE they?"], ["You", "They were lamps."], ["Iggy", "Tough crowd, lamps."], ["Iggy", "Thirty-one years I've had that dream. No lines, no pants. Last night I had no lines and I had YOU. It's never going to come back, is it?"], ["You", "I made the bed. That's usually it."],
 		["Iggy", "Then I shall miss it, and tour. This was thrown. One keeps what's thrown."]])
 	g.give("lily")
 	g.tip(12.0)
 	g.postcard()
-	await g.talk([["Iggy", "I'll tell you what was odd. The yawn. I've had yawners. But that came from under the stage, and it took the whole HOUSE. I'm still...", ""], ["Iggy", "...(he yawns)..."], ["Iggy", "Do excuse me."], "And so do you. You can't help it."])
+	await g.talk([["Iggy", "I'll tell you what was odd. The yawn. I've had yawners. But that came from under the stage, and it took the whole HOUSE. I'm still...", ""], ["Iggy", "(he yawns)"], ["Iggy", "Do excuse me."], "And so do you. You can't help it."])
 	G.hour = 15.0
 
 
 func _yawns(id: String) -> void:
 	Sound.play("sleep", -4.0)
 	match id:
-		"@Bev": await g.talk([["Bev", "What'll you haaaaaave. Sorry, hon. It's been all morning. Mae's asleep in the pies."], ["Bev", "My grandmother had a word for days like this. \"Turning over,\" she called it. You put the good cups on the floor and you stay off the stairs."]])
-		"@Lou": await g.talk([["Lou", "Trail's shut. I walked the north mesa at dawn. Same path I've walked nineteen years."], ["Lou", "It's moved. Both of them have. They're a foot closer together, and the crease on top's gone, like..."], ["Lou", "Like when you pull your knees up. I'm putting \"erosion\". Don't tell the kid."]])
-		"@Pim": await g.talk([["Pim", "EXTRA! I've got a headline and no story. That's never happened. It's usually the other way about."], ["Pim", "\"IT'S NEARLY MORNING.\" I woke up and I'd already printed it. Four hundred copies! It isn't even my handwriting! It's PRINT!"]])
+		"@Bev":
+			await g.talk([["Bev", "What'll you haaaaaave. Sorry, hon. It's been all morning. Mae's asleep in the pies."], ["Bev", "My grandmother had a word for days like this. \"Turning over,\" she called it. You put the good cups on the floor and you stay off the stairs."], "She puts a cup on the floor. It goes across the diner by itself, and it stops by the door.", ["Bev", "...Hon. The PIES."]])
+			var kept := await g.play(Pies.new({}))
+			await g.talk([["Bev", "Not ONE. I've seen people do that job for thirty years, and they've never..."] if kept > 0.99 else ["Bev", "There's floor pie, and there's shelf pie. We've got both, now. It's more of a RANGE."], "Mae's gone the length of the counter and back. She's got a cherry on her nose. She hasn't woken up.", ["Mae", "...zzz... mind the gap... zzz..."]])
+		"@Lou": await g.talk([["Lou", "Trail's shut. I walked the north mesa at dawn. Same path I've walked twenty years."], ["Lou", "It's moved. Both of them have. They're a foot closer together, and the crease on top's gone, like..."], ["Lou", "Like when you pull your knees up. I'm putting \"erosion\". Don't tell the kid."]])
+		"@Pim":
+			await g.talk([["Pim", "EXTRA! I've got a headline and no story. That's never happened. It's usually the other way about."], ["Pim", "\"IT'S NEARLY MORNING.\" I woke up and I'd already printed it. Four hundred copies! It isn't even my handwriting! It's PRINT!"]])
+			if G.flags.has("theory"): await g.talk([["Pim", ["You said it was the WATER. I drank eleven glasses, to check. I didn't dream anything. I was just UP.", "You said it was the pillows. So I slept on a loaf. I dreamed about the loaf.", "You said it goes down the street, like gossip. I've made a map of who yawned at who. It's got everybody on it.", "You said nobody knows. I printed that, and people were FURIOUS. They'd all thought it was only them."][clampi(int(G.flags.theory), 0, 3)]]])
+			var i := await g.ask("Pim", "I need a story that's MINE. What do YOU think happened to the last housekeeper?", THEORIES)
+			G.flags["whogone"] = i + 1
+			await g.talk([["Pim", ["ATE them? In UNIFORM? I'm putting that on the front!", "Where? Who's got a better job than YOU? You've got a CART!", "Around here WHERE? We'd have noticed! We notice EVERYTHING! There's only about nine of us!"][i]], "It's all been written down. There's a bit that's been underlined, and it's \"in uniform\"." if i == 0 else "It's all been written down, with your name next to it, spelled wrong."])
 
 
+## You've had the pool, the needles, the register and a smell of clean sheets. It's you who gets to say it.
 func _ask11(_id: String) -> void:
-	await g.talk([["Maureen", "You can see it from here, if you know. The knees. There. And the pines are the good quilt."], ["You", "It's under the town."], ["Maureen", "The town's on the BLANKET, %s. School, diner, everybody. My great-grandmother checked it in. One night, it said. It was so tired." % G.called],
-		["Maureen", "And it lay down, and it yawned. And that's never quite finished, has it. You're looking at it. MIND THE GAP."], ["You", "So everybody who sleeps here..."], ["Maureen", "Catches it. Yes. They're catching, yawns."], ["Maureen", "Four generations we've kept it asleep. Warm milk down the drains. That song on the jukebox. Because if it ever wakes up and sits UP..."],
-		["You", "Maureen. It said sorry. It thinks it's overslept."], ["Maureen", "..."], ["Maureen", "Go to bed, love. Whatever it is you're thinking of doing, you'd have to do it there anyway."]])
+	await g.talk([["Maureen", "I come out here when I can't settle. My mother did, too."], ["Maureen", "Those two hills. It says \"mesas\" on the map. My great-grandmother drew the map, and she had to put something."]])
+	g.cam(Vector3(97, 0, 27), 30.0)
+	var said := -1
+	for go in 3:
+		said = await g.ask("Maureen", ["Go on, then. You've been listening to walls all week. What do they look like to you?", "They do, a bit. Look again. Look at the way they go down together, at the far end.", "Warmer. What've YOU got, at the end of the bed, when you're lying in it?"][go], [["Knees.", "A pair of hats.", "Bread."], ["Knees.", "Two people in a tent."], ["Knees."]][go])
+		if said == 0: break
+	Sound.play("hum", -4.0, 0.4)
+	g.stage.shake = 0.25
+	await g.talk([["Maureen", "..."], ["Maureen", "Took me till I was forty."], "As you look, the left one goes down a little, and the right one comes up. All the pines lean over, and lean back.", ["You", "It's lying down. It's under the town."],
+		["Maureen", "The town's on the BLANKET, %s. School, diner, everybody. My great-grandmother checked it in. One night, it said. It was so tired." % G.called]])
+	g.cam_back()
+	await g.talk([["Maureen", "And it lay down, and it yawned. And that's never quite finished, has it. You're looking at it. MIND THE GAP."], ["You", "So everybody who sleeps here..."], ["Maureen", "Catches it. Yes. They're catching, yawns."],
+		["Maureen", "Four generations we've kept it asleep. Warm milk down the drains. That song on the jukebox. Because if it ever wakes up and sits up..."], ["You", "Maureen. It said sorry. It thinks it's overslept."], ["Maureen", "..."],
+		["You", "The last housekeeper. Did they go in there?"], ["Maureen", "I sent them down with a clean towel."], ["Maureen", "It was one of my good towels."], ["Maureen", "Go to bed, love. Whatever it is you're thinking of doing, you'd have to do it there anyway."]])
 
 
 func _hall3(_id: String) -> void:
@@ -357,6 +404,10 @@ func _eleven(_id: String) -> void:
 	await g.go("town", "bed", 20.0)
 
 
+## What happened to whoever had the cart before. You're asked on the third day, and again when you ought to know.
+const THEORIES := ["Room 11 ate them.", "They got a better job.", "They're still around here somewhere."]
+
+
 # ---------------------------------------------------------------- the paper, and the book
 
 func news() -> Array:
@@ -382,18 +433,18 @@ const TALK := {
 	"Maureen": {1: [[["You", "And if I don't put it right?"], ["Maureen", "Then I've got a room with a sea in it and a couple from Ohio at three."]], [["Maureen", "You've done housekeeping before? Beds, trash, bathrooms?"], ["You", "Beds, trash, bathrooms."], ["Maureen", "Lovely. This is mostly the beds."]], "Beds, love. The beds are the thing.", "If a dream follows you out, don't feed it.", "Late checkout? There was a form for it, once. It was in a drawer. I don't know where they put the drawer."], 2: ["Lovely corners on that bed. My mother would've cried. She cried at towels too.", "We don't have a hallway. I'd know. I'd have to clean it."], 3: ["Not now, love. I'm listening.", "Mind how you walk today. Softly."]},
 	"Otis": {1: ["I had a dream here once. I was the night clerk. It went on for eight hours."], 2: ["The bell rang at three. By itself. I said \"front desk\" and it said \"thank you\"."], 3: ["I'm on the last of the coffee. I can see the bottom of the cup. There's a face. It's mine."]},
 	"Nell": {1: ["I do the bookings. We're full till March, and the March after that.", "They ask for a room with a view. I say of what, and they say surprise me."], 2: ["Someone's called to book Room 11. I said we haven't got one. They said, \"I know, dear, I'm in it.\" I assume a prank."], 3: ["Nobody's called all day. It's as if everybody's waiting."]},
-	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I levelled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship."], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."]},
+	"Walt": {1: ["Washer 2's making mittens again. I've had the back off. There's nobody in there.", "Ice machine's fixed. It does ice now. It used to do bees."], 2: ["I levelled the pool on Monday. It's a slope again. I level it, it slopes. We've got a relationship.", [["Walt", "Somebody here's going around in their socks. I'm not naming names. I haven't got any."], ["You", "How can you tell?"], ["Walt", "You can always tell. Somebody's in shoes, they say good morning like they're on their way. Socks, they're STAYING."]]], 3: ["Every door in the place is a quarter inch out. All the same way. Like the floor breathed in."]},
 	"Mae": {1: ["Bev does the talking and I do the food. I put things in the food so I can get a word in."], 2: ["A pancake got away this morning. I let it go. You've got to, sometimes."], 3: ["...zzz... table four... zzz..."]},
 	"Bev": {1: ["Sit anywhere, hon. Not there. That's where the draft sits."], 2: ["You did 5, didn't you? He came in, ordered one egg, and ENJOYED it. I didn't know where to look."], 3: ["Good cups are on the floor. Step over."]},
 	"Kit": {1: ["Postcards are free if you've done something nice. I just know. It's a gift. It's a gift shop.", "Don't shake that snow globe. They've only just got it all put back."], 2: ["I sold a stuffed trout to a lady who said it looked relaxed. It's not stuffed. It's just relaxed."], 3: ["All the snow globes are snowing. I haven't touched them."]},
 	"Gil": {1: ["Twelve dollars! Local air!", "WORLD'S LARGEST PILLOW. There's a bigger one in Finland but it's not a competition. It IS a competition."], 2: ["I had a man give one back. Said it was full of somebody else's dream. I said that's EXTRA."], 3: ["I measured the pillow. It's got a dent in it, this morning. Nine feet across. Head-shaped."]},
 	"Dr. Lindqvist": {1: ["Do you dream in color? In stereo? With a coat on? There are forty pages of this, please sit."], 2: ["In. Out. I have moved my bed to the car. The car goes up and down also."], 3: ["The needles have stopped going up and down. They are going... sideways. I have been a scientist for thirty years and I would like my mother."]},
 	"Lou": {1: ["Stay on the trail. Stay off the crease. Don't yodel.", "Edge is that way. It's not going anywhere. That's what I tell people."], 2: ["Folks ask how deep it is. I dropped a pebble in, first week on the job. Something dropped it back."], 3: ["Trail's shut."]},
-	"Doris": {1: ["Whites in one, colors in two, regrets in three. Not four, dear, four's shy."], 2: ["You smell of starch and the Milky Way. Room 2? She was a love."], 3: ["All the sheets came out warm this morning. I hadn't put them in yet."]},
+	"Doris": {1: ["Whites in one, colors in two, regrets in three. Not four, dear, four's shy.", [["Doris", "There's a housekeeper's uniform here, pressed and paid for, and nobody's ever come for it. Since June, the ticket says."], ["You", "Anything in the pockets?"], ["Doris", "A boiled egg, a list of rules, and a yawn."], "She holds the pocket open. You're halfway through one yourself before you can look away."]], 2: ["You smell of starch and the Milky Way. Room 2? She was a love."], 3: ["All the sheets came out warm this morning. I hadn't put them in yet."]},
 	"Pim": {1: [[["Pim", "Did you sleep on the bus? You didn't, did you. Good. You'd know if you had."], ["Pim", "Everybody who sleeps in Yawning Gap has a dream. A BIG one. People drive for days for it. There's a gift shop!"]], "What's the scoop? If there isn't one, I've got one. It's about a goose.", "I interviewed the ice machine. It was cold."], 2: ["There's no Room 11. I counted. That's either a mistake or a STORY."], 3: ["It's not my headline. I keep telling everyone. It just came OUT."]},
 	"Mavis": {1: ["These curlers were on the pillow when I got here, dear. I thought it was a service."], 2: ["I dreamed I was younger and twice as cross. It took me right back."], 3: ["I've put my teeth in for the end of the world. Just in case it's catered."]},
 	"Leon": {1: ["Forty lengths. The pool's nine meters. It's all in the turns. It's ALL turns."], 2: ["The deep end's deeper today. I met a fellow coming up."], 3: ["I floated for an hour and it rocked me. Like a boat. Like a mother. I cried a bit. Goggles hide it."]},
-	"Flo": {1: ["I'm walking to the top of the duvet! The mesa. I mean the mesa. Why did I say duvet?"], 2: ["Nobody tells you the ground here's SOFT. I've got no blisters. I've got the opposite."], 3: ["I got halfway and it sort of... shrugged."]},
+	"Flo": {1: ["I'm walking to the top of the comforter! The mesa. I mean the mesa. Why did I say comforter?"], 2: ["Nobody tells you the ground here's SOFT. I've got no blisters. I've got the opposite."], 3: ["I got halfway and it sort of... shrugged."]},
 	"Aldo": {1: ["I got this sunburn in BED. There was a sunrise. INDOORS. Seven inches from my face!"], 2: ["I asked for a room without a sunrise. They gave me one with a SUNSET. I'm burnt on the other side."], 3: ["I'm so tired I've stopped going OW."]},
 	"June": {1: ["The haunting in my room is adequate.", "Three stars. The third is for the towels."], 2: ["Last night I was chased by a lemon. I've been chased by better."], 3: ["Something breathed on me through the floor. Politely. Four stars."]},
 	"Cal": {1: ["...zzz... no, I'm up... zzz..."], 2: ["...is it... zzz... eleven..."], 3: ["...it's... trying to get up... let it... zzz..."]},

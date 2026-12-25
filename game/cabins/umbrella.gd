@@ -99,7 +99,7 @@ func _towel(id: String) -> void:
 
 
 func _wrap(_id: String) -> void:
-	await g.talk(["You tuck them in all round. It looks like a very worried dessert.", ["The Umbrella", "That's better. That's MUCH better. I could stop like this forever."], ["The Umbrella", "..."], ["The Umbrella", "What's it like?"], ["You", "What?"], ["The Umbrella", "Wet. Everybody goes on about it."]])
+	await g.talk(["You tuck them in all around. It looks like a very worried dessert.", ["The Umbrella", "That's better. That's MUCH better. I could stop like this forever."], ["The Umbrella", "..."], ["The Umbrella", "What's it like?"], ["You", "What?"], ["The Umbrella", "Wet. Everybody goes on about it."]])
 	var i := await g.ask("The Umbrella", "Is it awful?", ["\"It's just cold, and then it's funny.\"", "\"It's what you're for.\"", "\"I got it up my sleeve. I'm all right.\""])
 	await g.talk([["The Umbrella", ["FUNNY? Nobody said it was funny.", "I know. I KNOW it is. That's what's so frightening.", "It was UP your SLEEVE? And you came BACK?"][i]], ["The Umbrella", "I'm not saying I will. I'm saying, one corner. One day. In a drizzle."]])
 
@@ -112,7 +112,7 @@ func _owner(id: String) -> void:
 	match id:
 		"@The Sofa": await g.talk([["The Sofa", "It's mine. I had it down the back. I've got eleven down there, and a man called Keith."], ["You", "Would you use it?"], ["The Sofa", "USE it? No, no. I'd HAVE it."]])
 		"@The Clerk": await g.talk([["The Clerk", "Umbrella, one, red, unopened. I have a form."], ["You", "What happens to it if it's yours?"], ["The Clerk", "It goes on a shelf. Between a glove and another glove. It'd be perfectly safe. Nothing's ever happened to anything on that shelf."]])
-		_: await g.talk([["A Drop", "I don't own it. I've never owned anything. I'm a drop."], ["You", "Then why have you come?"], ["A Drop", "I was going to land on it. It was my turn. I was on my way DOWN, and I saw it, all rolled up, and it was shaking."], ["A Drop", "So I turned round. And everybody else turned round behind me."],
+		_: await g.talk([["A Drop", "I don't own it. I've never owned anything. I'm a drop."], ["You", "Then why have you come?"], ["A Drop", "I was going to land on it. It was my turn. I was on my way DOWN, and I saw it, all rolled up, and it was shaking."], ["A Drop", "So I turned around. And everybody else turned around behind me."],
 			["You", "That's why it's raining up?"], ["A Drop", "It seemed rude not to."]])
 
 
@@ -137,7 +137,7 @@ func _loose() -> void:
 
 
 func _caught(_id: String) -> void:
-	await g.talk([["A Drop", "Is she ready? She doesn't have to. We can go round again."], ["A Drop", "We've been round four hundred million times. We don't mind."]])
+	await g.talk([["A Drop", "Is she ready? She doesn't have to. We can go around again."], ["A Drop", "We've been around four hundred million times. We don't mind."]])
 
 
 func _open(_id: String) -> void:
@@ -164,9 +164,9 @@ func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}
 
 
 func chats(v: int) -> Array:
-	var l := ["There's a sprinkler by the lobby. I can hear it. It's going round. It's coming round AGAIN.", "I like it here. It never rains. Do you think it's going to rain? That one looks like it means something."]
+	var l := ["There's a sprinkler by the lobby. I can hear it. It's going around. It's coming around AGAIN.", "I like it here. It never rains. Do you think it's going to rain? That one looks like it means something."]
 	if v > 1: l.append("Aldo came by with his cloud. We didn't speak. We both knew.")
-	if v > 2: l = ["Stand under me! It's shady! I do SHADE! I never even knew I did shade!", "Dotty had her lunch under me. She said it was like eating in a cathedral.", "It rained a bit on the north road. There was somebody sat out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He'd not moved all night, so as not to wake them. I thought, oh, he's one of US."]
+	if v > 2: l = ["Stand under me! It's shady! I do SHADE! I never even knew I did shade!", "Dotty had her lunch under me. She said it was like eating in a cathedral.", "It rained a bit on the north road. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He'd not moved all night, so as not to wake them. I thought, oh, he's one of US."]
 	return l
 
 

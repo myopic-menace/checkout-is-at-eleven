@@ -27,7 +27,7 @@ const MOST := 4 # any more, and there'd be no town
 const OUT := {
 	"breakfast": ["small", "BREAKFAST GETS OUT. TOWN ASKED TO BRING A PLATE.", ["There's a pancake on my car. It's not ON my car. It's PARKED.", "I had a slice of the street. It wanted salt."]],
 	"dog": ["quick", "EVERYTHING SMELLS AMAZING, SAYS EVERYBODY, SUDDENLY.", ["I chased a van. I don't know what I'd have done if I'd got it.", "Somebody told me I was good. I've been thinking about it all day."]],
-	"laundry": ["float", "NIGHT SKY FOUND ON LAWN, STILL DAMP.", ["I've got the Plow on my washing line.", "I'm a bit lighter over there. I weighed myself. I weighed the scales as well."]],
+	"laundry": ["float", "NIGHT SKY FOUND ON LAWN, STILL DAMP.", ["I've got the Plow on my clothesline.", "I'm a bit lighter over there. I weighed myself. I weighed the scales as well."]],
 	"luggage": ["drift", "ALL TOWN NOW BOARDING.", ["I stood still for a minute, and I'd gone to the diner.", "My name's been called. It said it was the final call. It was only lunch."]],
 	"phones": ["", "IT'S FOR YOU, SAYS TREE.", ["I picked up a mushroom, and it was my dentist.", "It rings once, and then it thinks better of it. I know how it feels."]],
 	"opera": ["", "MAN BUYS STAMP TO STANDING OVATION.", ["I dropped a spoon and got three curtain calls.", "I went to say good morning, and there was an orchestra UNDER it."]],
@@ -36,7 +36,7 @@ const OUT := {
 	"jelly": ["hop", "STREET SETS NICELY.", ["I tripped, and it was the best part of my week.", "The curb told me a joke. I've been laughing since Tuesday. It's still Tuesday."]],
 	"mountain": ["wind", "SUMMIT REACHED, NEXT TO DINER.", ["I've planted a flag on the curb. Somebody has to be first.", "It's a bit of a climb to the mailbox. The view's worth it."]],
 	"gameshow": ["", "LOCAL WOMAN WINS CAR, WAS HER CAR.", ["I got asked the capital of Peru. I only wanted to cross the road.", "I've won a year's supply of something. It wouldn't say what. It winked."]],
-	"roller": ["ice", "NOBODY IN TOWN CAN STOP.", ["I went for a sit-down, and I'm still going for it.", "I've been round the block nine times. I live over there."]],
+	"roller": ["ice", "NOBODY IN TOWN CAN STOP.", ["I went for a sit-down, and I'm still going for it.", "I've been around the block nine times. I live over there."]],
 	"library": ["", "SILENCE FALLS, IS SHELVED UNDER S.", ["I got shushed. In my own garden. By a cliff.", "I've borrowed a cloud. It's due back on the fourth."]],
 	"choir": ["", "MESA FLAT, HUM NEIGHBORS.", ["I had a sneeze coming, and it came out in B minor.", "They're doing the one that goes hm hm hmmm. I did the low bit."]],
 	"quarry": ["small", "EVERYBODY WHISPERING. NOBODY KNOWS WHY.", ["(whispering) I don't know why I'm whispering.", "(whispering) There's a cushion watching the shop. It hasn't blinked."]],
@@ -52,11 +52,11 @@ const OUT := {
 	"balloon": ["float", "HEADLINE DRIFTS OVER TOWN. DETAILS TO FOLLOW, SLOWLY.", ["I read the news today. I had to jump for it.", "There was a jam on Main Street. It was all balloons. They were very polite about it."]],
 	"lift": ["hop", "SMALL TOWN NOW HAS FOUR FLOORS, NO STAIRS.", ["I leaned on a tree, and it said \"going up\".", "I said good morning to a fella, and the doors shut on him. There weren't any doors."]],
 	"museum": ["small", "TOWN DECLARED MUSEUM. NOTHING CHANGED.", ["There's a card by my car. It says \"Car\". It says when.", "I stood still too long, and somebody read about me."]],
-	"beacon": ["slow", "FOG LIFTS, LOOKS ROUND, SITS BACK DOWN.", ["A light went over me. I felt very seen. Then it went over a mailbox.", "I gave a moth directions. It didn't want directions. It wanted the porch."]],
+	"beacon": ["slow", "FOG LIFTS, LOOKS AROUND, SITS BACK DOWN.", ["A light went over me. I felt very seen. Then it went over a mailbox.", "I gave a moth directions. It didn't want directions. It wanted the porch."]],
 	"china": ["slow", "WHOLE TOWN ON TIPTOE.", ["I walked across there with my elbows in. I've never broken anything, and I'm not starting with a street.", "I trod on a saucer. I said sorry. I said sorry to a SAUCER."]],
 	"bag": ["slow", "LAWN UNZIPPED. WARM INSIDE.", ["I only sat down on it for a minute. It did itself up.", "The road's gone all quilted. I've never parked so gently."]]}
 ## For any dream nobody's written about yet, and for when there's more than one.
-const ANY := ["It's very nice, whatever it is. It's got its feet on my lawn.", "Somebody's dream is out. I'm not complaining. I've had my photo taken with it.", "You'll want to walk that back to bed, love. Or not. It's company.", "I went round it. Then I went back and went through it. You would, wouldn't you?"]
+const ANY := ["It's very nice, whatever it is. It's got its feet on my lawn.", "Somebody's dream is out. I'm not complaining. I've had my photo taken with it.", "You'll want to walk that back to bed, love. Or not. It's company.", "I went around it. Then I went back and went through it. You would, wouldn't you?"]
 const BOTH := ["There's two of them now, and they've got on. That's never good.", "I can't tell where one stops. I asked. Neither can they.", "It was a dream about one thing. Now it's a dream about an argument between two things."]
 const FEELS := {"small": "It's got bigger. No. You've got smaller.", "big": "Everything's come down to about your knees.", "quick": "Your shoes know something you don't.", "ice": "The road's been polished.", "wind": "There's a draft, outdoors.", "float": "Your feet aren't pressing very hard.", "hop": "The ground's got a spring in it.", "drift": "You're standing still. You're standing still over there, now.", "slow": "You feel as if there's plenty of time."}
 const STUCK := [["It's in my HAIR. Is it in my hair? It feels as if it's in my hair.", "You pull. There's a pop. It wasn't even holding on."], ["It followed me home. I've given it a name. You'd better take it, before I give it a room.", "It goes quietly. It waves. They both wave."], ["I sat on it. Then it sat on me. We've come to an arrangement.", "You break up the arrangement."], ["Don't laugh. It's on my back, isn't it? People have been so POLITE.", "It was on their back. It had a hat on."], ["It asked me for directions, and I gave it some, and here we both are.", "You tell it left, then left, then left again. It thanks you both."], ["I've been standing here since nine. I don't want to wake it.", "You lift it off, asleep. It snuffles."]]
@@ -116,7 +116,7 @@ func hint() -> String:
 func still() -> String:
 	if all().is_empty(): return ""
 	var q: Dictionary = all()[0]
-	return "%s's dream is still out, round %s." % [s.dreams[q.key].own, AREAS[int(q.area)][0]] if all().size() == 1 else "There are %d dreams still out. They're on the map." % all().size()
+	return "%s's dream is still out, around %s." % [s.dreams[q.key].own, AREAS[int(q.area)][0]] if all().size() == 1 else "There are %d dreams still out. They're on the map." % all().size()
 
 
 ## It's out. `q` is one of today's rooms, and nobody has to clean that one any more.
@@ -144,7 +144,7 @@ func spill(q: Dictionary, quietly := false) -> void:
 	s.town.settle()
 	g.cam(middle(e), g.home_zoom() * 1.25)
 	await g.wait(1.5)
-	await g.talk(["Room %d's door bulges, and says \"excuse me\", and %s comes out." % [int(q.room), _the(called(e))], "It's settled round %s. It looks comfortable." % AREAS[int(e.area)][0]] if not G.did("told_out") else ["%s is out. It's gone and sat down round %s." % [_up(_the(called(e))), AREAS[int(e.area)][0]]])
+	await g.talk(["Room %d's door bulges, and says \"excuse me\", and %s comes out." % [int(q.room), _the(called(e))], "It's settled around %s. It looks comfortable." % AREAS[int(e.area)][0]] if not G.did("told_out") else ["%s is out. It's gone and sat down around %s." % [_up(_the(called(e))), AREAS[int(e.area)][0]]])
 	if not G.did("told_out"):
 		G.done("told_out")
 		await g.talk([["Maureen", "That's what happens when a room's left, love. No harm done. People like a look at one, and they tip."], ["Maureen", "But they grow, and if there's two of them, they'll find each other. %s is in the middle of it, fast asleep. Have a word when you want it back in bed." % s.dreams[e.key].own]])
@@ -185,7 +185,7 @@ func morning() -> void:
 			q.erase("new")
 			g.cam(middle(q), g.home_zoom() * 1.3)
 			await g.wait(1.2)
-			await g.talk(["%s and %s met in the night." % [_up(_the(s.dreams[q.key].called)), _the(s.dreams[q["with"]].called)], "It's %s now. It's round %s, and it's very pleased with itself." % [_the(called(q)), AREAS[int(q.area)][0]]])
+			await g.talk(["%s and %s met in the night." % [_up(_the(s.dreams[q.key].called)), _the(s.dreams[q["with"]].called)], "It's %s now. It's around %s, and it's very pleased with itself." % [_the(called(q)), AREAS[int(q.area)][0]]])
 			g.cam_back()
 	some = minf(snappedf(some, 0.25), 14.0)
 	g.tip(some)
@@ -392,7 +392,7 @@ func ways() -> Array:
 
 
 func notes() -> Array:
-	var out := all().map(func(q: Dictionary) -> Array: return ["%s is out, round %s" % [_up(_the(called(q))), AREAS[int(q.area)][0]], false])
+	var out := all().map(func(q: Dictionary) -> Array: return ["%s is out, around %s" % [_up(_the(called(q))), AREAS[int(q.area)][0]], false])
 	if int(G.flags.get("put_back", 0)) > 0: out.append(["Dreams walked back to bed: %d" % int(G.flags.put_back), true])
 	return out
 

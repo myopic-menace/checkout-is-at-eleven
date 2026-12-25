@@ -116,7 +116,7 @@ func _ticket(id: String) -> void:
 	await g.talk({"sheep1": ["Its ticket says ONE.", "It's framed. It'd like you to know it's always first."],
 		"sheep2": ["Its ticket says TWO. It's in a straw hat. It's going to a wedding.", ["Sheep 2", "It's ONE'S wedding. It's always about One."]],
 		"sheep3": ["This one has jumped the sofa eleven times since you came in.", ["Sheep 3", "It's a fence. Don't tell me it's a sofa. I've trained."]],
-		"sheep4": ["It hasn't got a ticket. It's got a note from Three."],
+		"sheep4": ["It hasn't got a ticket. It's got a note from Three.", "It's found one on the floor, if that's any help. HOUSEKEEPING, ONE WAY. It's been punched. It's not yours."],
 		"sheep5": ["Its ticket says FIVE, and then, in small letters, AND THAT'S USUALLY IT.", ["Sheep 5", "They drop off about here, mostly. I've never met Six. I've heard of Six."], ["You", "How many of you are there?"], ["Sheep 5", "There's a story about an ELEVEN."], ["Sheep 5", "But that's just what you tell lambs."]]}[id])
 
 
@@ -146,7 +146,7 @@ func _fire(_id: String) -> void:
 
 
 func _driver(_id: String) -> void:
-	await g.talk([["The Eleventh Sheep", "Are you a passenger? Passengers aren't allowed up here. I don't know. Nobody's ever come."], "It's got a hat on that says DRIVER. The hat's upside down. The ticket round its neck says ELEVEN.", ["You", "You're Eleven."],
+	await g.talk([["The Eleventh Sheep", "Are you a passenger? Passengers aren't allowed up here. I don't know. Nobody's ever come."], "It's got a hat on that says DRIVER. The hat's upside down. The ticket around its neck says ELEVEN.", ["You", "You're Eleven."],
 		["The Eleventh Sheep", "You've HEARD of me?"], ["The Eleventh Sheep", "I wait, you know. Every night. I get up on the fence and I do my stretches. One, two, three, and by six or seven they're always snoring."], ["The Eleventh Sheep", "I've never jumped. Not once. So I came and drove the train. It's the last job before you get to the end."],
 		["You", "Do you know which stop is Dotty's?"], ["The Eleventh Sheep", "Oh yes. It's the one just after me."], ["You", "...Come on. Bring your hat."]])
 

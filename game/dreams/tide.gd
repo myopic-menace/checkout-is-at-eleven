@@ -59,7 +59,7 @@ func build() -> void:
 	sock(104.0, 55.4)
 	lines = {"@Leon": [[["Leon", "I keep hearing it. Then it's just me, breathing out."]]], "@The Whale": [[["The Whale", "Good. Evening."], "It takes her a minute and a half."]],
 		"bigchair": [["The place card says 11. The chair's as tall as a house, and it's been dusted.", ["You", "Who's this one for, Leon?"], ["Leon", "I don't know. I counted the chairs twice. I never laid that one."]], ["Whoever it is, they're late. The napkin's been folded into a small, worried swan."]],
-		"plug": ["It's a bath plug. It's as big as a car. The chain goes up, and up, and it's round somebody's tail."]}
+		"plug": ["It's a bath plug. It's as big as a car. The chain goes up, and up, and it's around somebody's tail."]}
 	fixes = {"@Leon": {"duster": [["Leon", "Is there sand on me? There's sand on me. Thank you."]], "spray": [["Leon", "Ahh. That's the wettest I've been all night."]]}}
 	_in = 0.0
 
@@ -92,7 +92,7 @@ func _leon(_id: String) -> void:
 	g.cam(Vector3(40, 3, 24), 44.0)
 	await g.talk(["Room 4 has a bath mat and no bath. Tonight it's got a coast.", "There's a table. It starts at your feet, and it goes to where the sun is."])
 	g.cam_back()
-	await g.talk([["Leon", "Mind the wet sand. No. That's the thing. It isn't."], ["Leon", "I did forty lengths of the sea, and I touched the far side, and when I turned round it had GONE."], ["You", "Who's the table for?"],
+	await g.talk([["Leon", "Mind the wet sand. No. That's the thing. It isn't."], ["Leon", "I did forty lengths of the sea, and I touched the far side, and when I turned around it had GONE."], ["You", "Who's the table for?"],
 		["Leon", "Everybody I ever swam past. There's a lot. I thought I'd have them all to supper and say sorry for the splashing."], ["Leon", "It's laid for two hundred and eighty-eight. Nobody's come."], ["You", "Did they write back?"], ["Leon", "I don't know. I was doing lengths."], "There are three paper boats on the sand. They're made of letters. Nobody's unfolded them."])
 
 
@@ -114,7 +114,7 @@ func _press(id: String) -> void:
 func _whale(_id: String) -> void:
 	Sound.play("whale")
 	g.cam(Vector3(16, 8, 11), 34.0)
-	await g.talk([["The Whale", "Hello."], ["The Whale", "I came. For supper."], ["The Whale", "I was. Early."], ["You", "There's a chain round your tail."], ["The Whale", "Yes. I came. In a hurry. I caught it. On the way past."], ["You", "That's the PLUG. You pulled out the SEA."],
+	await g.talk([["The Whale", "Hello."], ["The Whale", "I came. For supper."], ["The Whale", "I was. Early."], ["You", "There's a chain around your tail."], ["The Whale", "Yes. I came. In a hurry. I caught it. On the way past."], ["You", "That's the PLUG. You pulled out the SEA."],
 		["The Whale", "I did. Wonder."], ["The Whale", "And then. I was the only one here. And everybody. Was looking. At where I'd sat."], ["The Whale", "So I have been. Holding very still."], ["You", "How long?"], ["The Whale", "Since Thursday."]])
 	g.cam_back()
 	await g.talk(["She's dry as a sofa. You couldn't shift her with a tractor."])

@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs] [--house] [--visitors] [--nights] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs [--fires]] [--house] [--visitors] [--nights] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
 ## Just the motel: --sandbox=which way of starting [--rules=a,b] [--trouble=kind] --rounds=days
 ## The rooms after the story, with the jobs picked for them: --jobs=hide,order,steady
 
@@ -29,6 +29,7 @@ var watch := false # keeps an eye out for anybody standing in anybody else
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
 var visits := 0 # how many times to do every cabin, and nothing else
+var favors := "" # one of the small stories in town, or all of them, a day at a time, and nothing else
 var repairs := false # everything on Walt's list, then everything it brings, and nothing else
 var house := false # everything in the catalogue, and all that goes on between people, and nothing else
 var cats := false # all five, everywhere they get to
@@ -70,6 +71,7 @@ func _ready() -> void:
 		if a == "--quick": extras = false
 		if a.begins_with("--cabins="): visits = int(a.get_slice("=", 1))
 		if a == "--repairs": repairs = true
+		if a.begins_with("--favors"): favors = a.get_slice("=", 1).get_slice(":", 0) if "=" in a else "all" # pim:3 is from partway through
 		if a == "--regulars": regulars = true
 		if a == "--house": house = true
 		if a == "--visitors": visitors = true
@@ -171,6 +173,15 @@ func day_over(date: String, q: Dictionary, sum: int, in_time: int) -> void:
 	g.story.rounds.day.begin(OneDay.date_of(OneDay.number(date) + 1))
 
 
+## It waits, and it goes on, and it starts again in the morning. It never goes back.
+var _was := [0, 0.0, 0.0]
+func _clock() -> void:
+	if not g or not g.playing or g.ui.black.color.a > 0.05: return
+	var day := G.day + int(G.flags.get("rested", 0))
+	if day == _was[0] and G.seconds >= _was[2] and G.hour < _was[1] - 0.01: print("CLOCK BACK at %s in %s: %.2f after %.2f" % [G.step_id, G.place, G.hour, _was[1]])
+	_was = [day, G.hour, G.seconds]
+
+
 func fail(why: String) -> void:
 	print("ROBOT FAILED at ", G.step_id, " in ", G.place, " at ", g.you.position if g.you else "", " aiming for ", aim, " at ", g.place.things.get(aim, {}).get("at"), ": ", why, ". ROUTE ", g.route, " BUSY ", g.busy, " OVER ", g.ui.over.get_child_count(), " NOW ", g.story.now.get("id"), " BOT ", g.story.now.bot.call() if g.story.now.has("bot") else null, " WALK ", g.story.rounds.loose._walk, " BIG ", g.story.rounds.loose._herd,  g.story.rounds.loose._herd.position if is_instance_valid(g.story.rounds.loose._herd) else null, " NEAR ", g.place.stood.filter(func(q: Array) -> bool: return q[1].distance_to(g.you.position) < 3.0) if g.you else [])
 	var c := g.story.rounds.chase
@@ -192,7 +203,7 @@ func heard(who: String, text: String) -> void:
 	if text.contains("\u2014") or text.contains("\u2013"): print("DASH: ", text)
 	if text.length() > 330: print("LONG: ", text)
 	if who != "You" and Art.face(who, "") == null and not Cast.THINGS.has(who) and not Cast.LOOKS.has(who) and not who in ["The Salt", "The Pepper", "The Phone", "Room 11", "The Whale"]: print("NOBODY CALLED: ", who)
-	if film != "" and lines % 9 == 1: await snap("say")
+	if film != "" and (lines % 9 == 1 or favors != ""): await snap("say")
 	else: await get_tree().process_frame
 
 
@@ -265,6 +276,7 @@ func _same(was: Dictionary, now: Dictionary) -> void:
 
 
 func _process(dt: float) -> void:
+	_clock()
 	if last != G.step_id and g.story.running:
 		last = G.step_id
 		stuck = 0.0
@@ -295,6 +307,9 @@ func _process(dt: float) -> void:
 	var st: Dictionary = g.story.now
 	if st.id == until or st.id == "rest" and not extras and rounds == 0 and not nights: return done()
 	if visits > 0 and G.place == "town": return _stays()
+	if favors != "":
+		_favors()
+		return
 	if repairs:
 		_repairs()
 		return
@@ -341,9 +356,65 @@ func _stays() -> void:
 	done()
 
 
+## What people have got going on. When there's nothing to be done till dark, it's dark, and then it's the day after.
+func _favors() -> void:
+	var f := g.story.favors
+	if not tried.has("lost"):
+		tried["lost"] = true
+		for k: String in Keeps.LOST: G.done("back_" + k)
+		if favors != "all": for k: String in Favors.ALL: if k != favors: G.flags.get_or_add("favors", {})[k] = {"n": 99}
+		if favors in ["walt", "moose", "all"]:
+			for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+			G.flags.get_or_add("favors", {})["halt"] = {"n": 99} # it's open already
+		G.save()
+		f.again()
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--favors=") and ":" in a and not tried.has("partway"):
+			tried["partway"] = true
+			G.flags.favors[favors] = {"n": int(a.get_slice(":", 1)), "day": 0}
+			G.save()
+			f.again()
+	var one := func(id: String) -> bool: return favors == "all" or id == favors
+	var l := f.jobs()
+	for k: Favor in f.going(): if k.hidden() and not k.waiting(): l.append({"id": "fav_" + k.key, "at": k.left()[0], "goal": "(it has to work that out)"})
+	for q: Dictionary in l:
+		if one.call(q.id.get_slice("_", 1)):
+			var is_: String = q.id + str(f.of(q.id.get_slice("_", 1)).n())
+			if not tried.has(is_):
+				tried[is_] = true
+				uses = 0
+				stuck = 0.0
+				print("FAVOR ", q.id, ": ", q.goal)
+				if reload: # out, and back in again
+					g._leave_place()
+					g.begin(true)
+					return
+			_use(q.at)
+			return
+	if Favors.ALL.keys().all(func(k: String) -> bool: return f.of(k).over() or not one.call(k)): return done()
+	if tried.get("days", 0) > 60: return fail("nobody's got anything: %s" % [G.flags.get("favors")])
+	if G.hour < 18.5: G.hour = 21.0
+	else:
+		G.hour = 9.0
+		G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+		tried["days"] = tried.get("days", 0) + 1
+	f.again()
+
+
 func _repairs() -> void:
 	set_process(false)
 	var f := g.story.fixup
+	if "--fires" in OS.get_cmdline_user_args(): # only what's told round it
+		for k: String in Fixup.JOBS: G.flags.get_or_add("fixed", {})[k] = true
+		await f.rebuild(Fixup.JOBS.fire[5])
+		for q: Dictionary in G.flags.get("rooms", []): q.done = true # nobody sits down with rooms still to do
+		G.hour = 21.0
+		for i in 16: # every story there is, and what comes of yours
+			G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
+			await f._fire()
+			if film != "": await snap("fire")
+		if not G.flags.get("yarn", {}).get("n", 0) == 7: return fail("the story round the fire never came back (%s, %s)" % [G.flags.get("yarn"), G.flags.get("rested")])
+		return done()
 	await f.walt()
 	for k: String in Fixup.JOBS:
 		G.tips = Fixup.JOBS[k][1]
@@ -411,11 +482,25 @@ func _in_town() -> bool:
 	return false
 
 
-## Every cat, in every place it might be, and the one in every dream. They've all got to be got to.
+## How often there's one about, and then every cat in every place it might be, and one in every dream. They've all got to be got to.
 func _cats() -> void:
 	set_process(false)
 	var l := g.story.cats
 	var where := {}
+	var out := {}
+	var days := 0
+	for day in 200: # not often, and never two at once
+		G.flags["rested"] = day
+		for h: float in [9.0, 14.0, 20.0]:
+			G.hour = h
+			l.settle()
+			if l.here().size() > 1: return fail("%d cats at once" % l.here().size())
+			for c: Dictionary in l.here(): out[c.k] = true
+		days += int(l.today()[1] != "")
+	if days < 90 or days > 150 or out.size() < 5: return fail("cats on %d days in 200, %s" % [days, out.keys()])
+	G.flags.erase("cat_day")
+	Cats.every = true
+	g.story.town._part = ""
 	for day in 24:
 		G.flags["rested"] = day
 		G.hour = [9.0, 14.0, 20.0][day % 3]
@@ -433,6 +518,17 @@ func _cats() -> void:
 			if day % 6 == 0: print("CAT ", k, " ", g.story.cats.here().map(func(c: Dictionary) -> String: return "%s %s %s" % [c.k, c.n.pose, c.n.position.snappedf(0.1)]))
 	print("SPOTS ", where.size(), " ", where.keys())
 	if l.known() != 5: return fail("not all of them")
+	Cats.every = false
+	G.flags.erase("cat_bed")
+	var beds := 0
+	for day in 24:
+		G.flags["rested"] = day
+		G.hour = 20.0
+		l.settle()
+		if l.here().size() == 5: beds += 1
+		elif l.here().size() > 1: return fail("%d cats of an evening" % l.here().size())
+	if beds != 4: return fail("all five on the bed %d evenings in 24" % beds)
+	Cats.every = true
 	for day in 12: # the van comes and goes
 		G.flags["rested"] = day
 		G.hour = 14.0
@@ -456,7 +552,6 @@ func _cats() -> void:
 		for i in 60: await get_tree().process_frame
 		await g.use("kitty_" + c.k)
 		for i in 120: await get_tree().process_frame
-		if not l.here().any(func(q: Dictionary) -> bool: return q.k == "Ash"): print("NO ASH in ", key)
 	print("NO CAT in ", none)
 	if none != ["eleven"]: return fail("somebody hasn't got a cat")
 	done()
@@ -500,6 +595,12 @@ func _house() -> void:
 				if G.flags.has("note"): await g.story.town.chat(t.named(G.flags.note.to))
 		for who: String in Tempers.TELLERS: await t.chat(who)
 		await g.use("strings")
+		if night % 7 == 2 and night > 6 and t.on(): # what came of the labels, both ways
+			var l := t.all().filter(func(q: Dictionary) -> bool: return not t._stays(q))
+			if not l.is_empty():
+				G.flags["bags"] = {"a": l[0].a, "b": l[0].b, "how": 1 + night / 7 % 2, "kind": t.kind(l[0]), "over": 5, "day": 0}
+				await t.chat("Nell")
+				if not G.flags.bags.has("back"): return fail("nobody asked Nell about the suitcases")
 		if night % 7 == 6: await t.sum_up()
 	print("TIES ", seen, " known ", G.flags.between.known.size(), " past ", G.flags.between.past.size())
 	done()

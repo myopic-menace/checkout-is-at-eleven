@@ -109,7 +109,7 @@ func tick(dt: float) -> void:
 
 func _iggy(_id: String) -> void:
 	g.cam(Vector3(34, 5, 24), 46.0)
-	await g.talk(["The lamps turn round to look at you. They're all in evening shades."])
+	await g.talk(["The lamps turn around to look at you. They're all in evening shades."])
 	g.cam_back()
 	await g.talk([["Iggy", "You're the understudy. Tell me you're the understudy."], ["You", "I'm the housekeeper."], ["Iggy", "We've ALL been the housekeeper, darling, it's a lovely part. Listen. There are two hundred people out there."], ["You", "They're lamps."], ["Iggy", "They're CRITICS. The curtain's up, the sea's on, and I don't know the play. I've never known the play. I've had this dream every night for thirty-one years."],
 		["You", "What usually happens?"], ["Iggy", "I open my mouth, and I look down, and I'm not wearing any pants. And then I wake up. EVERY time."], ["You", "You're wearing them now."], ["Iggy", "...So I am. Oh, that's NEW. Go and ask the Prompter what we're in. Quick, before they wear off."]])
@@ -226,7 +226,7 @@ func _second(_id: String) -> void:
 	await g.talk(["He gets dressed behind the sea. There's a good deal of splashing."])
 	gone("wave0")
 	await g.talk([["Iggy", "I've never been this far. What's out here?"], ["You", "Nobody knows. That's why they've still got their coats on."], ["Iggy", "The Duke only comes with the one half. I haven't got a second half. There's only me."],
-		"In row C, somebody unwraps a sandwich, very, very quietly.", ["The Prompter", "Then give them HIM, you great pudding. And get a LIGHT on it!"]])
+		"In row C, somebody unwraps a sandwich, very, very quietly.", ["The Prompter", "Then give them HIM, you great goose. And get a LIGHT on it!"]])
 	await g.play(Small.Spot.new({"lines": ["He's taken the hat off.", "He's telling them about the bus he came on.", "He's telling them about his landlady's soup.", "He's doing all the voices. One of them's the soup.", "He's stopped doing voices.", "He's just standing there, and they're all leaning in."]}))
 	await g.talk([["Iggy", "..."], ["Iggy", "All these years, I thought they came to watch me get it wrong."], ["You", "They came to see how it ends."], ["Iggy", "Well, so did I!"]])
 	await _say_it(LAST, ig)

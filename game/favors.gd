@@ -1,0 +1,116 @@
+class_name Favors
+extends RefCounted
+## What the people in town have got going on: small stories in a few steps each, beside the main one and after it. None of them has to
+## be done. A new one's only offered when nobody else is halfway through offering you theirs, and they all wait for as long as it takes.
+## The words and the steps are in favors/, one file each.
+
+## In the order they're offered.
+const ALL := {"halt": "res://favors/halt.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "gnome": "res://favors/gnome.gd", "mavis": "res://favors/mavis.gd", "corners": "res://favors/corners.gd", "globe": "res://favors/globe.gd", "moose": "res://favors/moose.gd", "dotty": "res://favors/dotty.gd", "sol": "res://favors/sol.gd", "reggie": "res://favors/reggie.gd", "walt": "res://favors/walt.gd", "flo": "res://favors/flo.gd"}
+
+var g: Game:
+	set(to):
+		g = to
+		for f: Favor in _all.values(): f.g = to
+var s: Story:
+	set(to):
+		s = to
+		for f: Favor in _all.values(): f.s = to
+var _all := {}
+
+
+func _init() -> void:
+	for k: String in ALL:
+		_all[k] = load(ALL[k]).new()
+		_all[k].key = k
+		_all[k].all = self
+
+
+func of(k: String) -> Favor: return _all[k]
+
+
+## Whether there's time for any of it: nothing's running, nobody's asleep in it, and it's the town as it is in the story.
+func on() -> bool:
+	return s != null and G.place == "town" and s.town.p != null and s.fixup.quiet() and not s.rounds.sandbox.on() and not s.rounds.day.on() and not s.nights.on()
+
+
+const LATER := "Somebody in town has got something to show you. It'll keep till tomorrow. You look like a person who's had a day"
+
+
+## The ones there's something to do in, and one more that hasn't begun.
+func going() -> Array:
+	if not on(): return []
+	var out: Array = _all.values().filter(func(f: Favor) -> bool: return f.n() > 0 and not f.over())
+	for f: Favor in _all.values():
+		if f.n() == 0 and f.opens() and f.left().any(func(id: String) -> bool: return s.town.p.things.has(id)): # and whoever it is has to be in town
+			if f.brief or out.all(func(q: Favor) -> bool: return q.waiting() and not q.full()): out.append(f) # one thing at a time
+			if f.brief: continue
+			break
+	return out
+
+
+## Dark enough for somebody up to something. Once the day's rooms are done it can be, any time you like.
+func dark() -> bool: return G.hour >= 18.5 or resting()
+func resting() -> bool: return G.step_id == "rest" and s.rounds.doors() == ["yourbed"]
+## How many have come to an end since this morning, and how many there's room for.
+const MOST := 2
+func ended() -> int: return int(G.flags.get("fav_ends", [0, 0])[1]) if int(G.flags.get("fav_ends", [0, 0])[0]) == today() else 0
+func today() -> int: return G.day * 1000 + int(G.flags.get("rested", 0))
+
+
+## [{id, at, goal}], for the pink arrows and for the notes
+func jobs() -> Array:
+	var out := []
+	for f: Favor in going():
+		if f.waiting() or f.hidden(): continue
+		for id: String in f.left():
+			if s.town.p.things.has(id): out.append({"id": "fav_%s_%s" % [f.key, id], "at": id, "goal": f.goal(id)})
+	return out
+
+
+## What can't be done just now, and why not.
+func notes() -> Array:
+	var out := []
+	for f: Favor in going(): out += [[f.now().wait if f.not_yet() else LATER, false]] if f.waiting() else f.notes()
+	while out.count([LATER, false]) > 1: out.erase([LATER, false])
+	return out
+
+
+func past() -> Array: return _all.values().filter(func(f: Favor) -> bool: return f.over()).map(func(f: Favor) -> Array: return [f.done_, true])
+
+
+func chat(who: String) -> bool: return await use("@" + who)
+
+
+func use(id: String) -> bool:
+	if not on(): return false
+	for f: Favor in going():
+		if f.waiting() or not id in f.left(): continue
+		await f.now().do.call(id)
+		return true
+	for f: Favor in _all.values():
+		if await f.pressed(id): return true
+	return false
+
+
+func guests(extra: Dictionary) -> void:
+	if not on(): return
+	for f: Favor in _all.values(): if f.n() > 0: f.guests(extra)
+
+
+func dress() -> void:
+	for f: Favor in _all.values(): f.clean()
+	if not on(): return
+	for f: Favor in _all.values(): if f.n() > 0 or f.early(): f.dress()
+
+
+func news() -> Array:
+	for f: Favor in _all.values():
+		var l := f.news()
+		if not l.is_empty(): return l
+	return []
+
+
+## Everybody back where they'd be, and whatever's been put out.
+func again() -> void:
+	s.town._part = ""
+	s.town.settle()

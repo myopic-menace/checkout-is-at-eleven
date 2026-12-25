@@ -35,7 +35,18 @@ func _faces(dt: float) -> void:
 	print("LOOK ", G.step_id, " ", G.place, ": ", k, " at ", at.snappedf(0.01), ", ", snappedf(g._face_of(n).distance_to(g.stage.focus), 0.1), " m off")
 
 
+## Nobody's left in the dark, whether they're being talked to or not.
+var _dark := 0.0
+func _lights(dt: float) -> void:
+	if not g.playing or g.ui.black.color.a < 0.9 or g.ui.view.texture != null or not (g.ui.talk.visible or g.busy == 0): _dark = 0.0
+	else: _dark += dt
+	if _dark < 3.0 or said.has(G.step_id + "dark"): return
+	said[G.step_id + "dark"] = true
+	print("LOOK ", G.step_id, " ", G.place, ": it's pitch dark, saying \"", g.ui.talk_text.text.left(60) if g.ui.talk.visible else "", "\"")
+
+
 func _process(dt: float) -> void:
+	_lights(dt)
 	var l: Array = Mini.noted if Mini.noted != null else []
 	Mini.noted = []
 	var now := {}

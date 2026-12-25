@@ -90,7 +90,7 @@ func _table(_id: String) -> void:
 
 
 func _hello1(_id: String) -> void:
-	await g.talk([["Tuesday", "I've got a seat now! It's a chair. It was always there. But I'm IN it."], ["Tuesday", "Only they've started going round the table, saying what they've done. Saturday did weddings. Sunday did the whole of rest. And it got to me, and I said \"trash\"."], ["You", "Trash is good."], ["Tuesday", "Trash is Thursday, some places."],
+	await g.talk([["Tuesday", "I've got a seat now! It's a chair. It was always there. But I'm IN it."], ["Tuesday", "Only they've started going around the table, saying what they've done. Saturday did weddings. Sunday did the whole of rest. And it got to me, and I said \"trash\"."], ["You", "Trash is good."], ["Tuesday", "Trash is Thursday, some places."],
 		["Tuesday", "I must have had SOMETHING happen on me. It'll be about. I never tidy up. I don't like to make a fuss."]])
 
 

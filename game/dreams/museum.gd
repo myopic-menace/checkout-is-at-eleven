@@ -10,6 +10,7 @@ var _hold := 0.0
 const SHOWS := [["spoon", 36.0, 21.0, "d_bigspoonup", "SPOON", 9.0], ["shoe", 53.0, 17.0, "d_bigshoe", "SHOE", 11.0], ["cup", 71.0, 24.0, "d_bigcuptea", "CUP OF TEA", 9.0], ["button", 30.0, 41.0, "d_bigbutton", "BUTTON", 7.0]]
 const PARTY := ["Mavis", "Leon", "Flo", "Pim"]
 const EMPTY := Vector3(51.0, 0, 38.0)
+const BACK := Vector3(46, 0, 51) # where Kit stands, being a member of the public
 
 
 func _init() -> void:
@@ -25,8 +26,8 @@ func steps() -> Array:
 		{"id": "chair", "goal": "Talk to the attendant", "sub": "It's a folding chair. It's got a hat on.", "at": "@The Attendant", "do": _chair},
 		{"id": "dust", "goal": "Dust the exhibits", "sub": "Start at the bottom. It's a long way to the top.", "at": ["spoon", "shoe", "cup", "button"], "tool": "duster", "do": _dust, "no": {"vacuum": "It gets the plaque off. You press it back on.", "spray": "\"DO NOT POLISH,\" says the chair. \"It'll see ITSELF.\"", "iron": "It's four floors high. You do a bit of the bottom."}},
 		{"id": "labels", "goal": "Write the labels", "sub": "They've all blown clean. Kit had put the wrong thing on them anyway.", "at": ["lab_spoon", "lab_shoe", "lab_cup", "lab_button"], "verb": "Write one", "do": _label},
-		{"id": "tour", "goal": "Show them round", "sub": "They follow whoever's got the cart. Don't lose Leon.", "start": _doors, "live": _touring, "bot": func() -> Vector3: return _stop(), "arrow": func() -> Vector3: return _stop() + Vector3(0, 1.6, 0), "do": _toured},
-		{"id": "plinth", "goal": "Look at the empty plinth", "sub": "There's one with nothing on. Kit keeps walking round it.", "at": "empty", "verb": "Have a look", "do": _plinth},
+		{"id": "tour", "goal": "Show them around", "sub": "They follow whoever's got the cart. Don't lose Leon.", "start": _doors, "live": _touring, "bot": func() -> Vector3: return _stop(), "arrow": func() -> Vector3: return _stop() + Vector3(0, 1.6, 0), "do": _toured},
+		{"id": "plinth", "goal": "Look at the empty plinth", "sub": "There's one with nothing on. Kit keeps walking around it.", "at": "empty", "verb": "Have a look", "do": _plinth},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's an exhibit. You're allowed.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -70,6 +71,7 @@ func nooks() -> Array: return [[72, 46, 6], [56, 46, 6], [40, 40, 6], [61, 28, 4
 func after(id: String) -> void:
 	if id.begins_with("museum_labels:"): _card(id.get_slice(":", 1).trim_prefix("lab_"))
 	match id:
+		"museum_tour": _rope()
 		"museum_plinth":
 			node("bed").visible = true
 			var i := int(G.flags.get("museum_piece", 0))
@@ -110,7 +112,7 @@ var _lost := 0 # how many times it's happened
 var _off := PackedVector3Array()
 ## Who goes off after which stop, where to, what's said to you about it, and what they say when you've come for them.
 const STRAY := {1: ["Leon", Vector3(43.4, 0, 27.0), "Leon's gone. He's standing on the wrong side of a bench, looking at the back of it.", "\"It says 'made in Ohio',\" says Leon. \"I've BEEN there.\""],
-	2: ["Mavis", Vector3(65.4, 0, 31.6), "You're one short. It's Mavis. She's found a lamp post, and she's asking it if it's warm enough.", "\"I was only seeing if it was real,\" says Mavis. \"It's as real as I am.\""],
+	2: ["Mavis", Vector3(65.4, 0, 31.6), "You're one short. It's Mavis. She's found a lamppost, and she's asking it if it's warm enough.", "\"I was only seeing if it was real,\" says Mavis. \"It's as real as I am.\""],
 	3: ["Pim", Vector3(45.0, 0, 46.8), "No Pim. There's a sign that says DO NOT TOUCH, and Pim's touching it.", "\"It didn't say WHY,\" says Pim."]}
 
 
@@ -163,7 +165,7 @@ func _kit(_id: String) -> void:
 
 
 func _chair(_id: String) -> void:
-	await g.talk([["The Attendant", "Halt. Bag."], ["You", "It's a cart."], ["The Attendant", "It's a big bag."], ["The Attendant", "Forty years I've stood here. A folding chair, in a museum. Do you know what they SAY to me? They say, \"Ooh, is this seat taken?\" I'm not a SEAT. I'm SECURITY."],
+	await g.talk([["The Attendant", "Halt. Bag."], ["You", "It's a cart."], ["The Attendant", "It's a big bag."], ["The Attendant", "Twenty-three years I've stood here. A folding chair, in a museum. Do you know what they SAY to me? They say, \"Ooh, is this seat taken?\" I'm not a SEAT. I'm SECURITY."],
 		["You", "Don't you ever sit down?"], ["The Attendant", "...How would I do that?"], "You both think about it.", ["The Attendant", "You'll want the feathers, for the big ones. Don't look up while you're doing it. You feel very small. It's lovely, but it slows you down."]])
 	g.give_tool("duster", "For high things, and for things with a great deal of dignity.")
 
@@ -176,9 +178,9 @@ func _dust(id: String) -> void:
 
 ## What to say about a thing. There's one that's true, and two that are only correct.
 const LABELS := {"spoon": ["It's a spoon. What does it say under it?", ["Stainless steel, 7 in.", "The one you always go for", "PRICELESS"], 1, [["Kit", "That's what it IS. It isn't what it's LIKE."], ["Kit", "That's it. That's the one. It's got a slightly bent neck, and you'd know it in the dark."], ["Kit", "That's what I had. Everybody read it, and nobody looked up."]]],
-	"shoe": ["And the shoe?", ["Took him to work for nineteen years", "Shoe, left, brown", "Please do not try on"], 0, [["Kit", "And home again. Put \"and home again\"."], ["Kit", "I can see it's a SHOE."], ["Kit", "People will only try it on."]]],
+	"shoe": ["And the shoe?", ["Took him to work for seventeen years", "Shoe, left, brown", "Please do not try on"], 0, [["Kit", "And home again. Put \"and home again\"."], ["Kit", "I can see it's a SHOE."], ["Kit", "People will only try it on."]]],
 	"cup": ["And the tea?", ["Beverage, hot", "Circa ten to four", "You were tired, and somebody made it for you"], 2, [["Kit", "I feel as if I've been told off."], ["Kit", "Closer. It IS about ten to four. But that's only when. It's not why."], ["Kit", "..."]]],
-	"button": ["What about the button?", ["Kept, in case", "Button, origin unknown", "Not for sale"], 0, [["Kit", "In a jar. With all the others. In case of WHAT? Nobody knows. That's hope, that is. That's what hope LOOKS like."], ["Kit", "They'll walk straight past that. I nearly did."], ["Kit", "Gil's sent somebody round. He's asked what I'd take for it."]]]}
+	"button": ["What about the button?", ["Kept, in case", "Button, origin unknown", "Not for sale"], 0, [["Kit", "In a jar. With all the others. In case of WHAT? Nobody knows. That's hope, that is. That's what hope LOOKS like."], ["Kit", "They'll walk straight past that. I nearly did."], ["Kit", "Gil's sent somebody around. He's asked what I'd take for it."]]]}
 
 
 func _label(id: String) -> void:
@@ -214,10 +216,22 @@ func _card(what: String) -> void:
 
 
 ## What they make of what you put, in the order they come to them.
-const ARGUE := {"spoon": [[["Leon", "Seven inches."], ["Mavis", "It never is. I've measured mine. I've measured it with a COOKIE."]], [["Flo", "\"The one you always go for\"."], ["Leon", "I don't have one."], ["Mavis", "You DO, love. It's the one you've got in your top pocket."]], [["Pim", "What's \"priceless\"?"], ["Leon", "It's when they've lost the sticker."]]],
-	"shoe": [[["Pim", "Nineteen YEARS? How far's that?"], ["Mavis", "There and back, dear."]], [["Leon", "\"Shoe, left, brown.\" Well, they've covered themselves."], ["Flo", "Where's the right one?"], "Nobody likes to say."], [["Pim", "I only want to put my HEAD in."], ["Flo", "It says please."]]],
+const ARGUE := {"spoon": [[["Leon", "Seven inches."], ["Mavis", "It never is. I've measured mine. I've measured it with a COOKIE."]], [["Flo", "\"The one you always go for\"."], ["Leon", "I don't have one."], ["Mavis", "You DO, dear. It's the one you've got in your top pocket."]], [["Pim", "What's \"priceless\"?"], ["Leon", "It's when they've lost the sticker."]]],
+	"shoe": [[["Pim", "Seventeen YEARS? How far's that?"], ["Mavis", "There and back, dear."]], [["Leon", "\"Shoe, left, brown.\" Well, they've covered themselves."], ["Flo", "Where's the right one?"], "Nobody likes to say."], [["Pim", "I only want to put my HEAD in."], ["Flo", "It says please."]]],
 	"cup": [[["Leon", "\"Beverage.\" My wife would've had something to say about \"beverage\"."], ["Mavis", "It's a cup of TEA."]], [["Mavis", "It is, you know. It's about ten to four."], ["Leon", "It's always about ten to four."], ["Pim", "Is that why I'm always HUNGRY?"]], [["Mavis", "Who made it?"], ["Leon", "It says. \"Somebody\"."], ["Mavis", "It's always somebody. I'd like to shake her hand."]]],
 	"button": [[["Mavis", "In case of what?"], ["Leon", "In case of a shirt."]], [["Leon", "\"Origin unknown.\" That's what it says on MY file."], "Nobody asks."], [["Flo", "I wasn't going to buy it."], ["Pim", "How much ISN'T it for sale for?"]]]}
+
+
+## The fifth one. They did it while nobody was looking.
+func _rope() -> void:
+	if node("kitcard"): return
+	var k := BACK
+	var f: Person = p.folk["Kit"]
+	f.position = k
+	f.turn(deg_to_rad(45), true)
+	p.things["@Kit"].at = k
+	for i in 2: add("d_barrier", k.x + [-1.5, 1.5][i], k.z, 90, {})
+	add("d_bigcard", k.x + 2.4, k.z - 1.6, 20, {"words": ["THE ONE", "WHO ASKS IF", "YOU HAD A", "NICE TIME"]}, {"id": "kitcard", "name": "A card", "look": "It's in crayon. Under NICE TIME, there's a drawing of Kit. It's all smile."})
 
 
 func _doors() -> void:
@@ -260,7 +274,7 @@ func _show(i: int) -> void:
 
 func _say(i: int) -> void:
 	g.cam(node(SHOWS[i][0]), 26.0)
-	await g.talk([[["Mavis", "Oh! We had that one. It's in my drawer NOW. It stirs lovely."], ["Mavis", "I've been eating with it for fifty years, dear, and I've never once said thank you."]],
+	await g.talk([[["Mavis", "Oh! We had that one. It's in my drawer NOW. It stirs lovely."], ["Mavis", "I've been eating with it for sixty years, dear, and I've never once said thank you."]],
 		[["Leon", "My dad had those."], ["Leon", "Same crease. He'd sit on the stairs and do the laces. You'd hear it, and you'd know it was morning."], "He takes his hat off to it. He isn't wearing a hat."],
 		[["Flo", "Who made it?"], ["You", "Who made yours?"], ["Flo", "..."], ["Flo", "My aunt. When I'd come in off the hill. She never said anything. She'd just put it by my HAND."]],
 		[["Pim", "What did it come OFF?"], ["You", "Nobody knows."], ["Pim", "So it could be off ANYTHING. It could be off a PIRATE."], "Pim turns out a pocket. There's a button in it. Pim looks at it for quite a long time, and puts it back."]][i])
@@ -272,6 +286,23 @@ func _say(i: int) -> void:
 
 func _toured(_id: String) -> void:
 	await g.talk(["They don't go home. They sit on the benches, and they talk to each other about spoons.", ["Kit", "They haven't bought ANYTHING."], ["You", "No."], ["Kit", "They haven't taken a single picture. They keep... look at them. They keep looking at each OTHER."]])
+	await g.ui.fade(1.0, 0.25)
+	_rope()
+	g.put_you(BACK + Vector3(-1.9, 0, 1.5), 120)
+	g._trail.clear()
+	g.cart.position = BACK + Vector3(-4.0, 0, 3.4)
+	for i in _with.size():
+		var f: Person = _with[i]
+		f.position = BACK + [Vector3(-2.9, 0, -0.6), Vector3(-1.9, 0, -2.0), Vector3(-4.6, 0, -0.6), Vector3(-3.6, 0, 0.8)][i]
+		f.speed = 0.0
+		f.turn(atan2(BACK.x - f.position.x, BACK.z - f.position.z), true)
+		p.things["@" + f.who].at = f.position
+	g.cam(BACK + Vector3(0.4, -0.8, -0.2), 10.0)
+	await g.ui.fade(0.0, 0.25)
+	Sound.play("flutter")
+	await g.talk([["You", "Kit? You're roped off."], "There's a rope around Kit. It's the good one. There's a card, too. It's in crayon.", ["Kit", "I'm not... I'm only standing at the back. I'm a member of the PUBLIC."], ["Pim", "Shh. You're number FIVE."],
+		"\"THE ONE WHO ASKS IF YOU HAD A NICE TIME,\" says the card. \"AND WAITS FOR YOU TO SAY.\"", ["Mavis", "We thought that somebody ought to put one up, dear. You've been here for years, and there was never a plaque."], ["Leon", "It says you're not for sale."], ["Kit", "..."], ["Kit", "They've spelled everything right."], "Flo leaves something by Kit's hand. It's a cup of tea. She doesn't say anything about it."])
+	g.cam_back()
 
 
 func _plinth(_id: String) -> void:

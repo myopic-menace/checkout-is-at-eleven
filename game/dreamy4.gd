@@ -277,6 +277,40 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var r := sqrt(1.0 - y * y)
 				m.ball(v(cos(a) * r, y, sin(a) * r) * 0.53 + v(0, 0.55, 0), v(0.07, 0.07, 0.07), Color("b8bcd0"), 0, 0.15, 4, 6)
 			m.light(v(0, 1.2, 0.6), Color("f0f4ff"), 1.0, 3.5)
+		"d_footdip": # five toes, if you happen to be up a ladder
+			m.size = v(0, 0, 0)
+			var dips := [[-9.0, 0.0, 3.1], [-6.4, 0.2, 2.7], [-3.6, 0.7, 2.5], [-0.8, 0.5, 2.9], [2.0, 0.0, 3.5], [7.4, -3.0, 2.9], [8.2, 1.2, 1.7], [7.4, 4.0, 1.5], [6.2, 6.4, 1.3], [4.6, 8.3, 1.1]]
+			for q: Array in dips: m.cyl(v(q[0], 0.015, q[1]), q[2] + 0.35, q[2] + 0.35, 0.03, Color("7ab050"), 6, 0, 26)
+			for q: Array in dips: m.cyl(v(q[0], 0.03, q[1]), q[2], q[2], 0.04, Color("2a5436"), 6, 0, 26)
+		"d_lefts": # eleven of them, all brown. `how`: by the toe, by the heel, and at last by the cuff
+			var how: int = o.get("how", 0)
+			m.size = v(0, 0, 0)
+			for x: float in [-6.6, 6.6]: m.bar(v(x, 0, 0), v(x, 4.4, 0), 0.1, Color("7a5a3a"), 1)
+			m.bar(v(-6.6, 4.2, 0), v(6.6, 4.2, 0), 0.035, Color("f4ecdc"))
+			for i in 11:
+				var x := -5.6 + i * 1.12
+				var brown := Color("54402e").lerp(Color("6e563e"), (i % 3) / 2.0)
+				var low: float = [1.0, 0.45, 0.0][how] # which end's up
+				var tip: float = sin(i * 2.7) * [0.35, 0.18, 0.0][how]
+				var a := v(x + tip, 4.05, 0)
+				var b := v(x - tip, 2.75, 0)
+				m.bar(a, b, 0.21, brown, 15)
+				var foot := a if low > 0.9 else b
+				m.bar(foot, foot + v(0.55, (0.1 if low > 0.9 else (0.42 if low > 0.2 else -0.05)), 0), 0.19, brown, 15)
+				m.ball(b if low > 0.9 else a, v(0.25, 0.1, 0.25), Color("5a3a26"), 15)
+				for q: float in ([-0.14, 0.14] if how == 2 else [0.0]): m.box(a + v(q, 0.2, 0.1), v(0.07, 0.3, 0.1), Color("f0d8a0"))
+		"d_firstcup": # on a plinth, and it's got ears
+			m.size = v(2.4, 5.4, 2.4)
+			m.box(v(0, 0.5, 0), v(2.4, 1.0, 2.4), Color("3a2a4a"), 17).box(v(0, 1.06, 0), v(2.6, 0.12, 2.6), GOLD, 0, 0.2)
+			m.box(v(0, 0.5, 1.22), v(1.7, 0.6, 0.04), Color("f8d878"), 0, 0.5).say(v(0, 0.5, 1.26), v(0, 0, 0), "JUNE", 0.5, Color("3a2a4a"))
+			m.cyl(v(0, 1.1, 0), 0.8, 0.5, 0.3, GOLD, 0, 0.3, 18).cyl(v(0, 1.4, 0), 0.24, 0.24, 0.9, GOLD, 0, 0.3, 12).ball(v(0, 1.9, 0), v(0.42, 0.3, 0.42), GOLD, 0, 0.4)
+			m.ball(v(0, 3.0, 0), v(1.2, 0.95, 1.2), GOLD, 0, 0.35, 10, 18).cyl(v(0, 3.0, 0), 1.2, 1.4, 1.3, GOLD, 0, 0.35, 20).cyl(v(0, 4.3, 0), 1.52, 1.52, 0.16, Color("ffe8a0"), 0, 0.5, 20).cyl(v(0, 4.44, 0), 1.3, 1.3, 0.04, Color("7a5010"), 0, 0.1, 20)
+			for q: float in [-1.0, 1.0]: # the ears
+				for i in 7:
+					var a0 := -1.3 + i * 0.4
+					var a1 := a0 + 0.4
+					m.bar(v(q * (1.25 + cos(a0) * 0.75), 3.45 + sin(a0) * 0.75, 0), v(q * (1.25 + cos(a1) * 0.75), 3.45 + sin(a1) * 0.75, 0), 0.13, GOLD, 0, 0.4, 8)
+			m.light(v(0, 3.4, 2.4), Color("ffd890"), 3.0, 12.0)
 		"d_golfhole":
 			m.size = v(0, 0, 0)
 			m.cyl(v(0, 0.02, 0), 1.35, 1.35, 0.04, WHITE, 0, 0.5, 26).cyl(v(0, 0.07, 0), 1.18, 1.18, 0.02, Color("14141e"), 0, 0, 26)

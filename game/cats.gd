@@ -1,12 +1,15 @@
 class_name Cats
 extends RefCounted
-## Ash, Margot, Magnus, Chip and Alice. They live at the motel, or it lives round them, and there's always one of them in a dream.
+## Ash, Margot, Magnus, Chip and Alice. They live at the motel, or it lives round them. They're hard to come by: some days ONE of them is
+## about, for a part of the day, somewhere that suits it or in somebody's dream. The rest of the time there's nobody.
 ## They're somebody's own cats, so be nice to them: nothing sad, and nothing about where they've been. How they look is in kitty.gd.
-## Nobody's sent to find them and nothing hangs on it. G.flags.cats is how often each has been petted, G.flags.cat_dreams where they've been met.
+## Nobody's sent to find them and nothing hangs on it. G.flags.cats is how often each has been petted, G.flags.cat_dreams where they've been met,
+## G.flags.cat_day who it is today: [day, who, when (am, pm, eve or dream), which dream, how many days since anybody was].
 
 var g: Game
 var s: Story
 var _town: Array = []
+var _day := -1 # they've all moved on by the morning
 var _dream: Array = []
 var _town_p: Place
 var _dream_p: Place
@@ -30,20 +33,53 @@ const MET := {
 	"Ash": ["A gray cat, so gray he's nearly blue. He's been waiting for you to finish whatever that was.", "ASH, it says on his collar. He lifts his chin, so you can read it again."],
 	"Margot": ["A black cat, in a white shirt front. \"MAAAAOW,\" she says.", "MARGOT, it says on her collar. You could have guessed it'd be in capitals."],
 	"Magnus": ["A Siamese cat's going round and round. He's nearly got it. It's his.", "His collar goes by. Then it goes by again. MAGNUS."],
-	"Chip": ["A tabby cat falls over. On purpose, and on your feet.", "You find the collar the third time she comes round. CHIP."],
+	"Chip": ["A tabby cat falls over. On purpose, and on your feet.", "You find the collar the third time she comes around. CHIP."],
 	"Alice": ["A black cat's sitting very nicely next to where something was.", "ALICE, says her collar. She gives you a long, slow, innocent blink. Behind you, something else falls over."],
 }
 const PETS := {
-	"Ash": ["He leans. That's it. That's the whole of him.", "He looks round, to see who's watching. Everybody should be.", "You stop. He puts your hand back.", "He's purring before you get there. It saves time.", "He'd like it noted that he was first."],
+	"Ash": ["He leans. That's it. That's the whole of him.", "He looks around, to see who's watching. Everybody should be.", "You stop. He puts your hand back.", "He's purring before you get there. It saves time.", "He'd like it noted that he was first."],
 	"Margot": ["\"MRAAAAOW.\" She's right, you know.", "You pet her. She tells everybody about it.", "She stops yelling. You both listen to that. She starts again.", "\"MAOW.\" \"Is that so?\" \"MAOW.\"", "She's purring and yelling. It's like a very small motorbike with news."],
 	"Magnus": ["He's found your shoelace. You weren't using it, were you?", "He looks at his tail. His tail looks at him.", "He's purring. Then the end of him moves, and he's off.", "He's caught it before now. It hurt. He can't work out why.", "Is that string? It isn't. It might be, though."],
 	"Chip": ["She goes over like a dropped towel.", "She's all tummy. It's very good tummy.", "You pick her up, and she pours out again.", "She rolls away, and waits for you to catch up.", "She's upside down. She says it's you."],
 	"Alice": ["She looks you right in the eye. Something falls off something.", "She's got your pen. You haven't got a pen. She's got A pen.", "You're allowed one. That was it. She's busy.", "You check your pockets. They've been checked.", "She's purring. That's how you know she's done something."],
 }
-const DREAMT := ["You can't dream up a cat. They just turn up.", "It isn't their dream. They've sat in the middle of it anyway.", "Nobody's dreaming this one. The cat's just here.", "There's one in every dream, if you look. They don't say how they get in.", "They'll be back at the motel before you are."]
+const DREAMT := ["You can't dream up a cat. They just turn up.", "It isn't their dream. They've sat in the middle of it anyway.", "Nobody's dreaming this one. The cat's just here.", "There's one in somebody's dream, now and then. They don't say how they get in.", "They'll be back at the motel before you are."]
 const YELLS := ["MAAAAOW", "MRAAAAAAOW", "MAOW. MAOW. MAOW.", "MEEEEEEOWWW", "MA-A-A-AOW"]
 const HUFF := ["(ahem)", "(ahem!)", "(He was here the whole time.)", "(He's not looking. He's not looking VERY HARD.)"]
 const NO := {"vacuum": "Cats and vacuums have an agreement. It's that we don't.", "iron": "Nobody irons a cat. They come with the creases in the right place.", "spray": "Absolutely not. I'd never hear the end of it.", "duster": "They think that's a bird. I've just started something."}
+
+
+const OUT := 0.6 # how often there's anybody at all
+const DRY := 3 # but never more days than this in a row without
+const ALL_IN := 6 # and this often, once you know them, it's all five on your bed
+const SEEN := 26.0 # nobody comes or goes nearer to you than this
+static var every := false # all of them out at once, for looking at
+
+
+## Who's about today, and when. It's settled once and kept, so going in and out again doesn't bring another one.
+func today() -> Array:
+	var day := G.day + int(G.flags.get("rested", 0))
+	var q: Array = G.flags.get("cat_day", [])
+	if q.size() == 5 and int(q[0]) == day: return q
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("cats%d%s" % [day, G.called])
+	var dry := int(q[4]) if q.size() == 5 else 0
+	var who := ""
+	if rng.randf() < OUT or dry >= DRY:
+		var fresh := ALL.filter(func(k: String) -> bool: return petted(k) == 0)
+		var l: Array = fresh if not fresh.is_empty() and rng.randf() < 0.75 else ALL
+		who = l[rng.randi() % l.size()]
+	q = [day, who, ["am", "pm", "eve", "dream", "dream"][rng.randi() % 5] if who != "" else "", "", 0 if who != "" else dry + 1]
+	G.flags["cat_day"] = q
+	return q
+
+
+## The first evening after you've met the last of them, and now and then from there on.
+func all_in() -> bool:
+	if known() < ALL.size() or s.town.part() != "eve": return false
+	var day := G.day + int(G.flags.get("rested", 0))
+	var from := int(G.flags.get_or_add("cat_bed", day))
+	return (day - from) % ALL_IN == 0
 
 
 func petted(k: String) -> int: return int(G.flags.get("cats", {}).get(k, 0))
@@ -73,6 +109,11 @@ func _named(c: Dictionary) -> void: c.p.things["kitty_" + c.k].verb = "Pet " + (
 ## Told whenever the people in town are moved about.
 func settle() -> void:
 	var p := s.town.p
+	var bed := all_in()
+	var q := today()
+	var who: Array = ALL if bed or every else [q[1]] if q[1] != "" and q[2] == s.town.part() else []
+	var about: bool = not every and _day == int(q[0]) and g.place == p and p == _town_p and g.playing and g.ui.black.color.a < 0.5 # and you'd see it
+	if about and _town.any(func(c: Dictionary) -> bool: return is_instance_valid(c.n) and c.n.visible and c.n.position.distance_to(g.you.position) < SEEN): return
 	for c: Dictionary in _town:
 		if is_instance_valid(c.n):
 			if c.p.things.has("kitty_" + c.k): c.p.remove("kitty_" + c.k)
@@ -80,20 +121,24 @@ func settle() -> void:
 		if c.has("prop") and is_instance_valid(c.prop): c.prop.queue_free()
 	_town = []
 	_town_p = p
-	var day := G.day + int(G.flags.get("rested", 0))
-	var bed := known() == ALL.size() and s.town.part() == "eve"
-	for i in ALL.size():
-		var k: String = ALL[i]
+	_day = int(q[0])
+	for k: String in who:
 		if bed:
 			var b: Array = BED[k]
+			if about and p.seen(Vector3(b[0], 0, b[1])): return
 			_town.append(_put(p, k, Vector3(b[0], b[3], b[1]), b[2]).merged({"pose": b[4], "bed": true}, true))
 			continue
 		var l: Array = SPOTS.get(k, PERCHES)
-		var q: Array = l[absi(hash("%s%d%s" % [k, day, s.town.part()])) % l.size()]
-		var at := Vector3(q[0], q[3] if k == "Alice" else 0.0, q[1])
+		var i := absi(hash("%s%d%s" % [k, q[0], s.town.part()]))
+		var x: Array = l[i % l.size()]
+		if about and Vector3(x[0], 0, x[1]).distance_to(g.you.position) < SEEN: # it'd come out of nowhere
+			var far := l.filter(func(o: Array) -> bool: return Vector3(o[0], 0, o[1]).distance_to(g.you.position) >= SEEN)
+			if far.is_empty(): continue
+			x = far[i % far.size()]
+		var at := Vector3(x[0], x[3] if k == "Alice" else 0.0, x[1])
 		if k != "Alice": at = p.nearest_free(at)
-		var c := _put(p, k, at, q[2])
-		if k == "Alice": _beside(c, q[4], q[5], q[6], q[7])
+		var c := _put(p, k, at, x[2])
+		if k == "Alice": _beside(c, x[4], x[5], x[6], x[7])
 		_town.append(c)
 
 
@@ -127,7 +172,7 @@ func _beside(c: Dictionary, kind: String, o: Dictionary, size: float, off: Vecto
 	c["off"] = off
 
 
-## One of them's got into every dream. Told once it's all been laid out.
+## Now and then one of them's got into a dream. Told once it's all been laid out.
 func dream(d: Dream) -> void:
 	_dream = []
 	_dream_p = d.p
@@ -137,6 +182,14 @@ func dream(d: Dream) -> void:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("cat%s%d" % [d.key, seed_])
 	var k: String = ALL[posmod((i if i >= 0 else hash(d.key)) + seed_, ALL.size())]
+	if not every:
+		var q := today()
+		if q[1] == "" or q[2] != "dream" or not q[3] in ["", d.key]: return
+		if q[3] == "" and hash("%s%d" % [d.key, q[0]]) % 2 and not G.flags.get("cat_next", -1) == q[0]:
+			G.flags["cat_next"] = q[0] # not this one: the one after
+			return
+		q[3] = d.key
+		k = q[1]
 	var at := _nook(d, rng)
 	if at == Vector3.INF: return
 	var c := _put(d.p, k, at, rng.randf_range(0, 90))
@@ -215,7 +268,7 @@ func _follow(c: Dictionary, dt: float, d: float) -> bool:
 			n.face_to(g.you.position)
 			if c.k == "Ash" and c.cd <= 0.0 and d < 2.0:
 				c.cd = 6.0
-				_say(c, HUFF[randi() % HUFF.size()])
+				_say(c, Fresh.of(HUFF))
 				Sound.play("mrrp", -9.0, 0.9)
 		return true
 	c["look"] = c.get("look", 0.0) - dt
@@ -249,7 +302,7 @@ func _yell(c: Dictionary, d: float) -> void:
 		c.t = 1.3
 		n.face_to(g.you.position)
 		Sound.play("yell", -9.0 - d, randf_range(0.94, 1.08))
-		_say(c, YELLS[randi() % YELLS.size()])
+		_say(c, Fresh.of(YELLS))
 
 
 ## Round and round, and then a sit down.
@@ -375,23 +428,14 @@ func _come(c: Dictionary, secs: float) -> void:
 
 ## He's heard. It doesn't matter where he was.
 func _jealous(c: Dictionary) -> void:
-	if c.has("bed"): return
 	for q: Dictionary in here():
 		if q.k != "Ash": continue
+		if q.has("bed"):
+			_say(q, Fresh.of(HUFF))
+			return
 		if q.n.position.distance_to(g.you.position) < 26.0:
 			_come(q, 16.0)
 			q.cd = 1.0
-		return
-	if G.place == "town": return
-	for turn in 40: # he wasn't in this dream. He is now
-		var at: Vector3 = g.you.position + Vector3.FORWARD.rotated(Vector3.UP, turn * 0.7) * (5.5 - turn * 0.08)
-		at.y = c.p.floor_at(at)
-		if absf(at.y - c.p.floor_at(g.you.position)) > 0.4 or c.p.hits(at, 0.4): continue
-		var q := _put(c.p, "Ash", at, 0.0)
-		_dream.append(q)
-		_come(q, 20.0)
-		q.cd = 1.0
-		Sound.play("pop", -10.0)
 		return
 
 

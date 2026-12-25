@@ -125,7 +125,7 @@ func _chair(dt: float, held: bool) -> void:
 
 func _draw() -> void:
 	var k := Controls.key("use")
-	frame({"water": "It's the water", "pillow": "It's the pillows", "chair": "It goes round"}[which], {"water": "Hold %s to pour. Let go at the line." % k, "pillow": "Keep pressing %s till it's all in." % k, "chair": "Hold %s to keep your eyes open, whenever hers shut." % k}[which])
+	frame({"water": "It's the water", "pillow": "It's the pillows", "chair": "It goes around"}[which], {"water": "Hold %s to pour. Let go at the line." % k, "pillow": "Keep pressing %s till it's all in." % k, "chair": "Hold %s to keep your eyes open, whenever hers shut." % k}[which])
 	var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 	match which:
 		"water": _draw_water(r)
