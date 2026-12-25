@@ -265,7 +265,30 @@ func _crank(_id: String) -> void:
 
 func _in(_id: String) -> void:
 	after("beacon_buses")
+	await _down()
 	await g.talk(["They come up out of the cloud with their windows lit. The doors go \"tsss\". Three people get down, one off each. They're all holding a hat.", ["Otis", "It's them."], ["Otis", "It's really... I've kept their keys."]])
+
+
+## One off each, and they hold on to their hats.
+func _down() -> void:
+	if g.robot: return
+	var spots: Array = LATE.map(func(q: String) -> Vector3: return node("@" + q).position)
+	for i in 3:
+		var n := node("@" + LATE[i])
+		n.visible = false
+		n.set_meta("always", true)
+	g.cam((spots[1] as Vector3) + Vector3(2.0, 1.0, 0), 22.0)
+	await g.wait(0.9)
+	for i in 3:
+		var n := node("@" + LATE[i])
+		var from: Vector3 = spots[i].lerp(at("bus%d" % (2 - i)), 0.62)
+		Sound.play("fizz", -8.0, 0.6)
+		n.visible = true
+		var t := n.create_tween()
+		t.tween_method(func(k: float) -> void: n.position = from.lerp(spots[i], k) + Vector3.UP * absf(sin(k * PI * 3.0)) * (1.0 - k * 0.5) * 1.1, 0.0, 1.0, 1.3)
+		for j in 3: n.create_tween().tween_callback(Sound.play.bind("boing", -16.0, 1.1 + i * 0.15)).set_delay(j * 0.43)
+		await g.wait(0.75)
+	await g.wait(0.8)
 
 
 func _late(id: String) -> void:

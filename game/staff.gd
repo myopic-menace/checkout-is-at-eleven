@@ -38,7 +38,7 @@ func steps() -> Array:
 	out += d._dream("pears")
 	out += [
 		{"id": "gil2", "goal": "See what Gil's giving away", "sub": "That's never been written down before.", "at": "@Gil", "cart": true, "day": 11, "hour": 11.0, "do": _gil},
-		{"id": "suspects", "goal": "Go to the line-up", "sub": "Pim's got one going outside Room 10. There aren't any police.", "at": "@Pim", "start": _suspects_in, "do": _suspects},
+		{"id": "suspects", "goal": "Go to the line-up", "sub": "Who was the last housekeeper? Pim's got everybody outside Room 10. There aren't any police.", "at": "@Pim", "start": _suspects_in, "do": _suspects},
 		{"id": "lineup", "goal": "Have a look at the suspects", "sub": "Pim says not to touch the one on the end.", "at": ["sus0", "sus1", "@Cal"], "verb": "Question", "start": _suspects_in, "do": _suspect},
 		{"id": "accuse", "goal": "Tell Pim who it was", "sub": "Choose carefully. It's going in the paper.", "at": "@Pim", "start": _suspects_in, "do": _accuse},
 		{"id": "room4b", "goal": "Clean Room 4", "sub": "There's a sign on it that says SILENCE. She made it herself.", "at": "door4", "verb": "Go in", "cart": true, "hour": 8.5, "do": d._enter.bind("exam", "The Field Exam")}]
@@ -46,7 +46,7 @@ func steps() -> Array:
 	out += [
 		{"id": "linda2", "goal": "Ask Dr. Lindqvist for a reading", "sub": "She's got a crease down one side of her face, and no needles.", "at": "@Dr. Lindqvist", "cart": true, "day": 11, "hour": 11.0, "do": _linda},
 		{"id": "list8", "goal": "Read number eight", "sub": "Room 11's list. Seven done. The whole street's got pins and needles.", "at": "@Otis", "hour": 20.0, "do": _list8},
-		{"id": "stamp", "goal": "Stamp where the light is", "sub": "It's got to be woken up gently. In time, if you can.", "start": _gather, "live": _stamping, "bot": _spot, "arrow": func() -> Vector3: return _spot() + Vector3(0, 1.6, 0), "do": _woken},
+		{"id": "stamp", "goal": "Stamp where the light is", "sub": "Room 11's foot's asleep. It's got to be woken up gently. In time, if you can.", "start": _gather, "live": _stamping, "bot": _spot, "arrow": func() -> Vector3: return _spot() + Vector3(0, 1.6, 0), "do": _woken},
 		{"id": "toe", "goal": "Do something about the toe", "sub": "It's come up through the road. It's out in the cold.", "at": "toe", "verb": "Well?", "start": _toe_out, "do": _toe},
 		{"id": "sleep11", "goal": "Go to bed", "sub": "Your own feet are lovely and warm.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall11", "place": "hall", "goal": "Ask Room 11 about its foot", "sub": "It went very quiet, after.", "at": "door11", "verb": "Ask", "do": _hall11},
@@ -62,8 +62,8 @@ func steps() -> Array:
 	out += [
 		{"id": "bev2", "goal": "See what Bev's having", "sub": "That's her line. She's never had it said to her.", "at": "@Bev", "cart": true, "day": 12, "hour": 11.0, "do": _bev},
 		{"id": "list9", "goal": "Read number nine", "sub": "Room 11's list. Eight done. This one's very small. Otis has got the ladder out.", "at": "@Otis", "hour": 20.0, "do": _list9},
-		{"id": "askpie", "goal": "Ask Mae about the big pie", "sub": "It's been in the clinic since day six. It's got a pulse.", "at": "@Mae", "do": _askpie},
-		{"id": "pie", "goal": "Push the pie to the pool", "sub": "Get behind it. It's on wheels. Mind the corners: it doesn't have any.", "start": _wheel, "live": _pushing, "bot": func() -> Vector3: return s.behind(_pie, PIE_HOME, 2.8), "arrow": func() -> Vector3: return (_pie.position if is_instance_valid(_pie) else g.you.position) + Vector3(0, 3.0, 0), "do": _served},
+		{"id": "askpie", "goal": "Ask Mae about the big pie", "sub": "Room 11's hungry. The pie's been in the clinic since day six. It's got a pulse.", "at": "@Mae", "do": _askpie},
+		{"id": "pie", "goal": "Push the pie to the pool", "sub": "It's for Room 11. Get behind it. It's on wheels. Mind the corners: it doesn't have any.", "start": _wheel, "live": _pushing, "bot": func() -> Vector3: return s.behind(_pie, PIE_HOME, 2.8), "arrow": func() -> Vector3: return (_pie.position if is_instance_valid(_pie) else g.you.position) + Vector3(0, 3.0, 0), "do": _served},
 		{"id": "sleep12", "goal": "Go to bed", "sub": "You had a slice. Everybody had a slice.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall12", "place": "hall", "goal": "See if Room 11's had enough", "sub": "It was a big pie. It's a big guest.", "at": "door11", "verb": "Knock", "do": _hall12}]
 	return out
@@ -499,8 +499,8 @@ const TALK := {
 	"Nell": {10: ["No calls. Not ONE. I called the time lady, to see if it was all right."], 11: ["Everybody's booked in for a night. The whole street. I've put us down as \"the locals\"."], 12: ["That long-distance line's ringing on the HOUR. I pick up, and it's boots."]},
 	"Walt": {10: ["I don't know what time it is. Ask me. Go on. I don't KNOW."], 11: ["Pressure's up in the hot faucet. It's got a pulse. Seventy-two. That's a healthy faucet."], 12: ["I've put everything on wheels. Just in case. The clinic, the diner. The mailbox."]},
 	"Mae": {10: ["Two more in the oven. Small ones. You could only get a cow in."], 11: ["It'll need feeding, a thing that size. When did it last... oh, love."], 12: ["I start with an onion. I tell people now. I told the milkman."]},
-	"Bev": {10: ["Doris slept in, hon. I took her tea. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. WEST."], 12: ["I've had a chair put behind the counter, hon. I haven't used it. I just like knowing it's THERE."]},
-	"Kit": {10: ["I'm knitting. I don't knit. I woke up, and I was ALREADY DOING IT."], 11: ["I've got a new card. \"WISH YOU WERE HERE. OH! YOU ARE.\""], 12: ["The whole shop did a hop last night. Every snow globe's snowing."]},
+	"Bev": {10: ["Doris slept in, hon. I took her tea. She thought I was the dream."], 11: ["All the forks are pointing the same way this morning. EAST."], 12: ["I've had a chair put behind the counter, hon. I haven't used it. I just like knowing it's THERE."]},
+	"Kit": {10: ["I'm knitting. I don't knit. I woke up, and I was ALREADY DOING IT."], 11: ["I've got a new card. \"WISH YOU WERE HERE. OH! YOU ARE.\""], 12: ["The whole shop did a hop last night. The trout's awake."]},
 	"Gil": {10: ["They're all in there DREAMING, for NOTHING. ...What's it like?"], 11: ["Go on, take a jar. It's only air. I got it for free."], 12: ["I gave away eleven things today. I feel sick. I'm going to do it again tomorrow."]},
 	"Dr. Lindqvist": {10: ["Everybody is asleep, and I am awake, with a clipboard. This has been the whole of my career."], 11: ["It has a foot. I have waited for thirty years to write \"it has a foot\"."], 12: ["The second needle is not pointing at Nebraska. It is pointing at KANSAS. Then I had a cookie, and it was pointing at less of Kansas."]},
 	"Lou": {10: ["There's a mesa on the skyline that isn't on the map. I've put it on the map. It's moved."], 11: ["I've walked over that foot every day for twenty years. I never once said excuse me."], 12: ["You'll want to look east, about sundown. There's a hill. It's got a hat on."]},
@@ -508,7 +508,7 @@ const TALK := {
 	"Pim": {10: ["Everybody's asleep. I could write ANYTHING. I wrote \"BUTT\". I took it out again."], 11: ["It's the ELEVENTH. Of the ELEVENS. I've got eleven pencils. I'm READY."], 12: ["ORDER UP! I'm a waiter now. I'm also press. I ask people how it was, and then I PRINT it."]},
 	"Mavis": {10: ["It's ever so quiet. I can hear the moon, dear. It's a bit flat."], 11: ["I did a stamp in the bath. The bath did one back."], 12: ["It was my slippers that did it. I'm not one to boast. I've told everybody."]},
 	"Leon": {10: ["There's a sign on the pool: LAUNDRY. I've been swimming around a finger."], 11: ["Its nail's got a little white moon in it. I did six lengths of the moon."], 12: ["The water's gone all savory. I'm not complaining. I've had thirds."]},
-	"Flo": {10: ["I had a day off. On PURPOSE. Then I didn't know what to do, so I had another one."], 11: ["I've been walking on a FOOT. I've been walking up a foot for TWELVE DAYS. It's all the same foot!"], 12: ["I danced on it. I've got a blister. I've NAMED it."]},
+	"Flo": {10: ["I had a day off. On PURPOSE. Then I didn't know what to do, so I had another one."], 11: ["I've been walking on a FOOT. I've been walking up a foot for ELEVEN DAYS. It's all the same foot!"], 12: ["I danced on it. I've got a blister. I've NAMED it."]},
 	"Aldo": {10: ["She's HERE! She got off the bus, and Brian rained on her, and she said, \"Oh, he's LOVELY.\""], 11: ["We went and looked at the edge. She held my hand. It didn't even sting."], 12: ["Brian's gone very still. He says there's something coming with its own weather."]},
 	"June": {10: ["The silence was well judged. Eleven."], 11: ["Group stamping. Raw. Untrained. I was in the second row. I'm told I was magnificent."], 12: ["The trifle had a sense of humor. It fell off. Eleven."]},
 	"Cal": {10: ["...zzz... good chair... zzz..."], 11: ["...zzz... left a bit... left foot... zzz..."], 12: ["...zzz... save me some pie... save them some, too... zzz..."]},

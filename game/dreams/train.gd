@@ -144,6 +144,7 @@ func _fire(_id: String) -> void:
 	_pace = 13.0
 	g.stage.shake = 0.6
 	_geese()
+	if g.robot == null: await g.wait(2.4)
 	await g.talk(["Feathers come out of the chimney and turn into geese. That's how it's meant to work, probably.", "Somebody up front says thank you. It's a very small voice. \"I couldn't reach the shovel!\""])
 	g.cam_back()
 
@@ -154,18 +155,18 @@ func _geese() -> void:
 	g.cam(Vector3(111, 4.5, 21), 27.0)
 	for i in 17:
 		var arm := (i + 1) / 2 * (1 if i % 2 else -1)
-		var n := add("hw_goose", 117.2, 20.0, 270, {}, {"s": 1.9})
+		var n := add("d_flygoose", 117.2, 20.0, 270, {}, {"s": 1.5})
 		n.set_meta("always", true)
 		n.scale = Vector3.ONE * 0.01
 		n.position = Vector3(117.2, 4.0, 20.0)
-		var up := Vector3(103.0 + absi(arm) * 2.3, 6.4 + (i % 3) * 0.3, 21.0 + arm * 2.0)
+		var up := Vector3(103.0 + absi(arm) * 2.3, 6.4 + (i % 3) * 0.2, 20.6 + arm * 1.4)
 		var t := n.create_tween()
 		t.tween_interval(0.3 + i * 0.13)
 		if i % 4 == 0: t.tween_callback(Sound.play.bind("honk", -12.0, 1.3 + i * 0.03))
-		t.tween_property(n, "scale", Vector3.ONE * 1.9, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+		t.tween_property(n, "scale", Vector3.ONE * 1.5, 0.5).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		t.parallel().tween_property(n, "position", up, 1.7).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 		t.tween_interval((16 - i) * 0.13)
-		t.tween_property(n, "position", up + Vector3(-70, 9, 0), 6.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
+		t.tween_property(n, "position", up + Vector3(-70, 12, -14), 3.8).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN)
 		t.tween_callback(n.queue_free)
 		var flap := n.create_tween().set_loops(24)
 		flap.tween_property(n, "rotation:z", 0.22, 0.18)
@@ -176,6 +177,7 @@ func _driver(_id: String) -> void:
 	await g.talk([["The Eleventh Sheep", "Are you a passenger? Passengers aren't allowed up here. I don't know. Nobody's ever come."], "It's got a hat on that says DRIVER. The hat's upside down. The ticket around its neck says ELEVEN.", ["You", "You're Eleven."],
 		["The Eleventh Sheep", "You've HEARD of me?"], ["The Eleventh Sheep", "I wait, you know. Every night. I get up on the fence and I do my stretches. One, two, three, and by six or seven they're always snoring."], ["The Eleventh Sheep", "I've never jumped. Not once. So I came and drove the train. It's the last job before you get to the end."]])
 	var i := await g.ask("You", "(It's straightening its ticket. It's a very small ticket.)", ["\"What's your jump like?\"", "\"What do you do up there?\"", "\"Everybody wonders about you.\""])
+	G.flags["said_train"] = i
 	if i == 0: g.stage.shake = 0.6
 	await g.talk([["It does you a little one, on the spot. The whole train does it too."], [["The Eleventh Sheep", "I say, \"After you.\" I've gotten very good at \"After you.\""]], [["The Eleventh Sheep", "What do they wonder?"], ["You", "If you're real."], ["The Eleventh Sheep", "...So do I, some nights."]]][i])
 	await g.talk([["You", "Do you know which stop is Dotty's?"], ["The Eleventh Sheep", "Oh yes. It's the one just after me."], ["You", "...Come on. Bring your hat."]])
@@ -298,7 +300,9 @@ func _count(_id: String) -> void:
 func _jump() -> void:
 	if g.robot: return
 	var sofa := Vector3(7.4, 0, 21.4)
-	if you().distance_to(sofa) < 4.0: await g.walk(g.you, Vector3(13.0, 0, 22.0), 5.0)
+	var lands := Vector3(10.3, 0, 21.4)
+	if minf(you().distance_to(sofa), you().distance_to(lands)) < 4.0: await g.walk(g.you, Vector3(14.6, 0, 22.4), 5.0)
+	if g.cart.position.distance_to(lands) < 4.0 or g.cart.position.distance_to(sofa) < 4.0: g.cart.position = Vector3(16.4, 0, 21.0)
 	var fence := add("couch", sofa.x, sofa.z, 90, {"c": "a83a4a"})
 	fence.scale = Vector3.ONE * 0.01
 	grow(fence, 1.5, 0.4)
@@ -346,7 +350,10 @@ func _jump() -> void:
 	await g.wait(0.9)
 	hat.queue_free()
 	n.queue_free()
-	grow(fence, 0.0, 0.4)
+	var off := fence.create_tween()
+	off.tween_property(fence, "scale", Vector3.ONE * 0.01, 0.45).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_IN)
+	off.tween_callback(fence.queue_free)
+	await g.wait(0.45)
 	after("train_jumped")
 	g.cam_back()
 

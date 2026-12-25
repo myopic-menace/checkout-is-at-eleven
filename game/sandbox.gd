@@ -103,7 +103,7 @@ func page(fresh: bool) -> void:
 	for i in 3:
 		rows.append([func() -> String: return "%s: %s" % [["An odd rule", "And another", "And one more"][i], RULES[q.rules[i]][0].to_lower() if i < q.rules.size() else "none"], _turn_rule.bind(q, i), 1, func() -> String: return RULES[q.rules[i]][1] if i < q.rules.size() else "Something that's so in this town, and nowhere else."])
 	if fresh:
-		rows.append(["Open up", func() -> void: g._new(), 0, "Nothing here is forever. The noticeboard in the lobby changes any of it."])
+		rows.append(["Open up", func() -> void: g._new(), 0, "Nothing here is forever. The bulletin board in the lobby changes any of it."])
 		rows.append(["Not today", g.close_top])
 		g._over(Mini.Menu.new({"head": "Just the motel", "sub": "No story. As many days as you like.", "rows": rows, "back": g.close_top, "shade": 0.8, "at": rows.size() - 2}))
 		return
@@ -113,7 +113,7 @@ func page(fresh: bool) -> void:
 		if str(was) != str(q): _changed()
 		g.close_top()
 	rows.append(["That'll do", out])
-	g._over(Mini.Menu.new({"head": "The noticeboard", "sub": "It takes effect as soon as you let go of the pin.", "rows": rows, "back": out, "shade": 0.8, "at": rows.size() - 1}))
+	g._over(Mini.Menu.new({"head": "The bulletin board", "sub": "It takes effect as soon as you let go of the pin.", "rows": rows, "back": out, "shade": 0.8, "at": rows.size() - 1}))
 
 
 static func _turn_rule(way: int, q: Dictionary, i: int) -> void:
@@ -158,7 +158,7 @@ func welcome() -> void:
 	G.done("sand_hello")
 	var who := "Maureen" if not rule("boss") else "The Squirrel"
 	await g.talk([["Maureen", "You'll be the new one. There's no form. There was a form, but it wandered off."], ["Maureen", "Rooms need doing, dreams need putting back, and there's no last day. I looked."],
-		["Maureen", "There's a noticeboard next to the couch, if you'd like the town any different. It listens. It's the only thing here that does."]])
+		["Maureen", "There's a bulletin board next to the couch, if you'd like the town any different. It listens. It's the only thing here that does."]])
 	for k: String in rules(): await g.talk([["Maureen", RULES[k][0] + ". " + RULES[k][1]]])
 	if who != "Maureen": await g.talk([["The Squirrel", "I'm the owner! Since Tuesday! Do you like nuts? Doesn't matter!"]])
 
@@ -220,7 +220,7 @@ func dress() -> void:
 	_nodes = []
 	for id: String in p.things.keys(): if id.begins_with("sand_"): p.things.erase(id)
 	if not on(): return
-	_nodes.append(s.town.add("cork", 50.12, 16.3, 90, {}, {"id": "sand_board", "name": "The noticeboard", "free": true}))
+	_nodes.append(s.town.add("cork", 50.12, 16.3, 90, {}, {"id": "sand_board", "name": "The bulletin board", "free": true}))
 	p.things["sand_board"].at = Vector3(51.0, 0, 16.4)
 	p.things["sand_board"].use = true
 	if rule("sheep"):
@@ -362,7 +362,7 @@ func use(id: String) -> bool:
 
 
 func board() -> void:
-	g._over(Mini.Menu.new({"head": "The noticeboard", "sub": "There's a pin for everything.", "rows": [
+	g._over(Mini.Menu.new({"head": "The bulletin board", "sub": "There's a pin for everything.", "rows": [
 		["What sort of town it is", _then.bind(page.bind(false)), 0, "How strange, how nosy, how unlucky. All of it can be changed."],
 		["The field over the road", _then.bind(field.page.bind(_then.bind(board))), 0, "%d of %d things in it. There's $%.2f in the jar." % [field.got().size(), Field.ALL.size(), G.tips]],
 		["Leave it", g.close_top]], "back": g.close_top, "shade": 0.8}))

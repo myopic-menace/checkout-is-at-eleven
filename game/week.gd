@@ -11,7 +11,7 @@ var _pill: Node3D
 func steps() -> Array:
 	var d := s.days
 	var out: Array = [
-		{"id": "after", "day": 4, "hour": 7.5, "spot": "bed", "goal": "Tell Maureen it wants a wake-up call", "sub": "For eleven. It didn't say eleven what.", "at": "@Maureen", "start": d._morning.bind("Day four", "Low water"), "do": _four},
+		{"id": "after", "day": 4, "hour": 7.5, "spot": "bed", "goal": "Tell Maureen it wants a wake-up call", "sub": "Room 11 does. For eleven. It didn't say eleven what.", "at": "@Maureen", "start": d._morning.bind("Day four", "Low water"), "do": _four},
 		{"id": "room4", "goal": "Clean Room 4", "sub": "On the short side. Bring a towel. Bring a boat.", "at": "door4", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("tide", "Low Tide")}]
 	out += d._dream("tide")
 	out += [
@@ -29,7 +29,7 @@ func steps() -> Array:
 		{"id": "sleep4", "goal": "Go to bed", "sub": "Careful. It's a full glass.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall4", "place": "hall", "goal": "Take it to Room 11", "sub": "Two hands. Don't run.", "at": "door11", "verb": "Leave it outside", "do": _hall4},
 		# ------------------------------------------------ day five
-		{"id": "five", "goal": "Tell Maureen", "sub": "It said thank you. It said it twice.", "at": "@Maureen", "day": 5, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day five", "Somebody was thirsty"), "do": _five},
+		{"id": "five", "goal": "Tell Maureen about the water", "sub": "Room 11 drank all of it. It said thank you. It said it twice.", "at": "@Maureen", "day": 5, "hour": 7.5, "spot": "bed", "start": d._morning.bind("Day five", "Somebody was thirsty"), "do": _five},
 		{"id": "room5b", "goal": "Clean Room 5", "sub": "Imani's moved in. You can hear her from the lobby.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": d._enter.bind("jelly", "Jelly Canyon")}]
 	out += d._dream("jelly")
 	out += [
@@ -55,7 +55,7 @@ func steps() -> Array:
 	out += [
 		{"id": "june", "goal": "Get June's verdict", "sub": "They've asked her to leave the pool. She was never in it.", "at": "@June", "cart": true, "day": 6, "hour": 11.0, "do": _june},
 		{"id": "nell", "goal": "Help Nell with the phones", "sub": "They've all gone at once.", "at": "@Nell", "hour": 14.5, "do": _nell},
-		{"id": "story", "goal": "Get a bedtime story", "sub": "It's next on the list. Pim's got a printing press.", "at": "@Pim", "hour": 19.5, "do": _story},
+		{"id": "story", "goal": "Get a bedtime story", "sub": "Room 11 wants to know how it all turned out. Pim's got a printing press.", "at": "@Pim", "hour": 19.5, "do": _story},
 		{"id": "sleep6", "goal": "Go to bed", "sub": "Take the paper.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall6", "place": "hall", "goal": "Read it to Room 11", "sub": "It's a hundred and eleven years. Start with the headline.", "at": "door11", "verb": "Sit down and read", "do": _hall6},
 		{"id": "dawn7", "place": "hall", "goal": "Wake up", "sub": "You're in the hallway. It's morning in it.", "start": _asleep, "at": "towel", "verb": "Sit up", "do": _dawn},
@@ -479,7 +479,7 @@ const TALK := {
 	"Mavis": {4: ["Still here! I've extended.", "I dreamed I was in the parking lot. I was very good at it."], 5: ["My teeth moved an inch in the glass. I said good morning to them."], 6: ["I've taken my curlers out. I feel like a flag."]},
 	"Leon": {4: ["Forty-ONE lengths. Then a chat. Then no lengths."], 5: ["Ron's coming at four. We're just going to hold the wall."], 6: ["An inch shallower, and it's still up to my neck. That's friendship."]},
 	"Flo": {4: ["I waved from the top. Did you see? It waved back. The trees did."], 5: ["Sat down for ten minutes. ELEVEN, now."], 6: ["I've got a blister. From a BENCH. I've never been so proud."]},
-	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["It's a cloud! It's over my bed! It's called Brian!"]},
+	"Aldo": {4: ["It's peeling. I've got freckles underneath. I never had freckles."], 5: ["I asked for a room with a cloud. They said it'd be extra. I said I'd pay ANYTHING."], 6: ["There was a CLOUD! Over the ice machine! It wasn't for me! It was going somewhere!"]},
 	"June": {4: ["Five stars. Don't tell anyone."], 5: ["The snow under Room 7's door is crisp, seasonal, and in my shoe."], 6: ["Eleven."]},
 	"Cal": {4: ["...zzz..."], 5: ["...tell them... zzz... half past..."], 6: ["...there's two of 'em... zzz... one's walking..."]},
 	"Reggie": {4: ["Mustard. I told you to brace yourself."], 5: ["A gentleman never remarks upon a tide mark."], 6: ["I have bought the pillow a cravat. She wears it better than I do. We won't speak of it."]},
@@ -487,7 +487,7 @@ const TALK := {
 	"Dotty": {4: ["I've been awake for SIX HOURS, dear. Is it always this long?"], 5: ["I waved to a train. It was a truck. He tooted!"], 6: ["I slept straight through, and I woke up just before the good bit. That's never happened."]},
 	"Imani": {4: ["I'm staying another week. The jelly owes me an explanation."], 5: ["\"He lies DOWN\"... HA! No. Stop. I'm fine. HA!"], 6: ["I told it to the diner. The JUKEBOX laughed."]},
 	"Sol": {4: ["They're back! One's brought a cushion home."], 5: ["(whispering) I have a photograph. It's blurred. I was crying."], 6: ["She let me plump her. ONCE."]},
-	"Burt": {4: ["They gave me my money back. I don't know what to do now. I don't know who I am."], 5: ["I keep nearly dreaming it. It gets to the door. I can hear the rain."], 6: ["No complaints. It's a funny feeling. It's like not having a hat on."]}}
+	"Burt": {4: ["They've written back. They'd like me to describe the seven seconds AFTER."], 5: ["I keep nearly dreaming it. It gets to the door. I can hear the rain."], 6: ["No complaints. It's a funny feeling. It's like not having a hat on."]}}
 
 
 # ---------------------------------------------------------------- what tips are for

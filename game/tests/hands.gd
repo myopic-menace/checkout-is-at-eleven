@@ -970,6 +970,12 @@ func endings() -> void:
 		G.flags["ending"] = way
 		var l: Array = Finale.ENDS[way].slice(1).map(g.story.finale._named)
 		check(l.all(func(q: Variant) -> bool: return not q is String or not "{" in q), "and it's got your own things in it")
+		var day := G.day
+		G.day = Days.DONE
+		g.place.remove("left")
+		g.story.strays.dress()
+		check(g.place.things.has("left") and g.place.things["left"].name == Strays.MORNING[way][1], "and there's something in your room the morning after: " + Strays.MORNING[way][1])
+		G.day = day
 		print(l.filter(func(q: Variant) -> bool: return q is String)[0])
 
 
