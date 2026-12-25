@@ -93,8 +93,9 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 		"d_pillow":
 			m.size = v(4.4, 3, 3)
 			m.box(v(0, 0.35, 0), v(5.0, 0.7, 3.4), Color("8a7a90"), 2)
-			m.at(v(0, 1.7, 0), v(-24, 0, 5)).soft(v(0, 0, 0), v(4.4, 1.5, 2.7), 0.75, Color("e8f0ff"), 15, 0.05, 10, 18)
-			for i in 5: m.box(v(-1.7 + i * 0.85, 0.0, 0), v(0.12, 1.52, 2.4), Color("7aa8e0"), 15)
+			if not o.get("bare", false): # or it's only the plinth
+				m.at(v(0, 1.7, 0), v(-24, 0, 5)).soft(v(0, 0, 0), v(4.4, 1.5, 2.7), 0.75, Color("e8f0ff"), 15, 0.05, 10, 18)
+				for i in 5: m.box(v(-1.7 + i * 0.85, 0.0, 0), v(0.12, 1.52, 2.4), Color("7aa8e0"), 15)
 			m.at().box(v(0, 0.4, 1.74), v(4.2, 0.5, 0.06), Color("2a5a7a")).say(v(0, 0.4, 1.79), v(0, 0, 0), "WORLD'S LARGEST PILLOW", 0.32, Color("ffe8a0")).light(v(0, 1.4, 2.6), Color("ffe8c0"), 1.4, 5.0)
 			m.box(v(0, 0.4, -1.74), v(4.2, 0.5, 0.06), Color("2a5a7a")).say(v(0, 0.4, -1.79), v(0, 180, 0), "WORLD'S LARGEST PILLOW", 0.32, Color("ffe8a0")).light(v(0, 1.4, -2.6), Color("ffe8c0"), 1.4, 5.0) # for whoever's behind it, and that's you
 		"d_stand":
@@ -223,9 +224,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.soft(v(0, 0.7, 0), v(3.2, 1.4, 2.6), 0.45, Color("d8384a"), 0, 0.12).at(v(0, 1.35, 0.35), v(-20, 0, 0)).cyl(v(0, 0, 0), 0.95, 0.95, 0.12, WHITE, 0, 0.3, 22)
 			for i in 10: m.cyl(v(cos(i * 0.55 - 0.4) * 0.68, 0.1, -sin(i * 0.55 - 0.4) * 0.68), 0.15, 0.15, 0.05, INKY, 0, 0, 10)
 			m.cyl(v(0, 0.1, 0), 0.32, 0.32, 0.06, Color("ffe08a"), 0, 0.8).at()
+			if o.get("off", false): m.at(v(-1.9, -0.1, 1.35), v(0, 0, 68)) # off the hook, and leaning on it
 			m.soft(v(0, 2.15, -0.5), v(3.6, 0.42, 0.5), 0.2, Color("d8384a"), 0, 0.12)
 			for x: float in [-1.5, 1.5]: m.ball(v(x, 1.9, -0.45), v(0.5, 0.42, 0.5), Color("d8384a"), 0, 0.12)
-			m.light(v(0, 2.2, 1.8), Color("ff9090"), 1.4, 5.0)
+			m.at().light(v(0, 2.2, 1.8), Color("ff9090"), 1.4, 5.0)
 		"d_ringing":
 			for i in 3: ring(m, v(0, 0.06, 0), 0.6 + i * 0.45, 0.03, c, 1.5 - i * 0.35, 22, true)
 		# ---- the dog

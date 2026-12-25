@@ -100,11 +100,26 @@ func guests(here: Dictionary) -> void:
 func tick(_dt: float) -> void:
 	if g.place and g.place.things.has("bigpillow") and G.place == "town":
 		var lent := on_loan()
-		var out := G.step_id == "herd" or G.step_id == "sol" or lent
+		var out := (G.step_id == "herd" and not _settled) or G.step_id == "sol" or lent
 		var n: Node3D = g.place.things["bigpillow"].node
 		if n.visible == out:
 			n.visible = not out
+			_plinth(out)
 			g.place.things["bigpillow"].look = "WORLD'S LARGEST PILLOW, it says. ON LOAN. There's a dent in the stone. It's still warm." if lent else "The plinth says WORLD'S LARGEST PILLOW. There's no pillow on it. There are some feathers, and a feeling." if out else BIG
+
+
+var _settled := false # home, and there's still something to say about it
+var _stone: Node3D
+
+## What she's usually on, by itself.
+func _plinth(out: bool) -> void:
+	if is_instance_valid(_stone): _stone.queue_free()
+	_stone = null
+	if not out: return
+	var n: Node3D = g.place.things["bigpillow"].node
+	_stone = Kit.prop("d_pillow", {"bare": true})
+	n.get_parent().add_child(_stone)
+	_stone.transform = n.transform
 
 
 ## She's down the hall from the ninth night on. If somebody's little job needs her, she's popped home for it.
@@ -278,11 +293,11 @@ func _sol(_id: String) -> void:
 ## There she is, down the road, before anybody's asked to go after her.
 func _grazing() -> void:
 	_loose()
-	g.place.things["bigpillow"].node.visible = false
 	g.cam(_pill.position + Vector3(0, 1.0, 0), 16.0)
 
 
 func _loose() -> void:
+	_settled = false
 	if is_instance_valid(_pill): return
 	_pill = s.town.add("d_hugepillow", 62.0, 41.0, 30, {"tilt": 0.0, "roll": 0.0}, {"s": 0.3})
 	_pill.set_meta("always", true)
@@ -323,7 +338,7 @@ func _herded(_id: String) -> void:
 	if is_instance_valid(_pill): _pill.queue_free()
 	_pill = null
 	Sound.play("land")
-	g.place.things["bigpillow"].node.visible = true
+	_settled = true
 	g.tip(12.0)
 	var on: Node3D = g.place.things["bigpillow"].node
 	g.cam(on.position + Vector3(0, 1.0, 0), 16.0)
