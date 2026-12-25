@@ -15,7 +15,7 @@ const FRONT := Vector3(24, 0, 30)
 ## What the pencil's writing: one very large question mark.
 const MARK := [Vector2(34, 26), Vector2(36, 19), Vector2(43, 14), Vector2(52, 14), Vector2(59, 19), Vector2(60, 27), Vector2(55, 33), Vector2(49, 37), Vector2(47, 44), Vector2(47, 49)]
 const ASK := [["Question one. How much does a yawn weigh?", ["Eleven", "It depends who's carrying it", "I had it a minute ago"], ["\"Eleven what?\" It writes that down. It gives you a check mark for having a number in it.", "It nods. It writes, \"Shows feeling.\"", "It looks under its own desk, in case."]],
-	["Question two. Where do people go when they're asleep?", ["Out", "In", "Room 11"], ["\"Did they take a coat?\" You get a check mark, for the coat.", "\"IN,\" it says. \"Hm. I hadn't thought of IN.\"", "It stops ticking for a whole second. \"...Next question,\" it says."]],
+	["Question two. Where do people go when they're asleep?", ["Out", "In", "Room 11"], ["\"Did they take a coat?\" You get a check mark, for the coat.", "\"IN,\" it says. \"Hm. I hadn't thought of in.\"", "It stops ticking for a whole second. \"...Next question,\" it says."]],
 	["Question three. If a dream leaves Yawning Gap at eleven, traveling west, what is it wearing?", ["Slippers", "Somebody else's hat", "It isn't traveling, it's stopped for a look"], ["Correct. Obviously.", "Correct. It wants the hat back.", "It takes off its glasses, and wipes them. It says that's the best answer it's had since the war. It doesn't say which."]]]
 
 
@@ -30,7 +30,7 @@ func steps() -> Array:
 	return [
 		{"id": "linda", "goal": "Find Dr. Lindqvist", "sub": "There are eighty desks. She's under one.", "at": "@Dr. Lindqvist", "do": _linda},
 		{"id": "sit", "goal": "Sit at your desk", "sub": "There's one with your name on. There always is.", "at": "desk", "verb": "Sit down", "do": _sit},
-		{"id": "creep", "goal": "Creep up to the front", "sub": "She needs the paper off its desk. When it looks your way, DON'T MOVE.", "live": _creep, "bot": _creep_bot, "arrow": func() -> Vector3: return FRONT + Vector3(0, 2.4, 0), "do": _crept},
+		{"id": "creep", "goal": "Creep up to the front", "sub": "She needs the paper off its desk. When it looks your way, don't move.", "live": _creep, "bot": _creep_bot, "arrow": func() -> Vector3: return FRONT + Vector3(0, 2.4, 0), "do": _crept},
 		{"id": "read", "goal": "Show Dr. Lindqvist", "sub": "She's followed you. So has her desk.", "at": "@Dr. Lindqvist", "do": _read},
 		{"id": "pencil", "goal": "Keep up with the pencil", "sub": "It's writing something. Stay in the light, by its point.", "live": _write, "bot": func() -> Vector3: return _tip(), "arrow": func() -> Vector3: return _tip() + Vector3(0, 2.0, 0), "do": _written},
 		{"id": "hand", "goal": "Hand it in", "sub": "You know the answer. So does she.", "at": "@The Proctor", "verb": "Hand it in", "do": _hand},
@@ -71,7 +71,7 @@ func build() -> void:
 	_line = 0.0
 	_dots = 0
 	lines = {"@Dr. Lindqvist": [[["Dr. Lindqvist", "Shh. I am a chair."]]], "@The Proctor": [[["The Proctor", "Tk. Eyes. Tk. On. Tk. Your own. Tk. Paper."]]], "desk": ["Somebody's carved a heart in the lid. \"SLEEP + ME\". And under it, \"STILL WAITING\"."]}
-	fixes = {"@The Proctor": {"duster": [["The Proctor", "Tk. Tk-tk. Tktktktktk. STOP that."]], "vacuum": [["The Proctor", "Is that. Tk. A CALCULATOR?"]]}, "@Dr. Lindqvist": {"spray": [["Dr. Lindqvist", "Thank you. I was too warm. I am still going to fail."]]}}
+	fixes = {"@The Proctor": {"duster": [["The Proctor", "Tk. Tk-tk. Tktktktktk. Stop that."]], "vacuum": [["The Proctor", "Is that. Tk. A calculator?"]]}, "@Dr. Lindqvist": {"spray": [["Dr. Lindqvist", "Thank you. I was too warm. I am still going to fail."]]}}
 
 
 func nooks() -> Array: return [[72, 52, 8], [80, 42, 6], [30, 46, 6]]
@@ -108,7 +108,7 @@ func _linda(_id: String) -> void:
 	g.cam(Vector3(47, 5, 30), 52.0)
 	await g.talk(["There's a sign on Room 4. It says SILENCE, and under that, YOU MAY TURN OVER YOUR PILLOWS NOW.", "It's a field. There's a desk in it. There's another desk. There's a pencil. There's a small cloud, about halfway up it."])
 	g.cam_back()
-	await g.talk([["Dr. Lindqvist", "(whispering) You are STANDING. In an EXAM."], ["You", "What is this?"], ["Dr. Lindqvist", "It is the exam. In SLEEP. It is three hours, and it is worth all of the marks there are, and I have not studied."], ["You", "You've been doing it for thirty years."], ["Dr. Lindqvist", "I have been doing NEEDLES for thirty years! It will ask me WHY!"],
+	await g.talk([["Dr. Lindqvist", "(whispering) You are standing. In an exam."], ["You", "What is this?"], ["Dr. Lindqvist", "It is the exam. In sleep. It is three hours, and it is worth all of the marks there are, and I have not studied."], ["You", "You've been doing it for thirty years."], ["Dr. Lindqvist", "I have been doing needles for thirty years! It will ask me why!"],
 		["Dr. Lindqvist", "Also I am not wearing any shoes."], "She isn't. She's got nice feet. They look worried.", ["You", "I'll sit it with you."], ["Dr. Lindqvist", "...You would do that? You have not even got a pen."]])
 
 
@@ -122,7 +122,7 @@ func _sit(_id: String) -> void:
 		await g.talk([q[2][i]])
 	g.cam_back()
 	stand_up()
-	await g.talk([["Dr. Lindqvist", "(from under a desk) What did you put?"], ["You", "Slippers, mostly."], ["Dr. Lindqvist", "(from under a desk) There is a FOURTH question. Nobody has seen it. It is on the front desk, face down. If I could only read it, I could prepare. For perhaps another thirty years."], ["Dr. Lindqvist", "(from under a desk) It goes to and fro. When it is looking to, you are fro."]])
+	await g.talk([["Dr. Lindqvist", "(from under a desk) What did you put?"], ["You", "Slippers, mostly."], ["Dr. Lindqvist", "(from under a desk) There is a fourth question. Nobody has seen it. It is on the front desk, face down. If I could only read it, I could prepare. For perhaps another thirty years."], ["Dr. Lindqvist", "(from under a desk) It goes to and fro. When it is looking to, you are fro."]])
 
 
 ## Its eyes go across the field and back. This is whether they're on you.
@@ -146,7 +146,7 @@ func _creep(dt: float) -> bool:
 		if _saw > 0.3 and me.distance_to(DESK) > 6.0 and g.robot == null:
 			_saw = 0.0
 			Sound.play("buzzer", -8.0)
-			g.bark(Fresh.of(["\"Tk. SIT. Down.\"", "\"Tk. I can SEE you.\"", "\"Tk. That is. NOT. Your desk.\"", "\"Tk. A chair. Tk. Does not. RUN.\""]), node("@The Proctor"), 5.0)
+			g.bark(Fresh.of(["\"Tk. Sit. Down.\"", "\"Tk. I can see you.\"", "\"Tk. That is. Not. Your desk.\"", "\"Tk. A chair. Tk. Does not. Run.\""]), node("@The Proctor"), 5.0)
 			_back()
 	return me.distance_to(FRONT + Vector3(2.4, 0, 0.6)) < 2.2
 
@@ -182,8 +182,8 @@ func _crept(_id: String) -> void:
 
 
 func _read(_id: String) -> void:
-	await g.talk([["Dr. Lindqvist", "I could not wait. I have crept. It is only shuffling, with fear. Read it to me. No. Do not read it to me. Read it to me."], ["You", "\"Why do we sleep?\""], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "That is the only question I ever had."], ["Dr. Lindqvist", "I was six. I asked my teacher. She said, \"Ask me tomorrow.\" And she yawned. And then the whole CLASS yawned. I went home, and I got a needle."],
-		["Dr. Lindqvist", "I have eleven thousand nights on paper. I have forty pages of whether it is in COLOR. And every person I have ever met, I have asked them, \"And how did you sleep?\" And I have written down the NUMBER."], "Behind you, something creaks. It's the pencil. It's picked itself up.",
+	await g.talk([["Dr. Lindqvist", "I could not wait. I have crept. It is only shuffling, with fear. Read it to me. No. Do not read it to me. Read it to me."], ["You", "\"Why do we sleep?\""], ["Dr. Lindqvist", "..."], ["Dr. Lindqvist", "That is the only question I ever had."], ["Dr. Lindqvist", "I was six. I asked my teacher. She said, \"Ask me tomorrow.\" And she yawned. And then the whole class yawned. I went home, and I got a needle."],
+		["Dr. Lindqvist", "I have eleven thousand nights on paper. I have forty pages of whether it is in color. And every person I have ever met, I have asked them, \"And how did you sleep?\" And I have written down the number."], "Behind you, something creaks. It's the pencil. It's picked itself up.",
 		["Dr. Lindqvist", "Oh no. It is starting without us."]])
 	Sound.play("creak", 0.0, 0.5)
 
@@ -222,7 +222,7 @@ func _write(dt: float) -> bool:
 		_line += dt * 0.036 * Settings.by(0.8, 1.0) * (1.0 if g.robot == null else 2.5)
 		while _dots < int(_line * 80.0): _ink(_dots / 80.0)
 		if randf() < dt * 3.0: Sound.play("pick", -16.0, randf_range(0.6, 0.8))
-	elif randf() < dt * 0.3: g.bark(pick("wait", ["It's stopped. It's waiting for you. It's tapping.", "It draws a small clock in the margin, and looks at you.", "It's got its hand up. It's a pencil. It's ALL hand.", "It writes \"HELLO?\", and rubs it out.", "It's balancing on its point. It's showing off till you get back."]))
+	elif randf() < dt * 0.3: g.bark(pick("wait", ["It's stopped. It's waiting for you. It's tapping.", "It draws a small clock in the margin, and looks at you.", "It's got its hand up. It's a pencil. It's all hand.", "It writes \"HELLO?\", and rubs it out.", "It's balancing on its point. It's showing off till you get back."]))
 	return _line >= 1.0
 
 
@@ -261,19 +261,19 @@ func _written(_id: String) -> void:
 	after("exam_pencil")
 	g.cam(Vector3(48, 0, 34), 58.0)
 	await g.wait(2.2)
-	await g.talk(["It put that down very carefully, like somebody putting down a cup.", ["Dr. Lindqvist", "What does it say? I am too close to it. What does it SAY?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "...It does not know EITHER."]])
+	await g.talk(["It put that down very carefully, like somebody putting down a cup.", ["Dr. Lindqvist", "What does it say? I am too close to it. What does it say?"], "You can see it from up here. It goes right across the field.", ["Dr. Lindqvist", "...It does not know either."]])
 	g.cam_back()
 
 
 func _hand(_id: String) -> void:
 	await g.talk([["The Proctor", "Tk. Name."], ["You", "Housekeeping. And Dr. Lindqvist. She's behind me. She's got no shoes on."], ["The Proctor", "Tk. Question four."], "She comes out. She stands up straight. She's got grass on her knees.", ["Dr. Lindqvist", "I do not know."]])
 	Sound.music("")
-	await g.talk(["The metronome stops.", ["The Proctor", "...Say that again?"], ["Dr. Lindqvist", "Why do we sleep. I do not KNOW. I have studied it for all of my life, and it is the most beautiful thing, and I have no idea. I do not know. I DO NOT KNOW!"],
-		"She says it louder each time. She looks better every time she says it.", ["The Proctor", "A hundred and eleven years I've been giving this exam. They write me PAGES."], ["The Proctor", "I only ever wanted to know if anybody ELSE was wondering."]])
+	await g.talk(["The metronome stops.", ["The Proctor", "...Say that again?"], ["Dr. Lindqvist", "Why do we sleep. I do not know. I have studied it for all of my life, and it is the most beautiful thing, and I have no idea. I do not know. I do not know!"],
+		"She says it louder each time. She looks better every time she says it.", ["The Proctor", "A hundred and eleven years I've been giving this exam. They write me pages."], ["The Proctor", "I only ever wanted to know if anybody else was wondering."]])
 	Sound.music("exam")
 	Sound.play("cheer", -4.0)
 	await _check()
-	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full credit. Class dismissed. I'm going to go and take a nap, and see if I can find OUT."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
+	await g.talk(["It gives her a check mark. It isn't on the paper. It's in the air, and it's the size of a tree.", ["The Proctor", "Full credit. Class dismissed. I'm going to go and take a nap, and see if I can find out."], ["Dr. Lindqvist", "May I come and watch? ...No. No needles. I should only like to see if you smile."]])
 	after("exam_hand")
 
 

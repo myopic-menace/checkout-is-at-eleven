@@ -69,7 +69,7 @@ func step(dt: float) -> void:
 		jumped = true # everybody does it once
 		flash[1] = 1.0
 		Sound.play("buzzer", -8.0)
-		said = o.get("jump", "That's MY question. I've buzzed at my own QUESTION.")
+		said = o.get("jump", "That's my question. I've buzzed at my own question.")
 		good = true
 		mine += 1
 		hold = 1.4 + said.length() * 0.04

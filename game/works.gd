@@ -163,7 +163,7 @@ class Paint extends Mini:
 			draw_circle(s + Vector2(x * way + 3 * way, -14), 5, Color.WHITE)
 			draw_circle(s + Vector2(x * way + 4 * way, -14), 2.4, UI.BACK)
 		if cross > 0.0:
-			var said: String = ["Excuse me.", "I LIVE here.", "It's not my color."][(dabs - 1) % 3]
+			var said: String = ["Excuse me.", "I live here.", "It's not my color."][(dabs - 1) % 3]
 			var r := Rect2(s + Vector2(-70, -66), Vector2(140, 34))
 			draw_rect(r, Color("fff4dc"))
 			middle(r.get_center() + Vector2(0, 8), said, 21, UI.BACK, Kit.bold)
@@ -223,7 +223,7 @@ class Dive extends Mini:
 				if tuck: neat *= 0.35
 				var whole := floorf(turns + 0.35)
 				var good := clampf(neat * 0.55 + minf(whole, 3.0) * 0.12 + high * 0.12, 0.05, 1.0)
-				words = "A lovely %s." % ["straight one", "single", "double", "triple", "blur"][clampi(int(whole), 0, 4)] if neat > 0.6 else ["That'll have stung.", "Flat as a tray. LOUD, though.", "The pool's half empty. That's you, that is."][int(high * 2.9) % 3]
+				words = "A lovely %s." % ["straight one", "single", "double", "triple", "blur"][clampi(int(whole), 0, 4)] if neat > 0.6 else ["That'll have stung.", "Flat as a tray. Loud, though.", "The pool's half empty. That's all you."][int(high * 2.9) % 3]
 				marks = [snappedf(clampf(good * 10.0 + 0.5, 1, 10), 0.5), 11.0, 9.5]
 				Sound.play("splash", 2.0, 1.2 if neat > 0.6 else 0.7)
 				if neat > 0.6: Sound.play("cheer", -8.0)
@@ -284,7 +284,7 @@ class Rush extends Mini:
 
 	const FOOD := [["Pie", "e8a050"], ["Coffee", "8a5a3a"], ["Eggs", "ffd040"], ["Toast", "d89a5a"]] # up, right, down, left
 	const WHO := ["Leon", "Doris", "Sol", "Imani", "Burt", "Flo", "Reggie", "Vera", "Dotty", "June", "Gil", "Lou", "Pim", "Mavis", "Aldo", "Nell", "Otis", "Walt", "Kit"]
-	const YES := ["\"You're a love.\"", "\"That was QUICK.\"", "\"It's looking at me. Perfect.\"", "\"Just how my mother never did it.\"", "\"Oh, it's still singing!\""]
+	const YES := ["\"You're a love.\"", "\"That was quick.\"", "\"It's looking at me. Perfect.\"", "\"Just how my mother never did it.\"", "\"Oh, it's still singing!\""]
 	const NO := ["\"I've been waiting so long I've had lunch.\"", "\"I'll get something from the machine. It's only feelings.\""]
 	var seats: Array = [null, null, null] # {who, want, got, left, all}
 	var clock := 45.0

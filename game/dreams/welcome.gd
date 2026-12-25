@@ -14,14 +14,14 @@ const ALL := {
 	"clock": ["d_minute", {}, 1.1, "A mushroom, it says", "hop", "\"You haven't seen me,\" says a minute. \"I'm not one of the five.\"", "It's being a mushroom. It isn't very good at it. It ticks."],
 	"pears": ["d_pear", {}, 0.5, "A pear with an offer", "hop", "\"Psst. Two for one,\" says a pear. \"The other one's me as well.\"", "Its tag says 99 CENTS, and under that, OR A KIND WORD."],
 	"exam": ["d_desk", {}, 1.0, "A desk, on its way out", "creep", "You could swear that desk was further away.", "There's nobody in it. It's edging toward the door. You didn't see a thing."],
-	"garden": ["d_sprout", {"n": 0}, 0.8, "Somebody who's come early", "hop", "\"Are we late? Are we EARLY? I've been up since MARCH!\"", "It's brought a chair, and a blanket, and its mother."],
+	"garden": ["d_sprout", {"n": 0}, 0.8, "Somebody who's come early", "hop", "\"Are we late? Are we early? I've been up since March!\"", "It's brought a chair, and a blanket, and its mother."],
 	"museum": ["d_label", {}, 1.0, "A label", "", "\"A VISITOR,\" says the label. \"LATE HOUSEKEEPING PERIOD.\"", "There's some more, lower down. \"CART: ORIGINAL. EXPRESSION: LATER.\""],
 	"balloon": ["d_balloon", {"a": "e8b040", "b": "f4e8d0"}, 0.3, "A small balloon", "hop", "\"BEEP,\" says a small balloon. It doesn't have a horn. It's doing it itself.", "It says MILK'S GONE UP. It has, too. It's about four feet up."]}
 
 ## And what they say to somebody who's been before.
 const BACK := {
 	"opera": "\"Don't tell me how it ends,\" says the lamp. \"I've only seen it the once. It was twice as long.\"",
-	"roller": "\"You're the one who can COUNT!\" says the skate. \"Out of six!\"",
+	"roller": "\"You're the one who can count!\" says the skate. \"Out of six!\"",
 	"gameshow": "\"Returning champion,\" says the cactus. It leans in for a hug. You both think better of it.",
 	"library": "A book comes down, and falls open at the page with you in it.",
 	"choir": "Your cart goes \"squeak\". A long way up, there's a rustle. Everybody's finding the place.",
@@ -30,7 +30,7 @@ const BACK := {
 	"clock": "\"I'm not hiding,\" says the minute. \"I'm early. It's a whole different feeling.\"",
 	"pears": "\"No charge,\" says the pear. \"For you, no charge. Don't tell the others. They're also no charge.\"",
 	"exam": "The desk holds the door for you. It gives you a look that says, \"Me too, pal.\"",
-	"garden": "\"I'm a LEAF taller!\" says the sprout. \"Get your back against me. No, don't duck.\"",
+	"garden": "\"I'm a leaf taller!\" says the sprout. \"Get your back against me. No, don't duck.\"",
 	"museum": "\"RETURNED,\" says the label. \"BY POPULAR DEMAND. (KIT ASKED.)\"",
 	"balloon": "\"BEEP!\" It's still not got a horn. It's got a lot better at it, though."}
 static var _seen_by := {} # when they last said so: once an evening's enough

@@ -85,8 +85,8 @@ func build() -> void:
 	sock(16.0, 88.4)
 	_lit = [0.0, 0.0, 0.0, 0.0, 0.0]
 	_said = -1
-	lines = {"@Reggie": [[["Reggie", "I have a speech in every pocket. I don't care for any of them."]]], "@The Groom": [[["The Groom", "Is it me, or is it melting in here?"]]], "@The Bride": [[["The Bride", "Is he coming? Is he still HARD? They go so quickly, in the warm."]]]}
-	fixes = {"@The Groom": {"duster": [["The Groom", "That's powdered sugar. That's my SHOULDERS."]], "iron": [["The Groom", "NO HEAT! NO HEAT!"]]}, "@Reggie": {"iron": [["Reggie", "The cravat, if you'd be so kind. And we won't mention it."]]}}
+	lines = {"@Reggie": [[["Reggie", "I have a speech in every pocket. I don't care for any of them."]]], "@The Groom": [[["The Groom", "Is it me, or is it melting in here?"]]], "@The Bride": [[["The Bride", "Is he coming? Is he still hard? They go so quickly, in the warm."]]]}
+	fixes = {"@The Groom": {"duster": [["The Groom", "That's powdered sugar. That's my shoulders."]], "iron": [["The Groom", "NO HEAT! NO HEAT!"]]}, "@Reggie": {"iron": [["Reggie", "The cravat, if you'd be so kind. And we won't mention it."]]}}
 
 
 func _candle(i: int) -> Vector3:
@@ -166,13 +166,13 @@ func _reggie(_id: String) -> void:
 
 func _out(_id: String) -> void:
 	Sound.play("cheer", -4.0)
-	await g.talk(["Pfff. All five. There's a second when nobody dares move, in case they've noticed.", "They've noticed. They stay out. They're impressed.", ["Reggie", "(from below) Did you make a WISH?"], ["You", "I wished they'd stay out."], ["Reggie", "(from below) How practical."], "There's icing around the bottom of the last one. HAPPY, it says. The rest of it's melted."])
+	await g.talk(["Pfff. All five. There's a second when nobody dares move, in case they've noticed.", "They've noticed. They stay out. They're impressed.", ["Reggie", "(from below) Did you make a wish?"], ["You", "I wished they'd stay out."], ["Reggie", "(from below) How practical."], "There's icing around the bottom of the last one. HAPPY, it says. The rest of it's melted."])
 
 
 func _groom(_id: String) -> void:
-	await g.talk([["The Groom", "I can't do it. I've got cold feet."], ["You", "You're standing in a sorbet."], ["The Groom", "I'm SUGAR! It's the only thing keeping me UP!"], ["The Groom", "What if I'm only decoration? I've been on top of this for years. We've been side by side. Looking straight ahead. I've never even seen her FACE. We've got the same BASE."], ["The Groom", "And who lit those CANDLES? We said no candles! We said it TWICE! They said, \"They aren't for YOU.\""]])
+	await g.talk([["The Groom", "I can't do it. I've got cold feet."], ["You", "You're standing in a sorbet."], ["The Groom", "I'm sugar! It's the only thing keeping me up!"], ["The Groom", "What if I'm only decoration? I've been on top of this for years. We've been side by side. Looking straight ahead. I've never even seen her face. We've got the same base."], ["The Groom", "And who lit those candles? We said no candles! We said it twice! They said, \"They aren't for you.\""]])
 	var i := await g.ask("You", "(He's sweating. It's syrup.)", ["\"Turn around and look, then.\"", "\"She's just asked how you're holding up.\"", "\"Everybody's only decoration. It's a lovely cake.\""])
-	await g.talk([["The Groom", ["Just... turn around? You can DO that?", "She ASKED about me?", "...That's the nicest thing anybody's said to me on a plinth."][i]], ["The Groom", "Right. RIGHT. Tell Reggie I'm coming up. Has he got the rings?"], "Something goes \"ting\". Something else goes \"ting\". It's the noise of two rings, going down a flight of stairs."])
+	await g.talk([["The Groom", ["Just... turn around? You can do that?", "She asked about me?", "...That's the nicest thing anybody's said to me on a plinth."][i]], ["The Groom", "Right. Right. Tell Reggie I'm coming up. Has he got the rings?"], "Something goes \"ting\". Something else goes \"ting\". It's the noise of two rings, going down a flight of stairs."])
 
 
 func _drop() -> void:
@@ -182,12 +182,12 @@ func _drop() -> void:
 			var n := add("d_ring", at_.x, at_.z, i * 90, {}, {"s": 1.1})
 			n.position.y = p.floor_at(at_)
 			return n,
-		["One. It's got YOURS inside it.", "Two. This one's got ALSO YOURS."], 5.0)
+		["One. It's got yours inside it.", "Two. This one's got also yours."], 5.0)
 	_rings.fly = 0.15
 
 
 func _ringed(_id: String) -> void:
-	await g.talk(["They're warm. They've had a run. So have you. That's most of housekeeping, it turns out.", ["Reggie", "(from below) Have I lost the rings?"], ["You", "I've found them!"], ["Reggie", "(from below) LAUGHTER!"], "The buns laugh. It's lovely. It's a very soft noise."])
+	await g.talk(["They're warm. They've had a run. So have you. That's most of housekeeping, it turns out.", ["Reggie", "(from below) Have I lost the rings?"], ["You", "I've found them!"], ["Reggie", "(from below) Laughter!"], "The buns laugh. It's lovely. It's a very soft noise."])
 
 
 func _speech(_id: String) -> void:
@@ -196,9 +196,9 @@ func _speech(_id: String) -> void:
 	for i in 5: node("flame%d" % i).visible = false
 	g.cam(Vector3(45, 13, 45), 17.0)
 	if p.folk.has("Reggie"): g.cart_aside(p.folk.Reggie)
-	await g.talk(["Everybody's here. The Groom has turned around. So has The Bride. They've been looking at each other for some time.", ["The Bride", "You've got a little spoon-mark on your ear."], ["The Groom", "You've got a DIMPLE. I've been standing next to a DIMPLE."], ["Reggie", "Ahem. If I may. I have a speech."], "He looks in one pocket. He looks in the other. He looks at the two of them.", ["Reggie", "...I seem to have only the one about a goat."]])
-	var i := await g.ask("Reggie", "(whispering) You there. In the apron. What does one actually SAY?", ["\"Say what you'd want somebody to say.\"", "\"Sit down, Reggie. Stay for the dancing.\"", "\"The goat one. Everybody likes a goat.\""])
-	if i == 2: await g.talk([["Reggie", "Very well. There was once a goat, and it stood next to another goat for eleven years, and it never once turned its head."], ["Reggie", "And it was a DAMN fool."], "That's the whole of it. There isn't a dry bun in the house.", "Near the back, a goat turns its head. Mavis brought it. It's never been to a wedding."])
+	await g.talk(["Everybody's here. The Groom has turned around. So has The Bride. They've been looking at each other for some time.", ["The Bride", "You've got a little spoon-mark on your ear."], ["The Groom", "You've got a dimple. I've been standing next to a dimple."], ["Reggie", "Ahem. If I may. I have a speech."], "He looks in one pocket. He looks in the other. He looks at the two of them.", ["Reggie", "...I seem to have only the one about a goat."]])
+	var i := await g.ask("Reggie", "(whispering) You there. In the apron. What does one actually say?", ["\"Say what you'd want somebody to say.\"", "\"Sit down, Reggie. Stay for the dancing.\"", "\"The goat one. Everybody likes a goat.\""])
+	if i == 2: await g.talk([["Reggie", "Very well. There was once a goat, and it stood next to another goat for eleven years, and it never once turned its head."], ["Reggie", "And it was a damn fool."], "That's the whole of it. There isn't a dry bun in the house.", "Near the back, a goat turns its head. Mavis brought it. It's never been to a wedding."])
 	else: await g.talk([["Reggie", "I've stood next to a great many people at the very best moment of their lives." if i == 0 else "Stay? One doesn't... nobody's ever... there's never a chair with one's name on."], ["Reggie", "And then I've gone and got my coat." if i == 0 else "There's a chair. It's a macaroon. It's got REGGIE on it, in icing."], ["Reggie", "I believe I'd have liked to be asked to dance." if i == 0 else "I seem to have something in my eye. It's a sprinkle. It's certainly a sprinkle."]])
 	Sound.play("win")
 	Sound.play("cheer", -4.0)
@@ -251,14 +251,14 @@ func _birthday() -> void:
 		if g.robot == null: await g.wait(0.45)
 	await g.talk(["Down on the first floor, one at a time, the candles come back.", "And all the buns turn around, every one, on all four floors. They aren't looking at The Bride. They aren't looking at The Groom."])
 	g.cam(Vector3(45, 13, 45), 17.0)
-	await g.talk([["Reggie", "Is there something behind me?"], ["The Bride", "HAPPY BIRTHDAY, REGGIE."], ["Reggie", "...Who TOLD you? I've never told a soul. One doesn't like to make it about ONESELF. I say it's in the spring, and change the subject."], ["You", "It's your dream, Reggie."], ["Reggie", "So it is. ...I must have said it in my sleep."], ["You", "Go on, then. You have to blow."]])
+	await g.talk([["Reggie", "Is there something behind me?"], ["The Bride", "HAPPY BIRTHDAY, REGGIE."], ["Reggie", "...Who told you? I've never told a soul. One doesn't like to make it about oneself. I say it's in the spring, and change the subject."], ["You", "It's your dream, Reggie."], ["Reggie", "So it is. ...I must have said it in my sleep."], ["You", "Go on, then. You have to blow."]])
 	g.cam(Vector3(58, 2, 58), 44.0)
 	Sound.play("whoosh", 2.0, 0.6)
 	g.stage.shake = 0.8
 	for i in 5: node("flame%d" % i).visible = false
 	await g.talk(["He gets all five, from the top of a cake. He gets two of the streetlamps, and somebody's hat."])
 	g.cam(Vector3(45, 13, 45), 17.0)
-	await g.talk([["You", "Did you make a wish?"], ["Reggie", "I wished they'd come BACK."]])
+	await g.talk([["You", "Did you make a wish?"], ["Reggie", "I wished they'd come back."]])
 	g.cam(Vector3(58, 2, 58), 44.0)
 	for i in 5:
 		node("flame%d" % i).visible = true

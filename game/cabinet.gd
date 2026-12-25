@@ -9,7 +9,7 @@ const ALL := {
 	"basket": ["Mind your head", "Pears are free. Anything with a price on isn't.", ["pears_bed"]],
 	"stack": ["Best white", "Pillows, straight up. They want to be a tower. Let them.", ["quarry_bed"]],
 	"chop": ["Soup, in time", "The vegetables come to you. Don't keep them waiting.", ["garden_bed"]],
-	"balance": ["Too many plates", "Lean the other way. No, the OTHER other way.", ["orbit_bed"]],
+	"balance": ["Too many plates", "Lean the other way. No, the other other way.", ["orbit_bed"]],
 	"sled": ["Tea tray", "It doesn't steer. It takes suggestions.", ["mountain_bed"]],
 	"buzz": ["Finger on the button", "Know the answer. Know it before he does.", ["gameshow_bed"]],
 	"carry": ["Eleven cups", "Walk like nobody's asked you to.", ["china_bed"]],
@@ -179,7 +179,7 @@ class Page extends Mini:
 		draw_rect(a, Color("0e1a1c"))
 		draw_rect(a, UI.TEAL, false, 3)
 		text(a.position + Vector2(34, 64), "Again?", 50, UI.PINK, Kit.neon)
-		var small := "Three goes. It gets harder."
+		var small := "Three tries. It gets harder."
 		text(Vector2(a.end.x - 34 - Kit.ui.get_string_size(small, HORIZONTAL_ALIGNMENT_LEFT, -1, 24).x, a.position.y + 58), small, 24, UI.TEXT)
 		for i in ids.size():
 			var r := cell(i)

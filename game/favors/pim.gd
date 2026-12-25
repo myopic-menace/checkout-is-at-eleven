@@ -27,10 +27,10 @@ func thing() -> String: return BAIT[bait()][0]
 
 
 func _hired(id: String) -> void:
-	await g.talk([["Pim", "Psst. Are you any good at mysteries? I've got one. It's small, but it's all mine."], ["Pim", "Somebody in this town is taking ONE of everything."], ["You", "One of everything?"],
+	await g.talk([["Pim", "Psst. Are you any good at mysteries? I've got one. It's small, but it's all mine."], ["Pim", "Somebody in this town is taking one of everything."], ["You", "One of everything?"],
 		["Pim", "Bev's still got her salt. She doesn't have her pepper. Walt's got one work glove. Who'd steal one glove?"], ["You", "A pirate?"], "Pim writes down PIRATE, and underlines it.", ["Pim", "See, this is why I need an assistant. My last one was a stapler. It jammed."]])
 	var i := await g.ask("Pim", "What are you good at?", ["Noticing things.", "Carrying things.", "Standing very still."])
-	await g.talk([["Pim", ["What color are my shoes? ...You LOOKED. That's cheating. You're hired.", "Carry this. It's a pencil with no lead in it. It's for pointing.", "That's called a stakeout. That's the hardest part. Grown-ups train for years."][i]],
+	await g.talk([["Pim", ["What color are my shoes? ...You looked. That's cheating. You're hired.", "Carry this. It's a pencil with no lead in it. It's for pointing.", "That's called a stakeout. That's the hardest part. Grown-ups train for years."][i]],
 		["Pim", "Go and see Bev, Walt and Dr. Lindqvist. Find out what went, and what got left behind. I'd ask them myself, but I'm told I ask like a flashlight."]])
 	got(id)
 
@@ -41,15 +41,15 @@ func _asked(id: String) -> void:
 			"She's kept it. It's a neat white square with all four corners tucked in. They're good corners. You catch yourself nodding at them."])
 		"@Walt": await g.talk([["Walt", "One glove. The left. I've been doing half of everything since."], ["You", "Did you hear anybody?"], ["Walt", "Ten past two. Something went by my window. Eek. Eek. Eek. Like a mouse with a job."], ["Walt", "And it left a mint on my wrench. I don't care for that. You can't stay mad at a burglar with manners. I've tried. It's exhausting."]])
 		_: await g.talk([["Dr. Lindqvist", "I had eight needles. Now I have seven, and a gap, where there is science going past and nobody is writing it down."], ["You", "Did you see who it was?"], ["Dr. Lindqvist", "No. But the machine was on. It has drawn the whole crime. Look. Three little hills."], ["You", "What's three little hills?"],
-			["Dr. Lindqvist", "It KNOCKED. And then it spoke. The machine does not understand words, but it counts the letters. One word. Twelve letters."], ["Dr. Lindqvist", "Then it took a needle, and it left me a mint. I have run tests on the mint. It is a mint."]])
+			["Dr. Lindqvist", "It knocked. And then it spoke. The machine does not understand words, but it counts the letters. One word. Twelve letters."], ["Dr. Lindqvist", "Then it took a needle, and it left me a mint. I have run tests on the mint. It is a mint."]])
 	if got(id): g.bark("That's all three. Pim'll want this.")
 
 
 func _suspects(id: String) -> void:
 	await g.talk([["Pim", "Report!"], ["You", "Nobody saw it. It squeaks. It knocks first. It says one word with twelve letters in it. It leaves a mint."], "Pim counts on both hands, and then on one of yours.", ["Pim", "\"Pirate\" is only six. So is \"robber\". I've run out of criminals."]])
-	var i := await g.ask("Pim", "Who do YOU think it is?", ["Otis. He's up all night.", "Gil. He'd sell you half of anything.", "Cal. Nobody's THAT asleep."])
+	var i := await g.ask("Pim", "Who do you think it is?", ["Otis. He's up all night.", "Gil. He'd sell you half of anything.", "Cal. Nobody's that asleep."])
 	await g.talk([["Pim", ["I asked him. He says he was at the desk the whole time, and he's got a witness. It's a bell.", "I searched his stand. Everything on it comes in twos, and costs the same as three.", "I drew around Cal in chalk, back in June. Cal's still inside the lines. That's the best alibi I've ever seen."][i]],
-		["Pim", "So there's only one thing for it. We put out TWO of something, and we hide, and we see who can't count."]])
+		["Pim", "So there's only one thing for it. We put out two of something, and we hide, and we see who can't count."]])
 	var b := await g.ask("Pim", "It's got to be something a thief couldn't walk past. What've we got?", BAIT.map(func(q: Array) -> String: return q[1]))
 	await g.talk([["Pim", ["Good. I'll sit on my hands. If there's one muffin in the morning, it might still be me.", "Good. They can look out for each other.", "Ooh. It'll think it's a restaurant."][b]], ["Pim", "After dark, by the vending machine. Bring a face that's awake."]])
 	got(id, {"bait": b, "who": i})
@@ -109,11 +109,11 @@ func _stakeout(id: String) -> void:
 	await g.talk(["There's a towel laid out by the wall, with a fresh one folded on top. One pepper. One glove. One needle. One %s." % thing(), "And a card. It says FOR: 1. It's in your handwriting."])
 	g.cam(WALL + Vector3(0.9, 0.2, 1.9), 5.0)
 	g.you.face_to(g.body("Pim").position if g.body("Pim") else WALL)
-	await g.talk([["You", "It's me."], ["Pim", "It's YOU! You went all around town with your eyes shut! You knocked on the ice machine! You said, \"Housekeeping!\""], "You count it on your fingers. It's twelve.",
+	await g.talk([["You", "It's me."], ["Pim", "It's you! You went all around town with your eyes shut! You knocked on the ice machine! You said, \"Housekeeping!\""], "You count it on your fingers. It's twelve.",
 		["Pim", "And then you made up a room, right here. There isn't a room right here."], "Behind you there's a 10, and there's a 12. The bit of wall in between is warm. Your feet seem to have known that for days."])
-	if G.did("fifteen"): await g.talk([["Pim", "And there's two of them now! Your feet are BEHIND."]])
+	if G.did("fifteen"): await g.talk([["Pim", "And there's two of them now! Your feet are behind."]])
 	var i := await g.ask("Pim", "This is the biggest story I've ever had. ...Do I have to print it?", ["Print it. It's true.", "Could it be a small one?", "What do you want to do?"])
-	await g.talk([["Pim", ["All right. Page three. Under the goose. I'll say you had very good posture.", "I'll use my littlest letters. Nobody can read those. I can't read those.", "I want to know who it's FOR. That's a better story. I'm going to wait for that one."][i]],
+	await g.talk([["Pim", ["All right. Page three. Under the goose. I'll say you had very good posture.", "I'll use my littlest letters. Nobody can read those. I can't read those.", "I want to know who it's for. That's a better story. I'm going to wait for that one."][i]],
 		["Pim", "Only, there's one thing I don't get. I watched you the whole time. You took the %s, and you went straight to the wall." % thing()], ["Pim", "You never left a mint."]])
 	g.cam(Vector3(44.2, 0, 17.3), 3.0)
 	Sound.play("chime", -14.0, 0.7)
@@ -128,8 +128,8 @@ func _stakeout(id: String) -> void:
 
 func _own_up(id: String) -> void:
 	match id:
-		"@Bev": await g.talk([["You", "It was me. I took your pepper. I was asleep."], ["Bev", "You did those corners ASLEEP?"], ["You", "I was laying a place for somebody. The card said it was for one."], "Bev looks at the salt. The salt's been on its own for days.", ["Bev", "Well, take them this, too. Nobody should have to sit down to just pepper. Go on, hon. They come as a pair."]])
-		"@Walt": await g.talk([["You", "The mouse with a job was me."], ["Walt", "That was your CART? I've been leaving it cheese."], ["You", "I'll get your glove back."], "Walt takes the other one off, and looks at it, and holds it out.", ["Walt", "What's anybody going to do with one? You'd only have one warm hand to be sorry with. Tell them it's my good pair. It's my only pair, but tell them it's my good one."]])
+		"@Bev": await g.talk([["You", "It was me. I took your pepper. I was asleep."], ["Bev", "You did those corners asleep?"], ["You", "I was laying a place for somebody. The card said it was for one."], "Bev looks at the salt. The salt's been on its own for days.", ["Bev", "Well, take them this, too. Nobody should have to sit down to just pepper. Go on, hon. They come as a pair."]])
+		"@Walt": await g.talk([["You", "The mouse with a job was me."], ["Walt", "That was your cart? I've been leaving it cheese."], ["You", "I'll get your glove back."], "Walt takes the other one off, and looks at it, and holds it out.", ["Walt", "What's anybody going to do with one? You'd only have one warm hand to be sorry with. Tell them it's my good pair. It's my only pair, but tell them it's my good one."]])
 		_: await g.talk([["You", "It was me. I said, \"Housekeeping.\""], ["Dr. Lindqvist", "To a wall! And then? The machine shows a long, flat line. I thought that it had broken."], ["You", "I think I was waiting for an answer."], ["Dr. Lindqvist", "...For eleven minutes."], ["Dr. Lindqvist", "Here. Take another. One needle can only go up and down. With two, you have a conversation."]])
 	if got(id): g.ui.toast("One of each. Again", "Put them down beside the others, after dark.", UI.PINK)
 
@@ -155,7 +155,7 @@ func _second(id: String) -> void:
 	Sound.play("paper", -8.0)
 	await g.wait(0.5)
 	await g.talk([["Pim", ["Two! Then nobody has to be the one.", "That's very open. It could be a goose.", "I don't know what that means, but I like how it sits."][i]], "You both stand there. The wall goes in, about as much as a chest does. After a while it comes out.", ["Pim", "...That's just the ice machine."], ["You", "Yes."],
-		["Pim", "Here. I made you this. You can't lose it, I've only got one safety pin."], "It's a square of cardboard. It says PRESS, and under that, in smaller letters, (HOUSEKEEPING)."])
+		["Pim", "Here. I made you this. You can't lose it, I've only got one safety pin."], "It's a square of cardboard. It says PRESS, and under that, in smaller letters, (housekeeping)."])
 	g.give("presscard")
 	g.tip(0.11)
 	got(id, {"card": l[i]})
@@ -195,7 +195,7 @@ func pressed(id: String) -> bool:
 
 ## Keeping your eyes open. Up they go with a press, and down they come, and a press too soon only makes them sore. Nobody's ever got past ten past two.
 class Awake extends Mini:
-	const THOUGHTS := ["Nothing yet.", "A moth. It's got an alibi.", "10. 12. 10. 12.", "Pim's asleep. Pim says Pim isn't.", "The ice machine's looking at you.", "You could shut just the one. That's still half awake.", "What if you ARE the vending machine?", "You'd only be resting them.", "They're so heavy. Who keeps them up all day? You do. Who thanks you?"]
+	const THOUGHTS := ["Nothing yet.", "A moth. It's got an alibi.", "10. 12. 10. 12.", "Pim's asleep. Pim says Pim isn't.", "The ice machine's looking at you.", "You could shut just the one. That's still half awake.", "What if you are the vending machine?", "You'd only be resting them.", "They're so heavy. Who keeps them up all day? You do. Who thanks you?"]
 	const LONG := 27.0
 	var open := 1.0
 	var fell := 0.0
@@ -258,7 +258,7 @@ class Awake extends Mini:
 		var c := size.x / 2
 		draw_rect(Rect2(c - 390, 34, 780, 82), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(c, 70), "Stay awake", 32, UI.PINK, Kit.neon)
-		middle(Vector2(c, 102), "%s when they're nearly shut. No sooner." % Controls.key("use") if sore <= 0.0 else "Don't rub them. That's what they WANT.", 21, UI.TEXT)
+		middle(Vector2(c, 102), "%s when they're nearly shut. No sooner." % Controls.key("use") if sore <= 0.0 else "Don't rub them. That's what they want.", 21, UI.TEXT)
 		draw_rect(Rect2(c - 390, size.y - 118, 780, 84), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(c, size.y - 82), clock(), 32, UI.AMBER, Kit.bold)
 		middle(Vector2(c, size.y - 50), THOUGHTS[mini(int(t / LONG * THOUGHTS.size()), THOUGHTS.size() - 1)], 23, UI.TEXT)

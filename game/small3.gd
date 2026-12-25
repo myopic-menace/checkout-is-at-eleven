@@ -563,8 +563,8 @@ class Tone extends Mini:
 		Sound.play("win" if good else "bonk", -4.0)
 		if good:
 			hits += 1
-			said = o.get("yes", "Oh, that's GOOD.")
-		else: said = "A bit much. Again?" if k > want[n] and not again else "A bit more than that. Again?" if not again else o.get("no", "Close enough. It's got FEELING.")
+			said = o.get("yes", "Oh, that's good.")
+		else: said = "A bit much. Again?" if k > want[n] and not again else "A bit more than that. Again?" if not again else o.get("no", "Close enough. It's got feeling.")
 
 	func step(dt: float) -> void:
 		if robot: dt *= 8.0

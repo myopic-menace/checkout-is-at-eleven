@@ -362,7 +362,7 @@ class Menu extends Mini:
 
 ## Who made it, and what with.
 class Credits extends Mini:
-	const LINES := [["Made by", "Myopic Menace, with Claude"], ["Paintings", "ChatGPT, who has never seen a motel either"], ["Lettering", "Yellowtail, Barlow, Bowlby One, Kalam and VT323"], ["Engine", "Godot, which is free, and so are its licenses: they're in LICENSES.txt"],
+	const LINES := [["Made by", "Myopic Menace, with Claude"], ["Paintings", "ChatGPT, who has never seen a motel either"], ["Lettering", "Yellowtail, Barlow, Bowlby One, Kalam and VT323"], ["Engine", "Godot, which is free, and so are its licenses: they're in licenses.txt"],
 		["Thanks to", "Everybody who's ever left the towels in one heap"], ["Also thanks to", "You. That's a very well made bed."]]
 	var line := ""
 

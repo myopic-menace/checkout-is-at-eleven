@@ -22,7 +22,7 @@ func steps() -> Array:
 		{"id": "imani", "goal": "Find Imani", "sub": "You can hear her from here. You could hear her from Ohio.", "at": "@Imani", "do": _imani},
 		{"id": "fruit", "goal": "Get the joke off the fruit", "sub": "They've got a bit each. Step on the yellow pads to bounce.", "at": ["@The Cherries", "@The Grapes", "@The Pineapple"], "do": _fruit},
 		{"id": "words", "goal": "Catch the joke", "sub": "", "start": _loosen, "live": _bouncing, "bot": _next_bit, "arrow": func() -> Vector3: return _next_bit() + Vector3(0, 2.2, 0), "do": _caught},
-		{"id": "steady", "goal": "Steady the canyon", "sub": "It's wobbling fit to come down. Warm it at the edges.", "at": ["edge0", "edge1"], "tool": "iron", "do": _steady, "no": {"vacuum": "SHLOOOP. No. NO. Reverse.", "spray": "It's lemon now. It's no steadier.", "duster": "DON'T TICKLE IT."}},
+		{"id": "steady", "goal": "Steady the canyon", "sub": "It's wobbling fit to come down. Warm it at the edges.", "at": ["edge0", "edge1"], "tool": "iron", "do": _steady, "no": {"vacuum": "SHLOOOP. No. No. Reverse.", "spray": "It's lemon now. It's no steadier.", "duster": "DON'T TICKLE IT."}},
 		{"id": "tell", "goal": "Tell it the joke", "sub": "And work out how it ends. He did all the actions, they said.", "at": "@The Canyon", "do": _tell},
 		{"id": "loud", "goal": "Get somebody to go first", "sub": "The canyon won't. Imani's got both hands over her mouth.", "at": "@Imani", "do": _loud},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's a waterbed. It's more of a jellybed.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -61,10 +61,10 @@ func build() -> void:
 	for i in 24: add("d_bubbles", fmod(i * 17.3, 100.0), fmod(i * 11.9, 70.0), i * 30, {}, {"y": 0.0}).position.y = -6.0
 	bed(30.0, 14.6, 0, "ff8ab0", true)
 	sock(47.0, 24.2)
-	lines = {"@Imani": [[["Imani", "Don't look at it! If you LOOK at it I'll go AGAIN!"]]], "@The Canyon": [[["The Canyon", "Mmmf."], "It's biting its lip. It's about forty feet of lip."]],
-		"@The Cherries": [[["The Cherries", "We're BOTH in it. We're a double act."]]], "@The Grapes": [[["The Grapes", "We had to vote on whether to say hello. Hello."]]], "@The Pineapple": [[["The Pineapple", "I'm from a can. I've seen things. Mostly syrup."]]],
+	lines = {"@Imani": [[["Imani", "Don't look at it! If you look at it I'll go again!"]]], "@The Canyon": [[["The Canyon", "Mmmf."], "It's biting its lip. It's about forty feet of lip."]],
+		"@The Cherries": [[["The Cherries", "We're both in it. We're a double act."]]], "@The Grapes": [[["The Grapes", "We had to vote on whether to say hello. Hello."]]], "@The Pineapple": [[["The Pineapple", "I'm from a can. I've seen things. Mostly syrup."]]],
 		"spoon": ["DO NOT USE EXCEPT IN CASE OF PUDDING."]}
-	fixes = {"@The Canyon": {"duster": [["The Canyon", "MMMMF! Mm! Mm-mm! (please don't)"]], "spray": [["The Canyon", "Mm. (refreshing)"]]}, "@Imani": {"duster": [["Imani", "HA! No! Stop! HA HA! I'll fall in the CUSTARD!"]]}}
+	fixes = {"@The Canyon": {"duster": [["The Canyon", "MMMMF! Mm! Mm-mm! (please don't)"]], "spray": [["The Canyon", "Mm. (refreshing)"]]}, "@Imani": {"duster": [["Imani", "HA! No! Stop! HA HA! I'll fall in the custard!"]]}}
 
 
 func _pad(from: int, to: int, id: String) -> void:
@@ -135,13 +135,13 @@ func _imani(_id: String) -> void:
 	g.cam(Vector3(44, 0, 30), 50.0)
 	await g.talk(["Room 5's had the carpet cleaned. It didn't help. Now it's a canyon, and the canyon's strawberry."])
 	g.cam_back()
-	await g.talk([["Imani", "HA HA HA! Oh! Sorry! SORRY. I'm being quiet! I've been asked to leave two libraries and a TRAIN."], ["Imani", "It did the NOISE again!"], ["You", "What noise?"], ["Imani", "It goes..."], "She can't. She has to hold on to a rock.", ["Imani", "It's trying to tell me something. It keeps starting, and then it goes, and then I go, and then I wake up and I never KNOW."],
-		["Imani", "Somebody told it a joke. A long, long time ago. And they never told it the END."], ["You", "It's been holding it in?"], ["Imani", "The whole CANYON has! Look at it! If it goes before it's heard the last bit, it'll come DOWN!"], ["Imani", "The fruit might know. They were there when he TOLD it. Shh! Everybody around here says shh."], "The yellow pads look bouncy. You're wearing sensible shoes. You'll manage."])
+	await g.talk([["Imani", "HA HA HA! Oh! Sorry! Sorry. I'm being quiet! I've been asked to leave two libraries and a train."], ["Imani", "It did the noise again!"], ["You", "What noise?"], ["Imani", "It goes..."], "She can't. She has to hold on to a rock.", ["Imani", "It's trying to tell me something. It keeps starting, and then it goes, and then I go, and then I wake up and I never know."],
+		["Imani", "Somebody told it a joke. A long, long time ago. And they never told it the end."], ["You", "It's been holding it in?"], ["Imani", "The whole canyon has! Look at it! If it goes before it's heard the last bit, it'll come down!"], ["Imani", "The fruit might know. They were there when he told it. Shh! Everybody around here says shh."], "The yellow pads look bouncy. You're wearing sensible shoes. You'll manage."])
 
 
 func _fruit(id: String) -> void:
 	Sound.play("squeak", -4.0, 1.2)
-	await g.talk({"@The Cherries": [["The Cherries", "The joke? We've got the START of it!"], ["The Cherries", "\"A very big fellow walks into a motel...\""], ["You", "And?"], ["The Cherries", "He did the VOICES. He did the actions! He did the walking IN! And then we got set."], ["The Cherries", "We've been dining out on it for years. We've been dined ON, some of us."]],
+	await g.talk({"@The Cherries": [["The Cherries", "The joke? We've got the start of it!"], ["The Cherries", "\"A very big fellow walks into a motel...\""], ["You", "And?"], ["The Cherries", "He did the voices. He did the actions! He did the walking in! And then we got set."], ["The Cherries", "We've been dining out on it for years. We've been dined on, some of us."]],
 		"@The Grapes": [["The Grapes", "We have the middle. We had a show of hands. We don't have hands."], ["The Grapes", "\"...and he says, 'I'd like a wake-up call.' And the girl on the desk says, 'What time?'\""], ["You", "What does he say?"], ["The Grapes", "He'd slowed down by then. He was yawning. We thought that was part of it. It's split the bunch."]],
 		"@The Pineapple": [["The Pineapple", "I've got the bit just before the end. It's the worst bit to have."], ["The Pineapple", "\"...and he lies down, and he thinks about it, and he says...\""], ["The Pineapple", "He got right down on the floor to do that bit. And then it went quiet, and somebody said \"shh\", and somebody put the lid on."], ["You", "So nobody knows how it finishes."], ["The Pineapple", "Kid, I've been in a can with that since 1911."]]}[id])
 
@@ -230,7 +230,7 @@ func _steady(id: String) -> void:
 		await g.play(Wobbly.new({"head": "Hold it steady", "pace": 0.085}))
 
 
-const ENDS := [["\"Surprise me.\"", ["The Canyon", "That's good. That's not it. I'd know. I'd be on the floor. I AM the floor."]], ["\"When it's set.\"", ["The Canyon", "...Is that about ME?"]], ["\"What time have you GOT?\"", ["The Canyon", "I thought of that one in 1950. It got me through the fifties."]]]
+const ENDS := [["\"Surprise me.\"", ["The Canyon", "That's good. That's not it. I'd know. I'd be on the floor. I AM the floor."]], ["\"When it's set.\"", ["The Canyon", "...Is that about me?"]], ["\"What time have you got?\"", ["The Canyon", "I thought of that one in 1950. It got me through the fifties."]]]
 const NAP := "(Lie down. Don't say anything.)"
 
 
@@ -249,11 +249,11 @@ func _tell(_id: String) -> void:
 	Sound.music("")
 	g.you.turn(deg_to_rad(-45), true) # sideways on, so it can see
 	g.you.pose = "lie"
-	await g.talk(["You lie down on the strawberry, and shut your eyes. You don't say anything at all.", ["The Canyon", "...What's he doing?"], ["You", "Zzz."], ["The Canyon", "He's ASLEEP?"], ["The Canyon", "He lay down to do the ACTIONS, and he... That wasn't a PAUSE?"]])
+	await g.talk(["You lie down on the strawberry, and shut your eyes. You don't say anything at all.", ["The Canyon", "...What's he doing?"], ["You", "Zzz."], ["The Canyon", "He's ASLEEP?"], ["The Canyon", "He lay down to do the actions, and he... That wasn't a pause?"]])
 	g.you.pose = "stand"
 	g.stage.shake = 0.5
-	await g.talk([["The Canyon", "I thought it was his TIMING! I've waited a hundred years for the end, and that WAS the end!"], ["The Canyon", "Mm. Mmmmf. MMMMMF. No. No! I can't!"],
-		["You", "Why not?"], ["The Canyon", "He's still DOWN there. They all said shh, he's only just dropped off. If I go, I'll WAKE him!"], ["Imani", "(a long way off) Is it FUNNY? Can I COME?"]])
+	await g.talk([["The Canyon", "I thought it was his timing! I've waited a hundred years for the end, and that was the end!"], ["The Canyon", "Mm. Mmmmf. MMMMMF. No. No! I can't!"],
+		["You", "Why not?"], ["The Canyon", "He's still down there. They all said shh, he's only just dropped off. If I go, I'll wake him!"], ["Imani", "(a long way off) Is it funny? Can I come?"]])
 	Sound.music("jelly")
 	for k in 3:
 		Sound.play("boing", -14.0 + k * 5.0, 0.9 + k * 0.1)
@@ -285,10 +285,10 @@ func _land(to: Vector3) -> void:
 ## Two of them, each being good for the other's sake.
 func _loud(_id: String) -> void:
 	g.cam(Vector3(26.8, 2.0, 11.4), 15.0)
-	await g.talk([["Imani", "Mmf."], ["The Canyon", "Mmf."], ["Imani", "I'm being GOOD. I've had this one in since the grapes. They always say it's a bit much."], ["The Canyon", "They say that to me. I'm a canyon. I'm SUPPOSED to be a bit much."]])
+	await g.talk([["Imani", "Mmf."], ["The Canyon", "Mmf."], ["Imani", "I'm being good. I've had this one in since the grapes. They always say it's a bit much."], ["The Canyon", "They say that to me. I'm a canyon. I'm supposed to be a bit much."]])
 	var i := await g.ask("You", "They're both looking at you. They've both gone purple.", ["\"You're allowed.\"", "\"He's slept through a hundred years.\"", "\"Shh.\""])
 	Sound.music("")
-	await g.talk([[["Imani", "...Nobody's ever SAID that."]], [["The Canyon", "...He HAS, hasn't he?"]], ["It's the \"shh\" that does it."]][i] + [["Imani", "Pff."], ["The Canyon", "Pfff."], ["Imani", "PfffffffHAHAHAHAHAHAHAHA!"]])
+	await g.talk([[["Imani", "...Nobody's ever said that."]], [["The Canyon", "...He has, hasn't he?"]], ["It's the \"shh\" that does it."]][i] + [["Imani", "Pff."], ["The Canyon", "Pfff."], ["Imani", "PfffffffHAHAHAHAHAHAHAHA!"]])
 	if p.folk.has(guest): p.folk[guest].pose = "cheer"
 	Sound.play("cheer")
 	Sound.play("boom", -2.0)
@@ -308,7 +308,7 @@ func _loud(_id: String) -> void:
 	Sound.play("sleep", -2.0, 0.55)
 	g.stage.shake = 0.5
 	await g.wait(1.2)
-	await g.talk(["A very long way down, somebody turns over. And without waking up at all, they go: \"Huh.\"", ["The Canyon", "...He LIKED it."], ["Imani", "He laughs in his SLEEP! So do I! That's what I'm DOING!"]])
+	await g.talk(["A very long way down, somebody turns over. And without waking up at all, they go: \"Huh.\"", ["The Canyon", "...He liked it."], ["Imani", "He laughs in his sleep! So do I! That's what I'm doing!"]])
 	_going = 0.0
 	if p.folk.has(guest): p.folk[guest].pose = "stand"
 	for f: String in ["@The Cherries", "@The Grapes", "@The Pineapple", "@" + guest]: # and down again

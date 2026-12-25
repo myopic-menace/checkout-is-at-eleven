@@ -45,7 +45,7 @@ func build() -> void:
 	add("desk", 45.0, 21.6, 0, {}, {"id": "levers", "name": "The levers", "solid": true}); p.things["levers"].reach = 2.4
 	who("Sol", 78.0, 56.0, 30)
 	being("The Foreman", 50.6, 27.4, 40, 1.2)
-	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {}, {"id": "wheel%d" % i, "name": "A squeaky wheel", "fix": true, "solid": true, "look": ["Eek. Eek. Eek. It's not even connected to anything.", "Eek. It's doing it as quietly as it can. That's what's so awful.", "Eek... eek... It's holding the next one in. ...EEK."][i]}); p.things["wheel%d" % i].reach = 2.6
+	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {}, {"id": "wheel%d" % i, "name": "A squeaky wheel", "fix": true, "solid": true, "look": ["Eek. Eek. Eek. It's not even connected to anything.", "Eek. It's doing it as quietly as it can. That's what's so awful.", "Eek... eek... It's holding the next one in. ...eek."][i]}); p.things["wheel%d" % i].reach = 2.6
 	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {"loud": 0}, {"id": "hushed%d" % i, "name": "A wheel", "free": true, "look": "Nothing. Not a peep. It's glowing with it."}).visible = false
 	var lamps := [Vector2(88, 48), Vector2(74, 44), Vector2(62, 48), Vector2(48, 40), Vector2(34, 30), Vector2(20, 46), Vector2(18, 62), Vector2(58, 28), Vector2(88, 22)]
 	for q: Vector2 in lamps: add("lamppost", q.x, q.y, 0, {}, {"solid": true})
@@ -62,7 +62,7 @@ func build() -> void:
 	bed(64.0, 39.0, 0, "8a7048", true)
 	sock(18.6, 57.0)
 	lines = {"@Sol": [[["Sol", "(whispering) I'm a bush."]]], "@The Foreman": [[["The Foreman", "(whispering) Safety first. Then a nap."]]], "crane": ["It could lift a house. It's never been asked to put one down hard."], "load": ["It'd sleep sixty, if they were friends. It's humming slightly. It might be the rope."]}
-	fixes = {"@The Foreman": {"iron": [["The Foreman", "(whispering) Ooh. Left a bit."]], "vacuum": [["The Foreman", "(whispering) NOISE! NOISE ON SITE!"]]}, "@Sol": {"duster": [["Sol", "(whispering) Not now. I'm foliage."]]}}
+	fixes = {"@The Foreman": {"iron": [["The Foreman", "(whispering) Ooh. Left a bit."]], "vacuum": [["The Foreman", "(whispering) Noise! Noise on site!"]]}, "@Sol": {"duster": [["Sol", "(whispering) Not now. I'm foliage."]]}}
 
 
 func after(id: String) -> void:
@@ -96,19 +96,19 @@ func _sol(_id: String) -> void:
 	g.cam(Vector3(48, 5, 20), 48.0)
 	await g.talk(["Room 3's phone has been taken off the hook, and there's a towel over it.", "Past that there's a quarry, cut in steps, as white as milk. A crane's got something on the hook. It's a pillow. You could park on it."])
 	g.cam_back()
-	await g.talk([["Sol", "(whispering) Get DOWN. You're wearing SHOES."], ["You", "(whispering) What is this place?"], ["Sol", "(whispering) It's where they COME from. All of them. Everybody thinks it's geese."], ["Sol", "(whispering) They cut them out of the ground, once a year, when she comes through. The big one. The mother of them. Nobody's ever seen her."],
-		["Sol", "(whispering) She only comes if it's quiet. Really quiet. And there's three wheels in there going like a bag of mice."], "Eek, says the quarry. Eek. Eek.", ["Sol", "(whispering) Forty years. And it'll be a WHEEL."]])
+	await g.talk([["Sol", "(whispering) Get down. You're wearing shoes."], ["You", "(whispering) What is this place?"], ["Sol", "(whispering) It's where they come from. All of them. Everybody thinks it's geese."], ["Sol", "(whispering) They cut them out of the ground, once a year, when she comes through. The big one. The mother of them. Nobody's ever seen her."],
+		["Sol", "(whispering) She only comes if it's quiet. Really quiet. And there's three wheels in there going like a bag of mice."], "Eek, says the quarry. Eek. Eek.", ["Sol", "(whispering) Forty years. And it'll be a wheel."]])
 
 
 func _oil(id: String) -> void:
 	Sound.play("fizz", -8.0)
-	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese. There's a tag on the axle. \"OILED. C.\" It must have been a while ago.", "That's everything. Listen. No. LISTEN."][clampi(so_many("quarry_oil"), 0, 2)])
+	g.bark(["Pssst. It stops, in the middle of an \"ee\".", "Lemon-fresh, and silent as a cheese. There's a tag on the axle. \"OILED. C.\" It must have been a while ago.", "That's everything. Listen. No. Listen."][clampi(so_many("quarry_oil"), 0, 2)])
 	await g.wait(0.6)
 
 
 func _boss(_id: String) -> void:
-	await g.talk([["The Foreman", "(whispering) That's better. That's MUCH better. I've had a headache since 1911."], ["You", "(whispering) When does she come?"], ["The Foreman", "(whispering) When it's ready. There's got to be a stack put out. Seven, best white, one on another. It's manners."], ["The Foreman", "(whispering) I'd do it, only I haven't been filled since Thursday, and I've gone all..."], "He goes all. He has to be helped up.",
-		["The Foreman", "(whispering) You take the levers. If you drop one, don't worry, it's a pillow. If you drop it LOUDLY, worry."]])
+	await g.talk([["The Foreman", "(whispering) That's better. That's much better. I've had a headache since 1911."], ["You", "(whispering) When does she come?"], ["The Foreman", "(whispering) When it's ready. There's got to be a stack put out. Seven, best white, one on another. It's manners."], ["The Foreman", "(whispering) I'd do it, only I haven't been filled since Thursday, and I've gone all..."], "He goes all. He has to be helped up.",
+		["The Foreman", "(whispering) You take the levers. If you drop one, don't worry, it's a pillow. If you drop it loudly, worry."]])
 	after("quarry_boss")
 
 
@@ -186,11 +186,11 @@ func _hide(_id: String) -> void:
 	await g.wait(4.0)
 	await g.talk(["She comes over the edge of the quarry like a hill deciding to. She goes on for a long time.", "She's as long as a street. She's got a button, down near the end, and it's been sewn back on by somebody who loved her."])
 	await _cold_side()
-	await g.talk(["To the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen PHOTOGRAPHS of them."]])
+	await g.talk(["To the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen photographs of them."]])
 	Sound.play("whale", -6.0, 0.7)
 	await g.talk(["She looks at the hide. She looks right at the bush."])
 	await _lies_down()
-	await g.talk(["There's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for ME?"]])
+	await g.talk(["There's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for me?"]])
 	Sound.music("quarry")
 	g.cam_back()
 	stand_up()

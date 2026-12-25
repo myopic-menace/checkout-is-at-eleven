@@ -20,12 +20,12 @@ func _init() -> void:
 	picture = "title-rain"
 	note = "\"There's somebody in the lobby. Bring your sunglasses. M.\""
 	cast = ["The Full Moon", "The Sun", "A Star"]
-	asks = [["Maureen", "The sea sent us somebody. By word of mouth. By word of PUDDLE."], ["Maureen", "I've had to put the lamps off in the lobby. There's no point in them."], ["You", "Who is it?"], ["Maureen", "Works nights. Very round. Won't sit in the window. You can't miss it, love, there's a man in France who can see it from there."]]
+	asks = [["Maureen", "The sea sent us somebody. By word of mouth. By word of puddle."], ["Maureen", "I've had to put the lamps off in the lobby. There's no point in them."], ["You", "Who is it?"], ["Maureen", "Works nights. Very round. Won't sit in the window. You can't miss it, love, there's a man in France who can see it from there."]]
 	so_far = "The Night Off, two: gave the moon an evening in, and hung our own."
 	paper = ["THE YAWNER. Read it by the guest in the lobby.", "MOON SEEN IN SLIPPERS.", "TONIGHT'S MOON: to be announced.", "Weather: dark, then we'll see."]
 	since = {"Dr. Lindqvist": "I have looked at it with instruments for thirty years. I had never once said good evening.", "Lou": "Ours did the whole night by itself. It wobbled a bit at about three. I wobble at three.", "Gil": "WORLD'S SMALLEST MOON. It asked if I could put \"for now\".",
-		"Otis": "It came by the desk to ask what you do with an evening. I said, well, I've only had a few myself.", "Mavis": "It sat with me, dear. We looked at the sun coming up. It had never SEEN one. It cried all over my shawl.", "Nell": "I had a call from the tides. They wanted to know who was in charge. I said, it's in hand, sugar.",
-		"Kit": "I've got a new postcard. It's of the sky, with a gap in it. BACK SOON.", "Pim": "I'm the only paper in the WORLD that got an interview. It said, \"I'm not that bright. It's mostly the sun.\"", "Dotty": "I'd never seen it so CLOSE, dear. It's got a lovely complexion, considering."}
+		"Otis": "It came by the desk to ask what you do with an evening. I said, well, I've only had a few myself.", "Mavis": "It sat with me, dear. We looked at the sun coming up. It had never seen one. It cried all over my shawl.", "Nell": "I had a call from the tides. They wanted to know who was in charge. I said, it's in hand, sugar.",
+		"Kit": "I've got a new postcard. It's of the sky, with a gap in it. BACK SOON.", "Pim": "I'm the only paper in the world that got an interview. It said, \"I'm not that bright. It's mostly the sun.\"", "Dotty": "I'd never seen it so close, dear. It's got a lovely complexion, considering."}
 
 
 func dream_name() -> String: return "The Fridge Door"
@@ -86,29 +86,29 @@ func says(step: String, who: String) -> Variant:
 	if who == "The Full Moon": return "Is anybody looking? Don't look."
 	if who == "A Star": return "Fizz."
 	if step in ["meet", "ask", "ours", "go"]: return {"Maureen": "It asked for a room at the back. I said, love, there's no back to you.", "Mavis": "I thought it was morning, dear. I've had breakfast twice.", "Bev": "It had two eggs, over easy. It said it felt funny about it.", "Reggie": "Somebody quite spherical has complimented my suit. One hardly knows where to put oneself.",
-		"Gil": "I sold it a ticket to look at the pillow. It said, \"Oh, I've SEEN that. I didn't like to say.\"", "Walt": "The gutters are all full of moths.", "Pim": "It let me hold its HAT."}.get(who)
+		"Gil": "I sold it a ticket to look at the pillow. It said, \"Oh, I've SEEN that. I didn't like to say.\"", "Walt": "The gutters are all full of moths.", "Pim": "It let me hold its hat."}.get(who)
 	if step in ["dark", "stars"]: return {"Gil": "I can't see my sign. I don't know what I'm the owner of.", "Lou": "Twenty years of night patrol. I never knew how much of it was somebody else's doing.", "Flo": "I'm walking by feel. I've met a cow.", "Bev": "I've put the neon on, hon, and the oven door open. It's not the same.", "Mavis": "Is that you, dear? Is that me?"}.get(who)
 	return null
 
 
 func _meet(_id: String) -> void:
-	await g.talk(["It's behind the potted plant. The plant's in full flower. It wasn't, yesterday.", ["The Full Moon", "Are they looking?"], ["You", "Who?"], ["The Full Moon", "Everybody. They do. I come out, and they all go \"oh, LOOK\". And I've only just got UP. I've got a crease down one side."],
-		["The Full Moon", "I'm on every night, and I don't mind that. It's a steady job. It's just that I've never once been in. I don't know what goes ON, of an evening. I see the windows lit up, and I go by."], ["You", "Mostly people sit down."], ["The Full Moon", "With each OTHER?"]])
+	await g.talk(["It's behind the potted plant. The plant's in full flower. It wasn't, yesterday.", ["The Full Moon", "Are they looking?"], ["You", "Who?"], ["The Full Moon", "Everybody. They do. I come out, and they all go \"oh, look\". And I've only just got up. I've got a crease down one side."],
+		["The Full Moon", "I'm on every night, and I don't mind that. It's a steady job. It's just that I've never once been in. I don't know what goes on, of an evening. I see the windows lit up, and I go by."], ["You", "Mostly people sit down."], ["The Full Moon", "With each other?"]])
 	await g.talk([["The Full Moon", "I share a place. With the Sun. It's a lovely place. We've been in it for four billion years."], ["The Full Moon", "We haven't actually met."]])
 
 
 func _ask(id: String) -> void:
 	var last := last_of("ask")
-	await g.talk({"@Otis": [["Otis", "Nights? I've only just come OFF nights."], ["Otis", "...I could do the hours. I couldn't do the height. I get funny on the second step."]],
+	await g.talk({"@Otis": [["Otis", "Nights? I've only just come off nights."], ["Otis", "...I could do the hours. I couldn't do the height. I get funny on the second step."]],
 		"@Dr. Lindqvist": [["Dr. Lindqvist", "I have calculated what is needed. It must be round. It must hang. It must have experience."], ["Dr. Lindqvist", "I am only one of these, after lunch."]],
-		"@Lou": [["Lou", "I can hold a flashlight up. I did it all of August, for a bat."], ["Lou", "Hang on. Haven't we GOT one? On my fence? About so big?"]]}[id])
+		"@Lou": [["Lou", "I can hold a flashlight up. I did it all of August, for a bat."], ["Lou", "Hang on. Haven't we got one? On my fence? About so big?"]]}[id])
 	if last: await g.talk(["Everybody looks down the road. There's a very small light at the end of it, trying to look like a bigger one."])
 
 
 func _ours(_id: String) -> void:
-	await g.talk(["You tell it. It goes on looking out over the Gap, so as not to have to look at you.", ["The Moon", "The WHOLE sky?"], ["You", "Just for tonight."], ["The Moon", "I do a fence post. I'm good at the fence post. I know where the edges are."], ["The Moon", "The big one does the sea. I did a puddle, once. It was a nice puddle."]])
+	await g.talk(["You tell it. It goes on looking out over the Gap, so as not to have to look at you.", ["The Moon", "The whole sky?"], ["You", "Just for tonight."], ["The Moon", "I do a fence post. I'm good at the fence post. I know where the edges are."], ["The Moon", "The big one does the sea. I did a puddle, once. It was a nice puddle."]])
 	var i := await g.ask("The Moon", "What if nobody can see me?", ["\"Then it'll be a night with stars in.\"", "\"They saw you from Nebraska.\"", "\"I'll see you.\""])
-	await g.talk([["The Moon", ["...I hadn't thought about the stars. Would they be there? Do they come?", "They did, didn't they? They WAVED.", "All night? You'd have to stay up."][i]], ["The Moon", "Come and get me when it's dark. I'll have a think. I'm not promising. I'm only thinking."]])
+	await g.talk([["The Moon", ["...I hadn't thought about the stars. Would they be there? Do they come?", "They did, didn't they? They waved.", "All night? You'd have to stay up."][i]], ["The Moon", "Come and get me when it's dark. I'll have a think. I'm not promising. I'm only thinking."]])
 
 
 # ---------------------------------------------------------------- the dream
@@ -128,7 +128,7 @@ func build() -> void:
 	p.spots = {"in": Vector3(34, 0, 46)}
 	p.ground(22, 17, 24, 18, Color("c8b890"), 5)
 	p.ground(0, 0, 14, 52, Color("e0a860"), 4)
-	for i in 5: add("x_fridge", 24.0 + i * 4.6, 16.0, 0, {}, {"solid": true, "id": "fridge%d" % i, "name": "The refrigerator", "look": ["\"Back at dawn. S.\" \"Back at dusk. M.\" It's the same two notes, a few billion times.", "\"Is this your sock?\" \"No.\" \"It's not mine.\" \"Whose IS it?\"", "\"Happy birthday. I didn't know when it was, so I've put one on every day.\"", "\"You left a light on. It was me. Sorry.\"", "\"What's it LIKE, in the day?\" Under that, there's a pressed flower."][i]})
+	for i in 5: add("x_fridge", 24.0 + i * 4.6, 16.0, 0, {}, {"solid": true, "id": "fridge%d" % i, "name": "The refrigerator", "look": ["\"Back at dawn. S.\" \"Back at dusk. M.\" It's the same two notes, a few billion times.", "\"Is this your sock?\" \"No.\" \"It's not mine.\" \"Whose is it?\"", "\"Happy birthday. I didn't know when it was, so I've put one on every day.\"", "\"You left a light on. It was me. Sorry.\"", "\"What's it like, in the day?\" Under that, there's a pressed flower."][i]})
 	add("stove", 45.0, 28.0, 270, {}, {"solid": true, "id": "stove", "name": "The oven", "s": 1.4, "look": "It's on low. It's been on low since the oceans."})
 	p.things["stove"].reach = 2.2
 	add("sink", 45.0, 22.0, 270, {}, {"solid": true, "s": 1.3})
@@ -146,7 +146,7 @@ func build() -> void:
 	me("The Sun", 11.0, 28.0, 60, 1.25, {})
 	bed(24.0, 40.0, 0, "4a5aa0")
 	p.things["note1"].at = Vector3(NOTES[1].x, 0, NOTES[1].y)
-	lines = {"@The Full Moon": [[["The Full Moon", "Is it me they're looking at? Or have I got something behind me?"]]], "@The Sun": [[["The Sun", "Keys, thermos, hat. Keys. Where did I... I'm LATE. I can't be late, there'd be no MORNING."]]], "bed": ["A single. It's always made. Whoever's just got up has made it for whoever's coming in."]}
+	lines = {"@The Full Moon": [[["The Full Moon", "Is it me they're looking at? Or have I got something behind me?"]]], "@The Sun": [[["The Sun", "Keys, thermos, hat. Keys. Where did I... I'm late. I can't be late, there'd be no morning."]]], "bed": ["A single. It's always made. Whoever's just got up has made it for whoever's coming in."]}
 	fixes = {"@The Full Moon": {"iron": [["The Full Moon", "Ooh. Not the craters. I'm fond of the craters."]], "duster": [["The Full Moon", "It's been fifty years since anybody walked on that bit. Go on."]]}, "@The Sun": {"spray": ["Tsss.", ["The Sun", "Ha! Try harder!"]]},
 		"stove": {"spray": ["You give it a wipe. Somebody's written \"thank you\" in the grease. It's faded. You go around it."]}}
 
@@ -175,7 +175,7 @@ func tick(dt: float) -> void:
 
 
 func _hello(_id: String) -> void:
-	await g.talk(["It's a kitchen, at the time of night when it's nobody's turn. There are telescopes in it.", ["The Full Moon", "They've FOUND me. I only came down for a glass of milk."], ["You", "What do they want?"], ["The Full Moon", "Nothing! They just LOOK! They write it down! \"There it is.\" I KNOW I'm here!"], ["You", "I could turn them around."], ["The Full Moon", "...Around to where?"]])
+	await g.talk(["It's a kitchen, at the time of night when it's nobody's turn. There are telescopes in it.", ["The Full Moon", "They've found me. I only came down for a glass of milk."], ["You", "What do they want?"], ["The Full Moon", "Nothing! They just look! They write it down! \"There it is.\" I know I'm here!"], ["You", "I could turn them around."], ["The Full Moon", "...Around to where?"]])
 	put_right("hello")
 
 
@@ -183,9 +183,9 @@ func _scope(id: String) -> void:
 	var last := last_of("scopes")
 	Sound.play("creak", -8.0, 1.2)
 	put_right("scopes:" + id)
-	await g.talk({"scope0": ["You turn it around. It looks at the other half of the sky for the first time. It makes a small whirring noise.", "\"There's LOADS of it,\" somebody writes down."], "scope1": ["This one ends up pointing at a hedge. It's thrilled. It's got a nest in it."],
+	await g.talk({"scope0": ["You turn it around. It looks at the other half of the sky for the first time. It makes a small whirring noise.", "\"There's loads of it,\" somebody writes down."], "scope1": ["This one ends up pointing at a hedge. It's thrilled. It's got a nest in it."],
 		"scope2": ["You turn it to the window. There's a woman across the way, practicing the trombone. She plays to it."], "scope3": ["%s doesn't want to." % ("The last one" if last else "This one"), "You put your sleeve over the end, and you wait, and you walk it around like a horse.", "It sees the Earth. It goes very quiet."]}[id])
-	if last: await g.talk([["The Full Moon", "Nobody's looking."], ["The Full Moon", "Nobody's LOOKING! I could do ANYTHING!"], "It thinks about it.", ["The Full Moon", "I'd quite like to read the mail."]])
+	if last: await g.talk([["The Full Moon", "Nobody's looking."], ["The Full Moon", "Nobody's looking! I could do anything!"], "It thinks about it.", ["The Full Moon", "I'd quite like to read the mail."]])
 
 
 func _note(id: String) -> void:
@@ -194,7 +194,7 @@ func _note(id: String) -> void:
 	put_right("notes:" + id)
 	await g.talk({"note0": ["\"Dinner's in the oven. It was very hot. I hope that's right. S.\"", "\"It was perfect. I had it cold. That's how I like it. M.\""], "note1": ["\"I watered the plants. S.\"", "\"I told them a story. M.\""],
 		"note2": ["\"There was a dog today who lay down in the exact patch that I was making. All afternoon. I didn't dare move. S.\"", "\"I had one who sang to me. M.\""], "note3": ["This one's older. It's gone soft at the folds.", "\"I came home early once. I got as far as the hill. You were just going. You looked so nice that I didn't like to shout. S.\"", "There isn't an answer. There's a place at the bottom where somebody's started to write one, a great many times."]}[id])
-	if last: await g.talk([["The Full Moon", "Was that on the FLOOR? How long's it been... I thought it was from the electric company."], ["The Full Moon", "They got as far as the HILL?"], ["You", "Who's got the next shift?"], ["The Full Moon", "They'll be going out about now. They're always going out about now."], ["You", "Not on an empty stomach."]])
+	if last: await g.talk([["The Full Moon", "Was that on the floor? How long's it been... I thought it was from the electric company."], ["The Full Moon", "They got as far as the hill?"], ["You", "Who's got the next shift?"], ["The Full Moon", "They'll be going out about now. They're always going out about now."], ["You", "Not on an empty stomach."]])
 
 
 func _plates(_id: String) -> void:
@@ -206,21 +206,21 @@ func _plates(_id: String) -> void:
 
 
 func _sun(_id: String) -> void:
-	await g.talk([["The Sun", "Can't stop! Can't stop! Somebody's got to do BREAKFAST TIME!"], ["You", "Dinner's ready."], ["The Sun", "I've HAD my... no, I haven't. I've never had it. I just COOK it."], ["You", "The Moon's in."], ["The Sun", "In where?"], ["You", "In the kitchen."]])
+	await g.talk([["The Sun", "Can't stop! Can't stop! Somebody's got to do breakfast time!"], ["You", "Dinner's ready."], ["The Sun", "I've had my... no, I haven't. I've never had it. I just cook it."], ["You", "The Moon's in."], ["The Sun", "In where?"], ["You", "In the kitchen."]])
 	Sound.play("chime")
-	await g.talk(["The Sun stops. It's never done that. All down the hall, every shadow that was on the move goes \"oh!\", and sits.", ["The Sun", "...NOW? In there NOW?"], ["The Sun", "Have I got anything on my face?"], ["You", "Spots."], ["The Sun", "They're SUPPOSED to be there. How long have I got?"], ["You", "Four minutes. You could say it was an eclipse."]])
+	await g.talk(["The Sun stops. It's never done that. All down the hall, every shadow that was on the move goes \"oh!\", and sits.", ["The Sun", "...now? In there now?"], ["The Sun", "Have I got anything on my face?"], ["You", "Spots."], ["The Sun", "They're supposed to be there. How long have I got?"], ["You", "Four minutes. You could say it was an eclipse."]])
 	put_right("sun")
 
 
 func _sit(_id: String) -> void:
-	await g.talk([["The Full Moon", "I'm not hungry."], ["You", "It isn't about that."], ["The Full Moon", "What if we've got nothing to say? We've got such a nice DOOR."], ["You", "Start with the dog."]])
+	await g.talk([["The Full Moon", "I'm not hungry."], ["You", "It isn't about that."], ["The Full Moon", "What if we've got nothing to say? We've got such a nice door."], ["You", "Start with the dog."]])
 	put_right("sit")
 	g.cam(TABLE + Vector3(-0.9, 0, -0.9), 13.0)
 	Sound.play("whale", -14.0, 1.5)
 	await g.talk(["It pulls out the chair that's worn on the left.", ["The Sun", "Hello."], ["The Full Moon", "Hello."], ["The Sun", "You're a lot bigger up close."], ["The Full Moon", "So are you."], "Everybody, everywhere, in the middle of what they were doing, looks up. The birds stop. Somebody pulls over.", "They think that it's gone dark. It hasn't. It's just that it's all in here.",
-		["The Full Moon", "Tell me about the dog."], ["The Sun", "Oh, he was BROWN..."]])
+		["The Full Moon", "Tell me about the dog."], ["The Sun", "Oh, he was brown..."]])
 	await g.wait(1.2)
-	await g.talk(["It's four minutes. It's the longest four minutes that there's ever been. They have seconds.", ["The Sun", "I've got to..."], ["The Full Moon", "I know. Go on. You'll miss the milkman."], ["The Sun", "Same time next... when's the next one?"], ["The Full Moon", "August."], ["The Sun", "I'll do a PIE."]])
+	await g.talk(["It's four minutes. It's the longest four minutes that there's ever been. They have seconds.", ["The Sun", "I've got to..."], ["The Full Moon", "I know. Go on. You'll miss the milkman."], ["The Sun", "Same time next... when's the next one?"], ["The Full Moon", "August."], ["The Sun", "I'll do a pie."]])
 	g.cam_back()
 
 
@@ -230,7 +230,7 @@ func _little() -> Node3D: return s.town.p.things["ourmoon"].node if s.town.p and
 
 
 func _dark(_id: String) -> void:
-	await g.talk(["You feel your way along the fence. It's so dark that you can hear people being careful.", ["The Moon", "It's a lot, isn't it? When there's nobody doing it."], ["The Moon", "I had a look. It goes right OVER. It goes down behind. I'd be on my own up there."], ["You", "You wouldn't. There's stars."], ["The Moon", "Where?"],
+	await g.talk(["You feel your way along the fence. It's so dark that you can hear people being careful.", ["The Moon", "It's a lot, isn't it? When there's nobody doing it."], ["The Moon", "I had a look. It goes right over. It goes down behind. I'd be on my own up there."], ["You", "You wouldn't. There's stars."], ["The Moon", "Where?"],
 		"You both look. There isn't one.", "Something small and bright runs across the road with its hands over its mouth. It's giggling.", ["You", "...Oh, for goodness' sake."]])
 
 
@@ -247,7 +247,7 @@ func _found(_id: String) -> void: await g.talk(["They're too bright to look at, 
 
 
 func _up(_id: String) -> void:
-	await g.talk([["The Moon", "Are they coming up too? All of them?"], ["The Moon", "...All right. All right. Has somebody got the string?"], "There's a good deal of string. Doris has brought hers, and Lou's got a rope. Gil's got the other end, and he isn't letting anybody else have it.", ["Gil", "I've done this before. You've got to LET them."], ["You", "After three?"], ["The Moon", "After you."]])
+	await g.talk([["The Moon", "Are they coming up too? All of them?"], ["The Moon", "...All right. All right. Has somebody got the string?"], "There's a good deal of string. Doris has brought hers, and Lou's got a rope. Gil's got the other end, and he isn't letting anybody else have it.", ["Gil", "I've done this before. You've got to let them."], ["You", "After three?"], ["The Moon", "After you."]])
 	var n := _little()
 	g.cam(Vector3(86, 6, 34), 34.0)
 	Sound.play("chime")
@@ -260,7 +260,7 @@ func _up(_id: String) -> void:
 	await g.talk(["It goes up past the fence. It goes up past the top of the sign, and it stops there, and looks down, and you can see it wish that it hadn't.", "Then the stars go by it, all seven, on their way to work. The last one takes its hand."])
 	await g.wait(1.6)
 	Sound.play("win", -4.0)
-	await g.talk(["It isn't very big. It's about the size of a dinner plate. It does the lot, and the road, and the pool. It does Maureen's window.", "It's exactly enough.", ["Lou", "Well, I'll be. You could read by that."], ["Pim", "I AM reading by that!"], ["Gil", "That's OURS, that is."]])
+	await g.talk(["It isn't very big. It's about the size of a dinner plate. It does the lot, and the road, and the pool. It does Maureen's window.", "It's exactly enough.", ["Lou", "Well, I'll be. You could read by that."], ["Pim", "I AM reading by that!"], ["Gil", "That's ours, that is."]])
 	g.cam_back()
 
 
@@ -268,7 +268,7 @@ func found() -> Array: return ["Your bed's been made again. The corners are diff
 
 
 func _bye(_id: String) -> void:
-	await g.talk([["The Full Moon", "I stayed IN. I sat on the edge of the bath, and I listened to the pipes. Somebody next door was brushing their teeth. It was MARVELOUS."], ["The Full Moon", "Then I looked out of the window. And there was one. A little one. And I said it out loud. I said..."], ["You", "\"Oh, look.\""], ["The Full Moon", "\"Oh, LOOK.\""],
+	await g.talk([["The Full Moon", "I stayed in. I sat on the edge of the bath, and I listened to the pipes. Somebody next door was brushing their teeth. It was marvelous."], ["The Full Moon", "Then I looked out of the window. And there was one. A little one. And I said it out loud. I said..."], ["You", "\"Oh, look.\""], ["The Full Moon", "\"Oh, LOOK.\""],
 		["The Full Moon", "They're not after anything, are they? When they say it. I always thought that I had something on my chin."]])
 	g.give("globe_moon")
 	g.tip(28.0)

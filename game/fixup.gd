@@ -20,7 +20,7 @@ const JOBS := {
 	"counter": ["The breakfast counter", 26, "diner", "Six more stools and Bev needs hands. Not mine. I've seen what I do to toast.", "It gets busy first thing. Bev says come and hand out plates, once a day, for tips.", Vector3(64.6, 0, 31.2)],
 	"slide": ["A diving board", 32, "pool", "It's not a deep pool. It says that itself. But it's feeling brave.", "Three judges. I told June nobody'd asked. She'd already made the cards.", Vector3(27, 0, 29.4)],
 	"cabin3": ["Cabin C", 34, "cabin2", "There's a hum in this one. It's a nice hum. I'd sooner not disturb it, but the roof's off.", "It's still humming. There's a harmony in it now.", Vector3(70, 0, 54.6)],
-	"cabin4": ["Cabin D", 45, "cabin3", "The last one. The door's painted on. It's painted on very WELL.", "I put a real door in. It opens on the same room as the painted one.", Vector3(77, 0, 54.6)]}
+	"cabin4": ["Cabin D", 45, "cabin3", "The last one. The door's painted on. It's painted on very well.", "I put a real door in. It opens on the same room as the painted one.", Vector3(77, 0, 54.6)]}
 
 const COLOURS := [["Teal, as it was", "2a7a72"], ["Tomato red", "c8402f"], ["Egg yolk", "e0a020"], ["Bubble gum", "e06a98"], ["Midnight", "35407a"], ["Plum", "7a3a7a"]]
 const CABIN_WALLS := [["Mint", "9ad0b0"], ["Peach", "f0b490"], ["Sky", "9ac0e0"], ["Butter", "f0dc90"], ["Rose", "e8a0ac"], ["Lilac", "c0a8dc"]]
@@ -250,13 +250,13 @@ const SAID := {
 	"garden": [["Walt", "I put the seeds in and I turned around to get the can."], "When he turned back they were up to his elbow, and one of them had hold of his hat.", ["Walt", "It's the ground. It's very well rested."]],
 	"doors": [["Walt", "That's a door you could come home to."], ["Walt", "Same color on all of them. Except the one we don't have."]],
 	"cabin1": [["Walt", "Boards are off. There was a kettle on in there. Still warm."], ["Walt", "I had a letter this morning. \"Dear Sir. Is it true you have cabins. I am rather tall. Yours, a Lighthouse.\""], ["You", "A lighthouse?"], ["Walt", "It's enclosed a deposit. In herring."], "There's somebody in Cabin A. You can go in whenever you like, and there's a dream in there to do."],
-	"cabin2": [["Walt", "The tree's moved to the back. It asked for a room with a view, and I said, \"You ARE the view.\""], ["Walt", "Fellow's checked in already. Bronze. He's very well turned out, but he will keep pointing at me."]],
+	"cabin2": [["Walt", "The tree's moved to the back. It asked for a room with a view, and I said, \"You are the view.\""], ["Walt", "Fellow's checked in already. Bronze. He's very well turned out, but he will keep pointing at me."]],
 	"cabin3": [["Walt", "Third one's done. I had to stop at the end of the path. The guest was on red."], ["You", "The guest was what?"], ["Walt", "You'll see. Don't cross on yellow. It gets upset."]],
 	"cabin4": [["Walt", "That's everything. That's all four. I'd gotten so used to the boards, I went to knock on where they were."], ["Walt", "There's somebody in D. I said, \"Anybody there?\" and it said, \"There.\" So that's settled."]],
 	"fire": [["Walt", "Logs, stones, matches. Wants an evening, a fire does. It's shy in the daylight."], ["Walt", "Sit down by it when your rooms are done. Somebody'll start talking. Somebody always does."]],
-	"diner": [["Bev", "Would you LOOK at it. I'd forgotten there was a window at that end. I'd forgotten there was an END."], ["Bev", "That case has been shut since my mother. I've put three new things on the menu, hon. I wouldn't drive after them."]],
+	"diner": [["Bev", "Would you look at it. I'd forgotten there was a window at that end. I'd forgotten there was an end."], ["Bev", "That case has been shut since my mother. I've put three new things on the menu, hon. I wouldn't drive after them."]],
 	"counter": [["Bev", "Stools! Now I've got twice the customers and the same two hands."], ["Bev", "Ring that bell on the counter if you want to help with the rush. Once a day. Pies up, coffee right, eggs down, toast left. Don't think. If you think, you're lost."]],
-	"pool": [["Leon", "It's CLEAN! I can see my FEET! I'd forgotten which was which!"], ["Walt", "There's lamps in. I couldn't find where the bottom was to screw them down. They've stopped where they are, so I've left them."]],
+	"pool": [["Leon", "It's clean! I can see my feet! I'd forgotten which was which!"], ["Walt", "There's lamps in. I couldn't find where the bottom was to screw them down. They've stopped where they are, so I've left them."]],
 	"slide": [["Walt", "There's your board. It's bouncy. I went to test it and I came down Wednesday."], ["June", "I shall be judging. Nobody has to ask me. Nobody did."], ["Leon", "Bend your knees! And let go of the duck!"]],
 	"lights": [["Walt", "Hold on. Hold on. It's the last plug."], "Every one of them comes on at once. All along the wing, people come out in their bathrobes and don't say anything, for quite a while.", ["Walt", "...That's what I meant. When I wrote it down. That's what I meant."]]}
 
@@ -269,7 +269,7 @@ const PENCIL := [
 	["DON'T TELL T. HE THINKS HE FIXED IT.", [["Walt", "So there was a handyman. And there was somebody going around after the handyman."]]],
 	["HE HANGS A DOOR THE WAY OTHER PEOPLE HANG A HAT.", [["Walt", "She's right. Look at that hinge. That's a hinge that was put on by a man looking at something else."]]],
 	["HE CAME BACK ABOUT THE DRIP. HE STAYED FOR SOUP.", ["Walt reads it. He reads it again. He puts his hand in his pocket, and doesn't say what he's got in there."]],
-	["TUESDAY. LOOSENED THIS ONE. HE'S DUE THURSDAY.", [["You", "LOOSENED?"], "Walt sits down on his toolbox.", ["Walt", "She wasn't mending them. All these years I've been following the worst handyman in the county, and it wasn't him. She was UNDOING them."], ["Walt", "Everything on my list. Every squeak. Somebody did that on purpose, so he'd have to come back."]]],
+	["TUESDAY. LOOSENED THIS ONE. HE'S DUE THURSDAY.", [["You", "LOOSENED?"], "Walt sits down on his toolbox.", ["Walt", "She wasn't mending them. All these years I've been following the worst handyman in the county, and it wasn't him. She was undoing them."], ["Walt", "Everything on my list. Every squeak. Somebody did that on purpose, so he'd have to come back."]]],
 	["I KNOW. T.", ["That one's in a different hand. It's in a big, flat carpenter's pencil.", ["Walt", "He KNEW!"]]],
 	["WHY D'YOU THINK I KEEP BRINGING THE WRONG SCREWS? T.", [["Walt", "I had him down as a fool. He was a genius. I've been insulting that man's hinges for years."]]],
 	["NOTHING WRONG WITH THIS ONE. I JUST LIKE WHERE YOU STAND TO HOLD THE LAMP. T.", [["Walt", "Hold the lamp a minute, would you? ...No. That's just a lamp. You did it fine. It's not that."]]],
@@ -300,7 +300,7 @@ func _june(n: int) -> void:
 	await g.talk({2: [["June", "I've been around with my notebook. It's two. The second one's for effort. I don't usually give effort."]],
 		3: [["June", "Three. I sat in the lot for an hour and nothing disappointed me. I found it very unsettling."], "She tears the page out and gives it to you."],
 		4: [["June", "Four stars. I've had to buy a new pencil. I've never got as far as four, and I'd let it go blunt."], "She tears the page out and gives it to you."],
-		5: [["June", "Well."], ["June", "I've written \"five\" and I've looked at it, and it isn't enough. There ought to be another one. I've drawn one in. It's a bit wonky."], ["Walt", "..."], ["Walt", "I'm all right. It's the paint. It's got in my eyes."], ["Maureen", "Four generations. My mother always said it'd be nice when it was finished."], ["Maureen", "It IS nice."]]}[n])
+		5: [["June", "Well."], ["June", "I've written \"five\" and I've looked at it, and it isn't enough. There ought to be another one. I've drawn one in. It's a bit wonky."], ["Walt", "..."], ["Walt", "I'm all right. It's the paint. It's got in my eyes."], ["Maureen", "Four generations. My mother always said it'd be nice when it was finished."], ["Maureen", "It is nice."]]}[n])
 	if n > 2: g.postcard()
 	if n == 5: g.tip(25.0)
 
@@ -310,7 +310,7 @@ func _june(n: int) -> void:
 func use(id: String) -> bool:
 	match id:
 		"works":
-			if G.day < 4: await g.talk(["A list, on a bit of door. EVERYTHING THAT'S WRONG WITH IT, by Walt. There's a second page. There's a second DOOR."])
+			if G.day < 4: await g.talk(["A list, on a bit of door. EVERYTHING THAT'S WRONG WITH IT, by Walt. There's a second page. There's a second door."])
 			elif not quiet(): await g.talk(["Not now. You've got your hands full."])
 			elif not G.did("walts_list"): await walt()
 			else: await list()
@@ -336,7 +336,7 @@ func _dive() -> void:
 	g.tip(snappedf(1.0 + how * 5.0, 0.25))
 	if how > best + 0.001:
 		G.flags["best_dive"] = how
-		if best > 0.0: await g.talk([["Leon", "That's your BEST! That's your best ONE! I've written it on my hand!"]])
+		if best > 0.0: await g.talk([["Leon", "That's your best! That's your best one! I've written it on my hand!"]])
 	else: await g.talk([["Leon", ["The water's still going up and down. That might not be you, though.", "I felt that in lane one! I was in lane one!", "It's all in the turns. There aren't any turns. I don't know what it's all in."][randi() % 3]]])
 	G.save()
 

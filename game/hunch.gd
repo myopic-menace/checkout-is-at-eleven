@@ -6,11 +6,11 @@ extends RefCounted
 
 const MESS := {"a stain": ["the stain", "made itself at home"], "glitter": ["the glitter", "went off"], "steam": ["the steam", "came in under the door"], "a crease": ["the crease", "got comfortable"], "a lamp nobody's dusted": ["a dusty lamp", "sneezed"], "suds": ["the suds", "came out for a look around"]}
 const ODD := ["a sheep nobody knew", "a strange mitten", "a sock from somewhere else", "some fruit that wasn't on the list"]
-const HEAD := ["(One thing at a time is just a room. Three is a CASE. Who started it?)", "(You've got the pillow in your hands. You do your best thinking on a pillow. Who started it?)", "(It didn't all go wrong by itself. Something went first. What was it?)",
+const HEAD := ["(One thing at a time is just a room. Three is a case. Who started it?)", "(You've got the pillow in your hands. You do your best thinking on a pillow. Who started it?)", "(It didn't all go wrong by itself. Something went first. What was it?)",
 	"(There's a story in here somewhere. There's three bits of one. How did it go?)", "(Nobody's asked you what happened. You'd like to be ready.)"]
 ## {a} is who's to blame, and {c} is what's left over.
-const OWNS_UP := ["There's a silence. \"It was only the ONCE,\" says somebody, from about where {a} would be.", "You say it out loud, to see how it sounds. Behind you somebody coughs. It's a guilty cough. It came from the direction of {a}.",
-	"That's it. It all fits. From {a} there's not one word, and that's how you know.", "You're very nearly sure. You give {a} a look. You get half of one back.", "\"I'd like to see you PROVE it,\" says a voice. You hadn't said a name. You look at {a}."]
+const OWNS_UP := ["There's a silence. \"It was only the once,\" says somebody, from about where {a} would be.", "You say it out loud, to see how it sounds. Behind you somebody coughs. It's a guilty cough. It came from the direction of {a}.",
+	"That's it. It all fits. From {a} there's not one word, and that's how you know.", "You're very nearly sure. You give {a} a look. You get half of one back.", "\"I'd like to see you prove it,\" says a voice. You hadn't said a name. You look at {a}."]
 const LEFT := ["That doesn't explain {c}. You decide that nothing does.", "It leaves {c}. You fold the sheet over that part.", "You don't bring up {c}. You've got to work with these people.", "And {c}? You'll say that was the weather.", "There's still {c}. There's always one piece over. It's how you know it's a real one."]
 ## In the next day's paper: [the top of it, what's under it]
 const PRINTED := [["IT WAS {A}.", "Housekeeping's certain. \"{it}\" We asked about {c}. Housekeeping had to go."], ["{A} BLAMED.", "\"{it}\" That's the whole theory. It's been called \"tidy\"."], ["ROOM SOLVED.", "\"{it}\" The rest of the room is standing by {a}."]]

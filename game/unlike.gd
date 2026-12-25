@@ -23,9 +23,9 @@ const MAN := Vector3(30.0, 0, 19.0) # where the snowman goes
 const CAKE := Vector3(27.5, 0, 40.8)
 const DOORS := [[Vector3(20.0, 0, 18.4), "e85a7a"], [Vector3(84.0, 0, 39.6), "e85a7a"], [Vector3(57.4, 0, 39.0), "3aa0c8"], [Vector3(20.0, 0, 48.0), "3aa0c8"]]
 const POPS := ["It had a yawn in it. You've caught it.", "Somebody's whistling, in this one. Now it's you.", "A smell of toast. Yours, if you want it.", "It said \"finally\".", "There was a very small room in there, with the bed made.", "The end of a joke. It was a good one, too.",
-	"\"...and THAT'S where I left them.\"", "It had last Tuesday in it.", "Somebody's good idea. It's gone up over the diner.", "Nothing. It was a decoy.", "A whole second of quiet."]
+	"\"...and that's where I left them.\"", "It had last Tuesday in it.", "Somebody's good idea. It's gone up over the diner.", "Nothing. It was a decoy.", "A whole second of quiet."]
 const CALLS := [[["The Phone", "Is that you?"], ["You", "Yes."], ["The Phone", "Oh, good. It's me. I'm only calling to say I got there."], "It hangs up. It sounds pleased."],
-	[["The Phone", "Hello, is that the motel? What time's checkout?"], ["You", "Eleven."], ["The Phone", "I KNEW it. I've had a bet on. Thank you."]],
+	[["The Phone", "Hello, is that the motel? What time's checkout?"], ["You", "Eleven."], ["The Phone", "I knew it. I've had a bet on. Thank you."]],
 	[["The Phone", "Have you got a room with a view?"], ["You", "Which view?"], ["The Phone", "Any. I've been in a telephone."]],
 	[["The Phone", "This is a recording. If you'd like to speak to a person, so would I."], "You stay on for a bit. It doesn't say anything else. It doesn't hang up, either."],
 	[["The Phone", "Don't look around."], ["You", "Why not?"], ["The Phone", "There's nothing there. I didn't want you to be let down."]],
@@ -518,7 +518,7 @@ func _answer() -> void:
 # ---- the moon
 
 func _settle_moon() -> void:
-	await g.talk([["The Moon", "I've been up all night. I'm ALWAYS up all night. I can't get the tide to go quiet."], ["You", "Which tide?"], ["The Moon", "All of it. It's my job. You couldn't slow it down for me?"]])
+	await g.talk([["The Moon", "I've been up all night. I'm always up all night. I can't get the tide to go quiet."], ["You", "Which tide?"], ["The Moon", "All of it. It's my job. You couldn't slow it down for me?"]])
 	if await g.ask("You", "It does look tired.", ["Go on, then.", "In a minute."], 1) == 1: return
 	await g.play(Lull.new({"head": "In, and out", "n": 5, "said": ["That's the Atlantic.", "That's the other one.", "The little ones are coming along.", "It's shut one eye.", "Flat calm."]}))
 	await g.talk([["The Moon", "Oh, that's it. That's lovely. I'll just... I'm meant to be up there, aren't I."]])
@@ -545,7 +545,7 @@ func _bounce(dt: float) -> void:
 	_spring.tick(dt, over)
 	if over and _t_cake != _rested() and _spring.go == 0 and _spring.up > 0.2: # it bounces a bit by itself, and that looks like all there is
 		_t_cake = _rested()
-		g.bark("It's springy. %s as I land, and I'd go a LOT higher." % Controls.key("use"))
+		g.bark("It's springy. %s as I land, and I'd go a lot higher." % Controls.key("use"))
 	_cake = move_toward(_cake, 0.5 if over else 0.0, dt * 4.0)
 	if over or _cake > 0.0: g.jump = maxf(_spring.up, 0.0) + _cake
 	if _spring.landed > 0.0:
@@ -602,7 +602,7 @@ func _count() -> void:
 	g.busy -= 1
 	var least := many - rng.randi() % 3
 	var l := [least, least + 1, least + 2]
-	var i := await g.ask("The Sheep", "How many was that? We'd like to know. We'd like to SLEEP.", l.map(func(q: int) -> String: return "%d." % q))
+	var i := await g.ask("The Sheep", "How many was that? We'd like to know. We'd like to sleep.", l.map(func(q: int) -> String: return "%d." % q))
 	g.cam_back()
 	if l[i] != many:
 		await g.talk([["The Sheep", "That's not what I got. I got %d. We'll go around again, if you like." % many if g.robot == null else "Once more."]])

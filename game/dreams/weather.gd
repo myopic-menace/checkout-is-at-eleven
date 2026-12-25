@@ -24,7 +24,7 @@ func steps() -> Array:
 		{"id": "till", "goal": "Ask at the register", "sub": "Take a number. It's eleven.", "at": "@The Cashier", "do": _till},
 		{"id": "jars", "goal": "Get the things on the list", "sub": "One of each. Every aisle's got its own weather.", "at": ["jar0", "jar1", "jar2", "jar3"], "verb": "Take it", "do": _jar},
 		{"id": "pay", "goal": "Take them to the register", "sub": "Number eleven. That's still you.", "at": "@The Cashier", "do": _pay},
-		{"id": "storm", "goal": "Catch the thunder", "sub": "It's not dangerous. It's only little. It's VERY mad.", "start": _spill, "live": func(dt: float) -> bool: return _loose != null and _loose.tick(dt), "bot": func() -> Vector3: return _loose.nearest() if _loose else you(), "arrow": func() -> Vector3: return (_loose.nearest() if _loose else you()) + Vector3(0, 1.8, 0), "do": _caught},
+		{"id": "storm", "goal": "Catch the thunder", "sub": "It's not dangerous. It's only little. It's very mad.", "start": _spill, "live": func(dt: float) -> bool: return _loose != null and _loose.tick(dt), "bot": func() -> Vector3: return _loose.nearest() if _loose else you(), "arrow": func() -> Vector3: return (_loose.nearest() if _loose else you()) + Vector3(0, 1.8, 0), "do": _caught},
 		{"id": "under", "goal": "Look under the umbrellas", "sub": "They've come out of the shelves with the noise. One of them's dripping.", "at": ["brolly0", "brolly1", "brolly2"], "verb": "Look under it", "do": _under},
 		{"id": "brian", "goal": "See what's under the shelf", "sub": "Something's sniffing.", "at": "@The Little Cloud", "do": _brian},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's in Homewares. It's under Drizzle.", "at": "bed", "verb": "Make it", "do": _bed}]
@@ -59,8 +59,8 @@ func build() -> void:
 	being("The Little Cloud", 44.0, 45.0, 40, 1.0); node("@The Little Cloud").visible = false
 	bed(28.0, 56.0, 0, "6aa8d8", true)
 	sock(91.0, 40.6)
-	lines = {"@The Little Cloud": [[["The Little Cloud", "I'm working. I'm WORKING. Look at the shade on that."]]], "@Aldo": [[["Aldo", "I'm browsing. Don't let them sell me a heatwave. I've GOT one."]], [["Aldo", "Excuse me. Sorry. ...It's another umbrella."]]], "@The Cashier": [[["The Cashier", "Unexpected drizzle in the bagging area."]], [["The Cashier", "You're not the usual one. We offered the usual one a chair, once. You'd have thought it was on FIRE."]]]}
-	fixes = {"@The Cashier": {"vacuum": [["The Cashier", "Excuse me! That's my BACK!"], "You give it back its back."], "iron": [["The Cashier", "Oh, that's lovely, actually. I've gone all cirrus."]]}, "@Aldo": {"spray": [["Aldo", "AHHH. AHHHHH. ...Lemon?"]], "iron": [["Aldo", "Don't come near me with that. I'm ALREADY DONE."]]}}
+	lines = {"@The Little Cloud": [[["The Little Cloud", "I'm working. I'm working. Look at the shade on that."]]], "@Aldo": [[["Aldo", "I'm browsing. Don't let them sell me a heatwave. I've got one."]], [["Aldo", "Excuse me. Sorry. ...It's another umbrella."]]], "@The Cashier": [[["The Cashier", "Unexpected drizzle in the bagging area."]], [["The Cashier", "You're not the usual one. We offered the usual one a chair, once. You'd have thought it was on fire."]]]}
+	fixes = {"@The Cashier": {"vacuum": [["The Cashier", "Excuse me! That's my back!"], "You give it back its back."], "iron": [["The Cashier", "Oh, that's lovely, actually. I've gone all cirrus."]]}, "@Aldo": {"spray": [["Aldo", "AHHH. AHHHHH. ...Lemon?"]], "iron": [["Aldo", "Don't come near me with that. I'm already done."]]}}
 
 
 func after(id: String) -> void:
@@ -131,7 +131,7 @@ func _till(_id: String) -> void:
 	await g.talk([["The Cashier", "Number eleven! ...Number eleven? ...It's you, sir, madam, there's only you."], ["You", "We'd like a cloud, please. A small one."], ["The Cashier", "Ooh. We don't stock them loose. You need one sunny spell, one soft rain, one snow day, and a bit of thunder for body."],
 		["The Cashier", "Sun and rain on the left. Snow and thunder on the right. Do hold on to your hat in Thunder. We've lost several. Hats. And customers."]])
 	await _excuse_me()
-	await g.talk([["The Cashier", "And if you see who's doing THAT, tell me. Somebody takes one off the shelf, opens it, and leaves it in the way. There's never anybody under it."], ["You", "Do they pay?"], ["The Cashier", "Exact change. It's always wet."]])
+	await g.talk([["The Cashier", "And if you see who's doing that, tell me. Somebody takes one off the shelf, opens it, and leaves it in the way. There's never anybody under it."], ["You", "Do they pay?"], ["The Cashier", "Exact change. It's always wet."]])
 
 
 ## Pop. And he's as polite to it as he'd be to anybody.
@@ -162,13 +162,13 @@ func _jar(id: String) -> void:
 
 
 ## What you told the thunder, and what it makes of it. It says it back, later on, a word at a time.
-const NEAR := [["\"Here. I could carry you.\"", ["In your ARMS?", "...I'm a pound and a half. I say I'm more."], ["\"HERE!\" says the first one. You've got wet knees.", "\"I!\" says another.", "\"COULD!\"", "\"CARRY!\" It said it to a shelf. It's practicing.", "\"...you,\" says the last one, and gets in your pocket."]],
-	["\"Stay close. I like company.\"", ["CLOSE? Nobody's ever said CLOSE.", "They say \"it's passing\". They say it to the DOG."], ["\"STAY!\" says the first one. You've got wet knees.", "\"CLOSE!\" says another. It is.", "\"I!\"", "\"LIKE!\" It's got a taste for it now.", "\"...company?\" says the last one, and looks to see if you've gone."]],
-	["\"Far enough to wave at.\"", ["WAVE? With a HAND?", "...Which hand?"], ["\"FAR!\" says the first one. You've got wet knees.", "\"ENOUGH!\" says another.", "\"TO!\" It's only got the one word. It's giving it everything.", "\"WAVE!\"", "\"...at,\" says the last one. It waves."]]]
+const NEAR := [["\"Here. I could carry you.\"", ["In your arms?", "...I'm a pound and a half. I say I'm more."], ["\"HERE!\" says the first one. You've got wet knees.", "\"I!\" says another.", "\"COULD!\"", "\"CARRY!\" It said it to a shelf. It's practicing.", "\"...you,\" says the last one, and gets in your pocket."]],
+	["\"Stay close. I like company.\"", ["Close? Nobody's ever said CLOSE.", "They say \"it's passing\". They say it to the DOG."], ["\"STAY!\" says the first one. You've got wet knees.", "\"CLOSE!\" says another. It is.", "\"I!\"", "\"LIKE!\" It's got a taste for it now.", "\"...company?\" says the last one, and looks to see if you've gone."]],
+	["\"Far enough to wave at.\"", ["Wave? With a hand?", "...Which hand?"], ["\"FAR!\" says the first one. You've got wet knees.", "\"ENOUGH!\" says another.", "\"TO!\" It's only got the one word. It's giving it everything.", "\"WAVE!\"", "\"...at,\" says the last one. It waves."]]]
 func _opinions() -> void:
-	await g.talk(["It won't come off the shelf. It's got hold of the shelf.", ["The Thunder", "NO. I know what you're all like. You COUNT."], ["You", "Count?"],
-		["The Thunder", "One Mississippi. Two Mississippi. I say ONE word, and the whole house starts counting. To see how far AWAY I am."], ["The Thunder", "And they're PLEASED, when it's a lot."]])
-	var i := await g.ask("The Thunder", "So go on. How far away would YOU like me?", NEAR.map(func(q: Array) -> String: return q[0]))
+	await g.talk(["It won't come off the shelf. It's got hold of the shelf.", ["The Thunder", "No. I know what you're all like. You count."], ["You", "Count?"],
+		["The Thunder", "One Mississippi. Two Mississippi. I say one word, and the whole house starts counting. To see how far away I am."], ["The Thunder", "And they're pleased, when it's a lot."]])
+	var i := await g.ask("The Thunder", "So go on. How far away would you like me?", NEAR.map(func(q: Array) -> String: return q[0]))
 	G.flags["said_weather"] = i
 	await g.talk([["The Thunder", NEAR[i][1][0]], ["The Thunder", NEAR[i][1][1]], "It lets go of the shelf. All the way to the cart, you can hear it going over that, very low."])
 
@@ -186,7 +186,7 @@ func _spill() -> void:
 	if _loose and not _loose.left.is_empty() and is_instance_valid(_loose.left[0][0]): return
 	_loose = Chase.on(g, "Catch the thunder", [Vector3(48, 0, 44), Vector3(46, 0, 31), Vector3(50, 0, 22), Vector3(30, 0, 45), Vector3(58, 0, 40)],
 		func(i: int, at_: Vector3) -> Node3D: return add("d_cloud", at_.x, at_.z, i * 70, {"c": "5a4a88"}, {"s": 0.6}),
-		NEAR[int(G.flags.said_weather)][2] if G.flags.has("said_weather") else ["Grr. It fits in a pocket. It's trying to be bigger.", "You've been rained on, but only up to the knee.", "It said \"rumble\". It just SAID it.", "One more. It's hiding behind a roll of receipts.", "All in. The jar's going \"hmph\"."], 4.6)
+		NEAR[int(G.flags.said_weather)][2] if G.flags.has("said_weather") else ["Grr. It fits in a pocket. It's trying to be bigger.", "You've been rained on, but only up to the knee.", "It said \"rumble\". It just said it.", "One more. It's hiding behind a roll of receipts.", "All in. The jar's going \"hmph\"."], 4.6)
 	_loose.fly = 0.7
 
 
@@ -245,20 +245,20 @@ func _under(id: String) -> void:
 
 func _brian(_id: String) -> void:
 	g.cam(node("@The Little Cloud"), 12.0)
-	await g.talk(["It's a cloud. It's about as big as an armchair. There's a sticker on it, and the sticker's got another sticker on it, and that one says REDUCED.", ["The Little Cloud", "..."], ["You", "Hello."], ["The Little Cloud", "I'm not really for sale. I'm only on the system."], ["The Little Cloud", "I'm meant to be for picnics. For RUINING them. I can't do it. They look so sad about the sandwiches."],
-		["The Little Cloud", "So I put them out an umbrella first. Then I wait till they're under it. Then I could do it, and nobody'd MIND."], ["You", "The umbrellas are YOU?"], ["The Little Cloud", "I've put out eleven for that man. He's walked around every one. He says \"excuse me\" to them."],
-		["You", "He's been in the sun for nine days. I think he'd LIKE to be rained on."], ["The Little Cloud", "On PURPOSE?"]])
+	await g.talk(["It's a cloud. It's about as big as an armchair. There's a sticker on it, and the sticker's got another sticker on it, and that one says REDUCED.", ["The Little Cloud", "..."], ["You", "Hello."], ["The Little Cloud", "I'm not really for sale. I'm only on the system."], ["The Little Cloud", "I'm meant to be for picnics. For ruining them. I can't do it. They look so sad about the sandwiches."],
+		["The Little Cloud", "So I put them out an umbrella first. Then I wait till they're under it. Then I could do it, and nobody'd mind."], ["You", "The umbrellas are you?"], ["The Little Cloud", "I've put out eleven for that man. He's walked around every one. He says \"excuse me\" to them."],
+		["You", "He's been in the sun for nine days. I think he'd like to be rained on."], ["The Little Cloud", "On PURPOSE?"]])
 	var i := await g.ask("The Little Cloud", "What if I'm not the right size?", ["\"You're one man wide.\"", "\"He's not fussy. Look at his shorts.\"", "\"He's been asking for you by name. He just doesn't know it.\""])
-	await g.talk([["The Little Cloud", ["I AM one man wide. I've measured. I never knew what it was FOR.", "...Those are very big shorts for somebody who's not fussy.", "What's my name?"][i]]])
+	await g.talk([["The Little Cloud", ["I AM one man wide. I've measured. I never knew what it was for.", "...Those are very big shorts for somebody who's not fussy.", "What's my name?"][i]]])
 	g.cam_back()
 	after("weather_brian")
 	g.put_you(Vector3(70.8, 0, 54.6), 60.0) # you've brought it over
 	Sound.play("chime")
-	await g.talk([["Aldo", "Oh. OH. Is that... is it going to stop there?"], ["The Little Cloud", "If that's all right. I did try to do it properly."], "It rains on him. Just on him. It goes \"tsss\".", ["Aldo", "It was YOU? With the umbrellas? All day?"]])
+	await g.talk([["Aldo", "Oh. Oh. Is that... is it going to stop there?"], ["The Little Cloud", "If that's all right. I did try to do it properly."], "It rains on him. Just on him. It goes \"tsss\".", ["Aldo", "It was you? With the umbrellas? All day?"]])
 	_lift_off()
 	g.cam(Vector3(71, 4, 50), 30.0)
 	await g.wait(1.6)
-	await g.talk(["Every umbrella in the shop goes up at once. There's a surprising number. They're all around him. They've been all around him for hours.", ["Aldo", "..."], ["Aldo", "She does that. My wife. She holds it over ME, and she gets wet."], ["Aldo", "I don't think I'd ever noticed it was UP."]])
+	await g.talk(["Every umbrella in the shop goes up at once. There's a surprising number. They're all around him. They've been all around him for hours.", ["Aldo", "..."], ["Aldo", "She does that. My wife. She holds it over me, and she gets wet."], ["Aldo", "I don't think I'd ever noticed it was up."]])
 	g.cam_back()
 	await g.talk([["Aldo", "I'm going to call you Brian."], ["The Little Cloud", "(thunder, very small, and extremely happy)"]])
 	Sound.play("boom", -14.0, 1.8)

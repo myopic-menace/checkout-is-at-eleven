@@ -53,7 +53,7 @@ func build() -> void:
 	for i in 3: add("d_storm", [30, 24, 34][i], [24, 29, 17][i], i * 60, {"n": i}, {"id": "storm%d" % i, "name": "Bad weather", "fix": true, "free": true, "s": 1.7, "look": ["It's a small thunderstorm. It says SORRY I MISSED YOU, in lightning.", "This one's smaller. It says IT'S ONLY ME, and rumbles a bit, to show there's no hard feelings.", "This one's got as far as SORRY I. It's been trying to finish it for weeks."][i]}); p.things["storm%d" % i].reach = 3.2
 	bed(BIG.x + 9.0, BIG.y + 9.0, 0, "5a5ab8", true)
 	soap("soap_mint", 71.0, 10.4)
-	lines = {"@Theo": [[["Theo", "Is it for me? Don't tell me."]]], "@The Operator": [[["The Operator", "Please hold. PLEASE hold. I've only got eight of these."]]], "big": ["It'd need its own room. It isn't ringing. It's holding its breath."],
+	lines = {"@Theo": [[["Theo", "Is it for me? Don't tell me."]]], "@The Operator": [[["The Operator", "Please hold. Please hold. I've only got eight of these."]]], "big": ["It'd need its own room. It isn't ringing. It's holding its breath."],
 		"red": ["A red phone, by itself. It isn't plugged into anything. It isn't ringing yet."]}
 	fixes = {"@Theo": {"duster": [["Theo", "I'm not here."]]}, "@The Operator": {"spray": [["The Operator", "Ooh, thanks. It gets dry with all the talking."]]}}
 	_dark = 0.0
@@ -147,24 +147,24 @@ func _blow(dt: float) -> void:
 
 func _theo(_id: String) -> void:
 	await g.talk(["There's a man in a good suit underneath a table, in a forest of telephones. Every one of them is ringing."])
-	await g.talk([["Theo", "If it's for me, I'm out."], ["You", "It's all for you, I think."], ["Theo", "I know. Two hundred and fourteen. I counted them once and I've been under here since."], ["You", "Who are they?"], ["Theo", "Well, you don't answer one. You're busy. Then it's been a week, so you'd have to say sorry. Then it's been a year, and you'd need a REASON."],
+	await g.talk([["Theo", "If it's for me, I'm out."], ["You", "It's all for you, I think."], ["Theo", "I know. Two hundred and fourteen. I counted them once and I've been under here since."], ["You", "Who are they?"], ["Theo", "Well, you don't answer one. You're busy. Then it's been a week, so you'd have to say sorry. Then it's been a year, and you'd need a reason."],
 		["Theo", "It's been six years. I'd need a brass band."], ["You", "I could take a few."], ["Theo", "Would you? Say I've got something. Say I've got both kinds of flu."]])
 
 
 func _answer(id: String) -> void:
 	Sound.play("clunk")
-	await g.talk({"ph0": [["The Phone", "Hello! This is your dentist. You're due a cleaning."], ["You", "When's it for?"], ["The Phone", "1994. We've kept the chair warm. Dr. Patel's still in his mask."], ["You", "He says he's got both kinds of flu."], ["The Phone", "Oh, POOR thing. We'll pop him in for 1995."]],
+	await g.talk({"ph0": [["The Phone", "Hello! This is your dentist. You're due a cleaning."], ["You", "When's it for?"], ["The Phone", "1994. We've kept the chair warm. Dr. Patel's still in his mask."], ["You", "He says he's got both kinds of flu."], ["The Phone", "Oh, poor thing. We'll pop him in for 1995."]],
 		"ph1": [["The Phone", "Honk."], ["You", "I'm sorry?"], ["The Phone", "Honk?"], ["You", "I think you've got the wrong number."], ["The Phone", "...Honk."], "You know when somebody's embarrassed, even when it's a goose.", ["You", "No, no. It happens to everybody."]],
 		"ph2": [["The Phone", "Hello, is that me? It's me. I'm nine."], ["You", "This is housekeeping. I can take a message."], ["The Phone", "Did we get to be a train driver?"], ["You", "He sells insurance, I think."], ["The Phone", "FOR TRAINS?"], ["You", "I'll find out. I'll tell him you called."], ["The Phone", "Tell him to call Danny. Danny's got the good walkie-talkie."]]}[id])
 
 
 func _board(_id: String) -> void:
-	await g.talk([["The Operator", "Help. Hello! Help. Putting you through. HELP."], ["The Operator", "I've been doing this whole forest on my own. I've got a bishop on hold since Easter. Take the headset, take a plug, you're hired."]])
+	await g.talk([["The Operator", "Help. Hello! Help. Putting you through. Help."], ["The Operator", "I've been doing this whole forest on my own. I've got a bishop on hold since Easter. Take the headset, take a plug, you're hired."]])
 	await g.play(Small.Board.new({"to": ["The vet", "Lost and found", "The weather report", "Theo, aged nine", "The bishop's mother"], "calls": [
-		["Hello, I've lost a glove, a hat and most of March.", 1, "\"Lost and found. We've got April, if that's any good?\""], ["My cat's gone all the way around.", 0, "\"Is it a black one or a loud one?\" They're getting on well."], ["Good evening. It's mostly cloudy, it's gusting to forty, and I'm IN it.", 2, "\"Seventy percent chance of you by morning.\" \"Oh, thank goodness.\""],
-		["This is the bishop. I'd like my mom.", 4, "\"Hello, bubba.\" It all goes very quiet and nice."], ["I want to talk to somebody about being a train driver.", 3, "\"Do you get to do the horn?\" \"That's ALL I do.\""]],
+		["Hello, I've lost a glove, a hat and most of March.", 1, "\"Lost and found. We've got April, if that's any good?\""], ["My cat's gone all the way around.", 0, "\"Is it a black one or a loud one?\" They're getting on well."], ["Good evening. It's mostly cloudy, it's gusting to forty, and I'm in it.", 2, "\"Seventy percent chance of you by morning.\" \"Oh, thank goodness.\""],
+		["This is the bishop. I'd like my mom.", 4, "\"Hello, bubba.\" It all goes very quiet and nice."], ["I want to talk to somebody about being a train driver.", 3, "\"Do you get to do the horn?\" \"That's all I do.\""]],
 		"wrong": ["\"Is it a bird?\" It isn't a bird. Try another.", "\"We don't have one of those. We've never had one of those.\"", "\"Clearing by noon.\" It isn't what they wanted.", "\"I'm not allowed to talk to strangers.\" Fair.", "\"That's not my boy.\" Oh dear. Try again."]}))
-	await g.talk([["The Operator", "You're a NATURAL. That's everybody. That's every line on the board."], ["The Operator", "...Well, there's one on hold from June, but they said don't mind them. They've got their hands full of towels."], ["The Operator", "...So what's THAT one?"]])
+	await g.talk([["The Operator", "You're a natural. That's everybody. That's every line on the board."], ["The Operator", "...Well, there's one on hold from June, but they said don't mind them. They've got their hands full of towels."], ["The Operator", "...So what's that one?"]])
 
 
 func _hush() -> void:
@@ -207,8 +207,8 @@ func _call(_id: String) -> void:
 	Sound.play("ring", 0.0, 0.7)
 	await g.talk([func() -> void: _big(true), "Between you, you get the receiver off. It takes both arms and a foot."])
 	Sound.play("clunk")
-	await g.talk([g.cam_back, ["Theo", "Danny? It's me. I'm sorry, I meant to, I was going to, there was a..."], ["The Phone", "Teddy! You'll never guess. Guess."], ["Theo", "...What?"], ["The Phone", "I found the walkie-talkie. It was in Mom's attic. It still WORKS. I've been talking into it for an hour, but there's nobody on the other one."], ["Theo", "Is that... is that why you called? Six years ago?"], ["The Phone", "Yeah! Why, what did you think it was?"]])
-	await g.ask("Theo", "(he looks at you, with his hand over the receiver) What do I SAY?", ["\"Over.\"", "\"Come in, Danny.\"", "\"I'm here.\""])
+	await g.talk([g.cam_back, ["Theo", "Danny? It's me. I'm sorry, I meant to, I was going to, there was a..."], ["The Phone", "Teddy! You'll never guess. Guess."], ["Theo", "...What?"], ["The Phone", "I found the walkie-talkie. It was in Mom's attic. It still works. I've been talking into it for an hour, but there's nobody on the other one."], ["Theo", "Is that... is that why you called? Six years ago?"], ["The Phone", "Yeah! Why, what did you think it was?"]])
+	await g.ask("Theo", "(he looks at you, with his hand over the receiver) What do I say?", ["\"Over.\"", "\"Come in, Danny.\"", "\"I'm here.\""])
 	await g.talk([["Theo", "Come in, Danny. Reading you. Reading you loud and... I'm here. I'm here. Over."]])
 	if g.robot == null:
 		g.cam(Vector3(BIG.x, 2, BIG.y), 60.0)

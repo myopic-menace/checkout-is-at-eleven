@@ -27,36 +27,36 @@ func _asked(id: String) -> void:
 		["Kit", "I can't get a price to stay on it. I've had it nine years. The sticker falls off, and then it snows."], ["You", "It's very good."], ["Kit", "Look in the gift shop."]])
 	await g.play(In.new({}))
 	await g.talk([["You", "That's us."], ["Kit", "That's us."], ["You", "We're looking at a snow globe."], "Neither of you turns around. Down in the globe, neither of you turns around.",
-		["Kit", "Only I SHAKE that. When it's quiet. And then I'll go outside, and somebody's hat's in the road, and I'll think, well, that was a wind."]])
-	await g.talk([["Kit", "So, if that's us in there... who's got US?"], ["Kit", "And are they CAREFUL?"], "You both hold on to the counter.", ["Kit", "I'd want to be sure, before I upset anybody. Go and stand by some things. I'll watch."]])
+		["Kit", "Only I shake that. When it's quiet. And then I'll go outside, and somebody's hat's in the road, and I'll think, well, that was a wind."]])
+	await g.talk([["Kit", "So, if that's us in there... who's got us?"], ["Kit", "And are they careful?"], "You both hold on to the counter.", ["Kit", "I'd want to be sure, before I upset anybody. Go and stand by some things. I'll watch."]])
 	got(id)
 
 
 func _stand(id: String) -> void:
 	match id:
 		"pool":
-			await g.talk(["You stand by the pool. You've got a feeling that you're being looked at from slightly above.", ["Kit", FROM + "YOU'RE BY THE POOL!"], ["You", "I SAID I'd be by the pool!"], ["Kit", FROM + "THEN DO SOMETHING THAT I'D NEVER GUESS!"]])
+			await g.talk(["You stand by the pool. You've got a feeling that you're being looked at from slightly above.", ["Kit", FROM + "YOU'RE BY THE POOL!"], ["You", "I said I'd be by the pool!"], ["Kit", FROM + "THEN DO SOMETHING THAT I'D NEVER GUESS!"]])
 			var i := await g.ask("You", "What would nobody ever guess?", ["Hop.", "Put a towel on your head.", "Nothing. Absolutely nothing."])
 			await g.talk([["You hop.", ["Kit", FROM + "...ARE YOU HOPPING?"], "You stop hopping. A lady across the road starts. She's seen that it's allowed."],
 				["You put a towel on your head. It's dark, and it smells of lemons.", ["Kit", FROM + "SOMEBODY'S PUT A TOWEL ON YOU! DON'T PANIC! I'LL GET THE TWEEZERS!"], "You take it off quite quickly."],
 				["You do nothing. You're good at it.", ["Kit", FROM + "IT'S STOPPED! I'VE BROKEN IT!"], "You blink.", ["Kit", FROM + "NO, YOU'RE ALL RIGHT!"]]][i])
 		"bigpillow":
 			Sound.play("squeak", -2.0, 0.45)
-			await g.talk(["There's a squeak. It's enormous, and it's coming from the whole sky.", "It goes all the way across, and all the way back. When it's gone by, everything's a bit bluer.", ["Gil", "Was that a BIRD?"] if g.place.folk.has("Gil") else "A bird falls off a wire. It gets back on, and looks at the wire.", ["Kit", FROM + "SORRY! THAT WAS ME! I WAS GIVING IT A WIPE!"]])
+			await g.talk(["There's a squeak. It's enormous, and it's coming from the whole sky.", "It goes all the way across, and all the way back. When it's gone by, everything's a bit bluer.", ["Gil", "Was that a bird?"] if g.place.folk.has("Gil") else "A bird falls off a wire. It gets back on, and looks at the wire.", ["Kit", FROM + "SORRY! THAT WAS ME! I WAS GIVING IT A WIPE!"]])
 	got(id)
 
 
 func _saw(id: String) -> void:
-	await g.talk([["Kit", "I had you in my HAND."], ["You", "What was I like?"], ["Kit", "Busy. You've got a cart like a grain of rice, and it squeaks. I had to hold my breath to hear it."],
+	await g.talk([["Kit", "I had you in my hand."], ["You", "What was I like?"], ["Kit", "Busy. You've got a cart like a grain of rice, and it squeaks. I had to hold my breath to hear it."],
 		["Kit", "I've been dusting you since the day I got here. All of you. And nobody ever said."], ["You", "We thought it was the weather."]])
 	await g.talk([["Kit", "Only, now I've had a good look, there's things in there that aren't where they go. It'll keep me up."], "Kit takes hold of the top, and unscrews it. Outside everything stops. There isn't any weather at all.",
-		["Kit", "I've got the tweezers. I don't have the hands. LOOK at them. You do it."]])
+		["Kit", "I've got the tweezers. I don't have the hands. Look at them. You do it."]])
 	var how := await g.play(Tweezers.new({}))
 	Sound.play("creak", -10.0, 1.3)
 	await g.talk(["Kit screws the top back on. The weather starts up again, where it left off."])
 	if g.place.folk.has("Gil"): await g.talk([["Gil", "(from the street) DID ANYBODY SEE THAT? MY VISOR CAME DOWN! OUT OF THE SKY! IT'S ON %s!" % ("STRAIGHT" if how > 0.8 else "BACKWARD")], ["Kit", "(not turning around) That's nice, Gil."]])
-	await g.talk([["Kit", "If I can do that to them... then somebody could do that to US."], ["Kit", "They ought to be TOLD."]])
-	var i := await g.ask("Kit", "I'm never shaking it again. But whoever's got it next won't KNOW. It needs a label. What do I put?", ["Please don't shake.", "Mind the people.", "This way up."])
+	await g.talk([["Kit", "If I can do that to them... then somebody could do that to us."], ["Kit", "They ought to be told."]])
+	var i := await g.ask("Kit", "I'm never shaking it again. But whoever's got it next won't know. It needs a label. What do I put?", ["Please don't shake.", "Mind the people.", "This way up."])
 	Sound.play("paper")
 	await g.talk(["Kit does it in capitals, and licks the back, and sticks it on the outside of the glass. Pat, pat. One for each side."])
 	Sound.play("thump", -1.0, 0.5)
@@ -82,8 +82,8 @@ func _up(id: String) -> void:
 	await g.ui.fade(0.0, 0.4)
 	await g.talk([["Kit", "It's a nice clear one. I did the glass."], ["Kit", "There. Over the diner. Give your eyes a minute."]])
 	await g.play(Up.new({"t": LABELS[int(st().get("label", 0))]}))
-	await g.talk([["Kit", "Somebody's put a label on us."], ["You", "It's backward."], ["Kit", "It's not FOR us."]])
-	await g.talk(["It's on a bit crooked. Somebody's gone all the way around the edge with a thumb, to be sure it stays.", ["Kit", "I've sold eleven hundred of those. Little towns. They go home in a suitcase, inside a sock. You never know what sort of a shelf they get."],
+	await g.talk([["Kit", "Somebody's put a label on us."], ["You", "It's backward."], ["Kit", "It's not for us."]])
+	await g.talk(["It's on a bit crooked. Somebody's gone all the way around the edge with a thumb, to be sure it stays.", ["Kit", "I've sold nine hundred of those. Little towns. They go home in a suitcase, inside a sock. You never know what sort of a shelf they get."],
 		["You", "We've been dusted."], ["Kit", "...I hope we're not over a radiator."]])
 	Sound.play("chime", -8.0)
 	await g.talk(["You wave. You do it straight up, to be on the safe side. Kit does, too.", "Behind you, on a shelf in a dark shop, two very small people have got their arms in the air."])
@@ -181,9 +181,9 @@ class Tweezers extends Mini:
 	## [what's said about it, what's said once you've got it, where it is, where it goes, what's said when it's there, by whom]
 	const JOBS := [
 		["That's Gil's visor, up on the sign.", "It goes on Gil. He's jumping. Wait for him.", Vector2(-150, 22), Vector2(-86, 143), "IT CAME BACK!"],
-		["Those are Leon's goggles, in the pool.", "They go on Leon. Mind the mustache.", Vector2(84, 200), Vector2(172, 152), "I can SEE! It's all so BIG!"],
+		["Those are Leon's goggles, in the pool.", "They go on Leon. Mind the mustache.", Vector2(84, 200), Vector2(172, 152), "I can see! It's all so big!"],
 		["That cloud's been over the laundry since Monday.", "Put it over the pillow. She gets hot.", Vector2(262, 62), Vector2(-14, 92), "Well! It's brightened up."]]
-	const OOPS := ["(from outside) Did something just go THUD?", "(from outside) Is that HAIL?", "(from outside) Everybody stay where you are!"]
+	const OOPS := ["(from outside) Did something just go thud?", "(from outside) Is that hail?", "(from outside) Everybody stay where you are!"]
 	var n := 0
 	var held := false
 	var goal := Vector2(20, -120)
@@ -398,4 +398,4 @@ class Up extends Mini:
 			draw_rect(Rect2(0, 0, size.x, size.y * 0.52 * shut), Color("040208"))
 			draw_rect(Rect2(0, size.y * (1.0 - 0.52 * shut), size.x, size.y * 0.53), Color("040208"))
 		draw_rect(Rect2(size.x / 2 - 330, 26, 660, 54), Color(0.06, 0.03, 0.1, 0.86))
-		middle(Vector2(size.x / 2, 61), "%s to blink." % Controls.key("use") if n == 0 else ["", "It's only stars.", "There's a corner of something.", "It's got WRITING on.", "..."][n], 27, UI.TEXT)
+		middle(Vector2(size.x / 2, 61), "%s to blink." % Controls.key("use") if n == 0 else ["", "It's only stars.", "There's a corner of something.", "It's got writing on.", "..."][n], 27, UI.TEXT)

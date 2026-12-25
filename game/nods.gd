@@ -10,7 +10,7 @@ static var always := false # everything out at once, for looking at
 const LEAFLETS := [
 	"THE LAST INN. BED, BREAKFAST, BOO. There's a tall purple house on it, and it's crooked, or the photographer was. \"Always room for one more at supper.\"",
 	"NEXT EXIT. It's a fold-out map. Somebody's folded it back wrong. There's a coffee ring around a town, and \"NOT THIS ONE EITHER\".",
-	"\"WHAT'S IN YOUR BASEMENT? A free talk, by Norb. Bring snacks. Bring YOUR OWN snacks.\" The corners are joined up with red string.",
+	"\"WHAT'S IN YOUR BASEMENT? A free talk, by Norb. Bring snacks. Bring your own snacks.\" The corners are joined up with red string.",
 	"FLEET. A lot of little ships, flying in close. EVERYBODY HOME, it says. You can keep the badge.",
 	"ENVOY. There's a cream and gold ship on the front, going a very long way, quite politely.",
 	"LULL. It's all little squares. Somebody's started filling them in. It's going to be a room key.",
