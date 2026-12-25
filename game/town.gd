@@ -535,7 +535,8 @@ func chat(who: String) -> void:
 		if Keeps.LOST[id][0] == who and G.has(id):
 			g.take(id)
 			G.done("back_" + id)
-			await g.talk([["You", "I think this is yours."]] + Keeps.LOST[id][1].map(func(t: String) -> Array: return [who, t]))
+			var said: Array = Keeps.LATE[id][1] if Keeps.LATE.has(id) and G.did(Keeps.LATE[id][0]) else Keeps.LOST[id][1]
+			await g.talk([["You", "I think this is yours."]] + said.map(func(t: String) -> Array: return [who, t]))
 			g.tip(2.0 + (id.length() % 4) * 0.75)
 			g.postcard()
 			G.save()

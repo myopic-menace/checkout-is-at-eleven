@@ -543,7 +543,7 @@ func socks() -> bool:
 		G.done("back_" + k)
 		g.tip(3.0)
 	var all := Keeps.SOCKS.filter(func(k: String) -> bool: return G.did("back_" + k)).size()
-	await g.talk([["You", "I found %s." % ("this" if got.size() == 1 else "these")], ["Doris", "OH! Oh, look who it IS!"], "She opens a drawer. Something in it sits up.", ["Doris", "%s. Home." % ("That's one" if all == 1 else "That's %d of them" % all)]] + ([["Doris", "And that's everybody. That's the drawer. Listen."], "It isn't sighing. It's the first time in years.", ["Doris", "Off you go, dear, before I start."]] if all == Keeps.SOCKS.size() else []))
+	await g.talk([["You", "I found %s." % ("this" if got.size() == 1 else "these")], ["Doris", "OH! Oh, look who it IS!"], "She opens a drawer. Something in it sits up.", ["Doris", "%s. Home." % ("That's one" if all == 1 else "That's %s of them" % (["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][all] if all < 11 else str(all)))]] + ([["Doris", "And that's everybody. That's the drawer. Listen."], "It isn't sighing. It's the first time in years.", ["Doris", "Off you go, dear, before I start."]] if all == Keeps.SOCKS.size() else []))
 	if all == Keeps.SOCKS.size(): g.postcard()
 	G.save()
 	return true
