@@ -1084,6 +1084,7 @@ func _open_house(id: String, open: bool) -> void:
 	if not houses.has(id):
 		return
 	var h: Dictionary = houses[id]
+	_outdoors = _outdoors.filter(func(q: Array) -> bool: return is_instance_valid(q[0])) # some of it only hangs there for a day or two
 	for q: Array in _outdoors:
 		if q[1] == id:
 			(q[0] as Node3D).visible = not open
