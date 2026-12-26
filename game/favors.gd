@@ -34,7 +34,7 @@ func offered(k: String) -> bool: return G.flags.get("fav_off", {}).has(k)
 
 ## Whether there's time for any of it: nothing's running, nobody's asleep in it, and it's the town as it is in the story.
 func on() -> bool:
-	return s != null and G.place == "town" and s.town.p != null and s.fixup.quiet() and not s.rounds.sandbox.on() and not s.rounds.day.on() and not s.nights.on()
+	return s != null and G.place == "town" and s.town.p != null and s.fixup.quiet() and not s.rounds.day.on() and not s.nights.on()
 
 
 const LATER := "Somebody in town has got something to show you. It'll keep till tomorrow. You look like a person who's had a day"

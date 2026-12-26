@@ -28,7 +28,7 @@ func due(last: Array, rng: RandomNumberGenerator) -> String:
 
 ## Whoever's coming tomorrow. It's settled a day ahead, so the board can say so, and they do turn up. "" if nobody is.
 func next() -> String:
-	if G.flags.get("rooms", []).is_empty() or (s.rounds.season.dow() + 1) % 7 == 3 or s.rounds.sandbox.rule("paper"): return "" # two dreams to a room, and none of them anybody's own
+	if G.flags.get("rooms", []).is_empty() or (s.rounds.season.dow() + 1) % 7 == 3: return "" # two dreams to a room, and none of them anybody's own
 	var k: String = G.flags.get("due_back", "")
 	if can_come(k): return k
 	var rng := RandomNumberGenerator.new()

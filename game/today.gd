@@ -44,7 +44,7 @@ func resting() -> bool: return s.now.get("id", "") == "rest"
 ## Whether there's anything to put on a card at all. Not in the middle of something that has its own.
 func on() -> bool:
 	if s.rounds.day.on() or s.rounds.bell.on: return false
-	return resting() and not G.flags.get("rooms", []).is_empty() or G.day < Days.DONE and s.now.get("id", "").left(2) not in ["x_", "v_", "o_", "r_"] and not s.rounds.sandbox.on() and not _doors().is_empty()
+	return resting() and not G.flags.get("rooms", []).is_empty() or G.day < Days.DONE and s.now.get("id", "").left(2) not in ["x_", "v_", "o_", "r_"] and not _doors().is_empty()
 
 
 ## [what it says, whether it's done]. The notes have somewhere else for the extra.

@@ -57,7 +57,6 @@ func _ready() -> void:
 		if a.begins_with("--mins="): mins = float(v)
 		if a.begins_with("--naughty="): naughty = float(v)
 		if a.begins_with("--seed="): s = int(v)
-		if a.begins_with("--sandbox="): sandbox = int(v)
 		if a.begins_with("--cabins="): stays = Array(v.split(","))
 		if a.begins_with("--nights="): nights = Array(v.split(","))
 		if a.begins_with("--again="): again = int(v)
@@ -86,7 +85,7 @@ func _ready() -> void:
 		var d := Disk.whole("user://gremlin.json")
 		before = d.get("before", {})
 		file_was = d.get("files", {})
-	elif from == "" and stays.is_empty() and nights.is_empty() and sandbox < 0 and again == 0:
+	elif from == "" and stays.is_empty() and nights.is_empty() and again == 0:
 		for c in g.ui.over.get_children(): c.free()
 		g.begin(false)
 	else:

@@ -543,7 +543,7 @@ func _window(_id: String) -> void:
 func in_town() -> void:
 	var t := s.town.p
 	if t == null or not is_instance_valid(t): return
-	if G.flags.has("board") and not t.things.has("board") and s.past("board") and not s.rounds.sandbox.on(): s.later.hang_board()
+	if G.flags.has("board") and not t.things.has("board") and s.past("board"): s.later.hang_board()
 	if G.day >= Days.DONE: return
 	var there := s.past("hall10") and not s.past("bag_bed")
 	var at := Vector3(39.5, 0, 14.9) if s.past("maureen2") else Vector3(37.8, 0, 15.5)

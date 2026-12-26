@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.13.2"
+const VERSION := "0.14.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -133,8 +133,7 @@ func title() -> void:
 	if kept > 0:
 		rows.append(["Back to work", func() -> void: _from_title(true), 0, _how_far(G.saved())])
 	if kept > 0 and Again.can(G.saved()) and Slots.empty() >= 0: rows.append(["Do it all again", func() -> void: story.rounds.again.begin(), 0, "The whole story again, with every dream changed."])
-	rows.append(["New housekeeper", func() -> void: story.rounds.sandbox.pending = {}; _new(), 0, "The whole story, from the first morning."])
-	rows.append(["Just the motel", func() -> void: story.rounds.sandbox.page(true), 0, "No story. Make beds in a town set up your way."])
+	rows.append(["New housekeeper", _new, 0, "The whole story, from the first morning."])
 	if kept > 0: rows.append(["Saved games", func() -> void: _over(Slots.new({"game": self})), 0, "%d of %d" % [kept, Slots.MANY]])
 	if not Record.box("met").is_empty(): rows.append(["Dream of the day", func() -> void: story.rounds.day.calendar(), 0, story.rounds.day.words()])
 	rows.append(["Settings", settings])
@@ -147,9 +146,8 @@ func title() -> void:
 static func _how_far(d: Dictionary) -> String:
 	var mins := int(float(d.get("seconds", 0.0)) / 60.0)
 	var here := int(d.get("day", 1)) + int(d.get("flags", {}).get("rested", 0))
-	if d.get("flags", {}).has("sandbox"): here = int(d.flags.get("rested", 0)) + 1
 	var long := "%d min" % mins if mins < 60 else "%d h %d min" % [mins / 60, mins % 60]
-	return "%s, day %d%s, %s" % [d.get("called", "You"), here, " of just the motel" if d.get("flags", {}).has("sandbox") else "", long if mins > 0 else "just started"]
+	return "%s, day %d, %s" % [d.get("called", "You"), here, long if mins > 0 else "just started"]
 
 
 func _new() -> void:
@@ -158,10 +156,7 @@ func _new() -> void:
 		G.path = Slots.file(to)
 		_from_title(false)
 		return
-	var never := func() -> void:
-		story.rounds.sandbox.pending = {}
-		close_top()
-	_over(Mini.Menu.new({"head": "It's full up", "sub": "All eight places are taken. Delete one to make room.", "rows": [["Saved games", func() -> void: close_top(); _over(Slots.new({"game": self}))], ["Never mind", never]], "back": never}))
+	_over(Mini.Menu.new({"head": "It's full up", "sub": "All eight places are taken. Delete one to make room.", "rows": [["Saved games", func() -> void: close_top(); _over(Slots.new({"game": self}))], ["Never mind", close_top]], "back": close_top}))
 
 
 func _from_title(old_one: bool) -> void:
@@ -191,10 +186,8 @@ func begin(old_one: bool) -> void:
 		m.queue_free()
 		if made < 0.0: # changed their mind about the job
 			busy -= 1
-			story.rounds.sandbox.pending = {}
 			title()
 			return
-		if not story.rounds.sandbox.pending.is_empty(): story.rounds.sandbox.open_up()
 		ui.black.color = Color.BLACK
 	if you and is_instance_valid(you): # and somebody else to be in it
 		dress()
@@ -882,7 +875,6 @@ func postcard() -> void:
 
 
 func tip(dollars: float) -> void:
-	dollars = story.rounds.sandbox.tips(dollars)
 	if story.rounds.day.on():
 		story.rounds.day.tipped(dollars)
 		return
@@ -1040,7 +1032,7 @@ func _process(dt: float) -> void:
 	_reach(dt)
 	_left_behind = _left_behind + dt if busy == 0 and you.speed > 0.5 and stage.watch and is_instance_valid(stage.watch) and stage.watch != you else 0.0
 	if _left_behind > 0.4: cam_back() # whoever had the picture last forgot to give it back
-	stage.light(story.rounds.sandbox.hour())
+	stage.light(story.rounds.trouble.hour())
 	var eye := stage.watch if stage.watch and is_instance_valid(stage.watch) else null
 	var to := (eye.global_position if eye else you.global_position) + Vector3(0, 0.8, 0)
 	_ahead = _ahead.lerp(_going * 0.32 if eye == null and riding == null and robot == null else Vector3.ZERO, 1.0 - exp(-dt * 1.7)) # a bit more of where you're off to
@@ -1133,7 +1125,7 @@ func _would_help(tip_: String) -> bool:
 	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
 	if tip_ in ["pink", "follow"] and not UI.arrowed(): return false
 	match tip_:
-		"walk", "run": return G.day == 1 or story.rounds.sandbox.on() and story.rounds.season.rested() == 0
+		"walk", "run": return G.day == 1
 		"ride": return G.did("told_run") and cart.visible and ride.may() and you.speed > 2.0
 		"arrow": return ui.target != null and UI.arrowed()
 		"run_on": return _ran > 45.0 and not Settings.run_on

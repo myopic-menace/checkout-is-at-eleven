@@ -26,7 +26,7 @@ func opens() -> bool: return G.day > 5
 func guests(extra: Dictionary) -> void:
 	if n() == 3 and not extra.has("Leon"): extra["Leon"] = [64.5, 30.5, 180]
 	if n() != 3 and not (n() == 4 and not all.dark()): return
-	var l: Dictionary = s.rounds.sandbox.spots(Town.SPOTS)
+	var l: Dictionary = Town.SPOTS
 	for who: String in DOWN:
 		if extra.has(who) or not l.has(who) or not l[who].has(s.town.part()): continue
 		var q: Array = l[who][s.town.part()]

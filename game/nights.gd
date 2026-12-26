@@ -32,7 +32,7 @@ func had(key: String) -> bool: return ORDER.find(key) < done()
 
 ## Whether there's somebody at the desk. There's always an ordinary day in between.
 func waiting() -> bool:
-	if s.now.get("id", "") != "rest" or on() or done() >= ORDER.size() or not G.did("fifteen") or s.rounds.sandbox.on() or s.rounds.day.on(): return false
+	if s.now.get("id", "") != "rest" or on() or done() >= ORDER.size() or not G.did("fifteen") or s.rounds.day.on(): return false
 	return s.rounds.season.rested() >= int(G.flags.get("night_last", -1)) + 2
 
 
@@ -138,7 +138,7 @@ func dress() -> void:
 	_put = []
 	_snow(p, now().snowing(step()) if step() != "" else s.rounds.unlike.k() == "snow") # or it's only that sort of a day
 	if step() != "": now().dress(step())
-	elif done() >= ORDER.size() and s.rounds.season.rested() % 3 == 0 and not s.rounds.sandbox.on(): rabbit()
+	elif done() >= ORDER.size() and s.rounds.season.rested() % 3 == 0: rabbit()
 
 
 func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:

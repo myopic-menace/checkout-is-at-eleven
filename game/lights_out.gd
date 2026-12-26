@@ -18,7 +18,7 @@ const ALL := {1: "_row", 2: "_bus", 3: "_cord", 4: "_line", 5: "_tuck", 6: "_mar
 
 ## With the picture dark already, and it's left dark after. It stays late: the clock never goes back.
 func play() -> void:
-	if not ALL.has(G.day) or G.place != "town" or s.rounds.sandbox.on(): return
+	if not ALL.has(G.day) or G.place != "town": return
 	p = g.place
 	G.hour = 23.0
 	g.stage.relight()

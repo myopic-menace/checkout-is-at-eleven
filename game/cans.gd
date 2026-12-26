@@ -76,7 +76,7 @@ func rested() -> int: return int(G.flags.get("rested", 0))
 
 
 ## The day after the last, and from then on. The big one's put out when three of the others are full.
-func on() -> bool: return G.day >= Days.DONE and rested() > 0 and not s.rounds.sandbox.on() and not s.rounds.day.on()
+func on() -> bool: return G.day >= Days.DONE and rested() > 0 and not s.rounds.day.on()
 func out(k: String) -> bool: return on() and (k != "light" or full(k) or ALL.keys().filter(full).size() >= 3)
 
 

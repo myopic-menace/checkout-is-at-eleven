@@ -290,33 +290,13 @@ class Nod extends Mini:
 
 	func _draw() -> void:
 		var mid := Vector2(size.x / 2, size.y * 0.5)
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.03, 0.1, 0.55))
-		draw_set_transform(Vector2(mid.x, mid.y), 0.0, Vector2(1.7, 1.7)) # all of it from the middle, and big
 		var x := (k - 0.5) * 560.0
 		var y := 40.0 - maxf(0.0, sin(clampf((k - 0.15) / 0.7, 0.0, 1.0) * PI)) * (165.0 if n == 2 else 120.0) # the third can really jump
 		var on := absf(k - 0.5) < Settings.by(0.23, 0.17)
-		draw_rect(Rect2(-74, 4, 148, 50), Color("c24a4a")) # it's a fence. Don't tell it that it's a sofa
-		draw_rect(Rect2(-74, 46, 148, 30), Color("a83a3a"))
-		draw_rect(Rect2(-1, 46, 2, 30), Color("7a2028"))
-		for i: int in [-1, 1]:
-			draw_rect(Rect2(i * 86 - 15, 26, 30, 54), Color("8a2a30"))
-			draw_circle(Vector2(i * 86, 26), 15.0, Color("b04040"))
-			draw_rect(Rect2(i * 80 - 4, 80, 8, 9), Color("5a3420"))
-		var lean := (k - 0.5) * 0.9
-		draw_set_transform(mid + Vector2(x, y) * 1.7, lean, Vector2(1.7, 1.7))
-		for i in 4: draw_rect(Rect2(-34 + i * 20, 22, 8, 26), Color("2a2430"))
-		for i in 9: draw_circle(Vector2(cos(i * 0.7) * 34, sin(i * 0.7) * 17), 22.0, Color("f4eee0"))
-		draw_circle(Vector2(50, -10), 17.0, Color("2a2430"))
-		draw_circle(Vector2(56, -14), 4.0, Color.WHITE)
-		draw_circle(Vector2(57, -14), 2.0, Color("2a2430"))
-		if n == 1: # very smart
-			draw_rect(Rect2(32, -30, 36, 5), Color("d8a040"))
-			draw_rect(Rect2(39, -52, 22, 23), Color("d8a040"))
-			draw_rect(Rect2(39, -36, 22, 5), Color("a83a3a"))
-		draw_set_transform(Vector2.ZERO)
+		RealSets6.sheep(self, k, n, x, y)
 		var over := mid + Vector2(x, y - 50.0) * 1.7
-		if on and _hit <= 0.0 and gone <= 0.0: middle(over, Controls.key("use"), 30, UI.AMBER)
-		if _hit > 0.0: middle(over, str(n + 1), 60, UI.PINK, Kit.neon)
+		if on and _hit <= 0.0 and gone <= 0.0: stand_out(over, Controls.key("use"), 30, UI.AMBER, Kit.bold)
+		if _hit > 0.0: stand_out(over, str(n + 1), 60, UI.PINK, Kit.neon)
 		var down := _show * size.y * 0.52
 		var far := size.x * 0.5
 		for up: float in [-1.0, 1.0]: # a pair of lids, with you behind them

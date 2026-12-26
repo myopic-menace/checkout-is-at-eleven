@@ -111,7 +111,7 @@ func _brian(dt: float) -> void:
 	var t := s.town
 	var p := t.p
 	var him: Person = p.folk.get("Aldo") if p and is_instance_valid(p) and g.place == p else null
-	if him == null or not s.past("room12b") or s.rounds.sandbox.on():
+	if him == null or not s.past("room12b"):
 		if is_instance_valid(_cloud): _cloud.visible = false
 		return
 	var over := him.position + Vector3(0, 1.42 + sin(Time.get_ticks_msec() / 900.0) * 0.05, 0)

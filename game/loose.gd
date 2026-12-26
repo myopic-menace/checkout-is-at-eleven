@@ -20,7 +20,7 @@ var _herd: Node3D
 var _was := Vector3.ZERO
 
 ## Where they settle: [what it's called, the middle of it, how far across, where that's written on the map]
-const AREAS := [["the parking lot", Vector3(32, 0, 31), 8.0], ["the diner", Vector3(65, 0, 41), 7.0], ["the lobby steps", Vector3(52.5, 0, 23), 5.5], ["the bus stop", Vector3(16, 0, 49), 8.0], ["the big pillow", Vector3(42, 0, 51), 7.0], ["the ranger's hut", Vector3(80, 0, 46), 8.0], ["the cabins", Vector3(65, 0, 55.4), 6.0], ["the laundry", Vector3(72, 0, 21.5), 5.0]]
+const AREAS := [["the parking lot", Vector3(32, 0, 31), 8.0], ["the diner", Vector3(65, 0, 41), 7.0], ["the lobby steps", Vector3(52.5, 0, 23), 5.5], ["the bus stop", Vector3(16, 0, 49), 8.0], ["the big pillow", Vector3(35.6, 0, 53), 7.0], ["the ranger's hut", Vector3(80, 0, 46), 8.0], ["the cabins", Vector3(65, 0, 55.4), 6.0], ["the laundry", Vector3(72, 0, 21.5), 5.0]]
 const MOST := 4 # any more, and there'd be no town
 
 ## For each dream: what it does to you while you're standing in it, what The Yawner makes of it, and what people say.
@@ -78,14 +78,12 @@ func middle(q: Dictionary) -> Vector3: return AREAS[int(q.area) % AREAS.size()][
 
 ## How soon the rooms get out, told as they're dealt. -1 is a dream that's stopping in bed.
 func fuses(out: Array, rng: RandomNumberGenerator) -> void:
-	var strange: int = r.sandbox.dial("strange")
-	var n: int = [0, 1, 1, 2, 4][strange]
-	if not r.sandbox.on() and int(G.flags.get("rested", 0)) < 2: n = 0 # a day or two to get used to it
+	var n := 1 if leaks() else 0 # a day or two to get used to it
 	var l := out.filter(func(q: Dictionary) -> bool: return not q.has("as") and Mash.has(q.key) and not has(q.key) and not has(q.get("with", "")))
 	for q: Dictionary in out: q["wait"] = -1
-	for i in mini(n, l.size() - (1 if strange < 4 else 0)):
+	for i in mini(n, l.size() - 1):
 		var q: Dictionary = l.pop_at(rng.randi() % l.size())
-		q["wait"] = [2, 1 + rng.randi() % 2, 1 + rng.randi() % 2, 1, rng.randi() % 2][strange]
+		q["wait"] = 1 + rng.randi() % 2
 
 
 ## A room's been done, and the rest have been waiting while it was.
@@ -131,7 +129,6 @@ func spill(q: Dictionary, quietly := false) -> void:
 	if q.get("with", "") != "" and not has(q["with"]): e["with"] = q["with"]
 	G.flags["loose"] = all() + [e]
 	G.flags["got_out"] = int(G.flags.get("got_out", 0)) + 1
-	r.sandbox.count("out")
 	if quietly or G.place != "town": return
 	g.busy += 1
 	var door: Vector3 = s.town.p.spots.get("door%d" % int(q.room), middle(e))
@@ -159,7 +156,7 @@ static func _up(w: String) -> String: return w.left(1).to_upper() + w.substr(1)
 ## While you were asleep. Rooms nobody got to are out by the morning, the ones that were out have grown, and any two that touch have met.
 func night() -> void:
 	for q: Dictionary in all(): q["nights"] = int(q.nights) + 1
-	var n: int = [0, 1, 1, 2, 3][r.sandbox.dial("strange")] if leaks() else 0
+	var n := 1 if leaks() else 0
 	for q: Dictionary in G.flags.get("rooms", []):
 		if n > 0 and not q.done and not q.has("as") and Mash.has(q.key) and all().size() < MOST and not has(q.key):
 			await spill(q, true)
@@ -172,7 +169,6 @@ func night() -> void:
 	a["got"] = 0
 	a["new"] = true
 	G.flags["loose"] = all().filter(func(q: Dictionary) -> bool: return q != b)
-	r.sandbox.count("mixed")
 
 
 ## What there is to say about it over breakfast.
@@ -432,7 +428,6 @@ func _caught(i: int) -> void:
 	_nodes.erase(n)
 	q["got"] = int(q.got) + 1
 	_sig = _sign() # it's gone, but nothing else has moved
-	r.sandbox.count("caught")
 	Sound.play("chime", -4.0, 0.8 + int(q.got) * 0.08)
 	g.bark(w[2])
 	r.loose_go(n)
@@ -445,7 +440,7 @@ func _cross(k: String) -> void:
 	s.town.fed(false)
 	g.push = Vector3.ZERO
 	g.jump = 0.0
-	var big := r.sandbox.size()
+	var big := 1.0
 	match does(k):
 		"small": big *= 0.55
 		"big": big *= 1.7
@@ -527,7 +522,7 @@ func drop_steps() -> void:
 	for i in s.steps.size(): s.index[s.steps[i].id] = i
 
 
-func leaks() -> bool: return r.sandbox.dial("strange") > 0 and (r.sandbox.on() or r.season.rested() >= 2)
+func leaks() -> bool: return r.season.rested() >= 2
 
 
 ## Left where they are, for now.
@@ -796,7 +791,6 @@ func _in_bed(_id: String) -> void:
 	G.flags["made_up"] = int(G.flags.get("made_up", 0)) + 1
 	G.flags.erase("putting")
 	r.season.did_room()
-	r.sandbox.count("back")
 	_walk = {}
 	drop_steps()
 	s.n = s.index["rest"]

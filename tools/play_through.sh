@@ -44,13 +44,9 @@ parts=(
   "again3 --again --from=seven --until=nine --seed=1"
   "again4 --again --from=ten --until=thirteen --seed=3"
   "again5 --again --from=thirteen --seed=4"
-  "motel1 --quick --sandbox=0 --rounds=5" # just the motel, set up one way and another
-  "motel2 --quick --sandbox=3 --rounds=3 --seed=3 --rules=swap,boss,tiny"
-  "motel3 --quick --sandbox=4 --rounds=4 --seed=4 --rules=night,paper,sheep"
-  "motel4 --quick --sandbox=5 --rounds=4 --seed=5 --rules=giant,wind,doors"
-  "motel5 --quick --sandbox=5 --rounds=4 --seed=6 --rules=bounce,hurry,dozy"
-  "motel6 --quick --sandbox=2 --rounds=4 --seed=7 --rules=quiet,float,any"
-  "trouble1 --quick --sandbox=1 --rounds=14 --seed=8 --troubles" # everything that goes wrong, a day each
+  "town1 --quick --from=rest --town --rounds=5 --seed=5" # what gets out, and is walked home again
+  "town2 --quick --from=rest --town --rounds=5 --seed=16"
+  "trouble1 --quick --from=rest --town --rounds=14 --seed=8 --troubles" # everything that goes wrong, a day each
   "favors --favors --from=rest --rounds=3" # the small stories people in town have of their own
   "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
   "days2 --days=6 --seed=13"
