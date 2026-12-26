@@ -385,7 +385,10 @@ func _draw() -> void:
 			draw_texture_rect(pic, Rect2(x + Vector2(168, 150) - s / 2, s), false)
 		var tall := Kit.bold.get_multiline_string_size(Keeps.called(l[at]), HORIZONTAL_ALIGNMENT_LEFT, 336, 27).y
 		para(Kit.bold, x + Vector2(0, 350), Keeps.called(l[at]), HORIZONTAL_ALIGNMENT_LEFT, 336, 27, -1, UI.AMBER)
-		para(Kit.ui, x + Vector2(0, 384 + tall - Kit.bold.get_height(27)), Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22, -1, UI.TEXT)
+		var y := 384 + tall - Kit.bold.get_height(27)
+		para(Kit.ui, x + Vector2(0, y), Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22, -1, UI.TEXT)
+		var deep := Kit.ui.get_multiline_string_size(Keeps.ALL[l[at]][2], HORIZONTAL_ALIGNMENT_LEFT, 336, 22).y
+		if tall + deep < 150: para(Kit.ui, x + Vector2(0, y + deep + 8), Keeps.what_for(l[at]), HORIZONTAL_ALIGNMENT_LEFT, 336, 19, -1, UI.TEAL)
 	if big and at < l.size():
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.02, 0.05, 0.9))
 		var pic := Keeps.pic(l[at])

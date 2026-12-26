@@ -111,5 +111,13 @@ const LOST := {
 	"camera": ["Sol", ["My camera! Eleven days I've been waiting to photograph a pillow in the wild.", "It says there's one picture taken. It's of you. You look like someone who gives cameras back."]]}
 
 
+## What it's for, in as few words as there are.
+static func what_for(id: String) -> String:
+	if LOST.has(id): return "%s's. Give it back." % LOST[id][0]
+	if id in SOCKS: return "For Doris, in the laundry."
+	if id in SOAPS: return "One of six. The set's worth a postcard."
+	return "Yours to keep."
+
+
 static func called(id: String) -> String: return ALL[id][0]
 static func pic(id: String) -> Texture2D: return Art.pic(ALL[id][1])
