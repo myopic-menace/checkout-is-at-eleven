@@ -1114,20 +1114,37 @@ func seen(p: Vector3) -> bool:
 	return not _img.is_empty() and maxi(_img[c.y * w * 2 + c.x], _old[c.y * w * 2 + c.x] if not _old.is_empty() else 0) > 140
 
 
-## Works out what can be seen, a quarter of the circle each frame, and paints it on the vision map.
+const TURNS := 8 # how many goes it takes to see all there is to see: four quarters of the circle, three thirds of the picture, and showing it
+const RAYS := 220
+var _next := PackedByteArray() # the picture that's being made, while the last one's still up
+var _from := Vector3.ZERO # and where from
+
+## Works out what can be seen, a bit of it each frame so that no frame's a long one, and paints it on the vision map.
 func _look(dt: float, at: Vector3) -> void:
 	_mix = minf(1.0, _mix + dt * 9.0)
 	RenderingServer.global_shader_parameter_set("vision_mix", _mix if _flip == 0 else 1.0 - _mix)
-	var n := 220
-	var reach := 18.5 if sky else 14.5 # the last three metres fade
+	var goes := 1 if dt < 0.022 else 2 # when there's fewer frames, more's done in each
+	if _ray == 0 and 1.0 - _mix > dt * 9.0 * TURNS / goes: return # the last one's still coming up, and it'd be ready long before that's done
+	for i in goes:
+		if _ray < 4: _look_out(at)
+		elif _ray < 7: _paint(_ray - 4)
+		elif _mix < 1.0: return
+		else: _show_seen()
+		_ray = (_ray + 1) % TURNS
+
+
+func _reach_() -> float: return 18.5 if sky else 14.5 # the last three metres fade
+
+
+func _look_out(at: Vector3) -> void:
 	var ww := w * 2
-	for i in range(_ray, _ray + n / 4):
-		var a := TAU * i / n
-		var dir := Vector2(cos(a), sin(a))
+	var far := int(_reach_() / 0.33)
+	for i in range(_ray * RAYS / 4, (_ray + 1) * RAYS / 4):
+		var a := TAU * i / RAYS
+		var step := Vector2(cos(a), sin(a)) * 0.33
 		var p := Vector2(at.x, at.z)
-		var step := dir * 0.33
 		var x := floori(p.x); var z := floori(p.y)
-		for s in int(reach / 0.33):
+		for s in far:
 			p += step
 			var nx := floori(p.x); var nz := floori(p.y)
 			if nx != x and _shut(Vector3i(maxi(nx, x), z, 1)):
@@ -1137,33 +1154,36 @@ func _look(dt: float, at: Vector3) -> void:
 			x = nx; z = nz
 			if x < 0 or z < 0 or x >= w or z >= d:
 				break
-			var c := floori(p.y * 2) * ww + floori(p.x * 2)
-			_seen_now[c] = 1
-	_ray += n / 4
-	if _ray < n:
-		return
-	_ray = 0
-	if _mix < 1.0:
-		return
+			_seen_now[floori(p.y * 2) * ww + floori(p.x * 2)] = 1
+	if _ray < 3: return
 	var me := cell(at)
 	for j in range(-1, 2):
 		for i in range(-1, 2):
 			if grid.is_in_boundsv(me + Vector2i(i, j)):
 				_seen_now[(me.y + j) * ww + me.x + i] = 1
-	_old = _img.duplicate()
+	_from = at
+	_next = _img.duplicate()
+
+
+func _paint(third: int) -> void:
+	var ww := w * 2
+	var reach := _reach_()
+	var me := cell(_from)
 	var r := int(reach) * 2 + 8
 	var out := 105 if sky else 0
-	for j in range(maxi(0, me.y - r), mini(d * 2, me.y + r)):
+	var top := maxi(0, me.y - r)
+	var deep := mini(d * 2, me.y + r) - top
+	for j in range(top + deep * third / 3, top + deep * (third + 1) / 3):
 		var row := j * ww
 		for i in range(maxi(0, me.x - r), mini(ww, me.x + r)):
 			var c := row + i
 			var v := 0
 			if _seen_now[c]:
-				v = maxi(maxi(out, 46), int(255.0 * clampf((reach - Vector2(i * 0.5 + 0.25 - at.x, j * 0.5 + 0.25 - at.z).length()) / 3.0, 0.0, 1.0)))
+				v = maxi(maxi(out, 46), int(255.0 * clampf((reach - Vector2(i * 0.5 + 0.25 - _from.x, j * 0.5 + 0.25 - _from.z).length()) / 3.0, 0.0, 1.0)))
 			if v == 0:
 				# fill the pinholes between rays
 				if i > 0 and i < ww - 1 and _seen_now[c - 1] and _seen_now[c + 1]:
-					v = maxi(_img[c - 1], 46) # as its neighbour, which has just been done
+					v = maxi(_next[c - 1], 46) # as its neighbour, which has just been done
 				elif room_at[(j >> 1) * w + (i >> 1)] < 0 and sky:
 					v = out
 				elif _seen_ever[c]:
@@ -1172,14 +1192,25 @@ func _look(dt: float, at: Vector3) -> void:
 					v = SHUT # a room he hasn't been in: there, but only just
 			else:
 				_seen_ever[c] = 1
-			_img[c] = v
+			_next[c] = v
+
+
+func _show_seen() -> void:
+	_old = _img
+	_img = _next
 	_seen_now.fill(0)
 	_flip = 1 - _flip
-	_tex[_flip].update(Image.create_from_data(ww, d * 2, false, Image.FORMAT_R8, _img))
+	_tex[_flip].update(Image.create_from_data(w * 2, d * 2, false, Image.FORMAT_R8, _img))
 	_hide_unseen()
 	# a is the older picture when _flip is 0
 	_mix = 0.0
 	RenderingServer.global_shader_parameter_set("vision_mix", 0.0 if _flip == 0 else 1.0)
+
+
+## Starts looking all over again, from wherever you are now.
+func _look_afresh() -> void:
+	_ray = 0
+	_seen_now.fill(0)
 
 
 ## Whether a house can be looked down into: the one he's in, and any that never had a roof.
@@ -1331,7 +1362,7 @@ var from_ := Vector3.INF # where it's being looked at from, when that isn't wher
 
 ## He's jumped somewhere else in the same room: looks all the way round at once.
 func look_round(at: Vector3) -> void:
-	_ray = 0
+	_look_afresh()
 	for i in 8: _look(0.2, at)
 
 
@@ -1380,6 +1411,7 @@ func enter(at: Vector3) -> void:
 	rs.global_shader_parameter_set("snow", 1.0 if snow else 0.0)
 	if snow: rs.global_shader_parameter_set("snow_mask", _white)
 	_mix = 1.0
+	_look_afresh()
 	if bright:
 		reveal()
 		return
