@@ -409,6 +409,7 @@ func go(which: String, spot: Variant, turn := 45.0, view := "", words := ["", ""
 	story.town.fed(dreaming)
 	if dreaming: story.rounds.after_go()
 	stage.relight()
+	if p.sky: stage.try_out(you.position)
 	stage.watch = null
 	p.from_ = Vector3.INF
 	stage.lean = Vector3.ZERO
