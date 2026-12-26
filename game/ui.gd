@@ -434,7 +434,23 @@ func _hurry(dt: float) -> void:
 
 # ---------------------------------------------------------------- the small things
 
+## What's to be done goes out of the way while you're walking, and it's back as soon as you stop, or it changes.
+func out_of_the_way(walking: bool, dt: float) -> void:
+	_goal_new = maxf(0.0, _goal_new - dt)
+	_strode = _strode + dt if walking else 0.0
+	var want := 1.0 if _strode > 0.5 and _goal_new == 0.0 else 0.0
+	if _faded == want: return
+	_faded = move_toward(_faded, want, dt * (2.0 if want > 0.0 else 4.5))
+	goal_box.modulate.a = 1.0 - _faded
+
+
+var _faded := 0.0
+var _strode := 0.0
+var _goal_new := 0.0 # how long it's still to be left up, so that it can be read
+
+
 func goal(text: String, sub := "") -> void:
+	if text != goal_label.text or sub != _goal_words: _goal_new = 4.0
 	goal_box.visible = text != ""
 	goal_label.text = text
 	_goal_words = sub

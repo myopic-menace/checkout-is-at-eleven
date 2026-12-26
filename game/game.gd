@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.12.17"
+const VERSION := "0.13.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -371,7 +371,6 @@ func bag(tab := 0) -> void:
 	await b.over
 	b.queue_free()
 	busy -= 1
-	if b.to != Vector3.INF: whisk(b.to)
 
 
 # ---------------------------------------------------------------- going places
@@ -1032,6 +1031,7 @@ func _process(dt: float) -> void:
 		_going = Vector3.ZERO
 		if you.speed > 0.0 and riding == null: you.speed = 0.0
 	_nobody_left(dt)
+	ui.out_of_the_way(playing and busy == 0 and you.speed > 0.5 and ui.over.get_child_count() == 0, dt)
 	story.tick(dt)
 	_carry(dt)
 	place.tick(dt, you.position)

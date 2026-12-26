@@ -150,6 +150,7 @@ func _ready() -> void:
 		doorsteps,
 		errands,
 		valley,
+		hem,
 	]
 	if only != "" and not some[0] in ["making", "pages"]: await jump("maureen")
 	for part in parts:
@@ -265,9 +266,12 @@ func pages() -> void:
 	await press(JOY_BUTTON_BACK)
 	check(page() is Bag and (page() as Bag).tab == 3, "View opens the map")
 	await snap("map")
+	var stood := g.you.position
 	await press(JOY_BUTTON_A)
+	check(page() is Bag, "and nothing on it takes you anywhere")
+	await press(JOY_BUTTON_BACK)
 	await frames(60)
-	check(page() == null and g.busy == 0 and g.near == "door5", "and it goes straight to where you're wanted (%s)" % g.near)
+	check(page() == null and g.busy == 0 and g.you.position.distance_to(stood) < 0.1, "View shuts it, and you're where you were")
 	# the wire comes out, and goes back in
 	Input.joy_connection_changed.emit(0, false)
 	await frames(4)
@@ -279,10 +283,9 @@ func pages() -> void:
 	check(page() == null and not get_tree().paused, "and it carries on when it's back")
 	await settings()
 	await jump("maureen")
-	await press(JOY_BUTTON_BACK)
-	await press(JOY_BUTTON_A)
+	g.put_you(g.place.things["@Maureen"].at * Vector3(1, 0, 1) + Vector3(0, 0, 2.1), 180.0) # your own side of the desk
 	await frames(60)
-	check(g.near == "@Maureen", "indoors as well (%s)" % g.near)
+	check(g.near == "@Maureen", "and there's somebody to talk to (%s)" % g.near)
 	# stopping in the middle of something
 	await press(JOY_BUTTON_A)
 	await frames(10)
@@ -1661,7 +1664,7 @@ func motel() -> void:
 	g.bag(3)
 	await frames(6)
 	var map := page() as Bag
-	check(map.ways.size() == 15 and map.way_rect(14).end.y < map.size.y / 2 + 246, "with four of them out, there's still room for everywhere on the map")
+	check(map.tab == 3 and g.story.town.names().size() == Town.PLACES.size() + 4, "with four of them out, they're all on the map")
 	await press(JOY_BUTTON_B)
 	G.flags["loose"] = one
 	await frames(40)
@@ -1823,7 +1826,7 @@ func mapped() -> void:
 		s.town.settle()
 		var l: Array = s.town.marks().filter(func(q: Dictionary) -> bool: return q.on)
 		if l.is_empty() and not st.has("start"): lost.append(st.id) # what a step puts out itself isn't there yet
-		for q: Dictionary in l: if q.goal == "" or not s.town.address(q.at).left(3) in ["In ", "By ", "Out"] or not " " in s.town.way_to(q.at): lost.append(st.id)
+		for q: Dictionary in l: if q.goal == "" or not s.town.address(q.at).left(3) in ["In ", "By ", "Out", "On ", "At "] or not " " in s.town.way_to(q.at): lost.append(st.id)
 	check(lost.is_empty(), "wherever you're wanted, the map's got it, and says where it is %s" % [lost])
 	await jump("room5")
 	G.keeps.append("camera")
@@ -1835,8 +1838,9 @@ func mapped() -> void:
 	await snap("map-other")
 	await press(JOY_BUTTON_A)
 	check(page() == b and b.marks[b.on].on and G.flags.get("follow", "") == "camera", "something else can be looked at there, and followed")
+	var was_on := b.on
 	await press(JOY_BUTTON_DPAD_DOWN)
-	check(b.on < 0 and b.at == 0, "down goes back to the list")
+	check(b.on != was_on and b.on >= 0, "up and down go through them as well")
 	await press(JOY_BUTTON_LEFT_SHOULDER)
 	for i in 12: if not "camera" in b.notes[b.at][0]: await press(JOY_BUTTON_DPAD_DOWN)
 	check(b._near[b.notes[b.at][2]] != "", "the notes say where it is")
@@ -2979,3 +2983,75 @@ func street() -> void:
 	check(g.ui.barks.size() == 1 and "last night" in g.ui.barks[0][1].text, "and it comes up the day after (%s)" % [g.ui.barks.map(func(b: Array) -> String: return b[1].text)])
 	await snap("street2")
 	check("bell" in G.flags.street, "and only the once")
+
+
+# ---------------------------------------------------------------- Hem Street
+
+## A question's up, and this is the answer to it.
+func _say(first := true) -> void:
+	for i in 200:
+		if g.ui._asking: break
+		await frames(1)
+	if not first: await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	for i in 400:
+		if g.busy == 0: return
+		if not g.ui._asking and i % 6 == 5: await press(JOY_BUTTON_A)
+		await frames(1)
+
+
+## The mats, put right by hand, and who's in when.
+func hem() -> void:
+	await jump("yawns")
+	G.day = 3
+	G.hour = 15.0
+	var hem_: Hem = g.story.hem
+	var f: Favor = g.story.favors.of("mats")
+	var p: Place = g.place
+	g.story.town.settle()
+	check(p.things.hem1.door.lock == "" and p.things.hem2.door.lock != "" and p.things.hem4.door.lock != "", "Walt's is open, and Doris is at work")
+	for i in 8: check(p.path(p.spots.street, p.spots["hem%d" % (i + 1)]).size() > 1, "you can walk to No. %d" % (i + 1))
+	for id: String in ["barber", "firehouse", "hem3", "hem5", "hem6", "hem7", "hem8"]:
+		var had: int = int(G.flags.get("knocks", {}).get(id, 0))
+		await beside(id)
+		g.use(id)
+		for i in 300:
+			if g.busy == 0: break
+			if i % 6 == 5: await press(JOY_BUTTON_A)
+			await frames(1)
+		check(g.busy == 0 and int(G.flags.knocks.get(id, 0)) == had + 1, "you can knock at %s" % p.things[id].name)
+	G.flags["favors"] = {"mats": {"n": 1, "day": g.story.favors.today() - 1000}}
+	G.flags["fav_off"] = {"mats": g.story.favors.today() - 1000}
+	g.story.town._part = ""
+	g.story.town.settle()
+	check(f.left().size() == 6 and f.at() != range(6), "six doormats, and they're all wrong")
+	await beside("mat1")
+	await snap("mats")
+	var moves := 0
+	var i := 0
+	while f.n() == 1 and moves < 12: # whatever you've got goes where it belongs, and you go on with what was there
+		moves += 1
+		await beside("mat%d" % (i + 1))
+		g.use("mat%d" % (i + 1))
+		await _say()
+		if f.n() == 1:
+			if f.hand() >= 0: i = f.hand()
+			else: i = range(6).filter(func(k: int) -> bool: return f.at()[k] != k)[0]
+	check(f.n() == 2 and moves < 12, "and they're all home, in %d goes" % moves)
+	check(f.waiting() and f.at() == range(6), "they stay there till tomorrow")
+	G.day = 4
+	check(not f.waiting() and f.at()[3] == 1, "and in the morning No. 4's got Doris's again")
+	G.flags.favors["mats"] = {"n": 5, "day": g.story.favors.today(), "said": 1}
+	hem_.settle()
+	check(p.things.hem4.door.lock == "" and f.words() != "", "once it's got one of its own, it's open")
+	G.hour = 20.0
+	for who: String in Hem.HOME: g.story.town._seen["%s%d all" % [who, G.day + g.story.rounds.season.rested()]] = true
+	g.story.town._part = ""
+	g.story.town.settle()
+	var in_ := Hem.HOME.keys().filter(func(who: String) -> bool: return hem_.home(who))
+	check(in_.size() > 1, "in the evening there's somebody home (%s)" % ", ".join(in_))
+	g.put_you(Vector3(12.6, 0, 69.6), 225.0)
+	await snap("evening")
+	check(hem_.home("Doris") == (p.things.hem2.door.lock == ""), "and Doris's door's open if she is")
+	check(in_.is_empty() or await hem_.chat(in_[0]) and not await hem_.chat(in_[0]), "they've got one thing to say, and that's all for tonight")
+	g.story.town._seen = {}

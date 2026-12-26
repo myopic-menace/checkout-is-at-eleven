@@ -41,6 +41,7 @@ func _ready() -> void:
 					bad += 1
 					print("%s: %s at %s is %.1f m into %s at %s" % [which, l[i][0], l[i][1].snappedf(0.1), deep, l[j][0], l[j][1].snappedf(0.1)])
 		if which == "town": # and all of it's got to be got to
+			for id: String in ["hem2", "hem4"]: p.unlock(id) # they're shut till there's somebody in, and it's got to be got to then
 			for id: String in p.things:
 				var t: Dictionary = p.things[id]
 				if t.has("door") or not t.get("use", true): continue

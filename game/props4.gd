@@ -224,7 +224,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.box(v(0, 2.0, 0), v(0.22, 4.0, 0.22), Color("5a5a5e"))
 			m.box(v(0, 4.4, 0), v(w, 1.5, 0.24), Color("2a2c38"))
 			m.box(v(0, 4.4, 0), v(w + 0.12, 1.62, 0.12), Color(o.get("glow", "ff7ab0")), 0, 0.8)
-			m.say(v(0, 4.55, 0.14), v(0, 0, 0), tag, o.get("px", 0.4), Color(o.get("tc", "ffd8ec")), "title")
+			m.say(v(0, 4.42, 0.16), v(0, 0, 5), tag.capitalize(), o.get("px", 1.25), Color(o.get("tc", "ffc0d8")), "neon")
+			m.bar(v(-0.95, 3.9, 0.17), v(0.95, 4.02, 0.17), 0.035, Color("5affe0"), 30, 1.7)
 			if o.has("sub"):
 				m.say(v(0, 3.95, 0.14), v(0, 0, 0), o["sub"], 0.22, Color("8affc8"))
 			m.light(v(0, 3.0, 1.2), Color(o.get("glow", "ff7ab0")), 1.6, 7.0)
@@ -238,8 +239,13 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			var w: float = o.get("w", 6.0)
 			var dd: float = o.get("d", 4.0)
 			m.size = v(w, 0.5, dd)
-			m.box(v(0, 0.05, 0), v(w + 0.7, 0.1, dd + 0.7), Color("c0bca8"), 14)
-			m.box(v(0, 0.08, 0), v(w, 0.09, dd), Color("4fa0b0"), 19, 0.12)
+			m.box(v(0, 0.06, 0), v(w + 0.9, 0.13, dd + 0.9), Color("e8dcc4"), 14)
+			m.box(v(0, 0.09, 0), v(w + 0.16, 0.10, dd + 0.16), Color("2a8a94"), 14)
+			m.box(v(0, 0.10, 0), v(w, 0.10, dd), Color("3aa4b4"), 28)
+			for i in 2: # the ladder
+				var x := w * 0.38 + i * 0.5
+				m.bar(v(x, 0.0, -dd / 2 - 0.32), v(x, 0.75, -dd / 2 - 0.30), 0.035, STEEL).bar(v(x, 0.75, -dd / 2 - 0.30), v(x, 0.75, -dd / 2 + 0.12), 0.035, STEEL).bar(v(x, 0.75, -dd / 2 + 0.12), v(x, 0.1, -dd / 2 + 0.16), 0.035, STEEL)
+			for x: float in [-0.3, 0.3]: m.light(v(w * x, 0.9, 0), Color("4ae0e0"), 1.5, 5.5)
 			m.ball(v(w * 0.2, 0.2, 0.3), v(0.45, 0.13, 0.55), Color("f0c83a"), 0, 0.05)
 			m.ball(v(w * 0.2, 0.5, 0.75), v(0.17, 0.19, 0.18), Color("f0c83a"), 0, 0.05).ball(v(w * 0.2, 0.46, 0.95), v(0.09, 0.04, 0.1), Color("e0803a"))
 		"conbooth": # a folding table with ambitions
@@ -557,4 +563,4 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for x: float in [-0.2, 0.2]: m.box(v(x, 0.2, 0.155), v(0.06, 0.07, 0.02), STEEL)
 			m.size = v(0.65, 0.5, 0.35)
 		_:
-			if not CanProps.build(kind, m, o) and not FavorProps.build(kind, m, o) and not ErrandProps.build(kind, m, o) and not HallProps.build(kind, m, o) and not NightProps.build(kind, m, o) and not UnlikeProps.build(kind, m, o) and not PartyProps.build(kind, m, o) and not HomeProps.build(kind, m, o) and not MotelProps.build(kind, m, o) and not Dreamy6.build(kind, m, o) and not ReplayProps.build(kind, m, o) and not Dreamy4.build(kind, m, o) and not Dreamy3.build(kind, m, o) and not Dreamy2.build(kind, m, o): Dreamy.build(kind, m, o)
+			if not StreetProps.build(kind, m, o) and not RoomProps.build(kind, m, o) and not CanProps.build(kind, m, o) and not FavorProps.build(kind, m, o) and not ErrandProps.build(kind, m, o) and not HallProps.build(kind, m, o) and not NightProps.build(kind, m, o) and not UnlikeProps.build(kind, m, o) and not PartyProps.build(kind, m, o) and not HomeProps.build(kind, m, o) and not MotelProps.build(kind, m, o) and not Dreamy6.build(kind, m, o) and not ReplayProps.build(kind, m, o) and not Dreamy4.build(kind, m, o) and not Dreamy3.build(kind, m, o) and not Dreamy2.build(kind, m, o): Dreamy.build(kind, m, o)

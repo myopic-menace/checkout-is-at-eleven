@@ -187,6 +187,12 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 		"tube":
 			m.size = v(0.1, 2.6, 0.1)
 			m.light(v(0, 2.2, 0), Color(o.get("lc", "dfeeff")), o.get("e", 1.5), o.get("r", 7.0))
+		"ceiling": # a lamp that's up out of the picture: what's seen of it is a pool of light on the floor
+			var lit := float(o.get("e", 1.5))
+			var far := float(o.get("r", 7.0))
+			m.size = v(0.1, 2.6, 0.1)
+			m.light(v(0, 2.2, 0), Color(o.get("lc", "dfeeff")), lit * 0.42, far)
+			m.pool(v(0, 2.75, 0), Color(o.get("lc", "dfeeff")), lit * 1.45, far)
 		"couch":
 			m.size = v(2.0, 0.85, 0.9)
 			var w := col if has else Color("6f5a48")

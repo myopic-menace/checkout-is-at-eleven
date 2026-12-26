@@ -386,10 +386,10 @@ func news() -> Array:
 	return ["THE YAWNER. Ten cents. Mind your step."] + out.slice(0, 3) + ["Weather: that."]
 
 
-## Places on the map that can be gone straight to, in the same shape as Town.ways().
-func ways() -> Array:
+## What they are on the map, and where, like Town.names().
+func names() -> Array:
 	if not about(): return []
-	return all().map(func(q: Dictionary) -> Array: return [_up(_the(called(q))), s.town.p.nearest_free(middle(q) + Vector3(-3, 0, 3)), Vector2(middle(q).x, middle(q).z)])
+	return all().map(func(q: Dictionary) -> Array: return [_up(_the(called(q))), Vector2(middle(q).x, middle(q).z)])
 
 
 func notes() -> Array:
