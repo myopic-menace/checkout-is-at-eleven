@@ -105,7 +105,7 @@ func _gil(_id: String) -> void:
 	await g.talk(["Room 8's got a turnstile on it. It wants a quarter. You go around the side.", "There's a pear. You could live in it. Somebody's already put a price on it. There's an orchard of them, going off into the sunset, and a smell like the first day of vacation."])
 	g.cam_back()
 	await g.talk([["Gil", "ROLL UP! Roll up! Finest orchard in three states! Fifty cents to look, a dollar to say \"ooh\"!"], ["You", "Ooh."], ["Gil", "That's a dollar."], ["You", "What do they taste like?"], ["Gil", "Taste like? They taste... it's on the sign."], "It isn't on the sign. It says PEARS.", ["You", "Gil, there's nobody here."], ["Gil", "They'll come. I've got it all marked up, look. The breeze. The moss. I've done the sunset. That took a ladder."],
-		"There's a robin, on a branch. It's got a tag on. It gives you a look.", ["Gil", "Only she won't sell. The big one. World's Largest. I've offered her fifty percent, and she laughed."], ["You", "Maybe it's the tags."], ["Gil", "What's wrong with the tags?"], "He turns around to look. There's one on his back, too. You can't read it from here."])
+		"There's a robin, on a branch. It's got a tag on it. It gives you a look.", ["Gil", "Only she won't sell. The big one. World's Largest. I've offered her fifty percent, and she laughed."], ["You", "Maybe it's the tags."], ["Gil", "What's wrong with the tags?"], "He turns around to look. There's one on his back, too. You can't read it from here."])
 
 
 func _tag(id: String) -> void:

@@ -29,7 +29,7 @@ func steps() -> Array:
 		{"id": "wool", "goal": "Roll the wool to the needles", "sub": "Get behind it and push. It's only wool.", "start": _come, "live": _rolling, "bot": func() -> Vector3: return behind(_ball, HOME, 5.0), "arrow": func() -> Vector3: return (_ball.position if _ball else you()) + Vector3(0, 5.4, 0), "do": _knitted},
 		{"id": "odd", "goal": "Walk the odd ones to the drawer", "sub": "Five of them. They'll follow anybody who'll look at them.", "start": _loners, "live": _leading, "bot": _next, "arrow": func() -> Vector3: return _next() + Vector3(0, 2.4, 0), "do": _paired},
 		{"id": "frank", "goal": "Go and see Doris", "sub": "There's one more. It's a left.", "at": "@Doris", "do": _frank},
-		{"id": "bed", "goal": "Make the bed", "sub": "Knitted, all at once, with a pattern on.", "at": "bed", "verb": "Make it", "do": _bed}]
+		{"id": "bed", "goal": "Make the bed", "sub": "Knitted, all at once, with a pattern.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
 func build() -> void:

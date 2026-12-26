@@ -405,7 +405,7 @@ func _string(_id: String) -> void:
 
 
 func bye() -> Array:
-	return [[["Dad", "Lovely place! Great towels! I got on the ceiling for a bit. You've got a cobweb up there. I said hi to it."]], [["Dad", "I touched your thermostat. I just want to be honest. I turned it down."]], [["Dad", "She called again! There's a dolphin! She put it on!"], ["Dad", "I'm stopping on for a while, if that's all right. There's a good signal by the cabins, if I let my string out."]], [["Dad", "Leave the light on when I go out. No, turn it off. I'm not paying to light the- it's your light. Leave it on!"]]][ch]
+	return [[["Dad", "Lovely place! Great towels! I got on the ceiling for a bit. You've got a cobweb up there. I said hi to it."]], [["Dad", "I touched your thermostat. I just want to be honest. I turned it down."]], [["Dad", "She called again! There's a dolphin! She put it on!"], ["Dad", "I'm staying on for a while, if that's all right. There's a good signal by the cabins, if I let my string out."]], [["Dad", "Leave the light on when I go out. No, turn it off. I'm not paying to light the- it's your light. Leave it on!"]]][ch]
 
 
 func dressed(v: int) -> Dictionary: return {"big": [1.0, 1.0, 1.05, 1.2][mini(v, 3)]}
@@ -418,4 +418,4 @@ func chats(v: int) -> Array:
 	return l
 
 
-func again_lines() -> Array: return ["HI, SWEETHEART! We're having a party! It's for a Tuesday! Nobody'd ever thrown one!", "She sent a postcard! It's got a balloon on it! It's a bit like my cousin!", "The Pin's got its own cushion now! It's got its name on! Nobody sits there! We all remember!"]
+func again_lines() -> Array: return ["HI, SWEETHEART! We're having a party! It's for a Tuesday! Nobody'd ever thrown one!", "She sent a postcard! It's got a balloon on it! It's a bit like my cousin!", "The Pin's got its own cushion now! It's got its name on it! Nobody sits there! We all remember!"]

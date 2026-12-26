@@ -229,7 +229,7 @@ func _slip(_id: String) -> void:
 func _glass(id: String) -> void:
 	match id:
 		"@Bev":
-			await g.talk([["You", "Have you got a big glass?"], ["Bev", "How big, hon?"], ["You", "How big have you got?"], "She looks at you. She looks at the fish tank, by the coffee.", ["Bev", "That's Gerald's."], "Gerald's a goldfish. He looks at you too.", ["You", "It's for Room 11. It's thirsty."], ["Bev", "...Thirty years I've been pouring coffee on top of that poor thing's head."], "She holds a coffee cup up to the glass, for Gerald. Gerald goes and stands at the back.", ["Bev", "He says he's going with it. You tell them, hon. He's not a garnish."]])
+			await g.talk([["You", "Have you got a big glass?"], ["Bev", "How big, hon?"], ["You", "How big have you got?"], "She looks at you. She looks at the fish tank, by the coffee.", ["Bev", "That's Gerald's."], "Gerald's a goldfish. He looks at you too.", ["You", "It's for Room 11. It's thirsty."], ["Bev", "...Twenty-six years I've been pouring coffee on top of that poor thing's head."], "She holds a coffee cup up to the glass, for Gerald. Gerald goes and stands at the back.", ["Bev", "He says he's going with it. You tell them, hon. He's not a garnish."]])
 			if not G.did("glass:@Gil"): await g.talk([["Bev", "It won't go far, though, will it? Not in something that size. Try Gil, hon. He's got half a teapot. He won't have told you that it's half."]])
 		"@Gil":
 			await g.talk([["Gil", "Twelve dollars."], ["You", "You don't know what I want yet."], ["Gil", "World's Largest Teapot, 1962. I've only got the lid. The teapot's in court."], ["You", "If you turned it over, it'd be a bowl."], ["Gil", "It's not a bowl. It's a..."], "He turns it over.", ["Gil", "...It's the WORLD'S LARGEST SAUCER."],

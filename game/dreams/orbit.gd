@@ -307,7 +307,7 @@ func _all_go() -> void:
 func _plates(_id: String) -> void:
 	await g.talk([["Bev", "ORDER UP! That's nine. Stack them on the inside of your arm, like you're carrying a cat that's made of plates."], ["Bev", "And don't look down, hon. There isn't one."]])
 	var k := await g.play(Small2.Balance.new({"head": "Nine plates, no gravity", "n": 9}))
-	await g.talk([["Bev", "Would you look at that. Thirty years, I've never seen it done first try." if k > 0.9 else "They bounce, up here. That's the one good thing about it."]])
+	await g.talk([["Bev", "Would you look at that. Twenty-six years, I've never seen it done first try." if k > 0.9 else "They bounce, up here. That's the one good thing about it."]])
 
 
 func _serve(id: String) -> void:

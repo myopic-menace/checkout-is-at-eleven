@@ -29,7 +29,7 @@ func _init() -> void:
 func steps() -> Array:
 	return [
 		{"id": "linda", "goal": "Find Dr. Lindqvist", "sub": "There are eighty desks. She's under one.", "at": "@Dr. Lindqvist", "do": _linda},
-		{"id": "sit", "goal": "Sit at your desk", "sub": "There's one with your name on. There always is.", "at": "desk", "verb": "Sit down", "do": _sit},
+		{"id": "sit", "goal": "Sit at your desk", "sub": "There's one with your name on it. There always is.", "at": "desk", "verb": "Sit down", "do": _sit},
 		{"id": "creep", "goal": "Creep up to the front", "sub": "She needs the paper off its desk. When it looks your way, don't move.", "live": _creep, "bot": _creep_bot, "arrow": func() -> Vector3: return FRONT + Vector3(0, 2.4, 0), "do": _crept},
 		{"id": "read", "goal": "Show Dr. Lindqvist", "sub": "She's followed you. So has her desk.", "at": "@Dr. Lindqvist", "do": _read},
 		{"id": "pencil", "goal": "Keep up with the pencil", "sub": "It's writing something. Stay in the light, by its point.", "live": _write, "bot": func() -> Vector3: return _tip(), "arrow": func() -> Vector3: return _tip() + Vector3(0, 2.0, 0), "do": _written},

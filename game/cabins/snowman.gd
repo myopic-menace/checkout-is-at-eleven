@@ -119,7 +119,7 @@ func _pail(id: String) -> void:
 
 
 func _meet(_id: String) -> void:
-	await g.talk(["He's exactly the same shape. He's got the same hat, nearly. He's made of sand.", ["The Sandman", "Don't tell him you saw me."], ["You", "He's just along there. He's built you a castle."], ["The Sandman", "He would. He's so kind. His writing's lovely. The ink runs."], ["The Sandman", "I said I was warm. I'm sand. I'm forty degrees. If I shook his hand, he'd never get it back."],
+	await g.talk(["He's exactly the same shape. He's got the same hat, nearly. He's made of sand.", ["The Sandman", "Don't tell him you saw me."], ["You", "He's just along there. He's built you a castle."], ["The Sandman", "He would. He's so kind. His writing's lovely. The ink runs."], ["The Sandman", "I said I was warm. I'm sand. I'm a hundred and ten degrees. If I shook his hand, he'd never get it back."],
 		["You", "He thinks you didn't like that he was cold."], ["The Sandman", "Didn't like it? I lie here at noon, and I think about it!"]])
 
 

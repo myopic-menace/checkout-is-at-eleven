@@ -37,7 +37,7 @@ func build() -> void:
 			if (i + j) % 2 == 0: p.ground(i * 6, j * 7, 5, 6, Color("fff6e2") if (i * 3 + j) % 5 else Color("f4c8b0"), 0)
 	for i in 7: add("m_page", 11.0 + i * 10.4, 6.0 + absf(i - 3) * 1.5, 0, {"n": i}, {"solid": true, "id": "page%d" % i, "name": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"][i], "look": ["It smells of roast something. There's a sad bit at the end.", "Somebody's drawn a face on it. The face is doing its best.", "There's nothing written on it anywhere. It's very clean.", "HALFWAY! it says. HALFWAY! HALFWAY!", "\"Nearly Friday.\" It doesn't mind. It's a job.", "It's covered in glitter and phone numbers.", "It's all been slept on."][i]})
 	for who_: String in WHERE: being(who_, WHERE[who_][0], WHERE[who_][1], 20, 1.25)
-	add("m_table", 44.0, 33.0, 0, {"c": "ffe8f0"}, {"id": "table", "name": "The table", "solid": true, "look": "Seven chairs. Six of them have got a name on. It's always been six and a chair."})
+	add("m_table", 44.0, 33.0, 0, {"c": "ffe8f0"}, {"id": "table", "name": "The table", "solid": true, "look": "Seven chairs. Six of them have got a name on them. It's always been six and a chair."})
 	p.things["table"].reach = 3.0
 	for i in 7: add("chair", 41.7 + i * 1.15 if i < 5 else 41.0 + (i - 5) * 6.0, 35.0 if i < 5 else 33.0, 180 if i < 5 else [90, 270][i - 5], {}, {"solid": true})
 	me("Tuesday", 52, 42, 60, 1.25, {})
@@ -86,7 +86,7 @@ func _table(_id: String) -> void:
 	await g.talk(["You put it down in between Monday and Wednesday. There's just room. There was always just room."])
 	me("Tuesday", 43.8, 36.6, 180, 1.25, {})
 	Sound.play("chime")
-	await g.talk([["Tuesday", ["It's got my name on.", "Oh, they noticed. Oh, it's you. You noticed.", "Whose? Mine? I haven't done anything!"][i]], ["Monday", "Scoot over, everyone. ...Have you always been this warm?"], ["Wednesday", "I've been sitting in a draft for four thousand years, and it was you?"], ["Friday", "WOOOO! TUESDAY! ...That actually works!"]])
+	await g.talk([["Tuesday", ["It's got my name on it.", "Oh, they noticed. Oh, it's you. You noticed.", "Whose? Mine? I haven't done anything!"][i]], ["Monday", "Scoot over, everyone. ...Have you always been this warm?"], ["Wednesday", "I've been sitting in a draft for four thousand years, and it was you?"], ["Friday", "WOOOO! TUESDAY! ...That actually works!"]])
 
 
 func _hello1(_id: String) -> void:

@@ -221,7 +221,7 @@ func put_right(id: String) -> void:
 
 
 func _come() -> void:
-	lines.merge({"@Harlan": [[["Harlan", "I've got this end. You've got no end. That's the arrangement."]]], "@June": [[["June", "I'm giving it an eight. I'm not telling you what for."]]], "@Odette": [[["Odette", "I folded capes for thirty years. A sheet's only a cape that's calmed down."]]],
+	lines.merge({"@Harlan": [[["Harlan", "I've got this end. You've got no end. That's the arrangement."]]], "@June": [[["June", "I'm giving it an eight. I'm not telling you what for."]]], "@Odette": [[["Odette", "I folded capes half my life. A sheet's only a cape that's calmed down."]]],
 		"@Aldo": [[["Aldo", "It's got four corners, and I've lost two of them. Don't help. I've got it. I've got one."]]], "@Professor Abara": [[["Professor Abara", "I've calculated the best way to fold it. It's to let Mavis do it."]]], "@Mavis": [[["Mavis", "Off your feet, dear. I'm eighty-one, and I'm enjoying it."]]],
 		"@Reggie": [[["Reggie", "One doesn't make a bed. One introduces it to its sheets."]]], "@Flo": [[["Flo", "I've walked around this one twice. It's flat! You don't get many flat ones!"]]], "@The Sea": [[["The Sea", "I've only got the one way of doing it. It does seem to come out smooth."]]],
 		"@The Full Moon": [[["The Full Moon", "I'm just holding the light. I'm good at that."]]], "@Winter": [[["Winter", "I've brought a white one. I've always got a white one."]]], "@Biscuit": ["He's got a pillowcase. He isn't giving it back. He's helping."]}, true)
