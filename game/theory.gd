@@ -131,7 +131,7 @@ func _draw() -> void:
 		"water": _draw_water(r)
 		"pillow": _draw_pillow(r)
 		"chair": _draw_chair(r)
-	if said != "": middle(Vector2(r.get_center().x, r.end.y - 22), said, 27, UI.AMBER)
+	if said != "": strip(Vector2(r.get_center().x, r.end.y - 22), said, 27, UI.AMBER)
 
 
 func _draw_water(r: Rect2) -> void:

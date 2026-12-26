@@ -97,8 +97,8 @@ class Bed extends Mini:
 			Small.arrow(self, at, way, 27, UI.TEAL if miss <= 0.0 else UI.PINK)
 		else: stand_out(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
 		under_it(c)
-		for i in todo.size(): draw_circle(Vector2(c.x + (i - 3) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
-		middle(Vector2(c.x, c.y + 336), hint(), 21, UI.TEXT)
+		for i in todo.size(): draw_circle(Vector2(c.x + (i - (todo.size() - 1) / 2.0) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
+		middle(Vector2(c.x, c.y + 336), hint(), legible(21), UI.TEXT)
 
 
 ## Peg the stars back in their right order. `stars` are places from 0 to 1, in order; `name` is what it makes.

@@ -29,5 +29,5 @@ func _draw() -> void:
 		draw_arc(at, 50, 0, TAU, 40, UI.TEAL if miss <= 0.0 else UI.PINK, 4)
 		Small.arrow(self, at, way, 27, UI.TEAL if miss <= 0.0 else UI.PINK)
 	draw_rect(Rect2(size.x / 2 - 222, size.y - 136, 444, 84), Color(0.06, 0.03, 0.12, 0.8))
-	for i in todo.size(): draw_circle(Vector2(size.x / 2 + (i - 3) * 30, size.y - 108), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
+	for i in todo.size(): draw_circle(Vector2(size.x / 2 + (i - (todo.size() - 1) / 2.0) * 30, size.y - 108), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
 	middle(Vector2(size.x / 2, size.y - 68), hint(), 21, UI.TEXT)

@@ -553,7 +553,10 @@ class Moved extends Mini:
 		odd = randi() % things.size()
 		match randi() % 3:
 			0: things[odd][2] = true
-			1: things[odd][1] = (int(things[odd][1]) + 2 + randi() % 3) % INKS.size()
+			1:
+				var to: int = (int(things[odd][1]) + 2 + randi() % 3) % INKS.size()
+				if to + int(things[odd][1]) == 4 and to * int(things[odd][1]) == 0: to = 3 # orange and yellow are the same, by lamplight
+				things[odd][1] = to
 			_: things[odd][0] = (int(things[odd][0]) + 5 + randi() % 3) % 12
 
 	func auto() -> void:
@@ -631,7 +634,7 @@ class Moved extends Mini:
 			return
 		var r := Rect2(q + Vector2(2, 62), Vector2(876, 436)) # somebody's back parlor
 		RealSets5.parlor(self, r)
-		if part == 0: bar(q + Vector2(290, 92), 300, wait / ((2.2 + things.size() * 0.28) / Settings.by(0.7, 1.0)), UI.AMBER)
+		if part == 0: bar(q + Vector2(290, 478), 300, wait / ((2.2 + things.size() * 0.28) / Settings.by(0.7, 1.0)), UI.AMBER)
 		for i in things.size():
 			var c := cell(i)
 			if part >= 2 and i == at: draw_rect(Rect2(c + Vector2(-62, -54), Vector2(124, 112)), UI.PINK, false, 4)

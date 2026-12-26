@@ -608,7 +608,17 @@ func others() -> void:
 	var room := page() as Small3.Hush
 	await frames(30)
 	await press(JOY_BUTTON_A)
-	check(room.pause > 0.0 and not room.good, "too soon is too soon")
+	check(room.pause > 0.0 and not room.good and "soon" in room.said, "too soon is too soon")
+	while room.pause > 0.0: await frames(1)
+	room.clock = room.last() + 0.12 + room.wide() + 0.05
+	room._go()
+	check(not room.good and "late" in room.said and room.went == [false], "too late isn't too soon, and a round that's lost shows it")
+	room.n = 0
+	room.hits = 0
+	room.went = []
+	room.again = false
+	room.pause = 0.0
+	room._deal()
 	for i in 7200:
 		if room.ended: break
 		if room.pause <= 0.0 and room.lean.min() >= 1.0 and room.ready_(): await press(JOY_BUTTON_A)
@@ -851,6 +861,22 @@ func games() -> void:
 			else: await press(ways[1] if moved.at < moved.odd else ways[3])
 		await frames(1)
 	check(moved.found >= 2 and moved.slips == 0, "what's moved can be found")
+	var alike := 0
+	for i in 600:
+		moved._swap()
+		var a: int = moved.was[moved.odd][1]
+		var b: int = moved.things[moved.odd][1]
+		if a != b and a + b == 4 and a * b == 0: alike += 1
+	check(alike == 0, "orange never goes yellow, which nobody could see")
+	var board := Works.Dive.new({})
+	board.beat = PI * 0.5 / 3.4 + TAU / 3.4 # it's as far down as it goes
+	board._press()
+	var dipped := board.high
+	board.part = 0
+	board.beat = PI * 1.5 / 3.4 + TAU / 3.4
+	board._press()
+	check(dipped > 0.95 and board.high < 0.5, "the lower the board, the higher you go")
+	board.free()
 	await press(JOY_BUTTON_B)
 	await frames(200)
 	G.tips = 15.0
