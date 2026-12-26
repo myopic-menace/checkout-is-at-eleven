@@ -215,49 +215,18 @@ class Dive extends Mini:
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.03, 0.04, 0.1, 0.86))
-		draw_rect(area, Color("23406a"))
 		var q := area.position
-		for i in 6: draw_rect(Rect2(q + Vector2(0, i * 70), Vector2(880, 70)), Color("23406a").lerp(Color("d87a6a"), i * 0.14))
-		draw_colored_polygon(PackedVector2Array([q + Vector2(420, 400), q + Vector2(500, 250), q + Vector2(610, 236), q + Vector2(660, 330), q + Vector2(730, 262), q + Vector2(800, 256), q + Vector2(880, 340), q + Vector2(880, 400)]), Color("7a4a5a"))
-		var sea := q.y + 400.0
-		draw_rect(Rect2(q.x, sea, 880, 140), Color("2f98b0"))
-		for i in 22: draw_arc(Vector2(q.x + 20 + i * 40, sea + sin(t * 2.0 + i) * 3), 20, 0.2, PI - 0.2, 8, Color("8ae0e8"), 4)
-		var bend := sin(beat * 3.4) * 16.0 if part == 0 else sin(beat * 20.0) * 8.0 * maxf(0.0, 1.0 - y / 300.0) if part == 1 else 0.0
-		draw_rect(Rect2(q + Vector2(60, 214), Vector2(26, 190)), Color("c8ccd4"))
-		draw_polyline(PackedVector2Array([q + Vector2(40, 210), q + Vector2(170, 210 + bend * 0.3), q + Vector2(300, 210 + bend)]), Color("3aa098"), 13)
-		var me := q + Vector2(286 + (0.0 if part == 0 else minf((330.0 + 270.0 * high - vy) * 0.28, 300.0)), 178 + (bend if part == 0 else -y))
-		if part < 2:
-			draw_set_transform(me, spin, Vector2.ONE)
-			var skin := Small3.own("skin")
-			var suit := Color(G.looks.get("top", "2f8a80")) if G.looks.get("top") is String else UI.TEAL
-			if tuck and part == 1:
-				draw_circle(Vector2.ZERO, 23, suit)
-				draw_circle(Vector2(6, -18), 13, skin)
-				draw_line(Vector2(-14, 8), Vector2(18, 10), skin, 10)
-			else:
-				draw_rect(Rect2(-11, -14, 22, 34), suit)
-				draw_circle(Vector2(0, -27), 13, skin)
-				draw_line(Vector2(-8, -10), Vector2(-14, -48), skin, 7)
-				draw_line(Vector2(8, -10), Vector2(14, -48), skin, 7)
-				draw_line(Vector2(-6, 18), Vector2(-6, 40), skin, 8)
-				draw_line(Vector2(6, 18), Vector2(6, 40), skin, 8)
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		else:
-			for i in 26:
-				var a := -PI * (0.1 + 0.8 * i / 25.0)
-				var far := wet * (280.0 + i * 37 % 160)
-				draw_circle(Vector2(me.x, sea) + Vector2(cos(a), sin(a)) * far + Vector2(0, wet * wet * 330.0), maxf(1.0, 11.0 - wet * 5.0), Color("c8f4ff"))
+		RealSets4.pool(self, area)
+		if part == 2:
 			for i in 3:
 				if wet < 0.5 + i * 0.35: continue
 				var at := q + Vector2(170 + i * 270, 250)
-				var pic := Figures.pic(WHO[i], i == 2)
-				if pic: draw_texture_rect(pic, Rect2(at - Vector2(58, 58), Vector2(116, 116)), false)
 				draw_rect(Rect2(at + Vector2(-58, 62), Vector2(116, 58)), Color("fff4dc"))
 				middle(at + Vector2(0, 108), ("%.1f" % marks[i]).trim_suffix(".0"), 46, Color("8a2a3a"), Kit.title)
-			middle(Vector2(size.x / 2, q.y + 130), words, 32, Color.WHITE, Kit.bold)
+			stand_out(Vector2(size.x / 2, q.y + 130), words, 32, Color.WHITE, Kit.bold)
 		draw_rect(area, UI.LINE, false, 3)
 		text(q + Vector2(24, 50), "Off the board", 44, UI.PINK, Kit.neon)
-		if part < 2: middle(Vector2(size.x / 2, area.end.y - 20), "%s: %s" % [Controls.key("use"), "jump. The lower the board, the higher you go" if part == 0 else "open out, before the water" if tuck else "tuck in and spin"], 23, Color.WHITE, Kit.bold)
+		if part < 2: stand_out(Vector2(size.x / 2, area.end.y - 20), "%s: %s" % [Controls.key("use"), "jump. The lower the board, the higher you go" if part == 0 else "open out, before the water" if tuck else "tuck in and spin"], 23, Color.WHITE, Kit.bold)
 
 
 ## The breakfast counter. Four things to hand, one on each side of you. Everybody wants theirs in the order they said it.
@@ -396,10 +365,8 @@ class Rush extends Mini:
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.02, 0.06, 0.85))
 		var q := area.position
-		draw_rect(area, Color("2a5a54"))
-		for i in 11: draw_rect(Rect2(q + Vector2(i * 80, 0), Vector2(40, 330)), Color("2e645c"))
-		draw_rect(Rect2(q + Vector2(0, 322), Vector2(880, 218)), Color("8a2a34"))
-		draw_rect(Rect2(q + Vector2(0, 306), Vector2(880, 24)), Color("e8e0d0"))
+		RealSets2.rush(self, area)
+		draw_rect(Rect2(q, Vector2(880, 66)), Color(0.08, 0.04, 0.12, 0.82))
 		text(q + Vector2(24, 48), "Breakfast rush", 42, UI.PINK, Kit.neon)
 		text(q + Vector2(664, 46), "Fed %d" % fed, 30, UI.AMBER, Kit.bold)
 		text(q + Vector2(778, 46), "0:%02d" % maxi(0, ceili(clock)), 30, UI.TEXT if clock > 10 else UI.PINK, Kit.bold)
@@ -408,10 +375,7 @@ class Rush extends Mini:
 			var s: Dictionary = seats[i]
 			var at := seat(i)
 			var hot: bool = s.left < s.all * 0.3
-			var pic := Figures.pic(s.who, hot)
-			var r := Rect2(at + Vector2(-62 + (sin(t * 40.0) * 3.0 if hot else 0.0), 10), Vector2(124, 124))
-			if pic: draw_texture_rect(pic, r, false)
-			else: draw_circle(r.get_center(), 50, Cast.ink(s.who))
+			if not Figures._body(s.who): draw_circle(at + Vector2(0, 72), 50, Cast.ink(s.who))
 			var n: int = s.want.size()
 			var b := Rect2(at + Vector2(-26 * n - 8, -94), Vector2(52 * n + 16, 62))
 			draw_rect(b, Color("2a1a34") if i == on else Color("1f2a30"))
@@ -422,9 +386,6 @@ class Rush extends Mini:
 			bar(at + Vector2(-60, 116), 120, s.left / s.all, UI.PINK if hot else UI.TEAL)
 		for i in 4:
 			var at := tray(i) + Vector2(sin(miss * 40.0) * 9.0 * miss if i == last else 0.0, 0)
-			draw_circle(at, 47, Color("1a1022"))
-			draw_arc(at, 47, 0, TAU, 30, UI.TEAL, 3)
-			food(at, i, 25)
 			var tip: Vector2 = at + Small.WAYS[i][1] * 62
 			if i % 2 == 0: tip = at + Vector2(66, 0)
 			Small.arrow(self, tip, Small.WAYS[i][1], 11, UI.TEAL)
