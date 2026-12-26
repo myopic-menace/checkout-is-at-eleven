@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.14.0"
+const VERSION := "0.15.0"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -450,8 +450,6 @@ func _make_you() -> void:
 ## What you're walking on, by the pattern it's drawn with. Anything else is hard.
 const UNDERFOOT := {1: "stepwood", 4: "stepsoft", 15: "stepsoft", 11: "stepsoft", 6: "stepgrass", 12: "stepdirt", 10: "stepmetal"}
 const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepmetal": -4.0} # these carry
-## What there is to hear in a dream, behind the music. The others are too busy.
-const DREAM_AIR := {"dream_dog": "airday", "dream_mountain": "airday", "dream_golf": "airday", "dream_choir": "airday", "dream_garden": "airday", "dream_pears": "airday", "dream_exam": "airday", "dream_clock": "airday", "dream_general": "airday", "dream_tuesday": "airday", "dream_snowman": "airday", "dream_quarry": "aircave", "dream_bag": "aircave", "dream_library": "airroom", "dream_phones": "airroom", "dream_opera": "airroom", "dream_museum": "airroom", "dream_lift": "airroom", "dream_china": "airroom", "dream_you": "airroom", "dream_laundry": "airnight", "dream_traffic": "airnight", "dream_tide": "airsea", "dream_sea": "airsea", "dream_beacon": "airsea", "dream_light": "airsea", "dream_fog": "airsea", "dream_balloon": "airwind", "dream_balloons": "airwind", "dream_weather": "airwind", "dream_socks": "airwind", "dream_echo": "airwind", "dream_jelly": "airwind", "dream_moon": "airwind", "dream_winter": "airwind", "dream_train": "airtrain", "dream_umbrella": "airrain"}
 
 
 func _footstep() -> void:
@@ -476,13 +474,6 @@ func _dusty() -> Puffs:
 
 
 func _floor_color() -> Color: return place.paint(clampi(int(you.position.x), 0, place.w - 1), clampi(int(you.position.z), 0, place.d - 1))
-
-
-func _air() -> String:
-	if G.place == "hall": return "airroom"
-	if G.place != "town": return DREAM_AIR.get(G.place, "aircave" if G.place == "eleven" else "")
-	if place.inside >= 0: return "airroom"
-	return "airday" if G.hour > 6.5 and G.hour < 19.5 else "airnight"
 
 
 ## The cart, with whatever Kit's done to it.
@@ -1046,10 +1037,10 @@ func _process(dt: float) -> void:
 	if busy == 0 and ui.over.get_child_count() == 0:
 		var closer := Input.get_axis("g_near", "g_farther")
 		if absf(closer) > 0.1: _look_from(exp(closer * dt * 0.8))
-	if playing: Sound.air(_air(), 1.0 if not ui.talk.visible else 0.5)
+	if playing: Sound.air(Ambience.now(self, dt), 1.0 if not ui.talk.visible else 0.5)
 	else: Sound.air("")
 	Sound.late = G.hour >= 18.5 or G.hour < 6.0
-	if playing and G.place == "town": Earshot.listen(self)
+	if playing and (G.place == "town" or G.place.begins_with("dream_")): Earshot.listen(self)
 	var rs := RenderingServer
 	rs.global_shader_parameter_set("player_at", you.global_position)
 	_show_tool(dt)
