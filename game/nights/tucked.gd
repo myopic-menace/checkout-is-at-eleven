@@ -48,25 +48,5 @@ func head() -> String: return "Don't make the bed"
 func hint() -> String: return "Don't press anything."
 
 
-## You, in it. The blanket comes up as far as your chin.
-func over_it(c: Vector2) -> void:
-	var l := Cast.look("You")
-	var at := c + Vector2(0, -112 + sin(t * 0.9) * 2.0)
-	var skin := Color(l.get("skin", "ecc0a4"))
-	var hair := Color(l.get("hair", "5a4030"))
-	draw_circle(at + Vector2(0, -8), 60, hair)
-	draw_circle(at, 50, skin)
-	draw_set_transform_matrix(Transform2D(0.0, Vector2(_fits, _fits), 0.0, size / 2 * (1.0 - _fits) + at * _fits))
-	draw_colored_polygon(PackedVector2Array([Vector2(-50, -12), Vector2(-40, -44), Vector2(0, -58), Vector2(40, -44), Vector2(50, -12), Vector2(18, -30), Vector2(-20, -28)]), hair)
-	fit(Vector2(1280, 790))
-	var open := clampf(1.0 - neat * 1.25, 0.0, 1.0) # they shut by themselves
-	for x: float in [-19.0, 19.0]:
-		if open > 0.12:
-			draw_circle(at + Vector2(x, 4), 4.0 + 4.0 * open, Color("2a1c22"))
-			draw_rect(Rect2(at + Vector2(x - 9, -6), Vector2(18, 16 * (1.0 - open))), skin)
-		else: draw_arc(at + Vector2(x, 2), 8, 0.12 * PI, 0.88 * PI, 10, Color("2a1c22"), 3)
-	draw_arc(at + Vector2(0, 20), 9, 0.15 * PI, 0.85 * PI, 10, Color("8a3a3a"), 3)
-
-
 func under_it(c: Vector2) -> void:
-	if said != "": middle(Vector2(c.x, c.y - 231), said, 27, UI.AMBER if _gone <= 0.0 else UI.TEAL)
+	if said != "": loud(Vector2(c.x, c.y - 256), said, 27, UI.AMBER if _gone <= 0.0 else UI.TEAL)
