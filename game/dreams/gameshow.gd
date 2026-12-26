@@ -22,7 +22,7 @@ func steps() -> Array:
 		{"id": "doors", "goal": "Round three", "sub": "Four doors, in any order. Not the gold one.", "at": ["door_red", "door_teal", "door_green", "door_blue"], "verb": "Open it", "do": _door},
 		{"id": "gold", "goal": "Open the gold door", "sub": "Burt won't. He says there's a catch.", "at": "door_gold", "verb": "Open it", "do": _gold},
 		{"id": "deal", "goal": "Hear what The Host has to offer", "sub": "There's always an offer. It always comes at the worst moment.", "at": "@The Host", "do": _deal},
-		{"id": "bed", "goal": "Make the bed", "sub": "It's come up through the floor, with lights on.", "at": "bed", "verb": "Make it", "do": _bed}]
+		{"id": "bed", "goal": "Make the bed", "sub": "It's come up through the floor, all lit up.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
 func build() -> void:
@@ -164,7 +164,7 @@ func _quiz(_id: String) -> void:
 	_clap()
 	await g.talk([["The Host", "WELCOME BACK to the only show that's on when you're not! I'm The Host! He's Burt! And they are SOMEBODY WITH A CART!"], ["The Host", "Three questions! There are no wrong answers! There are some VERY DISAPPOINTING ones!"]])
 	await g.talk([["The Host", "But FIRST! Fingers on BUZZERS! I read them out, and I'm ALSO playing!"], ["Burt", "He's always also playing."]])
-	var how: float = await g.play(Buzz.new({"rival": "The Host", "asked": ASKED, "quips": ["I knew it! I wrote it on my hand!", "That's me! I'm so fast!", "MINE! Is anybody writing this down?", "I got one right! Somebody ring my mother!", "Too slow! It's all in the thumb!"],
+	var how: float = await g.play(Buzz.new({"rival": "The Host", "asked": ASKED, "quips": ["I knew it! I wrote it on my hand!", "That's me! I'm so fast!", "MINE! Is anybody writing this down?", "I got one right! Somebody call my mother!", "Too slow! It's all in the thumb!"],
 		"cheers": ["CORRECT! They've done this before!", "YES! Listen to those prickles!", "RIGHT! I'd have said NINE!", "CORRECT! Who is this person?", "YES! I'm FURIOUS! I'm DELIGHTED!"], "jump": "TEN! ...That's my question. I've buzzed at my own question."}))
 	_clap()
 	await g.talk([["Burt", "You're good at this. I've never got past the first one. I always ask to see the rules."]] if how > 0.5 else [["The Host", "I WON! I've never WON! Is that ALLOWED?"], ["Burt", "No."]])

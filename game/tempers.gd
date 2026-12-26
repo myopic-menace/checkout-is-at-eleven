@@ -130,7 +130,7 @@ const ALL := {
 	"socks": {"love": "tea", "hate": "joke",
 		"pals": ["{b} held the other end of a sheet, dear. You find out who somebody is when it comes to the last fold, and you've got to meet in the middle.", "I found {b}'s other sock before {b} knew it was gone. That's what I call close."],
 		"row": ["{b} put a red one in with the whites. Nobody's going to say who. It's pink who.", "{b} said they're only socks. Only."],
-		"sweet": ["I've ironed {b}'s handkerchiefs. I did the corners. You don't do corners for just anybody.", "{b} asked me what I do of an evening. I said \"fold\". {b} said, \"Would you like some company?\""],
+		"sweet": ["I've ironed {b}'s handkerchiefs. I did the corners. You don't do corners for just anybody.", "{b} asked me what I do in the evenings. I said \"fold\". {b} said, \"Would you like some company?\""],
 		"yes": ["That's a real cup. Right. I'll take {b}'s socks over. That'll do for a sorry.", "You're a love, dear. You warmed the pot."], "no": ["I'm sure it's very funny, dear. I've got forty pillowcases.", "Was it a clean bishop?"]},
 	"clock": {"love": "tea", "hate": "plain",
 		"pals": ["{b} passed me the wrenches. Right one, every time. I didn't even need a wrench. I just kept asking.", "Fixed {b}'s faucet. Then we sat and listened to it not drip."],
@@ -148,7 +148,7 @@ const ALL := {
 		"sweet": ["My pulse goes up when {b} is in the room. I have repeated the experiment. I have repeated it nine times today.", "{b} asked if I dream. I ask everybody that. Nobody has ever asked me."],
 		"yes": ["Good. Clear. That is a finding. I will act on it at once.", "Yes. I was in error. I will write to {b}. I will not include a graph."], "no": ["I am told that is humor. I have written it down, to look at later.", "Why was the bishop in the bath? There is no control bishop."]},
 	"garden": {"love": "tea", "hate": "quiet",
-		"pals": ["{b} had thirds. And {b} washed up. I've been telling people.", "I made {b}'s mom's soup. I'd never met her. {b} had one spoonful, and had to go outside."],
+		"pals": ["{b} had thirds. And {b} did the dishes. I've been telling people.", "I made {b}'s mom's soup. I'd never met her. {b} had one spoonful, and had to go outside."],
 		"row": ["{b} put salt on it. Before tasting it. I was standing right there.", "{b} left the crusts. In a pile. Facing me."],
 		"sweet": ["I did {b}'s pie with a little pastry heart on. I told them it was a leaf.", "{b} came around the back for the recipe. I said there isn't one. We stood there and didn't have a recipe for an hour."],
 		"yes": ["You've made me one? Nobody makes me one! Oh, I'll do {b} a crumble. I'll do {b} a crumble this minute.", "That's got love in it. And a bit too much milk. Sit down."], "no": ["Say something, would you? Are you hungry? Is that it?", "I can't abide a silence. I put a radio in it."]},
@@ -164,7 +164,7 @@ const ANYBODY := {
 	"row": ["I walked past {b} with my chin up. I walked into the ice machine.", "{b} said \"no hard feelings\". I've counted mine. There's six.", "I'm not talking about {b}. Ask me what I'm not saying.", "{b} started it. I only went on with it."],
 	"sweet": ["I had something to say to {b}. I said, \"Is that your door?\" It was. We were both standing at it.", "{b} laughed at something I said. I'd like to know what. I'd like to say it every day.", "I've been the long way around to breakfast. {b}'s on the long way.", "Don't tell {b}. ...You could tell {b} a bit."]}
 const EH := ["Mm. Maybe.", "I'll have a think.", "I see. I see. ...Is that what I look like?", "Well. It's good of you to say."]
-const NEW := ["That's {b}, isn't it? We've said \"morning\". Twice, now.", "{b}'s next door but one. Nice slippers. That's all I know.", "I nearly said something to {b}. I had it all ready. It was going to be \"hello\"."]
+const NEW := ["That's {b}, isn't it? We've said \"morning\". Twice, now.", "{b}'s two doors down. Nice slippers. That's all I know.", "I nearly said something to {b}. I had it all ready. It was going to be \"hello\"."]
 const TELLERS := {"Otis": ["I'm on nights. I see things. I see {a}, and I see {b}.", "I've had to buy more string."], "Maureen": ["You'll have noticed {a} and {b}. I don't say anything. I put them at the same end.", "It's none of my business, love, so I'll be quick."],
 	"Nell": ["{a} called the desk at two in the morning, to ask if {b} had called.", "I put {a} through to {b} last night. I didn't listen. I had my ear on it, but I wasn't listening."], "Pim": ["I've got a source on {a} and {b}. It's a window.", "Can I quote you about {a} and {b}? I already have."],
 	"Kit": ["{b} bought a card. It was blank. {b} stood there and looked at the blank bit.", "I had {a} in, and then I had {b} in. They both looked at the same mug."]}

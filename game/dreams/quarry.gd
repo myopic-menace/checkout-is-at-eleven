@@ -21,7 +21,7 @@ func steps() -> Array:
 		{"id": "oil", "goal": "See to the squeaks", "sub": "It's a quiet quarry. It's meant to be. Try the spray.", "at": ["wheel0", "wheel1", "wheel2"], "tool": "spray", "do": _oil, "no": {"vacuum": "Now there's a squeak, and a vacuum. The whole quarry says \"shh\".", "duster": "It's a very clean squeak.", "iron": "It's flat. It's still a squeak. It's B flat."}},
 		{"id": "boss", "goal": "Talk to The Foreman", "sub": "Hard hat. Soft everything else.", "at": "@The Foreman", "do": _boss},
 		{"id": "stack", "goal": "Work the crane", "sub": "Seven of the best white pillows. One on top of the other. Quietly.", "at": "levers", "verb": "Take the levers", "do": _stack},
-		{"id": "hide", "goal": "Sit in the hide with Sol", "sub": "Don't rustle.", "at": "hide", "verb": "Sit very still", "do": _hide},
+		{"id": "hide", "goal": "Sit in the blind with Sol", "sub": "Don't rustle.", "at": "hide", "verb": "Sit very still", "do": _hide},
 		{"id": "bed", "goal": "Make the bed", "sub": "Fresh out of the ground.", "at": "bed", "verb": "Make it", "do": _bed}]
 
 
@@ -55,7 +55,7 @@ func build() -> void:
 		if lamps.any(func(q: Vector2) -> bool: return q.distance_to(Vector2(x, z)) < 2.6): continue
 		if i != 2 and Vector2(x, z).distance_to(Vector2(84, 60)) > 7.0 and Vector2(x, z).distance_to(Vector2(48, 25)) > 9.0 and Vector2(x, z).distance_to(Vector2(64, 58)) > 9.0: add("d_pillowblock", x, z, i * 37, {"n": i, "w": 1.8 + (i % 4) * 0.7}, {"solid": true})
 	for i in 3: add("bush", 80.6 + i * 1.6, 53.0 - i * 0.4, i * 90, {}, {"solid": true})
-	add("d_bench", 66.6, 57.0, 200, {}, {"id": "hide", "name": "The hide", "solid": true}); p.things["hide"].reach = 2.2
+	add("d_bench", 66.6, 57.0, 200, {}, {"id": "hide", "name": "The blind", "solid": true}); p.things["hide"].reach = 2.2
 	add("hedge", 66.6, 59.0, 0, {}, {"solid": true}); add("bush", 64.0, 58.4, 0, {}, {"solid": true}); add("bush", 69.2, 58.4, 0, {}, {"solid": true})
 	_her = add("d_bolster", -20, 48, 0, {}, {"s": 0.9})
 	_her.visible = false
@@ -188,7 +188,7 @@ func _hide(_id: String) -> void:
 	await _cold_side()
 	await g.talk(["To the cold side.", ["Sol", "..."], ["You", "(whispering) Your camera."], ["Sol", "(whispering) No."], ["Sol", "(whispering) I've had it pointing at things all my life. I've never seen one of them. I've seen photographs of them."]])
 	Sound.play("whale", -6.0, 0.7)
-	await g.talk(["She looks at the hide. She looks right at the bush."])
+	await g.talk(["She looks at the blind. She looks right at the bush."])
 	await _lies_down()
 	await g.talk(["There's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for me?"]])
 	Sound.music("quarry")

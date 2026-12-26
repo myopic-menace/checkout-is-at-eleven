@@ -217,7 +217,7 @@ const HERE := {
 	"socks": ["They don't get lost. They get out.", "A sock's right way out is a matter of opinion. It's the sock's opinion.", "Deserts are cold at night. You'd think they'd bring something."],
 	"clock": ["A minute's sixty seconds, unless there's a kettle on it.", "It's quarter past somewhere.", "Time flies. I've seen the droppings."],
 	"pears": ["A pear's ripe for ten minutes. You'll be in the bath.", "Never pick a pear that isn't ready. It'll bring it up later.", "You can't compare apples and pears. I've done it. The pears cried."],
-	"exam": ["Always read the question. It likes to be asked nicely.", "If you don't know, put C. If you do know, put C and look worried.", "Show your working. Hide your crying."],
+	"exam": ["Always read the question. It likes to be asked nicely.", "If you don't know, put C. If you do know, put C and look worried.", "Show your work. Hide your crying."],
 	"garden": ["Carrots help you see in the dark. That's why you never see a rabbit with a flashlight.", "You can't hurry a zucchini.", "Talk to your vegetables. Don't get attached. It's soup on Thursday."],
 	"orbit": ["Up here, everything's upstairs.", "You can see your house. It's asleep.", "Coffee goes around the Earth in ninety minutes. It's still too hot."],
 	"balloon": ["No news is good news. It's also very light.", "The bigger the headline, the more of it's air.", "Always look both ways. Then up."],

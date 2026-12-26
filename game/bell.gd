@@ -10,7 +10,7 @@ class Night extends RefCounted:
 
 const LONG := 135.0
 ## [what it's called, what they say, its colour]
-const THINGS := [["towels", "They're all wet, and so's the wall.", "ff7fa8"], ["ice", "It's for the dream. It's boiling in there.", "8ae0ff"], ["cocoa", "The big mug. The big mug.", "e09a50"], ["a pillow", "This one's got somebody else's dream in it.", "f4ead6"]]
+const THINGS := [["towels", "They're all wet, and so's the wall.", "ff7fa8"], ["ice", "It's for the dream. It's boiling in there.", "8ae0ff"], ["cocoa", "The big mug. The BIG mug.", "e09a50"], ["a pillow", "This one's got somebody else's dream in it.", "f4ead6"]]
 const SPOTS := [[24.5, 19.0], [44.4, 16.4], [35.0, 18.0], [16.4, 21.5]]
 const LOOSE := [["a small whale", "d_whale", {}, 0.3], ["an alarm clock", "d_ringing", {}, 0.8], ["a sheep", "d_sheep", {"n": 0, "hat": 1}, 1.0], ["a wild cushion", "d_pillowblock", {"n": 1, "w": 1.4}, 0.6], ["somebody's left mitten", "d_mitten", {"c": "ff7ab0", "face": 1}, 1.0]]
 const DOORS := [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12]

@@ -164,4 +164,4 @@ const SINCE := [
 	["wire", 4, "Dr. Lindqvist", "The rolls all breathe in at the same time. I have had to sit down."],
 	["holes", 1, "Lou", "There's a fella in Kansas who's sent it back. He got it in two."],
 	["holes", 2, "Reggie", "One played a round before breakfast. One lost to a goose."],
-	["holes", 4, "Walt", "She's had me mow around the holes. In circles. It's a good job I like circles."]]
+	["holes", 4, "Walt", "She's had me mow around the holes. In circles. It's a good thing I like circles."]]
