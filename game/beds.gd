@@ -31,6 +31,10 @@ const BITS := {"breakfast": [["d89850", "f0c880", "a86030"], 9.0, "crumbs"], "ex
 	"weather": [["e8f4ff", "c0dcf4", "ffffff"], 10.0, "hail"], "museum": [["b0a898", "8a8278", "c8c0b0"], 10.0, "dust"]}
 
 
+## What moves a hand about.
+static func by_hand() -> String: return Controls.key("move") if Controls.pad else "the mouse, or %s" % Controls.key("move")
+
+
 ## This dream's way to do it, or its other one if that's what you did last. If you've made it before, one good shake does it, unless you'd rather take your time.
 static func make(who: String, key := "", colour := "d8506a") -> Mini:
 	var n := int(G.flags.get("tucked", 0))
@@ -85,7 +89,7 @@ class Quick extends Mini:
 		Beds.paint(self, c, up * 0.5, func(u: float, v: float) -> Vector2: return Vector2(0, -up * (sin(u * PI) * 96.0 + 26.0) * (0.4 + v * 0.6) + sin(u * 9.0 + t * 5.0) * 8.0 * up))
 		stand_out(Vector2(c.x, c.y - 300), "Make the bed", 58, UI.PINK, Kit.neon)
 		if gone >= 1.0: stand_out(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
-		middle(Vector2(c.x, c.y + 336), "You've done this one before. Let go: %s" % Controls.key("use"), 21, UI.TEXT)
+		middle(Vector2(c.x, c.y + 336), "You've done this one before. Let go: %s" % Controls.key("use"), legible(21), UI.TEXT)
 
 
 ## The other ways. "lumps": smooth it with your hand. "shake": send it up, and catch it as it lands. "chase": there's something under it.
@@ -328,23 +332,23 @@ class Tuck extends Mini:
 		stand_out(Vector2(c.x, c.y - 300), "Make the bed" if o.way != "all" else "Everybody take a corner", 58, UI.PINK, Kit.neon)
 		var says := ""
 		match str(o.way):
-			"lumps": says = "Smooth the lumps out: %s" % ("move the mouse" if not Controls.pad else Controls.key("move"))
-			"chase": says = "There's something under it. Pat it: %s" % ("move the mouse" if not Controls.pad else Controls.key("move"))
+			"lumps": says = "Smooth the lumps out: %s" % Beds.by_hand()
+			"chase": says = "There's something under it. Pat it: %s" % Beds.by_hand()
 			"shake": says = "Give it a shake each time it lands: %s" % Controls.key("use")
-			"pair": says = "Keep your side level with theirs: %s" % ("move the mouse" if not Controls.pad else Controls.key("move"))
-			"sweep": says = "Sweep the %s off: %s" % [Beds.BITS.get(o.get("key", ""), Beds.BITS.museum)[2], "move the mouse" if not Controls.pad else Controls.key("move")]
+			"pair": says = "Keep your side level with theirs: %s" % Beds.by_hand()
+			"sweep": says = "Sweep the %s off: %s" % [Beds.BITS.get(o.get("key", ""), Beds.BITS.museum)[2], Beds.by_hand()]
 			"roll": says = "It's gone off the end. Wind it back." if miss > 0.0 else "Hold %s to roll it out. Let go before the end." % Controls.key("use")
 			"all": says = "Pull the way the arrow points: %s" % Controls.key("move")
 		if o.way == "pair":
 			for q: Array in [[-1.0, hers, UI.AMBER], [1.0, mine, UI.TEAL]]:
 				var at := c + Vector2(q[0] * 262, 60 + q[1] * 110)
 				draw_line(c + Vector2(q[0] * 262, -60), c + Vector2(q[0] * 262, 180), Color(1, 1, 1, 0.14), 6)
-				if q[0] > 0: draw_line(c + Vector2(246, 60 + hers * 110), c + Vector2(278, 60 + hers * 110), UI.AMBER, 4)
+				if q[0] > 0: draw_arc(c + Vector2(262, 60 + hers * 110), 27, 0, TAU, 32, UI.AMBER, 4) # where theirs is
 				draw_circle(at, 22, q[2])
 				draw_circle(at, 22, Color(0.06, 0.03, 0.09), false, 4)
 			var name_ := str(o.get("who", ""))
-			middle(c + Vector2(-292, 226), Cast.called(name_) if name_ != "" else "Them", 21, UI.AMBER)
-			middle(c + Vector2(292, 226), "You", 21, UI.TEAL)
+			middle(c + Vector2(-292, 226), Cast.called(name_) if name_ != "" else "Them", legible(21), UI.AMBER)
+			middle(c + Vector2(292, 226), "You", legible(21), UI.TEAL)
 		if o.way == "shake" and not ended:
 			var at := c + Vector2(0, 74)
 			draw_circle(at, 34, Color(0.06, 0.03, 0.09, 0.8))
@@ -358,7 +362,7 @@ class Tuck extends Mini:
 		var of: int = {"lumps": 5, "chase": 3, "shake": 4, "all": 8, "roll": 2}.get(o.way, 0)
 		for i in of: draw_circle(Vector2(c.x + (i - (of - 1) / 2.0) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
 		if of == 0: bar(Vector2(c.x - 120, c.y + 290), 240, done, UI.TEAL)
-		middle(Vector2(c.x, c.y + 336), says, 21, UI.TEXT)
+		middle(Vector2(c.x, c.y + 336), says, legible(21), UI.TEXT)
 
 	## How far something under the blanket holds it up, there.
 	func _bump(at: Vector2, l: Array) -> float:

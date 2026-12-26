@@ -123,7 +123,7 @@ func _stand(i: int, at: Vector2) -> void:
 
 
 func _draw() -> void:
-	frame("Fingers on buzzers", "%s when the right answer's up. First to three." % Controls.key("use"))
+	frame(o.get("head", "Fingers on buzzers"), "%s when the right answer's up. First to three." % Controls.key("use"))
 	var c := area.get_center()
 	var stage := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 	RealSets5.studio(self, stage)

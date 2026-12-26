@@ -134,6 +134,13 @@ func stand_out(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> voi
 	middle(at, s, px, c, ff)
 
 
+## And on a dark strip of its own, for somewhere too pale or too busy even for that.
+func strip(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	var w := (f if f else Kit.ui).get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 36
+	draw_rect(Rect2(at.x - w / 2, at.y - px * 1.13, w, px * 1.58), Color(0.06, 0.03, 0.12, 0.8))
+	middle(at, s, px, c, f)
+
+
 ## As many lines as it takes, `w` wide.
 func para(f: Font, at: Vector2, s: String, how: HorizontalAlignment, w: float, px: int, most: int, c: Color) -> void:
 	draw_multiline_string(f, at, s, how, w, px, most, c)
@@ -156,6 +163,10 @@ func jot(s: String, at: Vector2, w: float, px: int, more := 0.0) -> void:
 func fit(want: Vector2) -> void:
 	_fits = minf(1.0, minf(size.x / want.x, size.y / want.y))
 	draw_set_transform(size / 2 * (1.0 - _fits), 0.0, Vector2(_fits, _fits))
+
+
+## As big as that ends up on a page that didn't have to fit, for words to be read. Bigger words are bigger on those as well, then.
+func legible(px: int) -> int: return roundi(px / _fits)
 
 
 ## Where the mouse is, on a page that had to fit.

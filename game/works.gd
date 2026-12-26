@@ -154,7 +154,7 @@ class Paint extends Mini:
 			draw_rect(r, Color("fff4dc"))
 			middle(r.get_center() + Vector2(0, 8), said, 21, UI.BACK, Kit.bold)
 		bar(area.position + Vector2(500, 36), 340, float(done) / (W * H), UI.TEAL)
-		middle(Vector2(area.get_center().x, area.end.y - 22), "Roll it on: %s. Go around the snail." % Controls.key("move"), 21, UI.DIM)
+		middle(Vector2(area.get_center().x, area.end.y - 22), "Roll it on: %s. Go around the snail." % Controls.key("move"), 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0)))
 
 
 ## Off the board. Press to jump when the board's low, press to tuck, press to open out. Three judges, and one of them's June.
@@ -182,7 +182,7 @@ class Dive extends Mini:
 
 	func _press() -> void:
 		if part == 0 and beat > 0.6:
-			high = 0.45 + 0.55 * (sin(beat * 3.4) * -0.5 + 0.5)
+			high = 0.45 + 0.55 * (sin(beat * 3.4) * 0.5 + 0.5) # it's down when that's 1 (see RealSets4.pool)
 			vy = 330.0 + 270.0 * high
 			part = 1
 			Sound.play("boing", -2.0, 0.8 + high * 0.4)
