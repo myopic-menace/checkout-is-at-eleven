@@ -122,7 +122,7 @@ func _first(_id: String) -> void:
 
 func _peak(_id: String) -> void:
 	await g.talk([["The Smallest Mountain", "I was! I was singing!"], ["You", "Were you?"], ["The Smallest Mountain", "...I was doing the mouth."], ["The Smallest Mountain", "I'm not really a mountain. I'm a hill with a good coat. I keep down, and I do the mouth, and nobody's said anything. They'll hear."]])
-	var i := await g.ask("You", "(It's got snow on its boots. It's trying to look taller.)", ["\"I've only been doing this a week.\"", "\"They can't hear you. That's why they stopped.\"", "\"Mavis thought it was a raffle.\""])
+	var i := await g.ask("You", "It's got snow on its boots. It's trying to look taller.", ["\"I've only been doing this a week.\"", "\"They can't hear you. That's why they stopped.\"", "\"Mavis thought it was a raffle.\""])
 	await g.talk([["The Smallest Mountain", ["A week? And they let you wave the stick?", "They stopped... for me?", "...Did she win?"][i]], ["The Smallest Mountain", "There's a note in the middle nobody does. I hear it every time. I thought everybody could hear it, and they were being polite."], ["You", "I think that one's yours."], ["The Smallest Mountain", "...Will you look at me when it's nearly my turn? Not a big look."]])
 	G.flags["choir_told"] = i
 
@@ -131,7 +131,7 @@ func _peak(_id: String) -> void:
 func _ears(_id: String) -> void:
 	await g.talk([["You", "It's the little one at the end. It's got the note nobody's doing."], ["Mavis", "Lovely."], ["You", "Mavis. Did you hear any of that?"], ["Mavis", "Not a word, dear."],
 		"She looks along the row. The smallest mountain sees her looking, and does the mouth, very hard.", ["Mavis", "Oh, I know that one. That's my one. You nod, and you do the mouth, and you say \"lovely\"."], ["Mavis", "You ask people to say it again, and they say \"never mind\". So you stop asking. I'm on four committees. I've got a share in a boat."]])
-	var i := await g.ask("You", "(She's still nodding, in case you said something.)", ["\"I'll say it again. As often as you like.\"", "\"What kind of boat?\"", "\"Never mind.\""])
+	var i := await g.ask("You", "She's still nodding, in case you said something.", ["\"I'll say it again. As often as you like.\"", "\"What kind of boat?\"", "\"Never mind.\""])
 	await g.talk([[["Mavis", "...Would you? You wouldn't sigh?"], ["You", "I wouldn't sigh."]], [["Mavis", "Do you know, I've never found out. I didn't like to ask."]], ["She gives you a look you could iron with.", ["You", "Sorry. I'll say it again."]]][i])
 	Sound.play("paper")
 	await g.talk(["She opens her purse. There's a very small box in there, and in the box there are two very small ears.", ["Mavis", "I was keeping them for best."], "She puts them in. It's like watching somebody open the curtains."])

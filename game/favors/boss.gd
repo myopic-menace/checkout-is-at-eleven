@@ -106,12 +106,14 @@ func _line(id: String) -> void:
 
 
 func _hand_over(id: String) -> void:
+	g.cam(CONE + Vector3(0.2, 0, 0.3), 7.5 * Settings.near)
 	await g.talk(["It's a traffic cone. It's been here as long as anybody can remember. It's never raised its voice.", ["You", "It's mostly standing around, and people asking you things. You'd be good at it."], "It doesn't say no."])
 	clean()
 	add("j_cone", CONE, 20, {"n": 1, "hat": true}, "f_cone", "The boss")
 	Sound.play("ding", -8.0)
 	await g.talk(["You put the hat on it. It fits. It fits a lot better than it fit you.", "A car comes along the road. It slows right down, and goes around, and the driver nods."])
 	got(id)
+	g.cam_back()
 
 
 func _report(id: String) -> void:

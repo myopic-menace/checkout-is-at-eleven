@@ -112,7 +112,7 @@ func _supper(id: String) -> void:
 	await g.talk(["Neither of them's got a tooth in. Neither of them's going to be the one to mention it.", "Mavis picks up the other spoon. It's got a paper band around it, from the shop. She has to tear it.", ["Mavis", "Ith thith one new?"], ["Reggie", "Yeth. For thirty yearth."], "He watches it go into the soup. He forgets to start his own."])
 	for q: Array in SAYS:
 		await g.talk([["Reggie", q[0]], ["Mavis", q[1]]])
-		var i := await g.ask("You", "(They're both looking at you.)", q[2])
+		var i := await g.ask("You", "They're both looking at you.", q[2])
 		await g.talk(q[3][i])
 	await g.talk(["Reggie talks for an hour about lemons. You do what you can. She says afterward that she got about half, and it was the right half.", "Then he puts his spoon down very straight, and says something to the pepper. It's so quiet that the pepper has to lean in.", ["You", "He said..."], ["Mavis", "I heard him, dear."]])
 	await g.talk([["Mavis", "Thunday would be lovely."], "At the next table two sets of teeth are sitting side by side. They're not saying anything. They've let the other two do the talking."])

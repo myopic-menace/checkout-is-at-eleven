@@ -60,7 +60,7 @@ func _lesson(id: String) -> void:
 	for w: String in ["Doris", "Walt", "Bev", "Gil", "June", "Pim"]:
 		var b := g.body(w) as Person
 		if b: b.turn(b.rotation.y + PI)
-	var i := await g.ask("You", "(Whatever this is, you're not supposed to see it.)", ["Admire the moon. Loudly.", "Say good evening to the parking lot.", "Notice a towel that needs folding."])
+	var i := await g.ask("You", "Whatever this is, you're not supposed to see it.", ["Admire the moon. Loudly.", "Say good evening to the parking lot.", "Notice a towel that needs folding."])
 	await g.talk([["\"What a moon,\" you say. There isn't one.", "\"Good evening,\" you say. \"Evening,\" says the parking lot, in Walt's voice, and somebody steps on his foot.", "There's always a towel that needs folding. It's the best excuse in the business."][i],
 		"You get a clean towel off the cart. You lay it on the lid, with your back to them. You do a corner. You do it as if nobody in the world was looking, very, very slowly."])
 	await g.play(Show.new({}))

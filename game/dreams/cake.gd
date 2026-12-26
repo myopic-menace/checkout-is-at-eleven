@@ -171,7 +171,7 @@ func _out(_id: String) -> void:
 
 func _groom(_id: String) -> void:
 	await g.talk([["The Groom", "I can't do it. I've got cold feet."], ["You", "You're standing in a sorbet."], ["The Groom", "I'm sugar! It's the only thing keeping me up!"], ["The Groom", "What if I'm only decoration? I've been on top of this for years. We've been side by side. Looking straight ahead. I've never even seen her face. We've got the same base."], ["The Groom", "And who lit those candles? We said no candles! We said it twice! They said, \"They aren't for you.\""]])
-	var i := await g.ask("You", "(He's sweating. It's syrup.)", ["\"Turn around and look, then.\"", "\"She's just asked how you're holding up.\"", "\"Everybody's only decoration. It's a lovely cake.\""])
+	var i := await g.ask("You", "He's sweating. It's syrup.", ["\"Turn around and look, then.\"", "\"She's just asked how you're holding up.\"", "\"Everybody's only decoration. It's a lovely cake.\""])
 	await g.talk([["The Groom", ["Just... turn around? You can do that?", "She asked about me?", "...That's the nicest thing anybody's said to me on a plinth."][i]], ["The Groom", "Right. Right. Tell Reggie I'm coming up. Has he got the rings?"], "Something goes \"ting\". Something else goes \"ting\". It's the noise of two rings, going down a flight of stairs."])
 
 
@@ -182,7 +182,7 @@ func _drop() -> void:
 			var n := add("d_ring", at_.x, at_.z, i * 90, {}, {"s": 1.1})
 			n.position.y = p.floor_at(at_)
 			return n,
-		["One. It's got yours inside it.", "Two. This one's got also yours."], 5.0)
+		["One. It's got YOURS inside it.", "Two. This one's got ALSO YOURS."], 5.0)
 	_rings.fly = 0.15
 
 

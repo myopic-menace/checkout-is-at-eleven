@@ -101,7 +101,7 @@ func _meeting(id: String) -> void:
 		var b := g.body(who) as Person
 		if b: b.pose = "stand"
 	await g.talk([["Pim", "But it's my turn on Thursday."]])
-	var i := await g.ask("You", "(It's gone quiet again. They're all being very careful not to look at you.)", ["What was Thursday going to be?", "You'd better not stop, then.", "When's my turn?"])
+	var i := await g.ask("You", "It's gone quiet again. They're all being very careful not to look at you.", ["What was Thursday going to be?", "You'd better not stop, then.", "When's my turn?"])
 	await g.talk([[["Pim", "I can't tell you! It's a surprise! ...It's got wheels."]], [["Maureen", "Are you sure, love? It's an awful lot of fruit."], ["You", "I like fruit."]], [["Walt", "Your what?"], ["You", "I live here. Don't I get a turn?"], "They look at each other. In all that planning, it had never come up."]][i] + ["Otis finds you a pencil. There's one slip left at the bottom of the box."])
 	await _slip()
 	await g.talk(["You fold it up, and you put it through the slot. All over the lobby, people put their fingers in their ears.", ["Maureen", "We won't know a thing about it. We'll be so surprised."], ["Gil", "I'll be amazed. I've been practicing."]])

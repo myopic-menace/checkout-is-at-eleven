@@ -165,7 +165,7 @@ func _hoops(_dt: float) -> bool:
 
 func _hooped(_id: String) -> void:
 	Sound.play("cheer")
-	await g.talk([["June", "(from the rail) seven!"], ["June", "And a half."], "She's written it down. She's looking at it as if somebody else had.", "One of the lamps has put a card up, too. 4.5. That seems a bit mean. It's clapping so hard that its shade's come loose, though."])
+	await g.talk([["June", "(from the rail) Seven!"], ["June", "And a half."], "She's written it down. She's looking at it as if somebody else had.", "One of the lamps has put a card up, too. 4.5. That seems a bit mean. It's clapping so hard that its shade's come loose, though."])
 
 
 func _ask(_id: String) -> void:

@@ -317,7 +317,7 @@ func _home() -> void:
 
 func _deal(_id: String) -> void:
 	await g.talk([["The Host", "What a MOMENT! Now, Burt! You can KEEP what's behind the gold door! OR! You can have a FULL REFUND!"], ["The Host", "Plus postage!"], ["Burt", "Plus postage?"], "The cactuses lean in. You can hear them prickle."])
-	var i := await g.ask("You", "(Burt's looking at the money. He always takes the money.)", ["\"What's it worth, Burt?\"", "Stand on his foot.", "Say nothing. Hum the tune."])
+	var i := await g.ask("You", "Burt's looking at the money. He always takes the money.", ["\"What's it worth, Burt?\"", "Stand on his foot.", "Say nothing. Hum the tune."])
 	await g.talk([["Burt", ["It's worth... it's not worth anything. You couldn't give it away. It's just mine.", "OW. All right. ALL RIGHT.", "...He used to hum that. He was terrible at it."][i]], ["Burt", "Keep the money."], ["The Host", "I'm sorry, could you say that into my FACE?"], ["Burt", "KEEP THE MONEY!"]])
 	_clap()
 	Sound.play("win")

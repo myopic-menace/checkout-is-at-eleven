@@ -271,7 +271,7 @@ func _after_stray(w: String) -> void:
 
 func _after_card(w: String) -> void:
 	await g.talk([["You", "%s says it isn't anybody's birthday." % _whose()], [w, "..."], [w, "I look in the mailboxes. For the press. And if somebody hasn't had any mail for a really long time, it's their birthday."], ["You", "Who decides that?"], [w, "Me. I'm the editor."]])
-	var i := await g.ask("You", "(There's something you'd like to know.)", ["\"When's yours, Pim?\"", "\"Who does you?\""])
+	var i := await g.ask("You", "There's something you'd like to know.", ["\"When's yours, Pim?\"", "\"Who does you?\""])
 	await g.talk([[w, ["It was Tuesday. It's fine. I put it in the paper. Page nine.", "Nobody. I'd know my own writing."][i]], "You don't have a card. You've got a clean towel. You fold it over, and over again, and stand it up, and put a mint on top.", [w, "Is that a cake?"], "Pim holds it in both hands the whole way home, like something that might go out."])
 
 
