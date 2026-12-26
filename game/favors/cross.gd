@@ -260,64 +260,17 @@ class Stop extends Mini:
 				_honk = 1.0
 		if gone >= 1.0: end(best_yet(), 0.8)
 
-	func _car(at: Vector2, way: float, c: Color, i: int) -> void:
-		Small3.shade(self, at + Vector2(0, 34), 82, 14)
-		draw_rect(Rect2(at + Vector2(-78, -14), Vector2(156, 40)), c)
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-48, -14), at + Vector2(-34, -46), at + Vector2(34, -46), at + Vector2(50, -14)]), c.lightened(0.12))
-		draw_colored_polygon(PackedVector2Array([at + Vector2(-38, -16), at + Vector2(-28, -40), at + Vector2(28, -40), at + Vector2(38, -16)]), Color("bfe4f0"))
-		for x: float in [-46.0, 46.0]:
-			draw_circle(at + Vector2(x, 26), 17, Color("1c1a24"))
-			draw_circle(at + Vector2(x, 26), 7, Color("b8b8c4"))
-		draw_circle(at + Vector2(74 * way, 2), 7, Color("fff0b0"))
-		var q: Dictionary = cars[i]
-		var head := at + Vector2(6 * way, -24)
-		draw_circle(head, 11, [Color("e4b494"), Color("7a4e36")][i])
-		if q.calm > 0.0: # whatever they've gotten out
-			match int(q.n) % DOING.size():
-				0: draw_rect(Rect2(head + Vector2(12 * way - 11, -12), Vector2(22, 24)), Color("f0ece0"))
-				1: draw_colored_polygon(PackedVector2Array([head + Vector2(8 * way, 8), head + Vector2(28 * way, 8), head + Vector2(18 * way, -8)]), Color("e8c080"))
-				2: draw_string(Kit.title, at + Vector2(4, -58 - fmod(t * 16.0, 22.0)), "z z", HORIZONTAL_ALIGNMENT_LEFT, -1, 22, Color("fff6e0"))
-				3: draw_line(head + Vector2(8 * way, 10), head + Vector2(26 * way, -8), Color("d86a98"), 6)
-				_: draw_rect(Rect2(head + Vector2(12 * way - 10, -8), Vector2(20, 20)), Color("d8e8d0"))
-
 	func _draw() -> void:
 		frame("Stop", "Left or right: %s.  Hold the sign at them till they've found something to do." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
-		draw_rect(r, Color("b89a48"))
-		for i in 40: draw_circle(r.position + Vector2(fposmod(i * 173.0, 870.0), fposmod(i * 61.0, 430.0)), 2.5, Color("8a7a34"))
 		var road := Rect2(r.position + Vector2(0, 96), Vector2(876, 262))
-		draw_rect(road, Color("46444e"))
-		for i in 11: draw_rect(Rect2(road.position + Vector2(i * 80.0 + 16, 126), Vector2(44, 7)), Color("e8c860"))
 		var mid := r.get_center().x
 		var y := lerpf(r.position.y + 88, road.get_center().y + 4, clampf(gone, 0.0, 1.0))
-		draw_dashed_line(Vector2(mid, r.position.y + 70), Vector2(mid, road.get_center().y), Color(1, 1, 1, 0.25), 3, 9)
+		RealSets7.crossing(self, r, y)
 		for i in 2:
 			var way := 1.0 if i == 0 else -1.0
 			var x := mid - way * (128.0 + clampf(cars[i].far, 0.0, 1.0) * 212.0)
-			_car(Vector2(x, road.position.y + (190 if i == 0 else 74)), way, [Color("d8604a"), Color("4a8ab0")][i], i)
 			if cars[i].calm <= 0.0 and cars[i].held > 0.0: bar(Vector2(x - 40, road.position.y + (112 if i == 0 else -2)), 80, cars[i].held / NEED, UI.TEAL)
-		# it
-		Small3.shade(self, Vector2(mid, y + 20), 34, 9)
-		if hid <= 0.0:
-			draw_circle(Vector2(mid + sin(t * 1.4) * 2.0, y + 27), 10, Color("a8b868"))
-			for x: float in [-1.0, 1.0]:
-				for k: float in [-1.0, 1.0]: draw_circle(Vector2(mid + x * 26, y + k * 14 + sin(t * 3.0 + x * k) * 3.0), 8, Color("a8b868"))
-				draw_circle(Vector2(mid + x * 4, y + 31), 2, Color("241828"))
-		draw_circle(Vector2(mid, y), 27, Color("8a6438"))
-		for i in 6: draw_circle(Vector2(mid, y) + Vector2(cos(i * TAU / 6), sin(i * TAU / 6)) * 16, 6.5, Color("b88a50"))
-		draw_circle(Vector2(mid, y), 7, Color("b88a50"))
-		# you, and the sign
-		var foot := Vector2(mid + 84, road.end.y + 60) # the bit of road nobody uses
-		Small3.you(self, foot, 0.0, 0.0, Vector2.ZERO)
-		var hand := foot + Vector2(56 * side, -112)
-		draw_line(foot + Vector2(4, -100), hand + Vector2(0, 26), Small3.own("top").darkened(0.12), 12, true)
-		draw_line(hand + Vector2(0, 40), hand, Color("c89a60"), 7)
-		var oct := PackedVector2Array()
-		for i in 8: oct.append(hand + Vector2(0, -26) + Vector2.from_angle(PI / 8 + i * PI / 4) * 38)
-		draw_colored_polygon(oct, Color("d83a3a"))
-		oct.append(oct[0])
-		draw_polyline(oct, Color.WHITE, 4, true)
-		middle(hand + Vector2(0, -19), "STOP", 23, Color.WHITE, Kit.bold)
 		var words := said if said != "" else "Which way are they coming from? Both."
 		draw_rect(Rect2(r.position + Vector2(0, 0), Vector2(876, 46)), Color(0.06, 0.03, 0.12, 0.8))
 		middle(Vector2(mid, r.position.y + 31), words, 23, UI.TEXT)

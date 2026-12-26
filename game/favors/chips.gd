@@ -158,51 +158,9 @@ class Rock extends Mini:
 	func _draw() -> void:
 		frame("A7", "%s: push, when it's leaning away from you." % Controls.key("use") if slips < 3 else "Don't want it.")
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
-		draw_rect(r, Color("e8c890"))
-		for i in 7: draw_line(r.position + Vector2(0, 50 + i * 52), r.position + Vector2(876, 50 + i * 52), Color("d8b478"), 3)
-		draw_rect(Rect2(r.position + Vector2(0, 366), Vector2(876, 70)), Color("b8a8a0"))
 		var foot := Vector2(r.position.x + 540, r.position.y + 376)
-		Small3.shade(self, foot + Vector2(0, 8), 150, 12)
-		# it leans on whichever corner's down
 		var over := clampf(a, -1.2, 1.2) * 0.17
-		var pivot := foot + Vector2(100 if over > 0.0 else -100, 0)
-		draw_set_transform(pivot, over)
-		var o_ := foot - pivot
-		var box := Rect2(o_ + Vector2(-100, -310), Vector2(200, 310))
-		draw_rect(box, Color("a8342e"))
-		draw_rect(box, Color("7a201c"), false, 4)
-		draw_rect(Rect2(box.position + Vector2(12, 14), Vector2(176, 30)), Color("ffe0a0"))
-		draw_string(Kit.bold, box.position + Vector2(12, 38), "SNACKS", HORIZONTAL_ALIGNMENT_CENTER, 176, 24, Color("a8342e"))
-		var glass := Rect2(box.position + Vector2(14, 54), Vector2(134, 190))
-		draw_rect(glass, Color("24384a"))
-		for i in 9:
-			if i == 6: continue
-			draw_rect(Rect2(glass.position + Vector2(12 + (i % 3) * 41, 14 + (i / 3) * 60), Vector2(28, 36)), Color.from_hsv(fmod(i * 0.29, 1.0), 0.45, 0.5))
-		draw_rect(Rect2(box.position + Vector2(158, 84), Vector2(30, 62)), Color("2a2a30"))
-		draw_rect(Rect2(box.position + Vector2(24, 258), Vector2(124, 32)), Color("1a1416"))
-		var hang := glass.position + Vector2(36, 104 + slips * 9)
-		var swing := 0.5 - over * 2.6 + sin(t * 5.0) * 0.04 + slips * 0.2
-		if fell > 0.0:
-			var k := minf(1.0, fell * 2.4)
-			hang = hang.lerp(box.position + Vector2(76, 262), k * k)
-			swing = lerpf(swing, 1.57, k)
-		for q: Array in [[Rect2(-4, 0, 44, 58), "f0c030"], [Rect2(-4, 0, 44, 9), "d84a3a"], [Rect2(-4, 49, 44, 9), "d84a3a"], [Rect2(8, 20, 20, 16), "fff0b0"]]:
-			var c := PackedVector2Array()
-			for k: Vector2 in [Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]: c.append(hang + (q[0].position + q[0].size * k).rotated(swing))
-			draw_colored_polygon(c, Color(q[1]))
-		draw_rect(glass, Color(0.8, 0.95, 1.0, 0.10))
-		draw_set_transform(Vector2.ZERO)
-		# you
-		var at := Vector2(foot.x - 176, foot.y + 22)
-		if slips < 3 or push > 0.0:
-			Small3.you(self, at, 0.0, 0.05 + push * 0.5, Vector2(52 + push * 60, -104))
-		else: Small3.you(self, at, 0.0, -0.04, Vector2(26, -60 + sin(t * 3.0) * 3.0))
-		# everybody who isn't waiting for it
-		for i in 4:
-			var h := Vector2(r.position.x + 56 + i * 62, r.end.y - 76 - [0, 8, 3, 10][i] - (absf(sin(t * 6.0)) * 8.0 if i == 2 else 0.0))
-			draw_circle(h + Vector2(0, 40), 30, [Color("6a7a5a"), Color("4a6a9a"), Color("e8604a"), Color("7a4a9a")][i])
-			draw_circle(h, 21, [Color("e4b494"), Color("c89070"), Color("8a5a3e"), Color("d8a884")][i])
-			draw_arc(h, 20, PI, TAU, 12, [Color("d8d4cc"), Color("8a8480"), Color("241a18"), Color("3a8a7a")][i], 9)
+		RealSets7.machine(self, r, over, foot)
 		draw_rect(Rect2(r.position, Vector2(876, 46)), Color(0.06, 0.03, 0.12, 0.85))
 		middle(Vector2(r.get_center().x, r.position.y + 31), said if said != "" else "A gentle push gets it going.", 23, UI.TEXT)
 		# which way it's going
