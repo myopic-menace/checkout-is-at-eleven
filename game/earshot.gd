@@ -8,21 +8,30 @@ const FROM := [
 	["washer0", "wash", 9.0, -8.0, 1.0, true, false],
 	["vending", "mains", 6.0, -15.0, 1.3, false, false],
 	["sign", "mains", 9.0, -15.0, 1.0, false, true],
-	["cabinet", "bleeps", 7.0, -12.0, 1.0, true, false],
 	["needles", "needles", 6.0, -9.0, 1.0, true, false],
 	["pool", "lapping", 10.0, -8.0, 1.0, false, false],
 	["look", "gap", 13.0, -7.0, 1.0, false, false],
 ]
+## And what makes a noise wherever it's put, in a dream as well, without anybody saying so: [which sound, how far it carries, how loud, pitch].
+## Nothing goes in here that you'd go looking for because you heard it.
+const KINDS := {
+	"fridge": ["mains", 5.0, -13.0, 1.3], "x_fridge": ["mains", 5.0, -13.0, 1.3], "icebox": ["mains", 6.0, -12.0, 1.1], "m_traffic": ["mains", 6.0, -14.0, 1.6], "d_liftcage": ["mains", 5.0, -15.0, 0.8],
+	"arcade": ["bleeps", 7.0, -10.0, 1.0], "clock": ["tock", 6.0, -8.0, 1.0], "d_giantclock": ["tock", 12.0, -6.0, 0.6], "in_hood": ["sizzle", 10.0, -10.0, 0.95], "in_coffee": ["bubbles", 4.0, -12.0, 0.8], "fishtank": ["bubbles", 6.0, -10.0, 1.1],
+	"campfire": ["hearth", 8.0, -8.0, 1.0], "d_washer": ["wash", 8.0, -12.0, 0.8], "d_loco": ["boiler", 12.0, -8.0, 0.8], "d_carousel": ["boiler", 8.0, -11.0, 1.5], "projector": ["projector", 8.0, -8.0, 1.0],
+	"m_fountain": ["trickle", 13.0, -9.0, 1.0], "d_plughole": ["trickle", 8.0, -10.0, 0.65], "swing": ["sway", 8.0, -10.0, 1.0], "d_sails": ["sway", 14.0, -8.0, 0.6],
+}
 const JUKE := ["jukebox", 9.0, -5.0]
 
 static var _place: Place = null
 static var _here: Array = [] # what there is of it in this place
+static var _hums: Array = [] # and what hums by itself: [its line of KINDS, the thing, which room it's in]
+static var _many := -1 # how many there were, when that was made out
 
 
-## Every frame, and while you're talking as well: a washer doesn't stop to listen.
+## Every frame, and while you're talking as well: a washer doesn't stop to listen. A small game that's set somewhere else hasn't got a washer in it.
 static func listen(g: Game) -> void:
 	if Sound.quiet: return
-	hear(g.place, g.you.position, Sound.late, func(id: String, n: String, db: float, pitch: float) -> void: Sound.layer(id, n, db, pitch))
+	if not Ambience.elsewhere(g): hear(g.place, g.you.position, Sound.late, func(id: String, n: String, db: float, pitch: float) -> void: Sound.layer(id, n, db, pitch))
 	var k := juke(g.place, g.you.position)
 	if k <= 0.0 or Sound._playing == "": return # when the music's stopped, it's stopped for a reason
 	Sound.aside(minf(1.0, k * 1.6))
@@ -30,7 +39,7 @@ static func listen(g: Game) -> void:
 
 
 static func juke(p: Place, me: Vector3) -> float:
-	if not p.things.has(JUKE[0]) or p.room_of(p.things[JUKE[0]].at) != p.inside: return 0.0
+	if not p.sky or not p.things.has(JUKE[0]) or p.room_of(p.things[JUKE[0]].at) != p.inside: return 0.0
 	return near(me, p.things[JUKE[0]].at, JUKE[1])
 
 
@@ -38,14 +47,26 @@ static func juke(p: Place, me: Vector3) -> float:
 static func hear(p: Place, me: Vector3, night: bool, say: Callable) -> void:
 	if p != _place:
 		_place = p
-		_here = FROM.filter(func(q: Array) -> bool: return p.things.has(q[0]))
+		_many = -1
+		_here = FROM.filter(func(q: Array) -> bool: return p.things.has(q[0])) if p.sky else [] # a dream's got its own idea of what a pool is
+	if p.hums.size() != _many: # somebody's put another one down
+		_many = p.hums.size()
+		_hums = []
+		for n in p.hums:
+			if is_instance_valid(n): _hums.append([KINDS[n.get_meta("kind")], n, p.room_of(n.position + n.basis.z.normalized() * 0.3)]) # what's on a wall is in the room it looks out at
 	var best := {} # the nearest one, of each sound
 	for q: Array in _here:
 		if not p.things.has(q[0]) or q[6] and not night: continue
 		if q[5] and p.room_of(p.things[q[0]].at) != p.inside: continue
 		var k := near(me, p.things[q[0]].at, q[2])
-		if k > 0.0 and k > float(best.get(q[1], [0.0])[0]): best[q[1]] = [k, q]
-	for n: String in best: say.call("near_" + n, n, float(best[n][1][3]) + fades(best[n][0]) - (9.0 if p.inside >= 0 and not best[n][1][5] else 0.0), float(best[n][1][4]))
+		if k > 0.0 and k > float(best.get(q[1], [0.0])[0]): best[q[1]] = [k, q[3] - (9.0 if p.inside >= 0 and not q[5] else 0.0), q[4]]
+	for q: Array in _hums:
+		if q[2] != p.inside or not is_instance_valid(q[1]): continue
+		var n: Node3D = q[1]
+		if not n.visible or n.is_queued_for_deletion() or q[0][0] == "sizzle" and not p.things.has("@Bev"): continue # nobody leaves a pan on
+		var k := near(me, n.position, q[0][1])
+		if k > 0.0 and k > float(best.get(q[0][0], [0.0])[0]): best[q[0][0]] = [k, q[0][2], q[0][3]]
+	for n: String in best: say.call("near_" + n, n, float(best[n][1]) + fades(best[n][0]), float(best[n][2]))
 
 
 static func near(me: Vector3, at: Vector3, carries: float) -> float: return clampf(1.0 - Vector2(me.x - at.x, me.z - at.z).length() / carries, 0.0, 1.0)
