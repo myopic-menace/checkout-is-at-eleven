@@ -757,7 +757,7 @@ func hits(p: Vector3, r: float) -> bool:
 	for j in range(floori(p.z - r), floori(p.z + r) + 1):
 		for i in range(floori(p.x - r), floori(p.x + r) + 1):
 			for b: Array in blocks.get(Vector2i(i, j), []):
-				if b[1] is Node3D and b[1].has_meta("comes") and not b[1].visible: continue # it hasn't turned up yet
+				if is_instance_valid(b[1]) and b[1] is Node3D and b[1].has_meta("comes") and not b[1].visible: continue # it hasn't turned up yet
 				var q: Rect2 = b[0]
 				var c := Vector2(clampf(p.x, q.position.x, q.end.x), clampf(p.z, q.position.y, q.end.y))
 				if c.distance_squared_to(Vector2(p.x, p.z)) < r * r:
