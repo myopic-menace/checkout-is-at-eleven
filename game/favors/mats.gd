@@ -108,10 +108,10 @@ func _kit(id: String) -> void:
 func _down(id: String) -> void:
 	await g.talk(["You put it down. You get it straight. You stand back, so the house can see.", "The porch light comes on. Then there's one in the hall."])
 	Sound.play("key", -4.0)
+	g.postcard() # before it's saved, or stopping halfway in would lose it
 	got(id)
 	s.hem.settle()
 	await g.talk(["The lock turns over. It takes it a couple of tries. It's been a long time, and it's nervous.", "The door's open.", ["You", "Is it all right if I...?"], "You look down. The mat's already answered that."])
-	g.postcard()
 
 
 func news() -> Array:
