@@ -93,7 +93,7 @@ func says(step: String, who: String) -> Variant:
 
 func _meet(_id: String) -> void:
 	await g.talk(["It's behind the potted plant. The plant's in full flower. It wasn't, yesterday.", ["The Full Moon", "Are they looking?"], ["You", "Who?"], ["The Full Moon", "Everybody. They do. I come out, and they all go \"oh, look\". And I've only just got up. I've got a crease down one side."],
-		["The Full Moon", "I'm on every night, and I don't mind that. It's a steady job. It's just that I've never once been in. I don't know what goes on, of an evening. I see the windows lit up, and I go by."], ["You", "Mostly people sit down."], ["The Full Moon", "With each other?"]])
+		["The Full Moon", "I'm on every night, and I don't mind that. It's a steady job. It's just that I've never once been in. I don't know what goes on in the evenings. I see the windows lit up, and I go by."], ["You", "Mostly people sit down."], ["The Full Moon", "With each other?"]])
 	await g.talk([["The Full Moon", "I share a place. With the Sun. It's a lovely place. We've been in it for four billion years."], ["The Full Moon", "We haven't actually met."]])
 
 

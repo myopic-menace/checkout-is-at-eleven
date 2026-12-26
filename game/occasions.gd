@@ -192,7 +192,7 @@ func _table(q: Dictionary, k: String) -> void:
 	Sound.play("item")
 	var times := _times("sweet")
 	await b.g.talk(_say(["It's the same table. You keep it behind the ice machine, now. You know which leg to fold the napkin under." if times > 0 else "You find a table. You find a cloth, or a pillowcase. You've got a towel over one arm. You've always got a towel over one arm."], k, o))
-	var head := ["What's on the tray?", "It's gone quiet. It's a nice quiet, but it's quiet.", "They both ask for the bill, at the same time."]
+	var head := ["What's on the tray?", "It's gone quiet. It's a nice quiet, but it's quiet.", "They both ask for the check, at the same time."]
 	var three := [DISH, LIGHT, BILL]
 	if times % 2 == 1:
 		head = [head[0], "The ice machine drops its ice, all at once. Everybody jumps.", "There's a third chair at the table. There wasn't before."]
