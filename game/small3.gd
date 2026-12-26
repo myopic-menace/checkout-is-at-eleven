@@ -10,6 +10,12 @@ static func shade(m: CanvasItem, at: Vector2, w: float, h: float) -> void:
 	m.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
 
+## The dot for a round: nothing yet, right, or not.
+static func dot(went: Array, i: int) -> Color:
+	if i >= went.size(): return Color(1, 1, 1, 0.18)
+	return UI.TEAL if went[i] else Color("ff6a5a")
+
+
 ## From one color at the top to another at the bottom.
 static func sky(m: CanvasItem, r: Rect2, top: Color, low: Color) -> void:
 	m.draw_polygon(PackedVector2Array([r.position, r.position + Vector2(r.size.x, 0), r.end, r.position + Vector2(0, r.size.y)]), PackedColorArray([top, top, low, low]))
@@ -351,7 +357,7 @@ class Ease extends Mini:
 		for i in o.rounds.size():
 			var at := Vector2(r.position.x + 656 + i * 70, r.position.y + 372)
 			bar(at, 60, 1.0 if i < n else done if i == n else 0.0, UI.TEAL)
-		if shown > 0.0: middle(Vector2(r.position.x + 330, r.end.y - 22), said, 40, UI.PINK if hurt > 0.0 else UI.AMBER, Kit.title)
+		if shown > 0.0: stand_out(Vector2(r.position.x + 330, r.end.y - 22), said, 40, UI.PINK if hurt > 0.0 else UI.AMBER, Kit.title)
 
 	## Bronze, gone green, and it's been up there a long time. It comes down as it goes.
 	func _arm(r: Rect2, shake_: Vector2, all: float) -> void:
@@ -402,6 +408,7 @@ class Tone extends Mini:
 	var good := false
 	var again := false
 	var hits := 0
+	var went: Array = [] # how each of them went, once it's settled
 	var push := false
 
 	func party() -> Array: return ["star", Color("ffe08a")]
@@ -434,6 +441,7 @@ class Tone extends Mini:
 			hits += 1
 			said = o.get("yes", "Oh, that's good.")
 		else: said = "A bit much. Again?" if k > want[n] and not again else "A bit more than that. Again?" if not again else o.get("no", "Close enough. It's got feeling.")
+		if good or again: went.append(good)
 
 	func step(dt: float) -> void:
 		if robot: dt *= 8.0
@@ -477,7 +485,7 @@ class Tone extends Mini:
 			draw_circle(b + Vector2(290 * k, 0), 13, UI.TEXT)
 		text(b + Vector2(-2, 42), "softer", 20, UI.DIM)
 		text(b + Vector2(228, 42), "brighter", 20, UI.DIM)
-		for i in o.rounds.size(): draw_circle(r.position + Vector2(620 + (i - (o.rounds.size() - 1) / 2.0) * 34, 386), 10, UI.TEAL if i < n or i == n and pause > 0.0 and good else Color(1, 1, 1, 0.18))
+		for i in o.rounds.size(): draw_circle(r.position + Vector2(620 + (i - (o.rounds.size() - 1) / 2.0) * 34, 386), 10, Small3.dot(went, i))
 
 
 ## Knowing when. They lean in one at a time, and once everybody has, that's the moment. There's no needle: you watch the room. `rounds` is a list of words, `who` is "balloon" or "guest".
@@ -492,6 +500,7 @@ class Hush extends Mini:
 	var good := false
 	var again := false
 	var hits := 0
+	var went: Array = []
 	var laugh := 0.0
 
 	func party() -> Array: return ["paper", Color("ffb0c8")]
@@ -539,8 +548,10 @@ class Hush extends Mini:
 			said = o.get("yes", "Perfect.")
 			Sound.play("cheer" if n == o.rounds.size() - 1 else "win", -6.0)
 		else:
-			said = o.get("no", "Too soon.")
+			said = o.get("no", "Too soon.") if clock < last() + 0.2 else o.get("late", "Too late.")
 			Sound.play("bonk", -4.0)
+		if good or again: went.append(good)
+		if again and not good: said = o.get("then", said) # there isn't another go at that one
 
 	func step(dt: float) -> void:
 		if robot: dt *= 8.0
@@ -574,8 +585,8 @@ class Hush extends Mini:
 		draw_rect(Rect2(r.position + Vector2(90, 52), Vector2(696, 92)), Color(0.06, 0.03, 0.1, 0.78))
 		draw_colored_polygon(PackedVector2Array([c + Vector2(-16, 143), c + Vector2(16, 143), c + Vector2(0, 163)]), Color(0.06, 0.03, 0.1, 0.78))
 		para(Kit.ui, r.position + Vector2(110, 90), seen, HORIZONTAL_ALIGNMENT_CENTER, 656, 27, 2, UI.TEXT)
-		for i in o.rounds.size(): draw_circle(area.position + Vector2(850 - (o.rounds.size() - 1 - i) * 30, 34), 9, UI.TEAL if i < n or i == n and pause > 0.0 and good else Color(1, 1, 1, 0.18))
-		if pause > 0.0: stand_out(c + Vector2(0, 212), said, 40, UI.TEAL if good else Color("ff9a8a"), Kit.title)
+		for i in o.rounds.size(): draw_circle(area.position + Vector2(850 - (o.rounds.size() - 1 - i) * 30, 34), 9, Small3.dot(went, i))
+		if pause > 0.0: stand_out(c + Vector2(0, 212), said, mini(40, int(40 * 800.0 / Kit.title.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 40).x)), UI.TEAL if good else Color("ff9a8a"), Kit.title)
 
 
 ## Long ones and short ones. A horn says it, and you say it back, for as long as it did. `who` is who's got each go, and `rounds` how many there are in it.

@@ -66,4 +66,4 @@ func _draw() -> void:
 	var near := clampf(1.0 - turn_off() / 0.9, 0.0, 1.0) # it swells as it comes up to the turn
 	draw_arc(c + Vector2(0, 58), 14 + near * 12, 0, TAU, 28, UI.AMBER if near > 0.4 else Color(1, 1, 1, 0.35), 3 + near * 4)
 	for i in all: draw_circle(area.position + Vector2(area.size.x - 40 - (all - 1 - i) * 30, 40), 9, UI.AMBER if i < n else Color(1, 1, 1, 0.18))
-	if said != "": stand_out(Vector2(a.get_center().x, a.end.y - 22), said, 24, UI.PINK if bad > 0.0 else UI.TEXT)
+	if said != "": strip(Vector2(a.get_center().x, a.end.y - 21), said, 24, UI.PINK if bad > 0.0 else UI.TEXT)

@@ -311,7 +311,7 @@ class Nod extends Mini:
 			if down > 2.0: draw_polyline(edge, Color("3a2438"), 5.0)
 		var words := "...and there's nothing to count, and it's lovely..." if gone > 0.7 else "Somebody puts a hoof on your knee." if gone > 0.0 else _was
 		middle(Vector2(far, size.y - 112), words, 30, UI.TEXT)
-		middle(Vector2(far, size.y - 66), "Don't nod off. Count them as they go over: %s" % Controls.key("use"), 21, UI.TEAL)
+		strip(Vector2(far, size.y - 66), "Don't nod off. Count them as they go over: %s" % Controls.key("use"), 21, UI.TEAL)
 
 
 func _count(_id: String) -> void:

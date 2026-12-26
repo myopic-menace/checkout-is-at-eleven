@@ -170,7 +170,7 @@ class Basket extends Mini:
 		if e is InputEventMouseMotion: x = clampf(e.position.x - area.get_center().x, -380, 380)
 
 	func _draw() -> void:
-		frame(o.get("head", "Catch them"), "Move the basket: %s" % Controls.key("move"))
+		frame(o.get("head", "Catch them"), "Move the basket: %s.  Not the ones with a price on." % Controls.key("move"))
 		RealSets3.orchard(self, Rect2(area.position + Vector2(2, 58), Vector2(876, 440)))
 		draw_rect(Rect2(area.position + Vector2(2, 2), Vector2(876, 56)), Color("1a1022"))
 		text(area.position + Vector2(24, 44), o.get("head", "Catch them"), 38, UI.PINK, Kit.neon)
@@ -246,7 +246,7 @@ class Chop extends Mini:
 		RealSets3.kitchen(self, Rect2(area.position + Vector2(2, 62), Vector2(876, 436)))
 		var spot := Vector2(c.x - 180, area.position.y + 300)
 		for q: float in [-1.0, 1.0]: draw_line(spot + Vector2(q * 50, -46), spot + Vector2(q * 50, 62), Color(1, 1, 1, 0.55), 3) # under the knife's between these
-		stand_out(area.position + Vector2(300, 462), said, 26, UI.PINK if run < 4 else UI.TEAL, Kit.bold)
+		if said != "": strip(area.position + Vector2(300, 462), said, 26, UI.PINK if run < 1 else UI.TEAL, Kit.bold)
 		text(area.position + Vector2(730, 40), "%d of %d" % [good, notes.size()], 26, UI.AMBER, Kit.bold)
 
 

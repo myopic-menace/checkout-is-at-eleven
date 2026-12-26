@@ -371,7 +371,7 @@ class Up extends Mini:
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color("0c1030"))
 		for i in 6: draw_rect(Rect2(0, size.y * (0.4 + i * 0.1), size.x, size.y * 0.1 + 1), Color("0c1030").lerp(Color("3a2a5a"), (i + 1) / 6.0))
-		for i in 130: draw_circle(Vector2(fposmod(i * 271.3, size.x), fposmod(i * 97.7, size.y * 0.82)), 1.0 + i % 3 * 0.7, Color(1, 0.95, 0.85, 0.35 + 0.3 * sin(t * 1.4 + i)))
+		for i in 130: draw_circle(Vector2(fposmod(i * 0.6180, 1.0) * size.x, fposmod(i * i * 0.7549 + i * 0.31, 1.0) * size.y * 0.82), 1.0 + i % 3 * 0.7, Color(1, 0.95, 0.85, 0.35 + 0.3 * sin(t * 1.4 + i)))
 		var k := clear_ / TIMES
 		draw_arc(Vector2(size.x / 2, size.y * 1.35), size.y * 1.28, PI * 1.12, PI * 1.36, 60, Color(1, 1, 1, 0.12 * k), size.y * 0.05, true) # where the glass catches the light
 		draw_arc(Vector2(size.x / 2, size.y * 1.35), size.y * 1.24, PI * 1.39, PI * 1.43, 20, Color(1, 1, 1, 0.12 * k), size.y * 0.05, true)
