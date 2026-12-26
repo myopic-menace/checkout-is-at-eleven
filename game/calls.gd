@@ -109,7 +109,7 @@ const EVE := {
 	10: {"Gil": [[["Gil", "I'm in 8. I'm paying full price. I haggled, and I lost. I was up against myself."], ["Gil", "I've put in a turnstile. You've got to have a turnstile."]], [["Gil", "You know what I got for free, once? No. Nor do I. I'd remember."]]],
 		"Dr. Lindqvist": [[["Dr. Lindqvist", "I am sleeping in 4. I will be the machine, and also the patient. I have asked myself for silence."], ["Dr. Lindqvist", "I have not studied for it. I do not know why I say this. There is nothing to study."]], [["Dr. Lindqvist", "Eleven years I have watched people sleep. Do you know who has watched me? I have checked. It is nobody."]]]},
 	11: {"Mae": [[["Mae", "6. Tonight."], "She thinks about whether that's everything.", ["Mae", "It's got a window box."]], [["Mae", "Onions are easy. You know where you are, with crying, if it's onions."]]],
-		"Bev": [[["Bev", "I'm just going to pop in on 7, hon. See if it needs anything."], ["You", "It's empty."], ["Bev", "Then it'll need topping up."]], [["Bev", "I haven't sat down since 1994. I leaned, once."]]]},
+		"Bev": [[["Bev", "I'm just going to pop in on 7, hon. See if it needs anything."], ["You", "It's empty."], ["Bev", "Then it'll need topping up."]], [["Bev", "I haven't sat down since 2000. I leaned, once."]]]},
 	12: {"Pim": [[["Pim", "I'm doing an undercover. In Room 2. I'm going under the covers. Get it? You can't tell anyone."], ["Pim", "I've told Bev. And Nell. And it's in the paper."]], [["Pim", "What if you go to sleep, and there's news?"]]],
 		"Nell": [[["Nell", "Maureen's put me in 3, sugar. I said, who'll do the lines? She said they're all asleep, Nell. I said, that's when they call."]], [["Nell", "I can put anybody through to anybody. I've just never had anybody ask who's calling."]]]},
 	13: {"Kit": [[["Kit", "I'm trying Room 1. I've brought a few things, to make it feel like mine."], "There are nine boxes.", ["Kit", "Just the essentials."]], [["Kit", "If I'd sold it all, I wouldn't have anything to remember. If I don't sell it, I can't pay for the shelves."]]],
@@ -179,7 +179,7 @@ func tick(dt: float) -> void:
 	if waiting() == 0: return
 	if not G.did("rang_%d" % G.day):
 		G.done("rang_%d" % G.day)
-		g.ui.toast("The telephone in the lot's ringing", "It's across from the lobby.", UI.PINK)
+		g.ui.toast("The telephone in the lot's ringing", "By the diner.", UI.PINK)
 	var far := g.you.position.distance_to(AT)
 	if far < 22.0: Sound.play("ring", -6.0 - far * 0.8)
 	var n: Node3D = g.place.things["payphone"].node if g.place.things.has("payphone") else null

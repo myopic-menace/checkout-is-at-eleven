@@ -139,6 +139,8 @@ func bed(x: float, z: float, turn := 0.0, c := "d85a6a", hidden := false) -> voi
 	var n := add("bed", x, z, turn, {"c": c}, {"id": "bed", "name": "The bed", "s": 1.35, "free": true})
 	p.things["bed"].reach = 2.0
 	n.visible = not hidden
+	n.set_meta("comes", true)
+	p.block(n.position, (n.get_meta("size") as Vector3) * 1.35 * 0.8, turn, n) # nobody walks through a bed, once it's there
 
 
 func at(id: String) -> Vector3: return p.things[id].at if p.things.has(id) else Vector3.ZERO
