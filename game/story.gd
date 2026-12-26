@@ -592,7 +592,7 @@ func _pink(but: String) -> void:
 	var best := INF
 	var was := _pinned
 	_pinned = ""
-	for id: String in town.errands() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
+	for id: String in town.errands_now() + between.errands() + (cabins.doors() if fixup.quiet() and g.you.position.z > 35.0 else []):
 		if not g.place.things.has(id) or id == but: continue
 		var at: Vector3 = g.place.things[id].at
 		if g.ui.target != null and Vector2(at.x - g.ui.target.x, at.z - g.ui.target.z).length() < 3.0: continue

@@ -217,6 +217,17 @@ func names() -> Array: return PLACES + s.rounds.loose.names()
 func errands() -> Array: return jobs().map(func(q: Dictionary) -> String: return q.at)
 
 
+var _asked := -1
+var _errands: Array = []
+
+## The same, for what wants to know every frame. It's only gone through once in each.
+func errands_now() -> Array:
+	if _asked != Engine.get_process_frames():
+		_asked = Engine.get_process_frames()
+		_errands = errands()
+	return _errands
+
+
 ## Everything that could be done that isn't the story. "at" is who it's for, and "goal" is what goes in the corner if it's picked in the notes.
 func jobs() -> Array:
 	var out := []

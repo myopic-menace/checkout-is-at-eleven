@@ -1311,7 +1311,7 @@ func _reach(dt := 0.0) -> void:
 	if busy > 0 or aloft or ui.over.get_child_count() > 0: _pressed = 0.0
 	if busy == 0 and not aloft:
 		var best := 90.0
-		var jobs: Array = story.town.errands() if G.place == "town" else []
+		var jobs: Array = story.town.errands_now() if G.place == "town" else []
 		for id: String in place.things:
 			var d := _in_reach(id)
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first

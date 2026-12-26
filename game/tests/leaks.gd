@@ -4,7 +4,7 @@ extends "res://tests/old.gd"
 ## godot --headless --fixed-fps 60 --path game res://tests/leaks.tscn -- [--part=0/4]
 
 ## What's told apart by a number that's new every time, or put together again as soon as it's looked at: they're allowed to be different.
-const OWN := ["story._pinned", "story.starts", "story.goes", "nights._first", "nights._dressed", "rounds._things", "rounds.chase", "loose._sig", "unlike._shown", "loose._mine", "cats._dream", "cats._day"]
+const OWN := ["town._asked", "story._pinned", "story.starts", "story.goes", "nights._first", "nights._dressed", "rounds._things", "rounds.chase", "loose._sig", "unlike._shown", "loose._mine", "cats._dream", "cats._day"]
 const TOWN := ["town", "strays", "between", "loose", "unlike", "cats"] # what's in town stays as it was while you're in a dream, and nobody sees it
 const SOME := 16 # frames to stand still for, before looking
 var first := {}
