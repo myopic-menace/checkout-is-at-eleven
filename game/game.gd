@@ -1031,6 +1031,7 @@ func _process(dt: float) -> void:
 		_going = Vector3.ZERO
 		if you.speed > 0.0 and riding == null: you.speed = 0.0
 	_nobody_left(dt)
+	ui.out_of_the_way(playing and busy == 0 and you.speed > 0.5 and ui.over.get_child_count() == 0, dt)
 	story.tick(dt)
 	_carry(dt)
 	place.tick(dt, you.position)

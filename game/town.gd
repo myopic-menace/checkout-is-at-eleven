@@ -55,8 +55,8 @@ func build() -> Place:
 	p.hole(93, 0, 7, 80)
 	# the motel: an L, one storey, every door outside
 	var wall := {"c": "ecd09a", "p": 13, "rc": "9a3a34", "roof": "flat"}
-	p.house("wing", 12, 7, 35, 6, wall)
-	p.house("side", 6, 13, 6, 20, wall)
+	p.house("wing", 12, 7, 35, 6, wall.merged({"lit": [15, 16, 25, 26, 30, 31, 40, 41]}))
+	p.house("side", 6, 13, 6, 20, wall.merged({"lit": [16, 17, 26, 27, 31, 32]}))
 	var carpet := Color("8a6a5a")
 	for i in 7: p.room("wing", "r%d" % i, 12 + i * 5, 7, 5, 6, carpet, 4, Color("c8a0a0"), 8)
 	for i in 4: p.room("side", "s%d" % i, 6, 13 + i * 5, 6, 5, carpet, 4, Color("a0b0c8"), 8)
@@ -64,7 +64,7 @@ func build() -> Place:
 	for i in 7: _room(numbers[i], 13 + i * 5, 13, 0)
 	for i in 4: _room(4 - i, 12, 14 + i * 5, 1)
 	# the lobby, with your room at the back
-	p.house("lobby", 50, 4, 12, 14, {"c": "e8c088", "p": 13, "rc": "9a3a34", "roof": "flat"})
+	p.house("lobby", 50, 4, 12, 14, {"lit": true, "c": "e8c088", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("lobby", "Lobby", 50, 10, 12, 8, Color("8a3038"), 4, Color("2f6a64"), 17)
 	p.room("lobby", "Room 0", 50, 4, 6, 6, Color("6a4a5a"), 4, Color("e0c0a0"), 8)
 	p.room("lobby", "Office", 56, 4, 6, 6, Color("6a5040"), 1, Color("8a9a80"), 17)
@@ -87,22 +87,22 @@ func build() -> Place:
 	add("rug", 53.0, 7.6, 0); add("bulb", 53, 7.4, 0, {"lc": "ffc890", "e": 1.6, "r": 6.0}, {"y": 2.3})
 	add("shelf", 53.35, 4.3, 0, {}, {"id": "shelf", "name": "Your shelf"})
 	# the laundry
-	p.house("laundry", 65, 8, 9, 9, {"c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
+	p.house("laundry", 65, 8, 9, 9, {"lit": true, "c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
 	p.room("laundry", "Laundry", 65, 8, 9, 9, Color("c8c090"), 5, Color("4a9080"), 13)
 	p.door(68, 17, 0, {"c": "2a7a72"}); p.window(70, 17, 0, 3)
 	for i in 4: p.put("washer", 66.4 + i * 1.3, 8.8, 0, {}, {"id": "washer%d" % i, "name": "Washer %d" % (i + 1), "look": ["It's going around. There's nobody's laundry in it.", "MITTENS ONLY, says a sign in Walt's handwriting. It isn't an instruction. It's a complaint.", "This one's just a window. There's a sea on the other side.", "Out of order. It says so. It says so every eleven minutes."][i]})
 	p.put("table", 70.6, 12.6, 0, {}, {"solid": true}); add("laundry", 70.4, 12.6, 0, {}, {"y": 0.75}); add("laundry", 66.4, 14.6, 40); add("d_line", 69.6, 10.4, 0, {}, {"s": 0.45})
-	add("tube", 69.5, 12.5, 0, {"lc": "f0ffe0", "e": 1.6, "r": 8.0}, {"y": 2.4})
+	add("ceiling", 69.5, 12.5, 0, {"lc": "f0ffe0", "e": 1.6, "r": 8.0}, {"y": 2.4})
 	# the sleep clinic
-	p.house("clinic", 77, 9, 10, 8, {"c": "d8e0e0", "p": 9, "rc": "5a7a88", "roof": "flat"})
+	p.house("clinic", 77, 9, 10, 8, {"lit": true, "c": "d8e0e0", "p": 9, "rc": "5a7a88", "roof": "flat"})
 	p.room("clinic", "Clinic", 77, 9, 10, 8, Color("a8b8b8"), 14, Color("b0c8d0"), 14)
 	p.door(80, 17, 0, {"c": "4a7a90"}); p.window(82, 17, 0, 3)
 	p.put("bed", 78.6, 10.4, 0, {"c": "8ab0e0"}, {"solid": true}); p.put("monitors", 81.4, 9.8, 0, {}, {"id": "needles", "name": "The machine", "look": "Eight needles, all drawing the same slow hill. She says it isn't plugged into anybody."})
 	p.put("desk", 85.0, 10.6, 0, {}, {"solid": true}); p.put("filing", 86.4, 13.4, 270, {}, {"solid": true}); add("chart", 83.4, 9.1, 0)
-	add("tube", 82, 13, 0, {"lc": "e0f4ff", "e": 1.7, "r": 8.0}, {"y": 2.4})
+	add("ceiling", 82, 13, 0, {"lc": "e0f4ff", "e": 1.7, "r": 8.0}, {"y": 2.4})
 	add("sign", 79.0, 18.0, 0, {"t": "SLEEP\nCLINIC", "w": 2.1, "h": 1.25}, {"solid": true})
 	# Main Street
-	p.house("diner", 57, 25, 15, 11, {"c": "2f8a80", "p": 13, "rc": "c8c0b8", "roof": "flat"})
+	p.house("diner", 57, 25, 15, 11, {"lit": true, "c": "2f8a80", "p": 13, "rc": "c8c0b8", "roof": "flat"})
 	p.room("diner", "Diner", 57, 25, 15, 11, Color("e8e0d0"), 5, Color("e0a080"), 13)
 	p.door(64, 36, 0, {"c": "c83a3a"}); p.window(58, 36, 0, 5); p.window(66, 36, 0, 5); p.window(72, 28, 1, 6)
 	for i in 6: p.put("bar", 60.0 + i * 1.5, 28.4, 0, {}, {"solid": true})
@@ -115,7 +115,7 @@ func build() -> Place:
 	for q: Array in [[60, 31], [65, 31], [70, 31]]: add("bulb", q[0], q[1], 0, {"lc": "ffd090", "e": 1.8, "r": 7.5}, {"y": 2.3})
 	add("neon", 73.4, 36.8, 0, {"t": "DINER", "c": "ff5a7a"}, {"y": 1.4}); add("bulb", 73.4, 38.0, 0, {"lc": "ff6a8a", "e": 2.6, "r": 7.0}, {"y": 2.8})
 	for i in 12: _fog.append(add("d_steam", 97.0 + (i % 3) * 1.4, 3.0 + i * 6.6, i * 40, {}, {"y": -1.0, "s": 1.7}))
-	p.house("shop", 75, 26, 11, 10, {"c": "b8604a", "p": 2, "rc": "6a4a44", "roof": "flat"})
+	p.house("shop", 75, 26, 11, 10, {"lit": true, "c": "b8604a", "p": 2, "rc": "6a4a44", "roof": "flat"})
 	p.room("shop", "Gift shop", 75, 26, 11, 10, Color("8a5a3a"), 1, Color("4a9088"), 13)
 	p.door(80, 36, 0, {"c": "2a6a5a"}); p.window(76, 36, 0, 3); p.window(82, 36, 0, 3)
 	for i in 3: p.put("bigshelf", 77.4 + i * 3.0, 26.8, 0, {}, {"solid": true})
@@ -172,7 +172,9 @@ func build() -> Place:
 	_lost()
 	s.rounds.season.shelf(p)
 	s.rounds.again.wall(p)
+	StreetProps.lay(self)
 	p.finish()
+	p.add_child(Breeze.new(g, p))
 	return p
 
 

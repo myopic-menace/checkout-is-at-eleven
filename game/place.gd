@@ -253,9 +253,8 @@ func lock(id: String, why: String) -> void:
 ## Puts a prop down. Options: id, name, look (makes it something to use), y, free (does not block), s (size).
 func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:
 	var up := float(use.get("y", 0.0))
-	if kind == "bulb" and up >= 1.0: # it's the light that's up there. The bulb hangs from the ceiling, if there is one
-		if x >= 0 and z >= 0 and x < w and z < d and room_at[int(z) * w + int(x)] >= 0: put("hangbulb", x, z)
-		kind = "tube"
+	if kind == "bulb" and up >= 1.0: # it's the light that's up there, and it's a proper lamp if there's a ceiling
+		kind = "ceiling" if x >= 0 and z >= 0 and x < w and z < d and room_at[int(z) * w + int(x)] >= 0 else "tube"
 		up -= 0.15
 	var n := Kit.prop(kind, o)
 	n.set_meta("kind", kind)
@@ -422,6 +421,7 @@ func finish() -> void:
 		_make_beyond()
 	for id: String in houses:
 		_make_house(id)
+		_shine(id)
 	for k: Vector3i in edges:
 		var e: Dictionary = edges[k]
 		if e.kind != "door":
@@ -674,6 +674,34 @@ func _make_house(id: String) -> void:
 		h.roof = n
 
 
+## Whether there's a light on in this window after dark. A house has "lit": true, or which of its windows, by how far along they start.
+func lit(k: Vector3i, h: Dictionary) -> bool:
+	var l: Variant = h.o.get("lit", false)
+	return l is bool and l or l is Array and (k.x if k.z == 0 else k.y) in l
+
+
+## And what comes out of them, onto the ground: one lamp for every three windows or so.
+func _shine(id: String) -> void:
+	var h: Dictionary = houses[id]
+	if not h.o.has("lit"): return
+	for k: Vector3i in edges:
+		if edges[k].house != id or edges[k].kind != "window" or not lit(k, h): continue
+		var on := Vector3i(1, 0, 0) if k.z == 0 else Vector3i(0, 1, 0)
+		var n := 0 # which one of a row it is
+		var many := 1
+		while edges.get(k - on * (n + 1), {}).get("kind", "") == "window": n += 1
+		while edges.get(k + on * many, {}).get("kind", "") == "window": many += 1
+		many += n
+		if n % 3 != (1 if many > 1 else 0): continue
+		var r: Rect2i = h.rect
+		var out := 1.0 if (k.y if k.z == 0 else k.x) > (r.position.y if k.z == 0 else r.position.x) else -1.0
+		var q := Node3D.new() # the lamp's shown and hidden by the hour, so this is what goes when the house is opened up
+		q.position = Vector3(k.x, 1.35, k.y) + (Vector3(0.5 if many != 2 else 0.0, 0, out * 0.75) if k.z == 0 else Vector3(out * 0.75, 0, 0.5 if many != 2 else 0.0))
+		q.add_child(Kit.lamp(Vector3.ZERO, Color("ffa850"), 2.0, 4.0))
+		add_child(q)
+		_outdoors.append([q, id])
+
+
 func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
 	var e: Dictionary = edges[k]
 	var front := _side(k, true, h)
@@ -738,9 +766,10 @@ func _make_wall(m: Kit.Mesher, k: Vector3i, h: Dictionary, tall: float) -> void:
 			m.quad(p1 + lo + in_, p2 + lo + in_, p2 + hi + in_, p1 + hi + in_, ((back if indoors else front)[0] as Color).darkened(0.1), 0)
 	if e.kind == "window" and tall > 2.0:
 		var mid := a + along * 0.5
+		var home := lit(k, h)
 		var frame := Color("d8d2c2") if h.o.get("roof", "") != "none" else Color("c9c2d6")
 		var s1 := Vector3(1, 0, 0) if k.z == 0 else Vector3(0, 0, 1)
-		m.box(mid + Vector3(0, 1.47, 0), s1 * 1.0 + Vector3(0, 1.05, 0) + out * 0.03, Color("5f7f92"), 0, 0.12)
+		m.box(mid + Vector3(0, 1.47, 0), s1 * 1.0 + Vector3(0, 1.05, 0) + out * 0.03, Color("5f7f92"), 27 if home else 0, 1.15 if home else 0.12)
 		m.box(mid + Vector3(0, 1.47, 0), s1 * 0.05 + Vector3(0, 1.05, 0) + out * 0.1, frame)
 		m.box(mid + Vector3(0, 1.5, 0), s1 * 1.0 + Vector3(0, 0.05, 0) + out * 0.1, frame)
 		m.box(mid + Vector3(0, 0.96, 0), s1 * 1.1 + Vector3(0, 0.06, 0) + out * 0.24, frame)
