@@ -118,10 +118,13 @@ static func _road(t: Town) -> void:
 	for i in 4: t.add("st_stop", 14.9, 22.6 + i * 3.2)
 	# the road
 	t.add("st_dashes", 0, 41.0, 0, {"w": 93.0})
+	t.add("st_dashes", 0, 72.0, 0, {"w": 93.0})
+	t.add("st_joints", 0.6, 69, 0, {"w": 92.0})
 	for q: Array in [[0, 24], [24, 24], [48, 24], [72, 21]]:
 		for z: float in [38.3, 43.7]: t.add("st_line", q[0], z, 0, {"w": float(q[1]), "d": 0.09, "n": q[0] + int(z)})
 	t.add("st_cross", 64.5, 38.75)
-	for q: Array in [[0, 24, 37.93], [32, 61, 37.93], [0, 93, 44.07]]: t.add("st_curb", q[0], q[2], 0, {"w": float(q[1])})
+	for q: Array in [[0, 24, 37.93], [32, 61, 37.93], [0, 48, 44.07], [51, 29, 44.07], [82, 11, 44.07], [0, 93, 69.93]]: # with a gap for the lanes down to Hem Street
+		t.add("st_curb", q[0], q[2], 0, {"w": float(q[1])})
 	t.add("st_joints", 48.6, 37, 0, {"w": 41.0})
 	t.add("st_joints", 48.6, 19, 0, {"w": 40.0, "gap": 2.0})
 	t.add("st_joints", 13, 13.5, 0, {"w": 34.0, "gap": 2.0, "d": 0.98})

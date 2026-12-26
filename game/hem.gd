@@ -91,7 +91,7 @@ func _house(p: Place, i: int) -> void:
 	var name_ := "No. %d" % (i + 1)
 	var dark: bool = i == 7 or i == 3 and not moved_in()
 	p.ground(x - 1, TOP + 5, int(q.w) + 2, 3, Color("7a8a3c"), 6)
-	p.house(id, x, TOP, q.w, 5, {"c": q.c, "p": 9, "rc": q.rc, "chimney": i % 3 == 1})
+	p.house(id, x, TOP, q.w, 5, {"c": q.c, "p": 9, "rc": q.rc, "chimney": i % 3 == 1, "lit": not dark})
 	p.room(id, name_, x, TOP, q.w, 5, Color("8a6a4a"), 1, [Color("c8b890"), Color("e0c0b8"), Color("c0b080"), Color("a8b0c0")][i % 4], 8)
 	p.ground(x + 3, TOP + 5, 1, 3, Color("b8a890"), 12)
 	p.door(x + 3, TOP + 5, 0, {"c": q.door, "lock": "" if i == 0 else "shut", "id": id, "name": "%s, %s" % [name_, q.who] if q.who != "" else name_, "look": "" if i == 0 else "."})
