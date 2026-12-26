@@ -573,3 +573,124 @@ static func _over(real: Real) -> void:
 		var l := Kit.show(Kit.Mesher.new().bar(Vector3.ZERO, Vector3(0, -26 * u, 0), 4 * u, ink, 0, 0, 8).done())
 		s.add_child(l)
 		l.position = Vector3((-22 + (i / 2) * 42) * u, -22 * u, (0.12 if i % 2 else -0.12))
+
+
+# ---------------------------------------------------------------- two hills (dime.gd)
+
+const FAR_OFF := 0.01 # to a dot of the valley, whatever it's looked at through
+
+static func valley(m: Dime, r: Rect2) -> void:
+	var z := 0.75 if m.o.has("far") else 0.44 if m.o.has("all") else 1.6
+	var eye := Vector2(810, 540) if m.o.has("far") else Vector2(1070, 580) if m.o.has("all") else m.at
+	var real := Real.of(m, 0.0, FAR_OFF / z, _valley_.bind(m))
+	var u := FAR_OFF
+	var step := Dime.CELL / 4.0
+	var know: float = clampf((m.t - 0.8) / 2.8, 0.0, 1.0) if m.o.has("all") else 0.0 # it goes across like somebody pulling a cover straight
+	var y0 := m.top(0.0)
+	for i in 136: # it's all of it breathing, so it's all of it moving
+		var y1 := m.top((i + 1) * step)
+		var s: MeshInstance3D = real.parts["strip%d" % i]
+		s.transform = Transform3D(Basis(Vector3(1, (y0 - y1) / step, 0), Vector3.UP, Vector3.BACK), Vector3(i * step * u, -y0 * u, 0))
+		if know > 0.0: s.mesh = real.parts["%s%d" % ["cloth" if i / 4 < know * 35.0 else "rock", i]]
+		y0 = y1
+	var lean := m.breath() * (0.3 if m.o.has("all") else 0.07)
+	for q: Array in real.parts.pines:
+		q[0].position = Vector3(q[1] * u, -(m.top(q[1]) + q[2]) * u, q[2] / 62.0 * 0.25 + 0.16)
+		q[0].rotation.z = -lean
+	for q: Array in real.parts.homes: q[0].position = Vector3(q[1] * u, -(m.top(q[1]) + q[2]) * u, 0.3 + q[2] * 0.012)
+	for i in 16:
+		var k := fposmod(i / 16.0 + m.t * 0.045, 1.0)
+		var p: Node3D = real.parts["puff%d" % i]
+		p.position = Vector3((1905 + sin(i * 2.4) * (30 + k * 90)) * u, -(720 - k * 330) * u, -0.6 - i * 0.05)
+		p.scale = Vector3.ONE * (0.26 + k * 0.44) * smoothstep(1.0, 0.72, k)
+	var goat: Node3D = real.parts.goat
+	goat.visible = not m.o.has("far") and (m.o.has("all") or m.seen.size() >= 2)
+	if goat.visible: # it's only just wandered up
+		var trot := 0.0 if m.o.has("all") or m.seen.has("goat") else maxf(0.0, 1.0 - (m.t - float(m.seen.values().max())) / 2.6)
+		goat.position = Vector3((812 - trot * 60.0) * u, -m.top(812 - trot * 60.0) * u, 0.1)
+		goat.rotation.z = sin(m.t * 14.0) * 0.06 * float(trot > 0.0)
+	real.put(r, r.get_center() - eye * z)
+
+
+static func _valley_(real: Real, m: Dime) -> void:
+	var u := FAR_OFF
+	var day: bool = m.o.has("far") and G.hour < 18.0 # the other two are only ever at sundown
+	real.sun.rotation_degrees = Vector3(-34, -46, 0)
+	real.sun.light_color = Color("fff0d8") if day else Color("ffb888")
+	real.sun.light_energy = 1.0
+	real.parts.env.ambient_light_color = Color("a8b4d0") if day else Color("a080b0")
+	real.parts.env.ambient_light_energy = 0.72
+	var b := Kit.Mesher.new()
+	for i in 30: b.box(Vector3(11.0, -(i * 26 - 60) * u, -12.0), Vector3(40, 0.27, 0.05), Color("5a9ad0" if day else "3a3070").lerp(Color("f4e4c0" if day else "f49a68"), clampf(i / 25.0, 0.0, 1.0)), 0, 0.75)
+	b.box(Vector3(11.0, -11.0, -12.0), Vector3(40, 7.0, 0.05), Color("f4e4c0" if day else "f49a68"), 0, 0.75)
+	if not day: for i in 60: b.ball(Vector3(fposmod(sin(i * 12.99) * 4375.0, 23.0), 0.6 - fposmod(sin(i * 78.2) * 4375.0, 3.6), -11.8), Vector3.ONE * (0.016 + 0.008 * (i % 3)), Color("fff2d8"), 0, 0.9, 4, 6)
+	b.ball(Vector3(16.6, -3.3, -11.7), Vector3(0.36, 0.36, 0.05), Color("fff4d8"), 0, 1.2, 10, 20)
+	for i in 16: b.ball(Vector3(i * 1.6 - 1.0, -6.9, -11.0 + (i % 2)), Vector3(1.5, 0.9 + 0.5 * absf(sin(i * 2.7)), 0.5), Color("9ab0c0" if day else "a05a70").lightened(0.05 * (i % 3)), 0, 0.2, 7, 14)
+	b.box(Vector3(19.31, -9.9, -0.4), Vector3(1.24, 7.0, 0.2), Color("1c1430")).box(Vector3(21.9, -9.75, 0.2), Vector3(4.0, 7.0, 0.6), Color("6a3a54"))
+	real.add(b).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var step := Dime.CELL / 4.0
+	for i in 136:
+		var x := i * step
+		var tip := clampf((m.top(x + step) - m.top(x)) / step, -2.0, 2.0) * 0.42
+		for kind: String in ["rock", "cloth"] if m.o.has("all") else ["rock"]:
+			var k := Kit.Mesher.new()
+			for j in 13:
+				var c := Color(Dime.ROCK[j % Dime.ROCK.size()])
+				var col := i / 4
+				if kind == "cloth": c = Color(Dime.PATCH[(col * 4 + j * 2 + (col / 3 + j) * (j / 2) % 3) % Dime.PATCH.size()]).darkened(0.08)
+				var round_ := 0.16 if j == 0 else 0.0 # over the top, and away
+				var n0 := Vector3(tip, 0.9 if j == 0 else 0.42, 1.0).normalized()
+				var n1 := Vector3(tip, 0.42, 1.0).normalized()
+				var y := -j * 62.0 * u
+				var y2 := -(j + 1) * 62.0 * u - 0.01
+				var w := step * u + 0.004
+				var z := j * 0.25 - round_
+				var z2 := (j + 1) * 0.25
+				var pat := Vector2(15 if kind == "cloth" else 13, 0.05)
+				k.tri(Vector3(0, y, z), Vector3(w, y, z), Vector3(w, y2, z2), n0, n0, n1, c, Vector2(x * u, y), Vector2(x * u + w, y), Vector2(x * u + w, y2), pat)
+				k.tri(Vector3(0, y, z), Vector3(w, y2, z2), Vector3(0, y2, z2), n0, n1, n1, c, Vector2(x * u, y), Vector2(x * u + w, y2), Vector2(x * u, y2), pat)
+				if kind == "cloth": # the stitches
+					if j > 0: k.bar(Vector3(w * 0.15, y, z + 0.02), Vector3(w * 0.75, y, z + 0.02), 0.014, Color("fff4dc"), 0, 0.25, 4)
+					if i % 4 == 0: for q in 4: k.bar(Vector3(0, lerpf(y, y2, 0.08 + q * 0.25), lerpf(z, z2, 0.08 + q * 0.25) + 0.02), Vector3(0, lerpf(y, y2, 0.22 + q * 0.25), lerpf(z, z2, 0.22 + q * 0.25) + 0.02), 0.012, Color("fff4dc"), 0, 0.25, 4)
+			if not m.o.has("far") and x >= 520.0 and x < 696.0: # the crease, which is a fold in the top of something
+				var at := func(q: float) -> float: return -(26.0 + sin((q - 525.0) / 15.5 * 0.9) * 5.0) * u
+				k.bar(Vector3(0, at.call(x), 0.13), Vector3(step * u, at.call(x + step), 0.13), 0.035, Color("6a2c34"), 0, 0, 5).bar(Vector3(0, at.call(x) - 0.06, 0.16), Vector3(step * u, at.call(x + step) - 0.06, 0.16), 0.022, Color("ffd0a0"), 0, 0.15, 5)
+			real.parts["%s%d" % [kind, i]] = k.done()
+		var s := Kit.show(real.parts["rock%d" % i])
+		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		real.root.add_child(s)
+		real.parts["strip%d" % i] = s
+	var tree := Kit.Mesher.new().cyl(Vector3(0, -0.06, 0), 0.025, 0.025, 0.12, Color("5a3a30"), 0, 0, 5)
+	for i in 3: tree.cyl(Vector3(0, i * 0.1, 0), 0.115 - i * 0.026, 0.01, 0.17, Color("356050").lightened(0.05 * i), 0, 0, 8)
+	var pine := tree.done()
+	var pines := []
+	for i in 46: # pines
+		var x := 20.0 + i * 41.0
+		if absf(x - 610) > 130 and absf(x - 1010) > 260: pines.append([null, x, 130 + fmod(i * 53.0, 190.0), 0.9])
+	if not m.o.has("far"): # and in rows. The hem's the row that turns a corner
+		for i in 13: pines.append([null, 890 + i * 18.5, 200.0, 1.0])
+		for i in 9: pines.append([null, 1112.0, 200.0 + i * 24, 1.0])
+	for q: Array in pines:
+		q[0] = Kit.show(pine)
+		q[0].scale = Vector3.ONE * q[3]
+		real.root.add_child(q[0])
+	real.parts["pines"] = pines
+	var homes := []
+	if not m.o.has("far"): # everybody. From the fence, they're behind you
+		for i in 15:
+			var wall := Color(["8a5a6a", "6a7088", "8a7a68"][i % 3])
+			var h := Kit.show(Kit.Mesher.new().box(Vector3(0, 0.07, 0), Vector3(0.22, 0.18, 0.18), wall).gable(Vector3(0, 0.15, 0), Vector3(0.29, 0.11, 0.24), Color("b04040"), 0, wall).box(Vector3(-0.01, 0.07, 0.092), Vector3(0.09, 0.075, 0.01), Color("ffe08a"), 0, 1.0).done())
+			real.root.add_child(h)
+			homes.append([h, 1270.0 + i * 31.0, 6.0 + (i % 3) * 13])
+	real.parts["homes"] = homes
+	var puff := Kit.Mesher.new().ball(Vector3.ZERO, Vector3(1, 1, 0.5), Color("f4dcea"), 0, 0.3, 8, 14).done()
+	for i in 16: # what it breathes out
+		var p := Kit.show(puff)
+		p.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		real.root.add_child(p)
+		real.parts["puff%d" % i] = p
+	var white := Color("fbf4e6")
+	var g := Kit.Mesher.new().soft(Vector3(0, 0.16, 0), Vector3(0.29, 0.15, 0.13), 0.05, white, 0, 0.3).soft(Vector3(0.17, 0.28, 0), Vector3(0.16, 0.12, 0.1), 0.035, white, 0, 0.3).bar(Vector3(-0.13, 0.2, 0), Vector3(-0.19, 0.27, 0), 0.018, white).bar(Vector3(0.21, 0.24, 0), Vector3(0.2, 0.15, 0), 0.016, white, 0, 0, 6, 0.004).ball(Vector3(0.19, 0.295, 0.052), Vector3.ONE * 0.014, Color("181018"), 0, 0, 5, 6)
+	for x: float in [-0.1, 0.09]: for z: float in [-0.035, 0.035]: g.bar(Vector3(x, -0.01, z), Vector3(x, 0.12, z), 0.018, Color("d0c0a8"), 0, 0, 6)
+	for z: float in [-0.025, 0.025]: g.bar(Vector3(0.15, 0.33, z), Vector3(0.08, 0.43, z), 0.016, Color("9a8870"), 0, 0, 6, 0.005)
+	real.add(g, "goat")
