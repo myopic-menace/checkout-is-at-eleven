@@ -77,14 +77,14 @@ func build() -> Place:
 	add("d_bellsmall", 55.6, 12.5, 0, {}, {"id": "bell", "name": "The bell", "y": 0.95, "free": true})
 	add("d_register", 57.6, 12.5, -10, {}, {"id": "register", "name": "The register", "y": 0.95, "free": true})
 	p.put("couch", 51.2, 14.6, 90, {"c": "b86a3a"}, {"solid": true}); p.put("armchair", 53.0, 16.6, 200, {"c": "4a7a70"}, {"solid": true})
-	add("rug", 53.4, 14.6, 0); for q: Array in [["lamp", 50.8, 16.8], ["plant", 61.2, 17.0], ["plant", 61.2, 10.8]]: p.put(q[0], q[1], q[2], 0, {}, {"solid": true})
+	add("in_rug", 52.7, 14.7, 0, {"w": 3.0, "d": 2.8, "c": "7a2f3a", "c2": "d8b080"}); for q: Array in [["lamp", 50.8, 16.8], ["plant", 61.2, 17.0], ["plant", 61.2, 10.8]]: p.put(q[0], q[1], q[2], 0, {}, {"solid": true})
 	add("clock", 57.0, 10.08, 0, {}, {"id": "clock", "name": "The clock", "look": "It's a good clock. It waits till you've finished.", "free": true})
 	add("bulb", 54, 14, 0, {"lc": "ffd8a0", "e": 1.7, "r": 7.0}, {"y": 2.3}); add("bulb", 59, 14, 0, {"lc": "ffd8a0", "e": 1.7, "r": 7.0}, {"y": 2.3})
 	add("picture", 60.4, 10.08, 0, {}, {"id": "oldpic", "name": "An old photograph", "look": "The motel, 1911. The same doors. The same sign. Eleven people wave from the lot. Behind them the two mesas are... closer together?", "free": true})
 	# Room 0
 	add("bed", 51.5, 5.6, 0, {"c": "4a90a0"}, {"id": "yourbed", "name": "Your bed"})
 	p.put("dresser", 54.8, 4.6, 0, {}, {"id": "mirror", "name": "The mirror", "look": "."}); p.things["mirror"].use = true
-	add("rug", 53.0, 7.6, 0); add("bulb", 53, 7.4, 0, {"lc": "ffc890", "e": 1.6, "r": 6.0}, {"y": 2.3})
+	add("in_rug", 53.0, 7.4, 0, {"w": 2.6, "d": 1.8, "c": "3a5a7a", "c2": "e8c8a0"}); add("bulb", 53, 7.4, 0, {"lc": "ffc890", "e": 1.6, "r": 6.0}, {"y": 2.3})
 	add("shelf", 53.35, 4.3, 0, {}, {"id": "shelf", "name": "Your shelf"})
 	# the laundry
 	p.house("laundry", 65, 8, 9, 9, {"lit": true, "c": "e8d0a0", "p": 13, "rc": "9a3a34", "roof": "flat"})
@@ -172,6 +172,7 @@ func build() -> Place:
 	s.rounds.season.shelf(p)
 	s.rounds.again.wall(p)
 	StreetProps.lay(self)
+	RoomProps.lay(self)
 	p.finish()
 	p.add_child(Breeze.new(g, p))
 	return p
