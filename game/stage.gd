@@ -25,6 +25,8 @@ var _hour := -1.0
 var screen: ColorRect
 var indoors := 0.0 # how much you're in a building with an outside, which is then held back
 var _landed := false
+var night := 0.0 # how dark it is out: windows and neon come on by it
+var _away := 0.8 # how much of what's outside is held back while you're in
 
 
 func _init() -> void:
@@ -151,6 +153,7 @@ func light(hour: float) -> void:
 		env.background_color = l.get("bg", Color("0a0814"))
 		fill.light_energy = 0.2
 		fill.light_color = place.tint
+		_after_dark(0.6)
 		_lamps(1.0)
 		return
 	sun.visible = true
@@ -176,14 +179,24 @@ func light(hour: float) -> void:
 		env.ambient_light_color = env.ambient_light_color.lerp(c, c.a)
 		sun.light_color = sun.light_color.lerp(c.lightened(0.45), c.a)
 		env.background_color = env.background_color.lerp(c.darkened(0.55), c.a)
+	_after_dark(clampf(1.0 - up * 1.6, 0.0, 1.0))
 	_lamps(clampf(1.0 - up * 1.4, 0.0, 1.0))
+
+
+## Everything that goes by whether it's dark: from indoors there's daylight to be seen out there, and after dark there isn't.
+func _after_dark(n: float) -> void:
+	night = n
+	RenderingServer.global_shader_parameter_set("night", n)
+	RenderingServer.global_shader_parameter_set("peek", Vector2(0.34, 0.62).lerp(Vector2(0.10, 0.46), n))
+	_away = lerpf(0.55, 0.8, n)
+	RenderingServer.global_shader_parameter_set("plugs", Vector3(float(dim.call(20.0)), float(dim.call(60.0)), float(dim.call(85.0))) if dim.is_valid() and place.key == "town" else Vector3.ONE)
 
 
 var dim := Callable() # how much of a lamp's on, going by where it is: there's been a blackout
 
 
 func _lamps(on: float) -> void:
-	for l: OmniLight3D in get_tree().get_nodes_in_group("lamps"):
+	for l: Light3D in get_tree().get_nodes_in_group("lamps"):
 		var outdoors := place != null and place.sky and place.is_ancestor_of(l) and place.room_of(l.global_position) < 0
 		l.light_energy = float(l.get_meta("energy")) * (on if outdoors else 1.0) * 1.45
 		if dim.is_valid() and place != null and place.is_ancestor_of(l): l.light_energy *= float(dim.call(l.global_position.x))
@@ -226,7 +239,7 @@ func _shelter(dt: float) -> void:
 		var r: Rect2i = place.houses[place.inside_house].rect
 		RenderingServer.global_shader_parameter_set("home_rect", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
 	RenderingServer.global_shader_parameter_set("indoors", smoothstep(0.0, 1.0, indoors))
-	env.background_energy_multiplier = 1.0 - 0.8 * indoors
+	env.background_energy_multiplier = 1.0 - _away * indoors
 	place.hush(indoors > 0.5)
 
 

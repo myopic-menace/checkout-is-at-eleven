@@ -31,6 +31,9 @@ func _enter_tree() -> void:
 	rs.global_shader_parameter_add("indoors", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("home_rect", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
 	rs.global_shader_parameter_add("see_round", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
+	rs.global_shader_parameter_add("night", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
+	rs.global_shader_parameter_add("plugs", rs.GLOBAL_VAR_TYPE_VEC3, Vector3.ONE)
+	rs.global_shader_parameter_add("peek", rs.GLOBAL_VAR_TYPE_VEC2, Vector2(0.10, 0.46))
 	rs.global_shader_parameter_add("snow", rs.GLOBAL_VAR_TYPE_FLOAT, 0.0)
 	rs.global_shader_parameter_add("snow_mask", rs.GLOBAL_VAR_TYPE_SAMPLER2D, seen_a)
 	rs.global_shader_parameter_add("far_off", rs.GLOBAL_VAR_TYPE_VEC4, Vector4.ZERO)
@@ -198,6 +201,11 @@ class Mesher:
 		lights.append([xf * p, col, energy, reach])
 		return self
 
+	## The same, but it only shines straight down.
+	func pool(p: Vector3, col: Color, energy: float, reach: float) -> Mesher:
+		lights.append([xf * p, col, energy, reach, true])
+		return self
+
 	## Two faces in the same plane in different colors show through each other in ragged dashes. The one that was added
 	## later is on top, so it comes out by a hair. tests/flicker.tscn finds what's left.
 	func apart() -> void:
@@ -279,7 +287,7 @@ func prop(kind: String, o := {}) -> Node3D:
 	for t: Array in made[2]:
 		node.add_child(label(t[0], t[1], t[2], t[3], t[4]))
 	for l: Array in made[3]:
-		node.add_child(lamp(l[0], l[1], l[2], l[3]))
+		node.add_child(lamp(l[0], l[1], l[2], l[3]) if l.size() == 4 else pool(l[0], l[1], l[2], l[3]))
 	return node
 
 
@@ -307,6 +315,26 @@ func lamp(p: Vector3, col: Color, energy: float, reach: float) -> OmniLight3D:
 	l.light_energy = energy
 	l.omni_range = reach
 	l.omni_attenuation = 1.3
+	l.light_specular = 0.0
+	l.light_cull_mask = 0xFFFFD
+	l.distance_fade_enabled = true
+	l.distance_fade_begin = 95.0
+	l.distance_fade_length = 10.0
+	l.set_meta("energy", energy)
+	l.add_to_group("lamps")
+	return l
+
+
+func pool(p: Vector3, col: Color, energy: float, reach: float) -> SpotLight3D:
+	var l := SpotLight3D.new()
+	l.position = p
+	l.rotation_degrees.x = -90
+	l.spot_angle = 48.0
+	l.spot_angle_attenuation = 0.8
+	l.spot_range = reach
+	l.spot_attenuation = 0.5
+	l.light_color = col
+	l.light_energy = energy
 	l.light_specular = 0.0
 	l.light_cull_mask = 0xFFFFD
 	l.distance_fade_enabled = true

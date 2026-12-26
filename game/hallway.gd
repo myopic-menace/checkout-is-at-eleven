@@ -225,7 +225,7 @@ func tick(dt: float) -> void:
 		return
 	match _n:
 		3: # they wait till you're past, so as not to be rude
-			for l: OmniLight3D in p.find_children("*", "OmniLight3D", true, false):
+			for l: Light3D in p.find_children("*", "Light3D", true, false):
 				if l.global_position.z > z + 2.5: l.set_meta("energy", move_toward(float(l.get_meta("energy", 0.0)), 0.0, dt * 1.6))
 			if z < 60.0: _say("dark", "The lamps go out behind you, one at a time. They wait till you're past.")
 			if z < 48.0: _say("dark2", "They're only saving electricity. That's all that is.")

@@ -10,6 +10,9 @@ global uniform sampler2D snow_mask : filter_nearest, repeat_disable;
 global uniform float snow;
 global uniform float indoors; // 1 while you're in a building, and in between on the way through the door
 global uniform vec4 home_rect; // that building: x, z, and the far corner
+global uniform float night; // how dark it is out
+global uniform vec3 plugs; // how much of the electricity there is, by thirds of the town
+global uniform vec2 peek; // the least and the most of the outside there is to see from indoors
 global uniform vec4 far_off; // the dark past the edge of the map, and whether things fade into it
 instance uniform float dry = 0.0; // people shake it off
 instance uniform vec4 flash : source_color = vec4(0.0);
@@ -32,7 +35,7 @@ float at_home() {
 // From inside, the outside is held back: a little of it through the window, close by, and the rest only just there.
 float held_back(float sees) {
 	float near = 1.0 - smoothstep(3.5, 11.0, length(world_at.xz - player_at.xz));
-	return mix(0.10, 0.46, smoothstep(0.45, 1.0, sees) * near);
+	return mix(peek.x, peek.y, smoothstep(0.45, 1.0, sees) * near);
 }
 
 vec3 pattern(int k, vec3 c, vec2 uv) {
@@ -66,7 +69,7 @@ vec3 pattern(int k, vec3 c, vec2 uv) {
 		vec2 f = fract(uv * 2.0);
 		if (f.x < 0.05 || f.y < 0.05) c *= 0.8;
 		c *= 0.95 + n * 0.08;
-	} else if (k == 6) { // grass
+	} else if (k == 6 || k == 29) { // grass, and leaves, which the wind gets into
 		float g = hash(floor(uv * 9.0));
 		c *= 0.80 + n * 0.22 + g * 0.16;
 		if (hash(floor(uv * 0.7)) > 0.6) c *= vec3(1.06, 1.0, 0.86);
@@ -128,11 +131,20 @@ vec3 pattern(int k, vec3 c, vec2 uv) {
 		c = s > 0.56 ? vec3(0.13, 0.11, 0.11) : c;
 	} else if (k == 19) { // water
 		c *= 0.85 + 0.25 * hash(floor(uv * 6.0 + vec2(TIME * 0.7, sin(TIME) * 0.4)));
+	} else if (k == 28) { // water with the sun in it
+		vec2 a = floor(uv * 16.0) / 16.0 * 3.1;
+		float t2 = TIME * 0.9;
+		for (int i = 0; i < 3; i++) a += vec2(sin(a.y * 1.4 + t2 + float(i) * 2.1), cos(a.x * 1.2 - t2 * 0.8 + float(i))) * 0.55;
+		float line = smoothstep(0.84, 0.99, 1.0 - abs(sin(a.x) * cos(a.y * 0.9)));
+		c *= 0.80 + 0.16 * sin(a.x * 0.5) + 0.08 * hash(floor(uv * 6.0));
+		c = mix(c, vec3(0.78, 0.97, 0.95), line * 0.40);
 	} else {
 		c *= 0.96 + n * 0.06;
 	}
 	return c;
 }
+
+float power() { return world_at.x < 44.0 ? plugs.x : world_at.x < 77.0 ? plugs.y : plugs.z; }
 
 // Past the edge of the map things go off into the dark.
 void fade_out(inout vec3 paint, inout vec3 light) {

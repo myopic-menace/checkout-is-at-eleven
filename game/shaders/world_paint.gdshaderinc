@@ -3,6 +3,14 @@
 
 void vertex() {
 	world_at = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	int leaf = int(UV2.x + 0.5);
+	if ((leaf == 26 || leaf == 29) && world_at.y < 500.0) { // the wind, in whatever's got leaves: 26 is grass that stands up, 29 is trees
+		float up = (MODEL_MATRIX * vec4(VERTEX, 1.0)).y - MODEL_MATRIX[3].y;
+		float high = leaf == 26 ? smoothstep(0.02, 0.3, up) * 0.13 : smoothstep(0.3, 4.6, up) * 0.34;
+		float gust = 0.45 + 0.55 * sin(TIME * 1.1 - world_at.x * 0.16 + world_at.z * 0.05);
+		float own = MODEL_MATRIX[3].x * 0.7 + MODEL_MATRIX[3].z * 1.3;
+		VERTEX += (inverse(MODEL_MATRIX) * vec4(vec3(0.45 + 0.55 * sin(TIME * 2.3 + own), 0.0, 0.30 * cos(TIME * 1.7 + own)) * high * (0.4 + 0.8 * gust), 0.0)).xyz;
+	}
 	world_n = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
 }
 
@@ -11,6 +19,12 @@ void fragment() {
 	if (!IN_SHADOW_PASS && max(thin, in_the_way((INV_VIEW_MATRIX * vec4(0.0, 0.0, -1.0, 0.0)).xyz, int(UV2.x + 0.5))) > hash(floor(FRAGCOORD.xy))) discard;
 #endif
 	vec3 c = pattern(int(UV2.x + 0.5), COLOR.rgb, UV);
+	int kind = int(UV2.x + 0.5);
+	if (kind == 6 && world_n.y > 0.7 && world_at.y > -1.0 && world_at.y < 500.0) { // and going over the grass
+		vec2 cell = floor(world_at.xz * 7.0) / 7.0;
+		float wave = sin(TIME * 2.4 - cell.x * 0.9 + cell.y * 0.35 + 1.6 * hash(floor(world_at.xz * 0.9)) + sin(cell.y * 0.7));
+		c *= 1.0 + 0.30 * smoothstep(0.72, 1.0, wave) * step(0.35, hash(floor(world_at.xz * 9.0)));
+	}
 	vec2 at = (world_at.xz + world_n.xz * 0.35 - vision_rect.xy) / vision_rect.zw;
 	if (snow > 0.0 && UV2.y < 0.01) { // it lies on whatever faces up, out of doors
 		float lies = world_at.y > 2.3 ? 1.0 : texture(snow_mask, (world_at.xz + world_n.xz * 0.2) / vision_rect.zw).r; // half is out of doors too, only nobody's driven on it yet
@@ -36,6 +50,14 @@ void fragment() {
 	float grey = dot(c, vec3(0.3, 0.5, 0.2));
 	ALBEDO = mix(vec3(grey), c, 0.35 + 0.65 * seen) * seen;
 	EMISSION = c * UV2.y * seen + flash.rgb * flash.a * 0.35;
+	if (kind == 27) { // a window with somebody in
+		float along = abs(world_n.z) > 0.5 ? world_at.x : world_at.z;
+		vec3 warm = mix(vec3(1.0, 0.50, 0.16), vec3(1.0, 0.70, 0.32), smoothstep(0.9, 2.1, world_at.y)) * (0.80 + 0.20 * step(0.5, fract(along * 7.0)));
+		float on = night * power();
+		ALBEDO *= 1.0 - 0.8 * on;
+		EMISSION = mix(c * 0.12 * seen, warm * UV2.y * seen, on);
+	} else if (kind == 28) EMISSION = c * seen * mix(0.10, 0.75, night * power());
+	else if (kind == 30) EMISSION = c * UV2.y * seen * mix(0.35, 1.0, night) * power(); // neon
 	fade_out(ALBEDO, EMISSION);
 	ROUGHNESS = 1.0;
 }

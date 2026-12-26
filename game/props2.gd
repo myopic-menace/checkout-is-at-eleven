@@ -55,18 +55,18 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			for i in 8:
 				var a := i * 2.4
 				var r := (0.35 + rng.randf() * 0.55) * s
-				m.ball(v(cos(a) * r, (2.7 + rng.randf() * 1.3) * s, sin(a) * r), v(1, 0.8, 1) * (0.6 + rng.randf() * 0.35) * s, leaf.lightened(rng.randf() * 0.1).darkened(rng.randf() * 0.14), 6, 0, 5, 9)
+				m.ball(v(cos(a) * r, (2.7 + rng.randf() * 1.3) * s, sin(a) * r), v(1, 0.8, 1) * (0.6 + rng.randf() * 0.35) * s, leaf.lightened(rng.randf() * 0.1).darkened(rng.randf() * 0.14), 29, 0, 5, 9)
 		"pine":
 			var s: float = o.get("s", 1.0)
 			m.size = v(0.5, 5, 0.5)
 			m.cyl(v(0, 0, 0), 0.14, 0.1, 0.8, DARK, 1)
 			for i in 4:
-				m.cyl(v(0, (0.6 + i * 0.85) * s, 0), (1.05 - i * 0.21) * s, 0.08, 1.3 * s, Color("3c5638").lightened(i * 0.03), 6, 0, 9)
+				m.cyl(v(0, (0.6 + i * 0.85) * s, 0), (1.05 - i * 0.21) * s, 0.08, 1.3 * s, Color("3c5638").lightened(i * 0.03), 29, 0, 9)
 		"bush":
 			m.size = v(0.8, 0.8, 0.8)
 			var leaf := col if has else Color("4c6a38")
 			for i in 5:
-				m.ball(v(cos(i * 1.4) * 0.24, 0.34 + (i % 2) * 0.12, sin(i * 1.4) * 0.24), v(0.33, 0.32, 0.33), leaf.lightened(i * 0.02), 6, 0, 5, 8)
+				m.ball(v(cos(i * 1.4) * 0.24, 0.34 + (i % 2) * 0.12, sin(i * 1.4) * 0.24), v(0.33, 0.32, 0.33), leaf.lightened(i * 0.02), 29, 0, 5, 8)
 			if o.has("flowers"):
 				for i in 9:
 					m.ball(v(cos(i * 2.1) * 0.36, 0.45 + (i % 3) * 0.13, sin(i * 2.1) * 0.36), v(0.05, 0.05, 0.05), Color(o["flowers"]), 0, 0.1, 4, 6)
@@ -105,7 +105,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.bar(v(0, 0.3, 0), v(0, 4.0, 0), 0.055, Color("4a5054"))
 			m.bar(v(0, 4.0, 0), v(0, 4.2, 0.9), 0.045, Color("4a5054"))
 			m.box(v(0, 4.16, 1.0), v(0.2, 0.1, 0.5), Color("4a5054"))
-			m.box(v(0, 4.1, 1.0), v(0.15, 0.04, 0.42), Color("ffd89a"), 0, 1.5)
+			m.box(v(0, 4.1, 1.0), v(0.23, 0.05, 0.53), Color("ffd89a"), 30, 1.5)
 			m.light(v(0, 3.6, 1.1), Color("ffbf70"), 2.6, 8.5)
 		"pole":
 			m.size = v(0.3, 7, 0.3)
@@ -541,6 +541,6 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> void:
 			m.size = v(0, 0, 0)
 			for i in 6:
 				var a := i * 1.05
-				m.bar(v(cos(a) * 0.06, 0, sin(a) * 0.06), v(cos(a) * 0.17, 0.2 + (i % 3) * 0.06, sin(a) * 0.17), 0.018, (col if has else Color("6f8a46")).lightened((i % 3) * 0.05), 0, 0, 3, 0.002)
+				m.bar(v(cos(a) * 0.06, 0, sin(a) * 0.06), v(cos(a) * 0.17, 0.2 + (i % 3) * 0.06, sin(a) * 0.17), 0.018, (col if has else Color("6f8a46")).lightened((i % 3) * 0.05), 26, 0, 3, 0.002)
 		_:
 			Props4.build(kind, m, o)

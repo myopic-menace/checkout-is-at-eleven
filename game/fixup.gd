@@ -92,7 +92,7 @@ func _cabin(p: Place, i: int) -> void:
 	var x: int = CABINS[i]
 	var ok := did("cabin%d" % (i + 1))
 	var c: String = G.flags.get("cabin_c", {}).get(str(i), "9ad0b0") if ok else ["9a8e7c", "8e8878", "948a80", "8a8a82"][i]
-	p.house("cabin%d" % i, x, TOP, 5, 5, {"c": c, "p": 9, "rc": ["a84a3e", "3e6a6a", "7a4a6a", "4a5a8a"][i] if ok else "5a5450"})
+	p.house("cabin%d" % i, x, TOP, 5, 5, {"c": c, "p": 9, "rc": ["a84a3e", "3e6a6a", "7a4a6a", "4a5a8a"][i] if ok else "5a5450", "lit": ok})
 	p.room("cabin%d" % i, "Cabin " + "ABCD"[i], x, TOP, 5, 5, Color("8a6a5a"), 1, Color("c8b0a0"), 8)
 	p.window(x + 1, TOP + 5, 0, 1)
 	p.window(x + 5, TOP + 2, 1, 2)
