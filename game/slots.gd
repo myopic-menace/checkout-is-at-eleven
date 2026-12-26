@@ -294,7 +294,7 @@ class Naming extends Mini:
 			Sound.play("bonk", -10.0)
 			return
 		if o.has("then"):
-			o.then.call(words())
+			if o.then.is_valid(): o.then.call(words()) # whoever asked may have gone
 			Sound.play("item")
 			out()
 			return
