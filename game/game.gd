@@ -371,7 +371,6 @@ func bag(tab := 0) -> void:
 	await b.over
 	b.queue_free()
 	busy -= 1
-	if b.to != Vector3.INF: whisk(b.to)
 
 
 # ---------------------------------------------------------------- going places

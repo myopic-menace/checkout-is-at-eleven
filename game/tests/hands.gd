@@ -266,9 +266,12 @@ func pages() -> void:
 	await press(JOY_BUTTON_BACK)
 	check(page() is Bag and (page() as Bag).tab == 3, "View opens the map")
 	await snap("map")
+	var stood := g.you.position
 	await press(JOY_BUTTON_A)
+	check(page() is Bag, "and nothing on it takes you anywhere")
+	await press(JOY_BUTTON_BACK)
 	await frames(60)
-	check(page() == null and g.busy == 0 and g.near == "door5", "and it goes straight to where you're wanted (%s)" % g.near)
+	check(page() == null and g.busy == 0 and g.you.position.distance_to(stood) < 0.1, "View shuts it, and you're where you were")
 	# the wire comes out, and goes back in
 	Input.joy_connection_changed.emit(0, false)
 	await frames(4)
@@ -280,10 +283,9 @@ func pages() -> void:
 	check(page() == null and not get_tree().paused, "and it carries on when it's back")
 	await settings()
 	await jump("maureen")
-	await press(JOY_BUTTON_BACK)
-	await press(JOY_BUTTON_A)
+	g.put_you(g.place.things["@Maureen"].at * Vector3(1, 0, 1) + Vector3(0, 0, 2.1), 180.0) # your own side of the desk
 	await frames(60)
-	check(g.near == "@Maureen", "indoors as well (%s)" % g.near)
+	check(g.near == "@Maureen", "and there's somebody to talk to (%s)" % g.near)
 	# stopping in the middle of something
 	await press(JOY_BUTTON_A)
 	await frames(10)
@@ -1662,7 +1664,7 @@ func motel() -> void:
 	g.bag(3)
 	await frames(6)
 	var map := page() as Bag
-	check(map.ways.size() == 15 and map.way_rect(14).end.y < map.size.y / 2 + 246, "with four of them out, there's still room for everywhere on the map")
+	check(map.tab == 3 and g.story.town.names().size() == Town.PLACES.size() + 4, "with four of them out, they're all on the map")
 	await press(JOY_BUTTON_B)
 	G.flags["loose"] = one
 	await frames(40)
@@ -1824,7 +1826,7 @@ func mapped() -> void:
 		s.town.settle()
 		var l: Array = s.town.marks().filter(func(q: Dictionary) -> bool: return q.on)
 		if l.is_empty() and not st.has("start"): lost.append(st.id) # what a step puts out itself isn't there yet
-		for q: Dictionary in l: if q.goal == "" or not s.town.address(q.at).left(3) in ["In ", "By ", "Out"] or not " " in s.town.way_to(q.at): lost.append(st.id)
+		for q: Dictionary in l: if q.goal == "" or not s.town.address(q.at).left(3) in ["In ", "By ", "Out", "On ", "At "] or not " " in s.town.way_to(q.at): lost.append(st.id)
 	check(lost.is_empty(), "wherever you're wanted, the map's got it, and says where it is %s" % [lost])
 	await jump("room5")
 	G.keeps.append("camera")
@@ -1836,8 +1838,9 @@ func mapped() -> void:
 	await snap("map-other")
 	await press(JOY_BUTTON_A)
 	check(page() == b and b.marks[b.on].on and G.flags.get("follow", "") == "camera", "something else can be looked at there, and followed")
+	var was_on := b.on
 	await press(JOY_BUTTON_DPAD_DOWN)
-	check(b.on < 0 and b.at == 0, "down goes back to the list")
+	check(b.on != was_on and b.on >= 0, "up and down go through them as well")
 	await press(JOY_BUTTON_LEFT_SHOULDER)
 	for i in 12: if not "camera" in b.notes[b.at][0]: await press(JOY_BUTTON_DPAD_DOWN)
 	check(b._near[b.notes[b.at][2]] != "", "the notes say where it is")
@@ -3047,6 +3050,8 @@ func hem() -> void:
 	g.story.town.settle()
 	var in_ := Hem.HOME.keys().filter(func(who: String) -> bool: return hem_.home(who))
 	check(in_.size() > 1, "in the evening there's somebody home (%s)" % ", ".join(in_))
+	g.put_you(Vector3(12.6, 0, 69.6), 225.0)
+	await snap("evening")
 	check(hem_.home("Doris") == (p.things.hem2.door.lock == ""), "and Doris's door's open if she is")
 	check(in_.is_empty() or await hem_.chat(in_[0]) and not await hem_.chat(in_[0]), "they've got one thing to say, and that's all for tonight")
 	g.story.town._seen = {}

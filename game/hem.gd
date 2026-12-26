@@ -23,11 +23,11 @@ const KNOCKS := {
 	"hem5": ["There's a form pinned to the door. TIME OF KNOCK. REASON FOR KNOCK. WERE YOU EXPECTING AN ANSWER.", "You knock. Something in there starts ticking. It stops when you stop.", "\"I am at the clinic,\" says the card. \"If I am not at the clinic, I am asleep. Please write down which.\""],
 	"hem6": ["Everything on the porch has got a price tag on it. The porch is forty dollars.", "You press the bell. It's a music box. You have to wait for the end, or it's rude.", "There's a sign in the window. CLOSED. The sign's for sale."],
 	"hem7": ["There's a lamp in the window. It's been left on for somebody.", "There's a bell, and a card. PLEASE RING FOR ATTENTION. You ring it. You stand up a bit straighter.", "Nobody's in. She'll be at the desk. There's a towel over the rail, folded in three, like a hotel."],
-	"hem8": [["You knock.", ["Somebody", "There's nobody in."], ["You", "You're in."], ["Somebody", "I'm only answering the door."]], ["You knock.", ["Somebody", "Who is it?"], ["You", "Housekeeping."], ["Somebody", "I'm keeping it. Thank you."]],
-		["You knock.", ["Somebody", "Is it raining?"], ["You", "No."], ["Somebody", "Then I needn't have stayed in."]], ["You knock.", ["Somebody", "Did you want something?"], ["You", "No. I was just knocking."], ["Somebody", "...It's a very good knock."]],
-		["You haven't knocked yet.", ["Somebody", "Go on, then."], "You knock.", ["Somebody", "There's nobody in."]]],
+	"hem8": [["You knock.", "\"There's nobody in.\"", ["You", "You're in."], "\"I'm only answering the door.\""], ["You knock.", "\"Who is it?\"", ["You", "Housekeeping."], "\"I'm keeping it. Thank you.\""],
+		["You knock.", "\"Is it raining?\"", ["You", "No."], "\"Then I needn't have stayed in.\""], ["You knock.", "\"Did you want something?\"", ["You", "No. I was just knocking."], "\"...It's a very good knock.\""],
+		["You haven't knocked yet.", "\"Go on, then.\"", "You knock.", "\"There's nobody in.\""]],
 	"barber": ["BACK AT THREE, says the card. It doesn't say who's back.", "One chair, one mirror, and one comb in a jar. The comb's asleep.", "There are three haircuts on the wall to pick from. They're all the same haircut."],
-	"firehouse": ["YAWNING GAP FIRE DEPARTMENT. IN CASE OF FIRE, KNOCK LOUDER.", "There's a very shiny truck in there. It's got a dog bed in it. It hasn't got a dog.", "There's a board. DAYS SINCE LAST FIRE. Somebody's run out of numbers, and drawn a cake."]}
+	"firehouse": ["YAWNING GAP FIRE DEPARTMENT. IN CASE OF FIRE, KNOCK LOUDER.", "There's a very shiny truck in there. It's got a dog bed in it. It's waiting for a dog.", "There's a board. DAYS SINCE LAST FIRE. Somebody's run out of numbers, and drawn a cake."]}
 
 ## Whoever's gone home for the night: where they are, and what they say there, once they've said everything they had for the day.
 const HOME := {
@@ -50,6 +50,7 @@ func moved_in() -> bool: return _mats().over() # No. 4's got a doormat
 
 func build(p: Place) -> void:
 	_put = {}
+	_lit = false
 	var t := s.town
 	var path := Color("b8a890")
 	p.ground(48, 44, 3, 26, path, 12) # the lane down from Main Street
@@ -93,11 +94,12 @@ func _house(p: Place, i: int) -> void:
 	p.house(id, x, TOP, q.w, 5, {"c": q.c, "p": 9, "rc": q.rc, "chimney": i % 3 == 1})
 	p.room(id, name_, x, TOP, q.w, 5, Color("8a6a4a"), 1, [Color("c8b890"), Color("e0c0b8"), Color("c0b080"), Color("a8b0c0")][i % 4], 8)
 	p.ground(x + 3, TOP + 5, 1, 3, Color("b8a890"), 12)
-	p.door(x + 3, TOP + 5, 0, {"c": q.door, "lock": "" if i == 0 else "shut", "id": id, "name": "%s, %s" % [name_, q.who] if q.who != "" else name_, "look": "."})
+	p.door(x + 3, TOP + 5, 0, {"c": q.door, "lock": "" if i == 0 else "shut", "id": id, "name": "%s, %s" % [name_, q.who] if q.who != "" else name_, "look": "" if i == 0 else "."})
 	p.window(x + 1, TOP + 5, 0, 1)
 	if int(q.w) > 6: p.window(x + 5, TOP + 5, 0, 1)
 	p.window(x + int(q.w), TOP + 2, 1, 2)
-	s.town.add("m_porch", x + 3.5, TOP + 5.02, 0, {"t": str(i + 1), "c": q.c, "off": dark}, {})
+	var porch := s.town.add("m_porch", x + 3.5, TOP + 5.02, 0, {"t": str(i + 1), "c": q.c, "off": dark}, {})
+	if i == 3: _porch = porch
 	if i in [1, 5, 6]: s.town.add("m_winbox", x + 1.4, TOP + 5.02, 0, {"c": q.door}, {"s": 0.6})
 	p.put("mailbox", x + 5.4, TOP + 7.5, 0, {"c": q.door}, {"solid": true})
 	if q.who != "" and i % 2 == 0: p.put("lawnchair", x + 0.8, TOP + 6.4, 160, {}, {"solid": true})
@@ -113,7 +115,7 @@ func _doris(p: Place) -> void:
 	p.put("bulb", 18.6, 63.4, 0, {"lc": "ffd0a0", "e": 1.6, "r": 6.0}, {"y": 2.3, "free": true})
 	p.put("rug", 18.6, 63.8, 0, {}, {"free": true})
 	p.put("armchair", 16.0, 63.4, 90, {"c": "c88a90"}, {"solid": true})
-	_thing(p, "armchair", 16.0, 65.0, 90, "frankschair", "The other armchair", "This one's hardly been sat in. It's been dusted, though. There's a peppermint on the arm.", {"c": "7a8a9a"})
+	_thing(p, "armchair", 16.0, 65.0, 90, "frankschair", "The other armchair", "Nobody sits in this one. It's been dusted, though. There's a peppermint on the arm.", {"c": "7a8a9a"})
 	_thing(p, "dresser", 20.4, 61.6, 0, "dorisdrawer", "A chest of drawers", "The bottom drawer's shut a bit more carefully than the rest. You leave it that way.")
 	_thing(p, "picture", 17.6, 61.08, 0, "frankpic", "A photograph", "A man with one end of a fitted sheet. He's laughing so hard that he's come out blurred. The sheet's come out fine.", {}, 0.001)
 	p.put("lamp", 21.4, 64.8, 0, {}, {"solid": true})
@@ -132,10 +134,18 @@ func _walt(p: Place) -> void:
 const HOOKS := ["There's a row of hooks, for coats. There's nothing on them yet.", "There's a hat and a coat. They're Walt's. He only put his head around the door.", "There's a hat, and two coats. One of them's really an apron. It says DINER on it.", "Three coats, and the hat. The hat's been forgotten so many times that it's really the house's hat.", "There's no hook left. Somebody's hung their coat on somebody else's coat. Nobody minds."]
 
 func _four(p: Place) -> void:
-	if moved_in(): p.put("bulb", 37.0, 63.4, 0, {"lc": "ffc890", "e": 1.7, "r": 6.0}, {"y": 2.3, "free": true})
+	if moved_in(): _light(p)
 	p.put("rug", 37.4, 63.8, 0, {}, {"free": true})
 	_thing(p, "armchair", 37.4, 62.2, 0, "fourchair", "A chair", "There's only the one. It's facing the door.", {"c": "8a6a9a"})
 	_thing(p, "table", 35.4, 62.6, 0, "fourtable", "A table", "Somebody's laid it for two. There's only been one visitor. It didn't like to say anything.")
+
+
+var _porch: Node3D # No. 4's
+var _lit := false
+
+func _light(p: Place) -> void:
+	_lit = true
+	p.put("bulb", 37.0, 63.4, 0, {"lc": "ffc890", "e": 1.7, "r": 6.0}, {"y": 2.3, "free": true})
 
 
 # ---------------------------------------------------------------- who's in, and what's out
@@ -157,6 +167,10 @@ func settle() -> void:
 	if p == null or not is_instance_valid(p) or not p.things.has("hem2"): return
 	_open("hem2", home("Doris"))
 	_open("hem4", moved_in())
+	if moved_in() and not _lit: # it's only just been asked in
+		_light(p)
+		if is_instance_valid(_porch): _porch.queue_free()
+		_porch = s.town.add("m_porch", HOUSES[3].at + 3.5, TOP + 5.02, 0, {"t": "4", "c": HOUSES[3].c}, {})
 	var since := s.favors._since(int(_mats().st().get("day", 0))) if moved_in() else 0
 	var many := clampi((since + 1) / 2, 0, HOOKS.size() - 1)
 	if not p.things.has("fourhook") or p.things["fourhook"].many != many:
@@ -178,11 +192,14 @@ func _open(id: String, open_: bool) -> void:
 	var p := s.town.p
 	var dd: Dictionary = p.things[id].door
 	if open_ == (dd.lock == ""): return
-	if open_: p.unlock(id)
+	if open_:
+		p.unlock(id)
+		p.things[id].look = "" # there's nothing to do to an open door
 	else:
 		var r: Rect2i = p.houses[id].rect
 		if g.place == p and Rect2(r).grow(0.3).has_point(Vector2(g.you.position.x, g.you.position.z)): return # not with you in it
 		p.lock(id, "shut")
+		p.things[id].look = "."
 
 
 func use(id: String) -> bool:

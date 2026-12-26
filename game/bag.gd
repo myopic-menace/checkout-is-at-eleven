@@ -8,10 +8,8 @@ var at := 0
 var big := false
 var top := 0 # the first row that's showing
 var notes := []
-var ways := [] # places to go, on the map
-var to := Vector3.INF # and the one that's been picked
 var _map: ImageTexture
-const VIEW := Rect2(18, 76, 840, 440) # the part of the page that's map
+const VIEW := Rect2(18, 76, 1084, 440) # the part of the page that's map
 const FLAT := 0.53 # how much shorter up is than along, looked at from up here
 const SCALE := 5.3
 var marks := [] # what there is to do, and where it is
@@ -27,7 +25,6 @@ func _init(opts := {}) -> void:
 func begin() -> void:
 	notes = Game.me.story.town.notes()
 	if G.place == "town":
-		ways = Game.me.story.town.ways() if not Game.me.story.now.has("live") else []
 		_look_round()
 		_draw_map()
 	turn_to(o.get("tab", 0))
@@ -86,17 +83,12 @@ func shows(i: int) -> bool: return i / cols() >= top and i / cols() < top + int(
 
 
 ## How many there are to move about among.
-func many() -> int: return [items().size(), items().size(), notes.size(), ways.size()][tab]
-
-
-func way_rect(i: int) -> Rect2: # closer together when there's a dream or two out, so they all fit
-	var step := minf(42.0, 456.0 / maxi(1, ways.size()))
-	return Rect2(size / 2 + Vector2(306, -216 + i * step), Vector2(244, step * 0.88))
+func many() -> int: return [items().size(), items().size(), notes.size(), 0][tab]
 
 
 func over_what(p: Vector2) -> int:
 	for i in many():
-		if tab == 3 and way_rect(i).has_point(p) or tab == 2 and not heading(i) and i >= top and i < top + int(SHOWN[2]) and note_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
+		if tab == 2 and not heading(i) and i >= top and i < top + int(SHOWN[2]) and note_rect(i).has_point(p) or tab < 2 and shows(i) and cell(i).has_point(p): return i
 	return -1
 
 
@@ -104,8 +96,13 @@ func heading(i: int) -> bool: return i < notes.size() and notes[i].size() > 3
 
 
 func move(by: int) -> void:
+	if tab == 3:
+		if marks.is_empty(): return
+		on = Nudge.along(on if on >= 0 else 0, signi(by), marks.size())
+		Sound.play("tick", -16.0)
+		return
 	var was := at
-	at = clampi(at + by, 0, maxi(0, many() - 1)) if tab != 3 or on < 0 else at # back to the list, where it was
+	at = clampi(at + by, 0, maxi(0, many() - 1))
 	on = -1
 	if tab == 2 and heading(at): at = at + (1 if by >= 0 or at == 0 else -1) # there's nothing to do with one of those
 	if tab == 2: top = clampi(top, at - int(SHOWN[2]) + 1, at - int(heading(at - 1))) # and it stays above the first of its own
@@ -143,10 +140,6 @@ func choose() -> void:
 		for i in marks.size(): if marks[i].at == q.at and marks[i].id == q.id: on = i
 		return
 	if tab == 1 and at < many(): big = true
-	elif tab == 3 and at < many():
-		to = ways[at][1]
-		Sound.play("pick", -8.0)
-		end(1.0)
 
 
 func carries(_way: String) -> bool: return true
@@ -188,11 +181,8 @@ func _input(e: InputEvent) -> void:
 		elif tab == 3 and _mark_at(e.position) >= 0:
 			on = _mark_at(e.position)
 			choose()
-	elif tab == 3 and not marks.is_empty() and (e.is_action_pressed("g_right") or e.is_action_pressed("g_left")):
-		on = Nudge.along(on if on >= 0 else 0, 1 if e.is_action_pressed("g_right") else -1, marks.size())
-		Sound.play("tick", -16.0)
-	elif e.is_action_pressed("g_right") and tab < 2: move(1)
-	elif e.is_action_pressed("g_left") and tab < 2: move(-1)
+	elif e.is_action_pressed("g_right") and tab != 2: move(1)
+	elif e.is_action_pressed("g_left") and tab != 2: move(-1)
 	elif e.is_action_pressed("g_down"): move(cols() if tab < 2 else 1)
 	elif e.is_action_pressed("g_up"): move(-cols() if tab < 2 else -1)
 	elif pressed(e): choose()
@@ -261,7 +251,7 @@ func _town(a: Rect2) -> void:
 		var wide := Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 		at_.x = clampf(at_.x, r_.position.x + wide / 2 + 6, r_.end.x - wide / 2 - 6)
 		var from := at_
-		for go in 9: # wherever there's room, up or down
+		for go in 17: # wherever there's room, up or down
 			at_.y = from.y + 11.5 * ((go + 1) / 2) * (1 if go % 2 else -1)
 			var box := Rect2(at_ - Vector2(wide / 2, px * 0.56), Vector2(wide, px * 1.12))
 			if r_.encloses(box) and not said.any(func(r: Rect2) -> bool: return r.intersects(box)): break
@@ -270,8 +260,7 @@ func _town(a: Rect2) -> void:
 		middle(at_ + Vector2(0, px * 0.32), name_, px, c, Kit.bold)
 	for i in marks.size(): # who it is, for the ones that matter just now
 		if marks[i].name != "" and (marks[i].on or i == on): put.call(_pin_at(marks[i]) + Vector2(0, 15), marks[i].name, 19, UI.AMBER if marks[i].on else UI.PINK)
-	for q: Array in g.story.town.ways().map(func(w: Array) -> Array: return [w[0], w[2]]) + NAMED:
-		if q[1] == Vector2.INF: continue
+	for q: Array in g.story.town.names() + NAMED:
 		var name_: String = q[0].trim_prefix("The ")
 		put.call(spot(q[1]), name_[0].to_upper() + name_.substr(1), 18, UI.TEXT)
 	var look := on if on >= 0 else 0
@@ -300,18 +289,10 @@ func _town(a: Rect2) -> void:
 		text(line + Vector2(28, 0), q.goal, _to_fit(q.goal, 24, 806, Kit.bold), UI.TEXT, Kit.bold)
 		text(line + Vector2(28, 30), "%s%s. %s." % [q.name + ". " if q.name != "" and marks.filter(func(m: Dictionary) -> bool: return m.id == q.id).size() > 1 and q.id != "" else "", q.address, q.way], 21, UI.DIM)
 	else: text(line, "You're %s." % _down(g.story.town.address(g.you.position)), 21, UI.DIM)
-	text(a.position + Vector2(868, 46), "Go straight to" if not ways.is_empty() else "Not just now", 22, UI.AMBER if not ways.is_empty() else UI.DIM, Kit.bold)
 	for q: Array in [[UI.AMBER, "Where you're wanted"], [UI.PINK, "Something you could do"]]: # what the arrows are
 		var k := a.position + Vector2(882, 558 if q[0] == UI.AMBER else 584)
 		_pin(k + Vector2(0, 4), q[0])
 		text(k + Vector2(18, 3), q[1], 18, UI.DIM)
-	for i in ways.size():
-		var r := way_rect(i)
-		draw_rect(r, Color(1.0, 0.5, 0.66, 0.22) if i == at and on < 0 else Color(1, 1, 1, 0.04))
-		if i == at and on < 0: draw_rect(r, UI.TEAL, false, 1)
-		var big_ := mini(21, int(r.size.y * 0.72))
-		while big_ > 14 and Kit.ui.get_string_size(ways[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, big_).x > r.size.x - 22: big_ -= 1
-		text(r.position + Vector2(14, r.size.y / 2 + big_ * 0.36), ways[i][0], big_, UI.TEXT if i == at and on < 0 else UI.DIM)
 
 
 func _down(l: String) -> String: return l.left(1).to_lower() + l.substr(1)
@@ -341,8 +322,8 @@ func _draw() -> void:
 		var r := tab_rect(i)
 		if i == tab: draw_rect(r, Color(1.0, 0.3, 0.42, 0.5))
 		middle(r.get_center() + Vector2(0, 9), TABS[i], 25, UI.TEXT if i == tab else UI.DIM, Kit.bold)
-	if tab != 3: text(a.position + Vector2(930, 46), "Tips $%.2f" % G.tips, 24, UI.AMBER, Kit.bold)
-	var what: String = ["", "%s  look closer     " % Controls.key("use"), "%s  follow this one     " % Controls.key("use") if can_follow(at) and not followed(at) else "", "%s  go there     " % Controls.key("use")][tab] if many() > 0 else ""
+	text(a.position + Vector2(930, 46), "Tips $%.2f" % G.tips, 24, UI.AMBER, Kit.bold)
+	var what: String = ["", "%s  look closer     " % Controls.key("use"), "%s  follow this one     " % Controls.key("use") if can_follow(at) and not followed(at) else "", ""][tab] if many() > 0 else ""
 	if tab == 3 and on >= 0: what = "%s  follow this one     " % Controls.key("use") if marks[on].id != "" and not marks[on].on else ""
 	if tab == 3 and marks.size() > 1: what = "Left, right  see the others     " + what
 	if tab == 2 and _map and at < notes.size() and notes[at].size() == 3 and marks.any(func(q: Dictionary) -> bool: return notes[at][2].trim_prefix("at:") in [q.id, q.thing]): what += "%s  show on the map     " % Controls.key("map")
