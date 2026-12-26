@@ -137,7 +137,7 @@ func _four(p: Place) -> void:
 	if moved_in(): _light(p)
 	p.put("rug", 37.4, 63.8, 0, {}, {"free": true})
 	_thing(p, "armchair", 37.4, 62.2, 0, "fourchair", "A chair", "There's only the one. It's facing the door.", {"c": "8a6a9a"})
-	_thing(p, "table", 35.4, 62.6, 0, "fourtable", "A table", "Somebody's laid it for two. There's only been one visitor. It didn't like to say anything.")
+	_thing(p, "table", 35.2, 63.4, 0, "fourtable", "A table", "Somebody's laid it for two. There's only been one visitor. It didn't like to say anything.")
 
 
 var _porch: Node3D # No. 4's
