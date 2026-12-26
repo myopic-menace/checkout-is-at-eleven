@@ -77,13 +77,14 @@ func read_on(limit := 60) -> void:
 		else: await frames(10)
 
 
-func jump(id: String) -> void:
+func jump(id: String, with := {}) -> void:
 	for c in g.ui.over.get_children(): c.free()
 	G.wipe()
 	G.looks = Maker.usual()
 	G.called = "Robin"
 	for t: Array in Game.TOOLS: G.done("tool_" + t[0])
 	G.step_id = id
+	G.flags.merge(with, true)
 	G.save()
 	g.begin(true)
 	await frames(60)
@@ -109,7 +110,7 @@ func _ready() -> void:
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	await frames(150)
-	check(page() is Game.TitlePage and page().rows.size() == 5, "the title is showing, with nothing to go back to")
+	check(page() is Game.TitlePage and page().rows.size() == 4, "the title is showing, with nothing to go back to")
 	await snap("title")
 	var only := "" # one part of it, by name
 	for a in OS.get_cmdline_user_args(): if a.begins_with("--only="): only = a.get_slice("=", 1)
@@ -1328,7 +1329,7 @@ func saving() -> void:
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 7, "back at the title, with a game to go back to")
+	check(not g.playing and page() is Game.TitlePage and page().rows.size() == 6, "back at the title, with a game to go back to")
 	G.wipe()
 	await press(JOY_BUTTON_A)
 	await frames(90)
@@ -1592,17 +1593,20 @@ func motel() -> void:
 					var said := g.story.between.fill(l.to_upper() if a == "dog" else l, b, b, 1)
 					if "{" in said or a == "dog" and said != said.to_upper(): gaps[said] = true
 	check(gaps.is_empty(), "everybody's name is in what's said about them %s" % [gaps.keys().slice(0, 3)])
-	Slots.write(5, {"step_id": "rest", "called": "Quinn", "day": 16, "flags": {"rested": 4, "sandbox": {"start": 0}}, "when": int(Time.get_unix_time_from_system()) + 60})
+	Slots.write(7, {"step_id": "rest", "called": "Quinn", "day": 16, "flags": {"rested": 4, "sandbox": {"start": 0}}, "when": int(Time.get_unix_time_from_system()) + 60})
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	check(Slots.read(5).is_empty() and Disk.whole(Slots._kept(1)).get("called", "") == "Quinn" and G.path != Slots.file(5), "a game with no story in it gives its place back, and it's still on the disk")
+	check(Slots.read(7).is_empty() and Disk.whole(Slots._kept(1)).get("called", "") == "Quinn" and G.path != Slots.file(7), "a game with no story in it gives its place back, and it's still on the disk")
 	check(not page().o.rows.any(func(q: Array) -> bool: return str(q[0]).contains("motel")), "and there's no starting another")
 	await press(JOY_BUTTON_A)
 	await frames(90)
 	await read_on()
 	check(g.story.now.id == "maureen", "and the story carries on where it was")
-	await jump("rest")
+	var told := {"rested": 1, "rooms": []}
+	for q: Array in Story.MORE: told[q[0]] = true
+	await jump("rest", told)
+	if G.flags.rooms.is_empty(): g.story.rounds.morning()
 	var l := g.story.rounds.loose
 	for q: Dictionary in G.flags.rooms: q["wait"] = -1
 	G.flags.rooms[0].merge({"key": "tide", "wait": 0, "seed": 4}, true)

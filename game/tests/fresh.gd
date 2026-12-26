@@ -25,7 +25,7 @@ func _ready() -> void:
 	ears.who = self
 	OS.add_logger(ears)
 	var rows := await _names()
-	check(rows.size() == 9 and "Dream of the day" in rows and "Do it all again" in rows, "every row there can be is on the title: %s" % [rows])
+	check(rows.size() == 8 and "Dream of the day" in rows and "Do it all again" in rows, "every row there can be is on the title: %s" % [rows])
 	for r: String in rows: if r != "Leave": await _pick(r)
 	await _asking()
 	OS.remove_logger(ears)

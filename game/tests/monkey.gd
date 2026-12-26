@@ -80,7 +80,7 @@ func _land(id: String) -> void:
 	G.step_id = id
 	G.tips = rng.randi() % 80
 	if id == "rest": for q: Array in Story.MORE: G.flags[q[0]] = true
-	if motel: _open_up()
+	if out: _open_up()
 	if not stays.is_empty(): _stay()
 	G.save()
 	g.begin(true)

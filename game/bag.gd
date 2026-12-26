@@ -251,8 +251,9 @@ func _town(a: Rect2) -> void:
 		var wide := Kit.bold.get_string_size(name_, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x
 		at_.x = clampf(at_.x, r_.position.x + wide / 2 + 6, r_.end.x - wide / 2 - 6)
 		var from := at_
-		for go in 17: # wherever there's room, up or down
-			at_.y = from.y + 11.5 * ((go + 1) / 2) * (1 if go % 2 else -1)
+		for go in 51: # wherever there's room, up or down, and then a bit to one side
+			at_.y = from.y + 11.5 * ((go % 17 + 1) / 2) * (1 if go % 17 % 2 else -1)
+			at_.x = from.x + [0.0, -44.0, 44.0][go / 17]
 			var box := Rect2(at_ - Vector2(wide / 2, px * 0.56), Vector2(wide, px * 1.12))
 			if r_.encloses(box) and not said.any(func(r: Rect2) -> bool: return r.intersects(box)): break
 		said.append(Rect2(at_ - Vector2(wide / 2, px * 0.56), Vector2(wide, px * 1.12)))
