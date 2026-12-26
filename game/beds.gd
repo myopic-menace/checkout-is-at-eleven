@@ -49,42 +49,9 @@ static func of(way: String, o := {}) -> Mini:
 	return Small.Bed.new(o) if way == "corners" else Tuck.new(o)
 
 
-## The bed, from above: a frame, a sheet, two pillows and what's on top. `lift` says how far any part of it's been moved, `mess` from 1 to 0 is how rumpled.
-static func paint(m: Mini, c: Vector2, mess: float, lift: Callable) -> void:
-	var w := Vector2(250, 190)
-	var top := Color(str(m.o.get("c", "d8506a")))
-	m.draw_rect(Rect2(c - w - Vector2(14, 34), w * 2 + Vector2(28, 48)), Color("5a3a2c"))
-	m.draw_rect(Rect2(c - w, w * 2), Color("efe6d4"))
-	for q: float in [-1.0, 1.0]:
-		var pil := Rect2(c.x + q * 118 - 92, c.y - 172 + sin(q * 3.0) * 26 * mess, 184, 84)
-		m.draw_rect(pil, Color("fffaf0"))
-		m.draw_rect(pil, Color("c8b8b0"), false, 3)
-	if m is Small.Bed: m.over_it(c) # whoever's in it
-	var at := func(u: float, v: float) -> Vector2: # u across and v down, from 0 to 1
-		var x := lerpf(-240 - v * 22, 240 + v * 22, u)
-		return c + Vector2(x, lerpf(-56 + sin(u * 21.6 + 1.0) * 34 * mess, 194 + sin(u * 31.0) * 26 * mess, v)) + lift.call(u, v)
-	var light := top.lightened(0.34) if top.get_luminance() < 0.62 else top.darkened(0.22)
-	for i in 24:
-		for j in 6:
-			var a := i / 24.0
-			var b := j / 6.0
-			var col := top
-			match int(m.o.get("motif", 0)):
-				1: if (i / 3 + j) % 2 == 0: col = top.lerp(light, 0.45) # checks
-				2: if i % 6 < 2: col = top.lerp(light, 0.6) # stripes, up and down
-				4: col = top.lerp([light, Color("f4e8d0"), top.darkened(0.2), Color("7ab0b8")][(i / 4 * 7 + j / 2 * 3) % 4], 0.45) # odds and ends
-			var piece := PackedVector2Array([at.call(a, b), at.call(a + 1 / 24.0, b), at.call(a + 1 / 24.0, b + 1 / 6.0), at.call(a, b + 1 / 6.0)])
-			if absf(piece[3].y - piece[0].y) > 0.6 or absf(piece[2].y - piece[1].y) > 0.6: m.draw_colored_polygon(piece, col) # nothing of it to see, where it's still rolled up
-	if int(m.o.get("motif", 0)) == 0:
-		for k in 5:
-			var l := PackedVector2Array()
-			for i in 21: l.append(at.call(0.03 + i * 0.047, 0.17 + k * 0.17))
-			m.draw_polyline(l, light if k % 2 else top.lerp(light, 0.5), 9)
-	elif int(m.o.get("motif", 0)) == 3:
-		for i in 9: for j in 4: m.draw_circle(at.call(0.08 + i * 0.105, 0.14 + j * 0.24 + (i % 2) * 0.08), 9, light)
-	var edge := PackedVector2Array()
-	for i in 25: edge.append(at.call(i / 24.0, 0.0))
-	m.draw_polyline(edge, light, 5)
+## The bed, and the room it's in: see real_bed.gd. `lift` says how far any part of the blanket's been moved, in dots, `mess` from 1 to 0 is how
+## rumpled it is, and `out` is how much of it's been put on.
+static func paint(m: Mini, c: Vector2, mess: float, lift: Callable, out := 1.0) -> Real: return RealBed.paint(m, c, mess, lift, out)
 
 
 ## One you've made before. It's up in the air already: one press, and down it comes.
@@ -112,13 +79,12 @@ class Quick extends Mini:
 		_let_go()
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.03, 0.09, 0.72))
 		fit(Vector2(1280, 790))
 		var c := size / 2 + Vector2(0, 20)
-		middle(Vector2(c.x, c.y - 270), "Make the bed", 58, UI.PINK, Kit.neon)
 		var up := 1.0 - maxf(0.0, gone) * maxf(0.0, gone)
 		Beds.paint(self, c, up * 0.5, func(u: float, v: float) -> Vector2: return Vector2(0, -up * (sin(u * PI) * 96.0 + 26.0) * (0.4 + v * 0.6) + sin(u * 9.0 + t * 5.0) * 8.0 * up))
-		if gone >= 1.0: middle(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
+		stand_out(Vector2(c.x, c.y - 300), "Make the bed", 58, UI.PINK, Kit.neon)
+		if gone >= 1.0: stand_out(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
 		middle(Vector2(c.x, c.y + 336), "You've done this one before. Let go: %s" % Controls.key("use"), 21, UI.TEXT)
 
 
@@ -335,38 +301,31 @@ class Tuck extends Mini:
 			else: hand = (under(e.position) - mid).clamp(Vector2(-235, -50), Vector2(235, 185))
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.06, 0.03, 0.09, 0.72))
 		fit(Vector2(1280, 790))
 		var c := size / 2 + Vector2(0, 20)
-		middle(Vector2(c.x, c.y - 270), "Make the bed" if o.way != "all" else "Everybody take a corner", 58, UI.PINK, Kit.neon)
 		var up := _high() if o.way == "shake" and not ended else 0.0
 		var flat := out if n < 2 else 1.0
 		var lift := func(u: float, v: float) -> Vector2:
 			var by := Vector2.ZERO
-			if o.way == "roll": return Vector2(0, -maxf(0.0, v - flat) * 250.0)
 			if o.way == "shake": by.y = -up * (sin(u * PI) * 120.0 + 22.0) * (0.35 + v * 0.65) + sin(u * 9.0 + clock * 8.0) * 9.0 * up
-			if o.way == "pair": by.y = (lerpf(hers, mine, u) * 46.0 + sin(u * PI) * absf(hers - mine) * 34.0) * (1.0 - done * 0.6)
-			for l: Array in lumps:
-				var d: Vector2 = Vector2(lerpf(-250, 250, u), lerpf(-56, 194, v)) - l[0]
-				by.y -= exp(-d.length_squared() / 3400.0) * 30.0 * l[1]
+			if o.way == "pair": by.y = (lerpf(hers, mine, u) * 46.0 + sin(u * PI) * absf(hers - mine) * 34.0 - 52.0) * (1.0 - done) # they've both got hold of it
+			for l: Array in lumps: by.y -= _bump(Vector2(lerpf(-250, 250, u), lerpf(-56, 194, v)), l)
 			return by
 		var top: String = o.get("c", "d8506a")
-		if o.way == "roll" and n == 0: o["c"] = "f4ecdc" # the sheet goes on first
-		Beds.paint(self, c, (1.0 - done) * (0.9 if o.way in ["lumps", "all"] else 0.0 if o.way == "roll" else 0.35), lift)
-		if o.way == "roll": _the_roll(c, flat, top)
+		if o.way == "roll" and n == 0: o["c"] = "bcd4e0" # the sheet goes on first
+		var r := Beds.paint(self, c, (1.0 - done) * (0.9 if o.way in ["lumps", "all"] else 0.0 if o.way == "roll" else 0.35), lift, flat if o.way == "roll" else 1.0)
+		if o.way == "roll":
+			RealBed.roll(r, flat, Color(o.c), FOOT, n >= 2)
+			if n < 2: for q: float in [-1.0, 1.0]: Small.arrow(self, Vector2(c.x + q * 300, c.y - 56.0 + FOOT * 250.0 + 13), Vector2(-q, 0), 13, UI.TEAL)
 		o["c"] = top
-		for b: Array in bits:
-			var r: float = b[3] * (1.0 - b[4] * 0.5)
-			draw_circle(c + b[0] + Vector2(3, 5), r, Color(0, 0, 0, 0.25 * (1.0 - b[4])))
-			draw_circle(c + b[0], r, Color(b[2], 1.0 - b[4]))
-			draw_circle(c + b[0] - Vector2(r, r) * 0.3, r * 0.4, Color(b[2].lightened(0.35), 1.0 - b[4]))
-		for l: Array in lumps: # what's under it, catching the light
-			var wob := Vector2(sin(clock * 23.0), cos(clock * 19.0)) * (3.0 if o.way == "chase" else 0.0)
-			draw_set_transform_matrix(get_transform_of(c + l[0] + wob, l[1]))
-			draw_circle(Vector2(0, 14), 46, Color(0, 0, 0, 0.22))
-			draw_circle(Vector2.ZERO, 44, Color(str(o.get("c", "d8506a"))).lightened(0.12))
-			draw_circle(Vector2(-10, -14), 22, Color(str(o.get("c", "d8506a"))).lightened(0.3))
-			fit(Vector2(1280, 790))
+		if o.way == "sweep" and (r.parts.has("bits") or not bits.is_empty()): RealBed.bits(r, bits)
+		if _busy_hand():
+			var under_ := 0.0
+			for l: Array in lumps: under_ += _bump(hand, l)
+			RealBed.hand(r, hand, under_ * RealBed.DOT / r.cs)
+			r.parts.hand.visible = not ended
+		if o.way == "all": _come(r)
+		stand_out(Vector2(c.x, c.y - 300), "Make the bed" if o.way != "all" else "Everybody take a corner", 58, UI.PINK, Kit.neon)
 		var says := ""
 		match str(o.way):
 			"lumps": says = "Smooth the lumps out: %s" % ("move the mouse" if not Controls.pad else Controls.key("move"))
@@ -376,17 +335,16 @@ class Tuck extends Mini:
 			"sweep": says = "Sweep the %s off: %s" % [Beds.BITS.get(o.get("key", ""), Beds.BITS.museum)[2], "move the mouse" if not Controls.pad else Controls.key("move")]
 			"roll": says = "It's gone off the end. Wind it back." if miss > 0.0 else "Hold %s to roll it out. Let go before the end." % Controls.key("use")
 			"all": says = "Pull the way the arrow points: %s" % Controls.key("move")
-		if _busy_hand() and not ended: _hand(c + hand)
 		if o.way == "pair":
 			for q: Array in [[-1.0, hers, UI.AMBER], [1.0, mine, UI.TEAL]]:
-				var at := c + Vector2(q[0] * 292, 60 + q[1] * 110)
-				draw_line(c + Vector2(q[0] * 292, -60), c + Vector2(q[0] * 292, 180), Color(1, 1, 1, 0.14), 6)
-				if q[0] > 0: draw_line(c + Vector2(276, 60 + hers * 110), c + Vector2(308, 60 + hers * 110), UI.AMBER, 4)
+				var at := c + Vector2(q[0] * 262, 60 + q[1] * 110)
+				draw_line(c + Vector2(q[0] * 262, -60), c + Vector2(q[0] * 262, 180), Color(1, 1, 1, 0.14), 6)
+				if q[0] > 0: draw_line(c + Vector2(246, 60 + hers * 110), c + Vector2(278, 60 + hers * 110), UI.AMBER, 4)
 				draw_circle(at, 22, q[2])
 				draw_circle(at, 22, Color(0.06, 0.03, 0.09), false, 4)
 			var name_ := str(o.get("who", ""))
-			middle(c + Vector2(-292, 222), Cast.called(name_) if name_ != "" else "Them", 21, UI.AMBER)
-			middle(c + Vector2(292, 222), "You", 21, UI.TEAL)
+			middle(c + Vector2(-292, 226), Cast.called(name_) if name_ != "" else "Them", 21, UI.AMBER)
+			middle(c + Vector2(292, 226), "You", 21, UI.TEAL)
 		if o.way == "shake" and not ended:
 			var at := c + Vector2(0, 74)
 			draw_circle(at, 34, Color(0.06, 0.03, 0.09, 0.8))
@@ -394,7 +352,7 @@ class Tuck extends Mini:
 			draw_arc(at, 34 + up * 60.0, 0, TAU, 40, Color(1, 1, 1, 0.5), 3)
 			middle(at + Vector2(0, 9), Controls.key("use") if Controls.key("use").length() < 6 else "!", 25, UI.TEXT, Kit.bold)
 		if o.way == "all": _everybody(c)
-		elif ended: middle(Vector2(c.x, c.y + 60), o.get("done", "Perfect.") if o.way != "chase" else "Got it.", 74, Color("fff0dc"), Kit.neon)
+		elif ended: stand_out(Vector2(c.x, c.y + 60), o.get("done", "Perfect.") if o.way != "chase" else "Got it.", 74, Color("fff0dc"), Kit.neon)
 		if ended and o.way == "chase":
 			says = Beds.UNDER[o.key] if Beds.UNDER.has(o.get("key", "")) else Beds.FOUND[int(o.get("found", 0)) % Beds.FOUND.size()]
 		var of: int = {"lumps": 5, "chase": 3, "shake": 4, "all": 8, "roll": 2}.get(o.way, 0)
@@ -402,51 +360,32 @@ class Tuck extends Mini:
 		if of == 0: bar(Vector2(c.x - 120, c.y + 290), 240, done, UI.TEAL)
 		middle(Vector2(c.x, c.y + 336), says, 21, UI.TEXT)
 
-	## What's left on the roll, and the stripe it's to stop on.
-	func _the_roll(c: Vector2, k: float, top: String) -> void:
-		var y0 := c.y - 56.0 + FOOT * 250.0
-		if n < 2:
-			draw_rect(Rect2(c.x - 262, y0 - 4, 524, 34), Color(UI.TEAL, 0.32 + 0.12 * sin(t * 4.0)))
-			for q: float in [-1.0, 1.0]: Small.arrow(self, Vector2(c.x + q * 290, y0 + 13), Vector2(-q, 0), 13, UI.TEAL)
-		else: return
-		var w := 240.0 + k * 22.0
-		var r := lerpf(34.0, 13.0, k)
-		var col := Color("f4ecdc") if n == 0 else Color(top)
-		var y := c.y - 56.0 + k * 250.0
-		draw_rect(Rect2(c.x - w, y + r * 0.6, w * 2, r * 0.8), Color(0, 0, 0, 0.22))
-		for i in 8: # round, so it's light along the top and dark underneath
-			var a := i / 8.0
-			draw_rect(Rect2(c.x - w, y - r + a * r * 2, w * 2, r * 0.25 + 1), col.lightened(0.25 * (1.0 - a)).darkened(0.4 * a * a))
-		for q: float in [-1.0, 1.0]:
-			draw_circle(Vector2(c.x + q * w, y), r, col.darkened(0.12))
-			draw_arc(Vector2(c.x + q * w, y), r * 0.62, k * 30.0, k * 30.0 + 5.0, 18, col.darkened(0.4), 2.5)
-			draw_arc(Vector2(c.x + q * w, y), r * 0.3, k * 30.0, k * 30.0 + 5.0, 12, col.darkened(0.4), 2.5)
+	## How far something under the blanket holds it up, there.
+	func _bump(at: Vector2, l: Array) -> float:
+		var wob := Vector2(sin(clock * 23.0), cos(clock * 19.0)) * (4.0 if o.way == "chase" else 0.0)
+		return exp(-(at - l[0] - wob).length_squared() / 2400.0) * 62.0 * l[1]
 
-	func get_transform_of(at: Vector2, big: float) -> Transform2D:
-		return Transform2D(0.0, size / 2 * (1.0 - _fits)) * Transform2D(0.0, Vector2(_fits, _fits), 0.0, Vector2.ZERO) * Transform2D(0.0, Vector2.ONE * maxf(0.05, big), 0.0, at)
+	## Two to a side, and each of them comes in when it's their turn.
+	func _place(i: int) -> Vector2:
+		var way: Vector2 = Small.WAYS[ROUND[i][1]][1]
+		var side := -1.0 if i < 4 else 1.0
+		return Vector2(side * 455, -96.0 if way.y < 0 else 270.0) if way.x == 0.0 else Vector2(way.x * (352.0 + side * 12.0), 130 + side * 58)
 
-	func _hand(at: Vector2) -> void:
-		var skin := Color(str(G.looks.get("skin", "e0ac88")))
-		for i in 4: draw_line(at + Vector2(-15 + i * 10, 0), at + Vector2(-19 + i * 12.5, -30 + absf(i - 1.5) * 5), skin.darkened(0.12), 11)
-		draw_line(at + Vector2(14, 8), at + Vector2(32, -6), skin.darkened(0.12), 11)
-		draw_circle(at, 21, skin)
-		draw_rect(Rect2(at + Vector2(-15, 15), Vector2(30, 18)), Color(str(G.looks.get("top", "2f8a80"))))
+	func _come(r: Real) -> void:
+		for i in ROUND.size():
+			var at := _place(i)
+			var id := "at%d" % i
+			if i <= n and not r.parts.has(id):
+				var to := r.at(at)
+				r.parts[id] = r.who(ROUND[i][0], Vector3(to.x, RealBed.FLOOR, r.at(at, RealBed.FLOOR).z), rad_to_deg(atan2(-to.x, 0.3 - to.z)), "stand")
+			if r.parts.get(id) != null: r.parts[id].pose = "cheer" if ended else "push" if i < n else "stand"
 
-	## Two to a side, and each of them's there once they've got hold.
 	func _everybody(c: Vector2) -> void:
 		for i in ROUND.size():
 			var way: Vector2 = Small.WAYS[ROUND[i][1]][1]
-			var side := -1.0 if i < 4 else 1.0
-			var at := c + Vector2(way.x * 330, way.y * 170 + 60 if way.x == 0.0 else 60.0) + (Vector2(side * 390, 0) if way.x == 0.0 else Vector2(0, side * 78))
-			if way.y < 0: at.y = c.y - 170
-			if i > n or i == n and ended: continue
-			var face := Figures.pic(ROUND[i][0])
-			var r := Rect2(at - Vector2(38, 38), Vector2(76, 76))
-			if face: draw_texture_rect(face, r, false, Color.WHITE if i < n else Color(0.45, 0.45, 0.5))
-			draw_line(r.position + Vector2(0, 76), r.end, UI.TEAL if i < n else UI.DIM, 4)
-			if i == n:
+			if i == n and not ended:
 				var to := c + Vector2(way.x * 205, way.y * 112 + 62)
 				draw_circle(to, 46, Color(0.06, 0.03, 0.09, 0.9))
 				draw_arc(to, 46, 0, TAU, 40, UI.TEAL if miss <= 0.0 else UI.PINK, 4)
 				Small.arrow(self, to + Vector2(sin(miss * 40.0) * 10.0 * miss, 0), way, 25, UI.TEAL if miss <= 0.0 else UI.PINK)
-		if ended: middle(Vector2(c.x, c.y + 80), "Room for everybody.", 60, Color("fff0dc"), Kit.neon)
+		if ended: stand_out(Vector2(c.x, c.y + 80), "Room for everybody.", 60, Color("fff0dc"), Kit.neon)

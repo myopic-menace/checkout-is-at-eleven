@@ -127,6 +127,13 @@ func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	if noted != null: jot(s, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x, px)
 
 
+## The same, with a dark edge to it, for words that are over a picture.
+func stand_out(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+	var ff := f if f else Kit.ui
+	draw_string_outline(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, maxi(6, px / 5), Color(0.06, 0.03, 0.09, 0.85))
+	middle(at, s, px, c, ff)
+
+
 ## As many lines as it takes, `w` wide.
 func para(f: Font, at: Vector2, s: String, how: HorizontalAlignment, w: float, px: int, most: int, c: Color) -> void:
 	draw_multiline_string(f, at, s, how, w, px, most, c)
