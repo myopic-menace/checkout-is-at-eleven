@@ -144,29 +144,8 @@ func _ears(_id: String) -> void:
 ## Somebody shy, being looked at. It comes up out of its collar as it goes, and too much looking sends it pink.
 class Glance extends Small3.Ease:
 	func _arm(r: Rect2, shake_: Vector2, all: float) -> void:
-		Small3.sky(self, r, Color("1c3050"), Color("8a86b0"))
-		var hills := PackedVector2Array([Vector2(r.position.x, r.end.y)])
-		for i in 45: hills.append(Vector2(r.position.x + i * 876.0 / 44.0, r.end.y - 50.0 - absf(sin(i * 0.21)) * 74.0))
-		hills.append(r.end)
-		draw_colored_polygon(hills, Color("4a4458"))
 		var shy := clampf((strain / most() - 0.6) * 2.5, 0.0, 1.0) if hurt <= 0.0 else 1.0
-		var b := Vector2(r.position.x + 330, r.end.y + 150 - all * 130.0) + shake_
-		var k := Color("c4a898").lerp(Color("f0909a"), shy * 0.8)
-		var pts := PackedVector2Array([Vector2(r.position.x + 100, r.end.y)])
-		for i in 25:
-			var q := b + Vector2.from_angle(PI + i * PI / 24.0) * Vector2(224, 350)
-			pts.append(Vector2(q.x, minf(q.y, r.end.y)))
-		pts.append(Vector2(r.position.x + 560, r.end.y))
-		draw_colored_polygon(pts, k)
-		for i in 7: draw_circle(b + Vector2((i - 3) * 38, -322 + absi(i - 3) * absi(i - 3) * 7), 40.0 - absi(i - 3) * 3, Color("f4f0f6"))
-		var look := Vector2(8, 0) if strain > LOW else Vector2(-9, 5) # it looks back, as long as it's being looked at
-		for x: float in [-1.0, 1.0]:
-			var e := b + Vector2(x * 62, -196)
-			draw_circle(e, 29, Color.WHITE)
-			draw_circle(e + look, 13, UI.BACK)
-			draw_circle(e + look + Vector2(4, -5), 4, Color.WHITE)
-			draw_circle(b + Vector2(x * 112, -146), 26, Color(1.0, 0.4, 0.5, 0.2 + shy * 0.6))
-		draw_circle(b + Vector2(0, -120), 6.0 + all * 20.0, Color("4a2028"))
+		RealSets4.shy(self, r, shake_, all, shy)
 
 
 func _second(_id: String) -> void:

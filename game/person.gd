@@ -617,6 +617,9 @@ func _process(dt: float) -> void:
 			l0 = Vector3(-0.35, 0, 0); l1 = Vector3(0.6, 0, 0); s1 = Vector3.ZERO
 		"hold":
 			a0 = Vector3(-0.8, 0, 0.1); a1 = Vector3(-0.8, 0, -0.1); f0.x = -1.0; f1.x = -1.0
+		"aloft": # both of them right up, with something on them that mustn't come down
+			a0 = Vector3(-2.95, 0, -0.16); a1 = Vector3(-2.95, 0, 0.16); f0 = Vector3(-0.12, 0, 0); f1 = Vector3(-0.12, 0, 0)
+			head = Vector3(-0.35, 0, 0)
 		"cheer":
 			a0 = Vector3(-2.8, 0, -0.4 + sin(_t * 9) * 0.2); a1 = Vector3(-2.8, 0, 0.4 - sin(_t * 9) * 0.2)
 			hip.y += absf(sin(_t * 7)) * 0.08

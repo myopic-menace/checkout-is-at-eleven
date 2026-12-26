@@ -77,47 +77,11 @@ func _crowd() -> void:
 func _draw() -> void:
 	frame(o.get("head", "It's turning over"), "")
 	var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
-	draw_rect(r, Color("2f6a68"))
-	for i in 11: draw_rect(Rect2(r.position + Vector2(i * 80, 0), Vector2(40, 180)), Color("2a5f60"))
 	var mid := Vector2(r.get_center().x, r.position.y + 262)
-	draw_rect(Rect2(r.position + Vector2(0, 230), Vector2(876, 206)), Color("7a2424")) # and what the counter leaves, when it leans
-	var tilt := lean * 0.13
-	for i in 3: # the lamps know which way is down
-		var top := Vector2(mid.x - 280 + i * 280, r.position.y)
-		var end_ := top + Vector2(sin(-lean * 0.5), cos(lean * 0.5)) * 84.0
-		draw_line(top, end_, Color("1c1a2a"), 4)
-		draw_circle(end_ + Vector2(0, 16), 34, Color(1.0, 0.86, 0.55, 0.16))
-		draw_colored_polygon(PackedVector2Array([end_ + Vector2(-9, 0), end_ + Vector2(9, 0), end_ + Vector2(25, 22), end_ + Vector2(-25, 22)]), Color("c83a2a"))
-		draw_circle(end_ + Vector2(0, 23), 9, Color("ffe8b0"))
-	draw_set_transform(mid, tilt, Vector2.ONE)
-	draw_rect(Rect2(-428, 0, 856, 176), Color("a83a32")) # the counter
-	for i in 14: draw_rect(Rect2(-428 + i * 62, 22, 4, 150), Color("8a2a28"))
-	draw_rect(Rect2(-WIDE - 26, -10, WIDE * 2 + 52, 18), Color("f4ead8"))
-	draw_rect(Rect2(-WIDE - 26, 6, WIDE * 2 + 52, 5), Color("c8b8a0"))
-	# Mae, asleep on her arms
-	var m := Vector2(mae * WIDE, -10)
-	draw_circle(m + Vector2(0, -34), 34, Color("d8584e"))
-	draw_circle(m + Vector2(0, -64), 24, Color("8a5a40"))
-	draw_circle(m + Vector2(0, -74), 24, Color("d8584e"))
-	draw_rect(Rect2(m + Vector2(-24, -70), Vector2(48, 8)), Color("d8584e"))
-	for q: float in [-1.0, 1.0]: draw_arc(m + Vector2(q * 9, -56), 5, 0.3, PI - 0.3, 8, Color("221816"), 3)
-	draw_line(m + Vector2(-44, -10), m + Vector2(44, -10), Color("8a5a40"), 17, true)
-	for i in 3: draw_string(Kit.bold, m + Vector2(26 + i * 15, -92 - i * 15 - sin(t * 2.0 + i) * 4.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 18 + i * 6, Color(1, 1, 1, 0.8))
-	for q: Array in pies: if q[2] == 0.0: _pie(Vector2(q[0] * WIDE, -10), q[3])
-	# you, in front of it
-	var y := Vector2(me * WIDE, 0)
-	var bob := absf(sin(walk)) * 5.0
-	draw_rect(Rect2(y + Vector2(-25, 40 - bob), Vector2(50, 140)), Small3.own("top"))
-	draw_rect(Rect2(y + Vector2(-19, 66 - bob), Vector2(38, 114)), Color("f4ead8"))
-	draw_circle(y + Vector2(0, 14 - bob), 27, Small3.own("hair"))
-	for q: float in [-1.0, 1.0]:
-		draw_line(y + Vector2(q * 22, 56 - bob), y + Vector2(q * 42, 20), Small3.own("top"), 17, true)
-		draw_line(y + Vector2(q * 42, 20), y + Vector2(q * 40, -16), Small3.own("skin"), 14, true)
+	RealSets6.leaning(self, r)
+	draw_set_transform(mid, lean * 0.13, Vector2.ONE)
+	for i in 3: draw_string(Kit.bold, Vector2(mae * WIDE + 26 + i * 15, -102 - i * 15 - sin(t * 2.0 + i) * 4.0), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 18 + i * 6, Color(1, 1, 1, 0.8))
 	draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-	for q: Array in pies: # and over they go
-		if q[2] <= 0.0 or q[2] > 0.9: continue
-		var at := mid + Vector2(signf(q[0]) * (WIDE + 24 + q[2] * 60.0), -10 + q[2] * q[2] * 300.0)
-		if at.y < r.end.y - 16: _pie(at, q[3])
 	draw_rect(Rect2(area.position.x + 1, r.end.y, 878, area.end.y - r.end.y - 1), Color("1a1022")) # the counter goes on down, but not over the words
 	middle(Vector2(area.get_center().x, area.end.y - 18), "Get in front of the pies: %s" % Controls.key("move"), 21, UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0)))
 	bar(area.position + Vector2(480, 26), 280, clampf(going / LONG, 0.0, 1.0), UI.TEAL)
@@ -126,10 +90,3 @@ func _draw() -> void:
 		var wide := Kit.bold.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 26).x + 36
 		draw_rect(Rect2(r.get_center().x - wide / 2, r.end.y - 54, wide, 40), Color(0.06, 0.03, 0.12, 0.85))
 		middle(Vector2(r.get_center().x, r.end.y - 26), said, 26, UI.AMBER, Kit.bold)
-
-
-func _pie(at: Vector2, n: int) -> void:
-	draw_colored_polygon(PackedVector2Array([at + Vector2(-34, -20), at + Vector2(34, -20), at + Vector2(25, 0), at + Vector2(-25, 0)]), Color("c8d0d8"))
-	draw_colored_polygon(PackedVector2Array([at + Vector2(-38, -20), at + Vector2(-26, -32), at + Vector2(0, -38), at + Vector2(26, -32), at + Vector2(38, -20)]), Color("d89a50"))
-	var c: Color = [Color("c8303a"), Color("6a4ab0"), Color("e8c84a"), Color("7aa84a"), Color("e87a3a")][n]
-	for i in 3: draw_line(at + Vector2(-13 + i * 13, -26), at + Vector2(-9 + i * 9, -33), c, 5, true)
