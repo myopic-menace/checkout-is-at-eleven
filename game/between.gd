@@ -18,7 +18,6 @@ const PLACES := [[[25.2, 19.6], [26.7, 19.6]], [[88.6, 24.0], [89.8, 25.2]], [[2
 
 func on() -> bool: return G.step_id == "rest" or s.rounds.on() and G.flags.has("between") # it starts once the story's been told
 func all() -> Array: return G.flags.get("between", {}).get("ties", [])
-func busy_() -> float: return float(G.flags.get("sand_ties", 1.0))
 func named(k: String) -> String: return s.dreams[k].own
 func key_of(who: String) -> String:
 	for k: String in Tempers.ALL: if s.dreams[k].own == who: return k
@@ -83,7 +82,7 @@ func _draw(n: int, was: Dictionary) -> Dictionary:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash("ties%d%s" % [n, b.salt])
 	var left: Array = Tempers.ALL.keys()
-	var many := clampi(roundi(PAIRS * busy_()), 0, 6)
+	var many := PAIRS
 	var back: Array = G.flags.get("bags", {}).get("back", []) # who's coming to swap their suitcases
 	while b.ties.size() < many and left.size() > 1:
 		var a: String = left.pop_at(rng.randi() % left.size())
@@ -116,7 +115,7 @@ func _night(q: Dictionary, rng: RandomNumberGenerator) -> void:
 	var luck := rng.randf()
 	var pick := rng.randi()
 	q.over = int(q.over) + 1
-	if luck < 0.4 / maxf(0.4, busy_()): return
+	if luck < 0.4: return
 	if luck < 0.5 and w >= 0: # out of a clear sky
 		q.warm = -2 if w < 3 else -1
 		q.said = _news(q, "row", pick)

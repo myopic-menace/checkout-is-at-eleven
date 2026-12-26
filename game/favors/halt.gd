@@ -10,7 +10,7 @@ func _init() -> void:
 		{"goal": "See who's in Cabin B", "at": "door22", "do": _in}]
 
 
-func opens() -> bool: return G.day > 6 and not s.fixup.did("cabin2") and not s.rounds.sandbox.on()
+func opens() -> bool: return G.day > 6 and not s.fixup.did("cabin2")
 
 
 func _asked(id: String) -> void:

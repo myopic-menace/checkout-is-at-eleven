@@ -25,7 +25,7 @@ static func pairs(m: Small2.Pairs, r: Rect2) -> void:
 		(n.get_child(1) as MeshInstance3D).mesh = real.parts.socks[c[0]]
 		n.get_child(1).visible = c[1] > 0.05
 		n.get_child(2).visible = off
-		n.get_child(2).position.x = 0.012 if i == m.swap.front() else -0.012
+		n.get_child(2).position.x = 0.012 if off and i == m.swap[0] else -0.012
 	real.put(r, mid)
 
 

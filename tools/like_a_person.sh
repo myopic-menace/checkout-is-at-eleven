@@ -22,7 +22,6 @@ parts=(
   "nights2 --nights=winter,you --gait=mixed --seed=12 --big"
   "again1 --again=1 --from=two --until=four --gait=mixed --seed=71" # and the second time round
   "again2 --again=3 --from=eleven --until=thirteen --gait=nosy --seed=73"
-  "motel --sandbox=1 --rounds=3 --gait=nosy --seed=9 --big"
 )
 for q in "${parts[@]}"; do
   while [ "$(jobs -rp | wc -l)" -ge "$(nproc)" ]; do wait -n; done

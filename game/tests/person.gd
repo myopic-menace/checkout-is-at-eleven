@@ -2,7 +2,7 @@ extends Node
 ## Plays the way a person does: with a pretend controller's stick and buttons and nothing else, at the speed people walk and run,
 ## reading as it goes, and following the arrow. It's got none of the robot's shortcuts, so it finds what the robot steps over.
 ## Small games are handed over once they've opened, since tests/hands.gd plays those.
-## godot --headless --fixed-fps 30 --path game res://tests/person.tscn -- [--from=step] [--until=step] [--each] [--gait=run|walk|mixed|nosy] [--seed=1] [--rounds=days] [--cabins=key,key] [--sandbox=0] [--again=1] [--nights=key,key] [--loud]
+## godot --headless --fixed-fps 30 --path game res://tests/person.tscn -- [--from=step] [--until=step] [--each] [--gait=run|walk|mixed|nosy] [--seed=1] [--rounds=days] [--cabins=key,key] [--again=1] [--nights=key,key] [--loud]
 
 const GIVE_UP := 210.0 # seconds of getting nowhere
 var g: Game
@@ -13,7 +13,6 @@ var gait := "run"
 var loud := false
 var rounds := 0
 var stays := []
-var sandbox := -1
 var nights := [] # the chapters after the end
 var again := 0 # the second time round, and which mix
 var n := 0
@@ -54,7 +53,6 @@ func _ready() -> void:
 		if a.begins_with("--gait="): gait = v
 		if a.begins_with("--seed="): seed(int(v))
 		if a.begins_with("--rounds="): rounds = int(v)
-		if a.begins_with("--sandbox="): sandbox = int(v)
 		if a.begins_with("--cabins="): stays = Array(v.split(","))
 		if a.begins_with("--nights="): nights = Array(v.split(","))
 		if a.begins_with("--again="): again = int(v)
@@ -79,7 +77,7 @@ func _ready() -> void:
 	for i in 30: await get_tree().process_frame
 	for c in g.ui.over.get_children(): c.free()
 	g.busy = 0
-	if from == "" and stays.is_empty() and nights.is_empty() and sandbox < 0 and again == 0:
+	if from == "" and stays.is_empty() and nights.is_empty() and again == 0:
 		g.begin(false)
 	else: _land(from if from != "" else "rest" if again == 0 else g.story.steps[0].id)
 	ready_ = true
@@ -100,9 +98,6 @@ func _land(id: String) -> void:
 	for q: Array in [["cart", "vacuum"], ["breakfast_sunny", "iron"], ["dog_hello", "duster"], ["two", "spray"]]:
 		if g.story.index[q[0]] < k: G.done("tool_" + q[1])
 	for q: Array in Story.MORE: if g.story.index[q[1]] < k: G.flags[q[0]] = true
-	if sandbox >= 0:
-		G.flags["sandbox"] = Sandbox.start(sandbox)
-		G.flags["sand_hello"] = 1
 	if not stays.is_empty():
 		G.flags["fixed"] = {}
 		for f: String in Fixup.JOBS: G.flags.fixed[f] = true

@@ -32,7 +32,7 @@ func did(id: String) -> bool: return G.flags.get("fixed", {}).get(id, false)
 func open(id: String) -> bool: return JOBS[id][2] == "" or did(JOBS[id][2])
 func can(id: String) -> bool: return not did(id) and open(id) and G.tips >= JOBS[id][1] and ready()
 ## One a day, or a few if he's owed you some from days you didn't ask. The first tips would do half the list in a morning otherwise, and then there'd be nothing to look forward to.
-func ready() -> bool: return s.rounds.sandbox.on() or done_today() == 0 or done_today() < 3 and many() < int(today()) - 2
+func ready() -> bool: return done_today() == 0 or done_today() < 3 and many() < int(today()) - 2
 func done_today() -> int:
 	var q: Array = G.flags.get("mends", ["", 0])
 	return int(q[1]) if str(q[0]) == today() else 0
@@ -132,7 +132,7 @@ func quiet() -> bool: return G.place == "town" and s.dream() == null and not s.n
 
 
 ## The first tip there ever is, and it happens to be enough for the sign. He doesn't bring the rest of it up till day four.
-func first() -> bool: return G.day < 4 and G.did("dream_breakfast") and not did("sign") and G.tips >= JOBS.sign[1] and not s.rounds.sandbox.on()
+func first() -> bool: return G.day < 4 and G.did("dream_breakfast") and not did("sign") and G.tips >= JOBS.sign[1]
 
 
 ## Whatever could be done with what's in the jar: the least of it first. "" if there's nothing.
@@ -280,7 +280,6 @@ const PENCIL := [
 
 ## One for each job. Anybody who'd mended a few before there was anything behind them gets those out of Walt's pocket first.
 func behind_it() -> void:
-	if s.rounds.sandbox.on(): return
 	var k := many()
 	var had := int(G.flags.get("pencil", 0))
 	if k <= had or k > PENCIL.size(): return
@@ -379,7 +378,6 @@ func _fire() -> void:
 		await g.ui.fade(0.0, 0.8)
 	var k := int(G.flags.get("tales", 0))
 	var l := range(Tales.ALL.size())
-	if s.rounds.sandbox.on(): l = l.filter(func(i: int) -> bool: return not i in Tales.HINTS)
 	var tale: Array = Tales.ALL[l[k % l.size()]]
 	yarn.g = g
 	yarn.s = s

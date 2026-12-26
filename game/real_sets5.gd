@@ -164,7 +164,7 @@ static func doors(m: Works2.Arrivals, r: Rect2) -> void:
 		if real.parts.has("who"): real.parts.who.queue_free()
 		var l := {"skin": "4a2c44", "hair": "382038", "top": "3a2036", "legs": "3a2036", "shoes": "301a2c", "hair_style": ["bun", "afro", "long", "spike", "curlers", "short"][m.odd % 6]}
 		if m.odd / 5 % 3 == 2: l["belly"] = 1.0
-		var p := Person.make("", l)
+		var p := Person.make("Somebody", l)
 		real.root.add_child(p)
 		p.turn(0.0, true)
 		p.scale = Vector3.ONE * (0.84 + m.odd % 5 * 0.03)

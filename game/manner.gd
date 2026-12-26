@@ -181,7 +181,7 @@ func _told() -> void:
 # ---------------------------------------------------------------- who comes
 
 func stays(who: String) -> int: return int(G.flags.get("visitors", {}).get(who, 0))
-func how_often() -> float: return float(G.flags.get("sand_guests", 1.0))
+static var often := 1.0 # a robot that's only here for the visitors turns it up
 
 
 ## Puts somebody new in one of the day's rooms, if it's got to be their sort of place.
@@ -189,7 +189,7 @@ func deal(out_: Array, rng: RandomNumberGenerator, keep: String) -> void:
 	var k := kind()
 	if k == "": return
 	var n := level(k)
-	if rng.randf() > (0.3 + n * 0.1) * how_often(): return
+	if rng.randf() > (0.3 + n * 0.1) * often: return
 	var l := out_.filter(func(q: Dictionary) -> bool: return q.key in LENDS and q.key != keep and s.between.tie(q.key).is_empty())
 	if l.is_empty(): l = out_.filter(func(q: Dictionary) -> bool: return q.key in LENDS and q.key != keep)
 	if l.is_empty(): return

@@ -59,6 +59,13 @@ func _ready() -> void:
 					if way.is_empty() or way[-1].distance_to(at) > (1.7 if k == "Alice" else 1.25) or at.distance_to(Vector3(q[0], 0, q[1])) > 0.6:
 						bad += 1
 						print("town: %s can't be petted at %s" % [k, q.slice(0, 2)])
+			for q: Array in Loose.AREAS: # and whoever's asleep in a dream that's got out
+				for i in 2:
+					var at := p.nearest_free(q[1] + Vector3(i * 1.6, 0, i * -0.8))
+					var way := p.path(p.spots["in"], at)
+					if p.room_of(at) >= 0 or way.is_empty() or way[-1].distance_to(at) > 1.0:
+						bad += 1
+						print("town: nobody can be woken at %s, %s" % [q[0], at.snappedf(0.1)])
 		if which in ["plain", "town"]: bad += unseen(which, p)
 		else: unseen(which, p) # only to be looked at: behind a door can be the joke
 		p.free()

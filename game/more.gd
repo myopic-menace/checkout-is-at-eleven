@@ -220,7 +220,7 @@ func _put_both(them: String, other: String, a: int) -> void:
 
 
 func _bet(_id: String, them: String, other: String, a: int) -> void:
-	var q: Array = Patter.FACTS[a / 32 % Patter.FACTS.size()]
+	var q: Array = Quiz.FACTS[a / 32 % Quiz.FACTS.size()]
 	var right: String = q[1][q[2]]
 	var wrong: String = q[1][(int(q[2]) + 1 + a / 8 % 2) % 3]
 	var first := a / 4 % 2 == 0 # whether it's the one who asked

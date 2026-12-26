@@ -1257,7 +1257,7 @@ func nudging() -> void:
 	await press(JOY_BUTTON_B)
 	await frames(10)
 	check(g.busy == 0 and G.tips == 90.0 and not g.story.fixup.did("doors"), "and so with paint")
-	g.story.rounds.sandbox.board() # nobody walks off from behind a page
+	g.story.rounds.day.calendar() # nobody walks off from behind a page
 	await frames(5)
 	var at := g.you.position
 	await stick(Vector2(1, 0))
@@ -1578,7 +1578,8 @@ func again() -> void:
 	check(not g.story.steps.any(func(st: Dictionary) -> bool: return st.has("woven")), "and none of it for somebody new")
 
 
-## Just the motel, from the title to a dream that's out in the street, and stopping in the middle of putting it back.
+## After the story, a dream that's out in the street, and stopping in the middle of putting it back. And what becomes of a game of
+## "Just the motel", which there used to be.
 func motel() -> void:
 	await jump("maureen")
 	var gaps := {}
@@ -1591,66 +1592,17 @@ func motel() -> void:
 					var said := g.story.between.fill(l.to_upper() if a == "dog" else l, b, b, 1)
 					if "{" in said or a == "dog" and said != said.to_upper(): gaps[said] = true
 	check(gaps.is_empty(), "everybody's name is in what's said about them %s" % [gaps.keys().slice(0, 3)])
-	var other := G.path
+	Slots.write(5, {"step_id": "rest", "called": "Quinn", "day": 16, "flags": {"rested": 4, "sandbox": {"start": 0}}, "when": int(Time.get_unix_time_from_system()) + 60})
 	await press(JOY_BUTTON_START)
 	await pick("To the title")
 	await frames(30)
-	await pick("Just the motel")
-	await frames(5)
-	await pick("Not today")
-	await frames(5)
-	await pick("New housekeeper")
-	await frames(40)
-	check(page() is Maker and g.story.rounds.sandbox.pending.is_empty(), "having had a look at it doesn't put you in it")
-	await press(JOY_BUTTON_B)
-	await frames(10)
-	await pick("Just the motel")
-	await frames(5)
-	check(page() is Mini.Menu and g.story.rounds.sandbox.pending.start == 0, "there's a page to set it up on")
-	await pick("Start from", JOY_BUTTON_DPAD_RIGHT)
-	await pick("How strange", JOY_BUTTON_DPAD_RIGHT)
-	check(g.story.rounds.sandbox.pending.start == 1 and g.story.rounds.sandbox.pending.strange == 2, "everything on it can be turned")
-	await snap("motel")
-	for i in 3: await pick("Odd rule", JOY_BUTTON_DPAD_RIGHT)
-	check(g.story.rounds.sandbox.pending.rules.size() == 1, "and an odd rule put in")
-	g.story.rounds.sandbox.pending.rules = ["tiny"]
-	g.story.rounds.sandbox.pending.unlucky = 0
-	await pick("Open up")
-	await frames(40)
-	check(page() is Maker, "then somebody's made to live in it")
-	await press(JOY_BUTTON_START)
+	check(Slots.read(5).is_empty() and Disk.whole(Slots._kept(1)).get("called", "") == "Quinn" and G.path != Slots.file(5), "a game with no story in it gives its place back, and it's still on the disk")
+	check(not page().o.rows.any(func(q: Array) -> bool: return str(q[0]).contains("motel")), "and there's no starting another")
 	await press(JOY_BUTTON_A)
 	await frames(90)
 	await read_on()
-	check(g.story.now.id == "rest" and g.story.rounds.sandbox.on() and G.path != other and g.tools().size() == 4, "and it opens, in a place of its own, with everything on the cart")
-	check(g.you.scale.x < g.you.tall * 0.7 and G.flags.rooms.size() == 2, "it's how it was set: small, and quiet")
-	await beside("sand_board")
-	await press(JOY_BUTTON_A)
-	await frames(6)
-	check(page() is Mini.Menu, "the noticeboard opens")
-	await pick("What sort of town it is")
-	await frames(4)
-	await pick("Odd rule", JOY_BUTTON_DPAD_RIGHT)
-	await pick("That'll do")
-	await frames(6)
-	check(page() == null and not g.story.rounds.sandbox.rule("tiny") and g.you.scale.x > g.you.tall * 0.9, "and changes it there and then")
-	G.tips = 61.0
-	await beside("sand_board")
-	await press(JOY_BUTTON_A)
-	await frames(6)
-	await pick("The field over the road")
-	await frames(4)
-	await pick("A duck pond")
-	check(page() is Mini.Menu and G.tips == 61.0, "the pond's more than there is in the jar")
-	await pick("A wheel of luck")
-	await frames(120)
-	await read_on()
-	check(page() == null and G.tips < 2.0 and g.place.things.has("field_wheel") and g.busy == 0, "the wheel isn't, and it goes up over the road")
-	await beside("field_wheel")
-	await press(JOY_BUTTON_A)
-	await frames(240)
-	await read_on()
-	check(int(G.flags.get("spun", -1)) == 0 and g.busy == 0, "it can be spun, once a day")
+	check(g.story.now.id == "maureen", "and the story carries on where it was")
+	await jump("rest")
 	var l := g.story.rounds.loose
 	for q: Dictionary in G.flags.rooms: q["wait"] = -1
 	G.flags.rooms[0].merge({"key": "tide", "wait": 0, "seed": 4}, true)

@@ -149,12 +149,12 @@ func build() -> Place:
 	add("bed", 31.0, 24.4, 60, {"c": "e8909a"}, {"y": -0.02, "s": 1.1})
 	# far off
 	for q: Array in [[6, -9, 2.0], [40, -16, 2.6], [74, -10, 2.0], [-15, 22, 2.4]]: add("d_mesa", q[0], q[1], q[0] * 20, {}, {"s": q[2]})
-	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [90.6, 59], [82, 59.4], [54, 58]] + ([] if s.rounds.sandbox.on() else [[4, 56], [24, 54], [12, 53]]): add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
+	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [90.6, 59], [82, 59.4], [54, 58]] + [[4, 56], [24, 54], [12, 53]]: add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
 	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [52.2, 55.6], [83.4, 46.8]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
 	p.spots = {"in": Vector3(11, 0, 42), "lot": Vector3(35, 0, 32), "lobby": Vector3(54.5, 0, 15), "bed": Vector3(52.8, 0, 6.4), "diner": Vector3(64.5, 0, 34.6), "street": Vector3(56, 0, 40), "edge": Vector3(88, 0, 33)}
 	for n: int in numbers + [1, 2, 3, 4]: p.spots["door%d" % n] = outside(n)
-	if s.past("light") and not s.rounds.sandbox.on(): s.later.hang_moon()
-	if G.did("fifteen") and not s.rounds.sandbox.on(): # there's two of them now, and they're next to each other
+	if s.past("light"): s.later.hang_moon()
+	if G.did("fifteen"): # there's two of them now, and they're next to each other
 		add("d_mesa", 56, -13, 70, {}, {"s": 2.0})
 		add("d_mesa", 90, -13, 20, {}, {"s": 2.0})
 		var hat := add("d_hillhat", 74, -10, 30, {}, {"s": 0.8, "free": true})
@@ -167,7 +167,6 @@ func build() -> Place:
 	s.manner.build(p)
 	s.nods.build(p)
 	s.calls.build(p)
-	s.rounds.sandbox.field.build(p)
 	s.strays.dress()
 	_lost()
 	s.rounds.season.shelf(p)
@@ -326,7 +325,6 @@ func notes() -> Array:
 		(now_ if q.id in ["post", "box", "first", "call"] else folk).append([q.goal, false, q.id])
 	sort.call(s.favors.notes() + s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
-	sort.call(s.rounds.sandbox.notes(), now_)
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
 	else: now_.append(["Eat at the diner. They say it changes your dreams", false, "at:menu"])
 	# people
@@ -352,7 +350,7 @@ func notes() -> Array:
 	far += s.manner.notes() + s.favors.past()
 	for q: Array in [[Strays.KEEP, "Left on pillows, and kept: %d"], [Strays.BACK, "Left on pillows, and given back: %d"], [Strays.LOOSE, "Left on pillows, and set loose: %d"]]:
 		if s.strays.count(q[0]) > 0: far.append([q[1] % s.strays.count(q[0]), true])
-	if not s.rounds.sandbox.on(): far += After.so_far(s) + s.days.hallway.notes()
+	far += After.so_far(s) + s.days.hallway.notes()
 	var out := []
 	for q: Array in [["Today", now_], ["People", folk], ["Things to find", find], ["So far", far]]:
 		if not q[1].is_empty(): out += [[q[0], false, "", true]] + q[1]
@@ -377,7 +375,7 @@ const SPOTS := {
 
 
 func part() -> String:
-	var h := s.rounds.sandbox.hour()
+	var h := s.rounds.trouble.hour()
 	return "am" if h < 12.0 else "pm" if h < 18.5 else "eve"
 
 
@@ -424,13 +422,12 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	for n: int in Doors.IN:
 		var q := Doors.at(s, n)
 		p.things["door%d" % n].look = q[0]
-		if is_instance_valid(_under.get(n)): _under[n].visible = q[1] or s.rounds.sandbox.on()
+		if is_instance_valid(_under.get(n)): _under[n].visible = q[1]
 	_lost()
 	for id: String in Signs.ALL: if p.things.has(id) and Signs.at(id) != "": p.things[id].look = Signs.at(id)
 	s.strays.settle()
-	for r: Node3D in _rails: r.visible = not s.past("lou") or s.rounds.sandbox.on() # Lou took it down
+	for r: Node3D in _rails: r.visible = not s.past("lou") # Lou took it down
 	var extra: Dictionary = s.days.guests()
-	s.rounds.sandbox.guests(extra)
 	s.between.guests(extra)
 	s.nods.guests(extra)
 	s.calls.guests(extra)
@@ -439,10 +436,9 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	s.rounds.doorstep.guests(extra)
 	s.favors.guests(extra)
 	s.hem.guests(extra)
-	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
 	s.favors.dress()
-	var l := s.rounds.sandbox.spots(SPOTS)
+	var l := SPOTS
 	for who: String in p.folk.keys():
 		if not (l.has(who) and l[who].has(part())) and not extra.has(who): _gone(who, walked)
 	for who: String in l:
@@ -488,7 +484,7 @@ const UP := {"four": ["Otis", "chair", 0.47], "song": ["Walt", "d_ladder", 1.2],
 func _up() -> void:
 	p.remove("upon")
 	var q: Array = UP.get(G.step_id, [])
-	if q.is_empty() or s.rounds.sandbox.on() or not p.folk.has(q[0]): return
+	if q.is_empty() or not p.folk.has(q[0]): return
 	var f: Person = p.folk[q[0]]
 	if f.has_meta("going"): return
 	var turn := rad_to_deg(f.rotation.y)
@@ -536,7 +532,7 @@ func tick(dt: float) -> void:
 	if p and is_instance_valid(p) and g.place == p:
 		strolls.tick(dt)
 		s.favors.tick(dt)
-	if G.step_id == "room7" and g.busy == 0 and not G.flags.has("inch") and not G.did("pool_inch") and not s.rounds.sandbox.on() and p and g.place == p and g.you.position.distance_to(Vector3(31, 0, 26)) < 8.0: _inch()
+	if G.step_id == "room7" and g.busy == 0 and not G.flags.has("inch") and not G.did("pool_inch") and p and g.place == p and g.you.position.distance_to(Vector3(31, 0, 26)) < 8.0: _inch()
 	if p and p.things.has("pool"): # it goes up and down. Pools don't
 		var n: Node3D = p.things["pool"].node
 		var up := sin(_breath * TAU / 22.0)
@@ -559,7 +555,7 @@ func use(id: String) -> bool:
 	if id.begins_with("@"):
 		await chat(id.substr(1))
 		return true
-	if await s.strays.use(id) or await s.rounds.sandbox.use(id): return true
+	if await s.strays.use(id): return true
 	match id:
 		"mirror":
 			await mirror()
@@ -575,7 +571,7 @@ func use(id: String) -> bool:
 			if l.is_empty(): l = s.favors.news()
 			if l.is_empty(): l = Hunch.news()
 			if not s.nights.news().is_empty(): l = s.nights.news()
-			await g.talk((l if not l.is_empty() else s.days.news() if not s.rounds.sandbox.on() else Patter.news(s)) + s.favors.small_ads())
+			await g.talk((l if not l.is_empty() else s.days.news()) + s.favors.small_ads())
 			return true
 		"shelf":
 			var l := G.keeps.filter(func(k: String) -> bool: return k in ["egg", "pear", "moth", "ticket", "storm", "lily"] or k.begins_with("globe_"))
@@ -597,7 +593,7 @@ func use(id: String) -> bool:
 			await g.talk(["Ding.", ["The Cart", "(squeak)"]] if g.cart.visible else ["Ding. Somewhere a long way under the floor, something turns over."])
 			return true
 		"register":
-			await g.talk(s.days.register() if not s.rounds.sandbox.on() else s.rounds.sandbox.register())
+			await g.talk(s.days.register())
 			return true
 	return false
 
@@ -637,13 +633,13 @@ func breakfast() -> void:
 func fed(dreaming: bool) -> void:
 	var a: String = G.flags.get("ate", "") if dreaming and G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))) else "" # today's, and nobody else's
 	g.boost = 1.3 if a == "toast" else 1.1 if a == "coffee" else 1.0
-	g.you.scale = Vector3.ONE * g.you.tall * (1.0 if dreaming else s.rounds.sandbox.size()) * (1.45 if a == "pie" else 0.62 if a == "soup" else 1.0)
+	g.you.scale = Vector3.ONE * g.you.tall * (1.45 if a == "pie" else 0.62 if a == "soup" else 1.0)
 	s.fixup.served(a)
 
 
 func chat(who: String) -> void:
 	if await s.calls.chat(who): return
-	if await s.favors.chat(who) or await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or await s.rounds.sandbox.chat(who) or who == "Walt" and await s.fixup.walt(): return
+	if await s.favors.chat(who) or await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
 	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
 		await s.week.shop()
@@ -667,7 +663,7 @@ func chat(who: String) -> void:
 		await g.talk(more)
 		return
 	if s.favors.aside(who) or s.hem.chat(who): return
-	var l: Array = s.days.lines(who) if not s.rounds.sandbox.on() else Patter.lines(s, who)
+	var l: Array = s.days.lines(who)
 	if l.is_empty(): return
 	var k := "%s%d" % [who, G.day + s.rounds.season.rested()]
 	var had: Array = _seen.get_or_add(k, [])

@@ -12,10 +12,9 @@ func _init(opts := {}) -> void:
 
 func begin() -> void:
 	var s: Story = o.story
-	var far: Array = After.so_far(s) if not G.flags.has("sandbox") else []
+	var far: Array = After.so_far(s)
 	for q: Array in far.slice(maxi(0, far.size() - 3)): lines.append(q[0])
-	if G.flags.has("sandbox"): lines.append("Just the motel, day %d. Nobody's checked out who wasn't meant to." % (int(G.flags.get("rested", 0)) + 1))
-	elif int(G.flags.get("rested", 0)) > 0: lines.append("You've done %d more day%s since." % [int(G.flags.rested), "" if int(G.flags.rested) == 1 else "s"])
+	if int(G.flags.get("rested", 0)) > 0: lines.append("You've done %d more day%s since." % [int(G.flags.rested), "" if int(G.flags.rested) == 1 else "s"])
 	elif far.is_empty(): lines.append("You'd only just started.")
 	for i in range(G.said.size() - 1, -1, -1): # the last thing anybody else said
 		var q: Array = G.said[i]

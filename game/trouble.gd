@@ -1,7 +1,7 @@
 class_name Trouble
 extends RefCounted
 ## Small things that go wrong in town, and somebody who'd be glad of a hand. Nobody has to: it'll have blown over by the morning.
-## How often is up to how unlucky the town is (see sandbox.gd). What's wrong is in G.flags.trouble: {k, who, seed, day, done}.
+## It's every other day or so. What's wrong is in G.flags.trouble: {k, who, seed, day, done}.
 ## Seeing to it is a list of steps in town, called "o_..." like the ones for putting a dream back (see loose.gd).
 
 var g: Game
@@ -79,9 +79,8 @@ func deal() -> void:
 	G.flags.erase("trouble")
 	var n := r.season.rested()
 	var rng := RandomNumberGenerator.new()
-	rng.seed = hash("trouble%d%s%d" % [n, G.called, int(r.sandbox.set_().get("seed", 0))])
-	var odds: float = [0.0, 0.15, 0.5, 0.8, 1.0][r.sandbox.dial("unlucky")]
-	if not r.sandbox.on() and n < 3 or n == 0 and r.sandbox.dial("unlucky") < 3: odds = 0.0
+	rng.seed = hash("trouble%d%s0" % [n, G.called])
+	var odds := 0.5 if n >= 3 else 0.0
 	var asked: String = G.flags.get("box_pick", "") # somebody's put it in the box
 	G.flags.erase("box_pick")
 	if rng.randf() >= odds and asked == "": return
@@ -137,6 +136,10 @@ func _theirs() -> Array: return AGAIN[now().k] if _again() else ALL[now().k].sli
 
 ## Whether it's dark because of it.
 func dark() -> bool: return not now().is_empty() and now().k == "lights" and not now().get("done", false) and int(now().day) == r.season.rested() and s.now.get("id", "").left(2) in ["re", "o_"]
+
+
+## What the light goes by.
+func hour() -> float: return 21.0 if G.place == "town" and dark() else G.hour
 
 
 ## How much of a lamp's on. Each plug's a third of the street.
@@ -213,7 +216,6 @@ func _done(_id: String) -> void:
 	g.tip(4.0 + int(now().seed) % 7 * 0.5 + _well)
 	_well = 0.0
 	if int(G.flags.troubles_done) % 5 == 0: g.postcard()
-	r.sandbox.count("trouble")
 	var by_hand: bool = s.now.has("at") # those don't go on to the next one by themselves, once this one's gone
 	r.loose.drop_steps()
 	s.now = {}
@@ -451,7 +453,7 @@ func _give(_id: String) -> void:
 
 func _quiz(_id: String) -> void:
 	var rng := _rng(4)
-	var l := Patter.FACTS.duplicate()
+	var l := Quiz.FACTS.duplicate()
 	var got := 0
 	var w := who()
 	for i in 3:
@@ -498,7 +500,7 @@ func _line_up() -> void:
 		way.append_array(s.town.p.path(pts[i - 1], pts[i]))
 	for i in range(1, way.size()): long += way[i].distance_to(way[i - 1])
 	var poles := order.map(func(at: Vector3) -> Node3D: return _add("d_flagpole", at, 45, {}, 1.0))
-	var f: Node3D = _add("d_squirrel", pts[0], 0, {}, 0.5) if r.sandbox.rule("boss") or _rival() != "Leon" else s.town.p.folk["Leon"]
+	var f: Node3D = _add("d_squirrel", pts[0], 0, {}, 0.5) if _rival() != "Leon" else s.town.p.folk["Leon"]
 	_race = {"node": f, "way": way, "long": long, "gone": 0.0, "at": 0, "flags": order, "poles": poles}
 	Sound.play("ding")
 

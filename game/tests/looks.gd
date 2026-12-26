@@ -53,7 +53,7 @@ func _ready() -> void:
 	get_tree().quit(mini(bad.size(), 1))
 
 
-const LIST := ["dime_far", "dime_all", "title", "title2", "saved", "naming", "pause", "settings", "buttons", "credits", "maker", "said", "remind", "bag0", "bag1", "bag2", "bag3", "card", "board", "motel", "field", "calendar",
+const LIST := ["dime_far", "dime_all", "title", "title2", "saved", "naming", "pause", "settings", "buttons", "credits", "maker", "said", "remind", "bag0", "bag1", "bag2", "bag3", "card", "calendar",
 	"bed", "bed_lumps", "bed_shake", "bed_chase", "bed_pair", "bed_all", "bed_quick", "bed_sweep", "bed_roll", "carry", "pies", "tugs", "beam", "letters", "stoke", "theory_water", "theory_pillow", "theory_chair", "ease", "ease_face", "tone", "hush", "hush_guests", "horn", "tucked", "lull", "shaft", "shaft_calls", "shaft_top", "buzz", "wobbly", "choir", "stack", "swing", "pairs", "basket", "chop", "balance", "balance_town", "stars", "calls", "another", "sled", "wheel", "spot", "list", "paint", "dive", "rush", "guests", "other", "strings", "catalogue", "cabinet", "far", "show", "globe", "globe2", "tweezers", "tweezers2", "tweezers3", "slide", "slide2", "shake", "shake2", "shake3", "spell", "spell2", "cards", "cards2", "cards3", "roll", "roll2", "cocoa", "cocoa2", "arrivals", "moved", "stop", "stop2", "stop3", "rock", "rock2", "rock3", "stamp", "stamp2", "tangle", "tangle2", "dig", "dig2", "putt", "putt2", "putt3"]
 
 
@@ -62,7 +62,7 @@ func _dress() -> void:
 	G.looks = Maker.usual()
 	G.called = "Wilhelmina Mmm" # as long as it lets you
 	for t: Array in Game.TOOLS: G.done("tool_" + t[0])
-	G.flags.merge({"nine": true, "twelve": true, "fifteen": true, "fixed": {}, "regulars": {}, "visitors": {}, "cats": {}, "choices": {}, "rested": 88, "sandbox": Sandbox.start(1), "sand_hello": 1}, true)
+	G.flags.merge({"nine": true, "twelve": true, "fifteen": true, "fixed": {}, "regulars": {}, "visitors": {}, "cats": {}, "choices": {}, "rested": 88}, true)
 	for k: String in Fixup.JOBS: G.flags.fixed[k] = true
 	for k: String in Stories.ALL: G.flags.regulars[k] = Stories.ALL[k].ch.size()
 	for k: String in Visitors.ALL: G.flags.visitors[k] = 3
@@ -130,7 +130,7 @@ func _page(what: String, how: String) -> void:
 
 
 func _slots() -> void:
-	for i in 8: Slots.write(i, {"step_id": "rest", "called": G.called, "label": "Mmmmmmmmmm", "day": 104, "seconds": 360000.0, "flags": {"rested": 88, "sandbox": {}} if i % 2 else {}, "when": int(Time.get_unix_time_from_system()) - i * 90000})
+	for i in 8: Slots.write(i, {"step_id": "rest", "called": G.called, "label": "Mmmmmmmmmm", "day": 104, "seconds": 360000.0, "flags": {"rested": 88} if i % 2 else {}, "when": int(Time.get_unix_time_from_system()) - i * 90000})
 
 
 func _press(what: String, p: Mini) -> void:

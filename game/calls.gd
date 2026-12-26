@@ -122,7 +122,7 @@ const EVE := {
 ## Whoever's on the other end just now, by the day they'd call. 0 for nobody.
 func waiting() -> int:
 	if not DAYS.has(G.day) or G.day >= Days.DONE or G.hour < 11.0 or G.did("call_%d" % G.day): return 0
-	if s.rounds.on() or s.rounds.day.on() or s.rounds.sandbox.on() or s.now.get("place", "town") != "town" or s.now.has("live") or String(s.now.get("id", "")).left(2) in ["x_", "v_", "o_", "r_"]: return 0
+	if s.rounds.on() or s.rounds.day.on() or s.now.get("place", "town") != "town" or s.now.has("live") or String(s.now.get("id", "")).left(2) in ["x_", "v_", "o_", "r_"]: return 0
 	return G.day
 
 
@@ -203,7 +203,7 @@ func guests(here: Dictionary) -> void:
 
 
 func _eve(who: String) -> Array:
-	if G.day >= Days.DONE or G.hour < 18.5 or s.rounds.on() or s.rounds.day.on() or s.rounds.sandbox.on(): return []
+	if G.day >= Days.DONE or G.hour < 18.5 or s.rounds.on() or s.rounds.day.on(): return []
 	return EVE.get(G.day, {}).get(who, [])
 
 

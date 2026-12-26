@@ -44,14 +44,30 @@ static func open() -> void:
 		elif to >= 0:
 			j.data["when"] = 1 if not read(0).is_empty() else int(Time.get_unix_time_from_system())
 			if write(to, j.data): DirAccess.rename_absolute(aside, aside + ".kept")
+	for i in MANY: _motel(i)
 	var best := 0
 	var last := -1
 	for i in MANY:
 		var d := read(i)
-		if not d.is_empty() and when(i, d) > last:
+		if not d.is_empty() and not d.get("flags", {}).has("sandbox") and when(i, d) > last:
 			last = when(i, d)
 			best = i
 	G.path = file(best)
+
+
+## There was a way of playing without the story once, "Just the motel". A game of that can't be carried on with any more, so it gives
+## its place back. Nothing's deleted: it's still there, under a name of its own.
+static func _motel(i: int) -> void:
+	var d := read(i)
+	if not d.get("flags", {}).has("sandbox"): return
+	Record.look(d)
+	var n := 1
+	while [".bak", ".new", ""].any(func(end: String) -> bool: return FileAccess.file_exists(_kept(n) + end)): n += 1
+	for end: String in [".bak", ".new", ""]: # the real one last, or an older one would turn up in its place
+		if FileAccess.file_exists(file(i) + end): DirAccess.rename_absolute(file(i) + end, _kept(n) + end)
+
+
+static func _kept(n: int) -> String: return base.trim_suffix(".json") + "-just-the-motel-%d.json" % n
 
 
 static func write(i: int, d: Dictionary) -> bool: return Disk.put(file(i), d)

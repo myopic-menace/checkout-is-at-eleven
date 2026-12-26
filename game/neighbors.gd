@@ -104,7 +104,7 @@ var _on := {} # two people in the middle of something: {who, l, i, t}
 ## Only when there's nothing else going on. Whatever the story's got to say goes first.
 func _may() -> bool:
 	return G.place == "town" and g.place == s.town.p and g.busy == 0 and g.playing and g.robot == null and g.riding == null and s.past("cart") and not s.now.has("live") \
-		and not s.rounds.sandbox.on() and not s.nights.on() and not s.rounds.bell.on
+		and not s.nights.on() and not s.rounds.bell.on
 
 
 func _body(who: String) -> Person:
@@ -121,7 +121,7 @@ func _today() -> int: return G.day + s.rounds.season.rested()
 
 ## You've done something. Whoever's nearest saw it, if anybody did, and the first time's the one they remember.
 func saw(what: String) -> void:
-	if G.place != "town" or g.robot != null or s.town.p == null or g.place != s.town.p or not s.past("cart") or s.rounds.sandbox.on(): return
+	if G.place != "town" or g.robot != null or s.town.p == null or g.place != s.town.p or not s.past("cart"): return
 	var all_: Dictionary = G.flags.get_or_add("saw", {})
 	if all_.has(what): return
 	if what == "look": # nobody saw you do it. Somebody's going to see that it's been done

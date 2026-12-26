@@ -13,7 +13,6 @@ var season: Season
 var bell: Bell
 var again: Again
 var loose: Loose
-var sandbox: Sandbox
 var trouble: Trouble
 var unlike: Unlike # something different every day
 var more: More
@@ -87,10 +86,6 @@ func _init() -> void:
 	again.r = self
 	loose = Loose.new()
 	loose.r = self
-	sandbox = Sandbox.new()
-	sandbox.r = self
-	sandbox.nosy.r = self
-	sandbox.field.r = self
 	trouble = Trouble.new()
 	trouble.r = self
 	more = More.new()
@@ -117,7 +112,7 @@ func hand(game: Game) -> void:
 	bell.s = s
 	again.g = game
 	again.s = s
-	for q: RefCounted in [loose, sandbox, trouble, more, sandbox.nosy, sandbox.field]:
+	for q: RefCounted in [loose, trouble, more]:
 		q.g = game
 		q.s = s
 
@@ -149,18 +144,16 @@ func deal() -> void:
 		if r in rooms or k in last and turn < 40: continue
 		rooms.append(r)
 		out.append({"key": k, "room": r, "seed": rng.randi() % 1000000, "twist": TWISTS.keys()[rng.randi() % TWISTS.size()], "done": false})
-		if out.size() == sandbox.rooms(season.rooms()): break
+		if out.size() == season.rooms(): break
 	if G.flags.has("rested") or made_up() > 2: # one of them's got two dreams in it
 		var mix := out.filter(func(w: Dictionary) -> bool: return w.key != back) # not the one with something to say
 		var q: Dictionary = mix[rng.randi() % mix.size()]
 		q["with"] = mash.partner(q.key, rng, out.map(func(w: Dictionary) -> String: return w.key))
 		if q["with"] != "": q["plain"] = false
 	season.deal(out, rng)
-	sandbox.deal(out, rng)
 	s.manner.deal(out, rng, back)
 	s.between.deal(out)
 	loose.fuses(out, rng)
-	sandbox.hurry(out)
 	doorstep.deal(out, rng, back)
 	if g.robot and g.robot.mash > 0: g.robot.pair_up(out)
 	G.flags["rooms"] = out
@@ -219,7 +212,6 @@ func lie_down() -> void:
 	await loose.night()
 	G.flags.erase("upon")
 	G.flags["rested"] = int(G.flags.get("rested", 0)) + 1
-	if season.dow() == 0: sandbox.count("weeks")
 	G.flags["rooms"] = []
 	G.hour = 9.0
 	Sound.play("ring")
@@ -231,7 +223,6 @@ func lie_down() -> void:
 	morning()
 	s.show_goal() # and it's not saved till everything's been said, or whoever stopped halfway would miss the rest of the morning
 	await season.say()
-	await sandbox.morning()
 	await loose.morning()
 	await trouble.morning()
 	await unlike.morning()
@@ -738,7 +729,6 @@ func finish(name_: String, line: String) -> void:
 		if q.key == r.key: q.done = true
 	var two := mash.on()
 	season.did_room()
-	sandbox.count("rooms")
 	G.flags["made_up"] = int(G.flags.get("made_up", 0)) + 1
 	clear_steps()
 	s.n = s.index["rest"]
@@ -763,7 +753,6 @@ func tick(dt: float) -> void:
 	day.tick(dt)
 	bell.tick(dt)
 	loose.tick(dt)
-	sandbox.tick(dt)
 	unlike.tick(dt)
 	doorstep.tick(dt)
 

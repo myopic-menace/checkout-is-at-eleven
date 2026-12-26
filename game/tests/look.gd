@@ -100,7 +100,7 @@ func _ready() -> void:
 		if f[0] == "plan": g.story.now.start.call() # there's got to be somebody to hold them
 		g.story.show_goal()
 		g.story.running = true
-		if G.place == "town" and (G.flags.has("loose") or G.flags.has("sandbox")):
+		if G.place == "town" and (G.flags.has("loose")):
 			g.story.town._part = ""
 			g.story.town.settle()
 			g.story.town.fed(false)
@@ -137,9 +137,6 @@ func _open(g: Game, what: String) -> void:
 	get_tree().paused = false
 	g.robot = null # nobody plays it by itself
 	match what:
-		"board": g.story.rounds.sandbox.page(false)
-		"motel": g.story.rounds.sandbox.page(true)
-		"field": g.story.rounds.sandbox.field.page(g.close_top)
 		_ when what.begins_with("with "): # standing with somebody, and they've got something to say
 			var who := what.trim_prefix("with ")
 			g.put_you(g.place.nearest_free(g.place.things["@" + who].at + Vector3(0.9, 0, 0.9)))

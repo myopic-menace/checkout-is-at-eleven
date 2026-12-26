@@ -209,7 +209,6 @@ func start() -> void:
 	await begin_step()
 	if turn != starts: return # and nobody's told about the town once they've gone back to the title
 	rounds.day.pay()
-	await rounds.sandbox.welcome()
 	await nights.morning()
 
 
@@ -220,9 +219,6 @@ func strangers() -> void:
 	town._seen = {}
 	rounds.more.let_go()
 	rounds.loose._said = {}
-	rounds.sandbox._talked = {}
-	rounds.sandbox.nosy._said = []
-	rounds.sandbox.field._seen = {}
 
 
 func stop() -> void:
@@ -293,7 +289,7 @@ func people() -> void:
 
 ## The story used to stop at "rest", and now there's more of it.
 func _goes_on() -> void:
-	if now.id != "rest" or rounds.sandbox.on(): return
+	if now.id != "rest": return
 	for q: Array in MORE:
 		if G.flags.has(q[0]): continue
 		G.flags["rested"] = 0
@@ -617,7 +613,6 @@ func clock() -> String:
 	if rounds.bell.on: return rounds.bell.clock()
 	if G.place == "hall": return "--:--"
 	var h := G.hour
-	if rounds.sandbox.on(): return "Day %d   %s" % [rounds.season.rested() + 1, "evening" if rounds.sandbox.rule("night") else "%d:%02d %s" % [12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]]
 	return "Day %d   %d:%02d %s" % [G.day + int(G.flags.get("rested", 0)), 12 if int(h) % 12 == 0 else int(h) % 12, int(fmod(h, 1.0) * 60), "AM" if h < 12.0 else "PM"]
 
 

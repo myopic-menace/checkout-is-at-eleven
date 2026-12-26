@@ -124,7 +124,7 @@ func _plinth(out: bool) -> void:
 
 ## She's down the hall from the ninth night on. If somebody's little job needs her, she's popped home for it.
 func on_loan() -> bool:
-	return (G.day > 9 or s.past("lead")) and G.day < 16 and not s.rounds.sandbox.on() and not s.favors.going().any(func(f: Favor) -> bool: return "bigpillow" in f.left() and not f.waiting())
+	return (G.day > 9 or s.past("lead")) and G.day < 16 and not s.favors.going().any(func(f: Favor) -> bool: return "bigpillow" in f.left() and not f.waiting())
 
 
 const BIG := "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."

@@ -508,7 +508,7 @@ static func _house(real: Real, up: bool) -> void:
 			continue
 		var l := {"skin": ["ecc0a4", "b87850", "8a5638", "f4d0b8", "d8a078", "704a34", "e4b490"][i], "hair": ["c0bab4", "2a1c1c", "20161a", "c87838", "5a3a28", "38302e", "e8dcc8"][i], "hair_style": ["bun", "short", "afro", "long", "short", "spike", "curlers"][i], "top": col.darkened(0.12).to_html(false), "legs": "4a4458", "shoes": "2a2030"}
 		if i % 3 == 1: l["glasses"] = "2a2030"
-		var p := Person.make("", l)
+		var p := Person.make("Somebody", l)
 		real.root.add_child(p)
 		p.turn(0.0, true)
 		p.pose = "sit"
