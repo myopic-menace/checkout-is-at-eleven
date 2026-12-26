@@ -2,6 +2,9 @@ extends Node
 ## How smoothly it runs: how long every frame's work takes for somebody who's walking about town, going into dreams and carrying on with
 ## the story, which ones are long enough to be felt, and whether anything's left behind by the end of it.
 ## godot --headless --fixed-fps 60 --path game res://tests/smooth.tscn -- [--only=walk,days,dreams,long,save] [--worst=8] [--limit=60]
+## --at=STEP walks at another step of the story than the usual one, --hour=21 at another time of day, --ride does the running on the cart and
+## goes the long way round by Hem Street. --only=draw (which needs a window, so no --headless) stands about in town at three times of day
+## and tells how much there is to draw.
 ## With --limit it fails if any frame with something to see in it takes longer than that, in thousandths of a second.
 var g: Game
 var last := 0
@@ -10,6 +13,10 @@ var what := ""
 var worst := 8
 var limit := 0.0
 var bad := 0
+var from := "room9"
+var hour := -1.0
+var ride := false
+var made := 0 # ways of drawing made up on the spot
 
 
 func _ready() -> void:
@@ -18,6 +25,9 @@ func _ready() -> void:
 		if a.begins_with("--only="): only = Array(a.get_slice("=", 1).split(","))
 		if a.begins_with("--worst="): worst = int(a.get_slice("=", 1))
 		if a.begins_with("--limit="): limit = float(a.get_slice("=", 1))
+		if a.begins_with("--at="): from = a.get_slice("=", 1)
+		if a.begins_with("--hour="): hour = float(a.get_slice("=", 1))
+		if a == "--ride": ride = true
 	process_priority = -100000
 	seed(5)
 	Game.tame = true
@@ -29,16 +39,18 @@ func _ready() -> void:
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	print("SMOOTH title %.0f ms" % _since(t))
+	if only == ["draw"]: RenderingServer.render_loop_enabled = false # it's slow without a graphics card, so only what's looked at is drawn
 	what = "on the title"
 	for i in 240: await get_tree().process_frame
 	tell("title")
 	what = ""
 	for c in g.ui.over.get_children(): c.free()
-	land("room9")
+	land(from)
 	t = Time.get_ticks_usec()
 	g.begin(true)
 	while not g.playing or g.busy > 0 or g.ui.black.color.a > 0.0: await get_tree().process_frame
 	what = ""
+	if hour >= 0.0: G.hour = hour
 	print("SMOOTH into town the first time, darkness and all, %.0f ms of work" % _since(t))
 	if "save" in only:
 		var most := 0.0
@@ -48,16 +60,22 @@ func _ready() -> void:
 			most = maxf(most, _since(t))
 		print("SMOOTH a save %.1f ms, %d KB" % [most, FileAccess.get_file_as_bytes(G.path).size() / 1024])
 	if "walk" in only:
+		if ride: Settings.hop = true
 		for run: bool in [false, true]:
-			for q: Vector3 in [Vector3(14, 0, 30), Vector3(31, 0, 15), Vector3(56, 0, 15), Vector3(69, 0, 16), Vector3(82, 0, 15), Vector3(88, 0, 33), Vector3(80, 0, 31), Vector3(64, 0, 31), Vector3(50, 0, 44), Vector3(9, 0, 43), Vector3(30, 0, 30)]: await to(q, run, "running" if run else "walking")
+			if ride and not run: continue
+			for q: Vector3 in LONG_WAY if ride else [Vector3(14, 0, 30), Vector3(31, 0, 15), Vector3(56, 0, 15), Vector3(69, 0, 16), Vector3(82, 0, 15), Vector3(88, 0, 33), Vector3(80, 0, 31), Vector3(64, 0, 31), Vector3(50, 0, 44), Vector3(9, 0, 43), Vector3(30, 0, 30)]: await to(q, run, "running" if run else "walking")
 		what = ""
 		tell("town")
+	if "draw" in only: await drawing()
 	if "days" in only: await days()
 	if "dreams" in only: await dreams()
 	if "long" in only: await long()
 	print("SMOOTH memory %d MB, most %d MB, %d nodes, %d shapes kept" % [OS.get_static_memory_usage() / 1048576, OS.get_static_memory_peak_usage() / 1048576, Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Kit.meshes.size()])
 	print("SMOOTH FAILED: %d things" % bad if bad > 0 else "SMOOTH PASSED")
 	get_tree().quit(bad)
+
+
+const LONG_WAY := [Vector3(14, 0, 30), Vector3(31, 0, 15), Vector3(47, 0, 25), Vector3(56, 0, 20), Vector3(88, 0, 20), Vector3(88, 0, 40), Vector3(50, 0, 40), Vector3(49, 0, 60), Vector3(49, 0, 71), Vector3(5, 0, 72), Vector3(88, 0, 72), Vector3(81, 0, 60), Vector3(80, 0, 41), Vector3(5, 0, 41), Vector3(30, 0, 30)]
 
 
 func _since(t: int) -> float: return (Time.get_ticks_usec() - t) / 1000.0
@@ -161,7 +179,7 @@ func to(at: Vector3, run: bool, doing: String) -> void:
 		var d := route[0] - me
 		stick(Vector2((d.x - d.z) / 2.0, (d.x + d.z) / 2.0).normalized())
 		if run != Input.is_action_pressed("g_run"): event("g_run", run)
-		what = "%s, at %d %d" % [doing, me.x, me.z]
+		what = "%s, at %d %d" % ["on the cart" if g.ride.on else doing, me.x, me.z]
 		if n % 240 == 0 and g.you.speed < 0.1: g.you.position = p.nearest_free(route[0]) # caught on something
 		await get_tree().process_frame
 	stick(Vector2.ZERO)
@@ -170,8 +188,33 @@ func to(at: Vector3, run: bool, doing: String) -> void:
 
 func _process(_dt: float) -> void:
 	var t := Time.get_ticks_usec()
-	if last > 0 and what != "": took.append([(t - last) / 1000.0, what])
+	if last > 0 and what != "":
+		took.append([(t - last) / 1000.0, what])
 	last = t
+
+
+const LOOKS := [Vector3(31, 0, 18), Vector3(16, 0, 28), Vector3(56, 0, 20), Vector3(54, 0, 14), Vector3(64, 0, 39), Vector3(80, 0, 40), Vector3(88, 0, 33), Vector3(66, 0, 48), Vector3(49, 0, 60), Vector3(30, 0, 71), Vector3(66, 0, 72)]
+
+
+func drawing() -> void:
+	var rs := RenderingServer
+	var v := g.stage.view.get_viewport_rid()
+	rs.viewport_set_measure_render_time(v, true)
+	for h: float in [13.0, 18.6, 21.5] if hour < 0.0 else [hour]:
+		G.hour = h
+		for at: Vector3 in LOOKS:
+			g.put_you(at)
+			for i in 12: await get_tree().process_frame
+			rs.render_loop_enabled = true
+			for i in 4: await get_tree().process_frame
+			var n := 0
+			for k: int in [Performance.PIPELINE_COMPILATIONS_SURFACE, Performance.PIPELINE_COMPILATIONS_DRAW, Performance.PIPELINE_COMPILATIONS_SPECIALIZATION]: n += int(Performance.get_monitor(k))
+			var info := func(k: int) -> int: return rs.viewport_get_render_info(v, rs.VIEWPORT_RENDER_INFO_TYPE_VISIBLE, k)
+			var dark := func(k: int) -> int: return rs.viewport_get_render_info(v, rs.VIEWPORT_RENDER_INFO_TYPE_SHADOW, k)
+			print("SMOOTH at %4.1f, %d %d: set up in %.1f ms, drawn in %.1f; %d things, %d again for shadows; %d and %d thousand triangles; %d ways of drawing made up" % [h, at.x, at.z, rs.viewport_get_measured_render_time_cpu(v), rs.viewport_get_measured_render_time_gpu(v), info.call(rs.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME), dark.call(rs.VIEWPORT_RENDER_INFO_DRAW_CALLS_IN_FRAME), info.call(rs.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) / 1000, dark.call(rs.VIEWPORT_RENDER_INFO_PRIMITIVES_IN_FRAME) / 1000, n - made])
+			made = n
+			rs.render_loop_enabled = false
+	rs.render_loop_enabled = true
 
 
 func tell(which: String) -> void:
