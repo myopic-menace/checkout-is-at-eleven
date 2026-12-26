@@ -57,6 +57,23 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				m.at(v(0, 0.82, 0), v(-24, 0, 0)).box(v(0, 0, 0), v(1.3, 0.56, 0.05), Color("7a5a24"), 0, 0.1).box(v(0, 0, 0.03), v(1.2, 0.47, 0.01), Color("e0b048"), 0, 0.25)
 				for i in words.size(): m.say(v(0, 0.11 - i * 0.2, 0.045), v(0, 0, 0), words[i], minf(0.17 if i == 0 else 0.11, 2.1 / maxf(1, words[i].length())), Color("3a2408")) 
 				m.at()
+		"j_mat": # t: what it says, a line at a time. bare: it's been taken, and that's where it was
+			if o.get("bare", false):
+				m.size = v(0, 0, 0)
+				m.box(v(0, 0.004, 0), v(1.04, 0.008, 0.62), Color("c09a70"), 1)
+			else:
+				var words: PackedStringArray = String(o.get("t", "")).split("|", false)
+				m.size = v(0, 0, 0)
+				var col := Color(o.get("c", "c8b898"))
+				m.box(v(0, 0.02, 0), v(1.1, 0.04, 0.68), col.darkened(0.35), 16).box(v(0, 0.03, 0), v(1.0, 0.04, 0.58), col, 16)
+				for i in words.size(): m.say(v(0, 0.056, (i - (words.size() - 1) / 2.0) * 0.19), v(-90, 0, 0), words[i], minf(0.17, 1.55 / maxf(1, words[i].length())), Color("2a1c14"))
+		"j_hooks": # n: how many people have been in, and left something
+			m.size = v(0, 0, 0)
+			m.box(v(0, 1.62, 0.03), v(0.9, 0.12, 0.05), Color("8a5a34"), 1)
+			for i in 3: m.bar(v(-0.3 + i * 0.3, 1.6, 0.05), v(-0.3 + i * 0.3, 1.64, 0.16), 0.018, Color("c8a050"))
+			for i in mini(n, 3): m.soft(v(-0.3 + i * 0.3, 1.2, 0.14), v(0.3, 0.8, 0.14), 0.06, [Color("4a6a8a"), Color("a84a4a"), Color("6a8a4a")][i])
+			if n > 0: m.cyl(v(-0.3, 1.6, 0.18), 0.2, 0.2, 0.03, Color("7a5a34"), 0, 0, 14).cyl(v(-0.3, 1.62, 0.18), 0.12, 0.1, 0.13, Color("7a5a34"), 0, 0, 14)
+			if n > 3: m.soft(v(0.12, 1.24, 0.25), v(0.4, 0.9, 0.16), 0.07, Color("c89a40"))
 		"j_cone": # hat: it's in charge. n: 1 is standing up very straight
 			m.size = v(0.5, 0.8, 0.5)
 			m.box(v(0, 0.03, 0), v(0.52, 0.06, 0.52), Color("e8622a"), 0, 0.15).cyl(v(0, 0.04, 0), 0.2, 0.05, 0.72, Color("ff7a34"), 0, 0.25, 14).cyl(v(0, 0.3, 0), 0.146, 0.11, 0.17, WHITE, 0, 0.3, 14)

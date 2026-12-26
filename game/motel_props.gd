@@ -39,9 +39,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.box(v(0, 0.05, 0.55), v(2.6, 0.1, 1.0), Color("9a7450"), 1)
 			m.box(v(0, 2.32, 0.5), v(2.7, 0.08, 1.15), c.darkened(0.25), 3)
 			for x: float in [-1.25, 1.25]: m.box(v(x, 1.2, 0.98), v(0.1, 2.25, 0.1), Color("f0e4c8"))
-			m.box(v(0.78, 1.72, 0.06), v(0.4, 0.4, 0.05), Color("2a2430")).say(v(0.78, 1.72, 0.1), v(0, 0, 0), "ABCD"[n % 4], 0.36, Color("ffe6a0"), "title")
-			m.cyl(v(-0.75, 1.7, 0.18), 0.09, 0.12, 0.22, Color("ffdc90"), 0, 1.9, 8).light(v(-0.6, 1.7, 0.9), Color("ffc880"), 1.7, 5.5)
-			for i in 7: m.ball(v(-1.2 + i * 0.4, 2.2, 1.06), v(0.05, 0.06, 0.05), hue(i * 0.17, 0.4), 0, 1.8, 5, 6)
+			m.box(v(0.78, 1.72, 0.06), v(0.4, 0.4, 0.05), Color("2a2430")).say(v(0.78, 1.72, 0.1), v(0, 0, 0), str(o.get("t", "ABCD"[n % 4])), 0.36, Color("ffe6a0"), "title")
+			m.cyl(v(-0.75, 1.7, 0.18), 0.09, 0.12, 0.22, Color("ffdc90"), 0, 0.1 if o.get("off", false) else 1.9, 8)
+			if not o.get("off", false): m.light(v(-0.6, 1.7, 0.9), Color("ffc880"), 1.7, 5.5)
+			for i in 0 if o.has("t") else 7: m.ball(v(-1.2 + i * 0.4, 2.2, 1.06), v(0.05, 0.06, 0.05), hue(i * 0.17, 0.4), 0, 1.8, 5, 6)
 		"m_winbox":
 			m.box(v(0, 0.85, 0.16), v(1.8, 0.2, 0.24), c, 1)
 			for i in 12:

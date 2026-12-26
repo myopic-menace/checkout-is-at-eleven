@@ -150,6 +150,7 @@ func _ready() -> void:
 		doorsteps,
 		errands,
 		valley,
+		hem,
 	]
 	if only != "" and not some[0] in ["making", "pages"]: await jump("maureen")
 	for part in parts:
@@ -2979,3 +2980,73 @@ func street() -> void:
 	check(g.ui.barks.size() == 1 and "last night" in g.ui.barks[0][1].text, "and it comes up the day after (%s)" % [g.ui.barks.map(func(b: Array) -> String: return b[1].text)])
 	await snap("street2")
 	check("bell" in G.flags.street, "and only the once")
+
+
+# ---------------------------------------------------------------- Hem Street
+
+## A question's up, and this is the answer to it.
+func _say(first := true) -> void:
+	for i in 200:
+		if g.ui._asking: break
+		await frames(1)
+	if not first: await press(JOY_BUTTON_DPAD_DOWN)
+	await press(JOY_BUTTON_A)
+	for i in 400:
+		if g.busy == 0: return
+		if not g.ui._asking and i % 6 == 5: await press(JOY_BUTTON_A)
+		await frames(1)
+
+
+## The mats, put right by hand, and who's in when.
+func hem() -> void:
+	await jump("yawns")
+	G.day = 3
+	G.hour = 15.0
+	var hem_: Hem = g.story.hem
+	var f: Favor = g.story.favors.of("mats")
+	var p: Place = g.place
+	g.story.town.settle()
+	check(p.things.hem1.door.lock == "" and p.things.hem2.door.lock != "" and p.things.hem4.door.lock != "", "Walt's is open, and Doris is at work")
+	for i in 8: check(p.path(p.spots.street, p.spots["hem%d" % (i + 1)]).size() > 1, "you can walk to No. %d" % (i + 1))
+	for id: String in ["barber", "firehouse", "hem3", "hem5", "hem6", "hem7", "hem8"]:
+		var had: int = int(G.flags.get("knocks", {}).get(id, 0))
+		await beside(id)
+		g.use(id)
+		for i in 300:
+			if g.busy == 0: break
+			if i % 6 == 5: await press(JOY_BUTTON_A)
+			await frames(1)
+		check(g.busy == 0 and int(G.flags.knocks.get(id, 0)) == had + 1, "you can knock at %s" % p.things[id].name)
+	G.flags["favors"] = {"mats": {"n": 1, "day": g.story.favors.today() - 1000}}
+	G.flags["fav_off"] = {"mats": g.story.favors.today() - 1000}
+	g.story.town._part = ""
+	g.story.town.settle()
+	check(f.left().size() == 6 and f.at() != range(6), "six doormats, and they're all wrong")
+	await beside("mat1")
+	await snap("mats")
+	var moves := 0
+	var i := 0
+	while f.n() == 1 and moves < 12: # whatever you've got goes where it belongs, and you go on with what was there
+		moves += 1
+		await beside("mat%d" % (i + 1))
+		g.use("mat%d" % (i + 1))
+		await _say()
+		if f.n() == 1:
+			if f.hand() >= 0: i = f.hand()
+			else: i = range(6).filter(func(k: int) -> bool: return f.at()[k] != k)[0]
+	check(f.n() == 2 and moves < 12, "and they're all home, in %d goes" % moves)
+	check(f.waiting() and f.at() == range(6), "they stay there till tomorrow")
+	G.day = 4
+	check(not f.waiting() and f.at()[3] == 1, "and in the morning No. 4's got Doris's again")
+	G.flags.favors["mats"] = {"n": 5, "day": g.story.favors.today(), "said": 1}
+	hem_.settle()
+	check(p.things.hem4.door.lock == "" and f.words() != "", "once it's got one of its own, it's open")
+	G.hour = 20.0
+	for who: String in Hem.HOME: g.story.town._seen["%s%d all" % [who, G.day + g.story.rounds.season.rested()]] = true
+	g.story.town._part = ""
+	g.story.town.settle()
+	var in_ := Hem.HOME.keys().filter(func(who: String) -> bool: return hem_.home(who))
+	check(in_.size() > 1, "in the evening there's somebody home (%s)" % ", ".join(in_))
+	check(hem_.home("Doris") == (p.things.hem2.door.lock == ""), "and Doris's door's open if she is")
+	check(in_.is_empty() or await hem_.chat(in_[0]) and not await hem_.chat(in_[0]), "they've got one thing to say, and that's all for tonight")
+	g.story.town._seen = {}

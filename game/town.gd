@@ -37,7 +37,7 @@ func build() -> Place:
 	_fog = []
 	_rails = []
 	p = Place.new()
-	p.size_up("town", 100, 60, Color("8a7a4a"), 6)
+	p.size_up("town", 100, 80, Color("8a7a4a"), 6)
 	p.tune = "motel"
 	p.trees = [["pine", {"n": 0}], ["pine", {"n": 1, "s": 1.25}], ["pine", {"n": 2, "s": 1.1}], ["bush", {}]]
 	p.zoom = 14.0
@@ -52,7 +52,7 @@ func build() -> Place:
 	p.ground(48, 18, 41, 2, Color("b8a8a0"), 13)
 	p.ground(52, 20, 3, 17, Color("b8a8a0"), 13)
 	p.ground(48, 36, 41, 2, Color("b8a8a0"), 13)
-	p.hole(93, 0, 7, 60)
+	p.hole(93, 0, 7, 80)
 	# the motel: an L, one storey, every door outside
 	var wall := {"c": "ecd09a", "p": 13, "rc": "9a3a34", "roof": "flat"}
 	p.house("wing", 12, 7, 35, 6, wall)
@@ -114,7 +114,7 @@ func build() -> Place:
 	add("board", 66.8, 25.1, 0, {"t": "DREAMS ALL DAY"}, {"id": "menu", "name": "The menu", "free": true}); p.things["menu"].reach = 4.4; p.things["menu"].use = true
 	for q: Array in [[60, 31], [65, 31], [70, 31]]: add("bulb", q[0], q[1], 0, {"lc": "ffd090", "e": 1.8, "r": 7.5}, {"y": 2.3})
 	add("neon", 73.4, 36.8, 0, {"t": "DINER", "c": "ff5a7a"}, {"y": 1.4}); add("bulb", 73.4, 38.0, 0, {"lc": "ff6a8a", "e": 2.6, "r": 7.0}, {"y": 2.8})
-	for i in 9: _fog.append(add("d_steam", 97.0 + (i % 3) * 1.4, 3.0 + i * 6.6, i * 40, {}, {"y": -1.0, "s": 1.7}))
+	for i in 12: _fog.append(add("d_steam", 97.0 + (i % 3) * 1.4, 3.0 + i * 6.6, i * 40, {}, {"y": -1.0, "s": 1.7}))
 	p.house("shop", 75, 26, 11, 10, {"c": "b8604a", "p": 2, "rc": "6a4a44", "roof": "flat"})
 	p.room("shop", "Gift shop", 75, 26, 11, 10, Color("8a5a3a"), 1, Color("4a9088"), 13)
 	p.door(80, 36, 0, {"c": "2a6a5a"}); p.window(76, 36, 0, 3); p.window(82, 36, 0, 3)
@@ -133,7 +133,7 @@ func build() -> Place:
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
 	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}, {"solid": true}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. There's a goat up there. He looks as if he knows something."})
-	for i in 24:
+	for i in 33:
 		if absf(1.5 + i * 2.4 - 41) > 3.4: _rails.append(p.put("rail", 92.2, 1.5 + i * 2.4, 90))
 	for i in 3: p.put("crate", 91.6, 39.0 + i * 1.9, 0, {}, {"solid": true})
 	add("bigsign", 88.6, 36.6, 30, {"t": "THE GAP\nMIND IT", "w": 2.3, "h": 1.2}, {"id": "gapsign", "name": "The sign", "look": "THE GAP. MIND IT. Under that: 1 MILE WIDE. ? DEEP. And in pencil: \"warm air comes up at night\"."})
@@ -149,8 +149,8 @@ func build() -> Place:
 	add("bed", 31.0, 24.4, 60, {"c": "e8909a"}, {"y": -0.02, "s": 1.1})
 	# far off
 	for q: Array in [[6, -9, 2.0], [40, -16, 2.6], [74, -10, 2.0], [-15, 22, 2.4]]: add("d_mesa", q[0], q[1], q[0] * 20, {}, {"s": q[2]})
-	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [88, 55], [83, 55], [50, 56]] + ([] if s.rounds.sandbox.on() else [[4, 56], [24, 54], [12, 53]]): add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
-	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [49.4, 52], [81.6, 46.8]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
+	for q: Array in [[14, 3], [18.5, 4.4], [31, 3.4], [37, 2.6], [46, 3], [64, 4], [76, 5], [89, 6], [2, 14], [3, 21], [2, 28], [4, 34], [90, 22], [48.6, 30], [90.6, 59], [82, 59.4], [54, 58]] + ([] if s.rounds.sandbox.on() else [[4, 56], [24, 54], [12, 53]]): add("pine", q[0], q[1], q[0] * 40, {"n": int(q[0]) % 3}, {"s": 1.0 + fmod(q[0], 5.0) * 0.12, "solid": true})
+	for q: Array in [[47.6, 28.0], [6.0, 36.4], [90.0, 12.0], [52.2, 55.6], [83.4, 46.8]]: add("rock", q[0], q[1], q[0] * 33, {}, {"solid": true})
 	p.spots = {"in": Vector3(11, 0, 42), "lot": Vector3(35, 0, 32), "lobby": Vector3(54.5, 0, 15), "bed": Vector3(52.8, 0, 6.4), "diner": Vector3(64.5, 0, 34.6), "street": Vector3(56, 0, 40), "edge": Vector3(88, 0, 33)}
 	for n: int in numbers + [1, 2, 3, 4]: p.spots["door%d" % n] = outside(n)
 	if s.past("light") and not s.rounds.sandbox.on(): s.later.hang_moon()
@@ -162,6 +162,7 @@ func build() -> Place:
 		hat.rotation.z = -0.12
 		var goat := add("hw_goat", 74.0, -9.4, 60, {}, {"s": 1.7, "free": true})
 		goat.position.y = 14.1
+	s.hem.build(p)
 	s.fixup.build(p)
 	s.manner.build(p)
 	s.nods.build(p)
@@ -203,7 +204,7 @@ func _lost() -> void:
 
 const PLACES := [["The lobby", Vector3(54.5, 0, 19.4), Vector2(56, 11)], ["Rooms 1 to 4", Vector3(14.4, 0, 24.0), Vector2(9.5, 23)], ["Rooms 5 to 12", Vector3(31.0, 0, 15.2), Vector2(29.5, 10)], ["The laundry", Vector3(68.5, 0, 18.8), Vector2(69.5, 12.5)],
 	["The clinic", Vector3(80.5, 0, 18.8), Vector2(82, 13)], ["The diner", Vector3(64.5, 0, 37.4), Vector2(64.5, 30.5)], ["The gift shop", Vector3(80.5, 0, 37.4), Vector2(80.5, 31)], ["The pool", Vector3(30.0, 0, 29.6), Vector2(29, 24)],
-	["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(91, 33)]]
+	["Bus stop", Vector3(9.0, 0, 43.4), Vector2(9, 46.5)], ["The edge", Vector3(88.0, 0, 33.0), Vector2(91, 33)], ["Hem Street", Vector3(50.0, 0, 71.6), Vector2(66, 72)]]
 
 
 ## Places on the map that can be gone straight to: [its name, where you'd stand, where it's written].
@@ -253,7 +254,9 @@ func jobs() -> Array:
 
 ## Where each of the places is, for saying what's by what: [its name, how much of the town it takes up].
 const GROUND := [["the lobby", Rect2(50, 4, 12, 14)], ["Rooms 1 to 4", Rect2(6, 13, 7, 20)], ["Rooms 5 to 12", Rect2(12, 7, 35, 7)], ["the laundry", Rect2(65, 8, 9, 9)], ["the clinic", Rect2(77, 9, 10, 8)], ["the diner", Rect2(57, 25, 15, 11)],
-	["the gift shop", Rect2(75, 26, 11, 10)], ["the pool", Rect2(24, 22, 10, 6)], ["the bus stop", Rect2(7, 44, 3, 3)], ["the edge", Rect2(90, 4, 3, 40)], ["the big pillow", Rect2(35, 46, 4, 4)], ["the cabins", Rect2(53, 47, 29, 7)]]
+	["the gift shop", Rect2(75, 26, 11, 10)], ["the pool", Rect2(24, 22, 10, 6)], ["the bus stop", Rect2(7, 44, 3, 3)], ["the edge", Rect2(90, 4, 3, 40)], ["the big pillow", Rect2(35, 46, 4, 4)], ["the cabins", Rect2(53, 47, 29, 7)],
+	["Walt's house", Rect2(5, 61, 8, 7)], ["Doris's house", Rect2(14, 61, 9, 7)], ["Gil's house", Rect2(24, 61, 8, 7)], ["No. 4", Rect2(33, 61, 8, 7)], ["the swings", Rect2(41, 62, 5, 5)], ["No. 5", Rect2(54, 61, 8, 7)], ["Kit's house", Rect2(63, 61, 8, 7)],
+	["Maureen's house", Rect2(72, 61, 9, 7)], ["No. 8", Rect2(82, 61, 8, 7)], ["the fire station", Rect2(84, 52, 7, 6)], ["Hem Street", Rect2(0, 69, 93, 11)]]
 
 
 ## The nearest place with a name.
@@ -277,7 +280,7 @@ func near_to(at: Vector3) -> String:
 func address(at: Vector3) -> String:
 	var near := near_to(at)
 	var r := p.room_at[clampi(int(at.z), 0, p.d - 1) * p.w + clampi(int(at.x), 0, p.w - 1)]
-	return ("Out by " if near == "the edge" else "By " if r < 0 else "In ") + near
+	return ("Out by " if near == "the edge" else "On " if near == "Hem Street" else "At " if near.begins_with("No.") else "By " if r < 0 else "In ") + near
 
 
 func address_of(id: String) -> String:
@@ -451,6 +454,7 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	s.nights.guests(extra)
 	s.rounds.doorstep.guests(extra)
 	s.favors.guests(extra)
+	s.hem.guests(extra)
 	s.rounds.sandbox.dress()
 	s.rounds.loose.dress()
 	s.favors.dress()
@@ -471,6 +475,7 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	for who: String in extra: _room_for(who)
 	_up()
 	s.between.mark()
+	s.hem.settle()
 	s.nods.settle()
 	s.cats.settle()
 	strolls.after(was)
@@ -560,7 +565,7 @@ func tick(dt: float) -> void:
 
 func use(id: String) -> bool:
 	if G.place == "hall": return false
-	if not id.begins_with("@") and await s.favors.use(id) or await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id) or await s.cans.use(id): return true
+	if not id.begins_with("@") and await s.favors.use(id) or await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id) or await s.cans.use(id) or await s.hem.use(id): return true
 	if id.begins_with("lost_"):
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
@@ -677,7 +682,7 @@ func chat(who: String) -> void:
 	if not more.is_empty():
 		await g.talk(more)
 		return
-	if s.favors.aside(who): return
+	if s.favors.aside(who) or s.hem.chat(who): return
 	var l: Array = s.days.lines(who) if not s.rounds.sandbox.on() else Patter.lines(s, who)
 	if l.is_empty(): return
 	var k := "%s%d" % [who, G.day + s.rounds.season.rested()]

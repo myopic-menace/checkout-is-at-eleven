@@ -13,7 +13,7 @@ var to := Vector3.INF # and the one that's been picked
 var _map: ImageTexture
 const VIEW := Rect2(18, 76, 840, 440) # the part of the page that's map
 const FLAT := 0.53 # how much shorter up is than along, looked at from up here
-const SCALE := 5.8
+const SCALE := 5.3
 var marks := [] # what there is to do, and where it is
 var on := -1 # the one of those that's being looked at, if that's what they're doing
 const SHOWN := [4, 3, 13] # rows there's room for
@@ -226,10 +226,10 @@ func _pin(at_: Vector2, c: Color) -> void:
 
 
 ## From a place in town to a place on the page. It's turned the way the town is when you're walking about in it.
-func spot(at_: Vector2) -> Vector2: return size / 2 - Vector2(560, 300) + VIEW.get_center() + Vector2(at_.x - at_.y - 20.5, (at_.x + at_.y - 78.0) * FLAT) * SCALE
+func spot(at_: Vector2) -> Vector2: return size / 2 - Vector2(560, 300) + VIEW.get_center() + Vector2(at_.x - at_.y - 17.0, (at_.x + at_.y - 84.0) * FLAT) * SCALE
 func ground(q: Vector2) -> Vector2: # and back again
 	var d := (q - (size / 2 - Vector2(560, 300)) - VIEW.get_center()) / SCALE
-	return Vector2(d.x + 20.5 + d.y / FLAT + 78.0, d.y / FLAT + 78.0 - d.x - 20.5) / 2
+	return Vector2(d.x + 17.0 + d.y / FLAT + 84.0, d.y / FLAT + 84.0 - d.x - 17.0) / 2
 
 
 func _pin_at(q: Dictionary) -> Vector2:
@@ -242,7 +242,7 @@ func _mark_at(at_: Vector2) -> int:
 	return -1
 
 
-const NAMED := [["Cabins", Vector2(67, 55)], ["Big pillow", Vector2(37, 50)]]
+const NAMED := [["Cabins", Vector2(67, 55)], ["Big pillow", Vector2(37, 50)], ["Main Street", Vector2(20, 41)]]
 
 
 func _town(a: Rect2) -> void:
@@ -299,7 +299,7 @@ func _town(a: Rect2) -> void:
 		_pin(line + Vector2(9, 1), UI.AMBER if q.on else UI.PINK)
 		text(line + Vector2(28, 0), q.goal, _to_fit(q.goal, 24, 806, Kit.bold), UI.TEXT, Kit.bold)
 		text(line + Vector2(28, 30), "%s%s. %s." % [q.name + ". " if q.name != "" and marks.filter(func(m: Dictionary) -> bool: return m.id == q.id).size() > 1 and q.id != "" else "", q.address, q.way], 21, UI.DIM)
-	else: text(line, "You're %s." % g.story.town.address(g.you.position).to_lower().replace("rooms", "Rooms"), 21, UI.DIM)
+	else: text(line, "You're %s." % _down(g.story.town.address(g.you.position)), 21, UI.DIM)
 	text(a.position + Vector2(868, 46), "Go straight to" if not ways.is_empty() else "Not just now", 22, UI.AMBER if not ways.is_empty() else UI.DIM, Kit.bold)
 	for q: Array in [[UI.AMBER, "Where you're wanted"], [UI.PINK, "Something you could do"]]: # what the arrows are
 		var k := a.position + Vector2(882, 558 if q[0] == UI.AMBER else 584)
@@ -312,6 +312,9 @@ func _town(a: Rect2) -> void:
 		var big_ := mini(21, int(r.size.y * 0.72))
 		while big_ > 14 and Kit.ui.get_string_size(ways[i][0], HORIZONTAL_ALIGNMENT_LEFT, -1, big_).x > r.size.x - 22: big_ -= 1
 		text(r.position + Vector2(14, r.size.y / 2 + big_ * 0.36), ways[i][0], big_, UI.TEXT if i == at and on < 0 else UI.DIM)
+
+
+func _down(l: String) -> String: return l.left(1).to_lower() + l.substr(1)
 
 
 ## As big as that, or as big as there's room for.

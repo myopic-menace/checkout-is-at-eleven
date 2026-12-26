@@ -34,6 +34,7 @@ var strays: Strays
 var today: Today
 var rounds: Rounds
 var fixup: Fixup # mending the place
+var hem: Hem # the street past the cabins
 var cabins: Cabins # and who comes to stay in the rest of it
 var nights: Nights # and who comes once that's got about
 var regulars: Regulars # and who comes back
@@ -76,6 +77,8 @@ func _init() -> void:
 	fixup.s = self
 	cabins = Cabins.new()
 	cabins.s = self
+	hem = Hem.new()
+	hem.s = self
 	nights = Nights.new()
 	nights.s = self
 	regulars = Regulars.new()
@@ -165,7 +168,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, neighbors, calls, cans, favors]: q.set("g", g)
+	for q: Object in [town, hem, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, neighbors, calls, cans, favors]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 	nights.ready()

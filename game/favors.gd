@@ -6,7 +6,7 @@ extends RefCounted
 
 ## In the order they're offered in: never two that go the same way one after the other, if it can be helped. Half of them send you off to
 ## ask three people something, so there's one that doesn't in between.
-const ALL := {"chair": "res://favors/chair.gd", "halt": "res://favors/halt.gd", "gnome": "res://favors/gnome.gd", "cross": "res://favors/cross.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "tour": "res://favors/tour.gd", "chips": "res://favors/chips.gd", "wire": "res://favors/wire.gd", "globe": "res://favors/globe.gd", "boss": "res://favors/boss.gd", "reggie": "res://favors/reggie.gd", "mavis": "res://favors/mavis.gd", "soup": "res://favors/soup.gd", "dotty": "res://favors/dotty.gd", "holes": "res://favors/holes.gd", "corners": "res://favors/corners.gd", "sol": "res://favors/sol.gd", "moose": "res://favors/moose.gd", "flo": "res://favors/flo.gd", "walt": "res://favors/walt.gd", "box": "res://favors/box.gd"}
+const ALL := {"chair": "res://favors/chair.gd", "mats": "res://favors/mats.gd", "halt": "res://favors/halt.gd", "gnome": "res://favors/gnome.gd", "cross": "res://favors/cross.gd", "pim": "res://favors/pim.gd", "june": "res://favors/june.gd", "tour": "res://favors/tour.gd", "chips": "res://favors/chips.gd", "wire": "res://favors/wire.gd", "globe": "res://favors/globe.gd", "boss": "res://favors/boss.gd", "reggie": "res://favors/reggie.gd", "mavis": "res://favors/mavis.gd", "soup": "res://favors/soup.gd", "dotty": "res://favors/dotty.gd", "holes": "res://favors/holes.gd", "corners": "res://favors/corners.gd", "sol": "res://favors/sol.gd", "moose": "res://favors/moose.gd", "flo": "res://favors/flo.gd", "walt": "res://favors/walt.gd", "box": "res://favors/box.gd"}
 
 var g: Game:
 	set(to):
