@@ -4,7 +4,7 @@ extends SubViewport
 ## counting in dots of its own page, and at() says where in here that is, so nothing's anywhere other than where it's played.
 ## Get one with Real.of(), put things in `root`, and draw it with put(), before anything else.
 
-const HIGH := 1000.0 # clear of the town, or it's lit as if it were standing in it
+const FAR := Vector3(50, 1000, 30) # over the middle of the town and clear of it, or it's lit as if it were standing in it
 
 var page: Mini
 var root := Node3D.new()
@@ -37,7 +37,7 @@ func _light(tilt: float) -> void:
 	own_world_3d = true
 	render_target_update_mode = UPDATE_ALWAYS
 	positional_shadow_atlas_size = 1024
-	root.position.y = HIGH
+	root.position = FAR
 	add_child(root)
 	var stage := Game.me.stage
 	var e: Environment = stage.env.duplicate()
@@ -74,6 +74,10 @@ func _light(tilt: float) -> void:
 func at(px: Vector2, up := 0.0) -> Vector3: return Vector3(px.x * unit, up, (px.y * unit + up * cs) / sn)
 
 
+## The same, for something that stands up: how far out from the wall at the back of root it is.
+func on_wall(px: Vector2, out := 0.0) -> Vector3: return Vector3(px.x * unit, (out * sn - px.y * unit) / cs, out)
+
+
 ## Draws it into a part of the page. `from` is where on the page root's middle goes.
 func put(where: Rect2, from: Vector2) -> void:
 	var big := page._fits
@@ -81,7 +85,7 @@ func put(where: Rect2, from: Vector2) -> void:
 	size = Vector2i((where.size * big / dots).ceil()).clamp(Vector2i(16, 16), Vector2i(2048, 2048))
 	cam.size = size.y * dots / big * unit
 	mid = from - where.get_center()
-	cam.position = Vector3(0, HIGH, 0) + cam.basis * Vector3(-mid.x * unit, mid.y * unit, 25)
+	cam.position = FAR + cam.basis * Vector3(-mid.x * unit, mid.y * unit, 25)
 	page.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	page.draw_texture_rect(get_texture(), Rect2(where.position, Vector2(size) * dots / big), false)
 

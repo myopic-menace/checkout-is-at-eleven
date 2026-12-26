@@ -117,71 +117,15 @@ class Carry extends Mini:
 			Sound.play("win", -6.0)
 			end(1.0 / (1.0 + drops * 0.5), 1.0 if not robot else 0.0)
 
-	func _cup(at: Vector2, tilt: float, big: float) -> void:
-		draw_set_transform(at, tilt, Vector2(big, big))
-		draw_colored_polygon(PackedVector2Array([Vector2(-21, 1), Vector2(21, 1), Vector2(13, 7), Vector2(-13, 7)]), Color("cfd8ea"))
-		draw_arc(Vector2(16, -9), 7, -1.6, 1.8, 8, Color("e4ecf8"), 3.5)
-		draw_colored_polygon(PackedVector2Array([Vector2(-15, -19), Vector2(15, -19), Vector2(12, -5), Vector2(6, 1), Vector2(-6, 1), Vector2(-12, -5)]), Color("fbfaf4"))
-		draw_line(Vector2(-13, -12), Vector2(13, -12), Color("3a62b8"), 3)
-		draw_line(Vector2(-14, -19), Vector2(14, -19), Color("a8683a"), 3)
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-
 	func _draw() -> void:
 		frame(o.get("head", "Softly"), "Walk: %s.  Slow down for the edges." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
-		Small3.sky(self, r, Color("26366e"), Color("d8907a"))
-		var way := gone * LONG
-		for i in 9: # a long way off, and slower
-			var x := r.position.x + fposmod(i * 131.0 - way * 0.12, 1140.0) - 130.0
-			var w: float = 110.0 + (i % 3) * 34.0
-			for k in 24: # in slices, so it can go off the side
-				var a := maxf(x + k * w / 12.0, r.position.x)
-				var b := minf(x + (k + 1) * w / 12.0, r.end.x)
-				if b - a < 0.5: continue
-				var low := r.position.y + 268
-				var tall := 44.0 + (i % 4) * 17
-				draw_colored_polygon(PackedVector2Array([Vector2(a, low), Vector2(a, low - 1 - sin((a - x) / w * PI / 2.0) * tall), Vector2(b, low - 1 - sin((b - x) / w * PI / 2.0) * tall), Vector2(b, low)]), Color("6a5a8a"))
-		var water := r.position.y + 262.0
-		Small3.sky(self, Rect2(r.position.x, water, r.size.x, r.end.y - water), Color("b87a86"), Color("2c4478"))
-		for i in 26:
-			var x := fposmod(i * 83.0 - way * (0.3 + (i % 5) * 0.12), 840.0) + 14.0
-			draw_line(Vector2(r.position.x + x, water + 12 + (i * 37) % 150), Vector2(r.position.x + x + 20, water + 12 + (i * 37) % 150), Color(1, 0.9, 0.85, 0.26), 2.5)
-		var me := Vector2(r.position.x + 290.0, r.position.y + 352.0)
-		var step_ := LONG / (EDGES + 1.0)
-		for i in EDGES + 1: # a plate each, with a rim to get over
-			var x0 := me.x + i * step_ - way
-			var x1 := x0 + step_
-			var a := maxf(x0 + 5, r.position.x)
-			var b := minf(x1 - 5, r.end.x)
-			if b - a < 3.0: continue
-			draw_rect(Rect2(a, me.y + 24, b - a, 15), Color(0.08, 0.1, 0.26, 0.4))
-			draw_rect(Rect2(a, me.y, b - a, 25), Color("a9b6d4"))
-			draw_rect(Rect2(a, me.y, b - a, 15), Color("f6f4ee"))
-			draw_rect(Rect2(a, me.y + 6, b - a, 4), Color("3a62b8"))
-			for q: float in [x0 + 5, x1 - 5]: if q > r.position.x + 12 and q < r.end.x - 12:
-				draw_circle(Vector2(q, me.y + 6), 11, Color("a9b6d4"))
-				draw_circle(Vector2(q, me.y + 4), 10, Color("fffdf6"))
-				draw_circle(Vector2(q, me.y + 4), 4, Color("e0b04a"))
-		for i in 12: # reeds, nearer than you are
-			var x := r.position.x + fposmod(i * 151.0 - way * 1.35, 1010.0) - 60.0
-			if x < r.position.x + 22 or x > r.end.x - 22: continue
-			for k in 3: draw_line(Vector2(x + k * 9, r.end.y), Vector2(x + k * 13 - 8 + sin(t + i) * 4.0, r.end.y - 38 - k * 11), Color("20304a"), 5)
+		var n: int = o.get("n", 11)
+		var me := RealSets.carry(self, r, gone * LONG, v if not ended and ouch <= 0.0 else 0.0, slop, ouch, n, LONG / (EDGES + 1.0))
 		var near := to_edge() * LONG
 		if near < 230.0 and not ended: # here's one coming
-			draw_arc(Vector2(me.x + near, me.y + 4), 22 + sin(t * 7.0) * 3.0, 0, TAU, 24, UI.PINK if v > 0.6 else UI.TEAL, 4)
-		var lift := absf(sin(walk)) * 3.0
-		var tilt := slop * 0.16
-		Small3.you(self, me, walk, 0.0, Vector2(46, -84 - lift))
-		var tray := me + Vector2(134, -90 - lift)
-		var n: int = o.get("n", 11)
-		var side := Vector2.from_angle(tilt)
-		draw_line(tray - side * 118.0 + Vector2(0, 5), tray + side * 118.0 + Vector2(0, 5), Color("6a7488"), 7, true)
-		draw_line(tray - side * 118.0, tray + side * 118.0, Color("e0e6f2"), 6, true)
-		for i in n: # as many as go along, and the rest on top
-			var row := 0 if i < 6 else 1
-			var many := mini(6, n) if row == 0 else n - 6
-			var k: float = (i if row == 0 else i - 6) - (many - 1) / 2.0
-			_cup(tray + side * k * 38.0 + side.orthogonal() * (9.0 + row * 25.0) + Vector2(0, sin(ouch * 30.0 + i) * 9.0 * ouch), tilt * 1.5 + sin(t * 19.0 + i) * 0.05 * absf(slop), 0.92)
+			draw_arc(Vector2(me.x + near, me.y), 22 + sin(t * 7.0) * 3.0, 0, TAU, 24, UI.PINK if v > 0.6 else UI.TEAL, 4)
+		var tray := me + Vector2(94, -110)
 		for q: Array in wet: draw_circle(tray + Vector2(0, 150) + q[0], 5.0 * q[2] + 1.0, Color("b8743e"))
 		# what it's doing in the cup, close to
 		var c := r.position + Vector2(772, 100)

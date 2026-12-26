@@ -88,14 +88,14 @@ class Bed extends Mini:
 		fit(Vector2(1280, 790))
 		var c := size / 2 + Vector2(0, 20)
 		Beds.paint(self, c, 1.0 - neat, func(u: float, v: float) -> Vector2: return Vector2(0, -pull * 26.0 * _by(u, v)))
-		loud(Vector2(c.x, c.y - 300), head(), 58, UI.PINK, Kit.neon)
+		stand_out(Vector2(c.x, c.y - 300), head(), 58, UI.PINK, Kit.neon)
 		if n < todo.size():
 			var way: Vector2 = WAYS[todo[n]][1]
 			var at := c + Vector2(0, 66) + way * Vector2(196, 104) * (1.0 + sin(wait_ * 6.0) * 0.03) + Vector2(sin(miss * 40.0) * 12.0 * miss, 0)
 			draw_circle(at, 50, Color(0.06, 0.03, 0.09, 0.9))
 			draw_arc(at, 50, 0, TAU, 40, UI.TEAL if miss <= 0.0 else UI.PINK, 4)
 			Small.arrow(self, at, way, 27, UI.TEAL if miss <= 0.0 else UI.PINK)
-		else: loud(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
+		else: stand_out(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
 		under_it(c)
 		for i in todo.size(): draw_circle(Vector2(c.x + (i - 3) * 30, c.y + 298), 8, UI.TEAL if i < n else Color(1, 1, 1, 0.2))
 		middle(Vector2(c.x, c.y + 336), hint(), 21, UI.TEXT)

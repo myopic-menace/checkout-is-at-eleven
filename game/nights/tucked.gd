@@ -49,4 +49,4 @@ func hint() -> String: return "Don't press anything."
 
 
 func under_it(c: Vector2) -> void:
-	if said != "": loud(Vector2(c.x, c.y - 256), said, 27, UI.AMBER if _gone <= 0.0 else UI.TEAL)
+	if said != "": stand_out(Vector2(c.x, c.y - 256), said, 27, UI.AMBER if _gone <= 0.0 else UI.TEAL)

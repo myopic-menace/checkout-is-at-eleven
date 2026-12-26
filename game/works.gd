@@ -145,32 +145,14 @@ class Paint extends Mini:
 		draw_rect(area, Color("1a1022"))
 		text(area.position + Vector2(40, 52), o.get("head", "A lick of paint"), 40, UI.PINK, Kit.neon)
 		var w := wall()
-		draw_rect(w, Color("9a8a78"))
-		for i in 10: draw_line(w.position + Vector2(0, i * 40), w.position + Vector2(800, i * 40), Color("8a7a6a"), 2)
-		for i in 26: draw_circle(w.position + Vector2(fmod(i * 137.0, 800.0), fmod(i * 83.0, 400.0)), 5 + i % 4 * 3, Color("7a6a5c"))
 		var c := Color(o.get("c", "2a7a72"))
-		for j in H:
-			for i in W:
-				if wet[j * W + i]: draw_rect(Rect2(w.position + Vector2(i * 20, j * 20), Vector2(20.5, 20.5)), c.lightened(0.05 if (i * 7 + j * 3) % 5 == 0 else 0.0))
-		for i in 10: draw_line(w.position + Vector2(0, i * 40), w.position + Vector2(800, i * 40), Color(0, 0, 0, 0.14), 2)
-		# the resident
+		RealSets.wall(self, w, c)
 		var s := w.position + snail
-		draw_line(s + Vector2(-30, 14), s + Vector2(30, 14), Color("e8c890"), 13)
-		draw_circle(s + Vector2(-5, -2), 19, Color("b86a4a"))
-		draw_arc(s + Vector2(-5, -2), 11, 0.4, TAU, 16, Color("7a3a2a"), 4)
-		for x: float in [24.0, 34.0]:
-			draw_line(s + Vector2(x * way, 10), s + Vector2(x * way + 3 * way, -12), Color("e8c890"), 4)
-			draw_circle(s + Vector2(x * way + 3 * way, -14), 5, Color.WHITE)
-			draw_circle(s + Vector2(x * way + 4 * way, -14), 2.4, UI.BACK)
 		if cross > 0.0:
 			var said: String = ["Excuse me.", "I live here.", "It's not my color."][(dabs - 1) % 3]
 			var r := Rect2(s + Vector2(-70, -66), Vector2(140, 34))
 			draw_rect(r, Color("fff4dc"))
 			middle(r.get_center() + Vector2(0, 8), said, 21, UI.BACK, Kit.bold)
-		var p := w.position + at
-		draw_line(p + Vector2(0, 14), p + Vector2(26, 96), Color("8a6242"), 8)
-		draw_rect(Rect2(p - Vector2(50, 17), Vector2(100, 34)), c.lightened(0.2))
-		draw_rect(Rect2(p - Vector2(50, 17), Vector2(100, 34)), UI.BACK, false, 3)
 		bar(area.position + Vector2(500, 36), 340, float(done) / (W * H), UI.TEAL)
 		middle(Vector2(area.get_center().x, area.end.y - 22), "Roll it on: %s. Go around the snail." % Controls.key("move"), 21, UI.DIM)
 

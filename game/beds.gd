@@ -83,8 +83,8 @@ class Quick extends Mini:
 		var c := size / 2 + Vector2(0, 20)
 		var up := 1.0 - maxf(0.0, gone) * maxf(0.0, gone)
 		Beds.paint(self, c, up * 0.5, func(u: float, v: float) -> Vector2: return Vector2(0, -up * (sin(u * PI) * 96.0 + 26.0) * (0.4 + v * 0.6) + sin(u * 9.0 + t * 5.0) * 8.0 * up))
-		loud(Vector2(c.x, c.y - 300), "Make the bed", 58, UI.PINK, Kit.neon)
-		if gone >= 1.0: loud(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
+		stand_out(Vector2(c.x, c.y - 300), "Make the bed", 58, UI.PINK, Kit.neon)
+		if gone >= 1.0: stand_out(Vector2(c.x, c.y + 60), o.get("done", "Perfect."), 74, Color("fff0dc"), Kit.neon)
 		middle(Vector2(c.x, c.y + 336), "You've done this one before. Let go: %s" % Controls.key("use"), 21, UI.TEXT)
 
 
@@ -325,7 +325,7 @@ class Tuck extends Mini:
 			RealBed.hand(r, hand, under_ * RealBed.DOT / r.cs)
 			r.parts.hand.visible = not ended
 		if o.way == "all": _come(r)
-		loud(Vector2(c.x, c.y - 300), "Make the bed" if o.way != "all" else "Everybody take a corner", 58, UI.PINK, Kit.neon)
+		stand_out(Vector2(c.x, c.y - 300), "Make the bed" if o.way != "all" else "Everybody take a corner", 58, UI.PINK, Kit.neon)
 		var says := ""
 		match str(o.way):
 			"lumps": says = "Smooth the lumps out: %s" % ("move the mouse" if not Controls.pad else Controls.key("move"))
@@ -352,7 +352,7 @@ class Tuck extends Mini:
 			draw_arc(at, 34 + up * 60.0, 0, TAU, 40, Color(1, 1, 1, 0.5), 3)
 			middle(at + Vector2(0, 9), Controls.key("use") if Controls.key("use").length() < 6 else "!", 25, UI.TEXT, Kit.bold)
 		if o.way == "all": _everybody(c)
-		elif ended: loud(Vector2(c.x, c.y + 60), o.get("done", "Perfect.") if o.way != "chase" else "Got it.", 74, Color("fff0dc"), Kit.neon)
+		elif ended: stand_out(Vector2(c.x, c.y + 60), o.get("done", "Perfect.") if o.way != "chase" else "Got it.", 74, Color("fff0dc"), Kit.neon)
 		if ended and o.way == "chase":
 			says = Beds.UNDER[o.key] if Beds.UNDER.has(o.get("key", "")) else Beds.FOUND[int(o.get("found", 0)) % Beds.FOUND.size()]
 		var of: int = {"lumps": 5, "chase": 3, "shake": 4, "all": 8, "roll": 2}.get(o.way, 0)
@@ -388,4 +388,4 @@ class Tuck extends Mini:
 				draw_circle(to, 46, Color(0.06, 0.03, 0.09, 0.9))
 				draw_arc(to, 46, 0, TAU, 40, UI.TEAL if miss <= 0.0 else UI.PINK, 4)
 				Small.arrow(self, to + Vector2(sin(miss * 40.0) * 10.0 * miss, 0), way, 25, UI.TEAL if miss <= 0.0 else UI.PINK)
-		if ended: loud(Vector2(c.x, c.y + 80), "Room for everybody.", 60, Color("fff0dc"), Kit.neon)
+		if ended: stand_out(Vector2(c.x, c.y + 80), "Room for everybody.", 60, Color("fff0dc"), Kit.neon)

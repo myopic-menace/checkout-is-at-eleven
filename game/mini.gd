@@ -128,7 +128,7 @@ func middle(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 
 
 ## The same, with a dark edge to it, for words that are over a picture.
-func loud(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
+func stand_out(at: Vector2, s: String, px: int, c: Color, f: Font = null) -> void:
 	var ff := f if f else Kit.ui
 	draw_string_outline(ff, at - Vector2(ff.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), s, HORIZONTAL_ALIGNMENT_LEFT, -1, px, maxi(6, px / 5), Color(0.06, 0.03, 0.09, 0.85))
 	middle(at, s, px, c, ff)
