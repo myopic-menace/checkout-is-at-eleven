@@ -114,7 +114,31 @@ func _town() -> void:
 		heard.clear()
 		Earshot.hear(p, at + Vector3(300, 0, 300), true, say)
 		check(heard.is_empty(), "you can't hear %s from the other end of town" % q[0])
+	p.things["@Bev"] = {"at": Vector3(63.6, 0, 27.0)}
+	for n in p.hums:
+		var at := n.position + n.basis.z.normalized() * 0.3
+		p.inside = p.room_of(at)
+		heard.clear()
+		Earshot.hear(p, at, true, say)
+		check(heard.has(Earshot.KINDS[n.get_meta("kind")][0]), "you can hear the %s at %s" % [n.get_meta("kind"), at])
+	for k: String in ["clock", "in_hood", "fridge", "icebox", "swing", "arcade"]: check(p.hums.any(func(n: Node3D) -> bool: return n.get_meta("kind") == k), "town's got a %s that can be heard" % k)
+	for r: Dictionary in p.rooms: check(Ambience.room(r) != "airroom", "somebody's said what %s (%s) sounds like" % [r.name, r.house])
+	for q: Array in [["look", "airdesert", "airwind"], ["news", "airstreet", "airstreetnight"], ["pool", "airday", "airnight"], ["hem5", "airhem", "airnight"], ["cabin2", "airpines", "airnight"]]:
+		var i := Ambience.part_of(p.things[q[0]].at)
+		check(Ambience.outdoors(i, 12.0) == q[1] and Ambience.outdoors(i, 23.0) == q[2], "it sounds right by %s: %s" % [q[0], Ambience.outdoors(i, 12.0)])
+	check(Ambience.outdoors(1, 21.0, true) == "airnight", "there's no sign to hear when the street's unplugged")
 	Earshot._place = null
+	for k: String in g.story.dreams.keys() + g.story.cabins.dreams.keys() + g.story.nights.dreams.keys(): check(Ambience.DREAMS.has(k), "somebody's said what %s sounds like" % k)
+	var d: Place = g.story.make("dream_general")
+	add_child(d)
+	var water: Array = d.hums.filter(func(n: Node3D) -> bool: return n.get_meta("kind") == "m_fountain")
+	check(water.size() == 1, "there's a fountain in the General's square")
+	d.inside = -1
+	heard.clear()
+	if water.size() == 1: Earshot.hear(d, water[0].position, false, say)
+	check(heard.has("trickle"), "and you can hear it")
+	Earshot._place = null
+	d.queue_free()
 	p.queue_free()
 	g.queue_free()
 	Sound.quiet = false
@@ -131,11 +155,18 @@ func _names() -> void:
 			for m in ask.search_all(text): _there(f, "music" if m.get_string(1) == "music" else "sounds", m.get_string(2))
 			for m in near.search_all(text): _there(f, "sounds", m.get_string(1))
 	for q: Array in Earshot.FROM: _there("earshot.gd", "sounds", q[1])
-	for k: String in Game.DREAM_AIR:
-		_there("game.gd", "sounds", Game.DREAM_AIR[k])
-		var key := k.trim_prefix("dream_")
-		if key == "dog": key = "good_boy"
+	for k: String in Earshot.KINDS: _there("earshot.gd", "sounds", Earshot.KINDS[k][0])
+	for k: String in Ambience.DREAMS:
+		_there("ambience.gd", "sounds", Ambience.DREAMS[k])
+		var key := "good_boy" if k == "dog" else k
 		check(["dreams", "cabins", "nights"].any(func(d: String) -> bool: return ResourceLoader.exists("res://%s/%s.gd" % [d, key])), "there's a dream called " + key)
+	for k: String in Ambience.HOUSES: _there("ambience.gd", "sounds", Ambience.HOUSES[k])
+	for k: String in Ambience.ROOMS: _there("ambience.gd", "sounds", Ambience.ROOMS[k])
+	for i in range(-1, Ambience.PARTS.size()):
+		for h: float in [12.0, 23.0]: _there("ambience.gd", "sounds", Ambience.outdoors(i, h))
+	for air: String in Ambience.GAMES:
+		if air != "": _there("ambience.gd", "sounds", air)
+		for id: String in (Ambience.GAMES[air] as String).split(" "): check(Ambience.script_of(id) != null, "there's a small game called " + id)
 
 
 func _there(f: String, folder: String, n: String) -> void: check(ResourceLoader.exists("res://%s/%s.ogg" % [folder, n]), "%s wants %s" % [f, n])
