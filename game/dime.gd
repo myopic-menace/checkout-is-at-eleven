@@ -16,6 +16,7 @@ var dwell := 0.0
 var said := ""
 var shut := 1.0 # the lids
 var _then := 0.0 # when there was only one to go
+var _since := 0.0 # how long it's been since there was anything to look at
 var last := 0.0 # how long since the last of the three
 var pane := Control.new()
 
@@ -55,14 +56,22 @@ func step(dt: float) -> void:
 	if now != on:
 		on = now
 		dwell = 0.0
+	_since += dt
 	if on == "" or seen.has(on): return
 	dwell += dt
 	if dwell < 0.35: return
 	seen[on] = t
+	_since = 0.0
 	Sound.play("pick", -8.0)
 	for q: Array in SIGHTS: if q[2] == on: said = q[3]
 	if seen.size() == 2: _then = t
 	if seen.size() == SIGHTS.size(): last = 0.01
+
+
+## Which way to look, for anybody who's been at it a while.
+func hint() -> String:
+	if _since < Settings.by(12.0, 18.0): return ""
+	return "Try the left one. Along the very top." if not seen.has("crease") else "Try the right one. Go down with the pines." if not seen.has("hem") else ""
 
 
 ## All of it at once, and nothing to look for.
@@ -98,6 +107,7 @@ func _draw() -> void:
 		return
 	for i in SIGHTS.size(): draw_circle(area.position + Vector2(800 + i * 24, 36), 7, UI.AMBER if i < seen.size() else Color("3a3050"))
 	if seen.size() == 2 and t - _then > 3.5: middle(Vector2(mid, area.end.y - 24), "Something's moved. In the dip, in the middle.", 24, UI.TEXT)
+	elif hint() != "": middle(Vector2(mid, area.end.y - 24), hint(), 24, UI.TEXT)
 	elif said != "": middle(Vector2(mid, area.end.y - 24), said, 24, UI.TEXT)
 	else: middle(Vector2(mid, area.end.y - 24), "%s: look around." % Controls.key("move") if t < 10.0 else "%s: look around. Try the edges." % Controls.key("move"), 22, UI.TEXT)
 

@@ -2872,10 +2872,13 @@ func valley() -> void:
 	di.at = Vector2(812, di.top(812.0) - 12.0)
 	await frames(60)
 	check(di.seen.is_empty(), "there's no goat till you've seen the rest")
+	check(di.hint() == "", "and nobody tells you where to look yet")
+	di._since = 30.0
+	check(di.hint() != "", "till you've been at it a while")
 	for q: Array in [[610.0, 30.0], [1110.0, 190.0]]:
 		di.at = Vector2(q[0], di.top(q[0]) + q[1])
 		await frames(40)
-	check(di.seen.size() == 2, "a crease and a hem")
+	check(di.seen.size() == 2 and di.hint() == "", "a crease and a hem")
 	var way := Vector2(812.0, di.top(812.0) - 12.0) - di.at
 	while di.seen.size() < 3 and di.t < 60.0: # all the way there on the stick
 		way = Vector2(812.0, di.top(812.0) - 12.0) - di.at
