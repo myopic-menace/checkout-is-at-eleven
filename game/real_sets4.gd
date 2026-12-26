@@ -747,8 +747,8 @@ static func _pool(real: Real) -> void:
 	real.add(far).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var k := Kit.Mesher.new().box(Vector3(0, sea - 0.02, -10.0), Vector3(30, 0.1, 9.0), Color("b08a60"), 6)
 	k.box(Vector3(0, sea + 0.06, -4.7), Vector3(30, 0.16, 3.4), Color("d8c8b0"), 9).box(Vector3(0, sea + 0.1, -2.98), Vector3(30, 0.12, 0.14), Color("5ab0b8"))
-	k.box(Vector3(0, sea - 0.05, 4.0), Vector3(30, 0.1, 14.0), Color("38a8bc"), 0, 0.22)
-	for i in 9: k.box(Vector3(0, sea + 0.004, -2.2 + i * 1.5), Vector3(30, 0.01, 0.07), Color("58c4d0"), 0, 0.25)
+	k.box(Vector3(0, sea - 0.05, 7.0), Vector3(30, 0.1, 20.0), Color("38a8bc"), 0, 0.22)
+	for i in 12: k.box(Vector3(0, sea + 0.004, -2.2 + i * 1.5), Vector3(30, 0.01, 0.07), Color("58c4d0"), 0, 0.25)
 	for i in 16: k.bar(Vector3(-9.0 + i * 1.2, sea + 0.1, -7.2), Vector3(-9.0 + i * 1.2, sea + 1.0, -7.2), 0.04, Color("f0e8dc")) # a fence, and what's over it
 	for y: float in [0.45, 0.95]: k.bar(Vector3(-9.6, sea + y, -7.2), Vector3(9.6, sea + y, -7.2), 0.03, Color("f0e8dc"))
 	for i in 7: # cactus
@@ -767,7 +767,7 @@ static func _pool(real: Real) -> void:
 	real.add(k)
 	for g in 3:
 		var s := Kit.Mesher.new()
-		for i in 50: s.box(Vector3(fposmod(sin(i * 12.99 + g) * 437.0, 19.0) - 9.5, sea + 0.012, fposmod(sin(i * 78.2 + g) * 437.0, 12.0) - 2.7), Vector3(0.3 + (i % 4) * 0.18, 0.012, 0.06), Color("d0f8ff"), 0, 0.5)
+		for i in 50: s.box(Vector3(fposmod(sin(i * 12.99 + g) * 437.0, 19.0) - 9.5, sea + 0.012, fposmod(sin(i * 78.2 + g) * 437.0, 15.0) - 2.7), Vector3(0.3 + (i % 4) * 0.18, 0.012, 0.06), Color("d0f8ff"), 0, 0.5)
 		real.add(s, "shine%d" % g).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	real.add(Kit.Mesher.new().soft(Vector3(2.35, 0, 0), Vector3(4.9, 0.12, 0.66), 0.04, Color("3aa8a0")).box(Vector3(4.4, 0.065, 0), Vector3(0.7, 0.01, 0.6), Color("f0ece0")), "board").position = Vector3((60.0 - 440.0) * POOL, top + 0.1, 0)
 	var it := Node3D.new()

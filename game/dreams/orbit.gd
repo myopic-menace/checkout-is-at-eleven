@@ -89,45 +89,17 @@ class Sling extends Mini:
 		_says = s
 		_when = t
 
-	func _cake(at: Vector2, r: float, spin: float) -> void:
-		draw_set_transform(at, spin, Vector2(1.0, 0.45))
-		draw_circle(Vector2(0, r * 0.45), r, Color("a8642c"))
-		draw_circle(Vector2.ZERO, r, Color("eab060"))
-		draw_circle(Vector2(0, -2), r * 0.3, Color("fff0a8"))
-		draw_set_transform(Vector2.ZERO)
-
 	func _draw() -> void:
 		if area.size.x < 1.0: return # it hasn't been laid out yet
 		frame("Table two", "How hard, and which way: %s.  Throw it: %s" % [Controls.key("move"), Controls.key("use")])
-		for i in 60: draw_circle(area.position + Vector2(fmod(i * 137.3, 868.0) + 6.0, fmod(i * 71.9, 440.0) + 62.0), 1.0 + i % 2, Color(1, 1, 1, 0.12 + 0.1 * (i % 3)))
+		RealSets6.space(self, Rect2(area.position + Vector2(2, 62), Vector2(876, 436)))
 		var c := _mid()
-		for i in 3: draw_arc(c, 130.0 + i * 44.0, 0, TAU, 60, Color(1, 1, 1, 0.05), 2.0, true)
-		draw_circle(c, 88.0, Color("e8dcc8"))
-		draw_circle(c + Vector2(-6, -6), 80.0, Color("fff8ec"))
-		draw_circle(c + Vector2(10, 6), 38.0, Color("f0942c"))
-		draw_circle(c + Vector2(6, 2), 33.0, Color("ffb93c"))
-		draw_circle(c + Vector2(-6, -10), 8.0, Color("ffe6a0"))
-		for q: Vector2 in _splats: _cake(c + q * 0.94, 17.0, q.angle() + PI / 2)
-		# the table, and who's at it
 		var s := _seat()
-		draw_circle(s + Vector2(-30, -8), 25.0, Color("5a5088"))
-		draw_circle(s + Vector2(-16, -14), 17.0, Color("7a70b0"))
-		draw_arc(s + Vector2(-14, -12), 5.0, 0.2, PI - 0.2, 8, Color("1a1022"), 2.0, true)
-		draw_rect(Rect2(s + Vector2(24, 2), Vector2(16, 20)), Color("c84a4a"))
-		draw_circle(s + Vector2(32, -1), 9.0, Color("8a5a3a")) # a coat, on a stool
-		draw_rect(Rect2(s + Vector2(-32, 2), Vector2(56, 7)), Color("e8e0d0"))
-		draw_rect(Rect2(s + Vector2(-7, 9), Vector2(6, 20)), Color("9a98a8"))
-		for i in landed: _cake(s + Vector2(-8 + i * 20, -3), 11.0, 0.0)
 		if fmod(t, 2.4) < 1.6: text(s + Vector2(-6, -34), "z", 20, Color("b8b0ff"))
 		draw_arc(s, 44.0 + sin(t * 3.0) * 3.0, 0, TAU, 40, Color(UI.TEAL, 0.5), 2.0, true)
 		# you, and the pan
 		var a := _pan()
-		draw_line(a + Vector2(-44, 20), a + Vector2(-6, 6), Color("3a3440"), 9.0, true)
-		draw_set_transform(a + Vector2(0, 6), 0.0, Vector2(1.0, 0.4))
-		draw_circle(Vector2.ZERO, 32.0, Color("3a3440"))
-		draw_set_transform(Vector2.ZERO)
 		if fly == null and landed < 2:
-			_cake(a, 21.0, 0.0)
 			var at := a
 			var v := _aim()
 			var far := Settings.by(150.0, 78.0) + maxf(0.0, goes - landed - 2) * 26.0 # after a few goes, you've got your eye in
@@ -139,8 +111,7 @@ class Sling extends Mini:
 				if i % 5 == 4: draw_circle(at, 4.0 - i / far * 2.0, Color(1, 1, 1, 0.85 - 0.5 * i / far))
 				if at.distance_to(s) < 36.0: break
 			draw_line(a + Vector2.from_angle(turn) * 40.0, a + Vector2.from_angle(turn) * (52.0 + k * 40.0), UI.PINK, 5.0, true)
-		elif fly != null: _cake(fly, 19.0, _air * 7.0)
-		if t - _when < 3.0 and _says != "": middle(Vector2(area.get_center().x, area.position.y + 84), _says, 22, UI.TEXT)
+		if t - _when < 3.0 and _says != "": stand_out(Vector2(area.get_center().x, area.position.y + 84), _says, 22, UI.TEXT)
 
 
 func _init() -> void:

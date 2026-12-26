@@ -200,26 +200,9 @@ class Wobbly extends Small2.Balance:
 
 	func _draw() -> void:
 		frame(o.get("head", ""), "Lean the other way: %s" % Controls.key("move"))
-		var foot := Vector2(area.get_center().x, area.position.y + 446)
-		draw_line(area.position + Vector2(20, 450), area.position + Vector2(860, 450), Color("b86a4a"), 10)
-		var cols := ["ff5a8a", "ffa060", "ff7ab0", "e07ae0", "ff6a7a", "ffb45a", "ff8ac0"]
-		for i in 7:
-			var shake_ := sin(t * (13.0 + i) + i) * (4.0 + 8.0 * absf(lean)) * (1.0 - gone * 0.7)
-			var q := foot + Vector2(lean * i * i * 5.4 + shake_, -26 - i * 46)
-			if ouch > 0.0: q = foot + Vector2((i - 3) * 104, -22 - absf(sin(ouch * 7.0 + i)) * 50.0 * ouch)
-			var w := 168.0 - i * 17.0
-			draw_set_transform(q, lean * i * 0.05, Vector2(1.0 + shake_ * 0.004, 1.0 - shake_ * 0.006))
-			var c := Color(cols[i])
-			draw_colored_polygon(PackedVector2Array([Vector2(-w, 24), Vector2(w, 24), Vector2(w * 0.9, -16), Vector2(w * 0.8, -23), Vector2(-w * 0.8, -23), Vector2(-w * 0.9, -16)]), Color(c, 0.92))
-			draw_line(Vector2(-w * 0.72, -15), Vector2(w * 0.3, -15), c.lightened(0.5), 5)
-			if i == 5: # it's got a face, and it's holding it
-				for x: float in [-34.0, 34.0]:
-					draw_circle(Vector2(x, -2), 8, Color("2a1420"))
-					draw_circle(Vector2(x + 3, -5), 3, Color.WHITE)
-				draw_line(Vector2(-14, 13), Vector2(14, 13), Color("2a1420"), 4)
-			draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
+		RealSets6.jelly(self, Rect2(area.position + Vector2(2, 62), Vector2(876, 436)))
 		bar(area.position + Vector2(560, 26), 280, gone, UI.TEAL)
-		if ouch > 0.0: middle(area.get_center() - Vector2(0, 120), "It's only jelly. It gets back up.", 26, UI.PINK, Kit.bold)
+		if ouch > 0.0: stand_out(area.get_center() - Vector2(0, 120), "It's only jelly. It gets back up.", 26, UI.PINK, Kit.bold)
 
 
 func _steady(id: String) -> void:

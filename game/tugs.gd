@@ -88,29 +88,7 @@ func _draw() -> void:
 	frame("Tug", "")
 	var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 	var c := r.get_center().x
-	draw_rect(r, Color("c89038")) # the wallpaper
-	for i in 22: draw_rect(Rect2(r.position + Vector2(i * 40, 0), Vector2(18, 216)), Color("d8a24a"))
-	draw_rect(Rect2(c - 300, r.position.y, 600, 206), Color("5a2a1a"))
-	draw_rect(Rect2(c - 270, r.position.y, 540, 200), Color("b02c26"))
-	draw_rect(Rect2(c - 210, r.position.y, 420, 130), Color("c23a30"))
-	var breath := 0.5 + sin(t * 1.3) * 0.5
-	draw_rect(Rect2(c - 270, r.position.y + 200, 540, 16), Color("ffd890").lerp(Color("ffb060"), breath)) # and a light on, under it
-	draw_rect(Rect2(r.position + Vector2(0, 216), Vector2(876, 220)), Color("7a2a38"))
-	for i in range(1, 8):
-		draw_colored_polygon(PackedVector2Array([Vector2(c - 420 + i * 105, r.position.y + 296), Vector2(c - 385 + i * 105, r.position.y + 326), Vector2(c - 420 + i * 105, r.position.y + 356), Vector2(c - 455 + i * 105, r.position.y + 326)]), Color("8a3a44"))
-	draw_colored_polygon(PackedVector2Array([Vector2(c - 270, r.position.y + 216), Vector2(c + 270, r.position.y + 216), Vector2(c + 330, r.position.y + 262), Vector2(c - 330, r.position.y + 262)]), Color(1.0, 0.85, 0.5, 0.16 + breath * 0.1))
-	# the towel, as much of it as there is on this side
-	var top := r.position.y + 206
-	var y := r.position.y + 316 + pull * 46.0
-	var w := 74.0 - absf(pull) * 10.0
-	draw_colored_polygon(PackedVector2Array([Vector2(c - 54, top), Vector2(c + 54, top), Vector2(c + w, y), Vector2(c - w, y)]), Color("f4ead8"))
-	for k: float in [0.55, 0.68]: draw_line(Vector2(c - lerpf(54, w, k), lerpf(top, y, k)), Vector2(c + lerpf(54, w, k), lerpf(top, y, k)), Color("4a90a0"), 7)
-	draw_line(Vector2(c - 16, lerpf(top, y, 0.1)), Vector2(c - 20, y - 8), Color("d8ccb8"), 3, true)
-	draw_line(Vector2(c + 20, lerpf(top, y, 0.2)), Vector2(c + 24, y - 8), Color("d8ccb8"), 3, true)
-	for q: float in [-1.0, 1.0]: # your hands
-		draw_line(Vector2(c + q * (w - 8), y + 4), Vector2(c + q * 130, r.end.y), Small3.own("top"), 40, true)
-		draw_circle(Vector2(c + q * (w - 8), y + 2), 23, Small3.own("skin"))
-		for i in 3: draw_line(Vector2(c + q * (w - 24) + (i - 1) * 11, y - 14), Vector2(c + q * (w - 24) + (i - 1) * 11, y + 4), Small3.own("skin").darkened(0.12), 4, true)
+	RealSets6.towel(self, r)
 	draw_rect(Rect2(area.position.x + 1, r.end.y, 878, area.end.y - r.end.y - 1), Color("1a1022"))
 	for i in mine if turn or copy else 0: draw_circle(Vector2(c + (i - (mine - 1) / 2.0) * 26, r.position.y + 180), 8, UI.AMBER)
 	if said != "":
