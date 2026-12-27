@@ -119,7 +119,7 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for i in 5: m.soft(v(-0.42, 0.32 + i * 0.075, 0), v(0.5, 0.07, 0.5), 0.03, [WHITE, Color("ffb0c0"), WHITE, Color("a0d8e0"), WHITE][i], 15)
 			for i in 4: m.soft(v(0.3, 0.7 + i * 0.075, 0), v(0.56, 0.07, 0.5), 0.03, [Color("ffe0a0"), WHITE, Color("c0b0f0"), WHITE][i], 15)
 			for i in 4: m.cyl(v(-0.55 + i * 0.2, 1.05, 0.12), 0.06, 0.05, 0.22, hue(0.1 + i * 0.22), 0, 0.15, 7)
-			m.ball(v(0.42, 1.22, -0.04), v(0.17, 0.17, 0.17), Color("fff0b0"), 0, 1.4).light(v(0.42, 1.5, 0.2), Color("ffeab0"), 0.8, 3.0) # somebody left a small moon
+			if not o.has("lent"): m.ball(v(0.42, 1.22, -0.04), v(0.17, 0.17, 0.17), Color("fff0b0"), 0, 1.4).light(v(0.42, 1.5, 0.2), Color("ffeab0"), 0.8, 3.0) # somebody left a small moon
 			m.soft(v(0.98, 0.65, 0), v(0.42, 0.95, 0.56), 0.12, Color("5a7ab0") if shiny == 0.0 else body.darkened(0.3), 15)
 			m.bar(v(-0.86, 0.15, -0.1), v(-0.95, 1.9, -0.2), 0.03, Color("c89a5a")).ball(v(-0.86, 0.14, -0.1), v(0.2, 0.1, 0.16), WHITE, 15)
 			if o.has("duck"): m.ball(v(-0.2, 1.52, 0.14), v(0.2, 0.15, 0.15), Color("ffd02a"), 0, 0.05).ball(v(-0.36, 1.7, 0.14), v(0.12, 0.12, 0.12), Color("ffd02a"), 0, 0.05).ball(v(-0.49, 1.68, 0.14), v(0.08, 0.03, 0.06), Color("ff8a3a")).ball(v(-0.42, 1.74, 0.23), v(0.02, 0.025, 0.02), INKY)
