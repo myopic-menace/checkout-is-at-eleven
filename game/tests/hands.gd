@@ -1038,7 +1038,7 @@ func games() -> void:
 					var left := tuck.bits.filter(func(b: Array) -> bool: return b[4] == 0.0)
 					if not left.is_empty(): # round behind it, and out it goes
 						var b: Vector2 = left[0][0]
-						var side := 1.0 if b.x > 0.0 else -1.0
+						var side := (1.0 if b.x > 0.0 else -1.0) if i < 480 else 1.0 if i / 240 % 2 else -1.0 # one near the middle can be knocked to and fro, so the other way for a bit
 						var behind := b - Vector2(side * 45.0, 0)
 						stick((Vector2(side, (b.y - tuck.hand.y) / 30.0) if absf(tuck.hand.y - b.y) < 22.0 and (tuck.hand.x - b.x) * side < 0.0 else (behind - tuck.hand) / 40.0).limit_length(1.0))
 				"roll": stick(Vector2(0, 1.0 if tuck.out + tuck.pace * 0.67 < 0.93 else 0.0))
