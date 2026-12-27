@@ -739,7 +739,8 @@ func little() -> void:
 	var was := [G.day, G.flags.duplicate(true)]
 	G.day = Days.DONE
 	G.flags["rested"] = 9
-	G.flags.erase("tales")
+	G.flags.erase("told_tales")
+	G.flags["tales"] = 3 # that's how many have been told by the fire, and it's nothing to do with this
 	var tale: Array = After2.TALE["Walt"]
 	check(After.lines("Walt") == tale.slice(0, 2), "nine days after, Walt's story's still at the beginning")
 	After2.heard("Walt", tale[0])
@@ -749,7 +750,7 @@ func little() -> void:
 	for n in tale.size():
 		G.flags["rested"] = 13 + n
 		for l: Variant in After.lines("Walt"): After2.heard("Walt", l)
-	check(int(G.flags.tales.Walt[0]) == tale.size() and After.lines("Walt")[0] in After.TALK["Walt"], "and when it's over, it's over")
+	check(int(G.flags.told_tales.Walt[0]) == tale.size() and int(G.flags.tales) == 3 and After.lines("Walt")[0] in After.TALK["Walt"], "and when it's over, it's over")
 	check(Again.can({"step_id": "x_sea_haul", "flags": {"fifteen": true}}) and not Again.can({"step_id": "room5", "flags": {}}), "it can all be done again from the middle of a late chapter, and not before the end")
 	G.day = was[0]
 	G.flags = was[1]

@@ -362,7 +362,7 @@ func notes() -> Array:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
 		folk.append(["Walt's list of what needs mending", s.fixup.many() == Fixup.JOBS.size(), "at:works"])
-		if not G.flags.has("manner"): folk.append(["There's a catalog on the lobby desk, for doing up the motel", false, "at:catalogue"])
+		if not G.flags.has("manner") and not G.did("saw_catalogue"): folk.append(["There's a catalog on the lobby desk, for doing up the motel", false, "at:catalogue"])
 		folk.append(["Kit does up carts, for tips", s.week.sold_out(), "at:@Kit"])
 	# things to find
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
@@ -733,7 +733,7 @@ func chat(who: String) -> void:
 	After2.heard(who, new[0])
 	if had.size() >= l.size(): _seen[k + " all"] = true
 	await g.talk((new[0] if new[0] is Array else [[who, new[0]]]) + (s.odds.hint() if who == "Kit" else []))
-	if who == "Kit" and G.day > 3 and s.week.can_buy(): await s.week.shop() # it's what the notes sent you for
+	if who == "Kit" and G.day > 3 and s.week.can_buy(): await s.week.shop(true) # it's what the notes sent you for
 
 
 func has_said(who: String, day: int, line: String) -> bool: return line in (_seen.get("%s%d" % [who, day + s.rounds.season.rested()], []) as Array)

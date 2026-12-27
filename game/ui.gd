@@ -323,7 +323,7 @@ func line_done() -> bool:
 var _out := -1 # what B says, if it says anything
 
 
-func ask(options: Array, out := -1) -> void:
+func ask(options: Array, out := -1, first := 0) -> void:
 	_asking = true
 	_out = out
 	_asked = 0.0
@@ -331,7 +331,7 @@ func ask(options: Array, out := -1) -> void:
 	talk.visible = true
 	finish_line()
 	talk_more.visible = false
-	_choice = 0
+	_choice = first
 	for c in choices.get_children():
 		c.queue_free()
 	for i in options.size():

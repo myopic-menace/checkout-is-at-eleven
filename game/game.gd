@@ -797,7 +797,7 @@ func _lean(dt: float) -> void:
 
 
 ## With `out`, B gets them out of it, and that's what it answers.
-func ask(who: String, text: String, options: Array, out := -1) -> int:
+func ask(who: String, text: String, options: Array, out := -1, first := 0) -> int:
 	busy += 1
 	await _floor()
 	var told := who in ["You", ""] # you say it by picking one: up till then it's only what's going on, and nobody's name goes on that
@@ -805,7 +805,7 @@ func ask(who: String, text: String, options: Array, out := -1) -> int:
 	ui.say(who, text, "*" if told else "")
 	if not robot:
 		while not ui.line_done(): await get_tree().process_frame
-	ui.ask(options, out)
+	ui.ask(options, out, first)
 	var i: int = 0
 	if robot:
 		await get_tree().process_frame
