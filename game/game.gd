@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.15.9"
+const VERSION := "0.15.10"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -169,6 +169,7 @@ func _from_title(old_one: bool) -> void:
 func begin(old_one: bool) -> void:
 	busy += 1
 	ui.black.color = Color.BLACK
+	new_card = false
 	_told = {}
 	_seen = {}
 	_tip = ""
@@ -362,10 +363,13 @@ func settings() -> void:
 	page.call("Settings", rows).call()
 
 
+var new_card := false # one that you've been told about and haven't looked at, so that's what it opens on
+
 func bag(tab := 0) -> void:
 	if not playing or ui.over.get_child_count() > 0: return
 	busy += 1
 	knows("map" if tab == 3 else "bag")
+	new_card = false
 	var b := Bag.new({"tab": tab})
 	ui.over.add_child(b)
 	await b.over
@@ -462,7 +466,7 @@ const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepmetal": -4.0} # these 
 
 func _footstep() -> void:
 	if place == null or riding or ride.on: return
-	var n: String = UNDERFOOT.get(place.underfoot(you.position), "step")
+	var n: String = "stepsoft" if place.snow and place.inside < 0 else UNDERFOOT.get(place.underfoot(you.position), "step")
 	Sound.play(n, SCUFF.get(n, 0.0) + (-20.0 if you.speed < 4.4 else -14.0), randf_range(0.88, 1.12))
 	if you.speed > 4.8 and place.floor_at(you.position) > -8.0:
 		_dusty().puff(you.position - you.facing() * 0.2 + Vector3(0, 0.08, 0), -you.facing() * 0.5 + Vector3(randf() - 0.5, 0.5, randf() - 0.5) * 0.7, 0.11, _floor_color())
@@ -487,10 +491,14 @@ func _floor_color() -> Color: return place.paint(clampi(int(you.position.x), 0, 
 ## The cart, with whatever Kit's done to it.
 func dress_cart() -> void:
 	for c in cart.get_children(): c.queue_free()
+	cart.add_child(Kit.prop("d_cart", cart_looks()))
+
+
+func cart_looks() -> Dictionary:
 	var o := {}
 	for k: String in G.flags.get("cart", {}): o[k] = 1
 	if G.did("moon_hung") or story and story.index.has("light") and story.past("light"): o["lent"] = 1 # the small moon's got a job
-	cart.add_child(Kit.prop("d_cart", o))
+	return o
 
 
 func put_you(at: Vector3, turn := 45.0) -> void:
@@ -873,12 +881,21 @@ func take(id: String) -> void:
 
 ## The next postcard, for doing something worth writing home about.
 ## They used to be gone by day four. Now they come a few days apart, and the last two are for what's been promised one (`sure`), or for after.
+## How many are spoken for: one for all the soap, one for all the socks, and one for each star that June's still to give out, from the third.
+func promised() -> int:
+	var n := clampi(5 - int(story.fixup.stars()), 0, 3)
+	if not Keeps.SOAPS.all(func(k: String) -> bool: return G.has(k)): n += 1
+	if not Keeps.SOCKS.all(func(k: String) -> bool: return G.did("back_" + k)): n += 1
+	return n
+
+
 func postcard(sure := false) -> void:
 	var had := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
-	if not sure and G.day < Days.DONE and had >= mini(2 + G.day / 2, Keeps.CARDS.size() - 2): return
+	if not sure and had >= mini(2 + G.day / 2, Keeps.CARDS.size() - promised()): return
 	for id: String in Keeps.CARDS:
 		if not G.has(id):
 			G.keeps.append(id)
+			new_card = true
 			Sound.play("paper")
 			ui.toast("A postcard: " + Keeps.called(id), "%s to look at it." % Controls.key("bag"), UI.PINK)
 			return
@@ -1332,6 +1349,7 @@ func _reach(dt := 0.0) -> void:
 		for id: String in place.things:
 			var d := _in_reach(id)
 			if d < 90.0 and Sitting.seat(id): d += 40.0 # a seat's only if there's nothing better
+			elif d < 90.0 and id == "gerald": d -= 2.5 # or the menu, that you can read from anywhere, gets it every time
 			elif d < 90.0 and id == "pool": d += 45.0 # it's all along behind the lawn chairs
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
 			elif d < 90.0 and id in jobs: d -= 2.0 # and then the pink ones
@@ -1505,7 +1523,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		else: muse()
 	elif e.is_action_pressed("g_next"): turn_tool(1)
 	elif e.is_action_pressed("g_prev"): turn_tool(-1)
-	elif e.is_action_pressed("g_bag"): bag()
+	elif e.is_action_pressed("g_bag"): bag(1 if new_card else 0)
 	elif e.is_action_pressed("g_map"):
 		if G.place == "town": bag(3)
 		else: bark(Fresh.of(["There's no map of this. Somebody's asleep, that's all.", "It'd be different by the time you'd drawn it."]))

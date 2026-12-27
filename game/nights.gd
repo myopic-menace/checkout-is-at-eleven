@@ -127,7 +127,7 @@ func guests(here: Dictionary) -> void:
 func dress() -> void:
 	var p := s.town.p
 	if p == null or not is_instance_valid(p): return
-	var k := "%s %d %d" % [step(), p.get_instance_id(), done()]
+	var k := "%s %d %d %d" % [step(), p.get_instance_id(), done(), s.rounds.season.rested()]
 	if k == _dressed: return
 	_dressed = k
 	p._indoors = p._indoors.filter(func(w: Array) -> bool: return not _put.any(func(q: Array) -> bool: return is_same(q[1], w[0])))
@@ -137,8 +137,9 @@ func dress() -> void:
 		else: q[1].queue_free()
 	_put = []
 	_snow(p, now().snowing(step()) if step() != "" else s.rounds.unlike.k() == "snow") # or it's only that sort of a day
+	if had("winter"): dreams.winter.snowman() # he's been told he can stay
 	if step() != "": now().dress(step())
-	elif done() >= ORDER.size() and s.rounds.season.rested() % 3 == 0: rabbit()
+	elif done() >= ORDER.size() and (s.rounds.season.rested() % 3 == 0 or int(G.flags.get("night_last", -1)) == s.rounds.season.rested()): rabbit()
 
 
 func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> Node3D:

@@ -8,7 +8,7 @@ const MOST := 90 # bits at once
 const PERFECT := ["Somebody ought to have seen that.", "Not a wrinkle in it.", "You could do this for a living. You do.", "They'll bring that up at breakfast.", "You can blink now.", "Take a bow. Mind the cart.",
 	"That's one for the refrigerator door.", "There's applause, from somewhere.", "Even the lamp's impressed.", "Spotless.", "You'd tip yourself for that.", "That's never been done before. Probably."]
 const WELL := ["That'll do nicely.", "Mostly on purpose.", "Good enough to sleep on.", "It's all in the wrists.", "Tidy.", "You've got a knack. It's a small one.", "Nobody's more surprised than you.", "That's how it's done, more or less.",
-	"Your apron's proud of you.", "It counts. You checked.", "Better than Tuesday's.", "Nicely folded, that."]
+	"The mop's proud of you.", "It counts. You checked.", "Better than Tuesday's.", "Nicely folded, that."]
 const AGAIN := [["That was the practice one", "Everybody gets a practice one."], ["You had something in your eye", "It was a feather. It's gone."], ["Somebody moved it", "They've put it back."], ["It'll come out in the wash", "Most things do."], ["Nobody was looking", "They've all found something on the ceiling."],
 	["You were being modest", "It's very becoming."], ["It got away from you", "It hasn't gone far."], ["That's one way to do it", "There are others."]]
 

@@ -46,7 +46,7 @@ func steps() -> Array:
 	out += [
 		{"id": "otis2", "goal": "Find Otis in the daytime", "sub": "He's in his socks, and he's looking up.", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
 		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven, the last one. Otis waited for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
-		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
+		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "About sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
 		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "hour": 20.0, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall14", "place": "hall", "goal": "Tell Room 11 they're nearly here", "sub": "Take a breath first. Take two.", "at": "door11", "verb": "Tell it", "do": _hall14},
 		# ------------------------------------------------ day fifteen
@@ -397,7 +397,7 @@ func _fifteen(_id: String) -> void:
 
 
 func _maureen(_id: String) -> void:
-	await g.talk([["Maureen", "I've broken my best cup."], ["You", "I know."], ["Maureen", "No, love. The real one. I woke up, and I went to the cabinet, and I got it out, and I looked at it. And then I had my tea in it."], ["You", "Did it break?"], ["Maureen", "I dropped it doing the dishes. I was dancing."],
+	await g.talk([["Maureen", "I've broken my best cup."], ["You", "I know."], ["Maureen", "No, love. The real one. I woke up, and I went to the cabinet, and I got it out, and I looked at it. And then I had my tea in it."], ["You", "And then?"], ["Maureen", "I dropped it doing the dishes. I was dancing."],
 		"There's a bandage on her finger. She's very proud of it.", ["Maureen", "I've stuck it back. It's got a wobbly bit. I like the wobbly bit. Here, this was in the saucer."]])
 	g.give("globe_china")
 	g.tip(19.11)
@@ -579,7 +579,7 @@ func news() -> Array:
 
 const TALK := {
 	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["Thirty years, and I've never turned anybody away. I'm wondering how you'd turn that one down a bed."], 15: ["Look at my hands. Look. Nothing in them."]},
-	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Afternoon! Good afternoon! I've only ever read about those."], 15: ["I've made a fresh pot. The other one can finally go home."]},
+	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Is it still the afternoon? I've only ever read about those."], 15: ["I've made a fresh pot. The other one can finally go home."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from Tulsa. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
 	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked around my shed. It could've walked on it. It went around."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's a wading pool."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},

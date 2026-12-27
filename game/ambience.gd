@@ -55,6 +55,7 @@ static func now(g: Game, dt: float) -> String:
 	if _since > SOON:
 		_part = i
 		_since = 0.0
+	if g.place.snow: return "airwinter" # nothing's singing, and nobody's driving
 	return outdoors(_part, g.story.rounds.trouble.hour(), g.story.rounds.trouble.dark())
 
 

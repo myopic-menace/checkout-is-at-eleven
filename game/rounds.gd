@@ -66,7 +66,7 @@ const TWISTS := {
 const CALLERS := ["The Sock", "The Moon", "The Clerk", "The Left Mitten", "The Eleventh Sheep", "The Operator", "The Case", "Sunny", "The Host", "The Prompter"]
 const LOSTS := [["d_ball", "my ball", "It bounced. I said, not in the house. It said, whose house?"], ["suitcase", "my suitcase", "It's got my other suitcase in it."], ["d_oddsock", "my better half", "We had words. They were about ankles."], ["d_paperboat", "my boat", "It said it was only going around the corner."], ["d_bone", "a bone", "I'm looking after it for somebody. He's very good."],
 	["lavalamp", "my lamp", "I can't sleep without it. I can't sleep with it, either."], ["trophycup", "my trophy", "It's for losing things. I've lost it."], ["d_globe", "a very small town", "There were people in it. They'll be fine. They'll be shaken."]]
-const RUNAWAYS := [["alarm clocks", "clock_", ["It says it's five more minutes.", "It's holding its own hands. It's nervous.", "It goes off. It says sorry. It goes off.", "This one's a day behind. It's still looking forward to today.", "It wasn't running. It was running late."]], ["mittens", "d_mitten", ["Another left.", "It lets you think you've caught it. You're wearing it.", "That one's a right. It's very embarrassed.", "It's got you by the thumb. Who's caught who?", "It shakes on it. You've made some kind of deal."]], ["stars", "d_star", ["Fizzy.", "Somebody'd wished on it. It's trying to remember what for.", "It twinkles at you. You're not falling for that. It fell for you.", "It's smaller up close. Don't tell it.", "Warm. Like a plate."]], ["toast", "d_toast", ["Buttered. Of course it's buttered.", "It lands jam side up. It's as surprised as you are.", "It's gone cold. It says so have you.", "There's a bite out of it. It won't say whose.", "It popped up again. It's all it knows how to do."]], ["odd socks", "d_oddsock", ["It's not lost. It's traveling.", "It's got stripes. It thought that'd make it look faster.", "It says there were two of it, when it left.", "It's got a hole in it. It says that's the way out.", "You've got it by the toe. It goes limp. It's pretending to be laundry."]], ["balls", "d_ball", ["Boing.", "It'd have come back. They do. You've spoiled the ending.", "It bounces off your head, and thanks you.", "It says it was on a roll.", "It's out of breath. It's mostly breath."]], ["snow globes", "d_globe", ["Somebody in there's waving.", "It's snowing sideways. Hold it level.", "There's a very small person in there, holding a snow globe. You both look up.", "They've had a snow day. They say thank you.", "There's a motel in this one. All the lights are on."]], ["small whales", "d_whale", ["It's never been picked up before. It's thrilled.", "It sings something. It's about you. It's quite long.", "It fits in your pocket. It's still the biggest thing in there.", "It blows. It's only a little one. It's all down your apron.", "It isn't lost. It's small. It says people mix those up."]]]
+const RUNAWAYS := [["alarm clocks", "clock_", ["It says it's five more minutes.", "It's holding its own hands. It's nervous.", "It goes off. It says sorry. It goes off.", "This one's a day behind. It's still looking forward to today.", "It wasn't running. It was running late."]], ["mittens", "d_mitten", ["Another left.", "It lets you think you've caught it. You're wearing it.", "That one's a right. It's very embarrassed.", "It's got you by the thumb. Who's caught who?", "It shakes on it. You've made some kind of deal."]], ["stars", "d_star", ["Fizzy.", "Somebody'd wished on it. It's trying to remember what for.", "It twinkles at you. You're not falling for that. It fell for you.", "It's smaller up close. Don't tell it.", "Warm. Like a plate."]], ["toast", "d_toast", ["Buttered. Of course it's buttered.", "It lands jam side up. It's as surprised as you are.", "It's gone cold. It says so have you.", "There's a bite out of it. It won't say whose.", "It popped up again. It's all it knows how to do."]], ["odd socks", "d_oddsock", ["It's not lost. It's traveling.", "It's got stripes. It thought that'd make it look faster.", "It says there were two of it, when it left.", "It's got a hole in it. It says that's the way out.", "You've got it by the toe. It goes limp. It's pretending to be laundry."]], ["balls", "d_ball", ["Boing.", "It'd have come back. They do. You've spoiled the ending.", "It bounces off your head, and thanks you.", "It says it was on a roll.", "It's out of breath. It's mostly breath."]], ["snow globes", "d_globe", ["Somebody in there's waving.", "It's snowing sideways. Hold it level.", "There's a very small person in there, holding a snow globe. You both look up.", "They've had a snow day. They say thank you.", "There's a motel in this one. All the lights are on."]], ["small whales", "d_whale", ["It's never been picked up before. It's thrilled.", "It sings something. It's about you. It's quite long.", "It fits in your pocket. It's still the biggest thing in there.", "It blows. It's only a little one. It's all down your front.", "It isn't lost. It's small. It says people mix those up."]]]
 ## A mess: [what it's called, the prop, the tool, what's said about each of the three, how big]
 const MESSES := [["a stain", "d_stain", "spray", ["Lemon wins.", "It was in the shape of a rabbit. You feel a bit bad.", "It's come out. It's on the cloth now, and it likes it there."], 1.0], ["glitter", "d_glitter", "vacuum", ["That's never all of it.", "You'll be finding it at Christmas. Not this one.", "It's on you. You look like an occasion."], 1.2], ["steam", "d_steam", "vacuum", ["Slurp.", "It had something written in it. It was \"HELLO\". Oh, dear.", "The kettle says that was his."], 0.7], ["a crease", "d_fold", "iron", ["Flat as a rumor.", "It had been a good fold, once. You tell it so.", "Hiss. It lets go of something it's been holding since the dryer."], 0.5], ["a lamp nobody's dusted", "d_glimlamp", "duster", ["It sneezed, and lit.", "It was only waiting to be asked.", "There's a moth on it. It's been waiting for this."], 1.1], ["suds", "d_suds", "vacuum", ["It tastes of Tuesday.", "One got away. It's got a rainbow on. Let it go.", "They pop one at a time. The last one looks around first."], 1.1]]
 
@@ -191,8 +191,10 @@ func to_bed() -> void:
 	if not doors() == ["yourbed"]:
 		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "They won't keep. They'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."], 0) == 0: return
 	else:
-		var i := await g.ask("You", "That's everything. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit.", "Not yet."], 2)
-		if i == 2: return
+		var early := G.hour < 18.0
+		var i := await g.ask("You", "That's everything. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit."] + (["Put your feet up till it's dark."] if early else []) + ["Not yet."], 3 if early else 2)
+		if i == 2 and early: await till_dark()
+		if i >= 2: return
 		if i == 1:
 			var was := g.busy # it's to be walked about in
 			g.busy = 0
@@ -200,6 +202,17 @@ func to_bed() -> void:
 			g.busy = was
 			if not g.playing: return
 	await lie_down()
+
+
+## There's a good deal that's only out in the evening, and the rooms are done by eleven.
+func till_dark() -> void:
+	Sound.play("rustle", -8.0)
+	await g.ui.fade(1.0, 0.8)
+	G.hour = 20.0
+	g.stage.relight()
+	s.town.settle()
+	await g.ui.fade(0.0, 0.8)
+	await g.talk([Fresh.of(["You shut your eyes for a minute. The minute had other ideas.", "You watch the light go up the wall, and across the ceiling, and out. It's a good show. It's on every day.", "You put your feet up. They've been asking since breakfast.", "You do nothing at all, for hours. You're surprised how well you do it."])])
 
 
 ## A night's sleep, and everything that goes on in one.
@@ -714,7 +727,7 @@ func _slid(id: String) -> void:
 	var how := await g.play(Small.Sled.new({"head": "A short cut", "what": "Mittens"}))
 	g.tip(1.0 + snappedf(how * 3.0, 0.25))
 	Sound.play("land")
-	await g.talk([Fresh.of(["You come out where you went in, going rather fast.", "You come out where you went in, sitting up very straight, as if it had been your idea.", "You come out where you went in. Your apron comes out after you.", "You come out where you went in. You'd like to go again. You don't say so."]) if how < 0.7 else "You come out where you went in, wearing most of the mittens."])
+	await g.talk([Fresh.of(["You come out where you went in, going rather fast.", "You come out where you went in, sitting up very straight, as if it had been your idea.", "You come out where you went in. Your left shoe comes out after you.", "You come out where you went in. You'd like to go again. You don't say so."]) if how < 0.7 else "You come out where you went in, wearing most of the mittens."])
 	s.dream().gone(id)
 
 

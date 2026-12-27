@@ -21,7 +21,7 @@ const WEEKS := [
 	["Snow Globe Week", "snow globes", "A snow globe", "d_globe", {"n": 0}, 1.6, ["Somebody's shaken Kit's shop. The globes have gone all over.", "They'll be in the dreams, Kit says. They usually are. Mind the people in them."], ["Somebody in there's waving.", "It's snowing. It's snowing up.", "There's one inside it. There's one inside that."], "They're all back on the shelf, and it's stopped snowing in all of them but one. That one's on vacation."]]
 
 
-const SHELF := [[50.45, 7.3], [50.45, 7.9], [50.45, 8.5], [50.45, 9.1], [53.3, 9.6], [53.9, 9.6], [54.5, 9.6], [50.95, 9.6]] # along the wall in Room 0
+const SHELF := [[50.45, 7.2], [50.45, 7.75], [50.45, 8.3], [50.45, 8.8], [53.2, 9.45], [53.95, 9.45], [54.7, 9.45], [51.0, 9.55]] # along the wall in Room 0
 
 
 func rested() -> int: return int(G.flags.get("rested", 0))
@@ -134,7 +134,7 @@ func shelf(p: Place) -> void:
 		var q: Array = WEEKS[int(l[i]) % WEEKS.size()]
 		var id := "kept_%d" % int(l[i])
 		if p.things.has(id): continue
-		p.put(q[3], SHELF[i % 8][0], SHELF[i % 8][1], 60, q[4], {"id": id, "name": q[2], "free": true, "s": float(q[5]) * (0.45 if q[3] != "d_egg" else 0.22), "look": "From %s. %s" % [q[0] if not q[0].begins_with("The ") else "the " + q[0].trim_prefix("The "), q[7][2]]})
+		p.put(q[3], SHELF[i % 8][0], SHELF[i % 8][1], 60, q[4], {"id": id, "name": q[2], "free": true, "s": float(q[5]) * (0.22 if q[3] in ["d_egg", "d_paperboat"] else 0.45), "look": "From %s. %s" % [q[0] if not q[0].begins_with("The ") else "the " + q[0].trim_prefix("The "), q[7][2]]})
 
 
 # ---------------------------------------------------------------- Sunday

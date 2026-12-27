@@ -612,6 +612,51 @@ static func valley(m: Dime, r: Rect2) -> void:
 	real.put(r, r.get_center() - eye * z)
 
 
+static var _strips := {} # they take a moment to make, and it's looked at three times
+
+## One slice of the two hills, as they are or with the cover on.
+static func _strip(m: Dime, kind: String, i: int) -> Mesh:
+	var id := "%s%d%s" % [kind, i, "far" if m.o.has("far") else ""]
+	if _strips.has(id): return _strips[id]
+	var u := FAR_OFF
+	var step := Dime.CELL / 4.0
+	var x := i * step
+	var tip := clampf((m.top(x + step) - m.top(x)) / step, -2.0, 2.0) * 0.42
+	var k := Kit.Mesher.new()
+	for j in 13:
+		var c := Color(Dime.ROCK[j % Dime.ROCK.size()])
+		var col := i / 4
+		if kind == "cloth": c = Color(Dime.PATCH[(col * 4 + j * 2 + (col / 3 + j) * (j / 2) % 3) % Dime.PATCH.size()]).darkened(0.08)
+		var round_ := 0.16 if j == 0 else 0.0 # over the top, and away
+		var n0 := Vector3(tip, 0.9 if j == 0 else 0.42, 1.0).normalized()
+		var n1 := Vector3(tip, 0.42, 1.0).normalized()
+		var y := -j * 62.0 * u
+		var y2 := -(j + 1) * 62.0 * u - 0.01
+		var w := step * u + 0.004
+		var z := j * 0.25 - round_
+		var z2 := (j + 1) * 0.25
+		var pat := Vector2(15 if kind == "cloth" else 13, 0.05)
+		k.tri(Vector3(0, y, z), Vector3(w, y, z), Vector3(w, y2, z2), n0, n0, n1, c, Vector2(x * u, y), Vector2(x * u + w, y), Vector2(x * u + w, y2), pat)
+		k.tri(Vector3(0, y, z), Vector3(w, y2, z2), Vector3(0, y2, z2), n0, n1, n1, c, Vector2(x * u, y), Vector2(x * u + w, y2), Vector2(x * u, y2), pat)
+		if kind == "cloth": # the stitches
+			if j > 0: k.bar(Vector3(w * 0.15, y, z + 0.02), Vector3(w * 0.75, y, z + 0.02), 0.014, Color("fff4dc"), 0, 0.25, 4)
+			if i % 4 == 0: for q in 4: k.bar(Vector3(0, lerpf(y, y2, 0.08 + q * 0.25), lerpf(z, z2, 0.08 + q * 0.25) + 0.02), Vector3(0, lerpf(y, y2, 0.22 + q * 0.25), lerpf(z, z2, 0.22 + q * 0.25) + 0.02), 0.012, Color("fff4dc"), 0, 0.25, 4)
+	if not m.o.has("far") and x >= 520.0 and x < 696.0: # the crease, which is a fold in the top of something
+		var at := func(q: float) -> float: return -(26.0 + sin((q - 525.0) / 15.5 * 0.9) * 5.0) * u
+		k.bar(Vector3(0, at.call(x), 0.13), Vector3(step * u, at.call(x + step), 0.13), 0.035, Color("6a2c34"), 0, 0, 5).bar(Vector3(0, at.call(x) - 0.06, 0.16), Vector3(step * u, at.call(x + step) - 0.06, 0.16), 0.022, Color("ffd0a0"), 0, 0.15, 5)
+	_strips[id] = k.done()
+	return _strips[id]
+
+
+## While somebody's still talking, a few at a time, so that it's there when you look.
+static func valley_soon(o: Dictionary) -> void:
+	var m := Dime.new(o)
+	for i in 136:
+		for kind: String in ["rock", "cloth"] if o.has("all") else ["rock"]: _strip(m, kind, i)
+		if i % 4 == 3: await Engine.get_main_loop().process_frame
+	m.free()
+
+
 static func _valley_(real: Real, m: Dime) -> void:
 	var u := FAR_OFF
 	var day: bool = m.o.has("far") and G.hour < 18.0 # the other two are only ever at sundown
@@ -630,32 +675,7 @@ static func _valley_(real: Real, m: Dime) -> void:
 	real.add(b).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var step := Dime.CELL / 4.0
 	for i in 136:
-		var x := i * step
-		var tip := clampf((m.top(x + step) - m.top(x)) / step, -2.0, 2.0) * 0.42
-		for kind: String in ["rock", "cloth"] if m.o.has("all") else ["rock"]:
-			var k := Kit.Mesher.new()
-			for j in 13:
-				var c := Color(Dime.ROCK[j % Dime.ROCK.size()])
-				var col := i / 4
-				if kind == "cloth": c = Color(Dime.PATCH[(col * 4 + j * 2 + (col / 3 + j) * (j / 2) % 3) % Dime.PATCH.size()]).darkened(0.08)
-				var round_ := 0.16 if j == 0 else 0.0 # over the top, and away
-				var n0 := Vector3(tip, 0.9 if j == 0 else 0.42, 1.0).normalized()
-				var n1 := Vector3(tip, 0.42, 1.0).normalized()
-				var y := -j * 62.0 * u
-				var y2 := -(j + 1) * 62.0 * u - 0.01
-				var w := step * u + 0.004
-				var z := j * 0.25 - round_
-				var z2 := (j + 1) * 0.25
-				var pat := Vector2(15 if kind == "cloth" else 13, 0.05)
-				k.tri(Vector3(0, y, z), Vector3(w, y, z), Vector3(w, y2, z2), n0, n0, n1, c, Vector2(x * u, y), Vector2(x * u + w, y), Vector2(x * u + w, y2), pat)
-				k.tri(Vector3(0, y, z), Vector3(w, y2, z2), Vector3(0, y2, z2), n0, n1, n1, c, Vector2(x * u, y), Vector2(x * u + w, y2), Vector2(x * u, y2), pat)
-				if kind == "cloth": # the stitches
-					if j > 0: k.bar(Vector3(w * 0.15, y, z + 0.02), Vector3(w * 0.75, y, z + 0.02), 0.014, Color("fff4dc"), 0, 0.25, 4)
-					if i % 4 == 0: for q in 4: k.bar(Vector3(0, lerpf(y, y2, 0.08 + q * 0.25), lerpf(z, z2, 0.08 + q * 0.25) + 0.02), Vector3(0, lerpf(y, y2, 0.22 + q * 0.25), lerpf(z, z2, 0.22 + q * 0.25) + 0.02), 0.012, Color("fff4dc"), 0, 0.25, 4)
-			if not m.o.has("far") and x >= 520.0 and x < 696.0: # the crease, which is a fold in the top of something
-				var at := func(q: float) -> float: return -(26.0 + sin((q - 525.0) / 15.5 * 0.9) * 5.0) * u
-				k.bar(Vector3(0, at.call(x), 0.13), Vector3(step * u, at.call(x + step), 0.13), 0.035, Color("6a2c34"), 0, 0, 5).bar(Vector3(0, at.call(x) - 0.06, 0.16), Vector3(step * u, at.call(x + step) - 0.06, 0.16), 0.022, Color("ffd0a0"), 0, 0.15, 5)
-			real.parts["%s%d" % [kind, i]] = k.done()
+		for kind: String in ["rock", "cloth"] if m.o.has("all") else ["rock"]: real.parts["%s%d" % [kind, i]] = _strip(m, kind, i)
 		var s := Kit.show(real.parts["rock%d" % i])
 		s.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		real.root.add_child(s)

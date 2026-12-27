@@ -2,7 +2,7 @@ extends Favor
 ## Why is there always something?
 ## It's after the story, once a few things have gone wrong in town (see trouble.gd). When it's over, the box is yours to put things in.
 
-const AT := Vector3(58.7, 0.95, 12.6)
+const AT := Vector3(56.5, 0.95, 12.6) # clear of the catalog, or there's no getting at it
 const IN_IT := ["\"Lights. (I'll put them back after. W.)\"", "\"Fruit, off the roof. Who's got a ladder? K.\"", "\"It's somebody's birthday. (It's always somebody's.) P.\"", "\"Something big, in the road. I know a tomato. L.\""]
 ## Who's at the meeting, and where. They've all got hold of a chair, or a cookie.
 const THERE := {"Maureen": [56.8, 11.4, 0], "Nell": [58.3, 11.4, 0], "Walt": [52.0, 12.5, 60], "Bev": [53.5, 12.1, 40], "Doris": [51.7, 13.3, 80], "Otis": [55.0, 12.0, 20], "Pim": [57.8, 14.4, 250], "Gil": [59.3, 14.0, 260], "Kit": [54.0, 13.8, 40], "Lou": [60.7, 13.6, 270]}
@@ -51,7 +51,7 @@ func hint(times: int, w: String) -> Array:
 func _look(id: String) -> void:
 	Sound.play("paper", -4.0)
 	await g.talk(["It's a shoebox, with a slot in the lid. There's a label. PLEASE FOLD.", "You weren't going to look. It's only that it needed dusting, and it came open.", IN_IT[0], IN_IT[1], IN_IT[2], IN_IT[3],
-		"There's about forty of them. They're all in different handwriting. One's in gravy.", ["You", "..."], ["You", "It's a complaints box. For things that haven't happened yet."]])
+		"There's about forty of them. They're all in different handwriting. One's in gravy.", "There's another label, inside the lid. THINGS THAT COULD GO WRONG.", ["You", "..."], ["You", "It's a complaints box. For things that haven't happened yet."]])
 	got(id)
 
 

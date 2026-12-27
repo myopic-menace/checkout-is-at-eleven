@@ -61,7 +61,9 @@ func build(p: Place) -> void:
 	# the cabins, over the road
 	for i in 4: _cabin(p, i)
 	p.ground(52, 53, 29, 1, Color("b8a890"), 12)
-	if did("sign"): t.add("m_some", 34.0, 34.4, 14, {}, {})
+	if did("sign"):
+		t.add("m_some", 34.0, 34.4, 14, {}, {})
+		p.things["sign"].look = "VIVID DREAMS. SOME VACANCY. It winks at you. You're nearly sure that's the wiring."
 	if did("garden"):
 		for q: Array in [[51.6, 18.7, 3.0], [57.4, 18.7, 4.4], [21.0, 13.9, 2.2], [36.0, 13.9, 2.2], [71.4, 17.7, 3.0], [82.6, 17.7, 3.2]]: t.add("m_bed_tall", q[0], q[1], 0, {"w": q[2]}, {})
 	if did("pool"):
@@ -396,7 +398,7 @@ func _fire() -> void:
 		g.stage.relight()
 		s.town.settle()
 		await g.ui.fade(0.0, 0.8)
-	var k := int(G.flags.get("tales", 0))
+	var k := int(G.flags.get("tales", 0)) # how many have been told. Whose own story you've heard how much of is flags.telling
 	var l := range(Tales.ALL.size())
 	var tale: Array = Tales.ALL[l[k % l.size()]]
 	yarn.g = g

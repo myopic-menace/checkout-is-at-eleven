@@ -15,7 +15,7 @@ func steps() -> Array:
 	# ------------------------------------------------ day one
 	out += [
 		{"id": "hello", "day": 1, "hour": 7.2, "auto": true, "do": _hello},
-		{"id": "maureen", "goal": "Start your new job", "sub": "The lobby's on the far side of the motel.", "at": "@Maureen", "hour": 7.4, "do": _maureen},
+		{"id": "maureen", "goal": "Start your new job", "sub": "The lobby's on the far side of the motel.", "at": "@Maureen", "told": true, "hour": 7.4, "do": _maureen},
 		{"id": "cart", "goal": "Fetch your cart", "sub": "It's outside the laundry, by the wall.", "at": "newcart", "told": true, "verb": "Take the cart", "start": _cart_out, "do": _cart},
 		{"id": "room5", "goal": "Clean Room 5", "sub": "First door on the long side. The card says NO SYRUP LEFT.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("breakfast", "The Big Breakfast")}]
 	out += _dream("breakfast")
@@ -456,10 +456,12 @@ func _yawns(id: String) -> void:
 
 ## You've had the pool, the needles, the register and a smell of clean sheets. It's you who gets to say it.
 func _ask11(_id: String) -> void:
+	RealSets6.valley_soon({})
 	await g.talk([["Maureen", "I come out here when I can't settle. My mother did, too."], ["Maureen", "Those two hills. It says \"mesas\" on the map. My great-grandmother drew the map, and she had to put something."],
 		"She puts a dime in the binoculars. She doesn't look. She holds them still for you."])
 	Sound.play("pin", -4.0)
 	await g.play(Dime.new({}))
+	RealSets6.valley_soon({"all": true})
 	await g.talk([["You", "There's a goat."], ["Maureen", "He's been up there for years. He likes it. He says nothing."]])
 	g.cam(Vector3(97, 0, 27), 30.0)
 	var said := -1

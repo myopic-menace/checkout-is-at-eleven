@@ -773,22 +773,88 @@ func little() -> void:
 	G.flags["paints"] = ["gold", "pink"]
 	G.tips = 0.0
 	check(not "gold" in g.story.week.new_() and not g.story.week.can_buy() and not g.story.week.sold_out(), "and gold's been paid for")
-	for q: Array in [[1, 2], [4, 4], [15, 9]]:
+	G.flags.erase("fixed")
+	for q: Array in [[1, 2], [4, 4], [15, 7], [40, 7]]:
 		G.day = q[0]
 		for i in 12: g.postcard()
 		check(G.keeps.size() == q[1], "day %d: %d postcards at the most (%d)" % [q[0], q[1], G.keeps.size()])
 	g.postcard(true)
-	check(G.keeps.size() == 10, "and there's one left for what was promised")
+	check(G.keeps.size() == 8, "and there's one left for each that was promised")
+	check(g.new_card, "the next look in the bag's at the postcards")
+	g.bag()
+	await frames(4)
+	check(not g.new_card, "and after that it isn't")
+	for c in g.ui.over.get_children(): if c is Bag: c.end(1.0)
+	await frames(10)
 	G.flags["fixed"] = {"doors": true}
 	check(g.story.fixup.again("doors") and not g.story.fixup.can("doors") and not g.story.fixup.again("sign"), "the doors can be done over, and only the doors")
 	G.day = was[0]
 	G.flags = was[1]
 	G.keeps = was[2]
 	G.tips = was[3]
+	# after the four nights, what was put up and left behind is still there
+	was = [G.flags.duplicate(true)]
+	G.flags["nights"] = 4
+	G.flags["night_last"] = int(G.flags.get("rested", 0))
+	check("nail" in Signs.at("keys"), "there's a nail on the key board")
+	g.story.nights.dress()
+	check(g.place.things.has("snowman") and g.place.things.has("rabbit"), "the snowman's stayed, and so's the rabbit")
+	G.flags = was[0]
+	# somebody's own story and the ones by the fire are kept apart, whichever came first
+	G.flags["rested"] = 9
+	After2.heard("Walt", After2.TALE["Walt"][0])
+	check(int(G.flags.get("tales", 0)) == 0 and After.lines("Walt").size() > 0, "you can still sit down by the fire after that")
+	G.flags = was[0].duplicate(true)
+	g.story.nights.dress()
+	check(not g.place.things.has("snowman"), "and neither of them's there before it's happened")
+	# nothing a side story puts out is on top of something else that's for pressing, or only one of the two can ever be used
+	await jump("rest")
+	G.day = Days.DONE + 4
+	G.flags["fifteen"] = true
+	G.flags["rooms"] = []
+	was = [G.flags.duplicate(true)]
+	var on_top := []
+	for key: String in Favors.ALL:
+		var f: Favor = g.story.favors.of(key)
+		for i in range(1, f.steps.size() + 1):
+			for hour: float in [12.0, 21.0]:
+				G.hour = hour
+				G.flags["favors"] = {key: {"n": i, "day": 1}}
+				g.story.favors.dress()
+				for id: String in g.place.things:
+					if not id.begins_with("f_"): continue
+					for other: String in g.place.things:
+						if other == id or other.begins_with("@") or other == "yourbed" or not g.place.things[other].get("use", false): continue
+						if ((g.place.things[id].at - g.place.things[other].at) * Vector3(1, 0, 1)).length() < 0.4 and not "%s on %s" % [id, other] in on_top: on_top.append("%s on %s" % [id, other])
+	check(on_top.is_empty(), "everything a side story puts out can be got at %s" % [on_top])
+	G.hour = 21.0
+	G.flags["favors"] = {"pim": {"n": 6, "day": 1}}
+	g.story.favors.dress()
+	check(g.place.things.has("f_mint"), "there's something on the pillow")
+	g.story.town.use("yourbed")
+	for i in 40: await read_on()
+	check(g.story.favors.of("pim").n() > 6 or g.busy > 0, "and it's what's on the pillow that comes first")
+	while g.busy > 0: await read_on()
+	G.flags = was[0]
+	g.story.favors.dress()
+	G.hour = 11.0
+	G.flags["rooms"] = []
+	g.story.rounds.to_bed()
+	for i in 60:
+		await frames(4)
+		if g.ui._asking: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+	g.ui._pick(2)
+	for i in 60:
+		if G.hour == 20.0 and not g.ui.talk.visible and i > 40: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		await frames(4)
+	check(G.hour == 20.0 and g.story.town.part() == "eve" and int(G.flags.get("rested", 0)) == int(was[0].get("rested", 0)), "you can put your feet up till it's dark, and it's still the same day")
+	await jump("maureen")
+	check(g.story.today.rows().is_empty() and g.story.town.notes().all(func(q: Array) -> bool: return not "diner" in q[0]), "nobody's told you about any rooms before you've got the job")
 
 
-
-func odd() -> void:
+func odd()  -> void:
 	await jump("needle")
 	G.day = 4
 	G.tips = 30.0
@@ -3077,6 +3143,7 @@ func unlike() -> void:
 		g.story.nights._dressed = "" # as if you'd only just come in
 		g.story.nights.dress()
 		check(g.place.snow == (k == "snow"), "%s has snow on the ground if it's a snowy day, and only then" % k)
+		check((Ambience.now(g, 9.0) == "airwinter") == (k == "snow"), "%s sounds like snow if there is some" % k)
 		var tips := G.tips
 		match k:
 			"tune":

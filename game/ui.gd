@@ -629,11 +629,13 @@ func look_at_view(pic: Texture2D, secs: float) -> void:
 	view.texture = pic
 	view.pivot_offset = size / 2
 	view.scale = Vector2.ONE * 1.06
+	var drift := create_tween() # by itself, or everything after it waits for it
+	_showing.append(drift)
+	drift.tween_property(view, "scale", Vector2.ONE, secs)
 	var t := create_tween()
 	_showing.append(t)
 	t.tween_property(view, "modulate:a", 1.0, 0.35)
-	t.parallel().tween_property(view, "scale", Vector2.ONE, secs + 0.4)
-	t.tween_interval(maxf(0.0, secs - 0.9 - 0.4))
+	t.tween_interval(maxf(0.0, secs - 0.35 - 0.4))
 	t.tween_property(view, "modulate:a", 0.0, 0.4)
 	await t.finished
 	view.texture = null

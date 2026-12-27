@@ -288,8 +288,16 @@ func _pool(_id: String) -> void:
 func found() -> Array: return ["Somebody's made your bed. It wasn't you. You haven't been in here since this morning.", "There's a towel on it, folded into a rabbit.", "It's a good one. It's got the ears.", "Nobody's about."]
 
 
+## The Tide, around the end of the building and up against its legs.
+func _home() -> void:
+	var n := put("x_tide", 68.4, 20.4, 270, {}, {})
+	n.set_meta("always", true)
+	n.create_tween().tween_property(n, "position", Vector3(55.0, 0, 22.4), 1.8 if g.robot == null else 0.1).set_trans(Tween.TRANS_SINE)
+	Sound.play("splash", -12.0, 1.3)
+
+
 func _bye(_id: String) -> void:
-	await g.talk([["The Sea", "I did nothing. I did it all night. I lay there, and it all went by without me."], ["You", "How was it?"], ["The Sea", "I dreamed that I was a puddle, and somebody jumped in me. On purpose. With both feet."], ["You", "Your tide's been out. It's had a run."], "It comes around the end of the building with its leash in its mouth. There's a good deal of licking.",
+	await g.talk([["The Sea", "I did nothing. I did it all night. I lay there, and it all went by without me."], ["You", "How was it?"], ["The Sea", "I dreamed that I was a puddle, and somebody jumped in me. On purpose. With both feet."], ["You", "Your tide's been out. It's had a run."], _home, "It comes around the end of the building with its leash in its mouth. There's a good deal of licking.",
 		["The Sea", "Did they manage? The beaches?"], ["You", "They slept in."], ["The Sea", "I'm glad. I'll be gentle. I'll just do up to their ankles, to start with."]])
 	g.give("globe_sea")
 	g.tip(11.11)
