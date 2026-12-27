@@ -323,14 +323,14 @@ class Putt extends Mini:
 	func _last() -> void: if hits >= MOST and not sunk: _done("%d. You pick it up, and put it in, and whistle." % MOST)
 
 	func _draw() -> void:
-		frame(HOLES[n].name, "%s: aim.  Hold %s, and let go to hit it" % [Controls.key("move"), Controls.key("use")])
+		frame(HOLES[n].name, "%s, left or right: aim.  Hold %s, and let go to hit it" % [Controls.key("move"), Controls.key("use")])
 		var top := area.position + Vector2(2, 62)
 		var f := _field()
 		RealSets7.green(self, Rect2(top, Vector2(876, 436)))
 		var b := f.position + ball
 		if v == Vector2.ZERO and wait <= 0.0 and not ended:
 			var d := Vector2.from_angle(way)
-			for i in 9: draw_circle(b + d * (26 + i * 17), 3.5, Color(1, 1, 1, 0.8 - i * 0.075))
+			for i in 9: if f.has_point(b + d * (26 + i * 17)): draw_circle(b + d * (26 + i * 17), 3.5, Color(1, 1, 1, 0.8 - i * 0.075))
 			if holding:
 				bar(b + Vector2(-50, 28 if b.y < f.end.y - 60 else -44), 100, k, UI.AMBER.lerp(UI.PINK, k))
 		draw_rect(Rect2(top, Vector2(876, 46)), Color(0.06, 0.03, 0.12, 0.85))
