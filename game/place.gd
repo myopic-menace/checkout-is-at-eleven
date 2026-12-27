@@ -1248,6 +1248,7 @@ func _hide_unseen() -> void:
 
 # ---------------------------------------------------------------- seeing round buildings
 
+const VAST := 200.0 # square metres. Everything up to a shop is smaller
 const ROUND := 24.0 # how close a building has to be to be in the way of anything
 
 var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands, how high it goes, what else stands around it, once that's been asked, how far out it hides the ground]
@@ -1303,8 +1304,14 @@ func dark(p: Vector3, most := 1.7) -> bool:
 		var b: Vector2 = (_parts[id][2].end - from) / way
 		var in_ := maxf(maxf(minf(a.x, b.x), minf(a.y, b.y)), 0.0)
 		var out_ := minf(minf(maxf(a.x, b.x), maxf(a.y, b.y)), 1.0)
-		if (out_ - in_) * way.length() > most: return true
+		if (out_ - in_) * way.length() > most and (1.0 - out_) * way.length() < _reach(id) * 2.0: return true
 	return false
+
+
+## How many metres past a building it's quite dark. What's in front of a big one can't be seen from behind it at all, but a house that
+## put half the screen out would be worse than one that's in the way.
+func _reach(id: String) -> float:
+	return 1000.0 if (_parts[id][2] as Rect2).get_area() > VAST else 4.0
 
 
 ## A lamp post or a tree on the far side would be a black shape across what you can see past it, so it goes, and its shadow too.
@@ -1465,12 +1472,12 @@ func _unpaint(n: GeometryInstance3D, on: bool) -> void:
 	elif n.layers == (1 if on else 0): n.layers = 0 if on else 1
 
 
-## The ones that are down, or on the way, the nearest first: [where it stands, how far down].
+## The ones that are down, or on the way, the nearest first: [where it stands, how far down, how far past it it's dark].
 func lows() -> Array:
 	var l := []
 	if inside_house != "": return l
 	for id: String in _round:
-		if _round[id] > 0.0: l.append([_parts[id][2], _round[id]])
+		if _round[id] > 0.0: l.append([_parts[id][2], _round[id], _reach(id)])
 	if l.size() > 1:
 		var me := Vector2(looks_from.x, looks_from.z)
 		var off := func(r: Rect2) -> float: return me.distance_squared_to(me.clamp(r.position, r.end))
