@@ -661,6 +661,7 @@ func others() -> void:
 
 ## Anything that looks as if you could sit on it.
 func seats() -> void:
+	if G.place != "town": await jump("maureen")
 	var p: Place = g.place
 	var l: Array = p.things.keys().filter(Sitting.seat)
 	check(l.size() >= 20, "there are seats all over town (%d)" % l.size())
