@@ -824,7 +824,7 @@ func little() -> void:
 				for id: String in g.place.things:
 					if not id.begins_with("f_"): continue
 					for other: String in g.place.things:
-						if other == id or other.begins_with("@") or other == "yourbed" or not g.story.usable(other): continue
+						if other == id or other.begins_with("@") or other == "yourbed" or not g.place.things[other].get("use", false): continue
 						if ((g.place.things[id].at - g.place.things[other].at) * Vector3(1, 0, 1)).length() < 0.4 and not "%s on %s" % [id, other] in on_top: on_top.append("%s on %s" % [id, other])
 	check(on_top.is_empty(), "everything a side story puts out can be got at %s" % [on_top])
 	G.hour = 21.0
