@@ -84,6 +84,7 @@ func _bump() -> void:
 	g.cart.position.y = g.place.floor_at(g.cart.position) if g.place.floor_at(g.cart.position) > -8.0 else g.you.position.y
 	g.dust(0.7)
 	Sound.play("clunk", -9.0, 1.1)
+	if G.flags.get("cart", {}).has("bell"): Sound.play("ding", -5.0, 1.3)
 	g.story.neighbors.saw("bump")
 
 

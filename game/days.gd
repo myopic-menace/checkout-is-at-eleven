@@ -16,7 +16,7 @@ func steps() -> Array:
 	out += [
 		{"id": "hello", "day": 1, "hour": 7.2, "auto": true, "do": _hello},
 		{"id": "maureen", "goal": "Start your new job", "sub": "The lobby's on the far side of the motel.", "at": "@Maureen", "hour": 7.4, "do": _maureen},
-		{"id": "cart", "goal": "Fetch your cart", "sub": "It's outside the laundry, by the wall.", "at": "newcart", "verb": "Take the cart", "start": _cart_out, "do": _cart},
+		{"id": "cart", "goal": "Fetch your cart", "sub": "It's outside the laundry, by the wall.", "at": "newcart", "told": true, "verb": "Take the cart", "start": _cart_out, "do": _cart},
 		{"id": "room5", "goal": "Clean Room 5", "sub": "First door on the long side. The card says NO SYRUP LEFT.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("breakfast", "The Big Breakfast")}]
 	out += _dream("breakfast")
 	out += [
@@ -27,7 +27,7 @@ func steps() -> Array:
 		{"id": "biscuit", "goal": "Check Biscuit out", "sub": "He's packed. It didn't take long.", "at": "@Biscuit", "cart": true, "day": 1, "hour": 11.0, "do": _biscuit},
 		{"id": "why", "goal": "Ask why everybody dreams here", "sub": "Bev, Gil and Dr. Lindqvist. They'll all know. That's the trouble.", "at": ["@Bev", "@Gil", "@Dr. Lindqvist"], "hour": 14.0, "do": _why},
 		{"id": "theory", "goal": "Tell Pim why everybody dreams here", "sub": "It's for the front page. You only get the one.", "at": "@Pim", "hour": 16.0, "do": _theory},
-		{"id": "otis", "goal": "Get your own room key", "sub": "Otis has the desk in the evenings.", "at": "@Otis", "hour": 20.5, "do": _otis},
+		{"id": "otis", "goal": "Find out where you're sleeping", "sub": "Ask Otis. He has the desk in the evenings.", "at": "@Otis", "hour": 20.5, "do": _otis},
 		{"id": "sleep1", "goal": "Go to bed", "sub": "Room 0, behind the lobby.", "at": "yourbed", "verb": "Go to sleep", "do": _sleep},
 		{"id": "hall1", "place": "hall", "goal": "Find your way back", "sub": "You were in bed a minute ago. You were pretty sure of that.", "at": "door11", "verb": "Try the door", "do": _hall1},
 		# ------------------------------------------------ day two
@@ -225,7 +225,8 @@ func _biscuit(_id: String) -> void:
 	g.give("pear")
 	g.tip(0.35)
 	g.postcard()
-	await g.talk(["Thirty-five cents, and a cookie. He's signed the register. It's mostly nose.", _wagon, "A station wagon pulls up. Two enormous boots get out. Well. Ordinary boots.", ["Biscuit", "!!!!!!"], _homeward, "He doesn't look back once. That's how you know it went well."])
+	await g.talk(["Thirty-five cents, and a cookie. He's signed the register. It's mostly nose.", _wagon, "A station wagon pulls up. Two enormous boots get out. Well. Ordinary boots.", ["Biscuit", "!!!!!!"], _homeward, "He doesn't look back once. That's how you know it went well.", s.town.company.come.bind("Pim"),
+		["Pim", "Two rooms, and it's not even lunch! Quick, then, while you're new. Why does everybody here dream?"], ["You", "I only got here this morning."], ["Pim", "That's what I mean! You haven't made your mind up! Ask Bev. Ask Gil. Ask Dr. Lindqvist. It's for the front page. So far it's only got a front."]])
 	g.cam_back()
 	G.hour = 14.0
 

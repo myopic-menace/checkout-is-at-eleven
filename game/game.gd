@@ -351,7 +351,7 @@ func settings() -> void:
 			Settings.save(), 1, "What people say, and what's wanted."],
 		[func() -> String: return "People talk: " + ["unhurried", "as they do", "quickly", "all at once"][Settings.reading], func(way: int) -> void: Settings.reading = posmod(Settings.reading + way, 4); Settings.save(), 1],
 		[func() -> String: return "Challenge: " + Settings.LEVELS[Settings.level][0], func(way: int) -> void: Settings.level = wrapi(Settings.level + way, 0, Settings.LEVELS.size()); Settings.save(), 1, func() -> String: return Settings.LEVELS[Settings.level][1]],
-		[func() -> String: return "Arrow: " + on.call(Settings.arrow), flip.call("arrow"), 1, "With it off, you go by the map."],
+		[func() -> String: return "Arrow: " + on.call(Settings.arrow), flip.call("arrow"), 1, "In town you can go by the map. In a dream there's no map, so it stays."],
 		["Picture", page.call("Picture", picture)],
 		["Walking and working", page.call("Walking and working", work)],
 		["Put them back how they were", func() -> void:
@@ -863,7 +863,7 @@ func give(id: String) -> void:
 	Sound.play("item")
 	var soap: bool = id in Keeps.SOAPS
 	ui.toast(Keeps.called(id), Keeps.ALL[id][2] if not soap else "%d of %d soaps. %s" % [G.keeps.filter(func(k: String) -> bool: return k in Keeps.SOAPS).size(), Keeps.SOAPS.size(), Keeps.ALL[id][2]], UI.AMBER)
-	if soap and Keeps.SOAPS.all(func(k: String) -> bool: return G.has(k)): postcard()
+	if soap and Keeps.SOAPS.all(func(k: String) -> bool: return G.has(k)): postcard(true)
 
 
 func take(id: String) -> void:
@@ -871,7 +871,10 @@ func take(id: String) -> void:
 
 
 ## The next postcard, for doing something worth writing home about.
-func postcard() -> void:
+## They used to be gone by day four. Now they come a few days apart, and the last two are for what's been promised one (`sure`), or for after.
+func postcard(sure := false) -> void:
+	var had := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
+	if not sure and G.day < Days.DONE and had >= mini(2 + G.day / 2, Keeps.CARDS.size() - 2): return
 	for id: String in Keeps.CARDS:
 		if not G.has(id):
 			G.keeps.append(id)
@@ -880,14 +883,14 @@ func postcard() -> void:
 			return
 
 
-func tip(dollars: float) -> void:
+func tip(dollars: float, what_for := "") -> void:
 	if story.rounds.day.on():
 		story.rounds.day.tipped(dollars)
 		return
 	story.rounds.season.earned(dollars)
 	G.tips += dollars
 	Sound.play("ding", -4.0)
-	ui.toast("Tip: $%.2f" % dollars, "", UI.TEAL)
+	ui.toast("Tip: $%.2f" % dollars, what_for, UI.TEAL)
 
 
 ## Looks at something else for a moment.
@@ -1130,7 +1133,7 @@ func _teach(dt: float) -> String:
 
 
 func _would_help(tip_: String) -> bool:
-	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
+	if tip_ == "facts": return near == "" and G.did("told_tool") and not story.now.has("tool") and story.now.has("at") and place.bright
 	if tip_ in ["aside", "follow"] and not UI.arrowed(): return false
 	match tip_:
 		"walk", "run": return G.day == 1
@@ -1348,9 +1351,14 @@ func _reach(dt := 0.0) -> void:
 	if ui.prompt.visible:
 		var q: Dictionary = place.things[near]
 		var by_hand: bool = not (story.wants(near) and story.now.has("tool") and tool_id() != "")
-		var t := "%s  %s" % [Controls.key("use"), story.verb(near)] if by_hand else str(q.name)
-		if place.bright and tool_id() != "" and (q.get("fix", false) or not by_hand): t += "     %s  %s" % [Controls.key("tool"), TOOLS[G.tool][2]]
-		ui.prompt_label.text = t
+		var with_tool: bool = place.bright and tool_id() != "" and (q.get("fix", false) or not by_hand)
+		ui.prompt_keys[0].text = Controls.key("use")
+		ui.prompt_keys[0].visible = by_hand
+		ui.prompt_label.text = story.verb(near) if by_hand else str(q.name)
+		ui.prompt_keys[1].text = "  " + Controls.key("tool")
+		ui.prompt_tool.text = TOOLS[G.tool][2] if with_tool else ""
+		ui.prompt_keys[1].visible = with_tool
+		ui.prompt_tool.visible = with_tool
 		var p := stage.to_screen(q.at + Vector3(0, 2.1 if near.begins_with("@") else _top_of(q), 0))
 		ui.prompt.reset_size()
 		ui.prompt.position = Vector2(clampf(p.x - ui.prompt.size.x / 2, 12, size.x - ui.prompt.size.x - 12), clampf(p.y - ui.prompt.size.y, 70, size.y - ui.prompt.size.y - 60)).round()

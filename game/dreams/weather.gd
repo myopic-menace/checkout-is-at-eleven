@@ -247,7 +247,7 @@ func _brian(_id: String) -> void:
 	g.cam(node("@The Little Cloud"), 12.0)
 	await g.talk(["It's a cloud. It's about as big as an armchair. There's a sticker on it, and the sticker's got another sticker on it, and that one says REDUCED.", ["The Little Cloud", "..."], ["You", "Hello."], ["The Little Cloud", "I'm not really for sale. I'm only on the system."], ["The Little Cloud", "I'm meant to be for picnics. For ruining them. I can't do it. They look so sad about the sandwiches."],
 		["The Little Cloud", "So I put them out an umbrella first. Then I wait till they're under it. Then I could do it, and nobody'd mind."], ["You", "The umbrellas are you?"], ["The Little Cloud", "I've put out eleven for that man. He's walked around every one. He says \"excuse me\" to them."],
-		["You", "He's been in the sun for nine days. I think he'd like to be rained on."], ["The Little Cloud", "On PURPOSE?"]])
+		["You", "He's been in the sun for nine days. I think he'd like to be rained on."], ["The Little Cloud", "On purpose?"]])
 	var i := await g.ask("The Little Cloud", "What if I'm not the right size?", ["\"You're one man wide.\"", "\"He's not fussy. Look at his shorts.\"", "\"He's been asking for you by name. He just doesn't know it.\""])
 	await g.talk([["The Little Cloud", ["I AM one man wide. I've measured. I never knew what it was for.", "...Those are very big shorts for somebody who's not fussy.", "What's my name?"][i]]])
 	g.cam_back()

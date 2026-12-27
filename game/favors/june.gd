@@ -6,7 +6,7 @@ const CARDS := {"post": "\"THE CONCIERGE. Short, in blue, and out in all weather
 	"vending": "\"ROOM SERVICE. Tall. Hums. I gave it a dollar. It dropped something, and said no more about it. FIVE STARS.\""}
 ## Near misses, once each
 const NOT := {"jukebox": "It's tall. It hums. But you give it a dollar, and it goes on and on about it.", "bell": "It's short. But it's never been out in weather in its life.", "news": "Short, and out in all weathers. But it'd have asked who the letters were to. It'd have printed it.",
-	"bigpillow": "It's an enormous portion of something. It isn't soup.", "busstop": "It's out in all weathers. It's never once taken a letter. It's hardly ever taken a bus.", "truck": "Tall. Hums, in its sleep. She'd have mentioned the wheels.", "register": "It took your name. That's as far as it goes."}
+	"bigpillow": "It's an enormous portion of something. It isn't soup.", "busstop": "It's out in all weathers. It's never taken a letter. It's hardly ever taken a bus.", "truck": "Tall. Hums, in its sleep. She'd have mentioned the wheels.", "register": "It took your name. That's as far as it goes."}
 
 const BOX := Vector3(49.2, 0, 37.0)
 

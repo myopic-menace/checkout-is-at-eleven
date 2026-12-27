@@ -8,7 +8,7 @@ var yarn := Yarn.new()
 
 ## id: [what it's called, how much, what has to be done first, what Walt's written, what he's written since, where to stand and look at it]
 const JOBS := {
-	"sign": ["The sign", 8, "", "It says we have no room. We always have no room. I'd like it to say there's a bit.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
+	"sign": ["The sign", 8, "", "It doesn't say if there's any room. There's always some. I'd like it to say so.", "SOME VACANCY. It winks. I didn't wire it to wink.", Vector3(39.5, 0, 35.6)],
 	"garden": ["The flowerbeds", 9, "", "Nothing's grown there since the bees. Needs digging, and an apology.", "They came up overnight. They've been asking after you.", Vector3(56, 0, 21)],
 	"doors": ["Paint the doors", 12, "", "Eleven doors, one can. You pick the color. Mind the snail, he's a resident.", "Lovely. The snail's come around to it. Same can's there if you go off it.", Vector3(24, 0, 18)],
 	"cabin1": ["Cabin A", 14, "", "Over the road, boarded up since '74. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
@@ -31,6 +31,8 @@ const TOP := 47
 func did(id: String) -> bool: return G.flags.get("fixed", {}).get(id, false)
 func open(id: String) -> bool: return JOBS[id][2] == "" or did(JOBS[id][2])
 func can(id: String) -> bool: return not did(id) and open(id) and G.tips >= JOBS[id][1] and ready()
+## The doors can be done over whenever you've gone off the color. It's the same can.
+func again(id: String) -> bool: return id == "doors" and did(id)
 ## One a day, or a few if he's owed you some from days you didn't ask. The first tips would do half the list in a morning otherwise, and then there'd be nothing to look forward to.
 func ready() -> bool: return done_today() == 0 or done_today() < 3 and many() < int(today()) - 2
 func done_today() -> int:
@@ -153,7 +155,7 @@ func _first() -> void:
 		g.show_off(Vector3(34.0, 1.5, 34.4), 10.0)
 		await g.wait(1.8)
 		g.cam_back()
-		await g.talk([["Walt", "It makes out we have no room. We've always got room. I'd like it to say there's a bit."]])
+		await g.talk([["Walt", "It says when to leave. It doesn't say you can come in. We've always got room. I'd like it to say there's a bit."]])
 	if await g.ask("Walt", "Eight dollars, and I'll do the ladder.", ["Go on, then. ($8)", "Not just now."], 1) != 0: return
 	await mend("sign")
 	await g.talk([["Walt", "That's what a tip's for. There's plenty more needs doing. I'm writing you a list."]])
@@ -175,11 +177,9 @@ func walt() -> bool:
 		s._seen_lines["walt_done" + today()] = 1
 		await g.talk([["Walt", ["Nothing on the list. I've read it twice. I turned it over.", "I tightened a screw this morning. It was already tight. I just wanted to be near it.", "Five stars. I go out and count them. Then I count the ones on the wall."][int(today()) % 3]]])
 		return true
-	if s._seen_lines.has("walt" + today()):
-		await list()
-		return true
-	s._seen_lines["walt" + today()] = 1
-	return false
+	if not s.town.heard("Walt"): return false # what he's got to say today comes first
+	await list()
+	return true
 
 
 func list() -> void:
@@ -193,7 +193,7 @@ func list() -> void:
 
 
 func mend(id: String) -> void:
-	if not can(id): return
+	if not can(id) and not again(id): return
 	var c := ""
 	var coat := ""
 	if id == "doors" or id.begins_with("cabin"):
@@ -208,6 +208,14 @@ func mend(id: String) -> void:
 				coat = some[k][0]
 				break
 			from = 3 - from
+	if did(id):
+		await g.play(Works.Paint.new({"c": c, "head": JOBS[id][0]}))
+		G.flags["door_c"] = c
+		await rebuild(JOBS[id][5])
+		await g.talk([["Walt", "%s. I'll tell the snail." % coat]])
+		g.cam_back()
+		G.save()
+		return
 	G.tips -= JOBS[id][1]
 	G.flags["mends"] = [today(), done_today() + 1]
 	if c != "":
@@ -310,7 +318,7 @@ func _june(n: int) -> void:
 		3: [["June", "Three. I sat in the lot for an hour and nothing disappointed me. I found it very unsettling."], "She tears the page out and gives it to you."],
 		4: [["June", "Four stars. I've had to buy a new pencil. I've never got as far as four, and I'd let it go blunt."], "She tears the page out and gives it to you."],
 		5: [["June", "Well."], ["June", "I've written \"five\" and I've looked at it, and it isn't enough. There ought to be another one. I've drawn one in. It's a bit wonky."], ["Walt", "..."], ["Walt", "I'm all right. It's the paint. It's got in my eyes."], ["Maureen", "Four generations. My mother always said it'd be nice when it was finished."], ["Maureen", "It is nice."]]}[n])
-	if n > 2: g.postcard()
+	if n > 2: g.postcard(true)
 	if n == 5: g.tip(25.0)
 
 

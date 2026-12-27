@@ -3,7 +3,7 @@ extends RefCounted
 ## One small story about somebody in town. What's happened so far is kept in G.flags.favors: how many steps are done ("n"), which of
 ## a step's people have been seen ("got"), the day it last got anywhere ("day"), and whatever was chosen on the way.
 ## A step is {goal, at: one or several, do, and: goals (a goal for each), dark (only after dark), later (not on the same day), wait (what the notes say till then), hide (how many
-## wrong guesses before there are arrows), chain (one of them at a time: each sends you to the next)}.
+## wrong guesses before there are arrows), clue (what the notes say of it till then. If it has one of those, the arrow's out by tomorrow anyway), chain (one of them at a time: each sends you to the next)}.
 
 var g: Game
 var s: Story
@@ -20,6 +20,7 @@ func st() -> Dictionary: return G.flags.get("favors", {}).get(key, {})
 func n() -> int: return int(st().get("n", 0))
 func over() -> bool: return n() >= steps.size()
 func now() -> Dictionary: return steps[mini(n(), steps.size() - 1)]
+func notes() -> Array: return [[now().clue, false]] if now().has("clue") and hidden() else []
 func goal(id: String) -> String: return now().get("goals", {}).get(id, now().get("goal", ""))
 
 
@@ -44,7 +45,7 @@ func full() -> bool: return not brief and G.day < 16 and n() == steps.size() - 1
 
 
 ## It's yours to work out where. After that many wrong guesses the arrows come out.
-func hidden() -> bool: return int(st().get("tries", 0)) < int(now().get("hide", 0))
+func hidden() -> bool: return int(st().get("tries", 0)) < int(now().get("hide", 0)) and not (now().has("clue") and int(st().get("day", 0)) != all.today())
 
 
 ## Written down once, when all that's going to be said has been. True if that was the last of them.
@@ -131,6 +132,6 @@ func dress() -> void: pass
 func tick(_dt: float) -> void: pass # every frame there's a town to be in
 func early() -> bool: return false # something of its own that's there before it's begun
 func news() -> Array: return []
-func notes() -> Array: return []
+
 ## Anything else of its own that's been tried, or anybody with something left to say about it.
 func pressed(_id: String) -> bool: return false

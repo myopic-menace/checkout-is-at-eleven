@@ -1,7 +1,7 @@
 class_name Dime
 extends Mini
 ## Ten cents in the machine at the edge of town, and a good look at two hills. {"all": true} is the same two hills, once you know.
-## {"far": true} is what anybody can see from the fence without a dime, on a good day.
+## {"far": true} is what anybody can see from the fence without a dime, on a good day. With "still" as well, nobody's told you to look twice, and they're hills.
 
 ## Where it is along the valley, how far down from the top, what it is, and what there is to be said about it.
 const SIGHTS := [[610.0, 30.0, "crease", "There's a crease along the top. Rock doesn't crease."], [1110.0, 190.0, "hem", "The pines go in a line. Then they turn a corner. That's a hem."],
@@ -88,7 +88,8 @@ func breath() -> float: return sin(t * 0.95 - 0.6)
 ## How far down the picture the top of everything is, this far along.
 func top(x: float) -> float:
 	var b := breath() * (16.0 if o.has("all") else 9.0)
-	if o.has("far"): # turning over, a bit at a time, and then keeping still
+	if o.get("still", false): b = 0.0
+	elif o.has("far"): # turning over, a bit at a time, and then keeping still
 		var k := smoothstep(1.2, 3.4, t)
 		b = -46.0 * k + sin(k * PI) * 30.0
 	var hill := func(mid: float, wide: float) -> float: return 1.0 - smoothstep(0.34, 1.0, absf(x - mid) / wide)
@@ -106,6 +107,7 @@ func _draw() -> void:
 	if _wide():
 		var words := "The left one goes down, and the right one comes up." if t < 5.0 else "All the pines lean over, and lean back."
 		if o.has("far"): words = "They're hills." if t < 1.4 else "Very slowly, one of the hills gets more comfortable."
+		if o.get("still", false): words = "They're hills." if t < 3.0 else "They're very good at it."
 		middle(Vector2(mid, area.end.y - 24), words, 24, UI.TEXT)
 		if t > 2.0: text(Vector2(area.end.x - 110, area.position.y + 42), "%s  next" % Controls.key("use"), 20, UI.DIM)
 		return

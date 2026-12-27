@@ -323,7 +323,7 @@ func _wake(_id: String) -> void:
 	g.cam(Vector3(41, 1, 18), 17.0)
 	await g.wait(1.4)
 	Sound.play("chime", -2.0, 1.2)
-	await g.talk(["The curtain moves. There's a hand on the glass. There's a clear patch, about as big as a nose.", ["Winter", "..."], ["Winter", "It STUCK."], "The door bangs open. They don't have their shoes on."])
+	await g.talk(["The curtain moves. There's a hand on the glass. There's a clear patch, about as big as a nose.", ["Winter", "..."], ["Winter", "It stuck."], "The door bangs open. They don't have their shoes on."])
 	var them := put("x_winter", 46.4, 15.2, 20, {"n": 1}, {})
 	var run := them.create_tween()
 	run.tween_property(them, "position", Vector3(39.4, 0, 21.4), 1.4).set_trans(Tween.TRANS_SINE)

@@ -343,7 +343,7 @@ class Menu extends Mini:
 			for i in rows.size():
 				if row_rect(i).has_point(e.position):
 					get_viewport().set_input_as_handled()
-					go(i, 1)
+					go(i, -1 if turns(i) and absf(e.position.x - row_rect(i).end.x + 48) < 14.0 else 1) # on the < it goes down
 					break
 
 	func go(i: int, way: int) -> void:

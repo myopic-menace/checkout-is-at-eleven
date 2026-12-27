@@ -127,6 +127,7 @@ func _ready() -> void:
 		howto,
 		seats,
 		odd,
+		little,
 		dusk,
 		night_window,
 		twists,
@@ -663,7 +664,139 @@ func others() -> void:
 
 
 ## Kit's odd shelf: one thing at a time, a new one every few days, and yours for good if you take it home.
+## Small things that went wrong once, one after the other.
+func little() -> void:
+	await jump("needle")
+	# somebody else's settings stay theirs, whatever's been turned on the title page
+	var kept := {}
+	for k: String in Settings.THEIRS: kept[k] = Settings.get(k)
+	Settings.level = 2
+	Settings.note_theirs(true)
+	g.playing = false
+	var loud: float = Settings.music
+	Settings.music = 0.3
+	Settings.save()
+	G.flags["ways"] = {"level": 0, "reading": 2}
+	Settings.take_theirs()
+	check(Settings.level == 0 and Settings.reading == 2, "turning the music down on the title doesn't touch how hard somebody else's game is")
+	Settings.reading = 3
+	Settings.save()
+	G.flags["ways"] = {"level": 1, "reading": 1}
+	Settings.take_theirs()
+	check(Settings.level == 1 and Settings.reading == 3, "and what was changed there does go along")
+	Settings.music = loud
+	for k: String in kept: Settings.set(k, kept[k])
+	g.playing = true
+	Settings.save()
+	# out of the page of buttons with the button that means out
+	var b := ButtonsPage.new({"back": func() -> void: pass})
+	g.ui.over.add_child(b)
+	await frames(10)
+	b.hand = 1
+	b.row = ButtonsPage.LIST.find_custom(func(q: Array) -> bool: return q[0] == "use")
+	b.choose()
+	await press(JOY_BUTTON_B)
+	check(not b.asking and Controls.button("use", 1) == JOY_BUTTON_A and Controls.button("back", 1) == JOY_BUTTON_B, "B gets you out of picking a button, and nothing's moved")
+	b.free()
+	# a name with a W and an S in it, on the keys
+	var m := Maker.new({"called": ""})
+	g.ui.over.add_child(m)
+	await frames(4)
+	m.at = 0
+	for c in "WES":
+		var e := InputEventKey.new()
+		e.keycode = OS.find_keycode_from_string(c)
+		e.physical_keycode = e.keycode
+		e.unicode = c.unicode_at(0)
+		e.pressed = true
+		m._input(e)
+	check(m.called == "WES" and m.at == 0, "somebody can be called Wes (%s)" % m.called)
+	m.free()
+	# down with a mouse, as well as up
+	var ways := []
+	var menu := Mini.Menu.new({"rows": [[func() -> String: return "Music", func(way: int) -> void: ways.append(way), 1]], "back": func() -> void: pass})
+	g.ui.over.add_child(menu)
+	await frames(4)
+	for x: float in [-48.0, -26.0, -200.0]:
+		var e := InputEventMouseButton.new()
+		e.button_index = MOUSE_BUTTON_LEFT
+		e.pressed = true
+		e.position = Vector2(menu.row_rect(0).end.x + x, menu.row_rect(0).get_center().y)
+		menu._input(e)
+	check(ways == [-1, 1, 1], "the < turns it down, and the rest of the row turns it up (%s)" % [ways])
+	menu.free()
+	# the bed doesn't make itself, and Biscuit's has a ball under it
+	for i in 8:
+		var bed := Beds.of("lumps", {"who": "", "key": "tide"})
+		g.ui.over.add_child(bed)
+		await frames(20)
+		if bed.lumps.size() < 5 or bed.lumps.any(func(l: Array) -> bool: return l[1] < 1.0): check(false, "the lumps are flattening themselves")
+		bed.free()
+	check(Beds.OWN.keys().all(func(k: String) -> bool: return g.story.dreams.has(k) or ResourceLoader.exists("res://cabins/%s.gd" % k) or ResourceLoader.exists("res://nights/%s.gd" % k)) and Beds.UNDER.keys().all(func(k: String) -> bool: return Beds.OWN.has(k)), "every way of making a bed is some dream's")
+	# what's plugged in goes quiet when the lights are out
+	check(not Earshot._off(60.0), "and the street's humming")
+	# the stories people tell after the ending wait for you, and the title lets you start again from anywhere after it
+	var was := [G.day, G.flags.duplicate(true)]
+	G.day = Days.DONE
+	G.flags["rested"] = 9
+	G.flags.erase("tales")
+	var tale: Array = After2.TALE["Walt"]
+	check(After.lines("Walt") == tale.slice(0, 2), "nine days after, Walt's story's still at the beginning")
+	After2.heard("Walt", tale[0])
+	check(After.lines("Walt") == tale.slice(0, 2), "and what he says today doesn't change under you")
+	G.flags["rested"] = 12
+	check(After.lines("Walt") == tale.slice(1, 3), "it goes on from the part you heard")
+	for n in tale.size():
+		G.flags["rested"] = 13 + n
+		for l: Variant in After.lines("Walt"): After2.heard("Walt", l)
+	check(int(G.flags.tales.Walt[0]) == tale.size() and After.lines("Walt")[0] in After.TALK["Walt"], "and when it's over, it's over")
+	check(Again.can({"step_id": "x_sea_haul", "flags": {"fifteen": true}}) and not Again.can({"step_id": "room5", "flags": {}}), "it can all be done again from the middle of a late chapter, and not before the end")
+	G.day = was[0]
+	G.flags = was[1]
+	# a card on a door's there when its room is, and going in and out of a building doesn't bring it back
+	var cards: Array = g.story.town._cards
+	var right := func() -> bool: return cards.all(func(c: Array) -> bool: return c[2].visible == (Doors.at(g.story, c[0])[0] == c[1]))
+	check(cards.size() == 8 and right.call(), "there's a card on the doors that say there is")
+	for id: String in g.place.houses:
+		g.place._open_house(id, true)
+		g.place._open_house(id, false)
+	check(right.call(), "and only on those")
+	# what tips are for: paint that's yours stays yours, and postcards aren't gone by the end of the week
+	was = [G.day, G.flags.duplicate(true), G.keeps.duplicate(), G.tips]
+	G.keeps = []
+	G.flags["cart"] = {"gold": true}
+	G.flags.erase("paints")
+	G.tips = 6.0
+	check(g.story.week.owned() == ["gold"] and g.story.week.can_buy(), "there's something at Kit's for six dollars")
+	G.flags["cart"] = {"pink": true}
+	G.flags["paints"] = ["gold", "pink"]
+	G.tips = 0.0
+	check(not "gold" in g.story.week.new_() and not g.story.week.can_buy() and not g.story.week.sold_out(), "and gold's been paid for")
+	for q: Array in [[1, 2], [4, 4], [15, 9]]:
+		G.day = q[0]
+		for i in 12: g.postcard()
+		check(G.keeps.size() == q[1], "day %d: %d postcards at the most (%d)" % [q[0], q[1], G.keeps.size()])
+	g.postcard(true)
+	check(G.keeps.size() == 10, "and there's one left for what was promised")
+	G.flags["fixed"] = {"doors": true}
+	check(g.story.fixup.again("doors") and not g.story.fixup.can("doors") and not g.story.fixup.again("sign"), "the doors can be done over, and only the doors")
+	G.day = was[0]
+	G.flags = was[1]
+	G.keeps = was[2]
+	G.tips = was[3]
+
+
+
 func odd() -> void:
+	await jump("needle")
+	G.day = 4
+	G.tips = 30.0
+	g.story.town.chat("Kit") # not much of a chat, and then what you came for
+	for i in 400:
+		if g.ui._asking: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		else: await frames(5)
+	check(g.ui._asking, "Kit gets to the cart the first time you ask")
 	await jump("needle")
 	var o: Odds = g.story.odds
 	var p: Place = g.place
@@ -2219,6 +2352,13 @@ func calling() -> void:
 	G.day = 3
 	G.hour = 15.0
 	G.flags.erase("fav_ends")
+	for q: Array in [["tour", 3], ["gnome", 7]]: # somebody's lost, and it's yours to work out where
+		var f: Favor = g.story.favors.of(q[0])
+		var mine := func(row: Array) -> bool: return row[0] == f.steps[q[1]].clue
+		G.flags["favors"] = {q[0]: {"n": q[1], "day": g.story.favors.today()}}
+		check(g.story.favors.jobs().is_empty() and g.story.favors.notes().any(mine), "no arrow to %s yet, but there's a note of what you know" % f.now().at)
+		G.flags["favors"] = {q[0]: {"n": q[1], "day": g.story.favors.today() - 1000}}
+		check(not f.hidden() and not g.story.favors.notes().any(mine), "and by tomorrow there's an arrow")
 	G.flags["favors"] = had
 	check(g.story.calls.waiting() == 3 and "payphone" in g.story.town.errands(), "on day three the telephone rings, and it's in the notes (%s at %s in %s, %s %s %s)" % [G.day, G.hour, G.place, g.story.now.get("id"), g.story.rounds.on(), g.story.rounds.day.on()])
 	await beside("payphone")

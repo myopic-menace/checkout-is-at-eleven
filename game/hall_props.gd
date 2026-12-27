@@ -214,6 +214,13 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.at(v(0, 0.62, 0.03), v(-4, 0, 3)).box(v(0, 0, 0), v(0.52, 0.86, 0.025), Color("f4c84a"), 0, 0.25).say(v(0, 0.24, 0.02), v(0, 0, 0), "DO NOT", 0.13, INKY).say(v(0, 0.1, 0.02), v(0, 0, 0), "DISTURB", 0.13, INKY)
 			for i in 9: m.bar(v(-0.2 + (i % 3) * 0.14, -0.05 - (i / 3) * 0.09, 0.02), v(-0.1 + (i % 3) * 0.14, -0.03 - (i / 3) * 0.09 - (i % 2) * 0.03, 0.02), 0.008, [Color("7a2a4a"), Color("2a4a7a"), Color("2f5a40")][i % 3])
 			m.bar(v(-0.25, -0.34, 0.02), v(0.26, -0.31, 0.02), 0.018, Color("4a3a4a")).bar(v(-0.05, 0.42, 0), v(0, 0.56, -0.02), 0.012, INKY).bar(v(0.05, 0.42, 0), v(0, 0.56, -0.02), 0.012, INKY).at()
+		"hw_doorcard": # the same, before anybody's signed it, with something of their own on it
+			var l: PackedStringArray = String(o.words).split("|")
+			var px := minf(0.17, 0.95 / Array(l).map(func(w: String) -> int: return w.length()).max())
+			m.size = v(0, 0, 0)
+			m.at(v(0, 0.3, 0), v(0, 0, 4 if n % 2 else -3)).box(v(0, 0, 0), v(0.52, 0.6, 0.025), Color("f4c84a"), 0, 0.25)
+			for i in l.size(): m.say(v(0, ((l.size() - 1) * 0.5 - i) * px * 1.35, 0.02), v(0, 0, 0), l[i], px, INKY)
+			m.bar(v(-0.05, 0.28, 0), v(0, 0.42, -0.01), 0.012, INKY).bar(v(0.05, 0.28, 0), v(0, 0.42, -0.01), 0.012, INKY).at()
 		"hw_cover": # over you, up to the chin. Three good corners, and one that somebody's done with a finger
 			m.size = v(0, 0, 0)
 			m.soft(v(0, 0.64, 0.38), v(1.34, 0.36, 1.36), 0.14, Color("4a90a0"), 15).soft(v(0, 0.76, -0.3), v(1.3, 0.16, 0.22), 0.07, WHITE, 15)

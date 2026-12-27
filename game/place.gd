@@ -266,7 +266,7 @@ func put(kind: String, x: float, z: float, turn := 0.0, o := {}, use := {}) -> N
 	_still.add_child(n)
 	if Earshot.KINDS.has(kind): hums.append(n)
 	var s: Vector3 = n.get_meta("size")
-	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "d_num", "d_keys", "d_leak", "d_ajar", "m_guests", "m_review", "m_boards", "m_porch", "m_winbox", "h_strings", "x_hanger", "x_rota"]:
+	if kind in ["poster", "picture", "clock", "notice", "nowserving", "window", "board", "cork", "phone", "curtain", "d_num", "d_keys", "d_leak", "d_ajar", "m_guests", "m_review", "m_boards", "m_porch", "m_winbox", "h_strings", "x_hanger", "x_rota", "hw_doorcard"]:
 		n.set_meta("wall", true)
 	if not use.get("free", false) and s.x > 0.0 and s.z > 0.15 and use.get("y", 0.0) < 0.8:
 		block(n.position, s * float(use.get("s", 1.0)), turn, n)
@@ -1096,7 +1096,7 @@ func _open_house(id: String, open: bool) -> void:
 	_outdoors = _outdoors.filter(func(q: Array) -> bool: return is_instance_valid(q[0])) # some of it only hangs there for a day or two
 	for q: Array in _outdoors:
 		if q[1] == id:
-			(q[0] as Node3D).visible = not open
+			(q[0] as Node3D).visible = not open and not q[0].has_meta("off")
 	if h.roof:
 		(h.roof as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY if open else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 	var r := Rect2i()
@@ -1538,7 +1538,8 @@ func _sort_part(n: Node) -> void:
 		if box.position.y < 0.6: return
 	else: return
 	var mid := box.get_center()
-	var id: String = _whose.get(Vector2i(floori(mid.x), floori(mid.z)), "")
+	var on_ := mid - (n as Node3D).basis.z.normalized() * 0.4 if n.has_meta("wall") else mid # it goes with the wall that it's on, not the one around the corner
+	var id: String = _whose.get(Vector2i(floori(on_.x), floori(on_.z)), _whose.get(Vector2i(floori(mid.x), floori(mid.z)), ""))
 	if id == "" and box.position.y > 0.6: # it hangs on the back of a house
 		id = _whose.get(Vector2i(floori(mid.x + 0.7), floori(mid.z)), _whose.get(Vector2i(floori(mid.x), floori(mid.z + 0.7)), ""))
 	if id == "":

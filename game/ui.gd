@@ -24,6 +24,8 @@ var goal_label: Label
 var goal_sub: Label
 var prompt: PanelContainer
 var prompt_label: Label
+var prompt_keys: Array[Label] = [] # the buttons on it, in their own color, or it's "A  A blanket"
+var prompt_tool: Label
 var tool_box: PanelContainer # what's in hand, from the cart
 var tool_label: Label
 var toasts: VBoxContainer
@@ -147,8 +149,14 @@ func _ready() -> void:
 	prompt = panel(Color(0.06, 0.035, 0.09, 0.9), Color(0.48, 0.91, 0.85, 0.35), 4)
 	(prompt.get_theme_stylebox("panel") as StyleBoxFlat).set_border_width_all(1)
 	for side: Side in [SIDE_LEFT, SIDE_RIGHT]: prompt.get_theme_stylebox("panel").set_content_margin(side, 9)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 7)
+	prompt.add_child(row)
+	prompt_keys = [words("", 17), words("", 17)]
+	for l in prompt_keys: l.add_theme_color_override("font_color", AMBER)
 	prompt_label = words("", 17)
-	prompt.add_child(prompt_label)
+	prompt_tool = words("", 17)
+	for l: Label in [prompt_keys[0], prompt_label, prompt_keys[1], prompt_tool]: row.add_child(l)
 	add_child(prompt)
 	prompt.visible = false
 	tool_box = panel(Color(0.085, 0.055, 0.12, 0.82), LINE, 5)
@@ -221,7 +229,7 @@ func _ready() -> void:
 
 ## The things said and wanted, at whatever size they've picked. The rest of "bigger words" is the whole picture's.
 func _sizes() -> void:
-	for q: Array in [[goal_label, 22], [goal_sub, 19], [hints, 20], [prompt_label, 17], [tool_label, 18], [talk_name, 24], [talk_text, 27], [talk_more, 19]]:
+	for q: Array in [[goal_label, 22], [goal_sub, 19], [hints, 20], [prompt_label, 17], [prompt_tool, 17], [prompt_keys[0], 17], [prompt_keys[1], 17], [tool_label, 18], [talk_name, 24], [talk_text, 27], [talk_more, 19]]:
 		q[0].add_theme_font_size_override("font_size", px(q[1]))
 	goal_label.custom_minimum_size.x = 356 if not Settings.huge else 410
 	goal(goal_label.text, _goal_words)
@@ -762,7 +770,7 @@ func _point(at: Vector3, col: Color) -> void:
 		var d := (p - c).normalized()
 		var k := minf((r.end.x - c.x if d.x > 0.0 else c.x - r.position.x) / maxf(absf(d.x), 0.001), (r.end.y - c.y if d.y > 0.0 else c.y - r.position.y) / maxf(absf(d.y), 0.001))
 		var q := c + d * k + d * sin(t * 4.0) * 4.0
-		if today_box.visible and today_box.get_rect().grow(22.0).has_point(q): q.y = today_box.get_rect().end.y + 26.0
+		for c_: Control in [today_box, goal_box]: if c_.visible and c_.get_rect().grow(22.0).has_point(q): q.y = c_.get_rect().end.y + 26.0
 		var s := d.orthogonal() * 15
 		var tri := PackedVector2Array([q - d * 13 + s, q - d * 13 - s, q + d * 13])
 		_arrow.draw_colored_polygon(tri, col)

@@ -26,20 +26,20 @@ const UP := {
 	"scope": ["It takes a minute to stop looking at your own eyelashes.", ["Lou", "Goes a good ways. Point it at Nebraska, you get Nebraska."], ["Flo", "Does it do people? There's somebody I like to wave to."], ["Lou", "Does anybody who's looking up."]],
 	"light": ["It's the size of a rowboat, and it's shaped like a moon, and it's got a plug on it the size of a dog.", ["Walt", "It's in. It's all wired up. I haven't touched the switch."], ["Walt", "That's not mine to touch. You come back when it's dark."]]}
 
-## Somebody gets off the bus every day, now. [the prop, its options, how big, which way, who it is, and what goes on]
+## Somebody gets off the bus every day, now. [the prop, its options, how big, which way, who it is, what goes on, and what it says when it's been before]
 const RIDERS := [
-	["suitcase", {}, 1.2, 20, "A suitcase", ["It's here by itself. It takes the cup in its handle.", "\"I've been to nineteen airports,\" it says. \"I thought I'd try somewhere on purpose.\""]],
-	["gnome", {}, 1.3, 30, "A gnome", ["He's got a very small ticket, and it's been punched so often that it's mostly hole.", "\"I had a lawn,\" he says. \"We've agreed to see other people.\""]],
-	["lavalamp", {}, 2.0, 30, "A lamp", ["It takes its time answering. You can see it thinking. It goes up, and it splits in two, and it comes back down.", "\"Yes, please,\" it says. \"Two sugars.\""]],
-	["scarecrow", {}, 0.85, 40, "A scarecrow", ["\"I've got the week off,\" he says. \"I told the crows. They've made me a card.\"", "It's a good card. They've all signed it. They've all signed it with a foot."]],
-	["hw_goose", {}, 1.5, 60, "A goose", ["It drinks yours. It drinks its own. It looks at you, as if you've been keeping something back.", "It's got a return ticket. It wants you to know that it's got a return ticket."]],
-	["m_snowman", {}, 0.9, 40, "A snowman", ["You hold out the cup, and you both look at it, and you both think it through.", "\"I'll just hold it near me,\" he says. \"I'd like to know what everybody's been talking about.\""]],
-	["d_tallphone", {}, 0.9, 30, "A telephone", ["It rings. You pick it up. \"Hello,\" it says. \"I'm outside.\"", "\"I can see that,\" you say.", "\"I know,\" it says. \"I just like to call ahead.\""]],
-	["mannequin", {}, 0.95, 40, "Somebody from a store window", ["She's never been out of the window. She keeps stopping, and holding quite still, and waiting for people to look at the coat.", "\"It is a nice coat,\" you say. She goes pink. She didn't know she could."]],
-	["cow", {}, 0.75, 50, "A cow", ["She was told there'd be a moon to jump over. There's been some mix-up with the brochure.", "You tell her about the lot. She says she'll have a look at it. She says she isn't promising anything."]],
-	["m_duck", {}, 1.7, 60, "A duck", ["\"Ohio?\" says the duck.", "\"No,\" you say. \"Yawning Gap.\"", "The duck sits back down. It's got a book with it. It's fine."]],
-	["d_attendant", {}, 0.9, 30, "A chair, from a museum", ["It's looked after the same room for years. Nobody's ever asked what it'd like to look at.", "You turn it around, to face the mesas. When you go by later, it's telling them not to touch."]],
-	["statue", {}, 0.7, 40, "A statue", ["He's been pointing at the same hill since they put him up. He got the bus to see what was on it.", "\"It was a bench,\" he says. \"It was a very nice bench.\" He has a sip. \"I can put my arm down now.\""]]]
+	["suitcase", {}, 1.2, 20, "A suitcase", ["It's here by itself. It takes the cup in its handle.", "\"I've been to nineteen airports,\" it says. \"I thought I'd try somewhere on purpose.\""], "\"Twenty,\" it says. \"I had to change somewhere.\" It's saved you the sticker."],
+	["gnome", {}, 1.3, 30, "A gnome", ["He's got a very small ticket, and it's been punched so often that it's mostly hole.", "\"I had a lawn,\" he says. \"We've agreed to see other people.\""], "\"I went by the lawn,\" he says. \"It's got a birdbath now.\" He finishes his cup. \"It's a nice birdbath.\""],
+	["lavalamp", {}, 2.0, 30, "A lamp", ["It takes its time answering. You can see it thinking. It goes up, and it splits in two, and it comes back down.", "\"Yes, please,\" it says. \"Two sugars.\""], "\"Two sugars,\" it says, right away. It must have started thinking about it on the bus."],
+	["scarecrow", {}, 0.85, 40, "A scarecrow", ["\"I've got the week off,\" he says. \"I told the crows. They've made me a card.\"", "It's a good card. They've all signed it. They've all signed it with a foot."], "He's on his way home, with a bag of corn under his arm. \"For the crows,\" he says. \"They're going to act surprised.\""],
+	["hw_goose", {}, 1.5, 60, "A goose", ["It drinks yours. It drinks its own. It looks at you, as if you've been keeping something back.", "It's got a return ticket. It wants you to know that it's got a return ticket."], "It's using the other half of the ticket. It has two cups, and one for the road, and it stands in the road to drink it."],
+	["m_snowman", {}, 0.9, 40, "A snowman", ["You hold out the cup, and you both look at it, and you both think it through.", "\"I'll just hold it near me,\" he says. \"I'd like to know what everybody's been talking about.\""], "\"I had a sip, last time,\" he says. \"I had to be carried.\" He looks at the cup. \"Worth it.\""],
+	["d_tallphone", {}, 0.9, 30, "A telephone", ["It rings. You pick it up. \"Hello,\" it says. \"I'm outside.\"", "\"I can see that,\" you say.", "\"I know,\" it says. \"I just like to call ahead.\""], "It rings. \"It's me again,\" it says. \"Is this a good time?\" You say that it is. There's a long pause. \"They don't usually say yes,\" it says."],
+	["mannequin", {}, 0.95, 40, "Somebody from a store window", ["She's never been out of the window. She keeps stopping, and holding quite still, and waiting for people to look at the coat.", "\"It is a nice coat,\" you say. She goes pink. She didn't know she could."], "She's got a different coat on, and she can't stop walking up and down in it. She has her chocolate on the move."],
+	["cow", {}, 0.75, 50, "A cow", ["She was told there'd be a moon to jump over. There's been some mix-up with the brochure.", "You tell her about the lot. She says she'll have a look at it. She says she isn't promising anything."], "\"I cleared the lot,\" she says. She looks up at the sky for a while, the way you'd look at a ladder."],
+	["m_duck", {}, 1.7, 60, "A duck", ["\"Ohio?\" says the duck.", "\"No,\" you say. \"Yawning Gap.\"", "The duck sits back down. It's got a book with it. It's fine."], "\"Ohio?\" says the duck. \"Still Yawning Gap,\" you say. \"Good,\" it says. \"I've got a chapter left.\""],
+	["d_attendant", {}, 0.9, 30, "A chair, from a museum", ["It's looked after the same room for years. Nobody's ever asked what it'd like to look at.", "You turn it around, to face the mesas. When you go by later, it's telling them not to touch."], "It's come back to see how the mesas are. \"They're both still there,\" it says. \"You'd be surprised how often that isn't so.\""],
+	["statue", {}, 0.7, 40, "A statue", ["He's been pointing at the same hill since they put him up. He got the bus to see what was on it.", "\"It was a bench,\" he says. \"It was a very nice bench.\" He has a sip. \"I can put my arm down now.\""], "He's pointing at you. \"Sorry,\" he says. \"Habit.\" He takes the cup with the other hand."]]
 
 ## Eleven pennies, and then they start coming out as pennies.
 const PENNIES := [["The moon, yawning", "You find that you've got one, too."], ["A left mitten", "It's got a thumb. It's got the wrong thumb."], ["Somebody else's grandmother", "She looks as if she'd like you to eat something."], ["A very long word", "It goes around the edge twice, and it hasn't finished."],
@@ -203,7 +203,7 @@ func _today(k: String) -> void:
 		"bus":
 			Sound.play("pop", -10.0, 0.8)
 			var q: Array = RIDERS[i % RIDERS.size()]
-			await g.talk((["It's been before. It's brought a friend's cup back. It remembers how you take it."] if i >= RIDERS.size() else []) + q[5])
+			await g.talk(q[5] if i < RIDERS.size() else [q[6]])
 		"press":
 			Sound.play("creak", -6.0)
 			await g.wait(0.5)

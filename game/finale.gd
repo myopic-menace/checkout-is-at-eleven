@@ -200,7 +200,7 @@ func _words(_id: String) -> void:
 	await g.talk([["Otis", "Well? What've they got?"], "You tell him. He writes them all down on the back of a breakfast card. He's got lovely handwriting. You look at them."])
 	var i := await g.ask("Otis", "It'll only want the one. What do we say?", WORDS.map(func(q: Array) -> String: return q[1]))
 	G.flags["words"] = i
-	await g.talk([["Otis", "..."], ["Otis", ["That's it. That's the whole thing. That'd do for nearly anybody.", "I'd like that. I'd like somebody to come in the door and say that to ME.", "\"Morning.\" You'd just say it as if it was any morning. Yes. Yes."][i]], ["Otis", "You'd better have a run at it, though. On somebody. Hang on. I'll be it."],
+	await g.talk([["Otis", "..."], ["Otis", ["That's it. That's the whole thing. That'd do for nearly anybody.", "I'd like that. I'd like somebody to come in the door and say that to me.", "\"Morning.\" You'd just say it as if it was any morning. Yes. Yes."][i]], ["Otis", "You'd better have a run at it, though. On somebody. Hang on. I'll be it."],
 		_under_it.bind(true), "He gets up on the desk, and he pulls the tablecloth over his head, and he makes himself as large as he can. It's mostly elbows.", ["Otis", "...i'm late... i've missed all of it... i've only gone and missed all of it..."], ["You", WORDS[i][1]], "The tablecloth doesn't say anything. It's shaking a bit.", ["You", "Otis?"], ["Otis", "It's dusty under here."], _under_it.bind(false), ["Otis", "..."], ["Otis", "It works."],
 		"He pins it up under the ceiling, where it can be seen from bed."])
 
@@ -250,7 +250,7 @@ func _kit(_id: String) -> void:
 
 
 func _otis(_id: String) -> void:
-	await g.talk(["He's standing on the walk in his socks. He's looking at the sky as if somebody had just had it done.", ["Otis", "It's BLUE."], ["You", "It does that."], ["Otis", "I'd seen pictures."], ["Otis", "There was a fellow came out of 10, and he went past me, and he said, \"Morning.\" And I said it back."]])
+	await g.talk(["He's standing on the walk in his socks. He's looking at the sky as if somebody had just had it done.", ["Otis", "It's blue."], ["You", "It does that."], ["Otis", "I'd seen pictures."], ["Otis", "There was a fellow came out of 10, and he went past me, and he said, \"Morning.\" And I said it back."]])
 	g.give("globe_beacon")
 	g.tip(11.0)
 	await g.talk([["Otis", "I'll do tonight. I want to do tonight. And then I thought I might take a crack at... what comes after? Tuesdays? Daytime ones?"]])
@@ -578,7 +578,7 @@ func news() -> Array:
 
 
 const TALK := {
-	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["I've had the vacancy sign on for thirty years. I'm wondering if it's big enough."], 15: ["Look at my hands. Look. Nothing in them."]},
+	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["Thirty years, and I've never turned anybody away. I'm wondering how you'd turn that one down a bed."], 15: ["Look at my hands. Look. Nothing in them."]},
 	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Afternoon! Good afternoon! I've only ever read about those."], 15: ["I've made a fresh pot. The other one can finally go home."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from Tulsa. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
 	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked around my shed. It could've walked on it. It went around."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
@@ -598,7 +598,7 @@ const TALK := {
 	"Reggie": {13: ["One hears that it's wearing a hat. At last. Somebody one can talk to."], 14: ["It raised its hat to me. I raised mine. I've never been so outdone in my life. I was thrilled."], 15: ["White tie. With slippers. I believe that's correct."]},
 	"Vera": {13: ["\"And from a long way down the road, somebody was singing.\" I wrote that yesterday."], 14: ["I wrote \"The End\". It looked at me. I crossed out \"The\"."], 15: ["I don't know what happens next. I don't know! Oh, I'd forgotten what this was like!"]},
 	"Dotty": {13: ["The sheep's packed a bag, dear. It's got a toothbrush in it."], 14: ["Stay up late, dear? Tonight? I've had a nap specially. I've had four."], 15: ["I've been asleep for the good bit all my life. I'm going to be asleep for this one too. But on purpose."]},
-	"Imani": {13: ["It's got a laugh, the one that's coming! You can hear it! It's about a mile wide!"], 14: ["I told it the one about the big fellow. It said, \"I KNOW him.\" HA! It said it KNEW him!"], 15: ["I'm not going to laugh. It's a solemn... don't look at me. Look at the goose. It's got a nightcap."]},
+	"Imani": {13: ["It's got a laugh, the one that's coming! You can hear it! It's about a mile wide!"], 14: ["I told it the one about the big fellow. It said, \"I KNOW him.\" HA! It said it knew him!"], 15: ["I'm not going to laugh. It's a solemn... don't look at me. Look at the goose. It's got a nightcap."]},
 	"Sol": {13: ["(whispering) They've all lined up along the road. Every pillow in the county. They're facing east."], 14: ["(whispering) There was one asleep in the hatband. It's got its foot over its face. I'm never going to be this happy again. I said that on Friday."], 15: ["(whispering) We've got one each, tonight. Nobody asked them. They just came."]},
 	"Burt": {13: ["I was asked to complain about the noise. I said, what noise? That's somebody coming home."], 14: ["It stepped on my car. It left a note. I've had it laminated."], 15: ["I've brought my own pillow. I'm not saying there's anything wrong with yours. I'm sharing."]},
 	"Cal": {13: ["Zzz."], 14: ["Zzz. (He's smiling.)"], 15: ["Zzz. Told you. Zzz."]}}

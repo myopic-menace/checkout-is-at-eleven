@@ -237,7 +237,7 @@ func over() -> void:
 	Record.save()
 	g._leave_place()
 	var page := Done.new({"rows": [["Again", func() -> void: begin(date)], ["Another day", func() -> void: g.close_top(); calendar(date)], ["To the title", _home]], "back": _home,
-		"score": score, "was": was, "towels": t, "lines": [], "key": q.key, "name": _name(q)})
+		"score": score, "was": was, "towels": t, "lines": [["For your jar at the motel", "$%.2f" % ((t - had) * 2.0)]] if t > had else [], "key": q.key, "name": _name(q)})
 	page.robot = g.robot != null
 	g.ui.over.add_child(page)
 	Sound.music("title")
@@ -270,7 +270,7 @@ func pay() -> void:
 	if tips <= 0.0 or on(): return
 	owed["tips"] = 0.0
 	Record.save()
-	g.tip(tips)
+	g.tip(tips, "For the dream of the day.")
 	G.save()
 
 
@@ -310,6 +310,8 @@ class Calendar extends Mini:
 		var d := Time.get_date_dict_from_unix_time(n * 86400)
 		return 31 if d.month in [1, 3, 5, 7, 8, 10, 12] else 30 if d.month != 2 else 29 if int(d.year) % 4 == 0 else 28
 
+	func turn_(way: int) -> Rect2: return Rect2(box().position + Vector2(540 if way > 0 else 490, 26), Vector2(44, 40)) # another month, for a mouse
+
 	func play_() -> Rect2: return Rect2(box().position + Vector2(650, 520), Vector2(440, 50))
 
 	func carries(_way: String) -> bool: return true
@@ -328,6 +330,8 @@ class Calendar extends Mini:
 			day._home()
 		elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 			if play_().has_point(e.position): _play()
+			if turn_(1).has_point(e.position): go(first() + long() - n)
+			elif turn_(-1).has_point(e.position): go(first() - 1 - n)
 			for i in long():
 				if cell(i).has_point(e.position): go(first() + i - n)
 		elif e.is_action_pressed("g_use"): _play()
@@ -347,6 +351,7 @@ class Calendar extends Mini:
 		draw_rect(a, UI.LINE, false, 2)
 		var d := Time.get_date_dict_from_unix_time(n * 86400)
 		text(a.position + Vector2(30, 56), "%s %d" % [MONTHS[d.month - 1], d.year], 34, UI.PINK, Kit.neon)
+		for q_: Array in [[-1, "<"], [1, ">"]]: middle(turn_(q_[0]).get_center() + Vector2(0, 9), q_[1], 28, UI.TEAL, Kit.bold)
 		var days := Record.box("days")
 		for i in 7: middle(a.position + Vector2(68 + i * 82, 122), DAYS[i], 20, UI.DIM, Kit.bold)
 		for i in long():

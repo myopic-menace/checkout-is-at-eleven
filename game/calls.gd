@@ -29,7 +29,7 @@ const SAID := {
 			["Theo", "So I stopped for a rest. I thought, who'd just pick up? And you did. Only I've never had a call that wasn't about something."]],
 		"What do people say?", ["\"What did you have for lunch?\"", "\"What's out of your window?\"", "\"You could just stay on.\""],
 		[[["Theo", "Soup."], ["You", "What kind?"], ["Theo", "...Nobody's ever asked me a follow-up."]],
-			[["Theo", "A wall. It's next door's."], ["Theo", "It's yellow. When did they do that? It's rather nice. I've lived here twelve years."]],
+			[["Theo", "A wall. It's the neighbors'."], ["Theo", "It's yellow. When did they do that? It's rather nice. I've lived here twelve years."]],
 			["You stay on. He stays on. You hear him stir a cup of tea. He hears the ice machine.", ["Theo", "I believe that's the best call I've ever had."]]],
 		[["Theo", "Well! I'll let you get on. That's a thing people say, isn't it? I've always wanted somebody to say it to."]]],
 	7: [[["Odette", "Don't shout. I'm in an airport."], ["You", "You canceled Lisbon."], ["Odette", "I did! I was so proud of myself that I came down here to tell somebody."],

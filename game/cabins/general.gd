@@ -182,7 +182,7 @@ func _marching(dt: float) -> bool:
 func _there(_id: String) -> void:
 	put_right("walk")
 	g.cam(Vector3(59, 1, 37), 14.0)
-	await g.talk([["The Baker", "Ne... Oh. It's YOU."], ["The General", "Good afternoon, madam. I'll have one of those, please."], ["The Baker", "One of which, sir?"], "He looks at his hand. He looks at it for quite a time.", ["The General", "The one with the cherry."], ["The Baker", "That'll be four cents."]])
+	await g.talk([["The Baker", "Ne... Oh. It's you."], ["The General", "Good afternoon, madam. I'll have one of those, please."], ["The Baker", "One of which, sir?"], "He looks at his hand. He looks at it for quite a time.", ["The General", "The one with the cherry."], ["The Baker", "That'll be four cents."]])
 	var i := await g.ask("The General", "I'm bronze. I don't have any pockets.", ["Pay the four cents", "\"He's paid. He's been standing there a hundred years.\"", "\"Try the hat.\""])
 	await g.talk([["The Baker", ["Ooh, that's old money. That's lovely.", "He has, hasn't he. On the house, sir. On the whole street.", "There's four pennies in it! And an egg."][i]]])
 	Sound.play("munch")

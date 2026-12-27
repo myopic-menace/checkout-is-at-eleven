@@ -383,7 +383,7 @@ func show_goal() -> void:
 var _near := "" # where that is, for whoever's got the arrow off
 
 func _by() -> String:
-	if Settings.get("arrow") != false or G.place != "town" or town.p == null or now.get("hide", false): return ""
+	if Settings.get("arrow") != false or G.place != "town" or town.p == null or now.get("hide", false) or now.get("told", false): return "" # or it's said so already
 	var l := targets(now).filter(wants)
 	return town.address_of(l[0]) + "." if l.size() == 1 and town.p.things.has(l[0]) else ""
 

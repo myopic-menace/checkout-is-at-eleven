@@ -676,6 +676,7 @@ class Horn extends Mini:
 		bye = 0.9 if not robot else 0.01
 
 	func step(dt: float) -> void:
+		Sound.aside(1.0, 0.3) # you're listening
 		wrong = maxf(0.0, wrong - dt)
 		for q: Array in puffs:
 			q[0].y -= dt * 26.0

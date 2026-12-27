@@ -41,6 +41,11 @@ var s: Story
 var _put := {} # which mats are out, and what they looked like when they were
 
 
+## What there is to see of everybody's mail without being nosy. No. 1 first.
+const BOXES := ["This one's Walt's. The hinge has been mended. So has the mend.", "This one's Doris's. There's a sock in it, with a stamp on.", "This one's Gil's. There's a price on it.", "There's nothing in it. It's a very hopeful sort of nothing.", "This one's Dr. Lindqvist's. There's a chart inside the lid. Letters, by day of the week.",
+	"This one's Kit's. You open it, and there's a smaller mailbox in it.", "This one's Maureen's. It's all catalogs. Somebody's circled a lampshade.", "There's dust all over it, and a clean patch the size of a letter."]
+
+
 ## Two lines on a mat, in one.
 static func says(i: int) -> String: return String(MATS[i][2]).replace("|", " ")
 func which(id: String) -> int: return MATS.find_custom(func(q: Array) -> bool: return q[0] == id)
@@ -71,16 +76,16 @@ func build(p: Place) -> void:
 	p.room("fire", "Fire station", 84, 52, 7, 5, Color("8a8a8a"), 7, Color("c8b8a0"), 13)
 	p.door(85, 57, 0, {"c": "e8e0d0", "lock": "shut", "id": "firehouse", "name": "The fire station", "look": "."})
 	p.window(87, 57, 0, 3)
-	t.add("hydrant", 83.2, 58.0, 0, {}, {"solid": true})
+	t.add("hydrant", 83.2, 58.0, 0, {}, {"id": "hydrant", "solid": true, "name": "The hydrant", "look": "It says TEST DAILY. Under that there's a list of days, with a nose print by most of them."})
 	# somewhere for whoever's small
-	for q: Array in [["swing", 42.6, 63.6, 0], ["slide", 45.4, 66.4, 90]]: p.put(q[0], q[1], q[2], q[3], {}, {"solid": true} if q[0] != "swing" else {"id": "swing", "name": "The swings", "look": "One of them's going. When you look, it slows down, as if it had been told."})
+	for q: Array in [["swing", 42.6, 63.6, 0], ["slide", 45.4, 66.4, 90]]: p.put(q[0], q[1], q[2], q[3], {}, {"solid": true})
 	t.add("sign", 2.4, 68.0, 20, {"t": "SCHOOL\n1/2 MILE", "w": 1.9, "h": 1.0}, {"id": "schoolsign", "name": "A sign", "solid": true, "look": "SCHOOL, HALF A MILE. A bell goes, a long way off. Somebody's late, and it isn't you."})
 	t.add("sign", 52.0, 68.4, 20, {"t": "HEM STREET", "w": 2.1, "h": 0.55}, {"solid": true})
 	for q: Array in [[13.6, 69.4], [32.6, 69.4], [47.4, 69.4], [62.4, 69.4], [82.4, 69.4]]: p.put("lamppost", q[0], q[1], 0, {}, {"solid": true})
 	for q: Array in [[24.0, 76.4, 1], [58.0, 76.8, 0], [90.0, 76.4, 2]]: t.add("pine", q[0], q[1], q[0] * 40, {"n": q[2]}, {"solid": true})
 	for i in 14: p.put("picket", 8.5 + i, 75.2, 0, {}, {"solid": true})
 	for i in 10: p.put("hedge", 66.5 + i, 75.4, 0, {}, {"solid": true})
-	p.put("car", 30.0, 71.0, 90, {"c": "7a9a5a"}, {"solid": true})
+	p.put("car", 30.0, 71.0, 90, {"c": "7a9a5a"}, {"id": "hemcar", "name": "A parked car", "look": "There's a note under the wiper. NICE PARKING, it says. You read it twice. They mean it."})
 
 
 func _house(p: Place, i: int) -> void:
@@ -100,7 +105,7 @@ func _house(p: Place, i: int) -> void:
 	var porch := s.town.add("m_porch", x + 3.5, TOP + 5.02, 0, {"t": str(i + 1), "c": q.c, "off": dark}, {})
 	if i == 3: _porch = porch
 	if i in [1, 5, 6]: s.town.add("m_winbox", x + 1.4, TOP + 5.02, 0, {"c": q.door}, {"s": 0.6})
-	p.put("mailbox", x + 5.4, TOP + 7.5, 0, {"c": q.door}, {"solid": true})
+	p.put("mailbox", x + 5.4, TOP + 7.5, 0, {"c": q.door}, {"id": "hembox%d" % i, "name": "%s's mailbox" % name_, "look": BOXES[i]})
 	if q.who != "" and i % 2 == 0: p.put("lawnchair", x + 0.8, TOP + 6.4, 160, {}, {"solid": true})
 	p.spots[id] = Vector3(x + 3.5, 0, TOP + 7.2)
 

@@ -115,7 +115,7 @@ const LOST := {
 static func what_for(id: String) -> String:
 	if LOST.has(id): return "%s's. Give it back." % LOST[id][0]
 	if id in SOCKS: return "For Doris, in the laundry."
-	if id in SOAPS: return "One of six. The set's worth a postcard."
+	if id in SOAPS: return "One of six." + (" The set's worth a postcard." if not CARDS.all(func(k: String) -> bool: return G.has(k)) else "")
 	return "Yours to keep."
 
 

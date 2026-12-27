@@ -501,6 +501,7 @@ class Choir extends Mini:
 		Sound.play("aah", -3.0, NOTE[i] * k)
 
 	func step(dt: float) -> void:
+		Sound.aside(1.0, 0.3) # you're listening
 		glow = maxf(0.0, glow - dt * 1.9)
 		wrong = maxf(0.0, wrong - dt * 1.4)
 		if ended or showing >= line.size(): return
