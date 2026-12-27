@@ -85,7 +85,7 @@ func begin() -> void:
 	G.tips = float(was.get("tips", 0.0))
 	G.keeps = was.get("keeps", []).filter(func(k: String) -> bool: return k in Keeps.CARDS or k in Keeps.SOAPS or k in Keeps.SOCKS or k.begins_with("globe_"))
 	for k: String in f: # the cart, what's on the floor of your room, and who's met whom
-		if k in ["cart", "shelf", "odd", "dusk", "window", "pairs", "bells", "made", "notes", "facts"] or k.begins_with("back_sock_"): G.flags[k] = f[k]
+		if k in ["cart", "paints", "shelf", "odd", "dusk", "window", "pairs", "bells", "made", "notes", "facts"] or k.begins_with("back_sock_"): G.flags[k] = f[k]
 	G.flags["again"] = int(f.get("again", 0)) + 1
 	G.step_id = s.steps[0].id
 	G.day = 1
