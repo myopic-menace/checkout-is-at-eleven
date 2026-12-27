@@ -20,6 +20,9 @@ var jumped := false # and so has somebody else
 var _n := 0
 
 
+func teach() -> Array: return ["The question's along the top. The answers come up on the board, one at a time.", "Press {use} when the right one's up. Press for a wrong one, and you're out of it for a bit.", "First to three."]
+
+
 func begin() -> void:
 	left = o.asked.duplicate()
 	left.shuffle()

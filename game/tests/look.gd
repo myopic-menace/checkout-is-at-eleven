@@ -5,6 +5,7 @@ extends Node
 
 
 func _ready() -> void:
+	Howto.told = true
 	if get_parent() != get_tree().root: return # tests/looks.gd only wants somebody to open the pages
 	var g: Game = load("res://main.tscn").instantiate()
 	add_child(g)
@@ -376,6 +377,7 @@ func _open(g: Game, what: String) -> void:
 			(g.game_on as Small.Swing).k = 0.62
 			(g.game_on as Small.Swing).turn = 0.1
 			for k in 60: await get_tree().process_frame
+		"howto", "howto2": g.ui.over.add_child(Howto.new((Works.Rush.new({}) if what == "howto" else Small3.Stoke.new({})).teach()))
 		"carry": g.play(Small3.Carry.new({"head": "Don't chink", "n": 11, "to": "the heron"}))
 		"theory_water", "theory_pillow", "theory_chair":
 			g.play(Theory.new({"which": what.get_slice("_", 1)}))

@@ -213,6 +213,8 @@ class Stop extends Mini:
 	var said := ""
 	var _honk := 0.0
 
+	func teach() -> Array: return ["Two cars, one sign, and somebody very slow on the road.", "Left and right turns the sign. Hold it at one of them till the driver's found something to do.", "The other one creeps up while you're not looking, so keep changing over."]
+
 	func auto() -> void: end(1.0)
 	func best_yet() -> float: return maxf(0.3, 1.0 - hides * 0.12)
 

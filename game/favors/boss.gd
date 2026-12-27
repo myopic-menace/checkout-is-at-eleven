@@ -166,6 +166,8 @@ class Stamp extends Mini:
 	var next := 0.0
 	var own := 0 # how many times you've turned yourself down
 
+	func teach() -> Array: return ["They've each got something to ask. Left for no, right for yes. The bar's how long you've got before it's yes anyway."]
+
 	func begin() -> void: left = _long()
 	func auto() -> void: end(1.0)
 	func _long() -> float: return lerpf(9.0, 4.2, float(n) / ALL.size()) * Settings.by(1.5, 1.15)

@@ -83,6 +83,8 @@ class Roll extends Mini:
 	var _no := 0
 	var flick := 0.0
 
+	func teach() -> Array: return ["Put the photos in order, with the farthest off first. {move} to choose, {use} to put it down."]
+
 	func own_way() -> bool: return false
 	func auto() -> void: if flick <= 0.0: _pick(loose.find(n))
 

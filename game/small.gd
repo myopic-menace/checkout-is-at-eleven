@@ -22,6 +22,8 @@ class Bed extends Mini:
 	var _off := -1.0 # till one of the corners comes off again. There's always one
 	var _pinged := false
 
+	func teach() -> Array: return ["The arrow says which way a corner wants to go. Pull it that way: {move}."]
+
 	func party() -> Array: return ["feather", Color("fffaf0")]
 	func begin() -> void:
 		for i in 7: todo.append(randi() % 4 if i else 3)
@@ -110,6 +112,8 @@ class Stars extends Mini:
 	var gust := 0.0 # how much longer it's blowing. While it is, the tags are all the wrong way round
 	var next_gust := 1.6
 	var blow := 0.0 # and how hard, for the look of it
+
+	func teach() -> Array: return ["Pin the stars back in the order of their numbers. {move} goes to one, and {use} pins it.", "When the wind gets up, the numbers go. Wait for it to stop, or remember."]
 
 	func party() -> Array: return ["star", Color("ffe08a"), true]
 	func begin() -> void: at = o.stars.size() / 2
@@ -205,6 +209,8 @@ class Board extends Mini:
 	var hold := 0.0
 	var joined: Array = []
 
+	func teach() -> Array: return ["Read what they're calling about, and choose who it's for. {use} puts them through."]
+
 	func party() -> Array: return ["paper", Color("ffe08a")]
 	func auto() -> void:
 		if hold <= 0.0:
@@ -288,6 +294,8 @@ class Spot extends Mini:
 	var _a := 0.0 # how far through his walk he is
 	var _k := -1
 
+	func teach() -> Array: return ["Keep the light on him, wherever he goes, till the bar at the top's full. {move}, or the mouse."]
+
 	func party() -> Array: return ["star", Color("ffe8a0")]
 	func auto() -> void: light = him
 
@@ -342,6 +350,8 @@ class Sled extends Mini:
 	var _been := PackedVector2Array() # [how far across, how far down]
 	var _bits: Array = [] # snow in the air: [where, which way, how much of it's left]
 	const LONG := 100.0
+
+	func teach() -> Array: return ["Steer with {move}. Get the %s, and miss everything else." % str(o.get("what", "Mittens")).to_lower()]
 
 	func party() -> Array: return ["dot", Color("ffffff")]
 	func poor() -> float: return 0.3
@@ -399,7 +409,7 @@ class Sled extends Mini:
 		text(area.position + Vector2(24, 44), o.get("head", "Downhill"), 38, UI.PINK, Kit.neon)
 		text(area.position + Vector2(700, 42), "%s %d" % [o.get("what", "Mittens"), got], 26, UI.AMBER, Kit.bold)
 		bar(area.position + Vector2(360, 26), 300, gone / LONG, UI.TEAL)
-		var how := "Steer: %s" % Controls.key("move")
+		var how := "Get the %s, miss the rest: %s" % [str(o.get("what", "Mittens")).to_lower(), Controls.key("move")]
 		var w := Kit.bold.get_string_size(how, HORIZONTAL_ALIGNMENT_LEFT, -1, 21).x
 		draw_rect(Rect2(c - w / 2 - 14, low - 42, w + 28, 34), Color(1, 1, 1, 0.7))
 		middle(Vector2(c, low - 18), how, 21, Color("2a2444"), Kit.bold)
@@ -411,6 +421,8 @@ class Wheel extends Mini:
 	var pace := 5.0
 	var braked := false
 	var at := 0
+
+	func teach() -> Array: return ["{use} stops it. It takes its time about it."]
 
 	func auto() -> void: braked = true
 
@@ -458,6 +470,8 @@ class Choir extends Mini:
 	var slips := 0
 	var known := 0 # how much of it's the same as last time, where it grows
 	var from_ := 0
+
+	func teach() -> Array: return ["They sing one at a time, and whoever's singing lights up. Only watch.", "When they've stopped, it's your turn. Point at the same ones in the same order: {move}.", "It gets longer."]
 
 	func party() -> Array: return ["paper", Color("ffd0e0")]
 	func best_yet() -> float: return 1.0 / (1.0 + slips)
@@ -536,7 +550,7 @@ class Choir extends Mini:
 		var mine := showing >= line.size()
 		for i in line.size(): draw_circle(Vector2(c.x + (i - (line.size() - 1) / 2.0) * 30, c.y + 4), 9, UI.TEAL if mine and i < got else UI.AMBER if not mine and i <= showing else Color(UI.TEAL, 0.45) if i < known else Color(1, 1, 1, 0.2))
 		stand_out(Vector2(c.x, c.y - 24), "Ooh. Not quite. Listen again." if wrong > 0.0 or showing < -0.9 else "Now you" if mine else "You know this bit" if known > 0 and showing < known else "And now the new bit" if known > 0 else "Listen", 28, UI.PINK if wrong > 0.0 else UI.TEAL if mine else UI.AMBER, Kit.bold)
-		middle(Vector2(c.x, size.y - 34), "Round %d of %d.  Point at who's next: %s" % [mini(go + 1, o.rounds.size()), o.rounds.size(), Controls.key("move")], 21, UI.TEXT)
+		middle(Vector2(c.x, size.y - 34), "Round %d of %d.  Point at who sang, in order: %s" % [mini(go + 1, o.rounds.size()), o.rounds.size(), Controls.key("move")], 21, UI.TEXT)
 
 
 ## Pillows off a crane, one on top of another. `n` is how many. What hangs over's not a disaster: it's a pillow.
@@ -549,6 +563,8 @@ class Stack extends Mini:
 	var tumble: Array = [] # [where, how fast, tilt]
 	const W := 190.0
 	const H := 46.0
+
+	func teach() -> Array: return ["{use} lets go of the pillow. Get each one on top of the last, as straight as you can."]
 
 	func party() -> Array: return ["feather", Color("fffaf0")]
 	func poor() -> float: return 0.35
@@ -609,7 +625,7 @@ class Stack extends Mini:
 		text(area.position + Vector2(20, 38), o.get("head", "Best white"), 32, UI.PINK, Kit.neon)
 		text(area.position + Vector2(730, 37), "%d of %d" % [pile.size(), int(o.get("n", 7))], 26, UI.AMBER, Kit.bold)
 		draw_rect(Rect2(area.position.x + 2, area.end.y - 38, 876, 36), Color("1a1022"))
-		middle(Vector2(c, area.end.y - 13), "%s lets go.%s" % [Controls.key("use"), "" if lost == 0 else "  (It's only a pillow.)"], 21, UI.TEXT)
+		middle(Vector2(c, area.end.y - 13), "One on top of another, as straight as you can. %s lets go.%s" % [Controls.key("use"), "" if lost == 0 else "  (It's only a pillow.)"], 21, UI.TEXT)
 
 
 ## How hard to hit a ball, and a bit to one side or the other. `show` is told both each time they change, and draws where it'd go. The score's how hard.
@@ -617,6 +633,8 @@ class Swing extends Mini:
 	var k := 0.35
 	var turn := 0.0
 	var _shown := Vector2(-1, 0)
+
+	func teach() -> Array: return ["Up and down for how hard, left and right for which way. {use} hits it."]
 
 	func _input(e: InputEvent) -> void:
 		if ended: return

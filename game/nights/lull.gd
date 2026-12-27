@@ -12,6 +12,9 @@ var bad := 0.0
 var _had := -9.0 # the turn that's been counted already
 
 
+func teach() -> Array: return ["In it comes, and out it goes. Press {use} each time it stops, just as it turns around."]
+
+
 func begin() -> void: all = o.get("n", 7)
 
 
@@ -58,7 +61,7 @@ func _input(e: InputEvent) -> void:
 
 
 func _draw() -> void:
-	frame(o.get("head", "Slower"), "%s when it turns" % Controls.key("use") if not ended else "Shh.")
+	frame(o.get("head", "Slower"), "%s each time it stops, and turns around" % Controls.key("use") if not ended else "Shh.")
 	var a := Rect2(area.position + Vector2(30, 70), Vector2(820, 410))
 	RealSets6.shore(self, a)
 	var out := (1.0 - cos(phase)) / 2.0 # 0 is all the way in

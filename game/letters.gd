@@ -12,6 +12,9 @@ var said := ""
 var shown := 0.0
 
 
+func teach() -> Array: return ["Choose a letter, or one of the three buttons, with {move}, and {use} puts it up. It can say whatever you like."]
+
+
 func begin() -> void:
 	var given: String = o.get("words", "")
 	for ch: String in given:
@@ -129,4 +132,4 @@ func _draw() -> void:
 		if i == at: draw_rect(b.grow(3), UI.TEAL, false, 4.0)
 		if i < 22 and not gone: middle(Vector2(b.get_center().x, b.end.y - 17), BOX[i], 48, Color(["c8303a", "2a6a9a", "3a3040"][i % 3]), Kit.bold)
 		elif i >= 22: middle(Vector2(b.get_center().x, b.end.y - 16), ["Leave a gap", "Take one off", "That'll do"][i - 22], 23, UI.TEXT if i == at else UI.DIM)
-	middle(Vector2(c, area.end.y - 16), "Choose: %s   Put it up: %s" % [Controls.key("move"), Controls.key("use")], 21, UI.TEXT.lerp(UI.DIM, clampf(t - 6.0, 0.0, 1.0)))
+	middle(Vector2(c, area.end.y - 16), "It can say anything you like. Choose: %s   Put it up: %s" % [Controls.key("move"), Controls.key("use")], 21, UI.TEXT.lerp(UI.DIM, clampf(t - 6.0, 0.0, 1.0)))

@@ -202,6 +202,8 @@ class Awake extends Mini:
 	var sore := 0.0
 	var shut := 0.0
 
+	func teach() -> Array: return ["{use} opens your eyes again. Wait till they're nearly shut: too soon only makes them sore."]
+
 	func auto() -> void:
 		if open < 0.4: _up()
 

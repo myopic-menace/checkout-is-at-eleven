@@ -16,6 +16,9 @@ var shown := 0.0
 var _drag := false
 
 
+func teach() -> Array: return ["The counter tips, and the pies go with it. Get to whichever end they're sliding to: {move}."]
+
+
 func begin() -> void:
 	for i in 5: pies.append([-0.64 + i * 0.32, 0.0, 0.0, i])
 

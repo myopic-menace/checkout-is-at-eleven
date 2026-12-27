@@ -100,6 +100,8 @@ class Rock extends Mini:
 	var ignoring := 0.0 # how long you've not been wanting it
 	var fell := 0.0
 
+	func teach() -> Array: return ["{use} pushes the machine. Push while it's going away from you, and it goes farther each time.", "Push while it's coming back, and you've stopped it."]
+
 	func auto() -> void: end(1.0)
 
 	func _input(e: InputEvent) -> void:
@@ -156,7 +158,7 @@ class Rock extends Mini:
 				Sound.play("rustle", -4.0)
 
 	func _draw() -> void:
-		frame("A7", "%s: push, while it's going away from you." % Controls.key("use") if slips < 3 else "Don't want it.")
+		frame("A7", "Tip it a bit farther each time. %s: push, while it's going away from you." % Controls.key("use") if slips < 3 else "Don't want it.")
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		var foot := Vector2(r.position.x + 540, r.position.y + 376)
 		var over := clampf(a, -1.2, 1.2) * 0.17

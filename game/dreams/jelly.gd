@@ -197,9 +197,10 @@ func _caught(_id: String) -> void: await spring.settle()
 ## The whole canyon, in a stack, trying not to.
 class Wobbly extends Small2.Balance:
 	func sits() -> bool: return false
+	func teach() -> Array: return ["Keep it standing up. When it tips one way, lean the other: {move}. Little leans do it."]
 
 	func _draw() -> void:
-		frame(o.get("head", ""), "Lean the other way: %s" % Controls.key("move"))
+		frame(o.get("head", ""), "Keep it standing. When it tips, lean the other way: %s" % Controls.key("move"))
 		RealSets6.jelly(self, Rect2(area.position + Vector2(2, 62), Vector2(876, 436)))
 		bar(area.position + Vector2(560, 26), 280, gone, UI.TEAL)
 		if ouch > 0.0: stand_out(area.get_center() - Vector2(0, 120), "It's only jelly. It gets back up.", 26, UI.PINK, Kit.bold)
