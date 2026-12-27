@@ -200,7 +200,7 @@ func pressed(id: String) -> bool:
 ## A few words, in noodles. They come around, and you take the next one as it gets to the spoon.
 class Spell extends Mini:
 	const MANY := 9
-	const JUNK := "QZXJKQVB"
+	const JUNK := "QZJKQVB" # and no X: that one can't be cut out of this alphabet
 	var n := 0 # how many are out
 	var want := "" # all of them, without the gaps
 	var ring: Array = [] # what's going around
