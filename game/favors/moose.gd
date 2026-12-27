@@ -149,7 +149,7 @@ func pressed(id: String) -> bool:
 class Slide extends Mini:
 	const NOTES := [[2, 1.0], [3, 1.26], [1, 1.0], [2, 1.0], [4, 1.0], [1, 1.0], [3, 1.26], [1, 1.0], [2, 1.0], [4, 1.0], [6, 1.0]] # how far out, and which way she's got her lips
 	const FAR := 1.34 # where the last one really is
-	const COATS := ["ffd84a", "7a9a5a", "b8a0d8", "a8b8c8", "e8a0b0", "6a5648", "e87a6a"]
+	const HEADS := 7 # how many of them there are
 	var n := 0
 	var k := 0.0 # how far out it is, and 1 is as far as an arm goes
 	var on := 0.0 # how long it's been sat on
@@ -193,7 +193,7 @@ class Slide extends Mini:
 			loud = move_toward(loud, 0.0, dt * 0.8)
 			idle += fast
 			if idle > 3.0: end(1.0)
-		shut = move_toward(shut, float(n) / NOTES.size() * COATS.size(), dt * 1.4)
+		shut = move_toward(shut, float(n) / NOTES.size() * HEADS, dt * 1.4)
 		if _horn:
 			_horn.pitch_scale = NOTES[mini(n, NOTES.size() - 1)][1] * pow(2.0, -k / FAR * 0.5)
 			_horn.volume_db = linear_to_db(maxf(0.0001, loud * loud * 0.5 * Settings.sound * Settings.sound))
@@ -201,61 +201,15 @@ class Slide extends Mini:
 	func from_() -> Vector2: return Vector2(size.x * 0.3, size.y * 0.36)
 	func arm() -> float: return size.x * 0.44
 
-	func _head(c: Vector2, u: float, i: int) -> void:
-		var gone := clampf(shut - i, 0.0, 1.0)
-		var lean := gone * (0.42 if i % 2 else -0.42)
-		var up := Vector2(sin(lean), -cos(lean))
-		draw_circle(c + Vector2(0, 66) * u, 52 * u, Color(COATS[i]).darkened(0.3))
-		draw_rect(Rect2(c + Vector2(-52, 66) * u, Vector2(104, 60) * u), Color(COATS[i]).darkened(0.3))
-		var h := c + Vector2(0, 30) * u + up * 34 * u
-		draw_line(h + Vector2(-46, 26) * u, h + Vector2(46, 26) * u, Color("e8e4f4").darkened(0.15), 30 * u, true)
-		draw_circle(h, 35 * u, Color(["8a4a2a", "4a3a30", "d8d0d8", "2a1e18", "f0ece4", "6a5a4a", "c87838"][i]))
-		draw_circle(h + Vector2(0, 7) * u, 29 * u, Color(["f0c8a0", "a87048", "e8c0a0", "b07a50", "f0d0b8", "e0b090", "d8a080"][i]).darkened(0.12))
-		for side: float in [-1.0, 1.0]:
-			var eye := h + Vector2(side * 11, 5) * u
-			if gone > 0.6: draw_arc(eye, 6 * u, 0.2, PI - 0.2, 10, Color("241828"), 2.6 * u, true)
-			else:
-				draw_circle(eye, 6.5 * u, Color("fff8ec"))
-				draw_circle(eye + Vector2(0, -2) * u, 3.4 * u, Color("241828"))
-				if gone > 0.0 or shut > i - 1.0: draw_line(eye + Vector2(-7, -5 + gone * 5) * u, eye + Vector2(7, -5 + gone * 5) * u, Color("c89878"), 4 * u, true)
-		if gone >= 1.0: draw_string(Kit.title, h + Vector2(26, -30 - fmod(t * 14.0 + i * 9.0, 26.0)) * u, "z", HORIZONTAL_ALIGNMENT_LEFT, -1, int(26 * u), Color(1, 1, 1, 0.6))
-
 	func _draw() -> void:
 		var u := size.y / 800.0
-		draw_rect(Rect2(Vector2.ZERO, size), Color("120e28"))
-		for i in 70: draw_circle(Vector2(fposmod(i * 271.3, size.x), fposmod(i * 97.7, size.y * 0.6)), 1.0 + i % 3 * 0.6, Color(1, 0.95, 0.85, 0.25 + 0.2 * sin(t + i)))
-		draw_colored_polygon(PackedVector2Array([Vector2(0, size.y * 0.66), Vector2(size.x * 0.3, size.y * 0.58), Vector2(size.x * 0.62, size.y * 0.63), Vector2(size.x, size.y * 0.56), size, Vector2(0, size.y)]), Color("1e1a34"))
-		for i in 5: draw_circle(Vector2(size.x / 2, size.y * 1.02), (520.0 - i * 90.0) * u, Color(1.0, 0.6, 0.25, 0.035 * (1.0 - 0.6 * float(n) / NOTES.size())))
 		var a := from_()
-		var brass := Color("e8b040")
 		var out := a.x + 60 * u + k * arm()
-		# the bell, and the pipe that goes round behind
-		for y: float in [-26.0, 26.0]: draw_line(a + Vector2(-70, y) * u, Vector2(out, a.y + y * u), Color("f4d890"), 11 * u, true)
-		draw_arc(Vector2(out, a.y), 26 * u, -PI / 2, PI / 2, 20, brass, 14 * u, true)
-		draw_line(a + Vector2(-150, -26) * u, a + Vector2(60, -26) * u, brass, 17 * u, true)
-		draw_line(a + Vector2(-130, 26) * u, a + Vector2(60, 26) * u, brass, 17 * u, true)
-		draw_line(a + Vector2(-20, -26) * u, a + Vector2(-20, 26) * u, brass, 9 * u, true)
-		draw_arc(a + Vector2(-150, -58) * u, 32 * u, PI / 2, PI * 1.5, 24, brass, 17 * u, true)
-		draw_line(a + Vector2(-150, -90) * u, a + Vector2(70, -90) * u, brass, 17 * u, true)
+		var heads := []
+		for i in HEADS: heads.append(Vector2(size.x * (0.5 + (i - 3) * 0.135), size.y * (0.795 + 0.02 * (i % 2))))
 		var puff := 1.0 + loud * 0.05 * sin(t * 30.0) if n < NOTES.size() else 1.0
-		draw_colored_polygon(PackedVector2Array([a + Vector2(66, -99) * u, a + Vector2(150, -118) * u, a + Vector2(190, -90 - 66 * puff) * u, a + Vector2(190, -90 + 66 * puff) * u, a + Vector2(150, -62) * u, a + Vector2(66, -81) * u]), brass)
-		draw_set_transform(a + Vector2(190, -90) * u, 0.0, Vector2(0.24, 1.0))
-		draw_circle(Vector2.ZERO, 66 * u * puff, Color("8a5a1a"))
-		draw_arc(Vector2.ZERO, 66 * u * puff, 0, TAU, 40, Color("ffe0a0"), 8 * u, true)
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		# her
-		var h := a + Vector2(-206, 14) * u
-		draw_colored_polygon(PackedVector2Array([h + Vector2(-86, 190) * u, h + Vector2(-58, 62) * u, h + Vector2(46, 62) * u, h + Vector2(84, 190) * u]), Color("e8e4dc"))
-		draw_line(h + Vector2(-34, -14) * u, h + Vector2(-44, 78) * u, Color("d8d0c0").darkened(0.1), 44 * u, true)
-		draw_circle(h + Vector2(-4, -8) * u, 58 * u, Color("d8d0c0"))
-		draw_circle(h + Vector2(10, 4) * u, 46 * u, Color("f0c8ac"))
-		draw_circle(h + Vector2(38, 14) * u, (12 + 8 * loud) * u, Color("f0b8a0")) # there's a lot of breath in there
-		for q: float in [6.0, 34.0]:
-			if n >= NOTES.size(): draw_circle(h + Vector2(q, -8) * u, 6 * u, Color("241828"))
-			else: draw_arc(h + Vector2(q, -8) * u, 8 * u, 0.2, PI - 0.2, 10, Color("241828"), 3.4 * u, true)
-		draw_line(h + Vector2(20, 96) * u, a + Vector2(-20, 6) * u, Color("e8e4dc").darkened(0.1), 28 * u, true)
-		draw_circle(a + Vector2(-20, 4) * u, 17 * u, Color("f0c8ac"))
-		draw_line(h + Vector2(56, 24) * u, a + Vector2(-126, 26) * u, Color("b8bcc8"), 13 * u, true)
+		RealSets8.trombone(self, a, out, puff, heads)
+		for i in heads.size(): if shut >= i + 1.0: draw_string(Kit.title, heads[i] + Vector2(32, -36 - fmod(t * 14.0 + i * 9.0, 26.0)) * u, "z", HORIZONTAL_ALIGNMENT_LEFT, -1, int(26 * u), Color(1, 1, 1, 0.6))
 		# where it wants to be
 		if n < NOTES.size():
 			var x := a.x + 60 * u + want() * arm()
@@ -264,11 +218,5 @@ class Slide extends Mini:
 				draw_line(Vector2(x + 26 * u, a.y - 66 * u), Vector2(x + 26 * u, a.y + 66 * u), Color(c, 0.75), 5 * u, true)
 			draw_arc(Vector2(minf(x + 26 * u, size.x - 60), a.y + 96 * u), 17 * u, -PI / 2, -PI / 2 + TAU * clampf(on / (0.62 if not last() else 2.2), 0.0, 1.0), 28, c, 8 * u, true)
 			draw_arc(Vector2(minf(x + 26 * u, size.x - 60), a.y + 96 * u), 17 * u, 0, TAU, 28, Color(c, 0.3), 3 * u, true)
-		# you, on the other end of it
-		var hand := Vector2(out + 24 * u, a.y)
-		draw_line(hand, hand + Vector2(150, 190) * u, Color("3a9a8a"), 40 * u, true)
-		draw_circle(hand, 23 * u, Color("e4b890"))
-		for i in 4: draw_line(hand + Vector2(-16, -14 + i * 9) * u, hand + Vector2(6, -15 + i * 9) * u, Color("c89878"), 6 * u, true)
-		for i in COATS.size(): _head(Vector2(size.x * (0.5 + (i - 3) * 0.135), size.y * (0.795 + 0.02 * (i % 2))), u, i)
 		draw_rect(Rect2(size.x / 2 - 330, 26, 660, 54), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(size.x / 2, 61), "..." if n >= NOTES.size() else "%s: hold it at the line." % Controls.key("move") if n < 2 else "This is as far as she's ever been." if n == NOTES.size() - 2 else "The last one. It's further than that." if last() and k < 0.96 else "Further." if last() and k < 1.16 else "There's more arm than that." if last() and not near() else "There. Hold it there." if last() else "Somebody's yawned." if n < 5 else "Don't stop.", 27, UI.TEXT)

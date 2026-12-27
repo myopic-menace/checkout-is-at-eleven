@@ -100,50 +100,53 @@ class Far extends Mini:
 		if count >= 50.0: other = minf(3.4, other + dt * (1.0 if not robot else 9.0))
 		if other >= 3.4: end(1.0)
 
-	func _hand(at: Vector2, k: float, c: Color, a: float) -> void:
+	func _hand(at: Vector2, k: float, a: float) -> void:
 		var arm := Vector2.from_angle(-PI / 2 + a)
-		draw_line(at, at + arm * k, c, k * 0.26, true)
-		draw_circle(at + arm * k * 1.12, k * 0.24, c)
-		for i in 4: draw_line(at + arm * k * 1.12, at + arm * k * 1.2 + arm.rotated(-0.5 + i * 0.33) * k * 0.34, c, k * 0.09, true)
+		var skin := Small3.own("skin")
+		var top := Small3.own("top")
+		draw_line(at, at + arm * k * 0.86, top.darkened(0.3), k * 0.34, true)
+		draw_line(at + arm.orthogonal() * k * 0.03, at + arm * k * 0.86 + arm.orthogonal() * k * 0.03, top, k * 0.24, true)
+		for pass_ in 2: # the edge of it, and then it
+			var c := skin.darkened(0.3) if pass_ == 0 else skin
+			var more := k * 0.03 * (1 - pass_)
+			draw_line(at + arm * k * 0.84, at + arm * k * 1.1, c, k * 0.18 + more * 2, true)
+			for i in 4:
+				var tip := at + arm * k * 1.2 + arm.rotated(-0.5 + i * 0.33) * k * 0.34
+				draw_line(at + arm * k * 1.12, tip, c, k * 0.1 + more * 2, true)
+				draw_circle(tip, k * 0.05 + more, c, true, -1.0, true)
+			draw_line(at + arm * k * 1.05, at + arm * k * 1.2 - arm.orthogonal() * k * 0.34, c, k * 0.1 + more * 2, true)
+			draw_circle(at + arm * k * 1.12, k * 0.21 + more, c, true, -1.0, true)
+
+	## Everything that isn't in one or the other of them.
+	func _round(both: Array[Vector2], r: float) -> void:
+		var up := PackedVector2Array([Vector2.ZERO])
+		var down := PackedVector2Array([Vector2(0, size.y)])
+		var x0 := both[0].x - r
+		var x1 := both[1].x + r
+		for i in 129:
+			var x := lerpf(x0, x1, i / 128.0)
+			var h := 0.0
+			for q: Vector2 in both: h = maxf(h, sqrt(maxf(0.0, r * r - (x - q.x) * (x - q.x))))
+			up.append(Vector2(x, both[0].y - h + 0.5))
+			down.append(Vector2(x, both[0].y + h - 0.5))
+		up.append(Vector2(size.x, both[0].y))
+		down.append(Vector2(size.x, both[0].y))
+		up.append(Vector2(size.x, 0))
+		down.append(size)
+		up.insert(1, Vector2(0, both[0].y))
+		down.insert(1, Vector2(0, both[0].y))
+		for l: PackedVector2Array in [up, down]: draw_colored_polygon(l, Color("08060c"))
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("08060c"))
 		var c := size / 2 + Vector2(0, -6)
 		var r := minf(size.y * 0.38, size.x * 0.24)
 		var both: Array[Vector2] = [c - Vector2(r * 0.62, 0), c + Vector2(r * 0.62, 0)]
-		for q: Vector2 in both: draw_circle(q, r, Color("1c2450"), true, -1.0, true)
-		var inside := func(p: Vector2, pad := 6.0) -> bool: return both.any(func(q: Vector2) -> bool: return p.distance_to(q) < r - pad)
-		for i in 90:
-			var p := c + Vector2(fposmod(sin(i * 12.99) * 4375.5, 1.0) * r * 3.2 - r * 1.6, fposmod(sin(i * 78.23) * 9631.1, 1.0) * r * 1.3 - r)
-			if inside.call(p): draw_circle(p, 1.0 + i % 3 * 0.7, Color(1, 0.95, 0.85, 0.35 + 0.35 * sin(t * 2.0 + i)))
-		# a long way behind
-		var far := c + Vector2(r * 0.78, r * 0.52)
-		var rise := smoothstep(0.0, 1.0, other / 1.3)
-		for j in 2 if o.get("late", false) else 1:
-			var at := far + Vector2(j * r * 0.42, r * 0.05 * j)
-			if other > 0.0: _hand(at + Vector2(0, (1.0 - rise) * r * 0.9), r * 0.6, Color("0e1230"), sin(t * 2.2 + j) * 0.24 * rise)
-		# hills, cut to the shape of the glass
-		for q: Array in [[0.34, "10153a", 0.05, 3.0], [0.46, "0a0c24", 0.03, 5.0]]:
-			for i in int(r * 3.3 / 3.0):
-				var x := c.x - r * 1.65 + i * 3.0
-				var top: float = c.y + r * (q[0] - (0.3 if absf(x - c.x + r * 0.62) < r * 0.52 and q[0] > 0.4 else 0.0) + sin(i * 0.02 * q[3]) * q[2])
-				var low := -INF
-				for m: Vector2 in both: if absf(x - m.x) < r: low = maxf(low, m.y + sqrt(r * r - (x - m.x) * (x - m.x)))
-				if low > top: draw_line(Vector2(x, top), Vector2(x, low), Color(q[1]), 3.4)
-		# her
-		var f := c + Vector2(-r * 0.62, r * 0.155)
-		var k := r * 0.075
-		draw_line(f, f - Vector2(0, k * 1.9), Color("e8a040"), k * 0.9, true)
-		draw_circle(f - Vector2(0, k * 2.6), k * 0.62, Color("e8b890"))
-		for side: float in [-1.0, 1.0]:
-			var a := side * (0.5 + sin(t * 11.0) * 0.35 if hers > 0.0 else 2.3)
-			var hand := f - Vector2(-side * k * 0.4, k * 1.7) + Vector2.from_angle(-PI / 2 + a) * k * 2.1
-			draw_line(f - Vector2(-side * k * 0.4, k * 1.7), hand, Color("e8a040"), k * 0.4, true)
-			draw_circle(hand, k * 0.62, Color("ff3a40"))
+		RealSets8.way_off(self, c, r, smoothstep(0.0, 1.0, other / 1.3))
+		_round(both, r)
 		var open_ := acos(0.62)
 		draw_arc(both[0], r + 3, open_, TAU - open_, 64, Color("2a2034"), 9.0, true)
 		draw_arc(both[1], r + 3, open_ - PI, PI - open_, 64, Color("2a2034"), 9.0, true)
 		# you
-		if up > 0.0: _hand(Vector2(c.x + r * 0.1, size.y * 0.97), size.y * 0.13, Color("3a9a8a"), sin(t * 15.0) * 0.4)
+		if up > 0.0: _hand(Vector2(c.x + r * 0.1, size.y * 0.97), size.y * 0.13, sin(t * 15.0) * 0.4)
 		draw_rect(Rect2(size.x / 2 - 330, 26, 660, 54), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(size.x / 2, 61), "There she is. %s to wave." % Controls.key("use") if waves == 0 else "She's seen you!" if waves < 3 else "She's counting. %d." % int(count) if count < 50.0 else "Fifty.", 27, UI.TEXT)

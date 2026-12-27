@@ -270,40 +270,11 @@ class Spell extends Mini:
 		if robot: dip = 0.0
 		_see_to_it()
 
-	## Not words, so nobody minds what they float past.
-	func _noodle(at: Vector2, c: String, px: int, col: Color) -> void: draw_string(Kit.title, at - Vector2(Kit.title.get_string_size(c, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, 0), c, HORIZONTAL_ALIGNMENT_LEFT, -1, px, col)
-
 	func _draw() -> void:
 		var u := size.y / 800.0
-		draw_rect(Rect2(Vector2.ZERO, size), Color("7a2a2a"))
-		for i in 24: for j in 14: if (i + j) % 2: draw_rect(Rect2(Vector2(i, j) * size.x / 24.0, Vector2.ONE * size.x / 24.0), Color("8e3a36"))
 		var c := Vector2(size.x / 2, size.y * 0.575)
 		var r := 262.0 * u
-		draw_circle(c + Vector2(0, 14) * u, r * 1.2, Color(0, 0, 0, 0.25), true, -1.0, true)
-		draw_circle(c, r * 1.16, Color("f4ead8"), true, -1.0, true)
-		draw_arc(c, r * 1.12, 0, TAU, 72, Color("3a7a90"), 7 * u, true)
-		draw_circle(c, r, Color("e8dcc4"), true, -1.0, true)
-		draw_circle(c, r * 0.96, Color("d8762e"), true, -1.0, true)
-		draw_arc(c, r * 0.7, 2.6 + sin(t * 0.4) * 0.2, 4.4 + sin(t * 0.4) * 0.2, 30, Color(1, 0.8, 0.5, 0.25), 20 * u, true)
-		for i in 16: # peas, and whatever that is
-			var q := c + Vector2.from_angle(i * 2.4 + spin * 0.4) * r * (0.1 + 0.33 * fposmod(i * 0.618, 1.0))
-			draw_circle(q, (8 + i % 3 * 3) * u, [Color("7aa84a"), Color("f0a040"), Color("c85a2a")][i % 3], true, -1.0, true)
-		# the spoon comes in from your side
-		var at := c + Vector2(0, r * 0.76)
-		var low := Vector2(0, -7 * u * dip / 0.34)
-		draw_line(at + Vector2(0, 40) * u + low, at + Vector2(30, 330) * u + low, Color("a8b0b8"), 20 * u, true)
-		draw_set_transform(at + low, 0.0, Vector2(0.86, 1.0))
-		draw_circle(Vector2.ZERO, 58 * u, Color("c8d0d8"), true, -1.0, true)
-		draw_circle(Vector2.ZERO, 48 * u, Color("e08a40"), true, -1.0, true)
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
-		var here := _at_spoon()
-		for i in MANY:
-			var a := PI / 2 - _ang(i)
-			var q := c + Vector2.from_angle(a) * r * 0.76 + Vector2(0, sin(t * 1.7 + i) * 4 * u)
-			var right: bool = ring[i] == _next()
-			var px := int((66 if i == here else 54) * u)
-			_noodle(q + Vector2(2, px * 0.36 + 3), ring[i], px, Color(0.35, 0.12, 0.05, 0.6))
-			_noodle(q + Vector2(0, px * 0.36), ring[i], px, Color("fff6d0") if right else Color("f0d8a0").darkened(0.08))
+		RealSets8.soup(self, c, r)
 		# what it says so far
 		var words := String(o.say)
 		var w := 46.0 * u

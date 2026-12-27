@@ -17,15 +17,15 @@ var parts := {} # whatever the game wants to find again
 var mid := Vector2.ZERO # where on the page the middle of root is, from the middle of the picture
 
 
-## This page's own place. `build` is given it, the first time.
-static func of(m: Mini, tilt: float, dot: float, build: Callable) -> Real:
-	if m.has_meta("real"): return m.get_meta("real")
+## This page's own place. `build` is given it, the first time. One with more than the one place calls the others something else.
+static func of(m: Mini, tilt: float, dot: float, build: Callable, called := "real") -> Real:
+	if m.has_meta(called): return m.get_meta(called)
 	var r := Real.new()
 	r.page = m
 	r.unit = dot
 	r.sn = sin(deg_to_rad(tilt))
 	r.cs = cos(deg_to_rad(tilt))
-	m.set_meta("real", r)
+	m.set_meta(called, r)
 	m.add_child(r)
 	m.move_child(r, 0)
 	r._light(tilt)

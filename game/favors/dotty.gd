@@ -162,23 +162,15 @@ class Cards extends Mini:
 		for i in 3: text(Vector2(q.position.x + q.size.x * 0.64, q.position.y + h * (0.5 + i * 0.1)), to[i], int(h * 0.052), ink, Kit.bold)
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("8a8078"))
-		for i in 7: draw_line(Vector2(size.x * (i / 6.0), 0), Vector2(size.x * (i / 6.0 - 0.12), size.y), Color("7a7068"), 4.0)
 		var h := minf(size.y * 0.58, size.x * 0.4)
 		var full := Vector2(h * 1.55, h)
 		var c := Vector2(size.x / 2, size.y * 0.52)
 		var gone := mini(int(rest * 11.0), MANY - TOWNS.size())
-		for i in range(5, 0, -1): if i * 5 < MANY - n - gone + 4: draw_rect(Rect2(c - full / 2 + Vector2(i * 5, i * 5), full), Color("f0e4cc").darkened(0.06 * (i % 2 + 1)))
-		if rest > 0.0:
-			_behind(Rect2(c - full / 2, full), "")
-			for i in 3: # on their way over
-				var k := fposmod(rest * 3.6 + i / 3.0, 1.0)
-				if rest < 2.5: draw_colored_polygon(PackedVector2Array([c + Vector2(-full.x / 2, -full.y / 2), c + Vector2(full.x / 2, -full.y / 2), c + Vector2(full.x * (0.5 + 0.1 * sin(k * PI)), full.y * (0.5 - k)), c + Vector2(-full.x * (0.5 + 0.1 * sin(k * PI)), full.y * (0.5 - k))]), Color("fff6e4").darkened(0.12 * k))
-		else:
-			var w := full.x * absf(cos((1.0 - turn) * PI / 2.0))
-			var q := Rect2(c.x - w / 2, c.y - full.y / 2, w, full.y)
-			if turn < 0.98: draw_rect(q, Color("fff6e4").darkened(0.1 * (1.0 - turn)))
-			elif back: _behind(q, TOWNS[n][1])
+		RealSets8.cards(self, c, full, clampi(ceili((MANY - n - gone + 3) / 5.0), 1, 6), turn if rest <= 0.0 else 1.0, rest)
+		var q := Rect2(c - full / 2, full)
+		if rest > 2.5: _behind(q, "")
+		elif rest <= 0.0 and turn >= 1.0:
+			if back: _behind(q, TOWNS[n][1])
 			else: _front(q)
 		draw_rect(Rect2(size.x / 2 - 330, 26, 660, 50), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(size.x / 2, 60), "And another twenty-seven." if rest > 0.0 else "%s to turn it over." % Controls.key("use") if not back else "%s for the next one." % Controls.key("use") if n < TOWNS.size() - 1 else "%s for the rest of them." % Controls.key("use"), 26, UI.TEXT)

@@ -221,14 +221,10 @@ class Beam extends Mini:
 
 	func _draw() -> void:
 		draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.02, 0.06, 0.88))
-		draw_rect(area, Color("0c0c26"))
 		var q0 := area.position
-		for i in 90: # wheat
-			var x := fmod(i * 97.3, 870.0) + 5
-			var y := 60 + fmod(i * 53.9, 400.0)
-			draw_line(q0 + Vector2(x, y), q0 + Vector2(x + 3 + sin(t + i) * 2, y - 13), Color("2a2a52"), 2)
 		var f := foot()
 		var wide := Settings.by(0.2, 0.145)
+		RealSets8.beam(self, area, wide)
 		for k in 3:
 			var w := wide * (1.0 - k * 0.24)
 			draw_colored_polygon(PackedVector2Array([f + Vector2(0, -46), f + Vector2.from_angle(way - w) * 440, f + Vector2.from_angle(way + w) * 440]), Color(1.0, 0.9, 0.6, 0.12))
@@ -236,15 +232,7 @@ class Beam extends Mini:
 			if q.home or q.far > 1.0: continue
 			var p := at(q)
 			var on := absf(way - q.a) < wide
-			var c := Color("fff4dc") if on else Color("5a5a86")
-			var bob := Vector2(0, sin(t * 3.0 + q.a * 5.0) * 3)
-			draw_colored_polygon(PackedVector2Array([p + bob + Vector2(-24, -8), p + bob + Vector2(24, -8), p + bob + Vector2(13, 9), p + bob + Vector2(-13, 9)]), c)
-			draw_colored_polygon(PackedVector2Array([p + bob + Vector2(0, -34), p + bob + Vector2(0, -10), p + bob + Vector2(18, -10)]), Color("ff8a5a") if on else c.darkened(0.2))
 			if q.lost > 7.0 and not on: middle(p + Vector2(0, -42), "?", 26, UI.AMBER, Kit.title)
-		for i in home: draw_circle(f + Vector2(-120 + i * 48, 48), 7, UI.AMBER)
-		draw_colored_polygon(PackedVector2Array([f + Vector2(-20, 40), f + Vector2(-13, -34), f + Vector2(13, -34), f + Vector2(20, 40)]), Color("f4ecdc"))
-		for i in 3: draw_rect(Rect2(f + Vector2(-17 + i * 1.5, 22 - i * 24), Vector2(34 - i * 3, 11)), Color("d83a3a"))
-		draw_circle(f + Vector2(0, -46), 14, Color("ffe08a"))
 		draw_rect(area, UI.LINE, false, 2)
 		text(q0 + Vector2(24, 48), "Bring them in", 42, UI.PINK, Kit.neon)
 		text(q0 + Vector2(720, 44), "%d of %d home" % [home, ALL], 24, UI.AMBER, Kit.bold)

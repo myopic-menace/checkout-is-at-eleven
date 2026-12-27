@@ -30,7 +30,7 @@ const DESK := 0.0085
 static func desk(m: Mini, r: Rect2, paper: Vector2) -> void:
 	var real := Real.of(m, 20.0, DESK, _desk)
 	var mid := r.position + Vector2(438, 218)
-	real.parts.paper.position = real.on_wall(paper - mid, 1.5)
+	real.parts.paper.position = real.on_wall(paper - mid, 4.15)
 	var pink: bool = m.mine()
 	real.parts.band0.visible = not pink
 	real.parts.band1.visible = pink
@@ -227,7 +227,7 @@ static func _course(real: Real, h: Dictionary, from: Vector2) -> Node3D:
 		for j in 3: k.bar(p + Vector3(j * 0.03, 0, 0), p + Vector3(j * 0.06 - 0.03, 0.14 + 0.04 * (j % 2), 0), 0.016, Color("7a8e40"), 0, 0, 4, 0.003)
 	if low < 380.0: # that's the edge of town, that is
 		RealSets2._backdrop(real, Vector2(900, 500), Color("1c1430"), Color("3a2a5a"), -3.0, 0.6)
-		k.box(Vector3(0, -1.2, b.z - 0.3), Vector3(9.6, 1.6, 0.6), Color("b85c3a"), 13)
+		k.box(Vector3(0, -0.75, b.z - 0.3), Vector3(9.6, 0.7, 0.6), Color("b85c3a"), 13)
 		for i in 22: k.ball(Vector3(-4.6 + i * 0.44, -0.12, b.z), Vector3(0.28, 0.12 + 0.06 * (i % 3), 0.09), Color("c8643a").darkened(0.06 * (i % 3)), 0, 0, 5, 8)
 		for i in 40: k.ball(real.at(Vector2(scatter(i, 12.99) * 860 - 430, 120 + scatter(i, 78.2) * 96), -1.8), Vector3.ONE * (0.012 + 0.008 * (i % 3)), Color("fff0d8"), 0, 0.8, 4, 6)
 	for q: Array in h.in:
@@ -281,8 +281,8 @@ const GRASS := 0.009
 static func wires(m: Mini, r: Rect2, lines: Array, inks: Array, from: Vector2) -> void:
 	var real := Real.of(m, 60.0, GRASS, _yard)
 	var mid := r.position + Vector2(438, 218)
-	if real.parts.get("now", -1) != m.n: # it's all been dealt again
-		real.parts["now"] = m.n
+	if real.parts.get("now") != [m.n, m.area]: # it's all been dealt again
+		real.parts["now"] = [m.n, m.area]
 		var k := Kit.Mesher.new()
 		for w in lines.size():
 			var was := Vector3.ZERO
@@ -365,7 +365,7 @@ static func crossing(m: Mini, r: Rect2, y: float) -> void:
 		var now: int = int(q.n) % m.DOING.size()
 		for j in 5: real.parts["out%d%d" % [i, j]].visible = q.calm > 0.0 and j == now
 		var it: Node3D = real.parts["out%d%d" % [i, now]]
-		it.position.y = 0.95 + 0.04 * sin(m.t * (7.0 if now == 3 else 2.0)) + (fmod(m.t, 1.6) * 0.18 if now == 2 else 0.0)
+		it.position.y = 1.08 + 0.04 * sin(m.t * (7.0 if now == 3 else 2.0)) + (fmod(m.t, 1.6) * 0.18 if now == 2 else 0.0)
 		it.rotation.z = sin(m.t * (7.0 if now == 3 else 1.5)) * 0.12
 	var in_: bool = m.hid > 0.0
 	var at := real.at(Vector2(0, y + 14) - Vector2(0, mid.y))
@@ -394,7 +394,7 @@ static func _road(real: Real) -> void:
 	real.parts.env.ambient_light_color = Color("b0a8a8")
 	var z := func(y: float) -> float: return real.at(Vector2(0, y - 218)).z
 	var k := Kit.Mesher.new().box(Vector3(0, -0.07, 0), Vector3(12, 0.1, 10), Color("c0a052"), 6)
-	k.box(Vector3(0, -0.05, (z.call(96.0) + z.call(358.0)) / 2), Vector3(12, 0.1, z.call(358.0) - z.call(96.0)), Color("4c4a56"), 5)
+	k.box(Vector3(0, -0.05, (z.call(96.0) + z.call(358.0)) / 2), Vector3(12, 0.1, z.call(358.0) - z.call(96.0)), Color("4c4a56"))
 	for y: float in [101.0, 353.0]: k.box(Vector3(0, 0.003, z.call(y)), Vector3(12, 0.01, 0.07), Color("e8e4dc"))
 	for i in 12: k.box(Vector3(-5.1 + i * 0.95, 0.004, z.call(226.0)), Vector3(0.52, 0.01, 0.1), Color("e8c860"), 0, 0.1)
 	for i in 6: k.box(Vector3(0, 0.005, z.call(118.0 + i * 20.0)), Vector3(0.8, 0.01, 0.12), Color("fff8ec"), 0, 0.1) # somebody's put stripes down, for it
@@ -421,10 +421,13 @@ static func _road(real: Real) -> void:
 	for i in 2: real.parts["it%d" % i] = real.prop("j_tortoise", Vector3.ZERO, 0, {"n": i}, 0.72)
 	real.parts["you"] = real.who("You", real.at(Vector2(84, 200)), 180)
 	real.parts.you.scale *= 0.86
-	var s := Kit.Mesher.new().bar(Vector3(0, -0.3, -0.03), Vector3(0, 0.2, -0.03), 0.025, Color("c89a60"), 0, 0, 7).at(Vector3(0, 0.42, 0), Vector3(90, 0, 0)).at(Vector3(0, 0.42, -0.02), Vector3(90, 22.5, 0)).cyl(Vector3.ZERO, 0.4, 0.4, 0.03, Color("ffffff"), 0, 0.3, 8).cyl(Vector3(0, 0.02, 0), 0.355, 0.355, 0.025, Color("d83a3a"), 0, 0.35, 8).at()
-	s.say(Vector3(0, 0.42, 0.035), Vector3.ZERO, "STOP", 0.25, Color.WHITE)
+	var s := Kit.Mesher.new().bar(Vector3(0, -0.3, -0.03), Vector3(0, 0.2, -0.03), 0.025, Color("c89a60"), 0, 0, 7)
 	var n := Kit.show(s.done())
-	for q: Array in s.texts: n.add_child(Kit.label(q[0], q[1], q[2], q[3], q[4]))
+	var eight := Kit.show(Kit.Mesher.new().at(Vector3.ZERO, Vector3(90, 0, 0)).cyl(Vector3.ZERO, 0.4, 0.4, 0.03, Color("ffffff"), 0, 0.3, 8).cyl(Vector3(0, 0.02, 0), 0.355, 0.355, 0.025, Color("d83a3a"), 0, 0.35, 8).done())
+	eight.position.y = 0.42
+	eight.rotation.z = PI / 8
+	n.add_child(eight)
+	n.add_child(Kit.label(Transform3D(Basis(), Vector3(0, 0.42, 0.06)), "STOP", 0.27, Color.WHITE))
 	real.root.add_child(n)
 	real.parts["sign"] = n
 

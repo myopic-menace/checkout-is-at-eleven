@@ -305,31 +305,9 @@ class Shake extends Mini:
 
 	func _mid() -> Vector2: return Vector2(size.x / 2, size.y * 0.56)
 
-	## A hand, with the fingers toward `way`.
-	func _hand(at: Vector2, way: float, r: float, skin: Color, cuff: Color, thumb: float) -> void:
-		var f := Vector2.from_angle(way)
-		var s := f.orthogonal()
-		draw_line(at - f * r * 0.7, at - f * r * 6.0, cuff, r * 1.5, true)
-		draw_line(at - f * r * 0.7, at - f * r * 1.2, cuff.lightened(0.25), r * 1.7, true)
-		var dark := skin.darkened(0.22)
-		for i in 4:
-			var from := at + s * (i - 1.5) * r * 0.46
-			var tip: Vector2 = from + f * r * float([1.25, 1.5, 1.45, 1.15][i])
-			draw_line(from, tip, dark, r * 0.46, true)
-			draw_circle(tip, r * 0.23, dark, true, -1.0, true)
-			draw_line(from, tip, skin, r * 0.36, true)
-			draw_circle(tip, r * 0.18, skin, true, -1.0, true)
-		draw_line(at + s * thumb * r * 0.5, at + s * thumb * r * 1.15 + f * r * 0.55, skin, r * 0.42, true)
-		draw_circle(at + s * thumb * r * 1.15 + f * r * 0.55, r * 0.21, skin, true, -1.0, true)
-		draw_circle(at, r * 0.92, skin, true, -1.0, true)
-
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("1c1430"))
 		var c := _mid()
 		var u := minf(size.x / 1280.0, size.y / 800.0)
-		for i in 18: # rays, for the occasion
-			var a := i * TAU / 18 + t * 0.05
-			draw_colored_polygon(PackedVector2Array([c, c + Vector2.from_angle(a) * size.x, c + Vector2.from_angle(a + TAU / 36) * size.x]), Color("2a1c48"))
 		var what := _part()
 		var sitting := what == -1
 		var way := Vector2.ZERO
@@ -339,11 +317,14 @@ class Shake extends Mini:
 		var low := Vector2(0, minf(1.0, sat * 3.0) * 120 * u) if sitting else Vector2.ZERO
 		var at := c + way * Vector2(230, 130) * u + low
 		var who := [Cast.look(o.get("who", "")), Cast.look("You")]
+		var hands := []
+		var looks := []
 		for i in 2:
 			var side := -1.0 if i == 0 else 1.0
 			var l: Dictionary = who[i]
-			var cloth := Color(str(l.get("coat", l.get("top", l.get("dress", ["3a8a80", "c85a7a"][i])))))
-			_hand(at + Vector2(side * gap, sin(t * 2.0 + i * 2.0) * 5 * u), (0.0 if i == 0 else PI) - side * 0.25, 62.0 * u, Color(str(l.get("skin", "ecc0a4"))), cloth, -side)
+			looks.append([Color(str(l.get("skin", "ecc0a4"))), Color(str(l.get("coat", l.get("top", l.get("dress", ["3a8a80", "c85a7a"][i])))))])
+			hands.append([at + Vector2(side * gap, sin(t * 2.0 + i * 2.0) * 5 * u), (0.0 if i == 0 else PI) - side * 0.25])
+		RealSets8.grip(self, c, hands, looks)
 		if clap > 0.3 and last >= 0:
 			for i in 9: draw_line(at + Vector2.from_angle(i * TAU / 9 + 0.2) * 120 * u, at + Vector2.from_angle(i * TAU / 9 + 0.2) * (120 + 70 * clap) * u, UI.AMBER, 7 * u, true)
 		if what >= 0 and shown() and clap <= 0.3: # which way
