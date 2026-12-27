@@ -778,16 +778,33 @@ func little() -> void:
 		check(G.keeps.size() == q[1], "day %d: %d postcards at the most (%d)" % [q[0], q[1], G.keeps.size()])
 	g.postcard(true)
 	check(G.keeps.size() == 10, "and there's one left for what was promised")
+	check(g.new_card, "the next look in the bag's at the postcards")
+	g.bag()
+	await frames(4)
+	check(not g.new_card, "and after that it isn't")
+	for c in g.ui.over.get_children(): if c is Bag: c.end(1.0)
+	await frames(10)
 	G.flags["fixed"] = {"doors": true}
 	check(g.story.fixup.again("doors") and not g.story.fixup.can("doors") and not g.story.fixup.again("sign"), "the doors can be done over, and only the doors")
 	G.day = was[0]
 	G.flags = was[1]
 	G.keeps = was[2]
 	G.tips = was[3]
+	# after the four nights, what was put up and left behind is still there
+	was = [G.flags.duplicate(true)]
+	G.flags["nights"] = 4
+	G.flags["night_last"] = int(G.flags.get("rested", 0))
+	check("nail" in Signs.at("keys"), "there's a nail on the key board")
+	g.story.nights.dress()
+	check(g.place.things.has("snowman") and g.place.things.has("rabbit"), "the snowman's stayed, and so's the rabbit")
+	G.flags = was[0]
+	g.story.nights.dress()
+	check(not g.place.things.has("snowman"), "and neither of them's there before it's happened")
+	await jump("maureen")
+	check(g.story.today.rows().is_empty() and g.story.town.notes().all(func(q: Array) -> bool: return not "diner" in q[0]), "nobody's told you about any rooms before you've got the job")
 
 
-
-func odd() -> void:
+func odd()  -> void:
 	await jump("needle")
 	G.day = 4
 	G.tips = 30.0

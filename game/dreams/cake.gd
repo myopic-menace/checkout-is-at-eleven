@@ -160,7 +160,7 @@ func _reggie(_id: String) -> void:
 	g.cam(Vector3(48, 8, 50), 72.0)
 	await g.talk(["Room 9 smells of almonds.", "There's a streetlamp by the bed. It's marzipan. There's a street, and another street on top of it, four stories of them, and people going home in hats. They're buns."])
 	g.cam_back()
-	await g.talk([["Reggie", "Black tie, I see. How brave, to do it with an apron."], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I have a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
+	await g.talk([["Reggie", "Black tie, I see. How brave, to do it %s." % ("with an apron" if G.looks.has("apron") else "with a mop")], ["You", "Whose wedding is it?"], ["Reggie", "I haven't the faintest idea. I'm best man."], ["Reggie", "I'm always best man. Eleven times. I have a gift for it. One stands very straight, one loses the rings, one finds the rings, there's laughter."],
 		["You", "And then?"], ["Reggie", "And then one gets one's coat."], ["Reggie", "But there's a difficulty. Someone's put candles on it. It isn't a birthday. They're melting the first floor, and there's a family living there."]])
 
 
@@ -197,7 +197,7 @@ func _speech(_id: String) -> void:
 	g.cam(Vector3(45, 13, 45), 17.0)
 	if p.folk.has("Reggie"): g.cart_aside(p.folk.Reggie)
 	await g.talk(["Everybody's here. The Groom has turned around. So has The Bride. They've been looking at each other for some time.", ["The Bride", "You've got a little spoon-mark on your ear."], ["The Groom", "You've got a dimple. I've been standing next to a dimple."], ["Reggie", "Ahem. If I may. I have a speech."], "He looks in one pocket. He looks in the other. He looks at the two of them.", ["Reggie", "...I seem to have only the one about a goat."]])
-	var i := await g.ask("Reggie", "(whispering) You there. In the apron. What does one actually say?", ["\"Say what you'd want somebody to say.\"", "\"Sit down, Reggie. Stay for the dancing.\"", "\"The goat one. Everybody likes a goat.\""])
+	var i := await g.ask("Reggie", "(whispering) You there. In the uniform. What does one actually say?", ["\"Say what you'd want somebody to say.\"", "\"Sit down, Reggie. Stay for the dancing.\"", "\"The goat one. Everybody likes a goat.\""])
 	if i == 2: await g.talk([["Reggie", "Very well. There was once a goat, and it stood next to another goat for eleven years, and it never once turned its head."], ["Reggie", "And it was a damn fool."], "That's the whole of it. There isn't a dry bun in the house.", "Near the back, a goat turns its head. Mavis brought it. It's never been to a wedding."])
 	else: await g.talk([["Reggie", "I've stood next to a great many people at the very best moment of their lives." if i == 0 else "Stay? One doesn't... nobody's ever... there's never a chair with one's name on."], ["Reggie", "And then I've gone and got my coat." if i == 0 else "There's a chair. It's a macaroon. It's got REGGIE on it, in icing."], ["Reggie", "I believe I'd have liked to be asked to dance." if i == 0 else "I seem to have something in my eye. It's a sprinkle. It's certainly a sprinkle."]])
 	Sound.play("win")

@@ -56,7 +56,7 @@ func p_chairs() -> void:
 func _held_up(id: String) -> void:
 	await g.talk([["The Driver", "I'd go around. It's a double line."], ["You", "Around what?"], "There's a tortoise in the road. It's going across. You have to look at it for a while to be sure.",
 		["The Driver", "I honked. It stopped, to listen."], ["The Driver", "It's come nine feet since breakfast. I've got two people aboard for Tulsa. One of them's knitting the other one a scarf."]])
-	var i := await g.ask("The Driver", "You've got an apron. That's a uniform. You wouldn't stop the traffic?", ["What traffic?", "Why's it crossing?", "Do I get a sign?"])
+	var i := await g.ask("The Driver", ("You've got an apron. That's a uniform." if G.looks.has("apron") else "You've got a uniform. That's more than I've got.") + " You wouldn't stop the traffic?", ["What traffic?", "Why's it crossing?", "Do I get a sign?"])
 	await g.talk([[["The Driver", "There's always traffic, once you're standing in it."], ["The Driver", "Why does anything cross a... Huh."], ["The Driver", "I've got a paddle. It says STOP on the one side. It says STOP on the other side, too. They sent me two fronts."]][i]])
 	park(Vector3(16.2, 0, 45.4), 90)
 	g.cam(Vector3(X, 0, 40.4), 8.5)

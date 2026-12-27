@@ -354,7 +354,7 @@ func notes() -> Array:
 	sort.call(s.favors.notes() + s.nights.notes() + s.rounds.trouble.notes() + s.rounds.unlike.notes() + s.rounds.loose.notes(), now_)
 	for q: Array in s.today.rows(false): if q[1] or not String(s.now.get("goal", "")).ends_with(q[0]): now_.append(q) # that one's at the top already
 	if G.did("ate_%d" % (G.day + int(G.flags.get("rested", 0)))): now_.append(["Had breakfast at the diner", true])
-	else: now_.append(["Eat at the diner. They say it changes your dreams", false, "at:menu"])
+	elif s.today.hired(): now_.append(["Eat at the diner. They say it changes your dreams", false, "at:menu"])
 	# people
 	if s.regulars.expecting() != "": folk.append([s.regulars.expecting(), false])
 	sort.call(s.between.notes() + s.calls.notes(), folk)

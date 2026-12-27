@@ -30,5 +30,6 @@ const ALL := {
 
 static func at(id: String) -> String:
 	var out := ""
+	if id == "keys" and int(G.flags.get("nights", 0)) >= 4: return "Twelve hooks. Eleven keys. There's a nail at the end, with a zero over it. There's nothing on it. You've got it with you."
 	for q: Array in ALL[id]: if G.day >= q[0]: out = q[1]
 	return out

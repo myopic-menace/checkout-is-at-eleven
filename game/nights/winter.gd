@@ -56,7 +56,7 @@ func guests(step: String) -> Dictionary:
 		"meet", "ask", "tell": return {"Winter": [9.6, 43.6, 30, 1.0]}
 		"plan", "sacks": return {"Walt": [44.0, 15.4, 0]}
 		"shake": return {"Otis": [28.4, 16.6, 0], "Kit": [32.7, 16.6, 0], "Lou": [36.2, 16.6, 0], "June": [39.5, 16.6, 0], "Nell": [42.5, 16.6, 0], "Mae": [46.0, 16.6, 0], "Walt": [44.0, 16.6, 0], "Gil": [38.0, 16.6, 0], "Doris": [31.0, 16.6, 0], "Leon": [35.0, 17.8, 0], "Pim": [37.0, 19.8, 0]}
-		"wake": return {"Walt": [47.0, 16.6, 30], "Gil": [38.0, 16.6, 30], "Doris": [31.0, 16.6, 30], "Leon": [35.0, 18.4, 30], "Pim": [37.2, 20.4, 200], "Aldo": [33.0, 20.0, 30], "Otis": [49.0, 20.6, 0], "Mavis": [44.0, 19.4, 0]}
+		"wake": return {"Walt": [47.0, 16.6, 30], "Gil": [38.0, 16.6, 30], "Doris": [31.0, 16.6, 30], "Leon": [35.0, 18.4, 30], "Pim": [37.2, 20.4, 200], "Aldo": [33.0, 20.0, 30], "Otis": [49.0, 20.6, 0], "Mavis": [48.2, 18.6, 330]}
 		"night": return {"Winter": [44.8, 18.8, 30, 1.0], "Pim": [44.4, 20.8, 60], "Aldo": [33.0, 20.0, 30], "Leon": [35.0, 18.4, 30], "Otis": [49.0, 20.6, 0]}
 		"bye": return {"Winter": [54.0, 21.4, 30, 1.0]}
 	return {}
@@ -80,8 +80,10 @@ func dress(step: String) -> void:
 		_flurry()
 		for q: Array in [[36, 21, 1.1], [44, 27, 0.8], [22, 32, 1.3], [52, 30, 0.9], [62, 40, 1.2], [80, 21, 0.8]]: put("x_drift", q[0], q[1], q[2] * 90, {}, {"s": q[2] * 0.6})
 	if step == "night": s.nights.rabbit()
-	if step in ["night", "bye"]:
-		put("m_snowman", 46.6, 17.8, 30, {"n": 0}, {"id": "snowman", "name": "A snowman", "free": false, "look": "It's wearing somebody's scarf. He's got no idea how lucky he is."})
+	if step in ["night", "bye"]: snowman()
+
+
+func snowman() -> void: put("m_snowman", 46.6, 17.8, 30, {"n": 0}, {"id": "snowman", "name": "A snowman", "free": false, "look": "It's wearing somebody's scarf. He's got no idea how lucky he is."})
 
 
 func _flurry() -> void:
@@ -326,7 +328,8 @@ func _wake(_id: String) -> void:
 	await g.talk(["The curtain moves. There's a hand on the glass. There's a clear patch, about as big as a nose.", ["Winter", "..."], ["Winter", "It stuck."], "The door bangs open. They don't have their shoes on."])
 	var them := put("x_winter", 46.4, 15.2, 20, {"n": 1}, {})
 	var run := them.create_tween()
-	run.tween_property(them, "position", Vector3(39.4, 0, 21.4), 1.4).set_trans(Tween.TRANS_SINE)
+	run.tween_property(them, "position", Vector3(44.4, 0, 18.8), 1.2).set_trans(Tween.TRANS_SINE)
+	g.cam(Vector3(43.4, 1, 18.4), 12.0)
 	await g.wait(1.4)
 	await g.talk(["They run right out into the middle of it, and stop.", "They stand there with their arms out. They tip their head back."])
 	await g.wait(1.0)

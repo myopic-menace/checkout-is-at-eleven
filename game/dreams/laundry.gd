@@ -200,7 +200,7 @@ func _tide() -> void:
 	t.tween_property(self, "_flood", 1.0, 0.1 if g.robot else 2.4).set_trans(Tween.TRANS_SINE)
 	for n in foam: t.tween_property(n, "position:y", 0.2, 2.4).set_trans(Tween.TRANS_SINE).set_delay((60.0 - n.position.x) * 0.012)
 	await t.finished
-	await g.talk(["It comes in from the edges. It's suds, it's every sud in the universe, and it's up to your apron.", "Jupiter floats by. So does somebody's cardigan. The Professor's standing on a basket, conducting."])
+	await g.talk(["It comes in from the edges. It's suds, it's every sud in the universe, and it's up to your elbows.", "Jupiter floats by. So does somebody's cardigan. The Professor's standing on a basket, conducting."])
 	if g.robot == null: await _adrift()
 	Sound.play("whoosh", 0.0, 0.4)
 	t = g.create_tween().set_parallel()

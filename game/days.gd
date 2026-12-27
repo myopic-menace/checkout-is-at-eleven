@@ -15,7 +15,7 @@ func steps() -> Array:
 	# ------------------------------------------------ day one
 	out += [
 		{"id": "hello", "day": 1, "hour": 7.2, "auto": true, "do": _hello},
-		{"id": "maureen", "goal": "Start your new job", "sub": "The lobby's on the far side of the motel.", "at": "@Maureen", "hour": 7.4, "do": _maureen},
+		{"id": "maureen", "goal": "Start your new job", "sub": "The lobby's on the far side of the motel.", "at": "@Maureen", "told": true, "hour": 7.4, "do": _maureen},
 		{"id": "cart", "goal": "Fetch your cart", "sub": "It's outside the laundry, by the wall.", "at": "newcart", "told": true, "verb": "Take the cart", "start": _cart_out, "do": _cart},
 		{"id": "room5", "goal": "Clean Room 5", "sub": "First door on the long side. The card says NO SYRUP LEFT.", "at": "door5", "verb": "Go in", "cart": true, "hour": 8.0, "do": _enter.bind("breakfast", "The Big Breakfast")}]
 	out += _dream("breakfast")

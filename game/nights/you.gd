@@ -84,7 +84,7 @@ func dress(step: String) -> void:
 			put("x_hanger", 53.3, 10.12, 0, {"n": 0 if step in ["cart", "hang"] else 1}, {"id": "hanger", "name": "A hook, by your door", "y": 1.1, "look": "DO NOT DISTURB. It's the right way up."})
 			s.town.p.things["hanger"].at = Vector3(53.3, 0, 10.9)
 	match step:
-		"cart", "hang", "go": put("d_cart", 57.4, 16.6, 200, {}, {"id": "parked", "name": "The cart", "free": false, "look": "It's got its brake on. It's never had its brake on. It's looking straight ahead."})
+		"cart", "hang", "go": put("d_cart", 57.4, 16.6, 200, g.cart_looks(), {"id": "parked", "name": "The cart", "free": false, "look": "It's got its brake on. It's never had its brake on. It's looking straight ahead."})
 		"up", "rota", "form":
 			put("x_rota", 60.2, 10.12, 0, {}, {"id": "rota", "name": "A roster", "y": 1.0, "s": 1.1, "look": "It's got tomorrow filled in already."})
 			s.town.p.things["rota"].at = Vector3(60.2, 0, 10.9)
@@ -153,6 +153,9 @@ func visit() -> Array:
 
 
 func build() -> void:
+	_made = 0
+	_gap = 0.0
+	_still = 0.0
 	dreamland(64, 54, "c86a3a", 16, "b0785a", 0.48, {"bg": Color("1c1230"), "sun": Color("ffc078"), "se": 0.7, "rot": Vector3(-32, 52, 0), "sat": 1.12}, "you", 17.0)
 	p.spots = {"in": Vector3(32, 0, 47)}
 	var patch := ["c8603a", "e8c890", "a84a30", "d8a060"]
@@ -430,7 +433,7 @@ func _bye(_id: String) -> void:
 		"You think about it. You've asked it about four hundred times. Nobody's ever told you how hard a question it is.", ["You", "Like a town."]])
 	g.give("globe_you")
 	g.tip(11.0)
-	await g.talk([["Maureen", "That's from the kitty. We'd put it by for a swan."], ["Maureen", "There's three need doing, when you're ready. They'll keep. I asked them."], ["The Cart", "(squeak!)"], "It's taken its brake off.", "There's a rabbit on your bed. It's got the ears."])
+	await g.talk([["Maureen", "That's from the kitty. We'd put it by for a swan."], ["Maureen", "There's rooms need doing, when you're ready. They'll keep. I asked them."], ["The Cart", "(squeak!)"], "It's taken its brake off.", "There's a rabbit on your bed. It's got the ears."])
 	Sound.play("chime")
 	await g.ui.fade(1.0, 1.0)
 	await g.ui.title("The Night Off", "Everybody ought to have one", 0.05 if g.robot else 4.0, Art.pic("title-rabbit"))

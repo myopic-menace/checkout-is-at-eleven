@@ -81,14 +81,14 @@ const MEET := [
 
 ## As you go past. These are for any time of day, and there's a turn of each before it's any of them again.
 const PASS := {
-	"Maureen": ["All right, love?", "Lovely apron.", "Is that my good towel? It suits you."], "Otis": ["Evening. Or the other one.", "Mind the step. There isn't one. Mind it anyway."],
+	"Maureen": ["All right, love?", "You've ironed that. I can tell.", "Is that my good towel? It suits you."], "Otis": ["Evening. Or the other one.", "Mind the step. There isn't one. Mind it anyway."],
 	"Nell": ["Hey there, sugar.", "One moment, please. ...Hello!"], "Walt": ["How's she running?", "That'll be the left wheel."], "Mae": ["Mm.", "Eat something."], "Bev": ["Hi, hon!", "You eating, hon?"],
 	"Kit": ["Just browsing? Me too.", "Smile! ...That'd make a good card."], "Gil": ["Smell that? That's merchandise.", "Special price! For you! It's the same price!"],
 	"Dr. Lindqvist": ["Do not yawn. I have run out of paper.", "You are walking very well."], "Lou": ["Howdy.", "Good boots."], "Doris": ["Hello, dear. Pockets?", "Mind the wet, dear. All of it's wet."],
 	"Pim": ["Any news?", "I've got you down as moving."], "Mavis": ["Hello, dear! Pardon?", "Don't get up, dear. Oh, you are up."], "Leon": ["Nice stride! Sorry. Nice day!", "You're in the fast lane! It's the only lane!"],
 	"Flo": ["Best foot forward! They're both good!", "Going far? Good for you!"], "Aldo": ["I'd wave, but ow!", "Stay in the shade!"], "June": ["Prompt.", "You're passing. Noted. Well passed."],
 	"Reggie": ["Good day. It's nearly a yellow one.", "(the hat goes up, and comes down)"], "Vera": ["Walk past again, slower. I'm describing it.", "You've got a look of chapter six."],
-	"Dotty": ["I know that squeak! Hello, dear!", "Is that you, dear, or the mailbox?"], "Imani": ["HA! Sorry. It's how your apron swings.", "Don't make me laugh! ...Too late!"],
+	"Dotty": ["I know that squeak! Hello, dear!", "Is that you, dear, or the mailbox?"], "Imani": ["HA! Sorry. It's how you walk. It's so punctual.", "Don't make me laugh! ...Too late!"],
 	"Sol": ["(whispering) Hello.", "(a very small wave)"], "Burt": ["I've got nothing to say. I'd like that put down.", "You're in a hurry. I'm not complaining. I'm observing."]}
 
 var g: Game

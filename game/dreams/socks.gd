@@ -295,7 +295,7 @@ func _paired(_id: String) -> void:
 	await g.talk(["It says ODD on the front. They stop, and they look at it."])
 	var i := await g.ask("You", "Five of them, all looking at the label. The glove's lip's going.", ["\"Should I cross it out?\"", "\"What's it say on the back?\"", "\"So am I.\""])
 	G.flags["said_socks"] = i
-	await g.talk([["\"What would you put?\" says the stripy one. You think about it. You put the pen away."], ["You turn the label over. It says ODD on that side as well.", "\"They really meant it,\" says the one with the hole."], ["They look you up and down. They take in the apron.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's five of us.\""])
+	await g.talk([["\"What would you put?\" says the stripy one. You think about it. You put the pen away."], ["You turn the label over. It says ODD on that side as well.", "\"They really meant it,\" says the one with the hole."], ["They look you up and down. They take in the uniform.", "\"Yes,\" says the stripy one, kindly."]][i] + ["There are five of them. They look along the row. A spotty one. A stripy one. One with a hole. One that's really a glove.", "They look down at their toes. They look along the row again.", "\"Hang on,\" says the spotty one. \"There's five of us.\""])
 	Sound.play("cheer", -4.0)
 	await g.talk(["\"We match!\" says the glove. \"We're all odd!\"", "It's very noisy in the drawer after that. Somebody's got a trombone."])
 	for n: Node3D in _line: n.visible = false

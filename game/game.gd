@@ -169,6 +169,7 @@ func _from_title(old_one: bool) -> void:
 func begin(old_one: bool) -> void:
 	busy += 1
 	ui.black.color = Color.BLACK
+	new_card = false
 	_told = {}
 	_seen = {}
 	_tip = ""
@@ -362,10 +363,13 @@ func settings() -> void:
 	page.call("Settings", rows).call()
 
 
+var new_card := false # one that you've been told about and haven't looked at, so that's what it opens on
+
 func bag(tab := 0) -> void:
 	if not playing or ui.over.get_child_count() > 0: return
 	busy += 1
 	knows("map" if tab == 3 else "bag")
+	new_card = false
 	var b := Bag.new({"tab": tab})
 	ui.over.add_child(b)
 	await b.over
@@ -487,10 +491,14 @@ func _floor_color() -> Color: return place.paint(clampi(int(you.position.x), 0, 
 ## The cart, with whatever Kit's done to it.
 func dress_cart() -> void:
 	for c in cart.get_children(): c.queue_free()
+	cart.add_child(Kit.prop("d_cart", cart_looks()))
+
+
+func cart_looks() -> Dictionary:
 	var o := {}
 	for k: String in G.flags.get("cart", {}): o[k] = 1
 	if G.did("moon_hung") or story and story.index.has("light") and story.past("light"): o["lent"] = 1 # the small moon's got a job
-	cart.add_child(Kit.prop("d_cart", o))
+	return o
 
 
 func put_you(at: Vector3, turn := 45.0) -> void:
@@ -879,6 +887,7 @@ func postcard(sure := false) -> void:
 	for id: String in Keeps.CARDS:
 		if not G.has(id):
 			G.keeps.append(id)
+			new_card = true
 			Sound.play("paper")
 			ui.toast("A postcard: " + Keeps.called(id), "%s to look at it." % Controls.key("bag"), UI.PINK)
 			return
@@ -1505,7 +1514,7 @@ func _unhandled_input(e: InputEvent) -> void:
 		else: muse()
 	elif e.is_action_pressed("g_next"): turn_tool(1)
 	elif e.is_action_pressed("g_prev"): turn_tool(-1)
-	elif e.is_action_pressed("g_bag"): bag()
+	elif e.is_action_pressed("g_bag"): bag(1 if new_card else 0)
 	elif e.is_action_pressed("g_map"):
 		if G.place == "town": bag(3)
 		else: bark(Fresh.of(["There's no map of this. Somebody's asleep, that's all.", "It'd be different by the time you'd drawn it."]))

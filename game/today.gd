@@ -42,8 +42,12 @@ func resting() -> bool: return s.now.get("id", "") == "rest"
 
 
 ## Whether there's anything to put on a card at all. Not in the middle of something that has its own.
+## Before you've seen Maureen, nobody's told you about any rooms.
+func hired() -> bool: return s.past("maureen")
+
+
 func on() -> bool:
-	if s.rounds.day.on() or s.rounds.bell.on: return false
+	if s.rounds.day.on() or s.rounds.bell.on or not hired(): return false
 	return resting() and not G.flags.get("rooms", []).is_empty() or G.day < Days.DONE and s.now.get("id", "").left(2) not in ["x_", "v_", "o_", "r_"] and not _doors().is_empty()
 
 
