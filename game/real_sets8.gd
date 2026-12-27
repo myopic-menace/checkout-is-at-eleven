@@ -113,14 +113,13 @@ static func trombone(m: Mini, a: Vector2, out: float, puff: float, heads: Array)
 	real.parts.bend.position = real.on_wall(end - mid, z)
 	var hand := end + Vector2(24 * u, 0)
 	real.parts.fist.position = real.on_wall(hand - mid, z + 0.08)
-	RealSets2.between(real.parts.sleeve, real.on_wall(hand + Vector2(10, 14) * u - mid, z + 0.1), real.on_wall(hand + Vector2(440, 570) * u - mid, z + 0.6))
+	RealSets2.between(real.parts.sleeve, real.on_wall(hand + Vector2(10, 14) * u - mid, z + 0.1), real.on_wall(hand + Vector2(440, 570) * u - mid, 3.4))
 	var her: Person = real.parts.her
 	var h := a + Vector2(-206, 14) * u
 	her.position = real.on_wall(h - mid, 0.0) - Vector3(0.05, 1.52 * her.tall, 0)
 	for e in her._eyes: e.scale.y = 1.0 if m.n >= m.NOTES.size() else 0.12
 	for i in 2: # and she's got hold of it
-		her._arm[i].rotation = Vector3(-1.35, 0, -0.1 + i * 0.2)
-		her._fore[i].rotation = Vector3(-0.75, 0, 0)
+		RealSets9.reach(her, i, real.parts.bone.global_position + Vector3(-116 + i * 22, -30, 4 - i * 8) * BONE)
 	her._head.rotation = Vector3(-0.05 - 0.08 * m.loud * sin(m.t * 6.0), 0, 0)
 	for i in heads.size():
 		var p: Person = real.parts["ear%d" % i]

@@ -347,7 +347,7 @@ class Tuck extends Mini:
 				draw_circle(at, 22, q[2])
 				draw_circle(at, 22, Color(0.06, 0.03, 0.09), false, 4)
 			var name_ := str(o.get("who", ""))
-			middle(c + Vector2(-292, 226), Cast.called(name_) if name_ != "" else "Them", legible(21), UI.AMBER)
+			stand_out(c + Vector2(-292, 226), Cast.called(name_) if name_ != "" else "Them", legible(21), UI.AMBER)
 			middle(c + Vector2(292, 226), "You", legible(21), UI.TEAL)
 		if o.way == "shake" and not ended:
 			var at := c + Vector2(0, 74)

@@ -253,8 +253,14 @@ class Timing extends Mini:
 		if good: puff(area.get_center() + Vector2(-340 + at() * 680, 0), UI.TEAL, 12, "star")
 
 	func _draw() -> void:
-		frame(o.title, "%s when the needle is in the green." % Controls.key("use"))
+		frame(o.title, "%s when the %s in the green." % [Controls.key("use"), {"pan": "pan's", "type": "pointer's"}.get(o.get("set", ""), "needle is")])
 		var c := area.get_center()
+		if o.has("set"): # somewhere real
+			RealSets9.needle(self, Rect2(area.position + Vector2(2, 62), area.size - Vector2(4, 108)), -340 + at() * 680, (places[n] - 0.5) * 680, wide() * 680)
+			strip(Vector2(c.x, area.position.y + 96), o.rounds[n][0], 25, UI.TEXT)
+			for i in o.rounds.size(): draw_circle(Vector2(area.end.x - 34 - (o.rounds.size() - 1 - i) * 34, area.position.y + 32), 10, UI.TEAL if i < hits else Color("2a2e30"))
+			if said != "": stand_out(Vector2(c.x, c.y + 4), said, 46, UI.TEAL if good else Color("ff6a5a"), Kit.title)
+			return
 		middle(Vector2(c.x, area.position.y + 110), o.rounds[n][0], 28, UI.TEXT)
 		var r := Rect2(c.x - 340, c.y - 26, 680, 64)
 		draw_rect(r, Color("0a0c0d"))

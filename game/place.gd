@@ -1246,6 +1246,9 @@ const ROUND := 24.0 # how close a building has to be to be in the way of anythin
 var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands]
 var _whose := {} # a tile -> the house on it
 var _round := {} # the ones you're near -> how far its back has gone, 0 to 1
+var _wanted := {} # the ones whose back ought to be gone
+var _company := {} # the ones with somebody or something behind them
+var _turn := 0
 var _round_from := [] # where you were when that was worked out
 
 
@@ -1270,7 +1273,8 @@ func _tucked(p: Vector3) -> bool:
 	return at.x < q.position.x or at.y < q.position.y
 
 
-## The buildings near you leave out whatever's in front of what's outside behind them, when you're round the back (building.gdshader does that).
+## The buildings near you leave out whatever's in front of what's outside behind them, when you're round the back or somebody is
+## (building.gdshader does that).
 ## Not when you're indoors: then the one you're in is open.
 func _see_round(at: Vector3) -> void:
 	if _parts.is_empty(): return
@@ -1287,13 +1291,36 @@ func _see_round(at: Vector3) -> void:
 		for l: Array in _parts[id][1]: # words can't have half of them left out
 			if not is_instance_valid(l[0]): continue
 			var q := shadow(l[0].global_position)
-			var hides := not r.has_point(q) and _behind_it(r, at, true)
+			var hides: bool = not r.has_point(q) and _wanted.get(id, false)
 			if hides != l[1]:
 				l[1] = hides
 				l[0].transparency = 1.0 if hides else 0.0
 
 
 ## Whether you're to the west or the north of it, where it stands between you and the camera.
+## Whether a building hides this spot from the camera, or it's so near to being hidden that it might as well be.
+static func covers(r: Rect2, at: Vector3, over := 0.5) -> bool:
+	var q := Vector2(at.x, at.z)
+	if at.x >= r.position.x + 0.05 and at.z >= r.position.y + 0.05: return false # it's inside, or it's around the front
+	var k := clampf(maxf(r.position.x - at.x, r.position.y - at.z), 0.0, 4.5) # as far along as it takes to be under it
+	return r.grow(over).has_point(q + Vector2(k, k))
+
+
+## Whether there's anything worth seeing round the back: you, or somebody, or something you could use. Otherwise it's a whole house, with grass behind.
+func _worth_it(id: String, at: Vector3) -> bool:
+	var r: Rect2 = _parts[id][2]
+	if not _behind_it(r, at, _wanted.get(id, false)): return false
+	return covers(r, at, 1.4 if _wanted.get(id, false) else 0.8) or _company.get(id, false)
+
+
+## Somebody indoors, or what's in a house next door, isn't out there to be seen.
+func _look_behind(id: String) -> bool:
+	var r: Rect2 = _parts[id][2]
+	for who: String in folk: if is_instance_valid(folk[who]) and folk[who].visible and covers(r, folk[who].position) and room_of(folk[who].position) < 0: return true
+	for t: Dictionary in things.values(): if (t.at as Vector3).y < 2.0 and covers(r, t.at, 0.1) and (t.has("door") or room_of(t.at) < 0): return true
+	return false
+
+
 static func _behind_it(r: Rect2, at: Vector3, already := false) -> bool:
 	var over := 1.2 if already else 0.5 # you see round a corner a little before you're at it, and it doesn't flicker as you stand there
 	return at.x < r.position.x + over or at.z < r.position.y + over
@@ -1302,8 +1329,16 @@ static func _behind_it(r: Rect2, at: Vector3, already := false) -> bool:
 ## The backs of the buildings near you go and come back, all of a back at once.
 func _part(at: Vector3) -> void:
 	if inside_house != "": return
+	if _round.is_empty(): return
+	_turn = (_turn + 1) % _round.size() # one a frame is plenty
+	var one: String = _round.keys()[_turn]
+	_company[one] = _look_behind(one)
 	for id: String in _round:
-		var want := 1.0 if _behind_it(_parts[id][2], at, _round[id] > 0.5) else 0.0
+		var now := _worth_it(id, at)
+		if now != _wanted.get(id, false):
+			_wanted[id] = now
+			_round_from = [] # the words on it as well
+		var want := 1.0 if now else 0.0
 		if _round[id] == want: continue
 		_round[id] = move_toward(_round[id], want, get_process_delta_time() * 5.0)
 		for n: Variant in _parts[id][0]:
@@ -1311,8 +1346,13 @@ func _part(at: Vector3) -> void:
 
 
 func _swap(id: String, on: bool, at := Vector3.ZERO) -> void:
-	if not on: _round.erase(id)
-	elif not _round.has(id): _round[id] = 1.0 if _behind_it(_parts[id][2], at) else 0.0
+	if not on:
+		_round.erase(id)
+		_wanted.erase(id)
+	elif not _round.has(id):
+		_company[id] = _look_behind(id)
+		_wanted[id] = _worth_it(id, at)
+		_round[id] = 1.0 if _wanted[id] else 0.0
 	var r: Rect2 = _parts[id][2]
 	for n: Variant in _parts[id][0]:
 		if not is_instance_valid(n): continue
