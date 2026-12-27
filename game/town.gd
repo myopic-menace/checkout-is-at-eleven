@@ -37,6 +37,7 @@ func add(k: String, x: float, z: float, t := 0.0, o := {}, use := {}) -> Node3D:
 func build() -> Place:
 	_fog = []
 	_rails = []
+	_cards = []
 	p = Place.new()
 	p.size_up("town", 100, 80, Color("8a7a4a"), 6)
 	p.tune = "motel"
@@ -119,16 +120,17 @@ func build() -> Place:
 	p.house("shop", 75, 26, 11, 10, {"lit": true, "c": "b8604a", "p": 2, "rc": "6a4a44", "roof": "flat"})
 	p.room("shop", "Gift shop", 75, 26, 11, 10, Color("8a5a3a"), 1, Color("4a9088"), 13)
 	p.door(80, 36, 0, {"c": "2a6a5a"}); p.window(76, 36, 0, 3); p.window(82, 36, 0, 3)
-	for i in 3: p.put("bigshelf", 77.4 + i * 3.0, 26.8, 0, {}, {"solid": true})
+	for i in 3: p.put("bigshelf", 77.4 + i * 3.0, 26.8, 0, {}, {"id": "shelf%d" % i, "name": "A shelf", "look": ["Pens, with the motel in them. You tip one up, and a very small bus goes by.", "Mugs. I SLEPT THROUGH YAWNING GAP. There's one that says I DIDN'T, and it's been marked down.", "Pencil toppers, key rings and a bell. The bell says PLEASE DON'T. You can see that people have."][i]})
 	p.put("counter", 83.6, 30.4, 90, {}, {"solid": true}); p.put("d_cards", 78.0, 32.0, 20, {}, {"id": "cards", "name": "The postcard rack", "look": "WISH YOU WERE HERE. WISH YOU WERE THERE. I'M NOT SURE WHERE YOU ARE."})
 	add("d_globes", 80.4, 30.0, 0, {}, {"id": "globes", "name": "Snow globes", "look": "Each one's got the motel in it. In one of them there's somebody looking at a snow globe."})
 	add("bulb", 80, 31, 0, {"lc": "ffdca0", "e": 1.8, "r": 8.0}, {"y": 2.3})
 	add("sign", 85.2, 37.0, 0, {"t": "GIFTS"}, {"solid": true}) # clear of the door
 	# outside
-	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. It used to say VACANCY, but there never was one."})
+	add("d_sign", 34.0, 34.4, 14, {"top": "star", "a": "e8483a", "b": "8affd8"}, {"id": "sign", "name": "The sign", "look": "VIVID DREAMS. CHECKOUT AT 11. It's got nothing to say about whether there's any room."})
 	p.put("pool", 29.0, 24.0, 0, {"w": 9.0, "d": 5.0}, {"id": "pool", "name": "The pool", "look": "The water's a bit higher than a minute ago. Now it's a bit lower."})
 	for i in 4: p.put("lawnchair", 25.6 + i * 2.2, 28.2, 180, {}, {"solid": true})
-	for q: Array in [[17.0, 30.0, 90, "e86a5a"], [17.0, 33.2, 90, "e8d8a0"], [41.0, 20.4, 0, "5aa0b8"], [41.0, 25.0, 0, "c8a0d8"]]: p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"solid": true})
+	for q: Array in [[17.0, 30.0, 90, "e86a5a", "Arizona plates. There's a map on the dash, folded so that this town's on the outside."], [17.0, 33.2, 90, "e8d8a0", "There's a pillow belted into the back seat."], [41.0, 20.4, 0, "5aa0b8", "The bags are still on the roof. They'd only stopped to ask the way."], [41.0, 25.0, 0, "c8a0d8", "It's been here longer than the lines have. They painted one around it."]]:
+		p.put("car", q[0], q[1], q[2], {"c": q[3]}, {"id": "car%d" % int(q[0] + q[1]), "name": "A parked car", "look": q[4]})
 	add("vending", 46.4, 13.6, 0, {}, {"id": "vending", "name": "Vending machine", "look": "A1 to A9: chips. B1 to B9: the feeling you've left the stove on."}); add("icebox", 41.1, 13.6, 0, {}, {"id": "icebox", "name": "The ice machine", "free": true, "look": "ICE. It hums when nobody's about. It thinks that nobody's about."})
 	p.put("lawnchair", CHAIR.x, CHAIR.z, 0, {}, {"id": "calschair", "name": "A folding chair", "solid": true, "look": "It's a nice chair. It's got somebody's shape in it."}) # Cal's, since June. And nothing on the wall between 10 and 12
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
@@ -181,6 +183,16 @@ func build() -> Place:
 
 var _under := {} # the light under each door
 
+## Something on a wall that's only there some of the time. The building puts everything back up when you leave it, but not that.
+func _hung(n: Variant, on: bool) -> void:
+	if not is_instance_valid(n): return
+	n.visible = on
+	if on: n.remove_meta("off")
+	else: n.set_meta("off", true)
+
+
+var _cards := [] # what's hung on their knobs: [which room, what's to be heard at the door when it's up, the card]
+
 
 func _room(n: int, x: int, z: int, dir: int) -> void:
 	p.door(x, z, dir, {"c": s.fixup.door_colour(), "lock": "shut", "id": "door%d" % n, "name": "Room %d" % n, "look": Doors.at(s, n)[0]})
@@ -188,6 +200,10 @@ func _room(n: int, x: int, z: int, dir: int) -> void:
 	var along := 1.35 if dir == 0 else -0.3
 	add("d_num", x + along if dir == 0 else x + 0.07, z + 0.07 if dir == 0 else z + along, 0 if dir == 0 else 90, {"n": n})
 	var c: String = {5: "ffb04a", 7: "8aff5a", 2: "8a9aff", 9: "ff7a5a", 3: "ff70d0", 12: "ffe070", 6: "d8b0ff", 4: "40c8ff", 1: "ffd0e0"}.get(n, "")
+	for q: Array in Doors.IN.get(n, []):
+		for i in 2:
+			var words: String = Doors.CARDS.get(q[0], ["", ""])[i]
+			if words != "": _cards.append([n, [Doors.BEFORE, Doors.SINCE][i][q[0]], add("hw_doorcard", x + 0.78 if dir == 0 else x + 0.12, z + 0.12 if dir == 0 else z + 0.78, 0 if dir == 0 else 90, {"words": words, "n": n}, {"free": true, "y": 0.36})])
 	if c != "": _under[n] = add("d_leak", x + 0.5 if dir == 0 else x + 0.1, z + 0.1 if dir == 0 else z + 0.5, 0 if dir == 0 else 90, {"c": c})
 
 
@@ -346,10 +362,11 @@ func notes() -> Array:
 		if G.did("back_" + id): folk.append(["Gave back: " + Keeps.called(id).to_lower() + ", to " + Keeps.LOST[id][0], true])
 	if G.day > 3:
 		folk.append(["Walt's list of what needs mending", s.fixup.many() == Fixup.JOBS.size(), "at:works"])
-		folk.append(["Kit does up carts, for tips", false, "at:@Kit"])
+		if not G.flags.has("manner") and not G.did("saw_catalogue"): folk.append(["There's a catalog on the lobby desk, for doing up the motel", false, "at:catalogue"])
+		folk.append(["Kit does up carts, for tips", s.week.sold_out(), "at:@Kit"])
 	# things to find
 	var soaps := Keeps.SOAPS.filter(func(k: String) -> bool: return G.has(k)).size()
-	find.append(["Kinds of soap, in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 else ""], soaps == 6])
+	find.append(["Kinds of soap, in dreams: %d of 6%s" % [soaps, ". There's a postcard for the set" if soaps < 6 and not Keeps.CARDS.all(func(k: String) -> bool: return G.has(k)) else ""], soaps == 6])
 	if G.day > 3:
 		var socks := Keeps.SOCKS.filter(func(k: String) -> bool: return G.has(k) or G.did("back_" + k)).size()
 		find.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
@@ -455,7 +472,8 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	for n: int in Doors.IN:
 		var q := Doors.at(s, n)
 		p.things["door%d" % n].look = q[0]
-		if is_instance_valid(_under.get(n)): _under[n].visible = q[1]
+		if _under.has(n): _hung(_under[n], q[1])
+		for c: Array in _cards: if c[0] == n: _hung(c[2], c[1] == q[0])
 	_lost()
 	for id: String in Signs.ALL: if p.things.has(id) and Signs.at(id) != "": p.things[id].look = Signs.at(id)
 	s.strays.settle()
@@ -621,6 +639,9 @@ func use(id: String) -> bool:
 				return true
 			await g.talk(["Not yet. The sheets are cold, and there's things to do."])
 			return true
+		"look": # what there is to see from there. On the last two days there's something in the way
+			if not G.day in [14, 15]: await g.play(Dime.new({"far": true, "still": G.day < 4}))
+			return false
 		"bell":
 			Sound.play("ding")
 			s.neighbors.saw("bell")
@@ -675,10 +696,9 @@ func chat(who: String) -> void:
 	if await s.calls.chat(who): return
 	if await s.favors.chat(who) or await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
-	if who == "Kit" and G.day > 3 and s._seen_lines.has("kit%d" % (G.day + int(G.flags.get("rested", 0)))):
+	if who == "Kit" and G.day > 3 and heard("Kit"):
 		await s.week.shop()
 		return
-	if who == "Kit": s._seen_lines["kit%d" % (G.day + int(G.flags.get("rested", 0)))] = 1
 	for id: String in Keeps.LOST:
 		if Keeps.LOST[id][0] == who and G.has(id):
 			g.take(id)
@@ -710,8 +730,10 @@ func chat(who: String) -> void:
 			return
 		new = l
 	had.append(str(new[0]))
+	After2.heard(who, new[0])
 	if had.size() >= l.size(): _seen[k + " all"] = true
 	await g.talk((new[0] if new[0] is Array else [[who, new[0]]]) + (s.odds.hint() if who == "Kit" else []))
+	if who == "Kit" and G.day > 3 and s.week.can_buy(): await s.week.shop(true) # it's what the notes sent you for
 
 
 func has_said(who: String, day: int, line: String) -> bool: return line in (_seen.get("%s%d" % [who, day + s.rounds.season.rested()], []) as Array)

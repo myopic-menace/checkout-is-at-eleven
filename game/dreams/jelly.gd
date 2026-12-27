@@ -19,7 +19,7 @@ func _init() -> void:
 
 func steps() -> Array:
 	return [
-		{"id": "imani", "goal": "Find Imani", "sub": "You can hear her from here. You could hear her from Ohio.", "at": "@Imani", "do": _imani},
+		{"id": "imani", "goal": "Find Imani", "sub": "You can hear her from here. You could hear her from Delaware.", "at": "@Imani", "do": _imani},
 		{"id": "fruit", "goal": "Get the joke off the fruit", "sub": "They've got a bit each. Step on the yellow pads to bounce.", "at": ["@The Cherries", "@The Grapes", "@The Pineapple"], "do": _fruit},
 		{"id": "words", "goal": "Catch the joke", "sub": "", "start": _loosen, "live": _bouncing, "bot": _next_bit, "arrow": func() -> Vector3: return _next_bit() + Vector3(0, 2.2, 0), "do": _caught},
 		{"id": "steady", "goal": "Steady the canyon", "sub": "It's wobbling fit to come down. Warm it at the edges.", "at": ["edge0", "edge1"], "tool": "iron", "do": _steady, "no": {"vacuum": "SHLOOOP. No. No. Reverse.", "spray": "It's lemon now. It's no steadier.", "duster": "DON'T TICKLE IT."}},
@@ -233,7 +233,7 @@ func _tell(_id: String) -> void:
 	Sound.music("")
 	g.you.turn(deg_to_rad(-45), true) # sideways on, so it can see
 	g.you.pose = "lie"
-	await g.talk(["You lie down on the strawberry, and shut your eyes. You don't say anything at all.", ["The Canyon", "...What's he doing?"], ["You", "Zzz."], ["The Canyon", "He's ASLEEP?"], ["The Canyon", "He lay down to do the actions, and he... That wasn't a pause?"]])
+	await g.talk(["You lie down on the strawberry, and shut your eyes. You don't say anything at all.", ["The Canyon", "...What's he doing?"], ["You", "Zzz."], ["The Canyon", "He's asleep?"], ["The Canyon", "He lay down to do the actions, and he... That wasn't a pause?"]])
 	g.you.pose = "stand"
 	g.stage.shake = 0.5
 	await g.talk([["The Canyon", "I thought it was his timing! I've waited a hundred years for the end, and that was the end!"], ["The Canyon", "Mm. Mmmmf. MMMMMF. No. No! I can't!"],

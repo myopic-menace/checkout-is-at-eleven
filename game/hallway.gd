@@ -318,7 +318,7 @@ func _carrying(dt: float) -> bool:
 			_put("hw_ring", y.x + randf_range(-0.6, 0.6), y.z - 0.6, randf() * 360.0, {"r": 0.16})
 			g.bark(["Slop.", "That was Leon's end of it.", "Not the fish tank. Not the fish tank.", "It's all right. It's only carpet.", "Walk. You're a professional."][randi() % 5])
 	else: _load.rotation.z = move_toward(_load.rotation.z, 0.0, dt)
-	g.ui.goal("Take it down the hall", ("Walk. When the floor comes up, stand still." if not up else "Stand still!") + "  %d%% left" % int(_level * 100))
+	g.ui.goal("Take it down the hall", ("Walk. When the floor comes up, stand still." if not up else "Stand still!") + "  %d%% still in it" % int(_level * 100))
 	return y.z < END + 5.2
 
 

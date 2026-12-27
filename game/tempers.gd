@@ -138,7 +138,7 @@ const ALL := {
 		"sweet": ["I oiled {b}'s door. Then I thought, now I won't hear when {b} comes out. So I've put a bit of the squeak back.", "{b} said I'm good with my hands. I put them in my pockets. I didn't know where else you put them."],
 		"yes": ["That's a good strong one. You could stand a wrench in it. I'll go and see if {b} wants anything fixed.", "Ah. Thanks. You know, I think it was only a loose screw. It might've been mine."], "no": ["I know. I know. You don't have to tighten it anymore, it'll strip.", "I'll be under the sink."]},
 	"pears": {"love": "joke", "hate": "quiet",
-		"pals": ["I gave {b} ten per cent off. Off. I don't know what came over me. It was only on air, but still.", "{b} bought a jar, opened it, and said \"fresh\". There's a person who knows."],
+		"pals": ["I gave {b} ten percent off. Off. I don't know what came over me. It was only on air, but still.", "{b} bought a jar, opened it, and said \"fresh\". There's a person who knows."],
 		"row": ["{b} asked for a refund. We don't use that word. I've had to wash the stall.", "{b} said it's bigger in Finland. I know it's bigger in Finland!"],
 		"sweet": ["I've put a jar by for {b}. It's got nothing on the label. There isn't a price for it. I tried.", "I let {b} lie on the pillow. After hours. No ticket."],
 		"yes": ["HA! How much for that one? I could sell that one! Hold on, I'll try it on {b}!", "That's worth four dollars. I'd pay it. I'd pay it and give {b} the change."], "no": ["You're not saying anything. Is this haggling? Are we haggling?", "...Eleven. ...Ten. ...All right, nine."]},

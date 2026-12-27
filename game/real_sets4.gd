@@ -696,7 +696,7 @@ const POOL := 0.0195
 static func pool(m: Works.Dive, r: Rect2) -> void:
 	var real := Real.of(m, 12.0, POOL, _pool)
 	var mid := r.get_center()
-	var y0 := m.y
+	var y0 := 135.0 * (1.0 - exp(-m.y / 135.0)) if m.y > 0.0 else m.y # a big jump goes a long way up, and you've still got to see it
 	var bend := sin(m.beat * 3.4) * 16.0 if m.part == 0 else sin(m.beat * 20.0) * 8.0 * maxf(0.0, 1.0 - y0 / 300.0) if m.part == 1 else 0.0
 	real.parts.board.rotation.z = -atan2(bend, 240.0)
 	var at := Vector2(286 + (0.0 if m.part == 0 else minf((330.0 + 270.0 * m.high - m.vy) * 0.28, 300.0)), 178 + (bend if m.part == 0 else -y0)) - Vector2(440, 270)

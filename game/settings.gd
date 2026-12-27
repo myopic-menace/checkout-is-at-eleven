@@ -33,19 +33,24 @@ const USUAL := {"music": 0.6, "sound": 0.8, "pixels": 2, "outlines": true, "leve
 
 ## What goes with a saved game, and not with the computer: two people can share one, and neither gets the other's.
 const THEIRS := ["level", "big", "huge", "reading", "run_on", "hop", "quick_bed", "buttons", "arrow"]
-var _changed_at_home := {} # what's been changed on the title page, which goes for whichever game's opened next
+var _changed_at_home := {} # what's been changed on the title page, and only that. It goes for whichever game's opened next
+var _were := {} # how it all was, before anybody touched anything there
 
 
 func note_theirs(playing: bool) -> void:
 	var l := {}
 	for k: String in THEIRS: l[k] = get(k).duplicate(true) if get(k) is Dictionary else get(k)
-	if playing: G.flags["ways"] = l
-	else: _changed_at_home = l
+	if playing:
+		G.flags["ways"] = l
+		_were = l.duplicate(true)
+		return
+	for k: String in THEIRS: if _were.has(k) and str(l[k]) != str(_were[k]) or _changed_at_home.has(k): _changed_at_home[k] = l[k]
 
 
 ## A saved game's been opened: everything how they like it. One that's never said keeps what's here now.
 func take_theirs() -> void:
-	var l: Dictionary = _changed_at_home if not _changed_at_home.is_empty() else G.flags.get("ways", {})
+	var l: Dictionary = G.flags.get("ways", {}).duplicate(true)
+	l.merge(_changed_at_home, true)
 	_changed_at_home = {}
 	for k: String in THEIRS:
 		if not l.has(k): continue
@@ -71,6 +76,7 @@ func _ready() -> void:
 			set(k, f.get_value("game", k, get(k)))
 		if not f.has_section_key("game", "level") and f.get_value("game", "easy", false): level = 0 # it used to be on or off
 	level = clampi(level, 0, LEVELS.size() - 1)
+	for k: String in THEIRS: _were[k] = get(k).duplicate(true) if get(k) is Dictionary else get(k)
 	apply()
 
 

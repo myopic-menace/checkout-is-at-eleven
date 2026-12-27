@@ -151,7 +151,7 @@ func carries(way: String) -> bool: return way in ["up", "down"]
 func _input(e: InputEvent) -> void:
 	if ended or get_index() != get_parent().get_child_count() - 1: return
 	# the name can be typed as well
-	if at == 0 and e is InputEventKey and e.pressed and not e.is_action_pressed("g_up") and not e.is_action_pressed("g_down"):
+	if at == 0 and e is InputEventKey and e.pressed: # so W and S are letters here, and only the arrows go up and down
 		if e.keycode == KEY_BACKSPACE:
 			called = called.left(-1)
 			get_viewport().set_input_as_handled()
@@ -216,4 +216,4 @@ func _draw() -> void:
 				draw_circle(dot, 9.5 if j == pick[k] else 6.5, Color(1, 1, 1, 0.55)) # or the dark ones aren't there at all
 				draw_circle(dot, 8 if j == pick[k] else 5, Color(str(list(k)[j])))
 				if j == pick[k]: draw_arc(dot, 10, 0, TAU, 20, Color.WHITE, 2)
-	middle(Vector2(size.x / 2, size.y / 2 + (340 if size.y < 760 else 350)), "%s to spell it, or %s for one of these." % [Controls.key("use"), Controls.key("move")] if at == 0 else "%s to choose,%s %s to leave. Your mirror changes it later." % [Controls.key("move"), " %s for a surprise," % Controls.key("tool") if Controls.pad else "", Controls.key("back")], 20, UI.TEXT)
+	middle(Vector2(size.x / 2, size.y / 2 + (340 if size.y < 760 else 350)), ("%s to spell it, or %s for one of these." % [Controls.key("use"), Controls.key("move")] if Controls.pad else "Type it, or the arrow keys for one of these.") if at == 0 else "%s to choose,%s %s to leave. Your mirror changes it later." % [Controls.key("move"), " %s for a surprise," % Controls.key("tool") if Controls.pad else "", Controls.key("back")], 20, UI.TEXT)

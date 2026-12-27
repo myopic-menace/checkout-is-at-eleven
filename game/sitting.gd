@@ -7,7 +7,7 @@ extends RefCounted
 const KINDS := {
 	"stool": ["A stool", [[0.0, 0.0, 180.0]], 0.24], "booth": ["A booth", [[0.1, -0.78, 0.0], [0.1, 0.78, 180.0]], 0.0],
 	"lawnchair": ["A lawn chair", [[0.0, 0.05, 0.0]], -0.08], "bench": ["A bench", [[-0.42, 0.06, 0.0], [0.42, 0.06, 0.0]], 0.0], "d_bench": ["A bench", [[-0.42, 0.06, 0.0], [0.42, 0.06, 0.0]], 0.0],
-	"couch": ["The couch", [[-0.42, 0.12, 0.0], [0.42, 0.12, 0.0]], 0.08], "armchair": ["An armchair", [[0.0, 0.1, 0.0]], 0.08], "chair": ["A chair", [[0.0, 0.02, 0.0]], 0.0], "slide": ["The slide", [[0.0, -0.6, 0.0]], 0.0]}
+	"couch": ["The couch", [[-0.42, 0.12, 0.0], [0.42, 0.12, 0.0]], 0.08], "armchair": ["An armchair", [[0.0, 0.1, 0.0]], 0.08], "chair": ["A chair", [[0.0, 0.02, 0.0]], 0.0], "slide": ["The slide", [[0.0, -0.6, 0.0]], 0.0], "swing": ["The swings", [[-0.6, 0.06, 0.0], [0.6, 0.06, 0.0]], 0.1]}
 const END := Vector2(60.0, 29.6) # nobody's ever seen anyone sit on that one
 
 ## What there is to be said for it, the first few times: whatever's nearest to where it is.
@@ -20,6 +20,7 @@ const SAY := {
 	"couch": ["It's eaten better people than me.", "There's a pen down the back. And a dime. And another pen.", "If anybody asks, I'm testing it."],
 	"armchair": ["It's a very good view of somebody else's work.", "It doesn't want me to get up. It's said so with its arms."],
 	"chair": ["It's the doctor's. I've got an urge to tell myself something.", "All the needles have had a look at me."],
+	"swing": ["The other one's going, too. There's nobody on it.", "It's a bit low for me. I'm not getting off.", "I'd forgotten that you just lean back."],
 	"slide": ["Wheee.", "It's a very short slide. It's long enough.", "Again."]}
 
 var s: Story
@@ -42,7 +43,7 @@ func settle(p: Place) -> void:
 	for q: Array in p.stood:
 		if not KINDS.has(q[0]) or not is_instance_valid(q[4]) or known.has(q[4]): continue
 		var id := "sit_%d_%d" % [roundi(q[4].position.x * 10.0), roundi(q[4].position.z * 10.0)]
-		p.add_thing(id, q[4], KINDS[q[0]][0], "", {"slide": 1.6, "couch": 1.5}.get(q[0], 1.0)) # there's more of a couch to walk up to
+		p.add_thing(id, q[4], KINDS[q[0]][0], "", {"slide": 1.6, "couch": 1.5, "swing": 1.7}.get(q[0], 1.0)) # there's more of a couch to walk up to
 		p.things[id].use = true
 		p.things[id].verb = "Sit down" if q[0] != "slide" else "Go down it"
 		if q[0] == "stool" and Vector2(q[4].position.x, q[4].position.z).distance_to(END) < 0.3:

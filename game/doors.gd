@@ -33,7 +33,11 @@ const SINCE := {
 	"balloon": "There's a newspaper on the mat. It's all sky.", "lift": "No ding. It's gotten where it was going.", "museum": "The rope's gone. There's a folding chair by the door, with a label on it. Please sit.",
 	"beacon": "It's light around the edges. It's the daytime kind.", "china": "Somebody's been singing in there, and doing the dishes. You can tell. There's one piece missing.", "bag": "Nobody's snoring. You hadn't noticed how long you'd been walking in time to it."}
 
-const CAL := "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it."
+## What's hung on the knob, while it's going on in there and after. The rest have got nothing on them.
+const CARDS := {"breakfast": ["NO SYRUP|LEFT", ""], "dog": ["BRING|SOMETHING|FOR A DOG", ""], "laundry": ["STILL|DAMP", ""], "train": ["DREAMING,|COME BACK|LATER", "AWAKE"], "gameshow": ["", "NO|COMPLAINTS"],
+	"exam": ["SILENCE", "YOU MAY|TALK"]}
+
+const CAL :=  "Cal, asleep. He's asleep in there and he's asleep out here. He's very good at it."
 
 
 ## [what you hear, is there still something going on in there]

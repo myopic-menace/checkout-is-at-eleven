@@ -277,7 +277,7 @@ func tonight() -> void:
 		"cozy": n = int(await g.play(Works2.Cocoa.new({"head": names[k]})))
 		"fancy": n = int(await g.play(Works2.Arrivals.new({"head": names[k]})))
 		_: n = int(await g.play(Works2.Moved.new({"head": names[k]})))
-	G.flags["last_tonight"] = today()
+	if n > 0: G.flags["last_tonight"] = today() # nobody's held to one they walked straight out of
 	best[k] = maxi(was, n)
 	G.flags["tonights"] = best
 	if n > 0: g.tip(n * 0.75)

@@ -304,7 +304,7 @@ func _serve(id: String) -> void:
 
 
 func _table(_id: String) -> void:
-	await g.talk([["Bev", "That's the lot, then. Bar table two."], ["You", "Which one's table two?"], ["Bev", "Around the back of the egg. It's always around the back of the egg. I've been running after that table since I opened, hon. I've never once caught it up."], ["Bev", "They want two stacks. I've had them keeping warm since the ice went out."],
+	await g.talk([["Bev", "That's the lot, then. Bar table two."], ["You", "Which one's table two?"], ["Bev", "Around the back of the egg. It's always around the back of the egg. I've been running after that table since I opened, hon. I've never caught up with it yet."], ["Bev", "They want two stacks. I've had them keeping warm since the ice went out."],
 		"She looks at the egg. She looks at the pancakes. She looks at your arm.", ["Bev", "It's all downhill if you get it going fast enough."]])
 	await g.play(Sling.new({}))
 	Sound.play("ding", -4.0)

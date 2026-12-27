@@ -566,34 +566,49 @@ const EXTRAS := {
 	"lamp": ["A reading lamp", 9.0, "For the dark ones."], "ball": ["A mirror ball", 22.0, "Of course it can. It's been waiting to be asked."], "wings": ["Wings", 30.0, "They don't work. Don't tell it."]}
 
 
-func shop() -> void:
+const PAINTS := ["red", "gold", "green", "pink"]
+
+
+## Paint that's been paid for. You can have it back on for nothing.
+func owned() -> Array: return PAINTS.filter(func(k: String) -> bool: return G.flags.get("cart", {}).has(k) or k in G.flags.get("paints", []))
+func new_() -> Array: return EXTRAS.keys().filter(func(k: String) -> bool: return not G.flags.get("cart", {}).has(k) and not k in owned())
+func sold_out() -> bool: return new_().is_empty()
+func can_buy() -> bool: return new_().any(func(k: String) -> bool: return G.tips >= EXTRAS[k][1])
+
+
+## `by_itself` is when you only came over to talk: then it starts on the last one, so nothing's bought by accident.
+func shop(by_itself := false) -> void:
 	var on: Dictionary = G.flags.get("cart", {})
-	var l := EXTRAS.keys().filter(func(k: String) -> bool: return not on.has(k))
-	if l.is_empty():
+	if sold_out() and not G.did("sold_out"):
+		G.done("sold_out")
 		await g.talk([["Kit", "That's everything I've got. That's the best-dressed cart in four counties. It's the only one, but still."]])
 		return
+	var l := new_() + owned().filter(func(k: String) -> bool: return not on.has(k))
+	if PAINTS.any(func(k: String) -> bool: return on.has(k)): l.append("plain")
 	var at := 0
 	while true:
 		var some := l.slice(at, at + 3)
-		var words := some.map(func(k: String) -> String: return "%s, $%.0f" % [EXTRAS[k][0], EXTRAS[k][1]])
+		var words := some.map(func(k: String) -> String: return "Take the paint off" if k == "plain" else EXTRAS[k][0] + " again" if k in owned() else "%s, $%.0f" % [EXTRAS[k][0], EXTRAS[k][1]])
 		if l.size() > 3: words.append("What else have you got?")
 		words.append("Nothing today.")
-		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What would it like?" % G.tips, words)
+		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What would it like?" % G.tips, words, words.size() - 1, words.size() - 1 if by_itself else 0)
+		by_itself = false
 		if i < some.size():
 			var k: String = some[i]
-			if G.tips < EXTRAS[k][1]:
+			var paid: bool = k == "plain" or k in owned()
+			if not paid and G.tips < EXTRAS[k][1]:
 				await g.talk([["Kit", "It's $%.0f, that one. It'll wait. It's got patience. It's a %s." % [EXTRAS[k][1], "duck" if k == "duck" else "very patient thing"]]])
 				return
-			G.tips -= EXTRAS[k][1]
-			on[k] = true
-			for c: String in ["red", "gold", "green", "pink"]:
-				if k in ["red", "gold", "green", "pink"]: on.erase(c)
-			on[k] = true
+			if not paid: G.tips -= EXTRAS[k][1]
+			if k == "plain" or k in PAINTS:
+				G.flags["paints"] = owned() + ([k] if k in PAINTS and not k in owned() else [])
+				for c: String in PAINTS: on.erase(c)
+			if k != "plain": on[k] = true
 			G.flags["cart"] = on
 			G.save()
 			Sound.play("win")
 			g.dress_cart()
-			await g.talk([["Kit", EXTRAS[k][2]], ["The Cart", "(squeak!)"]])
+			await g.talk([["Kit", "There you go. That's what it came in." if k == "plain" else EXTRAS[k][2]], ["The Cart", "(squeak!)"]])
 			return
 		if i == some.size() and l.size() > 3: at = (at + 3) if at + 3 < l.size() else 0
 		else: return
@@ -608,6 +623,6 @@ func socks() -> bool:
 		g.tip(3.0)
 	var all := Keeps.SOCKS.filter(func(k: String) -> bool: return G.did("back_" + k)).size()
 	await g.talk([["You", "I found %s." % ("this" if got.size() == 1 else "these")], ["Doris", "Oh! Oh, look who it is!"], "She opens a drawer. Something in it sits up.", ["Doris", "%s. Home." % ("That's one" if all == 1 else "That's %s of them" % (["none", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"][all] if all < 11 else str(all)))]] + ([["Doris", "And that's everybody. That's the drawer. Listen."], "It isn't sighing. It's the first time in years.", ["Doris", "Off you go, dear, before I start."]] if all == Keeps.SOCKS.size() else []))
-	if all == Keeps.SOCKS.size(): g.postcard()
+	if all == Keeps.SOCKS.size(): g.postcard(true)
 	G.save()
 	return true

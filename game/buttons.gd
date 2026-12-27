@@ -119,10 +119,14 @@ func _never_mind() -> void:
 	Sound.play("tick", -10.0)
 
 
+## Whether the button that always gets you out gets you out of this. Not if it's the one being changed.
+func _out() -> bool: return LIST[row][0] != "back"
+
+
 func _answer(e: InputEvent) -> void:
 	if e is InputEventMouseMotion or e is InputEventJoypadMotion and absf(e.axis_value) < 0.6: return
 	get_viewport().set_input_as_handled()
-	if e is InputEventKey and e.pressed and e.physical_keycode == KEY_ESCAPE or hand == 0 and e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_B:
+	if e is InputEventKey and e.pressed and e.physical_keycode == KEY_ESCAPE or hand == 0 and e is InputEventJoypadButton and e.pressed and e.button_index == JOY_BUTTON_B or hand == 1 and _out() and e is InputEventJoypadButton and e.pressed and e.button_index == Controls.button("back", 1):
 		_never_mind()
 		return
 	var b := Controls.button_in(e, hand)
@@ -161,7 +165,7 @@ func _draw() -> void:
 	draw_rect(r, UI.PINK if row == LIST.size() else Color(1, 1, 1, 0.12), false, 1.0)
 	middle(r.get_center() + Vector2(0, 8), "Put them all back how they were", 21, UI.TEXT if row == LIST.size() else UI.DIM.lightened(0.15))
 	var hint := "%s: change it" % Controls.key("use")
-	if asking: hint = "The new %s for \"%s\"%s?  Esc, or wait: keep it" % [["key", "button"][hand], LIST[row][1], " (%s)" % WALK[way] if row == 0 else ""]
+	if asking: hint = "The new %s for \"%s\"%s?  %s: keep it" % [["key", "button"][hand], LIST[row][1], " (%s)" % WALK[way] if row == 0 else "", "Esc, or wait" if hand == 0 else "%s, or wait" % Controls.called("back", 1) if _out() else "Wait"]
 	elif said != "": hint = said
 	middle(Vector2(r.get_center().x, box.end.y - 17), hint, 21, UI.AMBER if asking or said != "" else UI.TEXT)
 	_controller(box.position + Vector2(884, 250))

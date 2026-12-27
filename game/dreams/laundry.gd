@@ -240,6 +240,7 @@ func _adrift() -> void:
 	_left = 30.0
 	_kick = 0.0
 	_met = 0
+	g.ui.goal("")
 	await g.play(ride)
 	g.put_you(tub.position * Vector3(1, 0, 1), rad_to_deg(g.you.rotation.y))
 	for q: Array in all: grow(q[0], 0.0, 1.4)

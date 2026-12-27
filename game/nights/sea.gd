@@ -84,7 +84,7 @@ func dress(step: String) -> void:
 func says(step: String, who: String) -> Variant:
 	if who == "The Sea": return "I keep thinking I've left something on. It's Portugal."
 	if who == "The Tide": return ["It looks at the edge of town. It looks at you. It looks at the edge of town."]
-	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "It said good morning to me. I'm wading.", "Maureen": "It asked if there was a charge for the extra bed. I said, love, WHICH extra bed?", "Flo": "I've walked to it. Six times. It's never once walked to me.", "Burt": "I complained that the pool was cold. It got in, and put it right. I have nothing left.", "June": "Fluent. Slightly repetitive.",
+	if step in ["meet", "ask", "tell", "go"]: return {"Aldo": "It said good morning to me. I'm wading.", "Maureen": "It asked if there was a charge for the extra bed. I said, love, which extra bed?", "Flo": "I've walked to it. Six times. It's never once walked to me.", "Burt": "I complained that the pool was cold. It got in, and put it right. I have nothing left.", "June": "Fluent. Slightly repetitive.",
 		"Mavis": "Somebody's got the faucet on, dear.", "Bev": "It had the chowder, hon. I didn't know where to look.", "Pim": "The sea is here. It's got a suitcase. I've run out of capitals."}.get(who)
 	if step in ["lead", "walk", "pool"]: return {"Flo": "Heel! Oh, it's no good. It's never heard of heels.", "Lou": "Leash law stops at the high-water mark. Go on through.", "Kit": "It went past the window, and all the shells on the shelf stood up.", "Doris": "I've put newspaper down. As far as the bus stop.", "Bev": "It came in, had a look around, and went out again. I've got customers like that.", "Otis": "In, out. In, out. It's like working the desk."}.get(who)
 	return null
@@ -290,7 +290,7 @@ func found() -> Array: return ["Somebody's made your bed. It wasn't you. You hav
 
 func _bye(_id: String) -> void:
 	await g.talk([["The Sea", "I did nothing. I did it all night. I lay there, and it all went by without me."], ["You", "How was it?"], ["The Sea", "I dreamed that I was a puddle, and somebody jumped in me. On purpose. With both feet."], ["You", "Your tide's been out. It's had a run."], "It comes around the end of the building with its leash in its mouth. There's a good deal of licking.",
-		["The Sea", "Did they manage? The beaches?"], ["You", "They had a lie-in."], ["The Sea", "I'm glad. I'll be gentle. I'll just do up to their ankles, to start with."]])
+		["The Sea", "Did they manage? The beaches?"], ["You", "They slept in."], ["The Sea", "I'm glad. I'll be gentle. I'll just do up to their ankles, to start with."]])
 	g.give("globe_sea")
 	g.tip(11.11)
 	await g.talk([["The Sea", "There's somebody that you ought to have in here. Up all night, every night, and everybody looking. I'd write it down for them, but it'd only run."], ["The Sea", "I'll tell them. I see them most evenings."], "It picks up its case. It gets as far as the road, and it comes back a bit, and it goes a bit further than that. It takes it about an hour to leave."])

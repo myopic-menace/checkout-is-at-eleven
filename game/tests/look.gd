@@ -425,6 +425,9 @@ func _open(g: Game, what: String) -> void:
 		"dime_all":
 			g.play(Dime.new({"all": true}))
 			for k in 170: await get_tree().process_frame
+		"dime_still":
+			g.play(Dime.new({"far": true, "still": true}))
+			for k in 230: await get_tree().process_frame
 		"dime_far":
 			g.play(Dime.new({"far": true}))
 			for k in 230: await get_tree().process_frame
@@ -505,6 +508,17 @@ func _open(g: Game, what: String) -> void:
 		"list": g.play(Works.List.new({"f": g.story.fixup, "at": 2}))
 		"paint": g.play(Works.Paint.new({"c": "d8584e", "head": "Red doors"}))
 		"dive": g.play(Works.Dive.new({}))
+		"dive_up": # as high as it goes
+			var up := Works.Dive.new({})
+			g.play(up)
+			for k in 6: await get_tree().process_frame
+			up.part = 1
+			up.high = 1.0
+			up.y = 430.0
+			up.set_process(false)
+			for k in 6:
+				up.queue_redraw()
+				await get_tree().process_frame
 		"scores": # and what they made of it
 			var dv := Works.Dive.new({})
 			g.play(dv)

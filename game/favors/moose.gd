@@ -181,6 +181,7 @@ class Slide extends Mini:
 		if not ended and _soon <= 0.0 and e is InputEventMouseMotion: k = clampf((e.position.x - from_().x) / arm(), 0.0, most())
 
 	func step(dt: float) -> void:
+		Sound.aside(1.0, 0.3) # there's only the one instrument tonight
 		var fast := dt * (8.0 if robot else 1.0)
 		if n < NOTES.size():
 			var stick := Controls.stick()

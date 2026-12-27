@@ -275,7 +275,7 @@ static func _diner(t: Town) -> void:
 	for q: Array in [[61.5, 1], [66.4, 0]]: t.add("in_plate", q[0], 28.55, 0, {"n": q[1]}, up)
 	for i in 3: t.add("in_menu", 59.4 + i * 3.4, 33.4, 0, {"c": "d8584e"})
 	t.add("in_rug", 64.5, 35.3, 0, {"w": 1.6, "d": 0.8, "c": "8a3038", "c2": "e8c070"})
-	t.p.put("in_gum", 61.7, 35.5, 0, {"c": "c83a3a"}, {"solid": true})
+	t.p.put("in_gum", 61.7, 35.5, 0, {"c": "c83a3a"}, {"id": "gum", "name": "The gumball machine", "look": "TEN CENTS. You turn the handle. Out comes a very small slip of paper. NOT TODAY, it says. It's still warm."})
 	for x: float in [57.5, 71.5]: t.p.put("plant", x, 35.4, 0, {}, {"solid": true})
 
 
@@ -286,7 +286,7 @@ static func _laundry(t: Town) -> void:
 	_hang(t, "in_soap", 65.09, 11.0, 90, {"w": 1.7})
 	_hang(t, "in_soap", 65.09, 13.2, 90, {"w": 1.3, "n": 3})
 	_hang(t, "in_frame", 65.09, 15.2, 90, {"w": 0.5, "h": 0.62, "c": "f4ead0", "n": 3})
-	t.p.put("in_iron", 65.45, 12.1, 90, {}, {"solid": true})
+	t.p.put("in_iron", 65.45, 12.1, 90, {}, {"id": "iron", "name": "The ironing board", "look": "There's a scorch on it, the shape of an iron. Doris says that's so you know where to put it back."})
 	t.p.put("in_hampers", 65.45, 10.4, 0, {}, {"solid": true})
 	t.p.put("in_seats", 73.6, 12.6, 270, {"w": 3.0, "c": "e08a4a"}, {"solid": true})
 	t.p.put("plant", 65.5, 16.4, 0, {}, {"solid": true})
@@ -303,7 +303,7 @@ static func _clinic(t: Town) -> void:
 	t.add("in_curtain", 79.75, 10.3, 90, {"c": "9ad0c8"})
 	t.p.put("in_basin", 77.09, 13.7, 90, {}, {"solid": true})
 	t.p.put("in_seats", 77.45, 15.4, 90, {"w": 2.0, "c": "5a9ab0"}, {"solid": true})
-	t.p.put("in_scale", 77.5, 12.4, 90, {"c": "e8eef0"}, {"solid": true})
+	t.p.put("in_scale", 77.5, 12.4, 90, {"c": "e8eef0"}, {"id": "scale", "name": "The scale", "look": "You get on. The needle thinks about it. AWAKE, it says. It's that sort of a scale."})
 	t.p.put("plant", 86.4, 16.3, 0, {}, {"solid": true})
 	t.add("in_rug", 80.5, 16.3, 0, {"w": 1.5, "d": 0.8, "c": "4a7a90", "c2": "d8ecec"})
 
@@ -314,8 +314,8 @@ static func _shop(t: Town) -> void:
 	_along(t, "in_flags", 75.2, 85.8, 26, 0, {})
 	_hang(t, "in_shirts", 75.09, 29.2, 90, {"w": 2.4})
 	for q: Array in [[31.2, 0.8, 0.56, "9ac4d0", 0], [32.2, 0.5, 0.62, "f0e0c0", 2]]: _hang(t, "in_frame", 75.09, q[0], 90, {"w": q[1], "h": q[2], "c": q[3], "n": q[4]})
-	t.p.put("in_barrel", 75.6, 31.4, 0, {}, {"solid": true})
-	t.p.put("in_toys", 75.6, 29.2, 90, {}, {"solid": true})
+	t.p.put("in_barrel", 75.6, 31.4, 0, {}, {"id": "posters", "name": "A barrel of posters", "look": "They're all of the mesas. On the back of each one there's a second one, of the backs of the mesas."})
+	t.p.put("in_toys", 75.6, 29.2, 90, {}, {"id": "toys", "name": "A heap of small soft hills", "look": "You pick one up, and it's got a face. You put it back facing the others. It seemed only fair."})
 	t.add("in_till", 83.6, 30.1, 90, {}, {"y": 0.95})
 	t.add("in_rug", 80.5, 34.6, 0, {"w": 2.2, "d": 1.6, "c": "2f7a70", "c2": "f0c870"})
 	t.p.put("plant", 85.4, 35.3, 0, {}, {"solid": true})

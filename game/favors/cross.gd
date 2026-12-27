@@ -104,7 +104,7 @@ func _finish(id: String) -> void:
 	await _go(it, Vector3(X, 0, TO - 0.7), 2.6)
 	await g.talk(["It's one foot from the dandelion. Nobody's chewing.", ["June", "I can't look. Describe it to me. Use short words."], ["Gil", "Go on! It's yellow! You love yellow!"], "It sniffs the dandelion. It takes as long as you'd take over a menu."])
 	await _go(it, Vector3(X - 1.6, 0, TO), 1.6)
-	await g.talk(["It walks around it.", ["Burt", "It WHAT?"]])
+	await g.talk(["It walks around it.", ["Burt", "It what?"]])
 	g.cam(Vector3(X - 5.0, 0, 44.4), 9.0)
 	await _go(it, LINE_UP, 3.0)
 	await g.talk(["It goes along the grass, past the chairs, past the front of the bus, and it stops at the bus stop. It faces front.", "It's standing in line.", ["The Driver", "..."], ["The Driver", "I've been behind you for three days."]])
@@ -136,7 +136,7 @@ func _finish(id: String) -> void:
 	g.cam(Vector3(X + 0.9, 0, 40.0), 8.0)
 	await g.ui.fade(0.0, 0.5)
 	var bet := int(st().get("bet", 0))
-	await g.talk(["It gets off. It's about a yard from where it was on Monday.", ["June", "It's a CIRCLE."], ["Burt", "It crossed the road to get the bus that goes back across the road."], ["The Driver", "It bought a weekly pass."],
+	await g.talk(["It gets off. It's about a yard from where it was on Monday.", ["June", "It's a circle."], ["Burt", "It crossed the road to get the bus that goes back across the road."], ["The Driver", "It bought a weekly pass."],
 		["Gil", "So it wasn't the dandelion! And it wasn't the exercise! It was to get to the... to the..."], _sat, "Gil looks at the board. He looks at it from the other side."])
 	if bet == 2:
 		await g.talk([["Gil", "A hundred to one. I owe you a hundred dollars."], ["You", "It ended up on the same side."], ["Gil", "It did! It never got to the other side at all! You're a terrible gambler! Here's nine dollars, and don't tell anybody how it works!"]])

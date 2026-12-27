@@ -16,7 +16,7 @@ func _init() -> void:
 		{"goal": "Read the one with the exclamation mark", "at": "f_note", "do": _note, "later": true, "wait": "Pim says somebody's hiding. Nobody says anybody's looking"},
 		{"goal": "Show Gil the notes. Show him slowly", "at": "@Gil", "do": _gil},
 		{"at": ["busstop", "bigpillow", "vending"], "goals": {"busstop": "Look behind the bus stop", "bigpillow": "Look under the pillow", "vending": "Look behind the vending machine"}, "do": _look},
-		{"goal": "Find whoever that was. He's Boiling", "at": "f_green", "hide": 3, "do": _found}]
+		{"goal": "Find whoever that was. He's Boiling", "at": "f_green", "hide": 3, "clue": "Somebody very small is hiding. The voice came from over by Gil's", "do": _found}]
 
 
 func opens() -> bool: return G.day > 1

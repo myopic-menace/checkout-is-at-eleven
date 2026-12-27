@@ -21,7 +21,7 @@ const NOTES := [
 	"Two of them were in the same dream this morning, arguing about whose it was. I made it with hospital corners and they both went quiet.",
 	"I've started leaving these. It's nice to think of somebody reading them. Hello. You've got something on your sleeve.",
 	"The iron works on nearly anything. I tried it on a Tuesday once. Flat as you like.",
-	"I asked Room 7 what he dreams about. He said BALL. I've never met anybody so sure of anything.",
+	"I asked Room 7 what he dreams about. He said, \"Ball.\" I've never met anybody so sure of anything.",
 	"I had the choice to go home at the end of the season. I'd packed. Then somebody called the desk for towels.",
 	"It isn't that nobody leaves. It's that nobody's finished their breakfast.",
 	"Tip: if you get lost, stand still and listen for the squeak. The cart always knows the way. It only pretends to follow.",
@@ -69,7 +69,7 @@ func on() -> bool: return int(G.flags.get("again", 0)) > 0
 
 
 ## Whether a saved game's come far enough to be done again.
-static func can(d: Dictionary) -> bool: return d.get("step_id", "") == "rest" or String(d.get("step_id", "")).begins_with("r_") and not d.get("flags", {}).get("round", {}).is_empty()
+static func can(d: Dictionary) -> bool: return d.get("flags", {}).get("fifteen", false) or d.get("step_id", "") == "rest" or String(d.get("step_id", "")).begins_with("r_") and not d.get("flags", {}).get("round", {}).is_empty()
 
 
 ## A new game in an empty place, with what's worth keeping from this one. The old one's left just as it is.
@@ -203,7 +203,7 @@ func arrive() -> void:
 func leave_note() -> void:
 	var q := r.now()
 	if int(G.flags.get("notes", 0)) == 0: g.bark("There's a bit of paper in here somewhere. I can hear it.")
-	if G.did("noted_" + q.key) or g.place.things.has("w_note"): return
+	if G.did("noted_" + q.key) or g.place.things.has("w_note") or int(G.flags.get("notes", 0)) >= NOTES.size(): return # there are more dreams than notes, and the last one's a goodbye
 	var at: Vector3 = r._spots(8, int(q.seed) + 90, 12.0)[7]
 	s.dream().add("d_note", at.x, at.z, 20, {}, {"id": "w_note", "name": "A folded note", "look": ".", "free": true})
 	g.place.things["w_note"].verb = "Read it"

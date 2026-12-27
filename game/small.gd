@@ -388,7 +388,7 @@ class Sled extends Mini:
 					hurt = 0.8
 					_spray(18, Vector2(0, -60), 260.0)
 					Sound.play("bonk", -4.0)
-		if gone >= LONG: end(got / 13.0, 0.5 if not robot else 0.0)
+		if gone >= LONG: end(maxf(got / 13.0, 0.5 if robot else 0.0), 0.5 if not robot else 0.0)
 
 	func auto() -> void: pass
 
@@ -501,6 +501,7 @@ class Choir extends Mini:
 		Sound.play("aah", -3.0, NOTE[i] * k)
 
 	func step(dt: float) -> void:
+		Sound.aside(1.0, 0.3) # you're listening
 		glow = maxf(0.0, glow - dt * 1.9)
 		wrong = maxf(0.0, wrong - dt * 1.4)
 		if ended or showing >= line.size(): return

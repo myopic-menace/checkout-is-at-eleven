@@ -209,7 +209,7 @@ func _rolls(n: Node3D) -> void:
 	t.tween_callback(func() -> void:
 		Sound.play("thud")
 		Sound.play("roll")
-		g.bark("Oh. It's OFF."))
+		g.bark("Oh. It's off."))
 	t.tween_method(roll, 0.0, 1.0, 2.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	t.tween_callback(func() -> void: g.bark("\"NO RUNNING!\" says The Attendant. \"THAT INCLUDES ROLLING!\"", eye, 6.5))
 	t.tween_interval(1.7)

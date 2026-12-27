@@ -90,7 +90,7 @@ func _word(id: String) -> void:
 
 
 func _sing(_id: String) -> void:
-	await g.talk([["You", "Those are the ones you liked."], ["The Echo", "The ones you liked."], ["You", "You didn't have to keep them. You could've just let them go."], ["The Echo", "Let them go?"], "That's the first time it's ever put its own ending on.", ["You", "All right. You start, and I'LL do the end."]])
+	await g.talk([["You", "Those are the ones you liked."], ["The Echo", "The ones you liked."], ["You", "You didn't have to keep them. You could've just let them go."], ["The Echo", "Let them go?"], "That's the first time it's ever put its own ending on.", ["You", "All right. You start, and I'll do the end."]])
 	await g.play(Small.Choir.new({"head": "Say it back", "who": ["Hello", "The step", "The train", "The Echo"], "rounds": [3, 4, 5, 6]}))
 	await g.talk(["It goes up the valley and comes back, and it isn't clear anymore whose it was."])
 

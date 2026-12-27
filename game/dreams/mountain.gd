@@ -181,7 +181,7 @@ func _right(_id: String) -> void:
 
 ## She's said it herself. If she says "right then", stand on her foot.
 class Foot extends Mini:
-	const SAID := [["Ooh. That's a nice cloud.", 0], ["Right then!", 1], ["Is that a bird?", 0], ["Well!", 1], ["Right you are, bird.", 0], ["I'll just...", 1], ["It goes on a bit, doesn't it? The view.", 0], ["Right... hand side. Look. A goat.", 0], ["Shall we?", 1], ["You can see all the way down.", 0], ["Ri...", 1], ["...", 0], ["...Oh.", 0]]
+	const SAID := [["Ooh. That's a nice cloud.", 0], ["Right then!", 1], ["Is that a bird?", 0], ["Well!", 1], ["You got it, bird.", 0], ["I'll just...", 1], ["It goes on a bit, doesn't it? The view.", 0], ["Right... hand side. Look. A goat.", 0], ["Shall we?", 1], ["You can see all the way down.", 0], ["Ri...", 1], ["...", 0], ["...Oh.", 0]]
 	var n := 0
 	var clock := 0.0
 	var good := 0

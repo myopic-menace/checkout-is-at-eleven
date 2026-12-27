@@ -53,7 +53,7 @@ const ALL := {
 		"sea": {"iron": "Dead calm. The whale sits down."},
 		"welcome": {"duster": "\"I do beg your pardon,\" says the lamp. \"...Both sides, please.\""}},
 	"tide": {
-		"@Leon": {"iron": "These trunks have been to every beach in Ohio. That's four. Leave the creases, they're souvenirs.", "vacuum": "You'd have to do the whole beach. ...Would you?"},
+		"@Leon": {"iron": "These trunks have been to every beach in Iowa. That's two. Leave the creases, they're souvenirs.", "vacuum": "You'd have to do the whole beach. ...Would you?"},
 		"@The Whale": {"duster": "*It holds its breath. It goes on holding it. Then the tablecloth gets very wet.", "spray": "Oh. Water. You. Shouldn't have."},
 		"boat0": {"iron": "It's a letter again. \"Dear Leon,\" it says. You fold it back before you've read it."},
 		"bigchair": {"duster": "You've only done one leg, and you're ready for lunch."}},

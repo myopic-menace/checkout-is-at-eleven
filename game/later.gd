@@ -159,7 +159,7 @@ const TUNE := [0.75, 0.84, 1.0, 0.89]
 
 
 func _lunch(_id: String) -> void:
-	await g.talk([["Bev", "Hon. Hon. I've got four plates, and one pair of hands, and I've written the orders down by what they'd like instead of what they're called."], ["You", "Who gets what?"], ["Bev", "You've cleaned their heads out, sweetheart. You tell me."]])
+	await g.talk([["Bev", "Hon. Hon. I've got four plates, and one pair of hands, and I've written the orders down by what they'd like instead of what they're called."], ["You", "Who gets what?"], ["Bev", "You've cleaned their heads out, hon. You tell me."]])
 
 
 func _hum(low: float) -> void:
@@ -197,7 +197,7 @@ func _where_it_stops() -> void:
 	await g.wait(1.6 if g.robot == null else 0.0)
 	await g.talk(["And they stop. All of them, in the same place. There are four spoons and a ladle in the air.", "Then everybody has a mouthful, and goes back to the start."])
 	var i := await g.ask("Bev", "Hon? You've stopped wiping. Are you waiting for something?", ["The next bit.", "I think everybody is.", "No. ...Am I?"])
-	await g.talk([[["Bev", "The next bit of what?"]], ["Bev looks at them. She looks at the spoons.", ["Bev", "...Huh."]], [["Bev", "You've got your head on one side, sweetheart."]]][i])
+	await g.talk([[["Bev", "The next bit of what?"]], ["Bev looks at them. She looks at the spoons.", ["Bev", "...Huh."]], [["Bev", "You've got your head on one side, hon."]]][i])
 	await g.talk([["You", "That tune. It stops."], ["Bev", "It doesn't stop, hon. That's just where you breathe."]])
 	Sound.music(g.place.tune)
 
@@ -246,7 +246,7 @@ func _hall7(_id: String) -> void:
 
 func _eight(_id: String) -> void:
 	await g.talk([["Maureen", "I woke up humming. I haven't hummed since the boiler went. Hm hm hmmm, hm..."], "She stops. She frowns. She goes back, and has another run at it, and stops in the same place.", ["Maureen", "It always runs out there. My mother stopped there, and her mother. I thought somebody'd forgotten the rest."], ["You", "I think it's leaving a gap."], ["Maureen", "What for?"], ["You", "For whoever sings the other half."],
-		["Maureen", "...It's a DUET?"], ["Maureen", "Four generations we've been going about the place singing one half of a duet. And nobody ever came in."], "She gets out the good cups. She looks at the big one, the one that's always been a planter. She gets down another one, from behind it, the same size.", ["Maureen", "There's always been two. I thought it was a set."], ["Maureen", "Room 3. Go on. Before I start."]])
+		["Maureen", "...It's a duet?"], ["Maureen", "Four generations we've been going about the place singing one half of a duet. And nobody ever came in."], "She gets out the good cups. She looks at the big one, the one that's always been a planter. She gets down another one, from behind it, the same size.", ["Maureen", "There's always been two. I thought it was a set."], ["Maureen", "Room 3. Go on. Before I start."]])
 
 
 func _sol(_id: String) -> void:

@@ -27,7 +27,7 @@ func _init() -> void:
 		{"goal": "See what Gil's sold this time", "at": "@Gil", "do": _sold},
 		{"goal": "Meet the tour at the bus stop", "at": "@Bernice", "do": _meet},
 		{"at": SPOTS.keys(), "goals": {"f_rock": "Show the tour the rock", "f_crates": "Show the tour the crates", "f_bench": "Show the tour the bench"}, "do": _stop},
-		{"goal": "Find Hal. The tour's one short", "at": "@Hal", "hide": 2, "do": _hal},
+		{"goal": "Find Hal. The tour's one short", "at": "@Hal", "hide": 2, "clue": "Hal's missing from the tour. Bernice says to look for something that goes around", "do": _hal},
 		{"goal": "Finish the tour at the lookout", "at": "look", "do": _view},
 		{"goal": "See what the line's for, by the rock", "at": "f_rock", "later": true, "wait": "The tour's gone home. Wendell's writing it all up", "do": _line}]
 
@@ -145,7 +145,7 @@ func _meet(id: String) -> void:
 func _stop(id: String) -> void:
 	await _gather(SPOTS[id])
 	var k := 3 - left().size() # how many there've been
-	await g.talk({"f_rock": ["It's a rock. It's about as big as a stove. It isn't doing anything.", ["Hal", "Oh, WOW."]], "f_crates": ["It's three wooden crates, by a drop. Nothing's written on them. There's no road to them, either.", ["Bernice", "Well, somebody put them there."]],
+	await g.talk({"f_rock": ["It's a rock. It's about as big as a stove. It isn't doing anything.", ["Hal", "Oh, wow."]], "f_crates": ["It's three wooden crates, by a drop. Nothing's written on them. There's no road to them, either.", ["Bernice", "Well, somebody put them there."]],
 		"f_bench": ["It's a bench.", ["Wendell", "I've got a whole page for this one."]]}[id])
 	var i := await g.ask("Wendell", ["And what's the story here?", "Pencil's ready. What are we looking at?", "Last stop. Make it a good one."][k], LIES[id])
 	await g.talk({

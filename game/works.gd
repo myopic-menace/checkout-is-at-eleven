@@ -35,7 +35,7 @@ class List extends Mini:
 			return
 		elif pressed(e):
 			if e is InputEventMouseButton and not row(at).has_point(under(e.position)): return
-			if o.f.can(ids[at]): end(at)
+			if o.f.can(ids[at]) or o.f.again(ids[at]): end(at)
 			else: Sound.play("bonk", -10.0)
 		else: return
 		get_viewport().set_input_as_handled()
@@ -64,7 +64,7 @@ class List extends Mini:
 		text(x, Fixup.JOBS[id][0], 36, UI.AMBER, Kit.bold)
 		var says: String = Fixup.JOBS[id][4] if o.f.did(id) else Fixup.JOBS[id][3]
 		para(Kit.ui, x + Vector2(0, 48), says, HORIZONTAL_ALIGNMENT_LEFT, 590, 25, -1, UI.TEXT)
-		var want := "Done." if o.f.did(id) else "Needs this first: %s." % Fixup.JOBS[Fixup.JOBS[id][2]][0].to_lower() if not o.f.open(id) else "%s  Do it for $%d" % [Controls.key("use"), Fixup.JOBS[id][1]] if o.f.can(id) else "That's enough ladders for one day. Tomorrow." if o.f.ready() == false and G.tips >= Fixup.JOBS[id][1] else "$%.2f more in tips, and it's yours." % (Fixup.JOBS[id][1] - G.tips)
+		var want := "%s  Another color, for nothing" % Controls.key("use") if o.f.again(id) else "Done." if o.f.did(id) else "Needs this first: %s." % Fixup.JOBS[Fixup.JOBS[id][2]][0].to_lower() if not o.f.open(id) else "%s  Do it for $%d" % [Controls.key("use"), Fixup.JOBS[id][1]] if o.f.can(id) else "That's enough ladders for one day. Tomorrow." if o.f.ready() == false and G.tips >= Fixup.JOBS[id][1] else "$%.2f more in tips, and it's yours." % (Fixup.JOBS[id][1] - G.tips)
 		text(x + Vector2(0, 236), want, 26, UI.TEAL if o.f.can(id) or o.f.did(id) else UI.DIM, Kit.bold)
 		var s: float = o.f.stars()
 		text(x + Vector2(0, 338), "How the motel's doing", 23, UI.DIM)
@@ -208,7 +208,7 @@ class Dive extends Mini:
 				var neat := 1.0 - minf(tilt, PI - tilt) / (PI / 2)
 				if tuck: neat *= 0.35
 				var whole := floorf(turns + 0.35)
-				var good := clampf(neat * 0.55 + minf(whole, 3.0) * 0.12 + high * 0.12, 0.05, 1.0)
+				var good := clampf(neat * 0.55 + minf(whole, 3.0) * 0.12 + high * 0.12, 0.05 if not robot else 0.5, 1.0) # somebody who skipped it gets a fair one
 				words = "A lovely %s." % ["straight one", "single", "double", "triple", "blur"][clampi(int(whole), 0, 4)] if neat > 0.6 else ["That'll have stung.", "Flat as a tray. Loud, though.", "The pool's half empty. That's all you."][int(high * 2.9) % 3]
 				marks = [snappedf(clampf(good * 10.0 + 0.5, 1, 10), 0.5), 11.0, 9.5]
 				Sound.play("splash", 2.0, 1.2 if neat > 0.6 else 0.7)

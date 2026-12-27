@@ -8,7 +8,7 @@ const FOUND := ["It's a sock. It's always a sock.", "It's a slipper. It looks re
 
 ## Every dream's got its own: [the way it's made, another for when that's the one you've just done, what it says when it's right].
 const OWN := {
-	"breakfast": ["sweep", "shake", "Not a crumb."], "good_boy": ["chase", "lumps", "Good bed."], "luggage": ["corners", "roll", "Packed."],
+	"breakfast": ["sweep", "shake", "Not a crumb."], "dog": ["chase", "lumps", "Good bed."], "luggage": ["corners", "roll", "Packed."],
 	"laundry": ["shake", "corners", "Fresh."], "phones": ["chase", "lumps", "It's for you."], "opera": ["roll", "pair", "Bravo."],
 	"tide": ["lumps", "pair", "High and dry."], "train": ["corners", "chase", "All aboard."], "jelly": ["lumps", "shake", "It's set."],
 	"mountain": ["shake", "lumps", "Fresh snow."], "roller": ["roll", "pair", "Smooth."], "gameshow": ["chase", "roll", "You've won it."],
@@ -24,7 +24,7 @@ const OWN := {
 	"umbrella": ["shake", "corners", "Dry."], "echo": ["pair", "shake", "Perfect. Perfect."], "snowman": ["lumps", "shake", "Crisp."],
 	"moon": ["pair", "shake", "Full."], "sea": ["lumps", "pair", "Calm."], "winter": ["shake", "lumps", "No footprints."]}
 ## What's under the covers, where it's got to be something in particular.
-const UNDER := {"good_boy": "It's a tennis ball, and it's still warm.", "phones": "It's a phone. It's been trying to reach you.", "train": "It's a ticket. It's good for one more stop.", "gameshow": "It's tonight's star prize! It's a sock!",
+const UNDER := {"dog": "It's a tennis ball, and it's still warm.", "phones": "It's a phone. It's been trying to reach you.", "train": "It's a ticket. It's good for one more stop.", "gameshow": "It's tonight's star prize! It's a sock!",
 	"socks": "It's the left one. The right one's in there somewhere, being brave.", "pears": "It's a pear. No charge.", "balloons": "It's a very small balloon. It says again. Again."}
 ## What there is to sweep off it: [what colors, how big, what it's called].
 const BITS := {"breakfast": [["d89850", "f0c880", "a86030"], 9.0, "crumbs"], "exam": [["f0a0b0", "e07a90", "c8c0c0"], 8.0, "eraser dust"], "garden": [["5a8a40", "8a6a3a", "c89a3a"], 12.0, "leaves"], "cake": [["fff4f0", "ffb0c0", "f0e0a0"], 10.0, "icing"],
@@ -125,7 +125,10 @@ class Tuck extends Mini:
 			"sweep":
 				var kind: Array = Beds.BITS.get(o.get("key", ""), Beds.BITS.museum)
 				for i in 13: bits.append([Vector2(-170 + (i * 97) % 341, 2 + (i * 53) % 141) + Vector2(randf_range(-14, 14), randf_range(-10, 10)), Vector2.ZERO, Color(kind[0][i % 3]), kind[1] * randf_range(0.85, 1.25), 0.0])
-			"lumps": for i in 5: lumps.append([Vector2([-170, -60, 60, 165, 0][i], [20, 120, 10, 105, 70][i]) + Vector2(randf_range(-22, 22), randf_range(-18, 18)), 1.0, i % 2 == 1])
+			"lumps":
+				hand = Vector2(-215, 175) # clear of all of them, or it starts without you
+				_was = hand
+				for i in 5: lumps.append([Vector2([-170, -60, 60, 165, 0][i], [20, 120, 10, 105, 70][i]) + Vector2(randf_range(-22, 22), randf_range(-18, 18)), 1.0, i % 2 == 1])
 			"chase": lumps.append([Vector2(120, 60), 1.0, false])
 
 	func _busy_hand() -> bool: return o.way in ["lumps", "chase", "sweep"]

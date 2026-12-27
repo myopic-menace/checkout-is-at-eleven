@@ -374,7 +374,7 @@ func _suspects(_id: String) -> void:
 func _suspect(id: String) -> void:
 	match id:
 		"sus0": await g.talk(["It's a vacuum cleaner. She's as tall as you are, and there's a brass plate on her. CONSTANCE.", ["You", "This is Constance?"], ["Pim", "She ate a wedding veil. Maureen was in it."], "So that's why nobody discusses her.", ["Pim", "She was here in June, though. And she's got a motive. She's got attachments."], ["You", "Can she write?"], ["Pim", "I gave her a pencil. We don't have it anymore."]])
-		"sus1": await g.talk([["You", "The goose doesn't begin with C."], ["Pim", "We don't know that. It won't give its name. It might be a Carol."], "There's a pencil in its beak. It's your pencil. You hadn't noticed it go.", "You try one of the shoes against its foot. It's about right, for width.", "The goose says nothing. It's very good at it.", ["Pim", "It's not got an alibi, either. It's just got a look."]])
+		"sus1": await g.talk([["You", "The goose doesn't begin with C."], ["Pim", "We don't know that. It won't give its name. It might be a Carol."], "There's a pencil in its beak. It's your pencil. You hadn't noticed it go.", "There's a pair of shoes by Cal's chair. You try one against its foot. It's about right, for width.", "The goose says nothing. It's very good at it.", ["Pim", "It's not got an alibi, either. It's just got a look."]])
 		_: await g.talk(["Cal's asleep in his chair. He's got gray socks on. He doesn't have any shoes on.", "There's a pair of shoes right next to him. They're size nine. They weren't there yesterday.", ["Pim", "They came by themselves. I saw them at the crossing. They looked both ways."], ["Cal", "...zzz... five more minutes... zzz..."], ["You", "Pim."], ["Pim", "I know! That's what I thought! But he can't be staff. He's a guest. He's on the bill. Maureen's been charging him every night since June."]])
 
 
@@ -382,7 +382,7 @@ func _accuse(_id: String) -> void:
 	var i := await g.ask("Pim", "Well? I go to press in ten minutes. Who was the last housekeeper?", ["Constance", "The goose", "Cal"])
 	G.flags["accused"] = i + 1
 	await g.talk([[["Pim", "I knew it. It's always the one who's been in the closet."], "Constance doesn't say anything. She never has. Her little lights go on.", ["Pim", "...Walk away slowly. Don't trip on the cord."]], [["Pim", "I knew it. Look at its eyes."], "The goose looks at you both. It puts the pencil down, very carefully, on your foot.", ["Pim", "Is that a confession?"], "It bites Pim.", ["Pim", "...That's a no comment."]],
-		[["Pim", "But then Maureen's been charging her own housekeeper eleven dollars a night. To sit in a chair. That she sent him to work from."], "You both look at the lobby. You can hear her in there, singing half a duet.", ["Pim", "I'm not telling her."], ["You", "I'M not telling her."], ["Cal", "...zzz... 's all right... zzz... in a minute..."], ["Pim", "We'll wait till she's had her night in. She's put herself last on the list."]]][i])
+		[["Pim", "Then... no. If it was him, Maureen's been charging her own housekeeper eleven dollars a night. To sleep on the job."], "You both look at the lobby. You can hear her in there, singing half a duet.", ["Pim", "I'm not telling her."], ["You", "Well, I'm not telling her."], ["Cal", "...zzz... 's all right... zzz... in a minute..."], ["Pim", "We'll wait till she's had her night in. She's put herself last on the list."]]][i])
 	for id: String in ["sus0", "sus1"]: s.town.p.remove(id)
 
 
@@ -437,7 +437,7 @@ func _bev(_id: String) -> void:
 	g.give("globe_orbit")
 	g.tip(9.99)
 	await _toast()
-	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."], "There's a clank from the stove. Mae's put the ladle down.", ["Mae", "You eat?"], ["Bev", "I ate. Sitting. You?"], ["Mae", "...Two bowls."], "They look at each other as if they've both been caught."])
+	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, hon. I've had it on order since March."], "There's a clank from the stove. Mae's put the ladle down.", ["Mae", "You eat?"], ["Bev", "I ate. Sitting. You?"], ["Mae", "...Two bowls."], "They look at each other as if they've both been caught."])
 
 
 ## Inside, with Bev on the wrong side of her own counter.

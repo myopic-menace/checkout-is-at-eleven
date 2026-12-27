@@ -13,7 +13,7 @@ const TALE := {
 		"I've put it on the list. \"Knock: see woodpecker.\" Checked it off.", "He's got a friend now. It's in sixes. You can nearly dance to it."],
 	"Mae": ["Somebody's left a pan at the back door. It isn't mine. It's been washed.", "Good pan. Heavy. It's somebody's grandmother's.", "I cooked in it. Everything comes out tasting of a Sunday.", "I made an egg. It tasted of a Sunday. In a kitchen with a yellow shade.", "I asked who had a yellow shade. Gil went quiet. I'd never heard that before.", "It was his grandma's. He'd sold it. He sold it in 1988, for a canoe.",
 		"I gave it back. He gave it back to me. We've been passing it over the fence all day.", "It lives here now. He comes in Sundays. I don't say what's in it. I say, \"Mind, it's hot.\""],
-	"Bev": ["I've got a customer who only orders \"the other one\", hon.", "I bring him pie, he says no, the OTHER one. I bring him the other pie. Same again.", "I've tried nine things. Yesterday I brought him a different chair.", "Mae came out and looked at him. She went back in. She said, \"He's a soup.\" He was not a soup.", "I sat down. I said, hon, the other what? And he said, \"Seat. I've only been trying to get you to take the other seat.\"", "So I did. We had pie. It was the first one, from Monday.",
+	"Bev": ["I've got a customer who only orders \"the other one\", hon.", "I bring him pie, he says no, the other one. I bring him the other pie. Same again.", "I've tried nine things. Yesterday I brought him a different chair.", "Mae came out and looked at him. She went back in. She said, \"He's a soup.\" He was not a soup.", "I sat down. I said, hon, the other what? And he said, \"Seat. I've only been trying to get you to take the other seat.\"", "So I did. We had pie. It was the first one, from Monday.",
 		"He's in again. He had the usual. We looked it up, what the usual was. It's two forks.", "Nine things on the check, and he paid for all of them. He said he'd enjoyed the show."],
 	"Kit": ["I've got one puzzle left. It's five hundred pieces. It's all sky. Nobody'll buy it.", "I've opened it. I'm only going to do the edge.", "It doesn't have an edge. I've looked at every piece. I've been closed since lunch.", "A lady did four pieces while I was getting her change. She missed her bus. She waved at it.", "There's nine of us at it. We've had to take the hats off the big table.", "We found the edge. It was in the middle.",
 		"It's finished. It's the sky over here. There's a bit missing, and you can see the table, and it looks just like a cloud.", "I found the last piece. It was in my shoe. I've left it out. I'm not wrecking a good cloud."],
@@ -31,9 +31,9 @@ const TALE := {
 		"We've done it for an audience. The audience was the other half of the band.", "Somebody asked what it's called. I said, \"What?\" So that's what it's called."],
 	"Leon": ["I'm teaching somebody to float. It's Burt. He wants to know who's holding him up.", "I said, nobody. He said, then who do I thank?", "He did four seconds. He was talking the whole time.", "We tried it without the hat. He went straight down. We've put the hat back.", "He did it! He stopped complaining to breathe in, and up he came!", "He was out there an hour. He went around twice. He said \"hm\" both times.",
 		"He's teaching somebody now. I heard him. \"Nobody's holding you up! That's what's good about it!\"", "I gave him a certificate. It got wet. He says that proves it."],
-	"Flo": ["I've lost my whistle. I had it at the top. I didn't go to the top. That's what's odd.", "I went back and didn't look for it. That's how you find things.", "I heard it! Two valleys over! Somebody's blowing it wrong!", "One long, two short. That isn't a signal. That's just enjoying it.", "It was a goat. A very little one. We looked at each other. It blew it again.", "I said, that's MINE. It said \"peep\". I couldn't argue. I'd have said the same.",
+	"Flo": ["I've lost my whistle. I had it at the top. I didn't go to the top. That's what's odd.", "I went back and didn't look for it. That's how you find things.", "I heard it! Two valleys over! Somebody's blowing it wrong!", "One long, two short. That isn't a signal. That's just enjoying it.", "It was a goat. A very little one. We looked at each other. It blew it again.", "I said, that's mine. It said \"peep\". I couldn't argue. I'd have said the same.",
 		"I've bought another one. We do one each, at sundown. It's terrible. I wouldn't miss it.", "It came to the bottom of the hill, today. It's never been to a bottom. I showed it around."],
-	"Aldo": ["I've got a wedding to do! Outdoors! They want \"a bit of everything\"!", "I said, are you SURE? I had my hand on the hail!", "I've made a list. Sun for the photographs, breeze for the veil, and a small rainbow. Brian's doing the rainbow. He's nervous.", "He's been practicing behind the ice machine! It came out brown!", "It went perfectly! It snowed on the cake! She said it was the best bit!", "Brian cried, all over the minister. That's what did it! That's how you get one! Sun, and somebody crying!",
+	"Aldo": ["I've got a wedding to do! Outdoors! They want \"a bit of everything\"!", "I said, are you sure? I had my hand on the hail!", "I've made a list. Sun for the photographs, breeze for the veil, and a small rainbow. Brian's doing the rainbow. He's nervous.", "He's been practicing behind the ice machine! It came out brown!", "It went perfectly! It snowed on the cake! She said it was the best bit!", "Brian cried, all over the minister. That's what did it! That's how you get one! Sun, and somebody crying!",
 		"It was all seven colors, and one I'd never seen. It's a sort of a Friday.", "They've sent a photograph. You can't see them at all. It's just Brian. He's got it by his bed."],
 	"June": ["Somebody's reviewed me. It was under the door. \"June. Dry. Good hat.\"", "It wasn't signed. The spelling was sound. I've ruled out nine people.", "There's been another. \"Pauses well.\" I had to stop, and sharpen a pencil. It was a pen.", "I've compared the handwriting with the whole of the guest book. I enjoyed that more than I should.", "It's my own rule that you sign a review. I've left a note under the door: \"SIGN IT.\"", "It came back signed. \"Bev.\" She'd been doing it on the back of the checks for weeks. I'd been paying, and not turning them over.",
 		"I've read them all. There's one that just says \"Laughed. Thursday. Ten past two.\"", "I've done one for her. I got as far as \"Bev.\" I've left it at that. It's a very good review."],
@@ -54,10 +54,25 @@ const TALE := {
 
 
 ## When you've had the first four days, and then these, they go around again, and never with the same two together.
-static func lines(l: Array, tale: Array, rested: int) -> Array:
-	var first := l.size() / 2
-	var day := rested - first
-	if day < 0: return []
-	if day < tale.size() / 2: return [tale[day * 2], tale[day * 2 + 1]]
-	day -= tale.size() / 2
+## The story waits: it goes on from the last part you heard, at two a day, however long you've been away.
+static func lines(l: Array, who: String, rested: int) -> Array:
+	var tale: Array = TALE[who]
+	var at := _from(who, rested)
+	if at < tale.size(): return tale.slice(at, at + 2)
+	var day := rested - l.size() / 2
 	return [l[day % l.size()], tale[-1] if day % 5 == 4 else l[(day + 2 + day / l.size() % 3) % l.size()]]
+
+
+## Which part of somebody's story they'd got to this morning.
+static func _from(who: String, rested: int) -> int:
+	var t: Array = G.flags.get("told_tales", {}).get(who, [0, 0, -1])
+	return int(t[1] if int(t[2]) == rested else t[0])
+
+
+## You've heard a bit of it. Kept as: how far you are, how far you were this morning, and which day that is.
+static func heard(who: String, line: Variant) -> void:
+	var i: int = TALE.get(who, []).find(line)
+	var rested := int(G.flags.get("rested", 0))
+	if G.day < Days.DONE or i < 0 or _from(who, rested) >= TALE[who].size(): return
+	var tales: Dictionary = G.flags.get_or_add("told_tales", {})
+	tales[who] = [i + 1, _from(who, rested), rested]

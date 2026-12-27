@@ -189,7 +189,7 @@ func aside(near: float, seconds := 1.5) -> void:
 
 ## Something near you that goes on and on: water, a motor, your own wheels. Say it every frame, for as long as it's there to be
 ## heard, and it stops by itself when nobody does.
-func layer(id: String, n: String, db: float, pitch := 1.0) -> void:
+func layer(id: String, n: String, db: float, pitch := 1.0, loud := -1.0) -> void:
 	if quiet: return
 	if not _layers.has(id): _layers[id] = {"p": _player(), "n": "", "to": -60.0, "for": 0.0}
 	var l: Dictionary = _layers[id]
@@ -201,7 +201,7 @@ func layer(id: String, n: String, db: float, pitch := 1.0) -> void:
 	if not p.playing:
 		p.volume_db = -60.0
 		p.play(randf() * p.stream.get_length())
-	l.to = db - 5.0 + _db(Settings.sound)
+	l.to = db - 5.0 + _db(Settings.sound if loud < 0.0 else loud)
 	l.for = 0.15
 	p.pitch_scale = lerpf(p.pitch_scale, pitch, 0.2)
 

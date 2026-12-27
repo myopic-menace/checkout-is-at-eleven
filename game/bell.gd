@@ -119,22 +119,37 @@ func clean() -> void:
 	if g: g.boost = 1.0
 
 
+## What it's come to so far, in the jar and in the book.
+func pay() -> float:
+	var tips := snappedf(score / 100.0 * (2.0 if r.season.dow() == 6 else 1.0), 0.25)
+	r.season.earned(tips)
+	G.tips += tips
+	var w := r.season.week()
+	w["bells"] = int(w.bells) + answered
+	var b := Record.box("night")
+	b["best"] = maxi(int(b.get("best", 0)), score)
+	b["answered"] = int(b.get("answered", 0)) + answered
+	Record.save()
+	return tips
+
+
+## Off to the title, or home, in the middle of it. What's been done counts, and only the once.
+func leaving() -> void:
+	if not on: return
+	pay()
+	score = 0
+	answered = 0
+	missed = 0
+
+
 func _end() -> void:
 	clean()
 	g.busy += 1
 	Sound.play("win", -4.0)
 	g.ui.goal("")
 	var big := r.season.dow() == 6
-	var tips := snappedf(score / 100.0 * (2.0 if big else 1.0), 0.25)
-	r.season.earned(tips)
-	G.tips += tips
-	var w := r.season.week()
-	w["bells"] = int(w.bells) + answered
-	var b := Record.box("night")
-	var was := int(b.get("best", 0))
-	b["best"] = maxi(was, score)
-	b["answered"] = int(b.get("answered", 0)) + answered
-	Record.save()
+	var was := int(Record.box("night").get("best", 0))
+	var tips := pay()
 	var of := answered + missed
 	var page := OneDay.Done.new({"head": "Six o'clock", "name": "That's the night over", "key": "lobby", "score": score, "was": was, "towels": 0 if answered == 0 else 3 if missed <= of / 12 else 2 if missed <= of / 4 else 1,
 		"lines": [["Bells answered", "%d of %d" % [answered, of]], ["Tips" if not big else "Tips, doubled", "$%.2f" % tips]]})
