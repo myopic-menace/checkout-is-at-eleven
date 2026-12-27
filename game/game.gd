@@ -462,7 +462,7 @@ const SCUFF := {"stepgrass": -6.0, "stepdirt": -5.0, "stepmetal": -4.0} # these 
 
 func _footstep() -> void:
 	if place == null or riding or ride.on: return
-	var n: String = UNDERFOOT.get(place.underfoot(you.position), "step")
+	var n: String = "stepsoft" if place.snow and place.inside < 0 else UNDERFOOT.get(place.underfoot(you.position), "step")
 	Sound.play(n, SCUFF.get(n, 0.0) + (-20.0 if you.speed < 4.4 else -14.0), randf_range(0.88, 1.12))
 	if you.speed > 4.8 and place.floor_at(you.position) > -8.0:
 		_dusty().puff(you.position - you.facing() * 0.2 + Vector3(0, 0.08, 0), -you.facing() * 0.5 + Vector3(randf() - 0.5, 0.5, randf() - 0.5) * 0.7, 0.11, _floor_color())

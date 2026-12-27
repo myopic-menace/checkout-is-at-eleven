@@ -112,6 +112,7 @@ static func _whole(path: String) -> bool:
 func apply() -> void:
 	if DisplayServer.get_name() != "headless" and not OS.has_feature("editor") and not OS.get_cmdline_user_args().has("--window"):
 		DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if full else DisplayServer.WINDOW_MODE_WINDOWED)
+	if DisplayServer.get_name() != "headless": get_window().min_size = Vector2i(960, 600) # any smaller and the words can't be read
 	get_window().content_scale_factor = 1.12 if big else 1.0
 	pace(true)
 	changed.emit()

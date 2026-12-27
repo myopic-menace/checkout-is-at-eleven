@@ -234,7 +234,7 @@ class Catalogue extends Mini:
 			middle(Vector2(cell(0, c).get_center().x, size.y / 2 - 226), Manner.NAMES[Manner.KINDS[c]], 26, ink, Kit.bold)
 		for r in 6:
 			var spot: String = Manner.SPOTS.keys()[r]
-			text(cell(r, 0).position + Vector2(2, -3), Manner.SPOTS[spot][0], 17, UI.DIM)
+			text(cell(r, 0).position + Vector2(2, -3), Manner.SPOTS[spot][0], legible(18), UI.DIM)
 			for c in 3:
 				var q := cell(r, c)
 				var k: String = Manner.KINDS[c]
@@ -243,7 +243,7 @@ class Catalogue extends Mini:
 				draw_rect(q, Color(ink, 0.3) if on else Color(1, 1, 1, 0.05))
 				if on: draw_rect(q, ink, false, 2)
 				if r == row and c == col: draw_rect(q.grow(3), UI.PINK, false, 4)
-				text(q.position + Vector2(10, 25), Manner.SPOTS[spot][1 + c][0], 19, UI.TEXT)
+				text(q.position + Vector2(10, 25), Manner.SPOTS[spot][1 + c][0], legible(19), UI.TEXT)
 				text(q.position + Vector2(10, 49), "It's out" if on else "In the shed" if o.m.owns(spot, k) else "$%d" % o.m.cost(spot, k), 19, ink if on or o.m.owns(spot, k) else UI.AMBER if G.tips >= o.m.cost(spot, k) else UI.DIM, Kit.bold)
 		var spot: String = Manner.SPOTS.keys()[row]
 		var k: String = Manner.KINDS[col]

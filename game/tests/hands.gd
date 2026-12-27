@@ -3076,6 +3076,7 @@ func unlike() -> void:
 		g.story.nights._dressed = "" # as if you'd only just come in
 		g.story.nights.dress()
 		check(g.place.snow == (k == "snow"), "%s has snow on the ground if it's a snowy day, and only then" % k)
+		check((Ambience.now(g, 9.0) == "airwinter") == (k == "snow"), "%s sounds like snow if there is some" % k)
 		var tips := G.tips
 		match k:
 			"tune":

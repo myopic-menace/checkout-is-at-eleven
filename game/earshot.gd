@@ -17,7 +17,7 @@ const FROM := [
 const KINDS := {
 	"fridge": ["mains", 5.0, -13.0, 1.3], "x_fridge": ["mains", 5.0, -13.0, 1.3], "icebox": ["mains", 6.0, -12.0, 1.1], "m_traffic": ["mains", 6.0, -14.0, 1.6], "d_liftcage": ["mains", 5.0, -15.0, 0.8],
 	"arcade": ["bleeps", 7.0, -10.0, 1.0], "clock": ["tock", 6.0, -8.0, 1.0], "d_giantclock": ["tock", 12.0, -6.0, 0.6], "in_hood": ["sizzle", 10.0, -10.0, 0.95], "in_coffee": ["bubbles", 4.0, -12.0, 0.8], "fishtank": ["bubbles", 6.0, -10.0, 1.1],
-	"campfire": ["hearth", 8.0, -8.0, 1.0], "d_washer": ["wash", 8.0, -12.0, 0.8], "d_loco": ["boiler", 12.0, -8.0, 0.8], "d_carousel": ["boiler", 8.0, -11.0, 1.5], "projector": ["projector", 8.0, -8.0, 1.0],
+	"campfire": ["hearth", 8.0, -8.0, 1.0], "m_fire": ["hearth", 8.0, -9.0, 1.05], "h_fountain": ["trickle", 11.0, -10.0, 1.15], "d_washer": ["wash", 8.0, -12.0, 0.8], "d_loco": ["boiler", 12.0, -8.0, 0.8], "d_carousel": ["boiler", 8.0, -11.0, 1.5], "projector": ["projector", 8.0, -8.0, 1.0],
 	"m_fountain": ["trickle", 13.0, -9.0, 1.0], "d_plughole": ["trickle", 8.0, -10.0, 0.65], "swing": ["sway", 8.0, -10.0, 1.0], "d_sails": ["sway", 14.0, -8.0, 0.6],
 }
 const JUKE := ["jukebox", 9.0, 0.0] # it's music, so it goes by how loud you like your music

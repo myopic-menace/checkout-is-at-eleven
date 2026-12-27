@@ -456,10 +456,12 @@ func _yawns(id: String) -> void:
 
 ## You've had the pool, the needles, the register and a smell of clean sheets. It's you who gets to say it.
 func _ask11(_id: String) -> void:
+	RealSets6.valley_soon({})
 	await g.talk([["Maureen", "I come out here when I can't settle. My mother did, too."], ["Maureen", "Those two hills. It says \"mesas\" on the map. My great-grandmother drew the map, and she had to put something."],
 		"She puts a dime in the binoculars. She doesn't look. She holds them still for you."])
 	Sound.play("pin", -4.0)
 	await g.play(Dime.new({}))
+	RealSets6.valley_soon({"all": true})
 	await g.talk([["You", "There's a goat."], ["Maureen", "He's been up there for years. He likes it. He says nothing."]])
 	g.cam(Vector3(97, 0, 27), 30.0)
 	var said := -1
