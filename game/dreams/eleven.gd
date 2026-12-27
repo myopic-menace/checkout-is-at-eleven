@@ -221,7 +221,7 @@ func _form(_id: String) -> void:
 	await g.talk([[["Ada", "That's the best one there is. I'll put it in capitals."], ["Ada", "\"Guest is unable to rise without upsetting school.\" That's quite in order."], ["Ada", "No. They don't, do they? I'll put that. I'll underline it. There've been enough other things underlined."]][why]])
 	var till := await g.ask("Ada", "\"Until.\"", ["Five more minutes", "Whenever they like", "Eleven"])
 	G.flags["until"] = till
-	await g.talk([[["Ada", "Five more minutes."], "She licks the pencil. She looks at the hill, and she does a sum on her fingers.", ["Ada", "At that size, that's about nine hundred years."]], [["Ada", "\"Whenever they like.\" There isn't a box for that. I'll draw one."]], [["Ada", "Eleven. Eleven what, dear?"], ["You", "It doesn't say."], ["Ada", "...No. It never did, did it?"]]][till])
+	await g.talk([[["Ada", "Five more minutes."], "She licks the pencil. She looks at the hill, and she does a sum on her fingers.", ["Ada", "At that size, that's five hundred and fifty-five years."]], [["Ada", "\"Whenever they like.\" There isn't a box for that. I'll draw one."]], [["Ada", "Eleven. Eleven what, dear?"], ["You", "It doesn't say."], ["Ada", "...No. It never did, did it?"]]][till])
 	Sound.play("stamp")
 	node("@Room 11").position = Vector3(33.0, 14.0, 12.0)
 	g.cam(Vector3(44, 5, 26), 46.0)

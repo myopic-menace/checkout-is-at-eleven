@@ -46,7 +46,7 @@ func steps() -> Array:
 	out += [
 		{"id": "otis2", "goal": "Find Otis in the daytime", "sub": "He's in his socks, and he's looking up.", "at": "@Otis", "cart": true, "day": 14, "hour": 11.0, "do": _otis},
 		{"id": "list11", "goal": "Look at the ceiling", "sub": "Number eleven, the last one. Otis waited for you.", "at": "@Otis", "hour": 18.8, "do": _list11},
-		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "Lou said about sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
+		{"id": "wave", "hour": 19.0, "goal": "Go to the edge of town, and look east", "sub": "About sundown. Look for a hill with a hat on.", "start": _hat, "live": func(_dt: float) -> bool: return g.you.position.distance_to(LOOK) < 3.0, "bot": func() -> Vector3: return LOOK, "arrow": func() -> Vector3: return LOOK + Vector3(0, 1.8, 0), "do": _wave},
 		{"id": "sleep14", "goal": "Go to bed", "sub": "Tomorrow's eleven.", "hour": 20.0, "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall14", "place": "hall", "goal": "Tell Room 11 they're nearly here", "sub": "Take a breath first. Take two.", "at": "door11", "verb": "Tell it", "do": _hall14},
 		# ------------------------------------------------ day fifteen
@@ -397,7 +397,7 @@ func _fifteen(_id: String) -> void:
 
 
 func _maureen(_id: String) -> void:
-	await g.talk([["Maureen", "I've broken my best cup."], ["You", "I know."], ["Maureen", "No, love. The real one. I woke up, and I went to the cabinet, and I got it out, and I looked at it. And then I had my tea in it."], ["You", "Did it break?"], ["Maureen", "I dropped it doing the dishes. I was dancing."],
+	await g.talk([["Maureen", "I've broken my best cup."], ["You", "I know."], ["Maureen", "No, love. The real one. I woke up, and I went to the cabinet, and I got it out, and I looked at it. And then I had my tea in it."], ["You", "And then?"], ["Maureen", "I dropped it doing the dishes. I was dancing."],
 		"There's a bandage on her finger. She's very proud of it.", ["Maureen", "I've stuck it back. It's got a wobbly bit. I like the wobbly bit. Here, this was in the saucer."]])
 	g.give("globe_china")
 	g.tip(19.11)

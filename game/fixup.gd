@@ -398,7 +398,7 @@ func _fire() -> void:
 		g.stage.relight()
 		s.town.settle()
 		await g.ui.fade(0.0, 0.8)
-	var k := int(G.flags.get("tales", 0))
+	var k := int(G.flags.get("tales", 0)) # how many have been told. Whose own story you've heard how much of is flags.telling
 	var l := range(Tales.ALL.size())
 	var tale: Array = Tales.ALL[l[k % l.size()]]
 	yarn.g = g

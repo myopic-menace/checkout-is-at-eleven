@@ -37,6 +37,7 @@ func today() -> int: return G.day + int(G.flags.get("rested", 0))
 func open() -> bool: return today() >= FROM
 func left() -> int: return STAY - (today() - FROM) % STAY
 func full() -> bool: return got().size() >= ALL.size()
+func last() -> bool: return got().size() == ALL.size() - 1 # there's nothing to change it for
 
 
 ## What's out today. The next one you haven't had, every few days.
@@ -105,7 +106,7 @@ func use(id: String) -> bool:
 	if not s.town.p.folk.has("Kit"):
 		await g.talk(["%s, $%d. The card says %s There's nobody at the till. It'll keep." % [q[0], q[1], q[2]]])
 		return true
-	var i: int = await g.ask(q[0], "%s $%d, and it's here till %s. You've got $%.2f." % [q[2], q[1], "tonight" if left() == 1 else "tomorrow" if left() == 2 else "the day after tomorrow", G.tips], ["Take it home", "Put it back"])
+	var i: int = await g.ask(q[0], "%s $%d, and %s. You've got $%.2f." % [q[2], q[1], "it's the last one, so it'll wait" if last() else "it's here till " + ("tonight" if left() == 1 else "tomorrow" if left() == 2 else "the day after tomorrow"), G.tips], ["Take it home", "Put it back"], 1)
 	if i != 0: return true
 	if G.tips < q[1]:
 		await g.talk([["Kit", "You're a little short. If it goes back in the box, it'll be around again."]])
@@ -137,5 +138,5 @@ func notes() -> Array:
 	var k := out()
 	if k == "": return l
 	if not st().seen: l.push_front(["There's something new on Kit's odd shelf, in the gift shop", false, "at:oddshelf"])
-	else: l.push_front(["On Kit's odd shelf: %s, $%d. It changes %s" % [ALL[k][0].to_lower().left(1) + ALL[k][0].substr(1), ALL[k][1], when()], false, "at:oddshelf"])
+	else: l.push_front(["On Kit's odd shelf: %s, $%d. %s" % [ALL[k][0].to_lower().left(1) + ALL[k][0].substr(1), ALL[k][1], "It's the last one, and it'll wait" if last() else "It changes " + when()], false, "at:oddshelf"])
 	return l

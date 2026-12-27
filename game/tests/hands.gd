@@ -739,7 +739,8 @@ func little() -> void:
 	var was := [G.day, G.flags.duplicate(true)]
 	G.day = Days.DONE
 	G.flags["rested"] = 9
-	G.flags.erase("tales")
+	G.flags.erase("telling")
+	G.flags["tales"] = 3.0 # by the fire, which is something else
 	var tale: Array = After2.TALE["Walt"]
 	check(After.lines("Walt") == tale.slice(0, 2), "nine days after, Walt's story's still at the beginning")
 	After2.heard("Walt", tale[0])
@@ -749,7 +750,7 @@ func little() -> void:
 	for n in tale.size():
 		G.flags["rested"] = 13 + n
 		for l: Variant in After.lines("Walt"): After2.heard("Walt", l)
-	check(int(G.flags.tales.Walt[0]) == tale.size() and After.lines("Walt")[0] in After.TALK["Walt"], "and when it's over, it's over")
+	check(int(G.flags.telling.Walt[0]) == tale.size() and int(G.flags.tales) == 3 and After.lines("Walt")[0] in After.TALK["Walt"], "and when it's over, it's over")
 	check(Again.can({"step_id": "x_sea_haul", "flags": {"fifteen": true}}) and not Again.can({"step_id": "room5", "flags": {}}), "it can all be done again from the middle of a late chapter, and not before the end")
 	G.day = was[0]
 	G.flags = was[1]
@@ -772,12 +773,13 @@ func little() -> void:
 	G.flags["paints"] = ["gold", "pink"]
 	G.tips = 0.0
 	check(not "gold" in g.story.week.new_() and not g.story.week.can_buy() and not g.story.week.sold_out(), "and gold's been paid for")
-	for q: Array in [[1, 2], [4, 4], [15, 9]]:
+	G.flags.erase("fixed")
+	for q: Array in [[1, 2], [4, 4], [15, 7], [40, 7]]:
 		G.day = q[0]
 		for i in 12: g.postcard()
 		check(G.keeps.size() == q[1], "day %d: %d postcards at the most (%d)" % [q[0], q[1], G.keeps.size()])
 	g.postcard(true)
-	check(G.keeps.size() == 10, "and there's one left for what was promised")
+	check(G.keeps.size() == 8, "and there's one left for each that was promised")
 	check(g.new_card, "the next look in the bag's at the postcards")
 	g.bag()
 	await frames(4)
@@ -798,6 +800,11 @@ func little() -> void:
 	g.story.nights.dress()
 	check(g.place.things.has("snowman") and g.place.things.has("rabbit"), "the snowman's stayed, and so's the rabbit")
 	G.flags = was[0]
+	# somebody's own story and the ones by the fire are kept apart, whichever came first
+	G.flags["rested"] = 9
+	After2.heard("Walt", After2.TALE["Walt"][0])
+	check(int(G.flags.get("tales", 0)) == 0 and After.lines("Walt").size() > 0, "you can still sit down by the fire after that")
+	G.flags = was[0].duplicate(true)
 	g.story.nights.dress()
 	check(not g.place.things.has("snowman"), "and neither of them's there before it's happened")
 	await jump("maureen")

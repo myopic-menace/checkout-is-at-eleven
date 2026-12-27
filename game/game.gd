@@ -805,7 +805,7 @@ func _lean(dt: float) -> void:
 
 
 ## With `out`, B gets them out of it, and that's what it answers.
-func ask(who: String, text: String, options: Array, out := -1) -> int:
+func ask(who: String, text: String, options: Array, out := -1, on := 0) -> int:
 	busy += 1
 	await _floor()
 	var told := who in ["You", ""] # you say it by picking one: up till then it's only what's going on, and nobody's name goes on that
@@ -813,7 +813,7 @@ func ask(who: String, text: String, options: Array, out := -1) -> int:
 	ui.say(who, text, "*" if told else "")
 	if not robot:
 		while not ui.line_done(): await get_tree().process_frame
-	ui.ask(options, out)
+	ui.ask(options, out, on)
 	var i: int = 0
 	if robot:
 		await get_tree().process_frame
@@ -881,9 +881,17 @@ func take(id: String) -> void:
 
 ## The next postcard, for doing something worth writing home about.
 ## They used to be gone by day four. Now they come a few days apart, and the last two are for what's been promised one (`sure`), or for after.
+## How many are spoken for: one for all the soap, one for all the socks, and one for each star that June's still to give out, from the third.
+func promised() -> int:
+	var n := clampi(5 - int(story.fixup.stars()), 0, 3)
+	if not Keeps.SOAPS.all(func(k: String) -> bool: return G.has(k)): n += 1
+	if not Keeps.SOCKS.all(func(k: String) -> bool: return G.did("back_" + k)): n += 1
+	return n
+
+
 func postcard(sure := false) -> void:
 	var had := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
-	if not sure and G.day < Days.DONE and had >= mini(2 + G.day / 2, Keeps.CARDS.size() - 2): return
+	if not sure and had >= mini(2 + G.day / 2, Keeps.CARDS.size() - promised()): return
 	for id: String in Keeps.CARDS:
 		if not G.has(id):
 			G.keeps.append(id)
