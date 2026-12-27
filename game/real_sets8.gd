@@ -589,11 +589,13 @@ static func _tiny_town(real: Real, m: Mini) -> void:
 	for x: float in [220.0, 270.0]: k.bar(at.call(x, 200, -0.1), at.call(x, 122, -0.1), 0.028, Color("8a6a4a")) # the laundry
 	k.bar(at.call(218, 126, -0.1), at.call(272, 126, -0.1), 0.012, Color("f4ece0"))
 	k.cyl(Vector3(0, c0.y - 3.2, 0), 2.5, 2.25, 0.5, Color("7a3a34"), 1, 0, 36).cyl(Vector3(0, y0, 0), 2.8, 2.6, 0.2, Color("8a463c"), 1, 0, 36).cyl(Vector3(0, c0.y - 2.8, 0), 2.35, 2.35, 0.1, Color("b8685a"), 0, 0.05, 36)
+	var glass := Kit.Mesher.new()
 	for i in 60: # the glass, with the top off
 		var a := lerpf(-PI * 1.5 + 0.62, PI * 0.5 - 0.62, i / 60.0)
 		var e := lerpf(-PI * 1.5 + 0.62, PI * 0.5 - 0.62, (i + 1) / 60.0)
-		k.bar(c0 + Vector3(cos(a), sin(a), 0) * 3.4, c0 + Vector3(cos(e), sin(e), 0) * 3.4, 0.045, Color("e8f4ff"), 0, 0.45, 6)
-	for i in 6: k.bar(c0 + Vector3(cos(2.5 + i * 0.1), sin(2.5 + i * 0.1), 0) * 3.08 + Vector3(0, 0, 1.0), c0 + Vector3(cos(2.6 + i * 0.1), sin(2.6 + i * 0.1), 0) * 3.08 + Vector3(0, 0, 1.0), 0.06, Color.WHITE, 0, 0.8, 6)
+		glass.bar(c0 + Vector3(cos(a), sin(a), 0) * 3.4, c0 + Vector3(cos(e), sin(e), 0) * 3.4, 0.045, Color("e8f4ff"), 0, 0.45, 6)
+	for i in 6: glass.bar(c0 + Vector3(cos(2.5 + i * 0.1), sin(2.5 + i * 0.1), 0) * 3.08 + Vector3(0, 0, 1.0), c0 + Vector3(cos(2.6 + i * 0.1), sin(2.6 + i * 0.1), 0) * 3.08 + Vector3(0, 0, 1.0), 0.06, Color.WHITE, 0, 0.8, 6)
+	real.add(glass, "glass").cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	real.add(k)
 	for i in 3:
 		var w := real.add(Kit.Mesher.new().box(Vector3(0, -0.15, 0), Vector3(0.15, 0.3, 0.02), Color(["f4f0ff", "ffd0dc", "d0f0e8"][i]), 15, 0.1), "wash%d" % i)
