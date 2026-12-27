@@ -1,12 +1,14 @@
 extends Node
 ## Can you see what you've come for? Whatever there is to use out of doors in town, and everybody standing about, has to show from
-## where you'd stand to use it: either nothing's in front of it, or what's in front is a building that leaves that bit out (building.gdshader).
+## where you'd stand to use it: either nothing's in front of it, or what's in front is a building that goes down for it (Place._see_round),
+## without you losing sight of it.
 ## godot --headless --path game res://tests/behind.tscn [-- --before]
 
 const LOOK := Vector3(0.5997, 0.5299, 0.5997) # from a thing to the camera, see Stage.cam
 
 var _tri := {}
 var _as_it_was := false
+var _down := {} # the buildings that have gone down to show it
 
 
 func _ready() -> void:
@@ -25,6 +27,7 @@ func _ready() -> void:
 		var p: Place = g.story.make("town")
 		add_child(p)
 		p._sort_parts()
+		for id: String in p._parts: p._parts[id][5] = p._shades(id)
 		var whose := {}
 		for id: String in p._parts:
 			for q: Node in p._parts[id][0]: whose[q] = id
@@ -41,7 +44,7 @@ func _ready() -> void:
 			var stand := _stand(p, t)
 			if stand == Vector3.INF: continue # tests/apart.gd's business
 			n += 1
-			var why := _hidden(p, t, stand, near, whose)
+			var why := _seen(p, id, stand, near, whose)
 			if why != "":
 				bad += 1
 				print("HIDDEN %s (%s) at %.1f, %.1f from %.1f, %.1f: %s" % [id, t.name, t.at.x, t.at.z, stand.x, stand.z, why])
@@ -52,9 +55,12 @@ func _ready() -> void:
 				_all += 1
 				var t := {"at": at, "reach": 1.4, "node": self, "body": true}
 				var stand := _stand(p, t)
-				if stand != Vector3.INF and _hidden(p, t, stand, near, whose) != "":
+				p.things["_body"] = t
+				var why := _seen(p, "_body", stand, near, whose) if stand != Vector3.INF else ""
+				p.things.erase("_body")
+				if why != "":
 					_bodies += 1
-					if "--list" in OS.get_cmdline_user_args(): print("BODY %.1f, %.1f: %s" % [at.x, at.z, _hidden(p, t, stand, near, whose)])
+					if "--list" in OS.get_cmdline_user_args(): print("BODY %.1f, %.1f: %s" % [at.x, at.z, why])
 		p.queue_free()
 		await get_tree().process_frame
 	print("STANDING about: %d spots of %d where nobody could be seen" % [_bodies, _all])
@@ -87,6 +93,19 @@ func _stand(p: Place, t: Dictionary) -> Vector3:
 	return best
 
 
+## What hides it once the buildings that go down for it are down, or leaves it in the dark behind one of them.
+func _seen(p: Place, id: String, stand: Vector3, near: Dictionary, whose: Dictionary) -> String:
+	var t: Dictionary = p.things[id]
+	_down = {}
+	p._beside.assign([id])
+	var why := _hidden(p, t, stand, near, whose)
+	p._round = _down
+	p.looks_from = stand
+	if why == "" and p.dark(t.at): why = "the dark behind " + str(_down.keys())
+	p._round = {}
+	return why
+
+
 ## What hides it, if nearly all of it is hidden.
 func _hidden(p: Place, t: Dictionary, stand: Vector3, near: Dictionary, whose: Dictionary) -> String:
 	var node: Node3D = t.node as Node3D
@@ -104,7 +123,7 @@ func _hidden(p: Place, t: Dictionary, stand: Vector3, near: Dictionary, whose: D
 				if q[0] == node or node and node.is_ancestor_of(q[0]) or not (q[1] as AABB).intersects_ray(at, LOOK): continue
 				if (q[1] as AABB).grow(0.02).has_point(at) and not whose.has(q[0]): continue # it's part of that
 				var hit := _meets(q[0], at)
-				if hit == Vector3.INF or whose.has(q[0]) and _left_out(p, whose[q[0]], hit, stand, t.at): continue
+				if hit == Vector3.INF or whose.has(q[0]) and _left_out(p, whose[q[0]], at, hit, stand): continue
 				if whose.has(q[0]) and _front(p._parts[whose[q[0]]][2], t.at): continue
 				gone += 1
 				by = "%s%s" % [q[0].get_meta("kind", q[0].get_parent().get_meta("kind", "a wall or a roof")), " of " + str(whose[q[0]]) if whose.has(q[0]) else ""]
@@ -137,11 +156,10 @@ func _meets(q: MeshInstance3D, at: Vector3) -> Vector3:
 	return Vector3.INF if hit.is_empty() else q.global_transform * (hit.position as Vector3)
 
 
-## What in_the_way() in world.gdshaderinc does, for one spot on a building.
-func _left_out(p: Place, id: String, hit: Vector3, stand: Vector3, at: Vector3) -> bool:
-	if _as_it_was: return false
-	var r: Rect2 = p._parts[id][2]
-	var side := minf(hit.x - r.position.x, hit.z - r.position.y) / 1.1316 # metres down
-	if side + 0.15 >= hit.y: return false
-	if side * 1.6 < -0.3 and hit.y < 1.0: return false
-	return Place._behind_it(r, stand) and (Place.covers(r, stand, 0.8) or Place.covers(r, at, 0.1))
+## Whether it goes down when you're standing there, and is out of the way then.
+func _left_out(p: Place, id: String, at: Vector3, hit: Vector3, stand: Vector3) -> bool:
+	if _as_it_was or hit.y <= Place.LOW or not p._worth_it(id, stand): return false
+	_down[id] = 1.0
+	if at.y >= Place.LOW: return true
+	var top := at + LOOK * (Place.LOW - at.y) / LOOK.y # it's still that high
+	return not (p._parts[id][2] as Rect2).has_point(Vector2(top.x, top.z))

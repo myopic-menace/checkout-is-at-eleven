@@ -1,4 +1,4 @@
-// What world.gdshader and building.gdshader have in common, which is all of it but the hole.
+// What world.gdshader and building.gdshader have in common, which is all of it but the going down.
 #include "world.gdshaderinc"
 
 void vertex() {
@@ -12,11 +12,28 @@ void vertex() {
 		VERTEX += (inverse(MODEL_MATRIX) * vec4(vec3(0.45 + 0.55 * sin(TIME * 2.3 + own), 0.0, 0.30 * cos(TIME * 1.7 + own)) * high * (0.4 + 0.8 * gust), 0.0)).xyz;
 	}
 	world_n = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+#ifdef BUILDING
+	drawn_y = world_at.y;
+	lit_y = world_at.y;
+	if (!IN_SHADOW_PASS && see_round * parted > 0.0 && !beside(UV2.x)) {
+		vec3 to = pressed(world_at, world_n, UV2.x);
+		if (to != world_at) {
+			VERTEX = (inverse(MODEL_MATRIX) * vec4(to, 1.0)).xyz;
+			NORMAL = normalize((inverse(MODEL_MATRIX) * vec4(mix(world_n, vec3(0.0, 1.0, 0.0), parted), 0.0)).xyz);
+			drawn_y = cut_at();
+			lit_y = tall + 0.3; // or it's in the shadow of its own tower
+		}
+	}
+#endif
 }
 
 void fragment() {
 #ifdef BUILDING
-	if (!IN_SHADOW_PASS && max(thin, in_the_way((INV_VIEW_MATRIX * vec4(0.0, 0.0, -1.0, 0.0)).xyz, int(UV2.x + 0.5))) > hash(floor(FRAGCOORD.xy))) discard;
+	if (!IN_SHADOW_PASS && thin > hash(floor(FRAGCOORD.xy))) discard;
+	if (!IN_SHADOW_PASS && see_round * parted > 0.0 && !beside(UV2.x)) {
+		if (drawn_y > cut_at() + 0.002 || gone(UV2.x)) discard;
+		LIGHT_VERTEX = (VIEW_MATRIX * vec4(world_at.x, lit_y, world_at.z, 1.0)).xyz; // it's lit as it was, up there
+	}
 #endif
 	vec3 c = pattern(int(UV2.x + 0.5), COLOR.rgb, UV);
 	int kind = int(UV2.x + 0.5);

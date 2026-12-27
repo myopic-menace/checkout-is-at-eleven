@@ -20,6 +20,7 @@ var want_close := 1.0
 var shake := 0.0
 var _shot: TextureRect
 var _edge: MeshInstance3D
+var _lows := 0 # how many buildings are down
 var _dots := 2
 var _hour := -1.0
 var screen: ColorRect
@@ -115,7 +116,8 @@ func _fit() -> void:
 	if Settings.pixels == 1:
 		_dots = maxi(1, roundi(win.y / 1100.0))
 	view.size = Vector2i(ceili(win.x / _dots) + 2, ceili(win.y / _dots) + 2)
-	_edge.visible = Settings.outlines
+	_edge.visible = Settings.outlines or _lows > 0
+	(_edge.material_override as ShaderMaterial).set_shader_parameter("lines", 1.0 if Settings.outlines else 0.0)
 	_hour = -1.0
 
 
@@ -227,6 +229,28 @@ func _lamps(on: float) -> void:
 		l.visible = l.light_energy > 0.02
 
 
+## A building that's down is still in your way: what's on the far side of it goes dark (edges.gdshader).
+func _far_side() -> void:
+	var l: Array = place.lows() if place else []
+	if l.is_empty() and _lows == 0: return
+	_lows = l.size()
+	_edge.visible = Settings.outlines or _lows > 0
+	var m: ShaderMaterial = _edge.material_override
+	m.set_shader_parameter("lows", _lows)
+	if _lows == 0: return
+	var where := PackedVector4Array()
+	var how := PackedFloat32Array()
+	for q: Array in l:
+		var r: Rect2 = q[0]
+		where.append(Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
+		how.append(q[1])
+	where.resize(4)
+	how.resize(4)
+	m.set_shader_parameter("low", where)
+	m.set_shader_parameter("low_how", how)
+	m.set_shader_parameter("eye", Vector2(place.looks_from.x, place.looks_from.z))
+
+
 func _process(dt: float) -> void:
 	close = lerpf(close, want_close, 1.0 - exp(-dt * 3.0))
 	zoom = lerpf(zoom, want_zoom * close, 1.0 - exp(-dt * 6.0))
@@ -234,6 +258,7 @@ func _process(dt: float) -> void:
 	_shelter(dt)
 	var bg := env.background_color.srgb_to_linear() * env.background_energy_multiplier
 	RenderingServer.global_shader_parameter_set("far_off", Vector4(bg.r, bg.g, bg.b, haze if place and (place.sky or place.beyond) else 0.0))
+	_far_side()
 	var target := focus + lean
 	shake = maxf(0.0, shake - dt * 1.4)
 	if shake > 0.0 and Settings.wobble:
