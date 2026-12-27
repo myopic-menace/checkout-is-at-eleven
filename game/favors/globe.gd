@@ -127,50 +127,14 @@ class In extends Mini:
 		if n >= TIMES and deep >= n: seen += dt * (9.0 if robot else 1.0)
 		if seen > 3.0: end(1.0)
 
-	func _who(at: Vector2, tall: float, c: Color, hair: Color, face: float) -> void:
-		draw_line(at, at - Vector2(0, tall * 0.62), c, tall * 0.36, true)
-		draw_circle(at - Vector2(0, tall * 0.84), tall * 0.2, Color("e4b890"), true, -1.0, true)
-		draw_arc(at - Vector2(0, tall * 0.86), tall * 0.17, -PI, 0, 16, hair, tall * 0.12, true)
-		var up := smoothstep(0.6, 1.2, seen) # they've seen you
-		for side: float in [-1.0, 1.0]: draw_circle(at + Vector2((side * 0.07 + face * 0.07 * (1.0 - up)) * tall, -tall * (0.82 + 0.03 * up)), tall * (0.022 + 0.014 * up), Color("2a1a24"))
-
-	func _globe(c: Vector2, r: float, left_: int) -> void:
-		var base := PackedVector2Array([c + Vector2(-0.62, 0.78) * r, c + Vector2(0.62, 0.78) * r, c + Vector2(0.78, 1.24) * r, c + Vector2(-0.78, 1.24) * r])
-		draw_colored_polygon(base, Color("7a3a34"))
-		draw_circle(c, r, Color("5a78c0"), true, -1.0, true)
-		var low := PackedVector2Array()
-		for i in 25: low.append(c + Vector2.from_angle(lerpf(0.42, PI - 0.42, i / 24.0)) * r * 0.995)
-		draw_colored_polygon(low, Color("c89a78"))
-		for q: Array in [[-0.62, 0.42, 0.3], [-0.34, 0.42, 0.22]]: draw_colored_polygon(PackedVector2Array([c + Vector2(q[0] - q[2], q[1]) * r, c + Vector2(q[0] - q[2] * 0.6, 0.12) * r, c + Vector2(q[0] + q[2] * 0.6, 0.12) * r, c + Vector2(q[0] + q[2], q[1]) * r]), Color("b0604a"))
-		draw_rect(Rect2(c + Vector2(-0.84, 0.3) * r, Vector2(0.52, 0.2) * r), Color("f0e0c8")) # the motel
-		draw_rect(Rect2(c + Vector2(-0.87, 0.26) * r, Vector2(0.58, 0.06) * r), Color("d84a5a"))
-		for i in 4: draw_rect(Rect2(c + Vector2(-0.79 + i * 0.12, 0.38) * r, Vector2(0.055, 0.12) * r), Color("3a9a8a"))
-		draw_rect(Rect2(c + Vector2(-0.24, -0.26) * r, Vector2(0.94, 0.8) * r), Color("4a9088")) # the shop, with the front off
-		draw_rect(Rect2(c + Vector2(-0.3, -0.36) * r, Vector2(1.06, 0.12) * r), Color("6a4a44"))
-		draw_rect(Rect2(c + Vector2(-0.18, -0.2) * r, Vector2(0.82, 0.68) * r), Color("ffdf9a"))
-		for i in 6: draw_rect(Rect2(c + Vector2(-0.12 + i * 0.12, -0.1 - (i % 2) * 0.02) * r, Vector2(0.07, 0.09 + (i % 2) * 0.02) * r), Color.from_hsv(i * 0.17, 0.45, 0.85))
-		draw_rect(Rect2(c + Vector2(-0.14, -0.01) * r, Vector2(0.74, 0.025) * r), Color("8a5a3a"))
-		_who(c + Vector2(-0.07, 0.54) * r, 0.44 * r, Color("3a9a8a"), Color("5a3424"), 1.0)
-		_who(c + Vector2(0.52, 0.54) * r, 0.44 * r, Color("3a5a4c"), Color("241c1a"), -1.0)
-		draw_rect(Rect2(c + Vector2(0.02, D.y + Q * 1.24) * r, Vector2(0.38, 0.1) * r), Color("7a4a34"))
-		if left_ > 0 and r * Q > 0.7: _globe(c + D * r, r * Q, left_ - 1)
-		for i in 9 if r > 40.0 else 0:
-			var x := fposmod(i * 0.37 + sin(t * 0.7 + i) * 0.03, 1.6) - 0.8
-			var y := fposmod(i * 0.61 + t * (0.05 + i % 3 * 0.02), 1.3) - 0.8
-			if Vector2(x, y).length() < 0.92: draw_circle(c + Vector2(x, y) * r, r * 0.012, Color(1, 1, 1, 0.8))
-		draw_arc(c, r * 0.86, -2.6, -1.9, 16, Color(1, 1, 1, 0.45), r * 0.05, true)
-		draw_arc(c, r, 0, TAU, 72, Color(1, 1, 1, 0.35), maxf(1.0, r * 0.018), true)
-
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("3e2a3c"))
 		var r := size.y * 0.33
 		var c := Vector2(size.x / 2, size.y * 0.47)
 		var still := c + D * r / (1.0 - Q) # what stays put while everything goes by it
 		var into := deep - floorf(deep)
 		into = into * into * (3.0 - 2.0 * into)
 		var big := pow(Q, -into)
-		draw_rect(Rect2(still + (c + Vector2(-9.0, 1.24) * r - still) * big, Vector2(18.0, 6.0) * r * big), Color("7a4a34"))
-		_globe(still + (c - still) * big, r * big, 5)
+		RealSets8.shop(self, still + (c - still) * big, r * big, Q, D, smoothstep(0.6, 1.2, seen))
 		draw_rect(Rect2(size.x / 2 - 330, 26, 660, 54), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(size.x / 2, 61), "%s to look closer." % Controls.key("use") if n == 0 else "..." if deep < n else ["", "There's a gift shop. %s to look closer." % Controls.key("use"), "There's another gift shop. %s to look closer." % Controls.key("use"), "They've seen you." if seen > 1.0 else "There's another..."][n], 27, UI.TEXT)
 
@@ -259,72 +223,13 @@ class Tweezers extends Mini:
 				said = OOPS[(oops - 1) % OOPS.size()]
 				since = 0.0
 
-	func _man(at: Vector2, top: Color, hair: Color, up := 0.0) -> void:
-		draw_line(at + Vector2(-6, 0), at + Vector2(-5, -20), Color("6a7a9a"), 8, true)
-		draw_line(at + Vector2(6, 0), at + Vector2(5, -20), Color("6a7a9a"), 8, true)
-		draw_line(at + Vector2(0, -20), at + Vector2(0, -34), top, 22, true)
-		for side: float in [-1.0, 1.0]: draw_line(at + Vector2(side * 11, -34), at + Vector2(side * 19, -20 - up * 30), top, 7, true)
-		draw_circle(at + Vector2(0, -48), 12, Color("e4ac88"), true, -1.0, true)
-		draw_arc(at + Vector2(0, -49), 11, PI * 1.05, PI * 1.95, 14, hair, 6, true)
-		for side: float in [-1.0, 1.0]: draw_circle(at + Vector2(side * 4, -50), 1.8, Color("2a1a24"))
-
-	func _thing(i: int) -> void:
-		var at: Vector2 = where[i]
-		if i == 0 and n > 0: at = JOBS[0][3]
-		match i:
-			0:
-				draw_line(at + Vector2(-13, 0), at + Vector2(13, 0), Color("4ac0a8"), 7, true)
-				draw_line(at + Vector2(6, 3), at + Vector2(25, 5), Color("7be8d8"), 6, true)
-			1:
-				for side: float in [-1.0, 1.0]:
-					draw_circle(at + Vector2(side * 6, 0), 6, Color("ff7a4a"), true, -1.0, true)
-					draw_circle(at + Vector2(side * 6, 0), 3.4, Color("c8f0ff"), true, -1.0, true)
-			2: for q: Array in [[-24, 4, 17], [-4, -6, 23], [20, 2, 18], [2, 8, 18]]: draw_circle(at + Vector2(q[0], q[1]), q[2], Color(0.96, 0.96, 1.0, 0.95), true, -1.0, true)
-
 	func _ring(at: Vector2) -> void:
 		draw_arc(at, 30 + sin(t * 5.0) * 3, 0, TAU, 32, Color(UI.AMBER, 0.9), 3.5, true)
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("3e2a3c"))
-		draw_rect(Rect2(0, size.y * 0.88, size.x, size.y), Color("7a4a34"))
+		RealSets8.tiny(self)
 		draw_set_transform(mid(), 0.0, Vector2.ONE * u())
-		draw_circle(Vector2(0, -10), 340, Color("7ab0e0"), true, -1.0, true)
-		var low := PackedVector2Array()
-		var edge := asin((GROUND + 10.0 - 6.0) / 340.0)
-		for i in 33: low.append(Vector2(0, -10) + Vector2.from_angle(lerpf(edge, PI - edge, i / 32.0)) * 339)
-		draw_colored_polygon(low, Color("d8a880"))
-		for q: Array in [[-176, 130], [-104, 80], [134, 110], [212, 66]]: # a long way off
-			draw_colored_polygon(PackedVector2Array([Vector2(q[0] - q[1] * 0.6, GROUND - 5), Vector2(q[0] - q[1] * 0.4, GROUND - q[1]), Vector2(q[0] + q[1] * 0.4, GROUND - q[1]), Vector2(q[0] + q[1] * 0.6, GROUND - 5)]), Color("c88a78"))
-		draw_rect(Rect2(-262, 142, 104, 58), Color("f4e6cc")) # the motel, and its sign
-		draw_rect(Rect2(-270, 132, 118, 14), Color("e0607a"))
-		for i in 3: draw_rect(Rect2(-250 + i * 32, 160, 17, 40), Color("3a9a8a"))
-		draw_line(Vector2(-150, GROUND), Vector2(-150, 32), Color("5a4a5a"), 6, true)
-		draw_rect(Rect2(-178, 32, 56, 32), Color("e0607a"))
-		draw_rect(Rect2(-172, 38, 44, 20), Color("ffe9b0"))
-		draw_set_transform(mid() + Vector2(-14, GROUND - 16) * u(), 0.0, Vector2(1.0, 0.42) * u()) # her
-		draw_circle(Vector2.ZERO, 44, Color("fbf4ff"), true, -1.0, true)
-		draw_set_transform(mid() + Vector2(84, GROUND + 12) * u(), 0.0, Vector2(1.0, 0.24) * u())
-		draw_circle(Vector2.ZERO, 58, Color("f4ece0"), true, -1.0, true)
-		draw_circle(Vector2.ZERO, 50, Color("48c8d8"), true, -1.0, true)
-		draw_set_transform(mid(), 0.0, Vector2.ONE * u())
-		for x: float in [220.0, 296.0]: draw_line(Vector2(x, GROUND - 4), Vector2(x, 122), Color("8a6a4a"), 5, true) # the laundry
-		draw_line(Vector2(220, 126), Vector2(296, 126), Color("f4ece0"), 2, true)
-		for i in 3: draw_rect(Rect2(227 + i * 23, 126, 17, 30 + (sin(t * 3.0 + i) * 3 if n > 2 else 0.0)), Color(["f4f0ff", "ffd0dc", "d0f0e8"][i]) if n > 2 else Color(["f4f0ff", "ffd0dc", "d0f0e8"][i]).darkened(0.22))
-		_man(Vector2(-86, GROUND - hop()), Color("e08a7a"), Color("a88858"), 1.0 if n == 0 else 0.0)
-		_man(Vector2(172, GROUND + 4), Color("4a8ac0"), Color("6a4a3a"))
-		draw_arc(Vector2(172, GROUND - 38), 5, PI, TAU, 10, Color("6a4a3a"), 4, true)
-		for i in 3: _thing(i)
 		if n < JOBS.size(): _ring(to() if held else where[n])
-		draw_arc(Vector2(0, -10), 340, -PI * 0.5 + 0.62, PI * 1.5 - 0.62, 90, Color(1, 1, 1, 0.5), 7, true) # the glass, with the top off
-		draw_arc(Vector2(0, -10), 312, PI * 1.02, PI * 1.2, 24, Color(1, 1, 1, 0.4), 14, true)
-		draw_colored_polygon(PackedVector2Array([Vector2(-222, 252), Vector2(222, 252), Vector2(290, 400), Vector2(-290, 400)]), Color("7a3a34")) # what it stands on
-		draw_line(Vector2(-222, 254), Vector2(222, 254), Color("a85a4a"), 8, true)
-		var open := lerpf(17.0, 4.0, maxf(pinch, 1.0 if held else 0.0))
-		var top := Vector2(tip.x * 0.55 + 60, -560)
-		for side: float in [-1.0, 1.0]: # and these
-			var knee := tip.lerp(top, 0.42) + Vector2(side * (open + 13), 0)
-			draw_polyline(PackedVector2Array([top + Vector2(side * 9, 0), knee, tip + Vector2(side * open, -2)]), Color("5a6478"), 17, true)
-			draw_polyline(PackedVector2Array([top + Vector2(side * 9, 0), knee, tip + Vector2(side * open, -2)]), Color("c8d2e4"), 10, true)
 		if since < 2.6 and said != "" and n > 0 and not said.begins_with("("): # they're only little, and so's what they say
 			var by: Vector2 = [Vector2(-86, 98), Vector2(172, 100), Vector2(258, 100)][n - 1]
 			var w := Kit.ui.get_string_size(said, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x
@@ -369,9 +274,7 @@ class Up extends Mini:
 		if idle > 3.2: end(1.0)
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("0c1030"))
-		for i in 6: draw_rect(Rect2(0, size.y * (0.4 + i * 0.1), size.x, size.y * 0.1 + 1), Color("0c1030").lerp(Color("3a2a5a"), (i + 1) / 6.0))
-		for i in 130: draw_circle(Vector2(fposmod(i * 0.6180, 1.0) * size.x, fposmod(i * i * 0.7549 + i * 0.31, 1.0) * size.y * 0.82), 1.0 + i % 3 * 0.7, Color(1, 0.95, 0.85, 0.35 + 0.3 * sin(t * 1.4 + i)))
+		RealSets8.above(self)
 		var k := clear_ / TIMES
 		draw_arc(Vector2(size.x / 2, size.y * 1.35), size.y * 1.28, PI * 1.12, PI * 1.36, 60, Color(1, 1, 1, 0.12 * k), size.y * 0.05, true) # where the glass catches the light
 		draw_arc(Vector2(size.x / 2, size.y * 1.35), size.y * 1.24, PI * 1.39, PI * 1.43, 20, Color(1, 1, 1, 0.12 * k), size.y * 0.05, true)
@@ -385,14 +288,6 @@ class Up extends Mini:
 		while px > 10 and f.get_string_size(o.t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x > w * 0.86: px -= 2
 		if k > 0.3: draw_string(f, Vector2(-f.get_string_size(o.t, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x / 2, px * 0.36), o.t, HORIZONTAL_ALIGNMENT_LEFT, -1, px, Color(0.03, 0.03, 0.12, 0.8 * k))
 		draw_set_transform(Vector2.ZERO)
-		var y := size.y * 0.86
-		for q: Array in [[0.0, 0.2, 0.05], [0.16, 0.18, 0.1], [0.42, 0.24, 0.07], [0.74, 0.3, 0.11]]: draw_rect(Rect2(size.x * q[0], y - size.y * q[2], size.x * q[1], size.y), Color("060414"))
-		draw_rect(Rect2(0, y, size.x, size.y), Color("060414"))
-		for i in 2: # the two of you, from behind
-			var at := Vector2(size.x * (0.47 + i * 0.06), y - size.y * 0.015)
-			draw_circle(at, size.y * 0.034, Color("38305e"), true, -1.0, true)
-			draw_circle(at + Vector2(0, size.y * 0.068), size.y * 0.04, Color("38305e"), true, -1.0, true)
-			draw_rect(Rect2(at + Vector2(-0.04, 0.068) * size.y, Vector2(0.08, 0.2) * size.y), Color("38305e"))
 		var shut := sin(minf(1.0, 1.0 - lid) * PI) if lid > 0.0 else 0.0
 		if shut > 0.0:
 			draw_rect(Rect2(0, 0, size.x, size.y * 0.52 * shut), Color("040208"))

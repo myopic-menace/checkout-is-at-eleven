@@ -164,75 +164,12 @@ class Dig extends Mini:
 	func _draw() -> void:
 		frame("Dig", "%s: where.  %s: dig" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
-		draw_rect(r, Color("7a8a3c"))
-		for q: Array in lawn: _growing(q[0], r.position + q[1], q[2], q[3])
-		_worm(r.position + Vector2(fposmod(t * 7.0 + 240.0, 836.0) + 20.0, 398), 1.0) # on its way somewhere
-		for c: Vector2i in dug: _hole(c)
+		RealSets7.lawn(self, r)
 		var on := _cell(at)
 		draw_rect(on.grow(-3), Color(1, 1, 1, 0.14))
 		draw_rect(on.grow(-3), UI.TEAL, false, 4)
-		var hand := on.get_center() + Vector2(14, -18 + swing * 60.0 + sin(t * 3.0) * 2.0)
-		draw_line(hand, hand + Vector2(30, -58), Color("a8743c"), 8)
-		draw_line(hand + Vector2(19, -62), hand + Vector2(41, -52), Color("8a5a2c"), 8)
-		draw_colored_polygon(PackedVector2Array([hand + Vector2(-9, -8), hand + Vector2(12, 3), hand + Vector2(-2, 27), hand + Vector2(-17, 20)]), Color("b8c0cc"))
 		draw_rect(Rect2(r.position, Vector2(876, 46)), Color(0.06, 0.03, 0.12, 0.85))
 		middle(Vector2(r.get_center().x, r.position.y + 31), said if said != "" else ["Well, it did say to try it.", "It's here somewhere. About.", "Last one. Mind the roots."][int(o.get("n", 0))], 23, UI.TEXT)
-
-	func _blob(at_: Vector2, wide: float, tall: float, lean: float, c: Color) -> void:
-		var l := PackedVector2Array()
-		for i in 18:
-			var a := i * TAU / 18.0
-			l.append(at_ + Vector2(cos(a) * wide, sin(a) * tall) * (1.0 + sin(a * 3.0 + lean * 5.0) * 0.12 + sin(a * 5.0 + lean * 9.0) * 0.07))
-		draw_colored_polygon(l, c)
-
-	func _growing(what: String, p: Vector2, big: float, lean: float) -> void:
-		match what:
-			"dark": _blob(p.clamp(area.position + Vector2(110, 156), area.position + Vector2(770, 450)), 96 * big * 0.75, 44 * big * 0.75, lean, Color("6e7f35"))
-			"light": _blob(p.clamp(area.position + Vector2(110, 156), area.position + Vector2(770, 450)), 74 * big * 0.75, 34 * big * 0.75, lean, Color("879647"))
-			"bare":
-				p = p.clamp(area.position + Vector2(70, 145), area.position + Vector2(810, 465))
-				_blob(p, 40 * big, 19 * big, lean, Color("8a7440"))
-				_blob(p + Vector2(2, 2), 30 * big, 13 * big, lean, Color("8c6a42"))
-				for i in 5: draw_circle(p + Vector2(sin(i * 2.4 + lean) * 24, cos(i * 1.9) * 8) * big, 2.2, Color("6a4a2a"))
-			"stone":
-				draw_circle(p + Vector2(1, 3), 6 * big, Color(0.1, 0.12, 0.02, 0.3))
-				_blob(p, 7 * big, 5 * big, lean, Color("a8a294"))
-			"tuft":
-				for i in 4: draw_line(p + Vector2(i * 4 - 6, 0), p + Vector2(i * 6 - 9 + lean * 5 + sin(t * 1.3 + p.x * 0.02) * 1.6, -(9 + (i * 5) % 7) * big), Color("5c7030") if i % 2 == 0 else Color("a2b056"), 2.5)
-			"daisy":
-				draw_line(p, p + Vector2(lean * 3, -11), Color("5c7030"), 2)
-				for i in 6: draw_circle(p + Vector2(lean * 3, -12) + Vector2.from_angle(i * TAU / 6.0) * 4.2, 2.6, Color("fbf6ea"))
-				draw_circle(p + Vector2(lean * 3, -12), 2.6, Color("ffc83a"))
-			_: _blob(p, 8 * big, 4 * big, lean, Color("c8803a"))
-
-	func _worm(p: Vector2, s: float) -> void:
-		var l := PackedVector2Array()
-		for i in 9: l.append(p + Vector2((i - 4) * 3.4 * (1.0 + sin(t * 2.2) * 0.12), sin(i * 0.9 - t * 3.0) * 3.0) * s)
-		draw_polyline(l, Color("8a4a4a"), 8 * s)
-		draw_polyline(l, Color("e8a09a"), 5.5 * s)
-		draw_circle(l[8], 3.4 * s, Color("e8a09a"))
-		draw_circle(l[8] + Vector2(1, -1) * s, 1.1 * s, Color("241828"))
-
-	## The hole, what came out of it, and how warm it was at the bottom.
-	func _hole(c: Vector2i) -> void:
-		var m := _cell(c).get_center() + Vector2(-4, 4)
-		var lean := sin(c.x * 3.1 + c.y * 1.7)
-		_blob(m + Vector2(21, -19), 22, 15, lean, Color("5e3c20"))
-		_blob(m + Vector2(20, -22), 17, 10, lean + 1.0, Color("7c5230"))
-		for i in 7: draw_circle(m + Vector2(cos(i * 0.9 + lean) * (33 + i % 3 * 3), sin(i * 0.9 + lean) * 28), 2.0 + i % 3, Color("7c5230"))
-		_blob(m, 31, 25, lean, Color("6a4426"))
-		_blob(m + Vector2(0, 3), 26, 20, lean, Color("38220f"))
-		_blob(m + Vector2(0, 7), 21, 14, lean, Color("29180a"))
-		for i in 5: draw_line(m + Vector2(-24 + i * 11, -20 + absf(i - 2) * 3), m + Vector2(-25 + i * 11 + lean * 3, -29 + absf(i - 2) * 3), Color("a2b056"), 2.5) # the grass along the top of it
-		if dug[c] == 0:
-			var q := m + Vector2(-15, -14 - found * 14)
-			draw_rect(Rect2(q, Vector2(30, 32)), Color("c83a3a"))
-			draw_rect(Rect2(q + Vector2(0, 14), Vector2(30, 8)), Color("fff4e0"))
-			draw_rect(Rect2(q, Vector2(30, 7)), Color("d8d8e0"))
-			_blob(m + Vector2(0, 20), 25, 8, lean, Color("5e3c20"))
-			return
-		draw_circle(m + Vector2(0, 5), 11, [Color.WHITE, Color("ff7a3a"), Color("ffc04a"), Color("7ab8d8"), Color("4a78c8")][dug[c]])
-		if worms.has(c): _worm(m + Vector2(-2, -15), 1.0)
 
 
 ## Three holes, all over town. Which way, and how hard.
@@ -389,61 +326,13 @@ class Putt extends Mini:
 		frame(HOLES[n].name, "%s: aim.  Hold %s, and let go to hit it" % [Controls.key("move"), Controls.key("use")])
 		var top := area.position + Vector2(2, 62)
 		var f := _field()
-		draw_rect(Rect2(top, Vector2(876, 436)), Color("4a5a2c"))
-		draw_rect(f, Color("7a9a44"))
-		for i in 9: if i % 2 == 0: draw_rect(Rect2(f.position + Vector2(i * 95.6, 0), Vector2(95.6, f.size.y)), Color("84a54c"))
-		if HOLES[n].has("gap"):
-			var y: float = f.position.y + HOLES[n].gap
-			draw_rect(Rect2(f.position.x, y, f.size.x, f.end.y - y), Color("1c1430"))
-			draw_rect(Rect2(f.position.x, y, f.size.x, 16), Color("c8643a"))
-			for i in 7: draw_circle(Vector2(f.position.x + 60 + i * 124, y + 72 + sin(t * 0.7 + i) * 8), 26, Color(0.8, 0.8, 1.0, 0.06))
-		for q: Array in HOLES[n].in:
-			var w := Rect2(f.position + q[0].position, q[0].size)
-			draw_rect(Rect2(w.position + Vector2(5, 7), w.size), Color(0, 0, 0, 0.25))
-			if q[1] == "2f5a34": # a hedge
-				draw_rect(w, Color(q[1]))
-				for i in int(w.size.y / 26): draw_circle(w.position + Vector2(w.size.x / 2, 13 + i * 26), w.size.x * 0.56, Color("3a6a3e") if i % 2 else Color("35633a"))
-			else:
-				draw_rect(w, Color(q[1]))
-				draw_rect(w, Color(q[1]).darkened(0.3), false, 4)
-				for i in int(w.size.y / 30): draw_line(w.position + Vector2(4, 24 + i * 30), w.position + Vector2(w.size.x - 4, 24 + i * 30), Color(q[1]).darkened(0.2), 2)
-		var cup: Vector2 = f.position + HOLES[n].cup
-		draw_circle(cup, 14, Color("16200e"))
-		draw_arc(cup, 14, 0, TAU, 24, Color("dfe8c8"), 2)
-		_who(f.position + _mover())
+		RealSets7.green(self, Rect2(top, Vector2(876, 436)))
 		var b := f.position + ball
 		if v == Vector2.ZERO and wait <= 0.0 and not ended:
 			var d := Vector2.from_angle(way)
 			for i in 9: draw_circle(b + d * (26 + i * 17), 3.5, Color(1, 1, 1, 0.8 - i * 0.075))
-			draw_line(b - d * (14 + k * 26 if holding else 14), b - d * (74 + k * 26 if holding else 74), Color("c0c4d0"), 5)
 			if holding:
 				bar(b + Vector2(-50, 28 if b.y < f.end.y - 60 else -44), 100, k, UI.AMBER.lerp(UI.PINK, k))
-		draw_circle(b + Vector2(2, 4), 8, Color(0, 0, 0, 0.3))
-		draw_circle(b, 8.5, Color.WHITE)
-		draw_line(cup, cup + Vector2(0, -64), Color.WHITE, 4)
-		draw_colored_polygon(PackedVector2Array([cup + Vector2(2, -64), cup + Vector2(40, -53 + sin(t * 4.0) * 3), cup + Vector2(2, -41)]), Color("e83a3a"))
 		draw_rect(Rect2(top, Vector2(876, 46)), Color(0.06, 0.03, 0.12, 0.85))
 		middle(Vector2(top.x + 438, top.y + 31), said if said != "" else ["A tortoise has right of way.", "Mind the drop.", "There's a goose. There's always a goose."][n], 23, UI.TEXT)
 		text(Vector2(top.x + 20, top.y + 31), "Hits: %d" % hits, 22, UI.AMBER, Kit.bold)
-
-	func _who(p: Vector2) -> void:
-		var up := sin(t * TAU / float(HOLES[n].goes[2])) < 0.0
-		var y := -1.0 if up else 1.0
-		draw_circle(p + Vector2(3, 6), 25, Color(0, 0, 0, 0.22))
-		match HOLES[n].goes[3]:
-			"tortoise":
-				for x: float in [-1.0, 1.0]: for z: float in [-1.0, 1.0]: draw_circle(p + Vector2(x * 20, z * 15 + sin(t * 3 + x * z) * 3), 7, Color("a8b868"))
-				draw_circle(p + Vector2(0, 26 * y), 9, Color("a8b868"))
-				draw_circle(p, 23, Color("8a6438"))
-				for i in 6: draw_circle(p + Vector2.from_angle(i * TAU / 6) * 13, 5.5, Color("b88a50"))
-			"beetle":
-				for i in 3: draw_line(p + Vector2(-25, -12 + i * 12 + sin(t * 14 + i) * 3), p + Vector2(25, -12 + i * 12 - sin(t * 14 + i) * 3), Color("1a1a24"), 3)
-				draw_circle(p + Vector2(0, 16 * y), 10, Color("1a1a24"))
-				draw_circle(p, 18, Color("2a6a8a"))
-				draw_line(p + Vector2(0, -17), p + Vector2(0, 17), Color("1a1a24"), 3)
-			_:
-				draw_circle(p, 22, Color("f0ece0"))
-				draw_circle(p + Vector2(0, -14 * y), 13, Color("e0dccc"))
-				draw_line(p + Vector2(0, 14 * y), p + Vector2(sin(t * 6) * 4, 32 * y), Color("f0ece0"), 11, true)
-				draw_circle(p + Vector2(sin(t * 6) * 4, 34 * y), 8, Color("f0ece0"))
-				draw_circle(p + Vector2(sin(t * 6) * 4, 43 * y), 5, Color("f09a3a"))
