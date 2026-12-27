@@ -126,6 +126,7 @@ func _ready() -> void:
 		games,
 		howto,
 		seats,
+		odd,
 		twists,
 		others,
 		cart,
@@ -657,6 +658,57 @@ func others() -> void:
 		await frames(1)
 	await frames(120)
 	check(slips == 0 and score[0] == 1.0 and tunes[5].slice(0, 3) == tunes[3] and tunes[5].slice(0, 4) == tunes[4], "a tune can grow, and it's the same one")
+
+
+## Kit's odd shelf: one thing at a time, a new one every few days, and yours for good if you take it home.
+func odd() -> void:
+	await jump("needle")
+	var o: Odds = g.story.odds
+	var p: Place = g.place
+	G.tips = 30.0
+	G.day = 4
+	g.story.town.settle()
+	check(o.out() == "fog" and p.things.has("odd_fog") and not p.things.has("oddbench"), "there's a jar on the odd shelf on day four")
+	check(o.notes()[0][0].contains("something new"), "and it's in your notes")
+	g.put_you(p.nearest_free(Odds.SHELF + Vector3(-1.1, 0, 0)))
+	g.you.turn(PI / 2, true)
+	await frames(6)
+	check(g.near == "oddshelf", "you can get to it (%s)" % g.near)
+	await press(JOY_BUTTON_A)
+	for i in 100:
+		if g.ui._asking: break
+		await frames(5)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(G.tips == 24.0 and o.got() == ["fog"] and not p.things.has("odd_fog") and p.things.has("mine_fog"), "it's paid for, it's off the shelf, and it's in your room")
+	g.put_you(p.nearest_free(p.things["mine_fog"].node.position * Vector3(1, 0, 1) + Vector3(-0.8, 0, 0)))
+	g.you.turn(PI / 2, true)
+	await frames(6)
+	check(g.near == "mine_fog", "where you can try it (%s)" % g.near)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(o.out() == "", "the shelf's empty for the rest of those days")
+	var seen := []
+	for d in range(7, 40, 3):
+		G.day = d
+		g.story.town.settle()
+		if o.out() == "": continue
+		if not o.out() in seen: seen.append(o.out())
+		o.settle()
+		check(p.things.has("odd_" + o.out()), "day %d: %s" % [d, o.out()])
+	check(seen.size() == Odds.ALL.size() - 1, "all the others turn up, and what you've got doesn't (%s)" % [seen])
+	G.tips = 0.0
+	g.story.odds.use("oddshelf")
+	for i in 100:
+		if g.ui._asking: break
+		await frames(5)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(o.got().size() == 1 and G.tips == 0.0, "nothing's yours till it's paid for")
+	for k: String in Odds.ALL: if not k in o.got(): o.got().append(k)
+	G.day = 60
+	g.story.town.settle()
+	check(o.out() == "" and Odds.ALL.keys().all(func(k: String) -> bool: return p.things.has("mine_" + k)), "and there's room for all of them")
 
 
 ## Anything that looks as if you could sit on it.
