@@ -117,7 +117,9 @@ func chat(w: String) -> bool:
 	if not waiting() or w != who(): return false
 	var q: Array = ALL[now().k]
 	var said: String = _theirs()[0] if w == q[0] else MINDING[now().k][0]
-	if now().k == "card": said = said % _whose()
+	if now().k == "card":
+		if now().get("folk", []).any(func(f: String) -> bool: return not s.town.p.folk.has(f) or not s.town.p.folk[f].visible): now().erase("folk") # you've been asked before, and one of them's gone home since
+		said = said % _whose()
 	var card: Array = now().get("folk", [])
 	await g.talk([[w, said]])
 	if await g.ask("You", "It'd only take a few minutes.", ["Leave it with me.", "Not just now."], 1) == 1: return true

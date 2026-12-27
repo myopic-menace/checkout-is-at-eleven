@@ -863,6 +863,19 @@ func little() -> void:
 	check(Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size() == Keeps.CARDS.size() - g.promised(), "and one more when a promise has been paid")
 	G.keeps = cards_were
 	g.ui.over.get_children().map(func(c: Node) -> void: c.free())
+	# a card's signed by who's in town now, not by who was there when you were first asked
+	var were: Variant = G.flags.get("trouble")
+	G.flags["trouble"] = {"k": "card", "seed": 3, "day": g.story.rounds.season.rested(), "folk": ["Bev", "Nobody", "Walt", "Lou"]}
+	if g.story.rounds.trouble.waiting():
+		g.story.rounds.trouble.chat(g.story.rounds.trouble.who())
+		await frames(30)
+		check(not "Nobody" in G.flags.trouble.get("folk", []), "whoever's gone home isn't asked to sign %s" % [G.flags.trouble])
+		for i in 60:
+			if g.busy == 0: break
+			await press(JOY_BUTTON_B if g.ui.over.get_child_count() > 0 else JOY_BUTTON_A)
+	else: check(false, "there's a card to be signed")
+	if were == null: G.flags.erase("trouble")
+	else: G.flags["trouble"] = were
 	G.flags["rooms"] = []
 	g.story.rounds.to_bed()
 	for i in 60:

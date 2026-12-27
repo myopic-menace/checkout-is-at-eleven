@@ -189,7 +189,7 @@ func use(id: String) -> void:
 
 func to_bed() -> void:
 	if not doors() == ["yourbed"]:
-		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "They won't keep. They'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."], 0) == 0: return
+		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "One of them won't keep. It'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."], 0) == 0: return
 	else:
 		var early := G.hour < 18.0
 		var i := await g.ask("You", "That's everything. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit."] + (["Put your feet up till it's dark."] if early else []) + ["Not yet."], 3 if early else 2)
@@ -637,8 +637,14 @@ func _put_sheep(n: int, a: int) -> void:
 	if _things.has("count"): return
 	_things["count"] = null
 	for i in 9: s.dream().gone("r_flock%d" % i) # they'd only muddle it
+	_live_here(false)
 	var l := _handy(_spots(n, a + 17, 4.0, n), n)
 	for i in n: s.dream().add("d_sheep", l[i].x, l[i].z, i * 50, {"n": 0, "hat": [0, 0, 2, 0, 3][i % 5]}, {"id": "r_sheep%d" % i, "name": "A sheep", "look": "It holds very still, so as to be fair.", "free": true, "s": 1.2})
+
+
+## The Night Train's got five of its own, and they've been counted.
+func _live_here(yes: bool) -> void:
+	for i in range(1, 6): if s.dream().p.things.has("sheep%d" % i): s.dream().node("sheep%d" % i).visible = yes
 
 
 func _counted(_id: String, n: int) -> void:
@@ -651,6 +657,7 @@ func _counted(_id: String, n: int) -> void:
 		await g.talk([Fresh.of(["Right on the nose. There's a small, woolly cheer.", "Exactly right. They check, by counting you.", "That's all of them. One puts its hand down. It had a question, but it's gone."])])
 	else: await g.talk([Fresh.of(["It was %d. One of them says it was behind a thing. They don't mind. They've dropped off.", "It was %d. Two of them were standing very close together. They've got nothing to say about it."]) % n])
 	for k in n: s.dream().gone("r_sheep%d" % k)
+	_live_here(true)
 
 
 func _flag() -> Vector3: return _things["flag"].position * Vector3(1, 0, 1) if is_instance_valid(_things.get("flag")) else g.you.position
