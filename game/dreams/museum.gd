@@ -26,7 +26,7 @@ func steps() -> Array:
 		{"id": "chair", "goal": "Talk to the attendant", "sub": "It's a folding chair. It's got a hat on.", "at": "@The Attendant", "do": _chair},
 		{"id": "dust", "goal": "Dust the exhibits", "sub": "Start at the bottom. It's a long way to the top.", "at": ["spoon", "shoe", "cup", "button"], "tool": "duster", "do": _dust, "no": {"vacuum": "It gets the plaque off. You press it back on.", "spray": "\"DO NOT POLISH,\" says the chair. \"It'll see itself.\"", "iron": "It's four floors high. You do a bit of the bottom."}},
 		{"id": "labels", "goal": "Write the labels", "sub": "They've all blown clean. Kit had put the wrong thing on them anyway.", "at": ["lab_spoon", "lab_shoe", "lab_cup", "lab_button"], "verb": "Write one", "do": _label},
-		{"id": "tour", "goal": "Show them around", "sub": "They follow whoever's got the cart. Don't lose Leon.", "start": _doors, "live": _touring, "bot": func() -> Vector3: return _stop(), "arrow": func() -> Vector3: return _stop() + Vector3(0, 1.6, 0), "do": _toured},
+		{"id": "tour", "goal": "Show them around", "sub": "In the order the arrow says. They follow whoever's got the cart, and don't lose Leon.", "start": _doors, "live": _touring, "bot": func() -> Vector3: return _stop(), "arrow": func() -> Vector3: return _stop() + Vector3(0, 1.6, 0), "do": _toured},
 		{"id": "plinth", "goal": "Look at the empty plinth", "sub": "There's one with nothing on. Kit keeps walking around it.", "at": "empty", "verb": "Have a look", "do": _plinth},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's an exhibit. You're allowed.", "at": "bed", "verb": "Make it", "do": _bed}]
 

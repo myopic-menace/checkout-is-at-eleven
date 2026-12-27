@@ -395,7 +395,7 @@ class Rush extends Mini:
 			var tip: Vector2 = at + Small.WAYS[i][1] * 62
 			if i % 2 == 0: tip = at + Vector2(66, 0)
 			Small.arrow(self, tip, Small.WAYS[i][1], 11, UI.TEAL)
-		if said_t > 0.0: middle(q + Vector2(210, 440), said, 22, UI.TEXT) if said.length() < 30 else para(Kit.ui, q + Vector2(24, 420), said, HORIZONTAL_ALIGNMENT_LEFT, 210, 22, -1, UI.TEXT)
+		if said_t > 0.0: para(Kit.ui, q + Vector2(24, 420), said, HORIZONTAL_ALIGNMENT_LEFT, 185, 22, -1, UI.TEXT)
 		strip(Vector2(area.get_center().x, area.end.y + 30), "Give them what's over their heads, in order: %s     Somebody else: %s %s" % [Controls.key("move"), Controls.key("prev"), Controls.key("next")], 21, UI.TEXT)
 
 

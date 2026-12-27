@@ -100,7 +100,7 @@ func news() -> Array:
 class Dig extends Mini:
 	const W := 9
 	const H := 4
-	const SAYS := [["That's it. That's a can."], ["Boiling. The spade's humming.", "You can smell coffee."], ["Warm. A worm nods.", "Warm. It's a good sort of dirt."], ["Cool. There's a button. It isn't yours.", "Cool. You've found some more dirt.", "Cool. A bottle top. It says TRY AGAIN."], ["Cold. A worm looks at you.", "Cold. You've found a very old sandwich. You put it back.", "Cold. There's a root, and it was here first."]]
+	const SAYS := [["That's it. That's a can."], ["Boiling. The spade's humming.", "Boiling. You can smell coffee."], ["Warm. A worm nods.", "Warm. It's a good sort of dirt."], ["Cool. There's a button. It isn't yours.", "Cool. You've found some more dirt.", "Cool. A bottle top. It says TRY AGAIN."], ["Cold. A worm looks at you.", "Cold. You've found a very old sandwich. You put it back.", "Cold. There's a root, and it was here first."]]
 	var at := Vector2i(4, 2)
 	var can := Vector2i.ZERO
 	var dug := {}

@@ -624,10 +624,20 @@ class Moved extends Mini:
 			_choose(at)
 		elif e.is_action_pressed("g_right"): at = mini(at + 1, n - 1)
 		elif e.is_action_pressed("g_left"): at = maxi(at - 1, 0)
-		elif e.is_action_pressed("g_down"): at = mini(at + COLS, n - 1)
-		elif e.is_action_pressed("g_up"): at = at - COLS if at >= COLS else at
+		elif e.is_action_pressed("g_down"): at = _over(1)
+		elif e.is_action_pressed("g_up"): at = _over(-1)
 		else: return
 		get_viewport().set_input_as_handled()
+
+	## What's straight above or below: a short shelf's in the middle, so it isn't always the same place along.
+	func _over(way: int) -> int:
+		var best := at
+		var how := INF
+		for i in things.size():
+			if i / COLS == at / COLS + way and absf(cell(i).x - cell(at).x) < how:
+				how = absf(cell(i).x - cell(at).x)
+				best = i
+		return best
 
 	func _draw() -> void:
 		frame(o.get("head", "What's moved?"), ["Have a good look. %s when you've had one" % Controls.key("use"), "...", "Which one's different? %s and %s" % [Controls.key("move"), Controls.key("use")], ""][part])

@@ -209,7 +209,7 @@ func _offer() -> void:
 	var d: Chapter = dreams[ORDER[done()]]
 	await g.talk(d.asks)
 	var l := s.rounds.doors()
-	if await g.ask("Maureen", "Doris says she'll do your rooms, if you'll see to this one." if l != ["yourbed"] else "Have you got it in you? It'll take the rest of the day.", ["I'll see to it.", "Not just now."]) == 1:
+	if await g.ask("Maureen", "Doris says she'll do your rooms, if you'll see to this one." if l != ["yourbed"] else "Have you got it in you? It'll take the rest of the %s." % ("day" if G.hour < 18.0 else "night"), ["I'll see to it.", "Not just now."]) == 1:
 		await g.talk([["Maureen", "No hurry. That's rather the point of the place."]])
 		return
 	begin()

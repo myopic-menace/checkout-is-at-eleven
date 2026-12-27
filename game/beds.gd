@@ -117,7 +117,7 @@ class Tuck extends Mini:
 	const FOOT := 0.88 # near enough to the end
 
 	func teach() -> Array: return [{"lumps": "Push every lump flat with your hand: %s.", "chase": "Something's under there. Get your hand on it wherever it goes: %s.", "pair": "Somebody's got the other side. Keep your dot in their ring: %s.", "sweep": "Push it all off over the side: %s.",
-			"shake": "It goes up, and it comes down. Press {use} each time it lands.", "roll": "Hold {use} and it rolls out. Let go just before it gets to the foot of the bed.", "all": "The arrow says which way your corner wants to go. Pull it that way: {move}."}[str(o.way)].replace("%s", Beds.by_hand())]
+			"shake": "It goes up, and it comes down. Press {use} each time it lands.", "roll": "Hold {use} and it rolls out. Let go by about halfway: it keeps going on its own.", "all": "The arrow says which way your corner wants to go. Pull it that way: {move}."}[str(o.way)].replace("%s", Beds.by_hand())]
 
 	func party() -> Array: return ["feather", Color("fffaf0")]
 	func begin() -> void:
@@ -343,7 +343,7 @@ class Tuck extends Mini:
 			"shake": says = "Give it a shake each time it lands: %s" % Controls.key("use")
 			"pair": says = "Keep your side level with theirs: %s" % Beds.by_hand()
 			"sweep": says = "Sweep the %s off: %s" % [Beds.BITS.get(o.get("key", ""), Beds.BITS.museum)[2], Beds.by_hand()]
-			"roll": says = "It's gone off the end. Wind it back." if miss > 0.0 else "Hold %s to roll it out. Let go before the end." % Controls.key("use")
+			"roll": says = "It's gone off the end. Wind it back." if miss > 0.0 else "Hold %s to roll it out. Let go by about halfway." % Controls.key("use")
 			"all": says = "Pull the way the arrow points: %s" % Controls.key("move")
 		if o.way == "pair":
 			for q: Array in [[-1.0, hers, UI.AMBER], [1.0, mine, UI.TEAL]]:

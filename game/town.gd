@@ -631,7 +631,7 @@ func use(id: String) -> bool:
 			for key: String in s.strays.shelf(): await g.talk([Strays.ALL[key].shelf])
 			return true
 		"yourbed":
-			for q: String in ["f_corners", "f_mint"]: if p.things.has(q) and await s.favors.use(q): return true # that's what you came for
+			if await s.favors.on_bed(): return true
 			if G.step_id == "rest":
 				await s.rounds.to_bed()
 				return true

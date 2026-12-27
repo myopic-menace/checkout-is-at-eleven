@@ -820,7 +820,7 @@ func little() -> void:
 	g.story.nights.dress()
 	check(not g.place.things.has("snowman"), "and neither of them's there before it's happened")
 	# nothing a side story puts out is on top of something else that's for pressing, or only one of the two can ever be used
-	await jump("rest")
+	await jump("rest", {"nine": true, "twelve": true, "fifteen": true})
 	G.day = Days.DONE + 4
 	G.flags["fifteen"] = true
 	G.flags["rooms"] = []
@@ -840,16 +840,29 @@ func little() -> void:
 						if ((g.place.things[id].at - g.place.things[other].at) * Vector3(1, 0, 1)).length() < 0.4 and not "%s on %s" % [id, other] in on_top: on_top.append("%s on %s" % [id, other])
 	check(on_top.is_empty(), "everything a side story puts out can be got at %s" % [on_top])
 	G.hour = 21.0
-	G.flags["favors"] = {"pim": {"n": 6, "day": 1}}
-	g.story.favors.dress()
-	check(g.place.things.has("f_mint"), "there's something on the pillow")
-	g.story.town.use("yourbed")
-	for i in 40: await read_on()
-	check(g.story.favors.of("pim").n() > 6 or g.busy > 0, "and it's what's on the pillow that comes first")
-	while g.busy > 0: await read_on()
+	for q: Array in [["pim", 6, "f_mint"], ["corners", 3, "f_corners"]]:
+		G.flags["favors"] = {q[0]: {"n": q[1], "day": 1}}
+		g.story.favors.dress()
+		check(g.place.things.has(q[2]) and g.story.wants("yourbed"), "%s is on the bed, and every room's done" % q[2])
+		g.story.use("yourbed") # the way the button goes
+		for i in 400:
+			if g.story.favors.of(q[0]).n() > q[1]: break
+			await read_on()
+		check(g.story.favors.of(q[0]).n() > q[1], "and it's what's on the bed that comes first (%s)" % q[2])
+		while g.busy > 0: await read_on()
 	G.flags = was[0]
 	g.story.favors.dress()
 	G.hour = 11.0
+	# once it's over there's no day to wait for: every postcard but the promised ones can still turn up
+	var cards_were := G.keeps.duplicate()
+	G.day = Days.DONE
+	for i in 40: g.postcard()
+	check(Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size() == Keeps.CARDS.size() - g.promised(), "after the ending they keep coming, up to the ones that are promised")
+	for q: String in Keeps.SOAPS: if not G.has(q): G.keeps.append(q)
+	for i in 5: g.postcard()
+	check(Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size() == Keeps.CARDS.size() - g.promised(), "and one more when a promise has been paid")
+	G.keeps = cards_were
+	g.ui.over.get_children().map(func(c: Node) -> void: c.free())
 	G.flags["rooms"] = []
 	g.story.rounds.to_bed()
 	for i in 60:

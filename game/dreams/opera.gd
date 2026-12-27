@@ -253,11 +253,25 @@ func _yawn(_id: String) -> void:
 	g.stage.shake = 0.9
 	await g.talk(["And in the hush, from underneath the stage, somebody yawns.", "It goes on for a very long time. The curtains lean toward it, and then away.", "It's a kind yawn. It's just the size of it."])
 	_nod = 1.0
-	await g.talk(["Row by row, all the way to the back, two hundred lamps go dim, and nod, and lean on each other.", ["Iggy", "Well. I've never had THAT notice before."], ["Iggy", "...(he yawns)... So THAT'S how it ends. Oh, look. There's a bed in it."]])
+	_dim()
+	await g.talk(["Row by row, all the way to the back, two hundred lamps go dim, and nod, and lean on each other.", ["Iggy", "Well. I've never had THAT notice before."], func() -> void: node("bed").visible = true, ["Iggy", "...(he yawns)... So THAT'S how it ends. Oh, look. There's a bed in it."]])
 	p.glow = 0.5
 	g.stage.relight()
 	Sound.music(p.tune)
 	g.cam_back()
+
+
+## From the front row to the back, and they stay that way: it's late.
+func _dim() -> void:
+	var rows := {}
+	for l: Node3D in lamps: if is_instance_valid(l): rows.get_or_add(int((l.position.z - 30.0) / 4.0), []).append(l)
+	var t := p.create_tween()
+	for r: int in rows:
+		t.tween_callback(func() -> void:
+			for l: Node3D in rows[r]:
+				if not is_instance_valid(l): continue
+				if l is MeshInstance3D: l.set_instance_shader_parameter("flash", Color(0.12, 0.04, 0.16, 0.72))
+				for b: Light3D in l.find_children("*", "Light3D", true, false): b.visible = false).set_delay(0.25)
 
 
 func _bed(_id: String) -> void:

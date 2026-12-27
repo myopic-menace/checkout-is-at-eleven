@@ -202,8 +202,8 @@ func _play(_id: String, j: Array) -> void:
 		"choir": m = Small.Choir.new(j[5])
 		"paint": m = Works.Paint.new(j[5])
 		_: m = Small.Sled.new(j[5])
-	await g.play(m)
-	await g.talk(j[6])
+	var well := await g.play(m)
+	await g.talk(j[6] if well > 0.0 or j.size() < 8 else j[7])
 
 
 # ---------------------------------------------------------------- somebody coming along behind

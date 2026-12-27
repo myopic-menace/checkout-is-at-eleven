@@ -431,6 +431,8 @@ func verb(id: String) -> String:
 	if q.has("verb"): return q.verb
 	if id.begins_with("@"): return "Talk to " + q.name
 	if id.begins_with("soap_") or id.begins_with("sock_") or id.begins_with("lost_"): return "Pick it up"
+	var bare: String = q.name.trim_prefix("A ").trim_prefix("An ")
+	if bare != q.name and (wants(id) or favors.wants(id)): return bare.left(1).to_upper() + bare.substr(1) # there's more to do with it than look
 	if q.name.left(2) == "A " or q.name.left(3) == "An ": return "Look at " + q.name.left(1).to_lower() + q.name.substr(1) # or it's "A  A lantern"
 	return q.name
 

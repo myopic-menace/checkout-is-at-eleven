@@ -167,7 +167,7 @@ func doors() -> Array:
 
 func use(id: String) -> void:
 	if id == "yourbed":
-		await to_bed()
+		if not await s.favors.on_bed(): await to_bed()
 		return
 	for q: Dictionary in G.flags.rooms:
 		if "door%d" % int(q.room) == id and not q.done:
