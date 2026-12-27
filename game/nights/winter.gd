@@ -83,7 +83,7 @@ func dress(step: String) -> void:
 	if step in ["night", "bye"]: snowman()
 
 
-func snowman() -> void: put("m_snowman", 46.6, 17.8, 30, {"n": 0}, {"id": "snowman", "name": "A snowman", "free": false, "look": "It's wearing somebody's scarf. He's got no idea how lucky he is."})
+func snowman() -> void: put("m_snowman", 46.6, 17.8, 30, {"n": 0, "scarf": 1}, {"id": "snowman", "name": "A snowman", "free": false, "look": "He's wearing somebody's scarf. He's got no idea how lucky he is."})
 
 
 func _flurry() -> void:
