@@ -30,6 +30,8 @@ class Sling extends Mini:
 	var _when := 0.0
 	var _splats: Array = []
 
+	func teach() -> Array: return ["The pancakes go to the table around the back of the egg.", "The egg pulls at whatever goes by, so throw past it, and let it bend them around.", "Left and right for how hard, up and down for which way. {use} throws."]
+
 	func _mid() -> Vector2: return area.position + Vector2(450, 262)
 	func _pan() -> Vector2: return area.position + Vector2(92, 330)
 	func _seat() -> Vector2: return _mid() + Vector2(cos(_far), sin(_far) * 0.72) * 262.0
@@ -91,7 +93,7 @@ class Sling extends Mini:
 
 	func _draw() -> void:
 		if area.size.x < 1.0: return # it hasn't been laid out yet
-		frame("Table two", "How hard, and which way: %s.  Throw it: %s" % [Controls.key("move"), Controls.key("use")])
+		frame("Table two", "Get it to the table, around the egg. How hard, and which way: %s.  Throw it: %s" % [Controls.key("move"), Controls.key("use")])
 		RealSets6.space(self, Rect2(area.position + Vector2(2, 62), Vector2(876, 436)))
 		var c := _mid()
 		var s := _seat()

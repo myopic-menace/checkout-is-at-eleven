@@ -13,6 +13,9 @@ var _feet := Vector3.ZERO
 var _said := -1
 
 
+func teach() -> Array: return ["Everybody pulls together. Hold {use} when they heave, and let go when they breathe."]
+
+
 func begin() -> void:
 	_from = (o.corner as Node3D).position
 	var dir: Vector3 = o.dir

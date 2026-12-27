@@ -135,6 +135,8 @@ class Tangle extends Mini:
 	var ours := 0
 	var misses := 0
 
+	func teach() -> Array: return ["Start at the chart, and follow its wire with your eyes. Then choose the end where it comes out."]
+
 	func begin() -> void: _deal()
 	func auto() -> void: end(1.0)
 	func best_yet() -> float: return maxf(0.3, 1.0 - misses * 0.15)

@@ -73,7 +73,18 @@ func leave(who: String) -> void:
 	t.p.folk.erase(who)
 	t.p.things.erase("@" + who)
 	f.pose = "stand"
-	off.append([who, f, t.p.path(f.position, t.p.spots["in"])])
+	off.append([who, f, t.p.path(f.position, t.p.nearest_free(t.p.things["truck"].at + Vector3(1.6, 0, 0)) if who == "Harlan" and t.p.things.has("truck") else t.p.spots["in"])])
+
+
+## Home again, on foot. False if there's no way, or nobody would see it.
+func back(who: String, to: Vector3, turn: float, pose: String) -> bool:
+	var f: Person = t.p.folk[who]
+	var way := t.p.path(f.position, to)
+	if not _about() or way.is_empty(): return false
+	on[who] = {"f": f, "way": way, "to": to, "turn": turn, "pose": pose, "last": f.position}
+	f.pose = "stand"
+	f.set_meta("stroll", true)
+	return true
 
 
 ## The last bit of the way in from the bus stop, starting from where you couldn't see them.

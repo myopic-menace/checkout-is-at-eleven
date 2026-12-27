@@ -464,7 +464,7 @@ func finish() -> void:
 		if n.has_meta("wall") and r >= 0:
 			var side := absf(n.basis.z.normalized().x) > 0.7
 			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
-		_indoors.append([n, cell(at), hang, houses[rooms[r].house].roof != null and _stands_out(n, houses[rooms[r].house].rect), rooms[r].house])
+		_indoors.append([n, cell(at), hang, rooms[r].house, houses[rooms[r].house].roof != null and _stands_out(n, houses[rooms[r].house].rect)])
 	if snow:
 		var im := Image.create(w, d, false, Image.FORMAT_R8)
 		for z in d:
@@ -661,15 +661,19 @@ func _make_house(id: String) -> void:
 			var long := (r.size.x if along else r.size.y) + 0.9
 			m.at(mid, Vector3(0, 0 if along else 90, 0)).gable(Vector3.ZERO, Vector3(long, span * 0.36, span), rc, 3, Color(o.get("c", "a8a090")), int(o.get("p", 9)))
 			if o.get("chimney", false):
+				m.loose = true
 				m.box(Vector3(long * 0.28, span * 0.3, -span * 0.2), Vector3(0.6, 1.5, 0.6), Color("8a5a4a"), 2)
+				m.loose = false
 			m.at()
 		else:
 			m.box(mid + Vector3(0, 0.08, 0), Vector3(r.size.x + 0.16, 0.16, r.size.y + 0.16), rc, 13)
 			for q: Array in [[0, -1], [0, 1], [-1, 0], [1, 0]]:
 				var along: bool = q[0] == 0
 				m.box(mid + Vector3(q[0] * (r.size.x / 2.0 + 0.05), 0.3, q[1] * (r.size.y / 2.0 + 0.05)), Vector3(r.size.x + 0.4 if along else 0.2, 0.55, 0.2 if along else r.size.y + 0.4), Color(o.get("c", "a8a090")).darkened(0.1), 13)
+			m.loose = true
 			m.box(mid + Vector3(r.size.x * 0.2, 0.5, -r.size.y * 0.15), Vector3(1.3, 0.8, 1.0), Props.STEEL.darkened(0.2))
 			m.cyl(mid + Vector3(-r.size.x * 0.25, 0.15, -r.size.y * 0.2), 0.16, 0.16, 0.7, Props.STEEL)
+			m.loose = false
 		var n := Kit.show(m.done())
 		n.layers = 2 # the lamps inside don't shine on it
 		add_child(n)
@@ -1046,17 +1050,20 @@ func tick(dt: float, at: Vector3) -> void:
 	if r != inside:
 		inside = r
 		if hs != inside_house:
+			for n: Variant in _unseen:
+				if is_instance_valid(n): _blot(n, false)
+			_unseen.clear()
 			_open_house(inside_house, false)
 			inside_house = hs
 		if hs != "":
 			_open_house(hs, true)
 	if not bright: _look(dt, at if from_ == Vector3.INF else from_)
-	_see_round(at if from_ == Vector3.INF else from_)
+	_see_round(at if from_ == Vector3.INF else from_, dt)
 	for n: String in folk:
 		var p: Person = folk[n]
 		if things.has("@" + n): things["@" + n]["at"] = p.get_meta("below", p.position) # somebody on a roof's talked to from underneath
 		_give_way(p, at)
-		p.visible = (seen(p.position) or p.has_meta("always")) and not _tucked(p.position)
+		p.visible = (seen(p.position) or p.has_meta("always")) and not _tucked(p.position) and (_round.is_empty() or p.has_meta("always") or not dark(p.position))
 	_was_at = at
 
 
@@ -1235,7 +1242,7 @@ func _hide_unseen() -> void:
 		if on and q[2] != null and q[2][0] == inside_house and inside >= 0:
 			var r: Rect2i = rooms[inside].rect
 			on = q[2][2] <= (r.position.y if q[2][1] == 0 else r.position.x)
-		if q[3] and q[4] != inside_house: on = false # there's a hole in the roof over it, for what's outside
+		if q[3] != inside_house and (q[4] or _round.get(q[3], 0.0) > 0.0): on = false # it's under the roof, or there's no room for it: the building's down
 		n.visible = on
 
 
@@ -1243,13 +1250,25 @@ func _hide_unseen() -> void:
 
 const ROUND := 24.0 # how close a building has to be to be in the way of anything
 
-var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands]
+var _parts := {} # a house -> all that's drawn of it out of doors: [meshes, words, where it stands, how high it goes, what else stands around it, once that's been asked, how far out it hides the ground]
 var _whose := {} # a tile -> the house on it
-var _round := {} # the ones you're near -> how far its back has gone, 0 to 1
-var _wanted := {} # the ones whose back ought to be gone
-var _company := {} # the ones with somebody or something behind them
+const LOW := 0.7 # how high a building still is when it's down, as in world.gdshaderinc
+const BESIDE := 6.0 # how near something has to be for a building to go down for it
+
+var looks_from := Vector3.ZERO # you, or what a scene's looking at
+var _built := {} # everything that's part of a building
+var _tall := [] # what's of any height out of doors, and not part of a building
+var _unseen := {} # what's gone, because it's on the far side of one that's down
+var _round := {} # the ones you're near -> how far down it is, 0 to 1
+var _going := {} # the same, before it's eased
+var _down := {} # whether it's to be down
+var _kept := {} # when it last had to be
 var _turn := 0
-var _round_from := [] # where you were when that was worked out
+var _clock := 0.0
+var _beside: Array[String] = [] # what there is to use near you
+var _beside_from := Vector3.INF
+var _beside_of := 0
+var _round_from := [] # where he was when that was worked out
 
 
 ## Where whatever's behind this spot would be on the ground, the way the game's looked at (Stage.cam).
@@ -1264,105 +1283,225 @@ func _stands_out(n: Node3D, r: Rect2i) -> bool:
 	return at.x < r.position.x or at.y < r.position.y
 
 
-## The same for a person, in a house that you aren't in.
+## Somebody in a building that's down, or on top of it, and you aren't in it: there's no room for them.
 func _tucked(p: Vector3) -> bool:
 	var r := room_of(p)
-	if r < 0 or rooms[r].house == inside_house or houses[rooms[r].house].roof == null: return false
-	var q: Rect2i = houses[rooms[r].house].rect
-	var at := shadow(p + Vector3(-0.3, 1.8, -0.3))
-	return at.x < q.position.x or at.y < q.position.y
+	if p.y > 1.0: return _round.get(_whose.get(Vector2i(floori(p.x), floori(p.z)), ""), 0.0) > 0.5
+	return r >= 0 and rooms[r].house != inside_house and _round.get(rooms[r].house, 0.0) > 0.0
 
 
-## The buildings near you leave out whatever's in front of what's outside behind them, when you're round the back or somebody is
-## (building.gdshader does that).
-## Not when you're indoors: then the one you're in is open.
-func _see_round(at: Vector3) -> void:
-	if _parts.is_empty(): return
-	_part(at)
-	var now := [inside_house, floori(at.x * 2.0), floori(at.z * 2.0)]
-	if now == _round_from: return
-	_round_from = now
-	RenderingServer.global_shader_parameter_set("see_round", 1.0 if inside_house == "" else 0.0)
-	for id: String in _parts:
-		var r: Rect2 = _parts[id][2]
-		var on := inside_house == "" and r.grow(ROUND if _round.has(id) else ROUND - 2.0).has_point(Vector2(at.x, at.z))
-		if on != _round.has(id): _swap(id, on, at)
-		if not on: continue
-		for l: Array in _parts[id][1]: # words can't have half of them left out
-			if not is_instance_valid(l[0]): continue
-			var q := shadow(l[0].global_position)
-			var hides: bool = not r.has_point(q) and _wanted.get(id, false)
-			if hides != l[1]:
-				l[1] = hides
-				l[0].transparency = 1.0 if hides else 0.0
-
-
-## Whether you're to the west or the north of it, where it stands between you and the camera.
-## Whether a building hides this spot from the camera, or it's so near to being hidden that it might as well be.
-static func covers(r: Rect2, at: Vector3, over := 0.5) -> bool:
-	var q := Vector2(at.x, at.z)
-	if at.x >= r.position.x + 0.05 and at.z >= r.position.y + 0.05: return false # it's inside, or it's around the front
-	var k := clampf(maxf(r.position.x - at.x, r.position.y - at.z), 0.0, 4.5) # as far along as it takes to be under it
-	return r.grow(over).has_point(q + Vector2(k, k))
-
-
-## Whether there's anything worth seeing round the back: you, or somebody, or something you could use. Otherwise it's a whole house, with grass behind.
-func _worth_it(id: String, at: Vector3) -> bool:
-	var r: Rect2 = _parts[id][2]
-	if not _behind_it(r, at, _wanted.get(id, false)): return false
-	return covers(r, at, 1.4 if _wanted.get(id, false) else 0.8) or _company.get(id, false)
-
-
-## Somebody indoors, or what's in a house next door, isn't out there to be seen.
-func _look_behind(id: String) -> bool:
-	var r: Rect2 = _parts[id][2]
-	for who: String in folk: if is_instance_valid(folk[who]) and folk[who].visible and covers(r, folk[who].position) and room_of(folk[who].position) < 0: return true
-	for t: Dictionary in things.values(): if (t.at as Vector3).y < 2.0 and covers(r, t.at, 0.1) and (t.has("door") or room_of(t.at) < 0): return true
+## Whether there's a building that's down between you and this spot, so that it's black there. edges.gdshader draws that, the same way.
+func dark(p: Vector3, most := 1.7) -> bool:
+	if inside_house != "": return false
+	var from := Vector2(looks_from.x, looks_from.z)
+	var way := Vector2(p.x, p.z) - from
+	if absf(way.x) < 0.001: way.x = 0.001
+	if absf(way.y) < 0.001: way.y = 0.001
+	for id: String in _round:
+		if _round[id] < 0.5: continue
+		var a: Vector2 = (_parts[id][2].position - from) / way
+		var b: Vector2 = (_parts[id][2].end - from) / way
+		var in_ := maxf(maxf(minf(a.x, b.x), minf(a.y, b.y)), 0.0)
+		var out_ := minf(minf(maxf(a.x, b.x), maxf(a.y, b.y)), 1.0)
+		if (out_ - in_) * way.length() > most: return true
 	return false
 
 
-static func _behind_it(r: Rect2, at: Vector3, already := false) -> bool:
-	var over := 1.2 if already else 0.5 # you see round a corner a little before you're at it, and it doesn't flicker as you stand there
-	return at.x < r.position.x + over or at.z < r.position.y + over
-
-
-## The backs of the buildings near you go and come back, all of a back at once.
-func _part(at: Vector3) -> void:
-	if inside_house != "": return
-	if _round.is_empty(): return
-	_turn = (_turn + 1) % _round.size() # one a frame is plenty
-	var one: String = _round.keys()[_turn]
-	_company[one] = _look_behind(one)
+## A lamp post or a tree on the far side would be a black shape across what you can see past it, so it goes, and its shadow too.
+func _clear_dark() -> void:
+	var unseen := {}
 	for id: String in _round:
-		var now := _worth_it(id, at)
-		if now != _wanted.get(id, false):
-			_wanted[id] = now
-			_round_from = [] # the words on it as well
-		var want := 1.0 if now else 0.0
-		if _round[id] == want: continue
-		_round[id] = move_toward(_round[id], want, get_process_delta_time() * 5.0)
-		for n: Variant in _parts[id][0]:
-			if is_instance_valid(n): (n as GeometryInstance3D).set_instance_shader_parameter("parted", _round[id])
+		if _round[id] < 0.5: continue
+		if _parts[id][4] == null: _parts[id][4] = _tall.filter(func(n: Variant) -> bool: return is_instance_valid(n) and (_parts[id][2] as Rect2).grow(20.0).has_point(Vector2(n.position.x, n.position.z)))
+		for n: Variant in _parts[id][4]:
+			if is_instance_valid(n) and dark(n.position, 1.2): unseen[n] = true
+	for n: Variant in _unseen.keys():
+		if unseen.has(n): continue
+		_unseen.erase(n)
+		if is_instance_valid(n): _blot(n, false)
+	for n: Node3D in unseen:
+		if _unseen.has(n): continue
+		_unseen[n] = true
+		_blot(n, true)
+
+
+func _blot(n: Node3D, on: bool) -> void:
+	if n is GeometryInstance3D: _unpaint(n, on)
+	for m: GeometryInstance3D in n.find_children("*", "GeometryInstance3D", true, false): _unpaint(m, on)
+
+
+## Whether a building hides this spot from the camera, or it's so near to being hidden that it might as well be.
+static func covers(r: Rect2, at: Vector3, far: Vector2, over := 0.5) -> bool:
+	if at.x >= r.position.x + 0.05 and at.z >= r.position.y + 0.05: return false # it's inside, or it's round the front
+	var k := maxf(r.position.x - at.x, r.position.y - at.z) # as far along as it takes to be under it
+	return k < (far.x if r.position.x - at.x > r.position.y - at.z else far.y) and r.grow(over).has_point(Vector2(at.x + maxf(k, 0.0), at.z + maxf(k, 0.0)))
+
+
+## A building near you that has you behind it, or something you can use, goes down until it's only as high as LOW (building.gdshader), and
+## comes up again when you're past. It's still in your way: what's on the far side of it is dark meanwhile (Stage._far_side).
+## Not when you're indoors: then the one you're in is open.
+func _see_round(at: Vector3, dt := 0.0) -> void:
+	if _parts.is_empty(): return
+	looks_from = at
+	_part(at, dt)
+	var now := [inside_house, floori(at.x * 2.0), floori(at.z * 2.0)]
+	if now == _round_from: return
+	var walked := not _round_from.is_empty() and absi(now[1] - _round_from[1]) < 9 and absi(now[2] - _round_from[2]) < 9
+	_round_from = now
+	RenderingServer.global_shader_parameter_set("see_round", 1.0 if inside_house == "" else 0.0)
+	var measured := false
+	for id: String in _parts:
+		var r: Rect2 = _parts[id][2]
+		var on := inside_house == "" and r.grow(ROUND if _round.has(id) else ROUND - 2.0).has_point(Vector2(at.x, at.z))
+		if on == _round.has(id): continue
+		if on and walked and _parts[id][3] == 0.0: # finding out how big it is takes a moment, so it's one a frame. They're still far off
+			if measured:
+				_round_from = [now[0], now[1], now[2], 0] # and the rest next time
+				continue
+			measured = true
+		_swap(id, on, at)
+	_clear_dark()
+	if inside_house == "" and (_beside_from.distance_to(at) > 2.0 or _beside_of != things.size()):
+		_beside_from = at
+		_beside_of = things.size()
+		_beside.clear()
+		for id: String in things:
+			var q: Vector3 = things[id].at
+			if absf(q.x - at.x) < BESIDE + 2.0 and absf(q.z - at.z) < BESIDE + 2.0 and q.y < 2.0 and not id.begins_with("@"): _beside.append(id)
+
+
+## How far out it hides the ground, to the west of it and to the north. The top of a roof is over the middle, so it's mostly the walls that
+## do that. What only stands on the roof is thin, and doesn't count.
+func _shades(id: String) -> Vector2:
+	var r: Rect2 = _parts[id][2]
+	var far := Vector2.ZERO
+	for n: Variant in _parts[id][0]:
+		if not is_instance_valid(n) or not n is MeshInstance3D or n.mesh == null or n.has_meta("up"): continue
+		var xf: Transform3D = n.global_transform
+		var box: AABB = xf * (n as MeshInstance3D).get_aabb()
+		if box.end.y * 1.1316 - maxf(box.position.x - r.position.x, 0.0) <= far.x and box.end.y * 1.1316 - maxf(box.position.z - r.position.y, 0.0) <= far.y: continue
+		for i in n.mesh.get_surface_count():
+			var l: Array = n.mesh.surface_get_arrays(i)
+			var kinds: PackedVector2Array = l[Mesh.ARRAY_TEX_UV2] if l[Mesh.ARRAY_TEX_UV2] != null else PackedVector2Array()
+			var v: PackedVector3Array = xf * (l[Mesh.ARRAY_VERTEX] as PackedVector3Array)
+			for k in v.size():
+				var p := v[k]
+				if p.y < 1.5: continue
+				var x := p.y * 1.1316 - maxf(p.x - r.position.x, 0.0)
+				var z := p.y * 1.1316 - maxf(p.z - r.position.y, 0.0)
+				if x <= far.x and z <= far.y or kinds.size() > k and fposmod(kinds[k].x, 1.0) > 0.1: continue
+				far = far.max(Vector2(x, z))
+	return far.clamp(Vector2.ZERO, Vector2(9, 9))
+
+
+## Whether it's to go down: you're behind it, or somebody or something to use is that you're near and could see from there.
+## Not for what's farther off, or whole houses would go up and down all along the street.
+func _worth_it(id: String, at: Vector3) -> bool:
+	var r: Rect2 = _parts[id][2]
+	var is_down: bool = _down.get(id, false)
+	var out_: Vector2 = _parts[id][5]
+	if covers(r, at, out_ + Vector2.ONE * (0.4 if is_down else -0.5), 1.3 if is_down else 0.6): return true
+	var over := 1.2 if is_down else 0.5 # you see around a corner a little before you're at it, and it doesn't flicker as you stand there
+	if at.x > r.position.x + over and at.z > r.position.y + over: return false
+	var far := BESIDE + (1.5 if is_down else 0.0)
+	for who: String in folk:
+		var p: Person = folk[who]
+		if is_instance_valid(p) and p.visible and p.speed < 0.1 and p.position.distance_to(at) < far and room_of(p.position) < 0 and covers(r, p.position, out_, 0.0) and clear(at, p.position): return true
+	for q: String in _beside:
+		if not things.has(q): continue
+		var t: Dictionary = things[q]
+		if (t.at as Vector3).distance_to(at) < far and covers(r, t.at, out_, 0.0) and (t.has("door") or room_of(t.at) < 0) and clear(at, t.at): return true
+	return false
+
+
+## The buildings near you go down and come up.
+func _part(at: Vector3, dt: float) -> void:
+	_clock += dt
+	if inside_house != "" or _round.is_empty(): return
+	var ids := _round.keys()
+	_turn = (_turn + 1) % ids.size() # asking about one a frame is plenty
+	_ask(ids[_turn], at)
+	var moved := false
+	for id: String in ids:
+		if covers(_parts[id][2], at, _parts[id][5] - Vector2.ONE * 0.5, 0.6): _down[id] = true # but you're never out of sight yourself
+		var want := 1.0 if _down.get(id, false) else 0.0
+		if _going.get(id, 0.0) == want: continue
+		_going[id] = move_toward(_going.get(id, 0.0), want, dt * 3.6)
+		_lower(id)
+		moved = true
+	if moved:
+		_hide_unseen()
+		_clear_dark()
+
+
+func _ask(id: String, at: Vector3) -> void:
+	var yes := _worth_it(id, at)
+	if yes: _kept[id] = _clock
+	elif _down.get(id, false) and _clock - float(_kept.get(id, 0.0)) < 0.6: return # not up and down again as you go by a corner
+	_down[id] = yes
+
+
+## Puts a building as far down as it's got.
+func _lower(id: String) -> void:
+	_round[id] = smoothstep(0.0, 1.0, _going.get(id, 0.0))
+	for n: Variant in _parts[id][0]:
+		if is_instance_valid(n): (n as GeometryInstance3D).set_instance_shader_parameter("parted", _round[id])
+	var top := lerpf(_parts[id][3], LOW, _round[id])
+	for l: Array in _parts[id][1]: # words go as the top gets to them
+		if not is_instance_valid(l[0]): continue
+		var hides: bool = _round[id] > 0.0 and _middle(l[0]) > top
+		if hides != l[1]:
+			l[1] = hides
+			_unpaint(l[0], hides)
+
+
+## How high up it is. A picture's node can be down on the floor.
+static func _middle(n: GeometryInstance3D) -> float: return n.global_position.y if n is Label3D else (n.global_transform * n.get_aabb()).get_center().y
+
+
+## Words, and pictures with a paint of their own. Whether they're `visible` is somebody else's business.
+func _unpaint(n: GeometryInstance3D, on: bool) -> void:
+	if n is Label3D: n.transparency = 1.0 if on else 0.0
+	elif n.layers == (1 if on else 0): n.layers = 0 if on else 1
+
+
+## The ones that are down, or on the way, the nearest first: [where it stands, how far down].
+func lows() -> Array:
+	var l := []
+	if inside_house != "": return l
+	for id: String in _round:
+		if _round[id] > 0.0: l.append([_parts[id][2], _round[id]])
+	if l.size() > 1:
+		var me := Vector2(looks_from.x, looks_from.z)
+		var off := func(r: Rect2) -> float: return me.distance_squared_to(me.clamp(r.position, r.end))
+		l.sort_custom(func(a: Array, b: Array) -> bool: return off.call(a[0]) < off.call(b[0]))
+	return l.slice(0, 4)
 
 
 func _swap(id: String, on: bool, at := Vector3.ZERO) -> void:
 	if not on:
-		_round.erase(id)
-		_wanted.erase(id)
+		for l: Dictionary in [_round, _going, _down, _kept]: l.erase(id)
 	elif not _round.has(id):
-		_company[id] = _look_behind(id)
-		_wanted[id] = _worth_it(id, at)
-		_round[id] = 1.0 if _wanted[id] else 0.0
+		if _parts[id][3] == 0.0:
+			for n: Variant in _parts[id][0]:
+				if is_instance_valid(n) and n.is_inside_tree(): _parts[id][3] = maxf(_parts[id][3], ((n as Node3D).global_transform * (n as GeometryInstance3D).get_aabb()).end.y)
+			_parts[id][5] = _shades(id)
+		_ask(id, at)
+		_going[id] = 1.0 if _down[id] else 0.0
+		_round[id] = _going[id]
 	var r: Rect2 = _parts[id][2]
 	for n: Variant in _parts[id][0]:
 		if not is_instance_valid(n): continue
 		var m: GeometryInstance3D = n
 		m.material_override = Kit.building if on else Kit.solid
 		if on: m.set_instance_shader_parameter("stands", Vector4(r.position.x, r.position.y, r.end.x, r.end.y))
-		if on: m.set_instance_shader_parameter("parted", _round[id])
-	if on: return
+		if on: m.set_instance_shader_parameter("tall", _parts[id][3])
+		if on and m.has_meta("up"): m.set_instance_shader_parameter("loose", 1.0)
+	if on:
+		_lower(id)
+		return
 	for l: Array in _parts[id][1]:
-		if l[1] and is_instance_valid(l[0]): l[0].transparency = 0.0
+		if l[1] and is_instance_valid(l[0]): _unpaint(l[0], false)
 		l[1] = false
 
 
@@ -1370,33 +1509,52 @@ func _swap(id: String, on: bool, at := Vector3.ZERO) -> void:
 func _sort_parts() -> void:
 	for id: String in houses:
 		var r: Rect2i = houses[id].rect
-		_parts[id] = [[], [], Rect2(r)]
+		_parts[id] = [[], [], Rect2(r), 0.0, null, Vector2.ZERO]
 		for x in range(r.position.x, r.end.x + 1):
 			for z in range(r.position.y, r.end.y + 1):
 				if r.has_point(Vector2i(x, z)) or not _whose.has(Vector2i(x, z)): _whose[Vector2i(x, z)] = id
 		for l: Dictionary in houses[id].lines: _parts[id][0].append(l.full)
+		if houses[id].roof: _claim(houses[id].roof, id)
 	for dd in doors:
 		if _parts.has(dd.house): _claim(dd.leaf, dd.house)
 	var inside_ := {}
 	for q: Array in _indoors: inside_[q[0]] = true
+	var late := []
 	for l: Array in [get_children(), _still.get_children()]:
 		for n: Node in l:
-			if not inside_.has(n): _sort_part(n)
+			if inside_.has(n): continue
+			if n is Node3D and n.position.y > 0.6: late.append(n) # what hangs on a stall comes after the stall
+			else: _sort_part(n)
+	for n: Node in late: _sort_part(n)
 
 
-## One thing that's outside, given to the building it's on. Trees, trucks and stalls are left whole: with half of it gone, a truck only looks broken.
+## One thing that's outside, given to the building it's on. Trees, trucks and stalls are left whole.
 func _sort_part(n: Node) -> void:
-	if not n is GeometryInstance3D or n is Person: return
-	var box: AABB = (n as Node3D).transform * (n as GeometryInstance3D).get_aabb()
+	if not n is Node3D or n is Person: return
+	var box := AABB()
+	if n is GeometryInstance3D: box = (n as Node3D).transform * (n as GeometryInstance3D).get_aabb()
+	elif n.get_child_count() == 1 and n.get_child(0) is GeometryInstance3D: # a poster hangs on a node of its own
+		box = (n as Node3D).transform * (n.get_child(0) as Node3D).transform * (n.get_child(0) as GeometryInstance3D).get_aabb()
+		if box.position.y < 0.6: return
+	else: return
 	var mid := box.get_center()
 	var id: String = _whose.get(Vector2i(floori(mid.x), floori(mid.z)), "")
-	if id != "" and box.end.y > 0.7: _claim(n, id)
+	if id == "" and box.position.y > 0.6: # it hangs on the back of a house
+		id = _whose.get(Vector2i(floori(mid.x + 0.7), floori(mid.z)), _whose.get(Vector2i(floori(mid.x), floori(mid.z + 0.7)), ""))
+	if id == "":
+		if box.end.y > 1.2 and n.get_parent() == _still: _tall.append(n)
+	elif box.end.y > LOW: _claim(n, id, box.position.y > 2.4 and box.size.x * box.size.z < 12.0)
 
 
-func _claim(n: Node, id: String) -> void:
+func _claim(n: Node, id: String, up := false) -> void: # `up` is for what's on the roof
+	_built[n] = true
 	if n is Label3D: _parts[id][1].append([n, false])
-	elif n is GeometryInstance3D and (n as GeometryInstance3D).material_override == Kit.solid and not n in _parts[id][0]: _parts[id][0].append(n)
-	for q in n.get_children(): _claim(q, id)
+	elif n is GeometryInstance3D and (n as GeometryInstance3D).material_override == Kit.solid:
+		if n in _parts[id][0]: return
+		_parts[id][0].append(n)
+		if up: n.set_meta("up", true)
+	elif n is GeometryInstance3D: _parts[id][1].append([n, false]) # a picture, or a pane of glass
+	for q in n.get_children(): _claim(q, id, up)
 
 
 var from_ := Vector3.INF # where it's being looked at from, when that isn't where you are

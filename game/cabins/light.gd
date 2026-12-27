@@ -175,6 +175,8 @@ class Beam extends Mini:
 	var said_t := 0.0
 	const ALL := 6
 
+	func teach() -> Array: return ["Turn the light with {move}, and keep it on a ship. It comes in as long as it can see.", "Leave one in the dark for long, and it backs off again. There are six of them to get home."]
+
 	func begin() -> void:
 		for i in ALL: ships.append({"a": -PI * (0.12 + 0.76 * ((i * 3) % ALL) / (ALL - 1.0)), "far": 1.0 + (i / 2) * 0.28, "lost": 0.0, "home": false})
 

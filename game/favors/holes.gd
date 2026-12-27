@@ -110,6 +110,8 @@ class Dig extends Mini:
 	var worms := {} # which ones had somebody in
 	var lawn: Array[Array] = [] # what's growing: [what, where, how big, which way it leans]
 
+	func teach() -> Array: return ["{move} chooses where, and {use} digs. What comes up says whether you're getting any closer."]
+
 	func begin() -> void:
 		_grow()
 		while can == Vector2i.ZERO or (can - at).length() < 2.5: can = Vector2i(randi() % W, randi() % H)
@@ -162,7 +164,7 @@ class Dig extends Mini:
 		if found > 1.3: end(best_yet())
 
 	func _draw() -> void:
-		frame("Dig", "%s: where.  %s: dig" % [Controls.key("move"), Controls.key("use")])
+		frame("Dig", "There's something under here. %s: where.  %s: dig" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		RealSets7.lawn(self, r)
 		var on := _cell(at)
@@ -194,6 +196,8 @@ class Putt extends Mini:
 	var said := ""
 	var wait := 0.0
 	var sunk := false
+
+	func teach() -> Array: return ["Left and right turns the way it'll go. Hold {use} for how hard, and let go to hit it. As few hits as you can."]
 
 	func begin() -> void: _tee()
 	func auto() -> void:
@@ -323,7 +327,7 @@ class Putt extends Mini:
 	func _last() -> void: if hits >= MOST and not sunk: _done("%d. You pick it up, and put it in, and whistle." % MOST)
 
 	func _draw() -> void:
-		frame(HOLES[n].name, "%s, left or right: aim.  Hold %s, and let go to hit it" % [Controls.key("move"), Controls.key("use")])
+		frame(HOLES[n].name, "Get it in the hole. %s, left or right: aim.  Hold %s, and let go to hit it" % [Controls.key("move"), Controls.key("use")])
 		var top := area.position + Vector2(2, 62)
 		var f := _field()
 		RealSets7.green(self, Rect2(top, Vector2(876, 436)))

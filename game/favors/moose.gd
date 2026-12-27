@@ -158,6 +158,8 @@ class Slide extends Mini:
 	var idle := 0.0
 	var _horn: AudioStreamPlayer
 
+	func teach() -> Array: return ["{move}, left and right, moves the slide. Get the end of it to the line, and hold it there till she's done with the note."]
+
 	func own_way() -> bool: return false
 	func last() -> bool: return n >= NOTES.size() - 1
 	func want() -> float: return NOTES[mini(n, NOTES.size() - 1)][0] * FAR / 6.0

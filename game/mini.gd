@@ -79,6 +79,11 @@ func auto() -> void:
 func party() -> Array: return [""]
 
 
+## How it's played, a line at a time, with {use} and {move} for the buttons. It's in the pause menu. If it takes more than one line to say, it's
+## also shown before the first go anybody has at it (see howto.gd).
+func teach() -> Array: return []
+
+
 ## Worse than this, and they're asked if they'd like another go. Only for one whose score says how well it went.
 func poor() -> float: return 0.0
 
@@ -201,6 +206,8 @@ class Timing extends Mini:
 	var places: Array = []
 	var again := false # he's had his second go this round
 	var more := false # ...and this is it coming
+
+	func teach() -> Array: return ["Press {use} while the %s in the green." % {"pan": "pan's", "type": "pointer's"}.get(o.get("set", ""), "needle is")]
 
 	func party() -> Array: return ["star", Color("ffe08a")]
 	func poor() -> float: return 0.4

@@ -99,6 +99,7 @@ func beside(id: String) -> void:
 
 
 func _ready() -> void:
+	Howto.told = true
 	process_mode = PROCESS_MODE_ALWAYS
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--film="): film = a.get_slice("=", 1)
@@ -123,6 +124,8 @@ func _ready() -> void:
 		pushing,
 		finds,
 		games,
+		howto,
+		seats,
 		twists,
 		others,
 		cart,
@@ -654,6 +657,85 @@ func others() -> void:
 		await frames(1)
 	await frames(120)
 	check(slips == 0 and score[0] == 1.0 and tunes[5].slice(0, 3) == tunes[3] and tunes[5].slice(0, 4) == tunes[4], "a tune can grow, and it's the same one")
+
+
+## Anything that looks as if you could sit on it.
+func seats() -> void:
+	if G.place != "town": await jump("maureen")
+	var p: Place = g.place
+	var l: Array = p.things.keys().filter(Sitting.seat)
+	check(l.size() >= 20, "there are seats all over town (%d)" % l.size())
+	var stuck := []
+	for id: String in l:
+		if not p.things.has(id) or not p.things[id].node.is_visible_in_tree(): continue
+		var n: Node3D = p.things[id].node
+		var kind: String = n.get_meta("kind")
+		var found := false
+		for k in 8:
+			var at := p.nearest_free(n.position + Vector3.FORWARD.rotated(Vector3.UP, k * TAU / 8) * 0.9)
+			g.put_you(at)
+			g.you.turn(atan2(n.position.x - at.x, n.position.z - at.z), true)
+			await frames(6)
+			if g.near == id:
+				found = true
+				break
+		if not found and p.folk.values().any(func(f: Person) -> bool: return f.position.distance_to(n.position) < 2.5): continue # whoever's beside it comes first
+		if not found:
+			stuck.append([kind, id, n.position])
+			continue
+		var before := g.you.position
+		await press(JOY_BUTTON_A)
+		await frames(200 if kind == "slide" else 40)
+		if p.things[id].look != "":
+			await read_on()
+			continue
+		if kind != "slide" and (g.you.pose != "sit" or g.story.sitting.on != id or g.busy != 0): stuck.append(["didn't sit", kind, id])
+		stick(Vector2(1, 0))
+		await frames(30)
+		stick(Vector2.ZERO)
+		await frames(4)
+		if g.you.pose == "sit" or g.story.sitting.on != "" or g.you.position.distance_to(before) > 4.5 or p.hits(g.you.position, 0.2): stuck.append(["didn't get up", kind, id, before, g.you.position])
+	check(stuck.is_empty(), "you can sit on every one of them, and get up again %s" % [stuck])
+
+
+## How a game's played: on a card before the first go, if it takes more than a line, and in the pause menu after that.
+func howto() -> void:
+	var over := [0]
+	var run := func(m: Mini) -> void:
+		await g.play(m)
+		over[0] += 1
+	var kept := G.flags.duplicate(true)
+	Howto.told = false
+	for k: String in G.flags.keys(): if k.begins_with("how_"): G.flags.erase(k)
+	run.call(Small3.Carry.new({}))
+	await frames(50)
+	check(page() is Howto and g.game_on == null and page().o.lines.size() > 1 and not "{" in "".join(page().o.lines), "a game that needs it says how it's played, before anything moves")
+	await press(JOY_BUTTON_A)
+	await frames(10)
+	var first := page()
+	check(first is Small3.Carry and first.gone == 0.0, "and then there's the game")
+	await press(JOY_BUTTON_START)
+	await pick("How to play")
+	await frames(5)
+	check(page() is Howto and get_tree().paused, "it's in the pause menu as well")
+	await press(JOY_BUTTON_B)
+	await frames(5)
+	check(page() is Mini.Menu and get_tree().paused, "and that goes back to the menu")
+	await pick("Skip this bit")
+	await frames(300)
+	check(over[0] == 1, "and the game goes on from there")
+	run.call(Small3.Carry.new({}))
+	await frames(10)
+	check(page() is Small3.Carry, "nobody's told twice")
+	page().end(1.0)
+	await frames(30)
+	run.call(Small.Bed.new({}))
+	await frames(10)
+	check(page() is Small.Bed, "and if one line does it, that's all there is")
+	page().end(1.0)
+	await frames(30)
+	Howto.told = true
+	G.flags = kept
 
 
 func games() -> void:

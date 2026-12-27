@@ -210,6 +210,8 @@ class Spell extends Mini:
 	var said := ""
 	var _j := 0
 
+	func teach() -> Array: return ["The word's along the top. Press {use} when its next letter's in the spoon."]
+
 	func begin() -> void:
 		want = String(o.say).replace(" ", "")
 		for i in MANY: ring.append(_other())

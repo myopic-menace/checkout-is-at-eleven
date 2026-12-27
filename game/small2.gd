@@ -15,6 +15,8 @@ class Pairs extends Mini:
 	var sly := 0.0 # how far there's still to go with that
 	var _slid := 0
 
+	func teach() -> Array: return ["Turn over two. If they match, they stay. If they don't, remember where they were."]
+
 	func party() -> Array: return ["suds", Color("c8e8ff"), true]
 	func begin() -> void:
 		var n: int = o.get("n", 6)
@@ -103,7 +105,7 @@ class Pairs extends Mini:
 		return Rect2(area.get_center() + Vector2((i % across - (across - 1) / 2.0) * wide - s.x / 2, (i / across - (rows - 1) / 2.0) * 140 - s.y / 2 + 10), s)
 
 	func _draw() -> void:
-		frame(o.get("head", "Odd socks"), "%s to look, %s to turn it over" % [Controls.key("move"), Controls.key("use")])
+		frame(o.get("head", "Odd socks"), "Find two that match. %s to look, %s to turn it over" % [Controls.key("move"), Controls.key("use")])
 		var tub := Rect2(area.position + Vector2(2, 62), Vector2(876, 436)) # the basket, from above
 		RealSets3.pairs(self, tub)
 		if said != "": stand_out(Vector2(area.get_center().x, area.position.y + 108), said, 25, UI.AMBER)
@@ -121,6 +123,8 @@ class Basket extends Mini:
 	var next := 0.6
 	var bump := 0.0
 	var down: Array = [] # what got past: [x, how it's lying, how much of it's left, whether it's a bad one]
+
+	func teach() -> Array: return ["Move the basket under them: {move}. Let the ones with a price on go by."]
 
 	func party() -> Array: return ["dot", Color("b8c44a")]
 	func poor() -> float: return 0.5
@@ -187,6 +191,8 @@ class Chop extends Mini:
 	var said := ""
 	const WHAT := ["e8782e", "8ab858", "e8482e", "8a2a4a", "f0e8d0"]
 
+	func teach() -> Array: return ["They come along in time to a tune. {use} as each one gets between the two white lines."]
+
 	func party() -> Array: return ["dot", Color("e8782e"), true]
 	func poor() -> float: return 0.5
 	func begin() -> void:
@@ -241,7 +247,7 @@ class Chop extends Mini:
 		Sound.play("bonk", -14.0)
 
 	func _draw() -> void:
-		frame(o.get("head", "In time"), "%s as it gets to the knife" % Controls.key("use"))
+		frame(o.get("head", "In time"), "%s as each one gets between the white lines" % Controls.key("use"))
 		var c := area.get_center()
 		RealSets3.kitchen(self, Rect2(area.position + Vector2(2, 62), Vector2(876, 436)))
 		var spot := Vector2(c.x - 180, area.position.y + 300)
@@ -258,6 +264,8 @@ class Balance extends Mini:
 	var drops := 0
 	var clock := 0.0
 	var ouch := 0.0
+	func teach() -> Array: return ["Get the lot of it across without it going over.", "If it's tipping one way, lean the other: {move}.", "Little leans, and early. A big one only starts it off the other way."]
+
 	func sits() -> bool: return true
 	var perch := 0.0 # how far down it's got, the one who's come for a sit
 
@@ -296,7 +304,7 @@ class Balance extends Mini:
 			end(1.0 / (1.0 + drops * 0.5), 1.0 if not robot else 0.0)
 
 	func _draw() -> void:
-		frame(o.get("head", "Order up"), "Lean the other way: %s" % Controls.key("move"))
+		frame(o.get("head", "Order up"), "Don't let it go over. When it tips, lean the other way: %s" % Controls.key("move"))
 		RealSets3.plates(self, Rect2(area.position + Vector2(2, 62), Vector2(876, 436)))
 		bar(area.position + Vector2(540, 26), 190, gone, UI.TEAL)
 		text(area.position + Vector2(746, 42), "nearly there" if gone > 0.7 else "the heron" if o.has("tea") else "table eleven", 20, UI.DIM)

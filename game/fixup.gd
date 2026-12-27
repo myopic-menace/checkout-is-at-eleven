@@ -14,11 +14,11 @@ const JOBS := {
 	"cabin1": ["Cabin A", 14, "", "Over the road, boarded up since '74. People still write asking for one. Funny sort of people.", "Open. Clean sheets. There's somebody in there already and I never saw them arrive.", Vector3(56, 0, 54.6)],
 	"fire": ["A fire pit", 15, "cabin1", "For the evenings. You get a fire, you get folks. You get folks, you get stories.", "One story a night. That's not a rule. It's just how long the wood lasts.", Vector3(65.6, 0, 55.6)],
 	"diner": ["The diner's other half", 18, "", "Bev's only ever run half of it. There's a pie case under a sheet. I looked. The pies looked back.", "Three new things on the menu. I had the spaghetti. They had to let me out lengthways.", Vector3(66, 0, 31.4)],
-	"pool": ["The pool", 22, "", "Needs scrubbing, and lamps in. It's got a tide mark and I don't want to know whose.", "You can see the bottom. The bottom waved.", Vector3(32, 0, 28.6)],
+	"pool": ["The pool", 22, "", "Needs scrubbing, and lamps in. It's got a tide mark and I don't want to know whose.", "You can see the bottom. The bottom waved.", Vector3(35.4, 0, 24.6)],
 	"lights": ["Lights over the lot", 16, "sign", "Strings of them, wall to wall. So folks can find their own feet.", "Four hundred bulbs. One's always out. It's never the same one.", Vector3(30, 0, 19)],
 	"cabin2": ["Cabin B", 24, "cabin1", "Same again. The roof's got a tree through it. The tree's been paying.", "We came to an arrangement with the tree.", Vector3(63, 0, 54.6)],
 	"counter": ["The breakfast counter", 26, "diner", "Six more stools and Bev needs hands. Not mine. I've seen what I do to toast.", "It gets busy first thing. Bev says come and hand out plates, once a day, for tips.", Vector3(64.6, 0, 31.2)],
-	"slide": ["A diving board", 32, "pool", "It's not a deep pool. It says that itself. But it's feeling brave.", "Three judges. I told June nobody'd asked. She'd already made the cards.", Vector3(27, 0, 29.4)],
+	"slide": ["A diving board", 32, "pool", "It's not a deep pool. It says that itself. But it's feeling brave.", "Three judges. I told June nobody'd asked. She'd already made the cards.", Vector3(21.4, 0, 26.4)],
 	"cabin3": ["Cabin C", 34, "cabin2", "There's a hum in this one. It's a nice hum. I'd sooner not disturb it, but the roof's off.", "It's still humming. There's a harmony in it now.", Vector3(70, 0, 54.6)],
 	"cabin4": ["Cabin D", 45, "cabin3", "The last one. The door's painted on. It's painted on very well.", "I put a real door in. It opens on the same room as the painted one.", Vector3(77, 0, 54.6)]}
 
@@ -111,6 +111,9 @@ func _cabin(p: Place, i: int) -> void:
 
 
 ## The town's kept once it's built, so it has to be built again to look any different.
+var crew: Array = [] # who's stood back to look at it with you
+
+
 func rebuild(spot: Vector3) -> void:
 	g.towns.erase("town")
 	await g.go("town", spot, 20.0)
@@ -225,7 +228,9 @@ func mend(id: String) -> void:
 		Sound.play("thud", -4.0, 0.9 + q * 0.15)
 		await g.wait(0.28)
 	Sound.play("whir", -8.0)
+	crew = {"pool": ["Walt", "Leon"], "slide": ["Walt", "June", "Leon"]}.get(id, ["Walt"])
 	await rebuild(JOBS[id][5])
+	crew = []
 	Sound.play("win")
 	if many() == 1 and id == "sign": # a good look at what it bought
 		g.show_off(Vector3(34.0, 2.0, 34.4), 9.0)
@@ -234,6 +239,7 @@ func mend(id: String) -> void:
 	g.cam_back()
 	if stars() > was and stars() == floorf(stars()): await _june(int(stars()))
 	await behind_it()
+	s.town.company.home()
 	G.save()
 
 
@@ -296,6 +302,10 @@ func _pocket(from: int, to: int) -> void:
 
 ## She keeps the count.
 func _june(n: int) -> void:
+	await s.town.company.come("June")
+	if n == 5:
+		await s.town.company.come("Walt")
+		await s.town.company.come("Maureen")
 	await g.talk({2: [["June", "I've been around with my notebook. It's two. The second one's for effort. I don't usually give effort."]],
 		3: [["June", "Three. I sat in the lot for an hour and nothing disappointed me. I found it very unsettling."], "She tears the page out and gives it to you."],
 		4: [["June", "Four stars. I've had to buy a new pencil. I've never got as far as four, and I'd let it go blunt."], "She tears the page out and gives it to you."],
@@ -326,11 +336,13 @@ func _once(k: String) -> bool: return G.flags.get("last_" + k, "") == today()
 
 func _dive() -> void:
 	if not quiet() or _once("dive"):
+		if quiet(): await s.town.company.come("June")
 		await g.talk([["June", "One a day. I've put my cards away. They're laminated."]] if _once("dive") else ["You look at it. It looks at you. Later."])
 		return
 	var m := Works.Dive.new({})
 	var how: float = await g.play(m)
 	G.flags["last_dive"] = today()
+	await s.town.company.come("Leon")
 	var best: float = G.flags.get("best_dive", 0.0)
 	g.tip(snappedf(1.0 + how * 5.0, 0.25))
 	if how > best + 0.001:

@@ -166,21 +166,31 @@ float sight(vec2 at) {
 #ifdef BUILDING
 global uniform float see_round; // 1 when you're out of doors
 instance uniform vec4 stands = vec4(0.0); // the building: x, z, and the far corner
+instance uniform float parted = 0.0; // 1 when it's down, and in between on the way
+instance uniform float tall = 3.0; // how high it goes when it isn't
 instance uniform float thin = 0.0; // how much of all of it's left out: a lamp post in front of whoever's talking
-instance uniform float parted = 0.0; // 1 when you're round the back of it, and in between on the way
+instance uniform float loose = 0.0; // 1 for what's been put on a roof
+varying float drawn_y; // how high up this bit is just now. world_at is where it belongs
+varying float lit_y; // and how high up the light finds it
 
-// How much this bit of a building is in the way, 0 to 1. Looking on past it the ground comes up sooner or later. If that's still under
-// the building then it's the inside that's behind it, and nobody sees that. If it's out the far side, it goes.
-float in_the_way(vec3 look, int kind) {
-	if (see_round * parted < 0.01 || look.y > -0.2 || world_at.y < 0.02) return 0.0;
-	vec2 way = look.xz / -look.y; // along the ground, for each metre down
-	vec2 from = world_at.xz;
-	// where it comes out from under the building, on whichever side is first
-	vec2 far = vec2(way.x < 0.0 ? stands.x : stands.z, way.y < 0.0 ? stands.y : stands.w);
-	vec2 till = (far - from) / vec2(abs(way.x) < 0.001 ? 0.001 : way.x, abs(way.y) < 0.001 ? 0.001 : way.y);
-	float side = min(till.x, till.y); // metres down
-	if (side + 0.15 >= world_at.y) return 0.0; // and a little over, or its corners look bitten
-	if (side * length(way) < -0.3 && world_at.y < 1.0 && kind != 3) return 0.0; // something that's round the back itself, and not the eaves
-	return see_round * parted;
+const float LOW = 0.7; // Place.LOW
+
+float cut_at() { return mix(tall, LOW, parted); }
+
+// A building that's in the way goes down like a lift. Its walls end where the top of it has got to, and whatever faces up, its roof
+// first of all, comes down and lies flat on them, so there's never a hole to look into. What was higher stays a hair higher, or it'd flicker.
+// What only stands on the roof, a chimney or a clock tower, rides down on it and then isn't there: it'd be a patch in the middle of it.
+bool gone(float pattern) { return parted > 0.97 && (loose > 0.5 || abs(fract(pattern) - 0.25) < 0.1); }
+// What's in the yard beside it has nothing to do with it (Kit.Mesher.yard).
+bool beside(float pattern) { return abs(fract(pattern) - 0.75) < 0.1; }
+
+vec3 pressed(vec3 at, vec3 n, float pattern) {
+	float cut = cut_at();
+	if (at.y <= cut || n.y < 0.3 || gone(pattern)) return at;
+	at.y = cut + (at.y - cut) * 0.004;
+	vec2 in_ = clamp(at.xz, stands.xy - 0.08, stands.zw + 0.08); // the eaves and porch roofs go in: you can stand by the wall, and the front stays hidden
+	vec2 by = abs(at.xz - in_);
+	if (max(by.x, by.y) < 9.0) at.xz = mix(at.xz, in_, parted);
+	return at;
 }
 #endif

@@ -20,6 +20,7 @@ func has(k: String) -> bool: return "--" + k in OS.get_cmdline_user_args()
 
 
 func _ready() -> void:
+	Howto.told = true
 	seed(5)
 	rng.seed = 5
 	G.path = "user://snag.json"

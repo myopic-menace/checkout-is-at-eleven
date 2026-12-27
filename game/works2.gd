@@ -267,6 +267,8 @@ class Catalogue extends Mini:
 
 ## Hold to pour, let go at the line, and then put the right thing on the top. It's a minute, and people keep coming.
 class Cocoa extends Mini:
+	func teach() -> Array: return ["Hold {use} to pour, and let go at the line they asked for.", "Then the topping they said. They're set out in a cross: press that way.", "Do as many as you can before the time's up."]
+
 	func way_words() -> String: return "that'll do"
 
 	const TOPS := [["Marshmallows", "fff4f0"], ["Cinnamon", "d8783a"], ["A small umbrella", "f07ab0"], ["Nothing. It's perfect", "8a5a40"]] # up, right, down, left
@@ -399,6 +401,8 @@ class Cocoa extends Mini:
 
 ## Long names. You get a look, and then you've got to say it, a bit at a time, to a room full of people.
 class Arrivals extends Mini:
+	func teach() -> Array: return ["You get a look at somebody's name. It's a long one, so read it properly.", "Then it's gone, and you say it, a bit at a time. Choose the right bit: {move}.", "Three wrong, and that's the evening over."]
+
 	func way_words() -> String: return "that'll do"
 
 	const FIRST := ["The Dowager", "Sir", "His Late Majesty's", "The Right Reverend", "Lady", "The Honorable", "Major", "The Twice Honorable", "Madame", "The Acting"]
@@ -495,7 +499,7 @@ class Arrivals extends Mini:
 	func card(i: int) -> Rect2: return Rect2(area.position + Vector2(196, 330) + Small.WAYS[i][1] * Vector2(152, 58), Vector2(264, 48))
 
 	func _draw() -> void:
-		frame(o.get("head", "The arrivals"), "Now say it, a bit at a time: %s" % Controls.key("move") if part >= 0 or wait > 0.0 else "%s when you've got it" % Controls.key("use"))
+		frame(o.get("head", "The arrivals"), "Now say it, a bit at a time: %s" % Controls.key("move") if part >= 0 or wait > 0.0 else "It's about to go. Read it, and %s when you've got it" % Controls.key("use"))
 		var q := area.position
 		text(q + Vector2(500, 46), "Announced: %d" % many, 26, UI.TEAL, Kit.bold)
 		for i in 3: draw_circle(q + Vector2(760 + i * 34, 38), 11, Color("ff6a5a") if i < slips else Color(1, 1, 1, 0.14))
@@ -521,6 +525,8 @@ class Arrivals extends Mini:
 
 ## A room full of things. The lights go, and they come back, and one of them's not how it was.
 class Moved extends Mini:
+	func teach() -> Array: return ["Have a good look at the shelves. The lights are about to go.", "When they come back, one thing's different. Go to it, and press {use}.", "Three wrong, and that's the evening over."]
+
 	func way_words() -> String: return "that'll do"
 
 	const COLS := 5

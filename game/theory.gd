@@ -21,6 +21,9 @@ const SIGHS := ["It sighs.", "It's come out the other side.", "\"Mmf,\" it says.
 const NODS := ["\"I shall now fall asleep. For science.\"", "\"I'm awake. I was awake. That was a...\"", "She isn't even trying to stop."]
 
 
+func teach() -> Array: return {"water": ["Hold {use} to pour, and let go at Bev's line. It'll do the rest."], "pillow": ["Keep pressing {use}. It creeps back out if you stop."], "chair": ["Hold {use} while her eyes are shut, and let go when they open. Yours have to be shut at the same time."]}[o.get("which", "water")]
+
+
 func begin() -> void:
 	which = o.get("which", "water")
 	if which == "chair": wait = 1.4

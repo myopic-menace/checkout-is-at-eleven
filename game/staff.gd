@@ -397,7 +397,7 @@ func _hall11(_id: String) -> void:
 # ---------------------------------------------------------------- day twelve
 
 func _twelve(_id: String) -> void:
-	await g.talk([["You", "It's waking up."], ["Maureen", "I know, love. My house moved eighteen inches. I've got a new view. It's nicer."], ["You", "It's worried it'll roll over on us."], ["Maureen", "Is it?"], "She sits down, on the end of your bed. She doesn't do it because she's frightened. She does it the way you do when somebody's given you something.",
+	await g.talk([["You", "It's waking up."], ["Maureen", "I know, love. My house moved eighteen inches. I've got a new view. It's nicer."], ["You", "It's worried it'll roll over on us."], ["Maureen", "Is it?"], s.town.company.sit.bind("Maureen", Vector3(51.5, 0, 6.9), 0.0, false), "She sits down, on the end of your bed. She doesn't do it because she's frightened. She does it the way you do when somebody's given you something.",
 		["Maureen", "All those years, I lay there thinking, what if it hurts us. And it's lying there thinking the same."], ["Maureen", "...I don't know what we do. I don't. But I know that you don't do it on an empty stomach."], ["Maureen", "Mae's in 6. Bev's in 7. The diner's got a sign up. It says \"HELP YOURSELF\". It's chaos. Somebody's made a trifle."]])
 
 
@@ -436,7 +436,22 @@ func _bev(_id: String) -> void:
 	await g.talk([["Bev", "I had breakfast, hon."], ["You", "I know. I was there."], ["Bev", "I had it sitting down. It's a whole different meal!"], ["Bev", "I've been telling people for twenty-six years, \"enjoy your breakfast\". I had no idea what I was saying."], ["Bev", "Here. That's yours, it's still warm, and don't you dare tip me. I'm going in there, and I'm going to sit at my own counter, and wait to be asked."]])
 	g.give("globe_orbit")
 	g.tip(9.99)
+	await _toast()
 	await g.talk(["She does. It takes four minutes. It's Pim, up on a milk crate, with a pad.", ["Pim", "WHAT'LL IT BE, HON?"], ["Bev", "Toast. Just the one, sweetheart. I've had it on order since March."], "There's a clank from the stove. Mae's put the ladle down.", ["Mae", "You eat?"], ["Bev", "I ate. Sitting. You?"], ["Mae", "...Two bowls."], "They look at each other as if they've both been caught."])
+
+
+## Inside, with Bev on the wrong side of her own counter.
+func _toast() -> void:
+	await g.ui.fade(1.0, 0.35)
+	g.put_you(Vector3(66.0, 0, 31.6), 225.0)
+	s.town.stand("Bev", [63.0, 29.6, 180, "sit"])
+	s.town.stand("Pim", [63.0, 27.2, 0, "hold"])
+	s.town.stand("Mae", [61.2, 27.0, 30])
+	s.town.add("crate", 63.0, 27.2, 0, {}, {"id": "co_seat", "name": "A milk crate", "free": true, "s": 0.5})
+	s.town.p.things["co_seat"].use = false
+	s.town.p.folk["Pim"].position = Vector3(63.0, 0.4, 27.2)
+	g.place.look_round(g.you.position)
+	await g.ui.fade(0.0, 0.35)
 
 
 func _list9(_id: String) -> void:

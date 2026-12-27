@@ -34,6 +34,7 @@ var strays: Strays
 var today: Today
 var rounds: Rounds
 var fixup: Fixup # mending the place
+var sitting: Sitting # anything you can sit on
 var hem: Hem # the street past the cabins
 var cabins: Cabins # and who comes to stay in the rest of it
 var nights: Nights # and who comes once that's got about
@@ -78,6 +79,7 @@ func _init() -> void:
 	cabins = Cabins.new()
 	cabins.s = self
 	hem = Hem.new()
+	sitting = Sitting.new(self)
 	hem.s = self
 	nights = Nights.new()
 	nights.s = self
@@ -283,6 +285,7 @@ func people() -> void:
 		G.step_id = now.id
 	if n == 0: G.step_id = steps[1].id
 	town.settle()
+	for who: String in fixup.crew: town.company.come(who)
 	now = was
 	G.step_id = id
 
@@ -407,6 +410,7 @@ func usable(id: String) -> bool:
 	if wants(id): return true
 	if rounds.bell.on: return false # you've two hands, and they're both spoken for
 	if id == "yourbed" and now.get("id", "").left(2) in ["re", "o_"]: return true # whenever you've had enough
+	if Sitting.seat(id): return is_instance_valid(g.place.things[id].node) and g.place.things[id].node.visible and sitting.offered(id)
 	var q: Dictionary = g.place.things[id]
 	if not q.has("person") and is_instance_valid(q.node) and not q.node.visible: return false # it hasn't turned up yet
 	return id.begins_with("@") or id.begins_with("soap_") or id.begins_with("sock_") or q.get("look", "") != "" or q.get("fix", false) or _lines(id).size() > 0 or q.get("use", false)
@@ -433,6 +437,9 @@ func use(id: String) -> void:
 	if id.begins_with("soap_") or id.begins_with("sock_"):
 		g.place.remove(id)
 		g.give(id)
+		return
+	if Sitting.seat(id):
+		await sitting.down(id)
 		return
 	if id == "w_note":
 		await rounds.again.read_note()

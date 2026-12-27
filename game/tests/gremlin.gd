@@ -49,6 +49,7 @@ func note(s: String) -> void:
 	if loud: print("%7.1f %s/%s %s" % [secs, G.step_id, G.place, s])
 
 func _ready() -> void:
+	Howto.told = true
 	var s := 1
 	var carry := false
 	for a in OS.get_cmdline_user_args():

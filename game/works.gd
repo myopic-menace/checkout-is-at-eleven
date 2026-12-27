@@ -96,6 +96,8 @@ class Paint extends Mini:
 	var _auto := 0.0
 	var _hiss := 0.0
 
+	func teach() -> Array: return ["Roll over all of it, till there's no wood left: {move}, or the mouse. Go around the snail."]
+
 	func party() -> Array: return ["dot", Color(o.get("c", "2a7a72"))]
 	func begin() -> void: wet.resize(W * H)
 
@@ -172,6 +174,8 @@ class Dive extends Mini:
 	var words := ""
 	const WHO := ["Leon", "June", "Doris"]
 
+	func teach() -> Array: return ["The board bounces. {use} jumps, and the lower the board is, the higher you go.", "In the air, {use} tucks you in, and you spin. {use} again opens you out.", "The judges like a spin. They like it better if you're straight when you go in."]
+
 	func party() -> Array: return ["suds", Color("c8f4ff")]
 	func auto() -> void: _press()
 
@@ -231,6 +235,8 @@ class Dive extends Mini:
 
 ## The breakfast counter. Four things to hand, one on each side of you. Everybody wants theirs in the order they said it.
 class Rush extends Mini:
+	func teach() -> Array: return ["What they want is over their heads. Hand it to them in that order: every plate's got an arrow, and that's the way to press.", "It goes to whoever's lit up. {prev} and {next} choose somebody else.", "The bar under them is how long they'll wait."]
+
 	func way_words() -> String: return "that'll do"
 
 	const FOOD := [["Pie", "e8a050"], ["Coffee", "8a5a3a"], ["Eggs", "ffd040"], ["Toast", "d89a5a"]] # up, right, down, left
@@ -390,7 +396,7 @@ class Rush extends Mini:
 			if i % 2 == 0: tip = at + Vector2(66, 0)
 			Small.arrow(self, tip, Small.WAYS[i][1], 11, UI.TEAL)
 		if said_t > 0.0: middle(q + Vector2(210, 440), said, 22, UI.TEXT) if said.length() < 30 else para(Kit.ui, q + Vector2(24, 420), said, HORIZONTAL_ALIGNMENT_LEFT, 210, 22, -1, UI.TEXT)
-		middle(Vector2(area.get_center().x, area.end.y + 30), "Hand it over: %s     Somebody else: %s %s" % [Controls.key("move"), Controls.key("prev"), Controls.key("next")], 21, UI.DIM)
+		middle(Vector2(area.get_center().x, area.end.y + 30), "Give them what's over their heads, in order: %s     Somebody else: %s %s" % [Controls.key("move"), Controls.key("prev"), Controls.key("next")], 21, UI.DIM)
 
 
 ## Everybody who comes back: who they are, how far they've got, and what they wrote last. `who` is made by Regulars.board(), and `more` is who's on the other side.

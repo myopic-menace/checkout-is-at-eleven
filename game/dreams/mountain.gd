@@ -192,6 +192,8 @@ class Foot extends Mini:
 	var shown := 0.0
 	var bad := false # whether that was the wrong thing to do
 
+	func teach() -> Array: return ["She talks. Most of it's only talk, and you leave that alone.", "But if she says something people say when they're off, she's off. Press {use}, before she's up, and you stand on her foot."]
+
 	func long() -> float: return Settings.by(2.3, 1.75) if SAID[n][1] == 1 else 2.0 + (1.2 if n >= SAID.size() - 2 else 0.0)
 	func up() -> float: return clampf((clock - 0.35) / (long() - 0.35), 0.0, 1.0) if SAID[n][1] == 1 else 0.0
 
