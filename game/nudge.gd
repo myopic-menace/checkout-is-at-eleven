@@ -38,6 +38,7 @@ static func let_go() -> void:
 
 
 func _input(e: InputEvent) -> void:
+	Adrift.heard(e)
 	if not e is InputEventJoypadMotion: return
 	if e.axis >= JOY_AXIS_TRIGGER_LEFT:
 		var top := g.ui.over.get_child(-1) if g.ui.over.get_child_count() > 0 else null
@@ -67,8 +68,9 @@ func _press(way: String, on := true) -> void:
 
 
 func _process(dt: float) -> void:
-	var way := _way
-	if way == "":
+	if is_instance_valid(g) and g.playing and not g.robot and not get_tree().paused: Adrift.tick(g, dt)
+	var way := _way if not Adrift.ignored() else ""
+	if way == "" and not Adrift.ignored():
 		for a: String in ["up", "down", "left", "right"]: if Input.is_action_pressed("g_" + a) and absf(_x) < BACK and absf(_y) < BACK: way = a
 	if way == "" or not _carries_on(way):
 		_held = ""

@@ -355,7 +355,7 @@ func notes() -> Array:
 		find.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Postcards: %d of 12" % cards, cards == 12])
-	find += s.rounds.season.notes() + s.rounds.again.notes() + s.cats.notes() + s.cans.notes()
+	find += s.rounds.season.notes() + s.rounds.again.notes() + s.cats.notes() + s.odds.notes() + s.dusk.notes() + s.window.notes() + s.cans.notes()
 	if G.flags.has("pairs"): find.append(["Dreams that have met: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	# and what's behind you
 	if s.rounds.made_up() > 0: far.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
@@ -418,6 +418,22 @@ static func across(at: Vector3) -> Vector3:
 	return Vector3.ZERO
 
 
+## Kit's put a chair out by the door for the last day, and it's never gone back in.
+func _please_sit() -> void:
+	var out := G.day >= 14
+	var there := is_instance_valid(_chair) and p.is_ancestor_of(_chair) # and not in the town that was here before
+	if out == there: return
+	if out: _chair = add("lawnchair", 82.3, 35.0, 200, {}, {"solid": true})
+	else: # somebody's gone back to an earlier save
+		p.add_thing("gone", _chair, "")
+		p.remove("gone")
+		_chair = null
+	p._mark_paths()
+
+
+var _chair: Node3D
+
+
 ## Puts everybody where they'd be by now.
 func settle(walked := false) -> void: # `walked`: whoever you can see walks to wherever it is
 	if p == null or not is_instance_valid(p): return
@@ -426,6 +442,10 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	s.cabins.settle()
 	s.nights.dress()
 	s.cans.settle()
+	s.odds.settle()
+	s.dusk.settle()
+	s.window.settle()
+	_please_sit()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
@@ -559,7 +579,7 @@ func tick(dt: float) -> void:
 
 func use(id: String) -> bool:
 	if G.place == "hall": return false
-	if not id.begins_with("@") and await s.favors.use(id) or await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id) or await s.cans.use(id) or await s.hem.use(id): return true
+	if not id.begins_with("@") and await s.favors.use(id) or await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id) or await s.cans.use(id) or await s.odds.use(id) or await s.dusk.use(id) or await s.window.use(id) or await s.hem.use(id): return true
 	if id.begins_with("lost_"):
 		var k := id.trim_prefix("lost_")
 		p.remove(id)
@@ -691,7 +711,7 @@ func chat(who: String) -> void:
 		new = l
 	had.append(str(new[0]))
 	if had.size() >= l.size(): _seen[k + " all"] = true
-	await g.talk(new[0] if new[0] is Array else [[who, new[0]]])
+	await g.talk((new[0] if new[0] is Array else [[who, new[0]]]) + (s.odds.hint() if who == "Kit" else []))
 
 
 func has_said(who: String, day: int, line: String) -> bool: return line in (_seen.get("%s%d" % [who, day + s.rounds.season.rested()], []) as Array)

@@ -39,7 +39,7 @@ func steps() -> Array:
 		{"id": "needle", "goal": "Help Dr. Lindqvist", "sub": "Somebody's coming. She's got a machine for listening to Nebraska.", "at": "@Dr. Lindqvist", "hour": 14.0, "do": _needle},
 		{"id": "ears", "goal": "Listen at the three boxes", "sub": "There's something behind the breathing. Put your ear on. Count.", "start": _boxes, "at": ["ear0", "ear1", "ear2"], "chain": true, "goals": _next_box, "verb": "Listen", "do": _ear},
 		{"id": "list5", "goal": "Read number five", "sub": "Four done, seven to go. Otis has got it by the window.", "at": "@Otis", "hour": 20.5, "do": _list5},
-		{"id": "light", "goal": "Leave a light on", "sub": "Hang it at the edge of town, where whoever's coming will see it.", "at": "look", "verb": "Hang it up", "do": _light},
+		{"id": "light", "goal": "Leave a light on", "sub": "Hang it at the edge of town, where whoever's coming will see it.", "at": "look", "verb": "Hang it up", "cart": true, "do": _light},
 		{"id": "sleep8", "goal": "Go to bed", "sub": "You can see it from your window.", "at": "yourbed", "verb": "Go to sleep", "do": d._sleep},
 		{"id": "hall8", "place": "hall", "goal": "Tell Room 11 it's on", "sub": "It asked you if anybody would.", "at": "door11", "verb": "Tell it", "do": _hall8},
 		# ------------------------------------------------ day nine
@@ -294,14 +294,38 @@ func _ear(id: String) -> void:
 
 
 func _list5(_id: String) -> void:
-	await g.talk(["\"5. COULD SOMEBODY LEAVE A LIGHT ON.\"", ["Otis", "I went and switched on everything we've got. The ice machine. The toaster. The big sign, so they could read it. It was very polite about it."], "Underneath, smaller: \"THAT'S LOVELY. ONLY IT'S NOT FOR ME.\"", ["You", "It's for the other one. So they can find the place."], ["Otis", "It'd have to be some light. You'd have to see it from Nebraska."],
-		["The Cart", "(squeak.)"], "It's come in from the lot by itself. Something's glowing, under the towels. It's been there all week, and you'd stopped looking.", ["You", "The moon?"], ["The Cart", "(squeak, and it nudges you with it)"], ["Otis", "...Is that ours?"]])
+	await g.talk(["\"5. COULD SOMEBODY LEAVE A LIGHT ON.\"", ["Otis", "I went and switched on everything we've got. The ice machine. The toaster. The big sign, so they could read it. It was very polite about it."], "Underneath, smaller: \"THAT'S LOVELY. ONLY IT'S NOT FOR ME.\"", ["You", "It's for the other one. So they can find the place."], ["Otis", "It'd have to be some light. You'd have to see it from Nebraska."]])
+	await _rolls_in()
+	await g.talk([["The Cart", "(squeak.)"], "It's come in from the lot by itself. Something's glowing, up beside the bottles. It's been there all week, and you'd stopped looking.", ["You", "The moon?"], ["The Cart", "(squeak, and it nudges you with it)"], ["Otis", "...Is that ours?"]])
+
+
+## The cart, by itself, through the lobby door and over to you. It stays with you after.
+func _rolls_in() -> void:
+	if g.place != s.town.p: return
+	if not g.cart.visible:
+		var door := Vector3(LOBBY.x, 0, LOBBY.z - 0.6)
+		g.cart.position = Vector3(door.x, g.place.floor_at(door), door.z)
+		g._trail = []
+	g.ride.fetched = true
+	Sound.play("squeak", -10.0)
+	if g.robot: return
+	var from := g.cart.position
+	var to := g._cart_away([g.body("Otis").position if g.body("Otis") else from, g.you.position] as Array[Vector3])
+	if to == Vector3.INF: to = g.you.position.lerp(from, 1.4 / maxf(1.4, from.distance_to(g.you.position)))
+	g._cart_side = Vector3.INF
+	var t := g.create_tween()
+	t.tween_property(g.cart, "position", to, 1.3).set_trans(Tween.TRANS_SINE)
+	g.cart.rotation.y = atan2(to.x - from.x, to.z - from.z) + PI / 2
+	await t.finished
+	g._trail.assign([to, g.you.position])
 
 
 func _light(_id: String) -> void:
 	g.cam(Vector3(90, 2, 30), 30.0)
 	await g.talk(["A small moon weighs about as much as a melon. This one got left in a pocket, probably.", "You hang it on the end of the last fence post, where the road stops."])
 	hang_moon()
+	G.done("moon_hung")
+	g.dress_cart()
 	Sound.play("chime")
 	Sound.play("whale", -12.0, 1.2)
 	await g.talk(["It doesn't do anything, for a second. Then it sort of clears its throat.", "It goes right out across the Gap, and over the far mesas, and the ones past that. If you hold it by the chin, you can point it."])
