@@ -486,6 +486,7 @@ func dress_cart() -> void:
 	for c in cart.get_children(): c.queue_free()
 	var o := {}
 	for k: String in G.flags.get("cart", {}): o[k] = 1
+	if G.did("moon_hung") or story and story.index.has("light") and story.past("light"): o["lent"] = 1 # the small moon's got a job
 	cart.add_child(Kit.prop("d_cart", o))
 
 

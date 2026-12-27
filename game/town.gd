@@ -418,6 +418,16 @@ static func across(at: Vector3) -> Vector3:
 	return Vector3.ZERO
 
 
+## Kit's put a chair out by the door for the last day, and it's never gone back in.
+func _please_sit() -> void:
+	if G.day < 14 or is_instance_valid(_chair): return
+	_chair = add("lawnchair", 82.3, 35.0, 200, {}, {"solid": true})
+	p._mark_paths()
+
+
+var _chair: Node3D
+
+
 ## Puts everybody where they'd be by now.
 func settle(walked := false) -> void: # `walked`: whoever you can see walks to wherever it is
 	if p == null or not is_instance_valid(p): return
@@ -426,6 +436,7 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	s.cabins.settle()
 	s.nights.dress()
 	s.cans.settle()
+	_please_sit()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
 	_part = k
