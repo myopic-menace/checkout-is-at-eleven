@@ -788,7 +788,7 @@ func _use(id: String, with := "", maybe := false) -> bool:
 		g.you.face_to(g.place.things[id].at)
 		aim = ""
 		uses += 1
-		if uses < 90: stuck = 0.0 # it's getting somewhere
+		if uses < 160: stuck = 0.0 # it's getting somewhere. There are over a hundred things to look at in town
 		if travel and G.place == "town": _went(id)
 		if with == "": g.use(id)
 		else:

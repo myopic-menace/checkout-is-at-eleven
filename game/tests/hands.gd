@@ -1627,6 +1627,11 @@ func nudging() -> void:
 	await frames(10)
 	var l := g.place.things.keys().filter(func(id: String) -> bool: return g.story.usable(id) and not id.begins_with("n_") and not id.begins_with("door"))
 	check(g.story.rounds.bell.on and l.is_empty() and not g.story.fixup.quiet(), "the bell's all there is, while it's on %s" % [l])
+	var jar := G.tips
+	g.story.rounds.bell.score = 900
+	g.story.rounds.bell.leaving()
+	g.story.rounds.bell.leaving()
+	check(is_equal_approx(G.tips - jar, 9.0) or is_equal_approx(G.tips - jar, 18.0), "somebody who goes home halfway through still gets what they've made, once ($%.2f)" % (G.tips - jar))
 	await press(JOY_BUTTON_START)
 	await frames(3)
 	await pick("That's enough bells")

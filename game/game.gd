@@ -271,6 +271,7 @@ func pause(why := "") -> void:
 
 ## Saves, and then does that. If it couldn't be saved, they hear about it first.
 func _kept_or(then: Callable) -> void:
+	story.rounds.bell.leaving()
 	if _keep():
 		then.call()
 		return
