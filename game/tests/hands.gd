@@ -743,6 +743,12 @@ func little() -> void:
 	G.flags["tales"] = 3 # that's how many have been told by the fire, and it's nothing to do with this
 	var tale: Array = After2.TALE["Walt"]
 	check(After.lines("Walt") == tale.slice(0, 2), "nine days after, Walt's story's still at the beginning")
+	var as_was: Variant = G.flags.get("favors", {}).duplicate(true)
+	G.flags.erase("favors")
+	check(After._as_it_went("Walt") == After.TALK["Walt"] and not After._as_it_went("Sol").any(func(l: String) -> bool: return "camera" in l), "nobody's sold what they're still looking for")
+	G.flags["favors"] = {"chair": {"n": 8}, "sol": {"n": 4}}
+	check(not After._as_it_went("Walt").any(func(l: String) -> bool: return "making a chair" in l) and After._as_it_went("Sol").any(func(l: String) -> bool: return "camera" in l), "and once a chair's made it's been made")
+	G.flags["favors"] = as_was
 	After2.heard("Walt", tale[0])
 	check(After.lines("Walt") == tale.slice(0, 2), "and what he says today doesn't change under you")
 	G.flags["rested"] = 12

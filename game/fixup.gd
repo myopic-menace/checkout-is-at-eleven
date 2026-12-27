@@ -398,7 +398,7 @@ func _fire() -> void:
 		g.stage.relight()
 		s.town.settle()
 		await g.ui.fade(0.0, 0.8)
-	var k := int(G.flags.get("tales", 0)) # how many have been told. Whose own story you've heard how much of is flags.telling
+	var k := int(G.flags.get("tales", 0)) # how many have been told. Whose own story you've heard how much of is flags.told_tales
 	var l := range(Tales.ALL.size())
 	var which: int = l[k % l.size()]
 	var tale: Array = Tales.AFTER[which] if G.day >= Days.DONE and Tales.AFTER.has(which) else Tales.ALL[which]

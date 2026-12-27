@@ -107,7 +107,7 @@ func _finish(id: String) -> void:
 	await g.talk(["It walks around it.", ["Burt", "It what?"]])
 	g.cam(Vector3(X - 5.0, 0, 44.4), 9.0)
 	await _go(it, LINE_UP, 3.0)
-	await g.talk(["It goes along the grass, past the chairs, past the front of the bus, and it stops at the bus stop. It faces front.", "It's standing in line.", ["The Driver", "..."], ["The Driver", "I've been behind you for three days."]])
+	await g.talk(["It goes along the grass, past the chairs, past the front of the bus, and it stops at the bus stop. It faces front.", "It's standing in line.", ["The Driver", "..."], ["The Driver", "I've been behind you this whole time."]])
 	Sound.play("door", -4.0)
 	await g.talk(["The door opens. There's a click, inside the shell, and a coin rolls out. It's exact change.", ["The Driver", "Where to?"], "The Driver bends down and listens, and then straightens up again, very slowly.", ["The Driver", "It wants the other side of the road."]])
 	it.visible = false
