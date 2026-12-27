@@ -20,7 +20,7 @@ const KINDS := {
 	"campfire": ["hearth", 8.0, -8.0, 1.0], "m_fire": ["hearth", 8.0, -9.0, 1.05], "h_fountain": ["trickle", 11.0, -10.0, 1.15], "d_washer": ["wash", 8.0, -12.0, 0.8], "d_loco": ["boiler", 12.0, -8.0, 0.8], "d_carousel": ["boiler", 8.0, -11.0, 1.5], "projector": ["projector", 8.0, -8.0, 1.0],
 	"m_fountain": ["trickle", 13.0, -9.0, 1.0], "d_plughole": ["trickle", 8.0, -10.0, 0.65], "swing": ["sway", 8.0, -10.0, 1.0], "d_sails": ["sway", 14.0, -8.0, 0.6],
 }
-const JUKE := ["jukebox", 9.0, 0.0] # it's music, so it goes by how loud you like your music
+const JUKE := ["jukebox", 9.0, 4.0] # it's music, so it goes by how loud you like your music
 
 static var _place: Place = null
 static var _here: Array = [] # what there is of it in this place
@@ -34,7 +34,7 @@ static func listen(g: Game) -> void:
 	if not Ambience.elsewhere(g): hear(g.place, g.you.position, Sound.late, func(id: String, n: String, db: float, pitch: float) -> void: Sound.layer(id, n, db, pitch))
 	var k := juke(g.place, g.you.position)
 	if k <= 0.0 or Sound._playing == "": return # when the music's stopped, it's stopped for a reason
-	Sound.aside(minf(1.0, k * k * 1.5)) # as the one goes down the other comes up, and it's never quieter in between
+	Sound.aside(minf(1.0, k * k * 1.1)) # as the one goes down the other comes up, and it's never quieter in between
 	Sound.layer("juke", "juke_b" if G.day >= 13 else "juke", JUKE[2] + fades(k) * 0.6 - (4.0 if Sound.hushed else 0.0), 1.0, Settings.music)
 
 

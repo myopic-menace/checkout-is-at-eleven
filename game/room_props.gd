@@ -276,6 +276,7 @@ static func _diner(t: Town) -> void:
 	for i in 3: t.add("in_menu", 59.4 + i * 3.4, 33.4, 0, {"c": "d8584e"})
 	t.add("in_rug", 64.5, 35.3, 0, {"w": 1.6, "d": 0.8, "c": "8a3038", "c2": "e8c070"})
 	t.p.put("in_gum", 61.7, 35.5, 0, {"c": "c83a3a"}, {"id": "gum", "name": "The gumball machine", "look": "TEN CENTS. You turn the handle. Out comes a very small slip of paper. NOT TODAY, it says. It's still warm."})
+	t.p.things["gum"].reach = 0.9 # or it can be had through the wall, from the sidewalk
 	for x: float in [57.5, 71.5]: t.p.put("plant", x, 35.4, 0, {}, {"solid": true})
 
 

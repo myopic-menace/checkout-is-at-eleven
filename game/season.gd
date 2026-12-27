@@ -154,9 +154,9 @@ func sum_up() -> void:
 	b["last"] = which
 	Record.save()
 	var full: bool = int(w.got) >= WANT
-	var page := OneDay.Done.new({"head": t[0], "name": "That's week %d, and $%.2f in the jar" % [int(w.n) + 1, made], "key": ["overlook", "main-street", "lobby", "diner", "edge"][int(w.n) % 5], "score": score, "was": was,
+	var page := OneDay.Done.new({"head": t[0], "name": "That's week %d, and $%.2f in tips" % [int(w.n) + 1, made], "key": ["overlook", "main-street", "lobby", "diner", "edge"][int(w.n) % 5], "score": score, "was": was,
 		"towels": 1 + int(int(w.rooms) >= 20) + int(full),
-		"lines": [["Rooms made up", str(int(w.rooms))], [t[1].capitalize() + " found", "%d of %d" % [int(w.got), WANT]], ["Bells answered", str(int(w.bells))]]})
+		"lines": [["Rooms made up", str(int(w.rooms))], [t[1].capitalize() + " found", "%d of %d" % [int(w.got), WANT] if int(w.got) <= WANT else str(int(w.got))], ["Bells answered", str(int(w.bells))]]})
 	page.o["rows"] = [["Another week", func() -> void: page.end()]]
 	g.busy += 1
 	g.ui.over.add_child(page)
