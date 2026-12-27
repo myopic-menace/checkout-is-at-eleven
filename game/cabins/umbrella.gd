@@ -56,6 +56,7 @@ func build() -> void:
 
 func put_right(id: String) -> void:
 	if id.begins_with("towels:"): gone(id.get_slice(":", 1))
+	if id == "wrap": me("The Umbrella", 27.0, 49.2, 45, 1.3, {"n": 0, "wrap": 1})
 	if id == "open": me("The Umbrella", 44.0, 30.0, 45, 1.5, {"n": 1})
 
 
@@ -99,6 +100,8 @@ func _towel(id: String) -> void:
 
 
 func _wrap(_id: String) -> void:
+	Sound.play("rustle")
+	put_right("wrap")
 	await g.talk(["You tuck them in all around. It looks like a very worried dessert.", ["The Umbrella", "That's better. That's much better. I could stay like this forever."], ["The Umbrella", "..."], ["The Umbrella", "What's it like?"], ["You", "What?"], ["The Umbrella", "Wet. Everybody goes on about it."]])
 	var i := await g.ask("The Umbrella", "Is it awful?", ["\"It's just cold, and then it's funny.\"", "\"It's what you're for.\"", "\"I got it up my sleeve. I'm all right.\""])
 	await g.talk([["The Umbrella", ["Funny? Nobody said it was funny.", "I know. I know it is. That's what's so frightening.", "It was up your sleeve? And you came back?"][i]], ["The Umbrella", "I'm not saying I will. I'm saying, one corner. One day. In a drizzle."]])

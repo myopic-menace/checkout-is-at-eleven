@@ -149,13 +149,14 @@ func _hello2(_id: String) -> void:
 	Sound.play("creak", 0.0, 0.7)
 	Sound.play("boom", -6.0, 1.2)
 	g.stage.shake = 0.6
+	me("The General", PLINTH.x, PLINTH.y, 78, 1.7, {"n": 2}).position.y = HIGH
 	await g.talk(["It comes down. It comes down an inch at a time, with a noise like a gate remembering something, and there's a hundred years of dust in the elbow, and it goes up like a flock.", ["The General", "It's DOWN!"], ["The General", "I can see my own hand! Hello! It's been pointing at me with the other three!"], ["The General", "Right. By the left. I shall want a hand off this thing. I haven't taken a step since 1911."]])
 	_march()
 
 
 func _march() -> void:
 	if ch != 2 or p.things["@The General"].node.position.y < 1.0: return
-	var n := me("The General", PLINTH.x + 2.0, PLINTH.y + 3.4, 60, 1.5, {"n": 1, "bird": 1})
+	var n := me("The General", PLINTH.x + 2.0, PLINTH.y + 3.4, 60, 1.5, {"n": 2, "bird": 1})
 	n.set_meta("walk", true)
 
 

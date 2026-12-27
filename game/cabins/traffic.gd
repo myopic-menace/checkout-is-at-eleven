@@ -50,6 +50,10 @@ func build() -> void:
 	for i in 5: add("stop", [6.0, 14.0, 80.0, 88.0, 86.0][i], [46.0, 16.0, 46.0, 15.0, 52.0][i], 0, {}, {"solid": true})
 	for i in 9: if i != 4: add("tree", 6.0 + i * 10.0, 6.0 + (i % 3) * 2.0, i * 40, {}, {"solid": true})
 	pond(46, 7, 6, 3.4, "4a90b0")
+	if ch == 2: # where they were all going
+		for i in 7: add("m_duck", 43.0 + i * 0.95, 7.6, 90, {"n": 1 if i == 6 else 0}).position.y = -0.14
+		add("d_bench", 52.2, 12.4, 30, {}, {"solid": true})
+		add("m_sofa", 52.2, 12.4, 30, {"c": "d8584e"}, {"s": 0.8}).position.y = 0.5
 	_ducks = []
 	_hold = false
 	_was = Vector3.ZERO
@@ -212,7 +216,7 @@ func _with_it(dt: float) -> bool:
 
 func _there(_id: String) -> void:
 	put_right("other")
-	g.cam(Vector3(46, 1, 16), 16.0)
+	g.cam(Vector3(48, 0.5, 12.5), 17.0)
 	await g.talk([["The Traffic Light", "I'm across. I'm across! It's... it's got a curb. It's got a curb, look, it's the same but it's the other one!"], "There's a pond. There are seven ducks on it, in a line. There's a bench, and there's a sofa sitting on it.", ["The Traffic Light", "..."], ["The Traffic Light", "You can see where I stand, from here."], ["You", "Yes."],
 		["The Traffic Light", "I look so small. I look like somebody you'd wave to."], ["The Traffic Light", "Is that what everybody saw? The whole time? Somebody waving them over?"]])
 	Sound.play("beep", -6.0, 1.4)

@@ -145,7 +145,9 @@ func _tune(_id: String) -> void:
 func _come_in(_id: String) -> void:
 	await g.talk([["Mrs. Fog", "Was that... who was that to?"], ["You", "You. It's what they say now."], ["Mrs. Fog", "..."]])
 	Sound.play("honk", -10.0, 0.75)
-	await g.talk(["\"GOOOOOD EEEEEVENING.\"", ["Mrs. Fog", "Good evening! Good evening, dears! What a lovely tone you've got!"], "She comes right in, over the wall and up the steps. And all along the front, one after another, somebody opens their curtains, to see who's being spoken to so nicely."])
+	await g.talk(["\"GOOOOOD EEEEEVENING.\"", ["Mrs. Fog", "Good evening! Good evening, dears! What a lovely tone you've got!"]])
+	slide(node("@Mrs. Fog"), Vector3(34.6, 0, 51.0), 3.0)
+	await g.talk(["She comes right in, over the wall and up the steps. And all along the front, one after another, somebody opens their curtains, to see who's being spoken to so nicely."])
 
 
 func _hello2(_id: String) -> void:

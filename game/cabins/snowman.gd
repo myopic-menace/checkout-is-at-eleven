@@ -66,7 +66,7 @@ func put_right(id: String) -> void:
 	if id.begins_with("lolly:"): gone(id.get_slice(":", 1))
 	match id:
 		"pails": add("m_castle", 42.0, 31.0, 30, {}, {"s": 0.7, "solid": true})
-		"tell": me("The Sandman", 37.6, 25.0, 300, 1.35, {})
+		"tell": me("The Sandman", 35.4, 26.8, 310, 1.35, {})
 		"fit": me("The Snowman", 34.0, 28.0, 30, 1.35, {"n": 1})
 
 
@@ -125,9 +125,12 @@ func _meet(_id: String) -> void:
 
 func _together(_id: String) -> void:
 	put_right("tell")
+	var close := node("@The Sandman").position
+	node("@The Sandman").position = close + Vector3(0.75, 0, -0.65)
 	await g.talk([["The Snowman", "Is that..."], ["The Sandman", "Hello, Norman."], ["The Snowman", "Hello, Clive."], "They stand there. There's a good yard in between them. It's a very carefully measured yard.", ["The Snowman", "You're taller than your handwriting."], ["The Sandman", "I like the castle. Is that a door?"], ["The Snowman", "It opens."], ["The Sandman", "..."],
 		["The Sandman", "I'm not so bad after the sun goes in. I go right down. By about nine I'm practically tepid."], ["The Snowman", "I'm at my best around nine."]])
 	Sound.play("chime")
+	slide(node("@The Sandman"), close, 1.6)
 	await g.talk(["Neither of them says anything for a bit. The gap's down to about a foot.", "Where it's just damp, and not too warm, and not too cold, it's exactly right for castles."])
 
 

@@ -238,9 +238,10 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			for x: float in [-1.0, 1.0]: m.bar(v(0, 1.95, 0.25), v(x * 0.24, 1.92, 0.2), 0.06, b.darkened(0.3), 13, 0, 5, 0.01)
 			m.at(v(0, 2.26, 0), v(0, 0, 0)).ball(v(0, 0, 0), v(0.5, 0.12, 0.2), b.darkened(0.2), 13).ball(v(0, 0.1, 0), v(0.28, 0.16, 0.18), b.darkened(0.2), 13).at()
 			m.bar(v(-0.38, 1.66, 0), v(-0.5, 1.1, 0.12), 0.1, b, 13)
-			if n: # he's put it down at last. There's a bun in it
-				m.bar(v(0.38, 1.66, 0), v(0.52, 1.24, 0.3), 0.1, b, 13).ball(v(0.5, 1.3, 0.44), v(0.17, 0.12, 0.17), Color("d89a4a"), 0, 0.1).ball(v(0.5, 1.38, 0.44), v(0.12, 0.05, 0.12), WHITE, 0, 0.2)
+			if n: # he's put it down at last. When it's 1, there's a bun in it
+				m.bar(v(0.38, 1.66, 0), v(0.52, 1.24, 0.3), 0.1, b, 13)
 			else: m.bar(v(0.38, 1.68, 0), v(0.62, 1.8, 0.95), 0.1, b, 13).bar(v(0.62, 1.8, 0.95), v(0.66, 1.82, 1.2), 0.04, b.lightened(0.1), 13)
+			if n == 1: m.ball(v(0.5, 1.3, 0.44), v(0.17, 0.12, 0.17), Color("d89a4a"), 0, 0.1).ball(v(0.5, 1.38, 0.44), v(0.12, 0.05, 0.12), WHITE, 0, 0.2)
 			if o.get("bird", 1): m.ball(v(0.1, 2.5, 0), v(0.12, 0.1, 0.17), Color("8a8a9a")).ball(v(0.1, 2.6, 0.14), v(0.07, 0.07, 0.07), Color("6a7a8a")).ball(v(0.1, 2.59, 0.22), v(0.02, 0.02, 0.05), GOLD)
 		"m_fog":
 			m.size = v(1.4, 1.8, 1.0)
@@ -278,6 +279,8 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				eyes(m, v(0, 1.4, 0.17), 0.08, 0.055); mouth(m, v(0, 1.26, 0.18), 0.07)
 			else:
 				m.cyl(v(0, 0.65, 0), 0.24, 0.1, 1.2, q, 15, 0.08, 10).cyl(v(0, 1.82, 0), 0.12, 0.03, 0.2, q, 15, 0.08, 10)
+				if o.get("wrap", 0): # three towels, tucked in all around
+					for i in 3: m.cyl(v(0, 0.5 + i * 0.2, 0), 0.44 - i * 0.06, 0.38 - i * 0.06, 0.2, [WHITE, Color("a8d0e0"), Color("f0c8c0")][i], 15, 0.06, 12)
 				for i in 5: m.bar(v(cos(i * TAU / 5) * 0.23, 0.64, sin(i * TAU / 5) * 0.23), v(cos(i * TAU / 5) * 0.1, 1.84, sin(i * TAU / 5) * 0.1), 0.03, Color("ffb0b8"), 15, 0.1)
 				eyes(m, v(0, 1.32, 0.18), 0.09, 0.06); mouth(m, v(0, 1.13, 0.2), 0.06, Color("5a1a2a"), -0.04)
 			m.ball(v(0, 2.3 if n else 2.06, 0), v(0.035, 0.09, 0.035), GOLD)
