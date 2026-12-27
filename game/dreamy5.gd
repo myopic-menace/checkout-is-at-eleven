@@ -178,6 +178,16 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 			m.bar(v(-0.35, 4.1, 2.2), v(0.0, 3.95, 2.3), 0.07, INKY).bar(v(0.0, 3.95, 2.3), v(0.35, 4.1, 2.2), 0.07, INKY)
 			for x: float in [-1.0, 1.0]: m.ball(v(x * 1.25, 4.3, 1.75), v(0.36, 0.24, 0.16), Color("e8906a"), 0, 0.2)
 			m.light(v(0, 5, 5), Color("f0ffa0"), 3.0, 13.0)
+		"d_halt": # a stop, for one
+			m.size = v(0, 0, 0)
+			m.box(v(0, -0.2, 0), v(9.0, 0.4, 2.8), Color("a89a8a"), 13).box(v(0, 0.01, -1.28), v(9.0, 0.03, 0.18), Color("f0e4b0"), 0, 0.2)
+			for x: float in [-3.6, 0.0, 3.6]: m.box(v(x, -1.6, 0), v(0.4, 2.6, 2.0), Color("5a4438"), 4)
+			for i in 3: m.box(v(-1.6, 0.5, -0.16 + i * 0.17), v(2.0, 0.06, 0.13), Color("7a5a3a"), 4)
+			for i in 2: m.box(v(-1.6, 0.76 + i * 0.2, 0.28), v(2.0, 0.13, 0.06), Color("7a5a3a"), 4)
+			for x: float in [-2.4, -0.8]: m.box(v(x, 0.25, 0.05), v(0.08, 0.5, 0.4), INKY)
+			for x: float in [1.0, 3.0]: m.bar(v(x, 0, 0.5), v(x, 1.9, 0.5), 0.05, Color("5a4438"))
+			m.box(v(2.0, 1.55, 0.5), v(2.4, 0.72, 0.1), Color("2a5a52")).say(v(2.0, 1.55, 0.57), v(0, 0, 0), "HERE", 0.6, Color("fff0d0"))
+			m.bar(v(-3.7, 0, 0.4), v(-3.7, 2.3, 0.4), 0.06, INKY).ball(v(-3.7, 2.45, 0.4), v(0.2, 0.22, 0.2), Color("fff0c0"), 0, 0.9).light(v(-3.7, 2.4, 0.6), Color("ffe0a0"), 2.4, 8.0)
 		"d_leafclump":
 			m.size = v(0, 0, 0)
 			for i in 6: m.ball(v(cos(i * 2.4 + n) * 2.0, sin(i * 1.7) * 0.7 - 0.6, sin(i * 2.4 + n) * 1.7), v(1.7, 1.2, 1.6), [LEAF, Color("5a8a40"), Color("3e6a34")][i % 3], 15, 0.03, 6, 10)
