@@ -181,4 +181,4 @@ static func name_of(b: int, hand: int) -> String:
 
 
 static func stick() -> Vector2:
-	return Input.get_vector("g_left", "g_right", "g_up", "g_down", 0.25)
+	return Input.get_vector("g_left", "g_right", "g_up", "g_down", 0.25) if not Adrift.ignored() else Adrift.keys()

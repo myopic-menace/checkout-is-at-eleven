@@ -126,6 +126,9 @@ func _ready() -> void:
 		games,
 		howto,
 		seats,
+		odd,
+		dusk,
+		night_window,
 		twists,
 		others,
 		cart,
@@ -657,6 +660,118 @@ func others() -> void:
 		await frames(1)
 	await frames(120)
 	check(slips == 0 and score[0] == 1.0 and tunes[5].slice(0, 3) == tunes[3] and tunes[5].slice(0, 4) == tunes[4], "a tune can grow, and it's the same one")
+
+
+## Kit's odd shelf: one thing at a time, a new one every few days, and yours for good if you take it home.
+func odd() -> void:
+	await jump("needle")
+	var o: Odds = g.story.odds
+	var p: Place = g.place
+	G.tips = 30.0
+	G.day = 4
+	g.story.town.settle()
+	check(o.out() == "fog" and p.things.has("odd_fog") and not p.things.has("oddbench"), "there's a jar on the odd shelf on day four")
+	check(o.notes()[0][0].contains("something new"), "and it's in your notes")
+	g.put_you(p.nearest_free(Odds.SHELF + Vector3(-1.1, 0, 0)))
+	g.you.turn(PI / 2, true)
+	await frames(6)
+	check(g.near == "oddshelf", "you can get to it (%s)" % g.near)
+	await press(JOY_BUTTON_A)
+	for i in 100:
+		if g.ui._asking: break
+		await frames(5)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(G.tips == 24.0 and o.got() == ["fog"] and not p.things.has("odd_fog") and p.things.has("mine_fog"), "it's paid for, it's off the shelf, and it's in your room")
+	g.put_you(p.nearest_free(p.things["mine_fog"].node.position * Vector3(1, 0, 1) + Vector3(-0.8, 0, 0)))
+	g.you.turn(PI / 2, true)
+	await frames(6)
+	check(g.near == "mine_fog", "where you can try it (%s)" % g.near)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(o.out() == "", "the shelf's empty for the rest of those days")
+	var seen := []
+	for d in range(7, 40, 3):
+		G.day = d
+		g.story.town.settle()
+		if o.out() == "": continue
+		if not o.out() in seen: seen.append(o.out())
+		o.settle()
+		check(p.things.has("odd_" + o.out()), "day %d: %s" % [d, o.out()])
+	check(seen.size() == Odds.ALL.size() - 1, "all the others turn up, and what you've got doesn't (%s)" % [seen])
+	G.tips = 0.0
+	g.story.odds.use("oddshelf")
+	for i in 100:
+		if g.ui._asking: break
+		await frames(5)
+	await press(JOY_BUTTON_A)
+	await read_on()
+	check(o.got().size() == 1 and G.tips == 0.0, "nothing's yours till it's paid for")
+	for k: String in Odds.ALL: if not k in o.got(): o.got().append(k)
+	G.day = 60
+	g.story.town.settle()
+	check(o.out() == "" and Odds.ALL.keys().all(func(k: String) -> bool: return p.things.has("mine_" + k)), "and there's room for all of them")
+
+
+## A light on somewhere, most evenings, and something by the lobby door on the way to bed. None of it's there in the day.
+func dusk() -> void:
+	await jump("sleep4")
+	var o: Dusk = g.story.dusk
+	var p: Place = g.place
+	var tried := 0
+	for d in range(2, 14):
+		G.day = d
+		G.hour = 20.5
+		g.story.town.settle()
+		var id := "dusk_" + o.out()
+		check(p.things.has(id), "day %d: %s" % [d, id])
+		if d % 2 == 0: check(p.things.has("step_" + o.step()), "and by the door, %s" % o.step())
+		var found := false
+		for k in 8:
+			var at := p.nearest_free(p.things[id].at + Vector3.FORWARD.rotated(Vector3.UP, k * TAU / 8) * 2.1)
+			g.put_you(at)
+			g.you.turn(atan2(p.things[id].at.x - at.x, p.things[id].at.z - at.z), true)
+			await frames(4)
+			if g.near == id:
+				found = true
+				break
+		check(found and not p.path(g.you.position, Vector3(54.0, 0, 20.0)).is_empty(), "you can walk up to it")
+		await press(JOY_BUTTON_A)
+		await read_on()
+		tried += 1
+		check(o.seen() == tried, "that's %d" % tried)
+	check(o.seen() == o.many() and o.notes()[0][1], "and that's all of them")
+	G.hour = 10.0
+	g.story.town.settle()
+	check(not p.things.keys().any(func(q: String) -> bool: return q.begins_with("dusk_") or q.begins_with("step_")), "there's nothing out in the daytime")
+
+
+## The lost and found that's only open after dark: it says so in the day, and it's in your notes, and there's one thing a night.
+func night_window() -> void:
+	await jump("needle")
+	var o: NightWindow = g.story.window
+	var p: Place = g.place
+	var go := func() -> void:
+		g.story.town.settle()
+		g.put_you(p.nearest_free(NightWindow.AT + Vector3(0.4, 0, 1.3)))
+		g.you.turn(PI, true)
+		await frames(8)
+		check(g.near == "nightwindow", "you can get to it (%s)" % g.near)
+		await press(JOY_BUTTON_A)
+		await read_on()
+	G.day = 9
+	G.hour = 13.0
+	check(o.notes().is_empty(), "nobody's told you about it")
+	await go.call()
+	check(o.got() == 0 and o.notes()[0][0].contains("after dark"), "it's shut in the day, and it's in your notes when it isn't")
+	for i in 3:
+		G.day = 9 + i
+		G.hour = 20.0
+		await go.call()
+		check(o.got() == i + 1 and p.things.has("kept_night%d" % i), "night %d: there's something for you, and it's on your wall" % (i + 1))
+		await go.call()
+		check(o.got() == i + 1, "and only the one")
+	check(o.notes()[0][1], "and that's all of them")
 
 
 ## Anything that looks as if you could sit on it.
