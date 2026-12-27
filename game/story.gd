@@ -431,6 +431,7 @@ func verb(id: String) -> String:
 	if q.has("verb"): return q.verb
 	if id.begins_with("@"): return "Talk to " + q.name
 	if id.begins_with("soap_") or id.begins_with("sock_") or id.begins_with("lost_"): return "Pick it up"
+	if q.name.left(2) == "A " or q.name.left(3) == "An ": return "Look at " + q.name.left(1).to_lower() + q.name.substr(1) # or it's "A  A lantern"
 	return q.name
 
 

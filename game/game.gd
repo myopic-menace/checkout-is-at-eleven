@@ -1349,6 +1349,7 @@ func _reach(dt := 0.0) -> void:
 		for id: String in place.things:
 			var d := _in_reach(id)
 			if d < 90.0 and Sitting.seat(id): d += 40.0 # a seat's only if there's nothing better
+			elif d < 90.0 and id == "gerald": d -= 2.5 # or the menu, that you can read from anywhere, gets it every time
 			elif d < 90.0 and id == "pool": d += 45.0 # it's all along behind the lawn chairs
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
 			elif d < 90.0 and id in jobs: d -= 2.0 # and then the pink ones

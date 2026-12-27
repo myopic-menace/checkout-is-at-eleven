@@ -579,7 +579,7 @@ func news() -> Array:
 
 const TALK := {
 	"Maureen": {13: ["I went to bed at nine, and I lay there, and I listened, and I thought: what lovely big lungs."], 14: ["Thirty years, and I've never turned anybody away. I'm wondering how you'd turn that one down a bed."], 15: ["Look at my hands. Look. Nothing in them."]},
-	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Afternoon! Good afternoon! I've only ever read about those."], 15: ["I've made a fresh pot. The other one can finally go home."]},
+	"Otis": {13: ["Two to go. I don't want it to be two to go. I like getting mail."], 14: ["Good... what is it? Is it still the afternoon? I've only ever read about those."], 15: ["I've made a fresh pot. The other one can finally go home."]},
 	"Nell": {13: ["There's nobody on the lines. They're all out on the road, looking east, saying \"ooh\"."], 14: ["Peg says you can see it from Tulsa. Well, you can see where it's been."], 15: ["I've put one call through today. It just said, \"Nearly there.\" I didn't charge it."]},
 	"Walt": {13: ["I've checked the bolts on everything. Then I thought, no. And I loosened them.", "She'd leave the plate in the oven. She never said what time it was. She'd just say, \"Evening. There's no rush.\""], 14: ["It walked around my shed. It could've walked on it. It went around."], 15: ["There isn't a tool for this. I looked. So I've just come."]},
 	"Mae": {13: ["I've got a second pie in. Bigger tin. It's a wading pool."], 14: ["It'll be footsore. I've got a bath of salts on. It's the reservoir."], 15: ["Barley again. It's what you want, on a last night. ...It's what you want on a first one."]},

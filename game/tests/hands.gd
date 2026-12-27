@@ -837,6 +837,19 @@ func little() -> void:
 	while g.busy > 0: await read_on()
 	G.flags = was[0]
 	g.story.favors.dress()
+	G.hour = 11.0
+	G.flags["rooms"] = []
+	g.story.rounds.to_bed()
+	for i in 60:
+		await frames(4)
+		if g.ui._asking: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+	g.ui._pick(2)
+	for i in 60:
+		if G.hour == 20.0 and not g.ui.talk.visible and i > 40: break
+		if g.ui.talk.visible: await press(JOY_BUTTON_A)
+		await frames(4)
+	check(G.hour == 20.0 and g.story.town.part() == "eve" and int(G.flags.get("rested", 0)) == int(was[0].get("rested", 0)), "you can put your feet up till it's dark, and it's still the same day")
 	await jump("maureen")
 	check(g.story.today.rows().is_empty() and g.story.town.notes().all(func(q: Array) -> bool: return not "diner" in q[0]), "nobody's told you about any rooms before you've got the job")
 

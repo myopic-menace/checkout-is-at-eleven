@@ -191,8 +191,10 @@ func to_bed() -> void:
 	if not doors() == ["yourbed"]:
 		if await g.ask("You", "There are still rooms to do. %s" % ("They'd keep." if not loose.leaks() else "They won't keep. They'll be out in the street by morning."), ["Do them. Up you get.", "Leave them. Goodnight."], 0) == 0: return
 	else:
-		var i := await g.ask("You", "That's everything. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit.", "Not yet."], 2)
-		if i == 2: return
+		var early := G.hour < 18.0
+		var i := await g.ask("You", "That's everything. The night bell's on the desk, and there's nobody minding it.", ["Goodnight.", "Mind the bell for a bit."] + (["Put your feet up till it's dark."] if early else []) + ["Not yet."], 3 if early else 2)
+		if i == 2 and early: await till_dark()
+		if i >= 2: return
 		if i == 1:
 			var was := g.busy # it's to be walked about in
 			g.busy = 0
@@ -200,6 +202,17 @@ func to_bed() -> void:
 			g.busy = was
 			if not g.playing: return
 	await lie_down()
+
+
+## There's a good deal that's only out in the evening, and the rooms are done by eleven.
+func till_dark() -> void:
+	Sound.play("rustle", -8.0)
+	await g.ui.fade(1.0, 0.8)
+	G.hour = 20.0
+	g.stage.relight()
+	s.town.settle()
+	await g.ui.fade(0.0, 0.8)
+	await g.talk([Fresh.of(["You shut your eyes for a minute. The minute had other ideas.", "You watch the light go up the wall, and across the ceiling, and out. It's a good show. It's on every day.", "You put your feet up. They've been asking since breakfast.", "You do nothing at all, for hours. You're surprised how well you do it."])])
 
 
 ## A night's sleep, and everything that goes on in one.
