@@ -86,6 +86,7 @@ func guests(here: Dictionary) -> void:
 	if st in ["five", "room5b", "imani", "room7b"]: here.Flo = []
 	if st in ["six", "room8"]: here.Burt = []
 	if st in ["six", "room8", "burt", "room9b"]: here.June = []
+	if G.day == 5 and s.town.part() == "eve": here.Flo = [46.8, 34.0, 40, "ground"] # for ten minutes. Eleven, now
 	match st:
 		"leon": here.Leon = [16.0, 17.4, 60]
 		"dotty": here.Dotty = [20.6, 15.6, 30]
@@ -209,7 +210,10 @@ func _ninth(_id: String) -> void:
 	await g.talk(["When you look around, there isn't a mitten.", "There isn't a hole, either. There's a bit of red wool, sticking out of the paint. It goes in, like spaghetti."])
 	g.cam_back()
 	g.tip(4.0)
-	await g.talk(["You take the other eight back to the laundry.", ["Doris", "They'll all go to good homes. I've had a call from a snowman. ...Where's the little one?"], ["You", "It went in the wall."], ["Doris", "...Well. Whoever that's for, dear, they must have cold hands."],
+	await g.talk(["You take the other eight back to the laundry."])
+	await g.whisk(Vector3(68.4, 0, 12.6))
+	await s.town.company.come("Doris")
+	await g.talk([["Doris", "They'll all go to good homes. I've had a call from a snowman. ...Where's the little one?"], ["You", "It went in the wall."], ["Doris", "...Well. Whoever that's for, dear, they must have cold hands."],
 		["Doris", "There's always the one over, isn't there? I do worry about odd ones."], ["Doris", "If you find any odd socks in those dreams, you bring them to me. I've got the other halves. I've got a drawer. I've got a drawer that sighs."]])
 
 
@@ -425,8 +429,16 @@ func _hall5(_id: String) -> void:
 # ---------------------------------------------------------------- day six
 
 func _six(_id: String) -> void:
-	await g.talk([["You", "It isn't just waking up, Maureen. Somebody's coming to collect it. At eleven."], ["Maureen", "Who's coming?"], ["You", "It fell asleep."], ["Maureen", "Something that size has got a friend?"], "She sits down. She takes her glasses off, and cleans them, and forgets to put them back on.",
+	await g.talk([["You", "It isn't just waking up, Maureen. Somebody's coming to collect it. At eleven."], ["Maureen", "Who's coming?"], ["You", "It fell asleep."], ["Maureen", "Something that size has got a friend?"], s.town.company.sit.bind("Maureen"), _no_glasses, "She sits down. She takes her glasses off, and cleans them, and forgets to put them back on.",
 		["Maureen", "My great-grandmother's book. Ada, she was. First one on the desk. There's a line in it nobody could ever make out. \"One guest. The other to follow.\""], ["Maureen", "I thought it was luggage."], ["Maureen", "...Burt's in 8. He's applauding. Then June's in 9, and she's asked me for the word for \"fun\"."]])
+
+
+func _no_glasses() -> void:
+	var f: Person = s.town.p.folk.get("Maureen")
+	if f == null: return
+	var l := f.look.duplicate()
+	l.erase("glasses")
+	f.wear(l)
 
 
 func _burt(_id: String) -> void:

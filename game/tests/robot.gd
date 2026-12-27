@@ -1,7 +1,7 @@
 extends Node
 ## Plays the whole story by itself: walks to whatever the arrow points at and uses it. On the way it picks up everything
 ## that's lost, takes it back, finds the soaps, and talks to everybody.
-## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs [--fires]] [--house] [--visitors] [--nights] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read] [--watch] [--reload] [--film=folder]
+## godot --headless --path game --fixed-fps 30 -- --robot [--from=step] [--until=step] [--rounds=days] [--seed=n] [--cabins=visits] [--only=guest] [--regulars] [--repairs [--fires]] [--house] [--visitors] [--nights] [--cats] [--kind=cozy] [--carry-on] [--mash=n] [--read [--where]] [--watch] [--reload] [--film=folder]
 ## What there is to do in town after the story, dreams that got out and things that went wrong: --town [--troubles] [--trouble=kind] --rounds=days
 ## The rooms after the story, with the jobs picked for them: --jobs=hide,order,steady
 
@@ -27,6 +27,8 @@ var wrote := [] # what you had when it was last saved with something still going
 var reload := false # goes out and comes back in again at every step, as anybody might
 var travel := false # writes down where in town every use was, and every tip
 var _had := 0.0
+var where := false # and where whoever's saying it is, how they are, and what's beside them
+var _goal := ""
 var watch := false # keeps an eye out for anybody standing in anybody else
 var rounds := 0 # how many days to go on for, once the story's done
 var seed_ := 0
@@ -81,6 +83,7 @@ func _ready() -> void:
 		if a == "--cans": cans = true
 		if a.begins_with("--only="): only = a.get_slice("=", 1)
 		if a == "--read": read = true
+		if a == "--where": where = true
 		if a == "--watch": watch = true
 		if a == "--travel": travel = true
 		if a == "--reload": reload = true
@@ -194,12 +197,26 @@ func snap(what: String) -> void:
 
 func heard(who: String, text: String) -> void:
 	lines += 1
+	if where: print("WHERE ", G.place.trim_prefix("dream_"), " %.1f " % G.hour, _whereabouts(who))
 	if read: print("SAID ", who, ": ", text)
 	if text.contains("\u2014") or text.contains("\u2013"): print("DASH: ", text)
 	if text.length() > 330: print("LONG: ", text)
 	if who != "You" and not Cast.THINGS.has(who) and not Cast.LOOKS.has(who) and not who in ["The Salt", "The Pepper", "The Phone", "Room 11", "The Whale"]: print("NOBODY CALLED: ", who)
 	if film != "" and (lines % 9 == 1 or favors != ""): await snap("say")
 	else: await get_tree().process_frame
+
+
+## Where somebody is and how, how far off you are, and what they're beside.
+func _whereabouts(who: String) -> String:
+	var n: Node3D = g.you if who == "You" else g.body(who)
+	if n == null:
+		n = g.place.folk.get(who, g.place.things["@" + who].node if g.place.things.has("@" + who) else null)
+		if not is_instance_valid(n): return "NOT HERE"
+		return "NOT HERE (out of sight, %.1f from you, %s)" % [n.global_position.distance_to(g.you.global_position), n.pose if n is Person else "thing"]
+	var at := n.global_position
+	var by := g.place.stood.filter(func(q: Array) -> bool: return q[1].distance_to(at) < 2.6)
+	by.sort_custom(func(a: Array, b: Array) -> bool: return a[1].distance_to(at) < b[1].distance_to(at))
+	return "%s %s, %.1f from you, by %s" % [at.snappedf(0.1), g.you.pose if who == "You" else n.pose if n is Person else "thing", at.distance_to(g.you.global_position), ", ".join(PackedStringArray(by.slice(0, 4).map(func(q: Array) -> String: return str(q[0]))))]
 
 
 ## Whoever's about, two at a time. Nobody should be in anybody, or in the furniture, or in mid air.
@@ -244,6 +261,7 @@ func _saw(what: String, at: Vector3) -> void:
 func choose(options: Array) -> int:
 	if options.is_empty(): fail("nothing to choose")
 	lines += 1 # or it asks for the same thing for ever
+	if read: print("ASKED ", options)
 	if options[0] == "I'll see to it.": return 0
 	if options[-1] == "Not today" and options[-2].contains("$"): return options.size() - 2 # all of it, in the can
 	return (lines if not town else randi()) % options.size()
@@ -276,6 +294,9 @@ func _process(dt: float) -> void:
 	if travel and not is_equal_approx(G.tips, _had):
 		print("PAID\t%d\t%d\t%s\t%s\t%.2f\t%.2f" % [G.day, int(G.flags.get("rested", 0)), G.step_id, G.place, G.tips - _had, G.tips])
 		_had = G.tips
+	if read and (g.ui.goal_label.text + " | " + g.ui.goal_sub.text if g.ui.goal_box.visible else "") != _goal:
+		_goal = (g.ui.goal_label.text + " | " + g.ui.goal_sub.text if g.ui.goal_box.visible else "")
+		print("GOAL ", _goal)
 	if last != G.step_id and g.story.running:
 		last = G.step_id
 		stuck = 0.0

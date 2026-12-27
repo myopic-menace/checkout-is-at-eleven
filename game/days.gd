@@ -80,10 +80,12 @@ func guests() -> Dictionary:
 		"harlan": here.Harlan = [42.6, 33.6, 45]
 		"biscuit": here.Biscuit = [24.0, 16.0, 45]
 		"abara": here["Professor Abara"] = [15.2, 25.0, 60]
-		"odette": here.Odette = [34.0, 15.6, 30]
+		"odette": here.Odette = [34.0, 15.6, 30, "listen"]
 		"theo": here.Theo = [15.2, 19.4, 60]
-		"iggy": here.Iggy = [41.4, 17.0, 30]
-		"linda", "measure", "breath": here["Dr. Lindqvist"] = [83.0, 12.4, 0] # she said she'd sit there and be excited
+		"iggy": here.Iggy = [41.4, 17.0, 30, "bow"]
+		"why", "linda", "breath": here["Dr. Lindqvist"] = [83.0, 12.4, 0] # where her chair is
+		"measure": here["Dr. Lindqvist"] = Company.HERS # she said she'd sit there and be excited
+		"yawns": here.Mae = [68.4, 27.0, 0, "sleepwalk"]
 		"ask": here.Maureen = [90.2, 33.4, 90]
 	s.week.guests(here)
 	s.later.guests(here)
@@ -282,7 +284,7 @@ func _why(id: String) -> void:
 			await g.talk([["Dr. Lindqvist", "Ah, the staff! I have been measuring for eleven years, and nobody in this town will tell me the same reason twice."], ["Dr. Lindqvist", "Water. Pillows. The child with the newspaper says ghosts, but the child with the newspaper says it about parking."],
 				["Dr. Lindqvist", "I have only this. When one person here falls asleep, the next one falls asleep faster. And the next, faster than that. It goes down the street like gossip."], ["Dr. Lindqvist", "Sit in my chair. I will drop off. You will not."]])
 			await g.play(Theory.new({"which": "chair"}))
-			await g.talk([["Dr. Lindqvist", "...What time is it?"], ["You", "I don't know. I was asleep."], ["Dr. Lindqvist", "You see?"], ["You", "So who goes first?"], ["Dr. Lindqvist", "I have checked. I have checked for eleven years. Nobody goes first."], ["Dr. Lindqvist", "...I have had to sit down."]])
+			await g.talk([["Dr. Lindqvist", "...What time is it?"], ["You", "I don't know. I was asleep."], ["Dr. Lindqvist", "You see?"], ["You", "So who goes first?"], ["Dr. Lindqvist", "I have checked. I have checked for eleven years. Nobody goes first."], s.town.company.her_chair, ["Dr. Lindqvist", "...I have had to sit down."]])
 
 
 ## Whose reason goes in the paper. It's nobody's, as it turns out, but everybody's got something to say about it.
@@ -352,6 +354,7 @@ func _abara(_id: String) -> void:
 
 
 func _odette(_id: String) -> void:
+	s.town.company.pose("Odette", "stand")
 	await g.talk([["Odette", "I've been to sixty-one countries. I was just telling the man at the pool. He asked which was best, and I couldn't think of a single afternoon in any of them."], ["Odette", "I've canceled Lisbon. I'm going to find a bench."], ["You", "There's one by the diner."], ["Odette", "Is it good?"], ["You", "It's a bench."], ["Odette", "Perfect. Here, I won't need this."]])
 	g.give("ticket")
 	g.tip(9.0)
@@ -362,7 +365,7 @@ func _odette(_id: String) -> void:
 
 func _linda(_id: String) -> void:
 	await g.talk([["Dr. Lindqvist", "Look. Look at the needles. There are eight. I unplugged seven. They are all still drawing."], ["Dr. Lindqvist", "Very slow. Up for eleven seconds, down for eleven seconds. It is not weather. It is not trucks. What goes up and down for eleven seconds?"],
-		["You", "The pool."], ["Dr. Lindqvist", "The...?"], ["Dr. Lindqvist", "Take this. It is a glass. You put it on the ground and you put your ear on the glass. Science was once very cheap."], ["Dr. Lindqvist", "The pool. The wall by Room 12. And the edge. Go, go, I will sit here and be excited."]])
+		["You", "The pool."], ["Dr. Lindqvist", "The...?"], ["Dr. Lindqvist", "Take this. It is a glass. You put it on the ground and you put your ear on the glass. Science was once very cheap."], ["Dr. Lindqvist", "The pool. The wall by Room 12. And the edge."], s.town.company.her_chair, ["Dr. Lindqvist", "Go, go, I will sit here and be excited."]])
 
 
 func _measure(id: String) -> void:
@@ -413,6 +416,7 @@ func _theo(_id: String) -> void:
 
 
 func _iggy(_id: String) -> void:
+	s.town.company.pose("Iggy", "stand")
 	await g.talk([["Iggy", "They stayed to the END. Did you see? Who WERE they?"], ["You", "They were lamps."], ["Iggy", "Tough crowd, lamps."], ["Iggy", "Thirty-one years I've had that dream. No lines, no pants. Last night I had no lines and I had YOU. It's never going to come back, is it?"], ["You", "I made the bed. That's usually it."],
 		["Iggy", "Then I shall miss it, and tour. This was thrown. One keeps what's thrown."]])
 	g.give("lily")
