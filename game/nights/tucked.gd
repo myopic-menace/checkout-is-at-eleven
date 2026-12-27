@@ -35,7 +35,8 @@ func step(dt: float) -> void:
 
 
 func _input(e: InputEvent) -> void:
-	if ended or not (e is InputEventKey or e is InputEventJoypadButton or e is InputEventMouseButton) or not e.is_pressed() or e.is_echo() or e.is_action_pressed("g_pause") or e.is_action_pressed("g_back"): return
+	# a push of the stick gets here as an action, from Nudge
+	if ended or not (e is InputEventKey or e is InputEventJoypadButton or e is InputEventMouseButton or e is InputEventAction) or not e.is_pressed() or e.is_echo() or e.is_action_pressed("g_pause") or e.is_action_pressed("g_back"): return
 	get_viewport().set_input_as_handled()
 	still = 0.0
 	said = NO[tries % NO.size()]

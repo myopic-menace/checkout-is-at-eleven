@@ -15,7 +15,7 @@ func _init() -> void:
 		{"goal": "Follow the wire out of the clinic", "at": "f_clip0", "do": _lawn},
 		{"goal": "Follow the wire along the edge", "at": "f_clip1", "do": _edge},
 		{"goal": "Follow the wire over the road", "at": "f_clip2", "do": _knot},
-		{"goal": "Follow the wire behind the cabins", "at": "f_clip3", "do": _behind},
+		{"goal": "Follow the wire to the cabins", "at": "f_clip3", "do": _behind},
 		{"goal": "See where the wire goes in", "at": "f_end", "do": _there},
 		{"goal": "Tell Dr. Lindqvist who it is", "at": "@Dr. Lindqvist", "do": _tell},
 		{"goal": "Have breakfast with Dr. Lindqvist, at the diner", "at": "@Dr. Lindqvist", "later": true, "wait": "Dr. Lindqvist would like to be alone with her notes till tomorrow", "do": _toast}]
@@ -56,7 +56,7 @@ func _lawn(id: String) -> void:
 
 
 func _edge(id: String) -> void:
-	await g.talk(["Another clothespin. The wire's warm. If you hold it, there's something going along it, very slow, like somebody pushing a sofa up a hill.", "It turns around here, and goes across the road, and in behind the cabins. Whoever put it in wasn't in a hurry."])
+	await g.talk(["Another clothespin. The wire's warm. If you hold it, there's something going along it, very slow, like somebody pushing a sofa up a hill.", "It turns around here, and goes across the road to the cabins. Whoever put it in wasn't in a hurry."])
 	got(id)
 
 
@@ -71,7 +71,7 @@ func _knot(id: String) -> void:
 
 
 func _behind(id: String) -> void:
-	await g.talk(["It goes along behind the cabins, and then it changes its mind, and goes underneath one, and back over the road. You could have gone straight there. It'd have been about forty steps.", "You stop. There's a smell. It's a very good smell. It's coming down the wire."])
+	await g.talk(["It goes along in front of the cabins, and then it changes its mind, and goes underneath one, and back over the road. You could have gone straight there. It'd have been about forty steps.", "You stop. There's a smell. It's a very good smell. It's coming down the wire."])
 	got(id)
 	g.bark("(It goes in at the diner.)")
 

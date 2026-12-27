@@ -179,7 +179,7 @@ func bye() -> Array:
 func chats(v: int) -> Array:
 	var l := ["Don't mind me, dear. I'm only passing over.", "Is it my fault the bus is late? It usually is. I do say sorry to it."]
 	if v > 1: l.append("I came in past the edge this morning, and that nice ranger said \"good evening\". It was ten to seven. I didn't correct her.")
-	if v > 2: l.append("I went around somebody on the way here. It took me nearly all night. I thought it was a hill. It said \"oh, that's nice and cool, thank you\". So polite. Going your way, I think.")
+	if v > 2: l.append(("I went around somebody on the way here. It took me nearly all night. I thought it was a hill. It said \"oh, that's nice and cool, thank you\". So polite. Going your way, I think." if G.day < Days.DONE else "I went around somebody on the way here. It took me nearly all night. I thought it was a hill. It said \"oh, that's nice and cool, thank you\". So polite. It's lying down now. I still go around."))
 	return l
 
 

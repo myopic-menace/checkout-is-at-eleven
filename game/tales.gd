@@ -3,6 +3,8 @@ class_name Tales
 
 ## The ones that are really about something else. They're only for people who are in the story.
 
+## The same ones, once it's all over and what they were about has happened. By where they come in ALL.
+const AFTER := {13: ["Cal's asleep on the log. Cal starts talking anyway.", ["Cal", "...zzz... there was a road... it had a big fella on it... zzz..."], ["Cal", "...he stopped at all the crossings... looked both ways... there were no cars... zzz..."], ["You", "Did he get there, Cal?"], ["Cal", "...scoot... zzz... that's what he said... scoot over..."]]}
 const ALL := [
 	["The logs settle. Somebody clears their throat.", ["Lou", "First winter I was ranger, a man came down off the north mesa in his socks. Said he'd taken his boots off at the top so as not to wake anybody."], ["Lou", "I said, wake who? And he looked at me as if I was the one in socks."], ["Lou", "I've done it myself, since. You feel better for it."]],
 	["Pim's holding a flashlight under a very serious chin. It isn't switched on.", ["Pim", "This is a true story. There was a goose. And it checked in."], ["You", "To the motel?"], ["Pim", "Room 6. It paid in cash. And in the morning the bed was made. And there was a tip."], ["Pim", "Nobody's ever found out who the goose was."], ["Doris", "It was a lovely goose."]],

@@ -166,7 +166,7 @@ func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}
 func chats(v: int) -> Array:
 	var l := ["There's a sprinkler by the lobby. I can hear it. It's going around. It's coming around again.", "I like it here. It never rains. Do you think it's going to rain? That one looks like it means something."]
 	if v > 1: l.append("Aldo came by with his cloud. We didn't speak. We both knew.")
-	if v > 2: l = ["Stand under me! It's shady! I do shade! I never even knew I did shade!", "Dotty had her lunch under me. She said it was like eating in a cathedral.", "It rained a bit on the north road. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He hadn't moved all night, so as not to wake them. I thought, oh, he's one of us."]
+	if v > 2: l = ["Stand under me! It's shady! I do shade! I never even knew I did shade!", "Dotty had her lunch under me. She said it was like eating in a cathedral.", ("It rained a bit on the north road. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He hadn't moved all night, so as not to wake them. I thought, oh, he's one of us." if G.day < Days.DONE else "It rained a bit on the north road, a while back. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He hadn't moved all night, so as not to wake them. He's in bed now, they tell me. I did offer.")]
 	return l
 
 

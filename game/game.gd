@@ -58,7 +58,9 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing and robot == null and not OS.get_cmdline_user_args().has("--window"):
 		pause()
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if playing and busy == 0: _keep()
+		if playing and busy == 0:
+			story.rounds.bell.leaving()
+			_keep()
 		leave()
 
 

@@ -1077,6 +1077,13 @@ func games() -> void:
 	await press(JOY_BUTTON_DPAD_UP)
 	await press(JOY_BUTTON_A)
 	check(tucked.n == 0 and tucked.tries == 2, "a bed that's being made for you takes no help")
+	for x: float in [0.4, 0.8, 1.0, 0.9, 0.0]: # pushed the once, and let go
+		var push := InputEventJoypadMotion.new()
+		push.axis = JOY_AXIS_LEFT_X
+		push.axis_value = x
+		Input.parse_input_event(push)
+		await frames(3)
+	check(tucked.tries == 3, "not from the stick, either, and they say so (%d)" % tucked.tries)
 	for i in 1200:
 		if tucked.ended: break
 		await frames(1)
@@ -2099,6 +2106,16 @@ func motel() -> void:
 	await pick("Leave this job")
 	await frames(40)
 	check(g.story.now.id == "rest" and page() == null and g.busy == 0 and not g.story.rounds.trouble.on(), "and so can any errand, from the pause menu")
+	G.flags["trouble"] = {"k": "plates", "seed": 3, "day": g.story.rounds.season.rested(), "done": false, "by": "Bev"}
+	G.flags["fixing"] = true
+	var folk: Variant = g.story.town.p # as it is when a saved game's opened: the errand's there before the town is
+	g.story.town.p = null
+	g.story.rounds.trouble.add_steps()
+	g.story.town.p = folk
+	check(g.story.steps[g.story.index["o_0"]].at == "@Bev", "an errand's still for whoever asked, when you come back to it")
+	g.story.rounds.loose.drop_steps()
+	G.flags.erase("trouble")
+	G.flags.erase("fixing")
 
 
 func s_(id: String) -> Variant: return g.place.things.get(id)

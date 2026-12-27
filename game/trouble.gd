@@ -94,6 +94,7 @@ func deal() -> void:
 
 
 func who() -> String:
+	if on() and now().has("by"): return now().by # whoever you said yes to, also before there's a town to find them in
 	var w: String = ALL[now().k][0]
 	if s.town.p and s.town.p.folk.has(w) and r.loose._of(w).is_empty(): return w
 	return "Maureen"
@@ -120,6 +121,7 @@ func chat(w: String) -> bool:
 	var card: Array = now().get("folk", [])
 	await g.talk([[w, said]])
 	if await g.ask("You", "It'd only take a few minutes.", ["Leave it with me.", "Not just now."], 1) == 1: return true
+	now()["by"] = w
 	G.flags["fixing"] = true
 	G.flags.erase("stood")
 	for them: String in card + [w]: r.loose.hold(them)

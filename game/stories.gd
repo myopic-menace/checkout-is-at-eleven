@@ -248,7 +248,7 @@ const PS := {
 	"gameshow": [2, ["P.S. She says \"I was not appalled\" to all the customers now.", "P.S. She wrote back. \"Dear Sir, I noticed too.\"", "P.S. It's six words if you count \"Burt\". I left it in."]],
 	"roller": [1, ["P.S. I put it all on the page. There wasn't room for the number.", "P.S. It was a good sad again. I had seconds.", "P.S. I told him about \"nice\". He's taken it off the menu."]],
 	"tull": [1, ["P.S. I had a cold last week. I hope he didn't worry.", "P.S. I've put his age on the envelope, and crossed it out, and put it up by forty.", "P.S. I tapped on the mailbox, once it was in. Just the twice."]],
-	"duchess": [1, ["P.S. One simply opens it. I've been opening everything.", "P.S. Salt, then vinegar. I had it stitched on a cushion.", "P.S. I have a friend. I stole a chip from him. He's the gardener. He was delighted."]],
+	"duchess": [1, ["P.S. One simply opens it. I've been opening everything.", "P.S. Salt, then vinegar. I had it stitched on a cushion.", "P.S. I have a friend. I swiped a fry from him. He's the gardener. He was delighted."]],
 	"small": [2, ["P.S. The gentleman from Hull has the one with the window. He's in there now, having it.", "P.S. I kept the blue one. Somebody's snoring on the other side of the wall. It's bliss.", "P.S. We got the tram. The mouse drives."]],
 	"nobody": [2, ["P.S. I've got two socks. They don't match. I'm told that's how you know.", "P.S. I'm tired most evenings now. It's wonderful.", "P.S. I had a slice of the other cake. You'd have liked that one too."]],
 	"door": [2, ["P.S. THERE IS SAND ON THE VACUUM.", "P.S. THE SWING SQUEAKS. I PUT THAT IN. SHE'D HAVE MISSED IT.", "P.S. IF YOU'RE SHORT OF A TOWEL, THAT WAS US."]],
