@@ -133,7 +133,7 @@ func build() -> Place:
 	p.put("lawnchair", CHAIR.x, CHAIR.z, 0, {}, {"id": "calschair", "name": "A folding chair", "solid": true, "look": "It's a nice chair. It's got somebody's shape in it."}) # Cal's, since June. And nothing on the wall between 10 and 12
 	p.put("busstop", 8.0, 45.8, 180, {}, {"id": "busstop", "name": "Bus stop", "look": "Every bus says YAWNING GAP on the front. Coming and going."})
 	p.put("d_stand", 44.0, 46.4, 180, {}, {"solid": true}); p.put("d_pillow", 37.0, 48.0, 180, {}, {"id": "bigpillow", "name": "World's largest pillow", "look": "WORLD'S LARGEST PILLOW, it says. Somebody has written \"known\" in between, very small."})
-	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}, {"solid": true}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "Look out", "look": "Ten cents. The mesas, close to. There's a goat up there. He looks as if he knows something."})
+	add("sign", 86.0, 46.0, 0, {"t": "RANGER", "w": 2.0, "h": 0.75}, {"solid": true}); p.put("d_bench", 87.6, 47.4, 200, {}, {"solid": true}); add("binoculars", 91.0, 33.0, 90, {}, {"id": "look", "name": "The binoculars", "look": "Ten cents. The mesas, close to. There's a goat up there. He looks as if he knows something."})
 	for i in 33:
 		if absf(1.5 + i * 2.4 - 41) > 3.4: _rails.append(p.put("rail", 92.2, 1.5 + i * 2.4, 90))
 	for i in 3: p.put("crate", 91.6, 39.0 + i * 1.9, 0, {}, {"solid": true})
@@ -470,6 +470,7 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	s.between.mark()
 	s.hem.settle()
 	s.nods.settle()
+	s.sitting.settle(p)
 	s.cats.settle()
 	strolls.after(was)
 

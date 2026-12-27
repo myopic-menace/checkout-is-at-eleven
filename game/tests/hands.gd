@@ -125,6 +125,7 @@ func _ready() -> void:
 		finds,
 		games,
 		howto,
+		seats,
 		twists,
 		others,
 		cart,
@@ -656,6 +657,44 @@ func others() -> void:
 		await frames(1)
 	await frames(120)
 	check(slips == 0 and score[0] == 1.0 and tunes[5].slice(0, 3) == tunes[3] and tunes[5].slice(0, 4) == tunes[4], "a tune can grow, and it's the same one")
+
+
+## Anything that looks as if you could sit on it.
+func seats() -> void:
+	var p: Place = g.place
+	var l: Array = p.things.keys().filter(Sitting.seat)
+	check(l.size() >= 20, "there are seats all over town (%d)" % l.size())
+	var stuck := []
+	for id: String in l:
+		if not p.things.has(id) or not p.things[id].node.is_visible_in_tree(): continue
+		var n: Node3D = p.things[id].node
+		var kind: String = n.get_meta("kind")
+		var found := false
+		for k in 8:
+			var at := p.nearest_free(n.position + Vector3.FORWARD.rotated(Vector3.UP, k * TAU / 8) * 0.9)
+			g.put_you(at)
+			g.you.turn(atan2(n.position.x - at.x, n.position.z - at.z), true)
+			await frames(6)
+			if g.near == id:
+				found = true
+				break
+		if not found and p.folk.values().any(func(f: Person) -> bool: return f.position.distance_to(n.position) < 2.5): continue # whoever's beside it comes first
+		if not found:
+			stuck.append([kind, id, n.position])
+			continue
+		var before := g.you.position
+		await press(JOY_BUTTON_A)
+		await frames(200 if kind == "slide" else 40)
+		if p.things[id].look != "":
+			await read_on()
+			continue
+		if kind != "slide" and (g.you.pose != "sit" or g.story.sitting.on != id or g.busy != 0): stuck.append(["didn't sit", kind, id])
+		stick(Vector2(1, 0))
+		await frames(30)
+		stick(Vector2.ZERO)
+		await frames(4)
+		if g.you.pose == "sit" or g.story.sitting.on != "" or g.you.position.distance_to(before) > 4.5 or p.hits(g.you.position, 0.2): stuck.append(["didn't get up", kind, id, before, g.you.position])
+	check(stuck.is_empty(), "you can sit on every one of them, and get up again %s" % [stuck])
 
 
 ## How a game's played: on a card before the first go, if it takes more than a line, and in the pause menu after that.

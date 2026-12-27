@@ -1087,7 +1087,7 @@ func _nobody_left(dt: float) -> void:
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
 const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "The yellow arrow points to where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
 	["tool", 14.0, "{tool} uses the tool you're holding, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} switch tools"], ["map", 14.0, "{map} for the map: who wants you, and how far off they are"],
-	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["follow", 10.0, "{bag}, then Notes, to pick what the yellow arrow follows"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
+	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["aside", 12.0, "The pink arrow is something else you could do. It'll keep"], ["follow", 10.0, "{bag}, then Notes, to pick what the yellow arrow follows"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0
 var _told := {} # how long each has been up
@@ -1126,7 +1126,7 @@ func _teach(dt: float) -> String:
 
 func _would_help(tip_: String) -> bool:
 	if tip_ == "facts": return near == "" and G.did("told_tool") and story.now.has("at") and place.bright
-	if tip_ in ["pink", "follow"] and not UI.arrowed(): return false
+	if tip_ in ["aside", "follow"] and not UI.arrowed(): return false
 	match tip_:
 		"walk", "run": return G.day == 1
 		"ride": return G.did("told_run") and cart.visible and ride.may() and you.speed > 2.0
@@ -1136,8 +1136,8 @@ func _would_help(tip_: String) -> bool:
 		"tool": return tool_id() != "" and place.bright and near != "" and story.now.has("tool")
 		"swap": return tools().size() > 1 and place.bright
 		"map": return G.place == "town" and G.did("tool_vacuum") and not story.now.has("live")
-		"pink": return G.place == "town" and Keeps.LOST.keys().any(func(k: String) -> bool: return G.has(k))
-		"follow": return G.did("told_pink") and G.place == "town" and not story.town.jobs().is_empty() and not G.flags.has("follow")
+		"aside": return G.place == "town" and not ui.extra.is_empty() and G.did("told_arrow")
+		"follow": return G.did("told_aside") and G.place == "town" and not story.town.jobs().is_empty() and not G.flags.has("follow")
 		"zoom": return G.seconds > 420.0
 	return false
 
@@ -1159,7 +1159,7 @@ func _carry(dt: float) -> void:
 		if f > _y: Sound.play("boot", -16.0, 1.3)
 	_hop = maxf(0.0, _hop - dt * 4.0)
 	if jump <= 0.0 or busy == 0: _y = move_toward(_y, f, dt * maxf(4.0, absf(f - _y) * 9.0))
-	you.position.y = _y + jump + sin(_hop * PI) * 0.22 + (ride_y if riding else ride.up)
+	you.position.y = _y + jump + sin(_hop * PI) * 0.22 + (ride_y if riding else ride.up) + story.sitting.up
 	if riding:
 		riding.position = Vector3(you.position.x, _y + absf(sin(Time.get_ticks_msec() * 0.012)) * 0.25 * clampf(you.speed / 6.0, 0, 1), you.position.z)
 		riding.rotation.y = lerp_angle(riding.rotation.y, you.rotation.y, minf(1.0, dt * 10.0))
@@ -1185,6 +1185,10 @@ func leaning() -> Vector2:
 
 func _move(dt: float) -> void:
 	var s := Controls.stick() * steer
+	story.sitting.tick()
+	if story.sitting.on != "" and (s.length() > 0.1 or not route.is_empty()):
+		story.sitting.off()
+		return
 	if _led and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		_led = false
 		if _leading: route = PackedVector3Array() # let go, and you stop. A click walks all the way
@@ -1317,6 +1321,8 @@ func _reach(dt := 0.0) -> void:
 		var jobs: Array = story.town.errands_now() if G.place == "town" else []
 		for id: String in place.things:
 			var d := _in_reach(id)
+			if d < 90.0 and Sitting.seat(id): d += 40.0 # a seat's only if there's nothing better
+			elif d < 90.0 and id == "pool": d += 45.0 # it's all along behind the lawn chairs
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
 			elif d < 90.0 and id in jobs: d -= 2.0 # and then the pink ones
 			if id == was: d -= 0.12 # and it doesn't flicker between two of them
