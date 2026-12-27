@@ -201,8 +201,29 @@ func _words(_id: String) -> void:
 	var i := await g.ask("Otis", "It'll only want the one. What do we say?", WORDS.map(func(q: Array) -> String: return q[1]))
 	G.flags["words"] = i
 	await g.talk([["Otis", "..."], ["Otis", ["That's it. That's the whole thing. That'd do for nearly anybody.", "I'd like that. I'd like somebody to come in the door and say that to ME.", "\"Morning.\" You'd just say it as if it was any morning. Yes. Yes."][i]], ["Otis", "You'd better have a run at it, though. On somebody. Hang on. I'll be it."],
-		"He gets up on the desk, and he pulls the tablecloth over his head, and he makes himself as large as he can. It's mostly elbows.", ["Otis", "...i'm late... i've missed all of it... i've only gone and missed all of it..."], ["You", WORDS[i][1]], "The tablecloth doesn't say anything. It's shaking a bit.", ["You", "Otis?"], ["Otis", "It's dusty under here."], ["Otis", "..."], ["Otis", "It works."],
+		_under_it.bind(true), "He gets up on the desk, and he pulls the tablecloth over his head, and he makes himself as large as he can. It's mostly elbows.", ["Otis", "...i'm late... i've missed all of it... i've only gone and missed all of it..."], ["You", WORDS[i][1]], "The tablecloth doesn't say anything. It's shaking a bit.", ["You", "Otis?"], ["Otis", "It's dusty under here."], _under_it.bind(false), ["Otis", "..."], ["Otis", "It works."],
 		"He pins it up under the ceiling, where it can be seen from bed."])
+
+
+## Up on the desk, being as large as he can.
+func _under_it(yes: bool) -> void:
+	var f: Person = s.town.p.folk.get("Otis")
+	if f == null: return
+	s.town.p.remove("cloth")
+	f.pose = "ground" if yes else "stand"
+	if yes and not f.has_meta("desk"):
+		f.set_meta("desk", f.position)
+		f.position = Vector3(58.2, 0.95, 12.3)
+		s.town.add("sheetghost", 58.2, 12.45, 0, {}, {"id": "cloth", "name": "The tablecloth", "free": true, "y": 0.95})
+		var cloth: Node3D = s.town.p.things["cloth"].node
+		cloth.scale = Vector3(1.15, 1.7, 1.35)
+		var shake := cloth.create_tween().set_loops()
+		shake.tween_property(cloth, "rotation:z", 0.03, 0.09)
+		shake.tween_property(cloth, "rotation:z", -0.03, 0.09)
+		s.town.p.things["cloth"].use = false
+	elif not yes and f.has_meta("desk"):
+		f.position = f.get_meta("desk")
+		f.remove_meta("desk")
 
 
 func _hall13(_id: String) -> void:

@@ -5,7 +5,7 @@ extends Node3D
 var look := {}
 var alien := false
 var seat := 0.0 # how high up they are, when they've dropped off in a chair
-var pose := "stand" # stand sit lie float panic cower point hold cheer bored asleep type carry
+var pose := "stand" # stand sit lie float panic cower point hold cheer bored asleep type carry listen bow
 var speed := 0.0 # metres a second, for the legs
 var sneaking := false
 var talking := 0.0
@@ -603,6 +603,16 @@ func _process(dt: float) -> void:
 			l0 = Vector3(-1.75, 0, -0.16); l1 = Vector3(-1.62, 0, 0.16); s0 = Vector3(0.75, 0, 0); s1 = Vector3(0.5, 0, 0)
 			tor.x = 0.12
 			a0 = Vector3(-0.75, 0, 0.12); a1 = Vector3(-0.75, 0, -0.12); f0.x = -0.35; f1.x = -0.35
+		"listen": # down on their knees, with one ear on the floor
+			hip.y = 0.5 if not alien else 0.3
+			l0 = Vector3(0.12, 0, -0.1); l1 = Vector3(0.12, 0, 0.1); s0 = Vector3(1.5, 0, 0); s1 = Vector3(1.5, 0, 0)
+			tor = Vector3(1.75, 0, 0.08); head = Vector3(-0.1, 1.2, 0.15)
+			a0 = Vector3(-1.7, 0, -0.5); a1 = Vector3(-1.7, 0, 0.5); f0.x = -0.7; f1.x = -0.7
+		"bow": # and up again, and another one
+			var down := clampf(sin(_t * 1.5) * 1.6 + 0.4, 0.0, 1.0)
+			tor.x = down * 1.15; head.x = down * 0.35
+			a0 = Vector3(-down * 1.2, 0, 0.35 * down); a1 = Vector3(0.3 * down, 0, 0.9 * down); f0.x = -1.2 * down
+			l0.x = -tor.x * 0.12; l1.x = l0.x
 		"cower":
 			hip.y -= 0.3 if not alien else 0.08
 			tor.x = 0.7

@@ -283,6 +283,7 @@ func people() -> void:
 		G.step_id = now.id
 	if n == 0: G.step_id = steps[1].id
 	town.settle()
+	for who: String in fixup.crew: town.company.come(who)
 	now = was
 	G.step_id = id
 
