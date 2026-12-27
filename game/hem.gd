@@ -138,9 +138,16 @@ func _four(p: Place) -> void:
 	p.put("rug", 37.4, 63.8, 0, {}, {"free": true})
 	_thing(p, "armchair", 37.4, 62.2, 0, "fourchair", "A chair", "There's only the one. It's facing the door.", {"c": "8a6a9a"})
 	_thing(p, "table", 35.2, 63.4, 0, "fourtable", "A table", TABLE[0])
+	_lay(p, 2)
+
+
+func _lay(p: Place, many: int) -> void:
+	if is_instance_valid(_laid): _laid.queue_free()
+	_laid = p.put("j_laid", 35.2, 63.4, 0, {"n": many}, {"y": 0.79, "free": true})
 
 
 var _porch: Node3D # No. 4's
+var _laid: Node3D
 var _lit := false
 
 func _light(p: Place) -> void:
@@ -178,6 +185,7 @@ func settle() -> void:
 		s.town.add("j_hooks", 38.8, TOP + 0.08, 0, {"n": many}, {"id": "fourhook", "name": "The coat hooks", "look": HOOKS[many], "free": true})
 		p.things["fourhook"].many = many
 		p.things["fourtable"].look = TABLE[mini(many, 1)]
+		_lay(p, 2 + mini(many, 2))
 	var l: Array = _mats().at()
 	for i in MATS.size():
 		var o := {"bare": true} if l[i] < 0 else {"t": MATS[l[i]][2] if l[i] != 3 else _mats().words(), "c": MATS[l[i]][3]}

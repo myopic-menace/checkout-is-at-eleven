@@ -62,7 +62,11 @@ static func _build(r: Real, m: Mini) -> void:
 	match way:
 		"pair":
 			r.who("You", Vector3(-side.x, y, side.z - 0.35), -90, "hold")
-			r.who(m.o.get("who", ""), Vector3(side.x, y, side.z - 0.35), 90, "hold")
+			var who: String = m.o.get("who", "")
+			var there := Vector3(side.x, y, side.z - 0.35)
+			if r.who(who, there, 90, "hold") == null and Cast.THINGS.has(who): # the sort that isn't a person
+				var f: Array = Cast.THINGS[who]
+				r.prop(f[0], there, 45, f[3] if f.size() > 3 else {}, minf(1.0, 1.7 / float(f[2])))
 		"lumps", "chase", "sweep": r.parts["hand"] = _hand(r)
 		"all": pass
 		_:
@@ -86,7 +90,7 @@ static func _hand(r: Real) -> MeshInstance3D:
 	k.soft(Vector3(0, 0, 0), Vector3(0.21, 0.08, 0.2), 0.035, skin)
 	for i in 4: k.bar(Vector3(-0.075 + i * 0.05, 0, -0.08), Vector3(-0.095 + i * 0.063, -0.01, -0.21 + absf(i - 1.5) * 0.02), 0.024, skin.darkened(0.04 + (i % 2) * 0.05))
 	k.bar(Vector3(0.08, 0, 0.03), Vector3(0.17, 0, -0.06), 0.026, skin.darkened(0.06))
-	k.bar(Vector3(0, 0.01, 0.08), Vector3(0.05, 0.1, 0.26), 0.05, skin).bar(Vector3(0.04, 0.09, 0.22), Vector3(0.36, 0.5, 1.1), 0.075, Color(str(G.looks.get("top", "2f8a80"))), 15, 0, 8, 0.1).ball(Vector3(0.36, 0.5, 1.1), Vector3(0.1, 0.1, 0.1), Color(str(G.looks.get("top", "2f8a80"))), 15)
+	k.bar(Vector3(0, 0.01, 0.08), Vector3(0.05, 0.1, 0.26), 0.05, skin).bar(Vector3(0.04, 0.09, 0.22), Vector3(1.64, 2.14, 4.62), 0.075, Color(str(G.looks.get("top", "2f8a80"))), 15, 0, 8, 0.11) # and off the page
 	return r.add(k, "hand")
 
 

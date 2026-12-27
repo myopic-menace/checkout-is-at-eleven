@@ -104,7 +104,7 @@ func _hidden(p: Place, t: Dictionary, stand: Vector3, near: Dictionary, whose: D
 				if q[0] == node or node and node.is_ancestor_of(q[0]) or not (q[1] as AABB).intersects_ray(at, LOOK): continue
 				if (q[1] as AABB).grow(0.02).has_point(at) and not whose.has(q[0]): continue # it's part of that
 				var hit := _meets(q[0], at)
-				if hit == Vector3.INF or whose.has(q[0]) and _left_out(p, whose[q[0]], hit, stand): continue
+				if hit == Vector3.INF or whose.has(q[0]) and _left_out(p, whose[q[0]], hit, stand, t.at): continue
 				if whose.has(q[0]) and _front(p._parts[whose[q[0]]][2], t.at): continue
 				gone += 1
 				by = "%s%s" % [q[0].get_meta("kind", q[0].get_parent().get_meta("kind", "a wall or a roof")), " of " + str(whose[q[0]]) if whose.has(q[0]) else ""]
@@ -138,10 +138,10 @@ func _meets(q: MeshInstance3D, at: Vector3) -> Vector3:
 
 
 ## What in_the_way() in world.gdshaderinc does, for one spot on a building.
-func _left_out(p: Place, id: String, hit: Vector3, stand: Vector3) -> bool:
+func _left_out(p: Place, id: String, hit: Vector3, stand: Vector3, at: Vector3) -> bool:
 	if _as_it_was: return false
 	var r: Rect2 = p._parts[id][2]
 	var side := minf(hit.x - r.position.x, hit.z - r.position.y) / 1.1316 # metres down
 	if side + 0.15 >= hit.y: return false
 	if side * 1.6 < -0.3 and hit.y < 1.0: return false
-	return Place._behind_it(r, stand)
+	return Place._behind_it(r, stand) and (Place.covers(r, stand, 0.8) or Place.covers(r, at, 0.1))

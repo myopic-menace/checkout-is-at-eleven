@@ -67,6 +67,13 @@ static func build(kind: String, m: Kit.Mesher, o: Dictionary) -> bool:
 				var col := Color(o.get("c", "c8b898"))
 				m.box(v(0, 0.02, 0), v(1.1, 0.04, 0.68), col.darkened(0.35), 16).box(v(0, 0.03, 0), v(1.0, 0.04, 0.58), col, 16)
 				for i in words.size(): m.say(v(0, 0.056, (i - (words.size() - 1) / 2.0) * 0.19), v(-90, 0, 0), words[i], minf(0.17, 1.55 / maxf(1, words[i].length())), Color("2a1c14"))
+		"j_laid": # n: how many it's laid for
+			m.size = v(0, 0, 0)
+			for i in n:
+				var x := (i % 2 - 0.5) * 0.8
+				var z := 0.0 if n < 3 else (i / 2 - 0.5) * 0.46
+				m.cyl(v(x, 0, z), 0.11, 0.17, 0.025, WHITE, 0, 0, 18).cyl(v(x, 0.026, z), 0.11, 0.11, 0.006, Color("7ab0b8"), 0, 0, 16)
+				for q: float in [-0.23, 0.23]: m.box(v(x + q, 0.01, z), v(0.025, 0.012, 0.24), Color("c8d0d8"), 0, 0.1)
 		"j_hooks": # n: how many people have been in, and left something
 			m.size = v(0, 0, 0)
 			m.box(v(0, 1.62, 0.03), v(0.9, 0.12, 0.05), Color("8a5a34"), 1)
