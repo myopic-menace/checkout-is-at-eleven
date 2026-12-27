@@ -73,6 +73,17 @@ func build() -> void:
 	_pace = 9.0
 
 
+const HERE := Vector3(13.0, 0, 25.4)
+var _stop: Node3D
+
+
+## Her stop. It comes along from up ahead, or it's there already.
+func _halt(x: float) -> Node3D:
+	_stop = add("d_halt", x, HERE.z, 0)
+	_stop.position.y = 0.0
+	return _stop
+
+
 func after(id: String) -> void:
 	match id:
 		"train_lamps":
@@ -84,6 +95,7 @@ func after(id: String) -> void:
 		"train_jumped": being("The Eleventh Sheep", 10.4, 21.6, 60, 1.0)
 		"train_count":
 			_pace = 0.0
+			if not is_instance_valid(_stop): _halt(HERE.x)
 			_line_up(26.6, 2.0)
 			being("The Eleventh Sheep", 13.4, 22.0, 20, 1.0)
 			node("bed").visible = true
@@ -331,7 +343,8 @@ func _count(_id: String) -> void:
 	var t := g.create_tween()
 	t.tween_property(self, "_pace", 0.0, 1.4 if g.robot == null else 0.01)
 	g.stage.shake = 0.6
-	await g.talk(["That's how somebody jumps who's been practicing since the beginning of time.", "And the train slows down, and sighs, and stops.", ["Dotty", "Which stop is it? Don't tell me. I'm going to look."], "There's a platform, a bench and a lamp. The sign says HERE.", ["Dotty", "Well, I've been asleep right through it. For fifty years."], ["Dotty", "Would you make up the bunk, dear? I won't be needing it. But that lamb's been on since the dawn of time."]])
+	slide(_halt(30.0), HERE, 1.4)
+	await g.talk(["That's how somebody jumps who's been practicing since the beginning of time.", "And the train slows down, and sighs, and stops.", ["Dotty", "Which stop is it? Don't tell me. I'm going to look."], func() -> void: g.cam(HERE + Vector3(0, 0.6, -1.0), 11.0), "There's a platform, a bench and a lamp. The sign says HERE.", ["Dotty", "Well, I've been asleep right through it. For fifty years."], ["Dotty", "Would you make up the bunk, dear? I won't be needing it. But that lamb's been on since the dawn of time."]])
 
 
 ## The one everybody's been waiting for, the sheep most of all. The hat hasn't been told.

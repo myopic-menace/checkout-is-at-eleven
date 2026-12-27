@@ -762,7 +762,7 @@ func _point(at: Vector3, col: Color) -> void:
 	var p := stage.to_screen(at)
 	var r := Rect2(Vector2(70, 90), size - Vector2(140, 170))
 	var t := Time.get_ticks_msec() / 1000.0
-	if r.has_point(p):
+	if r.has_point(p) and not (goal_box.visible and goal_box.get_rect().grow(16.0).has_point(p - Vector2(0, 14))):
 		var y := p.y - 14 + sin(t * 4.0) * 5.0
 		var tri := PackedVector2Array([Vector2(p.x - 11, y - 14), Vector2(p.x + 11, y - 14), Vector2(p.x, y)])
 		_arrow.draw_colored_polygon(tri, col)

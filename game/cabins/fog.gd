@@ -2,6 +2,7 @@ class_name StayFog
 extends Cabin
 ## Cabin B, on alternate stays. Mrs. Fog. She only comes in for the lights.
 
+const RIDERS := {0: ["d_mitten", {"face": 1}, 0.55], 1: ["d_clerk", {}, 0.45], 3: ["d_littlemoon", {}, 0.5]} # by boat. The other one's just out
 const BOATS := [Vector2(20, 24), Vector2(38, 12), Vector2(62, 18), Vector2(74, 34)]
 const HORNS := [Vector2(14, 34), Vector2(48, 22), Vector2(72, 24)]
 const HOUSES := [Vector2(20, 52), Vector2(38, 54), Vector2(66, 52)]
@@ -41,7 +42,8 @@ func build() -> void:
 	for i in 3: add("m_jetty", [12.0, 46.0, 76.0][i], 38.6, 90, {"w": 7.0})
 	add("m_ferry", 54.0, 32.0, 20, {}, {"id": "ferry", "name": "The ferry", "solid": true, "look": "It's got its eyes shut. It says it isn't lost. It says it's having a think."})
 	for i in 4:
-		if ch == 0: add("d_paperboat", BOATS[i].x, BOATS[i].y, i * 80, {}, {"id": "boat%d" % i, "name": "A small boat", "free": true, "s": 1.7})
+		if ch == 0: add("d_paperboat", BOATS[i].x, BOATS[i].y, [30, 60, 45, 35][i], {}, {"id": "boat%d" % i, "name": "A small boat", "free": true, "s": 1.7})
+		if ch == 0 and RIDERS.has(i): _aboard(node("boat%d" % i), RIDERS[i])
 		else: add("d_paperboat", [24.0, 30.0, 64.0, 69.0][i], 39.0, i * 80, {}, {"s": 1.5})
 	for i in 3:
 		add("m_horn", HORNS[i].x, HORNS[i].y, [40, 0, -40][i], {"c": ["e8a03a", "d8584e", "50b0a0"][i]}, {"id": "horn%d" % i, "name": "A foghorn", "solid": true, "s": 1.4, "look": "It's pointed right at her."})
@@ -112,11 +114,26 @@ func _hello(_id: String) -> void:
 		["You", "Why do you come, then?"], ["Mrs. Fog", "..."], ["Mrs. Fog", "Would you find the little boats for me, dear? There's four. I've got them somewhere. I'd never forgive myself."]])
 
 
+func _aboard(boat: Node3D, q: Array) -> void:
+	var n := Kit.prop(q[0], q[1])
+	n.scale = Vector3.ONE * q[2]
+	n.position = Vector3(-0.6, 0.25 if q[0] != "d_littlemoon" else 0.5, 0.1)
+	n.rotation.y = PI / 4 - boat.rotation.y
+	for l: Light3D in n.find_children("*", "Light3D", true, false): l.light_energy *= 0.25 # it's white paper
+	boat.add_child(n)
+
+
 func _boat(id: String) -> void:
 	Sound.play("splash", -8.0)
-	put_right("boats:" + id)
+	var boat := node(id)
+	var in_the_way := _puffs.filter(func(q: Variant) -> bool: return is_instance_valid(q) and flat(q.position - boat.position).length() < 12.0)
+	for q: Node3D in in_the_way: grow(q, 0.05, 0.6) # it thins, for as long as it takes to see who's in there
+	slide(boat, boat.position + Vector3(1.5, 0, -1.1), 0.8) # out from behind you
+	await g.wait(0.6)
 	await g.talk({"boat0": [["The Left Mitten", "Is that land? It's very woolly."], "You point it at the lamps, and give it a push."], "boat1": [["The Clerk", "I have been going around this buoy since Monday. I've filled in a form about it. I gave it to the buoy."]], "boat2": ["There's nobody in this one. It's just having a lovely time.", "You turn it around anyway. It sulks, and goes."],
 		"boat3": [["The Moon", "I only came down to see where everybody'd gone."], ["You", "There's fog."], ["The Moon", "Oh, is that who that is? She's lovely. She tucks me in."]]}[id])
+	put_right("boats:" + id)
+	for q: Node3D in in_the_way: if is_instance_valid(q): grow(q, 1.6, 2.0)
 
 
 func _ask(_id: String) -> void:
@@ -145,7 +162,9 @@ func _tune(_id: String) -> void:
 func _come_in(_id: String) -> void:
 	await g.talk([["Mrs. Fog", "Was that... who was that to?"], ["You", "You. It's what they say now."], ["Mrs. Fog", "..."]])
 	Sound.play("honk", -10.0, 0.75)
-	await g.talk(["\"GOOOOOD EEEEEVENING.\"", ["Mrs. Fog", "Good evening! Good evening, dears! What a lovely tone you've got!"], "She comes right in, over the wall and up the steps. And all along the front, one after another, somebody opens their curtains, to see who's being spoken to so nicely."])
+	await g.talk(["\"GOOOOOD EEEEEVENING.\"", ["Mrs. Fog", "Good evening! Good evening, dears! What a lovely tone you've got!"]])
+	slide(node("@Mrs. Fog"), Vector3(34.6, 0, 51.0), 3.0)
+	await g.talk(["She comes right in, over the wall and up the steps. And all along the front, one after another, somebody opens their curtains, to see who's being spoken to so nicely."])
 
 
 func _hello2(_id: String) -> void:
@@ -179,7 +198,7 @@ func bye() -> Array:
 func chats(v: int) -> Array:
 	var l := ["Don't mind me, dear. I'm only passing over.", "Is it my fault the bus is late? It usually is. I do say sorry to it."]
 	if v > 1: l.append("I came in past the edge this morning, and that nice ranger said \"good evening\". It was ten to seven. I didn't correct her.")
-	if v > 2: l.append("I went around somebody on the way here. It took me nearly all night. I thought it was a hill. It said \"oh, that's nice and cool, thank you\". So polite. Going your way, I think.")
+	if v > 2: l.append(("I went around somebody on the way here. It took me nearly all night. I thought it was a hill. It said \"oh, that's nice and cool, thank you\". So polite. Going your way, I think." if G.day < Days.DONE else "I went around somebody on the way here. It took me nearly all night. I thought it was a hill. It said \"oh, that's nice and cool, thank you\". So polite. It's lying down now. I still go around."))
 	return l
 
 

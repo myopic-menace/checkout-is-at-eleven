@@ -197,8 +197,8 @@ func _line(id: String) -> void:
 	park(s.town.p.nearest_free(SPOTS[id] + Vector3(4.6, 0, -1.6)), 90)
 	g.cam(SPOTS[id] + Vector3(1.5, 0, 0.9), 7.5)
 	await g.ui.fade(0.0, 0.25)
-	await g.talk([["Burt", "Back of the line's back there."], ["You", "For the rock?"], ["June", "Shh. There are people reading."], "There's a brass plate on two posts. It wasn't here yesterday. It says %s." % words[0], ["Walt", "%s. %s. I've walked past that every day of my life." % [words[1], words[2]]],
-		["You", "I made that up."], ["Burt", "Did you now."], ["You", "Yesterday. For the tour."], ["Burt", "It's in brass. Look at it. They don't put made-up things in brass. It's too heavy."],
+	await g.talk([["Burt", "Back of the line's back there."], ["You", "For the rock?"], ["June", "Shh. There are people reading."], "There's a brass plate on two posts. It's new. It says %s." % words[0], ["Walt", "%s. %s. I've walked past that every day of my life." % [words[1], words[2]]],
+		["You", "I made that up."], ["Burt", "Did you now."], ["You", "For the tour."], ["Burt", "It's in brass. Look at it. They don't put made-up things in brass. It's too heavy."],
 		["June", "It's in the guidebook, too. Wendell's sent forty copies. \"A town that has everything, and doesn't mention it.\""], ["You", "And the hills? I told him about the hills."], "June finds the page. It's a short one.", ["June", "\"TWO HILLS. They are hills. The guide will try to tell you otherwise. The guide has a wonderful sense of humor.\""]])
 	Sound.play("honk", -12.0)
 	await g.talk([["Gil", "MAKE ROOM! There's forty on this one! Who's got the flag? Who's got my flag?"], ["Burt", "There's a trick to it. I'll show them. You stand here, and you squint, and you can see where it's been thinking."], "It isn't on the plate, that part. You never said it. You look at the rock.", "You squint."])

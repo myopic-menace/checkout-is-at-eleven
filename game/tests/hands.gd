@@ -743,6 +743,18 @@ func little() -> void:
 	G.flags["tales"] = 3 # that's how many have been told by the fire, and it's nothing to do with this
 	var tale: Array = After2.TALE["Walt"]
 	check(After.lines("Walt") == tale.slice(0, 2), "nine days after, Walt's story's still at the beginning")
+	var as_was: Variant = G.flags.get("favors", {}).duplicate(true)
+	G.flags.erase("favors")
+	check(After._as_it_went("Walt") == After.TALK["Walt"] and not After._as_it_went("Sol").any(func(l: String) -> bool: return "camera" in l), "nobody's sold what they're still looking for")
+	G.flags["favors"] = {"chair": {"n": 8}, "sol": {"n": 4}}
+	check(not After._as_it_went("Walt").any(func(l: String) -> bool: return "making a chair" in l) and After._as_it_went("Sol").any(func(l: String) -> bool: return "camera" in l), "and once a chair's made it's been made")
+	G.flags["favors"] = as_was
+	G.flags["night"] = "you"
+	G.flags["fixed"] = {"cabin1": true, "cabin2": true}
+	G.flags.erase("stayed")
+	check(g.story.cabins.doors().is_empty(), "there's no work on the day off")
+	G.flags.erase("night")
+	check(not g.story.cabins.doors().is_empty(), "and there is again after it")
 	After2.heard("Walt", tale[0])
 	check(After.lines("Walt") == tale.slice(0, 2), "and what he says today doesn't change under you")
 	G.flags["rested"] = 12
@@ -808,7 +820,7 @@ func little() -> void:
 	g.story.nights.dress()
 	check(not g.place.things.has("snowman"), "and neither of them's there before it's happened")
 	# nothing a side story puts out is on top of something else that's for pressing, or only one of the two can ever be used
-	await jump("rest")
+	await jump("rest", {"nine": true, "twelve": true, "fifteen": true})
 	G.day = Days.DONE + 4
 	G.flags["fifteen"] = true
 	G.flags["rooms"] = []
@@ -828,16 +840,42 @@ func little() -> void:
 						if ((g.place.things[id].at - g.place.things[other].at) * Vector3(1, 0, 1)).length() < 0.4 and not "%s on %s" % [id, other] in on_top: on_top.append("%s on %s" % [id, other])
 	check(on_top.is_empty(), "everything a side story puts out can be got at %s" % [on_top])
 	G.hour = 21.0
-	G.flags["favors"] = {"pim": {"n": 6, "day": 1}}
-	g.story.favors.dress()
-	check(g.place.things.has("f_mint"), "there's something on the pillow")
-	g.story.town.use("yourbed")
-	for i in 40: await read_on()
-	check(g.story.favors.of("pim").n() > 6 or g.busy > 0, "and it's what's on the pillow that comes first")
-	while g.busy > 0: await read_on()
+	for q: Array in [["pim", 6, "f_mint"], ["corners", 3, "f_corners"]]:
+		G.flags["favors"] = {q[0]: {"n": q[1], "day": 1}}
+		g.story.favors.dress()
+		check(g.place.things.has(q[2]) and g.story.wants("yourbed"), "%s is on the bed, and every room's done" % q[2])
+		g.story.use("yourbed") # the way the button goes
+		for i in 400:
+			if g.story.favors.of(q[0]).n() > q[1]: break
+			await read_on()
+		check(g.story.favors.of(q[0]).n() > q[1], "and it's what's on the bed that comes first (%s)" % q[2])
+		while g.busy > 0: await read_on()
 	G.flags = was[0]
 	g.story.favors.dress()
 	G.hour = 11.0
+	# once it's over there's no day to wait for: every postcard but the promised ones can still turn up
+	var cards_were := G.keeps.duplicate()
+	G.day = Days.DONE
+	for i in 40: g.postcard()
+	check(Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size() == Keeps.CARDS.size() - g.promised(), "after the ending they keep coming, up to the ones that are promised")
+	for q: String in Keeps.SOAPS: if not G.has(q): G.keeps.append(q)
+	for i in 5: g.postcard()
+	check(Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size() == Keeps.CARDS.size() - g.promised(), "and one more when a promise has been paid")
+	G.keeps = cards_were
+	g.ui.over.get_children().map(func(c: Node) -> void: c.free())
+	# a card's signed by who's in town now, not by who was there when you were first asked
+	var were: Variant = G.flags.get("trouble")
+	G.flags["trouble"] = {"k": "card", "seed": 3, "day": g.story.rounds.season.rested(), "folk": ["Bev", "Nobody", "Walt", "Lou"]}
+	if g.story.rounds.trouble.waiting():
+		g.story.rounds.trouble.chat(g.story.rounds.trouble.who())
+		await frames(30)
+		check(not "Nobody" in G.flags.trouble.get("folk", []), "whoever's gone home isn't asked to sign %s" % [G.flags.trouble])
+		for i in 60:
+			if g.busy == 0: break
+			await press(JOY_BUTTON_B if g.ui.over.get_child_count() > 0 else JOY_BUTTON_A)
+	else: check(false, "there's a card to be signed")
+	if were == null: G.flags.erase("trouble")
+	else: G.flags["trouble"] = were
 	G.flags["rooms"] = []
 	g.story.rounds.to_bed()
 	for i in 60:
@@ -1077,6 +1115,13 @@ func games() -> void:
 	await press(JOY_BUTTON_DPAD_UP)
 	await press(JOY_BUTTON_A)
 	check(tucked.n == 0 and tucked.tries == 2, "a bed that's being made for you takes no help")
+	for x: float in [0.4, 0.8, 1.0, 0.9, 0.0]: # pushed the once, and let go
+		var push := InputEventJoypadMotion.new()
+		push.axis = JOY_AXIS_LEFT_X
+		push.axis_value = x
+		Input.parse_input_event(push)
+		await frames(3)
+	check(tucked.tries == 3, "not from the stick, either, and they say so (%d)" % tucked.tries)
 	for i in 1200:
 		if tucked.ended: break
 		await frames(1)
@@ -2099,6 +2144,16 @@ func motel() -> void:
 	await pick("Leave this job")
 	await frames(40)
 	check(g.story.now.id == "rest" and page() == null and g.busy == 0 and not g.story.rounds.trouble.on(), "and so can any errand, from the pause menu")
+	G.flags["trouble"] = {"k": "plates", "seed": 3, "day": g.story.rounds.season.rested(), "done": false, "by": "Bev"}
+	G.flags["fixing"] = true
+	var folk: Variant = g.story.town.p # as it is when a saved game's opened: the errand's there before the town is
+	g.story.town.p = null
+	g.story.rounds.trouble.add_steps()
+	g.story.town.p = folk
+	check(g.story.steps[g.story.index["o_0"]].at == "@Bev", "an errand's still for whoever asked, when you come back to it")
+	g.story.rounds.loose.drop_steps()
+	G.flags.erase("trouble")
+	G.flags.erase("fixing")
 
 
 func s_(id: String) -> Variant: return g.place.things.get(id)

@@ -330,6 +330,7 @@ func use(id: String) -> bool:
 	match id:
 		"works":
 			if G.day < 4: await g.talk(["A list, on a bit of door. EVERYTHING THAT'S WRONG WITH IT, by Walt. There's a second page. There's a second door."])
+			elif s.nights.day_off(): await g.talk(["Walt's turned it around. On the back it says NOT TODAY."])
 			elif not quiet(): await g.talk(["Not now. You've got your hands full."])
 			elif not G.did("walts_list"): await walt()
 			else: await list()
@@ -363,6 +364,9 @@ func _dive() -> void:
 
 
 func _rush() -> void:
+	if s.nights.day_off():
+		await g.talk([["Bev", "Hands off that bell, hon. Guests get fed. They don't do the feeding."]])
+		return
 	if not quiet() or _once("rush"):
 		await g.talk([["Bev", "Rush is over, hon. You did it. You can tell by the crumbs."]] if _once("rush") else ["You've got somewhere to be."])
 		return
@@ -398,9 +402,10 @@ func _fire() -> void:
 		g.stage.relight()
 		s.town.settle()
 		await g.ui.fade(0.0, 0.8)
-	var k := int(G.flags.get("tales", 0)) # how many have been told. Whose own story you've heard how much of is flags.telling
+	var k := int(G.flags.get("tales", 0)) # how many have been told. Whose own story you've heard how much of is flags.told_tales
 	var l := range(Tales.ALL.size())
-	var tale: Array = Tales.ALL[l[k % l.size()]]
+	var which: int = l[k % l.size()]
+	var tale: Array = Tales.AFTER[which] if G.day >= Days.DONE and Tales.AFTER.has(which) else Tales.ALL[which]
 	yarn.g = g
 	yarn.s = s
 	var more := yarn.after()

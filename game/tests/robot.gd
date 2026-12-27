@@ -650,6 +650,7 @@ func _house() -> void:
 	for who: String in Visitors.ALL:
 		for i in 4: await g.use("gift_" + who)
 	await g.use("guests")
+	G.flags["between"] = {"n": -1, "salt": "house"} # the same people every time it's run. By chance, now and then, there's nobody to be sweet on
 	var seen := {}
 	var big := {}
 	for night in 21:

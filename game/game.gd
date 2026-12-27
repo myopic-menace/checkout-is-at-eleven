@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.15.10"
+const VERSION := "0.15.11"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -58,7 +58,9 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and playing and robot == null and not OS.get_cmdline_user_args().has("--window"):
 		pause()
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
-		if playing and busy == 0: _keep()
+		if playing and busy == 0:
+			story.rounds.bell.leaving()
+			_keep()
 		leave()
 
 
@@ -891,7 +893,7 @@ func promised() -> int:
 
 func postcard(sure := false) -> void:
 	var had := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
-	if not sure and had >= mini(2 + G.day / 2, Keeps.CARDS.size() - promised()): return
+	if not sure and had >= mini(2 + G.day / 2 if G.day < Days.DONE else Keeps.CARDS.size(), Keeps.CARDS.size() - promised()): return
 	for id: String in Keeps.CARDS:
 		if not G.has(id):
 			G.keeps.append(id)
@@ -1349,7 +1351,7 @@ func _reach(dt := 0.0) -> void:
 		for id: String in place.things:
 			var d := _in_reach(id)
 			if d < 90.0 and Sitting.seat(id): d += 40.0 # a seat's only if there's nothing better
-			elif d < 90.0 and id == "gerald": d -= 2.5 # or the menu, that you can read from anywhere, gets it every time
+			elif d < 90.0 and id == "gerald": d -= 1.2 # or the menu, that you can read from anywhere, gets it every time
 			elif d < 90.0 and id == "pool": d += 45.0 # it's all along behind the lawn chairs
 			if d < 90.0 and story.wants(id): d -= 3.0 # what the arrow's pointing at comes first
 			elif d < 90.0 and id in jobs: d -= 2.0 # and then the pink ones

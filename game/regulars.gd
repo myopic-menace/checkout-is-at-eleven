@@ -202,8 +202,8 @@ func _play(_id: String, j: Array) -> void:
 		"choir": m = Small.Choir.new(j[5])
 		"paint": m = Works.Paint.new(j[5])
 		_: m = Small.Sled.new(j[5])
-	await g.play(m)
-	await g.talk(j[6])
+	var well := await g.play(m)
+	await g.talk(j[6] if well > 0.0 or j.size() < 8 else j[7])
 
 
 # ---------------------------------------------------------------- somebody coming along behind
@@ -335,6 +335,8 @@ func leavings(p: Place) -> void:
 		if s.manner.stays(k) >= Visitors.ALL[k].ch.size(): _leave(k, p, Visitors.ALL[k].gift)
 
 
+## What there is to hear, when it starts like that.
+const HEARD := {"You knock.": ["thump", -8.0, 1.4], "It's ringing.": ["ring", -8.0, 1.0], "You get up on it.": ["cheer", -26.0, 0.9], "It tinkles": ["chime", -14.0, 1.6]}
 func use(id: String) -> bool:
 	if not id.begins_with("gift_"): return false
 	var who := id.trim_prefix("gift_")
@@ -342,6 +344,7 @@ func use(id: String) -> bool:
 	var k: int = G.flags.get("used_" + id, 0)
 	G.flags["used_" + id] = k + 1
 	var line: Variant = l[k % l.size()]
+	for first: String in HEARD: if line is String and line.begins_with(first): Sound.play(HEARD[first][0], HEARD[first][1], HEARD[first][2])
 	await g.talk(line if line is Array else [line])
 	return true
 

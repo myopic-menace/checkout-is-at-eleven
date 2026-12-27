@@ -159,7 +159,7 @@ func dressed(_v: int) -> Dictionary: return {"lit": 1}
 func chats(v: int) -> Array:
 	var l := ["I do evenings out here now. Somebody stubbed their toe on the step last week, and I took it personally.", "Leon asked me to look at his stroke. I looked at it. I looked at it from every side."]
 	if v > 1: l.append("There's a suitcase comes by, most nights. It doesn't stop. It slows down a bit. That's how you can tell.")
-	if v > 2: l.append("There's something out past the road, some nights. A good way off. Taller than me. It put its hand up. I dipped my light. You do, don't you, to be polite.")
+	if v > 2: l.append(("There's something out past the road, some nights. A good way off. Taller than me. It put its hand up. I dipped my light. You do, don't you, to be polite." if G.day < Days.DONE else "Something went by, out past the road, a while back. Taller than me. It put its hand up, and I dipped my light. It hasn't come back the other way. I take that as a good sign."))
 	return l
 
 

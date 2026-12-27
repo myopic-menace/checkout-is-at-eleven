@@ -138,7 +138,7 @@ static func _road(t: Town) -> void:
 	for i in 60:
 		var x := rng.randf_range(2, 90) if i % 2 else rng.randf_range(56, 88)
 		t.add("tuft", x, rng.randf_range(44.6, 46.4) if i % 2 else rng.randf_range(20.4, 24.4), rng.randf() * 90, {"c": ["b89a4a", "9a8a3e", "7f9a4e"][i % 3]}, {"s": 1.5})
-	for q: Array in [[53.6, 45.8, 7], [70.2, 45.6, 8], [22.6, 45.8, 9], [91.3, 28.2, 10], [73.6, 21.8, 11], [51.4, 28.6, 12]]: t.p.put("st_cactus", q[0], q[1], 0, {"n": q[2]}, {"solid": true})
+	for q: Array in [[53.6, 45.8, 7], [70.2, 45.6, 8], [22.6, 45.8, 9], [91.3, 28.2, 10], [71.9, 22.1, 11], [51.4, 28.6, 12]]: t.p.put("st_cactus", q[0], q[1], 0, {"n": q[2]}, {"solid": true})
 
 
 ## Something flat on the outside of a building. It goes when the building's opened up, like the signs do.

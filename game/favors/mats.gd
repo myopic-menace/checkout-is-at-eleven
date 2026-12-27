@@ -89,7 +89,7 @@ func _mat(id: String) -> void:
 
 
 func _knock(id: String) -> void:
-	await g.talk(["It's Doris's mat again. It's been put down very straight. Somebody's brushed it.", "Nobody's lived at No. 4 for years. The windows have been washed, all the same.", "You knock. The porch light comes on.", ["You", "...Was it you? With all the mats?"], "The porch light goes off."])
+	await g.talk(["It's Doris's mat again. It's been put down very straight. Somebody's brushed it.", "Nobody's lived at No. 4 for years. The windows have been washed, all the same.", func() -> void: Sound.play("thump", -8.0, 1.4), "You knock. The porch light comes on.", ["You", "...Was it you? With all the mats?"], "The porch light goes off."])
 	var i := await g.ask("You", "It's a house. It's hard to know where to look.", ["\"Nobody's cross.\"", "\"It was very neatly done.\"", "\"Which one did you like best?\""])
 	await g.talk([["It comes back on. About halfway.", "It comes back on. It's a bit pinker than it was.", "It comes back on, and it shines on SHOES OFF. SOCKS WELCOME. Then it shines on you, to see if that was all right."][i],
 		"You go and get its own mat, from outside Doris's. You turn it over, in case. There's nothing on that side either.", ["You", "You wanted to know what the other ones said."], "Somewhere inside, a floorboard says a very small yes.", ["You", "I know somebody who does lettering."]])

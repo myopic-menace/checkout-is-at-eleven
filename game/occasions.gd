@@ -246,7 +246,7 @@ class Shake extends Mini:
 	var rest := 0.0
 	var stuck := false # so they show you again
 
-	func teach() -> Array: return ["Eleven parts, one after another. Up, down, left and right: each one's got its own way.", "You're told which way the first time a part comes up. After that you're only told its name."]
+	func teach() -> Array: return ["Eleven parts, one after another. Up, down, left and right: each one's got its own way.", "You're told which way the first time a part comes up. After that you're only told its name." if not o.get("known", false) else "You've done it before, so you're only told the names. Get one wrong and they'll show you again."]
 
 	func begin() -> void:
 		if not o.get("known", false): return

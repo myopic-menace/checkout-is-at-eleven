@@ -34,14 +34,15 @@ func here(door: String) -> Cabin:
 
 ## The ones with somebody in who'd like their room done today.
 func doors() -> Array:
-	if G.day < 4: return []
+	if G.day < 4 or s.nights.day_off(): return []
 	return DOORS.keys().filter(func(id: String) -> bool: return s.fixup.did("cabin" + id.right(1)) and G.flags.get("stayed", {}).get(id, "") != s.fixup.today())
 
 
 func use(id: String) -> bool:
 	if not DOORS.has(id): return false
 	var d := here(id)
-	if not id in doors(): await g.talk([["DO NOT DISTURB. Under that, very neatly: \"I'm lovely and disturbed already, thank you.\"", "All done for today. Somebody's humming in there.", "The sign says COME BACK TOMORROW. There's a little drawing of tomorrow on it."][hash(id + s.fixup.today()) % 3]])
+	if s.nights.day_off(): await g.talk(["There's a card on the handle. \"WE'VE DONE OUR OWN. GO AND SIT DOWN.\""])
+	elif not id in doors(): await g.talk([["DO NOT DISTURB. Under that, very neatly: \"I'm lovely and disturbed already, thank you.\"", "All done for today. Somebody's humming in there.", "The sign says COME BACK TOMORROW. There's a little drawing of tomorrow on it."][hash(id + s.fixup.today()) % 3]])
 	elif not s.fixup.quiet(): await g.talk(["Not now. There's something that won't wait."])
 	else:
 		G.flags["stay"] = {"key": d.key, "ch": mini(visits(d.key), 3), "back": G.step_id, "hour": G.hour, "door": id, "seed": randi() % 1000000}

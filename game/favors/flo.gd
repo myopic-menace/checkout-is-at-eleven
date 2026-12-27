@@ -43,6 +43,12 @@ func _two(id: String) -> void:
 
 
 func _wave(id: String) -> void:
+	if G.hour < 18.5:
+		await g.ui.fade(1.0, 0.4)
+		G.hour = 21.0
+		g.stage.relight()
+		all.again()
+		await g.ui.fade(0.0, 0.4)
 	await g.talk(["Ten cents. The shutter goes up. There's a lot of dark, and then there's the top of the mesa."])
 	await g.play(Far.new({"late": G.did("fifteen")}))
 	if G.did("fifteen"): await g.talk(["Behind her two hills have each got a hand up. They've been practicing. They still can't do it in under fifty.", "Flo hasn't seen. She's waving at the town, and wondering who it'll be."])

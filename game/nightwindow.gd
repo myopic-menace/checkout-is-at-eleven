@@ -64,4 +64,5 @@ func use(id: String) -> bool:
 func notes() -> Array:
 	if not bool(G.flags.get("window", {}).get("met", false)): return []
 	if got() >= LOOK.size(): return [["From the night lost and found: %d of %d, on your wall" % [got(), LOOK.size()], true]]
+	if today() < FROM: return [] # met it the time before, and it isn't there yet
 	return [["The lost and found on Main Street, by the motel sign. It's only open after dark%s" % ("" if got() == 0 else ": %d of %d so far" % [got(), LOOK.size()]), false, "at:nightwindow"]]

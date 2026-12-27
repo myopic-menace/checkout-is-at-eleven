@@ -507,7 +507,7 @@ func _comes_along() -> Node3D:
 
 func _hall9(_id: String) -> void:
 	var her := _comes_along()
-	await g.talk(["You don't have to lead her. She knows the way. She comes down the carpet to the door by herself, brushing both walls.", "You knock.", ["Room 11", "...hello..."], ["You", "We've brought you something. It's only a loan."]])
+	await g.talk(["You don't have to lead her. She knows the way. She comes down the carpet to the door by herself, brushing both walls.", func() -> void: Sound.play("thump", -12.0, 0.8), "You knock.", ["Room 11", "...hello..."], ["You", "We've brought you something. It's only a loan."]])
 	Sound.play("creak", -6.0, 0.6)
 	await g.talk(["The door opens. It opens further than it's ever done.", "It's dark, and it's warm, and it smells of rain and wool. There's an arm. It goes back a long way. You can't see the shoulder. There's some weather in between."])
 	if her:

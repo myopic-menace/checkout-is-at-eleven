@@ -60,12 +60,30 @@ static func so_far(s: Story) -> Array:
 
 ## Two of them, for today.
 static func lines(who: String) -> Array:
-	var l: Array = TALK.get(who, [])
+	var l := _as_it_went(who)
 	if l.is_empty(): return ["Mm."]
 	if After2.TALE.has(who) and int(G.flags.get("rested", 0)) >= l.size() / 2: return After2.lines(l, who, int(G.flags.rested))
 	var at := int(G.flags.get("rested", 0)) / (6 if who == "Norb" else 1) * 2 % l.size() # he only comes the once a week or so
 	var first := "" if int(G.flags.get("rested", 0)) > 0 else _settled(who)
 	return [first if first != "" else l[at], l[(at + 1) % l.size()]]
+
+
+## What they say that depends on something you did, or didn't: the same number of lines, with the untrue ones changed.
+static func _as_it_went(who: String) -> Array:
+	var l: Array = TALK.get(who, []).duplicate()
+	match who:
+		"Walt":
+			if Game.me.story.favors.of("chair").over():
+				l[3] = "Nothing needs mending. I've started on a stool. I've told it to stay where it's put."
+				l[7] = "I found you that bolt, for the wheel. It's a new one. I asked it twice if it was going to stay in."
+		"Sol":
+			if Game.me.story.favors.of("sol").over(): l[2] = "I've hung the camera up. I bought a chair."
+			else: l[2] = "I've been sitting very still since Sunday. Nothing's come. I'm getting very good at it."
+		"Gil":
+			if G.flags.get("choices", {}).get("quarry", [""])[0] != "loose": l[2] = "I taught a pillow to do a roll. I've told everybody. I'm telling you again."
+		"Doris":
+			if not Keeps.SOCKS.all(func(k: String) -> bool: return G.did("back_" + k)): l[3] = "I keep opening the odd sock drawer. I put a lavender bag in, so they've got company."
+	return l
 
 
 ## The morning after it's all over: what became of something you said.

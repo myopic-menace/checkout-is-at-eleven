@@ -12,6 +12,7 @@ var _spot: Node3D
 var _was := Vector3.ZERO
 const DESK := Vector3(70, 0, 48)
 const FRONT := Vector3(24, 0, 30)
+const ASIDE := Vector3(62, 0.1, 47) # where the pencil stands when it's done: it's twenty yards tall, and it mustn't be in front of anybody
 ## What the pencil's writing: one very large question mark.
 const MARK := [Vector2(34, 26), Vector2(36, 19), Vector2(43, 14), Vector2(52, 14), Vector2(59, 19), Vector2(60, 27), Vector2(55, 33), Vector2(49, 37), Vector2(47, 44), Vector2(47, 49)]
 const ASK := [["Question one. How much does a yawn weigh?", ["Eleven", "It depends who's carrying it", "I had it a minute ago"], ["\"Eleven what?\" It writes that down. It gives you a check mark for having a number in it.", "It nods. It writes, \"Shows feeling.\"", "It looks under its own desk, in case."]],
@@ -84,8 +85,19 @@ func after(id: String) -> void:
 			while _dots < 80: _ink(_dots / 80.0)
 			if _dots < 81: _ink(1.2)
 			_spot.visible = false
-			node("pencil").position = Vector3(44.9, 0.1, 53.9) # beside it, so you can see it
-		"exam_hand": node("bed").visible = true
+			node("pencil").position = ASIDE
+			node("pencil").rotation = Vector3(0, 0.6, 0)
+		"exam_hand":
+			node("bed").visible = true
+			_come_out()
+
+
+## Out from under it, and on her feet.
+func _come_out() -> void:
+	var f: Person = p.folk["Dr. Lindqvist"]
+	f.pose = "stand"
+	node("hide").position = f.position + Vector3(1.9, 0, -1.5)
+	p.things["hide"].at = node("hide").position
 
 
 ## She doesn't come out. She brings it with her.
@@ -249,8 +261,8 @@ func _dot() -> void:
 	g.stage.shake = 0.5
 	await g.wait(0.5)
 	t = n.create_tween()
-	t.tween_property(n, "position", to + Vector3(-0.9, 2.2, -0.9), 0.6).set_trans(Tween.TRANS_SINE)
-	t.tween_property(n, "position", Vector3(44.9, 0.1, 53.9), 0.5).set_trans(Tween.TRANS_SINE)
+	t.tween_property(n, "position", to + Vector3(0.9, 2.2, -0.9), 0.6).set_trans(Tween.TRANS_SINE)
+	t.tween_property(n, "position", ASIDE, 0.9).set_trans(Tween.TRANS_SINE)
 	await t.finished
 	await g.wait(0.7)
 	g.busy -= 1
@@ -266,7 +278,9 @@ func _written(_id: String) -> void:
 
 
 func _hand(_id: String) -> void:
-	await g.talk([["The Proctor", "Tk. Name."], ["You", "Housekeeping. And Dr. Lindqvist. She's behind me. She's got no shoes on."], ["The Proctor", "Tk. Question four."], "She comes out. She stands up straight. She's got grass on her knees.", ["Dr. Lindqvist", "I do not know."]])
+	await g.talk([["The Proctor", "Tk. Name."], ["You", "Housekeeping. And Dr. Lindqvist. She's behind me. She's got no shoes on."], ["The Proctor", "Tk. Question four."], func() -> void:
+		_come_out()
+		g.cam(Vector3(29.4, 1.0, 34.6), 15.0), "She comes out. She stands up straight. She's got grass on her knees.", ["Dr. Lindqvist", "I do not know."]])
 	Sound.music("")
 	await g.talk(["The metronome stops.", ["The Proctor", "...Say that again?"], ["Dr. Lindqvist", "Why do we sleep. I do not know. I have studied it for all of my life, and it is the most beautiful thing, and I have no idea. I do not know. I do not know!"],
 		"She says it louder each time. She looks better every time she says it.", ["The Proctor", "A hundred and eleven years I've been giving this exam. They write me pages."], ["The Proctor", "I only ever wanted to know if anybody else was wondering."]])

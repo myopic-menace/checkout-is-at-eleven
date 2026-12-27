@@ -92,7 +92,7 @@ func build() -> void:
 		0:
 			who("Wren", 41.6, 46.0, 30)
 			me("Dad", 40.0, 36.0, 10, 1.1, {})
-			me("The Pin", 72.0, 42.0, 270, 1.2, {})
+			me("The Pin", 71.6, 45.4, 300, 1.2, {})
 		1:
 			who("Wren", 34.6, 38.0, 60)
 			_cat(me("Dad", 40.0, 35.0, 10, 1.1, {"big": 3.2, "n": 1}), Vector3(0.3, 9.26, 0.2), 2.6)
@@ -414,7 +414,7 @@ func dressed(v: int) -> Dictionary: return {"big": [1.0, 1.0, 1.05, 1.2][mini(v,
 func chats(v: int) -> Array:
 	var l: Array = ["I'm tired. Hi, Tired, I'm Dad! ...I do both parts, if nobody's around.", "I've had a look at your gutters. I was up there anyway. Those are good gutters.", "Do you know why they put the ice machine outside? So it can chill."]
 	if v > 1: l += ["Walt and me talked about lumber for two hours. I've never been so happy.", "I left a pause this morning. A good one. Gil's still in it."]
-	if v > 2: l += [[["Dad", "She's past the big rocks. She's having soup."], ["You", "Did she say that?"], ["Dad", "She held the phone near the soup."]], "Somebody was up early this morning, looking at the sky, over that way. Big fella. Somebody else's kid, I guess. I said \"HI, SWEETHEART!\" You should've seen the smile. It took about a minute to get all the way across."]
+	if v > 2: l += [[["Dad", "She's past the big rocks. She's having soup."], ["You", "Did she say that?"], ["Dad", "She held the phone near the soup."]], ("Somebody was up early this morning, looking at the sky, over that way. Big fella. Somebody else's kid, I guess. I said \"HI, SWEETHEART!\" You should've seen the smile. It took about a minute to get all the way across." if G.day < Days.DONE else "The big fella's asleep, over that way. Somebody else's kid, I guess. I said \"night, sweetheart\", as quiet as I could. I still got a smile. It took about a minute to get all the way across.")]
 	return l
 
 

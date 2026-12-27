@@ -25,7 +25,7 @@ func steps() -> Array:
 	return [
 		{"id": "june", "goal": "Find June", "sub": "By the rail, with a notebook.", "at": "@June", "do": _june},
 		{"id": "glitter", "goal": "Clear the rink", "sub": "The mirror ball's been molting.", "at": ["glitter0", "glitter1", "glitter2"], "tool": "vacuum", "do": _glitter, "no": {"duster": "Now it's on the duster. Now it's on you. It's on everything. It's for life.", "spray": "Wet glitter. You've made it angry.", "iron": "It's bonded. You're going to have to say that was on purpose."}},
-		{"id": "hoops", "goal": "Skate through eight hoops", "sub": "Push off, and let it carry you.", "start": _on, "live": _hoops, "bot": _hoop, "arrow": func() -> Vector3: return _hoop() + Vector3(0, 4.2, 0), "do": _hooped},
+		{"id": "hoops", "goal": "Skate through eight hoops", "sub": "In order: the arrow has the next one. Push off, and let it carry you.", "start": _on, "live": _hoops, "bot": _hoop, "arrow": func() -> Vector3: return _hoop() + Vector3(0, 4.2, 0), "do": _hooped},
 		{"id": "slow", "goal": "Get June to skate", "sub": "She knows an awful lot about it, for somebody holding the rail.", "at": "@June", "do": _ask},
 		{"id": "pair", "goal": "Stay with June", "sub": "It's a couples' skate. Keep close.", "start": _on, "live": _pair, "bot": func() -> Vector3: return at("@June"), "arrow": func() -> Vector3: return at("@June") + Vector3(0, 2.6, 0), "do": _paired},
 		{"id": "marks", "goal": "See what the judges say", "sub": "She says she doesn't mind. She's said it three times.", "at": "@The Judges", "do": _marks},
@@ -158,7 +158,7 @@ func _hoops(_dt: float) -> bool:
 		grow(node("hoop%d" % _next), 0.0, 0.3)
 		_next += 1
 		Sound.play("chime", -4.0, 0.8 + _next * 0.08)
-		g.ui.goal("Skate through eight hoops", "%d of 8." % _next)
+		g.ui.goal("Skate through eight hoops", "%d of 8. The arrow has the next one." % _next)
 		if _next in [2, 4, 6]: g.bark({2: "I've got wheels on. When did I get wheels on?", 4: "Wheee. I mean, housekeeping.", 6: "There's a lamp clapping. There's a lamp clapping."}[_next])
 	return _next >= 8
 

@@ -10,7 +10,7 @@ func _init() -> void:
 	steps = [
 		{"goal": "See who's left a spade out", "at": "f_dig0", "do": _dig},
 		{"goal": "Dig where the map says, on the lawn by the clinic", "at": "f_dig1", "do": _dig},
-		{"goal": "Dig where the second map says, behind the boarded-up cabins", "at": "f_dig2", "do": _dig},
+		{"goal": "Dig where the second map says, by the cabins", "at": "f_dig2", "do": _dig},
 		{"goal": "See Lou about the holes", "at": "@Lou", "do": _ticket},
 		{"goal": "Meet Lou by the first hole", "at": "@Lou", "later": true, "wait": "Lou's making the holes safe. It'll take her all night, she says. She was smiling", "do": _round}]
 
@@ -38,7 +38,7 @@ func _dig(id: String) -> void:
 	await g.play(Dig.new({"n": i}))
 	Sound.play("clunk", -8.0)
 	await g.talk([["It's a coffee can. It comes out as if it was glad to. It leaves a very round, very neat hole.", "There's a map in it, drawn on the back of a parking ticket. There's an X on the lawn by the clinic. \"BRING THE SPADE.\""],
-		["A coffee can, the same size. There's another parking ticket in it, with another map. This one goes behind the boarded-up cabins.", "\"NICE EDGES,\" it says. \"THE FIRST ONE WAS A BIT SHALLOW.\"", ["You", "It's been checked?"]],
+		["A coffee can, the same size. There's another parking ticket in it, with another map. This one goes over the road, to the cabins.", "\"NICE EDGES,\" it says. \"THE FIRST ONE WAS A BIT SHALLOW.\"", ["You", "It's been checked?"]],
 		["The can's empty, except for a pencil. It's a very short pencil. You've only ever seen them that short in one kind of place, and you can't think what kind.", "There's a parking ticket under it. It's not a map. It's a parking ticket. It's for you.", "\"THREE HOLES, ON PROTECTED GRASS. SEE THE RANGER. (SORRY.)\""]][i])
 	got(id)
 
@@ -58,7 +58,7 @@ func _round(id: String) -> void:
 	await g.play(m)
 	_note(m)
 	var k: int = m.total
-	await g.talk([["Lou", "%s. That's the course record." % ("%d" % k if k > 0 else "Well")], ["You", "Nobody else has played it."], ["Lou", "That's how you get one."], "She puts a ball down. She takes her hat off, and gives it to you to hold. She looks at the flag for a long time. She swings.", "It's the best noise you've ever heard."])
+	await g.talk([["Lou", "%s. That's the course record." % ("%d" % k if k > 0 else "I'll put you down as \"attended\"")], ["You", "Nobody else has played it."], ["Lou", "That's how you get one."], "She puts a ball down. She takes her hat off, and gives it to you to hold. She looks at the flag for a long time. She swings.", "It's the best noise you've ever heard."])
 	Sound.play("whoosh", -4.0)
 	await g.talk(["You both watch it go. It goes over the road. It goes over the motel. It gets very small, and it doesn't come down.", ["You", "..."], ["You", "FORE?"], ["Lou", "Five or six, I'd say."], "She writes out a ticket, and tears it off, and tucks it in her own hatband.", ["You", "What's that for?"], ["Lou", "Littering."], ["Lou", "I'll fight it. I know the ranger."]])
 	g.tip(8.0)
@@ -81,7 +81,7 @@ func pressed(id: String) -> bool:
 		return true
 	if id != "f_tee" or not over(): return false
 	var was := int(st().get("best", 0))
-	var i := await g.ask("You", "Three holes, all over town. %s" % ("The record's %d, and it's yours." % was if was > 0 else "Nobody's got the record."), ["Play a round.", "Not now."])
+	var i := await g.ask("You", "Three holes, all over town. %s" % ("The record's %d, and it's yours." % was if was > 0 else "There's nobody's score on the board yet."), ["Play a round.", "Not now."])
 	if i != 0: return true
 	var m := Putt.new({})
 	await g.play(m)
@@ -100,7 +100,7 @@ func news() -> Array:
 class Dig extends Mini:
 	const W := 9
 	const H := 4
-	const SAYS := [["That's it. That's a can."], ["Boiling. The spade's humming.", "You can smell coffee."], ["Warm. A worm nods.", "Warm. It's a good sort of dirt."], ["Cool. There's a button. It isn't yours.", "Cool. You've found some more dirt.", "Cool. A bottle top. It says TRY AGAIN."], ["Cold. A worm looks at you.", "Cold. You've found a very old sandwich. You put it back.", "Cold. There's a root, and it was here first."]]
+	const SAYS := [["That's it. That's a can."], ["Boiling. The spade's humming.", "Boiling. You can smell coffee."], ["Warm. A worm nods.", "Warm. It's a good sort of dirt."], ["Cool. There's a button. It isn't yours.", "Cool. You've found some more dirt.", "Cool. A bottle top. It says TRY AGAIN."], ["Cold. A worm looks at you.", "Cold. You've found a very old sandwich. You put it back.", "Cold. There's a root, and it was here first."]]
 	var at := Vector2i(4, 2)
 	var can := Vector2i.ZERO
 	var dug := {}
@@ -180,7 +180,7 @@ class Putt extends Mini:
 	const HOLES := [
 		{"name": "One: the west end", "tee": Vector2(80, 300), "cup": Vector2(780, 110), "in": [[Rect2(300, 150, 40, 230), "2f5a34"], [Rect2(560, 0, 40, 220), "2f5a34"]], "goes": [Vector2(450, 60), Vector2(450, 330), 9.0, "tortoise"]},
 		{"name": "Two: along the edge", "tee": Vector2(80, 90), "cup": Vector2(770, 90), "in": [[Rect2(390, 0, 90, 170), "e8e8f0"]], "gap": 268.0, "goes": [Vector2(620, 40), Vector2(620, 240), 4.0, "beetle"]},
-		{"name": "Three: behind the cabins", "tee": Vector2(80, 190), "cup": Vector2(790, 190), "in": [[Rect2(230, 0, 60, 150), "8a7a68"], [Rect2(230, 230, 60, 150), "8a7a68"], [Rect2(480, 90, 60, 200), "8a7a68"], [Rect2(690, 130, 26, 120), "6a4a30"]], "goes": [Vector2(390, 60), Vector2(390, 320), 3.4, "goose"]}]
+		{"name": "Three: by the cabins", "tee": Vector2(80, 190), "cup": Vector2(790, 190), "in": [[Rect2(230, 0, 60, 150), "8a7a68"], [Rect2(230, 230, 60, 150), "8a7a68"], [Rect2(480, 90, 60, 200), "8a7a68"], [Rect2(690, 130, 26, 120), "6a4a30"]], "goes": [Vector2(390, 60), Vector2(390, 320), 3.4, "goose"]}]
 	const MOST := 8
 	var n := 0
 	var ball := Vector2.ZERO
@@ -201,7 +201,7 @@ class Putt extends Mini:
 
 	func begin() -> void: _tee()
 	func auto() -> void:
-		total = 9
+		total = 0 # nobody counted
 		end(1.0)
 	func best_yet() -> float: return 1.0
 

@@ -330,13 +330,16 @@ func _watch(_id: String) -> void:
 		["You", "Was she ever late?"], ["Walt", "Not once. Eleven o'clock, every night, for nine years. Bang goes the door. \"Is that boy still up?\""], ["Walt", "That's not the bit that's hard. The bit that's hard is, there was a last time I sat on the stairs. And nobody said. I was twelve, I expect I was tired. I just went to bed. I never told the clock."],
 		"He's got a watch on. He's always got a watch on. You've never seen him look at it. He undoes the strap.", "He goes to the edge of the water. He clears his throat.", ["Walt", "She's in. All right? She's in. Thanks for holding on."], "A long way out, something that's been wound up for a very long time goes \"tk\", and lets go."])
 	await _catch_up()
-	await g.talk(["It's been holding on to all of that. You'd never have known, from the outside.", "The red one gets to the twelve, and sits down. She takes her shoes off. She says \"FINALLY.\"", ["Walt", "...Well, I'll be. It was only being polite."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
+	await g.talk(["It's been holding on to all of that. You'd never have known, from the outside.", "The red one gets to the twelve, and sits down. She takes her shoes off. She says \"FINALLY.\""])
+	g.cam_back()
+	await g.talk([["Walt", "...Well, I'll be. It was only being polite."], "He puts the watch on the grass. It ticks. He lets it.", ["Walt", "It'll manage."]])
 
 
 ## Every night it's been waiting, one after another, as fast as they'll go.
 func _catch_up() -> void:
 	if g.robot: return
 	g.cam(MID, 60.0)
+	_sec.visible = true
 	await g.wait(0.9)
 	Sound.play("whir", -2.0, 0.8)
 	var sun: DirectionalLight3D = g.stage.sun
@@ -361,8 +364,8 @@ func _catch_up() -> void:
 		sun.light_color = tone
 	Sound.play("ding", 0.0, 0.5)
 	g.stage.shake = 0.4
+	_red = 0.0
 	await g.wait(1.0)
-	g.cam_back()
 
 
 func _bed(_id: String) -> void:

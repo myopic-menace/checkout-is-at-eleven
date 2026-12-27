@@ -393,7 +393,7 @@ func _book(_id: String) -> void:
 
 
 func _hall2(_id: String) -> void:
-	await g.talk(["Room 11. It's got its own number on. It must have run out of paint.", "You knock. You're housekeeping. It's what you do.", "The breathing stops.", "It's a very long eleven seconds.", "Something slides out from under the door. It's a breakfast card, the sort you hang on the handle. It's as big as a tablecloth.", "It's filled in, in enormous careful pencil.", "BREAKFAST FOR: 1. TIME: 11. ANYTHING ELSE WE SHOULD KNOW:", "\"sorry\""])
+	await g.talk(["Room 11. It's got its own number on. It must have run out of paint.", func() -> void: Sound.play("thump", -12.0, 0.8), "You knock. You're housekeeping. It's what you do.", "The breathing stops.", "It's a very long eleven seconds.", "Something slides out from under the door. It's a breakfast card, the sort you hang on the handle. It's as big as a tablecloth.", "It's filled in, in enormous careful pencil.", "BREAKFAST FOR: 1. TIME: 11. ANYTHING ELSE WE SHOULD KNOW:", "\"sorry\""])
 	Sound.play("paper")
 	await _wake()
 

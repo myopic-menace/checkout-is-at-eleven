@@ -631,7 +631,7 @@ func use(id: String) -> bool:
 			for key: String in s.strays.shelf(): await g.talk([Strays.ALL[key].shelf])
 			return true
 		"yourbed":
-			for q: String in ["f_corners", "f_mint"]: if p.things.has(q) and await s.favors.use(q): return true # that's what you came for
+			if await s.favors.on_bed(): return true
 			if G.step_id == "rest":
 				await s.rounds.to_bed()
 				return true
@@ -695,21 +695,11 @@ func fed(dreaming: bool) -> void:
 
 func chat(who: String) -> void:
 	if await s.calls.chat(who): return
-	if await s.favors.chat(who) or await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or who == "Walt" and await s.fixup.walt(): return
+	if await s.favors.chat(who) or await _handed(who) or await s.nights.chat(who) or await s.cabins.chat(who) or await s.rounds.loose.chat(who) or await s.rounds.trouble.chat(who) or who == "Walt" and await s.fixup.walt(): return
 	if who == "Doris" and await s.week.socks(): return
 	if who == "Kit" and G.day > 3 and heard("Kit"):
 		await s.week.shop()
 		return
-	for id: String in Keeps.LOST:
-		if Keeps.LOST[id][0] == who and G.has(id):
-			g.take(id)
-			G.done("back_" + id)
-			var said: Array = Keeps.LATE[id][1] if Keeps.LATE.has(id) and G.did(Keeps.LATE[id][0]) else Keeps.LOST[id][1]
-			await g.talk([["You", Fresh.of(HANDED)]] + said.map(func(t: String) -> Array: return [who, t]))
-			g.tip(2.0 + (id.length() % 4) * 0.75)
-			g.postcard()
-			G.save()
-			return
 	if await s.rounds.again.feeling(who): return
 	if await s.between.chat(who): return
 	var more := s.rounds.loose.remark(who)
@@ -735,6 +725,21 @@ func chat(who: String) -> void:
 	if had.size() >= l.size(): _seen[k + " all"] = true
 	await g.talk((new[0] if new[0] is Array else [[who, new[0]]]) + (s.odds.hint() if who == "Kit" else []))
 	if who == "Kit" and G.day > 3 and s.week.can_buy(): await s.week.shop(true) # it's what the notes sent you for
+
+
+## Something of theirs that you found. It comes before whatever else they had on their mind.
+func _handed(who: String) -> bool:
+	for id: String in Keeps.LOST:
+		if Keeps.LOST[id][0] == who and G.has(id):
+			g.take(id)
+			G.done("back_" + id)
+			var said: Array = Keeps.LATE[id][1] if Keeps.LATE.has(id) and G.did(Keeps.LATE[id][0]) else Keeps.LOST[id][1]
+			await g.talk([["You", Fresh.of(HANDED)]] + said.map(func(t: String) -> Array: return [who, t]))
+			g.tip(2.0 + (id.length() % 4) * 0.75)
+			g.postcard()
+			G.save()
+			return true
+	return false
 
 
 func has_said(who: String, day: int, line: String) -> bool: return line in (_seen.get("%s%d" % [who, day + s.rounds.season.rested()], []) as Array)

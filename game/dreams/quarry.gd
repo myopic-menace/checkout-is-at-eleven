@@ -43,7 +43,7 @@ func build() -> void:
 	add("d_crane", CRANE.x, CRANE.z, 0, {}, {"id": "crane", "name": "The crane", "solid": true})
 	add("d_load", CRANE.x + 15.5, CRANE.z, 0, {}, {"id": "load", "name": "The load", "free": true}); node("load").position.y = 8.0
 	add("desk", 45.0, 21.6, 0, {}, {"id": "levers", "name": "The levers", "solid": true}); p.things["levers"].reach = 2.4
-	who("Sol", 78.0, 56.0, 30)
+	_leaves(who("Sol", 78.0, 56.0, 30))
 	being("The Foreman", 50.6, 27.4, 40, 1.2)
 	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {}, {"id": "wheel%d" % i, "name": "A squeaky wheel", "fix": true, "solid": true, "look": ["Eek. Eek. Eek. It's not even connected to anything.", "Eek. It's doing it as quietly as it can. That's what's so awful.", "Eek... eek... It's holding the next one in. ...eek."][i]}); p.things["wheel%d" % i].reach = 2.6
 	for i in 3: add("d_squeak", [70.0, 26.0, 40.0][i], [30.0, 36.0, 52.0][i], [30, 50, 30][i], {"loud": 0}, {"id": "hushed%d" % i, "name": "A wheel", "free": true, "look": "Nothing. Not a peep. It's glowing with it."}).visible = false
@@ -78,10 +78,23 @@ func after(id: String) -> void:
 		node("hushed" + i).visible = true
 
 
+## He's dressed as a bush. You can still see his boots.
+func _leaves(f: Person) -> void:
+	for q: Array in [[Vector3(0, 0.32, 0), 1.05], [Vector3(0.04, 0.72, -0.03), 0.95], [Vector3(0, 1.62, -0.06), 0.55]]:
+		var b := Kit.prop("bush", {})
+		b.position = q[0]
+		b.scale = Vector3.ONE * q[1]
+		f.add_child(b)
+
+
 func _sol_to(x: float, z: float) -> void:
 	var f: Person = p.folk["Sol"]
 	f.position = Vector3(x, 0, z)
 	p.things["@Sol"].at = f.position
+
+
+var _eek := 0.0
+var _turn := 0
 
 
 func tick(dt: float) -> void:
@@ -90,6 +103,13 @@ func tick(dt: float) -> void:
 	if node("load"):
 		node("load").position = Vector3(CRANE.x + 15.5 + sin(_t * 0.5) * 0.7, 8.0 + sin(_t * 0.3) * 0.4, CRANE.z)
 		node("load").rotation.z = a
+	_eek -= dt
+	if _eek > 0.0 or g.busy > 0: return
+	_eek = 0.55
+	_turn = (_turn + 1) % 3 # they take it in turns, whichever of them's still at it
+	if not p.things.has("wheel%d" % _turn): return
+	var far: float = ((node("wheel%d" % _turn).position - g.you.position) * Vector3(1, 0, 1)).length()
+	if far < 30.0: Sound.play("squeak", clampf(-9.0 - far * 0.6, -27.0, -9.0), [1.0, 1.25, 0.85][_turn])
 
 
 func _sol(_id: String) -> void:
@@ -170,6 +190,11 @@ func _stack(_id: String) -> void:
 
 func _hide(_id: String) -> void:
 	sit_on("hide")
+	var along := node("hide").basis.x.normalized() * 0.55
+	g.you.position += along
+	_sol_to(node("hide").position.x - along.x, node("hide").position.z - along.z)
+	p.folk["Sol"].turn(node("hide").rotation.y, true)
+	p.folk["Sol"].pose = "sit"
 	Sound.music("")
 	g.cam(Vector3(68.0, 0, 58.6), 13.0)
 	await g.wait(1.2)
@@ -190,6 +215,8 @@ func _hide(_id: String) -> void:
 	Sound.play("whale", -6.0, 0.7)
 	await g.talk(["She looks at the blind. She looks right at the bush."])
 	await _lies_down()
+	p.folk["Sol"].pose = "stand"
+	_sol_to(68.0, 55.4)
 	await g.talk(["There's a dip in the middle of her. It's exactly the size of a man.", ["Sol", "(out loud) Oh."], ["Sol", "(out loud) Is that for me?"]])
 	Sound.music("quarry")
 	g.cam_back()

@@ -40,7 +40,7 @@ const NOTES := [
 const FEELING := {
 	"Maureen": "Have we... no. You've just got one of those faces. I nearly gave you your own keys back.",
 	"Otis": "I had a dream you started here. Then you started here. I'm taking the day off.",
-	"Nell": "You know where everything is. On your first day. I'm writing that down.",
+	"Nell": "You knew where everything was on your first day. I wrote that down. I underlined it.",
 	"Walt": "I've had a mitten in my pocket for you since before you came. I don't know why. It's a left.",
 	"Bev": "The usual? I don't know why I said that. What is your usual?",
 	"Mae": "I set a place for you before you walked in. Don't tell Bev. She thinks it was her.",
@@ -119,7 +119,7 @@ func weave() -> void:
 
 
 ## Whoever turns up in somebody else's dream already, being somebody else.
-const IN_IT := {"pears": ["orbit", "choir", "golf"]}
+const IN_IT := {"pears": ["orbit", "choir", "golf"], "museum": ["choir", "tide", "mountain", "balloon"]}
 
 
 ## Where to go on from when a step that was slipped in isn't there any more: that dream's bed.
@@ -138,7 +138,7 @@ func now() -> Dictionary:
 	var out := {"key": k, "seed": rng.randi() % 1000000, "twist": Rounds.TWISTS.keys()[rng.randi() % Rounds.TWISTS.size()], "with": ""}
 	if Mash.has(k):
 		var mix: Dictionary = G.flags.get("mix", {}) # once it's mixed it stays mixed, however many dreams there come to be
-		if not s.dreams.has(mix.get(k, "")):
+		if not s.dreams.has(mix.get(k, "")) or mix[k] in IN_IT.get(k, []):
 			var l: Array = s.dreams.keys().filter(func(q: String) -> bool: return q != k and Mash.has(q) and not q in IN_IT.get(k, []))
 			mix[k] = l[rng.randi() % l.size()]
 			G.flags["mix"] = mix

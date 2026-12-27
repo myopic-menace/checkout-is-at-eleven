@@ -468,7 +468,7 @@ func _tuck(id: String) -> void:
 
 
 func _hall15(_id: String) -> void:
-	await g.talk(["No humming. No breathing. It's holding it.", "10. 12. And there it is. You've got your cart with you, this time. You don't know how. It's never come before.", "You knock. You're housekeeping. It's what you do.", ["Room 11", "...it's open..."]])
+	await g.talk(["No humming. No breathing. It's holding it.", "10. 12. And there it is. You've got your cart with you, this time. You don't know how. It's never come before.", func() -> void: Sound.play("thump", -12.0, 0.8), "You knock. You're housekeeping. It's what you do.", ["Room 11", "...it's open..."]])
 	Sound.play("creak", -4.0, 0.6)
 	await g.go("dream_eleven", "in", 225.0, "corridor", ["Room 11", "Housekeeping"])
 

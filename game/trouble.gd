@@ -94,6 +94,7 @@ func deal() -> void:
 
 
 func who() -> String:
+	if on() and now().has("by"): return now().by # whoever you said yes to, also before there's a town to find them in
 	var w: String = ALL[now().k][0]
 	if s.town.p and s.town.p.folk.has(w) and r.loose._of(w).is_empty(): return w
 	return "Maureen"
@@ -116,10 +117,13 @@ func chat(w: String) -> bool:
 	if not waiting() or w != who(): return false
 	var q: Array = ALL[now().k]
 	var said: String = _theirs()[0] if w == q[0] else MINDING[now().k][0]
-	if now().k == "card": said = said % _whose()
+	if now().k == "card":
+		if now().get("folk", []).any(func(f: String) -> bool: return not s.town.p.folk.has(f) or not s.town.p.folk[f].visible): now().erase("folk") # you've been asked before, and one of them's gone home since
+		said = said % _whose()
 	var card: Array = now().get("folk", [])
 	await g.talk([[w, said]])
 	if await g.ask("You", "It'd only take a few minutes.", ["Leave it with me.", "Not just now."], 1) == 1: return true
+	now()["by"] = w
 	G.flags["fixing"] = true
 	G.flags.erase("stood")
 	for them: String in card + [w]: r.loose.hold(them)
@@ -324,6 +328,18 @@ func _put(id: String, n: int, k: String, o: Dictionary, size: float, name_: Stri
 	var l := _all_over(n)
 	for i in n: if not G.did(s.now.id + ":" + id + str(i)) and not s.town.p.things.has(id + str(i)): _add(k, l[i], 45, o, size, id + str(i), name_)
 	g.stage.relight()
+
+
+var _fizz := 0.0
+## What there is to follow, in the dark.
+func tick(dt: float) -> void:
+	if g.busy > 0 or not on() or now().k != "lights" or G.place != "town" or s.town.p == null: return
+	_fizz -= dt
+	if _fizz > 0.0: return
+	var far := 99.0
+	for i in 3: if s.town.p.things.has("o_plug%d" % i): far = minf(far, ((s.town.p.things["o_plug%d" % i].at - g.you.position) * Vector3(1, 0, 1)).length())
+	_fizz = clampf(far * 0.12, 0.8, 3.0)
+	if far < 26.0: Sound.play("fizz", clampf(-10.0 - far * 0.6, -26.0, -10.0), randf_range(1.2, 1.5))
 
 
 func _plug(id: String) -> void:

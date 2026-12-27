@@ -25,7 +25,7 @@ func steps() -> Array:
 		{"id": "odette", "goal": "Find the guest in Room 9", "sub": "Look for somebody checking her watch against her other watch.", "at": "@Odette", "do": _odette},
 		{"id": "form", "goal": "Get the claim form stamped", "sub": "Windows A, B and C. The belts go around.", "at": ["desk0", "desk1", "desk2"], "arrow": _window, "do": _stamp},
 		{"id": "case", "goal": "Pick out Odette's suitcase", "sub": "Red. A dent in one corner. It hums when it's nervous.", "at": "hers", "hide": true, "arrow": func() -> Variant: return Vector3(HUB.x, 3, HUB.y) if you().distance_to(Vector3(HUB.x, 0, HUB.y)) > 13.0 else null, "verb": "Take this one", "do": _case},
-		{"id": "sit", "goal": "Find Odette somewhere to sit", "sub": "There's a blanket under the tree.", "at": "picnic", "do": _sit},
+		{"id": "sit", "goal": "Find Odette somewhere to sit", "sub": "There's a blanket under the tree.", "at": "picnic", "verb": "Sit her down", "do": _sit},
 		{"id": "nothing", "goal": "Do nothing", "sub": "Just for a bit. Don't touch anything. Stand there.", "start": func() -> void: _still = 0.0, "live": _nothing, "do": _done},
 		{"id": "bed", "goal": "Make the bed", "sub": "It's on the lawn. Of course it is.", "at": "bed", "verb": "Make it", "do": _bed}]
 

@@ -128,7 +128,7 @@ func bye() -> Array:
 
 func chats(v: int) -> Array:
 	var l: Array = [[["You", "Lovely day."], ["The Echo", "Lovely day."]], [["You", "Have you got everything you need?"], ["The Echo", "Everything you need."], "You check your pockets. So you have."]]
-	if v > 2: l = ["You first! No! Me first! Hello!", "Maureen said \"who's that?\" and I said \"it's ME\", and she said \"me who?\" and I said \"I DON'T KNOW YET!\"", "Somebody called across the Gap last night. Right from the far side. \"IS IT MUCH FURTHER?\" they said. And I could have said \"much further\". But I said \"NO! NOT FAR! KEEP GOING!\" Was that right?"]
+	if v > 2: l = ["You first! No! Me first! Hello!", "Maureen said \"who's that?\" and I said \"it's ME\", and she said \"me who?\" and I said \"I DON'T KNOW YET!\"", ("Somebody called across the Gap last night. Right from the far side. \"IS IT MUCH FURTHER?\" they said. And I could have said \"much further\". But I said \"NO! NOT FAR! KEEP GOING!\" Was that right?" if G.day < Days.DONE else "Somebody called across the Gap, before. Right from the far side. \"IS IT MUCH FURTHER?\" they said. And I could have said \"much further\". But I said \"NO! NOT FAR! KEEP GOING!\" And he kept going! And it wasn't!")]
 	return l
 
 

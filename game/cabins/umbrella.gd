@@ -56,6 +56,7 @@ func build() -> void:
 
 func put_right(id: String) -> void:
 	if id.begins_with("towels:"): gone(id.get_slice(":", 1))
+	if id == "wrap": me("The Umbrella", 27.0, 49.2, 45, 1.3, {"n": 0, "wrap": 1})
 	if id == "open": me("The Umbrella", 44.0, 30.0, 45, 1.5, {"n": 1})
 
 
@@ -99,6 +100,8 @@ func _towel(id: String) -> void:
 
 
 func _wrap(_id: String) -> void:
+	Sound.play("rustle")
+	put_right("wrap")
 	await g.talk(["You tuck them in all around. It looks like a very worried dessert.", ["The Umbrella", "That's better. That's much better. I could stay like this forever."], ["The Umbrella", "..."], ["The Umbrella", "What's it like?"], ["You", "What?"], ["The Umbrella", "Wet. Everybody goes on about it."]])
 	var i := await g.ask("The Umbrella", "Is it awful?", ["\"It's just cold, and then it's funny.\"", "\"It's what you're for.\"", "\"I got it up my sleeve. I'm all right.\""])
 	await g.talk([["The Umbrella", ["Funny? Nobody said it was funny.", "I know. I know it is. That's what's so frightening.", "It was up your sleeve? And you came back?"][i]], ["The Umbrella", "I'm not saying I will. I'm saying, one corner. One day. In a drizzle."]])
@@ -166,7 +169,7 @@ func dressed(v: int) -> Dictionary: return {"n": 1 if v >= 3 else 0}
 func chats(v: int) -> Array:
 	var l := ["There's a sprinkler by the lobby. I can hear it. It's going around. It's coming around again.", "I like it here. It never rains. Do you think it's going to rain? That one looks like it means something."]
 	if v > 1: l.append("Aldo came by with his cloud. We didn't speak. We both knew.")
-	if v > 2: l = ["Stand under me! It's shady! I do shade! I never even knew I did shade!", "Dotty had her lunch under me. She said it was like eating in a cathedral.", "It rained a bit on the north road. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He hadn't moved all night, so as not to wake them. I thought, oh, he's one of us."]
+	if v > 2: l = ["Stand under me! It's shady! I do shade! I never even knew I did shade!", "Dotty had her lunch under me. She said it was like eating in a cathedral.", ("It rained a bit on the north road. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He hadn't moved all night, so as not to wake them. I thought, oh, he's one of us." if G.day < Days.DONE else "It rained a bit on the north road, a while back. There was somebody sitting out in it. A big somebody. There was a whole family of rabbits keeping dry under his knee. He hadn't moved all night, so as not to wake them. He's in bed now, they tell me. I did offer.")]
 	return l
 
 

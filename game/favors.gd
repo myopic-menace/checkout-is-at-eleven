@@ -66,6 +66,18 @@ func _its_turn(f: Favor, out: Array) -> bool:
 
 ## Dark enough for somebody up to something. Once the day's rooms are done it can be, any time you like.
 func dark() -> bool: return G.hour >= 18.5 or resting()
+
+
+## Is it what one of them's waiting for you to press?
+func wants(id: String) -> bool: return id.begins_with("f_") and going().any(func(f: Favor) -> bool: return not f.waiting() and id in f.left())
+
+
+## Two of them end on your own bed, and that comes before going to sleep in it.
+func on_bed() -> bool:
+	for id: String in ["f_corners", "f_mint"]: if s.town.p.things.has(id) and await use(id): return true
+	return false
+
+
 func resting() -> bool: return G.step_id == "rest" and s.rounds.doors() == ["yourbed"]
 ## How many have come to an end since this morning, and how many there's room for.
 const MOST := 2

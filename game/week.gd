@@ -277,7 +277,7 @@ func _water(_id: String) -> void:
 
 
 func _hall4(_id: String) -> void:
-	await g.talk(["You put it down outside Room 11. All of it. You knock, once, and step back.", "The door opens. Just enough."])
+	await g.talk([func() -> void: Sound.play("thump", -12.0, 0.8), "You put it down outside Room 11. All of it. You knock, once, and step back.", "The door opens. Just enough."])
 	var f: Node3D = g.place.put("hw_fingertip", Hallway.MID, Hallway.END + 0.2, 0, {}, {"free": true})
 	f.scale.z = 0.05
 	f.create_tween().tween_property(f, "scale:z", 1.0, 1.6 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)
@@ -537,7 +537,7 @@ const TALK := {
 	"Walt": {4: ["That's not a bearing. I've been in washers thirty years. I know a bearing."], 5: ["There's a tide mark around the parking lot. I've got a brush, but I don't have a brush brush."], 6: ["Every door shuts now. First time. They go \"click\". I stood there an hour, clicking."]},
 	"Mae": {4: ["I had a pan boil over and it was only lukewarm. The sea's got into everything."], 5: ["Somebody that size, and we've been sending it soup. I'm doing a pie. I'll need the swimming pool."], 6: ["The big pie's in. I've got it in the kiln. We don't have a kiln. I've got it in the clinic."]},
 	"Bev": {4: ["On the house, hon. The house insisted.", [["Bev", "That plate? That's eggs over easy. I'm keeping it for somebody, hon. They said \"back in five minutes\"."], ["You", "When was that?"], ["Bev", "June."], ["Bev", "I turn it around every morning. So it doesn't think I've forgotten."]]], 5: ["Its favorite song's button eleven. It's all button eleven. I've had that tune in my head since I was born."], 6: ["It's gone lovely and still. I put a cup down and it stayed."]},
-	"Kit": {4: ["I've started a card that says THINKING OF YOU, IN MY SLEEP. Too much?", "If you've got tips burning a hole, I do things for carts now. You'd be amazed what people do for a cart."], 5: ["You got a globe out of a dream? I get mine from a man in Reno."], 6: ["I've sold out of pillows to a pillow."]},
+	"Kit": {4: ["If you've got tips burning a hole, I do things for carts now. You'd be amazed what people do for a cart.", "I've started a card that says THINKING OF YOU, IN MY SLEEP. Too much?"], 5: ["You got a globe out of a dream? I get mine from a man in Reno."], 6: ["I've sold out of pillows to a pillow."]},
 	"Gil": {4: ["Fifteen dollars. They're rested."], 5: ["If anybody asks, it's always been able to walk. It's extra."], 6: ["WORLD'S LARGEST LIVE PILLOW. Do not feed. Do feed. She likes thistles."]},
 	"Dr. Lindqvist": {4: ["I am publishing. The paper is one word long. It is \"shh\"."], 5: ["It was thirsty. Thirty years of science, and nobody has written down \"thirsty\"."], 6: ["One needle has stopped agreeing with the others. It is the one that is pointing at Nebraska."]},
 	"Lou": {4: ["Quiet up there. Good quiet. I left the gate open."], 5: ["I put up a new sign. PLEASE WIPE YOUR FEET. Feels like the least we can do."], 6: ["There's tracks out past the far ridge. Old ones. I had lunch in one. It was a heel."]},
