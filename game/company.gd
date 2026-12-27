@@ -87,9 +87,9 @@ func her_chair() -> void: await sit("Dr. Lindqvist", Vector3(HERS[0], 0, HERS[1]
 
 
 func _chair(f: Person) -> void:
-	t.p.remove("seat")
-	t.add("chair", f.position.x, f.position.z, rad_to_deg(f._turn_to if f._turning else f.rotation.y), {}, {"id": "seat", "name": "A chair", "free": true, "look": "It's got somebody on it."})
-	t.p.things["seat"].use = false
+	t.p.remove("co_seat")
+	t.add("chair", f.position.x, f.position.z, rad_to_deg(f._turn_to if f._turning else f.rotation.y), {}, {"id": "co_seat", "name": "A chair", "free": true, "look": "It's got somebody on it."})
+	t.p.things["co_seat"].use = false
 
 
 ## However somebody's got themselves arranged.
@@ -111,4 +111,4 @@ func home() -> void:
 ## The story's moved on: nobody's visiting, and the chair goes back to wherever it was.
 func settle() -> void:
 	_was.clear()
-	t.p.remove("seat")
+	t.p.remove("co_seat")

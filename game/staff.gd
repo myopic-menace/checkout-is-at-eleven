@@ -447,8 +447,8 @@ func _toast() -> void:
 	s.town.stand("Bev", [63.0, 29.6, 180, "sit"])
 	s.town.stand("Pim", [63.0, 27.2, 0, "hold"])
 	s.town.stand("Mae", [61.2, 27.0, 30])
-	s.town.add("crate", 63.0, 27.2, 0, {}, {"id": "seat", "name": "A milk crate", "free": true, "s": 0.5})
-	s.town.p.things["seat"].use = false
+	s.town.add("crate", 63.0, 27.2, 0, {}, {"id": "co_seat", "name": "A milk crate", "free": true, "s": 0.5})
+	s.town.p.things["co_seat"].use = false
 	s.town.p.folk["Pim"].position = Vector3(63.0, 0.4, 27.2)
 	g.place.look_round(g.you.position)
 	await g.ui.fade(0.0, 0.35)
