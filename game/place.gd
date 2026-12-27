@@ -464,7 +464,7 @@ func finish() -> void:
 		if n.has_meta("wall") and r >= 0:
 			var side := absf(n.basis.z.normalized().x) > 0.7
 			hang = [rooms[r].house, 1 if side else 0, roundi(n.position.x if side else n.position.z)]
-		_indoors.append([n, cell(at), hang, rooms[r].house])
+		_indoors.append([n, cell(at), hang, rooms[r].house, houses[rooms[r].house].roof != null and _stands_out(n, houses[rooms[r].house].rect)])
 	if snow:
 		var im := Image.create(w, d, false, Image.FORMAT_R8)
 		for z in d:
@@ -1242,7 +1242,7 @@ func _hide_unseen() -> void:
 		if on and q[2] != null and q[2][0] == inside_house and inside >= 0:
 			var r: Rect2i = rooms[inside].rect
 			on = q[2][2] <= (r.position.y if q[2][1] == 0 else r.position.x)
-		if q[3] != inside_house and _round.get(q[3], 0.0) > 0.0: on = false # there's no room for it: the building's down
+		if q[3] != inside_house and (q[4] or _round.get(q[3], 0.0) > 0.0): on = false # it's under the roof, or there's no room for it: the building's down
 		n.visible = on
 
 
@@ -1273,6 +1273,14 @@ var _round_from := [] # where he was when that was worked out
 
 ## Where whatever's behind this spot would be on the ground, the way the game's looked at (Stage.cam).
 static func shadow(p: Vector3) -> Vector2: return Vector2(p.x, p.z) - Vector2.ONE * p.y * 1.1316
+
+
+## Whether something in a house is tall enough, and near enough to the back, to stick up in front of what's outside.
+func _stands_out(n: Node3D, r: Rect2i) -> bool:
+	var s: Vector3 = n.get_meta("size", Vector3.ONE)
+	var half := maxf(s.x, s.z) / 2.0
+	var at := shadow(n.position + Vector3(-half, maxf(s.y, 0.6), -half))
+	return at.x < r.position.x or at.y < r.position.y
 
 
 ## Somebody in a building that's down, or on top of it, and you aren't in it: there's no room for them.
