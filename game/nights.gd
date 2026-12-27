@@ -26,6 +26,7 @@ func ready() -> void:
 
 func done() -> int: return int(G.flags.get("nights", 0))
 func on() -> bool: return G.flags.get("night", "") != ""
+func day_off() -> bool: return G.flags.get("night", "") == "you" # it's yours, and there's no work to be had
 func now() -> Chapter: return dreams.get(G.flags.get("night", ""))
 func had(key: String) -> bool: return ORDER.find(key) < done()
 

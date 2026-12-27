@@ -749,6 +749,12 @@ func little() -> void:
 	G.flags["favors"] = {"chair": {"n": 8}, "sol": {"n": 4}}
 	check(not After._as_it_went("Walt").any(func(l: String) -> bool: return "making a chair" in l) and After._as_it_went("Sol").any(func(l: String) -> bool: return "camera" in l), "and once a chair's made it's been made")
 	G.flags["favors"] = as_was
+	G.flags["night"] = "you"
+	G.flags["fixed"] = {"cabin1": true, "cabin2": true}
+	G.flags.erase("stayed")
+	check(g.story.cabins.doors().is_empty(), "there's no work on the day off")
+	G.flags.erase("night")
+	check(not g.story.cabins.doors().is_empty(), "and there is again after it")
 	After2.heard("Walt", tale[0])
 	check(After.lines("Walt") == tale.slice(0, 2), "and what he says today doesn't change under you")
 	G.flags["rested"] = 12

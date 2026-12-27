@@ -330,6 +330,7 @@ func use(id: String) -> bool:
 	match id:
 		"works":
 			if G.day < 4: await g.talk(["A list, on a bit of door. EVERYTHING THAT'S WRONG WITH IT, by Walt. There's a second page. There's a second door."])
+			elif s.nights.day_off(): await g.talk(["Walt's turned it around. On the back it says NOT TODAY."])
 			elif not quiet(): await g.talk(["Not now. You've got your hands full."])
 			elif not G.did("walts_list"): await walt()
 			else: await list()
@@ -363,6 +364,9 @@ func _dive() -> void:
 
 
 func _rush() -> void:
+	if s.nights.day_off():
+		await g.talk([["Bev", "Hands off that bell, hon. Guests get fed. They don't do the feeding."]])
+		return
 	if not quiet() or _once("rush"):
 		await g.talk([["Bev", "Rush is over, hon. You did it. You can tell by the crumbs."]] if _once("rush") else ["You've got somewhere to be."])
 		return

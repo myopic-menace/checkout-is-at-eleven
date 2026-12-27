@@ -328,6 +328,18 @@ func _put(id: String, n: int, k: String, o: Dictionary, size: float, name_: Stri
 	g.stage.relight()
 
 
+var _fizz := 0.0
+## What there is to follow, in the dark.
+func tick(dt: float) -> void:
+	if g.busy > 0 or not on() or now().k != "lights" or G.place != "town" or s.town.p == null: return
+	_fizz -= dt
+	if _fizz > 0.0: return
+	var far := 99.0
+	for i in 3: if s.town.p.things.has("o_plug%d" % i): far = minf(far, ((s.town.p.things["o_plug%d" % i].at - g.you.position) * Vector3(1, 0, 1)).length())
+	_fizz = clampf(far * 0.12, 0.8, 3.0)
+	if far < 26.0: Sound.play("fizz", clampf(-10.0 - far * 0.6, -26.0, -10.0), randf_range(1.2, 1.5))
+
+
 func _plug(id: String) -> void:
 	Sound.play("fizz")
 	g.stage.shake = 0.3

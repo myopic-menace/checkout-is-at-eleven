@@ -84,12 +84,23 @@ func _sol_to(x: float, z: float) -> void:
 	p.things["@Sol"].at = f.position
 
 
+var _eek := 0.0
+var _turn := 0
+
+
 func tick(dt: float) -> void:
 	_t += dt
 	var a := sin(_t * 0.4) * 0.05
 	if node("load"):
 		node("load").position = Vector3(CRANE.x + 15.5 + sin(_t * 0.5) * 0.7, 8.0 + sin(_t * 0.3) * 0.4, CRANE.z)
 		node("load").rotation.z = a
+	_eek -= dt
+	if _eek > 0.0 or g.busy > 0: return
+	_eek = 0.55
+	_turn = (_turn + 1) % 3 # they take it in turns, whichever of them's still at it
+	if not p.things.has("wheel%d" % _turn): return
+	var far: float = ((node("wheel%d" % _turn).position - g.you.position) * Vector3(1, 0, 1)).length()
+	if far < 30.0: Sound.play("squeak", clampf(-9.0 - far * 0.6, -27.0, -9.0), [1.0, 1.25, 0.85][_turn])
 
 
 func _sol(_id: String) -> void:

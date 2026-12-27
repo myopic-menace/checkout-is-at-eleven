@@ -277,7 +277,7 @@ func _water(_id: String) -> void:
 
 
 func _hall4(_id: String) -> void:
-	await g.talk(["You put it down outside Room 11. All of it. You knock, once, and step back.", "The door opens. Just enough."])
+	await g.talk([func() -> void: Sound.play("thump", -12.0, 0.8), "You put it down outside Room 11. All of it. You knock, once, and step back.", "The door opens. Just enough."])
 	var f: Node3D = g.place.put("hw_fingertip", Hallway.MID, Hallway.END + 0.2, 0, {}, {"free": true})
 	f.scale.z = 0.05
 	f.create_tween().tween_property(f, "scale:z", 1.0, 1.6 if g.robot == null else 0.01).set_trans(Tween.TRANS_SINE)

@@ -768,6 +768,7 @@ func tick(dt: float) -> void:
 	loose.tick(dt)
 	unlike.tick(dt)
 	doorstep.tick(dt)
+	trouble.tick(dt)
 
 
 ## How many beds have been made since the story paused for breath.

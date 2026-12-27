@@ -20,7 +20,7 @@ const FIRST := {"Ash": "the gray cat", "Margot": "the loud cat", "Magnus": "the 
 const SPOTS := {
 	"Ash": [[53.4, 14.4, 0], [35.0, 18.4, 20], [64.6, 31.6, 0], [80.0, 33.4, 0], [55.8, 21.6, 30]],
 	"Margot": [[14.8, 20.4, 90], [46.8, 15.4, 0], [70.2, 38.7, 0], [24.4, 15.6, 20], [61.0, 20.6, 0]],
-	"Magnus": [[52.2, 11.6, 0], [38.2, 27.6, 0], [68.0, 14.8, 0], [47.0, 42.6, 0], [74.6, 20.8, 0]],
+	"Magnus": [[52.2, 11.6, 0], [38.2, 27.6, 0], [68.0, 14.8, 0], [48.0, 42.6, 0], [74.6, 20.8, 0]],
 	"Chip": [[34.0, 16.0, 0], [58.0, 15.8, 0], [47.0, 47.8, 0], [66.4, 21.0, 0], [83.0, 21.4, 0]],
 }
 ## And Alice is on top of something she shouldn't be: [x, z, which way, how high, what's next to her, its options, its size, and which way it goes when it goes]
