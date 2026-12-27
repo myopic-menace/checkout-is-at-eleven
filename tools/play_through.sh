@@ -39,7 +39,7 @@ parts=(
   "mash1 --from=rest --rounds=3 --seed=3 --mash=1" # two dreams in one room
   "mash2 --from=rest --rounds=3 --seed=8 --mash=10"
   "week1 --from=rest --rounds=4 --seed=11" # the end of a week, and a night or two on the bell
-  "again1 --again --from=two --until=four" # the second time round, a different mix each
+  "again1 --again --from=two --until=five" # the second time round, a different mix each
   "again2 --again --from=after --until=six --seed=2"
   "again3 --again --from=seven --until=nine --seed=1"
   "again4 --again --from=ten --until=thirteen --seed=3"
@@ -50,6 +50,7 @@ parts=(
   "favors --favors --from=rest --rounds=3" # the small stories people in town have of their own
   "days1 --days=6 --seed=7" # the dream of the day, a week of them at a time
   "days2 --days=6 --seed=13"
+  "again6 --again --from=five --until=four" # a week of town takes longer than it did, so it's in two halves
 )
 rm -f build/robot-*
 if [ -n "${SHARE:-}" ]; then

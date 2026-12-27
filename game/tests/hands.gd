@@ -739,8 +739,8 @@ func little() -> void:
 	var was := [G.day, G.flags.duplicate(true)]
 	G.day = Days.DONE
 	G.flags["rested"] = 9
-	G.flags.erase("telling")
-	G.flags["tales"] = 3.0 # by the fire, which is something else
+	G.flags.erase("told_tales")
+	G.flags["tales"] = 3 # that's how many have been told by the fire, and it's nothing to do with this
 	var tale: Array = After2.TALE["Walt"]
 	check(After.lines("Walt") == tale.slice(0, 2), "nine days after, Walt's story's still at the beginning")
 	After2.heard("Walt", tale[0])
@@ -750,7 +750,7 @@ func little() -> void:
 	for n in tale.size():
 		G.flags["rested"] = 13 + n
 		for l: Variant in After.lines("Walt"): After2.heard("Walt", l)
-	check(int(G.flags.telling.Walt[0]) == tale.size() and int(G.flags.tales) == 3 and After.lines("Walt")[0] in After.TALK["Walt"], "and when it's over, it's over")
+	check(int(G.flags.told_tales.Walt[0]) == tale.size() and int(G.flags.tales) == 3 and After.lines("Walt")[0] in After.TALK["Walt"], "and when it's over, it's over")
 	check(Again.can({"step_id": "x_sea_haul", "flags": {"fifteen": true}}) and not Again.can({"step_id": "room5", "flags": {}}), "it can all be done again from the middle of a late chapter, and not before the end")
 	G.day = was[0]
 	G.flags = was[1]
@@ -807,6 +807,36 @@ func little() -> void:
 	G.flags = was[0].duplicate(true)
 	g.story.nights.dress()
 	check(not g.place.things.has("snowman"), "and neither of them's there before it's happened")
+	# nothing a side story puts out is on top of something else that's for pressing, or only one of the two can ever be used
+	await jump("rest")
+	G.day = Days.DONE + 4
+	G.flags["fifteen"] = true
+	G.flags["rooms"] = []
+	was = [G.flags.duplicate(true)]
+	var on_top := []
+	for key: String in Favors.ALL:
+		var f: Favor = g.story.favors.of(key)
+		for i in range(1, f.steps.size() + 1):
+			for hour: float in [12.0, 21.0]:
+				G.hour = hour
+				G.flags["favors"] = {key: {"n": i, "day": 1}}
+				g.story.favors.dress()
+				for id: String in g.place.things:
+					if not id.begins_with("f_"): continue
+					for other: String in g.place.things:
+						if other == id or other.begins_with("@") or other == "yourbed" or not g.story.usable(other): continue
+						if ((g.place.things[id].at - g.place.things[other].at) * Vector3(1, 0, 1)).length() < 0.4 and not "%s on %s" % [id, other] in on_top: on_top.append("%s on %s" % [id, other])
+	check(on_top.is_empty(), "everything a side story puts out can be got at %s" % [on_top])
+	G.hour = 21.0
+	G.flags["favors"] = {"pim": {"n": 6, "day": 1}}
+	g.story.favors.dress()
+	check(g.place.things.has("f_mint"), "there's something on the pillow")
+	g.story.town.use("yourbed")
+	for i in 40: await read_on()
+	check(g.story.favors.of("pim").n() > 6 or g.busy > 0, "and it's what's on the pillow that comes first")
+	while g.busy > 0: await read_on()
+	G.flags = was[0]
+	g.story.favors.dress()
 	await jump("maureen")
 	check(g.story.today.rows().is_empty() and g.story.town.notes().all(func(q: Array) -> bool: return not "diner" in q[0]), "nobody's told you about any rooms before you've got the job")
 

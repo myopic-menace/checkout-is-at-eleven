@@ -65,7 +65,7 @@ static func lines(l: Array, who: String, rested: int) -> Array:
 
 ## Which part of somebody's story they'd got to this morning.
 static func _from(who: String, rested: int) -> int:
-	var t: Array = G.flags.get("telling", {}).get(who, [0, 0, -1])
+	var t: Array = G.flags.get("told_tales", {}).get(who, [0, 0, -1])
 	return int(t[1] if int(t[2]) == rested else t[0])
 
 
@@ -74,5 +74,5 @@ static func heard(who: String, line: Variant) -> void:
 	var i: int = TALE.get(who, []).find(line)
 	var rested := int(G.flags.get("rested", 0))
 	if G.day < Days.DONE or i < 0 or _from(who, rested) >= TALE[who].size(): return
-	var tales: Dictionary = G.flags.get_or_add("telling", {})
+	var tales: Dictionary = G.flags.get_or_add("told_tales", {})
 	tales[who] = [i + 1, _from(who, rested), rested]

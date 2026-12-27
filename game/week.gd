@@ -576,8 +576,8 @@ func sold_out() -> bool: return new_().is_empty()
 func can_buy() -> bool: return new_().any(func(k: String) -> bool: return G.tips >= EXTRAS[k][1])
 
 
-## If it's Kit who's brought it up, what you'd press without looking is no.
-func shop(by_kit := false) -> void:
+## `by_itself` is when you only came over to talk: then it starts on the last one, so nothing's bought by accident.
+func shop(by_itself := false) -> void:
 	var on: Dictionary = G.flags.get("cart", {})
 	if sold_out() and not G.did("sold_out"):
 		G.done("sold_out")
@@ -591,8 +591,8 @@ func shop(by_kit := false) -> void:
 		var words := some.map(func(k: String) -> String: return "Take the paint off" if k == "plain" else EXTRAS[k][0] + " again" if k in owned() else "%s, $%.0f" % [EXTRAS[k][0], EXTRAS[k][1]])
 		if l.size() > 3: words.append("What else have you got?")
 		words.append("Nothing today.")
-		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What would it like?" % G.tips, words, words.size() - 1, words.size() - 1 if by_kit else 0)
-		by_kit = false
+		var i: int = await g.ask("Kit", "For the cart? You've got $%.2f. What would it like?" % G.tips, words, words.size() - 1, words.size() - 1 if by_itself else 0)
+		by_itself = false
 		if i < some.size():
 			var k: String = some[i]
 			var paid: bool = k == "plain" or k in owned()

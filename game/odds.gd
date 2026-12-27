@@ -37,7 +37,6 @@ func today() -> int: return G.day + int(G.flags.get("rested", 0))
 func open() -> bool: return today() >= FROM
 func left() -> int: return STAY - (today() - FROM) % STAY
 func full() -> bool: return got().size() >= ALL.size()
-func last() -> bool: return got().size() == ALL.size() - 1 # there's nothing to change it for
 
 
 ## What's out today. The next one you haven't had, every few days.
@@ -106,7 +105,7 @@ func use(id: String) -> bool:
 	if not s.town.p.folk.has("Kit"):
 		await g.talk(["%s, $%d. The card says %s There's nobody at the till. It'll keep." % [q[0], q[1], q[2]]])
 		return true
-	var i: int = await g.ask(q[0], "%s $%d, and %s. You've got $%.2f." % [q[2], q[1], "it's the last one, so it'll wait" if last() else "it's here till " + ("tonight" if left() == 1 else "tomorrow" if left() == 2 else "the day after tomorrow"), G.tips], ["Take it home", "Put it back"], 1)
+	var i: int = await g.ask(q[0], "%s $%d, and it's here till %s. You've got $%.2f." % [q[2], q[1], "you want it" if last() else "tonight" if left() == 1 else "tomorrow" if left() == 2 else "the day after tomorrow", G.tips], ["Take it home", "Put it back"], 1)
 	if i != 0: return true
 	if G.tips < q[1]:
 		await g.talk([["Kit", "You're a little short. If it goes back in the box, it'll be around again."]])
@@ -120,6 +119,10 @@ func use(id: String) -> bool:
 	s.town.settle()
 	await g.talk([["Kit", q[3]]] + (["Kit throws in a bench, to stand it on. They're both in your room by the time you've got your change."] if o.got.size() == 1 else ["It'll be on the bench in your room."]) + ([["Kit", "That's the last of the odd ones. You've cleaned me out. Now they're just at yours."]] if full() else []))
 	return true
+
+
+## The only one left. It comes around again and again till you take it.
+func last() -> bool: return st().got.size() == ALL.size() - 1
 
 
 func when() -> String: return "tomorrow" if left() == 1 else "in %d days" % left()

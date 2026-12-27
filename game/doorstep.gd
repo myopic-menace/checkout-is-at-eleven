@@ -232,7 +232,7 @@ func resume() -> bool:
 	if room == 0: return false
 	_room = room
 	var q := _q()
-	if q.is_empty() or q.get("done", false) or q.get("upped", false) or not q.get("up", "") in AWAY or not (G.step_id.begins_with("o_") or s.now.get("id", "").begins_with("o_")):
+	if q.is_empty() or q.get("done", false) or q.get("upped", false) or not q.get("up", "") in AWAY or not (G.step_id.begins_with("o_") or s.now.get("id", "").begins_with("o_") or str(G.flags.get("stay", {}).get("back", "")).begins_with("o_")):
 		G.flags.erase("upon")
 		return false
 	_k = q.up

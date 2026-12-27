@@ -2,7 +2,7 @@ class_name Game
 extends Control
 ## Runs everything: walking, using things, talking, and going from place to place.
 
-const VERSION := "0.15.8"
+const VERSION := "0.15.9"
 ## What's on the cart: [id, name, what it's doing, its sound]
 const TOOLS := [["vacuum", "Vacuum", "Vacuum", "vacuum"], ["iron", "Iron", "Iron", "fizz"], ["spray", "Spray bottle", "Spray", "splash"], ["duster", "Feather duster", "Dust", "flutter"]]
 
@@ -805,7 +805,7 @@ func _lean(dt: float) -> void:
 
 
 ## With `out`, B gets them out of it, and that's what it answers.
-func ask(who: String, text: String, options: Array, out := -1, on := 0) -> int:
+func ask(who: String, text: String, options: Array, out := -1, first := 0) -> int:
 	busy += 1
 	await _floor()
 	var told := who in ["You", ""] # you say it by picking one: up till then it's only what's going on, and nobody's name goes on that
@@ -813,7 +813,7 @@ func ask(who: String, text: String, options: Array, out := -1, on := 0) -> int:
 	ui.say(who, text, "*" if told else "")
 	if not robot:
 		while not ui.line_done(): await get_tree().process_frame
-	ui.ask(options, out, on)
+	ui.ask(options, out, first)
 	var i: int = 0
 	if robot:
 		await get_tree().process_frame
