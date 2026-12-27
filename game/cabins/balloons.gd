@@ -326,7 +326,7 @@ func _rounded(_id: String) -> void:
 
 func _joke(_id: String) -> void:
 	await g.talk([["Dad", "Right. Now. It's a good one. I've had it since Wren was four. I've never got to the end of it."], ["Dad", "It's the pause. You've got to leave a pause. I get to the pause, and I think about what's coming, and I go."], ["You", "I'll count you in."]])
-	var how := await g.play(Small3.Hush.new({"head": "The pause", "who": "balloon", "yes": "He held it.", "no": "Pffft- ha! Ha! Sorry. Sorry. Go again.", "rounds": ["\"Why did the balloon go to school?\"", "Not yet. Look at the ceiling. There isn't one", "Here it comes. Wait for all of them"]}))
+	var how := await g.play(Small3.Hush.new({"head": "The pause", "who": "balloon", "yes": "He held it.", "no": "Pffft- ha! Ha! Sorry. Sorry. Go again.", "then": "Pffft. Never mind. Next bit.", "rounds": ["\"Why did the balloon go to school?\"", "Not yet. Look at the ceiling. There isn't one", "Here it comes. Wait for all of them"]}))
 	g.cam(node("@Dad"), 11.0)
 	await g.talk([["Dad", "Why did the balloon go to school?"], ["Dad", "..."], ["Dad", "Because he wanted to be a little brighter! No. Higher! Higher education! Wait."] if how < 0.5 else ["Dad", "Higher education."]])
 	Sound.play("chime")

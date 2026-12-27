@@ -190,7 +190,7 @@ class Foot extends Mini:
 	var hop := 0.0 # what hers makes of it
 	var said := ""
 	var shown := 0.0
-	var off := false # she's got away with it
+	var bad := false # whether that was the wrong thing to do
 
 	func long() -> float: return Settings.by(2.3, 1.75) if SAID[n][1] == 1 else 2.0 + (1.2 if n >= SAID.size() - 2 else 0.0)
 	func up() -> float: return clampf((clock - 0.35) / (long() - 0.35), 0.0, 1.0) if SAID[n][1] == 1 else 0.0
@@ -213,10 +213,11 @@ class Foot extends Mini:
 			_next()
 		else:
 			hop = 0.7
-			_tell("\"OW! I was only looking!\"", "squeak")
+			_tell("\"OW! I was only looking!\"", "squeak", true)
 
-	func _tell(words: String, noise: String) -> void:
+	func _tell(words: String, noise: String, wrong := false) -> void:
 		said = words
+		bad = wrong
 		shown = 1.3
 		Sound.play(noise, -5.0)
 
@@ -236,7 +237,7 @@ class Foot extends Mini:
 		if clock < long(): return
 		if SAID[n][1] == 1:
 			ups += 1
-			_tell("She got four yards. You had to go and fetch her.", "boot")
+			_tell("She got four yards. You had to go and fetch her.", "boot", true)
 		_next()
 
 	func _draw() -> void:
@@ -247,9 +248,9 @@ class Foot extends Mini:
 		var box := Rect2(r.position + Vector2(400, 66), Vector2(430, 84))
 		draw_rect(box, Color(0.06, 0.03, 0.1, 0.8))
 		draw_colored_polygon(PackedVector2Array([box.position + Vector2(0, 40), box.position + Vector2(0, 66), box.position + Vector2(-24, 62)]), Color(0.06, 0.03, 0.1, 0.8))
-		para(Kit.ui, box.position + Vector2(16, 52 if SAID[n][0].length() < 32 else 36), SAID[n][0], HORIZONTAL_ALIGNMENT_CENTER, 398, 28, 2, UI.TEXT)
+		para(Kit.ui, box.position + Vector2(16, 52 if Kit.ui.get_string_size(SAID[n][0], HORIZONTAL_ALIGNMENT_LEFT, -1, 28).x < 390 else 36), SAID[n][0], HORIZONTAL_ALIGNMENT_CENTER, 398, 28, 2, UI.TEXT)
 		bar(area.position + Vector2(620, 26), 220, late if not ended else 1.0, UI.TEAL)
-		if shown > 0.0: stand_out(Vector2(r.position.x + 615, r.position.y + 200), said, 27, UI.TEAL if hop <= 0.0 else UI.PINK, Kit.bold)
+		if shown > 0.0: strip(Vector2(r.get_center().x, r.end.y - 20), said, 27, UI.PINK if bad else UI.TEAL, Kit.bold)
 
 
 func _sit(_id: String) -> void:
