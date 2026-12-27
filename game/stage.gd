@@ -129,6 +129,30 @@ func show_place(p: Place) -> void:
 	_hour = -1.0
 
 
+var _tried := false
+
+## The first time something's drawn in a new way everything waits for the graphics card to learn it. So the ways that only turn up once
+## you're walking about are gone through while it's still dark, once, where nobody can see it: under the ground.
+func try_out(at: Vector3) -> void:
+	if _tried: return
+	_tried = true
+	var all := Node3D.new()
+	all.position = at + Vector3(0, -4.0, 0)
+	var part := Kit.prop("st_moth") as MeshInstance3D # what a building near you is drawn with
+	part.material_override = Kit.building
+	all.add_child(part)
+	var sign_ := Kit.label(Transform3D(), "a", 0.2, Color.WHITE) # words on the back of one, going
+	sign_.transparency = 0.9
+	all.add_child(sign_)
+	var snore := Kit.label(Transform3D(), "z", 0.2, Color.WHITE) # and over somebody who's asleep
+	snore.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	snore.shaded = false
+	all.add_child(snore)
+	world.add_child(all)
+	for i in 4: await get_tree().process_frame
+	all.queue_free()
+
+
 ## Sets the light for an hour of the day, 0 to 24.
 func relight() -> void:
 	var h := _hour
