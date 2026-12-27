@@ -388,7 +388,7 @@ class Sled extends Mini:
 					hurt = 0.8
 					_spray(18, Vector2(0, -60), 260.0)
 					Sound.play("bonk", -4.0)
-		if gone >= LONG: end(got / 13.0, 0.5 if not robot else 0.0)
+		if gone >= LONG: end(maxf(got / 13.0, 0.5 if robot else 0.0), 0.5 if not robot else 0.0)
 
 	func auto() -> void: pass
 

@@ -205,7 +205,7 @@ class Awake extends Mini:
 	func teach() -> Array: return ["{use} opens your eyes again. Wait till they're nearly shut: too soon only makes them sore."]
 
 	func auto() -> void:
-		if open < 0.4: _up()
+		if open < 0.4 and t <= LONG: _up()
 
 	func own_way() -> bool: return false
 
