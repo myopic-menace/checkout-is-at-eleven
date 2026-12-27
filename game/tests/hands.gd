@@ -127,6 +127,7 @@ func _ready() -> void:
 		howto,
 		seats,
 		odd,
+		dusk,
 		twists,
 		others,
 		cart,
@@ -709,6 +710,39 @@ func odd() -> void:
 	G.day = 60
 	g.story.town.settle()
 	check(o.out() == "" and Odds.ALL.keys().all(func(k: String) -> bool: return p.things.has("mine_" + k)), "and there's room for all of them")
+
+
+## A light on somewhere, most evenings, and something by the lobby door on the way to bed. None of it's there in the day.
+func dusk() -> void:
+	await jump("sleep4")
+	var o: Dusk = g.story.dusk
+	var p: Place = g.place
+	var tried := 0
+	for d in range(2, 14):
+		G.day = d
+		G.hour = 20.5
+		g.story.town.settle()
+		var id := "dusk_" + o.out()
+		check(p.things.has(id), "day %d: %s" % [d, id])
+		if d % 2 == 0: check(p.things.has("step_" + o.step()), "and by the door, %s" % o.step())
+		var found := false
+		for k in 8:
+			var at := p.nearest_free(p.things[id].at + Vector3.FORWARD.rotated(Vector3.UP, k * TAU / 8) * 2.1)
+			g.put_you(at)
+			g.you.turn(atan2(p.things[id].at.x - at.x, p.things[id].at.z - at.z), true)
+			await frames(4)
+			if g.near == id:
+				found = true
+				break
+		check(found and not p.path(g.you.position, Vector3(54.0, 0, 20.0)).is_empty(), "you can walk up to it")
+		await press(JOY_BUTTON_A)
+		await read_on()
+		tried += 1
+		check(o.seen() == tried, "that's %d" % tried)
+	check(o.seen() == o.many() and o.notes()[0][1], "and that's all of them")
+	G.hour = 10.0
+	g.story.town.settle()
+	check(not p.things.keys().any(func(q: String) -> bool: return q.begins_with("dusk_") or q.begins_with("step_")), "there's nothing out in the daytime")
 
 
 ## Anything that looks as if you could sit on it.

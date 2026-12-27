@@ -46,6 +46,7 @@ var nods: Nods # and there's somebody else's van
 var neighbors: Neighbors # what they say as you go by
 var calls: Calls # and the telephone in the lot
 var cans: Cans
+var dusk: Dusk # what's lit after dark
 var odds: Odds # and one more thing in the gift shop
 var favors: Favors # and what everybody's got going on
 var running := false
@@ -100,6 +101,8 @@ func _init() -> void:
 	calls.s = self
 	cans = Cans.new()
 	cans.s = self
+	dusk = Dusk.new()
+	dusk.s = self
 	odds = Odds.new()
 	odds.s = self
 	for d: Dream in [Breakfast.new(), GoodBoy.new(), Laundry.new(), Luggage.new(), Phones.new(), Opera.new(), Tide.new(), Train.new(), Jelly.new(), Mountain.new(), Gameshow.new(), Roller.new(), Library.new(), MountainChoir.new(), Quarry.new(), Weather.new(), Cake.new(), Golf.new(),
@@ -173,7 +176,7 @@ func dream() -> Dream:
 
 ## Everything that tells a bit of it needs the game to tell it with.
 func _hand_out() -> void:
-	for q: Object in [town, hem, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, neighbors, calls, cans, odds, favors]: q.set("g", g)
+	for q: Object in [town, hem, days, week, later, staff, finale, strays, today, fixup, cabins, nights, regulars, between, manner, cats, nods, neighbors, calls, cans, odds, dusk, favors]: q.set("g", g)
 	rounds.hand(g)
 	cabins.ready()
 	nights.ready()
@@ -527,6 +530,7 @@ func tick(dt: float) -> void:
 		if G.place == "town": strays.tick()
 		neighbors.tick(dt)
 		between.tick(dt)
+		dusk.tick(dt)
 	rounds.tick(dt)
 	fixup.tick(dt)
 	nights.tick(dt)
