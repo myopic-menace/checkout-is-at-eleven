@@ -161,6 +161,8 @@ class Tweezers extends Mini:
 	var pinch := 0.0
 	var idle := 0.0
 
+	func teach() -> Array: return ["Three things in there aren't where they go. {move} to move, {use} to pinch, and the words at the top say where it's wanted."]
+
 	func own_way() -> bool: return false
 	func begin() -> void: where = JOBS.map(func(q: Array) -> Vector2: return q[2])
 	func u() -> float: return size.y / 800.0 * 1.35

@@ -18,6 +18,7 @@ func begin() -> void:
 
 
 func auto() -> void: pass
+func teach() -> Array: return [] # it isn't telling
 func pings() -> bool: return false
 
 

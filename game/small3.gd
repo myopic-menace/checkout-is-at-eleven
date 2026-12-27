@@ -76,6 +76,8 @@ class Carry extends Mini:
 	const EDGES := 6
 	const LONG := 3000.0
 
+	func teach() -> Array: return ["Get the tray to the other side without spilling. {move} to walk.", "The cup in the corner's how much it's slopping about. Setting off fast does it, and stopping short does it.", "The edges are the worst of it. Take those slowly."]
+
 	func party() -> Array: return ["suds", Color("e8d0a8")]
 	func poor() -> float: return 0.45
 	func auto() -> void: gone = 1.0
@@ -124,7 +126,7 @@ class Carry extends Mini:
 			end(1.0 / (1.0 + drops * 0.5), 1.0 if not robot else 0.0)
 
 	func _draw() -> void:
-		frame(o.get("head", "Softly"), "Walk: %s.  Slow down for the edges." % Controls.key("move"))
+		frame(o.get("head", "Softly"), "Get there without spilling: %s.  Slow down for the edges." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		var n: int = o.get("n", 11)
 		var me := RealSets.carry(self, r, gone * LONG, v if not ended and ouch <= 0.0 else 0.0, slop, ouch, n, LONG / (EDGES + 1.0))
@@ -157,6 +159,8 @@ class Stoke extends Mini:
 	var toss := 0.0
 	var smoke: Array = []
 	var blaze := 0.4
+
+	func teach() -> Array: return ["Forty winks, that's what you want out of the fire. Feathers keep it going.", "The line across it is where it'd come up to with the next one on. {use} throws it in.", "Under the dashes is fine. Over them, and it goes out in a sulk."]
 
 	func party() -> Array: return ["feather", Color("ffd0a0"), true]
 	func feed(i: int) -> Array:
@@ -234,7 +238,7 @@ class Stoke extends Mini:
 		else: for i in 9: _feather(at + Vector2(sin(i * 2.4) * 30.0, 12 - i * 4.0) * k, i * 1.3, Color("f4f0e8").darkened((i % 3) * 0.07))
 
 	func _draw() -> void:
-		frame(o.get("head", "Keep it in"), "%s throws the next one in, when there's room." % Controls.key("use"))
+		frame(o.get("head", "Keep it in"), "Keep it going. %s throws the next one in, when there's room under the dashes." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		RealSets4.furnace(self, r)
 		var c := r.position + Vector2(380, 218)
@@ -277,6 +281,8 @@ class Ease extends Mini:
 	var shown := 0.0
 	var _late := false
 	const LOW := 0.3 # less than this and nothing's happening
+
+	func teach() -> Array: return ["Hold {use} and the dial climbs. Let go and it drops.", "It only gets anywhere between the white mark and the pink. Stay in there till the bar's full.", "The pink's too far, and you lose a bit of it."]
 
 	func party() -> Array: return ["star", Color("ffe08a"), true]
 	func poor() -> float: return 0.4
@@ -334,7 +340,7 @@ class Ease extends Mini:
 				strain = 0.0
 
 	func _draw() -> void:
-		frame(o.get("head", "Gently"), "Hold %s, and ease off before it goes." % Controls.key("use"))
+		frame(o.get("head", "Gently"), "Hold %s, past the white mark. Ease off before the pink." % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		var all: float = (n + done) / o.rounds.size()
 		var shake_ := Vector2(sin(t * 47.0), cos(t * 53.0)) * (maxf(0.0, strain / most() - 0.5) * 7.0 + hurt * 5.0)
@@ -411,6 +417,8 @@ class Tone extends Mini:
 	var went: Array = [] # how each of them went, once it's settled
 	var push := false
 
+	func teach() -> Array: return ["You're shown how bright it should be. Watch, and remember.", "Then you find it again: {move} for softer or brighter, and press {use} when it's right."]
+
 	func party() -> Array: return ["star", Color("ffe08a")]
 	func poor() -> float: return 0.4
 	func begin() -> void:
@@ -467,7 +475,7 @@ class Tone extends Mini:
 
 	func _draw() -> void:
 		var mine := show <= 0.0 and not ended
-		frame(o.get("head", "The right tone"), "Watch how it's done." if show > 0.0 else "Brighter or softer: %s.  Then %s" % [Controls.key("move"), Controls.key("use")])
+		frame(o.get("head", "The right tone"), "Watch how bright it is." if show > 0.0 else "Make it the same. Brighter or softer: %s.  Then %s" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		RealSets4.signal_(self, r)
 		if not (show > 0.0 and show < 0.35):
@@ -502,6 +510,8 @@ class Hush extends Mini:
 	var hits := 0
 	var went: Array = []
 	var laugh := 0.0
+
+	func teach() -> Array: return ["It's all in the pause. They lean in one at a time.", "Press {use} when every one of them's leaning in. Before that's too soon, and if you leave it they sit back."]
 
 	func party() -> Array: return ["paper", Color("ffb0c8")]
 	func poor() -> float: return 0.4
@@ -606,6 +616,8 @@ class Horn extends Mini:
 	var slips := 0
 	var puffs: Array = [] # [where, how big, how much of it's left, whose]
 	var bye := 0.0
+
+	func teach() -> Array: return ["Somebody sounds a horn: short ones and long ones. Listen till they've stopped.", "Then say the same thing back. Tap {use} for a short one, hold it for a long one."]
 
 	func party() -> Array: return ["suds", Color("ffffff")]
 	func begin() -> void: _deal()
@@ -723,7 +735,7 @@ class Horn extends Mini:
 
 	func _draw() -> void:
 		var hear := listening()
-		frame(o.get("head", "Say it back"), "Tap for short, hold for long: %s" % Controls.key("use"))
+		frame(o.get("head", "Say it back"), "Say it back. Tap for short, hold for long: %s" % Controls.key("use"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		RealSets4.harbor(self, r)
 		var them := r.position + Vector2(180, 230)

@@ -116,6 +116,9 @@ class Tuck extends Mini:
 	var _was := Vector2(0, 40)
 	const FOOT := 0.88 # near enough to the end
 
+	func teach() -> Array: return [{"lumps": "Push every lump flat with your hand: %s.", "chase": "Something's under there. Get your hand on it wherever it goes: %s.", "pair": "Somebody's got the other side. Keep your dot in their ring: %s.", "sweep": "Push it all off over the side: %s.",
+			"shake": "It goes up, and it comes down. Press {use} each time it lands.", "roll": "Hold {use} and it rolls out. Let go just before it gets to the foot of the bed.", "all": "The arrow says which way your corner wants to go. Pull it that way: {move}."}[str(o.way)].replace("%s", Beds.by_hand())]
+
 	func party() -> Array: return ["feather", Color("fffaf0")]
 	func begin() -> void:
 		match str(o.way):

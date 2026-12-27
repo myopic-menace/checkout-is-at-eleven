@@ -21,6 +21,9 @@ var last := 0.0 # how long since the last of the three
 var pane := Control.new()
 
 
+func teach() -> Array: return ["Look around with {move}. If something's not right, stay on it a moment."]
+
+
 func begin() -> void:
 	page_only = _wide()
 	pane.clip_contents = true
@@ -110,7 +113,7 @@ func _draw() -> void:
 	if seen.size() == 2 and t - _then > 3.5: middle(Vector2(mid, area.end.y - 24), "Something's moved. In the dip, in the middle.", 24, UI.TEXT)
 	elif hint() != "": middle(Vector2(mid, area.end.y - 24), hint(), 24, UI.TEXT)
 	elif said != "": middle(Vector2(mid, area.end.y - 24), said, 24, UI.TEXT)
-	else: middle(Vector2(mid, area.end.y - 24), "%s: look around." % Controls.key("move") if t < 10.0 else "%s: look around. Try the edges." % Controls.key("move"), 22, UI.TEXT)
+	else: middle(Vector2(mid, area.end.y - 24), "Have a good look at it all: %s" % Controls.key("move") if t < 10.0 else "%s: look around. Try the edges." % Controls.key("move"), 22, UI.TEXT)
 
 
 func _look() -> void:

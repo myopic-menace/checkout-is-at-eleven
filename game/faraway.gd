@@ -15,6 +15,9 @@ var over_there := 0.0 # how long since somebody waved
 var _where := Vector2.ZERO
 
 
+func teach() -> Array: return ["Point the light with {move}. If you find something, hold it there a moment."]
+
+
 func auto() -> void: end(1.0)
 
 
@@ -78,5 +81,5 @@ func _draw() -> void:
 		draw_rect(Rect2(r.position.x, r.position.y + 12, 876, 42), Color(0.05, 0.04, 0.12, 0.8))
 		middle(Vector2(mid, r.position.y + 41), said, 24, UI.TEXT)
 	for i in OUT.size(): draw_circle(area.position + Vector2(760 + i * 22, 36), 7, UI.AMBER if i < seen.size() else Color("3a3050"))
-	var mind := "" if over_there > 0.0 else "Point it: %s" % Controls.key("move") if seen.size() < OUT.size() else "Is that something? Right over on the end. Past where the map stops."
+	var mind := "" if over_there > 0.0 else "See what's out there. Point the light: %s" % Controls.key("move") if seen.size() < OUT.size() else "Is that something? Right over on the end. Past where the map stops."
 	middle(Vector2(mid, area.end.y - 16), mind, 22, UI.TEXT if seen.size() == OUT.size() else UI.TEXT.lerp(UI.DIM, clampf(t - 5.0, 0.0, 1.0)))

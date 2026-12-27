@@ -104,6 +104,8 @@ class Show extends Mini:
 	var hold := 0.0
 	var peek := 0.0
 
+	func teach() -> Array: return ["{use} does the next bit of the fold. Then wait till all of them have caught up."]
+
 	func own_way() -> bool: return false
 	func ready_() -> bool: return at.min() >= n - 0.01
 	func auto() -> void: if ready_(): _fold()

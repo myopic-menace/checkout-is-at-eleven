@@ -13,6 +13,7 @@ var on := false
 
 
 func _ready() -> void:
+	Howto.told = true
 	g = load("res://main.tscn").instantiate()
 	add_child(g)
 	for c in g.ui.over.get_children(): c.queue_free()

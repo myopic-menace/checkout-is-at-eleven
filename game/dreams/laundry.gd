@@ -249,6 +249,8 @@ func _adrift() -> void:
 
 ## Half a minute of paddling about, that anybody can stop.
 class Tub extends Mini:
+	func teach() -> Array: return ["{move} to paddle, {use} to kick. Bump into things. That's all there is to it."]
+
 	func step(dt: float) -> void:
 		if not ended and o.tick.call(dt): end(1.0)
 

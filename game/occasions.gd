@@ -246,6 +246,8 @@ class Shake extends Mini:
 	var rest := 0.0
 	var stuck := false # so they show you again
 
+	func teach() -> Array: return ["Eleven parts, one after another. Up, down, left and right: each one's got its own way.", "You're told which way the first time a part comes up. After that you're only told its name."]
+
 	func begin() -> void:
 		if not o.get("known", false): return
 		for i in 4: met[i] = true # nobody has to tell you which way. Everybody does them in their own order, though

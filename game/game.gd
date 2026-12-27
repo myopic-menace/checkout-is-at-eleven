@@ -239,6 +239,10 @@ func pause(why := "") -> void:
 	var rows: Array = [["Back to it", out]]
 	if game_on and not game_on.ended and not game_on.page_only:
 		var m := game_on
+		if not m.teach().is_empty(): rows.append(["How to play", func() -> void:
+			var how := Howto.new(m.teach())
+			how.over.connect(func(_k: float) -> void: how.queue_free())
+			_over(how)])
 		rows.append(["Skip this bit" if not m.o.has("cabinet") else "That'll do", func() -> void:
 			if is_instance_valid(m): m.robot = true
 			out.call()
@@ -820,6 +824,13 @@ func play(m: Mini) -> float:
 	busy += 1
 	while get_tree().paused: await get_tree().process_frame # or it'd open on top of your break, and neither could be shut
 	m.robot = robot != null
+	if robot == null and not m.page_only and Howto.needed(m):
+		var how := Howto.new(m.teach())
+		how.hold_on(0.5)
+		ui.over.add_child(how)
+		await how.over
+		how.queue_free()
+		G.flags[Howto.key(m.teach())] = true
 	game_on = m
 	if not m.page_only and robot == null:
 		m.hold_on(0.7)

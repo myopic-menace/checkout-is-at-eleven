@@ -143,6 +143,8 @@ func _ears(_id: String) -> void:
 
 ## Somebody shy, being looked at. It comes up out of its collar as it goes, and too much looking sends it pink.
 class Glance extends Small3.Ease:
+	func teach() -> Array: return ["Hold {use} to look at it, past the white mark, and let go before the pink. Too much looking, and it hides."]
+
 	func _arm(r: Rect2, shake_: Vector2, all: float) -> void:
 		var shy := clampf((strain / most() - 0.6) * 2.5, 0.0, 1.0) if hurt <= 0.0 else 1.0
 		RealSets4.shy(self, r, shake_, all, shy)

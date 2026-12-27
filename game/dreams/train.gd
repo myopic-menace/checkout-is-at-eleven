@@ -251,6 +251,8 @@ class Nod extends Mini:
 	var _hit := 0.0
 	var _was := "" # what she said about the last one
 
+	func teach() -> Array: return ["Counting keeps your eyes open. {use} as each one's over the couch."]
+
 	func _input(e: InputEvent) -> void:
 		if ended or gone > 0.0 or t < 0.3 or not pressed(e): return
 		get_viewport().set_input_as_handled()

@@ -43,6 +43,9 @@ var _between := 0
 var _tick := 0
 
 
+func teach() -> Array: return ["You're driving the elevator. Everybody who gets in says which floor they want.", "Up and down with {move}. It keeps going for a bit after you let go.", "So let go early, and stop level with the floor."]
+
+
 func begin() -> void:
 	g = o.g
 	floors = o.get("floors", 5)

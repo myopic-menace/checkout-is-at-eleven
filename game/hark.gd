@@ -17,6 +17,9 @@ var _town: Town
 var _lifts: Node3D
 
 
+func teach() -> Array: return ["Something's going up, very slowly, and then it's coming down again. You're counting how long it takes.", "Watch the line. Press {use} at the very top, when it turns around.", "If you miss it, it comes around again."]
+
+
 func begin() -> void:
 	_town = Game.me.story.town
 	if o.which == "icebox" and Game.me.place.things.has("icebox"): _lifts = Game.me.place.things["icebox"].node
@@ -142,6 +145,8 @@ class Far extends Mini:
 	var _was := 0.0
 	var _home := 0.0
 
+
+	func teach() -> Array: return ["Two things are going on. The slow one's only the breathing.", "What you're after is a bump, behind it. Press {use} as soon as you feel one."]
 
 	func begin() -> void: _home = (o.at as Node3D).position.y
 
