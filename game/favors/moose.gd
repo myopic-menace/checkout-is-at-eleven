@@ -215,7 +215,8 @@ class Slide extends Mini:
 			var x := a.x + 60 * u + want() * arm()
 			var c := Color("7be8d8") if near() else Color("ffd070")
 			if x < size.x - 30 or not last():
-				draw_line(Vector2(x + 26 * u, a.y - 66 * u), Vector2(x + 26 * u, a.y + 66 * u), Color(c, 0.75), 5 * u, true)
+				draw_line(Vector2(x + 26 * u, a.y - 69 * u), Vector2(x + 26 * u, a.y + 69 * u), Color(0.06, 0.03, 0.1, 0.8), 12 * u, true) # or it's lost against the brass
+				draw_line(Vector2(x + 26 * u, a.y - 66 * u), Vector2(x + 26 * u, a.y + 66 * u), c, 6 * u, true)
 			draw_arc(Vector2(minf(x + 26 * u, size.x - 60), a.y + 96 * u), 17 * u, -PI / 2, -PI / 2 + TAU * clampf(on / (0.62 if not last() else 2.2), 0.0, 1.0), 28, c, 8 * u, true)
 			draw_arc(Vector2(minf(x + 26 * u, size.x - 60), a.y + 96 * u), 17 * u, 0, TAU, 28, Color(c, 0.3), 3 * u, true)
 		draw_rect(Rect2(size.x / 2 - 330, 26, 660, 54), Color(0.06, 0.03, 0.1, 0.86))

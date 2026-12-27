@@ -236,7 +236,7 @@ class Tweezers extends Mini:
 			draw_rect(Rect2(by.x - w / 2 - 10 - maxf(0.0, by.x + w / 2 - 290), by.y - 52, w + 20, 34), Color(0.06, 0.03, 0.1, 0.86))
 			draw_string(Kit.ui, Vector2(by.x - w / 2 - maxf(0.0, by.x + w / 2 - 290), by.y - 28), said, HORIZONTAL_ALIGNMENT_LEFT, -1, 19, UI.TEXT)
 		draw_set_transform(Vector2.ZERO)
-		var hint: String = "..." if n >= JOBS.size() else JOBS[n][1] if held else JOBS[n][0]
+		var hint: String = "..." if n >= JOBS.size() else JOBS[n][1] if held else JOBS[n][0] if where[n] == JOBS[n][2] else "Pick it up again. Nobody saw who did it."
 		if n == 0 and not held and t < 7.0: hint = "%s to move, %s to pinch. " % [Controls.key("move"), Controls.key("use")] + hint
 		if since < 2.2 and said.begins_with("("): hint = said
 		var wide := Kit.ui.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 27).x + 60

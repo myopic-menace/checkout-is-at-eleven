@@ -328,7 +328,7 @@ class Shake extends Mini:
 		if clap > 0.3 and last >= 0:
 			for i in 9: draw_line(at + Vector2.from_angle(i * TAU / 9 + 0.2) * 120 * u, at + Vector2.from_angle(i * TAU / 9 + 0.2) * (120 + 70 * clap) * u, UI.AMBER, 7 * u, true)
 		if what >= 0 and shown() and clap <= 0.3: # which way
-			var p: Vector2 = c + PARTS[what][2] * Vector2(420, 250) * u
+			var p: Vector2 = c + PARTS[what][2] * Vector2(420, 215) * u
 			var f: Vector2 = PARTS[what][2]
 			draw_colored_polygon(PackedVector2Array([p + f * 44 * u, p + f.orthogonal() * 34 * u, p - f.orthogonal() * 34 * u]), UI.AMBER)
 		if sitting:
@@ -337,4 +337,4 @@ class Shake extends Mini:
 		middle(Vector2(size.x / 2, 92 * u + 10), head, int(64 * u), UI.PINK, Kit.neon)
 		middle(Vector2(size.x / 2, 138 * u + 12), said if said != "" else "Don't press anything. You're sitting down." if sitting else "Everybody's very proud." if what == -2 else ("That's this way: %s" % ["up", "down", "left", "right"][what]) if shown() else "You know this one.", 26, UI.TEXT)
 		for i in ALL.size(): draw_circle(Vector2(size.x / 2 + (i - 5) * 34, size.y - 74), 10, UI.TEAL if i < n else Color(UI.TEAL, 0.25), true, -1.0, true)
-		middle(Vector2(size.x / 2, size.y - 30), "Part %d of 11.  %s" % [mini(n + 1, 11), Controls.key("move")], 21, UI.TEXT)
+		middle(Vector2(size.x / 2, size.y - 30), ("Part %d of 11." if sitting else "Part %d of 11.  " + Controls.key("move")) % mini(n + 1, 11), 21, UI.TEXT)

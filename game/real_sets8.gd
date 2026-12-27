@@ -537,7 +537,7 @@ static func tiny(m: Mini) -> void:
 	for i in 3:
 		var at: Vector2 = m.where[i]
 		if i == 0 and m.n > 0: at = m.JOBS[0][3]
-		real.parts["it%d" % i].position = _tiny(real, at, 0.75 if i == 2 else 0.62)
+		real.parts["it%d" % i].position = _tiny(real, at, 0.75 if i == 2 else 0.95) # in front of the pillow, or that's where it goes when it's dropped
 	real.parts.gil.position = _tiny(real, Vector2(-86, 200), 0.0) + Vector3(0, m.hop() * TINY, 0.3)
 	real.parts.gil.pose = "cheer" if m.n == 0 else "stand"
 	for i in 3:

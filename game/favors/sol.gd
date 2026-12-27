@@ -157,7 +157,9 @@ class Roll extends Mini:
 			for i in 6:
 				if i >= n: draw_rect(down.call(i), Color(0, 0, 0, 0.25))
 				else: _photo(down.call(i), i)
-				if loose[i] < n: continue
+				if loose[i] < n:
+					if i == at: draw_rect(_spot(i), Color(UI.AMBER, 0.7), false, 4) # nothing there any more, but it's where you are
+					continue
 				if i == at and flick <= 0.0: draw_rect(_spot(i).grow(7), UI.AMBER)
 				_photo(_spot(i), loose[i])
 		draw_rect(Rect2(size.x / 2 - 400, 26, 800, 50), Color(0.06, 0.03, 0.1, 0.86))

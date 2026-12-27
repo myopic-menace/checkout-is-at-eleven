@@ -2270,6 +2270,29 @@ func errands() -> void:
 			long += 0.1
 		check(st.ended and st.own == 2, "everything's settled in the end, whoever does it (%.0f seconds)" % long)
 		st.queue_free()
+		var tw: Mini = load("res://favors/globe.gd").Tweezers.new({})
+		add_child(tw)
+		tw.set_process(false)
+		long = 0.0
+		while not tw.ended and long < 120.0: # steadily, and the first of them's dropped on the way
+			var drop: bool = tw.n == 0 and tw.oops == 0 and tw.held
+			tw.goal = tw.goal.move_toward(Vector2(20, 60) if drop else tw.to() if tw.held else tw.where[tw.n], 330.0 / 60) if tw.n < 3 else tw.goal
+			if tw.n < 3 and tw.tip.distance_to(Vector2(20, 60) if drop else tw.to() if tw.held else tw.where[tw.n]) < 14.0: tw._press()
+			tw.t += 1.0 / 60
+			tw.step(1.0 / 60)
+			long += 1.0 / 60
+		check(tw.ended and tw.oops == 1, "all three are put back, one of them twice (%.0f seconds)" % long)
+		tw.queue_free()
+		var sp: Mini = load("res://favors/soup.gd").Spell.new({"say": "YOU FIRST"})
+		add_child(sp)
+		sp.set_process(false)
+		long = 0.0
+		while not sp.ended and long < 200.0:
+			if sp._at_spoon() >= 0 and sp.ring[sp._at_spoon()] == sp._next() and randf() < 0.1: sp._take() # a tenth of a second or two late
+			sp.step(1.0 / 60)
+			long += 1.0 / 60
+		check(sp.ended and long < 90.0, "it's spelled out by somebody who's a bit slow (%.0f seconds)" % long)
+		sp.queue_free()
 	Settings.level = was
 	await jump("rest")
 	G.flags["favors"] = {"tour": {"n": 2, "day": 0}}

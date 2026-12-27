@@ -156,7 +156,7 @@ class Rock extends Mini:
 				Sound.play("rustle", -4.0)
 
 	func _draw() -> void:
-		frame("A7", "%s: push, when it's leaning away from you." % Controls.key("use") if slips < 3 else "Don't want it.")
+		frame("A7", "%s: push, while it's going away from you." % Controls.key("use") if slips < 3 else "Don't want it.")
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
 		var foot := Vector2(r.position.x + 540, r.position.y + 376)
 		var over := clampf(a, -1.2, 1.2) * 0.17
