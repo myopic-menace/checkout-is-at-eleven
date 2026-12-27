@@ -31,10 +31,10 @@ const KNOCKS := {
 
 ## Whoever's gone home for the night: where they are, and what they say there, once they've said everything they had for the day.
 const HOME := {
-	"Walt": [[10.9, 67.6, 30], ["This step's the only thing I ever fixed that stayed fixed. I miss it.", "That chair wobbles. I leave it. It's company.", "Listen to that. Nothing's dripping. I could cry.", "I had the evening off. I've spent it looking at the gutter. We've got an understanding."]],
+	"Walt": [[10.9, 67.6, 30], ["This step's the first thing I ever fixed that stayed fixed. I miss it.", "That chair wobbles. I leave it. It's company.", "Listen to that. Nothing's dripping. I could cry.", "I had the evening off. I've spent it looking at the gutter. We've got an understanding."]],
 	"Doris": [[18.6, 63.9, 40], ["Sit down, dear. Not there, that's Frank's. ...Oh, go on.", "I'm not so much as folding a napkin. I'm looking at one, though.", "I do like a knock. All day long it's buzzers.", "Socks off if you like, dear. I've got plenty."]],
-	"Dr. Lindqvist": [[59.6, 67.6, 30], ["At home I do not measure anything. ...You blinked twice.", "This is my porch. My hypothesis is that it's nice.", "I bought a hammock. I fell asleep before I could observe it.", "My neighbor asks how I slept. I tell her. She has stopped asking."]],
-	"Kit": [[68.6, 67.6, 30], ["I brought some work home. It's a snow globe. It wouldn't settle.", "I don't price things in the evening. ...What would you give me for the chair?", "It's quiet, isn't it? You couldn't sell that. I've tried.", "Everything in there's a second. I like a thing with something wrong with it."]]}
+	"Dr. Lindqvist": [[59.6, 67.6, 30], ["At home I do not measure anything. ...You blinked twice.", "This is my porch. My hypothesis is that it's nice.", "I bought a lawn chair. I fell asleep before I could observe it.", "My neighbors ask how I slept. I tell them. They have stopped asking."]],
+	"Kit": [[68.6, 67.6, 30], ["I brought some work home. It's a snow globe. It wouldn't settle.", "I don't price things in the evening. ...What would you give me for the window box?", "It's quiet, isn't it? You couldn't sell that. I've tried.", "Everything in there's a second. I like a thing with something wrong with it."]]}
 
 var g: Game
 var s: Story
@@ -131,12 +131,13 @@ func _walt(p: Place) -> void:
 
 ## Nobody's in. It's very glad you came.
 const HOOKS := ["There's a row of hooks, for coats. There's nothing on them yet.", "There's a hat and a coat. They're Walt's. He only put his head around the door.", "There's a hat, and two coats. One of them's really an apron. It says DINER on it.", "Three coats, and the hat. The hat's been forgotten so many times that it's really the house's hat.", "There's no hook left. Somebody's hung their coat on somebody else's coat. Nobody minds."]
+const TABLE := ["Somebody's laid it for two. There's only been one visitor. It didn't like to say anything.", "It's laid for more of them every night. There's still only the one chair. They take turns."] # and once there's a coat on the hooks
 
 func _four(p: Place) -> void:
 	if moved_in(): _light(p)
 	p.put("rug", 37.4, 63.8, 0, {}, {"free": true})
 	_thing(p, "armchair", 37.4, 62.2, 0, "fourchair", "A chair", "There's only the one. It's facing the door.", {"c": "8a6a9a"})
-	_thing(p, "table", 35.2, 63.4, 0, "fourtable", "A table", "Somebody's laid it for two. There's only been one visitor. It didn't like to say anything.")
+	_thing(p, "table", 35.2, 63.4, 0, "fourtable", "A table", TABLE[0])
 
 
 var _porch: Node3D # No. 4's
@@ -176,6 +177,7 @@ func settle() -> void:
 		p.remove("fourhook")
 		s.town.add("j_hooks", 38.8, TOP + 0.08, 0, {"n": many}, {"id": "fourhook", "name": "The coat hooks", "look": HOOKS[many], "free": true})
 		p.things["fourhook"].many = many
+		p.things["fourtable"].look = TABLE[mini(many, 1)]
 	var l: Array = _mats().at()
 	for i in MATS.size():
 		var o := {"bare": true} if l[i] < 0 else {"t": MATS[l[i]][2] if l[i] != 3 else _mats().words(), "c": MATS[l[i]][3]}

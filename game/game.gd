@@ -1075,7 +1075,7 @@ func _nobody_left(dt: float) -> void:
 
 ## Things worth knowing, said once each and only when they'd help: [its name, how long it stays, the words]. The first that fits is shown.
 const TIPS := [["walk", 60.0, "{move} to walk"], ["run", 16.0, "Hold {run} to run"], ["ride", 14.0, "Keep running, and you'll hop on the cart"], ["arrow", 9.0, "The yellow arrow points to where you're wanted"], ["bag", 14.0, "{bag} to see what you've got"],
-	["tool", 14.0, "{tool} uses the tool you're holding, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} switch tools"], ["map", 14.0, "{map} for the map. Pick a place in town, and you're there"],
+	["tool", 14.0, "{tool} uses the tool you're holding, bottom right"], ["facts", 12.0, "{tool} with nothing to clean, and you'll tell yourself something"], ["swap", 18.0, "{prev} and {next} switch tools"], ["map", 14.0, "{map} for the map: who wants you, and how far off they are"],
 	["run_on", 14.0, "Running can be one press instead: it's in Settings"], ["pink", 10.0, "A pink arrow is somebody who's lost something you've found"], ["follow", 10.0, "{bag}, then Notes, to pick what the yellow arrow follows"], ["zoom", 10.0, "{zoom} to look closer, or from farther off"]]
 var _walked := 0.0
 var _ran := 0.0

@@ -434,6 +434,7 @@ static func _corner(real: Real) -> void:
 # ---------------------------------------------------------------- a full house (small3.gd, Hush)
 
 const SEATS := 0.0046
+const BACK := 0.45 # how far off the table they sit, or their hands come out through the front of it
 
 static func house(m: Small3.Hush, r: Rect2) -> void:
 	var up: bool = m.o.get("who", "guest") == "balloon"
@@ -455,7 +456,7 @@ static func house(m: Small3.Hush, r: Rect2) -> void:
 			RealSets2.between(real.parts["string%d" % i], knot, real.on_wall(from + Vector2(-3, 92), z))
 			continue
 		var p := n as Person
-		p.position = real.on_wall(at, z + k * 0.3) - Vector3(0, 1.1 * p.tall, 0)
+		p.position = real.on_wall(at, z + k * 0.3 - BACK) - Vector3(0, 1.1 * p.tall, 0)
 		p.rotation.x = k * 0.24
 		p.rotation.z = (i - 3) * 0.035 * k
 		p.talking = 1.0 if m.laugh > 0.0 else 0.0
@@ -513,7 +514,7 @@ static func _house(real: Real, up: bool) -> void:
 		p.turn(0.0, true)
 		p.pose = "sit"
 		real.parts["one%d" % i] = p
-		real.prop("chair", Vector3((i - 3) * 116.0 * SEATS, real.on_wall(Vector2(0, 100.0 + 12.0 * (i % 2)), 0.0).y - 1.1, (0.35 if i % 2 else 0.0) - 0.05), 0)
+		real.prop("chair", Vector3((i - 3) * 116.0 * SEATS, real.on_wall(Vector2(0, 100.0 + 12.0 * (i % 2)), -BACK).y - 1.1, (0.35 if i % 2 else 0.0) - 0.05 - BACK), 0)
 
 
 # ---------------------------------------------------------------- horns, in the fog (small3.gd, Horn)

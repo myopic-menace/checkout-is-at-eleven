@@ -664,6 +664,7 @@ func _process(dt: float) -> void:
 	for q in _skirt: # it goes out over their knees when they sit, and front and back when they run
 		var on := _torso.rotation.x if q.get_parent() == _torso else 0.0
 		var way := (_leg[0].rotation.x + _leg[1].rotation.x) * 0.5
+		if pose == "push" and look.has("coat"): way = maxf(way, _torso.rotation.x) # in a line with their back, or it's a bucket they're standing in
 		var apart := absf(_leg[0].rotation.x - _leg[1].rotation.x) * 0.5
 		var sat := clampf(-way / 1.4, 0.0, 1.0)
 		q.rotation.x = way - on
