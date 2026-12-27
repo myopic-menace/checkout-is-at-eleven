@@ -134,42 +134,16 @@ class Show extends Mini:
 		if hold <= 0.0: for i in 5: at[i] = minf(n, at[i] + dt * WHO[i][2] * Settings.by(1.5, 1.1) * (8.0 if robot else 1.0))
 		if n >= SAY.size() and ready_(): end(1.0)
 
-	## A corner of a sheet, k folds along: a loose flap that comes in, and up, and under.
-	func _corner(c: Vector2, w: float, k: float, col: Color) -> void:
-		var f := clampf(k / 5.0, 0.0, 1.0)
-		var top := PackedVector2Array([c + Vector2(-w, -w * 0.42), c + Vector2(w * 0.55, -w * 0.42), c + Vector2(w * 0.55, w * 0.1), c + Vector2(-w, w * 0.1)])
-		draw_colored_polygon(PackedVector2Array([top[3], top[2], top[2] + Vector2(0, w * 0.34), top[3] + Vector2(0, w * 0.34)]), Color("c8b8a0"))
-		draw_colored_polygon(top, col)
-		var drop := w * lerpf(0.62, 0.2, f)
-		var out := w * lerpf(0.5, 0.0, smoothstep(0.0, 0.8, f))
-		var wave := (1.0 - f) * w * 0.09
-		var hem := PackedVector2Array([top[3], top[2]])
-		for i in 9: hem.append(top[2].lerp(top[3], i / 8.0) + Vector2(out * (1.0 - i / 8.0), drop + sin(i * 1.9 + t * 1.6) * wave))
-		draw_colored_polygon(hem, Color("3a7a50"))
-		if k > 0.5: draw_line(top[2], top[2] + Vector2(out * 0.6 - w * 0.34 * minf(1.0, k - 0.5), drop * 0.94), col.darkened(0.32), w * 0.02, true)
-
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color("120c22"))
 		var u := size.y / 800.0
-		for i in 60: draw_circle(Vector2(fposmod(i * 271.3, size.x), fposmod(i * 97.7, size.y * 0.34)), 1.0 + i % 3 * 0.6, Color(1, 0.95, 0.85, 0.3 + 0.2 * sin(t + i)))
-		draw_rect(Rect2(0, size.y * 0.5, size.x, size.y * 0.5), Color("241a34"))
+		var heads := []
+		var beds := []
 		for i in 5: # behind you, being a parking lot
 			var c := Vector2(size.x * (0.14 + i * 0.18), size.y * 0.42 + (i % 2) * 14.0 * u)
-			var col := Color(WHO[i][1])
-			var late: bool = at[i] < n - 0.01
-			draw_circle(c + Vector2(0, 84 * u), 58 * u, col.darkened(0.35))
-			draw_circle(c + Vector2(0, -9 * u), 44 * u, [Color("b8a8d0"), Color("f4f0e8"), Color("241a24"), Color("a86a4a"), Color("6a5a4a")][i]) # hair, and a hat or two
-			draw_circle(c + Vector2(0, 5 * u), 35 * u, Color("e0b898").darkened(0.12))
-			if i > 2: draw_rect(Rect2(c + Vector2(-42, -30) * u, Vector2(84, 14) * u), Color("3a7a50"))
-			for side: float in [-1.0, 1.0]:
-				var eye := c + Vector2(side * 14 * u, 4 * u)
-				draw_circle(eye, 9 * u, Color("fff8ec"))
-				draw_circle(eye + (Vector2(0, 4) if late else Vector2(clampf(size.x / 2 - c.x, -4, 4), 2)) * u, 4.4 * u, Color("241828"))
-				if i == 2: draw_arc(eye, 13 * u, 0, TAU, 24, Color("2a1a30"), 2.6 * u, true)
-			for side: float in [-1.0, 1.0]: draw_circle(c + Vector2(6 + side * 50, 96) * u, 11 * u, Color("e0b898").darkened(0.12))
-			if late: draw_line(c + Vector2(-7, 22) * u, c + Vector2(8, 20) * u, Color("7a3a3a"), 4 * u, true)
-			_corner(c + Vector2(6, 92) * u, 46 * u, at[i], Color("efe8f4") if late else Color("fffaf0"))
-		_corner(Vector2(size.x * 0.52, size.y * 0.77), 190 * u, float(n), Color("fffdf6"))
+			heads.append(c)
+			beds.append([c + Vector2(6, 92) * u, 46 * u, at[i], at[i] < n - 0.01])
+		beds.append([Vector2(size.x * 0.52, size.y * 0.77), 190 * u, float(n), false])
+		RealSets8.corners(self, heads, beds)
 		draw_rect(Rect2(size.x / 2 - 400, 26, 800, 88), Color(0.06, 0.03, 0.1, 0.86))
 		middle(Vector2(size.x / 2, 62), "One corner, very slowly", 32, UI.PINK, Kit.neon)
 		middle(Vector2(size.x / 2, 97), said if said != "" and (hold > 0.0 or n >= SAY.size()) else ("%s for the next bit." % Controls.key("use") if ready_() else "Let them catch up. Don't look around."), 23, UI.AMBER if ready_() else UI.TEXT)

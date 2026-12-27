@@ -201,41 +201,33 @@ class Tangle extends Mini:
 	func _draw() -> void:
 		frame("Which one's hers?", "%s: choose where it comes out.  %s: that one" % [Controls.key("move"), Controls.key("use")])
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
-		draw_rect(r, Color("6a7a3a"))
-		for i in 60: draw_line(r.position + Vector2(fposmod(i * 137.0, 870), fposmod(i * 71.0, 420) + 8), r.position + Vector2(fposmod(i * 137.0, 870) + 4, fposmod(i * 71.0, 420)), Color("7e8e48"), 3)
 		var m := many()
 		var left := r.position.x + 104
 		var wide := _spot(0).x - 40 - left
-		for pass_ in 2:
-			for w in m:
-				var pts := PackedVector2Array()
-				for c in rows.size() - 1:
-					var a: float = _spot(rows[c].find(w)).y
-					var b: float = _spot(rows[c + 1].find(w)).y
-					for k in 13:
-						var f := k / 13.0
-						pts.append(Vector2(left + wide * (c + f) / (rows.size() - 1), lerpf(a, b, smoothstep(0.08, 0.92, f)) + sin((c + f) * 5.0 + w * 2.0) * 5.0))
-				pts.append(Vector2(left + wide, _spot(rows[-1].find(w)).y))
-				var c := Color(INKS[w % INKS.size()]) if Settings.level == 0 else Color("e8e0d0").darkened(0.05 * (w % 3)) # all much the same, unless you've asked for it gentle
-				draw_polyline(pts, Color(0, 0, 0, 0.35) if pass_ == 0 else c, 13 if pass_ == 0 else 7, true)
+		var lines := []
+		var inks := []
+		for w in m:
+			var pts := PackedVector2Array()
+			for c in rows.size() - 1:
+				var a: float = _spot(rows[c].find(w)).y
+				var b: float = _spot(rows[c + 1].find(w)).y
+				for k in 13:
+					var f := k / 13.0
+					pts.append(Vector2(left + wide * (c + f) / (rows.size() - 1), lerpf(a, b, smoothstep(0.08, 0.92, f)) + sin((c + f) * 5.0 + w * 2.0) * 5.0))
+			pts.append(Vector2(left + wide, _spot(rows[-1].find(w)).y))
+			lines.append(pts)
+			inks.append(Color(INKS[w % INKS.size()]) if Settings.level == 0 else Color("e8e0d0").darkened(0.05 * (w % 3))) # all much the same, unless you've asked for it gentle
 		# the clinic's end
 		var from := Vector2(left, _spot(rows[0].find(ours)).y)
-		draw_circle(from, 13, UI.PINK)
-		draw_rect(Rect2(from + Vector2(-92, -26), Vector2(72, 52)), Color("f4f0e8"))
+		RealSets7.wires(self, r, lines, inks, from)
 		var beat := PackedVector2Array()
 		for k in 20: beat.append(from + Vector2(-88 + k * 3.4, sin(k * 0.3 - t * 1.5) * 13))
 		draw_polyline(beat, Color("c83a5a"), 3, true)
-		draw_line(from + Vector2(-20, 0), from, Color("e8e0d0"), 7)
 		for i in m:
 			var p := _spot(i)
 			var on := i == at
-			draw_circle(p, 31, UI.TEAL if on else Color(0, 0, 0, 0.4))
-			draw_circle(p, 26, Color("2a2030"))
-			var shown := wait > 0.0 and on
-			if shown and right:
-				draw_circle(p + Vector2(0, 3), 15 + sin(t * 3.0) * 2.0, Color("e8c890"))
-				middle(p + Vector2(0, 10), "z", 22, Color("4a2c1c"), Kit.bold)
-			elif shown: draw_circle(p, 13, Color(WHAT[ends[i] % WHAT.size()][1]))
-			else: middle(p + Vector2(0, 9), "?", 27, UI.TEXT, Kit.bold)
+			if on: draw_arc(p, 32, 0, TAU, 40, UI.TEAL, 5, true)
+			if wait <= 0.0 or not on: stand_out(p + Vector2(0, 7), "?", 27, UI.TEXT, Kit.bold)
+			elif right: stand_out(p + Vector2(22, -20 - fmod(t * 14.0, 16.0)), "z", 22, UI.TEXT, Kit.bold)
 		draw_rect(Rect2(r.position, Vector2(876, 46)), Color(0.06, 0.03, 0.12, 0.85))
 		middle(Vector2(r.get_center().x, r.position.y + 31), said if said != "" and (wait > 0.0 or not right) else ["The chart's plugged in on the left. Where does it come out?", "It goes on. So do the others.", "The last bit. There's a goat on one of these."][n], 23, UI.TEXT)

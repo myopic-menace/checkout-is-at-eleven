@@ -220,25 +220,12 @@ class Stamp extends Mini:
 	func _draw() -> void:
 		frame("In charge", "%s: left for no, right for yes." % Controls.key("move"))
 		var r := Rect2(area.position + Vector2(2, 62), Vector2(876, 436))
-		draw_rect(r, Color("2f6a64"))
-		draw_rect(Rect2(r.position + Vector2(0, 236), Vector2(876, 200)), Color("7a4a2c"))
-		for i in 5: draw_line(r.position + Vector2(0, 262 + i * 40), r.position + Vector2(876, 262 + i * 40), Color("6a3e24"), 3)
-		# the ones still waiting
-		var many := maxi(0, ALL.size() - n - 1)
-		for i in many:
-			var look := Cast.look(ALL[n + 1 + i][0])
-			var h := Vector2(r.end.x - 60 - (i % 7) * 66, r.position.y + 156 - (i / 7) * 34 + sin(t * 2.0 + i) * 3.0)
-			draw_circle(h + Vector2(0, 66), 38, Color(str(look.get("top", look.get("coat", "888888")))))
-			draw_circle(h, 23, Color(str(look.get("skin", "e4b494"))))
-			draw_arc(h, 21, PI, TAU, 12, Color(str(look.get("hair", "5a4030"))), 11)
-		draw_rect(Rect2(r.position + Vector2(0, 224), Vector2(876, 14)), Color("8a5a38"))
+		var many := maxi(0, ALL.size() - n - 1) # still waiting
 		# what they want
 		var paper := Rect2(r.position + Vector2(218, 126), Vector2(440, 250))
 		var slide := clampf(1.0 - (_long() - left) * 5.0, 0.0, 1.0) if not mine() and next <= 0.0 else 0.0
 		paper.position.y -= slide * 40
-		draw_rect(Rect2(paper.position + Vector2(6, 8), paper.size), Color(0, 0, 0, 0.3))
-		draw_rect(paper, Color("fff8e4"))
-		draw_rect(Rect2(paper.position, Vector2(440, 40)), Color("d8c8a0") if not mine() else Color("f0b8c8"))
+		RealSets7.desk(self, r, paper.get_center())
 		middle(paper.position + Vector2(220, 29), "From: " + ("You" if mine() else str(ALL[n][0])), 24, Color("4a2c1c"), Kit.bold)
 		para(Kit.ui, paper.position + Vector2(24, 92), "Can I stop now?" if mine() else str(ALL[n][1]), HORIZONTAL_ALIGNMENT_CENTER, 392, 30, 3, Color("2a1c14"))
 		if next > 0.0 or ended:
@@ -248,14 +235,6 @@ class Stamp extends Mini:
 			draw_string(Kit.bold, Vector2(-86, 12), "YES" if yes else "NO", HORIZONTAL_ALIGNMENT_CENTER, 172, 40, c)
 			draw_set_transform(Vector2.ZERO)
 		elif not mine(): bar(paper.position + Vector2(20, 222), 400, left / _long(), UI.AMBER)
-		# the stamps
-		for i in 2:
-			var c := [Color("c83a3a"), Color("2a9a5a")][i] as Color
-			var hit: float = down * 60.0 if (i == 1) == yes else 0.0
-			var at := r.position + Vector2(112 if i == 0 else 764, 312 + hit)
-			draw_rect(Rect2(at + Vector2(-46, 22), Vector2(92, 26)), c)
-			draw_rect(Rect2(at + Vector2(-13, -30), Vector2(26, 54)), Color("c89a60"))
-			draw_circle(at + Vector2(0, -36), 25, Color("d8aa70"))
-			middle(at + Vector2(0, 84), ["NO", "YES"][i], 30, UI.TEXT, Kit.bold)
+		for i in 2: stand_out(r.position + Vector2(112 if i == 0 else 764, 412), ["NO", "YES"][i], 30, UI.TEXT, Kit.bold)
 		draw_rect(Rect2(r.position, Vector2(876, 46)), Color(0.06, 0.03, 0.12, 0.85))
 		middle(Vector2(r.get_center().x, r.position.y + 31), said if next > 0.0 or ended else "%d left. Nell says there might be more." % many if many > 0 else "Take your time with this one." if mine() else "That's the last of them. Is it?", 23, UI.TEXT)
