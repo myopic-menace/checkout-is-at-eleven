@@ -42,7 +42,7 @@ func settle(p: Place) -> void:
 	for q: Array in p.stood:
 		if not KINDS.has(q[0]) or not is_instance_valid(q[4]) or known.has(q[4]): continue
 		var id := "sit_%d_%d" % [roundi(q[4].position.x * 10.0), roundi(q[4].position.z * 10.0)]
-		p.add_thing(id, q[4], KINDS[q[0]][0], "", 1.0 if q[0] != "slide" else 1.6)
+		p.add_thing(id, q[4], KINDS[q[0]][0], "", {"slide": 1.6, "couch": 1.5}.get(q[0], 1.0)) # there's more of a couch to walk up to
 		p.things[id].use = true
 		p.things[id].verb = "Sit down" if q[0] != "slide" else "Go down it"
 		if q[0] == "stool" and Vector2(q[4].position.x, q[4].position.z).distance_to(END) < 0.3:
