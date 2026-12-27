@@ -355,7 +355,7 @@ func notes() -> Array:
 		find.append(["Odd socks, for Doris: %d of %d" % [socks, Keeps.SOCKS.size()], socks == Keeps.SOCKS.size()])
 	var cards := Keeps.CARDS.filter(func(k: String) -> bool: return G.has(k)).size()
 	find.append(["Postcards: %d of 12" % cards, cards == 12])
-	find += s.rounds.season.notes() + s.rounds.again.notes() + s.cats.notes() + s.odds.notes() + s.dusk.notes() + s.cans.notes()
+	find += s.rounds.season.notes() + s.rounds.again.notes() + s.cats.notes() + s.odds.notes() + s.dusk.notes() + s.window.notes() + s.cans.notes()
 	if G.flags.has("pairs"): find.append(["Dreams that have met: %d of %d" % [s.rounds.mash.seen(), s.rounds.mash.all()], false])
 	# and what's behind you
 	if s.rounds.made_up() > 0: far.append(["Beds made on the rounds: %d" % s.rounds.made_up(), true])
@@ -444,6 +444,7 @@ func settle(walked := false) -> void: # `walked`: whoever you can see walks to w
 	s.cans.settle()
 	s.odds.settle()
 	s.dusk.settle()
+	s.window.settle()
 	_please_sit()
 	var k := "%d%s%s" % [G.day + int(G.flags.get("rested", 0)), part(), G.step_id]
 	if k == _part and p.folk.size() > 0: return
@@ -578,7 +579,7 @@ func tick(dt: float) -> void:
 
 func use(id: String) -> bool:
 	if G.place == "hall": return false
-	if not id.begins_with("@") and await s.favors.use(id) or await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id) or await s.cans.use(id) or await s.odds.use(id) or await s.dusk.use(id) or await s.hem.use(id): return true
+	if not id.begins_with("@") and await s.favors.use(id) or await s.fixup.use(id) or await s.cabins.use(id) or await s.regulars.use(id) or await s.manner.use(id) or await s.calls.use(id) or await s.cans.use(id) or await s.odds.use(id) or await s.dusk.use(id) or await s.window.use(id) or await s.hem.use(id): return true
 	if id.begins_with("lost_"):
 		var k := id.trim_prefix("lost_")
 		p.remove(id)

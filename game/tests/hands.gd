@@ -128,6 +128,7 @@ func _ready() -> void:
 		seats,
 		odd,
 		dusk,
+		night_window,
 		twists,
 		others,
 		cart,
@@ -743,6 +744,34 @@ func dusk() -> void:
 	G.hour = 10.0
 	g.story.town.settle()
 	check(not p.things.keys().any(func(q: String) -> bool: return q.begins_with("dusk_") or q.begins_with("step_")), "there's nothing out in the daytime")
+
+
+## The lost and found that's only open after dark: it says so in the day, and it's in your notes, and there's one thing a night.
+func night_window() -> void:
+	await jump("needle")
+	var o: NightWindow = g.story.window
+	var p: Place = g.place
+	var go := func() -> void:
+		g.story.town.settle()
+		g.put_you(p.nearest_free(NightWindow.AT + Vector3(0.4, 0, 1.3)))
+		g.you.turn(PI, true)
+		await frames(8)
+		check(g.near == "nightwindow", "you can get to it (%s)" % g.near)
+		await press(JOY_BUTTON_A)
+		await read_on()
+	G.day = 9
+	G.hour = 13.0
+	check(o.notes().is_empty(), "nobody's told you about it")
+	await go.call()
+	check(o.got() == 0 and o.notes()[0][0].contains("after dark"), "it's shut in the day, and it's in your notes when it isn't")
+	for i in 3:
+		G.day = 9 + i
+		G.hour = 20.0
+		await go.call()
+		check(o.got() == i + 1 and p.things.has("kept_night%d" % i), "night %d: there's something for you, and it's on your wall" % (i + 1))
+		await go.call()
+		check(o.got() == i + 1, "and only the one")
+	check(o.notes()[0][1], "and that's all of them")
 
 
 ## Anything that looks as if you could sit on it.
