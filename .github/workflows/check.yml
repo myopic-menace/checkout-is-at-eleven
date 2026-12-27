@@ -95,6 +95,10 @@ jobs:
           for m in feet ride pick press talk; do HOME=$(mktemp -d) timeout 280 godot --headless --fixed-fps 60 --path game res://tests/snag.tscn -- --window --$m > snag-$m.log 2>&1 & done; wait
           tail -n 4 snag-*.log
           [ "$(cat snag-*.log | grep -c "SNAG PASSED")" = 5 ] && ! grep -q "SCRIPT ERROR" snag-*.log
+      - name: You never walk by yourself, and never stop while you're pushing
+        run: |
+          HOME=$(mktemp -d) timeout 200 godot --headless --fixed-fps 20 --path game res://tests/adrift.tscn 2>&1 | tee adrift.log
+          grep -q "ADRIFT PASSED" adrift.log && ! grep -q "SCRIPT ERROR" adrift.log
       - name: Saved games from old versions open where they were
         run: |
           HOME=$(mktemp -d) timeout 100 godot --headless --fixed-fps 60 --path game res://tests/old.tscn 2>&1 | tee old.log

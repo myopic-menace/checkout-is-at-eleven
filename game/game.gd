@@ -71,7 +71,8 @@ func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE # or it keeps every click to itself, and nobody can walk with the mouse
 	Controls.set_up()
-	Input.joy_connection_changed.connect(func(_id: int, there: bool) -> void:
+	Input.joy_connection_changed.connect(func(id: int, there: bool) -> void:
+		Adrift.gone(id)
 		if not there: _let_go_of_it()
 		if there or not Controls.pad or not Input.get_connected_joypads().is_empty() or not playing or robot: return
 		pause("Your controller's nodded off. A keyboard does just as well.") # flat batteries, or somebody's sat on the wire
@@ -233,6 +234,7 @@ func pause(why := "") -> void:
 	var midway := busy > 0 # somebody's talking, or there's a game on: you can stop, but it isn't a place to save from
 	if midway and ui.over.get_child_count() > 0 and (ui.over.get_child(-1) as Mini).page_only: return
 	get_tree().paused = true
+	Adrift.let_go(self)
 	ui.stand_back()
 	var out := func() -> void: get_tree().paused = false; close_top()
 	Settings.save()
@@ -1023,6 +1025,8 @@ func _process(dt: float) -> void:
 	if playing: G.seconds += dt
 	if busy == 0 and ui.over.get_child_count() == 0: _move(dt)
 	else:
+		if _led and _leading: route = PackedVector3Array()
+		_led = false # the mouse has to be pressed again, after
 		ride.off()
 		_going = Vector3.ZERO
 		if you.speed > 0.0 and riding == null: you.speed = 0.0
@@ -1213,6 +1217,7 @@ func _move(dt: float) -> void:
 	if s.length() > 0.1:
 		route = PackedVector3Array()
 		route_use = ""
+		_led = false
 		var to := (Vector3(1, 0, -1) * s.x + Vector3(1, 0, 1) * s.y).normalized() * pace * minf(1.0, s.length())
 		if ride.on: to = ride.steer(to)
 		_going = _going.move_toward(to, dt * (24.0 if not ride.on else 19.0)) if robot == null else to
