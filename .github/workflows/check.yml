@@ -59,6 +59,13 @@ jobs:
           export HOME=$(mktemp -d)
           bash release/install-checkout-is-at-eleven.sh --native --no-steam "$PWD"/build/CheckoutIsAtEleven-*-Linux.zip
           test -x "$HOME/Games/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64"
+          # the Update link, which asks GitHub
+          bash "$HOME/Games/CheckoutIsAtEleven/update-checkout-is-at-eleven.sh" --native --no-steam | tee update.log
+          grep -q "Looking for a newer version" update.log
+          if grep -q "couldn't be reached" update.log; then exit 1; fi
+          test -x "$HOME/Games/CheckoutIsAtEleven/CheckoutIsAtEleven.x86_64"
+          # updaters from before it asked GitHub read on from this byte (see "Room" in the file)
+          [ "$(tail -c +7030 release/install-checkout-is-at-eleven.sh | head -c 1)" = "#" ]
   world: # what there is to see, and old saves. On its own machine, or it'd take too long
     runs-on: ubuntu-latest
     timeout-minutes: 25

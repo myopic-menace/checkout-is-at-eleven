@@ -55,6 +55,7 @@ func _open(from: String, called: String) -> void:
 	for i in 600:
 		await get_tree().process_frame
 		if g.ui.talk.visible and not g.ui._asking: g.ui.advanced.emit()
+		for c in g.ui.over.get_children(): if c is Remind and not c.ended and c.t > 0.4: c.end(1.0) # these are all more than three days old by now, so it says where they were, and waits for a button
 		if i > 30 and g.playing and g.busy == 0 and not g.ui.talk.visible and g.ui.goal_label.text != "": break
 	var why := []
 	if G.step_id != was.step_id and not (was.step_id == "rest" and G.day < Days.DONE): why.append("it was at %s, and it's at %s" % [was.step_id, G.step_id]) # there's more story now than there was

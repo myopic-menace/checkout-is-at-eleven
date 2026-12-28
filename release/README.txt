@@ -2,6 +2,7 @@ CHECKOUT IS AT ELEVEN {VERSION}
 
 To install or update: double-click install-checkout-is-at-eleven.sh (choose "Run in terminal" or "Execute").
 It puts the game in ~/Games/CheckoutIsAtEleven and adds it to your Steam library with its artwork.
+After that, "Update Checkout Is at Eleven" on the desktop gets each new version by itself.
 Or just run CheckoutIsAtEleven.x86_64 from this folder.
 
 Playing with a controller
